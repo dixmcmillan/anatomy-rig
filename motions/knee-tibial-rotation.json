@@ -1,0 +1,152 @@
+{
+  "id": "knee-tibial-rotation",
+  "name": "Knee Screw-Home & Tibial Rotation",
+  "description": "Single-leg balance sequence demonstrating open-chain patellar glide, automatic screw-home locking on terminal knee extension, and isolated tibial external and internal rotation at 90 degrees of knee flexion.",
+  "fps": 30,
+  "duration_s": 6.4,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "recommended_views": ["three_quarter", "front", "side_right"],
+  "muscles": {
+    "primary": ["quadriceps_R", "hamstrings_R", "gluteus_medius_L"],
+    "secondary": ["tibialis_anterior_R", "calves_L", "foot_intrinsics_L", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Single-Leg Stance (Right Knee 90°)",
+      "cue": "Root firmly through the left tripod foot with pelvis level while holding the right hip and knee flexed.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 58,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "quadriceps_R", "hamstrings_R"],
+        "secondary": ["abdominals", "calves_L", "foot_intrinsics_L"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Full Extension (Screw-Home Lock + Patellar Glide)",
+      "cue": "Extend right knee fully as the patella glides superiorly and automatic screw-home external rotation locks the joint.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 62,
+        "knee_flexion_R": 0,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R", "gluteus_medius_L"],
+        "secondary": ["tibialis_anterior_R", "calves_L", "foot_intrinsics_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Unlock to 90° Knee Flexion",
+      "cue": "Unlock the knee through the initial 30 degrees of flexion and return cleanly to 90 degrees.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 58,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "calves_L", "foot_intrinsics_L", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Tibial External Rotation",
+      "cue": "Keep the right femur still and rotate only the tibia externally beneath the knee joint.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 58,
+        "knee_flexion_R": 90,
+        "tibial_external_rotation_R": 32,
+        "ankle_dorsiflexion_R": 12,
+        "ankle_inversion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "gluteus_medius_L"],
+        "secondary": ["tibialis_anterior_R", "calves_L", "foot_intrinsics_L", "abdominals"]
+      }
+    },
+    {
+      "t": 5.1,
+      "label": "Tibial Internal Rotation",
+      "cue": "Rotate the right tibia inward from the knee without letting the hip or thigh drift.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 58,
+        "knee_flexion_R": 90,
+        "tibial_external_rotation_R": -20,
+        "ankle_dorsiflexion_R": 12,
+        "ankle_inversion_R": 10,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R", "tibialis_anterior_R", "gluteus_medius_L"],
+        "secondary": ["calves_L", "foot_intrinsics_L", "abdominals"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Return to 90° Flexion",
+      "cue": "Return the right tibia to neutral rotation at 90 degrees of knee flexion.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 58,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "quadriceps_R", "hamstrings_R"],
+        "secondary": ["abdominals", "calves_L", "foot_intrinsics_L"]
+      }
+    }
+  ]
+}

@@ -1,35 +1,84 @@
 # Authoring Movements (`motions/*.json`)
 
-Use this guide whenever creating or editing a movement file.
+Use this guide whenever creating or editing a movement file against `schemas/rig-schema.json` (v2.0.0) and `schemas/motion-schema.json`.
 
 ## Workflow
 
-1. Read `schemas/rig-schema.json` to check exact DOF names, anatomical sign conventions, ROM limits, and valid `muscle_zones` IDs.
+1. Read `schemas/rig-schema.json` to check exact `dofs` (151 micro DOFs), `macro_dofs` (30 macro DOFs), `ik_dofs` (`foot_roll_L/R`), ROM limits, and valid `muscle_zones` IDs.
 2. Create or edit `motions/<slug>.json` conforming to `schemas/motion-schema.json`.
 3. Run `make validate` and confirm zero schema, ROM, or unknown-ID errors.
 4. Run `make compile-motions` to bake Blender keyframes into `dist/motions/<slug>.glb`.
 
 ## Keyframe Authoring Rules
 
-- **Omitted DOFs default to `0`°** (neutral standing pose: arms at sides, feet hip-width apart, facing forward).
-- **Coupled scapulohumeral rhythm is automatic**: when `shoulder_flexion_*` or `shoulder_abduction_*` exceeds `30`°, `clavicle_elevation_*` and `scapula_upward_rotation_*` are applied automatically unless explicitly specified in the keyframe's `dofs`.
-- **Keep feet flat on the floor in closed-chain movements** (squats, deadlifts, lunges, standing presses):
-  - Set `"ground_contact": "both_feet"` on the movement.
-  - Ensure sagittal-plane angles cancel at the foot (`pelvis_anterior_tilt - hip_flexion + knee_flexion - ankle_dorsiflexion ≈ 0°`) so the soles stay horizontal while the compiler grounds the pelvis vertically.
-- **Loop cleanly**: set the final keyframe's `dofs` equal to `t = 0` so looping playback has no jump.
-- **Muscle highlights**: list `primary` (high intensity) and `secondary` (moderate intensity) muscle-zone IDs per movement or per phase/keyframe so the viewer highlights prime movers dynamically.
+- **Omitted DOFs default to `0`°** (neutral standing pose: arms at sides, feet hip-width apart, facing forward). Repeat baseline stance or hand DOFs (such as `hip_abduction_*` or `hand_grip_*`) across intermediate keyframes when you want them held constant across phases.
+- **Macro DOFs vs. Micro Segmental DOFs**:
+  - **Macro DOFs** (`macro_dofs`) drive coordinated multi-bone chains from one angle using schema-calibrated ratios:
+    - Spine & neck: `spine_flexion`, `spine_lateral_flexion_left`, `spine_rotation_left`; regional `lumbar_*`, `thoracic_*`, and `neck_*` (`*_flexion`, `*_lateral_flexion_left`, `*_rotation_left`).
+    - Limb twist sharing: `shoulder_external_rotation_L/R`, `forearm_pronation_L/R`, `hip_external_rotation_L/R`.
+    - Hands: `hand_grip_L/R`, `hand_spread_L/R`.
+    - Feet & toes: `foot_arch_dome_L/R`, `toe_extension_L/R`, `toe_curl_L/R`, `toe_splay_L/R`.
+  - **Micro segmental DOFs** (`dofs`) target individual bones directly (e.g., `lumbar_lower_flexion`, `lumbar_upper_flexion`, `thoracic_lower_flexion`, `thoracic_mid_flexion`, `thoracic_upper_flexion`, individual finger joints, `midfoot_arch_flexion_*`, `forefoot_dorsiflexion_*`, and individual toes `toe_1_01_extension_*`–`toe_5_02_extension_*`).
+  - **Override rule**: if a keyframe specifies both a macro DOF and one of its target micro DOFs, the explicit micro DOF overrides the macro contribution for that micro DOF while the remaining macro targets still receive their scaled ratios.
+- **IK DOFs (`ik_dofs`)**:
+  - `foot_roll_L` / `foot_roll_R` (`-25°` to `+65°`):
+    - **Positive (`> 0°`)**: heel rise over the ball of the foot (plantarflexion / calf raise), keeping the forefoot and toes on the floor.
+    - **Negative (`< 0°`)**: heel rocker / forefoot lift (dorsiflexion rocking onto the calcaneus).
+- **Knee Biomechanics**:
+  - `tibial_external_rotation_L/R` (`-25°` to `+40°`) rotates the tibia axially beneath the femur (most visible when the knee is flexed, e.g. `90°`).
+  - **Automatic screw-home mechanism**: when `knee_flexion_*` moves within `0°–30°` (`unlock_range_deg: 30°`) and `tibial_external_rotation_*` is omitted, the compiler automatically applies screw-home unlocking/locking (`open_chain_internal_deg: 8°` for open-chain tibial rotation; `closed_chain_femoral_deg: 6°` for closed-chain femoral rotation on a planted foot). Explicit `tibial_external_rotation_*` overrides automatic screw-home.
+  - **Automatic patellar glide**: `patella_L/R` automatically tracks the femoral trochlea (`arc_ratio: 0.62`, `pitch_ratio: 0.68`, `lateral_track_m: 0.003`) from `knee_flexion_*`.
+- **Coupled Scapulohumeral Rhythm**:
+  - When `shoulder_flexion_*` or `shoulder_abduction_*` exceeds `30°`, `clavicle_elevation_*` (`0.14`) and `scapula_upward_rotation_*` (`0.18`) are applied automatically unless explicitly specified in the keyframe's `dofs`.
+- **Keep stance feet grounded in closed-chain movements**:
+  - Set `"ground_contact"` to `"both_feet"`, `"left_foot"`, `"right_foot"`, or `"none"`.
+  - For flat-footed squats, deadlifts, and lunges, balance sagittal angles (`pelvis_anterior_tilt - hip_flexion + knee_flexion - ankle_dorsiflexion ≈ 0°`) so the soles stay horizontal while the compiler grounds the pelvis vertically; use `foot_roll_*` for deliberate heel rise or forefoot lift.
+- **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump.
+- **Muscle highlights**: list `primary` (high intensity) and `secondary` (moderate intensity) muscle-zone IDs on the movement (`muscles`) and per keyframe (`active_muscles`) so the viewer highlights prime movers dynamically.
 
-## Common Clinical Sign Reference
+## Clinical Sign Reference
 
 | Movement | Positive (+) | Negative (-) |
 | :--- | :--- | :--- |
 | `pelvis_anterior_tilt` | Forward lean / anterior tilt | Posterior tilt |
-| `spine_*_flexion` | Forward bend | Extension (arch back) |
-| `shoulder_flexion_*` | Arm swings forward & overhead (`0`–`180°`) | Extension behind body |
-| `shoulder_abduction_*` | Arm lifts out to the side (`0`–`180°`) | Adduction across body |
-| `shoulder_external_rotation_*` | Forearm/anterior surface rotates outward | Internal rotation |
+| `pelvis_lateral_tilt` | Left hip hikes / right hip drops | Right hip hikes / left hip drops |
+| `pelvis_rotation_left` | Pelvis turns left | Pelvis turns right |
+| `spine_flexion` / `lumbar_*_flexion` / `thoracic_*_flexion` / `neck_*_flexion` / `head_flexion` | Forward bend (flexion) | Extension (arch back) |
+| `*_lateral_flexion_left` | Side-bend left | Side-bend right |
+| `*_rotation_left` | Axial rotation left | Axial rotation right |
+| `clavicle_elevation_*` | Shoulder shrug upward | Depression |
+| `clavicle_protraction_*` / `scapula_protraction_*` | Protraction (forward) | Retraction (pinch back) |
+| `scapula_upward_rotation_*` | Glenoid rotates upward | Downward rotation |
+| `shoulder_flexion_*` | Arm lifts forward & overhead (`0`–`180°`) | Extension behind body |
+| `shoulder_abduction_*` | Arm lifts out laterally (`0`–`180°`) | Adduction across body |
+| `shoulder_external_rotation_*` | Forearm / anterior humerus rotates outward | Internal rotation |
 | `elbow_flexion_*` | Bending elbow (`0`–`145°`) | — |
-| `hip_flexion_*` | Thigh lifts forward (`0`–`130°`) | Hip extension behind body |
+| `forearm_pronation_*` | Palm rotates backward / downward | Supination |
+| `wrist_flexion_*` | Palmar flexion | Wrist extension (dorsiflexion) |
+| `wrist_radial_deviation_*` | Tilt toward thumb (radial) | Ulnar deviation |
+| `hand_grip_*` | Fingers & thumb curl into grip | Finger extension / hyperextension |
+| `hand_spread_*` | Fingers & thumb fan apart | Fingers squeeze together |
+| `hip_flexion_*` | Thigh lifts forward (`0`–`135°`) | Hip extension behind body |
 | `hip_abduction_*` | Thigh moves out laterally | Adduction |
+| `hip_external_rotation_*` | Thigh rotates outward | Internal rotation |
 | `knee_flexion_*` | Shin bends backward (`0`–`145°`) | — |
-| `ankle_dorsiflexion_*` | Toes lift / shin leans forward over foot | Plantarflexion |
+| `tibial_external_rotation_*` | Tibia rotates laterally (`-25`–`40°`) | Tibial internal rotation |
+| `ankle_dorsiflexion_*` | Forefoot lifts / shin leans forward | Plantarflexion |
+| `ankle_inversion_*` | Sole turns medially | Eversion |
+| `foot_arch_dome_*` | Short-foot medial arch elevation | Arch flattening / pronation |
+| `midfoot_arch_flexion_*` / `midfoot_supination_*` | Arch elevation / supination | Arch collapse / pronation |
+| `forefoot_dorsiflexion_*` | Forefoot lifts relative to midfoot | Forefoot plantarflexion |
+| `toe_extension_*` / `toe_*_extension_*` | Toes lift upward (dorsiflexion) | Toe flexion / plantarflexion |
+| `toe_curl_*` | Toes curl downward (MTP + IP flexion) | Toes extend upward |
+| `toe_splay_*` | Hallux moves medially, lesser toes fan laterally | Toes pinch together |
+| `foot_roll_*` (IK) | Heel rise over ball (`0`–`65°`) | Heel rocker / forefoot lift (`-25`–`0°`) |
+
+## Muscle Zones (34 Grouped IDs)
+
+| Group | IDs |
+| :--- | :--- |
+| **Shoulders & Arms** (8) | `deltoid_L`, `deltoid_R`, `biceps_L`, `biceps_R`, `triceps_L`, `triceps_R`, `forearm_flexors_L`, `forearm_flexors_R` |
+| **Chest & Back** (8) | `trapezius_upper_L`, `trapezius_upper_R`, `pectoralis_L`, `pectoralis_R`, `latissimus_L`, `latissimus_R`, `serratus_L`, `serratus_R` |
+| **Core & Spine** (4) | `abdominals`, `erector_spinae`, `obliques_L`, `obliques_R` |
+| **Hips & Thighs** (8) | `gluteus_maximus_L`, `gluteus_maximus_R`, `gluteus_medius_L`, `gluteus_medius_R`, `quadriceps_L`, `quadriceps_R`, `hamstrings_L`, `hamstrings_R` |
+| **Lower Leg & Foot** (6) | `calves_L`, `calves_R`, `tibialis_anterior_L`, `tibialis_anterior_R`, `foot_intrinsics_L`, `foot_intrinsics_R` |

@@ -11,7 +11,7 @@
         <div class="brand">
           <span class="dot"></span>
           <strong>anatomy-rig</strong>
-          <span class="tag">Phase 1 Viewer</span>
+          <span class="tag">v2.0 · 90-Bone Rig</span>
         </div>
         <div class="motion-picker" id="motion-picker"></div>
         <div class="camera-presets" id="camera-presets"></div>
@@ -46,6 +46,18 @@
             </label>
           </div>
 
+          <div class="muscle-toolbar">
+            <div class="segmented" role="tablist" aria-label="Muscle filter">
+              <button id="filter-active" class="seg-btn active" type="button" role="tab" aria-selected="true">
+                Active <span id="active-muscle-count" class="count-pill">0</span>
+              </button>
+              <button id="filter-all" class="seg-btn" type="button" role="tab" aria-selected="false">
+                All
+              </button>
+            </div>
+            <button id="btn-clear-muscles" class="btn-clear" type="button" hidden>Clear</button>
+          </div>
+
           <div class="legend">
             <span><i class="swatch primary"></i>Primary</span>
             <span><i class="swatch secondary"></i>Secondary</span>
@@ -55,7 +67,7 @@
 
           <div class="panel-footer">
             <p class="hint">
-              Drag to orbit · Scroll to zoom · Switch camera presets above · Toggle <em>Auto by phase</em> off to click muscles manually.
+              Drag to orbit · Right-drag to pan · Scroll to zoom · Toggle <em>Auto by phase</em> off to click muscles manually.
             </p>
           </div>
         </aside>

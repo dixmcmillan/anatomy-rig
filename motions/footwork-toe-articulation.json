@@ -1,0 +1,193 @@
+{
+  "id": "footwork-toe-articulation",
+  "name": "Footwork & Toe Articulation",
+  "description": "Intrinsic foot and ankle control sequence highlighting short-foot arch doming, toe splay, hallux vs lesser-toe isolation (Toe Yoga), bilateral heel rise, and heel rocker forefoot lift.",
+  "fps": 30,
+  "duration_s": 6.4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "recommended_views": ["three_quarter", "front", "side_left", "top"],
+  "muscles": {
+    "primary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R",
+      "tibialis_anterior_L",
+      "tibialis_anterior_R",
+      "calves_L",
+      "calves_R"
+    ],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Tripod Stance",
+      "cue": "Weight balanced evenly across heel, first metatarsal head, and fifth metatarsal head.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "Short-Foot Arch Dome & Toe Splay",
+      "cue": "Draw metatarsal heads gently toward the heel to dome the medial arch while spreading all toes wide without curling.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "foot_arch_dome_L": 24,
+        "foot_arch_dome_R": 24,
+        "toe_splay_L": 22,
+        "toe_splay_R": 22,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R"],
+        "secondary": ["tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.1,
+      "label": "Toe Yoga — Hallux Lift",
+      "cue": "Maintain arch dome and press lesser toes softly into the floor while lifting only the big toes.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "foot_arch_dome_L": 16,
+        "foot_arch_dome_R": 16,
+        "toe_1_01_extension_L": 42,
+        "toe_1_01_extension_R": 42,
+        "toe_1_02_extension_L": 15,
+        "toe_1_02_extension_R": 15,
+        "toe_2_01_extension_L": -6,
+        "toe_2_01_extension_R": -6,
+        "toe_3_01_extension_L": -6,
+        "toe_3_01_extension_R": -6,
+        "toe_4_01_extension_L": -6,
+        "toe_4_01_extension_R": -6,
+        "toe_5_01_extension_L": -6,
+        "toe_5_01_extension_R": -6,
+        "toe_splay_L": 12,
+        "toe_splay_R": 12,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R", "tibialis_anterior_L", "tibialis_anterior_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Toe Yoga — Lesser Toes Lift",
+      "cue": "Anchor the big toe pads firmly down while lifting toes two through five independently.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "foot_arch_dome_L": 16,
+        "foot_arch_dome_R": 16,
+        "toe_1_01_extension_L": -8,
+        "toe_1_01_extension_R": -8,
+        "toe_2_01_extension_L": 34,
+        "toe_2_01_extension_R": 34,
+        "toe_3_01_extension_L": 34,
+        "toe_3_01_extension_R": 34,
+        "toe_4_01_extension_L": 30,
+        "toe_4_01_extension_R": 30,
+        "toe_5_01_extension_L": 28,
+        "toe_5_01_extension_R": 28,
+        "toe_splay_L": 18,
+        "toe_splay_R": 18,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R", "tibialis_anterior_L", "tibialis_anterior_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Bilateral Heel Rise (Calf Raise)",
+      "cue": "Press vertically through the balls of the feet to lift heels high while preserving arch tension and glute engagement.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "foot_roll_L": 48,
+        "foot_roll_R": 48,
+        "foot_arch_dome_L": 14,
+        "foot_arch_dome_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["calves_L", "calves_R", "foot_intrinsics_L", "foot_intrinsics_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Heel Rocker — Forefoot Lift",
+      "cue": "Rock onto the heels, actively pull forefeet and toes skyward, and reach arms slightly forward for counterbalance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "foot_roll_L": -18,
+        "foot_roll_R": -18,
+        "toe_extension_L": 24,
+        "toe_extension_R": 24,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_L", "tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_L", "foot_intrinsics_R", "gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Tripod Stance Reset",
+      "cue": "Settle smoothly back onto balanced tripod foot contact.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    }
+  ]
+}

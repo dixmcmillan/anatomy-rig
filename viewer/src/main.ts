@@ -1,5 +1,33 @@
 import "./style.css";
-import { CameraPreset, MotionEntry, MotionManifest, MovementViewer } from "./viewer";
+import { CameraPreset, MotionEntry, MotionManifest, MovementViewer, MuscleZoneSpec } from "./viewer";
+
+type MuscleFilterMode = "active" | "all";
+
+const MUSCLE_GROUP_ORDER = [
+  "Core & Spine",
+  "Chest & Back",
+  "Shoulders & Arms",
+  "Hips & Thighs",
+  "Lower Leg & Foot",
+];
+
+function getOrderedGroupNames(zones: MuscleZoneSpec[]): string[] {
+  const present = new Set(zones.map((mz) => mz.group ?? "Other"));
+  const ordered: string[] = [];
+  for (const name of MUSCLE_GROUP_ORDER) {
+    if (present.has(name)) {
+      ordered.push(name);
+      present.delete(name);
+    }
+  }
+  for (const extra of present) {
+    if (extra !== "Other") ordered.push(extra);
+  }
+  if (present.has("Other")) {
+    ordered.push("Other");
+  }
+  return ordered;
+}
 
 const PRESETS: { id: CameraPreset; label: string }[] = [
   { id: "three_quarter", label: "3/4 View" },
@@ -24,6 +52,10 @@ async function init(): Promise<void> {
   const cuePhase = document.getElementById("cue-phase")!;
   const cueText = document.getElementById("cue-text")!;
   const toggleAuto = document.getElementById("toggle-auto-muscles") as HTMLInputElement;
+  const filterActiveBtn = document.getElementById("filter-active") as HTMLButtonElement;
+  const filterAllBtn = document.getElementById("filter-all") as HTMLButtonElement;
+  const activeCountEl = document.getElementById("active-muscle-count")!;
+  const btnClearMuscles = document.getElementById("btn-clear-muscles") as HTMLButtonElement;
   const muscleListEl = document.getElementById("muscle-list")!;
 
   const viewer = new MovementViewer(host);
@@ -65,13 +97,28 @@ async function init(): Promise<void> {
     speedGroup.appendChild(btn);
   }
 
-  // Render muscle list
+  // Prepare grouped muscle UI state
+  const orderedGroups = getOrderedGroupNames(manifest.muscle_zones);
+  const zonesByGroup = new Map<string, MuscleZoneSpec[]>();
+  for (const groupName of orderedGroups) {
+    zonesByGroup.set(groupName, []);
+  }
+  for (const mz of manifest.muscle_zones) {
+    const groupName = mz.group ?? "Other";
+    zonesByGroup.get(groupName)?.push(mz);
+  }
+
   const muscleRows = new Map<string, HTMLButtonElement>();
   for (const mz of manifest.muscle_zones) {
     const row = document.createElement("button");
     row.type = "button";
     row.className = "muscle-row";
-    row.innerHTML = `<span>${mz.label}</span><span class="muscle-badge"></span>`;
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "muscle-label";
+    labelSpan.textContent = mz.label;
+    const badgeSpan = document.createElement("span");
+    badgeSpan.className = "muscle-badge";
+    row.append(labelSpan, badgeSpan);
     row.addEventListener("click", () => {
       if (toggleAuto.checked) {
         toggleAuto.checked = false;
@@ -79,13 +126,206 @@ async function init(): Promise<void> {
       }
       viewer.toggleManualMuscle(mz.id);
     });
-    muscleListEl.appendChild(row);
     muscleRows.set(mz.id, row);
   }
 
-  toggleAuto.addEventListener("change", () => {
-    viewer.setAutoMuscleHighlight(toggleAuto.checked);
+  const collapsedGroups = new Set<string>();
+  const allGroupSections = new Map<
+    string,
+    {
+      groupEl: HTMLDivElement;
+      headerBtn: HTMLButtonElement;
+      countEl: HTMLSpanElement;
+      itemsEl: HTMLDivElement;
+    }
+  >();
+
+  for (const groupName of orderedGroups) {
+    const groupEl = document.createElement("div");
+    groupEl.className = "muscle-group";
+
+    const headerBtn = document.createElement("button");
+    headerBtn.type = "button";
+    headerBtn.className = "muscle-group-header";
+    headerBtn.setAttribute("aria-expanded", "true");
+
+    const leftEl = document.createElement("span");
+    leftEl.className = "group-header-left";
+    const chevron = document.createElement("span");
+    chevron.className = "group-chevron";
+    chevron.textContent = "▾";
+    const titleEl = document.createElement("span");
+    titleEl.className = "group-title";
+    titleEl.textContent = groupName;
+    leftEl.append(chevron, titleEl);
+
+    const countEl = document.createElement("span");
+    countEl.className = "group-count";
+    countEl.textContent = "0";
+
+    headerBtn.append(leftEl, countEl);
+
+    const itemsEl = document.createElement("div");
+    itemsEl.className = "muscle-group-items";
+
+    headerBtn.addEventListener("click", () => {
+      const nextCollapsed = !collapsedGroups.has(groupName);
+      if (nextCollapsed) {
+        collapsedGroups.add(groupName);
+      } else {
+        collapsedGroups.delete(groupName);
+      }
+      groupEl.classList.toggle("collapsed", nextCollapsed);
+      headerBtn.setAttribute("aria-expanded", String(!nextCollapsed));
+    });
+
+    groupEl.append(headerBtn, itemsEl);
+    allGroupSections.set(groupName, { groupEl, headerBtn, countEl, itemsEl });
+  }
+
+  let filterMode: MuscleFilterMode = toggleAuto.checked ? "active" : "all";
+  let renderedMode: MuscleFilterMode | null = null;
+  let currentPrimary: string[] = [];
+  let currentSecondary: string[] = [];
+  let lastRenderSig = "";
+
+  function renderMuscleList(primaryMuscles: string[], secondaryMuscles: string[], force = false): void {
+    const isAuto = toggleAuto.checked;
+    const renderSig = `${primaryMuscles.join(",")}|${secondaryMuscles.join(",")}|${filterMode}|${isAuto ? 1 : 0}`;
+    if (!force && renderSig === lastRenderSig) {
+      return;
+    }
+    lastRenderSig = renderSig;
+    currentPrimary = primaryMuscles;
+    currentSecondary = secondaryMuscles;
+
+    const pSet = new Set(primaryMuscles);
+    const sSet = new Set(secondaryMuscles);
+    let activeCount = 0;
+
+    for (const [id, row] of muscleRows.entries()) {
+      const isPrimary = pSet.has(id);
+      const isSecondary = !isPrimary && sSet.has(id);
+      if (isPrimary || isSecondary) {
+        activeCount += 1;
+      }
+      row.classList.toggle("primary", isPrimary);
+      row.classList.toggle("secondary", isSecondary);
+      const badge = row.querySelector(".muscle-badge");
+      if (badge) {
+        badge.textContent = isPrimary ? "Primary" : isSecondary ? "Secondary" : "";
+      }
+    }
+
+    filterActiveBtn.classList.toggle("active", filterMode === "active");
+    filterActiveBtn.setAttribute("aria-selected", String(filterMode === "active"));
+    filterAllBtn.classList.toggle("active", filterMode === "all");
+    filterAllBtn.setAttribute("aria-selected", String(filterMode === "all"));
+    activeCountEl.textContent = String(activeCount);
+    btnClearMuscles.hidden = isAuto || activeCount === 0;
+
+    if (filterMode === "all") {
+      if (renderedMode !== "all") {
+        const frag = document.createDocumentFragment();
+        for (const groupName of orderedGroups) {
+          const section = allGroupSections.get(groupName);
+          if (!section) continue;
+          const zones = zonesByGroup.get(groupName) ?? [];
+          section.itemsEl.replaceChildren(...zones.map((mz) => muscleRows.get(mz.id)!));
+          const isCollapsed = collapsedGroups.has(groupName);
+          section.groupEl.classList.toggle("collapsed", isCollapsed);
+          section.headerBtn.setAttribute("aria-expanded", String(!isCollapsed));
+          frag.appendChild(section.groupEl);
+        }
+        muscleListEl.replaceChildren(frag);
+        renderedMode = "all";
+      }
+
+      for (const groupName of orderedGroups) {
+        const section = allGroupSections.get(groupName);
+        if (!section) continue;
+        const zones = zonesByGroup.get(groupName) ?? [];
+        const activeInGroup = zones.reduce(
+          (acc, mz) => acc + (pSet.has(mz.id) || sSet.has(mz.id) ? 1 : 0),
+          0
+        );
+        section.countEl.textContent = String(activeInGroup);
+        section.countEl.classList.toggle("has-active", activeInGroup > 0);
+        section.headerBtn.title = `${activeInGroup} of ${zones.length} active`;
+      }
+    } else {
+      const frag = document.createDocumentFragment();
+      for (const groupName of orderedGroups) {
+        const zones = zonesByGroup.get(groupName) ?? [];
+        const activeZones = zones.filter((mz) => pSet.has(mz.id) || sSet.has(mz.id));
+        if (activeZones.length === 0) continue;
+
+        activeZones.sort((a, b) => (pSet.has(a.id) ? 0 : 1) - (pSet.has(b.id) ? 0 : 1));
+
+        const groupEl = document.createElement("div");
+        groupEl.className = "muscle-group active-group";
+
+        const headerEl = document.createElement("div");
+        headerEl.className = "muscle-group-header static";
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "group-title";
+        titleEl.textContent = groupName;
+
+        const countEl = document.createElement("span");
+        countEl.className = "group-count has-active";
+        countEl.textContent = String(activeZones.length);
+
+        headerEl.append(titleEl, countEl);
+
+        const itemsEl = document.createElement("div");
+        itemsEl.className = "muscle-group-items";
+        for (const mz of activeZones) {
+          itemsEl.appendChild(muscleRows.get(mz.id)!);
+        }
+
+        groupEl.append(headerEl, itemsEl);
+        frag.appendChild(groupEl);
+      }
+
+      if (frag.childElementCount === 0) {
+        const emptyEl = document.createElement("div");
+        emptyEl.className = "muscle-empty-hint";
+        emptyEl.textContent = isAuto
+          ? "No active muscles in this phase."
+          : "No muscles selected. Switch to All to select zones.";
+        frag.appendChild(emptyEl);
+      }
+
+      muscleListEl.replaceChildren(frag);
+      renderedMode = "active";
+    }
+  }
+
+  filterActiveBtn.addEventListener("click", () => {
+    if (filterMode === "active") return;
+    filterMode = "active";
+    renderMuscleList(currentPrimary, currentSecondary, true);
   });
+
+  filterAllBtn.addEventListener("click", () => {
+    if (filterMode === "all") return;
+    filterMode = "all";
+    renderMuscleList(currentPrimary, currentSecondary, true);
+  });
+
+  btnClearMuscles.addEventListener("click", () => {
+    viewer.clearManualMuscles();
+  });
+
+  toggleAuto.addEventListener("change", () => {
+    const isAuto = toggleAuto.checked;
+    filterMode = isAuto ? "active" : "all";
+    viewer.setAutoMuscleHighlight(isAuto);
+    renderMuscleList(currentPrimary, currentSecondary, true);
+  });
+
+  renderMuscleList([], [], true);
 
   // Playback controls
   btnPlay.addEventListener("click", () => {
@@ -147,7 +387,6 @@ async function init(): Promise<void> {
   }
 
   // Live HUD updates
-  let lastMuscleSig = "";
   viewer.onFrame((state) => {
     if (!scrubbing) {
       scrubber.value = state.time.toFixed(3);
@@ -156,18 +395,7 @@ async function init(): Promise<void> {
     cuePhase.textContent = state.phaseLabel;
     cueText.textContent = state.cue;
 
-    const sig = `${state.primaryMuscles.join(",")}|${state.secondaryMuscles.join(",")}`;
-    if (sig !== lastMuscleSig) {
-      lastMuscleSig = sig;
-      const pSet = new Set(state.primaryMuscles);
-      const sSet = new Set(state.secondaryMuscles);
-      for (const [id, row] of muscleRows.entries()) {
-        row.classList.toggle("primary", pSet.has(id));
-        row.classList.toggle("secondary", !pSet.has(id) && sSet.has(id));
-        const badge = row.querySelector(".muscle-badge")!;
-        badge.textContent = pSet.has(id) ? "Primary" : sSet.has(id) ? "Secondary" : "";
-      }
-    }
+    renderMuscleList(state.primaryMuscles, state.secondaryMuscles);
   });
 
   if (manifest.motions.length > 0) {

@@ -1,0 +1,163 @@
+{
+  "id": "thoracic-spine-mobility",
+  "name": "Thoracic Spine Mobility",
+  "description": "Segmental thoracic and lumbar spine mobility sequence showcasing isolated flexion, thoracic extension with scapular retraction, and multi-segmental axial rotation with lateral side-bending over a square pelvis.",
+  "fps": 30,
+  "duration_s": 6.4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "recommended_views": ["three_quarter", "front", "side_right", "back"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R", "erector_spinae", "abdominals"],
+    "secondary": [
+      "latissimus_L",
+      "latissimus_R",
+      "serratus_L",
+      "serratus_R",
+      "trapezius_upper_L",
+      "trapezius_upper_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Neutral Stacked",
+      "cue": "Athletic stance with pelvis square, ribcage stacked over hips, and arms relaxed at sides.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Segmental Spinal Flexion",
+      "cue": "Articulate segment by segment from neck through thoracic and lumbar spine while scapulae protract.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "lumbar_lower_flexion": 10,
+        "lumbar_upper_flexion": 14,
+        "thoracic_lower_flexion": 12,
+        "thoracic_mid_flexion": 16,
+        "thoracic_upper_flexion": 12,
+        "neck_flexion": 10,
+        "scapula_protraction_L": 12,
+        "scapula_protraction_R": 12,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["obliques_L", "obliques_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Thoracic Extension & Chest Open",
+      "cue": "Lift the sternum into thoracic extension, retract scapulae, and externally rotate arms without overarching the low back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "lumbar_lower_flexion": 0,
+        "lumbar_upper_flexion": -2,
+        "thoracic_lower_flexion": -8,
+        "thoracic_mid_flexion": -12,
+        "thoracic_upper_flexion": -10,
+        "neck_flexion": -8,
+        "scapula_protraction_L": -12,
+        "scapula_protraction_R": -12,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "shoulder_external_rotation_L": 28,
+        "shoulder_external_rotation_R": 28,
+        "hand_grip_L": 8,
+        "hand_grip_R": 8
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["latissimus_L", "latissimus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.7,
+      "label": "Left Thoracic Rotation & Side-Bend",
+      "cue": "Keep pelvis square and rotate ribcage smoothly to the left with coupled side-bend while neck counter-rotates to hold gaze forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "lumbar_rotation_left": 8,
+        "thoracic_rotation_left": 38,
+        "thoracic_lateral_flexion_left": 14,
+        "neck_rotation_left": -18,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 75,
+        "elbow_flexion_R": 75,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["latissimus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.1,
+      "label": "Right Thoracic Rotation & Side-Bend",
+      "cue": "Sweep smoothly through center into right thoracic rotation and side-bend with a quiet pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "lumbar_rotation_left": -8,
+        "thoracic_rotation_left": -38,
+        "thoracic_lateral_flexion_left": -14,
+        "neck_rotation_left": 18,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 75,
+        "elbow_flexion_R": 75,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "obliques_L", "erector_spinae"],
+        "secondary": ["latissimus_R", "serratus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Return to Neutral",
+      "cue": "Unwind thoracic spine back to tall stacked neutral alignment.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export type CameraPreset =
@@ -13,6 +14,7 @@ export type CameraPreset =
 export interface MuscleZoneSpec {
   id: string;
   label: string;
+  group?: string;
   bone: string;
   material: string;
 }
@@ -93,6 +95,8 @@ export class MovementViewer {
   private mixer: THREE.AnimationMixer | null = null;
   private action: THREE.AnimationAction | null = null;
   private muscleMaterials = new Map<string, THREE.MeshStandardMaterial>();
+  private restMuscleColors = new Map<string, THREE.Color>();
+  private envRenderTarget: THREE.WebGLRenderTarget | null = null;
 
   private playing = true;
   private speed = 1.0;
@@ -119,16 +123,20 @@ export class MovementViewer {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(width, height);
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 1.08;
     container.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.target.set(...CAMERA_PRESETS.three_quarter.target);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
-    this.controls.enablePan = false;
-    this.controls.minDistance = 1.4;
+    this.controls.enablePan = true;
+    this.controls.panSpeed = 0.7;
+    this.controls.minDistance = 0.65;
     this.controls.maxDistance = 6.0;
     this.controls.maxPolarAngle = Math.PI * 0.49; // Keep camera above the floor plane
     this.controls.addEventListener("start", () => {
@@ -145,30 +153,82 @@ export class MovementViewer {
   }
 
   private setupStudioEnvironment(): void {
-    const hemi = new THREE.HemisphereLight(0xdce8ff, 0x262b38, 1.15);
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const roomEnv = new RoomEnvironment();
+    const envRT = pmrem.fromScene(roomEnv, 0.04);
+    this.envRenderTarget = envRT;
+    this.scene.environment = envRT.texture;
+    this.scene.environmentIntensity = 0.45;
+    pmrem.dispose();
+    roomEnv.dispose();
+
+    const hemi = new THREE.HemisphereLight(0xdce6f7, 0x232936, 0.45);
     this.scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
-    keyLight.position.set(2.8, 4.2, 3.2);
+    const keyLight = new THREE.DirectionalLight(0xfff6ec, 1.65);
+    keyLight.position.set(2.6, 4.4, 3.0);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 12;
+    keyLight.shadow.camera.left = -1.5;
+    keyLight.shadow.camera.right = 1.5;
+    keyLight.shadow.camera.top = 2.2;
+    keyLight.shadow.camera.bottom = -0.8;
+    keyLight.shadow.camera.updateProjectionMatrix();
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.normalBias = 0.02;
+    keyLight.shadow.radius = 3.5;
     this.scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x88b4ff, 0.75);
-    rimLight.position.set(-2.5, 2.4, -2.8);
+    const contactLight = new THREE.DirectionalLight(0xffffff, 0.35);
+    contactLight.position.set(0.0, 4.0, 0.15);
+    contactLight.castShadow = true;
+    contactLight.shadow.mapSize.set(1024, 1024);
+    contactLight.shadow.camera.left = -1.1;
+    contactLight.shadow.camera.right = 1.1;
+    contactLight.shadow.camera.top = 1.1;
+    contactLight.shadow.camera.bottom = -1.1;
+    contactLight.shadow.camera.near = 0.5;
+    contactLight.shadow.camera.far = 8.0;
+    contactLight.shadow.camera.updateProjectionMatrix();
+    contactLight.shadow.bias = -0.0003;
+    contactLight.shadow.normalBias = 0.015;
+    contactLight.shadow.radius = 5.0;
+    this.scene.add(contactLight);
+
+    const fillLight = new THREE.DirectionalLight(0xb8d0f5, 0.55);
+    fillLight.position.set(-2.8, 2.2, 1.8);
+    this.scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0x8ab8ff, 0.95);
+    rimLight.position.set(-1.8, 2.8, -3.0);
     this.scene.add(rimLight);
 
-    const grid = new THREE.GridHelper(4.0, 16, 0x35435a, 0x202938);
-    grid.position.y = 0.001;
-    this.scene.add(grid);
-
-    const floorGeo = new THREE.CircleGeometry(2.1, 48);
+    const floorGeo = new THREE.CircleGeometry(2.8, 64);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x151b26,
+      color: 0x141a24,
       roughness: 0.92,
-      metalness: 0.05,
+      metalness: 0.04,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
     this.scene.add(floor);
+
+    const shadowGeo = new THREE.CircleGeometry(2.8, 64);
+    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.42 });
+    const shadowFloor = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = 0.0005;
+    shadowFloor.receiveShadow = true;
+    this.scene.add(shadowFloor);
+
+    const grid = new THREE.GridHelper(4.4, 16, 0x2d3a4f, 0x1c2433);
+    grid.material.transparent = true;
+    grid.material.opacity = 0.22;
+    grid.position.y = 0.0012;
+    this.scene.add(grid);
   }
 
   public async loadManifest(manifestUrl: string, assetBaseUrl = "/assets"): Promise<MotionManifest> {
@@ -200,6 +260,7 @@ export class MovementViewer {
       this.mixer.stopAllAction();
     }
     this.muscleMaterials.clear();
+    this.restMuscleColors.clear();
 
     this.currentRoot = gltf.scene;
     this.scene.add(this.currentRoot);
@@ -207,11 +268,16 @@ export class MovementViewer {
     this.currentRoot.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
         const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         for (const mat of mats) {
           if (mat instanceof THREE.MeshStandardMaterial && mat.name.startsWith("mat_muscle_")) {
             const muscleId = mat.name.replace(/^mat_muscle_/, "");
             this.muscleMaterials.set(muscleId, mat);
+            if (!this.restMuscleColors.has(muscleId)) {
+              this.restMuscleColors.set(muscleId, mat.color.clone());
+            }
           }
         }
       }
@@ -285,6 +351,12 @@ export class MovementViewer {
     this.emitFrameState();
   }
 
+  public clearManualMuscles(): void {
+    this.manualPrimary.clear();
+    this.manualSecondary.clear();
+    this.emitFrameState();
+  }
+
   public onFrame(cb: (state: FrameState) => void): void {
     this.frameCallback = cb;
   }
@@ -311,7 +383,8 @@ export class MovementViewer {
         mat.emissive.copy(SECONDARY_MUSCLE_COLOR);
         mat.emissiveIntensity = 0.25;
       } else {
-        mat.color.copy(REST_MUSCLE_COLOR);
+        const restColor = this.restMuscleColors.get(id) ?? REST_MUSCLE_COLOR;
+        mat.color.copy(restColor);
         mat.emissive.copy(BLACK);
         mat.emissiveIntensity = 0.0;
       }
@@ -373,6 +446,12 @@ export class MovementViewer {
     }
 
     this.controls.update();
+    const clampedTargetY = THREE.MathUtils.clamp(this.controls.target.y, 0.05, 1.75);
+    if (clampedTargetY !== this.controls.target.y) {
+      this.camera.position.y += clampedTargetY - this.controls.target.y;
+      this.controls.target.y = clampedTargetY;
+      this.camera.lookAt(this.controls.target);
+    }
     this.emitFrameState();
     this.renderer.render(this.scene, this.camera);
   };
@@ -381,6 +460,7 @@ export class MovementViewer {
     cancelAnimationFrame(this.rafId);
     this.resizeObserver.disconnect();
     this.controls.dispose();
+    this.envRenderTarget?.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }

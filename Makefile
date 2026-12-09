@@ -19,7 +19,7 @@ validate:
 
 build-rig:
 	mkdir -p dist/motions
-	$(BLENDER) --background --python-exit-code 1 --python scripts/build_rig.py -- --schema schemas/rig-schema.json --out-dir dist
+	$(BLENDER) --background --python-exit-code 1 --python scripts/build_rig.py -- --schema schemas/rig-schema.json --rig-source rig/mpfb_body_cc0.json.gz --out-dir dist
 
 compile-motions: build-rig
 	$(BLENDER) --background --python-exit-code 1 --python scripts/compile_motion.py -- --rig dist/base-figure.blend --schema schemas/rig-schema.json --motions-dir motions --out-dir dist/motions

@@ -41,7 +41,47 @@ def ease_t(u: float, mode: str) -> float:
     return u * u * (3.0 - 2.0 * u)
 
 
-def sample_motion_at(motion: dict, rig_schema: dict, t: float) -> tuple[dict[str, float], Vector]:
+def smoothstep(x: float) -> float:
+    x = max(0.0, min(1.0, x))
+    return x * x * (3.0 - 2.0 * x)
+
+
+def expand_keyframe_dofs(
+    kf_dofs: dict[str, float],
+    rig_schema: dict,
+) -> tuple[dict[str, float], dict[str, float], set[str]]:
+    """Expand macro DOFs onto micro DOFs, override with explicit micro DOFs, and collect IK DOFs."""
+    dofs_spec = rig_schema["dofs"]
+    macro_spec = rig_schema.get("macro_dofs", {})
+    ik_spec = rig_schema.get("ik_dofs", {})
+
+    micro_dofs: dict[str, float] = {}
+    ik_dofs: dict[str, float] = {}
+    explicit_micro_keys: set[str] = set()
+
+    for name, val in kf_dofs.items():
+        if name in macro_spec:
+            fval = float(val)
+            for tgt in macro_spec[name].get("targets", []):
+                tdof = tgt["dof"]
+                micro_dofs[tdof] = micro_dofs.get(tdof, 0.0) + fval * float(tgt["ratio"])
+
+    for name, val in kf_dofs.items():
+        fval = float(val)
+        if name in dofs_spec:
+            micro_dofs[name] = fval
+            explicit_micro_keys.add(name)
+        elif name in ik_spec:
+            ik_dofs[name] = fval
+
+    return micro_dofs, ik_dofs, explicit_micro_keys
+
+
+def sample_motion_at(
+    motion: dict,
+    rig_schema: dict,
+    t: float,
+) -> tuple[dict[str, float], dict[str, float], set[str], Vector]:
     kfs = motion["keyframes"]
     if t <= kfs[0]["t"]:
         a = b = kfs[0]
@@ -58,31 +98,41 @@ def sample_motion_at(motion: dict, rig_schema: dict, t: float) -> tuple[dict[str
         span = max(1e-6, b["t"] - a["t"])
         w = ease_t((t - a["t"]) / span, b.get("easing", "smooth"))
 
-    all_dof_names = set(a.get("dofs", {}).keys()) | set(b.get("dofs", {}).keys())
-    sampled: dict[str, float] = {}
-    for name in all_dof_names:
-        va = float(a.get("dofs", {}).get(name, 0.0))
-        vb = float(b.get("dofs", {}).get(name, 0.0))
-        sampled[name] = va * (1.0 - w) + vb * w
+    micro_a, ik_a, exp_a = expand_keyframe_dofs(a.get("dofs", {}), rig_schema)
+    micro_b, ik_b, exp_b = expand_keyframe_dofs(b.get("dofs", {}), rig_schema)
 
-    # Apply coupled rhythms (e.g., scapulohumeral rhythm) unless explicitly overridden
+    all_micro_keys = set(micro_a.keys()) | set(micro_b.keys())
+    micro_vals: dict[str, float] = {}
+    for name in all_micro_keys:
+        va = micro_a.get(name, 0.0)
+        vb = micro_b.get(name, 0.0)
+        micro_vals[name] = va * (1.0 - w) + vb * w
+
+    all_ik_keys = set(ik_a.keys()) | set(ik_b.keys())
+    ik_vals: dict[str, float] = {}
+    for name in all_ik_keys:
+        va = ik_a.get(name, 0.0)
+        vb = ik_b.get(name, 0.0)
+        ik_vals[name] = va * (1.0 - w) + vb * w
+
+    # Apply coupled rhythms (e.g., scapulohumeral rhythm) unless explicitly set in either endpoint
     dofs_spec = rig_schema["dofs"]
     for rhythm in rig_schema.get("coupled_rhythms", []):
-        max_drv = max(sampled.get(drv, 0.0) for drv in rhythm.get("drivers", []))
+        max_drv = max((micro_vals.get(drv, 0.0) for drv in rhythm.get("drivers", [])), default=0.0)
         thresh = float(rhythm.get("threshold_deg", 0.0))
         if max_drv > thresh:
             excess = max_drv - thresh
             for tgt in rhythm.get("targets", []):
                 tdof = tgt["dof"]
-                if tdof not in all_dof_names:
+                if tdof not in all_micro_keys:
                     val = excess * float(tgt["ratio"])
                     spec = dofs_spec[tdof]
-                    sampled[tdof] = max(spec["min_deg"], min(spec["max_deg"], val))
+                    micro_vals[tdof] = max(spec["min_deg"], min(spec["max_deg"], val))
 
     off_a = Vector(a.get("pelvis_offset_m", [0.0, 0.0, 0.0]))
     off_b = Vector(b.get("pelvis_offset_m", [0.0, 0.0, 0.0]))
     pelvis_off = off_a.lerp(off_b, w)
-    return sampled, pelvis_off
+    return micro_vals, ik_vals, exp_a | exp_b, pelvis_off
 
 
 def world_axis_matrix(axis: str, rad: float) -> Matrix:
@@ -101,20 +151,46 @@ def orthonormal_world_delta(down_dir: Vector, fwd_dir: Vector) -> Matrix:
     return Matrix((col_x, col_y, col_z)).transposed()
 
 
+def _set_bone_world_rel(pb: bpy.types.PoseBone, parent_delta: Matrix, target_world: Matrix) -> None:
+    r_rest = pb.bone.matrix_local.to_3x3()
+    r_rel = parent_delta.inverted() @ target_world
+    pb.rotation_quaternion = (r_rest.inverted() @ r_rel @ r_rest).to_quaternion()
+
+
+def _set_bone_local_delta(pb: bpy.types.PoseBone, r_rel: Matrix) -> None:
+    r_rest = pb.bone.matrix_local.to_3x3()
+    pb.rotation_quaternion = (r_rest.inverted() @ r_rel @ r_rest).to_quaternion()
+
+
 def solve_leg_ik(
     arm_obj: bpy.types.Object,
     side: str,
     ankle_target: Vector,
     foot_fwd: Vector,
     pelvis_world_rot: Matrix,
+    R_roll: Matrix | None = None,
+    roll_deg: float = 0.0,
+    foot_left: Vector | None = None,
+    bone_r_world: dict[str, Matrix] | None = None,
+    closed_fem_twist_rad: float = 0.0,
+    tib_rad: float = 0.0,
 ) -> None:
-    """Analytical 2-bone leg IK locking the ankle & flat foot to stance coordinates."""
+    """Analytical 2-bone leg IK locking ankle/foot-roll while splitting thigh twist and preserving forefoot contact."""
+    R_roll = R_roll if R_roll is not None else Matrix.Identity(3)
+    foot_left = foot_left if foot_left is not None else Vector((0.0, 0.0, 1.0)).cross(foot_fwd).normalized()
+    bone_r_world = bone_r_world or {}
+    sx = 1.0 if side == "L" else -1.0
+
     thigh_pb = arm_obj.pose.bones[f"thigh_{side}"]
+    thigh_twist_pb = arm_obj.pose.bones[f"thigh_twist_{side}"]
+    _patella_pb = arm_obj.pose.bones[f"patella_{side}"]
     shin_pb = arm_obj.pose.bones[f"shin_{side}"]
-    foot_pb = arm_obj.pose.bones[f"foot_{side}"]
+    hindfoot_pb = arm_obj.pose.bones[f"hindfoot_{side}"]
+    midfoot_pb = arm_obj.pose.bones[f"midfoot_{side}"]
+    forefoot_pb = arm_obj.pose.bones[f"forefoot_{side}"]
 
     hip_pos = thigh_pb.head.copy()
-    l1 = (thigh_pb.bone.tail_local - thigh_pb.bone.head_local).length
+    l1 = (thigh_twist_pb.bone.tail_local - thigh_pb.bone.head_local).length
     l2 = (shin_pb.bone.tail_local - shin_pb.bone.head_local).length
 
     delta = ankle_target - hip_pos
@@ -140,16 +216,84 @@ def solve_leg_ik(
 
     r_thigh_world = orthonormal_world_delta(knee_pos - hip_pos, v)
     r_shin_world = orthonormal_world_delta(ankle_target - knee_pos, v)
-    r_foot_world = orthonormal_world_delta(Vector((0.0, 0.0, -1.0)), foot_fwd)
 
-    for pb, parent_delta, target_world in (
-        (thigh_pb, pelvis_world_rot, r_thigh_world),
-        (shin_pb, r_thigh_world, r_shin_world),
-        (foot_pb, r_shin_world, r_foot_world),
-    ):
-        r_rest = pb.bone.matrix_local.to_3x3()
-        r_rel = parent_delta.inverted() @ target_world
-        pb.rotation_quaternion = (r_rest.inverted() @ r_rel @ r_rest).to_quaternion()
+    # Split thigh swing & axial twist (55% proximal thigh, 45% distal thigh_twist + closed-chain femoral counter-twist)
+    r_thigh_rel = pelvis_world_rot.inverted() @ r_thigh_world
+    d_thigh = (r_thigh_rel @ Vector((0.0, 0.0, -1.0))).normalized()
+    r_swing = Vector((0.0, 0.0, -1.0)).rotation_difference(d_thigh).to_matrix()
+    r_twist = r_swing.inverted() @ r_thigh_rel
+    _, twist_rad = r_twist.to_quaternion().to_swing_twist("Z")
+
+    r_thigh_prox_rel = r_swing @ Matrix.Rotation(0.55 * twist_rad, 3, "Z")
+    r_thigh_twist_rel = Matrix.Rotation(0.45 * twist_rad + closed_fem_twist_rad * sx, 3, "Z")
+    _set_bone_local_delta(thigh_pb, r_thigh_prox_rel)
+    _set_bone_local_delta(thigh_twist_pb, r_thigh_twist_rel)
+    r_thigh_world_actual = pelvis_world_rot @ r_thigh_prox_rel @ r_thigh_twist_rel
+
+    # Apply explicit closed-chain tibial twist around the longitudinal shin axis (pointing proximally = +Z at rest)
+    if abs(tib_rad) > 1e-6:
+        shin_axis_up = (knee_pos - ankle_target).normalized()
+        r_shin_world_actual = Matrix.Rotation(tib_rad * sx, 3, shin_axis_up) @ r_shin_world
+    else:
+        r_shin_world_actual = r_shin_world
+    _set_bone_world_rel(shin_pb, r_thigh_world_actual, r_shin_world_actual)
+
+    # Hindfoot preserves authored subtalar inversion while overriding sagittal pitch with R_roll
+    r_yaw = orthonormal_world_delta(Vector((0.0, 0.0, -1.0)), foot_fwd)
+    r_subtalar = bone_r_world.get(f"hindfoot_{side}_subtalar", Matrix.Identity(3))
+    r_hindfoot_world = R_roll @ r_yaw @ r_subtalar
+    _set_bone_world_rel(hindfoot_pb, r_shin_world_actual, r_hindfoot_world)
+
+    # Midfoot keeps its FK clinical rotation; forefoot counter-rotates against hindfoot roll so toes stay flat
+    r_midfoot_fk = bone_r_world.get(f"midfoot_{side}", Matrix.Identity(3))
+    _set_bone_local_delta(midfoot_pb, r_midfoot_fk)
+    r_midfoot_world = r_hindfoot_world @ r_midfoot_fk
+
+    r_forefoot_fk = bone_r_world.get(f"forefoot_{side}", Matrix.Identity(3))
+    if abs(roll_deg) > 1e-4:
+        # Cancel positive heel-rise pitch; also cancel negative arch-lift pitch if arch doming is active
+        r_forefoot_rel = (
+            r_midfoot_world.inverted()
+            @ Matrix.Rotation(-math.radians(roll_deg), 3, foot_left)
+            @ r_midfoot_world
+            @ r_forefoot_fk
+        )
+    else:
+        r_forefoot_rel = r_forefoot_fk
+    _set_bone_local_delta(forefoot_pb, r_forefoot_rel)
+
+
+def apply_patellar_glide(
+    arm_obj: bpy.types.Object,
+    rig_schema: dict,
+    micro_vals: dict[str, float],
+) -> None:
+    """Position and pitch each patella along the femoral trochlear groove based on solved knee flexion."""
+    pat_cfg = rig_schema.get("biomechanics", {}).get("patellar_glide", {})
+    arc_ratio = float(pat_cfg.get("arc_ratio", 0.62))
+    pitch_ratio = float(pat_cfg.get("pitch_ratio", 0.68))
+    lateral_track_m = float(pat_cfg.get("lateral_track_m", 0.003))
+
+    for side, sx in (("L", 1.0), ("R", -1.0)):
+        thigh_twist_pb = arm_obj.pose.bones[f"thigh_twist_{side}"]
+        shin_pb = arm_obj.pose.bones[f"shin_{side}"]
+        patella_pb = arm_obj.pose.bones[f"patella_{side}"]
+
+        u_th = (thigh_twist_pb.tail - thigh_twist_pb.head).normalized()
+        u_sh = (shin_pb.tail - shin_pb.head).normalized()
+        theta = max(0.0, u_th.angle(u_sh))
+
+        offset_rest = patella_pb.bone.head_local - thigh_twist_pb.bone.tail_local
+        alpha = arc_ratio * theta
+        tib_rad = math.radians(micro_vals.get(f"tibial_external_rotation_{side}", 0.0))
+        lat = Vector((sx * lateral_track_m * math.sin(tib_rad), 0.0, 0.0))
+        offset_new = Matrix.Rotation(alpha, 3, "X") @ offset_rest + lat
+        delta = offset_new - offset_rest
+
+        r_pat_rest = patella_pb.bone.matrix_local.to_3x3()
+        patella_pb.location = r_pat_rest.inverted() @ delta
+        pitch = pitch_ratio * theta
+        patella_pb.rotation_quaternion = (r_pat_rest.inverted() @ Matrix.Rotation(pitch, 3, "X") @ r_pat_rest).to_quaternion()
 
 
 def apply_pose(
@@ -157,15 +301,56 @@ def apply_pose(
     rig_schema: dict,
     dof_values: dict[str, float],
     pelvis_extra_world: Vector,
-    rest_foot_anchor: dict[str, Vector],
+    rest_foot_anchor: dict[str, Vector | float],
     ground_contact: str,
     stance_lock: dict[str, dict[str, Vector]] | None = None,
+    ik_vals: dict[str, float] | None = None,
+    explicit_micro_union: set[str] | None = None,
 ) -> None:
     dofs_spec = rig_schema["dofs"]
+    micro_vals = dict(dof_values)
+    ik_vals = ik_vals or {}
+    explicit_micro_union = explicit_micro_union or set()
+
+    planted_sides = {
+        "both_feet": {"L", "R"},
+        "left_foot": {"L"},
+        "right_foot": {"R"},
+        "none": set(),
+    }.get(ground_contact, set())
+
+    # Automatic knee screw-home mechanism (open-chain tibial internal unlock; closed-chain femoral counter-twist)
+    screw_cfg = rig_schema.get("biomechanics", {}).get("screw_home", {})
+    unlock_range_deg = float(screw_cfg.get("unlock_range_deg", 30.0))
+    open_chain_internal_deg = float(screw_cfg.get("open_chain_internal_deg", 8.0))
+    closed_chain_femoral_deg = float(screw_cfg.get("closed_chain_femoral_deg", 6.0))
+
+    closed_fem_twist_rad: dict[str, float] = {"L": 0.0, "R": 0.0}
+    closed_tib_rad: dict[str, float] = {"L": 0.0, "R": 0.0}
+    for side in ("L", "R"):
+        knee_flex = micro_vals.get(f"knee_flexion_{side}", 0.0)
+        w_unlock = smoothstep(knee_flex / max(1e-5, unlock_range_deg))
+        if side not in planted_sides:
+            tib_name = f"tibial_external_rotation_{side}"
+            if tib_name not in explicit_micro_union:
+                tib_spec = dofs_spec[tib_name]
+                val = micro_vals.get(tib_name, 0.0) - open_chain_internal_deg * w_unlock
+                micro_vals[tib_name] = max(tib_spec["min_deg"], min(tib_spec["max_deg"], val))
+        else:
+            twist_overridden = (
+                f"thigh_twist_external_{side}" in explicit_micro_union
+                or f"hip_proximal_external_rotation_{side}" in explicit_micro_union
+                or f"thigh_twist_external_{side}" in micro_vals
+            )
+            if not twist_overridden:
+                closed_fem_twist_rad[side] = math.radians(closed_chain_femoral_deg * w_unlock)
+            if f"tibial_external_rotation_{side}" in explicit_micro_union:
+                closed_tib_rad[side] = math.radians(micro_vals.get(f"tibial_external_rotation_{side}", 0.0))
+
     # Group DOFs by bone
     by_bone: dict[str, list[tuple[int, str, float]]] = {}
-    for dof_name, deg in dof_values.items():
-        if abs(deg) < 1e-6:
+    for dof_name, deg in micro_vals.items():
+        if abs(deg) < 1e-6 or dof_name not in dofs_spec:
             continue
         spec = dofs_spec[dof_name]
         rad = math.radians(deg * spec["sign"])
@@ -187,6 +372,16 @@ def apply_pose(
             r_world = r_world @ world_axis_matrix(axis, rad)
         bone_r_world[bone_name] = r_world
 
+    # Preserve subtalar inversion separately so leg IK overrides sagittal pitch without losing inversion/eversion
+    for side in ("L", "R"):
+        inv_name = f"ankle_inversion_{side}"
+        inv_deg = micro_vals.get(inv_name, 0.0)
+        if abs(inv_deg) >= 1e-6:
+            inv_spec = dofs_spec[inv_name]
+            bone_r_world[f"hindfoot_{side}_subtalar"] = world_axis_matrix(
+                inv_spec["world_axis"], math.radians(inv_deg * inv_spec["sign"])
+            )
+
     # Clinical shoulder DOFs are humerothoracic (upper arm relative to thorax),
     # so compensate upper_arm for parent clavicle+scapula rotation while keeping
     # visible scapulohumeral motion on the clavicle and scapula.
@@ -201,70 +396,132 @@ def apply_pose(
 
     # Set clinical rotations via similarity transform R_local = R_rest^-1 @ R_world @ R_rest
     for bone_name, r_world in bone_r_world.items():
-        pb = arm_obj.pose.bones[bone_name]
-        r_rest = pb.bone.matrix_local.to_3x3()
-        r_local = r_rest.inverted() @ r_world @ r_rest
-        pb.rotation_quaternion = r_local.to_quaternion()
+        if bone_name not in arm_obj.pose.bones:
+            continue
+        _set_bone_local_delta(arm_obj.pose.bones[bone_name], r_world)
 
     # Ground contact stabilization: anchor planted foot/feet to rest-pose floor contact
     pelvis_pb = arm_obj.pose.bones["pelvis"]
     pelvis_rest = pelvis_pb.bone.matrix_local.to_3x3()
     world_shift = pelvis_extra_world.copy()
 
-    if ground_contact != "none":
+    if planted_sides:
         bpy.context.view_layer.update()
-        foot_names = {
-            "both_feet": ["foot_L", "foot_R"],
-            "left_foot": ["foot_L"],
-            "right_foot": ["foot_R"],
-        }.get(ground_contact, ["foot_L", "foot_R"])
-
         cur_points: list[Vector] = []
         rest_points: list[Vector] = []
-        for fn in foot_names:
-            fpb = arm_obj.pose.bones[fn]
-            cur_points.append((fpb.head + fpb.tail) * 0.5)
-            rest_points.append(rest_foot_anchor[fn])
+        for side in sorted(planted_sides):
+            hf_pb = arm_obj.pose.bones[f"hindfoot_{side}"]
+            cur_points.append((hf_pb.head + hf_pb.tail) * 0.5)
+            rest_points.append(rest_foot_anchor[f"hindfoot_{side}"])
 
         avg_cur = sum(cur_points, Vector((0.0, 0.0, 0.0))) / len(cur_points)
         avg_rest = sum(rest_points, Vector((0.0, 0.0, 0.0))) / len(rest_points)
 
-        # Also check lowest ankle/toe Z so feet never penetrate the floor plane
-        min_cur_z = min(min(arm_obj.pose.bones[fn].head.z, arm_obj.pose.bones[fn].tail.z) for fn in foot_names)
-        min_rest_z = min(rest_foot_anchor[f"{fn}_min_z"] for fn in foot_names)
+        if stance_lock:
+            min_cur_z = min(arm_obj.pose.bones[f"hindfoot_{side}"].head.z for side in planted_sides)
+            min_rest_z = min(float(rest_foot_anchor[f"hindfoot_{side}_ankle_z"]) for side in planted_sides)
+        else:
+            min_cur_z = min(
+                min(arm_obj.pose.bones[f"{seg}_{side}"].head.z, arm_obj.pose.bones[f"{seg}_{side}"].tail.z)
+                for side in planted_sides
+                for seg in ("hindfoot", "midfoot", "forefoot", "toe_1_02")
+            )
+            min_rest_z = min(float(rest_foot_anchor[f"hindfoot_{side}_min_z"]) for side in planted_sides)
 
         world_shift.x += avg_rest.x - avg_cur.x
         world_shift.y += avg_rest.y - avg_cur.y
         world_shift.z += min_rest_z - min_cur_z
 
+    # Foot-roll target computation + pelvis lift for heel rises / heel rockers / arch dome
+    targets: dict[str, dict[str, object]] = {}
+    if stance_lock and planted_sides:
+        fcg = rig_schema.get("biomechanics", {}).get("foot_contact_geometry", {})
+        heel_offset_y = float(fcg.get("heel_offset_y", 0.053))
+        ball_offset_y = float(fcg.get("ball_offset_y", -0.127))
+        sole_z = float(fcg.get("sole_z", 0.0))
+
+        for side in sorted(planted_sides):
+            if side not in stance_lock:
+                continue
+            roll_deg = float(ik_vals.get(f"foot_roll_{side}", 0.0))
+            arch_deg = max(0.0, float(micro_vals.get(f"midfoot_arch_flexion_{side}", 0.0)))
+            ankle0 = stance_lock[side]["ankle"]
+            fwd = stance_lock[side]["fwd"]
+            foot_left = Vector((0.0, 0.0, 1.0)).cross(fwd).normalized()
+
+            if roll_deg > 1e-4:
+                pivot = Vector((ankle0.x, ankle0.y, sole_z)) + fwd * (-ball_offset_y)
+                r_roll = Matrix.Rotation(math.radians(roll_deg), 3, foot_left)
+                ankle_target = pivot + r_roll @ (ankle0 - pivot)
+                forefoot_cancel_deg = roll_deg
+            elif roll_deg < -1e-4:
+                pivot = Vector((ankle0.x, ankle0.y, sole_z)) + fwd * (-heel_offset_y)
+                r_roll = Matrix.Rotation(math.radians(roll_deg), 3, foot_left)
+                ankle_target = pivot + r_roll @ (ankle0 - pivot)
+                forefoot_cancel_deg = 0.0
+            elif arch_deg > 1e-4:
+                # Short-foot arch doming: tilt hindfoot slightly up around heel so Chopart domes while ball stays on Z=0
+                arch_lift_deg = -0.45 * arch_deg
+                pivot = Vector((ankle0.x, ankle0.y, sole_z)) + fwd * (-heel_offset_y)
+                r_roll = Matrix.Rotation(math.radians(arch_lift_deg), 3, foot_left)
+                ankle_target = pivot + r_roll @ (ankle0 - pivot)
+                forefoot_cancel_deg = arch_lift_deg
+            else:
+                r_roll = Matrix.Identity(3)
+                ankle_target = ankle0.copy()
+                forefoot_cancel_deg = 0.0
+
+            targets[side] = {
+                "ankle_target": ankle_target,
+                "R_roll": r_roll,
+                "roll_deg": forefoot_cancel_deg,
+                "foot_left": foot_left,
+            }
+
+        roll_dzs = [
+            targets[side]["ankle_target"].z - stance_lock[side]["ankle"].z
+            for side in planted_sides
+            if side in targets
+        ]
+        if roll_dzs and min(roll_dzs) > 0.0:
+            world_shift.z += min(roll_dzs)
+
     pelvis_pb.location = pelvis_rest.inverted() @ world_shift
 
     # Analytical 2-bone IK foot lock so planted feet never slide medially/laterally
-    if stance_lock and ground_contact != "none":
+    if stance_lock and targets:
         bpy.context.view_layer.update()
         pelvis_world_rot = bone_r_world.get("pelvis", Matrix.Identity(3))
-        sides = {
-            "both_feet": ("L", "R"),
-            "left_foot": ("L",),
-            "right_foot": ("R",),
-        }.get(ground_contact, ())
-        for side in sides:
-            if side in stance_lock:
-                solve_leg_ik(
-                    arm_obj,
-                    side,
-                    stance_lock[side]["ankle"],
-                    stance_lock[side]["fwd"],
-                    pelvis_world_rot,
-                )
+        for side in sorted(targets.keys()):
+            tgt = targets[side]
+            solve_leg_ik(
+                arm_obj,
+                side,
+                tgt["ankle_target"],
+                stance_lock[side]["fwd"],
+                pelvis_world_rot,
+                R_roll=tgt["R_roll"],
+                roll_deg=tgt["roll_deg"],
+                foot_left=tgt["foot_left"],
+                bone_r_world=bone_r_world,
+                closed_fem_twist_rad=closed_fem_twist_rad[side],
+                tib_rad=closed_tib_rad[side],
+            )
+
+    bpy.context.view_layer.update()
+    apply_patellar_glide(arm_obj, rig_schema, micro_vals)
 
 
 def compute_rest_foot_anchors(arm_obj: bpy.types.Object) -> dict[str, Vector | float]:
     anchors: dict[str, Vector | float] = {}
-    for fn in ("foot_L", "foot_R"):
-        b = arm_obj.data.bones[fn]
-        anchors[fn] = (b.head_local + b.tail_local) * 0.5
-        anchors[f"{fn}_min_z"] = min(b.head_local.z, b.tail_local.z)
+    for side in ("L", "R"):
+        hf = arm_obj.data.bones[f"hindfoot_{side}"]
+        mf = arm_obj.data.bones[f"midfoot_{side}"]
+        ff = arm_obj.data.bones[f"forefoot_{side}"]
+        toe12 = arm_obj.data.bones[f"toe_1_02_{side}"]
+        anchors[f"hindfoot_{side}"] = (hf.head_local + hf.tail_local) * 0.5
+        anchors[f"hindfoot_{side}_ankle_z"] = hf.head_local.z
+        anchors[f"hindfoot_{side}_min_z"] = min(min(b.head_local.z, b.tail_local.z) for b in (hf, mf, ff, toe12))
     return anchors
 
 
@@ -301,31 +558,52 @@ def compile_single_motion(
     # Capture planted stance foot coordinates from t=0 so IK locks feet in place throughout the motion
     stance_lock: dict[str, dict[str, Vector]] | None = None
     if ground_contact != "none":
-        dof0, poff0 = sample_motion_at(motion, rig_schema, 0.0)
-        apply_pose(arm_obj, rig_schema, dof0, poff0, rest_anchors, ground_contact, stance_lock=None)
+        dof0, ik0, exp0, poff0 = sample_motion_at(motion, rig_schema, 0.0)
+        apply_pose(
+            arm_obj,
+            rig_schema,
+            dof0,
+            poff0,
+            rest_anchors,
+            ground_contact,
+            stance_lock=None,
+            ik_vals=ik0,
+            explicit_micro_union=exp0,
+        )
         bpy.context.view_layer.update()
         stance_lock = {}
         for side in ("L", "R"):
-            fpb = arm_obj.pose.bones[f"foot_{side}"]
-            fwd = Vector((fpb.tail.x - fpb.head.x, fpb.tail.y - fpb.head.y, 0.0))
+            hf = arm_obj.pose.bones[f"hindfoot_{side}"]
+            ff = arm_obj.pose.bones[f"forefoot_{side}"]
+            fwd = Vector((ff.tail.x - hf.head.x, ff.tail.y - hf.head.y, 0.0))
             if fwd.length < 1e-5:
                 fwd = Vector((0.0, -1.0, 0.0))
             else:
                 fwd.normalize()
-            rest_ankle_z = arm_obj.data.bones[f"foot_{side}"].head_local.z
+            rest_ankle_z = arm_obj.data.bones[f"hindfoot_{side}"].head_local.z
             stance_lock[side] = {
-                "ankle": Vector((fpb.head.x, fpb.head.y, rest_ankle_z)),
+                "ankle": Vector((hf.head.x, hf.head.y, rest_ankle_z)),
                 "fwd": fwd,
             }
 
     for frame in range(total_frames + 1):
         t = (frame / total_frames) * duration_s
         scene.frame_set(frame)
-        dof_vals, pelvis_off = sample_motion_at(motion, rig_schema, t)
-        apply_pose(arm_obj, rig_schema, dof_vals, pelvis_off, rest_anchors, ground_contact, stance_lock=stance_lock)
+        dof_vals, ik_vals, exp_union, pelvis_off = sample_motion_at(motion, rig_schema, t)
+        apply_pose(
+            arm_obj,
+            rig_schema,
+            dof_vals,
+            pelvis_off,
+            rest_anchors,
+            ground_contact,
+            stance_lock=stance_lock,
+            ik_vals=ik_vals,
+            explicit_micro_union=exp_union,
+        )
         for pb in arm_obj.pose.bones:
             pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
-            if pb.name == "pelvis":
+            if pb.name in ("pelvis", "patella_L", "patella_R"):
                 pb.keyframe_insert(data_path="location", frame=frame)
 
     glb_path = out_dir / f"{motion_id}.glb"

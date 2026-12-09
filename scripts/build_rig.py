@@ -1,27 +1,43 @@
 #!/usr/bin/env python3
-"""Headless Blender script: generate canonical biomechanical rig + anatomical mannequin (.blend & .glb).
+"""Headless Blender script: generate canonical 90-bone biomechanical rig + CC0 MPFB body (.blend & .glb).
 
 Usage:
-  blender --background --python scripts/build_rig.py -- --schema schemas/rig-schema.json --out-dir dist
+  blender --background --python-exit-code 1 --python scripts/build_rig.py -- \
+    --schema schemas/rig-schema.json --rig-source rig/mpfb_body_cc0.json.gz --out-dir dist
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
-import math
 import sys
 from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Euler, Matrix, Vector
+from mathutils import Vector
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from rig.muscle_zones import assign_muscle_zones  # noqa: E402
+
+
+CLAY_BASE_RGBA = (0.79, 0.77, 0.75, 1.0)
+CLAY_ROUGHNESS = 0.58
 
 
 def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     parser = argparse.ArgumentParser(description="Build canonical biomechanical rig in Blender.")
     parser.add_argument("--schema", required=True, help="Path to schemas/rig-schema.json")
+    parser.add_argument(
+        "--rig-source",
+        default=str(REPO_ROOT / "rig" / "mpfb_body_cc0.json.gz"),
+        help="Path to prepared MPFB CC0 body source bundle (.json.gz)",
+    )
     parser.add_argument("--out-dir", required=True, help="Output directory for base-figure.blend/.glb")
     return parser.parse_args(argv)
 
@@ -33,7 +49,7 @@ def clear_scene() -> None:
 def make_material(
     name: str,
     rgba: tuple[float, float, float, float],
-    roughness: float = 0.6,
+    roughness: float = CLAY_ROUGHNESS,
     metallic: float = 0.0,
 ) -> bpy.types.Material:
     mat = bpy.data.materials.new(name=name)
@@ -50,6 +66,15 @@ def make_material(
     if "Emission Strength" in bsdf.inputs:
         bsdf.inputs["Emission Strength"].default_value = 0.0
     return mat
+
+
+def load_rig_source(source_path: Path) -> dict:
+    if not source_path.exists():
+        raise FileNotFoundError(f"Rig source bundle not found: {source_path}")
+    if source_path.suffix == ".gz":
+        with gzip.open(source_path, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
+    return json.loads(source_path.read_text(encoding="utf-8"))
 
 
 def build_armature(rig_schema: dict) -> bpy.types.Object:
@@ -86,115 +111,11 @@ def build_armature(rig_schema: dict) -> bpy.types.Object:
     return arm_obj
 
 
-def add_ellipsoid(
-    bm: bmesh.types.BMesh,
-    center: tuple[float, float, float],
-    radii: tuple[float, float, float],
-    mat_idx: int,
-    bone_idx: int,
-    deform_layer,
-    rot_euler: tuple[float, float, float] = (0.0, 0.0, 0.0),
-    segments: int = 18,
-    rings: int = 12,
-) -> None:
-    rot = Euler(rot_euler, "XYZ").to_matrix().to_4x4()
-    scale = Matrix.Diagonal((radii[0], radii[1], radii[2], 1.0))
-    trans = Matrix.Translation(Vector(center))
-    xform = trans @ rot @ scale
-
-    ret = bmesh.ops.create_uvsphere(
-        bm,
-        u_segments=segments,
-        v_segments=rings,
-        radius=1.0,
-        matrix=xform,
-    )
-    verts = ret["verts"]
-    vert_set = set(verts)
-    for v in verts:
-        v[deform_layer][bone_idx] = 1.0
-    for f in bm.faces:
-        if all(v in vert_set for v in f.verts):
-            f.material_index = mat_idx
-            f.smooth = True
-
-
-def add_tapered_limb(
-    bm: bmesh.types.BMesh,
-    p0: tuple[float, float, float],
-    p1: tuple[float, float, float],
-    r0: tuple[float, float],
-    r1: tuple[float, float],
-    mat_idx: int,
-    bone_idx: int,
-    deform_layer,
-    segments: int = 18,
-) -> None:
-    """Create a smooth rounded tapered limb segment between p0 and p1 with elliptical cross-sections (rx, ry)."""
-    v0 = Vector(p0)
-    v1 = Vector(p1)
-    axis = v1 - v0
-    length = axis.length
-    if length < 1e-5:
-        return
-
-    z_dir = axis.normalized()
-    up_ref = Vector((0.0, -1.0, 0.0)) if abs(z_dir.dot(Vector((0.0, -1.0, 0.0)))) < 0.95 else Vector((1.0, 0.0, 0.0))
-    x_dir = up_ref.cross(z_dir).normalized()
-    y_dir = z_dir.cross(x_dir).normalized()
-
-    # Profile stations along length with rounded end caps
-    stations = [
-        (0.00, 0.35, 0.0),
-        (0.05, 0.82, 0.0),
-        (0.15, 1.00, 0.15),
-        (0.50, 1.03, 0.50),
-        (0.85, 1.00, 0.85),
-        (0.95, 0.82, 1.0),
-        (1.00, 0.35, 1.0),
-    ]
-
-    ring_verts: list[list[bmesh.types.BMVert]] = []
-    for t_pos, bulge, t_rad in stations:
-        rx = (r0[0] * (1.0 - t_rad) + r1[0] * t_rad) * bulge
-        ry = (r0[1] * (1.0 - t_rad) + r1[1] * t_rad) * bulge
-        c = v0 + z_dir * (t_pos * length)
-        ring: list[bmesh.types.BMVert] = []
-        for i in range(segments):
-            ang = 2.0 * math.pi * i / segments
-            pt = c + x_dir * (math.cos(ang) * rx) + y_dir * (math.sin(ang) * ry)
-            vert = bm.verts.new(pt)
-            vert[deform_layer][bone_idx] = 1.0
-            ring.append(vert)
-        ring_verts.append(ring)
-
-    new_faces: list[bmesh.types.BMFace] = []
-    for r_idx in range(len(ring_verts) - 1):
-        r_a = ring_verts[r_idx]
-        r_b = ring_verts[r_idx + 1]
-        for i in range(segments):
-            ni = (i + 1) % segments
-            try:
-                f = bm.faces.new((r_a[i], r_a[ni], r_b[ni], r_b[i]))
-                new_faces.append(f)
-            except ValueError:
-                pass
-
-    # End caps
-    for end_ring, flip in ((ring_verts[0], True), (ring_verts[-1], False)):
-        try:
-            verts_cap = list(reversed(end_ring)) if flip else end_ring
-            f = bm.faces.new(verts_cap)
-            new_faces.append(f)
-        except ValueError:
-            pass
-
-    for f in new_faces:
-        f.material_index = mat_idx
-        f.smooth = True
-
-
-def build_figure_mesh(rig_schema: dict, arm_obj: bpy.types.Object) -> bpy.types.Object:
+def build_figure_mesh(
+    rig_schema: dict,
+    rig_source: dict,
+    arm_obj: bpy.types.Object,
+) -> tuple[bpy.types.Object, dict[str, int]]:
     mesh = bpy.data.meshes.new("AnatomyFigureMesh")
     fig_obj = bpy.data.objects.new("AnatomyFigure", mesh)
     bpy.context.collection.objects.link(fig_obj)
@@ -205,272 +126,106 @@ def build_figure_mesh(rig_schema: dict, arm_obj: bpy.types.Object) -> bpy.types.
         fig_obj.vertex_groups.new(name=bspec["name"])
         bone_index[bspec["name"]] = idx
 
-    # Materials
-    mat_body = make_material("mat_body_shell", (0.78, 0.81, 0.85, 1.0), roughness=0.58)
-    mat_joint = make_material("mat_joint_marker", (0.24, 0.29, 0.36, 1.0), roughness=0.40, metallic=0.18)
-    mat_cue = make_material("mat_anterior_cue", (0.35, 0.42, 0.50, 1.0), roughness=0.45)
-
-    materials: list[bpy.types.Material] = [mat_body, mat_joint, mat_cue]
-    mat_index: dict[str, int] = {
-        "mat_body_shell": 0,
-        "mat_joint_marker": 1,
-        "mat_anterior_cue": 2,
-    }
+    # Materials: unified neutral warm-alabaster clay so resting muscles blend seamlessly
+    mat_body = make_material("mat_body_shell", CLAY_BASE_RGBA, roughness=CLAY_ROUGHNESS)
+    materials: list[bpy.types.Material] = [mat_body]
+    mat_index: dict[str, int] = {"mat_body_shell": 0}
 
     for mz in rig_schema["muscle_zones"]:
-        m_mat = make_material(mz["material"], (0.71, 0.67, 0.65, 1.0), roughness=0.52)
+        m_mat = make_material(mz["material"], CLAY_BASE_RGBA, roughness=CLAY_ROUGHNESS)
         mat_index[mz["id"]] = len(materials)
         materials.append(m_mat)
 
     for m in materials:
         fig_obj.data.materials.append(m)
 
+    verts_data = rig_source["vertices"]
+    faces_data = rig_source["faces"]
+    uvs_data = rig_source.get("uvs", [])
+    face_uvs_data = rig_source.get("face_uvs", [])
+    source_bones = rig_source["bones"]
+    weights_data = rig_source["weights"]
+
     bm = bmesh.new()
     deform_layer = bm.verts.layers.deform.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap") if uvs_data and face_uvs_data else None
 
-    m_body = mat_index["mat_body_shell"]
-    m_joint = mat_index["mat_joint_marker"]
-    m_cue = mat_index["mat_anterior_cue"]
+    vert_dominant_bone: list[str] = []
+    bm_verts: list[bmesh.types.BMVert] = []
+    for vi, co in enumerate(verts_data):
+        v = bm.verts.new(co)
+        w_entries = weights_data[vi]
+        assert 1 <= len(w_entries) <= 4, f"Vertex {vi} has {len(w_entries)} weights (expected 1..4)"
+        dvert = v[deform_layer]
+        best_bone = ""
+        best_wt = -1.0
+        w_sum = 0.0
+        for src_b_idx, wt in w_entries:
+            bname = source_bones[src_b_idx]
+            dvert[bone_index[bname]] = wt
+            w_sum += wt
+            if wt > best_wt:
+                best_wt = wt
+                best_bone = bname
+        assert abs(w_sum - 1.0) < 1e-5, f"Vertex {vi} weight sum {w_sum} != 1.0"
+        vert_dominant_bone.append(best_bone)
+        bm_verts.append(v)
 
-    # --- Structural torso & head ---
-    # Pelvis block
-    add_ellipsoid(bm, (0.0, 0.0, 0.94), (0.145, 0.095, 0.095), m_body, bone_index["pelvis"], deform_layer)
-    # Lumbar core column
-    add_tapered_limb(bm, (0.0, 0.0, 1.01), (0.0, 0.0, 1.20), (0.125, 0.088), (0.132, 0.095), m_body, bone_index["spine_lumbar"], deform_layer)
-    # Thoracic ribcage
-    add_ellipsoid(bm, (0.0, 0.004, 1.315), (0.160, 0.112, 0.140), m_body, bone_index["spine_thoracic"], deform_layer)
-    # Sternum anterior orientation cue
-    add_ellipsoid(bm, (0.0, -0.105, 1.33), (0.022, 0.014, 0.072), m_cue, bone_index["spine_thoracic"], deform_layer)
-    # Neck
-    add_tapered_limb(bm, (0.0, 0.0, 1.43), (0.0, 0.0, 1.56), (0.056, 0.056), (0.050, 0.050), m_body, bone_index["neck"], deform_layer)
-    # Head cranium + jaw + nose orientation cue
-    add_ellipsoid(bm, (0.0, 0.005, 1.655), (0.078, 0.095, 0.102), m_body, bone_index["head"], deform_layer)
-    add_ellipsoid(bm, (0.0, -0.028, 1.590), (0.056, 0.068, 0.058), m_body, bone_index["head"], deform_layer)
-    add_ellipsoid(bm, (0.0, -0.100, 1.645), (0.014, 0.020, 0.024), m_cue, bone_index["head"], deform_layer)
-    add_ellipsoid(bm, (0.0, -0.086, 1.678), (0.048, 0.012, 0.010), m_cue, bone_index["head"], deform_layer)
+    bm.verts.ensure_lookup_table()
+    bm.verts.index_update()
 
-    # --- Bilateral limbs & joint markers ---
-    for side, sx in (("L", 1.0), ("R", -1.0)):
-        # Clavicle bar & scapula blade
-        add_tapered_limb(
-            bm,
-            (sx * 0.025, -0.055, 1.415),
-            (sx * 0.175, -0.010, 1.425),
-            (0.016, 0.014),
-            (0.018, 0.015),
-            m_cue,
-            bone_index[f"clavicle_{side}"],
-            deform_layer,
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.115, 0.095, 1.355),
-            (0.052, 0.018, 0.072),
-            m_body,
-            bone_index[f"scapula_{side}"],
-            deform_layer,
-            rot_euler=(0.0, sx * 0.12, -sx * 0.18),
-        )
+    for fi, f_indices in enumerate(faces_data):
+        face = bm.faces.new([bm_verts[vi] for vi in f_indices])
+        face.smooth = True
+        if uv_layer is not None:
+            f_uvs = face_uvs_data[fi]
+            for loop, uv_idx in zip(face.loops, f_uvs):
+                loop[uv_layer].uv = uvs_data[uv_idx]
 
-        # Shoulder joint marker
-        add_ellipsoid(bm, (sx * 0.195, 0.0, 1.410), (0.044, 0.044, 0.044), m_joint, bone_index[f"upper_arm_{side}"], deform_layer)
-        # Upper arm
-        add_tapered_limb(
-            bm,
-            (sx * 0.195, 0.0, 1.400),
-            (sx * 0.195, 0.0, 1.115),
-            (0.046, 0.048),
-            (0.036, 0.038),
-            m_body,
-            bone_index[f"upper_arm_{side}"],
-            deform_layer,
-        )
-        # Elbow joint marker
-        add_ellipsoid(bm, (sx * 0.195, 0.0, 1.110), (0.034, 0.034, 0.034), m_joint, bone_index[f"forearm_{side}"], deform_layer)
-        # Proximal forearm
-        add_tapered_limb(
-            bm,
-            (sx * 0.195, 0.0, 1.105),
-            (sx * 0.195, 0.0, 0.975),
-            (0.038, 0.040),
-            (0.032, 0.034),
-            m_body,
-            bone_index[f"forearm_{side}"],
-            deform_layer,
-        )
-        # Distal forearm (pronation/supination twist bone)
-        add_tapered_limb(
-            bm,
-            (sx * 0.195, 0.0, 0.985),
-            (sx * 0.195, 0.0, 0.855),
-            (0.032, 0.034),
-            (0.025, 0.028),
-            m_body,
-            bone_index[f"forearm_twist_{side}"],
-            deform_layer,
-        )
-        # Wrist joint + hand (thumb forward cue)
-        add_ellipsoid(bm, (sx * 0.195, 0.0, 0.850), (0.024, 0.026, 0.022), m_joint, bone_index[f"hand_{side}"], deform_layer)
-        add_ellipsoid(bm, (sx * 0.195, -0.005, 0.775), (0.017, 0.042, 0.072), m_body, bone_index[f"hand_{side}"], deform_layer)
-        add_ellipsoid(bm, (sx * 0.192, -0.052, 0.790), (0.011, 0.018, 0.028), m_cue, bone_index[f"hand_{side}"], deform_layer)
-
-        # Hip joint marker
-        add_ellipsoid(bm, (sx * 0.095, 0.0, 0.900), (0.048, 0.048, 0.048), m_joint, bone_index[f"thigh_{side}"], deform_layer)
-        # Thigh
-        add_tapered_limb(
-            bm,
-            (sx * 0.095, 0.0, 0.895),
-            (sx * 0.095, 0.0, 0.485),
-            (0.072, 0.076),
-            (0.052, 0.054),
-            m_body,
-            bone_index[f"thigh_{side}"],
-            deform_layer,
-        )
-        # Knee joint + patella anterior cue
-        add_ellipsoid(bm, (sx * 0.095, 0.0, 0.480), (0.046, 0.046, 0.046), m_joint, bone_index[f"shin_{side}"], deform_layer)
-        add_ellipsoid(bm, (sx * 0.095, -0.048, 0.485), (0.022, 0.014, 0.024), m_cue, bone_index[f"shin_{side}"], deform_layer)
-        # Shin
-        add_tapered_limb(
-            bm,
-            (sx * 0.095, 0.0, 0.475),
-            (sx * 0.095, 0.0, 0.080),
-            (0.048, 0.052),
-            (0.032, 0.035),
-            m_body,
-            bone_index[f"shin_{side}"],
-            deform_layer,
-        )
-        # Ankle joint
-        add_ellipsoid(bm, (sx * 0.095, 0.0, 0.075), (0.033, 0.035, 0.032), m_joint, bone_index[f"foot_{side}"], deform_layer)
-        # Foot (flat bottom near Z=0.0)
-        add_ellipsoid(bm, (sx * 0.095, -0.055, 0.032), (0.042, 0.098, 0.032), m_body, bone_index[f"foot_{side}"], deform_layer)
-        # Toes
-        add_ellipsoid(bm, (sx * 0.095, -0.175, 0.020), (0.039, 0.044, 0.020), m_cue, bone_index[f"toes_{side}"], deform_layer)
-
-    # --- Sculpted Anatomical Muscle-Zone Overlays (24 highlightable zones) ---
-    # Midline trunk muscles
-    add_ellipsoid(bm, (0.0, -0.088, 1.115), (0.082, 0.028, 0.115), mat_index["abdominals"], bone_index["spine_lumbar"], deform_layer)
-    add_ellipsoid(bm, (-0.042, 0.082, 1.135), (0.034, 0.026, 0.120), mat_index["erector_spinae"], bone_index["spine_lumbar"], deform_layer)
-    add_ellipsoid(bm, (0.042, 0.082, 1.135), (0.034, 0.026, 0.120), mat_index["erector_spinae"], bone_index["spine_lumbar"], deform_layer)
-
-    for side, sx in (("L", 1.0), ("R", -1.0)):
-        # Upper body
-        add_ellipsoid(
-            bm,
-            (sx * 0.210, -0.004, 1.390),
-            (0.050, 0.056, 0.068),
-            mat_index[f"deltoid_{side}"],
-            bone_index[f"upper_arm_{side}"],
-            deform_layer,
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.196, -0.032, 1.255),
-            (0.033, 0.032, 0.088),
-            mat_index[f"biceps_{side}"],
-            bone_index[f"upper_arm_{side}"],
-            deform_layer,
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.198, 0.034, 1.265),
-            (0.035, 0.033, 0.095),
-            mat_index[f"triceps_{side}"],
-            bone_index[f"upper_arm_{side}"],
-            deform_layer,
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.082, -0.098, 1.345),
-            (0.072, 0.032, 0.056),
-            mat_index[f"pectoralis_{side}"],
-            bone_index["spine_thoracic"],
-            deform_layer,
-            rot_euler=(0.0, 0.0, -sx * 0.18),
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.088, 0.048, 1.445),
-            (0.076, 0.036, 0.034),
-            mat_index[f"trapezius_upper_{side}"],
-            bone_index[f"clavicle_{side}"],
-            deform_layer,
-            rot_euler=(0.0, sx * 0.25, 0.0),
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.118, 0.086, 1.255),
-            (0.062, 0.032, 0.105),
-            mat_index[f"latissimus_{side}"],
-            bone_index["spine_thoracic"],
-            deform_layer,
-            rot_euler=(0.0, -sx * 0.15, sx * 0.22),
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.148, -0.025, 1.270),
-            (0.026, 0.048, 0.068),
-            mat_index[f"serratus_{side}"],
-            bone_index["spine_thoracic"],
-            deform_layer,
-        )
-
-        # Lower body
-        add_ellipsoid(
-            bm,
-            (sx * 0.082, 0.078, 0.905),
-            (0.076, 0.052, 0.082),
-            mat_index[f"gluteus_maximus_{side}"],
-            bone_index["pelvis"],
-            deform_layer,
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.098, -0.046, 0.695),
-            (0.056, 0.044, 0.155),
-            mat_index[f"quadriceps_{side}"],
-            bone_index[f"thigh_{side}"],
-            deform_layer,
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.095, 0.048, 0.695),
-            (0.050, 0.042, 0.150),
-            mat_index[f"hamstrings_{side}"],
-            bone_index[f"thigh_{side}"],
-            deform_layer,
-        )
-        add_ellipsoid(
-            bm,
-            (sx * 0.095, 0.038, 0.325),
-            (0.042, 0.036, 0.108),
-            mat_index[f"calves_{side}"],
-            bone_index[f"shin_{side}"],
-            deform_layer,
-        )
-
+    bm.faces.ensure_lookup_table()
+    bm.faces.index_update()
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+
+    # Verify watertight manifold topology (0 boundary edges)
+    boundary_edges = sum(1 for e in bm.edges if len(e.link_faces) != 2)
+    assert boundary_edges == 0, f"Expected 0 boundary edges, found {boundary_edges}"
+
+    zone_counts = assign_muscle_zones(bm, vert_dominant_bone, rig_schema, mat_index)
+
     bm.to_mesh(mesh)
     bm.free()
 
-    # Bind mesh to armature
+    # Bind mesh to armature using standard LBS (matches glTF 2.0 runtime skinning)
     fig_obj.parent = arm_obj
     mod = fig_obj.modifiers.new(name="Armature", type="ARMATURE")
     mod.object = arm_obj
-    return fig_obj
+    mod.use_deform_preserve_volume = False
+
+    return fig_obj, zone_counts
 
 
 def main() -> None:
     args = parse_args()
     schema_path = Path(args.schema).resolve()
+    rig_source_path = Path(args.rig_source).resolve()
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
     rig_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    rig_source = load_rig_source(rig_source_path)
+
     clear_scene()
     arm_obj = build_armature(rig_schema)
-    build_figure_mesh(rig_schema, arm_obj)
+    fig_obj, zone_counts = build_figure_mesh(rig_schema, rig_source, arm_obj)
+
+    n_bones = len(arm_obj.data.bones)
+    n_verts = len(fig_obj.data.vertices)
+    n_faces = len(fig_obj.data.polygons)
+    assert n_bones == 90, f"Expected 90 bones, got {n_bones}"
+    assert n_verts == 13380, f"Expected 13380 verts, got {n_verts}"
+    assert n_faces == 13378, f"Expected 13378 faces, got {n_faces}"
+    assert all(len(v.groups) <= 4 for v in fig_obj.data.vertices), "Vertex exceeded 4 bone weights"
 
     blend_path = out_dir / "base-figure.blend"
     glb_path = out_dir / "base-figure.glb"
@@ -481,9 +236,15 @@ def main() -> None:
         export_format="GLB",
         export_yup=True,
         export_skins=True,
+        export_normals=True,
         export_animations=False,
     )
-    print(f"Built rig -> {blend_path} and {glb_path}")
+    min_zone_id = min((k for k in zone_counts if k != "mat_body_shell"), key=lambda k: zone_counts[k])
+    print(
+        f"Built rig -> {blend_path} and {glb_path} "
+        f"({n_bones} bones, {n_verts} verts, {n_faces} faces, "
+        f"{len(rig_schema['muscle_zones'])} muscle zones, min zone {min_zone_id}={zone_counts[min_zone_id]} faces)"
+    )
 
 
 if __name__ == "__main__":
