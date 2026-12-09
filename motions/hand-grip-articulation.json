@@ -114,8 +114,8 @@
     },
     {
       "t": 4.4,
-      "label": "Closed Fist & Wrist Flexion",
-      "cue": "Progressive metacarpal cup and finger curl close a compact fist with thumb locking over index and middle.",
+      "label": "Full Clenched Fist & Wrist Flexion",
+      "cue": "All four fingers curl tightly into the palmar crease with the 5th metacarpal cupped and thumb locked across the index and middle phalanges.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -126,12 +126,12 @@
         "shoulder_abduction_R": 16,
         "elbow_flexion_L": 88,
         "elbow_flexion_R": 88,
-        "forearm_pronation_L": -35,
-        "forearm_pronation_R": -35,
-        "wrist_flexion_L": 35,
-        "wrist_flexion_R": 35,
-        "hand_grip_L": 90,
-        "hand_grip_R": 90
+        "forearm_pronation_L": -30,
+        "forearm_pronation_R": -30,
+        "wrist_flexion_L": 25,
+        "wrist_flexion_R": 25,
+        "hand_fist_L": 100,
+        "hand_fist_R": 100
       },
       "active_muscles": {
         "primary": ["forearm_flexors_L", "forearm_flexors_R"],
