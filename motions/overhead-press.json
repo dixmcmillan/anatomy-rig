@@ -1,0 +1,148 @@
+{
+  "id": "overhead-press",
+  "name": "Standing Overhead Press",
+  "description": "Strict bilateral overhead press highlighting scapulohumeral upward rotation, glenohumeral elevation, elbow extension, and trunk bracing.",
+  "fps": 30,
+  "duration_s": 3.6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "recommended_views": ["front", "three_quarter", "side_right", "back"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R", "abdominals", "erector_spinae"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Front Rack Position",
+      "cue": "Elbows slightly in front of torso, wrists stacked, core braced and glutes active.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "shoulder_external_rotation_L": 18,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_L": 128,
+        "elbow_flexion_R": 128,
+        "forearm_pronation_L": 45,
+        "forearm_pronation_R": 45,
+        "wrist_flexion_L": -12,
+        "wrist_flexion_R": -12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["abdominals", "biceps_L", "biceps_R", "pectoralis_L", "pectoralis_R"]
+      }
+    },
+    {
+      "t": 0.9,
+      "label": "Mid-Press Drive",
+      "cue": "Press straight up as scapulae rotate upward; chin tucks slightly to clear the vertical path.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "thoracic_flexion": -3,
+        "neck_flexion": -5,
+        "shoulder_flexion_L": 115,
+        "shoulder_flexion_R": 115,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_external_rotation_L": 22,
+        "shoulder_external_rotation_R": 22,
+        "elbow_flexion_L": 64,
+        "elbow_flexion_R": 64,
+        "forearm_pronation_L": 55,
+        "forearm_pronation_R": 55,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+        "secondary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.65,
+      "label": "Overhead Lockout",
+      "cue": "Arms finish stacked beside ears; ribs stay down without lumbar hyperextension.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "thoracic_flexion": -5,
+        "lumbar_flexion": -2,
+        "shoulder_flexion_L": 172,
+        "shoulder_flexion_R": 172,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_L": 16,
+        "shoulder_external_rotation_R": 16,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"],
+        "secondary": ["triceps_L", "triceps_R", "abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.15,
+      "label": "Lockout Hold",
+      "cue": "Active shoulder elevation with stacked wrists, elbows, shoulders, and hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "thoracic_flexion": -5,
+        "lumbar_flexion": -2,
+        "shoulder_flexion_L": 172,
+        "shoulder_flexion_R": 172,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_L": 16,
+        "shoulder_external_rotation_R": 16,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"],
+        "secondary": ["triceps_L", "triceps_R", "abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 3.6,
+      "label": "Controlled Return to Rack",
+      "cue": "Lower with control back to front rack, keeping elbows stacked beneath wrists.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "shoulder_external_rotation_L": 18,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_L": 128,
+        "elbow_flexion_R": 128,
+        "forearm_pronation_L": 45,
+        "forearm_pronation_R": 45,
+        "wrist_flexion_L": -12,
+        "wrist_flexion_R": -12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "latissimus_L", "latissimus_R"]
+      }
+    }
+  ]
+}

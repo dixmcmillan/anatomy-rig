@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Anatomy Rig Semantic Movement",
+  "type": "object",
+  "required": ["id", "name", "fps", "duration_s", "keyframes"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "fps": { "type": "integer", "minimum": 12, "maximum": 120 },
+    "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+    "loop": { "type": "boolean", "default": true },
+    "ground_contact": {
+      "type": "string",
+      "enum": ["none", "both_feet", "left_foot", "right_foot"],
+      "default": "both_feet"
+    },
+    "recommended_views": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["front", "side_right", "side_left", "three_quarter", "back", "top"] }
+    },
+    "muscles": {
+      "type": "object",
+      "properties": {
+        "primary": { "type": "array", "items": { "type": "string" } },
+        "secondary": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "keyframes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["t", "dofs"],
+        "properties": {
+          "t": { "type": "number", "minimum": 0 },
+          "label": { "type": "string" },
+          "cue": { "type": "string" },
+          "easing": { "type": "string", "enum": ["smooth", "linear", "ease_in", "ease_out"], "default": "smooth" },
+          "pelvis_offset_m": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "dofs": {
+            "type": "object",
+            "additionalProperties": { "type": "number" }
+          },
+          "active_muscles": {
+            "type": "object",
+            "properties": {
+              "primary": { "type": "array", "items": { "type": "string" } },
+              "secondary": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

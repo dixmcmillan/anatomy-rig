@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>anatomy-rig — Interactive Movement Viewer</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot"></span>
+          <strong>anatomy-rig</strong>
+          <span class="tag">Phase 1 Viewer</span>
+        </div>
+        <div class="motion-picker" id="motion-picker"></div>
+        <div class="camera-presets" id="camera-presets"></div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-wrap">
+          <div id="canvas-host" class="canvas-host"></div>
+
+          <div class="cue-card" id="cue-card">
+            <div class="cue-phase" id="cue-phase">Loading…</div>
+            <div class="cue-text" id="cue-text"></div>
+          </div>
+
+          <div class="playback-bar">
+            <button id="btn-play" class="btn primary" type="button">Pause</button>
+            <div class="scrubber-wrap">
+              <input id="scrubber" type="range" min="0" max="1" step="0.005" value="0" />
+              <div id="phase-markers" class="phase-markers"></div>
+            </div>
+            <span id="time-readout" class="time-readout">0.00s / 0.00s</span>
+            <div class="speed-group" id="speed-group"></div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <div class="panel-header">
+            <h2>Muscle Highlights</h2>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-auto-muscles" checked />
+              <span>Auto by phase</span>
+            </label>
+          </div>
+
+          <div class="legend">
+            <span><i class="swatch primary"></i>Primary</span>
+            <span><i class="swatch secondary"></i>Secondary</span>
+          </div>
+
+          <div id="muscle-list" class="muscle-list"></div>
+
+          <div class="panel-footer">
+            <p class="hint">
+              Drag to orbit · Scroll to zoom · Switch camera presets above · Toggle <em>Auto by phase</em> off to click muscles manually.
+            </p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+BLENDER ?= blender
+PYTHON ?= python3
+
+.PHONY: help validate build-rig compile-motions build viewer-install viewer-dev viewer-build clean
+
+help:
+	@echo "Targets:"
+	@echo "  make validate         - Validate rig schema and all motions/*.json against anatomical ROM limits"
+	@echo "  make build-rig        - Generate canonical biomechanical rig + base figure (.blend and .glb)"
+	@echo "  make compile-motions  - Compile all motions/*.json into animated .glb + manifest in dist/"
+	@echo "  make build            - Run full pipeline: validate -> build-rig -> compile-motions -> sync viewer assets"
+	@echo "  make viewer-install   - Install viewer npm dependencies"
+	@echo "  make viewer-dev       - Build assets and launch interactive Three.js viewer"
+	@echo "  make viewer-build     - Type-check and production-build the viewer bundle"
+	@echo "  make clean            - Remove generated dist/ outputs"
+
+validate:
+	$(PYTHON) scripts/validate.py
+
+build-rig:
+	mkdir -p dist/motions
+	$(BLENDER) --background --python-exit-code 1 --python scripts/build_rig.py -- --schema schemas/rig-schema.json --out-dir dist
+
+compile-motions: build-rig
+	$(BLENDER) --background --python-exit-code 1 --python scripts/compile_motion.py -- --rig dist/base-figure.blend --schema schemas/rig-schema.json --motions-dir motions --out-dir dist/motions
+
+sync-viewer-assets:
+	rm -rf viewer/public/assets
+	mkdir -p viewer/public/assets
+	cp -R dist/. viewer/public/assets/
+
+build: validate compile-motions sync-viewer-assets
+
+viewer-install:
+	cd viewer && npm install
+
+viewer-dev: build
+	cd viewer && npm run dev
+
+viewer-build: build
+	cd viewer && npm run build
+
+clean:
+	rm -rf dist viewer/public/assets viewer/dist

@@ -1,0 +1,12 @@
+# Build outputs (reproducible via `make build`)
+dist/
+viewer/dist/
+viewer/public/assets/
+
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.blend1
+*.blend2

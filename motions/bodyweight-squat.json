@@ -1,0 +1,177 @@
+{
+  "id": "bodyweight-squat",
+  "name": "Bodyweight Squat",
+  "description": "Full bilateral squat demonstrating hip-knee-ankle coordination, neutral lumbar bracing, and anterior counterbalance.",
+  "fps": 30,
+  "duration_s": 4.0,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "recommended_views": ["three_quarter", "side_right", "front", "back"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "abdominals", "erector_spinae", "calves_L", "calves_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Setup / Standing",
+      "cue": "Feet shoulder-width, slight toe-out, ribs stacked over pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.1,
+      "label": "Eccentric Descent",
+      "cue": "Hips sit back as knees track over mid-foot; arms rise to counterbalance.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 16,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -14,
+        "hip_flexion_L": 68,
+        "hip_flexion_R": 68,
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "knee_flexion_L": 70,
+        "knee_flexion_R": 70,
+        "ankle_dorsiflexion_L": 18,
+        "ankle_dorsiflexion_R": 18,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.85,
+      "label": "Bottom Position (Parallel)",
+      "cue": "Crease of hip reaches knee level; spine stays neutral and heels remain planted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 24,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 5,
+        "neck_flexion": -22,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "knee_flexion_L": 110,
+        "knee_flexion_R": 110,
+        "ankle_dorsiflexion_L": 26,
+        "ankle_dorsiflexion_R": 26,
+        "shoulder_flexion_L": 82,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals", "erector_spinae", "calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Bottom Hold",
+      "cue": "Control the bottom without relaxing trunk tension.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 24,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 5,
+        "neck_flexion": -22,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "knee_flexion_L": 110,
+        "knee_flexion_R": 110,
+        "ankle_dorsiflexion_L": 26,
+        "ankle_dorsiflexion_R": 26,
+        "shoulder_flexion_L": 82,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals", "erector_spinae", "calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Concentric Drive",
+      "cue": "Drive evenly through whole foot; hips and chest rise together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "lumbar_flexion": 2,
+        "neck_flexion": -4,
+        "hip_flexion_L": 24,
+        "hip_flexion_R": 24,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "knee_flexion_L": 26,
+        "knee_flexion_R": 26,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "calves_L", "calves_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Lockout / Reset",
+      "cue": "Finish tall with glutes engaged and ribs stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals", "quadriceps_L", "quadriceps_R"]
+      }
+    }
+  ]
+}
