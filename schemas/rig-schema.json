@@ -1728,7 +1728,7 @@
       "bone": "thumb_01_L",
       "world_axis": "X",
       "sign": -1,
-      "min_deg": -20,
+      "min_deg": -45,
       "max_deg": 50,
       "order": 1
     },
@@ -1742,7 +1742,7 @@
     },
     "thumb_mcp_flexion_L": {
       "bone": "thumb_02_L",
-      "world_axis": "Y",
+      "world_axis": "X",
       "sign": 1,
       "min_deg": -15,
       "max_deg": 75,
@@ -1750,7 +1750,7 @@
     },
     "thumb_ip_flexion_L": {
       "bone": "thumb_03_L",
-      "world_axis": "Y",
+      "world_axis": "X",
       "sign": 1,
       "min_deg": -20,
       "max_deg": 85,
@@ -2240,7 +2240,7 @@
       "bone": "thumb_01_R",
       "world_axis": "X",
       "sign": -1,
-      "min_deg": -20,
+      "min_deg": -45,
       "max_deg": 50,
       "order": 1
     },
@@ -2254,16 +2254,16 @@
     },
     "thumb_mcp_flexion_R": {
       "bone": "thumb_02_R",
-      "world_axis": "Y",
-      "sign": -1,
+      "world_axis": "X",
+      "sign": 1,
       "min_deg": -15,
       "max_deg": 75,
       "order": 0
     },
     "thumb_ip_flexion_R": {
       "bone": "thumb_03_R",
-      "world_axis": "Y",
-      "sign": -1,
+      "world_axis": "X",
+      "sign": 1,
       "min_deg": -20,
       "max_deg": 85,
       "order": 0
@@ -2878,71 +2878,149 @@
       "targets": [
         {
           "dof": "palm_pinky_cup_L",
-          "ratio": 0.22
+          "ratio": 0.1
         },
         {
           "dof": "thumb_cmc_flexion_L",
-          "ratio": 0.38
+          "ratio": 0.05
+        },
+        {
+          "dof": "thumb_cmc_abduction_L",
+          "ratio": -0.32
         },
         {
           "dof": "thumb_cmc_opposition_L",
-          "ratio": 0.5
+          "ratio": 0.28
         },
         {
           "dof": "thumb_mcp_flexion_L",
-          "ratio": 0.55
+          "ratio": 0.22
         },
         {
           "dof": "thumb_ip_flexion_L",
-          "ratio": 0.65
+          "ratio": 0.22
+        },
+        {
+          "dof": "index_abduction_L",
+          "ratio": 0.1
+        },
+        {
+          "dof": "ring_abduction_L",
+          "ratio": -0.07
+        },
+        {
+          "dof": "pinky_abduction_L",
+          "ratio": -0.14
         },
         {
           "dof": "index_mcp_flexion_L",
-          "ratio": 0.85
+          "ratio": 0.8
         },
         {
           "dof": "middle_mcp_flexion_L",
-          "ratio": 0.9
+          "ratio": 0.82
         },
         {
           "dof": "ring_mcp_flexion_L",
-          "ratio": 0.95
+          "ratio": 0.82
         },
         {
           "dof": "pinky_mcp_flexion_L",
-          "ratio": 1.0
+          "ratio": 0.78
         },
         {
           "dof": "index_pip_flexion_L",
-          "ratio": 1.0
+          "ratio": 0.92
         },
         {
           "dof": "middle_pip_flexion_L",
-          "ratio": 1.05
+          "ratio": 0.94
         },
         {
           "dof": "ring_pip_flexion_L",
-          "ratio": 1.05
+          "ratio": 0.9
         },
         {
           "dof": "pinky_pip_flexion_L",
-          "ratio": 1.0
+          "ratio": 0.84
         },
         {
           "dof": "index_dip_flexion_L",
-          "ratio": 0.7
+          "ratio": 0.44
         },
         {
           "dof": "middle_dip_flexion_L",
-          "ratio": 0.72
+          "ratio": 0.46
         },
         {
           "dof": "ring_dip_flexion_L",
-          "ratio": 0.72
+          "ratio": 0.44
         },
         {
           "dof": "pinky_dip_flexion_L",
-          "ratio": 0.68
+          "ratio": 0.4
+        }
+      ]
+    },
+    "hand_pinch_L": {
+      "min_deg": 0,
+      "max_deg": 90,
+      "targets": [
+        {
+          "dof": "palm_pinky_cup_L",
+          "ratio": 0.08
+        },
+        {
+          "dof": "thumb_cmc_abduction_L",
+          "ratio": -0.04
+        },
+        {
+          "dof": "thumb_cmc_opposition_L",
+          "ratio": 0.42
+        },
+        {
+          "dof": "thumb_mcp_flexion_L",
+          "ratio": 0.14
+        },
+        {
+          "dof": "thumb_ip_flexion_L",
+          "ratio": 0.14
+        },
+        {
+          "dof": "index_mcp_flexion_L",
+          "ratio": 0.42
+        },
+        {
+          "dof": "index_pip_flexion_L",
+          "ratio": 0.44
+        },
+        {
+          "dof": "index_dip_flexion_L",
+          "ratio": 0.3
+        },
+        {
+          "dof": "middle_mcp_flexion_L",
+          "ratio": 0.22
+        },
+        {
+          "dof": "middle_pip_flexion_L",
+          "ratio": 0.28
+        },
+        {
+          "dof": "ring_mcp_flexion_L",
+          "ratio": 0.3
+        },
+        {
+          "dof": "ring_pip_flexion_L",
+          "ratio": 0.36
+        },
+        {
+          "dof": "pinky_mcp_flexion_L",
+          "ratio": 0.36
+        },
+        {
+          "dof": "pinky_pip_flexion_L",
+          "ratio": 0.42
         }
       ]
     },
@@ -3160,71 +3238,149 @@
       "targets": [
         {
           "dof": "palm_pinky_cup_R",
-          "ratio": 0.22
+          "ratio": 0.1
         },
         {
           "dof": "thumb_cmc_flexion_R",
-          "ratio": 0.38
+          "ratio": 0.05
+        },
+        {
+          "dof": "thumb_cmc_abduction_R",
+          "ratio": -0.32
         },
         {
           "dof": "thumb_cmc_opposition_R",
-          "ratio": 0.5
+          "ratio": 0.28
         },
         {
           "dof": "thumb_mcp_flexion_R",
-          "ratio": 0.55
+          "ratio": 0.22
         },
         {
           "dof": "thumb_ip_flexion_R",
-          "ratio": 0.65
+          "ratio": 0.22
+        },
+        {
+          "dof": "index_abduction_R",
+          "ratio": 0.1
+        },
+        {
+          "dof": "ring_abduction_R",
+          "ratio": -0.07
+        },
+        {
+          "dof": "pinky_abduction_R",
+          "ratio": -0.14
         },
         {
           "dof": "index_mcp_flexion_R",
-          "ratio": 0.85
+          "ratio": 0.8
         },
         {
           "dof": "middle_mcp_flexion_R",
-          "ratio": 0.9
+          "ratio": 0.82
         },
         {
           "dof": "ring_mcp_flexion_R",
-          "ratio": 0.95
+          "ratio": 0.82
         },
         {
           "dof": "pinky_mcp_flexion_R",
-          "ratio": 1.0
+          "ratio": 0.78
         },
         {
           "dof": "index_pip_flexion_R",
-          "ratio": 1.0
+          "ratio": 0.92
         },
         {
           "dof": "middle_pip_flexion_R",
-          "ratio": 1.05
+          "ratio": 0.94
         },
         {
           "dof": "ring_pip_flexion_R",
-          "ratio": 1.05
+          "ratio": 0.9
         },
         {
           "dof": "pinky_pip_flexion_R",
-          "ratio": 1.0
+          "ratio": 0.84
         },
         {
           "dof": "index_dip_flexion_R",
-          "ratio": 0.7
+          "ratio": 0.44
         },
         {
           "dof": "middle_dip_flexion_R",
-          "ratio": 0.72
+          "ratio": 0.46
         },
         {
           "dof": "ring_dip_flexion_R",
-          "ratio": 0.72
+          "ratio": 0.44
         },
         {
           "dof": "pinky_dip_flexion_R",
-          "ratio": 0.68
+          "ratio": 0.4
+        }
+      ]
+    },
+    "hand_pinch_R": {
+      "min_deg": 0,
+      "max_deg": 90,
+      "targets": [
+        {
+          "dof": "palm_pinky_cup_R",
+          "ratio": 0.08
+        },
+        {
+          "dof": "thumb_cmc_abduction_R",
+          "ratio": -0.04
+        },
+        {
+          "dof": "thumb_cmc_opposition_R",
+          "ratio": 0.42
+        },
+        {
+          "dof": "thumb_mcp_flexion_R",
+          "ratio": 0.14
+        },
+        {
+          "dof": "thumb_ip_flexion_R",
+          "ratio": 0.14
+        },
+        {
+          "dof": "index_mcp_flexion_R",
+          "ratio": 0.42
+        },
+        {
+          "dof": "index_pip_flexion_R",
+          "ratio": 0.44
+        },
+        {
+          "dof": "index_dip_flexion_R",
+          "ratio": 0.3
+        },
+        {
+          "dof": "middle_mcp_flexion_R",
+          "ratio": 0.22
+        },
+        {
+          "dof": "middle_pip_flexion_R",
+          "ratio": 0.28
+        },
+        {
+          "dof": "ring_mcp_flexion_R",
+          "ratio": 0.3
+        },
+        {
+          "dof": "ring_pip_flexion_R",
+          "ratio": 0.36
+        },
+        {
+          "dof": "pinky_mcp_flexion_R",
+          "ratio": 0.36
+        },
+        {
+          "dof": "pinky_pip_flexion_R",
+          "ratio": 0.42
         }
       ]
     },

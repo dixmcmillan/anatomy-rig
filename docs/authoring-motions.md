@@ -4,7 +4,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 
 ## Workflow
 
-1. Read `schemas/rig-schema.json` to check exact `dofs` (151 micro DOFs), `macro_dofs` (30 macro DOFs), `ik_dofs` (`foot_roll_L/R`), ROM limits, and valid `muscle_zones` IDs.
+1. Read `schemas/rig-schema.json` to check exact `dofs` (155 micro DOFs), `macro_dofs` (32 macro DOFs), `ik_dofs` (`foot_roll_L/R`), ROM limits, and valid `muscle_zones` IDs.
 2. Create or edit `motions/<slug>.json` conforming to `schemas/motion-schema.json`.
 3. Run `make validate` and confirm zero schema, ROM, or unknown-ID errors.
 4. Run `make compile-motions` to bake Blender keyframes into `dist/motions/<slug>.glb`.
@@ -16,7 +16,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - **Macro DOFs** (`macro_dofs`) drive coordinated multi-bone chains from one angle using schema-calibrated ratios:
     - Spine & neck: `spine_flexion`, `spine_lateral_flexion_left`, `spine_rotation_left`; regional `lumbar_*`, `thoracic_*`, and `neck_*` (`*_flexion`, `*_lateral_flexion_left`, `*_rotation_left`).
     - Limb twist sharing: `shoulder_external_rotation_L/R`, `forearm_pronation_L/R`, `hip_external_rotation_L/R`.
-    - Hands: `hand_grip_L/R`, `hand_spread_L/R`.
+    - Hands: `hand_grip_L/R`, `hand_pinch_L/R`, `hand_spread_L/R`.
     - Feet & toes: `foot_arch_dome_L/R`, `toe_extension_L/R`, `toe_curl_L/R`, `toe_splay_L/R`.
   - **Micro segmental DOFs** (`dofs`) target individual bones directly (e.g., `lumbar_lower_flexion`, `lumbar_upper_flexion`, `thoracic_lower_flexion`, `thoracic_mid_flexion`, `thoracic_upper_flexion`, individual finger joints, `midfoot_arch_flexion_*`, `forefoot_dorsiflexion_*`, and individual toes `toe_1_01_extension_*`–`toe_5_02_extension_*`).
   - **Override rule**: if a keyframe specifies both a macro DOF and one of its target micro DOFs, the explicit micro DOF overrides the macro contribution for that micro DOF while the remaining macro targets still receive their scaled ratios.
@@ -57,6 +57,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 | `wrist_flexion_*` | Palmar flexion | Wrist extension (dorsiflexion) |
 | `wrist_radial_deviation_*` | Tilt toward thumb (radial) | Ulnar deviation |
 | `hand_grip_*` | Fingers & thumb curl into grip | Finger extension / hyperextension |
+| `hand_pinch_*` | Thumb opposes to index pad-to-pad pinch (`0°–90°`) | — |
 | `hand_spread_*` | Fingers & thumb fan apart | Fingers squeeze together |
 | `hip_flexion_*` | Thigh lifts forward (`0`–`135°`) | Hip extension behind body |
 | `hip_abduction_*` | Thigh moves out laterally | Adduction |

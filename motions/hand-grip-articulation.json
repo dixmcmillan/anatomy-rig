@@ -1,0 +1,194 @@
+{
+  "id": "hand-grip-articulation",
+  "name": "Hand & Grip Articulation",
+  "description": "Isolated wrist and hand kinematics cycling from relaxed natural curl through wide finger splay, precision pinch, cylindrical bar grip, full closed fist, and wrist extension.",
+  "fps": 30,
+  "duration_s": 6.4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["forearm_flexors_L", "forearm_flexors_R"],
+    "secondary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Relaxed Neutral Rest",
+      "cue": "Elbows bent cleanly in front of torso with gentle resting finger flexion and relaxed neutral wrist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "forearm_pronation_L": -25,
+        "forearm_pronation_R": -25,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["biceps_L", "biceps_R"]
+      }
+    },
+    {
+      "t": 1.1,
+      "label": "Wide Finger Splay",
+      "cue": "Digits abduct symmetrically while thumbs open laterally and fingers extend fully.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "forearm_pronation_L": -45,
+        "forearm_pronation_R": -45,
+        "hand_spread_L": 24,
+        "hand_spread_R": 24,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.2,
+      "label": "Precision Pad-to-Pad Pinch",
+      "cue": "Thumb pronates and opposes smoothly to bring the thumb pad cleanly against the index fingertip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "forearm_pronation_L": -15,
+        "forearm_pronation_R": -15,
+        "hand_pinch_L": 90,
+        "hand_pinch_R": 90
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["biceps_L", "biceps_R"]
+      }
+    },
+    {
+      "t": 3.3,
+      "label": "Cylindrical Bar Grip",
+      "cue": "MCP and PIP joints flex uniformly around a hollow cylinder while the thumb opposes across the index side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "forearm_pronation_L": 25,
+        "forearm_pronation_R": 25,
+        "wrist_flexion_L": -10,
+        "wrist_flexion_R": -10,
+        "hand_grip_L": 68,
+        "hand_grip_R": 68
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Closed Fist & Wrist Flexion",
+      "cue": "Progressive metacarpal cup and finger curl close a compact fist with thumb locking over index and middle.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "forearm_pronation_L": -35,
+        "forearm_pronation_R": -35,
+        "wrist_flexion_L": 35,
+        "wrist_flexion_R": 35,
+        "hand_grip_L": 90,
+        "hand_grip_R": 90
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["biceps_L", "biceps_R"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Wrist Extension & Radial Deviation",
+      "cue": "Fingers open smoothly as the wrist dorsiflexes and tilts radially toward the thumb side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "forearm_pronation_L": 15,
+        "forearm_pronation_R": 15,
+        "wrist_flexion_L": -45,
+        "wrist_flexion_R": -45,
+        "wrist_radial_deviation_L": 15,
+        "wrist_radial_deviation_R": 15,
+        "hand_grip_L": 25,
+        "hand_grip_R": 25
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Return to Rest",
+      "cue": "Wrists re-center into relaxed neutral alignment for a seamless loop.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "forearm_pronation_L": -25,
+        "forearm_pronation_R": -25,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["biceps_L", "biceps_R"]
+      }
+    }
+  ]
+}

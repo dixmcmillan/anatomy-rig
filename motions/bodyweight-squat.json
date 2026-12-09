@@ -23,7 +23,9 @@
         "hip_external_rotation_L": 8,
         "hip_external_rotation_R": 8,
         "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6
+        "shoulder_abduction_R": 6,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -55,7 +57,9 @@
         "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
         "elbow_flexion_L": 14,
-        "elbow_flexion_R": 14
+        "elbow_flexion_R": 14,
+        "hand_grip_L": 20,
+        "hand_grip_R": 20
       },
       "active_muscles": {
         "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
@@ -87,7 +91,9 @@
         "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
         "elbow_flexion_L": 18,
-        "elbow_flexion_R": 18
+        "elbow_flexion_R": 18,
+        "hand_grip_L": 20,
+        "hand_grip_R": 20
       },
       "active_muscles": {
         "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
@@ -119,7 +125,9 @@
         "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
         "elbow_flexion_L": 18,
-        "elbow_flexion_R": 18
+        "elbow_flexion_R": 18,
+        "hand_grip_L": 20,
+        "hand_grip_R": 20
       },
       "active_muscles": {
         "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
@@ -148,7 +156,9 @@
         "shoulder_flexion_L": 18,
         "shoulder_flexion_R": 18,
         "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6
+        "shoulder_abduction_R": 6,
+        "hand_grip_L": 20,
+        "hand_grip_R": 20
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
@@ -166,7 +176,9 @@
         "hip_external_rotation_L": 8,
         "hip_external_rotation_R": 8,
         "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6
+        "shoulder_abduction_R": 6,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "gluteus_maximus_R"],
