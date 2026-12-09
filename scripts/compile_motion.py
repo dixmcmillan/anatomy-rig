@@ -89,6 +89,69 @@ def world_axis_matrix(axis: str, rad: float) -> Matrix:
     return Matrix.Rotation(rad, 3, axis)
 
 
+def orthonormal_world_delta(down_dir: Vector, fwd_dir: Vector) -> Matrix:
+    """Build world-space rotation matrix mapping rest -Z -> down_dir and rest -Y -> fwd_dir."""
+    col_z = (-down_dir).normalized()
+    fwd_proj = fwd_dir - col_z * fwd_dir.dot(col_z)
+    if fwd_proj.length < 1e-5:
+        fwd_proj = Vector((0.0, -1.0, 0.0))
+    col_y = (-fwd_proj).normalized()
+    col_x = col_y.cross(col_z).normalized()
+    col_y = col_z.cross(col_x).normalized()
+    return Matrix((col_x, col_y, col_z)).transposed()
+
+
+def solve_leg_ik(
+    arm_obj: bpy.types.Object,
+    side: str,
+    ankle_target: Vector,
+    foot_fwd: Vector,
+    pelvis_world_rot: Matrix,
+) -> None:
+    """Analytical 2-bone leg IK locking the ankle & flat foot to stance coordinates."""
+    thigh_pb = arm_obj.pose.bones[f"thigh_{side}"]
+    shin_pb = arm_obj.pose.bones[f"shin_{side}"]
+    foot_pb = arm_obj.pose.bones[f"foot_{side}"]
+
+    hip_pos = thigh_pb.head.copy()
+    l1 = (thigh_pb.bone.tail_local - thigh_pb.bone.head_local).length
+    l2 = (shin_pb.bone.tail_local - shin_pb.bone.head_local).length
+
+    delta = ankle_target - hip_pos
+    dist = delta.length
+    min_d = abs(l1 - l2) + 0.005
+    max_d = l1 + l2 - 0.001
+    if dist < 1e-5:
+        return
+    d_clamped = max(min_d, min(max_d, dist))
+    u = delta / dist
+
+    # Knee tracks forward along the foot's toe-out plane
+    pole = foot_fwd.normalized()
+    v = pole - u * pole.dot(u)
+    if v.length < 1e-5:
+        v = Vector((0.0, -1.0, 0.0))
+    else:
+        v.normalize()
+
+    a = (l1 * l1 - l2 * l2 + d_clamped * d_clamped) / (2.0 * d_clamped)
+    h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    knee_pos = hip_pos + u * a + v * h
+
+    r_thigh_world = orthonormal_world_delta(knee_pos - hip_pos, v)
+    r_shin_world = orthonormal_world_delta(ankle_target - knee_pos, v)
+    r_foot_world = orthonormal_world_delta(Vector((0.0, 0.0, -1.0)), foot_fwd)
+
+    for pb, parent_delta, target_world in (
+        (thigh_pb, pelvis_world_rot, r_thigh_world),
+        (shin_pb, r_thigh_world, r_shin_world),
+        (foot_pb, r_shin_world, r_foot_world),
+    ):
+        r_rest = pb.bone.matrix_local.to_3x3()
+        r_rel = parent_delta.inverted() @ target_world
+        pb.rotation_quaternion = (r_rest.inverted() @ r_rel @ r_rest).to_quaternion()
+
+
 def apply_pose(
     arm_obj: bpy.types.Object,
     rig_schema: dict,
@@ -96,6 +159,7 @@ def apply_pose(
     pelvis_extra_world: Vector,
     rest_foot_anchor: dict[str, Vector],
     ground_contact: str,
+    stance_lock: dict[str, dict[str, Vector]] | None = None,
 ) -> None:
     dofs_spec = rig_schema["dofs"]
     # Group DOFs by bone
@@ -175,6 +239,25 @@ def apply_pose(
 
     pelvis_pb.location = pelvis_rest.inverted() @ world_shift
 
+    # Analytical 2-bone IK foot lock so planted feet never slide medially/laterally
+    if stance_lock and ground_contact != "none":
+        bpy.context.view_layer.update()
+        pelvis_world_rot = bone_r_world.get("pelvis", Matrix.Identity(3))
+        sides = {
+            "both_feet": ("L", "R"),
+            "left_foot": ("L",),
+            "right_foot": ("R",),
+        }.get(ground_contact, ())
+        for side in sides:
+            if side in stance_lock:
+                solve_leg_ik(
+                    arm_obj,
+                    side,
+                    stance_lock[side]["ankle"],
+                    stance_lock[side]["fwd"],
+                    pelvis_world_rot,
+                )
+
 
 def compute_rest_foot_anchors(arm_obj: bpy.types.Object) -> dict[str, Vector | float]:
     anchors: dict[str, Vector | float] = {}
@@ -215,11 +298,31 @@ def compile_single_motion(
 
     rest_anchors = compute_rest_foot_anchors(arm_obj)
 
+    # Capture planted stance foot coordinates from t=0 so IK locks feet in place throughout the motion
+    stance_lock: dict[str, dict[str, Vector]] | None = None
+    if ground_contact != "none":
+        dof0, poff0 = sample_motion_at(motion, rig_schema, 0.0)
+        apply_pose(arm_obj, rig_schema, dof0, poff0, rest_anchors, ground_contact, stance_lock=None)
+        bpy.context.view_layer.update()
+        stance_lock = {}
+        for side in ("L", "R"):
+            fpb = arm_obj.pose.bones[f"foot_{side}"]
+            fwd = Vector((fpb.tail.x - fpb.head.x, fpb.tail.y - fpb.head.y, 0.0))
+            if fwd.length < 1e-5:
+                fwd = Vector((0.0, -1.0, 0.0))
+            else:
+                fwd.normalize()
+            rest_ankle_z = arm_obj.data.bones[f"foot_{side}"].head_local.z
+            stance_lock[side] = {
+                "ankle": Vector((fpb.head.x, fpb.head.y, rest_ankle_z)),
+                "fwd": fwd,
+            }
+
     for frame in range(total_frames + 1):
         t = (frame / total_frames) * duration_s
         scene.frame_set(frame)
         dof_vals, pelvis_off = sample_motion_at(motion, rig_schema, t)
-        apply_pose(arm_obj, rig_schema, dof_vals, pelvis_off, rest_anchors, ground_contact)
+        apply_pose(arm_obj, rig_schema, dof_vals, pelvis_off, rest_anchors, ground_contact, stance_lock=stance_lock)
         for pb in arm_obj.pose.bones:
             pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
             if pb.name == "pelvis":
