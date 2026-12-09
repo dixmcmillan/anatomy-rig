@@ -18,15 +18,20 @@ This directory holds the prepared CC0 human body geometry, UVs, remapped 90-bone
     - `macrodetails/universal-male-young-averagemuscle-minweight.target.gz` (`0.20`)
     - `pelvis/bulge-decr.target.gz` (`1.0`)
     - `torso/measure-shoulder-dist-decr.target.gz` (`0.35`)
+    - `arms/measure-upperarm-length-decr.target.gz` (`0.36`)
+    - `arms/measure-lowerarm-length-decr.target.gz` (`0.74`)
+    - `hands/l-hand-scale-decr.target.gz` / `hands/r-hand-scale-decr.target.gz` (`0.62`)
+    - `hands/l-hand-fingers-distance-decr.target.gz` / `hands/r-hand-fingers-distance-decr.target.gz` (`0.45`)
+    - `neck/measure-neck-height-decr.target.gz` (`0.40`)
 - **License**: **CC0 1.0 Universal (Public Domain)** — safe for unrestricted commercial and open-source distribution.
 
 ## Neutral Standing Alignment & Sculpted Mannequin Head
 
-[`scripts/prepare_mpfb_source.py`](../scripts/prepare_mpfb_source.py) converts MakeHuman's OBJ space `(X, Y_up, Z_fwd)` into Blender Z-up space `(X, -Z, Y - y_min)`, scales to `1.75 m`, builds the 163-bone MPFB rig, poses the A-pose into exact anatomical neutral standing matching [`schemas/rig-schema.json`](../schemas/rig-schema.json) v2.0.0, and swaps the detailed MPFB head above the 42-vertex anatomical mid-neck quad ring (`Z ≈ 1.504–1.558 m`) for a C1-tangent-matched SDF-raycast featureless ovoid mannequin head:
+[`scripts/prepare_mpfb_source.py`](../scripts/prepare_mpfb_source.py) converts MakeHuman's OBJ space `(X, Y_up, Z_fwd)` into Blender Z-up space `(X, -Z, Y - y_min)`, scales to `1.75 m`, builds the 163-bone MPFB rig, poses the A-pose into exact anatomical neutral standing matching [`schemas/rig-schema.json`](../schemas/rig-schema.json) v2.0.0, and swaps the detailed MPFB head above the 42-vertex anatomical mid-neck quad ring (`Z ≈ 1.503–1.558 m`) for a C1-tangent-matched SDF-raycast featureless ovoid mannequin head with defined chin/jawline:
 
 - **Legs**: rotated straight down along `-Z`, feet kept flat on `Z = 0.0000 m` facing `-Y`.
-- **Arms**: hanging naturally (`11°` lateral upper arm, `8°` lateral forearm), palms facing medially (`∓X`) with thumbs forward (`-Y`) and hand-to-thigh X clearance `> 0.025 m` (`0.0457 m`).
-- **Topology & UVs**: watertight mannequin surface (`10,441` vertices, `10,460` quad/tri faces, `0` boundary edges) with non-overlapping body UVs (`U=[0.009, 0.763]`) and sculpted head UVs placed cleanly in `U=[0.785, 0.975]`.
+- **Arms**: hanging naturally (`11°` lateral upper arm, `8°` lateral forearm), palms facing medially (`∓X`) with thumbs forward (`-Y`) and hand-to-thigh X clearance `> 0.025 m` (`0.0422 m`).
+- **Topology & UVs**: watertight mannequin surface (`10,525` vertices, `10,544` quad/tri faces, `0` boundary edges) with non-overlapping body UVs (`U=[0.009, 0.763]`) and sculpted head UVs placed cleanly in `U=[0.785, 0.975]`.
 
 ## 163 -> 90 Bone Weight Mapping
 
@@ -41,7 +46,7 @@ All 163 MPFB weights are remapped onto the 90 canonical bones in [`schemas/rig-s
 | `spine02`, `spine01`, `breast.L`, `breast.R` | `spine_thoracic_{lower,mid,upper}` | Smooth linear Z-partition across `[1.155, 1.262]`, `[1.262, 1.370]`, `[1.370, 1.478]` with `2.5 cm` cross-fade bands at `1.262` and `1.370` |
 | `neck01` | `neck_lower` | Direct sum below 42-vert mid-neck ring (`Z ≈ 1.504–1.558 m`) + 3-pass join smoothing |
 | `neck02`, `neck03` | `neck_upper` | Direct sum below mid-neck ring + ring-to-Z blend (`[1.502, 1.534]`) across join |
-| *(sculpted ovoid head)* | `neck_lower`, `neck_upper`, `head` | Ring-blended from anatomical mid-neck ring + 3-pass Laplacian smoothing across join onto `head` (`1.0` above `1.580 m`) |
+| *(sculpted ovoid head)* | `neck_lower`, `neck_upper`, `head` | Ring-blended from anatomical mid-neck ring (`[1.502, 1.534]` and `[1.525, 1.563]`) + 3-pass Laplacian smoothing across join onto `head` (`1.0` above `1.563 m`) |
 | `clavicle.{S}` / `shoulder01.{S}` | `clavicle_{S}` / `scapula_{S}` | Bilateral (`L`, `R`) |
 | `upperarm01.{S}` / `upperarm02.{S}` | `upper_arm_{S}` / `upper_arm_twist_{S}` | Bilateral |
 | `lowerarm01.{S}` / `lowerarm02.{S}` | `forearm_{S}` / `forearm_twist_{S}` | Bilateral |

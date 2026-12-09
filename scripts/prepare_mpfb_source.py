@@ -42,6 +42,13 @@ MACRO_TARGETS: tuple[tuple[str, float], ...] = (
     ("macrodetails/universal-male-young-averagemuscle-minweight.target.gz", 0.20),
     ("pelvis/bulge-decr.target.gz", 1.0),
     ("torso/measure-shoulder-dist-decr.target.gz", 0.35),
+    ("arms/measure-upperarm-length-decr.target.gz", 0.36),
+    ("arms/measure-lowerarm-length-decr.target.gz", 0.74),
+    ("hands/l-hand-scale-decr.target.gz", 0.62),
+    ("hands/r-hand-scale-decr.target.gz", 0.62),
+    ("hands/l-hand-fingers-distance-decr.target.gz", 0.45),
+    ("hands/r-hand-fingers-distance-decr.target.gz", 0.45),
+    ("neck/measure-neck-height-decr.target.gz", 0.40),
 )
 
 
@@ -534,29 +541,47 @@ def replace_head_with_mannequin_head(
         for loop, uv in zip(face.loops, body_face_uvs[fi]):
             loop[uv_layer].uv = uv
 
-    # Cut cleanly along the exact 42-vertex anatomical mid-neck quad ring (anterior midline Z ~ 1.504m)
-    front_cands = [v for v in bm.verts if abs(v.co.x) < 0.004 and v.co.y < -0.05 and 1.495 <= v.co.z <= 1.512]
-    assert front_cands, "Failed to find anterior midline mid-neck ring candidate"
-    start_v = min(front_cands, key=lambda v: abs(v.co.z - 1.504))
-    best_e = min(
-        (e for e in start_v.link_edges if e.other_vert(start_v).co.x > start_v.co.x + 0.002),
-        key=lambda e: abs(e.other_vert(start_v).co.z - start_v.co.z),
+    # Cut cleanly along the exact 42-vertex anatomical mid-neck quad ring (anterior midline Z ~ 1.503m)
+    front_cands = sorted(
+        (v for v in bm.verts if abs(v.co.x) < 0.004 and v.co.y < -0.05 and 1.495 <= v.co.z <= 1.515),
+        key=lambda v: v.co.z,
     )
-    ring_edges = [best_e]
-    ring_vs = [start_v, best_e.other_vert(start_v)]
-    cur_e = best_e
-    while True:
-        cur_v = ring_vs[-1]
-        if cur_v == ring_vs[0]:
-            ring_vs.pop()
+    assert front_cands, "Failed to find anterior midline mid-neck ring candidate"
+    chosen_ring: tuple[list[bmesh.types.BMEdge], list[bmesh.types.BMVert]] | None = None
+    for cand_v in front_cands:
+        if cand_v.co.z < 1.500:
+            continue
+        es = [
+            e
+            for e in cand_v.link_edges
+            if e.other_vert(cand_v).co.x > cand_v.co.x + 0.002 and abs(e.other_vert(cand_v).co.z - cand_v.co.z) < 0.015
+        ]
+        if not es:
+            continue
+        be = min(es, key=lambda e: abs(e.other_vert(cand_v).co.z - cand_v.co.z))
+        re = [be]
+        rv = [cand_v, be.other_vert(cand_v)]
+        ce = be
+        ok = True
+        for _ in range(60):
+            cv = rv[-1]
+            if cv == rv[0]:
+                rv.pop()
+                break
+            shared_fs = set(ce.link_faces)
+            cands = [e for e in cv.link_edges if e != ce and not (set(e.link_faces) & shared_fs)]
+            if len(cands) != 1:
+                ok = False
+                break
+            ce = cands[0]
+            re.append(ce)
+            rv.append(ce.other_vert(cv))
+        if ok and len(rv) == 42:
+            chosen_ring = (re, rv)
             break
-        shared_fs = set(cur_e.link_faces)
-        cands = [e for e in cur_v.link_edges if e != cur_e and not (set(e.link_faces) & shared_fs)]
-        assert len(cands) == 1, f"Mid-neck quad edge ring branched unexpectedly at {cur_v.co}"
-        cur_e = cands[0]
-        ring_edges.append(cur_e)
-        ring_vs.append(cur_e.other_vert(cur_v))
 
+    assert chosen_ring is not None, "Failed to trace 42-vertex anatomical mid-neck quad ring"
+    ring_edges, ring_vs = chosen_ring
     ring_edge_set = set(ring_edges)
 
     # Flood-fill kept body faces from lowest foot face stopping at ring_edge_set (drops head + mouth tube)
@@ -615,6 +640,7 @@ def replace_head_with_mannequin_head(
     assert n_loop == len(b_edges), f"Expected 1 closed neck loop ({len(b_edges)} edges), traced {n_loop}"
 
     ncy = sum(v.co.y for v in loop_verts) / n_loop
+    ncz_front = min(v.co.z for v in loop_verts)
 
     # Upward neck tangents along kept MPFB surface so lofted rings join with C1 continuity
     loop_set = set(loop_verts)
@@ -628,39 +654,56 @@ def replace_head_with_mannequin_head(
             t_up = Vector((0.0, 0.0, 1.0))
         loop_tangents.append(t_up)
 
+    def smin(a: float, b: float, k: float) -> float:
+        h = clamp01(0.5 + 0.5 * (b - a) / k)
+        return b * (1.0 - h) + a * h - k * h * (1.0 - h)
+
+    def smax(a: float, b: float, k: float) -> float:
+        return -smin(-a, -b, k)
+
     def sdf_head(p: Vector) -> float:
         x, y, z = p.x, p.y, p.z
-        cx1, cy1, cz1 = 0.0, ncy + 0.005, 1.662
-        rx1, ry1, rz1 = 0.072, 0.089, 0.088
-        d1 = (math.sqrt(((x - cx1) / rx1) ** 2 + ((y - cy1) / ry1) ** 2 + ((z - cz1) / rz1) ** 2) - 1.0) * min(
-            rx1, ry1, rz1
-        )
-        cx2, cy2, cz2 = 0.0, ncy - 0.030, 1.610
-        t_jaw = clamp01((1.630 - z) / 0.086)
-        rx2 = 0.065 - 0.026 * (t_jaw ** 1.15)
-        ry2 = 0.068 - 0.014 * t_jaw
-        rz2 = 0.065
-        d2 = (math.sqrt(((x - cx2) / rx2) ** 2 + ((y - cy2) / ry2) ** 2 + ((z - cz2) / rz2) ** 2) - 1.0) * min(
-            rx2, ry2, rz2
-        )
-        k = 0.018
-        h = clamp01(0.5 + 0.5 * (d2 - d1) / k)
-        return d2 * (1.0 - h) + d1 * h - k * h * (1.0 - h)
+        cx1, cy1, cz1 = 0.0, ncy + 0.002, 1.660
+        rx1, ry1, rz1 = 0.078, 0.097, 0.090
+        d_cran = (
+            math.sqrt(((x - cx1) / rx1) ** 2 + ((y - cy1) / ry1) ** 2 + ((z - cz1) / rz1) ** 2) - 1.0
+        ) * min(rx1, ry1, rz1)
+
+        cx2, cy2, cz2 = 0.0, ncy - 0.036, 1.608
+        t_chin = clamp01((1.625 - z) / 0.105)
+        rx2 = 0.070 - 0.034 * (t_chin ** 1.35)
+        ry2 = 0.068 - 0.008 * (t_chin ** 2.0)
+        rz2 = 0.086
+        d_face = (
+            math.sqrt(((x - cx2) / rx2) ** 2 + ((y - cy2) / ry2) ** 2 + ((z - cz2) / rz2) ** 2) - 1.0
+        ) * min(rx2, ry2, rz2)
+
+        cx3, cy3, cz3 = 0.0, ncy - 0.022, 1.572
+        t_m = clamp01((1.590 - z) / 0.068)
+        rx3 = 0.063 - 0.024 * t_m
+        ry3 = 0.064
+        rz3 = 0.048
+        d_jaw = (
+            math.sqrt(((x - cx3) / rx3) ** 2 + ((y - cy3) / ry3) ** 2 + ((z - cz3) / rz3) ** 2) - 1.0
+        ) * min(rx3, ry3, rz3)
+
+        d = smin(d_cran, d_face, 0.020)
+        d = smin(d, d_jaw, 0.016)
+        jaw_z_floor = 1.523 + 0.36 * max(0.0, y - (ncy - 0.078))
+        return smax(d, jaw_z_floor - z, 0.014)
 
     def sdf_neck_head(p: Vector) -> float:
         d_head = sdf_head(p)
-        t_n = clamp01((p.z - 1.504) / 0.050)
+        t_n = clamp01((p.z - ncz_front) / 0.045)
         s_n = t_n * t_n * (3.0 - 2.0 * t_n)
-        rxn = 0.0545 * (1.0 - s_n) + 0.0485 * s_n
-        ryn = 0.0525 * (1.0 - s_n) + 0.0475 * s_n
-        cyn = (ncy + 0.001) * (1.0 - s_n) + (ncy + 0.008) * s_n
+        rxn = 0.0550 * (1.0 - s_n) + 0.0495 * s_n
+        ryn = 0.0525 * (1.0 - s_n) + 0.0480 * s_n
+        cyn = (ncy + 0.001) * (1.0 - s_n) + (ncy + 0.010) * s_n
         dn_rad = (math.sqrt((p.x / rxn) ** 2 + ((p.y - cyn) / ryn) ** 2) - 1.0) * min(rxn, ryn)
-        dn = max(dn_rad, p.z - 1.620)
-        k = 0.011
-        h = clamp01(0.5 + 0.5 * (dn - d_head) / k)
-        return dn * (1.0 - h) + d_head * h - k * h * (1.0 - h)
+        dn = max(dn_rad, p.z - 1.615)
+        return smin(d_head, dn, 0.007)
 
-    head_origin = Vector((0.0, ncy - 0.006, 1.630))
+    head_origin = Vector((0.0, ncy - 0.012, 1.595))
     loop_thetas = [math.atan2(v.co.y - head_origin.y, v.co.x - head_origin.x) for v in loop_verts]
     loop_phis = [
         math.atan2(v.co.z - head_origin.z, math.hypot(v.co.x - head_origin.x, v.co.y - head_origin.y))
@@ -668,27 +711,27 @@ def replace_head_with_mannequin_head(
     ]
 
     # Single-stage C1-tangent-matched spherical loft directly off the 42-vert neck ring
-    n_rings = 28
+    n_rings = 30
     phi_top = math.pi * 0.5 - 0.045
     rings: list[list[bmesh.types.BMVert]] = [loop_verts]
 
     for ri in range(1, n_rings + 1):
         s = ri / (n_rings + 1)
-        s_phi = math.sin(s * math.pi * 0.5) * 0.30 + s * 0.70
-        bu = clamp01((s - 0.22) / 0.35)
+        s_phi = math.sin(s * math.pi * 0.5) * 0.25 + s * 0.75
+        bu = clamp01((s - 0.28) / 0.35)
         bu = bu * bu * (3.0 - 2.0 * bu)
         ring_vs: list[bmesh.types.BMVert] = []
         for k in range(n_loop):
             th = loop_thetas[k]
             phi0 = loop_phis[k]
             phi_target = phi0 * (1.0 - s_phi) + phi_top * s_phi
-            phi_uni = (-0.65) * (1.0 - s_phi) + phi_top * s_phi
+            phi_uni = (-0.55) * (1.0 - s_phi) + phi_top * s_phi
             phi = phi_target * (1.0 - bu) + phi_uni * bu
             d = Vector((math.cos(phi) * math.cos(th), math.cos(phi) * math.sin(th), math.sin(phi)))
-            p_sdf = _raycast_sdf(head_origin, d, sdf_neck_head)
+            p_sdf = _raycast_sdf(head_origin, d, sdf_neck_head, t_lo=0.008, t_hi=0.25)
 
-            if ri <= 4:
-                u = ri / 4.0
+            if ri <= 3:
+                u = ri / 3.0
                 w_sdf = u * u * (3.0 - 2.0 * u)
                 step_len = (p_sdf - loop_verts[k].co).length
                 p_tan = loop_verts[k].co + loop_tangents[k] * step_len
@@ -713,7 +756,7 @@ def replace_head_with_mannequin_head(
             for loop, uv in zip(face.loops, [head_uv(k, rf0), head_uv(k + 1, rf0), head_uv(k + 1, rf1), head_uv(k, rf1)]):
                 loop[uv_layer].uv = uv
 
-    crown_pt = _raycast_sdf(head_origin, Vector((0.0, 0.0, 1.0)), sdf_neck_head)
+    crown_pt = _raycast_sdf(head_origin, Vector((0.0, 0.0, 1.0)), sdf_neck_head, t_lo=0.008, t_hi=0.25)
     apex_v = bm.verts.new(crown_pt)
     apex_v[orig_idx_layer] = -1
     top_r = rings[-1]
@@ -725,14 +768,14 @@ def replace_head_with_mannequin_head(
         for loop, uv in zip(face.loops, [head_uv(k, rf_top), head_uv(k + 1, rf_top), head_uv(k + 0.5, 1.0)]):
             loop[uv_layer].uv = uv
 
-    # Gentle 3-pass smoothing on new lower-neck transition rings[1..5] ONLY (keeps rings[0] crisp)
-    for _ in range(3):
+    # Gentle 2-pass smoothing on rings[1..4] ONLY (keeps rings[0] crisp and preserves sculpted jawline)
+    for _ in range(2):
         upd: dict[bmesh.types.BMVert, Vector] = {}
-        for r_idx in range(1, 6):
+        for r_idx in range(1, 5):
             for v in rings[r_idx]:
                 nbrs = [e.other_vert(v).co for e in v.link_edges]
                 if nbrs:
-                    upd[v] = v.co.lerp(sum(nbrs, Vector()) / len(nbrs), 0.30)
+                    upd[v] = v.co.lerp(sum(nbrs, Vector()) / len(nbrs), 0.25)
         for v, pt in upd.items():
             v.co = pt
 
@@ -768,7 +811,7 @@ def replace_head_with_mannequin_head(
             ri, k = ring_pos_of_vert[v]
             z = v.co.z
             t_nu = clamp01((z - 1.502) / 0.032)
-            t_hd = clamp01((z - 1.542) / 0.038)
+            t_hd = clamp01((z - 1.525) / 0.038)
             target_w: dict[str, float] = {}
             if 1.0 - t_nu > 1e-5:
                 target_w["neck_lower"] = 1.0 - t_nu

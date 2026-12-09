@@ -73,7 +73,7 @@ def _classify_canonical_left(
 
     # Forearm
     if dom_bone_l in ("forearm_L", "forearm_twist_L"):
-        if 0.975 <= z <= 1.155 and (ny < 0.25 or nx < 0.30):
+        if 1.015 <= z <= 1.175 and (ny < 0.25 or nx < 0.30):
             return "forearm_flexors_L"
         return "mat_body_shell"
 
@@ -479,14 +479,14 @@ def bake_muscle_mask_texture(
     set_bilateral("deltoid", delt)
 
     # Biceps & triceps bellies
-    bic = g_ua_strict * _ellip(mx, y, z, 0.215, -0.045, 1.262, 0.060, 0.055, 0.072, feather=0.24, p_exp=2.2) * _sstep(0.15, -0.25, ny)
+    bic = g_ua_strict * _ellip(mx, y, z, 0.215, -0.045, 1.285, 0.060, 0.055, 0.070, feather=0.24, p_exp=2.2) * _sstep(0.15, -0.25, ny)
     set_bilateral("biceps", bic)
 
-    tri = g_ua_strict * _ellip(mx, y, z, 0.215, 0.025, 1.268, 0.060, 0.058, 0.076, feather=0.24, p_exp=2.2) * _sstep(-0.05, 0.35, ny)
+    tri = g_ua_strict * _ellip(mx, y, z, 0.215, 0.025, 1.290, 0.060, 0.058, 0.074, feather=0.24, p_exp=2.2) * _sstep(-0.05, 0.35, ny)
     set_bilateral("triceps", tri)
 
     # Forearm flexor/extensor belly sleeve
-    fa_m = g_fa * _band(z, 0.995, 1.150, 0.024) * _sstep(0.42, -0.05, ny)
+    fa_m = g_fa * _band(z, 1.030, 1.175, 0.024) * _sstep(0.42, -0.05, ny)
     set_bilateral("forearm_flexors", fa_m)
 
     # Rounded triangular upper trapezius fading gently onto neck_lower without peeking anteriorly onto clavicle notch
