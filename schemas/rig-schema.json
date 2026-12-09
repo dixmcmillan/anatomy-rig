@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "units": {
     "length": "meters",
     "angle": "degrees"
@@ -20,148 +20,3659 @@
   },
   "figure_height_m": 1.75,
   "bones": [
-    { "name": "root",            "parent": null,             "head": [ 0.000,  0.000, 0.000], "tail": [ 0.000,  0.000, 0.150], "connected": false },
-    { "name": "pelvis",          "parent": "root",           "head": [ 0.000,  0.000, 0.940], "tail": [ 0.000,  0.000, 1.040], "connected": false },
-    { "name": "spine_lumbar",    "parent": "pelvis",         "head": [ 0.000,  0.000, 1.040], "tail": [ 0.000,  0.000, 1.190], "connected": true  },
-    { "name": "spine_thoracic",  "parent": "spine_lumbar",   "head": [ 0.000,  0.000, 1.190], "tail": [ 0.000,  0.000, 1.440], "connected": true  },
-    { "name": "neck",            "parent": "spine_thoracic", "head": [ 0.000,  0.000, 1.440], "tail": [ 0.000,  0.000, 1.545], "connected": true  },
-    { "name": "head",            "parent": "neck",           "head": [ 0.000,  0.000, 1.545], "tail": [ 0.000,  0.000, 1.750], "connected": true  },
-
-    { "name": "clavicle_L",      "parent": "spine_thoracic", "head": [ 0.025, -0.015, 1.415], "tail": [ 0.155,  0.000, 1.430], "connected": false },
-    { "name": "scapula_L",       "parent": "clavicle_L",     "head": [ 0.155,  0.000, 1.430], "tail": [ 0.195,  0.000, 1.410], "connected": true  },
-    { "name": "upper_arm_L",     "parent": "scapula_L",      "head": [ 0.195,  0.000, 1.410], "tail": [ 0.195,  0.000, 1.110], "connected": true  },
-    { "name": "forearm_L",       "parent": "upper_arm_L",    "head": [ 0.195,  0.000, 1.110], "tail": [ 0.195,  0.000, 0.980], "connected": true  },
-    { "name": "forearm_twist_L", "parent": "forearm_L",      "head": [ 0.195,  0.000, 0.980], "tail": [ 0.195,  0.000, 0.850], "connected": true  },
-    { "name": "hand_L",          "parent": "forearm_twist_L","head": [ 0.195,  0.000, 0.850], "tail": [ 0.195,  0.000, 0.690], "connected": true  },
-
-    { "name": "clavicle_R",      "parent": "spine_thoracic", "head": [-0.025, -0.015, 1.415], "tail": [-0.155,  0.000, 1.430], "connected": false },
-    { "name": "scapula_R",       "parent": "clavicle_R",     "head": [-0.155,  0.000, 1.430], "tail": [-0.195,  0.000, 1.410], "connected": true  },
-    { "name": "upper_arm_R",     "parent": "scapula_R",      "head": [-0.195,  0.000, 1.410], "tail": [-0.195,  0.000, 1.110], "connected": true  },
-    { "name": "forearm_R",       "parent": "upper_arm_R",    "head": [-0.195,  0.000, 1.110], "tail": [-0.195,  0.000, 0.980], "connected": true  },
-    { "name": "forearm_twist_R", "parent": "forearm_R",      "head": [-0.195,  0.000, 0.980], "tail": [-0.195,  0.000, 0.850], "connected": true  },
-    { "name": "hand_R",          "parent": "forearm_twist_R","head": [-0.195,  0.000, 0.850], "tail": [-0.195,  0.000, 0.690], "connected": true  },
-
-    { "name": "thigh_L",         "parent": "pelvis",         "head": [ 0.095,  0.000, 0.900], "tail": [ 0.095,  0.000, 0.480], "connected": false },
-    { "name": "shin_L",          "parent": "thigh_L",        "head": [ 0.095,  0.000, 0.480], "tail": [ 0.095,  0.000, 0.075], "connected": true  },
-    { "name": "foot_L",          "parent": "shin_L",         "head": [ 0.095,  0.000, 0.075], "tail": [ 0.095, -0.145, 0.025], "connected": true  },
-    { "name": "toes_L",          "parent": "foot_L",         "head": [ 0.095, -0.145, 0.025], "tail": [ 0.095, -0.215, 0.020], "connected": true  },
-
-    { "name": "thigh_R",         "parent": "pelvis",         "head": [-0.095,  0.000, 0.900], "tail": [-0.095,  0.000, 0.480], "connected": false },
-    { "name": "shin_R",          "parent": "thigh_R",        "head": [-0.095,  0.000, 0.480], "tail": [-0.095,  0.000, 0.075], "connected": true  },
-    { "name": "foot_R",          "parent": "shin_R",         "head": [-0.095,  0.000, 0.075], "tail": [-0.095, -0.145, 0.025], "connected": true  },
-    { "name": "toes_R",          "parent": "foot_R",         "head": [-0.095, -0.145, 0.025], "tail": [-0.095, -0.215, 0.020], "connected": true  }
+    {
+      "name": "root",
+      "parent": null,
+      "head": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "connected": false
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "head": [
+        0.0,
+        -0.0151,
+        0.939
+      ],
+      "tail": [
+        0.0,
+        0.0101,
+        0.9871
+      ],
+      "connected": false
+    },
+    {
+      "name": "spine_lumbar_lower",
+      "parent": "pelvis",
+      "head": [
+        0.0,
+        0.0101,
+        0.9871
+      ],
+      "tail": [
+        0.0,
+        -0.0155,
+        1.0581
+      ],
+      "connected": true
+    },
+    {
+      "name": "spine_lumbar_upper",
+      "parent": "spine_lumbar_lower",
+      "head": [
+        0.0,
+        -0.0155,
+        1.0581
+      ],
+      "tail": [
+        0.0,
+        -0.0271,
+        1.1552
+      ],
+      "connected": true
+    },
+    {
+      "name": "spine_thoracic_lower",
+      "parent": "spine_lumbar_upper",
+      "head": [
+        0.0,
+        -0.0271,
+        1.1552
+      ],
+      "tail": [
+        0.0,
+        -0.0098,
+        1.262
+      ],
+      "connected": true
+    },
+    {
+      "name": "spine_thoracic_mid",
+      "parent": "spine_thoracic_lower",
+      "head": [
+        0.0,
+        -0.0098,
+        1.262
+      ],
+      "tail": [
+        0.0,
+        0.002,
+        1.37
+      ],
+      "connected": true
+    },
+    {
+      "name": "spine_thoracic_upper",
+      "parent": "spine_thoracic_mid",
+      "head": [
+        0.0,
+        0.002,
+        1.37
+      ],
+      "tail": [
+        0.0,
+        -0.0071,
+        1.4783
+      ],
+      "connected": true
+    },
+    {
+      "name": "neck_lower",
+      "parent": "spine_thoracic_upper",
+      "head": [
+        0.0,
+        -0.0071,
+        1.4783
+      ],
+      "tail": [
+        0.0,
+        -0.012,
+        1.535
+      ],
+      "connected": true
+    },
+    {
+      "name": "neck_upper",
+      "parent": "neck_lower",
+      "head": [
+        0.0,
+        -0.012,
+        1.535
+      ],
+      "tail": [
+        0.0,
+        -0.0168,
+        1.5916
+      ],
+      "connected": true
+    },
+    {
+      "name": "head",
+      "parent": "neck_upper",
+      "head": [
+        0.0,
+        -0.0168,
+        1.5916
+      ],
+      "tail": [
+        0.0,
+        -0.0086,
+        1.7409
+      ],
+      "connected": true
+    },
+    {
+      "name": "clavicle_L",
+      "parent": "spine_thoracic_upper",
+      "head": [
+        0.0277,
+        -0.0725,
+        1.4053
+      ],
+      "tail": [
+        0.1236,
+        -0.053,
+        1.4399
+      ],
+      "connected": false
+    },
+    {
+      "name": "scapula_L",
+      "parent": "clavicle_L",
+      "head": [
+        0.1236,
+        -0.053,
+        1.4399
+      ],
+      "tail": [
+        0.1752,
+        -0.0153,
+        1.411
+      ],
+      "connected": true
+    },
+    {
+      "name": "upper_arm_L",
+      "parent": "scapula_L",
+      "head": [
+        0.1752,
+        -0.0153,
+        1.411
+      ],
+      "tail": [
+        0.1978,
+        -0.0153,
+        1.2943
+      ],
+      "connected": true
+    },
+    {
+      "name": "upper_arm_twist_L",
+      "parent": "upper_arm_L",
+      "head": [
+        0.1978,
+        -0.0153,
+        1.2943
+      ],
+      "tail": [
+        0.2205,
+        -0.0153,
+        1.1777
+      ],
+      "connected": true
+    },
+    {
+      "name": "forearm_L",
+      "parent": "upper_arm_twist_L",
+      "head": [
+        0.2205,
+        -0.0153,
+        1.1777
+      ],
+      "tail": [
+        0.237,
+        -0.0153,
+        1.0606
+      ],
+      "connected": true
+    },
+    {
+      "name": "forearm_twist_L",
+      "parent": "forearm_L",
+      "head": [
+        0.237,
+        -0.0153,
+        1.0606
+      ],
+      "tail": [
+        0.2535,
+        -0.0153,
+        0.9436
+      ],
+      "connected": true
+    },
+    {
+      "name": "hand_L",
+      "parent": "forearm_twist_L",
+      "head": [
+        0.2535,
+        -0.0153,
+        0.9436
+      ],
+      "tail": [
+        0.2746,
+        -0.0197,
+        0.8452
+      ],
+      "connected": true
+    },
+    {
+      "name": "palm_pinky_L",
+      "parent": "hand_L",
+      "head": [
+        0.252,
+        0.004,
+        0.91
+      ],
+      "tail": [
+        0.2728,
+        0.0196,
+        0.8594
+      ],
+      "connected": false
+    },
+    {
+      "name": "thumb_01_L",
+      "parent": "hand_L",
+      "head": [
+        0.2461,
+        -0.0394,
+        0.9075
+      ],
+      "tail": [
+        0.2408,
+        -0.0584,
+        0.8882
+      ],
+      "connected": false
+    },
+    {
+      "name": "thumb_02_L",
+      "parent": "thumb_01_L",
+      "head": [
+        0.2408,
+        -0.0584,
+        0.8882
+      ],
+      "tail": [
+        0.2322,
+        -0.0773,
+        0.8569
+      ],
+      "connected": true
+    },
+    {
+      "name": "thumb_03_L",
+      "parent": "thumb_02_L",
+      "head": [
+        0.2322,
+        -0.0773,
+        0.8569
+      ],
+      "tail": [
+        0.2263,
+        -0.0879,
+        0.8359
+      ],
+      "connected": true
+    },
+    {
+      "name": "index_01_L",
+      "parent": "hand_L",
+      "head": [
+        0.2747,
+        -0.0454,
+        0.8459
+      ],
+      "tail": [
+        0.2775,
+        -0.0508,
+        0.8203
+      ],
+      "connected": false
+    },
+    {
+      "name": "index_02_L",
+      "parent": "index_01_L",
+      "head": [
+        0.2775,
+        -0.0508,
+        0.8203
+      ],
+      "tail": [
+        0.2756,
+        -0.054,
+        0.7969
+      ],
+      "connected": true
+    },
+    {
+      "name": "index_03_L",
+      "parent": "index_02_L",
+      "head": [
+        0.2756,
+        -0.054,
+        0.7969
+      ],
+      "tail": [
+        0.2728,
+        -0.0572,
+        0.7731
+      ],
+      "connected": true
+    },
+    {
+      "name": "middle_01_L",
+      "parent": "hand_L",
+      "head": [
+        0.2746,
+        -0.0197,
+        0.8452
+      ],
+      "tail": [
+        0.2803,
+        -0.0173,
+        0.8125
+      ],
+      "connected": false
+    },
+    {
+      "name": "middle_02_L",
+      "parent": "middle_01_L",
+      "head": [
+        0.2803,
+        -0.0173,
+        0.8125
+      ],
+      "tail": [
+        0.2797,
+        -0.0166,
+        0.7865
+      ],
+      "connected": true
+    },
+    {
+      "name": "middle_03_L",
+      "parent": "middle_02_L",
+      "head": [
+        0.2797,
+        -0.0166,
+        0.7865
+      ],
+      "tail": [
+        0.2792,
+        -0.0153,
+        0.7607
+      ],
+      "connected": true
+    },
+    {
+      "name": "ring_01_L",
+      "parent": "hand_L",
+      "head": [
+        0.2757,
+        0.0003,
+        0.8514
+      ],
+      "tail": [
+        0.2811,
+        0.0072,
+        0.8233
+      ],
+      "connected": false
+    },
+    {
+      "name": "ring_02_L",
+      "parent": "ring_01_L",
+      "head": [
+        0.2811,
+        0.0072,
+        0.8233
+      ],
+      "tail": [
+        0.2806,
+        0.0114,
+        0.7989
+      ],
+      "connected": true
+    },
+    {
+      "name": "ring_03_L",
+      "parent": "ring_02_L",
+      "head": [
+        0.2806,
+        0.0114,
+        0.7989
+      ],
+      "tail": [
+        0.2801,
+        0.0171,
+        0.774
+      ],
+      "connected": true
+    },
+    {
+      "name": "pinky_01_L",
+      "parent": "palm_pinky_L",
+      "head": [
+        0.2728,
+        0.0196,
+        0.8594
+      ],
+      "tail": [
+        0.2731,
+        0.0263,
+        0.8379
+      ],
+      "connected": true
+    },
+    {
+      "name": "pinky_02_L",
+      "parent": "pinky_01_L",
+      "head": [
+        0.2731,
+        0.0263,
+        0.8379
+      ],
+      "tail": [
+        0.2712,
+        0.0305,
+        0.8238
+      ],
+      "connected": true
+    },
+    {
+      "name": "pinky_03_L",
+      "parent": "pinky_02_L",
+      "head": [
+        0.2712,
+        0.0305,
+        0.8238
+      ],
+      "tail": [
+        0.2684,
+        0.0365,
+        0.8059
+      ],
+      "connected": true
+    },
+    {
+      "name": "thigh_L",
+      "parent": "pelvis",
+      "head": [
+        0.1153,
+        -0.0128,
+        0.9139
+      ],
+      "tail": [
+        0.1153,
+        -0.0128,
+        0.6939
+      ],
+      "connected": false
+    },
+    {
+      "name": "thigh_twist_L",
+      "parent": "thigh_L",
+      "head": [
+        0.1153,
+        -0.0128,
+        0.6939
+      ],
+      "tail": [
+        0.1153,
+        -0.0128,
+        0.4739
+      ],
+      "connected": true
+    },
+    {
+      "name": "patella_L",
+      "parent": "thigh_twist_L",
+      "head": [
+        0.1153,
+        -0.0592,
+        0.4819
+      ],
+      "tail": [
+        0.1153,
+        -0.0592,
+        0.4519
+      ],
+      "connected": false
+    },
+    {
+      "name": "shin_L",
+      "parent": "thigh_twist_L",
+      "head": [
+        0.1153,
+        -0.0128,
+        0.4739
+      ],
+      "tail": [
+        0.1153,
+        -0.0128,
+        0.0752
+      ],
+      "connected": true
+    },
+    {
+      "name": "hindfoot_L",
+      "parent": "shin_L",
+      "head": [
+        0.1153,
+        -0.0128,
+        0.0752
+      ],
+      "tail": [
+        0.1153,
+        -0.068,
+        0.042
+      ],
+      "connected": true
+    },
+    {
+      "name": "midfoot_L",
+      "parent": "hindfoot_L",
+      "head": [
+        0.1153,
+        -0.068,
+        0.042
+      ],
+      "tail": [
+        0.1155,
+        -0.14,
+        0.02
+      ],
+      "connected": true
+    },
+    {
+      "name": "forefoot_L",
+      "parent": "midfoot_L",
+      "head": [
+        0.1155,
+        -0.14,
+        0.02
+      ],
+      "tail": [
+        0.1155,
+        -0.168,
+        0.0172
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_1_01_L",
+      "parent": "forefoot_L",
+      "head": [
+        0.0831,
+        -0.1554,
+        0.0171
+      ],
+      "tail": [
+        0.0858,
+        -0.183,
+        0.0171
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_1_02_L",
+      "parent": "toe_1_01_L",
+      "head": [
+        0.0858,
+        -0.183,
+        0.0171
+      ],
+      "tail": [
+        0.0902,
+        -0.214,
+        0.0171
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_2_01_L",
+      "parent": "forefoot_L",
+      "head": [
+        0.1088,
+        -0.1584,
+        0.0172
+      ],
+      "tail": [
+        0.1105,
+        -0.1813,
+        0.0172
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_2_02_L",
+      "parent": "toe_2_01_L",
+      "head": [
+        0.1105,
+        -0.1813,
+        0.0172
+      ],
+      "tail": [
+        0.1119,
+        -0.214,
+        0.0172
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_3_01_L",
+      "parent": "forefoot_L",
+      "head": [
+        0.127,
+        -0.1551,
+        0.0172
+      ],
+      "tail": [
+        0.1277,
+        -0.1763,
+        0.0172
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_3_02_L",
+      "parent": "toe_3_01_L",
+      "head": [
+        0.1277,
+        -0.1763,
+        0.0172
+      ],
+      "tail": [
+        0.1275,
+        -0.2036,
+        0.0172
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_4_01_L",
+      "parent": "forefoot_L",
+      "head": [
+        0.143,
+        -0.1466,
+        0.0173
+      ],
+      "tail": [
+        0.1434,
+        -0.1631,
+        0.0173
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_4_02_L",
+      "parent": "toe_4_01_L",
+      "head": [
+        0.1434,
+        -0.1631,
+        0.0173
+      ],
+      "tail": [
+        0.143,
+        -0.1878,
+        0.0173
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_5_01_L",
+      "parent": "forefoot_L",
+      "head": [
+        0.1582,
+        -0.1423,
+        0.0174
+      ],
+      "tail": [
+        0.1583,
+        -0.1546,
+        0.0174
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_5_02_L",
+      "parent": "toe_5_01_L",
+      "head": [
+        0.1583,
+        -0.1546,
+        0.0174
+      ],
+      "tail": [
+        0.157,
+        -0.1752,
+        0.0174
+      ],
+      "connected": true
+    },
+    {
+      "name": "clavicle_R",
+      "parent": "spine_thoracic_upper",
+      "head": [
+        -0.0277,
+        -0.0725,
+        1.4053
+      ],
+      "tail": [
+        -0.1236,
+        -0.053,
+        1.4399
+      ],
+      "connected": false
+    },
+    {
+      "name": "scapula_R",
+      "parent": "clavicle_R",
+      "head": [
+        -0.1236,
+        -0.053,
+        1.4399
+      ],
+      "tail": [
+        -0.1752,
+        -0.0153,
+        1.411
+      ],
+      "connected": true
+    },
+    {
+      "name": "upper_arm_R",
+      "parent": "scapula_R",
+      "head": [
+        -0.1752,
+        -0.0153,
+        1.411
+      ],
+      "tail": [
+        -0.1978,
+        -0.0153,
+        1.2943
+      ],
+      "connected": true
+    },
+    {
+      "name": "upper_arm_twist_R",
+      "parent": "upper_arm_R",
+      "head": [
+        -0.1978,
+        -0.0153,
+        1.2943
+      ],
+      "tail": [
+        -0.2205,
+        -0.0153,
+        1.1777
+      ],
+      "connected": true
+    },
+    {
+      "name": "forearm_R",
+      "parent": "upper_arm_twist_R",
+      "head": [
+        -0.2205,
+        -0.0153,
+        1.1777
+      ],
+      "tail": [
+        -0.237,
+        -0.0153,
+        1.0606
+      ],
+      "connected": true
+    },
+    {
+      "name": "forearm_twist_R",
+      "parent": "forearm_R",
+      "head": [
+        -0.237,
+        -0.0153,
+        1.0606
+      ],
+      "tail": [
+        -0.2535,
+        -0.0153,
+        0.9436
+      ],
+      "connected": true
+    },
+    {
+      "name": "hand_R",
+      "parent": "forearm_twist_R",
+      "head": [
+        -0.2535,
+        -0.0153,
+        0.9436
+      ],
+      "tail": [
+        -0.2746,
+        -0.0197,
+        0.8452
+      ],
+      "connected": true
+    },
+    {
+      "name": "palm_pinky_R",
+      "parent": "hand_R",
+      "head": [
+        -0.252,
+        0.004,
+        0.91
+      ],
+      "tail": [
+        -0.2728,
+        0.0196,
+        0.8594
+      ],
+      "connected": false
+    },
+    {
+      "name": "thumb_01_R",
+      "parent": "hand_R",
+      "head": [
+        -0.2461,
+        -0.0394,
+        0.9075
+      ],
+      "tail": [
+        -0.2408,
+        -0.0584,
+        0.8882
+      ],
+      "connected": false
+    },
+    {
+      "name": "thumb_02_R",
+      "parent": "thumb_01_R",
+      "head": [
+        -0.2408,
+        -0.0584,
+        0.8882
+      ],
+      "tail": [
+        -0.2322,
+        -0.0773,
+        0.8569
+      ],
+      "connected": true
+    },
+    {
+      "name": "thumb_03_R",
+      "parent": "thumb_02_R",
+      "head": [
+        -0.2322,
+        -0.0773,
+        0.8569
+      ],
+      "tail": [
+        -0.2263,
+        -0.0879,
+        0.8359
+      ],
+      "connected": true
+    },
+    {
+      "name": "index_01_R",
+      "parent": "hand_R",
+      "head": [
+        -0.2747,
+        -0.0454,
+        0.8459
+      ],
+      "tail": [
+        -0.2775,
+        -0.0508,
+        0.8203
+      ],
+      "connected": false
+    },
+    {
+      "name": "index_02_R",
+      "parent": "index_01_R",
+      "head": [
+        -0.2775,
+        -0.0508,
+        0.8203
+      ],
+      "tail": [
+        -0.2756,
+        -0.054,
+        0.7969
+      ],
+      "connected": true
+    },
+    {
+      "name": "index_03_R",
+      "parent": "index_02_R",
+      "head": [
+        -0.2756,
+        -0.054,
+        0.7969
+      ],
+      "tail": [
+        -0.2728,
+        -0.0572,
+        0.7731
+      ],
+      "connected": true
+    },
+    {
+      "name": "middle_01_R",
+      "parent": "hand_R",
+      "head": [
+        -0.2746,
+        -0.0197,
+        0.8452
+      ],
+      "tail": [
+        -0.2803,
+        -0.0173,
+        0.8125
+      ],
+      "connected": false
+    },
+    {
+      "name": "middle_02_R",
+      "parent": "middle_01_R",
+      "head": [
+        -0.2803,
+        -0.0173,
+        0.8125
+      ],
+      "tail": [
+        -0.2797,
+        -0.0166,
+        0.7865
+      ],
+      "connected": true
+    },
+    {
+      "name": "middle_03_R",
+      "parent": "middle_02_R",
+      "head": [
+        -0.2797,
+        -0.0166,
+        0.7865
+      ],
+      "tail": [
+        -0.2792,
+        -0.0153,
+        0.7607
+      ],
+      "connected": true
+    },
+    {
+      "name": "ring_01_R",
+      "parent": "hand_R",
+      "head": [
+        -0.2757,
+        0.0003,
+        0.8514
+      ],
+      "tail": [
+        -0.2811,
+        0.0072,
+        0.8233
+      ],
+      "connected": false
+    },
+    {
+      "name": "ring_02_R",
+      "parent": "ring_01_R",
+      "head": [
+        -0.2811,
+        0.0072,
+        0.8233
+      ],
+      "tail": [
+        -0.2806,
+        0.0114,
+        0.7989
+      ],
+      "connected": true
+    },
+    {
+      "name": "ring_03_R",
+      "parent": "ring_02_R",
+      "head": [
+        -0.2806,
+        0.0114,
+        0.7989
+      ],
+      "tail": [
+        -0.2801,
+        0.0171,
+        0.774
+      ],
+      "connected": true
+    },
+    {
+      "name": "pinky_01_R",
+      "parent": "palm_pinky_R",
+      "head": [
+        -0.2728,
+        0.0196,
+        0.8594
+      ],
+      "tail": [
+        -0.2731,
+        0.0263,
+        0.8379
+      ],
+      "connected": true
+    },
+    {
+      "name": "pinky_02_R",
+      "parent": "pinky_01_R",
+      "head": [
+        -0.2731,
+        0.0263,
+        0.8379
+      ],
+      "tail": [
+        -0.2712,
+        0.0305,
+        0.8238
+      ],
+      "connected": true
+    },
+    {
+      "name": "pinky_03_R",
+      "parent": "pinky_02_R",
+      "head": [
+        -0.2712,
+        0.0305,
+        0.8238
+      ],
+      "tail": [
+        -0.2684,
+        0.0365,
+        0.8059
+      ],
+      "connected": true
+    },
+    {
+      "name": "thigh_R",
+      "parent": "pelvis",
+      "head": [
+        -0.1153,
+        -0.0128,
+        0.9139
+      ],
+      "tail": [
+        -0.1153,
+        -0.0128,
+        0.6939
+      ],
+      "connected": false
+    },
+    {
+      "name": "thigh_twist_R",
+      "parent": "thigh_R",
+      "head": [
+        -0.1153,
+        -0.0128,
+        0.6939
+      ],
+      "tail": [
+        -0.1153,
+        -0.0128,
+        0.4739
+      ],
+      "connected": true
+    },
+    {
+      "name": "patella_R",
+      "parent": "thigh_twist_R",
+      "head": [
+        -0.1153,
+        -0.0592,
+        0.4819
+      ],
+      "tail": [
+        -0.1153,
+        -0.0592,
+        0.4519
+      ],
+      "connected": false
+    },
+    {
+      "name": "shin_R",
+      "parent": "thigh_twist_R",
+      "head": [
+        -0.1153,
+        -0.0128,
+        0.4739
+      ],
+      "tail": [
+        -0.1153,
+        -0.0128,
+        0.0752
+      ],
+      "connected": true
+    },
+    {
+      "name": "hindfoot_R",
+      "parent": "shin_R",
+      "head": [
+        -0.1153,
+        -0.0128,
+        0.0752
+      ],
+      "tail": [
+        -0.1153,
+        -0.068,
+        0.042
+      ],
+      "connected": true
+    },
+    {
+      "name": "midfoot_R",
+      "parent": "hindfoot_R",
+      "head": [
+        -0.1153,
+        -0.068,
+        0.042
+      ],
+      "tail": [
+        -0.1155,
+        -0.14,
+        0.02
+      ],
+      "connected": true
+    },
+    {
+      "name": "forefoot_R",
+      "parent": "midfoot_R",
+      "head": [
+        -0.1155,
+        -0.14,
+        0.02
+      ],
+      "tail": [
+        -0.1155,
+        -0.168,
+        0.0172
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_1_01_R",
+      "parent": "forefoot_R",
+      "head": [
+        -0.0831,
+        -0.1554,
+        0.0171
+      ],
+      "tail": [
+        -0.0858,
+        -0.183,
+        0.0171
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_1_02_R",
+      "parent": "toe_1_01_R",
+      "head": [
+        -0.0858,
+        -0.183,
+        0.0171
+      ],
+      "tail": [
+        -0.0902,
+        -0.214,
+        0.0171
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_2_01_R",
+      "parent": "forefoot_R",
+      "head": [
+        -0.1088,
+        -0.1584,
+        0.0172
+      ],
+      "tail": [
+        -0.1105,
+        -0.1813,
+        0.0172
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_2_02_R",
+      "parent": "toe_2_01_R",
+      "head": [
+        -0.1105,
+        -0.1813,
+        0.0172
+      ],
+      "tail": [
+        -0.1119,
+        -0.214,
+        0.0172
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_3_01_R",
+      "parent": "forefoot_R",
+      "head": [
+        -0.127,
+        -0.1551,
+        0.0172
+      ],
+      "tail": [
+        -0.1277,
+        -0.1763,
+        0.0172
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_3_02_R",
+      "parent": "toe_3_01_R",
+      "head": [
+        -0.1277,
+        -0.1763,
+        0.0172
+      ],
+      "tail": [
+        -0.1275,
+        -0.2036,
+        0.0172
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_4_01_R",
+      "parent": "forefoot_R",
+      "head": [
+        -0.143,
+        -0.1466,
+        0.0173
+      ],
+      "tail": [
+        -0.1434,
+        -0.1631,
+        0.0173
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_4_02_R",
+      "parent": "toe_4_01_R",
+      "head": [
+        -0.1434,
+        -0.1631,
+        0.0173
+      ],
+      "tail": [
+        -0.143,
+        -0.1878,
+        0.0173
+      ],
+      "connected": true
+    },
+    {
+      "name": "toe_5_01_R",
+      "parent": "forefoot_R",
+      "head": [
+        -0.1582,
+        -0.1423,
+        0.0174
+      ],
+      "tail": [
+        -0.1583,
+        -0.1546,
+        0.0174
+      ],
+      "connected": false
+    },
+    {
+      "name": "toe_5_02_R",
+      "parent": "toe_5_01_R",
+      "head": [
+        -0.1583,
+        -0.1546,
+        0.0174
+      ],
+      "tail": [
+        -0.157,
+        -0.1752,
+        0.0174
+      ],
+      "connected": true
+    }
   ],
   "dofs": {
-    "pelvis_anterior_tilt":          { "bone": "pelvis",          "world_axis": "X", "sign":  1, "min_deg": -45, "max_deg":  90, "order": 0 },
-    "pelvis_lateral_tilt":           { "bone": "pelvis",          "world_axis": "Y", "sign": -1, "min_deg": -35, "max_deg":  35, "order": 1 },
-    "pelvis_rotation_left":          { "bone": "pelvis",          "world_axis": "Z", "sign":  1, "min_deg": -90, "max_deg":  90, "order": 2 },
-
-    "lumbar_flexion":                { "bone": "spine_lumbar",    "world_axis": "X", "sign":  1, "min_deg": -30, "max_deg":  60, "order": 0 },
-    "lumbar_lateral_flexion_left":   { "bone": "spine_lumbar",    "world_axis": "Y", "sign":  1, "min_deg": -30, "max_deg":  30, "order": 1 },
-    "lumbar_rotation_left":          { "bone": "spine_lumbar",    "world_axis": "Z", "sign":  1, "min_deg": -20, "max_deg":  20, "order": 2 },
-
-    "thoracic_flexion":              { "bone": "spine_thoracic",  "world_axis": "X", "sign":  1, "min_deg": -25, "max_deg":  45, "order": 0 },
-    "thoracic_lateral_flexion_left": { "bone": "spine_thoracic",  "world_axis": "Y", "sign":  1, "min_deg": -25, "max_deg":  25, "order": 1 },
-    "thoracic_rotation_left":        { "bone": "spine_thoracic",  "world_axis": "Z", "sign":  1, "min_deg": -45, "max_deg":  45, "order": 2 },
-
-    "neck_flexion":                  { "bone": "neck",            "world_axis": "X", "sign":  1, "min_deg": -45, "max_deg":  50, "order": 0 },
-    "neck_lateral_flexion_left":     { "bone": "neck",            "world_axis": "Y", "sign":  1, "min_deg": -35, "max_deg":  35, "order": 1 },
-    "neck_rotation_left":            { "bone": "neck",            "world_axis": "Z", "sign":  1, "min_deg": -60, "max_deg":  60, "order": 2 },
-
-    "head_flexion":                  { "bone": "head",            "world_axis": "X", "sign":  1, "min_deg": -30, "max_deg":  30, "order": 0 },
-    "head_rotation_left":            { "bone": "head",            "world_axis": "Z", "sign":  1, "min_deg": -30, "max_deg":  30, "order": 2 },
-
-    "clavicle_elevation_L":          { "bone": "clavicle_L",      "world_axis": "Y", "sign": -1, "min_deg": -10, "max_deg":  35, "order": 0 },
-    "clavicle_protraction_L":        { "bone": "clavicle_L",      "world_axis": "Z", "sign": -1, "min_deg": -20, "max_deg":  25, "order": 1 },
-    "scapula_upward_rotation_L":     { "bone": "scapula_L",       "world_axis": "Y", "sign": -1, "min_deg": -10, "max_deg":  50, "order": 0 },
-
-    "clavicle_elevation_R":          { "bone": "clavicle_R",      "world_axis": "Y", "sign":  1, "min_deg": -10, "max_deg":  35, "order": 0 },
-    "clavicle_protraction_R":        { "bone": "clavicle_R",      "world_axis": "Z", "sign":  1, "min_deg": -20, "max_deg":  25, "order": 1 },
-    "scapula_upward_rotation_R":     { "bone": "scapula_R",       "world_axis": "Y", "sign":  1, "min_deg": -10, "max_deg":  50, "order": 0 },
-
-    "shoulder_flexion_L":            { "bone": "upper_arm_L",     "world_axis": "X", "sign": -1, "min_deg": -60, "max_deg": 180, "order": 0 },
-    "shoulder_abduction_L":          { "bone": "upper_arm_L",     "world_axis": "Y", "sign": -1, "min_deg": -45, "max_deg": 180, "order": 1 },
-    "shoulder_external_rotation_L":  { "bone": "upper_arm_L",     "world_axis": "Z", "sign":  1, "min_deg": -90, "max_deg": 100, "order": 2 },
-
-    "shoulder_flexion_R":            { "bone": "upper_arm_R",     "world_axis": "X", "sign": -1, "min_deg": -60, "max_deg": 180, "order": 0 },
-    "shoulder_abduction_R":          { "bone": "upper_arm_R",     "world_axis": "Y", "sign":  1, "min_deg": -45, "max_deg": 180, "order": 1 },
-    "shoulder_external_rotation_R":  { "bone": "upper_arm_R",     "world_axis": "Z", "sign": -1, "min_deg": -90, "max_deg": 100, "order": 2 },
-
-    "elbow_flexion_L":               { "bone": "forearm_L",       "world_axis": "X", "sign": -1, "min_deg":   0, "max_deg": 145, "order": 0 },
-    "forearm_pronation_L":           { "bone": "forearm_twist_L", "world_axis": "Z", "sign": -1, "min_deg": -90, "max_deg":  90, "order": 0 },
-    "wrist_flexion_L":               { "bone": "hand_L",          "world_axis": "Y", "sign":  1, "min_deg": -75, "max_deg":  80, "order": 0 },
-    "wrist_radial_deviation_L":      { "bone": "hand_L",          "world_axis": "X", "sign": -1, "min_deg": -35, "max_deg":  25, "order": 1 },
-
-    "elbow_flexion_R":               { "bone": "forearm_R",       "world_axis": "X", "sign": -1, "min_deg":   0, "max_deg": 145, "order": 0 },
-    "forearm_pronation_R":           { "bone": "forearm_twist_R", "world_axis": "Z", "sign":  1, "min_deg": -90, "max_deg":  90, "order": 0 },
-    "wrist_flexion_R":               { "bone": "hand_R",          "world_axis": "Y", "sign": -1, "min_deg": -75, "max_deg":  80, "order": 0 },
-    "wrist_radial_deviation_R":      { "bone": "hand_R",          "world_axis": "X", "sign": -1, "min_deg": -35, "max_deg":  25, "order": 1 },
-
-    "hip_flexion_L":                 { "bone": "thigh_L",         "world_axis": "X", "sign": -1, "min_deg": -30, "max_deg": 135, "order": 0 },
-    "hip_abduction_L":               { "bone": "thigh_L",         "world_axis": "Y", "sign": -1, "min_deg": -30, "max_deg":  50, "order": 1 },
-    "hip_external_rotation_L":       { "bone": "thigh_L",         "world_axis": "Z", "sign":  1, "min_deg": -45, "max_deg":  60, "order": 2 },
-
-    "hip_flexion_R":                 { "bone": "thigh_R",         "world_axis": "X", "sign": -1, "min_deg": -30, "max_deg": 135, "order": 0 },
-    "hip_abduction_R":               { "bone": "thigh_R",         "world_axis": "Y", "sign":  1, "min_deg": -30, "max_deg":  50, "order": 1 },
-    "hip_external_rotation_R":       { "bone": "thigh_R",         "world_axis": "Z", "sign": -1, "min_deg": -45, "max_deg":  60, "order": 2 },
-
-    "knee_flexion_L":                { "bone": "shin_L",          "world_axis": "X", "sign":  1, "min_deg":   0, "max_deg": 145, "order": 0 },
-    "knee_flexion_R":                { "bone": "shin_R",          "world_axis": "X", "sign":  1, "min_deg":   0, "max_deg": 145, "order": 0 },
-
-    "ankle_dorsiflexion_L":          { "bone": "foot_L",          "world_axis": "X", "sign": -1, "min_deg": -50, "max_deg":  40, "order": 0 },
-    "ankle_inversion_L":             { "bone": "foot_L",          "world_axis": "Y", "sign":  1, "min_deg": -25, "max_deg":  35, "order": 1 },
-    "toe_extension_L":               { "bone": "toes_L",          "world_axis": "X", "sign": -1, "min_deg": -30, "max_deg":  70, "order": 0 },
-
-    "ankle_dorsiflexion_R":          { "bone": "foot_R",          "world_axis": "X", "sign": -1, "min_deg": -50, "max_deg":  40, "order": 0 },
-    "ankle_inversion_R":             { "bone": "foot_R",          "world_axis": "Y", "sign": -1, "min_deg": -25, "max_deg":  35, "order": 1 },
-    "toe_extension_R":               { "bone": "toes_R",          "world_axis": "X", "sign": -1, "min_deg": -30, "max_deg":  70, "order": 0 }
+    "pelvis_anterior_tilt": {
+      "bone": "pelvis",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -45,
+      "max_deg": 90,
+      "order": 0
+    },
+    "pelvis_lateral_tilt": {
+      "bone": "pelvis",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -35,
+      "max_deg": 35,
+      "order": 1
+    },
+    "pelvis_rotation_left": {
+      "bone": "pelvis",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -90,
+      "max_deg": 90,
+      "order": 2
+    },
+    "lumbar_lower_flexion": {
+      "bone": "spine_lumbar_lower",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 35,
+      "order": 0
+    },
+    "lumbar_lower_lateral_flexion_left": {
+      "bone": "spine_lumbar_lower",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -18,
+      "max_deg": 18,
+      "order": 1
+    },
+    "lumbar_lower_rotation_left": {
+      "bone": "spine_lumbar_lower",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -12,
+      "max_deg": 12,
+      "order": 2
+    },
+    "lumbar_upper_flexion": {
+      "bone": "spine_lumbar_upper",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 35,
+      "order": 0
+    },
+    "lumbar_upper_lateral_flexion_left": {
+      "bone": "spine_lumbar_upper",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -18,
+      "max_deg": 18,
+      "order": 1
+    },
+    "lumbar_upper_rotation_left": {
+      "bone": "spine_lumbar_upper",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -12,
+      "max_deg": 12,
+      "order": 2
+    },
+    "thoracic_lower_flexion": {
+      "bone": "spine_thoracic_lower",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 25,
+      "order": 0
+    },
+    "thoracic_lower_lateral_flexion_left": {
+      "bone": "spine_thoracic_lower",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 15,
+      "order": 1
+    },
+    "thoracic_lower_rotation_left": {
+      "bone": "spine_thoracic_lower",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 20,
+      "order": 2
+    },
+    "thoracic_mid_flexion": {
+      "bone": "spine_thoracic_mid",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 25,
+      "order": 0
+    },
+    "thoracic_mid_lateral_flexion_left": {
+      "bone": "spine_thoracic_mid",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 15,
+      "order": 1
+    },
+    "thoracic_mid_rotation_left": {
+      "bone": "spine_thoracic_mid",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -22,
+      "max_deg": 22,
+      "order": 2
+    },
+    "thoracic_upper_flexion": {
+      "bone": "spine_thoracic_upper",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 25,
+      "order": 0
+    },
+    "thoracic_upper_lateral_flexion_left": {
+      "bone": "spine_thoracic_upper",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 15,
+      "order": 1
+    },
+    "thoracic_upper_rotation_left": {
+      "bone": "spine_thoracic_upper",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 20,
+      "order": 2
+    },
+    "neck_lower_flexion": {
+      "bone": "neck_lower",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 30,
+      "order": 0
+    },
+    "neck_lower_lateral_flexion_left": {
+      "bone": "neck_lower",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 20,
+      "order": 1
+    },
+    "neck_lower_rotation_left": {
+      "bone": "neck_lower",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -35,
+      "max_deg": 35,
+      "order": 2
+    },
+    "neck_upper_flexion": {
+      "bone": "neck_upper",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 30,
+      "order": 0
+    },
+    "neck_upper_lateral_flexion_left": {
+      "bone": "neck_upper",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 20,
+      "order": 1
+    },
+    "neck_upper_rotation_left": {
+      "bone": "neck_upper",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -35,
+      "max_deg": 35,
+      "order": 2
+    },
+    "head_flexion": {
+      "bone": "head",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -30,
+      "max_deg": 30,
+      "order": 0
+    },
+    "head_lateral_flexion_left": {
+      "bone": "head",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 20,
+      "order": 1
+    },
+    "head_rotation_left": {
+      "bone": "head",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -30,
+      "max_deg": 30,
+      "order": 2
+    },
+    "clavicle_elevation_L": {
+      "bone": "clavicle_L",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -10,
+      "max_deg": 35,
+      "order": 0
+    },
+    "clavicle_protraction_L": {
+      "bone": "clavicle_L",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "scapula_upward_rotation_L": {
+      "bone": "scapula_L",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -10,
+      "max_deg": 50,
+      "order": 0
+    },
+    "scapula_protraction_L": {
+      "bone": "scapula_L",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 25,
+      "order": 1
+    },
+    "shoulder_flexion_L": {
+      "bone": "upper_arm_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 180,
+      "order": 0
+    },
+    "shoulder_abduction_L": {
+      "bone": "upper_arm_L",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -45,
+      "max_deg": 180,
+      "order": 1
+    },
+    "shoulder_proximal_external_rotation_L": {
+      "bone": "upper_arm_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -60,
+      "max_deg": 70,
+      "order": 2
+    },
+    "upper_arm_twist_external_L": {
+      "bone": "upper_arm_twist_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -60,
+      "max_deg": 70,
+      "order": 0
+    },
+    "elbow_flexion_L": {
+      "bone": "forearm_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": 0,
+      "max_deg": 145,
+      "order": 0
+    },
+    "forearm_proximal_pronation_L": {
+      "bone": "forearm_L",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -45,
+      "max_deg": 45,
+      "order": 1
+    },
+    "forearm_distal_pronation_L": {
+      "bone": "forearm_twist_L",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -75,
+      "max_deg": 75,
+      "order": 0
+    },
+    "wrist_flexion_L": {
+      "bone": "hand_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -75,
+      "max_deg": 80,
+      "order": 0
+    },
+    "wrist_radial_deviation_L": {
+      "bone": "hand_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -35,
+      "max_deg": 25,
+      "order": 1
+    },
+    "palm_pinky_cup_L": {
+      "bone": "palm_pinky_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -10,
+      "max_deg": 35,
+      "order": 0
+    },
+    "thumb_cmc_flexion_L": {
+      "bone": "thumb_01_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 55,
+      "order": 0
+    },
+    "thumb_cmc_abduction_L": {
+      "bone": "thumb_01_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 50,
+      "order": 1
+    },
+    "thumb_cmc_opposition_L": {
+      "bone": "thumb_01_L",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 65,
+      "order": 2
+    },
+    "thumb_mcp_flexion_L": {
+      "bone": "thumb_02_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 75,
+      "order": 0
+    },
+    "thumb_ip_flexion_L": {
+      "bone": "thumb_03_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 85,
+      "order": 0
+    },
+    "index_mcp_flexion_L": {
+      "bone": "index_01_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -30,
+      "max_deg": 95,
+      "order": 0
+    },
+    "index_abduction_L": {
+      "bone": "index_01_L",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "index_pip_flexion_L": {
+      "bone": "index_02_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -12,
+      "max_deg": 110,
+      "order": 0
+    },
+    "index_dip_flexion_L": {
+      "bone": "index_03_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 85,
+      "order": 0
+    },
+    "middle_mcp_flexion_L": {
+      "bone": "middle_01_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -30,
+      "max_deg": 95,
+      "order": 0
+    },
+    "middle_abduction_L": {
+      "bone": "middle_01_L",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "middle_pip_flexion_L": {
+      "bone": "middle_02_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -12,
+      "max_deg": 110,
+      "order": 0
+    },
+    "middle_dip_flexion_L": {
+      "bone": "middle_03_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 85,
+      "order": 0
+    },
+    "ring_mcp_flexion_L": {
+      "bone": "ring_01_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -30,
+      "max_deg": 95,
+      "order": 0
+    },
+    "ring_abduction_L": {
+      "bone": "ring_01_L",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "ring_pip_flexion_L": {
+      "bone": "ring_02_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -12,
+      "max_deg": 110,
+      "order": 0
+    },
+    "ring_dip_flexion_L": {
+      "bone": "ring_03_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 85,
+      "order": 0
+    },
+    "pinky_mcp_flexion_L": {
+      "bone": "pinky_01_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -30,
+      "max_deg": 95,
+      "order": 0
+    },
+    "pinky_abduction_L": {
+      "bone": "pinky_01_L",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "pinky_pip_flexion_L": {
+      "bone": "pinky_02_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -12,
+      "max_deg": 110,
+      "order": 0
+    },
+    "pinky_dip_flexion_L": {
+      "bone": "pinky_03_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -15,
+      "max_deg": 85,
+      "order": 0
+    },
+    "hip_flexion_L": {
+      "bone": "thigh_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -30,
+      "max_deg": 135,
+      "order": 0
+    },
+    "hip_abduction_L": {
+      "bone": "thigh_L",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -30,
+      "max_deg": 50,
+      "order": 1
+    },
+    "hip_proximal_external_rotation_L": {
+      "bone": "thigh_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -35,
+      "max_deg": 45,
+      "order": 2
+    },
+    "thigh_twist_external_L": {
+      "bone": "thigh_twist_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -35,
+      "max_deg": 45,
+      "order": 0
+    },
+    "knee_flexion_L": {
+      "bone": "shin_L",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": 0,
+      "max_deg": 145,
+      "order": 0
+    },
+    "tibial_external_rotation_L": {
+      "bone": "shin_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 40,
+      "order": 1
+    },
+    "ankle_dorsiflexion_L": {
+      "bone": "hindfoot_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -50,
+      "max_deg": 40,
+      "order": 0
+    },
+    "ankle_inversion_L": {
+      "bone": "hindfoot_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 35,
+      "order": 1
+    },
+    "midfoot_arch_flexion_L": {
+      "bone": "midfoot_L",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 40,
+      "order": 0
+    },
+    "midfoot_supination_L": {
+      "bone": "midfoot_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 25,
+      "order": 1
+    },
+    "forefoot_dorsiflexion_L": {
+      "bone": "forefoot_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -35,
+      "max_deg": 65,
+      "order": 0
+    },
+    "forefoot_inversion_L": {
+      "bone": "forefoot_L",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 20,
+      "order": 1
+    },
+    "toe_1_01_extension_L": {
+      "bone": "toe_1_01_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_1_abduction_L": {
+      "bone": "toe_1_01_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_1_02_extension_L": {
+      "bone": "toe_1_02_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "toe_2_01_extension_L": {
+      "bone": "toe_2_01_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_2_abduction_L": {
+      "bone": "toe_2_01_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_2_02_extension_L": {
+      "bone": "toe_2_02_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "toe_3_01_extension_L": {
+      "bone": "toe_3_01_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_3_abduction_L": {
+      "bone": "toe_3_01_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_3_02_extension_L": {
+      "bone": "toe_3_02_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "toe_4_01_extension_L": {
+      "bone": "toe_4_01_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_4_abduction_L": {
+      "bone": "toe_4_01_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_4_02_extension_L": {
+      "bone": "toe_4_02_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "toe_5_01_extension_L": {
+      "bone": "toe_5_01_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_5_abduction_L": {
+      "bone": "toe_5_01_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_5_02_extension_L": {
+      "bone": "toe_5_02_L",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "clavicle_elevation_R": {
+      "bone": "clavicle_R",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -10,
+      "max_deg": 35,
+      "order": 0
+    },
+    "clavicle_protraction_R": {
+      "bone": "clavicle_R",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "scapula_upward_rotation_R": {
+      "bone": "scapula_R",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -10,
+      "max_deg": 50,
+      "order": 0
+    },
+    "scapula_protraction_R": {
+      "bone": "scapula_R",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 25,
+      "order": 1
+    },
+    "shoulder_flexion_R": {
+      "bone": "upper_arm_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 180,
+      "order": 0
+    },
+    "shoulder_abduction_R": {
+      "bone": "upper_arm_R",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -45,
+      "max_deg": 180,
+      "order": 1
+    },
+    "shoulder_proximal_external_rotation_R": {
+      "bone": "upper_arm_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 70,
+      "order": 2
+    },
+    "upper_arm_twist_external_R": {
+      "bone": "upper_arm_twist_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 70,
+      "order": 0
+    },
+    "elbow_flexion_R": {
+      "bone": "forearm_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": 0,
+      "max_deg": 145,
+      "order": 0
+    },
+    "forearm_proximal_pronation_R": {
+      "bone": "forearm_R",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -45,
+      "max_deg": 45,
+      "order": 1
+    },
+    "forearm_distal_pronation_R": {
+      "bone": "forearm_twist_R",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -75,
+      "max_deg": 75,
+      "order": 0
+    },
+    "wrist_flexion_R": {
+      "bone": "hand_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -75,
+      "max_deg": 80,
+      "order": 0
+    },
+    "wrist_radial_deviation_R": {
+      "bone": "hand_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -35,
+      "max_deg": 25,
+      "order": 1
+    },
+    "palm_pinky_cup_R": {
+      "bone": "palm_pinky_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -10,
+      "max_deg": 35,
+      "order": 0
+    },
+    "thumb_cmc_flexion_R": {
+      "bone": "thumb_01_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 55,
+      "order": 0
+    },
+    "thumb_cmc_abduction_R": {
+      "bone": "thumb_01_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 50,
+      "order": 1
+    },
+    "thumb_cmc_opposition_R": {
+      "bone": "thumb_01_R",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 65,
+      "order": 2
+    },
+    "thumb_mcp_flexion_R": {
+      "bone": "thumb_02_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -15,
+      "max_deg": 75,
+      "order": 0
+    },
+    "thumb_ip_flexion_R": {
+      "bone": "thumb_03_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 85,
+      "order": 0
+    },
+    "index_mcp_flexion_R": {
+      "bone": "index_01_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -30,
+      "max_deg": 95,
+      "order": 0
+    },
+    "index_abduction_R": {
+      "bone": "index_01_R",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "index_pip_flexion_R": {
+      "bone": "index_02_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -12,
+      "max_deg": 110,
+      "order": 0
+    },
+    "index_dip_flexion_R": {
+      "bone": "index_03_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -15,
+      "max_deg": 85,
+      "order": 0
+    },
+    "middle_mcp_flexion_R": {
+      "bone": "middle_01_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -30,
+      "max_deg": 95,
+      "order": 0
+    },
+    "middle_abduction_R": {
+      "bone": "middle_01_R",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "middle_pip_flexion_R": {
+      "bone": "middle_02_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -12,
+      "max_deg": 110,
+      "order": 0
+    },
+    "middle_dip_flexion_R": {
+      "bone": "middle_03_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -15,
+      "max_deg": 85,
+      "order": 0
+    },
+    "ring_mcp_flexion_R": {
+      "bone": "ring_01_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -30,
+      "max_deg": 95,
+      "order": 0
+    },
+    "ring_abduction_R": {
+      "bone": "ring_01_R",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "ring_pip_flexion_R": {
+      "bone": "ring_02_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -12,
+      "max_deg": 110,
+      "order": 0
+    },
+    "ring_dip_flexion_R": {
+      "bone": "ring_03_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -15,
+      "max_deg": 85,
+      "order": 0
+    },
+    "pinky_mcp_flexion_R": {
+      "bone": "pinky_01_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -30,
+      "max_deg": 95,
+      "order": 0
+    },
+    "pinky_abduction_R": {
+      "bone": "pinky_01_R",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "pinky_pip_flexion_R": {
+      "bone": "pinky_02_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -12,
+      "max_deg": 110,
+      "order": 0
+    },
+    "pinky_dip_flexion_R": {
+      "bone": "pinky_03_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -15,
+      "max_deg": 85,
+      "order": 0
+    },
+    "hip_flexion_R": {
+      "bone": "thigh_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -30,
+      "max_deg": 135,
+      "order": 0
+    },
+    "hip_abduction_R": {
+      "bone": "thigh_R",
+      "world_axis": "Y",
+      "sign": 1,
+      "min_deg": -30,
+      "max_deg": 50,
+      "order": 1
+    },
+    "hip_proximal_external_rotation_R": {
+      "bone": "thigh_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -35,
+      "max_deg": 45,
+      "order": 2
+    },
+    "thigh_twist_external_R": {
+      "bone": "thigh_twist_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -35,
+      "max_deg": 45,
+      "order": 0
+    },
+    "knee_flexion_R": {
+      "bone": "shin_R",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": 0,
+      "max_deg": 145,
+      "order": 0
+    },
+    "tibial_external_rotation_R": {
+      "bone": "shin_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 40,
+      "order": 1
+    },
+    "ankle_dorsiflexion_R": {
+      "bone": "hindfoot_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -50,
+      "max_deg": 40,
+      "order": 0
+    },
+    "ankle_inversion_R": {
+      "bone": "hindfoot_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 35,
+      "order": 1
+    },
+    "midfoot_arch_flexion_R": {
+      "bone": "midfoot_R",
+      "world_axis": "X",
+      "sign": 1,
+      "min_deg": -25,
+      "max_deg": 40,
+      "order": 0
+    },
+    "midfoot_supination_R": {
+      "bone": "midfoot_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 25,
+      "order": 1
+    },
+    "forefoot_dorsiflexion_R": {
+      "bone": "forefoot_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -35,
+      "max_deg": 65,
+      "order": 0
+    },
+    "forefoot_inversion_R": {
+      "bone": "forefoot_R",
+      "world_axis": "Y",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 20,
+      "order": 1
+    },
+    "toe_1_01_extension_R": {
+      "bone": "toe_1_01_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_1_abduction_R": {
+      "bone": "toe_1_01_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_1_02_extension_R": {
+      "bone": "toe_1_02_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "toe_2_01_extension_R": {
+      "bone": "toe_2_01_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_2_abduction_R": {
+      "bone": "toe_2_01_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_2_02_extension_R": {
+      "bone": "toe_2_02_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "toe_3_01_extension_R": {
+      "bone": "toe_3_01_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_3_abduction_R": {
+      "bone": "toe_3_01_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_3_02_extension_R": {
+      "bone": "toe_3_02_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "toe_4_01_extension_R": {
+      "bone": "toe_4_01_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_4_abduction_R": {
+      "bone": "toe_4_01_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_4_02_extension_R": {
+      "bone": "toe_4_02_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    },
+    "toe_5_01_extension_R": {
+      "bone": "toe_5_01_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -40,
+      "max_deg": 75,
+      "order": 0
+    },
+    "toe_5_abduction_R": {
+      "bone": "toe_5_01_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -25,
+      "max_deg": 25,
+      "order": 1
+    },
+    "toe_5_02_extension_R": {
+      "bone": "toe_5_02_R",
+      "world_axis": "X",
+      "sign": -1,
+      "min_deg": -60,
+      "max_deg": 30,
+      "order": 0
+    }
+  },
+  "macro_dofs": {
+    "lumbar_flexion": {
+      "min_deg": -30,
+      "max_deg": 60,
+      "targets": [
+        {
+          "dof": "lumbar_lower_flexion",
+          "ratio": 0.45
+        },
+        {
+          "dof": "lumbar_upper_flexion",
+          "ratio": 0.55
+        }
+      ]
+    },
+    "lumbar_lateral_flexion_left": {
+      "min_deg": -30,
+      "max_deg": 30,
+      "targets": [
+        {
+          "dof": "lumbar_lower_lateral_flexion_left",
+          "ratio": 0.45
+        },
+        {
+          "dof": "lumbar_upper_lateral_flexion_left",
+          "ratio": 0.55
+        }
+      ]
+    },
+    "lumbar_rotation_left": {
+      "min_deg": -20,
+      "max_deg": 20,
+      "targets": [
+        {
+          "dof": "lumbar_lower_rotation_left",
+          "ratio": 0.45
+        },
+        {
+          "dof": "lumbar_upper_rotation_left",
+          "ratio": 0.55
+        }
+      ]
+    },
+    "thoracic_flexion": {
+      "min_deg": -25,
+      "max_deg": 45,
+      "targets": [
+        {
+          "dof": "thoracic_lower_flexion",
+          "ratio": 0.3
+        },
+        {
+          "dof": "thoracic_mid_flexion",
+          "ratio": 0.4
+        },
+        {
+          "dof": "thoracic_upper_flexion",
+          "ratio": 0.3
+        }
+      ]
+    },
+    "thoracic_lateral_flexion_left": {
+      "min_deg": -25,
+      "max_deg": 25,
+      "targets": [
+        {
+          "dof": "thoracic_lower_lateral_flexion_left",
+          "ratio": 0.3
+        },
+        {
+          "dof": "thoracic_mid_lateral_flexion_left",
+          "ratio": 0.4
+        },
+        {
+          "dof": "thoracic_upper_lateral_flexion_left",
+          "ratio": 0.3
+        }
+      ]
+    },
+    "thoracic_rotation_left": {
+      "min_deg": -45,
+      "max_deg": 45,
+      "targets": [
+        {
+          "dof": "thoracic_lower_rotation_left",
+          "ratio": 0.3
+        },
+        {
+          "dof": "thoracic_mid_rotation_left",
+          "ratio": 0.4
+        },
+        {
+          "dof": "thoracic_upper_rotation_left",
+          "ratio": 0.3
+        }
+      ]
+    },
+    "neck_flexion": {
+      "min_deg": -45,
+      "max_deg": 50,
+      "targets": [
+        {
+          "dof": "neck_lower_flexion",
+          "ratio": 0.5
+        },
+        {
+          "dof": "neck_upper_flexion",
+          "ratio": 0.5
+        }
+      ]
+    },
+    "neck_lateral_flexion_left": {
+      "min_deg": -35,
+      "max_deg": 35,
+      "targets": [
+        {
+          "dof": "neck_lower_lateral_flexion_left",
+          "ratio": 0.5
+        },
+        {
+          "dof": "neck_upper_lateral_flexion_left",
+          "ratio": 0.5
+        }
+      ]
+    },
+    "neck_rotation_left": {
+      "min_deg": -60,
+      "max_deg": 60,
+      "targets": [
+        {
+          "dof": "neck_lower_rotation_left",
+          "ratio": 0.5
+        },
+        {
+          "dof": "neck_upper_rotation_left",
+          "ratio": 0.5
+        }
+      ]
+    },
+    "spine_flexion": {
+      "min_deg": -45,
+      "max_deg": 90,
+      "targets": [
+        {
+          "dof": "lumbar_lower_flexion",
+          "ratio": 0.2
+        },
+        {
+          "dof": "lumbar_upper_flexion",
+          "ratio": 0.25
+        },
+        {
+          "dof": "thoracic_lower_flexion",
+          "ratio": 0.15
+        },
+        {
+          "dof": "thoracic_mid_flexion",
+          "ratio": 0.22
+        },
+        {
+          "dof": "thoracic_upper_flexion",
+          "ratio": 0.18
+        }
+      ]
+    },
+    "spine_lateral_flexion_left": {
+      "min_deg": -45,
+      "max_deg": 45,
+      "targets": [
+        {
+          "dof": "lumbar_lower_lateral_flexion_left",
+          "ratio": 0.18
+        },
+        {
+          "dof": "lumbar_upper_lateral_flexion_left",
+          "ratio": 0.22
+        },
+        {
+          "dof": "thoracic_lower_lateral_flexion_left",
+          "ratio": 0.18
+        },
+        {
+          "dof": "thoracic_mid_lateral_flexion_left",
+          "ratio": 0.22
+        },
+        {
+          "dof": "thoracic_upper_lateral_flexion_left",
+          "ratio": 0.2
+        }
+      ]
+    },
+    "spine_rotation_left": {
+      "min_deg": -55,
+      "max_deg": 55,
+      "targets": [
+        {
+          "dof": "lumbar_lower_rotation_left",
+          "ratio": 0.12
+        },
+        {
+          "dof": "lumbar_upper_rotation_left",
+          "ratio": 0.14
+        },
+        {
+          "dof": "thoracic_lower_rotation_left",
+          "ratio": 0.22
+        },
+        {
+          "dof": "thoracic_mid_rotation_left",
+          "ratio": 0.3
+        },
+        {
+          "dof": "thoracic_upper_rotation_left",
+          "ratio": 0.22
+        }
+      ]
+    },
+    "shoulder_external_rotation_L": {
+      "min_deg": -90,
+      "max_deg": 100,
+      "targets": [
+        {
+          "dof": "shoulder_proximal_external_rotation_L",
+          "ratio": 0.5
+        },
+        {
+          "dof": "upper_arm_twist_external_L",
+          "ratio": 0.5
+        }
+      ]
+    },
+    "forearm_pronation_L": {
+      "min_deg": -90,
+      "max_deg": 90,
+      "targets": [
+        {
+          "dof": "forearm_proximal_pronation_L",
+          "ratio": 0.3
+        },
+        {
+          "dof": "forearm_distal_pronation_L",
+          "ratio": 0.7
+        }
+      ]
+    },
+    "hip_external_rotation_L": {
+      "min_deg": -45,
+      "max_deg": 60,
+      "targets": [
+        {
+          "dof": "hip_proximal_external_rotation_L",
+          "ratio": 0.55
+        },
+        {
+          "dof": "thigh_twist_external_L",
+          "ratio": 0.45
+        }
+      ]
+    },
+    "hand_grip_L": {
+      "min_deg": -10,
+      "max_deg": 90,
+      "targets": [
+        {
+          "dof": "palm_pinky_cup_L",
+          "ratio": 0.22
+        },
+        {
+          "dof": "thumb_cmc_flexion_L",
+          "ratio": 0.38
+        },
+        {
+          "dof": "thumb_cmc_opposition_L",
+          "ratio": 0.5
+        },
+        {
+          "dof": "thumb_mcp_flexion_L",
+          "ratio": 0.55
+        },
+        {
+          "dof": "thumb_ip_flexion_L",
+          "ratio": 0.65
+        },
+        {
+          "dof": "index_mcp_flexion_L",
+          "ratio": 0.85
+        },
+        {
+          "dof": "middle_mcp_flexion_L",
+          "ratio": 0.9
+        },
+        {
+          "dof": "ring_mcp_flexion_L",
+          "ratio": 0.95
+        },
+        {
+          "dof": "pinky_mcp_flexion_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "index_pip_flexion_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "middle_pip_flexion_L",
+          "ratio": 1.05
+        },
+        {
+          "dof": "ring_pip_flexion_L",
+          "ratio": 1.05
+        },
+        {
+          "dof": "pinky_pip_flexion_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "index_dip_flexion_L",
+          "ratio": 0.7
+        },
+        {
+          "dof": "middle_dip_flexion_L",
+          "ratio": 0.72
+        },
+        {
+          "dof": "ring_dip_flexion_L",
+          "ratio": 0.72
+        },
+        {
+          "dof": "pinky_dip_flexion_L",
+          "ratio": 0.68
+        }
+      ]
+    },
+    "hand_spread_L": {
+      "min_deg": -15,
+      "max_deg": 25,
+      "targets": [
+        {
+          "dof": "thumb_cmc_abduction_L",
+          "ratio": 0.8
+        },
+        {
+          "dof": "index_abduction_L",
+          "ratio": -0.65
+        },
+        {
+          "dof": "middle_abduction_L",
+          "ratio": -0.1
+        },
+        {
+          "dof": "ring_abduction_L",
+          "ratio": 0.45
+        },
+        {
+          "dof": "pinky_abduction_L",
+          "ratio": 0.9
+        }
+      ]
+    },
+    "foot_arch_dome_L": {
+      "min_deg": -20,
+      "max_deg": 35,
+      "targets": [
+        {
+          "dof": "midfoot_arch_flexion_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "midfoot_supination_L",
+          "ratio": 0.35
+        },
+        {
+          "dof": "forefoot_dorsiflexion_L",
+          "ratio": 0.85
+        },
+        {
+          "dof": "ankle_inversion_L",
+          "ratio": 0.25
+        }
+      ]
+    },
+    "toe_extension_L": {
+      "min_deg": -30,
+      "max_deg": 70,
+      "targets": [
+        {
+          "dof": "toe_1_01_extension_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_1_02_extension_L",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_2_01_extension_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_2_02_extension_L",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_3_01_extension_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_3_02_extension_L",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_4_01_extension_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_4_02_extension_L",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_5_01_extension_L",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_5_02_extension_L",
+          "ratio": 0.25
+        }
+      ]
+    },
+    "toe_curl_L": {
+      "min_deg": -25,
+      "max_deg": 55,
+      "targets": [
+        {
+          "dof": "toe_1_01_extension_L",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_1_02_extension_L",
+          "ratio": -0.95
+        },
+        {
+          "dof": "toe_2_01_extension_L",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_2_02_extension_L",
+          "ratio": -0.95
+        },
+        {
+          "dof": "toe_3_01_extension_L",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_3_02_extension_L",
+          "ratio": -0.95
+        },
+        {
+          "dof": "toe_4_01_extension_L",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_4_02_extension_L",
+          "ratio": -0.95
+        },
+        {
+          "dof": "toe_5_01_extension_L",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_5_02_extension_L",
+          "ratio": -0.95
+        }
+      ]
+    },
+    "toe_splay_L": {
+      "min_deg": -15,
+      "max_deg": 25,
+      "targets": [
+        {
+          "dof": "toe_1_abduction_L",
+          "ratio": -0.9
+        },
+        {
+          "dof": "toe_2_abduction_L",
+          "ratio": -0.15
+        },
+        {
+          "dof": "toe_3_abduction_L",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_4_abduction_L",
+          "ratio": 0.6
+        },
+        {
+          "dof": "toe_5_abduction_L",
+          "ratio": 0.95
+        }
+      ]
+    },
+    "shoulder_external_rotation_R": {
+      "min_deg": -90,
+      "max_deg": 100,
+      "targets": [
+        {
+          "dof": "shoulder_proximal_external_rotation_R",
+          "ratio": 0.5
+        },
+        {
+          "dof": "upper_arm_twist_external_R",
+          "ratio": 0.5
+        }
+      ]
+    },
+    "forearm_pronation_R": {
+      "min_deg": -90,
+      "max_deg": 90,
+      "targets": [
+        {
+          "dof": "forearm_proximal_pronation_R",
+          "ratio": 0.3
+        },
+        {
+          "dof": "forearm_distal_pronation_R",
+          "ratio": 0.7
+        }
+      ]
+    },
+    "hip_external_rotation_R": {
+      "min_deg": -45,
+      "max_deg": 60,
+      "targets": [
+        {
+          "dof": "hip_proximal_external_rotation_R",
+          "ratio": 0.55
+        },
+        {
+          "dof": "thigh_twist_external_R",
+          "ratio": 0.45
+        }
+      ]
+    },
+    "hand_grip_R": {
+      "min_deg": -10,
+      "max_deg": 90,
+      "targets": [
+        {
+          "dof": "palm_pinky_cup_R",
+          "ratio": 0.22
+        },
+        {
+          "dof": "thumb_cmc_flexion_R",
+          "ratio": 0.38
+        },
+        {
+          "dof": "thumb_cmc_opposition_R",
+          "ratio": 0.5
+        },
+        {
+          "dof": "thumb_mcp_flexion_R",
+          "ratio": 0.55
+        },
+        {
+          "dof": "thumb_ip_flexion_R",
+          "ratio": 0.65
+        },
+        {
+          "dof": "index_mcp_flexion_R",
+          "ratio": 0.85
+        },
+        {
+          "dof": "middle_mcp_flexion_R",
+          "ratio": 0.9
+        },
+        {
+          "dof": "ring_mcp_flexion_R",
+          "ratio": 0.95
+        },
+        {
+          "dof": "pinky_mcp_flexion_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "index_pip_flexion_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "middle_pip_flexion_R",
+          "ratio": 1.05
+        },
+        {
+          "dof": "ring_pip_flexion_R",
+          "ratio": 1.05
+        },
+        {
+          "dof": "pinky_pip_flexion_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "index_dip_flexion_R",
+          "ratio": 0.7
+        },
+        {
+          "dof": "middle_dip_flexion_R",
+          "ratio": 0.72
+        },
+        {
+          "dof": "ring_dip_flexion_R",
+          "ratio": 0.72
+        },
+        {
+          "dof": "pinky_dip_flexion_R",
+          "ratio": 0.68
+        }
+      ]
+    },
+    "hand_spread_R": {
+      "min_deg": -15,
+      "max_deg": 25,
+      "targets": [
+        {
+          "dof": "thumb_cmc_abduction_R",
+          "ratio": 0.8
+        },
+        {
+          "dof": "index_abduction_R",
+          "ratio": -0.65
+        },
+        {
+          "dof": "middle_abduction_R",
+          "ratio": -0.1
+        },
+        {
+          "dof": "ring_abduction_R",
+          "ratio": 0.45
+        },
+        {
+          "dof": "pinky_abduction_R",
+          "ratio": 0.9
+        }
+      ]
+    },
+    "foot_arch_dome_R": {
+      "min_deg": -20,
+      "max_deg": 35,
+      "targets": [
+        {
+          "dof": "midfoot_arch_flexion_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "midfoot_supination_R",
+          "ratio": 0.35
+        },
+        {
+          "dof": "forefoot_dorsiflexion_R",
+          "ratio": 0.85
+        },
+        {
+          "dof": "ankle_inversion_R",
+          "ratio": 0.25
+        }
+      ]
+    },
+    "toe_extension_R": {
+      "min_deg": -30,
+      "max_deg": 70,
+      "targets": [
+        {
+          "dof": "toe_1_01_extension_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_1_02_extension_R",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_2_01_extension_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_2_02_extension_R",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_3_01_extension_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_3_02_extension_R",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_4_01_extension_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_4_02_extension_R",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_5_01_extension_R",
+          "ratio": 1.0
+        },
+        {
+          "dof": "toe_5_02_extension_R",
+          "ratio": 0.25
+        }
+      ]
+    },
+    "toe_curl_R": {
+      "min_deg": -25,
+      "max_deg": 55,
+      "targets": [
+        {
+          "dof": "toe_1_01_extension_R",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_1_02_extension_R",
+          "ratio": -0.95
+        },
+        {
+          "dof": "toe_2_01_extension_R",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_2_02_extension_R",
+          "ratio": -0.95
+        },
+        {
+          "dof": "toe_3_01_extension_R",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_3_02_extension_R",
+          "ratio": -0.95
+        },
+        {
+          "dof": "toe_4_01_extension_R",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_4_02_extension_R",
+          "ratio": -0.95
+        },
+        {
+          "dof": "toe_5_01_extension_R",
+          "ratio": -0.55
+        },
+        {
+          "dof": "toe_5_02_extension_R",
+          "ratio": -0.95
+        }
+      ]
+    },
+    "toe_splay_R": {
+      "min_deg": -15,
+      "max_deg": 25,
+      "targets": [
+        {
+          "dof": "toe_1_abduction_R",
+          "ratio": -0.9
+        },
+        {
+          "dof": "toe_2_abduction_R",
+          "ratio": -0.15
+        },
+        {
+          "dof": "toe_3_abduction_R",
+          "ratio": 0.25
+        },
+        {
+          "dof": "toe_4_abduction_R",
+          "ratio": 0.6
+        },
+        {
+          "dof": "toe_5_abduction_R",
+          "ratio": 0.95
+        }
+      ]
+    }
+  },
+  "ik_dofs": {
+    "foot_roll_L": {
+      "side": "L",
+      "type": "foot_roll",
+      "min_deg": -25,
+      "max_deg": 65
+    },
+    "foot_roll_R": {
+      "side": "R",
+      "type": "foot_roll",
+      "min_deg": -25,
+      "max_deg": 65
+    }
   },
   "coupled_rhythms": [
     {
       "name": "scapulohumeral_rhythm_L",
-      "drivers": ["shoulder_flexion_L", "shoulder_abduction_L"],
+      "drivers": [
+        "shoulder_flexion_L",
+        "shoulder_abduction_L"
+      ],
       "threshold_deg": 30,
       "targets": [
-        { "dof": "clavicle_elevation_L",      "ratio": 0.14 },
-        { "dof": "scapula_upward_rotation_L", "ratio": 0.18 }
+        {
+          "dof": "clavicle_elevation_L",
+          "ratio": 0.14
+        },
+        {
+          "dof": "scapula_upward_rotation_L",
+          "ratio": 0.18
+        }
       ],
       "subtract_from_abduction": false
     },
     {
       "name": "scapulohumeral_rhythm_R",
-      "drivers": ["shoulder_flexion_R", "shoulder_abduction_R"],
+      "drivers": [
+        "shoulder_flexion_R",
+        "shoulder_abduction_R"
+      ],
       "threshold_deg": 30,
       "targets": [
-        { "dof": "clavicle_elevation_R",      "ratio": 0.14 },
-        { "dof": "scapula_upward_rotation_R", "ratio": 0.18 }
+        {
+          "dof": "clavicle_elevation_R",
+          "ratio": 0.14
+        },
+        {
+          "dof": "scapula_upward_rotation_R",
+          "ratio": 0.18
+        }
       ],
       "subtract_from_abduction": false
     }
   ],
+  "biomechanics": {
+    "patellar_glide": {
+      "arc_ratio": 0.62,
+      "pitch_ratio": 0.68,
+      "lateral_track_m": 0.003
+    },
+    "screw_home": {
+      "unlock_range_deg": 30.0,
+      "open_chain_internal_deg": 8.0,
+      "closed_chain_femoral_deg": 6.0
+    },
+    "foot_contact_geometry": {
+      "heel_offset_y": 0.053,
+      "ball_offset_y": -0.127,
+      "toe_tip_offset_y": -0.201,
+      "sole_z": 0.0
+    }
+  },
   "muscle_zones": [
-    { "id": "deltoid_L",            "label": "Left Deltoid",            "bone": "upper_arm_L",    "material": "mat_muscle_deltoid_L" },
-    { "id": "deltoid_R",            "label": "Right Deltoid",           "bone": "upper_arm_R",    "material": "mat_muscle_deltoid_R" },
-    { "id": "biceps_L",             "label": "Left Biceps",             "bone": "upper_arm_L",    "material": "mat_muscle_biceps_L" },
-    { "id": "biceps_R",             "label": "Right Biceps",            "bone": "upper_arm_R",    "material": "mat_muscle_biceps_R" },
-    { "id": "triceps_L",            "label": "Left Triceps",            "bone": "upper_arm_L",    "material": "mat_muscle_triceps_L" },
-    { "id": "triceps_R",            "label": "Right Triceps",           "bone": "upper_arm_R",    "material": "mat_muscle_triceps_R" },
-    { "id": "pectoralis_L",         "label": "Left Pectoralis Major",   "bone": "spine_thoracic", "material": "mat_muscle_pectoralis_L" },
-    { "id": "pectoralis_R",         "label": "Right Pectoralis Major",  "bone": "spine_thoracic", "material": "mat_muscle_pectoralis_R" },
-    { "id": "trapezius_upper_L",    "label": "Left Upper Trapezius",    "bone": "clavicle_L",     "material": "mat_muscle_trapezius_upper_L" },
-    { "id": "trapezius_upper_R",    "label": "Right Upper Trapezius",   "bone": "clavicle_R",     "material": "mat_muscle_trapezius_upper_R" },
-    { "id": "latissimus_L",         "label": "Left Latissimus Dorsi",   "bone": "spine_thoracic", "material": "mat_muscle_latissimus_L" },
-    { "id": "latissimus_R",         "label": "Right Latissimus Dorsi",  "bone": "spine_thoracic", "material": "mat_muscle_latissimus_R" },
-    { "id": "serratus_L",           "label": "Left Serratus Anterior",  "bone": "spine_thoracic", "material": "mat_muscle_serratus_L" },
-    { "id": "serratus_R",           "label": "Right Serratus Anterior", "bone": "spine_thoracic", "material": "mat_muscle_serratus_R" },
-    { "id": "abdominals",           "label": "Core / Abdominals",       "bone": "spine_lumbar",   "material": "mat_muscle_abdominals" },
-    { "id": "erector_spinae",       "label": "Erector Spinae",          "bone": "spine_lumbar",   "material": "mat_muscle_erector_spinae" },
-    { "id": "gluteus_maximus_L",    "label": "Left Gluteus Maximus",    "bone": "pelvis",         "material": "mat_muscle_gluteus_maximus_L" },
-    { "id": "gluteus_maximus_R",    "label": "Right Gluteus Maximus",   "bone": "pelvis",         "material": "mat_muscle_gluteus_maximus_R" },
-    { "id": "quadriceps_L",         "label": "Left Quadriceps",         "bone": "thigh_L",        "material": "mat_muscle_quadriceps_L" },
-    { "id": "quadriceps_R",         "label": "Right Quadriceps",        "bone": "thigh_R",        "material": "mat_muscle_quadriceps_R" },
-    { "id": "hamstrings_L",         "label": "Left Hamstrings",         "bone": "thigh_L",        "material": "mat_muscle_hamstrings_L" },
-    { "id": "hamstrings_R",         "label": "Right Hamstrings",        "bone": "thigh_R",        "material": "mat_muscle_hamstrings_R" },
-    { "id": "calves_L",             "label": "Left Calves",             "bone": "shin_L",         "material": "mat_muscle_calves_L" },
-    { "id": "calves_R",             "label": "Right Calves",            "bone": "shin_R",         "material": "mat_muscle_calves_R" }
+    {
+      "id": "deltoid_L",
+      "label": "Left Deltoid",
+      "group": "Shoulders & Arms",
+      "bone": "upper_arm_L",
+      "material": "mat_muscle_deltoid_L"
+    },
+    {
+      "id": "deltoid_R",
+      "label": "Right Deltoid",
+      "group": "Shoulders & Arms",
+      "bone": "upper_arm_R",
+      "material": "mat_muscle_deltoid_R"
+    },
+    {
+      "id": "biceps_L",
+      "label": "Left Biceps",
+      "group": "Shoulders & Arms",
+      "bone": "upper_arm_L",
+      "material": "mat_muscle_biceps_L"
+    },
+    {
+      "id": "biceps_R",
+      "label": "Right Biceps",
+      "group": "Shoulders & Arms",
+      "bone": "upper_arm_R",
+      "material": "mat_muscle_biceps_R"
+    },
+    {
+      "id": "triceps_L",
+      "label": "Left Triceps",
+      "group": "Shoulders & Arms",
+      "bone": "upper_arm_L",
+      "material": "mat_muscle_triceps_L"
+    },
+    {
+      "id": "triceps_R",
+      "label": "Right Triceps",
+      "group": "Shoulders & Arms",
+      "bone": "upper_arm_R",
+      "material": "mat_muscle_triceps_R"
+    },
+    {
+      "id": "forearm_flexors_L",
+      "label": "Left Forearm Flexors",
+      "group": "Shoulders & Arms",
+      "bone": "forearm_L",
+      "material": "mat_muscle_forearm_flexors_L"
+    },
+    {
+      "id": "forearm_flexors_R",
+      "label": "Right Forearm Flexors",
+      "group": "Shoulders & Arms",
+      "bone": "forearm_R",
+      "material": "mat_muscle_forearm_flexors_R"
+    },
+    {
+      "id": "trapezius_upper_L",
+      "label": "Left Upper Trapezius",
+      "group": "Chest & Back",
+      "bone": "clavicle_L",
+      "material": "mat_muscle_trapezius_upper_L"
+    },
+    {
+      "id": "trapezius_upper_R",
+      "label": "Right Upper Trapezius",
+      "group": "Chest & Back",
+      "bone": "clavicle_R",
+      "material": "mat_muscle_trapezius_upper_R"
+    },
+    {
+      "id": "pectoralis_L",
+      "label": "Left Pectoralis Major",
+      "group": "Chest & Back",
+      "bone": "spine_thoracic_mid",
+      "material": "mat_muscle_pectoralis_L"
+    },
+    {
+      "id": "pectoralis_R",
+      "label": "Right Pectoralis Major",
+      "group": "Chest & Back",
+      "bone": "spine_thoracic_mid",
+      "material": "mat_muscle_pectoralis_R"
+    },
+    {
+      "id": "latissimus_L",
+      "label": "Left Latissimus Dorsi",
+      "group": "Chest & Back",
+      "bone": "spine_thoracic_lower",
+      "material": "mat_muscle_latissimus_L"
+    },
+    {
+      "id": "latissimus_R",
+      "label": "Right Latissimus Dorsi",
+      "group": "Chest & Back",
+      "bone": "spine_thoracic_lower",
+      "material": "mat_muscle_latissimus_R"
+    },
+    {
+      "id": "serratus_L",
+      "label": "Left Serratus Anterior",
+      "group": "Chest & Back",
+      "bone": "spine_thoracic_mid",
+      "material": "mat_muscle_serratus_L"
+    },
+    {
+      "id": "serratus_R",
+      "label": "Right Serratus Anterior",
+      "group": "Chest & Back",
+      "bone": "spine_thoracic_mid",
+      "material": "mat_muscle_serratus_R"
+    },
+    {
+      "id": "abdominals",
+      "label": "Core / Abdominals",
+      "group": "Core & Spine",
+      "bone": "spine_lumbar_upper",
+      "material": "mat_muscle_abdominals"
+    },
+    {
+      "id": "erector_spinae",
+      "label": "Erector Spinae",
+      "group": "Core & Spine",
+      "bone": "spine_lumbar_upper",
+      "material": "mat_muscle_erector_spinae"
+    },
+    {
+      "id": "obliques_L",
+      "label": "Left Obliques",
+      "group": "Core & Spine",
+      "bone": "spine_lumbar_upper",
+      "material": "mat_muscle_obliques_L"
+    },
+    {
+      "id": "obliques_R",
+      "label": "Right Obliques",
+      "group": "Core & Spine",
+      "bone": "spine_lumbar_upper",
+      "material": "mat_muscle_obliques_R"
+    },
+    {
+      "id": "gluteus_maximus_L",
+      "label": "Left Gluteus Maximus",
+      "group": "Hips & Thighs",
+      "bone": "pelvis",
+      "material": "mat_muscle_gluteus_maximus_L"
+    },
+    {
+      "id": "gluteus_maximus_R",
+      "label": "Right Gluteus Maximus",
+      "group": "Hips & Thighs",
+      "bone": "pelvis",
+      "material": "mat_muscle_gluteus_maximus_R"
+    },
+    {
+      "id": "gluteus_medius_L",
+      "label": "Left Gluteus Medius",
+      "group": "Hips & Thighs",
+      "bone": "pelvis",
+      "material": "mat_muscle_gluteus_medius_L"
+    },
+    {
+      "id": "gluteus_medius_R",
+      "label": "Right Gluteus Medius",
+      "group": "Hips & Thighs",
+      "bone": "pelvis",
+      "material": "mat_muscle_gluteus_medius_R"
+    },
+    {
+      "id": "quadriceps_L",
+      "label": "Left Quadriceps",
+      "group": "Hips & Thighs",
+      "bone": "thigh_L",
+      "material": "mat_muscle_quadriceps_L"
+    },
+    {
+      "id": "quadriceps_R",
+      "label": "Right Quadriceps",
+      "group": "Hips & Thighs",
+      "bone": "thigh_R",
+      "material": "mat_muscle_quadriceps_R"
+    },
+    {
+      "id": "hamstrings_L",
+      "label": "Left Hamstrings",
+      "group": "Hips & Thighs",
+      "bone": "thigh_L",
+      "material": "mat_muscle_hamstrings_L"
+    },
+    {
+      "id": "hamstrings_R",
+      "label": "Right Hamstrings",
+      "group": "Hips & Thighs",
+      "bone": "thigh_R",
+      "material": "mat_muscle_hamstrings_R"
+    },
+    {
+      "id": "calves_L",
+      "label": "Left Calves",
+      "group": "Lower Leg & Foot",
+      "bone": "shin_L",
+      "material": "mat_muscle_calves_L"
+    },
+    {
+      "id": "calves_R",
+      "label": "Right Calves",
+      "group": "Lower Leg & Foot",
+      "bone": "shin_R",
+      "material": "mat_muscle_calves_R"
+    },
+    {
+      "id": "tibialis_anterior_L",
+      "label": "Left Tibialis Anterior",
+      "group": "Lower Leg & Foot",
+      "bone": "shin_L",
+      "material": "mat_muscle_tibialis_anterior_L"
+    },
+    {
+      "id": "tibialis_anterior_R",
+      "label": "Right Tibialis Anterior",
+      "group": "Lower Leg & Foot",
+      "bone": "shin_R",
+      "material": "mat_muscle_tibialis_anterior_R"
+    },
+    {
+      "id": "foot_intrinsics_L",
+      "label": "Left Foot Intrinsics",
+      "group": "Lower Leg & Foot",
+      "bone": "midfoot_L",
+      "material": "mat_muscle_foot_intrinsics_L"
+    },
+    {
+      "id": "foot_intrinsics_R",
+      "label": "Right Foot Intrinsics",
+      "group": "Lower Leg & Foot",
+      "bone": "midfoot_R",
+      "material": "mat_muscle_foot_intrinsics_R"
+    }
   ]
 }
