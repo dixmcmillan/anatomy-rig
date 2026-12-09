@@ -115,8 +115,9 @@ def sample_motion_at(
         vb = ik_b.get(name, 0.0)
         ik_vals[name] = va * (1.0 - w) + vb * w
 
-    # Apply coupled rhythms (e.g., scapulohumeral rhythm) unless explicitly set in either endpoint
+    # Apply coupled rhythms (e.g., plane-aware scapulohumeral rhythms), taking the max per target across triggered rhythms
     dofs_spec = rig_schema["dofs"]
+    rhythm_targets: dict[str, float] = {}
     for rhythm in rig_schema.get("coupled_rhythms", []):
         max_drv = max((micro_vals.get(drv, 0.0) for drv in rhythm.get("drivers", [])), default=0.0)
         thresh = float(rhythm.get("threshold_deg", 0.0))
@@ -126,8 +127,12 @@ def sample_motion_at(
                 tdof = tgt["dof"]
                 if tdof not in all_micro_keys:
                     val = excess * float(tgt["ratio"])
-                    spec = dofs_spec[tdof]
-                    micro_vals[tdof] = max(spec["min_deg"], min(spec["max_deg"], val))
+                    if tdof not in rhythm_targets or abs(val) > abs(rhythm_targets[tdof]):
+                        rhythm_targets[tdof] = val
+
+    for tdof, val in rhythm_targets.items():
+        spec = dofs_spec[tdof]
+        micro_vals[tdof] = max(spec["min_deg"], min(spec["max_deg"], val))
 
     off_a = Vector(a.get("pelvis_offset_m", [0.0, 0.0, 0.0]))
     off_b = Vector(b.get("pelvis_offset_m", [0.0, 0.0, 0.0]))
@@ -294,6 +299,53 @@ def apply_patellar_glide(
         patella_pb.location = r_pat_rest.inverted() @ delta
         pitch = pitch_ratio * theta
         patella_pb.rotation_quaternion = (r_pat_rest.inverted() @ Matrix.Rotation(pitch, 3, "X") @ r_pat_rest).to_quaternion()
+
+
+def apply_pose_space_correctives(
+    arm_obj: bpy.types.Object,
+    fig_obj: bpy.types.Object,
+    micro_vals: dict[str, float],
+) -> None:
+    """Drive pose-space corrective shape keys from solved shoulder, hip, and knee angles."""
+    shape_keys = fig_obj.data.shape_keys
+    if shape_keys is None:
+        return
+    key_blocks = shape_keys.key_blocks
+
+    pelvis_pb = arm_obj.pose.bones["pelvis"]
+    r_pelvis_world = pelvis_pb.matrix.to_3x3() @ pelvis_pb.bone.matrix_local.to_3x3().inverted()
+
+    for side in ("L", "R"):
+        flex = max(0.0, micro_vals.get(f"shoulder_flexion_{side}", 0.0))
+        abd = max(0.0, micro_vals.get(f"shoulder_abduction_{side}", 0.0))
+        w_elev = smoothstep((max(flex, abd) - 55.0) / 115.0)
+        denom = flex * flex + abd * abd
+        if denom > 1e-4:
+            w_flex = w_elev * (flex * flex / denom)
+            w_abd = w_elev * (abd * abd / denom)
+        else:
+            w_flex = 0.0
+            w_abd = 0.0
+        if f"psd_shoulder_flex_{side}" in key_blocks:
+            key_blocks[f"psd_shoulder_flex_{side}"].value = w_flex
+        if f"psd_shoulder_abd_{side}" in key_blocks:
+            key_blocks[f"psd_shoulder_abd_{side}"].value = w_abd
+
+        thigh_pb = arm_obj.pose.bones[f"thigh_{side}"]
+        thigh_twist_pb = arm_obj.pose.bones[f"thigh_twist_{side}"]
+        shin_pb = arm_obj.pose.bones[f"shin_{side}"]
+
+        u_thigh_full = (thigh_twist_pb.tail - thigh_pb.head).normalized()
+        u_local = r_pelvis_world.inverted() @ u_thigh_full
+        hip_deg = max(0.0, math.degrees(math.atan2(-u_local.y, -u_local.z)))
+        if f"psd_hip_flex_{side}" in key_blocks:
+            key_blocks[f"psd_hip_flex_{side}"].value = smoothstep((hip_deg - 45.0) / 70.0)
+
+        u_th = (thigh_twist_pb.tail - thigh_twist_pb.head).normalized()
+        u_sh = (shin_pb.tail - shin_pb.head).normalized()
+        knee_deg = math.degrees(max(0.0, u_th.angle(u_sh)))
+        if f"psd_knee_flex_{side}" in key_blocks:
+            key_blocks[f"psd_knee_flex_{side}"].value = smoothstep((knee_deg - 45.0) / 75.0)
 
 
 def apply_pose(
@@ -548,10 +600,15 @@ def compile_single_motion(
     bpy.context.view_layer.objects.active = arm_obj
     arm_obj.select_set(True)
 
-    # Fresh action for this clip
+    # Fresh action for this clip (plus matching morph action merged in ACTIVE_ACTIONS glTF export)
     action = bpy.data.actions.new(name=motion_id)
     arm_obj.animation_data_create()
     arm_obj.animation_data.action = action
+
+    fig_obj = bpy.data.objects.get("AnatomyFigure")
+    if fig_obj and fig_obj.data.shape_keys:
+        fig_obj.data.shape_keys.animation_data_create()
+        fig_obj.data.shape_keys.animation_data.action = bpy.data.actions.new(name=f"{motion_id}_morph")
 
     rest_anchors = compute_rest_foot_anchors(arm_obj)
 
@@ -605,6 +662,11 @@ def compile_single_motion(
             pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
             if pb.name in ("pelvis", "patella_L", "patella_R"):
                 pb.keyframe_insert(data_path="location", frame=frame)
+        if fig_obj and fig_obj.data.shape_keys:
+            apply_pose_space_correctives(arm_obj, fig_obj, dof_vals)
+            for kb in fig_obj.data.shape_keys.key_blocks:
+                if kb.name != "Basis":
+                    kb.keyframe_insert(data_path="value", frame=frame)
 
     glb_path = out_dir / f"{motion_id}.glb"
     bpy.ops.export_scene.gltf(
@@ -612,6 +674,9 @@ def compile_single_motion(
         export_format="GLB",
         export_yup=True,
         export_skins=True,
+        export_morph=True,
+        export_morph_normal=True,
+        export_morph_animation=True,
         export_animations=True,
         export_animation_mode="ACTIVE_ACTIONS",
         export_bake_animation=True,

@@ -11,12 +11,13 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import math
 import sys
 from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -205,6 +206,176 @@ def build_figure_mesh(
     return fig_obj, zone_counts
 
 
+def _apply_calibration_dofs(
+    arm_obj: bpy.types.Object,
+    rig_schema: dict,
+    dofs_map: dict[str, float],
+) -> None:
+    dofs_spec = rig_schema["dofs"]
+    micro_vals = dict(dofs_map)
+
+    rhythm_targets: dict[str, float] = {}
+    for rhythm in rig_schema.get("coupled_rhythms", []):
+        max_drv = max((micro_vals.get(drv, 0.0) for drv in rhythm.get("drivers", [])), default=0.0)
+        thresh = float(rhythm.get("threshold_deg", 0.0))
+        if max_drv > thresh:
+            excess = max_drv - thresh
+            for tgt in rhythm.get("targets", []):
+                tdof = tgt["dof"]
+                if tdof not in dofs_map:
+                    val = excess * float(tgt["ratio"])
+                    if tdof not in rhythm_targets or abs(val) > abs(rhythm_targets[tdof]):
+                        rhythm_targets[tdof] = val
+
+    for tdof, val in rhythm_targets.items():
+        spec = dofs_spec[tdof]
+        micro_vals[tdof] = max(spec["min_deg"], min(spec["max_deg"], val))
+
+    for pb in arm_obj.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+        pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+        pb.location = (0.0, 0.0, 0.0)
+
+    by_bone: dict[str, list[tuple[int, str, float]]] = {}
+    for dof_name, deg in micro_vals.items():
+        if abs(deg) < 1e-6 or dof_name not in dofs_spec:
+            continue
+        spec = dofs_spec[dof_name]
+        rad = math.radians(deg * spec["sign"])
+        by_bone.setdefault(spec["bone"], []).append((spec.get("order", 0), spec["world_axis"], rad))
+
+    bone_r_world: dict[str, Matrix] = {}
+    for bone_name, items in by_bone.items():
+        items.sort(key=lambda x: x[0])
+        r_world = Matrix.Identity(3)
+        for _, axis, rad in items:
+            r_world = r_world @ Matrix.Rotation(rad, 3, axis)
+        bone_r_world[bone_name] = r_world
+
+    for side in ("L", "R"):
+        ua = f"upper_arm_{side}"
+        clav = f"clavicle_{side}"
+        scap = f"scapula_{side}"
+        if ua in bone_r_world or clav in bone_r_world or scap in bone_r_world:
+            r_girdle = bone_r_world.get(clav, Matrix.Identity(3)) @ bone_r_world.get(scap, Matrix.Identity(3))
+            r_ht = bone_r_world.get(ua, Matrix.Identity(3))
+            bone_r_world[ua] = r_girdle.inverted() @ r_ht
+
+    for bone_name, r_world in bone_r_world.items():
+        pb = arm_obj.pose.bones[bone_name]
+        r_rest = pb.bone.matrix_local.to_3x3()
+        pb.rotation_quaternion = (r_rest.inverted() @ r_world @ r_rest).to_quaternion()
+
+
+def bake_pose_space_correctives(
+    arm_obj: bpy.types.Object,
+    fig_obj: bpy.types.Object,
+    rig_schema: dict,
+) -> list[str]:
+    """Bake inverse-LBS dual-quaternion corrective shape keys for deep shoulder, hip, and knee poses."""
+    mod = fig_obj.modifiers["Armature"]
+    n_verts = len(fig_obj.data.vertices)
+    adj: list[list[int]] = [[] for _ in range(n_verts)]
+    adj_sets: list[set[int]] = [set() for _ in range(n_verts)]
+    for e in fig_obj.data.edges:
+        a, b = e.vertices[0], e.vertices[1]
+        adj_sets[a].add(b)
+        adj_sets[b].add(a)
+    for vi, s in enumerate(adj_sets):
+        adj[vi] = list(s)
+
+    vg_names = [vg.name for vg in fig_obj.vertex_groups]
+    fig_obj.shape_key_add(name="Basis", from_mix=False)
+
+    specs: list[tuple[str, dict[str, float], Vector, float, int]] = []
+    for side in ("L", "R"):
+        sh_head = Vector(arm_obj.data.bones[f"upper_arm_{side}"].head_local)
+        hip_head = Vector(arm_obj.data.bones[f"thigh_{side}"].head_local)
+        knee_head = Vector(arm_obj.data.bones[f"shin_{side}"].head_local)
+        specs.extend([
+            (f"psd_shoulder_flex_{side}", {f"shoulder_flexion_{side}": 170.0}, sh_head, 0.125, 2),
+            (f"psd_shoulder_abd_{side}", {f"shoulder_abduction_{side}": 170.0}, sh_head, 0.125, 2),
+            (f"psd_hip_flex_{side}", {f"hip_flexion_{side}": 115.0}, hip_head, 0.140, 2),
+            (f"psd_knee_flex_{side}", {f"knee_flexion_{side}": 120.0}, knee_head, 0.110, 2),
+        ])
+
+    created_keys: list[str] = []
+    for sk_name, dofs_map, joint_center, radius, smooth_passes in specs:
+        for kb in fig_obj.data.shape_keys.key_blocks:
+            kb.value = 0.0
+        _apply_calibration_dofs(arm_obj, rig_schema, dofs_map)
+        bpy.context.view_layer.update()
+
+        mod.use_deform_preserve_volume = False
+        deps = bpy.context.evaluated_depsgraph_get()
+        eval_lbs_obj = fig_obj.evaluated_get(deps)
+        v_lbs = [v.co.copy() for v in eval_lbs_obj.to_mesh().vertices]
+        eval_lbs_obj.to_mesh_clear()
+
+        mod.use_deform_preserve_volume = True
+        deps = bpy.context.evaluated_depsgraph_get()
+        eval_dqs_obj = fig_obj.evaluated_get(deps)
+        v_dqs = [v.co.copy() for v in eval_dqs_obj.to_mesh().vertices]
+        eval_dqs_obj.to_mesh_clear()
+        mod.use_deform_preserve_volume = False
+
+        v_tgt = [p.copy() for p in v_dqs]
+        mask_indices = [
+            v.index
+            for v in fig_obj.data.vertices
+            if (v.co - joint_center).length < radius and (v_dqs[v.index] - v_lbs[v.index]).length > 0.0008
+        ]
+        for _ in range(smooth_passes):
+            updates: dict[int, Vector] = {}
+            for vi in mask_indices:
+                nbrs = adj[vi]
+                if nbrs:
+                    avg = sum((v_tgt[ni] for ni in nbrs), Vector()) / len(nbrs)
+                    updates[vi] = v_tgt[vi].lerp(avg, 0.30)
+            for vi, pt in updates.items():
+                v_tgt[vi] = pt
+
+        bone_mats = {pb.name: pb.matrix @ pb.bone.matrix_local.inverted() for pb in arm_obj.pose.bones}
+        sk = fig_obj.shape_key_add(name=sk_name, from_mix=False)
+        sk.slider_min = 0.0
+        sk.slider_max = 1.2
+        sk.value = 0.0
+
+        cutoff = radius + 0.03
+        for v in fig_obj.data.vertices:
+            if (v.co - joint_center).length > cutoff:
+                continue
+            diff = v_tgt[v.index] - v_lbs[v.index]
+            if diff.length < 0.0004:
+                continue
+            l_mat = Matrix(((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (0.0, 0.0, 0.0)))
+            for g in v.groups:
+                if g.weight > 1e-6:
+                    bm = bone_mats[vg_names[g.group]].to_3x3()
+                    for r in range(3):
+                        for c in range(3):
+                            l_mat[r][c] += g.weight * bm[r][c]
+            l_t = l_mat.transposed()
+            a_mat = l_t @ l_mat
+            for d in range(3):
+                a_mat[d][d] += 0.002
+            delta_rest = a_mat.inverted() @ (l_t @ diff)
+            if delta_rest.length > 0.08:
+                delta_rest = delta_rest.normalized() * 0.08
+            sk.data[v.index].co = v.co + delta_rest
+
+        created_keys.append(sk_name)
+
+    # Restore exact neutral rest pose and zeroed shape keys before saving/exporting
+    for pb in arm_obj.pose.bones:
+        pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+        pb.location = (0.0, 0.0, 0.0)
+    for kb in fig_obj.data.shape_keys.key_blocks:
+        kb.value = 0.0
+    bpy.context.view_layer.update()
+    return created_keys
+
+
 def main() -> None:
     args = parse_args()
     schema_path = Path(args.schema).resolve()
@@ -218,6 +389,7 @@ def main() -> None:
     clear_scene()
     arm_obj = build_armature(rig_schema)
     fig_obj, zone_counts = build_figure_mesh(rig_schema, rig_source, arm_obj)
+    psd_keys = bake_pose_space_correctives(arm_obj, fig_obj, rig_schema)
 
     n_bones = len(arm_obj.data.bones)
     n_verts = len(fig_obj.data.vertices)
@@ -237,12 +409,14 @@ def main() -> None:
         export_yup=True,
         export_skins=True,
         export_normals=True,
+        export_morph=True,
+        export_morph_normal=True,
         export_animations=False,
     )
     min_zone_id = min((k for k in zone_counts if k != "mat_body_shell"), key=lambda k: zone_counts[k])
     print(
         f"Built rig -> {blend_path} and {glb_path} "
-        f"({n_bones} bones, {n_verts} verts, {n_faces} faces, "
+        f"({n_bones} bones, {n_verts} verts, {n_faces} faces, {len(psd_keys)} PSD shape keys, "
         f"{len(rig_schema['muscle_zones'])} muscle zones, min zone {min_zone_id}={zone_counts[min_zone_id]} faces)"
     )
 

@@ -297,6 +297,7 @@ def pose_mpfb_to_canonical_neutral(
 def remap_weights_to_90_bones(
     weights_data: dict,
     body_verts: list[Vector],
+    body_faces: list[list[int]],
     old_to_new: dict[int, int],
     rig_schema: dict,
 ) -> list[dict[str, float]]:
@@ -400,6 +401,69 @@ def remap_weights_to_90_bones(
                     for b in list(raw_weights[vi].keys()):
                         raw_weights[vi][b] *= 1.0 - alpha
                     raw_weights[vi][f"patella_{side}"] = raw_weights[vi].get(f"patella_{side}", 0.0) + alpha
+
+    # Refine shoulder/axilla skinning weights: eliminate proximal twist leakage, bridge trunk<->arm
+    # overlap through scapula, and apply localized Laplacian smoothing around the glenohumeral joint.
+    adj: list[set[int]] = [set() for _ in range(n_body)]
+    for face in body_faces:
+        nf = len(face)
+        for k in range(nf):
+            a, b = face[k], face[(k + 1) % nf]
+            adj[a].add(b)
+            adj[b].add(a)
+
+    for side, sx in (("L", 1.0), ("R", -1.0)):
+        sh_c = Vector(s_bones[f"upper_arm_{side}"]["head"])
+        ua = f"upper_arm_{side}"
+        uat = f"upper_arm_twist_{side}"
+        scap = f"scapula_{side}"
+        clav = f"clavicle_{side}"
+        trunk_bones = ("spine_thoracic_lower", "spine_thoracic_mid", "spine_thoracic_upper", clav)
+        arm_bones = (ua, uat)
+
+        for vi, pos in enumerate(body_verts):
+            if sx * pos.x < 0.0:
+                continue
+            w = raw_weights[vi]
+            if uat in w and pos.z > 1.29:
+                t_fade = clamp01((pos.z - 1.29) / 0.05)
+                move = w[uat] * t_fade
+                w[uat] -= move
+                w[ua] = w.get(ua, 0.0) + move
+                if w[uat] < 1e-7:
+                    del w[uat]
+
+            wt = sum(w.get(b, 0.0) for b in trunk_bones)
+            wa = sum(w.get(b, 0.0) for b in arm_bones)
+            if wt > 0.01 and wa > 0.01:
+                ov = min(wt, wa)
+                mt = min(wt, ov * 1.15)
+                ma = min(wa, ov * 0.60)
+                for b in trunk_bones:
+                    if b in w:
+                        w[b] *= max(0.0, 1.0 - mt / wt)
+                for b in arm_bones:
+                    if b in w:
+                        w[b] *= max(0.0, 1.0 - ma / wa)
+                w[scap] = w.get(scap, 0.0) + mt + ma
+
+        sh_verts = [vi for vi, pos in enumerate(body_verts) if (pos - sh_c).length < 0.11]
+        for _ in range(6):
+            new_w: dict[int, dict[str, float]] = {}
+            for vi in sh_verts:
+                d = (body_verts[vi] - sh_c).length
+                blend = 0.55 * clamp01(1.0 - max(0.0, (d - 0.075) / 0.035))
+                if blend <= 0.0 or not adj[vi]:
+                    continue
+                acc = {k: val * (1.0 - blend) for k, val in raw_weights[vi].items() if val > 0.0}
+                inv_n = blend / len(adj[vi])
+                for ni in adj[vi]:
+                    for k, val in raw_weights[ni].items():
+                        if val > 0.0:
+                            acc[k] = acc.get(k, 0.0) + val * inv_n
+                new_w[vi] = acc
+            for vi, acc in new_w.items():
+                raw_weights[vi] = acc
 
     # Validate bone names against schema, keep top-4 weights per vertex, normalize sum == 1.0
     valid_bones = {b["name"] for b in rig_schema["bones"]}
@@ -544,7 +608,7 @@ def main() -> None:
     boundary_edges = verify_watertight_manifold(body_faces)
     assert boundary_edges == 0, f"Expected 0 boundary edges, got {boundary_edges}"
 
-    remapped_weights = remap_weights_to_90_bones(weights_data, body_verts, old_to_new, rig_schema)
+    remapped_weights = remap_weights_to_90_bones(weights_data, body_verts, body_faces, old_to_new, rig_schema)
     clearance_m = verify_hand_thigh_clearance(body_verts, remapped_weights)
 
     bone_names = [b["name"] for b in rig_schema["bones"]]
