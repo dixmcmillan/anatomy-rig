@@ -2,11 +2,11 @@
 """Headless Blender script: convert CC0 MPFB2 base mesh + weights into canonical neutral standing body source.
 
 Reads MakeHuman / MPFB2 CC0 data (base.obj, basemesh_vertex_groups.json, rig.default.json,
-weights.default.json, and neutral athletic young-adult macrodetails targets), poses the 163-bone
+weights.default.json, and neutral flat-chested athletic young-adult targets), poses the 163-bone
 MPFB armature into exact anatomical neutral standing matching schemas/rig-schema.json v2.0,
-extracts the 13,380 watertight body vertices and 13,378 quad faces with UVs, remaps all 163 bone
-weights onto the 90 canonical bones (top-4 per vertex, normalized to 1.0), and writes a compact
-gzipped JSON source bundle (rig/mpfb_body_cc0.json.gz).
+replaces the detailed human head above the mid-neck (Z > 1.510m) with a watertight sculpted
+featureless mannequin head, remaps all 163 bone weights onto the 90 canonical bones (top-4 per
+vertex, normalized to 1.0), and writes a compact gzipped JSON source bundle (rig/mpfb_body_cc0.json.gz).
 
 Usage:
   blender --background --python-exit-code 1 --python scripts/prepare_mpfb_source.py -- \
@@ -22,9 +22,10 @@ import gzip
 import json
 import math
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
@@ -33,10 +34,14 @@ DEFAULT_MPFB_DATA = "/Users/dixon/Library/Application Support/Blender/5.2/extens
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 MACRO_TARGETS: tuple[tuple[str, float], ...] = (
-    ("universal-male-young-maxmuscle-averageweight.target.gz", 0.35),
-    ("universal-male-young-averagemuscle-averageweight.target.gz", 0.15),
-    ("universal-female-young-maxmuscle-averageweight.target.gz", 0.35),
-    ("universal-female-young-averagemuscle-averageweight.target.gz", 0.15),
+    ("macrodetails/african-male-young.target.gz", 1.0 / 3.0),
+    ("macrodetails/asian-male-young.target.gz", 1.0 / 3.0),
+    ("macrodetails/caucasian-male-young.target.gz", 1.0 / 3.0),
+    ("macrodetails/universal-male-young-averagemuscle-averageweight.target.gz", 0.55),
+    ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", 0.25),
+    ("macrodetails/universal-male-young-averagemuscle-minweight.target.gz", 0.20),
+    ("pelvis/bulge-decr.target.gz", 1.0),
+    ("torso/measure-shoulder-dist-decr.target.gz", 0.35),
 )
 
 
@@ -102,11 +107,11 @@ def parse_obj(obj_path: Path) -> tuple[list[list[float]], list[tuple[float, floa
 
 
 def apply_macro_targets(mpfb_data: Path, verts: list[list[float]]) -> None:
-    targets_dir = mpfb_data / "targets" / "macrodetails"
+    targets_dir = mpfb_data / "targets"
     for fname, weight in MACRO_TARGETS:
         tpath = targets_dir / fname
         if not tpath.exists():
-            raise FileNotFoundError(f"Missing MPFB macro target: {tpath}")
+            raise FileNotFoundError(f"Missing MPFB target: {tpath}")
         with gzip.open(tpath, "rt", encoding="utf-8") as fh:
             for raw in fh:
                 line = raw.strip()
@@ -487,6 +492,364 @@ def remap_weights_to_90_bones(
     return final_weights
 
 
+def _raycast_sdf(origin: Vector, direction: Vector, fn, t_lo: float = 0.008, t_hi: float = 0.22) -> Vector:
+    prev_t = t_lo
+    prev_v = fn(origin + direction * prev_t)
+    steps = 48
+    for s in range(1, steps + 1):
+        t = t_lo + (t_hi - t_lo) * (s / steps)
+        val = fn(origin + direction * t)
+        if prev_v <= 0.0 and val >= 0.0:
+            a, b = prev_t, t
+            for _ in range(18):
+                m = 0.5 * (a + b)
+                if fn(origin + direction * m) <= 0.0:
+                    a = m
+                else:
+                    b = m
+            return origin + direction * (0.5 * (a + b))
+        prev_t, prev_v = t, val
+    return origin + direction * t_hi
+
+
+def replace_head_with_mannequin_head(
+    body_verts: list[Vector],
+    body_faces: list[list[int]],
+    body_face_uvs: list[list[tuple[float, float]]],
+    remapped_weights: list[dict[str, float]],
+    target_h: float,
+) -> tuple[list[Vector], list[list[int]], list[list[float]], list[list[int]], list[dict[str, float]]]:
+    """Replace detailed MPFB head along the 42-vert anatomical mid-neck ring with a sculpted mannequin head."""
+    bm = bmesh.new()
+    orig_idx_layer = bm.verts.layers.int.new("orig_idx")
+    for idx, co in enumerate(body_verts):
+        bv = bm.verts.new(co)
+        bv[orig_idx_layer] = idx
+    bm.verts.ensure_lookup_table()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    for fi, fv in enumerate(body_faces):
+        face = bm.faces.new([bm.verts[vi] for vi in fv])
+        face.smooth = True
+        for loop, uv in zip(face.loops, body_face_uvs[fi]):
+            loop[uv_layer].uv = uv
+
+    # Cut cleanly along the exact 42-vertex anatomical mid-neck quad ring (anterior midline Z ~ 1.504m)
+    front_cands = [v for v in bm.verts if abs(v.co.x) < 0.004 and v.co.y < -0.05 and 1.495 <= v.co.z <= 1.512]
+    assert front_cands, "Failed to find anterior midline mid-neck ring candidate"
+    start_v = min(front_cands, key=lambda v: abs(v.co.z - 1.504))
+    best_e = min(
+        (e for e in start_v.link_edges if e.other_vert(start_v).co.x > start_v.co.x + 0.002),
+        key=lambda e: abs(e.other_vert(start_v).co.z - start_v.co.z),
+    )
+    ring_edges = [best_e]
+    ring_vs = [start_v, best_e.other_vert(start_v)]
+    cur_e = best_e
+    while True:
+        cur_v = ring_vs[-1]
+        if cur_v == ring_vs[0]:
+            ring_vs.pop()
+            break
+        shared_fs = set(cur_e.link_faces)
+        cands = [e for e in cur_v.link_edges if e != cur_e and not (set(e.link_faces) & shared_fs)]
+        assert len(cands) == 1, f"Mid-neck quad edge ring branched unexpectedly at {cur_v.co}"
+        cur_e = cands[0]
+        ring_edges.append(cur_e)
+        ring_vs.append(cur_e.other_vert(cur_v))
+
+    ring_edge_set = set(ring_edges)
+
+    # Flood-fill kept body faces from lowest foot face stopping at ring_edge_set (drops head + mouth tube)
+    foot_face = min(bm.faces, key=lambda f: f.calc_center_median().z)
+    keep_faces = {foot_face}
+    stack = [foot_face]
+    while stack:
+        cur = stack.pop()
+        for e in cur.edges:
+            if e in ring_edge_set:
+                continue
+            for nf in e.link_faces:
+                if nf not in keep_faces:
+                    keep_faces.add(nf)
+                    stack.append(nf)
+
+    del_faces = [f for f in bm.faces if f not in keep_faces]
+    bmesh.ops.delete(bm, geom=del_faces, context="FACES")
+
+    loose_verts = [v for v in bm.verts if not v.link_faces]
+    if loose_verts:
+        bmesh.ops.delete(bm, geom=loose_verts, context="VERTS")
+
+    # Trace the single outward-winding boundary loop around the neck cut
+    b_edges = [e for e in bm.edges if len(e.link_faces) == 1]
+    assert len(b_edges) == len(ring_vs), f"Neck boundary edge mismatch: {len(b_edges)} vs {len(ring_vs)}"
+    v_to_be: dict[bmesh.types.BMVert, list[bmesh.types.BMEdge]] = defaultdict(list)
+    for e in b_edges:
+        v_to_be[e.verts[0]].append(e)
+        v_to_be[e.verts[1]].append(e)
+
+    start_e = b_edges[0]
+    f_adj = start_e.link_faces[0]
+    v0, v1 = start_e.verts[0], start_e.verts[1]
+    for loop in f_adj.loops:
+        if loop.edge == start_e:
+            v0 = loop.link_loop_next.vert
+            v1 = loop.vert
+            break
+
+    loop_verts = [v0, v1]
+    prev_e = start_e
+    while True:
+        cur = loop_verts[-1]
+        next_es = [e for e in v_to_be[cur] if e != prev_e]
+        if not next_es:
+            break
+        ne = next_es[0]
+        nv = ne.other_vert(cur)
+        if nv == loop_verts[0]:
+            break
+        loop_verts.append(nv)
+        prev_e = ne
+
+    n_loop = len(loop_verts)
+    assert n_loop == len(b_edges), f"Expected 1 closed neck loop ({len(b_edges)} edges), traced {n_loop}"
+
+    ncy = sum(v.co.y for v in loop_verts) / n_loop
+
+    # Upward neck tangents along kept MPFB surface so lofted rings join with C1 continuity
+    loop_set = set(loop_verts)
+    loop_tangents: list[Vector] = []
+    for v in loop_verts:
+        down_vs = [e.other_vert(v) for e in v.link_edges if e.other_vert(v) not in loop_set]
+        if down_vs:
+            avg_down = sum((dv.co for dv in down_vs), Vector()) / len(down_vs)
+            t_up = (v.co - avg_down).normalized()
+        else:
+            t_up = Vector((0.0, 0.0, 1.0))
+        loop_tangents.append(t_up)
+
+    def sdf_head(p: Vector) -> float:
+        x, y, z = p.x, p.y, p.z
+        cx1, cy1, cz1 = 0.0, ncy + 0.005, 1.662
+        rx1, ry1, rz1 = 0.072, 0.089, 0.088
+        d1 = (math.sqrt(((x - cx1) / rx1) ** 2 + ((y - cy1) / ry1) ** 2 + ((z - cz1) / rz1) ** 2) - 1.0) * min(
+            rx1, ry1, rz1
+        )
+        cx2, cy2, cz2 = 0.0, ncy - 0.030, 1.610
+        t_jaw = clamp01((1.630 - z) / 0.086)
+        rx2 = 0.065 - 0.026 * (t_jaw ** 1.15)
+        ry2 = 0.068 - 0.014 * t_jaw
+        rz2 = 0.065
+        d2 = (math.sqrt(((x - cx2) / rx2) ** 2 + ((y - cy2) / ry2) ** 2 + ((z - cz2) / rz2) ** 2) - 1.0) * min(
+            rx2, ry2, rz2
+        )
+        k = 0.018
+        h = clamp01(0.5 + 0.5 * (d2 - d1) / k)
+        return d2 * (1.0 - h) + d1 * h - k * h * (1.0 - h)
+
+    def sdf_neck_head(p: Vector) -> float:
+        d_head = sdf_head(p)
+        t_n = clamp01((p.z - 1.504) / 0.050)
+        s_n = t_n * t_n * (3.0 - 2.0 * t_n)
+        rxn = 0.0545 * (1.0 - s_n) + 0.0485 * s_n
+        ryn = 0.0525 * (1.0 - s_n) + 0.0475 * s_n
+        cyn = (ncy + 0.001) * (1.0 - s_n) + (ncy + 0.008) * s_n
+        dn_rad = (math.sqrt((p.x / rxn) ** 2 + ((p.y - cyn) / ryn) ** 2) - 1.0) * min(rxn, ryn)
+        dn = max(dn_rad, p.z - 1.620)
+        k = 0.011
+        h = clamp01(0.5 + 0.5 * (dn - d_head) / k)
+        return dn * (1.0 - h) + d_head * h - k * h * (1.0 - h)
+
+    head_origin = Vector((0.0, ncy - 0.006, 1.630))
+    loop_thetas = [math.atan2(v.co.y - head_origin.y, v.co.x - head_origin.x) for v in loop_verts]
+    loop_phis = [
+        math.atan2(v.co.z - head_origin.z, math.hypot(v.co.x - head_origin.x, v.co.y - head_origin.y))
+        for v in loop_verts
+    ]
+
+    # Single-stage C1-tangent-matched spherical loft directly off the 42-vert neck ring
+    n_rings = 28
+    phi_top = math.pi * 0.5 - 0.045
+    rings: list[list[bmesh.types.BMVert]] = [loop_verts]
+
+    for ri in range(1, n_rings + 1):
+        s = ri / (n_rings + 1)
+        s_phi = math.sin(s * math.pi * 0.5) * 0.30 + s * 0.70
+        bu = clamp01((s - 0.22) / 0.35)
+        bu = bu * bu * (3.0 - 2.0 * bu)
+        ring_vs: list[bmesh.types.BMVert] = []
+        for k in range(n_loop):
+            th = loop_thetas[k]
+            phi0 = loop_phis[k]
+            phi_target = phi0 * (1.0 - s_phi) + phi_top * s_phi
+            phi_uni = (-0.65) * (1.0 - s_phi) + phi_top * s_phi
+            phi = phi_target * (1.0 - bu) + phi_uni * bu
+            d = Vector((math.cos(phi) * math.cos(th), math.cos(phi) * math.sin(th), math.sin(phi)))
+            p_sdf = _raycast_sdf(head_origin, d, sdf_neck_head)
+
+            if ri <= 4:
+                u = ri / 4.0
+                w_sdf = u * u * (3.0 - 2.0 * u)
+                step_len = (p_sdf - loop_verts[k].co).length
+                p_tan = loop_verts[k].co + loop_tangents[k] * step_len
+                p_final = p_tan.lerp(p_sdf, w_sdf)
+            else:
+                p_final = p_sdf
+            nv = bm.verts.new(p_final)
+            nv[orig_idx_layer] = -1
+            ring_vs.append(nv)
+        rings.append(ring_vs)
+
+    def head_uv(k_idx: float, r_frac: float) -> tuple[float, float]:
+        return (0.785 + 0.19 * (k_idx / n_loop), 0.04 + 0.88 * r_frac)
+
+    for r_idx in range(len(rings) - 1):
+        r0, r1 = rings[r_idx], rings[r_idx + 1]
+        rf0, rf1 = r_idx / (n_rings + 1), (r_idx + 1) / (n_rings + 1)
+        for k in range(n_loop):
+            kn = (k + 1) % n_loop
+            face = bm.faces.new((r0[k], r0[kn], r1[kn], r1[k]))
+            face.smooth = True
+            for loop, uv in zip(face.loops, [head_uv(k, rf0), head_uv(k + 1, rf0), head_uv(k + 1, rf1), head_uv(k, rf1)]):
+                loop[uv_layer].uv = uv
+
+    crown_pt = _raycast_sdf(head_origin, Vector((0.0, 0.0, 1.0)), sdf_neck_head)
+    apex_v = bm.verts.new(crown_pt)
+    apex_v[orig_idx_layer] = -1
+    top_r = rings[-1]
+    rf_top = n_rings / (n_rings + 1)
+    for k in range(n_loop):
+        kn = (k + 1) % n_loop
+        face = bm.faces.new((top_r[k], top_r[kn], apex_v))
+        face.smooth = True
+        for loop, uv in zip(face.loops, [head_uv(k, rf_top), head_uv(k + 1, rf_top), head_uv(k + 0.5, 1.0)]):
+            loop[uv_layer].uv = uv
+
+    # Gentle 3-pass smoothing on new lower-neck transition rings[1..5] ONLY (keeps rings[0] crisp)
+    for _ in range(3):
+        upd: dict[bmesh.types.BMVert, Vector] = {}
+        for r_idx in range(1, 6):
+            for v in rings[r_idx]:
+                nbrs = [e.other_vert(v).co for e in v.link_edges]
+                if nbrs:
+                    upd[v] = v.co.lerp(sum(nbrs, Vector()) / len(nbrs), 0.30)
+        for v, pt in upd.items():
+            v.co = pt
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+    bm.verts.ensure_lookup_table()
+    bm.verts.index_update()
+
+    # Maintain exact 0.0000m..1.7500m figure height
+    z_max_now = max(v.co.z for v in bm.verts)
+    if abs(z_max_now - target_h) > 1e-5:
+        scale_fix = target_h / z_max_now
+        for v in bm.verts:
+            v.co.z *= scale_fix
+
+    boundary_edges = sum(1 for e in bm.edges if len(e.link_faces) != 2)
+    assert boundary_edges == 0, f"Expected 0 boundary edges after head swap, got {boundary_edges}"
+
+    # Assign continuous skinning weights across rings[0..5] so flexion never pinches
+    ring_pos_of_vert: dict[bmesh.types.BMVert, tuple[int, int]] = {}
+    for ri, rlist in enumerate(rings):
+        for k, v in enumerate(rlist):
+            ring_pos_of_vert[v] = (ri, k)
+
+    raw_vert_weights: list[dict[str, float]] = [{} for _ in range(len(bm.verts))]
+    for v in bm.verts:
+        oi = v[orig_idx_layer]
+        if oi >= 0:
+            raw_vert_weights[v.index] = dict(remapped_weights[oi])
+        elif v == apex_v:
+            raw_vert_weights[v.index] = {"head": 1.0}
+        else:
+            ri, k = ring_pos_of_vert[v]
+            z = v.co.z
+            t_nu = clamp01((z - 1.502) / 0.032)
+            t_hd = clamp01((z - 1.542) / 0.038)
+            target_w: dict[str, float] = {}
+            if 1.0 - t_nu > 1e-5:
+                target_w["neck_lower"] = 1.0 - t_nu
+            if t_nu * (1.0 - t_hd) > 1e-5:
+                target_w["neck_upper"] = t_nu * (1.0 - t_hd)
+            if t_hd > 1e-5:
+                target_w["head"] = t_hd
+
+            if ri <= 5:
+                base_w = remapped_weights[rings[0][k][orig_idx_layer]]
+                u = clamp01(ri / 5.0)
+                alpha = u * u * (3.0 - 2.0 * u)
+                blended: dict[str, float] = {}
+                for b, wt in base_w.items():
+                    blended[b] = blended.get(b, 0.0) + wt * (1.0 - alpha)
+                for b, wt in target_w.items():
+                    blended[b] = blended.get(b, 0.0) + wt * alpha
+                raw_vert_weights[v.index] = blended
+            else:
+                raw_vert_weights[v.index] = target_w
+
+    # 3-pass localized Laplacian weight smoothing across rings[0..5] + 1-ring torso neighbors below rings[0]
+    smooth_verts: set[bmesh.types.BMVert] = set()
+    for r_idx in range(0, 6):
+        smooth_verts.update(rings[r_idx])
+    for v in rings[0]:
+        for e in v.link_edges:
+            ov = e.other_vert(v)
+            if ov[orig_idx_layer] >= 0:
+                smooth_verts.add(ov)
+
+    for _ in range(3):
+        updates_w: dict[int, dict[str, float]] = {}
+        for v in smooth_verts:
+            nbrs = [e.other_vert(v) for e in v.link_edges]
+            if not nbrs:
+                continue
+            acc = {b: wt * 0.65 for b, wt in raw_vert_weights[v.index].items() if wt > 0.0}
+            inv_n = 0.35 / len(nbrs)
+            for nv in nbrs:
+                for b, wt in raw_vert_weights[nv.index].items():
+                    if wt > 0.0:
+                        acc[b] = acc.get(b, 0.0) + wt * inv_n
+            updates_w[v.index] = acc
+        for vi, wmap in updates_w.items():
+            raw_vert_weights[vi] = wmap
+
+    # Re-truncate every vertex to top-4 normalized bones summing to exact 1.000000
+    out_verts: list[Vector] = []
+    out_weights: list[dict[str, float]] = []
+    for v in bm.verts:
+        out_verts.append(v.co.copy())
+        wmap = raw_vert_weights[v.index]
+        assert "root" not in wmap, f"root bone unexpectedly received weight on vertex {v.index}"
+        top4 = sorted(((b, wt) for b, wt in wmap.items() if wt > 1e-7), key=lambda kv: -kv[1])[:4]
+        assert 1 <= len(top4) <= 4, f"Vertex {v.index} has invalid weight count {len(top4)}"
+        total = sum(wt for _, wt in top4)
+        normed = [(b, round(wt / total, 6)) for b, wt in top4]
+        drift = round(1.0 - sum(wt for _, wt in normed), 6)
+        normed[0] = (normed[0][0], round(normed[0][1] + drift, 6))
+        out_weights.append(dict(normed))
+
+    out_faces: list[list[int]] = []
+    uv_table: list[list[float]] = []
+    uv_index_map: dict[tuple[float, float], int] = {}
+    out_face_uvs: list[list[int]] = []
+    for face in bm.faces:
+        out_faces.append([v.index for v in face.verts])
+        f_uv_idx: list[int] = []
+        for loop in face.loops:
+            uv_key = (round(float(loop[uv_layer].uv.x), 6), round(float(loop[uv_layer].uv.y), 6))
+            if uv_key not in uv_index_map:
+                uv_index_map[uv_key] = len(uv_table)
+                uv_table.append([uv_key[0], uv_key[1]])
+            f_uv_idx.append(uv_index_map[uv_key])
+        out_face_uvs.append(f_uv_idx)
+
+    bm.free()
+    return out_verts, out_faces, uv_table, out_face_uvs, out_weights
+
+
 def verify_watertight_manifold(faces: list[list[int]]) -> int:
     edge_counts: Counter[tuple[int, int]] = Counter()
     for f in faces:
@@ -575,11 +938,9 @@ def main() -> None:
     assert abs(z_min) < 1e-6, f"Expected Z_min=0.0, got {z_min}"
     assert abs((z_max - z_min) - target_h) < 1e-5, f"Expected height={target_h}, got {z_max - z_min}"
 
-    # Extract body faces and remap vertex & UV indices cleanly
+    # Extract original body faces & per-loop UVs first so 90-bone weight remapping runs on the full MPFB body
     body_faces: list[list[int]] = []
-    uv_table: list[list[float]] = []
-    uv_index_map: dict[int, int] = {}
-    face_uvs: list[list[int]] = []
+    body_face_uvs: list[list[tuple[float, float]]] = []
 
     for fv, ft in raw_faces:
         if all(vi in body_set for vi in fv):
@@ -587,29 +948,38 @@ def main() -> None:
             new_fv = [old_to_new[vi] for vi in fv]
             body_faces.append(new_fv)
 
-            f_uv_idx: list[int] = []
+            f_uv_pts: list[tuple[float, float]] = []
             for new_vi, ti in zip(new_fv, ft):
                 if ti is not None and 0 <= ti < len(raw_vts):
-                    if ti not in uv_index_map:
-                        uv_index_map[ti] = len(uv_table)
-                        u, v_uv = raw_vts[ti]
-                        uv_table.append([round(u, 6), round(v_uv, 6)])
-                    f_uv_idx.append(uv_index_map[ti])
+                    f_uv_pts.append(raw_vts[ti])
                 else:
-                    # Clean cylindrical fallback UV if vt is absent
                     p = body_verts[new_vi]
                     u_fb = 0.5 + math.atan2(p.x, -p.y) / (2.0 * math.pi)
                     v_fb = clamp01(p.z / target_h)
-                    f_uv_idx.append(len(uv_table))
-                    uv_table.append([round(u_fb, 6), round(v_fb, 6)])
-            face_uvs.append(f_uv_idx)
+                    f_uv_pts.append((u_fb, v_fb))
+            body_face_uvs.append(f_uv_pts)
 
-    assert len(body_faces) == 13378, f"Expected 13378 body faces, got {len(body_faces)}"
+    assert len(body_faces) == 13378, f"Expected 13378 raw MPFB body faces, got {len(body_faces)}"
+    remapped_orig = remap_weights_to_90_bones(weights_data, body_verts, body_faces, old_to_new, rig_schema)
+
+    # Swap detailed MPFB head for smooth sculpted featureless mannequin head
+    body_verts, body_faces, uv_table, face_uvs, remapped_weights = replace_head_with_mannequin_head(
+        body_verts=body_verts,
+        body_faces=body_faces,
+        body_face_uvs=body_face_uvs,
+        remapped_weights=remapped_orig,
+        target_h=target_h,
+    )
+
+    assert all(len(fv) in (3, 4) for fv in body_faces), "Unexpected non-tri/quad face in mannequin mesh"
     boundary_edges = verify_watertight_manifold(body_faces)
     assert boundary_edges == 0, f"Expected 0 boundary edges, got {boundary_edges}"
-
-    remapped_weights = remap_weights_to_90_bones(weights_data, body_verts, body_faces, old_to_new, rig_schema)
     clearance_m = verify_hand_thigh_clearance(body_verts, remapped_weights)
+
+    z_min = min(v.z for v in body_verts)
+    z_max = max(v.z for v in body_verts)
+    assert abs(z_min) < 1e-6, f"Expected final Z_min=0.0, got {z_min}"
+    assert abs((z_max - z_min) - target_h) < 1e-5, f"Expected final height={target_h}, got {z_max - z_min}"
 
     bone_names = [b["name"] for b in rig_schema["bones"]]
     bone_to_idx = {b: i for i, b in enumerate(bone_names)}
@@ -617,10 +987,14 @@ def main() -> None:
         [[bone_to_idx[b], wt] for b, wt in wmap.items()]
         for wmap in remapped_weights
     ]
+    assert all(1 <= len(w) <= 4 and abs(sum(wt for _, wt in w) - 1.0) < 1e-5 for w in compact_weights)
 
     bundle = {
-        "format_version": "1.0.0",
-        "source": "MPFB2 / MakeHuman CC0 (base.obj + weights.default.json + neutral athletic young-adult macrodetails)",
+        "format_version": "2.0.0",
+        "source": (
+            "MPFB2 / MakeHuman CC0 (base.obj + weights.default.json + neutral flat-chested athletic "
+            "young-adult blend + procedural sculpted featureless mannequin head)"
+        ),
         "license": "CC0-1.0",
         "schema_version": rig_schema["schema_version"],
         "height_m": target_h,

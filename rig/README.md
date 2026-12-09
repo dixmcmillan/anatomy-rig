@@ -5,24 +5,28 @@ This directory holds the prepared CC0 human body geometry, UVs, remapped 90-bone
 ## Provenance & Licensing
 
 - **Upstream source**: MakeHuman / **MPFB2** (`MakeHuman Plugin For Blender 2`) standard data files:
-  - `3dobjs/base.obj` (19,158 total vertices including helper/joint-cube geometry; 13,380 `body` vertices / 13,378 quad faces)
+  - `3dobjs/base.obj` (19,158 total vertices including helper/joint-cube geometry; 13,380 raw `body` vertices / 13,378 quad faces before neutral mannequin head replacement)
   - `mesh_metadata/basemesh_vertex_groups.json`
   - `rigs/standard/rig.default.json` (163-bone standard rig definition)
   - `rigs/standard/weights.default.json` (163-bone vertex weights)
-  - `targets/macrodetails/`:
-    - `universal-male-young-maxmuscle-averageweight.target.gz` (`0.35`)
-    - `universal-male-young-averagemuscle-averageweight.target.gz` (`0.15`)
-    - `universal-female-young-maxmuscle-averageweight.target.gz` (`0.35`)
-    - `universal-female-young-averagemuscle-averageweight.target.gz` (`0.15`)
+  - `targets/` (neutral flat-chested athletic young-adult blend):
+    - `macrodetails/african-male-young.target.gz` (`1/3`)
+    - `macrodetails/asian-male-young.target.gz` (`1/3`)
+    - `macrodetails/caucasian-male-young.target.gz` (`1/3`)
+    - `macrodetails/universal-male-young-averagemuscle-averageweight.target.gz` (`0.55`)
+    - `macrodetails/universal-male-young-maxmuscle-averageweight.target.gz` (`0.25`)
+    - `macrodetails/universal-male-young-averagemuscle-minweight.target.gz` (`0.20`)
+    - `pelvis/bulge-decr.target.gz` (`1.0`)
+    - `torso/measure-shoulder-dist-decr.target.gz` (`0.35`)
 - **License**: **CC0 1.0 Universal (Public Domain)** — safe for unrestricted commercial and open-source distribution.
 
-## Neutral Standing Alignment
+## Neutral Standing Alignment & Sculpted Mannequin Head
 
-[`scripts/prepare_mpfb_source.py`](../scripts/prepare_mpfb_source.py) converts MakeHuman's OBJ space `(X, Y_up, Z_fwd)` into Blender Z-up space `(X, -Z, Y - y_min)`, scales to `1.75 m`, builds the 163-bone MPFB rig, and poses the A-pose into exact anatomical neutral standing matching [`schemas/rig-schema.json`](../schemas/rig-schema.json) v2.0.0:
+[`scripts/prepare_mpfb_source.py`](../scripts/prepare_mpfb_source.py) converts MakeHuman's OBJ space `(X, Y_up, Z_fwd)` into Blender Z-up space `(X, -Z, Y - y_min)`, scales to `1.75 m`, builds the 163-bone MPFB rig, poses the A-pose into exact anatomical neutral standing matching [`schemas/rig-schema.json`](../schemas/rig-schema.json) v2.0.0, and swaps the detailed MPFB head above the 42-vertex anatomical mid-neck quad ring (`Z ≈ 1.504–1.558 m`) for a C1-tangent-matched SDF-raycast featureless ovoid mannequin head:
 
 - **Legs**: rotated straight down along `-Z`, feet kept flat on `Z = 0.0000 m` facing `-Y`.
-- **Arms**: hanging naturally (`11°` lateral upper arm, `8°` lateral forearm), palms facing medially (`∓X`) with thumbs forward (`-Y`) and hand-to-thigh X clearance `> 0.025 m` (`0.0316 m`).
-- **Topology**: only the watertight `body` surface is extracted (`13,380` vertices, `13,378` quad faces, `0` boundary edges) with per-loop UVs preserved.
+- **Arms**: hanging naturally (`11°` lateral upper arm, `8°` lateral forearm), palms facing medially (`∓X`) with thumbs forward (`-Y`) and hand-to-thigh X clearance `> 0.025 m` (`0.0457 m`).
+- **Topology & UVs**: watertight mannequin surface (`10,441` vertices, `10,460` quad/tri faces, `0` boundary edges) with non-overlapping body UVs (`U=[0.009, 0.763]`) and sculpted head UVs placed cleanly in `U=[0.785, 0.975]`.
 
 ## 163 -> 90 Bone Weight Mapping
 
@@ -35,9 +39,9 @@ All 163 MPFB weights are remapped onto the 90 canonical bones in [`schemas/rig-s
 | `spine05`, `spine04` | `spine_lumbar_lower` | Direct sum |
 | `spine03` | `spine_lumbar_upper` | Direct sum |
 | `spine02`, `spine01`, `breast.L`, `breast.R` | `spine_thoracic_{lower,mid,upper}` | Smooth linear Z-partition across `[1.155, 1.262]`, `[1.262, 1.370]`, `[1.370, 1.478]` with `2.5 cm` cross-fade bands at `1.262` and `1.370` |
-| `neck01` | `neck_lower` | Direct sum |
-| `neck02`, `neck03` | `neck_upper` | Direct sum |
-| `head`, `jaw`, `eye.*`, `tongue*`, `levator*`, `oculi*`, `orbicularis*`, `oris*`, `risorius*`, `temporalis*`, `special*` | `head` | Collapsed onto `head` |
+| `neck01` | `neck_lower` | Direct sum below 42-vert mid-neck ring (`Z ≈ 1.504–1.558 m`) + 3-pass join smoothing |
+| `neck02`, `neck03` | `neck_upper` | Direct sum below mid-neck ring + ring-to-Z blend (`[1.502, 1.534]`) across join |
+| *(sculpted ovoid head)* | `neck_lower`, `neck_upper`, `head` | Ring-blended from anatomical mid-neck ring + 3-pass Laplacian smoothing across join onto `head` (`1.0` above `1.580 m`) |
 | `clavicle.{S}` / `shoulder01.{S}` | `clavicle_{S}` / `scapula_{S}` | Bilateral (`L`, `R`) |
 | `upperarm01.{S}` / `upperarm02.{S}` | `upper_arm_{S}` / `upper_arm_twist_{S}` | Bilateral |
 | `lowerarm01.{S}` / `lowerarm02.{S}` | `forearm_{S}` / `forearm_twist_{S}` | Bilateral |

@@ -18,11 +18,11 @@ Phase 2 upgrades the Phase 1 procedural mannequin to a full 90-bone biomechanica
 
 All armature bones use `QUATERNION` rotation mode with deterministic anterior `-Y` roll alignment (falling back to `+Z` for horizontal foot/toe bones aligned near `-Y`). Skin binding uses standard linear blend skinning (`use_deform_preserve_volume = False`) with `<= 4` normalized weights per vertex to match glTF 2.0 runtime skinning identically.
 
-## CC0 MPFB2 Surface Mesh & 34 Muscle Zones
+## CC0 MPFB2 Neutral Mannequin Mesh & 34 Muscle Zones
 
-- **Mesh**: Prepared from CC0 MakeHuman / MPFB2 `base.obj` blended with neutral athletic young-adult macro targets (`0.35` max-muscle + `0.15` avg-muscle male & female), deformed from A-pose to anatomical neutral standing (`11°` lateral upper arm, `8°` lateral forearm, vertical legs, flat feet, medial-facing palms with thumbs `-Y`). Watertight `body` surface: **13,380 vertices**, **13,378 quad faces**, **0 boundary edges**, with preserved per-loop UVs. See [`rig/README.md`](../rig/README.md) for provenance and full 163 -> 90 bone weight mapping.
-- **Materials & Highlighting**: `build_rig.py` creates `mat_body_shell` and all **34** `mat_muscle_<id>` materials (`Shoulders & Arms`, `Chest & Back`, `Core & Spine`, `Hips & Thighs`, `Lower Leg & Foot`) with unified neutral warm-alabaster clay (`(0.79, 0.77, 0.75, 1.0)`, `roughness=0.58`) so resting muscles blend seamlessly across continuous vertex normals.
-- **Surface Classifier ([`rig/muscle_zones.py`](../rig/muscle_zones.py))**: Assigns each face using centroid `(x, y, z)`, outward normal `(nx, ny, nz)`, and dominant vertex bone group (preventing arm vs lateral torso bleed), enforces exact L/R mirror symmetry across `X = 0`, and runs a 1-pass pinhole cleanup pass while asserting `>= 20` faces per muscle zone.
+- **Mesh**: Prepared from CC0 MakeHuman / MPFB2 `base.obj` blended into a flat-chested, gender-neutral athletic young-adult silhouette (`1/3` male African/Asian/Caucasian young base + `0.55` avg-muscle / `0.25` max-muscle / `0.20` min-weight + `pelvis/bulge-decr` `1.0` + `torso/measure-shoulder-dist-decr` `0.35`), deformed from A-pose to anatomical neutral standing (`11°` lateral upper arm, `8°` lateral forearm, vertical legs, flat feet, medial-facing palms with thumbs `-Y`). The detailed MPFB head above the 42-vertex anatomical mid-neck quad ring (`Z ≈ 1.504–1.558 m`) is replaced with a watertight sculpted featureless ovoid mannequin head via a C1-tangent-matched spherical loft mapped into vacated UV space `U=[0.785, 0.975]`. Watertight mannequin surface: **10,441 vertices**, **10,460 quad/tri faces**, **0 boundary edges**, with non-overlapping per-loop UVs. See [`rig/README.md`](../rig/README.md) for provenance and full 163 -> 90 bone weight mapping.
+- **Single-Material Shell & Smooth UV Muscle Mask**: `build_rig.py` assigns a single continuous `mat_body_shell` matte warm-stone clay material (`(0.68, 0.65, 0.60, 1.0)`, `roughness=0.68`) so zero primitive splitting occurs along muscle boundaries, and bakes a `1024x1024` lossless RGB8 UV mask (`dist/muscle-mask.png`, referenced as `"muscle_mask": "muscle-mask.png"` in `dist/motions/manifest.json`) packing top-2 overlapping muscle zones and 6-bit smoothstep feathering weights with `4 px` UV gutter dilation for seamless WebGL/Three.js shader highlighting in [`viewer/src/viewer.ts`](../viewer/src/viewer.ts).
+- **Surface Mask Baker ([`rig/muscle_zones.py`](../rig/muscle_zones.py))**: Evaluates organic bilateral-symmetric 3D anatomical muscle fields across rasterized UV texels (with bone-part gating to prevent arm/trunk bleed) while ensuring `>= 1000` primary texels per zone. (Retains `assign_muscle_zones` for legacy per-face slot fallback.)
 
 ## Build Pipeline
 
@@ -31,6 +31,6 @@ All armature bones use `QUATERNION` rotation mode with deterministic anterior `-
 blender --background --python-exit-code 1 --python scripts/prepare_mpfb_source.py -- \
   --schema schemas/rig-schema.json --out rig/mpfb_body_cc0.json.gz
 
-# 2. Build dist/base-figure.blend and dist/base-figure.glb
+# 2. Build dist/base-figure.blend, dist/base-figure.glb, and dist/muscle-mask.png
 make build-rig
 ```

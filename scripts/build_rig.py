@@ -23,11 +23,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from rig.muscle_zones import assign_muscle_zones  # noqa: E402
+from rig.muscle_zones import bake_muscle_mask_texture  # noqa: E402
 
 
-CLAY_BASE_RGBA = (0.79, 0.77, 0.75, 1.0)
-CLAY_ROUGHNESS = 0.58
+CLAY_BASE_RGBA = (0.68, 0.65, 0.60, 1.0)
+CLAY_ROUGHNESS = 0.68
 
 
 def parse_args() -> argparse.Namespace:
@@ -116,6 +116,7 @@ def build_figure_mesh(
     rig_schema: dict,
     rig_source: dict,
     arm_obj: bpy.types.Object,
+    out_dir: Path,
 ) -> tuple[bpy.types.Object, dict[str, int]]:
     mesh = bpy.data.meshes.new("AnatomyFigureMesh")
     fig_obj = bpy.data.objects.new("AnatomyFigure", mesh)
@@ -127,18 +128,9 @@ def build_figure_mesh(
         fig_obj.vertex_groups.new(name=bspec["name"])
         bone_index[bspec["name"]] = idx
 
-    # Materials: unified neutral warm-alabaster clay so resting muscles blend seamlessly
+    # Single unified neutral matte stone-clay material (0 primitive splitting; muscles shaded via UV mask)
     mat_body = make_material("mat_body_shell", CLAY_BASE_RGBA, roughness=CLAY_ROUGHNESS)
-    materials: list[bpy.types.Material] = [mat_body]
-    mat_index: dict[str, int] = {"mat_body_shell": 0}
-
-    for mz in rig_schema["muscle_zones"]:
-        m_mat = make_material(mz["material"], CLAY_BASE_RGBA, roughness=CLAY_ROUGHNESS)
-        mat_index[mz["id"]] = len(materials)
-        materials.append(m_mat)
-
-    for m in materials:
-        fig_obj.data.materials.append(m)
+    fig_obj.data.materials.append(mat_body)
 
     verts_data = rig_source["vertices"]
     faces_data = rig_source["faces"]
@@ -151,25 +143,22 @@ def build_figure_mesh(
     deform_layer = bm.verts.layers.deform.new()
     uv_layer = bm.loops.layers.uv.new("UVMap") if uvs_data and face_uvs_data else None
 
-    vert_dominant_bone: list[str] = []
+    vert_bone_weights: list[dict[str, float]] = []
     bm_verts: list[bmesh.types.BMVert] = []
     for vi, co in enumerate(verts_data):
         v = bm.verts.new(co)
         w_entries = weights_data[vi]
         assert 1 <= len(w_entries) <= 4, f"Vertex {vi} has {len(w_entries)} weights (expected 1..4)"
         dvert = v[deform_layer]
-        best_bone = ""
-        best_wt = -1.0
+        bw_map: dict[str, float] = {}
         w_sum = 0.0
         for src_b_idx, wt in w_entries:
             bname = source_bones[src_b_idx]
             dvert[bone_index[bname]] = wt
+            bw_map[bname] = wt
             w_sum += wt
-            if wt > best_wt:
-                best_wt = wt
-                best_bone = bname
         assert abs(w_sum - 1.0) < 1e-5, f"Vertex {vi} weight sum {w_sum} != 1.0"
-        vert_dominant_bone.append(best_bone)
+        vert_bone_weights.append(bw_map)
         bm_verts.append(v)
 
     bm.verts.ensure_lookup_table()
@@ -178,6 +167,7 @@ def build_figure_mesh(
     for fi, f_indices in enumerate(faces_data):
         face = bm.faces.new([bm_verts[vi] for vi in f_indices])
         face.smooth = True
+        face.material_index = 0
         if uv_layer is not None:
             f_uvs = face_uvs_data[fi]
             for loop, uv_idx in zip(face.loops, f_uvs):
@@ -192,7 +182,13 @@ def build_figure_mesh(
     boundary_edges = sum(1 for e in bm.edges if len(e.link_faces) != 2)
     assert boundary_edges == 0, f"Expected 0 boundary edges, found {boundary_edges}"
 
-    zone_counts = assign_muscle_zones(bm, vert_dominant_bone, rig_schema, mat_index)
+    zone_counts = bake_muscle_mask_texture(
+        bm=bm,
+        vert_bone_weights=vert_bone_weights,
+        rig_schema=rig_schema,
+        out_path=out_dir / "muscle-mask.png",
+        size=1024,
+    )
 
     bm.to_mesh(mesh)
     bm.free()
@@ -388,16 +384,18 @@ def main() -> None:
 
     clear_scene()
     arm_obj = build_armature(rig_schema)
-    fig_obj, zone_counts = build_figure_mesh(rig_schema, rig_source, arm_obj)
+    fig_obj, zone_counts = build_figure_mesh(rig_schema, rig_source, arm_obj, out_dir)
     psd_keys = bake_pose_space_correctives(arm_obj, fig_obj, rig_schema)
 
     n_bones = len(arm_obj.data.bones)
     n_verts = len(fig_obj.data.vertices)
     n_faces = len(fig_obj.data.polygons)
     assert n_bones == 90, f"Expected 90 bones, got {n_bones}"
-    assert n_verts == 13380, f"Expected 13380 verts, got {n_verts}"
-    assert n_faces == 13378, f"Expected 13378 faces, got {n_faces}"
+    assert n_verts == len(rig_source["vertices"]), f"Expected {len(rig_source['vertices'])} verts, got {n_verts}"
+    assert n_faces == len(rig_source["faces"]), f"Expected {len(rig_source['faces'])} faces, got {n_faces}"
+    assert len(psd_keys) == 8, f"Expected 8 PSD shape keys, got {len(psd_keys)}"
     assert all(len(v.groups) <= 4 for v in fig_obj.data.vertices), "Vertex exceeded 4 bone weights"
+    assert (out_dir / "muscle-mask.png").exists(), "Expected muscle-mask.png to be generated"
 
     blend_path = out_dir / "base-figure.blend"
     glb_path = out_dir / "base-figure.glb"
@@ -413,11 +411,11 @@ def main() -> None:
         export_morph_normal=True,
         export_animations=False,
     )
-    min_zone_id = min((k for k in zone_counts if k != "mat_body_shell"), key=lambda k: zone_counts[k])
+    min_zone_id = min(zone_counts, key=lambda k: zone_counts[k])
     print(
         f"Built rig -> {blend_path} and {glb_path} "
         f"({n_bones} bones, {n_verts} verts, {n_faces} faces, {len(psd_keys)} PSD shape keys, "
-        f"{len(rig_schema['muscle_zones'])} muscle zones, min zone {min_zone_id}={zone_counts[min_zone_id]} faces)"
+        f"{len(rig_schema['muscle_zones'])} muscle zones, min zone {min_zone_id}={zone_counts[min_zone_id]} texels)"
     )
 
 

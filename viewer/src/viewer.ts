@@ -48,6 +48,7 @@ export interface MotionEntry {
 export interface MotionManifest {
   schema_version: string;
   base_figure: string;
+  muscle_mask?: string;
   muscle_zones: MuscleZoneSpec[];
   motions: MotionEntry[];
 }
@@ -86,6 +87,7 @@ export class MovementViewer {
   private camera: THREE.PerspectiveCamera;
   private controls: OrbitControls;
   private loader = new GLTFLoader();
+  private textureLoader = new THREE.TextureLoader();
   private clock = new THREE.Clock();
 
   private manifest: MotionManifest | null = null;
@@ -94,6 +96,9 @@ export class MovementViewer {
   private currentRoot: THREE.Object3D | null = null;
   private mixer: THREE.AnimationMixer | null = null;
   private action: THREE.AnimationAction | null = null;
+  private muscleMaskTexture: THREE.Texture | null = null;
+  private muscleZoneIndex = new Map<string, number>();
+  private muscleStateArray = new Float32Array(35);
   private muscleMaterials = new Map<string, THREE.MeshStandardMaterial>();
   private restMuscleColors = new Map<string, THREE.Color>();
   private envRenderTarget: THREE.WebGLRenderTarget | null = null;
@@ -238,7 +243,111 @@ export class MovementViewer {
       throw new Error(`Failed to fetch manifest (${res.status}): ${manifestUrl}`);
     }
     this.manifest = (await res.json()) as MotionManifest;
+
+    this.muscleZoneIndex.clear();
+    this.manifest.muscle_zones.forEach((mz, idx) => {
+      this.muscleZoneIndex.set(mz.id, idx + 1);
+    });
+
+    if (this.muscleMaskTexture) {
+      this.muscleMaskTexture.dispose();
+      this.muscleMaskTexture = null;
+    }
+    if (this.manifest.muscle_mask) {
+      const tex = await this.textureLoader.loadAsync(`${this.assetBaseUrl}/${this.manifest.muscle_mask}`);
+      tex.flipY = false;
+      tex.colorSpace = THREE.NoColorSpace;
+      tex.minFilter = THREE.NearestFilter;
+      tex.magFilter = THREE.NearestFilter;
+      tex.generateMipmaps = false;
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.needsUpdate = true;
+      this.muscleMaskTexture = tex;
+    }
+
     return this.manifest;
+  }
+
+  private attachMuscleMaskShader(mat: THREE.MeshStandardMaterial, maskTex: THREE.Texture): void {
+    const texImg = maskTex.image as { width?: number; height?: number } | undefined;
+    const texSize = new THREE.Vector2(texImg?.width || 1024, texImg?.height || 1024);
+
+    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v1";
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uMuscleMask = { value: maskTex };
+      shader.uniforms.uMuscleTexSize = { value: texSize };
+      shader.uniforms.uMuscleState = { value: this.muscleStateArray };
+      shader.uniforms.uPrimaryColor = { value: PRIMARY_MUSCLE_COLOR };
+      shader.uniforms.uSecondaryColor = { value: SECONDARY_MUSCLE_COLOR };
+
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nvarying vec2 vMuscleUv;")
+        .replace("#include <uv_vertex>", "#include <uv_vertex>\nvMuscleUv = uv;");
+
+      const fragHeader = `
+#include <common>
+uniform sampler2D uMuscleMask;
+uniform vec2 uMuscleTexSize;
+uniform float uMuscleState[35];
+uniform vec3 uPrimaryColor;
+uniform vec3 uSecondaryColor;
+varying vec2 vMuscleUv;
+
+vec2 evalMuscleTexel(vec2 sampleUv) {
+  vec3 raw = floor(texture2D(uMuscleMask, sampleUv).rgb * 255.0 + 0.5);
+  float w1Lo = floor(raw.r / 64.0);
+  float id1 = raw.r - w1Lo * 64.0;
+  float w2Lo = floor(raw.g / 64.0);
+  float id2 = raw.g - w2Lo * 64.0;
+  float w1Hi = floor(raw.b / 16.0);
+  float w2Hi = raw.b - w1Hi * 16.0;
+  float w1 = (w1Hi * 4.0 + w1Lo) / 63.0;
+  float w2 = (w2Hi * 4.0 + w2Lo) / 63.0;
+
+  int i1 = int(clamp(id1 + 0.5, 0.0, 34.0));
+  int i2 = int(clamp(id2 + 0.5, 0.0, 34.0));
+  float st1 = uMuscleState[i1];
+  float st2 = uMuscleState[i2];
+
+  float p = (st1 > 1.5 ? w1 : 0.0) + (st2 > 1.5 ? w2 : 0.0);
+  float s = ((st1 > 0.5 && st1 < 1.5) ? w1 : 0.0) + ((st2 > 0.5 && st2 < 1.5) ? w2 : 0.0);
+  return vec2(clamp(p, 0.0, 1.0), clamp(s, 0.0, 1.0));
+}
+
+vec2 sampleMuscleStrength(vec2 uv) {
+  vec2 texCoord = uv * uMuscleTexSize - 0.5;
+  vec2 base = floor(texCoord);
+  vec2 f = fract(texCoord);
+  vec2 invSize = 1.0 / uMuscleTexSize;
+  vec2 m00 = evalMuscleTexel((base + vec2(0.5, 0.5)) * invSize);
+  vec2 m10 = evalMuscleTexel((base + vec2(1.5, 0.5)) * invSize);
+  vec2 m01 = evalMuscleTexel((base + vec2(0.5, 1.5)) * invSize);
+  vec2 m11 = evalMuscleTexel((base + vec2(1.5, 1.5)) * invSize);
+  return mix(mix(m00, m10, f.x), mix(m01, m11, f.x), f.y);
+}
+`;
+
+      shader.fragmentShader = shader.fragmentShader
+        .replace("#include <common>", fragHeader)
+        .replace(
+          "#include <color_fragment>",
+          `#include <color_fragment>
+vec2 mStr = sampleMuscleStrength(vMuscleUv);
+float musclePrim = clamp(mStr.x, 0.0, 1.0);
+float muscleSec = clamp(mStr.y, 0.0, 1.0) * (1.0 - musclePrim);
+diffuseColor.rgb = mix(diffuseColor.rgb, uPrimaryColor, musclePrim * 0.86);
+diffuseColor.rgb = mix(diffuseColor.rgb, uSecondaryColor, muscleSec * 0.78);
+`
+        )
+        .replace(
+          "#include <emissivemap_fragment>",
+          `#include <emissivemap_fragment>
+totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor * (muscleSec * 0.14);
+`
+        );
+    };
+    mat.needsUpdate = true;
   }
 
   public async loadMotion(motionId: string): Promise<MotionEntry> {
@@ -272,11 +381,15 @@ export class MovementViewer {
         mesh.receiveShadow = true;
         const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         for (const mat of mats) {
-          if (mat instanceof THREE.MeshStandardMaterial && mat.name.startsWith("mat_muscle_")) {
-            const muscleId = mat.name.replace(/^mat_muscle_/, "");
-            this.muscleMaterials.set(muscleId, mat);
-            if (!this.restMuscleColors.has(muscleId)) {
-              this.restMuscleColors.set(muscleId, mat.color.clone());
+          if (mat instanceof THREE.MeshStandardMaterial) {
+            if (this.muscleMaskTexture && mat.name === "mat_body_shell") {
+              this.attachMuscleMaskShader(mat, this.muscleMaskTexture);
+            } else if (mat.name.startsWith("mat_muscle_")) {
+              const muscleId = mat.name.replace(/^mat_muscle_/, "");
+              this.muscleMaterials.set(muscleId, mat);
+              if (!this.restMuscleColors.has(muscleId)) {
+                this.restMuscleColors.set(muscleId, mat.color.clone());
+              }
             }
           }
         }
@@ -371,6 +484,20 @@ export class MovementViewer {
   }
 
   private applyMuscleHighlights(primary: string[], secondary: string[]): void {
+    this.muscleStateArray.fill(0.0);
+    for (const id of secondary) {
+      const idx = this.muscleZoneIndex.get(id);
+      if (idx !== undefined && idx < this.muscleStateArray.length) {
+        this.muscleStateArray[idx] = 1.0;
+      }
+    }
+    for (const id of primary) {
+      const idx = this.muscleZoneIndex.get(id);
+      if (idx !== undefined && idx < this.muscleStateArray.length) {
+        this.muscleStateArray[idx] = 2.0;
+      }
+    }
+
     const pSet = new Set(primary);
     const sSet = new Set(secondary);
     for (const [id, mat] of this.muscleMaterials.entries()) {
@@ -460,6 +587,7 @@ export class MovementViewer {
     cancelAnimationFrame(this.rafId);
     this.resizeObserver.disconnect();
     this.controls.dispose();
+    this.muscleMaskTexture?.dispose();
     this.envRenderTarget?.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();

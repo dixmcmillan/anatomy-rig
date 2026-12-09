@@ -721,6 +721,7 @@ def main() -> None:
     manifest = {
         "schema_version": rig_schema["schema_version"],
         "base_figure": "base-figure.glb",
+        "muscle_mask": "muscle-mask.png",
         "muscle_zones": rig_schema["muscle_zones"],
         "motions": entries,
     }
