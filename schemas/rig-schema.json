@@ -1764,13 +1764,21 @@
       "max_deg": 85,
       "order": 0
     },
+    "index_convergence_L": {
+      "bone": "index_01_L",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 40,
+      "order": 0
+    },
     "index_mcp_flexion_L": {
       "bone": "index_01_L",
       "world_axis": "Y",
       "sign": 1,
       "min_deg": -30,
       "max_deg": 95,
-      "order": 1
+      "order": 2
     },
     "index_abduction_L": {
       "bone": "index_01_L",
@@ -1778,7 +1786,7 @@
       "sign": 1,
       "min_deg": -25,
       "max_deg": 25,
-      "order": 0
+      "order": 1
     },
     "index_pip_flexion_L": {
       "bone": "index_02_L",
@@ -1828,13 +1836,21 @@
       "max_deg": 85,
       "order": 0
     },
+    "ring_convergence_L": {
+      "bone": "ring_01_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 40,
+      "order": 0
+    },
     "ring_mcp_flexion_L": {
       "bone": "ring_01_L",
       "world_axis": "Y",
       "sign": 1,
       "min_deg": -30,
       "max_deg": 95,
-      "order": 1
+      "order": 2
     },
     "ring_abduction_L": {
       "bone": "ring_01_L",
@@ -1842,7 +1858,7 @@
       "sign": 1,
       "min_deg": -25,
       "max_deg": 25,
-      "order": 0
+      "order": 1
     },
     "ring_pip_flexion_L": {
       "bone": "ring_02_L",
@@ -1860,13 +1876,21 @@
       "max_deg": 85,
       "order": 0
     },
+    "pinky_convergence_L": {
+      "bone": "pinky_01_L",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 40,
+      "order": 0
+    },
     "pinky_mcp_flexion_L": {
       "bone": "pinky_01_L",
       "world_axis": "Y",
       "sign": 1,
       "min_deg": -30,
       "max_deg": 95,
-      "order": 1
+      "order": 2
     },
     "pinky_abduction_L": {
       "bone": "pinky_01_L",
@@ -1874,7 +1898,7 @@
       "sign": 1,
       "min_deg": -25,
       "max_deg": 35,
-      "order": 0
+      "order": 1
     },
     "pinky_pip_flexion_L": {
       "bone": "pinky_02_L",
@@ -2284,13 +2308,21 @@
       "max_deg": 85,
       "order": 0
     },
+    "index_convergence_R": {
+      "bone": "index_01_R",
+      "world_axis": "Z",
+      "sign": 1,
+      "min_deg": -20,
+      "max_deg": 40,
+      "order": 0
+    },
     "index_mcp_flexion_R": {
       "bone": "index_01_R",
       "world_axis": "Y",
       "sign": -1,
       "min_deg": -30,
       "max_deg": 95,
-      "order": 1
+      "order": 2
     },
     "index_abduction_R": {
       "bone": "index_01_R",
@@ -2298,7 +2330,7 @@
       "sign": 1,
       "min_deg": -25,
       "max_deg": 25,
-      "order": 0
+      "order": 1
     },
     "index_pip_flexion_R": {
       "bone": "index_02_R",
@@ -2348,13 +2380,21 @@
       "max_deg": 85,
       "order": 0
     },
+    "ring_convergence_R": {
+      "bone": "ring_01_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 40,
+      "order": 0
+    },
     "ring_mcp_flexion_R": {
       "bone": "ring_01_R",
       "world_axis": "Y",
       "sign": -1,
       "min_deg": -30,
       "max_deg": 95,
-      "order": 1
+      "order": 2
     },
     "ring_abduction_R": {
       "bone": "ring_01_R",
@@ -2362,7 +2402,7 @@
       "sign": 1,
       "min_deg": -25,
       "max_deg": 25,
-      "order": 0
+      "order": 1
     },
     "ring_pip_flexion_R": {
       "bone": "ring_02_R",
@@ -2380,13 +2420,21 @@
       "max_deg": 85,
       "order": 0
     },
+    "pinky_convergence_R": {
+      "bone": "pinky_01_R",
+      "world_axis": "Z",
+      "sign": -1,
+      "min_deg": -20,
+      "max_deg": 40,
+      "order": 0
+    },
     "pinky_mcp_flexion_R": {
       "bone": "pinky_01_R",
       "world_axis": "Y",
       "sign": -1,
       "min_deg": -30,
       "max_deg": 95,
-      "order": 1
+      "order": 2
     },
     "pinky_abduction_R": {
       "bone": "pinky_01_R",
@@ -2394,7 +2442,7 @@
       "sign": 1,
       "min_deg": -25,
       "max_deg": 35,
-      "order": 0
+      "order": 1
     },
     "pinky_pip_flexion_R": {
       "bone": "pinky_02_R",
@@ -3046,91 +3094,99 @@
       "targets": [
         {
           "dof": "palm_pinky_cup_L",
-          "ratio": 0.14
+          "ratio": 0.06
         },
         {
           "dof": "palm_pinky_adduction_L",
-          "ratio": 0.14
-        },
-        {
-          "dof": "thumb_cmc_flexion_L",
-          "ratio": -0.06
+          "ratio": 0.11
         },
         {
           "dof": "thumb_cmc_abduction_L",
-          "ratio": -0.06
+          "ratio": -0.24
         },
         {
           "dof": "thumb_cmc_opposition_L",
-          "ratio": 0.46
+          "ratio": 0.13
         },
         {
           "dof": "thumb_mcp_flexion_L",
-          "ratio": 0.52
+          "ratio": 0.44
         },
         {
           "dof": "thumb_ip_flexion_L",
-          "ratio": 0.74
+          "ratio": 0.34
         },
         {
-          "dof": "index_abduction_L",
-          "ratio": -0.18
+          "dof": "index_convergence_L",
+          "ratio": 0.33
         },
         {
-          "dof": "ring_abduction_L",
+          "dof": "ring_convergence_L",
           "ratio": 0.14
         },
         {
+          "dof": "pinky_convergence_L",
+          "ratio": -0.02
+        },
+        {
+          "dof": "index_abduction_L",
+          "ratio": -0.13
+        },
+        {
+          "dof": "ring_abduction_L",
+          "ratio": 0.08
+        },
+        {
           "dof": "pinky_abduction_L",
-          "ratio": 0.34
+          "ratio": 0.29
         },
         {
           "dof": "index_mcp_flexion_L",
-          "ratio": 0.8
+          "ratio": 0.86
         },
         {
           "dof": "middle_mcp_flexion_L",
-          "ratio": 0.84
+          "ratio": 0.88
         },
         {
           "dof": "ring_mcp_flexion_L",
-          "ratio": 0.8
+          "ratio": 0.86
         },
         {
           "dof": "pinky_mcp_flexion_L",
-          "ratio": 0.72
+          "ratio": 0.84
         },
         {
           "dof": "index_pip_flexion_L",
-          "ratio": 1.05
+          "ratio": 1.01
         },
         {
           "dof": "middle_pip_flexion_L",
-          "ratio": 1.08
+          "ratio": 1.06
         },
         {
           "dof": "ring_pip_flexion_L",
-          "ratio": 1.04
+          "ratio": 1.03
         },
         {
           "dof": "pinky_pip_flexion_L",
-          "ratio": 1.04
+          "ratio": 1.02
         },
         {
           "dof": "index_dip_flexion_L",
-          "ratio": 0.4
+          "ratio": 0.28
         },
         {
           "dof": "middle_dip_flexion_L",
-          "ratio": 0.48
+          "ratio": 0.4
         },
         {
           "dof": "ring_dip_flexion_L",
-          "ratio": 0.38
+          "ratio": 0.3
         },
         {
           "dof": "pinky_dip_flexion_L",
-          "ratio": 0.34
+          "ratio": 0.3
         }
       ]
     },
@@ -3500,91 +3556,99 @@
       "targets": [
         {
           "dof": "palm_pinky_cup_R",
-          "ratio": 0.14
+          "ratio": 0.06
         },
         {
           "dof": "palm_pinky_adduction_R",
-          "ratio": 0.14
-        },
-        {
-          "dof": "thumb_cmc_flexion_R",
-          "ratio": -0.06
+          "ratio": 0.11
         },
         {
           "dof": "thumb_cmc_abduction_R",
-          "ratio": -0.06
+          "ratio": -0.24
         },
         {
           "dof": "thumb_cmc_opposition_R",
-          "ratio": 0.46
+          "ratio": 0.13
         },
         {
           "dof": "thumb_mcp_flexion_R",
-          "ratio": 0.52
+          "ratio": 0.44
         },
         {
           "dof": "thumb_ip_flexion_R",
-          "ratio": 0.74
+          "ratio": 0.34
         },
         {
-          "dof": "index_abduction_R",
-          "ratio": -0.18
+          "dof": "index_convergence_R",
+          "ratio": 0.33
         },
         {
-          "dof": "ring_abduction_R",
+          "dof": "ring_convergence_R",
           "ratio": 0.14
         },
         {
+          "dof": "pinky_convergence_R",
+          "ratio": -0.02
+        },
+        {
+          "dof": "index_abduction_R",
+          "ratio": -0.13
+        },
+        {
+          "dof": "ring_abduction_R",
+          "ratio": 0.08
+        },
+        {
           "dof": "pinky_abduction_R",
-          "ratio": 0.34
+          "ratio": 0.29
         },
         {
           "dof": "index_mcp_flexion_R",
-          "ratio": 0.8
+          "ratio": 0.86
         },
         {
           "dof": "middle_mcp_flexion_R",
-          "ratio": 0.84
+          "ratio": 0.88
         },
         {
           "dof": "ring_mcp_flexion_R",
-          "ratio": 0.8
+          "ratio": 0.86
         },
         {
           "dof": "pinky_mcp_flexion_R",
-          "ratio": 0.72
+          "ratio": 0.84
         },
         {
           "dof": "index_pip_flexion_R",
-          "ratio": 1.05
+          "ratio": 1.01
         },
         {
           "dof": "middle_pip_flexion_R",
-          "ratio": 1.08
+          "ratio": 1.06
         },
         {
           "dof": "ring_pip_flexion_R",
-          "ratio": 1.04
+          "ratio": 1.03
         },
         {
           "dof": "pinky_pip_flexion_R",
-          "ratio": 1.04
+          "ratio": 1.02
         },
         {
           "dof": "index_dip_flexion_R",
-          "ratio": 0.4
+          "ratio": 0.28
         },
         {
           "dof": "middle_dip_flexion_R",
-          "ratio": 0.48
+          "ratio": 0.4
         },
         {
           "dof": "ring_dip_flexion_R",
-          "ratio": 0.38
+          "ratio": 0.3
         },
         {
           "dof": "pinky_dip_flexion_R",
-          "ratio": 0.34
+          "ratio": 0.3
         }
       ]
     },

@@ -4,7 +4,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 
 ## Workflow
 
-1. Read `schemas/rig-schema.json` to check exact `dofs` (157 micro DOFs), `macro_dofs` (34 macro DOFs), `ik_dofs` (`foot_roll_L/R`), ROM limits, and valid `muscle_zones` IDs.
+1. Read `schemas/rig-schema.json` to check exact `dofs` (163 micro DOFs), `macro_dofs` (34 macro DOFs), `ik_dofs` (`foot_roll_L/R`), ROM limits, and valid `muscle_zones` IDs.
 2. Create or edit `motions/<slug>.json` conforming to `schemas/motion-schema.json`.
 3. Run `make validate` and confirm zero schema, ROM, or unknown-ID errors.
 4. Run `make compile-motions` to bake Blender keyframes into `dist/motions/<slug>.glb`.
