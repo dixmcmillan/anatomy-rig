@@ -26,6 +26,38 @@ export type FloorPinId =
   | "hand_L"
   | "hand_R";
 
+export type SelfPinEffector = "hand_L" | "hand_R" | "elbow_L" | "elbow_R";
+
+export type SelfPinTarget =
+  | "hand_L"
+  | "hand_R"
+  | "forearm_L"
+  | "forearm_R"
+  | "foot_L"
+  | "foot_R"
+  | "ankle_L"
+  | "ankle_R"
+  | "shin_L"
+  | "shin_R"
+  | "knee_L"
+  | "knee_R"
+  | "thigh_L"
+  | "thigh_R"
+  | "hip_L"
+  | "hip_R"
+  | "chest"
+  | "occiput";
+
+export type SelfPinMode = "grab" | "palm" | "touch";
+
+export interface SelfPinSpec {
+  effector: SelfPinEffector;
+  target: SelfPinTarget;
+  mode?: SelfPinMode;
+  offset_m?: [number, number, number];
+  weight?: number;
+}
+
 export interface RigBoneSpec {
   name: string;
   parent: string | null;
@@ -119,6 +151,7 @@ export interface MotionKeyframe {
   easing?: EasingMode;
   pelvis_offset_m?: [number, number, number];
   floor_pins?: FloorPinId[];
+  self_pins?: SelfPinSpec[];
   dofs: Record<string, number>;
   active_muscles?: MuscleActivation;
 }
@@ -132,6 +165,7 @@ export interface MotionDocument {
   loop?: boolean;
   ground_contact?: GroundContactMode;
   floor_pins?: FloorPinId[];
+  self_pins?: SelfPinSpec[];
   category?: MotionCategory;
   equipment?: string[];
   focus?: string[];
@@ -183,6 +217,14 @@ export interface KfPinAnchor {
   hands: Partial<Record<"L" | "R", HandPinAnchor>>;
 }
 
+export interface ResolvedSelfPin {
+  effector: SelfPinEffector;
+  target: SelfPinTarget;
+  mode: SelfPinMode;
+  offsetM: THREE.Vector3;
+  weight: number;
+}
+
 export interface MotionAnchors {
   groundContact: GroundContactMode;
   stanceLock: { L: StanceLockSide; R: StanceLockSide } | null;
@@ -191,6 +233,7 @@ export interface MotionAnchors {
     hands: { L: QuadLockHandSide; R: QuadLockHandSide };
   } | null;
   pinAnchors?: KfPinAnchor[] | null;
+  selfPinKfs?: Array<Record<string, ResolvedSelfPin>>;
 }
 
 export interface PoseDiagnostics {
@@ -201,6 +244,8 @@ export interface PoseDiagnostics {
   legStretch: { L: number; R: number };
   armStretch: { L: number; R: number };
   clampedDofs: string[];
+  selfPinErrorM?: number;
+  selfPinActive?: boolean;
 }
 
 interface BoneRestInfo {
@@ -265,6 +310,20 @@ function rotAxisMat3(axis: "X" | "Y" | "Z", rad: number): THREE.Matrix3 {
 function rotVecMat3(unitAxis: THREE.Vector3, rad: number): THREE.Matrix3 {
   TMP_MAT4.makeRotationAxis(unitAxis, rad);
   return new THREE.Matrix3().setFromMatrix4(TMP_MAT4);
+}
+
+function swingBetweenMat3(u: THREE.Vector3, v: THREE.Vector3): THREE.Matrix3 {
+  const uN = u.clone().normalize();
+  const vN = v.clone().normalize();
+  const dot = Math.max(-1, Math.min(1, uN.dot(vN)));
+  if (dot > 0.999999) return new THREE.Matrix3().identity();
+  if (dot < -0.999999) {
+    const fb = Math.abs(uN.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+    const axis = uN.clone().cross(fb).normalize();
+    return rotVecMat3(axis, Math.PI);
+  }
+  const axis = uN.clone().cross(vN).normalize();
+  return rotVecMat3(axis, Math.acos(dot));
 }
 
 function easeT(u: number, mode: string = "smooth"): number {
@@ -624,6 +683,13 @@ export class RigSolver {
     return curBl.multiply(info.restWorldRotBlInv);
   }
 
+  private getBoneWorldRotBl(name: string): THREE.Matrix3 {
+    const info = this.boneInfos.get(name);
+    if (!info) return IDENTITY_MAT3.clone();
+    TMP_MAT3_A.setFromMatrix4(info.bone.matrixWorld);
+    return C_YUP_TO_ZUP.clone().multiply(TMP_MAT3_A);
+  }
+
   private setPoseQuatLocal(name: string, qLocal: THREE.Quaternion): void {
     const info = this.boneInfos.get(name);
     if (!info) return;
@@ -927,7 +993,9 @@ export class RigSolver {
     side: "L" | "R",
     wristTarget: THREE.Vector3,
     handFwd: THREE.Vector3,
-    elbowPole: THREE.Vector3
+    elbowPole: THREE.Vector3,
+    palmNormal: THREE.Vector3 | null = null,
+    flattenThumb = true
   ): number {
     const sx = side === "L" ? 1 : -1;
     const uaInfo = this.boneInfos.get(`upper_arm_${side}`)!;
@@ -972,10 +1040,15 @@ export class RigSolver {
     this.setPoseQuatLocal(`upper_arm_twist_${side}`, mat3ToQuat(rotAxisMat3("Y", 0.45 * twY)));
     const rUatWorld = rUaWorld;
 
-    // Rest hand_L +X faces palmarly while hand_R +X faces dorsally; -sx aligns both palms to -Z down
+    const pNrm = palmNormal ? palmNormal.clone().normalize() : new THREE.Vector3(0, 0, 1);
     const colYH = handFwd.clone().normalize();
-    const colXH = new THREE.Vector3(0, 0, -sx);
-    const colZH = colXH.clone().cross(colYH).normalize();
+    const colXH = pNrm.clone().multiplyScalar(-sx);
+    const colZH = colXH.clone().cross(colYH);
+    if (colZH.length() < 1e-4) {
+      const fb = Math.abs(colYH.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+      colZH.copy(fb).cross(colYH);
+    }
+    colZH.normalize();
     colXH.copy(colYH).cross(colZH).normalize();
     const mHand = mat3FromCols(colXH, colYH, colZH);
 
@@ -999,18 +1072,48 @@ export class RigSolver {
     this.setPoseQuatLocal(`forearm_twist_${side}`, mat3ToQuat(rotAxisMat3("Y", 0.70 * pronRad)));
     const rHandWorld = this.setBoneTargetWorld(`hand_${side}`, rFaFull, mHand);
 
-    // Flatten thumb gently onto the floor plane while keeping authored finger spread intact
-    const thDir = colYH.clone().multiplyScalar(0.65).addScaledVector(colZH, 0.76).normalize();
-    let thX = colXH.clone();
-    const thZ = thX.clone().cross(thDir).normalize();
-    thX = thDir.clone().cross(thZ).normalize();
-    this.setBoneTargetWorld(`thumb_01_${side}`, rHandWorld, mat3FromCols(thX, thDir, thZ));
-    for (const seg of ["thumb_02_", "thumb_03_"]) {
-      const tb = this.boneInfos.get(`${seg}${side}`);
-      if (tb) tb.bone.quaternion.copy(tb.restLocalQuat);
+    if (flattenThumb) {
+      const thDir = colYH.clone().multiplyScalar(0.65).addScaledVector(colZH, 0.76).normalize();
+      let thX = colXH.clone();
+      const thZ = thX.clone().cross(thDir).normalize();
+      thX = thDir.clone().cross(thZ).normalize();
+      this.setBoneTargetWorld(`thumb_01_${side}`, rHandWorld, mat3FromCols(thX, thDir, thZ));
+      for (const seg of ["thumb_02_", "thumb_03_"]) {
+        const tb = this.boneInfos.get(`${seg}${side}`);
+        if (tb) tb.bone.quaternion.copy(tb.restLocalQuat);
+      }
     }
 
-    return dist / (l1 + l2);
+    return dist / Math.max(1e-5, l1 + l2);
+  }
+
+  private solveElbowIK(side: "L" | "R", targetPoint: THREE.Vector3): number {
+    const uaInfo = this.boneInfos.get(`upper_arm_${side}`)!;
+    const uatInfo = this.boneInfos.get(`upper_arm_twist_${side}`)!;
+    const faInfo = this.boneInfos.get(`forearm_${side}`)!;
+    const shPos = this.getBoneHeadBl(`upper_arm_${side}`);
+    const l1 = uatInfo.restTailBl.distanceTo(uaInfo.restHeadBl);
+    const delta = targetPoint.clone().sub(shPos);
+    const dist = delta.length();
+    if (dist < 1e-5) return 0;
+
+    const armRestDir = faInfo.restHeadBl.clone().sub(uaInfo.restHeadBl).normalize();
+    const rUaCur = this.getBoneWorldRotDeltaBl(`upper_arm_${side}`);
+    const dFk = armRestDir.clone().applyMatrix3(rUaCur).normalize();
+    const dUa = delta.clone().divideScalar(dist);
+    const rSwing = swingBetweenMat3(dFk, dUa);
+
+    const rScap = this.getBoneWorldRotDeltaBl(`scapula_${side}`);
+    const rUaWorld = rSwing.clone().multiply(rUaCur);
+    const rUaRel = rScap.clone().transpose().multiply(rUaWorld);
+    const qUaLocal = mat3ToQuat(uaInfo.restWorldRotBlInv.clone().multiply(rUaRel).multiply(uaInfo.restWorldRotBl));
+    const { swing: qSwing, twistRad: twY } = toSwingTwist(qUaLocal, "Y");
+    const qUatRel = uatInfo.restLocalQuat.clone().invert().multiply(uatInfo.bone.quaternion);
+    const { twistRad: twUatY } = toSwingTwist(qUatRel, "Y");
+    const twTotal = twY + twUatY;
+    this.setPoseQuatLocal(`upper_arm_${side}`, qSwing.multiply(mat3ToQuat(rotAxisMat3("Y", 0.55 * twTotal))));
+    this.setPoseQuatLocal(`upper_arm_twist_${side}`, mat3ToQuat(rotAxisMat3("Y", 0.45 * twTotal)));
+    return dist / Math.max(1e-5, l1);
   }
 
   private applyPatellarGlide(microVals: Record<string, number>): void {
@@ -1405,7 +1508,8 @@ export class RigSolver {
               prevDeltas.push(prevLeg.ankle.clone().sub(this.getBoneHeadBl(`hindfoot_${side}`)));
             }
           } else if (kind === "foot") {
-            newZs.push(-this.computeMinZ(side === "L" ? this.footVertIdxsL : this.footVertIdxsR));
+            const restAnkZ = this.boneInfos.get(`hindfoot_${side}`)!.restHeadBl.z;
+            newZs.push(restAnkZ - this.getBoneHeadBl(`hindfoot_${side}`).z);
           } else if (kind === "heel") {
             newZs.push(-this.computeMinZ(side === "L" ? this.heelVertIdxsL : this.heelVertIdxsR));
           } else {
@@ -1454,10 +1558,10 @@ export class RigSolver {
           const fwd = new THREE.Vector3(ffTail.x - hfHead.x, ffTail.y - hfHead.y, 0);
           if (fwd.length() < 1e-5) fwd.set(0, -1, 0);
           else fwd.normalize();
-          const fMin = this.computeMinZ(side === "L" ? this.footVertIdxsL : this.footVertIdxsR);
+          const restAnkZ = this.boneInfos.get(`hindfoot_${side}`)!.restHeadBl.z;
           legs[side] = {
             kind: "foot",
-            ankle: new THREE.Vector3(hfHead.x, hfHead.y, hfHead.z - fMin),
+            ankle: new THREE.Vector3(hfHead.x, hfHead.y, restAnkZ),
             fwd,
           };
         } else if (kind === "heel") {
@@ -1673,6 +1777,422 @@ export class RigSolver {
     return this.solveShinIK(side, leg.knee!, leg.ankle, pelvisWorldRot, openTibRad);
   }
 
+  private resolveKfSelfPins(motion: MotionDocument, kfIdx: number): Record<string, ResolvedSelfPin> {
+    const kf = motion.keyframes[kfIdx];
+    const raw = kf?.self_pins !== undefined ? kf.self_pins : (motion.self_pins ?? []);
+    const out: Record<string, ResolvedSelfPin> = {};
+    for (const entry of raw) {
+      out[entry.effector] = {
+        effector: entry.effector,
+        target: entry.target,
+        mode: entry.mode ?? "grab",
+        offsetM: new THREE.Vector3(...(entry.offset_m ?? [0, 0, 0])),
+        weight: entry.weight ?? 1.0,
+      };
+    }
+    return out;
+  }
+
+  private resolveSelfPinLandmark(
+    target: SelfPinTarget,
+    offsetM: THREE.Vector3
+  ): { surfacePt: THREE.Vector3; normal: THREE.Vector3; tangent: THREE.Vector3 } {
+    let rMat: THREE.Matrix3;
+    let pos: THREE.Vector3;
+    let normal: THREE.Vector3;
+    let tangent: THREE.Vector3;
+    let clearance: number;
+
+    if (target === "hand_L" || target === "hand_R") {
+      const side = target.endsWith("_L") ? "L" : "R";
+      const sx = side === "L" ? 1 : -1;
+      const hHead = this.getBoneHeadBl(target);
+      const mHead = this.getBoneHeadBl(`middle_01_${side}`);
+      rMat = this.getBoneWorldRotDeltaBl(target);
+      pos = hHead.clone().multiplyScalar(0.6).addScaledVector(mHead, 0.4);
+      normal = new THREE.Vector3(-sx, 0, 0).applyMatrix3(rMat).normalize();
+      tangent = mHead.clone().sub(hHead).normalize();
+      clearance = 0.014;
+    } else if (target === "forearm_L" || target === "forearm_R") {
+      const side = target.endsWith("_L") ? "L" : "R";
+      const sx = side === "L" ? 1 : -1;
+      const fHead = this.getBoneHeadBl(target);
+      const fTail = this.getBoneTailBl(`forearm_twist_${side}`);
+      rMat = this.getBoneWorldRotDeltaBl(target);
+      pos = fHead.clone().add(fTail).multiplyScalar(0.5);
+      normal = new THREE.Vector3(sx, 0, 0).applyMatrix3(rMat).normalize();
+      tangent = fTail.clone().sub(fHead).normalize();
+      clearance = 0.042;
+    } else if (target === "foot_L" || target === "foot_R") {
+      const side = target.endsWith("_L") ? "L" : "R";
+      const mfHead = this.getBoneHeadBl(`midfoot_${side}`);
+      const ffHead = this.getBoneHeadBl(`forefoot_${side}`);
+      rMat = this.getBoneWorldRotDeltaBl(`midfoot_${side}`);
+      pos = mfHead.clone().add(ffHead).multiplyScalar(0.5);
+      normal = new THREE.Vector3(0, 0, 1).applyMatrix3(rMat).normalize();
+      tangent = ffHead.clone().sub(mfHead).normalize();
+      clearance = 0.032;
+    } else if (target === "ankle_L" || target === "ankle_R") {
+      const side = target.endsWith("_L") ? "L" : "R";
+      const hfHead = this.getBoneHeadBl(`hindfoot_${side}`);
+      const shHead = this.getBoneHeadBl(`shin_${side}`);
+      const shTail = this.getBoneTailBl(`shin_${side}`);
+      rMat = this.getBoneWorldRotDeltaBl(`shin_${side}`);
+      pos = hfHead.clone();
+      normal = new THREE.Vector3(0, -1, 0).applyMatrix3(rMat).normalize();
+      tangent = shTail.clone().sub(shHead).normalize();
+      clearance = 0.042;
+    } else if (target === "shin_L" || target === "shin_R") {
+      const shHead = this.getBoneHeadBl(target);
+      const shTail = this.getBoneTailBl(target);
+      rMat = this.getBoneWorldRotDeltaBl(target);
+      pos = shHead.clone().add(shTail).multiplyScalar(0.5);
+      normal = new THREE.Vector3(0, -1, 0).applyMatrix3(rMat).normalize();
+      tangent = shTail.clone().sub(shHead).normalize();
+      clearance = 0.048;
+    } else if (target === "knee_L" || target === "knee_R") {
+      const side = target.endsWith("_L") ? "L" : "R";
+      const pHead = this.getBoneHeadBl(`patella_${side}`);
+      const shHead = this.getBoneHeadBl(`shin_${side}`);
+      const shTail = this.getBoneTailBl(`shin_${side}`);
+      rMat = this.getBoneWorldRotDeltaBl(`shin_${side}`);
+      pos = pHead.clone();
+      normal = new THREE.Vector3(0, -1, 0).applyMatrix3(rMat).normalize();
+      tangent = shTail.clone().sub(shHead).normalize();
+      clearance = 0.028;
+    } else if (target === "thigh_L" || target === "thigh_R") {
+      const side = target.endsWith("_L") ? "L" : "R";
+      const sx = side === "L" ? 1 : -1;
+      const ttHead = this.getBoneHeadBl(`thigh_twist_${side}`);
+      const ttTail = this.getBoneTailBl(`thigh_twist_${side}`);
+      rMat = this.getBoneWorldRotDeltaBl(`thigh_twist_${side}`);
+      pos = ttHead.clone().multiplyScalar(0.35).addScaledVector(ttTail, 0.65);
+      normal = new THREE.Vector3(sx * 0.7071, -0.7071, 0).applyMatrix3(rMat).normalize();
+      tangent = ttTail.clone().sub(ttHead).normalize();
+      clearance = 0.072;
+    } else if (target === "hip_L" || target === "hip_R") {
+      const side = target.endsWith("_L") ? "L" : "R";
+      const sx = side === "L" ? 1 : -1;
+      const pHead = this.getBoneHeadBl("pelvis");
+      rMat = this.getBoneWorldRotDeltaBl("pelvis");
+      pos = pHead.clone().add(new THREE.Vector3(sx * 0.145, 0, 0.04).applyMatrix3(rMat));
+      normal = new THREE.Vector3(sx, 0, 0).applyMatrix3(rMat).normalize();
+      tangent = new THREE.Vector3(0, -1, 0).applyMatrix3(rMat).normalize();
+      clearance = 0.015;
+    } else if (target === "chest") {
+      const tmHead = this.getBoneHeadBl("spine_thoracic_mid");
+      const tmTail = this.getBoneTailBl("spine_thoracic_mid");
+      rMat = this.getBoneWorldRotDeltaBl("spine_thoracic_mid");
+      pos = tmHead.clone().add(tmTail).multiplyScalar(0.5);
+      normal = new THREE.Vector3(0, -1, 0).applyMatrix3(rMat).normalize();
+      tangent = tmTail.clone().sub(tmHead).normalize();
+      clearance = 0.115;
+    } else {
+      const hdHead = this.getBoneHeadBl("head");
+      const hdTail = this.getBoneTailBl("head");
+      rMat = this.getBoneWorldRotDeltaBl("head");
+      pos = hdHead.clone().add(hdTail).multiplyScalar(0.5);
+      normal = new THREE.Vector3(0, 1, 0).applyMatrix3(rMat).normalize();
+      tangent = hdTail.clone().sub(hdHead).normalize();
+      clearance = 0.095;
+    }
+
+    const surfacePt = pos
+      .clone()
+      .addScaledVector(normal, clearance)
+      .add(offsetM.clone().applyMatrix3(rMat));
+    return { surfacePt, normal, tangent };
+  }
+
+  private solveHandSelfPin(
+    side: "L" | "R",
+    targetPt: THREE.Vector3,
+    targetNrm: THREE.Vector3,
+    targetTan: THREE.Vector3,
+    mode: SelfPinMode,
+    weight: number
+  ): { stretch: number } {
+    if (weight <= 1e-5) {
+      return { stretch: 0 };
+    }
+    const sx = side === "L" ? 1 : -1;
+    const handInfo = this.boneInfos.get(`hand_${side}`)!;
+    const midInfo = this.boneInfos.get(`middle_01_${side}`)!;
+    const palmDist = 0.4 * midInfo.restHeadBl.distanceTo(handInfo.restHeadBl);
+    const palmThick = 0.014;
+
+    const shPos = this.getBoneHeadBl(`upper_arm_${side}`);
+    const fkElbow = this.getBoneHeadBl(`forearm_${side}`);
+    const mHandFk = this.getBoneWorldRotBl(`hand_${side}`);
+    const fkColX = new THREE.Vector3();
+    const fkColY = new THREE.Vector3();
+    const fkColZ = new THREE.Vector3();
+    mHandFk.extractBasis(fkColX, fkColY, fkColZ);
+
+    let handFwd: THREE.Vector3;
+    let palmNrm: THREE.Vector3;
+    let wristTarget: THREE.Vector3;
+    let flattenThumb: boolean;
+
+    if (mode === "touch") {
+      handFwd = fkColY.clone().normalize();
+      palmNrm = fkColX.clone().multiplyScalar(-sx).normalize();
+      wristTarget = targetPt.clone().addScaledVector(handFwd, -palmDist);
+      flattenThumb = false;
+    } else if (mode === "palm") {
+      palmNrm = targetNrm.clone().normalize();
+      const approach = targetPt.clone().sub(shPos);
+      handFwd = approach.clone().addScaledVector(palmNrm, -approach.dot(palmNrm));
+      if (handFwd.length() < 0.05) {
+        handFwd.copy(targetTan).addScaledVector(palmNrm, -targetTan.dot(palmNrm));
+      }
+      if (handFwd.length() < 1e-4) {
+        handFwd.set(0, 0, 1).addScaledVector(palmNrm, -palmNrm.z);
+      }
+      handFwd.normalize();
+      wristTarget = targetPt
+        .clone()
+        .addScaledVector(palmNrm, palmThick)
+        .addScaledVector(handFwd, -palmDist);
+      flattenThumb = true;
+    } else {
+      const limbAxis = targetTan.clone().normalize();
+      const toShRaw = shPos.clone().sub(targetPt);
+      const outToSh = toShRaw.clone().addScaledVector(limbAxis, -toShRaw.dot(limbAxis));
+      const nrmPerp = targetNrm.clone().addScaledVector(limbAxis, -targetNrm.dot(limbAxis));
+      if (outToSh.length() > 1e-4 && nrmPerp.length() > 1e-4) {
+        palmNrm = outToSh.clone().normalize().multiplyScalar(0.5).addScaledVector(nrmPerp.clone().normalize(), 0.5);
+        palmNrm = palmNrm.length() > 1e-4 ? palmNrm.normalize() : nrmPerp.normalize();
+      } else if (nrmPerp.length() > 1e-4) {
+        palmNrm = nrmPerp.normalize();
+      } else if (outToSh.length() > 1e-4) {
+        palmNrm = outToSh.normalize();
+      } else {
+        palmNrm = targetNrm.clone().normalize();
+      }
+
+      const fkThumb = fkColZ.clone().normalize();
+      const shToT = toShRaw.length() > 1e-5 ? toShRaw.clone().normalize() : limbAxis.clone();
+      const refHint = fkThumb.multiplyScalar(0.5).addScaledVector(shToT, 0.5);
+      const thumbDir = refHint.dot(limbAxis) >= 0 ? limbAxis : limbAxis.clone().negate();
+      const colXH = palmNrm.clone().multiplyScalar(-sx);
+      handFwd = thumbDir.clone().cross(colXH);
+      if (handFwd.length() < 1e-4) handFwd.copy(targetNrm).cross(colXH);
+      if (handFwd.length() < 1e-4) handFwd.set(0, -1, 0);
+      handFwd.normalize();
+      wristTarget = targetPt
+        .clone()
+        .addScaledVector(palmNrm, palmThick)
+        .addScaledVector(handFwd, -palmDist);
+      flattenThumb = false;
+    }
+
+    const wDelta = wristTarget.clone().sub(shPos);
+    const u = wDelta.length() > 1e-5 ? wDelta.normalize() : new THREE.Vector3(0, 0, -1);
+    const poleRaw = fkElbow.clone().sub(shPos);
+    const poleFk = poleRaw.clone().addScaledVector(u, -poleRaw.dot(u));
+    const poleFb = new THREE.Vector3(sx * 0.65, 0.7, -0.3).normalize();
+    const poleFbP = poleFb.clone().addScaledVector(u, -poleFb.dot(u));
+    let elbowPole: THREE.Vector3;
+    if (poleFk.length() >= 0.04) elbowPole = poleFk.normalize();
+    else if (poleFbP.length() > 1e-4) elbowPole = poleFbP.normalize();
+    else elbowPole = new THREE.Vector3(sx, 0, 0);
+
+    const bnames = flattenThumb ? this.armBoneNames(side) : this.armBoneNames(side).slice(0, 5);
+    let stretch: number;
+    if (weight >= 1 - 1e-5) {
+      stretch = this.solveArmIK(side, wristTarget, handFwd, elbowPole, palmNrm, flattenThumb);
+    } else {
+      const snapFk = this.snapBoneQuats(bnames);
+      stretch = this.solveArmIK(side, wristTarget, handFwd, elbowPole, palmNrm, flattenThumb);
+      const snapIk = this.snapBoneQuats(bnames);
+      this.slerpBoneQuats(snapFk, snapIk, weight);
+    }
+    return { stretch };
+  }
+
+  private solveElbowSelfPin(side: "L" | "R", targetPt: THREE.Vector3, weight: number): number {
+    if (weight <= 1e-5) return 0;
+    const bnames = [`upper_arm_${side}`, `upper_arm_twist_${side}`];
+    if (weight >= 1 - 1e-5) {
+      return this.solveElbowIK(side, targetPt);
+    }
+    const snapFk = this.snapBoneQuats(bnames);
+    const stretch = this.solveElbowIK(side, targetPt);
+    const snapIk = this.snapBoneQuats(bnames);
+    this.slerpBoneQuats(snapFk, snapIk, weight);
+    return stretch;
+  }
+
+  private solveSingleSelfPin(
+    pin: ResolvedSelfPin,
+    armStretch: { L: number; R: number }
+  ): { eff: SelfPinEffector; expectedPt: THREE.Vector3; mode: SelfPinMode; weight: number } | null {
+    if (pin.weight <= 1e-5) return null;
+    const side = pin.effector.endsWith("_L") ? "L" : "R";
+    const { surfacePt, normal, tangent } = this.resolveSelfPinLandmark(pin.target, pin.offsetM);
+    if (pin.effector.startsWith("elbow_")) {
+      armStretch[side] = this.solveElbowSelfPin(side, surfacePt, pin.weight);
+      return { eff: pin.effector, expectedPt: surfacePt, mode: "touch", weight: pin.weight };
+    }
+    const res = this.solveHandSelfPin(side, surfacePt, normal, tangent, pin.mode, pin.weight);
+    armStretch[side] = res.stretch;
+    return { eff: pin.effector, expectedPt: surfacePt, mode: pin.mode, weight: pin.weight };
+  }
+
+  private applySelfPins(
+    pinsA: Record<string, ResolvedSelfPin>,
+    pinsB: Record<string, ResolvedSelfPin>,
+    spanW: number,
+    armStretch: { L: number; R: number }
+  ): { selfPinErrorM: number; selfPinActive: boolean } {
+    if (Object.keys(pinsA).length === 0 && Object.keys(pinsB).length === 0) {
+      return { selfPinErrorM: 0, selfPinActive: false };
+    }
+    const alpha = smoothstep(spanW);
+    const singlePins: Record<string, ResolvedSelfPin> = {};
+    const dualPins: Array<[SelfPinEffector, ResolvedSelfPin, ResolvedSelfPin]> = [];
+
+    for (const eff of ["elbow_L", "elbow_R", "hand_L", "hand_R"] as const) {
+      const pa = pinsA[eff];
+      const pb = pinsB[eff];
+      if (!pa && !pb) continue;
+      if (pa && pb && pa.target === pb.target && pa.mode === pb.mode) {
+        const w = pa.weight * (1 - alpha) + pb.weight * alpha;
+        if (w > 1e-5) {
+          singlePins[eff] = {
+            effector: eff,
+            target: pa.target,
+            mode: pa.mode,
+            offsetM: pa.offsetM.clone().lerp(pb.offsetM, alpha),
+            weight: w,
+          };
+        }
+      } else if (pa && !pb) {
+        const w = pa.weight * (1 - alpha);
+        if (w > 1e-5) singlePins[eff] = { ...pa, offsetM: pa.offsetM.clone(), weight: w };
+      } else if (pb && !pa) {
+        const w = pb.weight * alpha;
+        if (w > 1e-5) singlePins[eff] = { ...pb, offsetM: pb.offsetM.clone(), weight: w };
+      } else if (pa && pb) {
+        dualPins.push([eff, pa, pb]);
+      }
+    }
+
+    const activeChecks: Array<{
+      eff: SelfPinEffector;
+      expectedPt: THREE.Vector3;
+      mode: SelfPinMode;
+      weight: number;
+    }> = [];
+
+    if (
+      singlePins.hand_L &&
+      singlePins.hand_R &&
+      singlePins.hand_L.target === "hand_R" &&
+      singlePins.hand_R.target === "hand_L"
+    ) {
+      const pl = singlePins.hand_L;
+      const pr = singlePins.hand_R;
+      delete singlePins.hand_L;
+      delete singlePins.hand_R;
+
+      const cL = this.getBoneHeadBl("hand_L").multiplyScalar(0.6).addScaledVector(this.getBoneHeadBl("middle_01_L"), 0.4);
+      const cR = this.getBoneHeadBl("hand_R").multiplyScalar(0.6).addScaledVector(this.getBoneHeadBl("middle_01_R"), 0.4);
+      const rL = this.getBoneWorldRotDeltaBl("hand_L");
+      const rR = this.getBoneWorldRotDeltaBl("hand_R");
+      const nL = new THREE.Vector3(-1, 0, 0).applyMatrix3(rL).normalize();
+      const nR = new THREE.Vector3(1, 0, 0).applyMatrix3(rR).normalize();
+      const mid = cL
+        .clone()
+        .add(pl.offsetM.clone().applyMatrix3(rL))
+        .add(cR)
+        .add(pr.offsetM.clone().applyMatrix3(rR))
+        .multiplyScalar(0.5);
+      const avgN = nL.clone().sub(nR);
+      const palmToR = avgN.length() > 1e-4 ? avgN.normalize() : new THREE.Vector3(-1, 0, 0);
+      const tanL = this.getBoneHeadBl("middle_01_L").sub(this.getBoneHeadBl("hand_L")).normalize();
+      const tanR = this.getBoneHeadBl("middle_01_R").sub(this.getBoneHeadBl("hand_R")).normalize();
+
+      const tgtL = mid.clone().addScaledVector(palmToR, -0.004);
+      const tgtR = mid.clone().addScaledVector(palmToR, 0.004);
+      armStretch.L = this.solveHandSelfPin("L", tgtL, palmToR.clone().negate(), tanL, pl.mode, pl.weight).stretch;
+      armStretch.R = this.solveHandSelfPin("R", tgtR, palmToR, tanR, pr.mode, pr.weight).stretch;
+      this.root.updateMatrixWorld(true);
+      activeChecks.push(
+        { eff: "hand_L", expectedPt: tgtL, mode: pl.mode, weight: pl.weight },
+        { eff: "hand_R", expectedPt: tgtR, mode: pr.mode, weight: pr.weight }
+      );
+    }
+
+    const allSingle = Object.values(singlePins);
+    const firstPass = allSingle.filter((p) => p.target !== "hand_L" && p.target !== "hand_R");
+    const secondPass = allSingle.filter((p) => p.target === "hand_L" || p.target === "hand_R");
+
+    for (const pin of firstPass) {
+      const c = this.solveSingleSelfPin(pin, armStretch);
+      if (c) activeChecks.push(c);
+    }
+    if (firstPass.length > 0 && (secondPass.length > 0 || dualPins.length > 0)) {
+      this.root.updateMatrixWorld(true);
+    }
+    for (const pin of secondPass) {
+      const c = this.solveSingleSelfPin(pin, armStretch);
+      if (c) activeChecks.push(c);
+    }
+
+    for (const [eff, pa, pb] of dualPins) {
+      const side = eff.endsWith("_L") ? "L" : "R";
+      let bnames: string[];
+      if (eff.startsWith("elbow_")) {
+        bnames = [`upper_arm_${side}`, `upper_arm_twist_${side}`];
+      } else if (pa.mode === "palm" || pb.mode === "palm") {
+        bnames = this.armBoneNames(side);
+      } else {
+        bnames = this.armBoneNames(side).slice(0, 5);
+      }
+      const snapFk = this.snapBoneQuats(bnames);
+      const ca = this.solveSingleSelfPin(pa, armStretch);
+      const snapA = this.snapBoneQuats(bnames);
+      this.restoreBoneQuats(snapFk);
+      const cb = this.solveSingleSelfPin(pb, armStretch);
+      const snapB = this.snapBoneQuats(bnames);
+      this.slerpBoneQuats(snapA, snapB, alpha);
+      if (alpha < 0.05 && ca) activeChecks.push(ca);
+      else if (alpha > 0.95 && cb) activeChecks.push(cb);
+    }
+
+    this.root.updateMatrixWorld(true);
+    let selfPinErrorM = 0;
+    let selfPinActive = false;
+    for (const chk of activeChecks) {
+      if (chk.weight <= 0.5) continue;
+      selfPinActive = true;
+      if (chk.eff.startsWith("elbow_")) {
+        const side = chk.eff.endsWith("_L") ? "L" : "R";
+        const err = this.getBoneHeadBl(`forearm_${side}`).distanceTo(chk.expectedPt);
+        if (err > selfPinErrorM) selfPinErrorM = err;
+      } else {
+        const side = chk.eff.endsWith("_L") ? "L" : "R";
+        const sx = side === "L" ? 1 : -1;
+        const palmC = this.getBoneHeadBl(`hand_${side}`)
+          .multiplyScalar(0.6)
+          .addScaledVector(this.getBoneHeadBl(`middle_01_${side}`), 0.4);
+        if (chk.mode !== "touch") {
+          const hRot = this.getBoneWorldRotBl(`hand_${side}`);
+          const colX = new THREE.Vector3();
+          const colY = new THREE.Vector3();
+          const colZ = new THREE.Vector3();
+          hRot.extractBasis(colX, colY, colZ);
+          palmC.addScaledVector(colX, sx * 0.014);
+        }
+        const err = palmC.distanceTo(chk.expectedPt);
+        if (err > selfPinErrorM) selfPinErrorM = err;
+      }
+    }
+    return { selfPinErrorM, selfPinActive };
+  }
+
   private applyPoseSpaceCorrectives(microVals: Record<string, number>, boneRWorld: Map<string, THREE.Matrix3>): void {
     const sk = this.skinnedMesh;
     if (!sk || !sk.morphTargetDictionary || !sk.morphTargetInfluences) return;
@@ -1713,12 +2233,13 @@ export class RigSolver {
     const groundContact: GroundContactMode = motion.ground_contact ?? "both_feet";
     const kfs = motion.keyframes;
     if (kfs.length === 0) {
-      return { groundContact, stanceLock: null, quadLock: null, pinAnchors: null };
+      return { groundContact, stanceLock: null, quadLock: null, pinAnchors: null, selfPinKfs: [] };
     }
+    const selfPinKfs = kfs.map((_, i) => this.resolveKfSelfPins(motion, i));
 
     const pinAnchors = this.capturePinKeyframes(motion);
     if (pinAnchors) {
-      return { groundContact, stanceLock: null, quadLock: null, pinAnchors };
+      return { groundContact, stanceLock: null, quadLock: null, pinAnchors, selfPinKfs };
     }
 
     const s0 = this.sampleMotionAt(motion, 0);
@@ -1750,6 +2271,7 @@ export class RigSolver {
         groundContact,
         stanceLock: { L: captureSide("L"), R: captureSide("R") },
         quadLock: null,
+        selfPinKfs,
       };
     }
 
@@ -1815,14 +2337,19 @@ export class RigSolver {
             R: { wrist: new THREE.Vector3(handXy.R.x, handXy.R.y, 0.032 - minHandZR), fwd: handXy.R.fwd },
           },
         },
+        selfPinKfs,
       };
     }
 
-    return { groundContact, stanceLock: null, quadLock: null };
+    return { groundContact, stanceLock: null, quadLock: null, selfPinKfs };
   }
 
   public applyMotionAt(motion: MotionDocument, anchors: MotionAnchors, t: number): PoseDiagnostics {
     const sampled = this.sampleMotionAt(motion, t);
+    const aIdx = sampled.spanAIndex ?? 0;
+    const bIdx = sampled.spanBIndex ?? 0;
+    const selfPinsA = anchors.selfPinKfs?.[aIdx] ?? this.resolveKfSelfPins(motion, aIdx);
+    const selfPinsB = anchors.selfPinKfs?.[bIdx] ?? this.resolveKfSelfPins(motion, bIdx);
     return this.applyPose(
       sampled.microVals,
       sampled.pelvisOffset,
@@ -1833,9 +2360,11 @@ export class RigSolver {
       anchors.quadLock,
       sampled.clampedDofs,
       anchors.pinAnchors ?? null,
-      sampled.spanAIndex ?? 0,
-      sampled.spanBIndex ?? 0,
-      sampled.spanW ?? 0
+      aIdx,
+      bIdx,
+      sampled.spanW ?? 0,
+      selfPinsA,
+      selfPinsB
     );
   }
 
@@ -1851,7 +2380,9 @@ export class RigSolver {
     pinAnchors: KfPinAnchor[] | null = null,
     spanAIndex = 0,
     spanBIndex = 0,
-    spanW = 0
+    spanW = 0,
+    selfPinsA: Record<string, ResolvedSelfPin> = {},
+    selfPinsB: Record<string, ResolvedSelfPin> = {}
   ): PoseDiagnostics {
     const dofsSpec = this.schema.dofs;
     const microVals: Record<string, number> = { ...dofValues };
@@ -2082,6 +2613,8 @@ export class RigSolver {
       this.root.updateMatrixWorld(true);
       this.applyPatellarGlide(microVals);
       this.root.updateMatrixWorld(true);
+      const selfDiag = this.applySelfPins(selfPinsA, selfPinsB, spanW, armStretch);
+      this.root.updateMatrixWorld(true);
       this.applyPoseSpaceCorrectives(microVals, boneRWorld);
 
       let minFloorZ = 0;
@@ -2136,6 +2669,8 @@ export class RigSolver {
         legStretch,
         armStretch,
         clampedDofs,
+        selfPinErrorM: selfDiag.selfPinErrorM,
+        selfPinActive: selfDiag.selfPinActive,
       };
     }
 
@@ -2311,6 +2846,7 @@ export class RigSolver {
       }
     }
 
+    const selfDiag = this.applySelfPins(selfPinsA, selfPinsB, spanW, armStretch);
     this.applyPoseSpaceCorrectives(microVals, boneRWorld);
 
     // Compute runtime diagnostics
@@ -2347,6 +2883,8 @@ export class RigSolver {
       legStretch,
       armStretch,
       clampedDofs,
+      selfPinErrorM: selfDiag.selfPinErrorM,
+      selfPinActive: selfDiag.selfPinActive,
     };
   }
 }

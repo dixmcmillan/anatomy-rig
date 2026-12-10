@@ -2,6 +2,50 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Anatomy Rig Semantic Movement",
   "type": "object",
+  "$defs": {
+    "selfPin": {
+      "type": "object",
+      "required": ["effector", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "effector": {
+          "type": "string",
+          "enum": ["hand_L", "hand_R", "elbow_L", "elbow_R"]
+        },
+        "target": {
+          "type": "string",
+          "enum": [
+            "hand_L", "hand_R",
+            "forearm_L", "forearm_R",
+            "foot_L", "foot_R",
+            "ankle_L", "ankle_R",
+            "shin_L", "shin_R",
+            "knee_L", "knee_R",
+            "thigh_L", "thigh_R",
+            "hip_L", "hip_R",
+            "chest", "occiput"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["grab", "palm", "touch"],
+          "default": "grab"
+        },
+        "offset_m": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        }
+      }
+    }
+  },
   "required": ["id", "name", "fps", "duration_s", "keyframes"],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -22,6 +66,10 @@
         "enum": ["sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"]
       },
       "uniqueItems": true
+    },
+    "self_pins": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/selfPin" }
     },
     "category": {
       "type": "string",
@@ -83,6 +131,10 @@
               "enum": ["sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"]
             },
             "uniqueItems": true
+          },
+          "self_pins": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/selfPin" }
           },
           "dofs": {
             "type": "object",

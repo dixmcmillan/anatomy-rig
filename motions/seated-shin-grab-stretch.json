@@ -1,0 +1,302 @@
+{
+  "id": "seated-shin-grab-stretch",
+  "name": "Seated Shin-Grab Twist (90/90)",
+  "description": "Seated 90/90 base anchoring sit-bones and both shins to the floor while using cross-body self_pins to grip the front shin, knee, instep, and hip through thoracic rotation and forward fold.",
+  "fps": 30,
+  "duration_s": 6.4,
+  "loop": true,
+  "ground_contact": "floor",
+  "floor_pins": ["sit_bones", "shin_L", "shin_R"],
+  "category": "mobility",
+  "equipment": ["bodyweight", "floor"],
+  "focus": ["thoracic_spine", "hip", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["90-90", "shin-grab", "thoracic-twist", "self-pins", "seated"],
+  "recommended_views": ["three_quarter", "front", "side_left"],
+  "muscles": {
+    "primary": ["obliques_L", "gluteus_maximus_L", "gluteus_medius_L"],
+    "secondary": ["erector_spinae", "forearm_flexors_R", "latissimus_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Upright 90/90 Base",
+      "cue": "Sit tall with left shin tucked squarely across in front and trail right leg resting comfortably out to the side.",
+      "easing": "smooth",
+      "self_pins": [],
+      "dofs": {
+        "pelvis_anterior_tilt": 12,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 10,
+        "hip_external_rotation_L": 76,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 8,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 22,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 20,
+        "hand_grip_R": 20
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Cross-Body Shin Grab",
+      "cue": "Reach across to clasp your left shin with your right hand while resting your left palm on your hip.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_L",
+          "mode": "grab",
+          "offset_m": [-0.03, 0.0, 0.0],
+          "weight": 1.0
+        },
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "palm",
+          "weight": 1.0
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 26,
+        "lumbar_flexion": 10,
+        "thoracic_flexion": 12,
+        "thoracic_rotation_left": 12,
+        "hip_flexion_L": 108,
+        "hip_abduction_L": 10,
+        "hip_external_rotation_L": 76,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 14,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 18,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "clavicle_protraction_R": 22,
+        "scapula_protraction_R": 22,
+        "shoulder_flexion_L": 16,
+        "shoulder_abduction_L": 22,
+        "elbow_flexion_L": 65,
+        "shoulder_flexion_R": 48,
+        "shoulder_abduction_R": -12,
+        "elbow_flexion_R": 35,
+        "hand_grip_L": 10,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_R", "gluteus_maximus_L"],
+        "secondary": ["obliques_L", "erector_spinae", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Thoracic Twist Left",
+      "cue": "Keep the right hand anchored onto the front shin and rotate ribcage and gaze smoothly left.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_L",
+          "mode": "grab",
+          "offset_m": [-0.03, 0.0, 0.0],
+          "weight": 1.0
+        },
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "palm",
+          "weight": 1.0
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 28,
+        "lumbar_flexion": 8,
+        "lumbar_rotation_left": 14,
+        "thoracic_flexion": 10,
+        "thoracic_rotation_left": 42,
+        "neck_rotation_left": 30,
+        "hip_flexion_L": 110,
+        "hip_abduction_L": 10,
+        "hip_external_rotation_L": 76,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 18,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "clavicle_protraction_R": 22,
+        "scapula_protraction_R": 22,
+        "shoulder_flexion_L": 14,
+        "shoulder_abduction_L": 24,
+        "elbow_flexion_L": 70,
+        "shoulder_flexion_R": 48,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_R": 32,
+        "hand_grip_L": 10,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "erector_spinae", "latissimus_R"],
+        "secondary": ["forearm_flexors_R", "gluteus_medius_L", "abdominals"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Dual Leg Hold Forward Fold",
+      "cue": "Square shoulders forward, anchor left hand onto the front knee and right hand onto the left instep, and hinge chest toward shin.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "foot_L",
+          "mode": "grab",
+          "offset_m": [0.0, 0.0, 0.018],
+          "weight": 1.0
+        },
+        {
+          "effector": "hand_L",
+          "target": "knee_L",
+          "mode": "grab",
+          "offset_m": [-0.032, 0.0, 0.0],
+          "weight": 1.0
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 38,
+        "lumbar_flexion": 12,
+        "thoracic_flexion": 14,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": 4,
+        "hip_flexion_L": 116,
+        "hip_abduction_L": 10,
+        "hip_external_rotation_L": 76,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 22,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 22,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "clavicle_protraction_L": 20,
+        "scapula_protraction_L": 20,
+        "clavicle_protraction_R": 22,
+        "scapula_protraction_R": 22,
+        "shoulder_flexion_L": 44,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 28,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_R": 30,
+        "hand_fist_L": 65,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Upright Release Hold",
+      "cue": "Press back upright through sit-bones while holding front shin gently and releasing the left hand free.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_L",
+          "mode": "grab",
+          "offset_m": [-0.03, 0.0, 0.0],
+          "weight": 1.0
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 26,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": 10,
+        "thoracic_rotation_left": 12,
+        "hip_flexion_L": 112,
+        "hip_abduction_L": 10,
+        "hip_external_rotation_L": 76,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 14,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 16,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "clavicle_protraction_R": 22,
+        "scapula_protraction_R": 22,
+        "shoulder_flexion_L": 22,
+        "shoulder_abduction_L": 28,
+        "elbow_flexion_L": 58,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_R": 32,
+        "hand_grip_L": 20,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "abdominals"],
+        "secondary": ["forearm_flexors_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Return Upright",
+      "cue": "Release grip cleanly back to tall neutral 90/90 posture.",
+      "easing": "smooth",
+      "self_pins": [],
+      "dofs": {
+        "pelvis_anterior_tilt": 12,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 10,
+        "hip_external_rotation_L": 76,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 8,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 22,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 20,
+        "hand_grip_R": 20
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

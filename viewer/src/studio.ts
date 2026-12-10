@@ -6,6 +6,10 @@ import {
   type MotionKeyframe,
   type PoseDiagnostics,
   type RigSchema,
+  type SelfPinEffector,
+  type SelfPinMode,
+  type SelfPinSpec,
+  type SelfPinTarget,
 } from "./solver";
 import {
   type CameraPreset,
@@ -254,6 +258,124 @@ function materializeKeyframeFloorPins(doc: MotionDocument): void {
   delete doc.floor_pins;
 }
 
+const SELF_PIN_EFFECTORS: SelfPinEffector[] = ["hand_L", "hand_R", "elbow_L", "elbow_R"];
+const SELF_PIN_EFFECTOR_LABELS: Record<SelfPinEffector, string> = {
+  hand_L: "Hand L",
+  hand_R: "Hand R",
+  elbow_L: "Elbow L",
+  elbow_R: "Elbow R",
+};
+const SELF_PIN_TARGETS: SelfPinTarget[] = [
+  "hand_L",
+  "hand_R",
+  "forearm_L",
+  "forearm_R",
+  "foot_L",
+  "foot_R",
+  "ankle_L",
+  "ankle_R",
+  "shin_L",
+  "shin_R",
+  "knee_L",
+  "knee_R",
+  "thigh_L",
+  "thigh_R",
+  "hip_L",
+  "hip_R",
+  "chest",
+  "occiput",
+];
+const SELF_PIN_TARGET_LABELS: Record<SelfPinTarget, string> = {
+  hand_L: "Hand L",
+  hand_R: "Hand R",
+  forearm_L: "Forearm L",
+  forearm_R: "Forearm R",
+  foot_L: "Foot L (Instep)",
+  foot_R: "Foot R (Instep)",
+  ankle_L: "Ankle L",
+  ankle_R: "Ankle R",
+  shin_L: "Shin L",
+  shin_R: "Shin R",
+  knee_L: "Knee L",
+  knee_R: "Knee R",
+  thigh_L: "Thigh L",
+  thigh_R: "Thigh R",
+  hip_L: "Hip L",
+  hip_R: "Hip R",
+  chest: "Chest",
+  occiput: "Occiput",
+};
+const SELF_PIN_MODES: SelfPinMode[] = ["grab", "palm", "touch"];
+const VALID_SELF_PIN_EFFECTORS = new Set<SelfPinEffector>(SELF_PIN_EFFECTORS);
+const VALID_SELF_PIN_TARGETS = new Set<SelfPinTarget>(SELF_PIN_TARGETS);
+const VALID_SELF_PIN_MODES = new Set<SelfPinMode>(SELF_PIN_MODES);
+const SAME_ARM_FORBIDDEN_TARGETS: Record<"L" | "R", Set<SelfPinTarget>> = {
+  L: new Set<SelfPinTarget>(["hand_L", "forearm_L"]),
+  R: new Set<SelfPinTarget>(["hand_R", "forearm_R"]),
+};
+
+function cloneSelfPins(pins?: SelfPinSpec[]): SelfPinSpec[] | undefined {
+  if (pins === undefined) return undefined;
+  return pins.map((p) => ({
+    effector: p.effector,
+    target: p.target,
+    ...(p.mode !== undefined ? { mode: p.mode } : {}),
+    ...(p.offset_m ? { offset_m: [...p.offset_m] as [number, number, number] } : {}),
+    ...(p.weight !== undefined ? { weight: p.weight } : {}),
+  }));
+}
+
+function normalizeSelfPins(pins: Iterable<SelfPinSpec>): SelfPinSpec[] {
+  const byEff = new Map<SelfPinEffector, SelfPinSpec>();
+  for (const p of pins) {
+    const clean: SelfPinSpec = {
+      effector: p.effector,
+      target: p.target,
+    };
+    const effIsElbow = p.effector.startsWith("elbow_");
+    const mode = effIsElbow ? "touch" : (p.mode ?? "grab");
+    if (mode !== "grab" || effIsElbow) clean.mode = mode;
+    if (
+      p.offset_m &&
+      (Math.abs(p.offset_m[0]) >= 1e-4 || Math.abs(p.offset_m[1]) >= 1e-4 || Math.abs(p.offset_m[2]) >= 1e-4)
+    ) {
+      clean.offset_m = [roundNum(p.offset_m[0], 4), roundNum(p.offset_m[1], 4), roundNum(p.offset_m[2], 4)];
+    }
+    const w = p.weight ?? 1.0;
+    if (Math.abs(w - 1.0) >= 1e-4) clean.weight = roundNum(Math.max(0, Math.min(1, w)), 2);
+    byEff.set(p.effector, clean);
+  }
+  const out: SelfPinSpec[] = [];
+  for (const eff of SELF_PIN_EFFECTORS) {
+    const p = byEff.get(eff);
+    if (p) out.push(p);
+  }
+  return out;
+}
+
+function resolveKeyframeSelfPins(doc: MotionDocument, kfIdx: number): SelfPinSpec[] {
+  const kf = doc.keyframes[kfIdx];
+  const raw = kf?.self_pins !== undefined ? kf.self_pins : (doc.self_pins ?? []);
+  return cloneSelfPins(raw) ?? [];
+}
+
+function materializeKeyframeSelfPins(doc: MotionDocument): void {
+  if (doc.self_pins === undefined) return;
+  const base = cloneSelfPins(doc.self_pins) ?? [];
+  for (const kf of doc.keyframes) {
+    if (kf.self_pins === undefined) {
+      kf.self_pins = cloneSelfPins(base) ?? [];
+    }
+  }
+  delete doc.self_pins;
+}
+
+function mirrorSideSuffix(name: string): string {
+  if (name.endsWith("_L")) return `${name.slice(0, -2)}_R`;
+  if (name.endsWith("_R")) return `${name.slice(0, -2)}_L`;
+  return name;
+}
+
 const VALID_CATEGORIES = new Set<MotionCategory>([
   "strength",
   "cars",
@@ -308,6 +430,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
     ...(doc.loop !== undefined ? { loop: doc.loop } : {}),
     ...(doc.ground_contact !== undefined ? { ground_contact: doc.ground_contact } : {}),
     ...(doc.floor_pins !== undefined ? { floor_pins: [...doc.floor_pins] } : {}),
+    ...(doc.self_pins !== undefined ? { self_pins: cloneSelfPins(doc.self_pins) } : {}),
     ...(doc.category !== undefined ? { category: doc.category } : {}),
     ...(doc.equipment ? { equipment: [...doc.equipment] } : {}),
     ...(doc.focus ? { focus: [...doc.focus] } : {}),
@@ -330,6 +453,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
       ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
       ...(kf.pelvis_offset_m ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] } : {}),
       ...(kf.floor_pins !== undefined ? { floor_pins: [...kf.floor_pins] } : {}),
+      ...(kf.self_pins !== undefined ? { self_pins: cloneSelfPins(kf.self_pins) } : {}),
       dofs: { ...(kf.dofs ?? {}) },
       ...(kf.active_muscles
         ? {
@@ -357,6 +481,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
     loop: entry.loop ?? true,
     ground_contact: (entry.ground_contact as GroundContactMode) ?? "both_feet",
     ...(entry.floor_pins !== undefined ? { floor_pins: [...entry.floor_pins] } : {}),
+    ...(entry.self_pins !== undefined ? { self_pins: cloneSelfPins(entry.self_pins) } : {}),
     category: entry.category ?? "mobility",
     equipment: entry.equipment ? [...entry.equipment] : ["bodyweight"],
     focus: entry.focus ? [...entry.focus] : [],
@@ -372,6 +497,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
       easing: ph.easing ?? "smooth",
       ...(ph.pelvis_offset_m ? { pelvis_offset_m: [...ph.pelvis_offset_m] as [number, number, number] } : {}),
       ...(ph.floor_pins !== undefined ? { floor_pins: [...ph.floor_pins] } : {}),
+      ...(ph.self_pins !== undefined ? { self_pins: cloneSelfPins(ph.self_pins) } : {}),
       dofs: { ...(ph.dofs ?? {}) },
       active_muscles: ph.active_muscles
         ? {
@@ -618,6 +744,12 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
       : doc.floor_pins !== undefined
         ? [...doc.floor_pins]
         : undefined;
+  const inheritedSelfPins =
+    a.self_pins !== undefined
+      ? cloneSelfPins(a.self_pins)
+      : doc.self_pins !== undefined
+        ? cloneSelfPins(doc.self_pins)
+        : undefined;
   const srcMuscles = a.active_muscles ?? doc.muscles ?? { primary: [], secondary: [] };
   return {
     t: clampedT,
@@ -626,6 +758,7 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
     easing: b.easing ?? "smooth",
     ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
     ...(inheritedPins !== undefined ? { floor_pins: inheritedPins } : {}),
+    ...(inheritedSelfPins !== undefined ? { self_pins: inheritedSelfPins } : {}),
     dofs,
     active_muscles: {
       primary: [...srcMuscles.primary],
@@ -665,6 +798,9 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     if (kf.floor_pins !== undefined && ((doc.floor_pins?.length ?? 0) > 0 || kf.floor_pins.length > 0)) {
       outKf.floor_pins = orderFloorPins(kf.floor_pins);
     }
+    if (kf.self_pins !== undefined && ((doc.self_pins?.length ?? 0) > 0 || kf.self_pins.length > 0)) {
+      outKf.self_pins = normalizeSelfPins(kf.self_pins);
+    }
     outKf.dofs = cleanDofs;
     if (kf.active_muscles) {
       outKf.active_muscles = {
@@ -689,6 +825,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     loop: doc.loop ?? true,
     ground_contact: doc.ground_contact ?? "both_feet",
     ...(doc.floor_pins?.length ? { floor_pins: orderFloorPins(doc.floor_pins) } : {}),
+    ...(doc.self_pins?.length ? { self_pins: normalizeSelfPins(doc.self_pins) } : {}),
     ...(doc.category ? { category: doc.category } : {}),
     ...(equipment.length > 0 ? { equipment } : {}),
     ...(focus.length > 0 ? { focus } : {}),
@@ -777,6 +914,92 @@ export function validateImportedMotion(
     return orderFloorPins(seen);
   };
   const docFloorPins = checkFloorPins(obj.floor_pins, "floor_pins");
+
+  const checkSelfPins = (
+    val: unknown,
+    ctx: string,
+    activeFloorPins: FloorPinId[] | undefined
+  ): SelfPinSpec[] | undefined => {
+    if (val === undefined || val === null) return undefined;
+    if (!Array.isArray(val)) {
+      errors.push(`${ctx}: self_pins must be an array`);
+      return undefined;
+    }
+    const flSet = new Set(activeFloorPins ?? []);
+    const seenEff = new Set<SelfPinEffector>();
+    const seenSide = new Map<"L" | "R", SelfPinEffector>();
+    const validPins: SelfPinSpec[] = [];
+    val.forEach((rawPin, i) => {
+      const pCtx = `${ctx}[${i}]`;
+      if (!rawPin || typeof rawPin !== "object" || Array.isArray(rawPin)) {
+        errors.push(`${pCtx}: self_pin entry must be an object`);
+        return;
+      }
+      const p = rawPin as Record<string, unknown>;
+      if (typeof p.effector !== "string" || !VALID_SELF_PIN_EFFECTORS.has(p.effector as SelfPinEffector)) {
+        errors.push(`${pCtx}: invalid effector '${String(p.effector)}'`);
+        return;
+      }
+      if (typeof p.target !== "string" || !VALID_SELF_PIN_TARGETS.has(p.target as SelfPinTarget)) {
+        errors.push(`${pCtx}: invalid target '${String(p.target)}'`);
+        return;
+      }
+      const eff = p.effector as SelfPinEffector;
+      const tgt = p.target as SelfPinTarget;
+      let mode: SelfPinMode = "grab";
+      if (p.mode !== undefined) {
+        if (typeof p.mode === "string" && VALID_SELF_PIN_MODES.has(p.mode as SelfPinMode)) {
+          mode = p.mode as SelfPinMode;
+        } else {
+          errors.push(`${pCtx}: invalid mode '${String(p.mode)}'`);
+        }
+      }
+      let weight = 1;
+      if (p.weight !== undefined) {
+        const w = Number(p.weight);
+        if (!Number.isFinite(w) || w < 0 || w > 1) {
+          errors.push(`${pCtx}: weight must be within [0, 1]`);
+        } else {
+          weight = w;
+        }
+      }
+      let offsetM: [number, number, number] | undefined;
+      if (p.offset_m !== undefined) {
+        if (!Array.isArray(p.offset_m) || p.offset_m.length !== 3 || !p.offset_m.every((x) => Number.isFinite(Number(x)))) {
+          errors.push(`${pCtx}: offset_m must be an array of 3 numbers`);
+        } else {
+          offsetM = [Number(p.offset_m[0]), Number(p.offset_m[1]), Number(p.offset_m[2])];
+        }
+      }
+      if (seenEff.has(eff)) {
+        errors.push(`${pCtx}: duplicate effector '${eff}'`);
+        return;
+      }
+      seenEff.add(eff);
+      const side: "L" | "R" = eff.endsWith("_L") ? "L" : "R";
+      const prevEff = seenSide.get(side);
+      if (prevEff) {
+        errors.push(`${pCtx}: conflicting ${side} upper-limb self pins '${prevEff}' and '${eff}'`);
+      } else {
+        seenSide.set(side, eff);
+      }
+      if ((eff as string) === (tgt as string) || SAME_ARM_FORBIDDEN_TARGETS[side].has(tgt)) {
+        errors.push(`${pCtx}: '${eff}' cannot target same-arm landmark '${tgt}'`);
+      }
+      if (weight > 0 && flSet.has(`hand_${side}` as FloorPinId)) {
+        errors.push(`${pCtx}: '${eff}' conflicts with active floor_pin 'hand_${side}'`);
+      }
+      validPins.push({
+        effector: eff,
+        target: tgt,
+        ...(p.mode !== undefined ? { mode } : {}),
+        ...(offsetM ? { offset_m: offsetM } : {}),
+        ...(p.weight !== undefined ? { weight } : {}),
+      });
+    });
+    return validPins;
+  };
+  const docSelfPins = checkSelfPins(obj.self_pins, "self_pins", docFloorPins);
 
   let category: MotionCategory = "mobility";
   if (obj.category !== undefined) {
@@ -916,6 +1139,14 @@ export function validateImportedMotion(
       }
 
       const kfFloorPins = checkFloorPins(kf.floor_pins, `keyframe[${idx}].floor_pins`);
+      const effFloorPins = kf.floor_pins !== undefined ? kfFloorPins : docFloorPins;
+      const kfSelfPins =
+        kf.self_pins !== undefined
+          ? checkSelfPins(kf.self_pins, `keyframe[${idx}].self_pins`, effFloorPins)
+          : undefined;
+      if (kf.self_pins === undefined && kf.floor_pins !== undefined && obj.self_pins !== undefined) {
+        checkSelfPins(obj.self_pins, `keyframe[${idx}].self_pins`, effFloorPins);
+      }
       const activeMuscles = checkMuscles(kf.active_muscles, `keyframe[${idx}].active_muscles`);
       parsedKfs.push({
         t: Math.max(0, Math.min(durationNum || 0, Number.isFinite(tVal) ? tVal : 0)),
@@ -924,6 +1155,7 @@ export function validateImportedMotion(
         easing,
         ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
         ...(kfFloorPins !== undefined ? { floor_pins: kfFloorPins } : {}),
+        ...(kfSelfPins !== undefined ? { self_pins: kfSelfPins } : {}),
         dofs: cleanDofs,
         ...(activeMuscles ? { active_muscles: activeMuscles } : {}),
       });
@@ -962,6 +1194,7 @@ export function validateImportedMotion(
       loop: typeof obj.loop === "boolean" ? obj.loop : true,
       ground_contact: groundContact,
       ...(docFloorPins !== undefined ? { floor_pins: docFloorPins } : {}),
+      ...(docSelfPins !== undefined ? { self_pins: docSelfPins } : {}),
       category,
       equipment: parseStrList(obj.equipment) ?? ["bodyweight"],
       focus: parseStrList(obj.focus) ?? [],
@@ -1017,6 +1250,18 @@ interface PelvisOffsetRowRefs {
 interface FloorPinChipRef {
   pins: FloorPinId[];
   btnEl: HTMLButtonElement;
+}
+
+interface SelfPinRowRefs {
+  effector: SelfPinEffector;
+  rowEl: HTMLElement;
+  targetSelect: HTMLSelectElement;
+  subEl: HTMLElement;
+  modeSelect: HTMLSelectElement;
+  weightSlider: HTMLInputElement;
+  weightValEl: HTMLElement;
+  offsetInputs: [HTMLInputElement, HTMLInputElement, HTMLInputElement];
+  clearBtn: HTMLButtonElement;
 }
 
 interface PelvicTuckRowRefs {
@@ -1105,6 +1350,7 @@ export class MotionStudio {
   private groundContactSelect: HTMLSelectElement | null = null;
   private pelvisOffsetRefs: PelvisOffsetRowRefs[] = [];
   private floorPinChipRefs: FloorPinChipRef[] = [];
+  private selfPinRowRefs: SelfPinRowRefs[] = [];
   private pelvisTuckRefs: PelvicTuckRowRefs | null = null;
   private dofRowRefs: DofRowRefs[] = [];
   private muscleRowEls = new Map<string, HTMLButtonElement>();
@@ -1969,6 +2215,7 @@ export class MotionStudio {
       easing: src.easing ?? "smooth",
       ...(src.pelvis_offset_m ? { pelvis_offset_m: [...src.pelvis_offset_m] as [number, number, number] } : {}),
       ...(src.floor_pins !== undefined ? { floor_pins: [...src.floor_pins] } : {}),
+      ...(src.self_pins !== undefined ? { self_pins: cloneSelfPins(src.self_pins) } : {}),
       dofs: { ...(src.dofs ?? {}) },
       ...(src.active_muscles
         ? {
@@ -2013,6 +2260,11 @@ export class MotionStudio {
       last.floor_pins = [...first.floor_pins];
     } else {
       delete last.floor_pins;
+    }
+    if (first.self_pins !== undefined) {
+      last.self_pins = cloneSelfPins(first.self_pins);
+    } else {
+      delete last.self_pins;
     }
     if (first.active_muscles) {
       last.active_muscles = {
@@ -2259,6 +2511,7 @@ export class MotionStudio {
     this.dofRowRefs = [];
     this.pelvisOffsetRefs = [];
     this.floorPinChipRefs = [];
+    this.selfPinRowRefs = [];
     this.pelvisTuckRefs = null;
     this.groundContactSelect = null;
 
@@ -2493,6 +2746,13 @@ export class MotionStudio {
             for (const c of RIGHT_LEG_PINS) cur.delete(c);
           }
           cur.add(p);
+          if (p === "hand_L" || p === "hand_R") {
+            const side = p.endsWith("_L") ? "L" : "R";
+            materializeKeyframeSelfPins(doc);
+            kf.self_pins = (kf.self_pins ?? []).filter(
+              (sp) => sp.effector !== `hand_${side}` && sp.effector !== `elbow_${side}`
+            );
+          }
         }
       }
       kf.floor_pins = orderFloorPins(cur);
@@ -2530,6 +2790,256 @@ export class MotionStudio {
     }
     pinsBlock.append(pinsHeader, pinsGrid);
     bodyEl.appendChild(pinsBlock);
+
+    // Self Pins (per-keyframe hand/elbow -> body landmark anchors)
+    const selfBlock = document.createElement("div");
+    selfBlock.className = "self-pins-block";
+
+    const selfHeader = document.createElement("div");
+    selfHeader.className = "floor-pins-header";
+    const selfLbl = document.createElement("span");
+    selfLbl.className = "dof-label";
+    selfLbl.textContent = "Self Pins (Keyframe)";
+    selfLbl.title = "Anchor a hand or elbow to another body landmark on this keyframe";
+
+    const selfApplyAllBtn = document.createElement("button");
+    selfApplyAllBtn.type = "button";
+    selfApplyAllBtn.className = "btn-apply-pins";
+    selfApplyAllBtn.textContent = "Apply to All";
+    selfApplyAllBtn.title = "Apply this keyframe's self pins across all keyframes";
+    selfApplyAllBtn.addEventListener("click", () => {
+      const doc = this.activeDraft;
+      if (!doc) return;
+      this.pushUndoSnapshot();
+      const active = normalizeSelfPins(resolveKeyframeSelfPins(doc, this.selectedKfIndex));
+      if (active.length > 0) doc.self_pins = cloneSelfPins(active);
+      else delete doc.self_pins;
+      for (const k of doc.keyframes) {
+        delete k.self_pins;
+      }
+      this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      this.callbacks.onToast(
+        active.length > 0
+          ? `Applied self pins to all keyframes (${active.map((p) => `${p.effector}→${p.target}`).join(", ")})`
+          : "Cleared self pins across all keyframes",
+        "info"
+      );
+    });
+    selfHeader.append(selfLbl, selfApplyAllBtn);
+    selfBlock.appendChild(selfHeader);
+
+    const mutateSelfPin = (
+      eff: SelfPinEffector,
+      patch: Partial<SelfPinSpec> | null,
+      options: { pushUndo?: boolean; recomputeAnchors?: boolean } = {}
+    ) => {
+      const doc = this.activeDraft;
+      const kf = doc?.keyframes[this.selectedKfIndex];
+      if (!doc || !kf) return;
+      if (options.pushUndo ?? true) this.pushUndoSnapshot();
+      materializeKeyframeSelfPins(doc);
+      const list = new Map<SelfPinEffector, SelfPinSpec>();
+      for (const sp of kf.self_pins ?? []) list.set(sp.effector, sp);
+
+      const applySingle = (e: SelfPinEffector, p: Partial<SelfPinSpec> | null) => {
+        const side: "L" | "R" = e.endsWith("_L") ? "L" : "R";
+        const otherEff: SelfPinEffector = e.startsWith("hand_") ? `elbow_${side}` : `hand_${side}`;
+        if (!p) {
+          list.delete(e);
+          return;
+        }
+        const prev = list.get(e);
+        const target = p.target ?? prev?.target;
+        if (!target) return;
+        list.delete(otherEff);
+        const effIsElbow = e.startsWith("elbow_");
+        const mode: SelfPinMode = effIsElbow ? "touch" : (p.mode ?? prev?.mode ?? "grab");
+        const weight = p.weight ?? prev?.weight ?? 1.0;
+        const offsetM = p.offset_m ?? prev?.offset_m ?? [0, 0, 0];
+        list.set(e, {
+          effector: e,
+          target,
+          mode,
+          weight,
+          offset_m: [...offsetM] as [number, number, number],
+        });
+        if (resolveKeyframePins(doc, this.selectedKfIndex).has(`hand_${side}` as FloorPinId)) {
+          materializeKeyframeFloorPins(doc);
+          kf.floor_pins = orderFloorPins((kf.floor_pins ?? []).filter((fp) => fp !== `hand_${side}`));
+        }
+      };
+
+      applySingle(eff, patch);
+      if (this.symmetryLock) {
+        const mirEff = mirrorSideSuffix(eff) as SelfPinEffector;
+        if (patch === null) {
+          applySingle(mirEff, null);
+        } else {
+          const mirPatch: Partial<SelfPinSpec> = {
+            ...(patch.target !== undefined ? { target: mirrorSideSuffix(patch.target) as SelfPinTarget } : {}),
+            ...(patch.mode !== undefined ? { mode: patch.mode } : {}),
+            ...(patch.weight !== undefined ? { weight: patch.weight } : {}),
+            ...(patch.offset_m !== undefined
+              ? { offset_m: [-patch.offset_m[0], patch.offset_m[1], patch.offset_m[2]] }
+              : {}),
+          };
+          if (mirPatch.target && list.has(mirEff)) {
+            applySingle(mirEff, mirPatch);
+          } else if (patch.target !== undefined) {
+            const mirTarget = mirrorSideSuffix(patch.target) as SelfPinTarget;
+            if (!SAME_ARM_FORBIDDEN_TARGETS[mirEff.endsWith("_L") ? "L" : "R"].has(mirTarget)) {
+              const basePin = list.get(eff);
+              if (basePin) {
+                applySingle(mirEff, {
+                  target: mirTarget,
+                  mode: basePin.mode,
+                  weight: basePin.weight,
+                  offset_m: basePin.offset_m ? [-basePin.offset_m[0], basePin.offset_m[1], basePin.offset_m[2]] : [0, 0, 0],
+                });
+              }
+            }
+          } else if (list.has(mirEff)) {
+            applySingle(mirEff, mirPatch);
+          }
+        }
+      }
+
+      kf.self_pins = normalizeSelfPins(list.values());
+      this.commitDraftUpdate({ recomputeAnchors: options.recomputeAnchors ?? true, seekToSelectedKf: true });
+    };
+
+    for (const eff of SELF_PIN_EFFECTORS) {
+      const side: "L" | "R" = eff.endsWith("_L") ? "L" : "R";
+      const effIsElbow = eff.startsWith("elbow_");
+
+      const row = document.createElement("div");
+      row.className = "self-pin-row";
+
+      const top = document.createElement("div");
+      top.className = "self-pin-top";
+
+      const lbl = document.createElement("span");
+      lbl.className = "dof-label self-pin-lbl";
+      lbl.textContent = SELF_PIN_EFFECTOR_LABELS[eff];
+
+      const tgtSel = document.createElement("select");
+      tgtSel.className = "studio-select compact self-pin-select";
+      const noneOpt = document.createElement("option");
+      noneOpt.value = "";
+      noneOpt.textContent = "None";
+      tgtSel.appendChild(noneOpt);
+      for (const tgt of SELF_PIN_TARGETS) {
+        if ((eff as string) === (tgt as string) || SAME_ARM_FORBIDDEN_TARGETS[side].has(tgt)) continue;
+        const opt = document.createElement("option");
+        opt.value = tgt;
+        opt.textContent = SELF_PIN_TARGET_LABELS[tgt];
+        tgtSel.appendChild(opt);
+      }
+
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "dof-reset";
+      clearBtn.textContent = "×";
+      clearBtn.title = "Clear self pin";
+
+      const subEl = document.createElement("div");
+      subEl.className = "self-pin-sub";
+      subEl.hidden = true;
+
+      const modeRow = document.createElement("div");
+      modeRow.className = "self-pin-mode-row";
+      const modeSel = document.createElement("select");
+      modeSel.className = "studio-select compact";
+      for (const m of SELF_PIN_MODES) {
+        if (effIsElbow && m !== "touch") continue;
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m === "grab" ? "Grab" : m === "palm" ? "Palm" : "Touch";
+        modeSel.appendChild(opt);
+      }
+      if (effIsElbow) {
+        modeSel.value = "touch";
+        modeSel.disabled = true;
+      }
+
+      const wSlider = document.createElement("input");
+      wSlider.type = "range";
+      wSlider.className = "dof-slider self-pin-weight";
+      wSlider.min = "0";
+      wSlider.max = "1";
+      wSlider.step = "0.05";
+      wSlider.value = "1";
+
+      const wValEl = document.createElement("span");
+      wValEl.className = "dof-val";
+      wValEl.textContent = "1.00";
+      modeRow.append(modeSel, wSlider, wValEl);
+
+      const offRow = document.createElement("div");
+      offRow.className = "self-pin-offsets";
+      const offInputs: HTMLInputElement[] = [];
+      for (const axisLbl of ["X", "Y", "Z"]) {
+        const wrap = document.createElement("label");
+        wrap.className = "self-pin-off-item";
+        const ax = document.createElement("span");
+        ax.textContent = axisLbl;
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.className = "studio-input compact self-pin-off-inp";
+        inp.min = "-0.25";
+        inp.max = "0.25";
+        inp.step = "0.005";
+        inp.value = "0.000";
+        wrap.append(ax, inp);
+        offRow.appendChild(wrap);
+        offInputs.push(inp);
+      }
+      subEl.append(modeRow, offRow);
+
+      tgtSel.addEventListener("change", () => {
+        if (!tgtSel.value) mutateSelfPin(eff, null);
+        else mutateSelfPin(eff, { target: tgtSel.value as SelfPinTarget });
+      });
+      clearBtn.addEventListener("click", () => mutateSelfPin(eff, null));
+      modeSel.addEventListener("change", () => {
+        mutateSelfPin(eff, { mode: modeSel.value as SelfPinMode }, { recomputeAnchors: false });
+      });
+      wSlider.addEventListener("pointerdown", () => this.beginDragEdit());
+      wSlider.addEventListener("input", () => {
+        mutateSelfPin(eff, { weight: parseFloat(wSlider.value) }, { pushUndo: false, recomputeAnchors: false });
+      });
+      wSlider.addEventListener("change", () => this.commitDragEdit());
+      for (const axIdx of [0, 1, 2] as const) {
+        const inp = offInputs[axIdx];
+        inp.addEventListener("focus", () => this.beginDragEdit());
+        inp.addEventListener("input", () => {
+          const next: [number, number, number] = [
+            parseFloat(offInputs[0].value) || 0,
+            parseFloat(offInputs[1].value) || 0,
+            parseFloat(offInputs[2].value) || 0,
+          ];
+          next[axIdx] = Math.max(-0.25, Math.min(0.25, next[axIdx]));
+          mutateSelfPin(eff, { offset_m: next }, { pushUndo: false, recomputeAnchors: false });
+        });
+        inp.addEventListener("change", () => this.commitDragEdit());
+      }
+
+      top.append(lbl, tgtSel, clearBtn);
+      row.append(top, subEl);
+      selfBlock.appendChild(row);
+      this.selfPinRowRefs.push({
+        effector: eff,
+        rowEl: row,
+        targetSelect: tgtSel,
+        subEl,
+        modeSelect: modeSel,
+        weightSlider: wSlider,
+        weightValEl: wValEl,
+        offsetInputs: offInputs as [HTMLInputElement, HTMLInputElement, HTMLInputElement],
+        clearBtn,
+      });
+    }
+    bodyEl.appendChild(selfBlock);
 
     // Pelvic Tuck Post – Ant (Isolated): rotates pelvis while counter-rotating lumbar & hips
     const pelvisSpec = this.schema.dofs["pelvis_anterior_tilt"];
@@ -2914,6 +3424,32 @@ export class MotionStudio {
           : "Click to pin to Z=0 on this keyframe";
     }
 
+    const activeSelfPins = new Map<SelfPinEffector, SelfPinSpec>();
+    for (const sp of resolveKeyframeSelfPins(doc, this.selectedKfIndex)) {
+      activeSelfPins.set(sp.effector, sp);
+    }
+    for (const ref of this.selfPinRowRefs) {
+      const sp = activeSelfPins.get(ref.effector);
+      const isActive = Boolean(sp);
+      ref.rowEl.classList.toggle("active", isActive);
+      ref.subEl.hidden = !isActive;
+      ref.clearBtn.hidden = !isActive;
+      ref.targetSelect.value = sp ? sp.target : "";
+      if (sp) {
+        const effIsElbow = ref.effector.startsWith("elbow_");
+        ref.modeSelect.value = effIsElbow ? "touch" : (sp.mode ?? "grab");
+        const w = sp.weight ?? 1.0;
+        ref.weightSlider.value = String(w);
+        ref.weightValEl.textContent = w.toFixed(2);
+        const off = sp.offset_m ?? [0, 0, 0];
+        for (let i = 0; i < 3; i++) {
+          if (document.activeElement !== ref.offsetInputs[i]) {
+            ref.offsetInputs[i].value = roundNum(off[i], 3).toFixed(3);
+          }
+        }
+      }
+    }
+
     if (this.pelvisTuckRefs) {
       const ptVal = kf.dofs.pelvis_anterior_tilt ?? 0;
       const authoredTilt = "pelvis_anterior_tilt" in kf.dofs;
@@ -3201,6 +3737,12 @@ export class MotionStudio {
       addPill(`Stretch ${(maxStretch * 100).toFixed(0)}%`, "warn", "IK limb near full extension");
     } else {
       addPill("Stretch OK", "ok");
+    }
+
+    if (diag.selfPinActive) {
+      const spMm = (diag.selfPinErrorM ?? 0) * 1000;
+      const spTone = spMm <= 15 ? "ok" : spMm <= 40 ? "warn" : "danger";
+      addPill(`Self Pin: ${spMm.toFixed(1)}mm`, spTone, "Max active self-pin contact residual (mm)");
     }
 
     if (diag.clampedDofs.length > 0) {

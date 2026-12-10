@@ -174,6 +174,21 @@ def orthonormal_world_delta(down_dir: Vector, fwd_dir: Vector) -> Matrix:
     return Matrix((col_x, col_y, col_z)).transposed()
 
 
+def _swing_between_mat3(u: Vector, v: Vector) -> Matrix:
+    u_n = u.normalized()
+    v_n = v.normalized()
+    dot = max(-1.0, min(1.0, u_n.dot(v_n)))
+    if dot > 0.999999:
+        return Matrix.Identity(3)
+    if dot < -0.999999:
+        fb = Vector((0.0, 0.0, 1.0)) if abs(u_n.z) < 0.9 else Vector((1.0, 0.0, 0.0))
+        axis = u_n.cross(fb).normalized()
+        return Matrix.Rotation(math.pi, 3, axis)
+    axis = u_n.cross(v_n).normalized()
+    angle = math.acos(dot)
+    return Matrix.Rotation(angle, 3, axis)
+
+
 def _set_bone_world_rel(pb: bpy.types.PoseBone, parent_delta: Matrix, target_world: Matrix) -> None:
     r_rest = pb.bone.matrix_local.to_3x3()
     r_rel = parent_delta.inverted() @ target_world
@@ -571,8 +586,10 @@ def solve_arm_ik(
     wrist_target: Vector,
     hand_fwd: Vector,
     elbow_pole: Vector,
-) -> None:
-    """Analytical 2-bone arm IK anchoring flat palm on Z=0 while splitting twist & forearm pronation."""
+    palm_normal: Vector | None = None,
+    flatten_thumb: bool = True,
+) -> float:
+    """Analytical 2-bone arm IK orienting palm against target normal while splitting twist & pronation."""
     sx = 1.0 if side == "L" else -1.0
     scap_pb = arm_obj.pose.bones[f"scapula_{side}"]
     ua_pb = arm_obj.pose.bones[f"upper_arm_{side}"]
@@ -588,7 +605,7 @@ def solve_arm_ik(
     delta = wrist_target - sh_pos
     dist = delta.length
     if dist < 1e-5:
-        return
+        return 0.0
     min_d = abs(l1 - l2) + 0.01
     max_d = l1 + l2 - 0.001
     d_clamped = max(min_d, min(max_d, dist))
@@ -621,10 +638,15 @@ def solve_arm_ik(
     uat_pb.rotation_quaternion = Matrix.Rotation(0.45 * tw_y, 3, "Y").to_quaternion()
     r_uat_world = r_ua_world
 
-    # Rest hand_L +X faces palmarly while hand_R +X faces dorsally; -sx aligns both palms to -Z down
+    # Rest hand_L +X faces palmarly while hand_R +X faces dorsally; -sx aligns both palms opposite palm_normal
+    p_nrm = Vector((0.0, 0.0, 1.0)) if palm_normal is None else palm_normal.normalized()
     col_y_h = hand_fwd.normalized()
-    col_x_h = Vector((0.0, 0.0, -sx))
-    col_z_h = col_x_h.cross(col_y_h).normalized()
+    col_x_h = p_nrm * (-sx)
+    col_z_h = col_x_h.cross(col_y_h)
+    if col_z_h.length < 1e-4:
+        fb = Vector((0.0, 0.0, 1.0)) if abs(col_y_h.z) < 0.9 else Vector((1.0, 0.0, 0.0))
+        col_z_h = fb.cross(col_y_h)
+    col_z_h.normalize()
     col_x_h = col_y_h.cross(col_z_h).normalized()
     m_hand = Matrix((col_x_h, col_y_h, col_z_h)).transposed()
 
@@ -649,15 +671,53 @@ def solve_arm_ik(
     fat_pb.rotation_quaternion = Matrix.Rotation(0.70 * pron_rad, 3, "Y").to_quaternion()
     r_hand_world = _set_bone_target_world(hand_pb, r_fa_full, m_hand)
 
-    # Flatten thumb gently onto the floor plane while keeping authored finger spread intact
-    th1 = arm_obj.pose.bones[f"thumb_01_{side}"]
-    th_dir = (col_y_h * 0.65 + col_z_h * 0.76).normalized()
-    th_x = col_x_h
-    th_z = th_x.cross(th_dir).normalized()
-    th_x = th_dir.cross(th_z).normalized()
-    _set_bone_target_world(th1, r_hand_world, Matrix((th_x, th_dir, th_z)).transposed())
-    for seg in ("thumb_02_", "thumb_03_"):
-        arm_obj.pose.bones[f"{seg}{side}"].rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+    if flatten_thumb:
+        th1 = arm_obj.pose.bones[f"thumb_01_{side}"]
+        th_dir = (col_y_h * 0.65 + col_z_h * 0.76).normalized()
+        th_x = col_x_h
+        th_z = th_x.cross(th_dir).normalized()
+        th_x = th_dir.cross(th_z).normalized()
+        _set_bone_target_world(th1, r_hand_world, Matrix((th_x, th_dir, th_z)).transposed())
+        for seg in ("thumb_02_", "thumb_03_"):
+            arm_obj.pose.bones[f"{seg}{side}"].rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+
+    return dist / max(1e-5, l1 + l2)
+
+
+def solve_elbow_ik(
+    arm_obj: bpy.types.Object,
+    side: str,
+    target_point: Vector,
+) -> float:
+    """Rotate upper_arm + upper_arm_twist (55/45 split) so forearm head tracks target_point."""
+    scap_pb = arm_obj.pose.bones[f"scapula_{side}"]
+    ua_pb = arm_obj.pose.bones[f"upper_arm_{side}"]
+    uat_pb = arm_obj.pose.bones[f"upper_arm_twist_{side}"]
+    fa_pb = arm_obj.pose.bones[f"forearm_{side}"]
+
+    sh_pos = ua_pb.head.copy()
+    l1 = (uat_pb.bone.tail_local - ua_pb.bone.head_local).length
+    delta = target_point - sh_pos
+    dist = delta.length
+    if dist < 1e-5:
+        return 0.0
+    arm_rest_dir = (fa_pb.bone.head_local - ua_pb.bone.head_local).normalized()
+    r_ua_cur = _bone_world_delta(ua_pb)
+    d_fk = (r_ua_cur @ arm_rest_dir).normalized()
+    d_ua = delta / dist
+    r_swing = _swing_between_mat3(d_fk, d_ua)
+
+    r_scap = _bone_world_delta(scap_pb)
+    m_ua_rest = ua_pb.bone.matrix_local.to_3x3()
+    r_ua_world = r_swing @ r_ua_cur
+    r_ua_rel = r_scap.inverted() @ r_ua_world
+    q_ua_local = (m_ua_rest.inverted() @ r_ua_rel @ m_ua_rest).to_quaternion()
+    q_swing, tw_y = q_ua_local.to_swing_twist("Y")
+    _, tw_uat_y = uat_pb.rotation_quaternion.to_swing_twist("Y")
+    tw_total = tw_y + tw_uat_y
+    ua_pb.rotation_quaternion = q_swing @ Matrix.Rotation(0.55 * tw_total, 3, "Y").to_quaternion()
+    uat_pb.rotation_quaternion = Matrix.Rotation(0.45 * tw_total, 3, "Y").to_quaternion()
+    return dist / max(1e-5, l1)
 
 
 def apply_patellar_glide(
@@ -849,6 +909,327 @@ def _slerp_bones(arm_obj: bpy.types.Object, snap_a: dict[str, Quaternion], snap_
         arm_obj.pose.bones[b].rotation_quaternion = qa.slerp(qb, alpha)
 
 
+def _resolve_kf_self_pins(motion: dict, kf_idx: int) -> dict[str, dict]:
+    kf = motion["keyframes"][kf_idx]
+    raw = kf["self_pins"] if "self_pins" in kf else (motion.get("self_pins") or [])
+    out: dict[str, dict] = {}
+    for entry in raw:
+        eff = entry["effector"]
+        out[eff] = {
+            "effector": eff,
+            "target": entry["target"],
+            "mode": entry.get("mode", "grab"),
+            "offset_m": Vector(entry.get("offset_m", [0.0, 0.0, 0.0])),
+            "weight": float(entry.get("weight", 1.0)),
+        }
+    return out
+
+
+def _resolve_self_pin_landmark(
+    arm_obj: bpy.types.Object,
+    target: str,
+    offset_m: Vector,
+) -> tuple[Vector, Vector, Vector]:
+    """Return (surface_point, outward_normal, tangent_axis) in Blender Canonical Space."""
+    if target in ("hand_L", "hand_R"):
+        side = target[-1]
+        sx = 1.0 if side == "L" else -1.0
+        pb = arm_obj.pose.bones[target]
+        mid = arm_obj.pose.bones[f"middle_01_{side}"]
+        r_mat = _bone_world_delta(pb)
+        pos = pb.head * 0.6 + mid.head * 0.4
+        normal = (r_mat @ Vector((-sx, 0.0, 0.0))).normalized()
+        tangent = (mid.head - pb.head).normalized()
+        clearance = 0.014
+    elif target in ("forearm_L", "forearm_R"):
+        side = target[-1]
+        sx = 1.0 if side == "L" else -1.0
+        pb = arm_obj.pose.bones[target]
+        tw = arm_obj.pose.bones[f"forearm_twist_{side}"]
+        r_mat = _bone_world_delta(pb)
+        pos = (pb.head + tw.tail) * 0.5
+        normal = (r_mat @ Vector((sx, 0.0, 0.0))).normalized()
+        tangent = (tw.tail - pb.head).normalized()
+        clearance = 0.042
+    elif target in ("foot_L", "foot_R"):
+        side = target[-1]
+        mf = arm_obj.pose.bones[f"midfoot_{side}"]
+        ff = arm_obj.pose.bones[f"forefoot_{side}"]
+        r_mat = _bone_world_delta(mf)
+        pos = (mf.head + ff.head) * 0.5
+        normal = (r_mat @ Vector((0.0, 0.0, 1.0))).normalized()
+        tangent = (ff.head - mf.head).normalized()
+        clearance = 0.032
+    elif target in ("ankle_L", "ankle_R"):
+        side = target[-1]
+        hf = arm_obj.pose.bones[f"hindfoot_{side}"]
+        sh = arm_obj.pose.bones[f"shin_{side}"]
+        r_mat = _bone_world_delta(sh)
+        pos = hf.head.copy()
+        normal = (r_mat @ Vector((0.0, -1.0, 0.0))).normalized()
+        tangent = (sh.tail - sh.head).normalized()
+        clearance = 0.042
+    elif target in ("shin_L", "shin_R"):
+        side = target[-1]
+        sh = arm_obj.pose.bones[target]
+        r_mat = _bone_world_delta(sh)
+        pos = (sh.head + sh.tail) * 0.5
+        normal = (r_mat @ Vector((0.0, -1.0, 0.0))).normalized()
+        tangent = (sh.tail - sh.head).normalized()
+        clearance = 0.048
+    elif target in ("knee_L", "knee_R"):
+        side = target[-1]
+        pat = arm_obj.pose.bones[f"patella_{side}"]
+        sh = arm_obj.pose.bones[f"shin_{side}"]
+        r_mat = _bone_world_delta(sh)
+        pos = pat.head.copy()
+        normal = (r_mat @ Vector((0.0, -1.0, 0.0))).normalized()
+        tangent = (sh.tail - sh.head).normalized()
+        clearance = 0.028
+    elif target in ("thigh_L", "thigh_R"):
+        side = target[-1]
+        sx = 1.0 if side == "L" else -1.0
+        tt = arm_obj.pose.bones[f"thigh_twist_{side}"]
+        r_mat = _bone_world_delta(tt)
+        pos = tt.head * 0.35 + tt.tail * 0.65
+        normal = (r_mat @ Vector((sx * 0.7071, -0.7071, 0.0))).normalized()
+        tangent = (tt.tail - tt.head).normalized()
+        clearance = 0.072
+    elif target in ("hip_L", "hip_R"):
+        side = target[-1]
+        sx = 1.0 if side == "L" else -1.0
+        pelv = arm_obj.pose.bones["pelvis"]
+        r_mat = _bone_world_delta(pelv)
+        pos = pelv.head + r_mat @ Vector((sx * 0.145, 0.0, 0.040))
+        normal = (r_mat @ Vector((sx, 0.0, 0.0))).normalized()
+        tangent = (r_mat @ Vector((0.0, -1.0, 0.0))).normalized()
+        clearance = 0.015
+    elif target == "chest":
+        tm = arm_obj.pose.bones["spine_thoracic_mid"]
+        r_mat = _bone_world_delta(tm)
+        pos = (tm.head + tm.tail) * 0.5
+        normal = (r_mat @ Vector((0.0, -1.0, 0.0))).normalized()
+        tangent = (tm.tail - tm.head).normalized()
+        clearance = 0.115
+    else:
+        hd = arm_obj.pose.bones["head"]
+        r_mat = _bone_world_delta(hd)
+        pos = (hd.head + hd.tail) * 0.5
+        normal = (r_mat @ Vector((0.0, 1.0, 0.0))).normalized()
+        tangent = (hd.tail - hd.head).normalized()
+        clearance = 0.095
+
+    surface_pt = pos + normal * clearance + (r_mat @ offset_m)
+    return surface_pt, normal, tangent
+
+
+def _solve_hand_self_pin(
+    arm_obj: bpy.types.Object,
+    side: str,
+    target_pt: Vector,
+    target_nrm: Vector,
+    target_tan: Vector,
+    mode: str,
+    weight: float,
+) -> float:
+    if weight <= 1e-5:
+        return 0.0
+    sx = 1.0 if side == "L" else -1.0
+    hand_pb = arm_obj.pose.bones[f"hand_{side}"]
+    mid_pb = arm_obj.pose.bones[f"middle_01_{side}"]
+    ua_pb = arm_obj.pose.bones[f"upper_arm_{side}"]
+    fa_pb = arm_obj.pose.bones[f"forearm_{side}"]
+
+    palm_dist = 0.4 * (mid_pb.bone.head_local - hand_pb.bone.head_local).length
+    palm_thick = 0.014
+    sh_pos = ua_pb.head.copy()
+    fk_elbow = fa_pb.head.copy()
+    m_hand_fk = hand_pb.matrix.to_3x3()
+
+    if mode == "touch":
+        hand_fwd = m_hand_fk.col[1].normalized()
+        palm_nrm = (m_hand_fk.col[0] * (-sx)).normalized()
+        wrist_target = target_pt - hand_fwd * palm_dist
+        flatten_thumb = False
+    elif mode == "palm":
+        palm_nrm = target_nrm.normalized()
+        approach = target_pt - sh_pos
+        hand_fwd = approach - palm_nrm * approach.dot(palm_nrm)
+        if hand_fwd.length < 0.05:
+            hand_fwd = target_tan - palm_nrm * target_tan.dot(palm_nrm)
+        if hand_fwd.length < 1e-4:
+            hand_fwd = Vector((0.0, 0.0, 1.0)) - palm_nrm * palm_nrm.z
+        hand_fwd.normalize()
+        wrist_target = target_pt + palm_nrm * palm_thick - hand_fwd * palm_dist
+        flatten_thumb = True
+    else:
+        limb_axis = target_tan.normalized()
+        out_to_sh = (sh_pos - target_pt) - limb_axis * (sh_pos - target_pt).dot(limb_axis)
+        nrm_perp = target_nrm - limb_axis * target_nrm.dot(limb_axis)
+        if out_to_sh.length > 1e-4 and nrm_perp.length > 1e-4:
+            comb = out_to_sh.normalized() * 0.5 + nrm_perp.normalized() * 0.5
+            palm_nrm = comb.normalized() if comb.length > 1e-4 else nrm_perp.normalized()
+        elif nrm_perp.length > 1e-4:
+            palm_nrm = nrm_perp.normalized()
+        elif out_to_sh.length > 1e-4:
+            palm_nrm = out_to_sh.normalized()
+        else:
+            palm_nrm = target_nrm.normalized()
+
+        fk_thumb = m_hand_fk.col[2].normalized()
+        sh_to_t = (sh_pos - target_pt).normalized() if (sh_pos - target_pt).length > 1e-5 else limb_axis
+        ref_hint = fk_thumb * 0.5 + sh_to_t * 0.5
+        thumb_dir = limb_axis if ref_hint.dot(limb_axis) >= 0.0 else -limb_axis
+        col_x_h = palm_nrm * (-sx)
+        hand_fwd = thumb_dir.cross(col_x_h)
+        if hand_fwd.length < 1e-4:
+            hand_fwd = target_nrm.cross(col_x_h)
+        if hand_fwd.length < 1e-4:
+            hand_fwd = Vector((0.0, -1.0, 0.0))
+        hand_fwd.normalize()
+        wrist_target = target_pt + palm_nrm * palm_thick - hand_fwd * palm_dist
+        flatten_thumb = False
+
+    u = (wrist_target - sh_pos).normalized() if (wrist_target - sh_pos).length > 1e-5 else Vector((0.0, 0.0, -1.0))
+    pole_fk = (fk_elbow - sh_pos) - u * (fk_elbow - sh_pos).dot(u)
+    pole_fb = Vector((sx * 0.65, 0.70, -0.30)).normalized()
+    pole_fb_p = pole_fb - u * pole_fb.dot(u)
+    if pole_fk.length >= 0.04:
+        elbow_pole = pole_fk.normalized()
+    elif pole_fb_p.length > 1e-4:
+        elbow_pole = pole_fb_p.normalized()
+    else:
+        elbow_pole = Vector((sx, 0.0, 0.0))
+
+    bnames = _arm_bone_names(side) if flatten_thumb else _arm_bone_names(side)[:5]
+    if weight >= 1.0 - 1e-5:
+        return solve_arm_ik(arm_obj, side, wrist_target, hand_fwd, elbow_pole, palm_nrm, flatten_thumb)
+    snap_fk = _snap_bones(arm_obj, bnames)
+    stretch = solve_arm_ik(arm_obj, side, wrist_target, hand_fwd, elbow_pole, palm_nrm, flatten_thumb)
+    snap_ik = _snap_bones(arm_obj, bnames)
+    _slerp_bones(arm_obj, snap_fk, snap_ik, weight)
+    return stretch
+
+
+def _solve_elbow_self_pin(
+    arm_obj: bpy.types.Object,
+    side: str,
+    target_pt: Vector,
+    weight: float,
+) -> float:
+    if weight <= 1e-5:
+        return 0.0
+    bnames = [f"upper_arm_{side}", f"upper_arm_twist_{side}"]
+    if weight >= 1.0 - 1e-5:
+        return solve_elbow_ik(arm_obj, side, target_pt)
+    snap_fk = _snap_bones(arm_obj, bnames)
+    stretch = solve_elbow_ik(arm_obj, side, target_pt)
+    snap_ik = _snap_bones(arm_obj, bnames)
+    _slerp_bones(arm_obj, snap_fk, snap_ik, weight)
+    return stretch
+
+
+def _solve_single_self_pin(arm_obj: bpy.types.Object, pin: dict) -> float:
+    weight = pin["weight"]
+    if weight <= 1e-5:
+        return 0.0
+    eff = pin["effector"]
+    side = eff[-1]
+    t_pt, t_nrm, t_tan = _resolve_self_pin_landmark(arm_obj, pin["target"], pin["offset_m"])
+    if eff.startswith("elbow_"):
+        return _solve_elbow_self_pin(arm_obj, side, t_pt, weight)
+    return _solve_hand_self_pin(arm_obj, side, t_pt, t_nrm, t_tan, pin["mode"], weight)
+
+
+def apply_self_pins(
+    arm_obj: bpy.types.Object,
+    pins_a: dict[str, dict],
+    pins_b: dict[str, dict],
+    span_w: float,
+) -> None:
+    if not pins_a and not pins_b:
+        return
+    alpha = smoothstep(span_w)
+    single_pins: dict[str, dict] = {}
+    dual_pins: list[tuple[str, dict, dict]] = []
+
+    for eff in ("elbow_L", "elbow_R", "hand_L", "hand_R"):
+        pa = pins_a.get(eff)
+        pb = pins_b.get(eff)
+        if pa is None and pb is None:
+            continue
+        if pa is not None and pb is not None and pa["target"] == pb["target"] and pa["mode"] == pb["mode"]:
+            w = pa["weight"] * (1.0 - alpha) + pb["weight"] * alpha
+            if w > 1e-5:
+                single_pins[eff] = {
+                    "effector": eff,
+                    "target": pa["target"],
+                    "mode": pa["mode"],
+                    "offset_m": pa["offset_m"].lerp(pb["offset_m"], alpha),
+                    "weight": w,
+                }
+        elif pa is not None and pb is None:
+            w = pa["weight"] * (1.0 - alpha)
+            if w > 1e-5:
+                single_pins[eff] = {**pa, "weight": w}
+        elif pb is not None and pa is None:
+            w = pb["weight"] * alpha
+            if w > 1e-5:
+                single_pins[eff] = {**pb, "weight": w}
+        elif pa is not None and pb is not None:
+            dual_pins.append((eff, pa, pb))
+
+    # Handle mutual hand clasp (hand_L -> hand_R and hand_R -> hand_L)
+    if (
+        "hand_L" in single_pins
+        and "hand_R" in single_pins
+        and single_pins["hand_L"]["target"] == "hand_R"
+        and single_pins["hand_R"]["target"] == "hand_L"
+    ):
+        pl = single_pins.pop("hand_L")
+        pr = single_pins.pop("hand_R")
+        c_l = arm_obj.pose.bones["hand_L"].head * 0.6 + arm_obj.pose.bones["middle_01_L"].head * 0.4
+        c_r = arm_obj.pose.bones["hand_R"].head * 0.6 + arm_obj.pose.bones["middle_01_R"].head * 0.4
+        r_l = _bone_world_delta(arm_obj.pose.bones["hand_L"])
+        r_r = _bone_world_delta(arm_obj.pose.bones["hand_R"])
+        n_l = (r_l @ Vector((-1.0, 0.0, 0.0))).normalized()
+        n_r = (r_r @ Vector((1.0, 0.0, 0.0))).normalized()
+        mid = (c_l + r_l @ pl["offset_m"] + c_r + r_r @ pr["offset_m"]) * 0.5
+        avg_n = n_l - n_r
+        palm_to_r = avg_n.normalized() if avg_n.length > 1e-4 else Vector((-1.0, 0.0, 0.0))
+        tan_l = (arm_obj.pose.bones["middle_01_L"].head - arm_obj.pose.bones["hand_L"].head).normalized()
+        tan_r = (arm_obj.pose.bones["middle_01_R"].head - arm_obj.pose.bones["hand_R"].head).normalized()
+        _solve_hand_self_pin(arm_obj, "L", mid - palm_to_r * 0.004, -palm_to_r, tan_l, pl["mode"], pl["weight"])
+        _solve_hand_self_pin(arm_obj, "R", mid + palm_to_r * 0.004, palm_to_r, tan_r, pr["mode"], pr["weight"])
+        bpy.context.view_layer.update()
+
+    # Non-hand-targeting effectors solve first so hand targets reflect grounded Pass 2 positions
+    first_pass = [p for p in single_pins.values() if p["target"] not in ("hand_L", "hand_R")]
+    second_pass = [p for p in single_pins.values() if p["target"] in ("hand_L", "hand_R")]
+    for pin in first_pass:
+        _solve_single_self_pin(arm_obj, pin)
+    if first_pass and (second_pass or dual_pins):
+        bpy.context.view_layer.update()
+    for pin in second_pass:
+        _solve_single_self_pin(arm_obj, pin)
+
+    for eff, pa, pb in dual_pins:
+        side = eff[-1]
+        if eff.startswith("elbow_"):
+            bnames = [f"upper_arm_{side}", f"upper_arm_twist_{side}"]
+        elif pa["mode"] == "palm" or pb["mode"] == "palm":
+            bnames = _arm_bone_names(side)
+        else:
+            bnames = _arm_bone_names(side)[:5]
+        snap_fk = _snap_bones(arm_obj, bnames)
+        _solve_single_self_pin(arm_obj, pa)
+        snap_a = _snap_bones(arm_obj, bnames)
+        _restore_bones(arm_obj, snap_fk)
+        _solve_single_self_pin(arm_obj, pb)
+        snap_b = _snap_bones(arm_obj, bnames)
+        _slerp_bones(arm_obj, snap_a, snap_b, alpha)
+
+
 def capture_pin_keyframes(
     arm_obj: bpy.types.Object,
     fig_obj: bpy.types.Object | None,
@@ -923,7 +1304,8 @@ def capture_pin_keyframes(
                         prev_deltas.append(prev_leg["ankle"] - cur)
                 else:
                     if kind == "foot":
-                        new_zs.append(-_min_z_verts(fig_obj, pin_verts[f"foot_{side}"]))
+                        rest_ank_z = arm_obj.data.bones[f"hindfoot_{side}"].head_local.z
+                        new_zs.append(rest_ank_z - arm_obj.pose.bones[f"hindfoot_{side}"].head.z)
                     elif kind == "heel":
                         new_zs.append(-_min_z_verts(fig_obj, pin_verts[f"heel_{side}"]))
                     else:
@@ -962,10 +1344,10 @@ def capture_pin_keyframes(
                 ff = arm_obj.pose.bones[f"forefoot_{side}"]
                 fwd = Vector((ff.tail.x - hf.head.x, ff.tail.y - hf.head.y, 0.0))
                 fwd = fwd.normalized() if fwd.length >= 1e-5 else Vector((0.0, -1.0, 0.0))
-                f_min = _min_z_verts(fig_obj, pin_verts[f"foot_{side}"])
+                rest_ank_z = arm_obj.data.bones[f"hindfoot_{side}"].head_local.z
                 legs[side] = {
                     "kind": "foot",
-                    "ankle": Vector((hf.head.x, hf.head.y, hf.head.z - f_min)),
+                    "ankle": Vector((hf.head.x, hf.head.y, rest_ank_z)),
                     "fwd": fwd,
                 }
             elif kind == "heel":
@@ -1183,6 +1565,8 @@ def apply_pose(
     span_a_idx: int = 0,
     span_b_idx: int = 0,
     span_w: float = 0.0,
+    self_pins_a: dict[str, dict] | None = None,
+    self_pins_b: dict[str, dict] | None = None,
 ) -> None:
     dofs_spec = rig_schema["dofs"]
     micro_vals = dict(dof_values)
@@ -1411,6 +1795,10 @@ def apply_pose(
 
         bpy.context.view_layer.update()
         apply_patellar_glide(arm_obj, rig_schema, micro_vals)
+        if self_pins_a or self_pins_b:
+            bpy.context.view_layer.update()
+            apply_self_pins(arm_obj, self_pins_a or {}, self_pins_b or {}, span_w)
+            bpy.context.view_layer.update()
         return
 
     # Ground contact stabilization: anchor planted foot/feet to rest-pose floor contact
@@ -1554,6 +1942,11 @@ def apply_pose(
         pelvis_pb.location = pelvis_rest.inverted() @ world_shift
         bpy.context.view_layer.update()
 
+    if self_pins_a or self_pins_b:
+        bpy.context.view_layer.update()
+        apply_self_pins(arm_obj, self_pins_a or {}, self_pins_b or {}, span_w)
+        bpy.context.view_layer.update()
+
 
 def compute_rest_foot_anchors(arm_obj: bpy.types.Object) -> dict[str, Vector | float]:
     anchors: dict[str, Vector | float] = {}
@@ -1604,6 +1997,7 @@ def compile_single_motion(
     rest_anchors = compute_rest_foot_anchors(arm_obj)
     pin_verts = _build_pin_vertex_buckets(fig_obj)
     pin_anchors = capture_pin_keyframes(arm_obj, fig_obj, motion, rig_schema, pin_verts)
+    self_pin_kfs = [_resolve_kf_self_pins(motion, i) for i in range(len(motion["keyframes"]))]
 
     # Capture planted stance foot (or hands+forefeet quad) anchors from t=0
     stance_lock: dict[str, dict[str, Vector]] | None = None
@@ -1719,6 +2113,8 @@ def compile_single_motion(
             span_a_idx=a_idx,
             span_b_idx=b_idx,
             span_w=span_w,
+            self_pins_a=self_pin_kfs[a_idx],
+            self_pins_b=self_pin_kfs[b_idx],
         )
         for pb in arm_obj.pose.bones:
             pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
@@ -1755,6 +2151,7 @@ def compile_single_motion(
         "loop": motion.get("loop", True),
         "ground_contact": ground_contact,
         **({"floor_pins": motion["floor_pins"]} if "floor_pins" in motion else {}),
+        **({"self_pins": motion["self_pins"]} if "self_pins" in motion else {}),
         "category": motion.get("category", "mobility"),
         "equipment": motion.get("equipment", ["bodyweight"]),
         "focus": motion.get("focus", []),
@@ -1771,6 +2168,7 @@ def compile_single_motion(
                 "easing": kf.get("easing", "smooth"),
                 **({"pelvis_offset_m": kf["pelvis_offset_m"]} if "pelvis_offset_m" in kf else {}),
                 **({"floor_pins": kf["floor_pins"]} if "floor_pins" in kf else {}),
+                **({"self_pins": kf["self_pins"]} if "self_pins" in kf else {}),
                 "active_muscles": kf.get("active_muscles", motion.get("muscles", {"primary": [], "secondary": []})),
                 "dofs": kf.get("dofs", {}),
             }

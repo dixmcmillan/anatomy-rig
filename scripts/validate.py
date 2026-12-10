@@ -127,6 +127,24 @@ def validate_rig_schema(rig: dict) -> list[str]:
 
 VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor", "hands_and_feet"}
 VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
+VALID_SELF_PIN_EFFECTORS = {"hand_L", "hand_R", "elbow_L", "elbow_R"}
+VALID_SELF_PIN_TARGETS = {
+    "hand_L", "hand_R",
+    "forearm_L", "forearm_R",
+    "foot_L", "foot_R",
+    "ankle_L", "ankle_R",
+    "shin_L", "shin_R",
+    "knee_L", "knee_R",
+    "thigh_L", "thigh_R",
+    "hip_L", "hip_R",
+    "chest", "occiput",
+}
+VALID_SELF_PIN_MODES = {"grab", "palm", "touch"}
+VALID_SELF_PIN_KEYS = {"effector", "target", "mode", "offset_m", "weight"}
+SAME_ARM_FORBIDDEN_TARGETS = {
+    "L": {"hand_L", "forearm_L"},
+    "R": {"hand_R", "forearm_R"},
+}
 VALID_CATEGORIES = {"strength", "cars", "pails_rails", "mobility", "locomotion", "articulation"}
 VALID_DIFFICULTIES = {"foundational", "intermediate", "advanced"}
 VALID_PROPS = {"none", "barbell", "trx"}
@@ -224,8 +242,77 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                     f"(choose at most one of foot_{side}/heel_{side}/shin_{side})"
                 )
 
+    def check_self_pins(
+        val: object,
+        ctx: str,
+        active_floor_pins: set[str] | None = None,
+    ) -> None:
+        if val is None:
+            return
+        if not isinstance(val, list):
+            errors.append(f"{label} ({ctx}): self_pins must be a list")
+            return
+        seen_effectors: set[str] = set()
+        seen_sides: dict[str, str] = {}
+        fl_pins = active_floor_pins or set()
+        for idx, pin in enumerate(val):
+            p_ctx = f"{label} ({ctx}[{idx}])"
+            if not isinstance(pin, dict):
+                errors.append(f"{p_ctx}: self pin entry must be an object")
+                continue
+            extra_keys = set(pin.keys()) - VALID_SELF_PIN_KEYS
+            if extra_keys:
+                errors.append(f"{p_ctx}: unknown self pin property {sorted(extra_keys)}")
+            eff = pin.get("effector")
+            tgt = pin.get("target")
+            if not isinstance(eff, str) or eff not in VALID_SELF_PIN_EFFECTORS:
+                errors.append(f"{p_ctx}: invalid self pin effector '{eff}'")
+                continue
+            if not isinstance(tgt, str) or tgt not in VALID_SELF_PIN_TARGETS:
+                errors.append(f"{p_ctx}: invalid self pin target '{tgt}'")
+                continue
+            mode = pin.get("mode", "grab")
+            if not isinstance(mode, str) or mode not in VALID_SELF_PIN_MODES:
+                errors.append(f"{p_ctx}: invalid self pin mode '{mode}'")
+            weight = pin.get("weight", 1.0)
+            if not _is_number(weight) or float(weight) < 0.0 or float(weight) > 1.0:
+                errors.append(f"{p_ctx}: self pin weight {weight!r} must be within [0, 1]")
+            off = pin.get("offset_m")
+            if off is not None and (
+                not isinstance(off, list) or len(off) != 3 or not all(_is_number(x) for x in off)
+            ):
+                errors.append(f"{p_ctx}: offset_m must be a list of 3 numbers")
+
+            if eff in seen_effectors:
+                errors.append(f"{p_ctx}: duplicate self pin effector '{eff}'")
+                continue
+            seen_effectors.add(eff)
+
+            side = "L" if eff.endswith("_L") else "R"
+            if side in seen_sides:
+                errors.append(
+                    f"{p_ctx}: conflicting {side} upper-limb self pins '{seen_sides[side]}' and '{eff}' "
+                    f"(choose at most one effector per arm)"
+                )
+            else:
+                seen_sides[side] = eff
+
+            if eff == tgt or tgt in SAME_ARM_FORBIDDEN_TARGETS[side]:
+                errors.append(f"{p_ctx}: self pin '{eff}' cannot target same-arm landmark '{tgt}'")
+
+            if _is_number(weight) and float(weight) > 0.0 and f"hand_{side}" in fl_pins:
+                errors.append(
+                    f"{p_ctx}: self pin '{eff}' conflicts with active floor_pin 'hand_{side}'"
+                )
+
     check_muscles(motion.get("muscles"), "muscles")
     check_floor_pins(motion.get("floor_pins"), "floor_pins")
+    top_floor_pins = (
+        {p for p in motion["floor_pins"] if isinstance(p, str)}
+        if isinstance(motion.get("floor_pins"), list)
+        else set()
+    )
+    check_self_pins(motion.get("self_pins"), "self_pins", top_floor_pins)
 
     keyframes = motion.get("keyframes", [])
     if not isinstance(keyframes, list) or len(keyframes) < 2:
@@ -256,6 +343,15 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             errors.append(f"{label} keyframe[{idx}]: pelvis_offset_m must be a list of 3 numbers")
 
         check_floor_pins(kf.get("floor_pins"), f"keyframe[{idx}].floor_pins")
+        kf_floor_pins = (
+            {p for p in kf["floor_pins"] if isinstance(p, str)}
+            if "floor_pins" in kf and isinstance(kf.get("floor_pins"), list)
+            else top_floor_pins
+        )
+        if "self_pins" in kf:
+            check_self_pins(kf.get("self_pins"), f"keyframe[{idx}].self_pins", kf_floor_pins)
+        elif "floor_pins" in kf and motion.get("self_pins") is not None:
+            check_self_pins(motion.get("self_pins"), f"keyframe[{idx}].self_pins", kf_floor_pins)
 
         kf_dofs = kf.get("dofs", {})
         if not isinstance(kf_dofs, dict):

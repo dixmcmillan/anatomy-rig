@@ -1345,6 +1345,95 @@ body.resizing-sidebar {
   color: #fbd38d;
 }
 
+.self-pins-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--panel-border);
+  margin-bottom: 4px;
+}
+
+.self-pin-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 5px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+}
+
+.self-pin-row.active {
+  background: rgba(79, 156, 249, 0.09);
+  border-color: rgba(79, 156, 249, 0.28);
+}
+
+.self-pin-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.self-pin-lbl {
+  min-width: 52px;
+  flex-shrink: 0;
+}
+
+.self-pin-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.self-pin-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 4px;
+}
+
+.self-pin-sub[hidden] {
+  display: none;
+}
+
+.self-pin-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.self-pin-mode-row .studio-select {
+  flex: 0 0 76px;
+}
+
+.self-pin-weight {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.self-pin-offsets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.self-pin-off-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.self-pin-off-inp {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 4px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
 .dof-row.isolated-tuck-row {
   background: rgba(52, 211, 153, 0.05);
   border-color: rgba(52, 211, 153, 0.22);

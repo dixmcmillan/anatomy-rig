@@ -11,6 +11,7 @@ import {
   type PoseDiagnostics,
   type RigSchema,
   type SampledPose,
+  type SelfPinSpec,
 } from "./solver";
 
 export type CameraPreset =
@@ -41,6 +42,7 @@ export interface MotionPhase {
   easing?: EasingMode;
   pelvis_offset_m?: [number, number, number];
   floor_pins?: FloorPinId[];
+  self_pins?: SelfPinSpec[];
   active_muscles: MuscleActivation;
   dofs: Record<string, number>;
 }
@@ -67,6 +69,7 @@ export interface MotionEntry {
   loop: boolean;
   ground_contact?: string;
   floor_pins?: FloorPinId[];
+  self_pins?: SelfPinSpec[];
   category?: MotionCategory;
   equipment?: string[];
   focus?: string[];
@@ -494,6 +497,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       loop: motion.loop ?? true,
       ground_contact: motion.ground_contact ?? "both_feet",
       ...(motion.floor_pins !== undefined ? { floor_pins: motion.floor_pins } : {}),
+      ...(motion.self_pins !== undefined ? { self_pins: motion.self_pins } : {}),
       category: motion.category,
       equipment: motion.equipment,
       focus: motion.focus,
@@ -509,6 +513,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
         ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
         ...(kf.pelvis_offset_m !== undefined ? { pelvis_offset_m: kf.pelvis_offset_m } : {}),
         ...(kf.floor_pins !== undefined ? { floor_pins: kf.floor_pins } : {}),
+        ...(kf.self_pins !== undefined ? { self_pins: kf.self_pins } : {}),
         active_muscles: kf.active_muscles ?? defaultMuscles,
         dofs: kf.dofs ?? {},
       })),

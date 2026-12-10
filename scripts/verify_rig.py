@@ -20,7 +20,7 @@ from pathlib import Path
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 
 def parse_args() -> argparse.Namespace:
@@ -826,6 +826,165 @@ def _verify_phase3b_standing_motions(
     )
 
 
+def _bone_world_delta(arm_obj: bpy.types.Object, bname: str) -> Matrix:
+    mw = arm_obj.matrix_world.to_3x3()
+    pb = arm_obj.pose.bones[bname]
+    return mw @ pb.matrix.to_3x3() @ pb.bone.matrix_local.to_3x3().inverted() @ mw.inverted()
+
+
+def _palm_surface_world(arm_obj: bpy.types.Object, side: str) -> Vector:
+    sx = 1.0 if side == "L" else -1.0
+    p_hand = _bone_head_world(arm_obj, f"hand_{side}")
+    p_mid = _bone_head_world(arm_obj, f"middle_01_{side}")
+    nrm = (_bone_world_delta(arm_obj, f"hand_{side}") @ Vector((-sx, 0.0, 0.0))).normalized()
+    return p_hand * 0.6 + p_mid * 0.4 + nrm * 0.014
+
+
+def _self_pin_landmark_world(arm_obj: bpy.types.Object, target: str, offset_m: Vector) -> Vector:
+    side = target[-1]
+    if target.startswith("foot_"):
+        r_mat = _bone_world_delta(arm_obj, f"midfoot_{side}")
+        pos = (_bone_head_world(arm_obj, f"midfoot_{side}") + _bone_head_world(arm_obj, f"forefoot_{side}")) * 0.5
+        nrm = (r_mat @ Vector((0.0, 0.0, 1.0))).normalized()
+        clearance = 0.032
+    elif target.startswith("shin_"):
+        r_mat = _bone_world_delta(arm_obj, f"shin_{side}")
+        pos = (_bone_head_world(arm_obj, f"shin_{side}") + _bone_head_world(arm_obj, f"hindfoot_{side}")) * 0.5
+        nrm = (r_mat @ Vector((0.0, -1.0, 0.0))).normalized()
+        clearance = 0.048
+    elif target.startswith("knee_"):
+        r_mat = _bone_world_delta(arm_obj, f"shin_{side}")
+        pos = _bone_head_world(arm_obj, f"patella_{side}")
+        nrm = (r_mat @ Vector((0.0, -1.0, 0.0))).normalized()
+        clearance = 0.028
+    elif target.startswith("hip_"):
+        sx = 1.0 if side == "L" else -1.0
+        r_mat = _bone_world_delta(arm_obj, "pelvis")
+        pos = _bone_head_world(arm_obj, "pelvis") + r_mat @ Vector((sx * 0.145, 0.0, 0.040))
+        nrm = (r_mat @ Vector((sx, 0.0, 0.0))).normalized()
+        clearance = 0.015
+    else:
+        raise ValueError(f"Unsupported verify target: {target}")
+    return pos + nrm * clearance + (r_mat @ offset_m)
+
+
+def _verify_self_pin_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads: dict[str, Vector]) -> None:
+    arm_len_r = (
+        (bone_heads["forearm_R"] - bone_heads["upper_arm_R"]).length
+        + (bone_heads["hand_R"] - bone_heads["forearm_R"]).length
+    )
+    arm_len_l = (
+        (bone_heads["forearm_L"] - bone_heads["upper_arm_L"]).length
+        + (bone_heads["hand_L"] - bone_heads["forearm_L"]).length
+    )
+
+    # 1. worlds-greatest-stretch (planted R hand + feet with L elbow->foot reach and thoracic rotation)
+    fps = int(by_id["worlds-greatest-stretch"]["fps"])
+    arm_wg, fig_wg = _import_glb(dist_dir / by_id["worlds-greatest-stretch"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    fl0 = _bone_head_world(arm_wg, "hindfoot_L")
+    fr0 = _bone_head_world(arm_wg, "hindfoot_R")
+    hr0 = _bone_head_world(arm_wg, "hand_R")
+    max_fl_d = max_fr_d = max_hr_d = max_str_r = 0.0
+    for t_s in [0.0, 1.4, 2.4, 3.8, 4.8, 6.4]:
+        _eval_at(fps, t_s)
+        mz = _deformed_min_z(fig_wg)
+        assert abs(mz) < 0.015, f"worlds-greatest-stretch t={t_s}: floor min_z={mz:.4f}m out of [-0.015, 0.015]"
+        fl_d = (_bone_head_world(arm_wg, "hindfoot_L") - fl0).length
+        fr_d = (_bone_head_world(arm_wg, "hindfoot_R") - fr0).length
+        hr_d = (_bone_head_world(arm_wg, "hand_R") - hr0).length
+        assert fl_d < 0.015 and fr_d < 0.015 and hr_d < 0.015, (
+            f"worlds-greatest-stretch t={t_s}: pin drift fl={fl_d:.4f}, fr={fr_d:.4f}, hr={hr_d:.4f} (>= 0.015m)"
+        )
+        max_fl_d = max(max_fl_d, fl_d)
+        max_fr_d = max(max_fr_d, fr_d)
+        max_hr_d = max(max_hr_d, hr_d)
+        str_r = (_bone_head_world(arm_wg, "hand_R") - _bone_head_world(arm_wg, "upper_arm_R")).length / arm_len_r
+        assert str_r < 0.995, f"worlds-greatest-stretch t={t_s}: arm_R over-stretched str_R={str_r:.4f} (>= 0.995)"
+        max_str_r = max(max_str_r, str_r)
+
+    max_elb_err = 0.0
+    for t_s in (1.4, 2.4):
+        _eval_at(fps, t_s)
+        tgt = _self_pin_landmark_world(arm_wg, "foot_L", Vector((0.02, 0.0, 0.015)))
+        elb_err = (_bone_head_world(arm_wg, "forearm_L") - tgt).length
+        assert elb_err < 0.015, f"worlds-greatest-stretch t={t_s}: elbow_L->foot_L err={elb_err:.4f}m >= 0.015m"
+        max_elb_err = max(max_elb_err, elb_err)
+
+    for t_s in (3.8, 4.8):
+        _eval_at(fps, t_s)
+        hl_z = _bone_head_world(arm_wg, "hand_L").z
+        assert hl_z > 1.05, f"worlds-greatest-stretch t={t_s}: overhead hand_L.z={hl_z:.3f}m <= 1.05m"
+
+    # 2. seated-shin-grab-stretch (seated 90/90 base + cross-body shin/hip/foot/knee grabs)
+    fps = int(by_id["seated-shin-grab-stretch"]["fps"])
+    arm_ss, fig_ss = _import_glb(dist_dir / by_id["seated-shin-grab-stretch"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    ss_anchors = {s: (_bone_head_world(arm_ss, f"shin_{s}"), _bone_head_world(arm_ss, f"hindfoot_{s}")) for s in ("L", "R")}
+    sh_dir_0 = _bone_head_world(arm_ss, "upper_arm_L") - _bone_head_world(arm_ss, "upper_arm_R")
+    sh_dir_0.z = 0.0
+    sh_dir_0.normalize()
+
+    max_shin_d = max_ss_str_r = max_ss_str_l = 0.0
+    for t_s in [0.0, 1.2, 2.6, 4.0, 5.2, 6.4]:
+        _eval_at(fps, t_s)
+        mz = _deformed_min_z(fig_ss)
+        assert abs(mz) < 0.008, f"seated-shin-grab-stretch t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
+        pz = _bone_head_world(arm_ss, "pelvis").z
+        assert pz < 0.25, f"seated-shin-grab-stretch t={t_s}: pelvis.z={pz:.3f}m >= 0.25m"
+        for s in ("L", "R"):
+            dk = (_bone_head_world(arm_ss, f"shin_{s}") - ss_anchors[s][0]).length
+            da = (_bone_head_world(arm_ss, f"hindfoot_{s}") - ss_anchors[s][1]).length
+            assert dk < 0.020 and da < 0.020, (
+                f"seated-shin-grab-stretch t={t_s}: shin_{s} drift knee={dk:.4f}, ank={da:.4f} (>= 0.020m)"
+            )
+            max_shin_d = max(max_shin_d, dk, da)
+        sr = (_bone_head_world(arm_ss, "hand_R") - _bone_head_world(arm_ss, "upper_arm_R")).length / arm_len_r
+        sl = (_bone_head_world(arm_ss, "hand_L") - _bone_head_world(arm_ss, "upper_arm_L")).length / arm_len_l
+        assert sr < 0.995 and sl < 0.995, (
+            f"seated-shin-grab-stretch t={t_s}: arm stretch str_R={sr:.4f}, str_L={sl:.4f} (>= 0.995)"
+        )
+        max_ss_str_r = max(max_ss_str_r, sr)
+        max_ss_str_l = max(max_ss_str_l, sl)
+
+    max_pin_err = 0.0
+    for t_s in (1.2, 2.6, 5.2):
+        _eval_at(fps, t_s)
+        tgt_shin = _self_pin_landmark_world(arm_ss, "shin_L", Vector((-0.03, 0.0, 0.0)))
+        err_hr = (_palm_surface_world(arm_ss, "R") - tgt_shin).length
+        assert err_hr < 0.015, f"seated-shin-grab-stretch t={t_s}: hand_R->shin_L err={err_hr:.4f}m >= 0.015m"
+        max_pin_err = max(max_pin_err, err_hr)
+
+    for t_s in (1.2, 2.6):
+        _eval_at(fps, t_s)
+        err_hl = (_palm_surface_world(arm_ss, "L") - _self_pin_landmark_world(arm_ss, "hip_L", Vector((0.0, 0.0, 0.0)))).length
+        assert err_hl < 0.015, f"seated-shin-grab-stretch t={t_s}: hand_L->hip_L err={err_hl:.4f}m >= 0.015m"
+        max_pin_err = max(max_pin_err, err_hl)
+
+    _eval_at(fps, 4.0)
+    err_hr_foot = (
+        _palm_surface_world(arm_ss, "R") - _self_pin_landmark_world(arm_ss, "foot_L", Vector((0.0, 0.0, 0.018)))
+    ).length
+    err_hl_knee = (
+        _palm_surface_world(arm_ss, "L") - _self_pin_landmark_world(arm_ss, "knee_L", Vector((-0.032, 0.0, 0.0)))
+    ).length
+    assert err_hr_foot < 0.015, f"seated-shin-grab-stretch t=4.0: hand_R->foot_L err={err_hr_foot:.4f}m >= 0.015m"
+    assert err_hl_knee < 0.015, f"seated-shin-grab-stretch t=4.0: hand_L->knee_L err={err_hl_knee:.4f}m >= 0.015m"
+    max_pin_err = max(max_pin_err, err_hr_foot, err_hl_knee)
+
+    _eval_at(fps, 2.6)
+    sh_dir_26 = _bone_head_world(arm_ss, "upper_arm_L") - _bone_head_world(arm_ss, "upper_arm_R")
+    sh_dir_26.z = 0.0
+    sh_dir_26.normalize()
+    ss_rot_deg = math.degrees(sh_dir_0.angle(sh_dir_26))
+    assert ss_rot_deg >= 30.0, f"seated-shin-grab-stretch t=2.6: thoracic rotation {ss_rot_deg:.1f}deg < 30.0deg"
+
+    print(
+        f"[PASS] self_pin motions: wgs=(elb={max_elb_err:.4f}m, fl={max_fl_d:.4f}, fr={max_fr_d:.4f}, hr={max_hr_d:.4f}, str_R={max_str_r:.3f}), "
+        f"shin-grab=(pin_err={max_pin_err:.4f}m, shin_drift={max_shin_d:.4f}, rot={ss_rot_deg:.1f}deg, str={max_ss_str_r:.3f}/{max_ss_str_l:.3f})"
+    )
+
+
 def main() -> int:
     args = parse_args()
     dist_dir = Path(args.dist_dir)
@@ -851,6 +1010,7 @@ def main() -> int:
     _verify_push_up(dist_dir, by_id["push-up"])
     _verify_floor_motions(dist_dir, by_id)
     _verify_phase3b_standing_motions(dist_dir, by_id, bone_heads)
+    _verify_self_pin_motions(dist_dir, by_id, bone_heads)
 
     print("ALL_RIG_VERIFICATIONS_PASSED")
     return 0
