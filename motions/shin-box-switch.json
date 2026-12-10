@@ -1,0 +1,238 @@
+{
+  "id": "shin-box-switch",
+  "name": "Shin-Box Switch & Hip Extension",
+  "description": "Hands-free floor locomotion flow transitioning smoothly from left 90/90 through an open bear sit into right 90/90 and a tall kneeling hip-extension press.",
+  "fps": 30,
+  "duration_s": 6.6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "locomotion",
+  "equipment": ["bodyweight", "floor"],
+  "focus": ["hip", "core"],
+  "difficulty": "intermediate",
+  "tags": ["shin-box", "floor-flow", "90-90", "locomotion"],
+  "recommended_views": ["three_quarter", "front", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "gluteus_medius_R", "gluteus_maximus_L", "gluteus_maximus_R", "abdominals"],
+    "secondary": ["quadriceps_L", "quadriceps_R", "obliques_L", "obliques_R", "erector_spinae"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Left 90/90 Seated",
+      "cue": "Keep arms counterbalanced forward without touching the ground; heels stay anchored at sit-bone width.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_flexion_L": 44,
+        "shoulder_flexion_R": 44,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 32,
+        "hand_grip_L": 30,
+        "hand_grip_R": 30
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Open Bear Sit Switch",
+      "cue": "Lead with the trail right knee opening as wide as possible before the lead left knee follows.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -8,
+        "hip_flexion_L": 96,
+        "hip_abduction_L": 38,
+        "hip_external_rotation_L": 24,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": 10,
+        "hip_flexion_R": 96,
+        "hip_abduction_R": 38,
+        "hip_external_rotation_R": 24,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 56,
+        "shoulder_flexion_R": 56,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 30,
+        "hand_grip_R": 30
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Right 90/90 Seated",
+      "cue": "Control the knees smoothly onto the right side without collapsing the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_R": 86,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_R": 78,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": 6,
+        "hip_abduction_L": 80,
+        "hip_external_rotation_L": 15,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 44,
+        "shoulder_flexion_R": 44,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 32,
+        "hand_grip_L": 30,
+        "hand_grip_R": 30
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
+        "secondary": ["erector_spinae", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Shin-Box Hip Extension Rise",
+      "cue": "Push shins down and drive hips forward & up to full extension at the top.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_R": 14,
+        "knee_flexion_R": 98,
+        "ankle_dorsiflexion_R": -45,
+        "hip_flexion_L": 6,
+        "hip_abduction_L": 10,
+        "hip_external_rotation_L": 8,
+        "knee_flexion_L": 98,
+        "ankle_dorsiflexion_L": -45,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "hand_fist_L": 40,
+        "hand_fist_R": 40
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Controlled Sit-Back to Right 90/90",
+      "cue": "Hinge slowly down onto sit-bones without plopping.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_R": 86,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_R": 78,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": 6,
+        "hip_abduction_L": 80,
+        "hip_external_rotation_L": 15,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 44,
+        "shoulder_flexion_R": 44,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 32,
+        "hand_grip_L": 30,
+        "hand_grip_R": 30
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "quadriceps_L"]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Return Bear Sit Sweep",
+      "cue": "Open knees back through center bear sit with chest lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -8,
+        "hip_flexion_L": 96,
+        "hip_abduction_L": 38,
+        "hip_external_rotation_L": 24,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": 10,
+        "hip_flexion_R": 96,
+        "hip_abduction_R": 38,
+        "hip_external_rotation_R": 24,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 56,
+        "shoulder_flexion_R": 56,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 30,
+        "hand_grip_R": 30
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 6.6,
+      "label": "Settle Left 90/90",
+      "cue": "Finish balanced and upright in left 90/90.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_flexion_L": 44,
+        "shoulder_flexion_R": 44,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 32,
+        "hand_grip_L": 30,
+        "hand_grip_R": 30
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "gluteus_medius_L"],
+        "secondary": ["gluteus_medius_R"]
+      }
+    }
+  ]
+}

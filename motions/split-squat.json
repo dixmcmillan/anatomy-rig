@@ -1,0 +1,169 @@
+{
+  "id": "split-squat",
+  "name": "Split Squat (Left Lead)",
+  "description": "Unilateral split-stance squat lowering vertically into 90/90 knee flexion with left tripod foot rooted and rear right forefoot planted via foot-roll IK.",
+  "fps": 30,
+  "duration_s": 4.2,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": ["bodyweight"],
+  "focus": ["hip", "knee", "core"],
+  "difficulty": "foundational",
+  "tags": ["unilateral", "split-squat", "lunge", "quads"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+    "secondary": ["quadriceps_R", "hamstrings_L", "calves_R", "abdominals", "foot_intrinsics_L"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Split Stance Setup",
+      "cue": "Long railroad-track stance: left foot flat ahead, right heel lifted cleanly on forefoot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 24,
+        "knee_flexion_L": 14,
+        "ankle_dorsiflexion_L": 8,
+        "hip_abduction_L": 5,
+        "hip_flexion_R": -18,
+        "knee_flexion_R": 18,
+        "hip_abduction_R": 5,
+        "foot_roll_R": 30,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 24,
+        "hand_grip_R": 24
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "abdominals"],
+        "secondary": ["quadriceps_L", "foot_intrinsics_L", "calves_R"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Eccentric Lowering",
+      "cue": "Drop straight down like an elevator as left knee tracks forward over toes and rear knee bends toward the floor.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, -0.02, -0.03],
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 72,
+        "knee_flexion_L": 76,
+        "ankle_dorsiflexion_L": 15,
+        "hip_abduction_L": 5,
+        "hip_flexion_R": 0,
+        "knee_flexion_R": 78,
+        "hip_abduction_R": 5,
+        "foot_roll_R": 44,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36,
+        "hand_grip_L": 45,
+        "hand_grip_R": 45
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "hamstrings_L", "calves_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.95,
+      "label": "Bottom 90/90 Hover",
+      "cue": "Rear knee hovers just clear of the floor; torso stacked upright with left heel heavy.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, -0.02, -0.04],
+      "dofs": {
+        "pelvis_anterior_tilt": 10,
+        "lumbar_flexion": 2,
+        "hip_flexion_L": 88,
+        "knee_flexion_L": 94,
+        "ankle_dorsiflexion_L": 18,
+        "hip_abduction_L": 5,
+        "hip_flexion_R": 4,
+        "knee_flexion_R": 98,
+        "hip_abduction_R": 5,
+        "foot_roll_R": 48,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 42,
+        "hand_grip_L": 55,
+        "hand_grip_R": 55
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "hamstrings_L", "calves_R", "foot_intrinsics_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Bottom Pause",
+      "cue": "Own the bottom without resting the rear knee; stabilize left hip against inward collapse.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, -0.02, -0.04],
+      "dofs": {
+        "pelvis_anterior_tilt": 10,
+        "lumbar_flexion": 2,
+        "hip_flexion_L": 88,
+        "knee_flexion_L": 94,
+        "ankle_dorsiflexion_L": 18,
+        "hip_abduction_L": 5,
+        "hip_flexion_R": 4,
+        "knee_flexion_R": 98,
+        "hip_abduction_R": 5,
+        "foot_roll_R": 48,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 42,
+        "hand_grip_L": 55,
+        "hand_grip_R": 55
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "foot_intrinsics_L", "abdominals"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Concentric Drive to Top",
+      "cue": "Push the floor away through the whole front foot back to tall split stance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 24,
+        "knee_flexion_L": 14,
+        "ankle_dorsiflexion_L": 8,
+        "hip_abduction_L": 5,
+        "hip_flexion_R": -18,
+        "knee_flexion_R": 18,
+        "hip_abduction_R": 5,
+        "foot_roll_R": 30,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 24,
+        "hand_grip_R": 24
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "gluteus_maximus_L"],
+        "secondary": ["gluteus_medius_L", "calves_R", "abdominals"]
+      }
+    }
+  ]
+}

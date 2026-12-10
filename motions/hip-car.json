@@ -1,0 +1,179 @@
+{
+  "id": "hip-car",
+  "name": "Hip CAR (Controlled Articular Rotation)",
+  "description": "Standing right-hip Controlled Articular Rotation isolating femoral flexion, external rotation, full abduction, internal rotation ('fire hydrant'), and hip extension over a braced stance leg.",
+  "fps": 30,
+  "duration_s": 6.4,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "category": "cars",
+  "equipment": ["bodyweight"],
+  "focus": ["hip", "core"],
+  "difficulty": "intermediate",
+  "tags": ["frc", "cars", "hip", "unilateral"],
+  "recommended_views": ["three_quarter", "front", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "gluteus_medius_R", "gluteus_maximus_R", "quadriceps_R"],
+    "secondary": ["hamstrings_R", "abdominals", "obliques_L", "obliques_R", "foot_intrinsics_L"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Left-Leg Rooted Irradiation",
+      "cue": "Screw the left tripod foot into the ground, lock both fists out cleanly, and stabilize the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_fist_L": 85,
+        "hand_fist_R": 85
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "abdominals"],
+        "secondary": ["foot_intrinsics_L", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "High Hip Flexion & ER",
+      "cue": "Pull the right knee high across midline into external rotation without rounding the lower back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 102,
+        "hip_abduction_R": -8,
+        "hip_external_rotation_R": 30,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_fist_L": 85,
+        "hand_fist_R": 85
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R", "gluteus_medius_L"],
+        "secondary": ["abdominals", "gluteus_medius_R", "foot_intrinsics_L"]
+      }
+    },
+    {
+      "t": 1.9,
+      "label": "Open into Max Abduction",
+      "cue": "Open the knee wide toward your elbow while keeping both hip bones square forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": 58,
+        "hip_external_rotation_R": 36,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_fist_L": 85,
+        "hand_fist_R": 85
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "obliques_L", "obliques_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Internal Rotation Pivot",
+      "cue": "Keep thigh height lifted as the heel sweeps up higher than the knee into pure hip internal rotation.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 28,
+        "hip_abduction_R": 54,
+        "hip_external_rotation_R": -38,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_fist_L": 85,
+        "hand_fist_R": 85
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "gluteus_medius_L"],
+        "secondary": ["hamstrings_R", "obliques_L", "obliques_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.7,
+      "label": "Sweep Behind into Extension",
+      "cue": "Draw the thigh back behind the pelvis using glute and hamstring without overarching the lumbar spine.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": -22,
+        "hip_abduction_R": 16,
+        "hip_external_rotation_R": -22,
+        "knee_flexion_R": 88,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_fist_L": 85,
+        "hand_fist_R": 85
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R", "gluteus_medius_L"],
+        "secondary": ["abdominals", "erector_spinae", "foot_intrinsics_L"]
+      }
+    },
+    {
+      "t": 4.9,
+      "label": "Reverse Abduction & Flexion",
+      "cue": "Rewind cleanly back out into side-abduction and sweep the knee high forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_flexion_R": 74,
+        "hip_abduction_R": 52,
+        "hip_external_rotation_R": 26,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_fist_L": 85,
+        "hand_fist_R": 85
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "quadriceps_R", "gluteus_medius_L"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Return to Irradiated Stance",
+      "cue": "Lower the right foot softly back to neutral standing posture.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_fist_L": 85,
+        "hand_fist_R": 85
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "abdominals"],
+        "secondary": ["foot_intrinsics_L"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "trx-suspension-row",
+  "name": "TRX Suspension Row",
+  "description": "Inclined bodyweight suspension pull balancing straight-body plank tension on planted heels while pulling chest toward straps via scapular retraction and elbow flexion.",
+  "fps": 30,
+  "duration_s": 4.0,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": ["trx"],
+  "focus": ["upper_pull", "shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["trx", "row", "suspension", "pull"],
+  "prop": "trx",
+  "recommended_views": ["three_quarter", "side_right", "front", "back"],
+  "muscles": {
+    "primary": ["latissimus_L", "latissimus_R", "trapezius_upper_L", "trapezius_upper_R", "biceps_L", "biceps_R"],
+    "secondary": ["deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R", "abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Extended Hang Plank",
+      "cue": "Body straight from heels to ears, glutes and ribs braced, scapulae protracted cleanly into full arm hang.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -32,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "foot_roll_L": -18,
+        "foot_roll_R": -18,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["latissimus_L", "latissimus_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 1.45,
+      "label": "Top Pull & Retraction",
+      "cue": "Drive elbows back toward ribs while squeezing shoulder blades together; pull chest cleanly up to the handles.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -12,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "foot_roll_L": -18,
+        "foot_roll_R": -18,
+        "thoracic_flexion": -4,
+        "scapula_protraction_L": -16,
+        "scapula_protraction_R": -16,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12,
+        "elbow_flexion_L": 104,
+        "elbow_flexion_R": 104,
+        "hand_grip_L": 84,
+        "hand_grip_R": 84
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "trapezius_upper_L", "trapezius_upper_R", "biceps_L", "biceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Peak Contraction Hold",
+      "cue": "Keep wrists neutral and shoulders packed down away from ears; zero rib flare at peak pull.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -12,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "foot_roll_L": -18,
+        "foot_roll_R": -18,
+        "thoracic_flexion": -4,
+        "scapula_protraction_L": -16,
+        "scapula_protraction_R": -16,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12,
+        "elbow_flexion_L": 104,
+        "elbow_flexion_R": 104,
+        "hand_grip_L": 84,
+        "hand_grip_R": 84
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "trapezius_upper_L", "trapezius_upper_R", "biceps_L", "biceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Controlled Eccentric Lower",
+      "cue": "Lower as one solid plank back to extended arm hang with straps tight.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -32,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "foot_roll_L": -18,
+        "foot_roll_R": -18,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["abdominals", "biceps_L", "biceps_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    }
+  ]
+}

@@ -6,6 +6,11 @@
   "duration_s": 4.0,
   "loop": true,
   "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": ["bodyweight"],
+  "focus": ["hip", "knee", "full_body"],
+  "difficulty": "foundational",
+  "tags": ["squat", "bilateral", "closed-chain"],
   "recommended_views": ["three_quarter", "side_right", "front", "back"],
   "muscles": {
     "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],

@@ -6,6 +6,12 @@
   "duration_s": 3.6,
   "loop": true,
   "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": ["barbell"],
+  "focus": ["shoulder", "upper_push", "core"],
+  "difficulty": "foundational",
+  "tags": ["press", "overhead", "barbell"],
+  "prop": "barbell",
   "recommended_views": ["front", "three_quarter", "side_right", "back"],
   "muscles": {
     "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],

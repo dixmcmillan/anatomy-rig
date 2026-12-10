@@ -6,6 +6,11 @@
   "duration_s": 6.4,
   "loop": true,
   "ground_contact": "both_feet",
+  "category": "articulation",
+  "equipment": ["bodyweight"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["short-foot", "toe-yoga", "intrinsic"],
   "recommended_views": ["three_quarter", "front", "side_left", "top"],
   "muscles": {
     "primary": [

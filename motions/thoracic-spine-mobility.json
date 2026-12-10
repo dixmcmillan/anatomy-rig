@@ -6,6 +6,11 @@
   "duration_s": 6.4,
   "loop": true,
   "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": ["bodyweight"],
+  "focus": ["thoracic_spine", "core"],
+  "difficulty": "foundational",
+  "tags": ["spine", "rotation", "segmentation"],
   "recommended_views": ["three_quarter", "front", "side_right", "back"],
   "muscles": {
     "primary": ["obliques_L", "obliques_R", "erector_spinae", "abdominals"],

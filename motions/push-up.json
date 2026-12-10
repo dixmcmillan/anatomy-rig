@@ -1,0 +1,163 @@
+{
+  "id": "push-up",
+  "name": "Push-Up (Scapular Push & Press)",
+  "description": "Strict floor push-up pairing rigid full-body plank bracing with dynamic scapular protraction at lockout and smooth retraction into a 45-degree elbow path.",
+  "fps": 30,
+  "duration_s": 4.0,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["bodyweight", "floor"],
+  "focus": ["upper_push", "shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["push-up", "plank", "scapula", "serratus"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R", "deltoid_L", "deltoid_R"],
+    "secondary": ["serratus_L", "serratus_R", "abdominals", "quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "High Plank Lockout (Protracted)",
+      "cue": "Hands stacked under shoulders, elbows locked, shoulder blades spread softly around ribcage, ribs braced.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 77,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "ankle_dorsiflexion_L": 15,
+        "ankle_dorsiflexion_R": 15,
+        "toe_extension_L": 58,
+        "toe_extension_R": 58,
+        "neck_flexion": -14,
+        "scapula_protraction_L": 12,
+        "scapula_protraction_R": 12,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "wrist_flexion_L": -82,
+        "wrist_flexion_R": -82,
+        "hand_spread_L": 10,
+        "hand_spread_R": 10
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "abdominals", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1.65,
+      "label": "Bottom Position (Retracted)",
+      "cue": "Chest descends toward thumbs as scapulae glide together cleanly; elbows track ~45 degrees off torso.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, -0.04, 0.0],
+      "dofs": {
+        "pelvis_anterior_tilt": 89,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "ankle_dorsiflexion_L": 18,
+        "ankle_dorsiflexion_R": 18,
+        "toe_extension_L": 62,
+        "toe_extension_R": 62,
+        "neck_flexion": -18,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 38,
+        "shoulder_abduction_R": 38,
+        "shoulder_external_rotation_L": 20,
+        "shoulder_external_rotation_R": 20,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 98,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "wrist_flexion_L": -78,
+        "wrist_flexion_R": -78,
+        "hand_spread_L": 10,
+        "hand_spread_R": 10
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.15,
+      "label": "Bottom Hover Brace",
+      "cue": "Hold full-body tension an inch above the floor without letting hips sag.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, -0.04, 0.0],
+      "dofs": {
+        "pelvis_anterior_tilt": 89,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "ankle_dorsiflexion_L": 18,
+        "ankle_dorsiflexion_R": 18,
+        "toe_extension_L": 62,
+        "toe_extension_R": 62,
+        "neck_flexion": -18,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 38,
+        "shoulder_abduction_R": 38,
+        "shoulder_external_rotation_L": 20,
+        "shoulder_external_rotation_R": 20,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 98,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "wrist_flexion_L": -78,
+        "wrist_flexion_R": -78,
+        "hand_spread_L": 10,
+        "hand_spread_R": 10
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Press & Protract Lockout",
+      "cue": "Push the floor away cleanly until scapulae wrap forward into serratus plus.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 77,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "ankle_dorsiflexion_L": 15,
+        "ankle_dorsiflexion_R": 15,
+        "toe_extension_L": 58,
+        "toe_extension_R": 58,
+        "neck_flexion": -14,
+        "scapula_protraction_L": 12,
+        "scapula_protraction_R": 12,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "wrist_flexion_L": -82,
+        "wrist_flexion_R": -82,
+        "hand_spread_L": 10,
+        "hand_spread_R": 10
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R", "serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "abdominals"]
+      }
+    }
+  ]
+}

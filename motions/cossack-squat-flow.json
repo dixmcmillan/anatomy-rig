@@ -1,0 +1,170 @@
+{
+  "id": "cossack-squat-flow",
+  "name": "Cossack Squat Lateral Flow",
+  "description": "Multi-planar side-to-side lateral squat shifting deep into single-leg ankle-knee-hip flexion while extending the opposite leg into heel-rocked adductor opening.",
+  "fps": 30,
+  "duration_s": 5.8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "locomotion",
+  "equipment": ["bodyweight"],
+  "focus": ["hip", "ankle_foot", "knee"],
+  "difficulty": "intermediate",
+  "tags": ["cossack", "frontal-plane", "adductor", "flow"],
+  "recommended_views": ["front", "three_quarter", "back"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Wide Athletic Stance",
+      "cue": "Wide stance with feet turned slightly out (~20 deg) and trunk upright.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 17,
+        "hip_abduction_R": 17,
+        "hip_external_rotation_L": 16,
+        "hip_external_rotation_R": 16,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 16,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Left Cossack Sink",
+      "cue": "Shift pelvis laterally over the planted left foot; right knee straightens with toes rocking upward onto the heel.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.02, 0.02, -0.14],
+      "dofs": {
+        "pelvis_anterior_tilt": 22,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -16,
+        "hip_flexion_L": 112,
+        "hip_abduction_L": 18,
+        "hip_external_rotation_L": 18,
+        "knee_flexion_L": 112,
+        "ankle_dorsiflexion_L": 28,
+        "hip_flexion_R": 34,
+        "hip_abduction_R": 38,
+        "hip_external_rotation_R": 28,
+        "knee_flexion_R": 12,
+        "foot_roll_R": -18,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "hand_grip_L": 24,
+        "hand_grip_R": 24
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_R", "tibialis_anterior_R", "abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.9,
+      "label": "Low Lateral Center Shift",
+      "cue": "Stay low through the middle sumo squat to transfer tension smoothly across the frontal plane.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, 0.01, -0.10],
+      "dofs": {
+        "pelvis_anterior_tilt": 22,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -16,
+        "hip_flexion_L": 88,
+        "hip_flexion_R": 88,
+        "hip_abduction_L": 26,
+        "hip_abduction_R": 26,
+        "hip_external_rotation_L": 24,
+        "hip_external_rotation_R": 24,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 20,
+        "ankle_dorsiflexion_R": 20,
+        "shoulder_flexion_L": 76,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "hand_grip_L": 24,
+        "hand_grip_R": 24
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Right Cossack Sink",
+      "cue": "Settle onto the planted right heel-to-toe tripod while rotating left toes smoothly skyward.",
+      "easing": "smooth",
+      "pelvis_offset_m": [-0.02, 0.02, -0.14],
+      "dofs": {
+        "pelvis_anterior_tilt": 22,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -16,
+        "hip_flexion_R": 112,
+        "hip_abduction_R": 18,
+        "hip_external_rotation_R": 18,
+        "knee_flexion_R": 112,
+        "ankle_dorsiflexion_R": 28,
+        "hip_flexion_L": 34,
+        "hip_abduction_L": 38,
+        "hip_external_rotation_L": 28,
+        "knee_flexion_L": 12,
+        "foot_roll_L": -18,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "hand_grip_L": 24,
+        "hand_grip_R": 24
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R", "gluteus_maximus_R", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "tibialis_anterior_L", "abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 5.8,
+      "label": "Return to Wide Stance",
+      "cue": "Drive out of the right leg cleanly back to wide neutral stance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 17,
+        "hip_abduction_R": 17,
+        "hip_external_rotation_L": 16,
+        "hip_external_rotation_R": 16,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 16,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"]
+      }
+    }
+  ]
+}

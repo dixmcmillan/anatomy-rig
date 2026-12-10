@@ -6,6 +6,11 @@
   "duration_s": 6.4,
   "loop": true,
   "ground_contact": "left_foot",
+  "category": "articulation",
+  "equipment": ["bodyweight"],
+  "focus": ["knee"],
+  "difficulty": "foundational",
+  "tags": ["screw-home", "tibial-rotation", "unilateral"],
   "recommended_views": ["three_quarter", "front", "side_right"],
   "muscles": {
     "primary": ["quadriceps_R", "hamstrings_R", "gluteus_medius_L"],

@@ -216,6 +216,29 @@ def _verify_manifest_and_glbs(dist_dir: Path, motions_dir: Path, rig_schema: dic
     for slug, entry in sorted(by_id.items()):
         glb_path = dist_dir / entry["glb"]
         assert glb_path.exists(), f"Missing compiled GLB: {glb_path}"
+        assert entry.get("ground_contact") in {"both_feet", "left_foot", "right_foot", "floor", "none"}, (
+            f"{slug}: invalid ground_contact {entry.get('ground_contact')!r}"
+        )
+        assert entry.get("category") in {
+            "strength",
+            "cars",
+            "pails_rails",
+            "mobility",
+            "locomotion",
+            "articulation",
+        }, f"{slug}: invalid category {entry.get('category')!r}"
+        assert isinstance(entry.get("equipment"), list) and len(entry["equipment"]) >= 1, (
+            f"{slug}: expected non-empty equipment list"
+        )
+        assert isinstance(entry.get("focus"), list) and len(entry["focus"]) >= 1, (
+            f"{slug}: expected non-empty focus list"
+        )
+        assert entry.get("difficulty") in {"foundational", "intermediate", "advanced"}, (
+            f"{slug}: invalid difficulty {entry.get('difficulty')!r}"
+        )
+        assert entry.get("prop") in {None, "none", "barbell", "trx"}, (
+            f"{slug}: invalid prop {entry.get('prop')!r}"
+        )
         glb_json = _read_glb_json(glb_path)
         anims = glb_json.get("animations", [])
         assert len(anims) == 1, f"{slug}: expected 1 merged animation, got {len(anims)}"
@@ -223,7 +246,14 @@ def _verify_manifest_and_glbs(dist_dir: Path, motions_dir: Path, rig_schema: dic
         assert {"rotation", "translation", "weights"} <= paths, f"{slug}: missing channels in {paths}"
         _import_glb(glb_path, fps=int(entry.get("fps", 30)))
 
-    print(f"[PASS] manifest & universal GLBs: {len(by_id)} motions checked (merged track + pure LBS + mat_body_shell)")
+    assert by_id["overhead-press"].get("prop") == "barbell", "overhead-press missing prop='barbell'"
+    assert by_id["barbell-romanian-deadlift"].get("prop") == "barbell", "barbell-romanian-deadlift missing prop='barbell'"
+    assert by_id["trx-suspension-row"].get("prop") == "trx", "trx-suspension-row missing prop='trx'"
+
+    print(
+        f"[PASS] manifest & universal GLBs: {len(by_id)} motions checked "
+        "(taxonomy + merged track + pure LBS + mat_body_shell)"
+    )
     return by_id
 
 
@@ -456,6 +486,222 @@ def _verify_hand_grip(dist_dir: Path, entry: dict) -> None:
     )
 
 
+def _deformed_min_z(mesh_obj: bpy.types.Object) -> float:
+    deps = bpy.context.evaluated_depsgraph_get()
+    ev_mesh = mesh_obj.evaluated_get(deps).to_mesh()
+    try:
+        mw = mesh_obj.matrix_world
+        return min((mw @ v.co).z for v in ev_mesh.vertices)
+    finally:
+        mesh_obj.evaluated_get(deps).to_mesh_clear()
+
+
+def _bone_head_world(arm_obj: bpy.types.Object, bone_name: str) -> Vector:
+    return (arm_obj.matrix_world @ arm_obj.pose.bones[bone_name].head).copy()
+
+
+def _chain_bend_deg(
+    arm_obj: bpy.types.Object,
+    prox: str,
+    mid: str,
+    dist: str,
+) -> float:
+    p0 = _bone_head_world(arm_obj, prox)
+    p1 = _bone_head_world(arm_obj, mid)
+    p2 = _bone_head_world(arm_obj, dist)
+    return math.degrees((p1 - p0).angle(p2 - p1))
+
+
+def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
+    # 1. push-up
+    fps = int(by_id["push-up"]["fps"])
+    arm_pu, fig_pu = _import_glb(dist_dir / by_id["push-up"]["glb"], fps=fps)
+    pu_times = [0.0, 1.0, 1.65, 2.15, 3.2, 4.0]
+    min_zs = []
+    for t_s in pu_times:
+        _eval_at(fps, t_s)
+        mz = _deformed_min_z(fig_pu)
+        assert abs(mz) < 0.008, f"push-up t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
+        min_zs.append(mz)
+    _eval_at(fps, 0.0)
+    pu_top_z = _bone_head_world(arm_pu, "pelvis").z
+    _eval_at(fps, 1.65)
+    pu_bot_z = _bone_head_world(arm_pu, "pelvis").z
+    pu_drop = pu_top_z - pu_bot_z
+    assert pu_drop > 0.14, f"push-up pelvis drop {pu_drop:.3f}m <= 0.14m"
+
+    # 2. 90-90-hip-pails-rails
+    fps = int(by_id["90-90-hip-pails-rails"]["fps"])
+    arm_pr, fig_pr = _import_glb(dist_dir / by_id["90-90-hip-pails-rails"]["glb"], fps=fps)
+    pr_times = [0.0, 1.6, 3.0, 4.4, 5.4, 7.0]
+    for t_s in pr_times:
+        _eval_at(fps, t_s)
+        mz = _deformed_min_z(fig_pr)
+        assert abs(mz) < 0.008, f"90-90-hip-pails-rails t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
+    _eval_at(fps, 0.0)
+    q0 = arm_pr.pose.bones["pelvis"].rotation_quaternion.copy()
+    _eval_at(fps, 4.4)
+    q44 = arm_pr.pose.bones["pelvis"].rotation_quaternion.copy()
+    pr_hinge_deg = math.degrees(q0.rotation_difference(q44).angle)
+    assert pr_hinge_deg > 20.0, f"90-90-hip-pails-rails pelvis hinge {pr_hinge_deg:.1f} deg <= 20 deg"
+
+    # 3. shin-box-switch
+    fps = int(by_id["shin-box-switch"]["fps"])
+    arm_sb, fig_sb = _import_glb(dist_dir / by_id["shin-box-switch"]["glb"], fps=fps)
+    sb_times = [0.0, 1.3, 2.4, 3.4, 4.4, 5.5, 6.6]
+    for t_s in sb_times:
+        _eval_at(fps, t_s)
+        mz = _deformed_min_z(fig_sb)
+        assert abs(mz) < 0.008, f"shin-box-switch t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
+    _eval_at(fps, 0.0)
+    rel_l0 = _bone_head_world(arm_sb, "shin_L") - _bone_head_world(arm_sb, "pelvis")
+    _eval_at(fps, 2.4)
+    rel_r24 = _bone_head_world(arm_sb, "shin_R") - _bone_head_world(arm_sb, "pelvis")
+    assert rel_l0.x * rel_r24.x <= 0.01 and abs(rel_l0.y - rel_r24.y) < 0.12, (
+        f"shin-box-switch t=0 L vs t=2.4 R mirror mismatch: L0={rel_l0}, R24={rel_r24}"
+    )
+    _eval_at(fps, 3.4)
+    sb_rise_z = _bone_head_world(arm_sb, "pelvis").z
+    assert sb_rise_z > 0.45, f"shin-box-switch t=3.4 pelvis rise {sb_rise_z:.3f}m <= 0.45m"
+
+    print(
+        f"[PASS] floor motions: push-up drop={pu_drop:.3f}m (min_z {[round(z, 4) for z in min_zs]}), "
+        f"90/90 hinge={pr_hinge_deg:.1f} deg, shin-box rise={sb_rise_z:.3f}m"
+    )
+
+
+def _verify_phase3b_standing_motions(
+    dist_dir: Path,
+    by_id: dict[str, dict],
+    bone_heads: dict[str, Vector],
+) -> None:
+    # 1. barbell-romanian-deadlift
+    fps = int(by_id["barbell-romanian-deadlift"]["fps"])
+    arm_rdl, _ = _import_glb(dist_dir / by_id["barbell-romanian-deadlift"]["glb"], fps=fps)
+    rdl_drift = _assert_ankle_drift(arm_rdl, [0.0, 1.4, 2.0, 2.45, 3.55, 4.2], fps, "barbell-romanian-deadlift")
+    _eval_at(fps, 0.0)
+    q_pelv0 = arm_rdl.pose.bones["pelvis"].rotation_quaternion.copy()
+    _eval_at(fps, 2.0)
+    q_pelv2 = arm_rdl.pose.bones["pelvis"].rotation_quaternion.copy()
+    rdl_pitch_deg = math.degrees(q_pelv0.rotation_difference(q_pelv2).angle)
+    assert rdl_pitch_deg > 50.0, f"barbell-romanian-deadlift pelvis pitch {rdl_pitch_deg:.1f} deg <= 50 deg"
+
+    # 2. split-squat (front hindfoot_L flat + rear forefoot_R planted pivot)
+    fps = int(by_id["split-squat"]["fps"])
+    arm_ss, _ = _import_glb(dist_dir / by_id["split-squat"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    ss_l0 = _bone_head_world(arm_ss, "hindfoot_L")
+    ss_ff_r0 = _bone_head_world(arm_ss, "forefoot_R")
+    ss_drift = 0.0
+    for t_s in [0.0, 1.5, 1.95, 2.4, 4.2]:
+        _eval_at(fps, t_s)
+        al = _bone_head_world(arm_ss, "hindfoot_L")
+        ffr = _bone_head_world(arm_ss, "forefoot_R")
+        d_l = math.hypot(al.x - ss_l0.x, al.y - ss_l0.y)
+        d_r = math.hypot(ffr.x - ss_ff_r0.x, ffr.y - ss_ff_r0.y)
+        assert d_l < 0.005, f"split-squat t={t_s}: front hindfoot_L XY drift {d_l:.5f}m >= 0.005m"
+        assert d_r < 0.008, f"split-squat t={t_s}: rear forefoot_R XY drift {d_r:.5f}m >= 0.008m"
+        ss_drift = max(ss_drift, d_l, d_r)
+    _eval_at(fps, 1.95)
+    ss_knee_l = _chain_bend_deg(arm_ss, "thigh_L", "shin_L", "hindfoot_L")
+    ss_rear_knee_z = _bone_head_world(arm_ss, "shin_R").z
+    assert ss_knee_l > 80.0, f"split-squat t=1.95 L knee bend {ss_knee_l:.1f} deg <= 80 deg"
+    assert ss_rear_knee_z > 0.04, f"split-squat t=1.95 R knee z={ss_rear_knee_z:.3f}m <= 0.04m"
+
+    # 3. trx-suspension-row
+    fps = int(by_id["trx-suspension-row"]["fps"])
+    arm_trx, _ = _import_glb(dist_dir / by_id["trx-suspension-row"]["glb"], fps=fps)
+    trx_drift = _assert_ankle_drift(arm_trx, [0.0, 1.45, 2.0, 4.0], fps, "trx-suspension-row")
+    _eval_at(fps, 0.0)
+    reach0 = (_bone_head_world(arm_trx, "hand_L") - _bone_head_world(arm_trx, "spine_thoracic_upper")).length
+    _eval_at(fps, 1.45)
+    reach1 = (_bone_head_world(arm_trx, "hand_L") - _bone_head_world(arm_trx, "spine_thoracic_upper")).length
+    trx_elb_l = _chain_bend_deg(arm_trx, "upper_arm_L", "forearm_L", "hand_L")
+    assert trx_elb_l > 80.0 and (reach0 - reach1) > 0.15, (
+        f"trx-suspension-row pull weak: elbow={trx_elb_l:.1f} deg, pull_delta={reach0 - reach1:.3f}m"
+    )
+
+    # 4. shoulder-car
+    fps = int(by_id["shoulder-car"]["fps"])
+    arm_sc, _ = _import_glb(dist_dir / by_id["shoulder-car"]["glb"], fps=fps)
+    sc_drift = _assert_ankle_drift(arm_sc, [0.0, 0.9, 1.8, 2.7, 3.6, 4.6, 5.4, 6.4], fps, "shoulder-car")
+    _eval_at(fps, 1.8)
+    v_up = _bone_head_world(arm_sc, "forearm_R") - _bone_head_world(arm_sc, "upper_arm_R")
+    sc_overhead_deg = math.degrees(v_up.angle(Vector((0.0, 0.0, -1.0))))
+    _eval_at(fps, 3.6)
+    v_ext = _bone_head_world(arm_sc, "forearm_R") - _bone_head_world(arm_sc, "upper_arm_R")
+    sc_ext_ratio = v_ext.normalized().y
+    assert sc_overhead_deg >= 120.0 and sc_ext_ratio > 0.15, (
+        f"shoulder-car ROM failed: overhead={sc_overhead_deg:.1f} deg, post_y={sc_ext_ratio:.3f}"
+    )
+
+    # 5. hip-car (left-leg single stance)
+    fps = int(by_id["hip-car"]["fps"])
+    arm_hc, _ = _import_glb(dist_dir / by_id["hip-car"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    ank_l0 = _bone_head_world(arm_hc, "hindfoot_L")
+    hc_drift = 0.0
+    for t_s in [0.0, 1.0, 1.9, 2.8, 3.7, 4.9, 6.4]:
+        _eval_at(fps, t_s)
+        al = _bone_head_world(arm_hc, "hindfoot_L")
+        hc_drift = max(hc_drift, math.hypot(al.x - ank_l0.x, al.y - ank_l0.y))
+    assert hc_drift < 0.005, f"hip-car L stance ankle drift {hc_drift:.5f}m >= 0.005m"
+
+    def _r_thigh_dir(t_s: float) -> Vector:
+        _eval_at(fps, t_s)
+        return (_bone_head_world(arm_hc, "shin_R") - _bone_head_world(arm_hc, "thigh_R")).normalized()
+
+    d_flex = _r_thigh_dir(1.0)
+    d_abd = _r_thigh_dir(1.9)
+    d_ext = _r_thigh_dir(3.7)
+    hc_span_deg = math.degrees(d_flex.angle(d_ext))
+    assert d_flex.y < -0.35 and d_abd.x < -0.35 and d_ext.y > 0.15 and hc_span_deg > 45.0, (
+        f"hip-car sweep failed: flex={tuple(round(v, 2) for v in d_flex)}, "
+        f"abd={tuple(round(v, 2) for v in d_abd)}, ext={tuple(round(v, 2) for v in d_ext)}, span={hc_span_deg:.1f}"
+    )
+
+    # 6. cossack-squat-flow (planted foot flat + extended leg heel-rocked without IK clamp)
+    fps = int(by_id["cossack-squat-flow"]["fps"])
+    arm_cs, _ = _import_glb(dist_dir / by_id["cossack-squat-flow"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    cs_l0 = _bone_head_world(arm_cs, "hindfoot_L")
+    cs_r0 = _bone_head_world(arm_cs, "hindfoot_R")
+    l1_l = (bone_heads["shin_L"] - bone_heads["thigh_L"]).length
+    l2_l = (bone_heads["hindfoot_L"] - bone_heads["shin_L"]).length
+    l1_r = (bone_heads["shin_R"] - bone_heads["thigh_R"]).length
+    l2_r = (bone_heads["hindfoot_R"] - bone_heads["shin_R"]).length
+    max_stretch = 0.0
+    cs_drift = 0.0
+    for t_s, planted_is_l in ((1.6, True), (4.2, False)):
+        _eval_at(fps, t_s)
+        al = _bone_head_world(arm_cs, "hindfoot_L")
+        ar = _bone_head_world(arm_cs, "hindfoot_R")
+        if planted_is_l:
+            d_p = math.hypot(al.x - cs_l0.x, al.y - cs_l0.y)
+            d_x_ext = abs(ar.x - cs_r0.x)
+        else:
+            d_p = math.hypot(ar.x - cs_r0.x, ar.y - cs_r0.y)
+            d_x_ext = abs(al.x - cs_l0.x)
+        assert d_p < 0.005, f"cossack-squat-flow t={t_s}: planted ankle drift {d_p:.5f}m >= 0.005m"
+        assert d_x_ext < 0.015, f"cossack-squat-flow t={t_s}: extended heel X slide {d_x_ext:.5f}m >= 0.015m"
+        cs_drift = max(cs_drift, d_p)
+        str_l = (al - _bone_head_world(arm_cs, "thigh_L")).length / (l1_l + l2_l)
+        str_r = (ar - _bone_head_world(arm_cs, "thigh_R")).length / (l1_r + l2_r)
+        max_stretch = max(max_stretch, str_l, str_r)
+        assert str_l < 0.995 and str_r < 0.995, (
+            f"cossack-squat-flow t={t_s}: leg over-stretched str_L={str_l:.4f}, str_R={str_r:.4f} (>= 0.995)"
+        )
+
+    print(
+        f"[PASS] standing motions: rdl={rdl_pitch_deg:.1f}deg (drift={rdl_drift:.4f}), "
+        f"split-sq={ss_knee_l:.1f}deg (z={ss_rear_knee_z:.3f}, drift={ss_drift:.4f}), "
+        f"trx={trx_elb_l:.1f}deg (drift={trx_drift:.4f}), "
+        f"sh-car={sc_overhead_deg:.1f}deg (drift={sc_drift:.4f}), "
+        f"hip-car={hc_span_deg:.1f}deg (drift={hc_drift:.4f}), "
+        f"cossack max_stretch={max_stretch:.4f} (drift={cs_drift:.4f})"
+    )
+
+
 def main() -> int:
     args = parse_args()
     dist_dir = Path(args.dist_dir)
@@ -478,6 +724,8 @@ def main() -> int:
     _verify_thoracic_spine(dist_dir, by_id["thoracic-spine-mobility"])
     _verify_overhead_press(dist_dir, by_id["overhead-press"], bone_heads)
     _verify_hand_grip(dist_dir, by_id["hand-grip-articulation"])
+    _verify_floor_motions(dist_dir, by_id)
+    _verify_phase3b_standing_motions(dist_dir, by_id, bone_heads)
 
     print("ALL_RIG_VERIFICATIONS_PASSED")
     return 0

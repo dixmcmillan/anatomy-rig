@@ -1,0 +1,193 @@
+{
+  "id": "shoulder-car",
+  "name": "Shoulder CAR (Glenohumeral Circle)",
+  "description": "Controlled Articular Rotation (CAR) taking the right glenohumeral joint through its fullest active circle with high full-body irradiation and zero compensatory torso twist.",
+  "fps": 30,
+  "duration_s": 6.4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "cars",
+  "equipment": ["bodyweight"],
+  "focus": ["shoulder", "core"],
+  "difficulty": "intermediate",
+  "tags": ["frc", "cars", "glenohumeral", "mobility"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["deltoid_R", "pectoralis_R", "latissimus_R"],
+    "secondary": ["serratus_R", "trapezius_upper_R", "obliques_L", "obliques_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Irradiated Ready Stance",
+      "cue": "Clench both fists and brace the entire trunk firmly so only the right shoulder joint moves.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 90,
+        "hand_fist_R": 60
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["deltoid_R", "forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.9,
+      "label": "Cross-Body Adduction & ER",
+      "cue": "Sweep arm tightly across midline with palm turned up, squeezing anterior pec without shrugging.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 18,
+        "hand_fist_L": 90,
+        "hand_fist_R": 50,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_R": -26,
+        "shoulder_external_rotation_R": 45,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R", "deltoid_R"],
+        "secondary": ["biceps_R", "abdominals", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Peak Flexion Beside Ear",
+      "cue": "Lift straight overhead into maximum flexion beside the ear while keeping ribs knitted down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 18,
+        "hand_fist_L": 90,
+        "hand_fist_R": 50,
+        "shoulder_flexion_R": 172,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": 42,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R", "trapezius_upper_R"],
+        "secondary": ["abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Max Internal Rotation Transition",
+      "cue": "Spin the humerus maximally inward as you reach behind, chasing tension without spinning the ribcage.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 18,
+        "hand_fist_L": 90,
+        "hand_fist_R": 50,
+        "shoulder_flexion_R": 120,
+        "shoulder_abduction_R": 52,
+        "shoulder_external_rotation_R": -68,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "latissimus_R"],
+        "secondary": ["trapezius_upper_R", "serratus_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.6,
+      "label": "Posterior Extension & IR End-Range",
+      "cue": "Draw the arm behind your hip in deep internal rotation so the back of the hand finishes near thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 18,
+        "hand_fist_L": 90,
+        "hand_fist_R": 50,
+        "shoulder_flexion_R": -44,
+        "shoulder_abduction_R": 18,
+        "shoulder_external_rotation_R": -72,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R", "latissimus_R"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reverse Extension & Unwind",
+      "cue": "Pause briefly behind the hip, then sweep backward into abduction and smoothly unwind external rotation.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 18,
+        "hand_fist_L": 90,
+        "hand_fist_R": 50,
+        "shoulder_flexion_R": 115,
+        "shoulder_abduction_R": 56,
+        "shoulder_external_rotation_R": -30,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "trapezius_upper_R"],
+        "secondary": ["serratus_R", "latissimus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Reverse Overhead to Front",
+      "cue": "Arrive back beside the ear in external rotation, then draw down across the body.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 18,
+        "hand_fist_L": 90,
+        "hand_fist_R": 50,
+        "shoulder_flexion_R": 168,
+        "shoulder_abduction_R": 6,
+        "shoulder_external_rotation_R": 38,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "pectoralis_R"],
+        "secondary": ["serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Complete Circle",
+      "cue": "Return to neutral irradiated stance before initiating the next slow repetition.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 90,
+        "hand_fist_R": 60
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["deltoid_R"]
+      }
+    }
+  ]
+}
