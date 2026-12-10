@@ -1,6 +1,6 @@
 # Phase 4 Spec: Real-Time Browser Pose & Motion Studio (`anatomy-rig`)
 
-**Status:** Draft (Phase 4 Planning)  
+**Status:** Implemented (Slices 1–3 Complete)  
 **Target Branch:** `main`  
 **Related Contracts:** [rig-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/rig-schema.json), [motion-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/motion-schema.json), [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py), [viewer.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/viewer.ts)
 

@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -127,15 +129,15 @@ VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor"
 VALID_CATEGORIES = {"strength", "cars", "pails_rails", "mobility", "locomotion", "articulation"}
 VALID_DIFFICULTIES = {"foundational", "intermediate", "advanced"}
 VALID_PROPS = {"none", "barbell", "trx"}
+VALID_EASINGS = {"smooth", "linear", "ease_in", "ease_out"}
+SLUG_RE = re.compile(r"^[a-z0-9-]+$")
 
 
-def validate_motion(path: Path, rig: dict) -> list[str]:
+def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> list[str]:
+    if not isinstance(motion, dict):
+        return [f"{label}: root JSON value must be an object"]
+
     errors: list[str] = []
-    try:
-        motion = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        return [f"{path.name}: invalid JSON ({exc})"]
-
     dofs_spec = rig.get("dofs", {})
     macro_dofs_spec = rig.get("macro_dofs", {})
     ik_dofs_spec = rig.get("ik_dofs", {})
@@ -144,66 +146,103 @@ def validate_motion(path: Path, rig: dict) -> list[str]:
 
     for field in ("id", "name", "fps", "duration_s", "keyframes"):
         if field not in motion:
-            errors.append(f"{path.name}: missing required field '{field}'")
+            errors.append(f"{label}: missing required field '{field}'")
+
+    mid = motion.get("id")
+    if mid is not None and (not isinstance(mid, str) or not SLUG_RE.fullmatch(mid)):
+        errors.append(f"{label}: 'id' must match ^[a-z0-9-]+$ (got {mid!r})")
+
+    name_val = motion.get("name")
+    if name_val is not None and (not isinstance(name_val, str) or not name_val.strip()):
+        errors.append(f"{label}: 'name' must be a non-empty string")
+
+    fps = motion.get("fps")
+    if fps is not None and (not isinstance(fps, int) or isinstance(fps, bool) or fps < 12 or fps > 120):
+        errors.append(f"{label}: 'fps' must be an integer between 12 and 120 (got {fps!r})")
 
     gc = motion.get("ground_contact")
     if gc is not None and gc not in VALID_GROUND_CONTACTS:
-        errors.append(f"{path.name}: invalid ground_contact '{gc}'")
+        errors.append(f"{label}: invalid ground_contact '{gc}'")
     cat = motion.get("category")
     if cat is not None and cat not in VALID_CATEGORIES:
-        errors.append(f"{path.name}: invalid category '{cat}'")
+        errors.append(f"{label}: invalid category '{cat}'")
     diff = motion.get("difficulty")
     if diff is not None and diff not in VALID_DIFFICULTIES:
-        errors.append(f"{path.name}: invalid difficulty '{diff}'")
+        errors.append(f"{label}: invalid difficulty '{diff}'")
     prop = motion.get("prop")
     if prop is not None and prop not in VALID_PROPS:
-        errors.append(f"{path.name}: invalid prop '{prop}'")
+        errors.append(f"{label}: invalid prop '{prop}'")
     for list_field in ("equipment", "focus", "tags"):
         val = motion.get(list_field)
         if val is not None and (not isinstance(val, list) or not all(isinstance(x, str) and x.strip() for x in val)):
-            errors.append(f"{path.name}: '{list_field}' must be a list of non-empty strings")
+            errors.append(f"{label}: '{list_field}' must be a list of non-empty strings")
 
     duration = motion.get("duration_s", 0)
     if not _is_number(duration) or duration <= 0:
-        errors.append(f"{path.name}: duration_s must be > 0")
+        errors.append(f"{label}: duration_s must be > 0")
 
-    def check_muscles(block: dict | None, ctx: str) -> None:
-        if not block:
+    def check_muscles(block: object, ctx: str) -> None:
+        if block is None:
+            return
+        if not isinstance(block, dict):
+            errors.append(f"{label} ({ctx}): muscle block must be an object")
             return
         for tier in ("primary", "secondary"):
-            for mid in block.get(tier, []):
-                if mid not in muscle_ids:
-                    errors.append(f"{path.name} ({ctx}): unknown muscle zone '{mid}'")
+            entries = block.get(tier, [])
+            if not isinstance(entries, list):
+                errors.append(f"{label} ({ctx}): '{tier}' must be a list")
+                continue
+            for m_id in entries:
+                if not isinstance(m_id, str) or m_id not in muscle_ids:
+                    errors.append(f"{label} ({ctx}): unknown muscle zone '{m_id}'")
 
     check_muscles(motion.get("muscles"), "muscles")
 
     keyframes = motion.get("keyframes", [])
-    if len(keyframes) < 2:
-        errors.append(f"{path.name}: must have at least 2 keyframes")
+    if not isinstance(keyframes, list) or len(keyframes) < 2:
+        errors.append(f"{label}: must have at least 2 keyframes")
+        return errors
 
     prev_t = -1.0
     for idx, kf in enumerate(keyframes):
+        if not isinstance(kf, dict):
+            errors.append(f"{label} keyframe[{idx}]: must be an object")
+            continue
+
         t = kf.get("t")
         if not _is_number(t) or t < 0 or (_is_number(duration) and t > duration + 1e-6):
-            errors.append(f"{path.name} keyframe[{idx}]: t={t} out of [0, {duration}]")
+            errors.append(f"{label} keyframe[{idx}]: t={t} out of [0, {duration}]")
         elif t <= prev_t:
-            errors.append(f"{path.name} keyframe[{idx}]: t={t} must strictly increase (prev={prev_t})")
+            errors.append(f"{label} keyframe[{idx}]: t={t} must strictly increase (prev={prev_t})")
         prev_t = t if _is_number(t) else prev_t
 
+        easing = kf.get("easing")
+        if easing is not None and easing not in VALID_EASINGS:
+            errors.append(f"{label} keyframe[{idx}]: invalid easing '{easing}'")
+
+        poff = kf.get("pelvis_offset_m")
+        if poff is not None and (
+            not isinstance(poff, list) or len(poff) != 3 or not all(_is_number(x) for x in poff)
+        ):
+            errors.append(f"{label} keyframe[{idx}]: pelvis_offset_m must be a list of 3 numbers")
+
         kf_dofs = kf.get("dofs", {})
+        if not isinstance(kf_dofs, dict):
+            errors.append(f"{label} keyframe[{idx}]: 'dofs' must be an object")
+            continue
         micro: dict[str, float] = {}
 
         for dof_name, deg in kf_dofs.items():
             if dof_name not in all_dof_specs:
-                errors.append(f"{path.name} keyframe[{idx}]: unknown DOF '{dof_name}'")
+                errors.append(f"{label} keyframe[{idx}]: unknown DOF '{dof_name}'")
                 continue
             if not _is_number(deg):
-                errors.append(f"{path.name} keyframe[{idx}]: DOF '{dof_name}' value '{deg}' is not numeric")
+                errors.append(f"{label} keyframe[{idx}]: DOF '{dof_name}' value '{deg}' is not numeric")
                 continue
             spec = all_dof_specs[dof_name]
             if deg < spec["min_deg"] or deg > spec["max_deg"]:
                 errors.append(
-                    f"{path.name} keyframe[{idx}]: DOF '{dof_name}'={deg}° outside ROM "
+                    f"{label} keyframe[{idx}]: DOF '{dof_name}'={deg}° outside ROM "
                     f"[{spec['min_deg']}°, {spec['max_deg']}°]"
                 )
             if dof_name in macro_dofs_spec:
@@ -219,7 +258,7 @@ def validate_motion(path: Path, rig: dict) -> list[str]:
             spec = dofs_spec[tdof]
             if mval < spec["min_deg"] - 0.5 or mval > spec["max_deg"] + 0.5:
                 errors.append(
-                    f"{path.name} keyframe[{idx}]: expanded micro DOF '{tdof}'={mval:.2f}° outside ROM "
+                    f"{label} keyframe[{idx}]: expanded micro DOF '{tdof}'={mval:.2f}° outside ROM "
                     f"[{spec['min_deg']}°, {spec['max_deg']}°] (±0.5°)"
                 )
 
@@ -228,8 +267,42 @@ def validate_motion(path: Path, rig: dict) -> list[str]:
     return errors
 
 
+def validate_motion(path: Path, rig: dict) -> list[str]:
+    try:
+        motion = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{path.name}: invalid JSON ({exc})"]
+    return validate_motion_data(motion, rig, path.name)
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate rig schema and motion JSON files.")
+    parser.add_argument(
+        "--stdin",
+        action="store_true",
+        help="Validate a single motion JSON read from stdin and print JSON result.",
+    )
+    parser.add_argument(
+        "label",
+        nargs="?",
+        default="<stdin>",
+        help="Optional label used in --stdin error messages.",
+    )
+    args = parser.parse_args()
+
     rig = json.loads(RIG_SCHEMA_PATH.read_text(encoding="utf-8"))
+
+    if args.stdin:
+        raw = sys.stdin.read()
+        try:
+            motion = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            print(json.dumps({"ok": False, "errors": [f"{args.label}: invalid JSON ({exc})"]}))
+            return 1
+        errors = validate_motion_data(motion, rig, args.label)
+        print(json.dumps({"ok": len(errors) == 0, "errors": errors}))
+        return 1 if errors else 0
+
     errors = validate_rig_schema(rig)
 
     motion_files = sorted(MOTIONS_DIR.glob("*.json"))

@@ -12,6 +12,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +28,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--schema", required=True, help="Path to schemas/rig-schema.json")
     parser.add_argument("--motions-dir", required=True, help="Directory containing motions/*.json")
     parser.add_argument("--out-dir", required=True, help="Output directory for compiled .glb and manifest.json")
+    parser.add_argument(
+        "--only",
+        default=None,
+        help="Optional motion ID slug to compile a single clip and update manifest.json in place",
+    )
     return parser.parse_args(argv)
 
 
@@ -962,9 +969,32 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     rig_schema = json.loads(schema_path.read_text(encoding="utf-8"))
-    motion_files = sorted(motions_dir.glob("*.json"))
+    manifest_path = out_dir / "manifest.json"
 
-    entries = [compile_single_motion(rig_path, rig_schema, mf, out_dir) for mf in motion_files]
+    if args.only is not None:
+        if not re.fullmatch(r"[a-z0-9-]+", args.only):
+            sys.stderr.write(f"Invalid --only motion id: {args.only!r}\n")
+            sys.exit(1)
+        target_file = motions_dir / f"{args.only}.json"
+        if not target_file.is_file():
+            sys.stderr.write(f"Missing motion file: {target_file}\n")
+            sys.exit(1)
+        entry = compile_single_motion(rig_path, rig_schema, target_file, out_dir)
+        by_id: dict[str, dict] = {}
+        if manifest_path.is_file():
+            try:
+                existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+                for item in existing.get("motions", []):
+                    if isinstance(item, dict) and isinstance(item.get("id"), str):
+                        by_id[item["id"]] = item
+            except json.JSONDecodeError:
+                by_id = {}
+        by_id[entry["id"]] = entry
+        entries = [by_id[k] for k in sorted(by_id.keys())]
+    else:
+        motion_files = sorted(motions_dir.glob("*.json"))
+        entries = [compile_single_motion(rig_path, rig_schema, mf, out_dir) for mf in motion_files]
+
     manifest = {
         "schema_version": rig_schema["schema_version"],
         "base_figure": "base-figure.glb",
@@ -972,9 +1002,13 @@ def main() -> None:
         "muscle_zones": rig_schema["muscle_zones"],
         "motions": entries,
     }
-    manifest_path = out_dir / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote manifest ({len(entries)} motions) -> {manifest_path}")
+    tmp_manifest = manifest_path.with_suffix(".json.tmp")
+    tmp_manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp_manifest, manifest_path)
+    if args.only is not None:
+        print(f"Updated manifest ({len(entries)} motions, compiled {args.only}) -> {manifest_path}")
+    else:
+        print(f"Wrote manifest ({len(entries)} motions) -> {manifest_path}")
 
 
 if __name__ == "__main__":

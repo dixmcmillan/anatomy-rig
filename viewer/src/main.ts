@@ -614,6 +614,12 @@ async function init(): Promise<void> {
               });
               renderLibrary();
             },
+            onMotionBaked: (entry: MotionEntry) => {
+              viewer.upsertManifestMotion(entry);
+              exerciseCards.set(entry.id, createExerciseCard(entry));
+              lastManifestMotionId = entry.id;
+              renderLibrary();
+            },
             onToast: showToast,
           },
         });
@@ -624,8 +630,7 @@ async function init(): Promise<void> {
     return studioInitPromise;
   }
 
-  const exerciseCards = new Map<string, HTMLDivElement>();
-  for (const m of manifest.motions) {
+  function createExerciseCard(m: MotionEntry): HTMLDivElement {
     const card = document.createElement("div");
     card.className = "exercise-card";
     card.dataset.motionId = m.id;
@@ -683,7 +688,12 @@ async function init(): Promise<void> {
         void selectMotion(m);
       }
     });
-    exerciseCards.set(m.id, card);
+    return card;
+  }
+
+  const exerciseCards = new Map<string, HTMLDivElement>();
+  for (const m of manifest.motions) {
+    exerciseCards.set(m.id, createExerciseCard(m));
   }
 
   function makeCustomDraftCard(draft: MotionDocument): HTMLDivElement {
@@ -960,6 +970,11 @@ async function init(): Promise<void> {
   // Global keyboard shortcuts
   window.addEventListener("keydown", (ev) => {
     const mod = ev.metaKey || ev.ctrlKey;
+    if (mod && ev.key.toLowerCase() === "s" && isStudioMode && studio?.hasDevApi()) {
+      ev.preventDefault();
+      void studio.saveDraft();
+      return;
+    }
     if (mod && ev.key.toLowerCase() === "z" && isStudioMode && studio && !isTextInputElement(ev.target)) {
       ev.preventDefault();
       if (ev.shiftKey) studio.redo();

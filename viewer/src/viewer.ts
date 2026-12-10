@@ -136,6 +136,7 @@ export class MovementViewer {
   private clock = new THREE.Clock();
 
   private manifest: MotionManifest | null = null;
+  private motionVersion = new Map<string, number>();
   private rigSchema: RigSchema | null = null;
   private assetBaseUrl = "/assets";
   private currentMotion: MotionEntry | null = null;
@@ -530,7 +531,10 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       throw new Error(`Unknown motion id: ${motionId}`);
     }
 
-    const url = `${this.assetBaseUrl}/${entry.glb}`;
+    const ver = this.motionVersion.get(entry.id);
+    const url = ver
+      ? `${this.assetBaseUrl}/${entry.glb}?v=${ver}`
+      : `${this.assetBaseUrl}/${entry.glb}`;
     const gltf = await this.loader.loadAsync(url);
 
     this.solver = null;
@@ -797,6 +801,18 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
   public getManifest(): MotionManifest | null {
     return this.manifest;
+  }
+
+  public upsertManifestMotion(entry: MotionEntry): void {
+    if (!this.manifest) return;
+    const idx = this.manifest.motions.findIndex((m) => m.id === entry.id);
+    if (idx >= 0) {
+      this.manifest.motions[idx] = entry;
+    } else {
+      this.manifest.motions.push(entry);
+      this.manifest.motions.sort((a, b) => a.id.localeCompare(b.id));
+    }
+    this.motionVersion.set(entry.id, Date.now());
   }
 
   public getCurrentMotion(): MotionEntry | null {

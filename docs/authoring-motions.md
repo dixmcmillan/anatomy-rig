@@ -5,9 +5,10 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 ## Workflow
 
 1. Read `schemas/rig-schema.json` to check exact `dofs` (163 micro DOFs), `macro_dofs` (34 macro DOFs), `ik_dofs` (`foot_roll_L/R`), ROM limits, and valid `muscle_zones` IDs.
-2. Create or edit `motions/<slug>.json` conforming to `schemas/motion-schema.json`.
-3. Run `make validate` and confirm zero schema, ROM, or unknown-ID errors.
-4. Run `make compile-motions` to bake Blender keyframes into `dist/motions/<slug>.glb`.
+2. **Interactive Authoring (Motion Studio, recommended):** run `make viewer-dev`, switch to the topbar **Studio** tab to sculpt keyframes, cues, and muscles at 60 fps, then click **Save Draft** (`PUT /api/motions/:id` + `Cmd/Ctrl+S`) to validate & write `motions/<slug>.json`, or **Save & Bake** (`POST /api/motions/:id/bake`) to compile a single clip (`~1s`) into `dist/motions/` and `viewer/public/assets/motions/`.
+3. **CLI Workflow:** create or edit `motions/<slug>.json` conforming to `schemas/motion-schema.json`:
+   - `make validate` (or `python3 scripts/validate.py --stdin <label>` for single-document validation) confirms zero schema, ROM, or unknown-ID errors.
+   - `make compile-motions` compiles all clips, or pass `--only <slug>` to `scripts/compile_motion.py` to bake a single clip and update `manifest.json` in place.
 
 ## Keyframe Authoring Rules
 

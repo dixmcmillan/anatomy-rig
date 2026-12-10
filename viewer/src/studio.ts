@@ -895,6 +895,7 @@ export interface StudioElements {
 
 export interface StudioCallbacks {
   onDraftChanged: (draft: MotionDocument, dirty: boolean) => void;
+  onMotionBaked?: (entry: MotionEntry) => void;
   onToast: (message: string, tone?: "info" | "warn" | "error") => void;
 }
 
@@ -973,6 +974,9 @@ export class MotionStudio {
   private metadataOpen = false;
   private openAccordions = new Set<string>(["pelvis", "spine", "shoulders"]);
   private expandedMicro = new Set<string>();
+  private devApiAvailable = false;
+  private hasBaseRig = false;
+  private busyAction: null | "save" | "bake" = null;
 
   // Timeline DOM refs
   private btnAddKf!: HTMLButtonElement;
@@ -1042,6 +1046,11 @@ export class MotionStudio {
     this.buildMetadataDrawer();
     this.buildTimelinePanel();
     this.buildInspectorPanel();
+    void this.probeDevApi();
+  }
+
+  public hasDevApi(): boolean {
+    return this.devApiAvailable;
   }
 
   public setActive(isActive: boolean): void {
@@ -2097,14 +2106,16 @@ export class MotionStudio {
     this.btnSaveDraft.className = "btn btn-sm";
     this.btnSaveDraft.textContent = "Save Draft";
     this.btnSaveDraft.disabled = true;
-    this.btnSaveDraft.title = "Requires local Vite dev middleware (Slice 3) — use Export JSON";
+    this.btnSaveDraft.title = "Available in local Vite dev server (make viewer-dev) — use Export JSON";
+    this.btnSaveDraft.addEventListener("click", () => void this.saveDraft());
 
     this.btnSaveBake = document.createElement("button");
     this.btnSaveBake.type = "button";
     this.btnSaveBake.className = "btn btn-sm";
     this.btnSaveBake.textContent = "Save & Bake";
     this.btnSaveBake.disabled = true;
-    this.btnSaveBake.title = "Requires local Vite dev middleware (Slice 3) — use Export JSON";
+    this.btnSaveBake.title = "Available in local Vite dev server (make viewer-dev) — use Export JSON";
+    this.btnSaveBake.addEventListener("click", () => void this.saveAndBake());
 
     row2.append(this.btnExportJson, this.btnCopyJson, this.btnSaveDraft, this.btnSaveBake);
     footer.append(row1, row2);
@@ -2805,6 +2816,140 @@ export class MotionStudio {
     this.btnUndo.disabled = this.undoStack.length === 0;
     this.btnRedo.disabled = this.redoStack.length === 0;
     this.btnReset.disabled = !this.activeDraft || !this.baselineDraft || !this.isDirty(this.activeDraft.id);
+    this.syncSaveButtons();
+  }
+
+  private async probeDevApi(): Promise<void> {
+    try {
+      const res = await fetch("/api/studio/capabilities");
+      const ctype = res.headers.get("content-type") ?? "";
+      if (!res.ok || !ctype.includes("application/json")) return;
+      const data = (await res.json()) as {
+        devApi?: boolean;
+        hasBaseRig?: boolean;
+      };
+      if (data.devApi) {
+        this.devApiAvailable = true;
+        this.hasBaseRig = Boolean(data.hasBaseRig);
+        this.syncSaveButtons();
+      }
+    } catch {
+      // Static build / embedded host has no local Vite middleware
+    }
+  }
+
+  private syncSaveButtons(): void {
+    if (!this.devApiAvailable) {
+      this.btnSaveDraft.disabled = true;
+      this.btnSaveBake.disabled = true;
+      this.btnSaveDraft.textContent = "Save Draft";
+      this.btnSaveBake.textContent = "Save & Bake";
+      this.btnExportJson.classList.add("primary");
+      this.btnSaveBake.classList.remove("primary");
+      return;
+    }
+
+    const noDraft = !this.activeDraft;
+    const busy = this.busyAction !== null;
+    this.btnExportJson.classList.remove("primary");
+    this.btnSaveBake.classList.add("primary");
+    this.btnSaveDraft.textContent = this.busyAction === "save" ? "Saving…" : "Save Draft";
+    this.btnSaveBake.textContent = this.busyAction === "bake" ? "Baking…" : "Save & Bake";
+    this.btnSaveDraft.disabled = noDraft || busy;
+    this.btnSaveBake.disabled = noDraft || busy || !this.hasBaseRig;
+    this.btnSaveDraft.title = "Validate and save motions/<id>.json (Cmd/Ctrl+S)";
+    this.btnSaveBake.title = this.hasBaseRig
+      ? "Save JSON and single-clip bake .glb via Blender (~1s)"
+      : "Missing dist/base-figure.blend — run 'make build-rig' first";
+  }
+
+  public async saveDraft(): Promise<boolean> {
+    if (!this.activeDraft || !this.devApiAvailable || this.busyAction !== null) {
+      return false;
+    }
+    const id = this.activeDraft.id;
+    if (!SLUG_RE.test(id)) {
+      this.callbacks.onToast("Slug ID must match ^[a-z0-9-]+$", "error");
+      return false;
+    }
+
+    this.busyAction = "save";
+    this.syncSaveButtons();
+    try {
+      const payload = serializeMotionDocument(this.activeDraft);
+      const res = await fetch(`/api/motions/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        errors?: string[];
+        error?: string;
+      };
+      if (!res.ok || !data.ok) {
+        if (Array.isArray(data.errors) && data.errors.length > 0) {
+          console.error("Save validation failed:", data.errors);
+        }
+        const msg = data.errors?.[0] ?? data.error ?? `HTTP ${res.status}`;
+        this.callbacks.onToast(`Save failed: ${msg}`, "error");
+        return false;
+      }
+
+      this.baselineDraft = cloneMotionDocument(this.activeDraft);
+      this.saveToCache();
+      this.updateHistoryButtons();
+      this.callbacks.onDraftChanged(this.activeDraft, false);
+      this.callbacks.onToast(`Saved motions/${id}.json`, "info");
+      return true;
+    } catch (err) {
+      this.callbacks.onToast(`Save error: ${String(err)}`, "error");
+      return false;
+    } finally {
+      this.busyAction = null;
+      this.syncSaveButtons();
+    }
+  }
+
+  public async saveAndBake(): Promise<boolean> {
+    if (!this.activeDraft || !this.devApiAvailable || this.busyAction !== null) {
+      return false;
+    }
+    const id = this.activeDraft.id;
+    const saved = await this.saveDraft();
+    if (!saved) return false;
+
+    this.busyAction = "bake";
+    this.syncSaveButtons();
+    try {
+      const res = await fetch(`/api/motions/${encodeURIComponent(id)}/bake`, {
+        method: "POST",
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        durationMs?: number;
+        entry?: MotionEntry | null;
+        error?: string;
+        log?: string;
+      };
+      if (!res.ok || !data.ok || !data.entry) {
+        if (data.log) console.error("Blender bake log:\n", data.log);
+        const msg = data.error ?? `HTTP ${res.status}`;
+        this.callbacks.onToast(`Bake failed: ${msg}`, "error");
+        return false;
+      }
+
+      this.callbacks.onMotionBaked?.(data.entry);
+      const secs = ((data.durationMs ?? 0) / 1000).toFixed(2);
+      this.callbacks.onToast(`Baked ${id}.glb in ${secs}s`, "info");
+      return true;
+    } catch (err) {
+      this.callbacks.onToast(`Bake error: ${String(err)}`, "error");
+      return false;
+    } finally {
+      this.busyAction = null;
+      this.syncSaveButtons();
+    }
   }
 
   private syncAllUi(rebuildJoints: boolean): void {
