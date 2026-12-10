@@ -134,6 +134,7 @@ async function init(): Promise<void> {
   const studioInspectorEl = document.getElementById("studio-inspector")!;
   const studioMetadataDrawerEl = document.getElementById("studio-metadata-drawer")!;
   const studioToastEl = document.getElementById("studio-toast")!;
+  const sidebarResizerEl = document.getElementById("sidebar-resizer")!;
 
   const viewer = new MovementViewer(host);
   let manifest: MotionManifest;
@@ -160,6 +161,87 @@ async function init(): Promise<void> {
   btnToggleLibrary.addEventListener("click", () => {
     const collapsed = workspaceEl.classList.toggle("library-collapsed");
     btnToggleLibrary.classList.toggle("active", !collapsed);
+  });
+
+  // Resizable Studio right sidebar
+  const DEFAULT_STUDIO_SIDEBAR_W = 424;
+  const STUDIO_SIDEBAR_STORAGE_KEY = "anatomy-rig.studioSidebarWidth";
+
+  function clampStudioSidebarWidth(w: number): number {
+    const maxW = Math.max(360, Math.min(680, window.innerWidth - 360));
+    return Math.round(Math.max(320, Math.min(maxW, w)));
+  }
+
+  function applyStudioSidebarWidth(w: number, persist = false): number {
+    const clamped = clampStudioSidebarWidth(w);
+    workspaceEl.style.setProperty("--studio-sidebar-w", `${clamped}px`);
+    if (persist) {
+      try {
+        window.localStorage.setItem(STUDIO_SIDEBAR_STORAGE_KEY, String(clamped));
+      } catch {
+        // Ignore storage restrictions in embedded environments
+      }
+    }
+    return clamped;
+  }
+
+  try {
+    const savedW = window.localStorage.getItem(STUDIO_SIDEBAR_STORAGE_KEY);
+    if (savedW) {
+      const parsedW = parseFloat(savedW);
+      if (Number.isFinite(parsedW)) applyStudioSidebarWidth(parsedW);
+    } else {
+      applyStudioSidebarWidth(DEFAULT_STUDIO_SIDEBAR_W);
+    }
+  } catch {
+    applyStudioSidebarWidth(DEFAULT_STUDIO_SIDEBAR_W);
+  }
+
+  let dragSidebarState: { startX: number; startW: number; pointerId: number } | null = null;
+  sidebarResizerEl.addEventListener("pointerdown", (ev) => {
+    if (ev.button !== 0) return;
+    ev.preventDefault();
+    const sidebarEl = sidebarResizerEl.parentElement;
+    const startW = sidebarEl ? sidebarEl.getBoundingClientRect().width : DEFAULT_STUDIO_SIDEBAR_W;
+    dragSidebarState = { startX: ev.clientX, startW, pointerId: ev.pointerId };
+    sidebarResizerEl.setPointerCapture(ev.pointerId);
+    sidebarResizerEl.classList.add("dragging");
+    document.body.classList.add("resizing-sidebar");
+  });
+
+  sidebarResizerEl.addEventListener("pointermove", (ev) => {
+    if (!dragSidebarState || ev.pointerId !== dragSidebarState.pointerId) return;
+    const delta = dragSidebarState.startX - ev.clientX;
+    applyStudioSidebarWidth(dragSidebarState.startW + delta);
+  });
+
+  function endSidebarDrag(ev: PointerEvent): void {
+    if (!dragSidebarState || ev.pointerId !== dragSidebarState.pointerId) return;
+    const delta = dragSidebarState.startX - ev.clientX;
+    applyStudioSidebarWidth(dragSidebarState.startW + delta, true);
+    dragSidebarState = null;
+    sidebarResizerEl.classList.remove("dragging");
+    document.body.classList.remove("resizing-sidebar");
+    if (sidebarResizerEl.hasPointerCapture(ev.pointerId)) {
+      sidebarResizerEl.releasePointerCapture(ev.pointerId);
+    }
+  }
+
+  sidebarResizerEl.addEventListener("pointerup", endSidebarDrag);
+  sidebarResizerEl.addEventListener("pointercancel", endSidebarDrag);
+  sidebarResizerEl.addEventListener("dblclick", () => {
+    applyStudioSidebarWidth(DEFAULT_STUDIO_SIDEBAR_W);
+    try {
+      window.localStorage.removeItem(STUDIO_SIDEBAR_STORAGE_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    const raw = workspaceEl.style.getPropertyValue("--studio-sidebar-w");
+    const cur = parseFloat(raw) || DEFAULT_STUDIO_SIDEBAR_W;
+    applyStudioSidebarWidth(cur);
   });
 
   btnToggleProps.addEventListener("click", () => {

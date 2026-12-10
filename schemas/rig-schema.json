@@ -1656,7 +1656,7 @@
       "bone": "upper_arm_L",
       "world_axis": "Z",
       "sign": 1,
-      "min_deg": -60,
+      "min_deg": -70,
       "max_deg": 70,
       "order": 2
     },
@@ -1664,7 +1664,7 @@
       "bone": "upper_arm_twist_L",
       "world_axis": "Z",
       "sign": 1,
-      "min_deg": -60,
+      "min_deg": -70,
       "max_deg": 70,
       "order": 0
     },
@@ -2200,7 +2200,7 @@
       "bone": "upper_arm_R",
       "world_axis": "Z",
       "sign": -1,
-      "min_deg": -60,
+      "min_deg": -70,
       "max_deg": 70,
       "order": 2
     },
@@ -2208,7 +2208,7 @@
       "bone": "upper_arm_twist_R",
       "world_axis": "Z",
       "sign": -1,
-      "min_deg": -60,
+      "min_deg": -70,
       "max_deg": 70,
       "order": 0
     },
@@ -2895,7 +2895,7 @@
       ]
     },
     "shoulder_external_rotation_L": {
-      "min_deg": -90,
+      "min_deg": -120,
       "max_deg": 100,
       "targets": [
         {
@@ -3357,7 +3357,7 @@
       ]
     },
     "shoulder_external_rotation_R": {
-      "min_deg": -90,
+      "min_deg": -120,
       "max_deg": 100,
       "targets": [
         {
