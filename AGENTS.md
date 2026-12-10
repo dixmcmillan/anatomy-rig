@@ -15,6 +15,7 @@ Treat these three files as the interface boundary across workstreams. Any change
 - **Authoring or editing a movement (`motions/*.json`)**: read `docs/authoring-motions.md` before writing keyframes.
 - **Modifying the Blender rig, mesh, muscle zones, or swapping in MPFB2/Z-Anatomy**: read `docs/rig-architecture.md` first.
 - **Integrating with Fable or Godot**: consume `viewer/src/viewer.ts` (`MovementViewer` public API) or load `dist/motions/*.glb` directly.
+- **Building or extending the real-time Motion Studio & TypeScript solver (`viewer/`)**: read `docs/motion-studio-spec.md` first.
 
 ## Parallel Workstreams (Orchestrator Guidance)
 
