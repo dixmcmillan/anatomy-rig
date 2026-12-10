@@ -31,8 +31,10 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 - **Coupled Scapulohumeral Rhythm**:
   - When `shoulder_flexion_*` or `shoulder_abduction_*` exceeds `30°`, `clavicle_elevation_*` (`0.14`) and `scapula_upward_rotation_*` (`0.18`) are applied automatically unless explicitly specified in the keyframe's `dofs`.
 - **Keep stance feet grounded in closed-chain movements**:
-  - Set `"ground_contact"` to `"both_feet"`, `"left_foot"`, `"right_foot"`, or `"none"`.
+  - Set `"ground_contact"` to `"both_feet"`, `"left_foot"`, `"right_foot"`, `"floor"` (pins the lowest deformed mesh vertex to `Z = 0` every frame for push-ups, 90/90s, and floor transitions), or `"none"`.
   - For flat-footed squats, deadlifts, and lunges, balance sagittal angles (`pelvis_anterior_tilt - hip_flexion + knee_flexion - ankle_dorsiflexion ≈ 0°`) so the soles stay horizontal while the compiler grounds the pelvis vertically; use `foot_roll_*` for deliberate heel rise or forefoot lift.
+- **Library taxonomy & optional props**:
+  - Tag each motion with `"category"` (`strength`, `cars`, `pails_rails`, `mobility`, `locomotion`, `articulation`), `"equipment"` (`bodyweight`, `barbell`, `trx`, `floor`, etc.), `"focus"` (`hip`, `shoulder`, `thoracic_spine`, `knee`, `ankle_foot`, `hand_wrist`, `core`, `posterior_chain`, `upper_push`, `upper_pull`, `full_body`), `"difficulty"` (`foundational`, `intermediate`, `advanced`), `"tags"`, and optional `"prop"` (`"none"`, `"barbell"`, `"trx"`).
 - **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump.
 - **Muscle highlights**: list `primary` (high intensity) and `secondary` (moderate intensity) muscle-zone IDs on the movement (`muscles`) and per keyframe (`active_muscles`) so the viewer highlights prime movers dynamically.
 

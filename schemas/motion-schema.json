@@ -12,8 +12,33 @@
     "loop": { "type": "boolean", "default": true },
     "ground_contact": {
       "type": "string",
-      "enum": ["none", "both_feet", "left_foot", "right_foot"],
+      "enum": ["none", "both_feet", "left_foot", "right_foot", "floor"],
       "default": "both_feet"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["strength", "cars", "pails_rails", "mobility", "locomotion", "articulation"]
+    },
+    "equipment": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "focus": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["foundational", "intermediate", "advanced"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "prop": {
+      "type": "string",
+      "enum": ["none", "barbell", "trx"],
+      "default": "none"
     },
     "recommended_views": {
       "type": "array",

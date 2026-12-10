@@ -123,6 +123,12 @@ def validate_rig_schema(rig: dict) -> list[str]:
     return errors
 
 
+VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor"}
+VALID_CATEGORIES = {"strength", "cars", "pails_rails", "mobility", "locomotion", "articulation"}
+VALID_DIFFICULTIES = {"foundational", "intermediate", "advanced"}
+VALID_PROPS = {"none", "barbell", "trx"}
+
+
 def validate_motion(path: Path, rig: dict) -> list[str]:
     errors: list[str] = []
     try:
@@ -139,6 +145,23 @@ def validate_motion(path: Path, rig: dict) -> list[str]:
     for field in ("id", "name", "fps", "duration_s", "keyframes"):
         if field not in motion:
             errors.append(f"{path.name}: missing required field '{field}'")
+
+    gc = motion.get("ground_contact")
+    if gc is not None and gc not in VALID_GROUND_CONTACTS:
+        errors.append(f"{path.name}: invalid ground_contact '{gc}'")
+    cat = motion.get("category")
+    if cat is not None and cat not in VALID_CATEGORIES:
+        errors.append(f"{path.name}: invalid category '{cat}'")
+    diff = motion.get("difficulty")
+    if diff is not None and diff not in VALID_DIFFICULTIES:
+        errors.append(f"{path.name}: invalid difficulty '{diff}'")
+    prop = motion.get("prop")
+    if prop is not None and prop not in VALID_PROPS:
+        errors.append(f"{path.name}: invalid prop '{prop}'")
+    for list_field in ("equipment", "focus", "tags"):
+        val = motion.get(list_field)
+        if val is not None and (not isinstance(val, list) or not all(isinstance(x, str) and x.strip() for x in val)):
+            errors.append(f"{path.name}: '{list_field}' must be a list of non-empty strings")
 
     duration = motion.get("duration_s", 0)
     if not _is_number(duration) or duration <= 0:

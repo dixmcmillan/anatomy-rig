@@ -358,6 +358,7 @@ def apply_pose(
     stance_lock: dict[str, dict[str, Vector]] | None = None,
     ik_vals: dict[str, float] | None = None,
     explicit_micro_union: set[str] | None = None,
+    fig_obj: bpy.types.Object | None = None,
 ) -> None:
     dofs_spec = rig_schema["dofs"]
     micro_vals = dict(dof_values)
@@ -563,6 +564,18 @@ def apply_pose(
     bpy.context.view_layer.update()
     apply_patellar_glide(arm_obj, rig_schema, micro_vals)
 
+    if ground_contact == "floor" and fig_obj is not None:
+        bpy.context.view_layer.update()
+        deps = bpy.context.evaluated_depsgraph_get()
+        ev_mesh = fig_obj.evaluated_get(deps).to_mesh()
+        try:
+            min_z = min((fig_obj.matrix_world @ v.co).z for v in ev_mesh.vertices)
+        finally:
+            fig_obj.evaluated_get(deps).to_mesh_clear()
+        world_shift.z -= min_z
+        pelvis_pb.location = pelvis_rest.inverted() @ world_shift
+        bpy.context.view_layer.update()
+
 
 def compute_rest_foot_anchors(arm_obj: bpy.types.Object) -> dict[str, Vector | float]:
     anchors: dict[str, Vector | float] = {}
@@ -614,7 +627,7 @@ def compile_single_motion(
 
     # Capture planted stance foot coordinates from t=0 so IK locks feet in place throughout the motion
     stance_lock: dict[str, dict[str, Vector]] | None = None
-    if ground_contact != "none":
+    if ground_contact not in ("none", "floor"):
         dof0, ik0, exp0, poff0 = sample_motion_at(motion, rig_schema, 0.0)
         apply_pose(
             arm_obj,
@@ -626,6 +639,7 @@ def compile_single_motion(
             stance_lock=None,
             ik_vals=ik0,
             explicit_micro_union=exp0,
+            fig_obj=fig_obj,
         )
         bpy.context.view_layer.update()
         stance_lock = {}
@@ -657,6 +671,7 @@ def compile_single_motion(
             stance_lock=stance_lock,
             ik_vals=ik_vals,
             explicit_micro_union=exp_union,
+            fig_obj=fig_obj,
         )
         for pb in arm_obj.pose.bones:
             pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
@@ -691,6 +706,13 @@ def compile_single_motion(
         "fps": fps,
         "duration_s": duration_s,
         "loop": motion.get("loop", True),
+        "ground_contact": ground_contact,
+        "category": motion.get("category", "mobility"),
+        "equipment": motion.get("equipment", ["bodyweight"]),
+        "focus": motion.get("focus", []),
+        "difficulty": motion.get("difficulty", "foundational"),
+        "tags": motion.get("tags", []),
+        "prop": motion.get("prop", "none"),
         "recommended_views": motion.get("recommended_views", ["three_quarter", "side_right", "front"]),
         "muscles": motion.get("muscles", {"primary": [], "secondary": []}),
         "phases": [

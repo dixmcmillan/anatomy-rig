@@ -1376,8 +1376,8 @@
       "bone": "pelvis",
       "world_axis": "X",
       "sign": 1,
-      "min_deg": -45,
-      "max_deg": 90,
+      "min_deg": -95,
+      "max_deg": 105,
       "order": 0
     },
     "pelvis_lateral_tilt": {
@@ -1696,7 +1696,7 @@
       "bone": "hand_L",
       "world_axis": "Y",
       "sign": 1,
-      "min_deg": -75,
+      "min_deg": -90,
       "max_deg": 80,
       "order": 0
     },
@@ -1929,7 +1929,7 @@
       "world_axis": "Y",
       "sign": -1,
       "min_deg": -30,
-      "max_deg": 50,
+      "max_deg": 85,
       "order": 1
     },
     "hip_proximal_external_rotation_L": {
@@ -2240,7 +2240,7 @@
       "bone": "hand_R",
       "world_axis": "Y",
       "sign": -1,
-      "min_deg": -75,
+      "min_deg": -90,
       "max_deg": 80,
       "order": 0
     },
@@ -2473,7 +2473,7 @@
       "world_axis": "Y",
       "sign": 1,
       "min_deg": -30,
-      "max_deg": 50,
+      "max_deg": 85,
       "order": 1
     },
     "hip_proximal_external_rotation_R": {
@@ -2923,8 +2923,8 @@
       ]
     },
     "hip_external_rotation_L": {
-      "min_deg": -45,
-      "max_deg": 60,
+      "min_deg": -60,
+      "max_deg": 80,
       "targets": [
         {
           "dof": "hip_proximal_external_rotation_L",
@@ -3385,8 +3385,8 @@
       ]
     },
     "hip_external_rotation_R": {
-      "min_deg": -45,
-      "max_deg": 60,
+      "min_deg": -60,
+      "max_deg": 80,
       "targets": [
         {
           "dof": "hip_proximal_external_rotation_R",
