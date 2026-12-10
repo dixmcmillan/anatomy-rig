@@ -1,6 +1,6 @@
 # Phase 6 Spec: Relational Constraints — Self-to-Self & Apparatus Pins (`anatomy-rig`)
 
-**Status:** Proposed (Ready for Slice 1)  
+**Status:** Implemented (Slices 1–3 Complete)  
 **Target Branch:** `main`  
 **Related Contracts:** [rig-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/rig-schema.json), [motion-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/motion-schema.json), [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py), [solver.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/solver.ts), [viewer.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/viewer.ts), [motion-studio-spec.md](file:///Users/dixon/code/anatomy-rig/docs/motion-studio-spec.md)
 
@@ -180,7 +180,7 @@ Alongside existing `barbell` and `trx` props, `updateProps()` renders `motion.ap
 
 ### Motion Studio Controls ([studio.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/studio.ts))
 - **Self Pins Block** (inside Pelvis & Contacts): quick rows for `L Hand`, `R Hand`, `L Elbow`, `R Elbow` with target selector, `Grab | Palm | Touch` mode toggle, `weight` slider (`0.00–1.00`), and `[X, Y, Z]` fine offset nudge. Respects **L/R Symmetry** automatically (e.g., pinning `hand_L -> ankle_R` mirrors `hand_R -> ankle_L`).
-- **Apparatus & Surface Pins Block**: `+ Add Apparatus` (`bench`, `box`, `wall`, `bar`, `slant_board`) with live position, dimensions, yaw, and slope sliders, plus per-keyframe effector pin chips (`None | Floor | <apparatus id>`) and **Apply to All** shortcut.
+- **Apparatus & Surface Pins Blocks:** **Apparatus (Motion)** adds/renames/removes (`bench`, `box`, `wall`, `bar`, `slant_board`) props with live `Pos [X, Y, Z]`, `Size [W, D, H]`, `Yaw`, and `Slope` inputs (pruning orphaned `surface_pins` on removal); **Surface Pins (Keyframe)** pins effectors to any apparatus with optional `contact`, `weight` slider (`0.00–1.00`), optional `Custom Offset (m)` `[X, Y, Z]` toggle, **Apply to All**, **L/R Symmetry**, and bidirectional conflict cleanup against `floor_pins` / `self_pins`.
 
 ---
 

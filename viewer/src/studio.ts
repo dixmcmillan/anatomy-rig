@@ -345,6 +345,85 @@ const VALID_SURFACE_PIN_CONTACTS = new Set<SurfacePinContact>([
   "sit",
 ]);
 
+const APPARATUS_KINDS: ApparatusKind[] = ["bench", "box", "wall", "bar", "slant_board"];
+const APPARATUS_KIND_LABELS: Record<ApparatusKind, string> = {
+  bench: "Bench",
+  box: "Box",
+  wall: "Wall",
+  bar: "Pull-Up Bar",
+  slant_board: "Slant Board",
+};
+const APPARATUS_SOLVER_DEFAULTS: Record<
+  ApparatusKind,
+  { size_m: [number, number, number]; position_m: [number, number, number]; slope_deg?: number }
+> = {
+  bench: { size_m: [0.32, 1.15, 0.45], position_m: [0, 0, 0] },
+  box: { size_m: [0.55, 0.55, 0.4], position_m: [0, 0, 0] },
+  wall: { size_m: [1.8, 0.08, 2.3], position_m: [0, 0, 0] },
+  bar: { size_m: [1.3, 0.032, 0.032], position_m: [0, -0.05, 2.18] },
+  slant_board: { size_m: [0.46, 0.4, 0.16], position_m: [0, 0, 0], slope_deg: 20 },
+};
+const APPARATUS_NEW_DEFAULTS: Record<
+  ApparatusKind,
+  { size_m: [number, number, number]; position_m: [number, number, number]; slope_deg?: number }
+> = {
+  bench: { size_m: [0.32, 1.15, 0.45], position_m: [0, 0.72, 0] },
+  box: { size_m: [0.55, 0.55, 0.4], position_m: [0, -0.45, 0] },
+  wall: { size_m: [1.8, 0.08, 2.3], position_m: [0, 0.165, 0] },
+  bar: { size_m: [1.3, 0.032, 0.032], position_m: [0, -0.05, 2.22] },
+  slant_board: { size_m: [0.46, 0.4, 0.16], position_m: [0, -0.08, 0], slope_deg: 20 },
+};
+
+const SURFACE_PIN_EFFECTORS: SurfacePinEffector[] = [
+  "sit_bones",
+  "foot_L",
+  "foot_R",
+  "heel_L",
+  "heel_R",
+  "shin_L",
+  "shin_R",
+  "hand_L",
+  "hand_R",
+  "elbow_L",
+  "elbow_R",
+];
+const SURFACE_PIN_EFFECTOR_LABELS: Record<SurfacePinEffector, string> = {
+  sit_bones: "Sit Bones",
+  foot_L: "Foot L",
+  foot_R: "Foot R",
+  heel_L: "Heel L",
+  heel_R: "Heel R",
+  shin_L: "Shin L",
+  shin_R: "Shin R",
+  hand_L: "Hand L",
+  hand_R: "Hand R",
+  elbow_L: "Elbow L",
+  elbow_R: "Elbow R",
+};
+const SURFACE_PIN_CONTACT_LABELS: Record<SurfacePinContact, string> = {
+  sole: "Sole",
+  instep: "Instep",
+  heel: "Heel",
+  shin: "Shin",
+  palm: "Palm",
+  grip: "Grip",
+  elbow: "Elbow",
+  sit: "Sit",
+};
+const SURFACE_PIN_CONTACTS_FOR_EFFECTOR: Record<SurfacePinEffector, SurfacePinContact[]> = {
+  sit_bones: ["sit"],
+  foot_L: ["sole", "instep", "heel"],
+  foot_R: ["sole", "instep", "heel"],
+  heel_L: ["heel", "sole"],
+  heel_R: ["heel", "sole"],
+  shin_L: ["shin"],
+  shin_R: ["shin"],
+  hand_L: ["palm", "grip"],
+  hand_R: ["palm", "grip"],
+  elbow_L: ["elbow"],
+  elbow_R: ["elbow"],
+};
+
 function cloneApparatus(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
   if (list === undefined) return undefined;
   return list.map((item) => ({
@@ -428,6 +507,207 @@ function mirrorSideSuffix(name: string): string {
   if (name.endsWith("_L")) return `${name.slice(0, -2)}_R`;
   if (name.endsWith("_R")) return `${name.slice(0, -2)}_L`;
   return name;
+}
+
+function uniqueApparatusId(kind: ApparatusKind, existing: ApparatusSpec[]): string {
+  const taken = new Set(existing.map((a) => a.id));
+  taken.add("floor");
+  let idx = 1;
+  while (taken.has(`${kind}_${idx}`)) idx += 1;
+  return `${kind}_${idx}`;
+}
+
+export function normalizeApparatusList(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
+  if (list === undefined) return undefined;
+  return list.map((item) => {
+    const out: ApparatusSpec = {
+      id: item.id,
+      kind: item.kind,
+    };
+    if (item.position_m) {
+      out.position_m = [
+        roundNum(item.position_m[0], 4),
+        roundNum(item.position_m[1], 4),
+        roundNum(item.position_m[2], 4),
+      ];
+    }
+    if (item.size_m) {
+      out.size_m = [
+        roundNum(Math.max(0.02, item.size_m[0]), 4),
+        roundNum(Math.max(0.02, item.size_m[1]), 4),
+        roundNum(Math.max(0.02, item.size_m[2]), 4),
+      ];
+    }
+    if (item.yaw_deg !== undefined) {
+      out.yaw_deg = roundNum(Math.max(-180, Math.min(180, item.yaw_deg)), 1);
+    }
+    if (item.kind === "slant_board" && item.slope_deg !== undefined) {
+      out.slope_deg = roundNum(Math.max(5, Math.min(45, item.slope_deg)), 1);
+    }
+    return out;
+  });
+}
+
+export function normalizeSurfacePins(pins: Iterable<SurfacePinSpec>): SurfacePinSpec[] {
+  const byEff = new Map<SurfacePinEffector, SurfacePinSpec>();
+  for (const p of pins) {
+    const clean: SurfacePinSpec = {
+      effector: p.effector,
+      surface: p.surface,
+    };
+    if (p.contact !== undefined) {
+      clean.contact = p.contact;
+    }
+    // Preserve offset_m whenever explicitly defined (even [0, 0, 0]); omitted triggers auto-projection / glide.
+    if (p.offset_m !== undefined) {
+      clean.offset_m = [roundNum(p.offset_m[0], 4), roundNum(p.offset_m[1], 4), roundNum(p.offset_m[2], 4)];
+    }
+    if (p.weight !== undefined) {
+      const w = roundNum(Math.max(0, Math.min(1, p.weight)), 2);
+      if (Math.abs(w - 1.0) >= 1e-4) {
+        clean.weight = w;
+      }
+    }
+    byEff.set(p.effector, clean);
+  }
+  const out: SurfacePinSpec[] = [];
+  for (const eff of SURFACE_PIN_EFFECTORS) {
+    const p = byEff.get(eff);
+    if (p) out.push(p);
+  }
+  return out;
+}
+
+function resolveKeyframeSurfacePins(doc: MotionDocument, kfIdx: number): SurfacePinSpec[] {
+  const kf = doc.keyframes[kfIdx];
+  const raw = kf?.surface_pins !== undefined ? kf.surface_pins : (doc.surface_pins ?? []);
+  return cloneSurfacePins(raw) ?? [];
+}
+
+function materializeKeyframeSurfacePins(doc: MotionDocument): void {
+  if (doc.surface_pins === undefined) return;
+  const base = cloneSurfacePins(doc.surface_pins) ?? [];
+  for (const kf of doc.keyframes) {
+    if (kf.surface_pins === undefined) {
+      kf.surface_pins = cloneSurfacePins(base) ?? [];
+    }
+  }
+  delete doc.surface_pins;
+}
+
+function isLeftLegPin(eff: string): boolean {
+  return eff === "foot_L" || eff === "heel_L" || eff === "shin_L";
+}
+
+function isRightLegPin(eff: string): boolean {
+  return eff === "foot_R" || eff === "heel_R" || eff === "shin_R";
+}
+
+function pruneApparatusSurfacePins(doc: MotionDocument, removedId: string): number {
+  let removed = 0;
+  if (doc.surface_pins) {
+    const kept = doc.surface_pins.filter((sp) => sp.surface !== removedId);
+    removed += doc.surface_pins.length - kept.length;
+    if (kept.length > 0) doc.surface_pins = normalizeSurfacePins(kept);
+    else delete doc.surface_pins;
+  }
+  for (const kf of doc.keyframes) {
+    if (kf.surface_pins) {
+      const kept = kf.surface_pins.filter((sp) => sp.surface !== removedId);
+      removed += kf.surface_pins.length - kept.length;
+      if (kept.length > 0 || (doc.surface_pins?.length ?? 0) > 0) {
+        kf.surface_pins = normalizeSurfacePins(kept);
+      } else {
+        delete kf.surface_pins;
+      }
+    }
+  }
+  return removed;
+}
+
+function renameApparatusReferences(doc: MotionDocument, oldId: string, newId: string): void {
+  if (oldId === newId) return;
+  if (doc.surface_pins) {
+    for (const sp of doc.surface_pins) {
+      if (sp.surface === oldId) sp.surface = newId;
+    }
+  }
+  for (const kf of doc.keyframes) {
+    if (kf.surface_pins) {
+      for (const sp of kf.surface_pins) {
+        if (sp.surface === oldId) sp.surface = newId;
+      }
+    }
+  }
+}
+
+function surfaceConflictsWithFloorPin(spEff: SurfacePinEffector, addedFloor: Set<FloorPinId>): boolean {
+  if (addedFloor.has(spEff as FloorPinId)) return true;
+  const hasAddedL = LEFT_LEG_PINS.some((p) => addedFloor.has(p));
+  const hasAddedR = RIGHT_LEG_PINS.some((p) => addedFloor.has(p));
+  if (hasAddedL && isLeftLegPin(spEff)) return true;
+  if (hasAddedR && isRightLegPin(spEff)) return true;
+  return false;
+}
+
+function clearConflictingSurfacePinsForFloor(
+  doc: MotionDocument,
+  kfIdx: number,
+  addedFloorPins: FloorPinId[]
+): void {
+  const kf = doc.keyframes[kfIdx];
+  if (!kf || addedFloorPins.length === 0) return;
+  const addedSet = new Set(addedFloorPins);
+  const current = resolveKeyframeSurfacePins(doc, kfIdx);
+  if (!current.some((sp) => surfaceConflictsWithFloorPin(sp.effector, addedSet))) return;
+  materializeKeyframeSurfacePins(doc);
+  kf.surface_pins = normalizeSurfacePins(
+    (kf.surface_pins ?? []).filter((sp) => !surfaceConflictsWithFloorPin(sp.effector, addedSet))
+  );
+}
+
+function clearConflictingSurfacePinsForSelf(doc: MotionDocument, kfIdx: number, side: "L" | "R"): void {
+  const kf = doc.keyframes[kfIdx];
+  if (!kf) return;
+  const conflictHand = `hand_${side}`;
+  const conflictElbow = `elbow_${side}`;
+  const current = resolveKeyframeSurfacePins(doc, kfIdx);
+  if (!current.some((sp) => sp.effector === conflictHand || sp.effector === conflictElbow)) return;
+  materializeKeyframeSurfacePins(doc);
+  kf.surface_pins = normalizeSurfacePins(
+    (kf.surface_pins ?? []).filter((sp) => sp.effector !== conflictHand && sp.effector !== conflictElbow)
+  );
+}
+
+function clearConflictingPinsForSurface(doc: MotionDocument, kfIdx: number, eff: SurfacePinEffector): void {
+  const kf = doc.keyframes[kfIdx];
+  if (!kf) return;
+  const flCurrent = resolveKeyframePins(doc, kfIdx);
+  const hasFloorConflict =
+    flCurrent.has(eff as FloorPinId) ||
+    (isLeftLegPin(eff) && LEFT_LEG_PINS.some((p) => flCurrent.has(p))) ||
+    (isRightLegPin(eff) && RIGHT_LEG_PINS.some((p) => flCurrent.has(p)));
+  if (hasFloorConflict) {
+    materializeKeyframeFloorPins(doc);
+    kf.floor_pins = orderFloorPins(
+      (kf.floor_pins ?? []).filter((fp) => {
+        if (fp === eff) return false;
+        if (isLeftLegPin(eff) && LEFT_LEG_PINS.includes(fp)) return false;
+        if (isRightLegPin(eff) && RIGHT_LEG_PINS.includes(fp)) return false;
+        return true;
+      })
+    );
+  }
+  if (eff.startsWith("hand_") || eff.startsWith("elbow_")) {
+    const side = eff.endsWith("_L") ? "L" : "R";
+    const spCurrent = resolveKeyframeSelfPins(doc, kfIdx);
+    if (spCurrent.some((sp) => sp.effector === `hand_${side}` || sp.effector === `elbow_${side}`)) {
+      materializeKeyframeSelfPins(doc);
+      kf.self_pins = normalizeSelfPins(
+        (kf.self_pins ?? []).filter((sp) => sp.effector !== `hand_${side}` && sp.effector !== `elbow_${side}`)
+      );
+    }
+  }
 }
 
 const VALID_CATEGORIES = new Set<MotionCategory>([
@@ -869,7 +1149,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
       outKf.self_pins = normalizeSelfPins(kf.self_pins);
     }
     if (kf.surface_pins !== undefined && ((doc.surface_pins?.length ?? 0) > 0 || kf.surface_pins.length > 0)) {
-      outKf.surface_pins = cloneSurfacePins(kf.surface_pins);
+      outKf.surface_pins = normalizeSurfacePins(kf.surface_pins);
     }
     outKf.dofs = cleanDofs;
     if (kf.active_muscles) {
@@ -896,8 +1176,8 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     ground_contact: doc.ground_contact ?? "both_feet",
     ...(doc.floor_pins?.length ? { floor_pins: orderFloorPins(doc.floor_pins) } : {}),
     ...(doc.self_pins?.length ? { self_pins: normalizeSelfPins(doc.self_pins) } : {}),
-    ...(doc.apparatus?.length ? { apparatus: cloneApparatus(doc.apparatus) } : {}),
-    ...(doc.surface_pins?.length ? { surface_pins: cloneSurfacePins(doc.surface_pins) } : {}),
+    ...(doc.apparatus?.length ? { apparatus: normalizeApparatusList(doc.apparatus) } : {}),
+    ...(doc.surface_pins?.length ? { surface_pins: normalizeSurfacePins(doc.surface_pins) } : {}),
     ...(doc.category ? { category: doc.category } : {}),
     ...(equipment.length > 0 ? { equipment } : {}),
     ...(focus.length > 0 ? { focus } : {}),
@@ -1504,6 +1784,29 @@ interface SelfPinRowRefs {
   clearBtn: HTMLButtonElement;
 }
 
+interface ApparatusCardRefs {
+  index: number;
+  idInput: HTMLInputElement;
+  kindSelect: HTMLSelectElement;
+  posInputs: [HTMLInputElement, HTMLInputElement, HTMLInputElement];
+  sizeInputs: [HTMLInputElement, HTMLInputElement, HTMLInputElement];
+  yawInput: HTMLInputElement;
+  slopeInput: HTMLInputElement | null;
+}
+
+interface SurfacePinRowRefs {
+  effector: SurfacePinEffector;
+  rowEl: HTMLElement;
+  surfaceSelect: HTMLSelectElement;
+  contactSelect: HTMLSelectElement;
+  weightSlider: HTMLInputElement;
+  weightValEl: HTMLElement;
+  customOffsetCheck: HTMLInputElement;
+  offsetHintEl: HTMLElement;
+  offsetRowEl: HTMLElement;
+  offsetInputs: [HTMLInputElement, HTMLInputElement, HTMLInputElement];
+}
+
 interface PelvicTuckRowRefs {
   rowEl: HTMLElement;
   sliderEl: HTMLInputElement;
@@ -1591,6 +1894,12 @@ export class MotionStudio {
   private pelvisOffsetRefs: PelvisOffsetRowRefs[] = [];
   private floorPinChipRefs: FloorPinChipRef[] = [];
   private selfPinRowRefs: SelfPinRowRefs[] = [];
+  private apparatusListHostEl: HTMLElement | null = null;
+  private apparatusCardRefs: ApparatusCardRefs[] = [];
+  private apparatusSignature = "__unset__";
+  private surfacePinsListHostEl: HTMLElement | null = null;
+  private surfacePinRowRefs: SurfacePinRowRefs[] = [];
+  private surfacePinsSignature = "__unset__";
   private pelvisTuckRefs: PelvicTuckRowRefs | null = null;
   private dofRowRefs: DofRowRefs[] = [];
   private muscleRowEls = new Map<string, HTMLButtonElement>();
@@ -2748,7 +3057,9 @@ export class MotionStudio {
 
   private draftUsesFloorPins(): boolean {
     if (!this.activeDraft) return false;
-    return this.activeDraft.keyframes.some((_, i) => resolveKeyframePins(this.activeDraft!, i).size > 0);
+    return this.activeDraft.keyframes.some(
+      (_, i) => resolveKeyframePins(this.activeDraft!, i).size > 0 || resolveKeyframeSurfacePins(this.activeDraft!, i).length > 0
+    );
   }
 
   private renderJointAccordions(): void {
@@ -2758,6 +3069,12 @@ export class MotionStudio {
     this.pelvisOffsetRefs = [];
     this.floorPinChipRefs = [];
     this.selfPinRowRefs = [];
+    this.apparatusListHostEl = null;
+    this.apparatusCardRefs = [];
+    this.apparatusSignature = "__unset__";
+    this.surfacePinsListHostEl = null;
+    this.surfacePinRowRefs = [];
+    this.surfacePinsSignature = "__unset__";
     this.pelvisTuckRefs = null;
     this.groundContactSelect = null;
 
@@ -2837,12 +3154,15 @@ export class MotionStudio {
 
       const hasPelvisExtraAuthored =
         Boolean(kf?.pelvis_offset_m?.some((v) => Math.abs(v) > 1e-4)) ||
-        Boolean(this.activeDraft && resolveKeyframePins(this.activeDraft, this.selectedKfIndex).size > 0);
+        Boolean(this.activeDraft && resolveKeyframePins(this.activeDraft, this.selectedKfIndex).size > 0) ||
+        Boolean(this.activeDraft && resolveKeyframeSelfPins(this.activeDraft, this.selectedKfIndex).length > 0) ||
+        Boolean(this.activeDraft && (this.activeDraft.apparatus?.length ?? 0) > 0) ||
+        Boolean(this.activeDraft && resolveKeyframeSurfacePins(this.activeDraft, this.selectedKfIndex).length > 0);
       const showPelvisExtras =
         acc.id === "pelvis" &&
         (!this.authoredOnly || hasPelvisExtraAuthored) &&
         (!hasQuery ||
-          "ground contact stance floor pins sit bones heel shin hand pelvic tuck isolated pelvis offset x y z".includes(query));
+          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
       if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
         continue;
@@ -2958,12 +3278,48 @@ export class MotionStudio {
       if (!doc) return;
       this.pushUndoSnapshot();
       const active = orderFloorPins(resolveKeyframePins(doc, this.selectedKfIndex));
-      if (active.length > 0) doc.floor_pins = [...active];
-      else delete doc.floor_pins;
+      if (active.length > 0) {
+        doc.floor_pins = [...active];
+        const flSet = new Set(active);
+        const stripSelf = (arr?: SelfPinSpec[]) =>
+          normalizeSelfPins(
+            (arr ?? []).filter(
+              (sp) =>
+                !((sp.effector === "hand_L" || sp.effector === "elbow_L") && flSet.has("hand_L")) &&
+                !((sp.effector === "hand_R" || sp.effector === "elbow_R") && flSet.has("hand_R"))
+            )
+          );
+        if (doc.self_pins) {
+          const nextSelf = stripSelf(doc.self_pins);
+          if (nextSelf.length > 0) doc.self_pins = nextSelf;
+          else delete doc.self_pins;
+        }
+        const stripSurf = (arr?: SurfacePinSpec[]) =>
+          normalizeSurfacePins((arr ?? []).filter((sp) => !surfaceConflictsWithFloorPin(sp.effector, flSet)));
+        if (doc.surface_pins) {
+          const nextSurf = stripSurf(doc.surface_pins);
+          if (nextSurf.length > 0) doc.surface_pins = nextSurf;
+          else delete doc.surface_pins;
+        }
+        for (const k of doc.keyframes) {
+          if (k.self_pins) {
+            const nextSelf = stripSelf(k.self_pins);
+            if (nextSelf.length > 0 || (doc.self_pins?.length ?? 0) > 0) k.self_pins = nextSelf;
+            else delete k.self_pins;
+          }
+          if (k.surface_pins) {
+            const nextSurf = stripSurf(k.surface_pins);
+            if (nextSurf.length > 0 || (doc.surface_pins?.length ?? 0) > 0) k.surface_pins = nextSurf;
+            else delete k.surface_pins;
+          }
+        }
+      } else {
+        delete doc.floor_pins;
+      }
       for (const k of doc.keyframes) {
         delete k.floor_pins;
       }
-      this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      this.commitDraftUpdate({ recomputeAnchors: true, rebuildJoints: this.authoredOnly, seekToSelectedKf: true });
       this.callbacks.onToast(
         active.length > 0 ? `Applied floor pins to all keyframes (${active.join(", ")})` : "Cleared floor pins across all keyframes",
         "info"
@@ -2995,14 +3351,17 @@ export class MotionStudio {
           if (p === "hand_L" || p === "hand_R") {
             const side = p.endsWith("_L") ? "L" : "R";
             materializeKeyframeSelfPins(doc);
-            kf.self_pins = (kf.self_pins ?? []).filter(
-              (sp) => sp.effector !== `hand_${side}` && sp.effector !== `elbow_${side}`
+            kf.self_pins = normalizeSelfPins(
+              (kf.self_pins ?? []).filter(
+                (sp) => sp.effector !== `hand_${side}` && sp.effector !== `elbow_${side}`
+              )
             );
           }
         }
+        clearConflictingSurfacePinsForFloor(doc, this.selectedKfIndex, targetPins);
       }
       kf.floor_pins = orderFloorPins(cur);
-      this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      this.commitDraftUpdate({ recomputeAnchors: true, rebuildJoints: this.authoredOnly, seekToSelectedKf: true });
     };
 
     const pinSpecs: Array<{ label: string; pins: FloorPinId[] }> = this.symmetryLock
@@ -3058,12 +3417,48 @@ export class MotionStudio {
       if (!doc) return;
       this.pushUndoSnapshot();
       const active = normalizeSelfPins(resolveKeyframeSelfPins(doc, this.selectedKfIndex));
-      if (active.length > 0) doc.self_pins = cloneSelfPins(active);
-      else delete doc.self_pins;
+      if (active.length > 0) {
+        doc.self_pins = cloneSelfPins(active);
+        const sides = new Set<"L" | "R">(active.map((sp) => (sp.effector.endsWith("_L") ? "L" : "R")));
+        const stripFloor = (arr?: FloorPinId[]) =>
+          orderFloorPins((arr ?? []).filter((fp) => !(fp === "hand_L" && sides.has("L")) && !(fp === "hand_R" && sides.has("R"))));
+        const stripSurf = (arr?: SurfacePinSpec[]) =>
+          normalizeSurfacePins(
+            (arr ?? []).filter(
+              (sp) =>
+                !(sides.has("L") && (sp.effector === "hand_L" || sp.effector === "elbow_L")) &&
+                !(sides.has("R") && (sp.effector === "hand_R" || sp.effector === "elbow_R"))
+            )
+          );
+        if (doc.floor_pins) {
+          const nextFl = stripFloor(doc.floor_pins);
+          if (nextFl.length > 0) doc.floor_pins = nextFl;
+          else delete doc.floor_pins;
+        }
+        if (doc.surface_pins) {
+          const nextSf = stripSurf(doc.surface_pins);
+          if (nextSf.length > 0) doc.surface_pins = nextSf;
+          else delete doc.surface_pins;
+        }
+        for (const k of doc.keyframes) {
+          if (k.floor_pins) {
+            const nextFl = stripFloor(k.floor_pins);
+            if (nextFl.length > 0 || (doc.floor_pins?.length ?? 0) > 0) k.floor_pins = nextFl;
+            else delete k.floor_pins;
+          }
+          if (k.surface_pins) {
+            const nextSf = stripSurf(k.surface_pins);
+            if (nextSf.length > 0 || (doc.surface_pins?.length ?? 0) > 0) k.surface_pins = nextSf;
+            else delete k.surface_pins;
+          }
+        }
+      } else {
+        delete doc.self_pins;
+      }
       for (const k of doc.keyframes) {
         delete k.self_pins;
       }
-      this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      this.commitDraftUpdate({ recomputeAnchors: true, rebuildJoints: this.authoredOnly, seekToSelectedKf: true });
       this.callbacks.onToast(
         active.length > 0
           ? `Applied self pins to all keyframes (${active.map((p) => `${p.effector}→${p.target}`).join(", ")})`
@@ -3113,6 +3508,7 @@ export class MotionStudio {
           materializeKeyframeFloorPins(doc);
           kf.floor_pins = orderFloorPins((kf.floor_pins ?? []).filter((fp) => fp !== `hand_${side}`));
         }
+        clearConflictingSurfacePinsForSelf(doc, this.selectedKfIndex, side);
       };
 
       applySingle(eff, patch);
@@ -3286,6 +3682,150 @@ export class MotionStudio {
       });
     }
     bodyEl.appendChild(selfBlock);
+
+    // Apparatus (motion-level equipment props & planes)
+    const appBlock = document.createElement("div");
+    appBlock.className = "apparatus-block";
+
+    const appHeader = document.createElement("div");
+    appHeader.className = "floor-pins-header";
+    const appLbl = document.createElement("span");
+    appLbl.className = "dof-label";
+    appLbl.textContent = "Apparatus (Motion)";
+    appLbl.title = "World-fixed equipment props and planes referenced by Surface Pins";
+
+    const appAddBar = document.createElement("div");
+    appAddBar.className = "apparatus-add-bar";
+    const appKindSel = document.createElement("select");
+    appKindSel.className = "studio-select compact apparatus-kind-select";
+    for (const kind of APPARATUS_KINDS) {
+      const opt = document.createElement("option");
+      opt.value = kind;
+      opt.textContent = APPARATUS_KIND_LABELS[kind];
+      appKindSel.appendChild(opt);
+    }
+    const appAddBtn = document.createElement("button");
+    appAddBtn.type = "button";
+    appAddBtn.className = "btn-apply-pins";
+    appAddBtn.textContent = "+ Add";
+    appAddBtn.title = "Add a new apparatus prop to this movement";
+    appAddBtn.addEventListener("click", () => {
+      const doc = this.activeDraft;
+      if (!doc) return;
+      const kind = appKindSel.value as ApparatusKind;
+      const defs = APPARATUS_NEW_DEFAULTS[kind];
+      this.pushUndoSnapshot();
+      const existing = doc.apparatus ?? [];
+      const nextApp: ApparatusSpec = {
+        id: uniqueApparatusId(kind, existing),
+        kind,
+        position_m: [...defs.position_m] as [number, number, number],
+        size_m: [...defs.size_m] as [number, number, number],
+        yaw_deg: 0,
+        ...(kind === "slant_board" ? { slope_deg: defs.slope_deg ?? 20 } : {}),
+      };
+      doc.apparatus = [...existing, nextApp];
+      this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      this.callbacks.onToast(`Added ${APPARATUS_KIND_LABELS[kind]} (${nextApp.id})`, "info");
+    });
+    appAddBar.append(appKindSel, appAddBtn);
+    appHeader.append(appLbl, appAddBar);
+
+    const appListHost = document.createElement("div");
+    appListHost.className = "apparatus-list";
+    this.apparatusListHostEl = appListHost;
+    appBlock.append(appHeader, appListHost);
+    bodyEl.appendChild(appBlock);
+
+    // Surface Pins (per-keyframe effector -> apparatus plane / bar grip anchors)
+    const surfBlock = document.createElement("div");
+    surfBlock.className = "surface-pins-block";
+
+    const surfHeader = document.createElement("div");
+    surfHeader.className = "floor-pins-header";
+    const surfLbl = document.createElement("span");
+    surfLbl.className = "dof-label";
+    surfLbl.textContent = "Surface Pins (Keyframe)";
+    surfLbl.title = "Anchor sit bones, feet, heels, shins, hands, or elbows onto an apparatus";
+
+    const surfApplyAllBtn = document.createElement("button");
+    surfApplyAllBtn.type = "button";
+    surfApplyAllBtn.className = "btn-apply-pins";
+    surfApplyAllBtn.textContent = "Apply to All";
+    surfApplyAllBtn.title = "Apply this keyframe's surface pins across all keyframes";
+    surfApplyAllBtn.addEventListener("click", () => {
+      const doc = this.activeDraft;
+      if (!doc) return;
+      this.pushUndoSnapshot();
+      const active = normalizeSurfacePins(resolveKeyframeSurfacePins(doc, this.selectedKfIndex));
+      if (active.length > 0) {
+        doc.surface_pins = cloneSurfacePins(active);
+        const sfEffs = new Set<SurfacePinEffector>(active.map((sp) => sp.effector));
+        const hasSfLegL = active.some((sp) => isLeftLegPin(sp.effector));
+        const hasSfLegR = active.some((sp) => isRightLegPin(sp.effector));
+        const armSides = new Set<"L" | "R">(
+          active
+            .filter((sp) => sp.effector.startsWith("hand_") || sp.effector.startsWith("elbow_"))
+            .map((sp) => (sp.effector.endsWith("_L") ? "L" : "R"))
+        );
+        const stripFloor = (arr?: FloorPinId[]) =>
+          orderFloorPins(
+            (arr ?? []).filter((fp) => {
+              if (sfEffs.has(fp as SurfacePinEffector)) return false;
+              if (hasSfLegL && LEFT_LEG_PINS.includes(fp)) return false;
+              if (hasSfLegR && RIGHT_LEG_PINS.includes(fp)) return false;
+              return true;
+            })
+          );
+        const stripSelf = (arr?: SelfPinSpec[]) =>
+          normalizeSelfPins(
+            (arr ?? []).filter(
+              (sp) => !armSides.has(sp.effector.endsWith("_L") ? "L" : "R")
+            )
+          );
+        if (doc.floor_pins) {
+          const nextFl = stripFloor(doc.floor_pins);
+          if (nextFl.length > 0) doc.floor_pins = nextFl;
+          else delete doc.floor_pins;
+        }
+        if (doc.self_pins) {
+          const nextSelf = stripSelf(doc.self_pins);
+          if (nextSelf.length > 0) doc.self_pins = nextSelf;
+          else delete doc.self_pins;
+        }
+        for (const k of doc.keyframes) {
+          if (k.floor_pins) {
+            const nextFl = stripFloor(k.floor_pins);
+            if (nextFl.length > 0 || (doc.floor_pins?.length ?? 0) > 0) k.floor_pins = nextFl;
+            else delete k.floor_pins;
+          }
+          if (k.self_pins) {
+            const nextSelf = stripSelf(k.self_pins);
+            if (nextSelf.length > 0 || (doc.self_pins?.length ?? 0) > 0) k.self_pins = nextSelf;
+            else delete k.self_pins;
+          }
+        }
+      } else {
+        delete doc.surface_pins;
+      }
+      for (const k of doc.keyframes) {
+        delete k.surface_pins;
+      }
+      this.commitDraftUpdate({ recomputeAnchors: true, rebuildJoints: this.authoredOnly, seekToSelectedKf: true });
+      this.callbacks.onToast(
+        active.length > 0
+          ? `Applied surface pins to all keyframes (${active.map((p) => `${p.effector}→${p.surface}`).join(", ")})`
+          : "Cleared surface pins across all keyframes",
+        "info"
+      );
+    });
+    surfHeader.append(surfLbl, surfApplyAllBtn);
+
+    const surfListHost = document.createElement("div");
+    surfListHost.className = "surface-pins-list";
+    this.surfacePinsListHostEl = surfListHost;
+    surfBlock.append(surfHeader, surfListHost);
+    bodyEl.appendChild(surfBlock);
 
     // Pelvic Tuck Post – Ant (Isolated): rotates pelvis while counter-rotating lumbar & hips
     const pelvisSpec = this.schema.dofs["pelvis_anterior_tilt"];
@@ -3696,6 +4236,9 @@ export class MotionStudio {
       }
     }
 
+    this.syncApparatusSection();
+    this.syncSurfacePinsSection();
+
     if (this.pelvisTuckRefs) {
       const ptVal = kf.dofs.pelvis_anterior_tilt ?? 0;
       const authoredTilt = "pelvis_anterior_tilt" in kf.dofs;
@@ -3760,6 +4303,605 @@ export class MotionStudio {
     }
 
     this.syncAsymmetryHint();
+  }
+
+  private renderApparatusCards(): void {
+    const doc = this.activeDraft;
+    const host = this.apparatusListHostEl;
+    if (!doc || !host) return;
+    host.innerHTML = "";
+    this.apparatusCardRefs = [];
+
+    const list = doc.apparatus ?? [];
+    if (list.length === 0) {
+      const hint = document.createElement("div");
+      hint.className = "pin-empty-hint";
+      hint.textContent = "No apparatus yet. Add a bench, box, wall, bar, or slant board above.";
+      host.appendChild(hint);
+      return;
+    }
+
+    list.forEach((app, index) => {
+      const card = document.createElement("div");
+      card.className = "apparatus-card";
+
+      const top = document.createElement("div");
+      top.className = "apparatus-card-top";
+
+      const idInp = document.createElement("input");
+      idInp.type = "text";
+      idInp.className = "studio-input compact mono apparatus-id-inp";
+      idInp.value = app.id;
+      idInp.title = "Unique apparatus ID (lowercase letters, digits, _ or -; cannot be 'floor')";
+      idInp.addEventListener("change", () => {
+        const curDoc = this.activeDraft;
+        const item = curDoc?.apparatus?.[index];
+        if (!curDoc || !item) return;
+        const nextId = idInp.value.trim();
+        if (!nextId || !APPARATUS_ID_RE.test(nextId) || nextId === "floor") {
+          idInp.value = item.id;
+          this.callbacks.onToast("Apparatus ID must match ^[a-z0-9_-]+$ and cannot be 'floor'", "warn");
+          return;
+        }
+        if ((curDoc.apparatus ?? []).some((other, j) => j !== index && other.id === nextId)) {
+          idInp.value = item.id;
+          this.callbacks.onToast(`Duplicate apparatus ID '${nextId}'`, "warn");
+          return;
+        }
+        if (nextId !== item.id) {
+          this.pushUndoSnapshot();
+          const oldId = item.id;
+          item.id = nextId;
+          renameApparatusReferences(curDoc, oldId, nextId);
+          this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+        }
+      });
+
+      const kindSel = document.createElement("select");
+      kindSel.className = "studio-select compact apparatus-kind-inp";
+      for (const kind of APPARATUS_KINDS) {
+        const opt = document.createElement("option");
+        opt.value = kind;
+        opt.textContent = APPARATUS_KIND_LABELS[kind];
+        kindSel.appendChild(opt);
+      }
+      kindSel.value = app.kind;
+      kindSel.addEventListener("change", () => {
+        const curDoc = this.activeDraft;
+        const item = curDoc?.apparatus?.[index];
+        if (!curDoc || !item) return;
+        const nextKind = kindSel.value as ApparatusKind;
+        if (nextKind === item.kind) return;
+        this.pushUndoSnapshot();
+        const defs = APPARATUS_NEW_DEFAULTS[nextKind];
+        item.kind = nextKind;
+        item.size_m = [...defs.size_m] as [number, number, number];
+        if (nextKind === "slant_board") {
+          item.slope_deg = item.slope_deg ?? defs.slope_deg ?? 20;
+        } else {
+          delete item.slope_deg;
+        }
+        this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      });
+
+      const rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.className = "dof-reset";
+      rmBtn.textContent = "×";
+      rmBtn.title = `Remove ${app.id} (and prune referencing surface pins)`;
+      rmBtn.addEventListener("click", () => {
+        const curDoc = this.activeDraft;
+        const item = curDoc?.apparatus?.[index];
+        if (!curDoc || !item) return;
+        this.pushUndoSnapshot();
+        const removedId = item.id;
+        const remaining = (curDoc.apparatus ?? []).filter((_, j) => j !== index);
+        if (remaining.length > 0) curDoc.apparatus = remaining;
+        else delete curDoc.apparatus;
+        const pruned = pruneApparatusSurfacePins(curDoc, removedId);
+        this.commitDraftUpdate({ recomputeAnchors: true, rebuildJoints: this.authoredOnly, seekToSelectedKf: true });
+        if (pruned > 0) {
+          this.callbacks.onToast(`Removed ${removedId} and cleared ${pruned} surface pin${pruned > 1 ? "s" : ""}`, "info");
+        }
+      });
+
+      top.append(idInp, kindSel, rmBtn);
+
+      const mkTripletRow = (
+        labelText: string,
+        axisLabels: [string, string, string],
+        minVal: number,
+        maxVal: number,
+        stepVal: string,
+        onAxisInput: (axisIdx: 0 | 1 | 2, parsed: number) => void
+      ): [HTMLElement, [HTMLInputElement, HTMLInputElement, HTMLInputElement]] => {
+        const row = document.createElement("div");
+        row.className = "apparatus-field-row";
+        const lbl = document.createElement("span");
+        lbl.className = "apparatus-field-lbl";
+        lbl.textContent = labelText;
+
+        const grid = document.createElement("div");
+        grid.className = "self-pin-offsets";
+        const inputs: HTMLInputElement[] = [];
+        ([0, 1, 2] as const).forEach((axIdx) => {
+          const wrap = document.createElement("label");
+          wrap.className = "self-pin-off-item";
+          const ax = document.createElement("span");
+          ax.textContent = axisLabels[axIdx];
+          const inp = document.createElement("input");
+          inp.type = "number";
+          inp.className = "studio-input compact self-pin-off-inp";
+          inp.min = String(minVal);
+          inp.max = String(maxVal);
+          inp.step = stepVal;
+          inp.addEventListener("focus", () => this.beginDragEdit());
+          inp.addEventListener("input", () => {
+            const parsed = parseFloat(inp.value);
+            if (!Number.isFinite(parsed)) return;
+            onAxisInput(axIdx, Math.max(minVal, Math.min(maxVal, parsed)));
+          });
+          inp.addEventListener("change", () => this.commitDragEdit());
+          wrap.append(ax, inp);
+          grid.appendChild(wrap);
+          inputs.push(inp);
+        });
+        row.append(lbl, grid);
+        return [row, inputs as [HTMLInputElement, HTMLInputElement, HTMLInputElement]];
+      };
+
+      const [posRow, posInputs] = mkTripletRow("Pos", ["X", "Y", "Z"], -4, 4, "0.01", (axIdx, val) => {
+        const curDoc = this.activeDraft;
+        const item = curDoc?.apparatus?.[index];
+        if (!curDoc || !item) return;
+        const defs = APPARATUS_SOLVER_DEFAULTS[item.kind];
+        const basePos = item.position_m ?? defs.position_m;
+        const nextPos: [number, number, number] = [basePos[0], basePos[1], basePos[2]];
+        nextPos[axIdx] = roundNum(val, 4);
+        item.position_m = nextPos;
+        this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      });
+
+      const [sizeRow, sizeInputs] = mkTripletRow("Size", ["W", "D", "H"], 0.02, 5, "0.01", (axIdx, val) => {
+        const curDoc = this.activeDraft;
+        const item = curDoc?.apparatus?.[index];
+        if (!curDoc || !item) return;
+        const defs = APPARATUS_SOLVER_DEFAULTS[item.kind];
+        const baseSz = item.size_m ?? defs.size_m;
+        const nextSz: [number, number, number] = [baseSz[0], baseSz[1], baseSz[2]];
+        nextSz[axIdx] = roundNum(val, 4);
+        item.size_m = nextSz;
+        this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      });
+
+      const anglesRow = document.createElement("div");
+      anglesRow.className = "apparatus-angles-row";
+
+      const yawWrap = document.createElement("label");
+      yawWrap.className = "self-pin-off-item";
+      const yawLbl = document.createElement("span");
+      yawLbl.textContent = "Yaw°";
+      const yawInp = document.createElement("input");
+      yawInp.type = "number";
+      yawInp.className = "studio-input compact self-pin-off-inp";
+      yawInp.min = "-180";
+      yawInp.max = "180";
+      yawInp.step = "1";
+      yawInp.addEventListener("focus", () => this.beginDragEdit());
+      yawInp.addEventListener("input", () => {
+        const curDoc = this.activeDraft;
+        const item = curDoc?.apparatus?.[index];
+        if (!curDoc || !item) return;
+        const parsed = parseFloat(yawInp.value);
+        if (!Number.isFinite(parsed)) return;
+        item.yaw_deg = roundNum(Math.max(-180, Math.min(180, parsed)), 1);
+        this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      });
+      yawInp.addEventListener("change", () => this.commitDragEdit());
+      yawWrap.append(yawLbl, yawInp);
+      anglesRow.appendChild(yawWrap);
+
+      let slopeInp: HTMLInputElement | null = null;
+      if (app.kind === "slant_board") {
+        const slopeWrap = document.createElement("label");
+        slopeWrap.className = "self-pin-off-item";
+        const slopeLbl = document.createElement("span");
+        slopeLbl.textContent = "Slope°";
+        slopeInp = document.createElement("input");
+        slopeInp.type = "number";
+        slopeInp.className = "studio-input compact self-pin-off-inp";
+        slopeInp.min = "5";
+        slopeInp.max = "45";
+        slopeInp.step = "1";
+        slopeInp.addEventListener("focus", () => this.beginDragEdit());
+        slopeInp.addEventListener("input", () => {
+          const curDoc = this.activeDraft;
+          const item = curDoc?.apparatus?.[index];
+          if (!curDoc || !item || !slopeInp) return;
+          const parsed = parseFloat(slopeInp.value);
+          if (!Number.isFinite(parsed)) return;
+          item.slope_deg = roundNum(Math.max(5, Math.min(45, parsed)), 1);
+          this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+        });
+        slopeInp.addEventListener("change", () => this.commitDragEdit());
+        slopeWrap.append(slopeLbl, slopeInp);
+        anglesRow.appendChild(slopeWrap);
+      }
+
+      card.append(top, posRow, sizeRow, anglesRow);
+      host.appendChild(card);
+      this.apparatusCardRefs.push({
+        index,
+        idInput: idInp,
+        kindSelect: kindSel,
+        posInputs,
+        sizeInputs,
+        yawInput: yawInp,
+        slopeInput: slopeInp,
+      });
+    });
+  }
+
+  private syncApparatusSection(): void {
+    const doc = this.activeDraft;
+    if (!doc || !this.apparatusListHostEl) return;
+    const list = doc.apparatus ?? [];
+    const sig = list.length === 0 ? "none" : list.map((a) => `${a.id}:${a.kind}`).join("|");
+    if (sig !== this.apparatusSignature) {
+      this.apparatusSignature = sig;
+      this.renderApparatusCards();
+    }
+    for (const ref of this.apparatusCardRefs) {
+      const app = list[ref.index];
+      if (!app) continue;
+      const defs = APPARATUS_SOLVER_DEFAULTS[app.kind];
+      const pos = app.position_m ?? defs.position_m;
+      const sz = app.size_m ?? defs.size_m;
+      if (document.activeElement !== ref.idInput) ref.idInput.value = app.id;
+      if (document.activeElement !== ref.kindSelect) ref.kindSelect.value = app.kind;
+      for (let i = 0; i < 3; i++) {
+        if (document.activeElement !== ref.posInputs[i]) {
+          ref.posInputs[i].value = roundNum(pos[i], 3).toFixed(2);
+        }
+        if (document.activeElement !== ref.sizeInputs[i]) {
+          ref.sizeInputs[i].value = roundNum(sz[i], 3).toFixed(2);
+        }
+      }
+      if (document.activeElement !== ref.yawInput) {
+        ref.yawInput.value = String(roundNum(app.yaw_deg ?? 0, 1));
+      }
+      if (ref.slopeInput && document.activeElement !== ref.slopeInput) {
+        ref.slopeInput.value = String(roundNum(app.slope_deg ?? defs.slope_deg ?? 20, 1));
+      }
+    }
+  }
+
+  private mutateSurfacePin(
+    eff: SurfacePinEffector,
+    patch: (Partial<SurfacePinSpec> & { clearContact?: boolean; clearOffset?: boolean }) | null,
+    options: { pushUndo?: boolean; recomputeAnchors?: boolean; isAdd?: boolean } = {}
+  ): void {
+    const doc = this.activeDraft;
+    const kf = doc?.keyframes[this.selectedKfIndex];
+    if (!doc || !kf) return;
+    if (options.pushUndo ?? true) this.pushUndoSnapshot();
+    materializeKeyframeSurfacePins(doc);
+    const list = new Map<SurfacePinEffector, SurfacePinSpec>();
+    for (const sp of kf.surface_pins ?? []) {
+      const cloned = cloneSurfacePins([sp])?.[0];
+      if (cloned) list.set(sp.effector, cloned);
+    }
+
+    const applySingle = (
+      e: SurfacePinEffector,
+      p: (Partial<SurfacePinSpec> & { clearContact?: boolean; clearOffset?: boolean }) | null
+    ) => {
+      if (!p) {
+        list.delete(e);
+        return;
+      }
+      const prev = list.get(e);
+      const surface = p.surface ?? prev?.surface;
+      if (!surface) return;
+      if (isLeftLegPin(e)) {
+        for (const leg of LEFT_LEG_PINS) {
+          if (leg !== e) list.delete(leg as SurfacePinEffector);
+        }
+      } else if (isRightLegPin(e)) {
+        for (const leg of RIGHT_LEG_PINS) {
+          if (leg !== e) list.delete(leg as SurfacePinEffector);
+        }
+      }
+      const nextPin: SurfacePinSpec = {
+        effector: e,
+        surface,
+      };
+      const nextContact = p.clearContact ? undefined : (p.contact ?? prev?.contact);
+      if (nextContact !== undefined) nextPin.contact = nextContact;
+      if (!p.clearOffset) {
+        const nextOff = p.offset_m ?? prev?.offset_m;
+        if (nextOff !== undefined) {
+          nextPin.offset_m = [nextOff[0], nextOff[1], nextOff[2]];
+        }
+      }
+      const nextWeight = p.weight ?? prev?.weight;
+      if (nextWeight !== undefined) nextPin.weight = nextWeight;
+      list.set(e, nextPin);
+      clearConflictingPinsForSurface(doc, this.selectedKfIndex, e);
+    };
+
+    applySingle(eff, patch);
+    if (this.symmetryLock && eff !== "sit_bones") {
+      const mirEff = mirrorSideSuffix(eff) as SurfacePinEffector;
+      if (patch === null) {
+        applySingle(mirEff, null);
+      } else if (options.isAdd || list.has(mirEff)) {
+        const mirPatch: Partial<SurfacePinSpec> & { clearContact?: boolean; clearOffset?: boolean } = {
+          ...(patch.surface !== undefined ? { surface: patch.surface } : {}),
+          ...(patch.clearContact ? { clearContact: true } : patch.contact !== undefined ? { contact: patch.contact } : {}),
+          ...(patch.weight !== undefined ? { weight: patch.weight } : {}),
+          ...(patch.clearOffset
+            ? { clearOffset: true }
+            : patch.offset_m !== undefined
+              ? { offset_m: [-patch.offset_m[0], patch.offset_m[1], patch.offset_m[2]] }
+              : {}),
+        };
+        applySingle(mirEff, mirPatch);
+      }
+    }
+
+    kf.surface_pins = normalizeSurfacePins(list.values());
+    this.commitDraftUpdate({
+      recomputeAnchors: options.recomputeAnchors ?? true,
+      rebuildJoints: this.authoredOnly,
+      seekToSelectedKf: true,
+    });
+  }
+
+  private renderSurfacePinsList(): void {
+    const doc = this.activeDraft;
+    const host = this.surfacePinsListHostEl;
+    if (!doc || !host) return;
+    host.innerHTML = "";
+    this.surfacePinRowRefs = [];
+
+    const apparatuses = doc.apparatus ?? [];
+    if (apparatuses.length === 0) {
+      const hint = document.createElement("div");
+      hint.className = "pin-empty-hint";
+      hint.textContent = "Add an apparatus above to pin limbs to props.";
+      host.appendChild(hint);
+      return;
+    }
+
+    const activePins = normalizeSurfacePins(resolveKeyframeSurfacePins(doc, this.selectedKfIndex));
+    const activeMap = new Map<SurfacePinEffector, SurfacePinSpec>(activePins.map((p) => [p.effector, p]));
+
+    for (const sp of activePins) {
+      const row = document.createElement("div");
+      row.className = "self-pin-row active surface-pin-row";
+
+      const top = document.createElement("div");
+      top.className = "self-pin-top";
+
+      const lbl = document.createElement("span");
+      lbl.className = "dof-label self-pin-lbl";
+      lbl.textContent = SURFACE_PIN_EFFECTOR_LABELS[sp.effector];
+
+      const surfSel = document.createElement("select");
+      surfSel.className = "studio-select compact self-pin-select";
+      for (const app of apparatuses) {
+        const opt = document.createElement("option");
+        opt.value = app.id;
+        opt.textContent = `${app.id} (${APPARATUS_KIND_LABELS[app.kind]})`;
+        surfSel.appendChild(opt);
+      }
+
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "dof-reset";
+      clearBtn.textContent = "×";
+      clearBtn.title = `Remove surface pin for ${SURFACE_PIN_EFFECTOR_LABELS[sp.effector]}`;
+
+      const subEl = document.createElement("div");
+      subEl.className = "self-pin-sub";
+
+      const modeRow = document.createElement("div");
+      modeRow.className = "self-pin-mode-row";
+      const contactSel = document.createElement("select");
+      contactSel.className = "studio-select compact";
+      const autoOpt = document.createElement("option");
+      autoOpt.value = "";
+      autoOpt.textContent = "Auto";
+      contactSel.appendChild(autoOpt);
+      const validContacts = [...SURFACE_PIN_CONTACTS_FOR_EFFECTOR[sp.effector]];
+      if (sp.contact && !validContacts.includes(sp.contact)) validContacts.push(sp.contact);
+      for (const c of validContacts) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = SURFACE_PIN_CONTACT_LABELS[c];
+        contactSel.appendChild(opt);
+      }
+
+      const wSlider = document.createElement("input");
+      wSlider.type = "range";
+      wSlider.className = "dof-slider self-pin-weight";
+      wSlider.min = "0";
+      wSlider.max = "1";
+      wSlider.step = "0.05";
+      wSlider.value = String(sp.weight ?? 1.0);
+
+      const wValEl = document.createElement("span");
+      wValEl.className = "dof-val";
+      wValEl.textContent = (sp.weight ?? 1.0).toFixed(2);
+      modeRow.append(contactSel, wSlider, wValEl);
+
+      const offToggleRow = document.createElement("div");
+      offToggleRow.className = "surface-pin-offset-toggle";
+      const offToggleLbl = document.createElement("label");
+      offToggleLbl.className = "surface-pin-offset-label";
+      const customOffCheck = document.createElement("input");
+      customOffCheck.type = "checkbox";
+      const customOffText = document.createElement("span");
+      customOffText.textContent = "Custom Offset (m)";
+      offToggleLbl.append(customOffCheck, customOffText);
+      const offHintEl = document.createElement("span");
+      offHintEl.className = "surface-pin-hint";
+      offToggleRow.append(offToggleLbl, offHintEl);
+
+      const offRow = document.createElement("div");
+      offRow.className = "self-pin-offsets";
+      const offInputs: HTMLInputElement[] = [];
+      for (const axisLbl of ["X", "Y", "Z"]) {
+        const wrap = document.createElement("label");
+        wrap.className = "self-pin-off-item";
+        const ax = document.createElement("span");
+        ax.textContent = axisLbl;
+        const inp = document.createElement("input");
+        inp.type = "number";
+        inp.className = "studio-input compact self-pin-off-inp";
+        inp.min = "-2.5";
+        inp.max = "2.5";
+        inp.step = "0.01";
+        wrap.append(ax, inp);
+        offRow.appendChild(wrap);
+        offInputs.push(inp);
+      }
+      subEl.append(modeRow, offToggleRow, offRow);
+
+      surfSel.addEventListener("change", () => {
+        this.mutateSurfacePin(sp.effector, { surface: surfSel.value });
+      });
+      clearBtn.addEventListener("click", () => {
+        this.mutateSurfacePin(sp.effector, null);
+      });
+      contactSel.addEventListener("change", () => {
+        if (!contactSel.value) {
+          this.mutateSurfacePin(sp.effector, { clearContact: true });
+        } else {
+          this.mutateSurfacePin(sp.effector, { contact: contactSel.value as SurfacePinContact });
+        }
+      });
+      wSlider.addEventListener("pointerdown", () => this.beginDragEdit());
+      wSlider.addEventListener("input", () => {
+        this.mutateSurfacePin(
+          sp.effector,
+          { weight: parseFloat(wSlider.value) },
+          { pushUndo: false, recomputeAnchors: false }
+        );
+      });
+      wSlider.addEventListener("change", () => this.commitDragEdit());
+      customOffCheck.addEventListener("change", () => {
+        if (customOffCheck.checked) {
+          this.mutateSurfacePin(sp.effector, { offset_m: [0, 0, 0] });
+        } else {
+          this.mutateSurfacePin(sp.effector, { clearOffset: true });
+        }
+      });
+      for (const axIdx of [0, 1, 2] as const) {
+        const inp = offInputs[axIdx];
+        inp.addEventListener("focus", () => this.beginDragEdit());
+        inp.addEventListener("input", () => {
+          const curDoc = this.activeDraft;
+          if (!curDoc) return;
+          const parsed = parseFloat(inp.value);
+          if (!Number.isFinite(parsed)) return;
+          const curPin = resolveKeyframeSurfacePins(curDoc, this.selectedKfIndex).find(
+            (p) => p.effector === sp.effector
+          );
+          const baseOff = curPin?.offset_m ?? [0, 0, 0];
+          const nextOff: [number, number, number] = [baseOff[0], baseOff[1], baseOff[2]];
+          nextOff[axIdx] = roundNum(Math.max(-2.5, Math.min(2.5, parsed)), 4);
+          this.mutateSurfacePin(sp.effector, { offset_m: nextOff }, { pushUndo: false, recomputeAnchors: true });
+        });
+        inp.addEventListener("change", () => this.commitDragEdit());
+      }
+
+      top.append(lbl, surfSel, clearBtn);
+      row.append(top, subEl);
+      host.appendChild(row);
+      this.surfacePinRowRefs.push({
+        effector: sp.effector,
+        rowEl: row,
+        surfaceSelect: surfSel,
+        contactSelect: contactSel,
+        weightSlider: wSlider,
+        weightValEl: wValEl,
+        customOffsetCheck: customOffCheck,
+        offsetHintEl: offHintEl,
+        offsetRowEl: offRow,
+        offsetInputs: offInputs as [HTMLInputElement, HTMLInputElement, HTMLInputElement],
+      });
+    }
+
+    const unpinned = SURFACE_PIN_EFFECTORS.filter((eff) => !activeMap.has(eff));
+    if (unpinned.length > 0) {
+      const addRow = document.createElement("div");
+      addRow.className = "surface-pin-add-row";
+
+      const effSel = document.createElement("select");
+      effSel.className = "studio-select compact surface-pin-eff-select";
+      for (const eff of unpinned) {
+        const opt = document.createElement("option");
+        opt.value = eff;
+        opt.textContent = SURFACE_PIN_EFFECTOR_LABELS[eff];
+        effSel.appendChild(opt);
+      }
+
+      const appSel = document.createElement("select");
+      appSel.className = "studio-select compact surface-pin-app-select";
+      for (const app of apparatuses) {
+        const opt = document.createElement("option");
+        opt.value = app.id;
+        opt.textContent = app.id;
+        appSel.appendChild(opt);
+      }
+
+      const addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "btn-apply-pins";
+      addBtn.textContent = "+ Pin";
+      addBtn.title = "Pin selected effector to selected apparatus on this keyframe";
+      addBtn.addEventListener("click", () => {
+        this.mutateSurfacePin(effSel.value as SurfacePinEffector, { surface: appSel.value }, { isAdd: true });
+      });
+
+      addRow.append(effSel, appSel, addBtn);
+      host.appendChild(addRow);
+    }
+  }
+
+  private syncSurfacePinsSection(): void {
+    const doc = this.activeDraft;
+    if (!doc || !this.surfacePinsListHostEl) return;
+    const appIds = (doc.apparatus ?? []).map((a) => a.id).join(",");
+    const activePins = normalizeSurfacePins(resolveKeyframeSurfacePins(doc, this.selectedKfIndex));
+    const sig = `${appIds}::${activePins.map((p) => p.effector).join(",")}`;
+    if (sig !== this.surfacePinsSignature) {
+      this.surfacePinsSignature = sig;
+      this.renderSurfacePinsList();
+    }
+    const byEff = new Map<SurfacePinEffector, SurfacePinSpec>(activePins.map((p) => [p.effector, p]));
+    for (const ref of this.surfacePinRowRefs) {
+      const sp = byEff.get(ref.effector);
+      if (!sp) continue;
+      if (document.activeElement !== ref.surfaceSelect) ref.surfaceSelect.value = sp.surface;
+      if (document.activeElement !== ref.contactSelect) ref.contactSelect.value = sp.contact ?? "";
+      const w = sp.weight ?? 1.0;
+      ref.weightSlider.value = String(w);
+      ref.weightValEl.textContent = w.toFixed(2);
+      const hasOff = sp.offset_m !== undefined;
+      ref.customOffsetCheck.checked = hasOff;
+      ref.offsetHintEl.textContent = hasOff ? "Local [X, Y, Z]" : "Auto-project / glide";
+      ref.offsetRowEl.hidden = !hasOff;
+      if (hasOff && sp.offset_m) {
+        for (let i = 0; i < 3; i++) {
+          if (document.activeElement !== ref.offsetInputs[i]) {
+            ref.offsetInputs[i].value = roundNum(sp.offset_m[i], 3).toFixed(3);
+          }
+        }
+      }
+    }
   }
 
   private syncAsymmetryHint(): void {
