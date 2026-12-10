@@ -32,6 +32,18 @@ export interface MotionPhase {
   dofs: Record<string, number>;
 }
 
+export type MotionCategory =
+  | "strength"
+  | "cars"
+  | "pails_rails"
+  | "mobility"
+  | "locomotion"
+  | "articulation";
+
+export type MotionDifficulty = "foundational" | "intermediate" | "advanced";
+
+export type MotionProp = "none" | "barbell" | "trx";
+
 export interface MotionEntry {
   id: string;
   name: string;
@@ -40,6 +52,13 @@ export interface MotionEntry {
   fps: number;
   duration_s: number;
   loop: boolean;
+  ground_contact?: string;
+  category?: MotionCategory;
+  equipment?: string[];
+  focus?: string[];
+  difficulty?: MotionDifficulty;
+  tags?: string[];
+  prop?: MotionProp;
   recommended_views: CameraPreset[];
   muscles: MuscleActivation;
   phases: MotionPhase[];
@@ -66,6 +85,7 @@ export interface FrameState {
 export interface MovementViewerOptions {
   showFloor?: boolean;
   showGrid?: boolean;
+  showProps?: boolean;
   backgroundColor?: string | number | null;
   initialPreset?: CameraPreset;
   autoPlay?: boolean;
@@ -84,6 +104,11 @@ const REST_MUSCLE_COLOR = new THREE.Color(0xb5aba6);
 const PRIMARY_MUSCLE_COLOR = new THREE.Color(0xf96348);
 const SECONDARY_MUSCLE_COLOR = new THREE.Color(0xf5b642);
 const BLACK = new THREE.Color(0x000000);
+const X_AXIS = new THREE.Vector3(1, 0, 0);
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
+const TRX_ANCHOR_L = new THREE.Vector3(0.16, 2.40, 1.35);
+const TRX_ANCHOR_R = new THREE.Vector3(-0.16, 2.40, 1.35);
 
 /**
  * Self-contained 3D movement viewer designed for standalone use and thin Fable/WebView bindings.
@@ -113,9 +138,21 @@ export class MovementViewer {
   private floorMesh: THREE.Mesh | null = null;
   private shadowFloorMesh: THREE.Mesh | null = null;
   private gridHelper: THREE.GridHelper | null = null;
+  private propGroup = new THREE.Group();
+  private barbellGroup: THREE.Group | null = null;
+  private trxGroup: THREE.Group | null = null;
+  private trxStrapL: THREE.Mesh | null = null;
+  private trxStrapR: THREE.Mesh | null = null;
+  private trxHandleL: THREE.Mesh | null = null;
+  private trxHandleR: THREE.Mesh | null = null;
+  private handBoneL: THREE.Object3D | null = null;
+  private handBoneR: THREE.Object3D | null = null;
+  private middleBoneL: THREE.Object3D | null = null;
+  private middleBoneR: THREE.Object3D | null = null;
 
   private playing = true;
   private speed = 1.0;
+  private showProps = true;
   private autoMuscleHighlight = true;
   private manualPrimary = new Set<string>();
   private manualSecondary = new Set<string>();
@@ -166,8 +203,11 @@ export class MovementViewer {
 
     this.setCameraPreset(options.initialPreset ?? "three_quarter", true);
     this.setupStudioEnvironment();
+    this.setupProps();
+    this.scene.add(this.propGroup);
     this.setFloorVisible(options.showFloor ?? true);
     this.setGridVisible(options.showGrid ?? true);
+    this.setPropsVisible(options.showProps ?? true);
 
     this.resizeObserver = new ResizeObserver(() => this.handleResize());
     this.resizeObserver.observe(container);
@@ -394,6 +434,10 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
     this.currentRoot = gltf.scene;
     this.scene.add(this.currentRoot);
+    this.handBoneL = this.currentRoot.getObjectByName("hand_L") ?? null;
+    this.handBoneR = this.currentRoot.getObjectByName("hand_R") ?? null;
+    this.middleBoneL = this.currentRoot.getObjectByName("middle_01_L") ?? null;
+    this.middleBoneR = this.currentRoot.getObjectByName("middle_01_R") ?? null;
 
     this.currentRoot.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
@@ -428,11 +472,144 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     }
 
     this.currentMotion = entry;
+    if (this.mixer) {
+      this.mixer.update(0);
+    }
+    this.updateProps();
     if (entry.recommended_views.length > 0) {
       this.setCameraPreset(entry.recommended_views[0]);
     }
     this.emitFrameState();
     return entry;
+  }
+
+  private setupProps(): void {
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xa4aebc, roughness: 0.36, metalness: 0.68 });
+    const collarMat = new THREE.MeshStandardMaterial({ color: 0x5c6674, roughness: 0.48, metalness: 0.55 });
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0x252d3b, roughness: 0.85, metalness: 0.1 });
+
+    const barGroup = new THREE.Group();
+    const shaftGeo = new THREE.CylinderGeometry(0.014, 0.014, 2.0, 24);
+    shaftGeo.rotateZ(Math.PI / 2);
+    const shaft = new THREE.Mesh(shaftGeo, steelMat);
+    shaft.castShadow = true;
+    barGroup.add(shaft);
+
+    const collarGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.036, 20);
+    collarGeo.rotateZ(Math.PI / 2);
+    const plateGeo = new THREE.CylinderGeometry(0.195, 0.195, 0.034, 32);
+    plateGeo.rotateZ(Math.PI / 2);
+    for (const sign of [-1, 1]) {
+      const collar = new THREE.Mesh(collarGeo, collarMat);
+      collar.position.x = sign * 0.58;
+      collar.castShadow = true;
+      barGroup.add(collar);
+
+      const plate = new THREE.Mesh(plateGeo, plateMat);
+      plate.position.x = sign * 0.65;
+      plate.castShadow = true;
+      plate.receiveShadow = true;
+      barGroup.add(plate);
+    }
+    barGroup.visible = false;
+    this.barbellGroup = barGroup;
+    this.propGroup.add(barGroup);
+
+    const strapMat = new THREE.MeshStandardMaterial({ color: 0x2f3747, roughness: 0.82, metalness: 0.08 });
+    const handleMat = new THREE.MeshStandardMaterial({ color: 0xf5b642, roughness: 0.55, metalness: 0.15 });
+    const trx = new THREE.Group();
+
+    const anchorBeamGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.64, 16);
+    anchorBeamGeo.rotateZ(Math.PI / 2);
+    const anchorBeam = new THREE.Mesh(anchorBeamGeo, collarMat);
+    anchorBeam.position.set(0, TRX_ANCHOR_L.y, TRX_ANCHOR_L.z);
+    trx.add(anchorBeam);
+
+    const strapGeo = new THREE.CylinderGeometry(0.010, 0.010, 1.0, 12);
+    this.trxStrapL = new THREE.Mesh(strapGeo, strapMat);
+    this.trxStrapR = new THREE.Mesh(strapGeo, strapMat);
+    this.trxStrapL.castShadow = true;
+    this.trxStrapR.castShadow = true;
+    trx.add(this.trxStrapL, this.trxStrapR);
+
+    const handleGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.13, 16);
+    handleGeo.rotateZ(Math.PI / 2);
+    this.trxHandleL = new THREE.Mesh(handleGeo, handleMat);
+    this.trxHandleR = new THREE.Mesh(handleGeo, handleMat);
+    this.trxHandleL.castShadow = true;
+    this.trxHandleR.castShadow = true;
+    trx.add(this.trxHandleL, this.trxHandleR);
+
+    trx.visible = false;
+    this.trxGroup = trx;
+    this.propGroup.add(trx);
+  }
+
+  private getPalmGripCenter(handBone: THREE.Object3D, midBone: THREE.Object3D | null, out: THREE.Vector3): THREE.Vector3 {
+    handBone.getWorldPosition(out);
+    if (midBone) {
+      const midPos = new THREE.Vector3();
+      midBone.getWorldPosition(midPos);
+      out.lerp(midPos, 0.55);
+    }
+    return out;
+  }
+
+  private updateProps(): void {
+    const propKind: MotionProp = this.currentMotion?.prop ?? "none";
+    const visible = this.showProps && propKind !== "none" && !!this.currentRoot && !!this.handBoneL && !!this.handBoneR;
+    if (!visible) {
+      if (this.barbellGroup) this.barbellGroup.visible = false;
+      if (this.trxGroup) this.trxGroup.visible = false;
+      return;
+    }
+
+    this.currentRoot!.updateWorldMatrix(true, true);
+    const gripL = this.getPalmGripCenter(this.handBoneL!, this.middleBoneL, new THREE.Vector3());
+    const gripR = this.getPalmGripCenter(this.handBoneR!, this.middleBoneR, new THREE.Vector3());
+
+    if (propKind === "barbell" && this.barbellGroup) {
+      if (this.trxGroup) this.trxGroup.visible = false;
+      const axis = gripL.clone().sub(gripR);
+      if (axis.lengthSq() > 1e-6) {
+        axis.normalize();
+        this.barbellGroup.position.copy(gripL).add(gripR).multiplyScalar(0.5);
+        this.barbellGroup.quaternion.setFromUnitVectors(X_AXIS, axis);
+        this.barbellGroup.visible = true;
+      } else {
+        this.barbellGroup.visible = false;
+      }
+      return;
+    }
+
+    if (propKind === "trx" && this.trxGroup && this.trxStrapL && this.trxStrapR && this.trxHandleL && this.trxHandleR) {
+      if (this.barbellGroup) this.barbellGroup.visible = false;
+      this.trxGroup.visible = true;
+
+      const updateStrap = (
+        anchor: THREE.Vector3,
+        grip: THREE.Vector3,
+        handBone: THREE.Object3D,
+        strap: THREE.Mesh,
+        handle: THREE.Mesh
+      ): void => {
+        const diff = anchor.clone().sub(grip);
+        const len = Math.max(0.05, diff.length());
+        const dir = diff.normalize();
+        strap.position.copy(grip).add(anchor).multiplyScalar(0.5);
+        strap.scale.set(1, len, 1);
+        strap.quaternion.setFromUnitVectors(Y_AXIS, dir);
+
+        const qHand = new THREE.Quaternion();
+        handBone.getWorldQuaternion(qHand);
+        const radialAxis = Z_AXIS.clone().applyQuaternion(qHand).normalize();
+        handle.position.copy(grip);
+        handle.quaternion.setFromUnitVectors(X_AXIS, radialAxis);
+      };
+
+      updateStrap(TRX_ANCHOR_L, gripL, this.handBoneL!, this.trxStrapL, this.trxHandleL);
+      updateStrap(TRX_ANCHOR_R, gripR, this.handBoneR!, this.trxStrapR, this.trxHandleR);
+    }
   }
 
   public setCameraPreset(preset: CameraPreset, immediate = false): void {
@@ -471,6 +648,11 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     if (this.gridHelper) this.gridHelper.visible = visible;
   }
 
+  public setPropsVisible(visible: boolean): void {
+    this.showProps = visible;
+    this.updateProps();
+  }
+
   public play(): void {
     this.playing = true;
     if (this.action) this.action.paused = false;
@@ -496,6 +678,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     const clamped = Math.max(0, Math.min(this.currentMotion.duration_s, timeSeconds));
     this.action.time = clamped;
     this.mixer.update(0);
+    this.updateProps();
     this.emitFrameState();
   }
 
@@ -645,6 +828,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       this.camera.lookAt(this.controls.target);
     }
     this.emitFrameState();
+    this.updateProps();
     this.renderer.render(this.scene, this.camera);
   };
 
@@ -669,6 +853,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     if (this.currentRoot) {
       this.disposeObjectSubtree(this.currentRoot);
     }
+    this.disposeObjectSubtree(this.propGroup);
     if (this.floorMesh) {
       this.floorMesh.geometry.dispose();
       (this.floorMesh.material as THREE.Material).dispose();

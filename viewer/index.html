@@ -3,21 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>anatomy-rig — Interactive Movement Viewer</title>
+    <title>anatomy-rig — Interactive Movement Library</title>
   </head>
   <body>
     <div id="app">
       <header class="topbar">
-        <div class="brand">
-          <span class="dot"></span>
-          <strong>anatomy-rig</strong>
-          <span class="tag">v2.0 · 90-Bone Rig</span>
+        <div class="topbar-left">
+          <button id="btn-toggle-library" class="btn active" type="button" title="Toggle exercise library">
+            Library
+          </button>
+          <div class="brand">
+            <span class="dot"></span>
+            <strong>anatomy-rig</strong>
+            <span class="tag">v2.0 · 90-Bone Rig</span>
+          </div>
+          <div class="active-motion-summary">
+            <span id="active-motion-title" class="active-motion-title">Loading…</span>
+            <div id="active-motion-badges" class="active-motion-badges"></div>
+          </div>
         </div>
-        <div class="motion-picker" id="motion-picker"></div>
-        <div class="camera-presets" id="camera-presets"></div>
+        <div class="topbar-right">
+          <button id="btn-toggle-props" class="btn active" type="button" hidden title="Toggle Barbell / TRX prop">
+            Props
+          </button>
+          <div class="camera-presets" id="camera-presets"></div>
+        </div>
       </header>
 
-      <main class="workspace">
+      <main id="workspace" class="workspace">
+        <aside id="library-panel" class="library-panel" aria-label="Movement Library">
+          <div class="panel-header">
+            <h2>Exercise Library</h2>
+            <span id="library-count" class="count-pill">0</span>
+          </div>
+
+          <div class="library-filters">
+            <input
+              id="library-search"
+              class="library-search"
+              type="search"
+              placeholder="Search exercises, joints, CARs…"
+              aria-label="Search exercises"
+            />
+            <div class="filter-section">
+              <span class="filter-label">Category</span>
+              <div id="category-chips" class="chip-row"></div>
+            </div>
+            <div class="filter-section">
+              <span class="filter-label">Equipment</span>
+              <div id="equipment-chips" class="chip-row"></div>
+            </div>
+          </div>
+
+          <div id="library-list" class="library-list"></div>
+        </aside>
+
         <section class="stage-wrap">
           <div id="canvas-host" class="canvas-host"></div>
 

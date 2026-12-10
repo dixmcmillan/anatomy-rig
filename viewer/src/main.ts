@@ -1,5 +1,12 @@
 import "./style.css";
-import { CameraPreset, MotionEntry, MotionManifest, MovementViewer, MuscleZoneSpec } from "./viewer";
+import {
+  CameraPreset,
+  MotionCategory,
+  MotionEntry,
+  MotionManifest,
+  MovementViewer,
+  MuscleZoneSpec,
+} from "./viewer";
 
 type MuscleFilterMode = "active" | "all";
 
@@ -10,6 +17,36 @@ const MUSCLE_GROUP_ORDER = [
   "Hips & Thighs",
   "Lower Leg & Foot",
 ];
+
+const CATEGORY_FILTERS: { id: "all" | MotionCategory; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "strength", label: "Strength" },
+  { id: "cars", label: "CARs" },
+  { id: "pails_rails", label: "PAILs / RAILs" },
+  { id: "mobility", label: "Mobility" },
+  { id: "locomotion", label: "Flow" },
+  { id: "articulation", label: "Articulation" },
+];
+
+const CATEGORY_LABELS: Record<string, string> = {
+  strength: "Strength",
+  cars: "CARs",
+  pails_rails: "PAILs / RAILs",
+  mobility: "Mobility",
+  locomotion: "Flow",
+  articulation: "Articulation",
+};
+
+const EQUIPMENT_LABELS: Record<string, string> = {
+  bodyweight: "Bodyweight",
+  barbell: "Barbell",
+  trx: "TRX",
+  floor: "Floor",
+};
+
+function formatEquipment(eq: string): string {
+  return EQUIPMENT_LABELS[eq] ?? eq.charAt(0).toUpperCase() + eq.slice(1);
+}
 
 function getOrderedGroupNames(zones: MuscleZoneSpec[]): string[] {
   const present = new Set(zones.map((mz) => mz.group ?? "Other"));
@@ -40,9 +77,25 @@ const PRESETS: { id: CameraPreset; label: string }[] = [
 
 const SPEEDS = [0.25, 0.5, 1.0, 1.25];
 
+function makeBadge(text: string, extraClass?: string): HTMLSpanElement {
+  const span = document.createElement("span");
+  span.className = extraClass ? `badge ${extraClass}` : "badge";
+  span.textContent = text;
+  return span;
+}
+
 async function init(): Promise<void> {
   const host = document.getElementById("canvas-host")!;
-  const motionPicker = document.getElementById("motion-picker")!;
+  const workspaceEl = document.getElementById("workspace")!;
+  const btnToggleLibrary = document.getElementById("btn-toggle-library") as HTMLButtonElement;
+  const btnToggleProps = document.getElementById("btn-toggle-props") as HTMLButtonElement;
+  const activeMotionTitle = document.getElementById("active-motion-title")!;
+  const activeMotionBadges = document.getElementById("active-motion-badges")!;
+  const libraryCountEl = document.getElementById("library-count")!;
+  const librarySearch = document.getElementById("library-search") as HTMLInputElement;
+  const categoryChipsEl = document.getElementById("category-chips")!;
+  const equipmentChipsEl = document.getElementById("equipment-chips")!;
+  const libraryListEl = document.getElementById("library-list")!;
   const cameraPresetsEl = document.getElementById("camera-presets")!;
   const speedGroup = document.getElementById("speed-group")!;
   const btnPlay = document.getElementById("btn-play") as HTMLButtonElement;
@@ -67,6 +120,18 @@ async function init(): Promise<void> {
     cueText.textContent = `Run "make build" from the repository root first. (${String(err)})`;
     return;
   }
+
+  let propsVisible = true;
+  btnToggleLibrary.addEventListener("click", () => {
+    const collapsed = workspaceEl.classList.toggle("library-collapsed");
+    btnToggleLibrary.classList.toggle("active", !collapsed);
+  });
+
+  btnToggleProps.addEventListener("click", () => {
+    propsVisible = !propsVisible;
+    viewer.setPropsVisible(propsVisible);
+    btnToggleProps.classList.toggle("active", propsVisible);
+  });
 
   // Render camera preset buttons
   for (const p of PRESETS) {
@@ -346,20 +411,155 @@ async function init(): Promise<void> {
     scrubbing = false;
   });
 
-  async function selectMotion(entry: MotionEntry): Promise<void> {
-    motionPicker.querySelectorAll(".btn").forEach((b) => {
-      b.classList.toggle("active", (b as HTMLButtonElement).dataset.motionId === entry.id);
+  // Library state & selection
+  let selectedCategory: "all" | MotionCategory = "all";
+  let selectedEquipment = "all";
+  let searchQuery = "";
+  let activeMotionId = "";
+
+  const exerciseCards = new Map<string, HTMLButtonElement>();
+  for (const m of manifest.motions) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "exercise-card";
+    card.dataset.motionId = m.id;
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "exercise-title";
+    titleEl.textContent = m.name;
+
+    const descEl = document.createElement("div");
+    descEl.className = "exercise-desc";
+    descEl.textContent = m.description;
+
+    const badgeRow = document.createElement("div");
+    badgeRow.className = "badge-row";
+    const cat = m.category ?? "mobility";
+    badgeRow.appendChild(makeBadge(CATEGORY_LABELS[cat] ?? cat, `cat-${cat}`));
+    for (const eq of m.equipment ?? ["bodyweight"]) {
+      badgeRow.appendChild(makeBadge(formatEquipment(eq)));
+    }
+
+    card.append(titleEl, descEl, badgeRow);
+    card.addEventListener("click", () => void selectMotion(m));
+    exerciseCards.set(m.id, card);
+  }
+
+  function renderLibrary(): void {
+    const q = searchQuery.trim().toLowerCase();
+    const matches = manifest.motions.filter((m) => {
+      const cat = m.category ?? "mobility";
+      if (selectedCategory !== "all" && cat !== selectedCategory) return false;
+      const eqs = m.equipment ?? ["bodyweight"];
+      if (selectedEquipment !== "all" && !eqs.includes(selectedEquipment)) return false;
+      if (q) {
+        const haystack = [
+          m.name,
+          m.description,
+          cat,
+          CATEGORY_LABELS[cat] ?? "",
+          ...eqs,
+          ...(m.focus ?? []),
+          ...(m.tags ?? []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
     });
+
+    libraryCountEl.textContent =
+      matches.length === manifest.motions.length
+        ? String(manifest.motions.length)
+        : `${matches.length}/${manifest.motions.length}`;
+
+    if (matches.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "muscle-empty-hint";
+      empty.textContent = "No movements match the current filters.";
+      libraryListEl.replaceChildren(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const m of matches) {
+      const card = exerciseCards.get(m.id)!;
+      card.classList.toggle("active", m.id === activeMotionId);
+      frag.appendChild(card);
+    }
+    libraryListEl.replaceChildren(frag);
+  }
+
+  // Category chips
+  for (const c of CATEGORY_FILTERS) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = c.id === "all" ? "chip active" : "chip";
+    chip.textContent = c.label;
+    chip.addEventListener("click", () => {
+      selectedCategory = c.id;
+      categoryChipsEl.querySelectorAll(".chip").forEach((el) => el.classList.remove("active"));
+      chip.classList.add("active");
+      renderLibrary();
+    });
+    categoryChipsEl.appendChild(chip);
+  }
+
+  // Equipment chips
+  const presentEquipment = new Set<string>();
+  for (const m of manifest.motions) {
+    for (const eq of m.equipment ?? ["bodyweight"]) {
+      presentEquipment.add(eq);
+    }
+  }
+  const orderedEquip = ["bodyweight", "barbell", "trx", "floor"].filter((eq) => presentEquipment.has(eq));
+  for (const eq of presentEquipment) {
+    if (!orderedEquip.includes(eq)) orderedEquip.push(eq);
+  }
+  for (const eq of ["all", ...orderedEquip]) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = eq === "all" ? "chip active" : "chip";
+    chip.textContent = eq === "all" ? "All" : formatEquipment(eq);
+    chip.addEventListener("click", () => {
+      selectedEquipment = eq;
+      equipmentChipsEl.querySelectorAll(".chip").forEach((el) => el.classList.remove("active"));
+      chip.classList.add("active");
+      renderLibrary();
+    });
+    equipmentChipsEl.appendChild(chip);
+  }
+
+  librarySearch.addEventListener("input", () => {
+    searchQuery = librarySearch.value;
+    renderLibrary();
+  });
+
+  async function selectMotion(entry: MotionEntry): Promise<void> {
+    activeMotionId = entry.id;
+    renderLibrary();
+
+    activeMotionTitle.textContent = entry.name;
+    const cat = entry.category ?? "mobility";
+    const badges: HTMLSpanElement[] = [makeBadge(CATEGORY_LABELS[cat] ?? cat, `cat-${cat}`)];
+    for (const eq of entry.equipment ?? ["bodyweight"]) {
+      badges.push(makeBadge(formatEquipment(eq)));
+    }
+    activeMotionBadges.replaceChildren(...badges);
+
+    const hasProp = (entry.prop ?? "none") !== "none";
+    btnToggleProps.hidden = !hasProp;
+    btnToggleProps.textContent = entry.prop === "trx" ? "TRX Straps" : "Barbell";
+
     const loaded = await viewer.loadMotion(entry.id);
     scrubber.max = String(loaded.duration_s);
 
-    // Highlight first recommended camera preset button
     const defaultPreset = loaded.recommended_views[0] ?? "three_quarter";
     cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
       b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === defaultPreset);
     });
 
-    // Phase quick-jump markers
     phaseMarkersEl.innerHTML = "";
     for (const ph of loaded.phases) {
       if (!ph.label) continue;
@@ -375,16 +575,7 @@ async function init(): Promise<void> {
     }
   }
 
-  // Render motion picker buttons
-  for (const m of manifest.motions) {
-    const btn = document.createElement("button");
-    btn.className = "btn";
-    btn.type = "button";
-    btn.textContent = m.name;
-    btn.dataset.motionId = m.id;
-    btn.addEventListener("click", () => void selectMotion(m));
-    motionPicker.appendChild(btn);
-  }
+  renderLibrary();
 
   // Live HUD updates
   viewer.onFrame((state) => {

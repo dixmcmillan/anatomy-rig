@@ -35,7 +35,8 @@ export type ViewerCommand =
   | { channel: string; type: "command"; id?: string; command: "toggleManualMuscle"; payload: { muscleId: string } }
   | { channel: string; type: "command"; id?: string; command: "clearManualMuscles" }
   | { channel: string; type: "command"; id?: string; command: "setFloorVisible"; payload: { visible: boolean } }
-  | { channel: string; type: "command"; id?: string; command: "setGridVisible"; payload: { visible: boolean } };
+  | { channel: string; type: "command"; id?: string; command: "setGridVisible"; payload: { visible: boolean } }
+  | { channel: string; type: "command"; id?: string; command: "setPropsVisible"; payload: { visible: boolean } };
 
 export type ViewerEvent =
   | { channel: string; type: "event"; event: "frame"; payload: FrameState }
@@ -168,6 +169,10 @@ export function attachPostMessageBridge(
           break;
         case "setGridVisible":
           viewer.setGridVisible(requirePayload(data.payload, data.command).visible);
+          post({ channel, type: "event", event: "ack", id: data.id, command: data.command });
+          break;
+        case "setPropsVisible":
+          viewer.setPropsVisible(requirePayload(data.payload, data.command).visible);
           post({ channel, type: "event", event: "ack", id: data.id, command: data.command });
           break;
         default: {
