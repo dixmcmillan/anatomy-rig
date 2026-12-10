@@ -212,10 +212,12 @@ def solve_leg_ik(
     bone_r_world: dict[str, Matrix] | None = None,
     closed_fem_twist_rad: float = 0.0,
     tib_rad: float = 0.0,
+    plane_normal: Vector | None = None,
 ) -> None:
     """Analytical 2-bone leg IK locking ankle/foot-roll while splitting thigh twist and preserving forefoot contact."""
+    plane_n = plane_normal.normalized() if plane_normal is not None else Vector((0.0, 0.0, 1.0))
     R_roll = R_roll if R_roll is not None else Matrix.Identity(3)
-    foot_left = foot_left if foot_left is not None else Vector((0.0, 0.0, 1.0)).cross(foot_fwd).normalized()
+    foot_left = foot_left if foot_left is not None else plane_n.cross(foot_fwd).normalized()
     bone_r_world = bone_r_world or {}
     sx = 1.0 if side == "L" else -1.0
 
@@ -277,7 +279,7 @@ def solve_leg_ik(
     _set_bone_world_rel(shin_pb, r_thigh_world_actual, r_shin_world_actual)
 
     # Hindfoot preserves authored subtalar inversion while overriding sagittal pitch with R_roll
-    r_yaw = orthonormal_world_delta(Vector((0.0, 0.0, -1.0)), foot_fwd)
+    r_yaw = orthonormal_world_delta(-plane_n, foot_fwd)
     r_subtalar = bone_r_world.get(f"hindfoot_{side}_subtalar", Matrix.Identity(3))
     r_hindfoot_world = R_roll @ r_yaw @ r_subtalar
     _set_bone_world_rel(hindfoot_pb, r_shin_world_actual, r_hindfoot_world)
@@ -497,6 +499,71 @@ def solve_heel_ik(
     _set_bone_world_rel(shin_pb, r_thigh_world_actual, r_shin_world)
 
 
+def solve_instep_ik(
+    arm_obj: bpy.types.Object,
+    side: str,
+    ankle_target: Vector,
+    back_dir: Vector,
+    pelvis_world_rot: Matrix,
+    plane_normal: Vector | None = None,
+    tib_rad: float = 0.0,
+) -> None:
+    """Analytical 2-bone leg IK placing dorsal midfoot/instep down onto a bench/box."""
+    sx = 1.0 if side == "L" else -1.0
+    n = plane_normal.normalized() if plane_normal is not None else Vector((0.0, 0.0, 1.0))
+    thigh_pb = arm_obj.pose.bones[f"thigh_{side}"]
+    thigh_twist_pb = arm_obj.pose.bones[f"thigh_twist_{side}"]
+    shin_pb = arm_obj.pose.bones[f"shin_{side}"]
+    hindfoot_pb = arm_obj.pose.bones[f"hindfoot_{side}"]
+    midfoot_pb = arm_obj.pose.bones[f"midfoot_{side}"]
+    forefoot_pb = arm_obj.pose.bones[f"forefoot_{side}"]
+
+    hip_pos = thigh_pb.head.copy()
+    l1 = (thigh_twist_pb.bone.tail_local - thigh_pb.bone.head_local).length
+    l2 = (shin_pb.bone.tail_local - shin_pb.bone.head_local).length
+
+    delta = ankle_target - hip_pos
+    dist = delta.length
+    if dist < 1e-5:
+        return
+    min_d = abs(l1 - l2) + 0.005
+    max_d = l1 + l2 - 0.001
+    d_clamped = max(min_d, min(max_d, dist))
+    u = delta / dist
+
+    b_horiz = back_dir - n * back_dir.dot(n)
+    b_horiz = b_horiz.normalized() if b_horiz.length > 1e-4 else Vector((0.0, 1.0, 0.0))
+    pole = ((-b_horiz) * 0.78 - n * 0.625).normalized()
+    v = pole - u * pole.dot(u)
+    if v.length < 1e-4:
+        v = Vector((0.0, -1.0, 0.0)) - u * (-u.y)
+    v.normalize()
+
+    a = (l1 * l1 - l2 * l2 + d_clamped * d_clamped) / (2.0 * d_clamped)
+    h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    knee_pos = hip_pos + u * a + v * h
+
+    r_thigh_world_actual = _solve_thigh_ik_from_plane(
+        arm_obj, side, hip_pos, knee_pos, v, pelvis_world_rot, 0.0
+    )
+    r_shin_world = orthonormal_world_delta(ankle_target - knee_pos, v)
+    if abs(tib_rad) > 1e-6:
+        shin_axis_up = (knee_pos - ankle_target).normalized()
+        r_shin_world = Matrix.Rotation(tib_rad * sx, 3, shin_axis_up) @ r_shin_world
+    _set_bone_world_rel(shin_pb, r_thigh_world_actual, r_shin_world)
+
+    fwd_front = -b_horiz
+    foot_left = n.cross(fwd_front).normalized()
+    r_flat = orthonormal_world_delta(-n, fwd_front)
+    r_hindfoot_world = Matrix.Rotation(math.radians(156.0), 3, foot_left) @ r_flat
+    _set_bone_world_rel(hindfoot_pb, r_shin_world, r_hindfoot_world)
+    midfoot_pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+    forefoot_pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+    for ti in range(1, 6):
+        arm_obj.pose.bones[f"toe_{ti}_01_{side}"].rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+        arm_obj.pose.bones[f"toe_{ti}_02_{side}"].rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+
+
 def solve_shin_ik(
     arm_obj: bpy.types.Object,
     side: str,
@@ -567,6 +634,71 @@ def solve_shin_ik(
     if abs(tib_rad) > 1e-6:
         r_shin_world = Matrix.Rotation(tib_rad * sx, 3, -d_shin) @ r_shin_world
     _set_bone_world_rel(shin_pb, r_thigh_world_actual, r_shin_world)
+
+
+def solve_instep_ik(
+    arm_obj: bpy.types.Object,
+    side: str,
+    ankle_target: Vector,
+    back_dir: Vector,
+    pelvis_world_rot: Matrix,
+    plane_normal: Vector | None = None,
+    tib_rad: float = 0.0,
+) -> None:
+    """Analytical 2-bone leg IK placing dorsal midfoot/instep down onto a bench/box."""
+    sx = 1.0 if side == "L" else -1.0
+    n = plane_normal.normalized() if plane_normal is not None else Vector((0.0, 0.0, 1.0))
+    thigh_pb = arm_obj.pose.bones[f"thigh_{side}"]
+    thigh_twist_pb = arm_obj.pose.bones[f"thigh_twist_{side}"]
+    shin_pb = arm_obj.pose.bones[f"shin_{side}"]
+    hindfoot_pb = arm_obj.pose.bones[f"hindfoot_{side}"]
+    midfoot_pb = arm_obj.pose.bones[f"midfoot_{side}"]
+    forefoot_pb = arm_obj.pose.bones[f"forefoot_{side}"]
+
+    hip_pos = thigh_pb.head.copy()
+    l1 = (thigh_twist_pb.bone.tail_local - thigh_pb.bone.head_local).length
+    l2 = (shin_pb.bone.tail_local - shin_pb.bone.head_local).length
+
+    delta = ankle_target - hip_pos
+    dist = delta.length
+    if dist < 1e-5:
+        return
+    min_d = abs(l1 - l2) + 0.005
+    max_d = l1 + l2 - 0.001
+    d_clamped = max(min_d, min(max_d, dist))
+    u = delta / dist
+
+    b_horiz = back_dir - n * back_dir.dot(n)
+    b_horiz = b_horiz.normalized() if b_horiz.length > 1e-4 else Vector((0.0, 1.0, 0.0))
+    pole = ((-b_horiz) * 0.78 - n * 0.625).normalized()
+    v = pole - u * pole.dot(u)
+    if v.length < 1e-4:
+        v = Vector((0.0, -1.0, 0.0)) - u * (-u.y)
+    v.normalize()
+
+    a = (l1 * l1 - l2 * l2 + d_clamped * d_clamped) / (2.0 * d_clamped)
+    h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    knee_pos = hip_pos + u * a + v * h
+
+    r_thigh_world_actual = _solve_thigh_ik_from_plane(
+        arm_obj, side, hip_pos, knee_pos, v, pelvis_world_rot, 0.0
+    )
+    r_shin_world = orthonormal_world_delta(ankle_target - knee_pos, v)
+    if abs(tib_rad) > 1e-6:
+        shin_axis_up = (knee_pos - ankle_target).normalized()
+        r_shin_world = Matrix.Rotation(tib_rad * sx, 3, shin_axis_up) @ r_shin_world
+    _set_bone_world_rel(shin_pb, r_thigh_world_actual, r_shin_world)
+
+    fwd_front = -b_horiz
+    foot_left = n.cross(fwd_front).normalized()
+    r_flat = orthonormal_world_delta(-n, fwd_front)
+    r_hindfoot_world = Matrix.Rotation(math.radians(156.0), 3, foot_left) @ r_flat
+    _set_bone_world_rel(hindfoot_pb, r_shin_world, r_hindfoot_world)
+    midfoot_pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+    forefoot_pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+    for ti in range(1, 6):
+        arm_obj.pose.bones[f"toe_{ti}_01_{side}"].rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+        arm_obj.pose.bones[f"toe_{ti}_02_{side}"].rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
 
 
 def keep_toes_flat(arm_obj: bpy.types.Object, side: str) -> None:
@@ -718,6 +850,59 @@ def solve_elbow_ik(
     ua_pb.rotation_quaternion = q_swing @ Matrix.Rotation(0.55 * tw_total, 3, "Y").to_quaternion()
     uat_pb.rotation_quaternion = Matrix.Rotation(0.45 * tw_total, 3, "Y").to_quaternion()
     return dist / max(1e-5, l1)
+
+
+def _solve_wall_arm_glide(
+    arm_obj: bpy.types.Object,
+    side: str,
+    origin: Vector,
+    normal: Vector,
+    c_elbow: float = 0.032,
+    c_wrist: float = 0.022,
+) -> float:
+    """Keep both elbow and wrist gliding flush on a wall plane along reachable shoulder/forearm arcs."""
+    sx = 1.0 if side == "L" else -1.0
+    n = normal.normalized()
+    ua_pb = arm_obj.pose.bones[f"upper_arm_{side}"]
+    uat_pb = arm_obj.pose.bones[f"upper_arm_twist_{side}"]
+    fa_pb = arm_obj.pose.bones[f"forearm_{side}"]
+    fat_pb = arm_obj.pose.bones[f"forearm_twist_{side}"]
+    hand_pb = arm_obj.pose.bones[f"hand_{side}"]
+
+    sh_pos = ua_pb.head.copy()
+    fk_elb = fa_pb.head.copy()
+    fk_wr = hand_pb.head.copy()
+    m_hand_fk = hand_pb.matrix.to_3x3()
+    l1 = (uat_pb.bone.tail_local - ua_pb.bone.head_local).length
+    l2 = (fat_pb.bone.tail_local - fa_pb.bone.head_local).length
+
+    d_sh = max(-(l1 - 0.01), min(l1 - 0.01, (sh_pos - origin).dot(n) - c_elbow))
+    c_sh = sh_pos - n * d_sh
+    r_c = math.sqrt(max(1e-6, l1 * l1 - d_sh * d_sh))
+    elb_in = (fk_elb - c_sh) - n * (fk_elb - c_sh).dot(n)
+    if elb_in.length < 1e-4:
+        elb_in = Vector((sx, 0.0, 0.0)) - n * (sx * n.x)
+    elbow_exact = c_sh + elb_in.normalized() * r_c
+
+    d_ew = max(-(l2 - 0.01), min(l2 - 0.01, c_elbow - c_wrist))
+    c_el = elbow_exact - n * d_ew
+    r_fa = math.sqrt(max(1e-6, l2 * l2 - d_ew * d_ew))
+    wr_in = (fk_wr - c_el) - n * (fk_wr - c_el).dot(n)
+    if wr_in.length < 1e-4:
+        wr_in = Vector((0.0, 0.0, 1.0)) - n * n.z
+    wrist_exact = c_el + wr_in.normalized() * r_fa
+
+    u_arm = (wrist_exact - sh_pos).normalized() if (wrist_exact - sh_pos).length > 1e-5 else Vector((sx, 0.0, 0.0))
+    pole = (elbow_exact - sh_pos) - u_arm * (elbow_exact - sh_pos).dot(u_arm)
+    if pole.length < 1e-4:
+        fb = Vector((sx * 0.5, 0.5, -0.5))
+        pole = fb - u_arm * fb.dot(u_arm)
+    pole.normalize()
+
+    fk_palm_facing = (m_hand_fk.col[0] * sx).normalized()
+    palm_nrm = -n if fk_palm_facing.dot(n) > 0.0 else n
+    hand_fwd = (wrist_exact - elbow_exact).normalized() if (wrist_exact - elbow_exact).length > 1e-5 else Vector((0.0, 0.0, 1.0))
+    return solve_arm_ik(arm_obj, side, wrist_exact, hand_fwd, pole, palm_nrm, flatten_thumb=True)
 
 
 def apply_patellar_glide(
@@ -907,6 +1092,149 @@ def _slerp_bones(arm_obj: bpy.types.Object, snap_a: dict[str, Quaternion], snap_
     for b, qa in snap_a.items():
         qb = snap_b[b]
         arm_obj.pose.bones[b].rotation_quaternion = qa.slerp(qb, alpha)
+
+
+APPARATUS_DEFAULTS: dict[str, dict] = {
+    "bench": {"size": [0.32, 1.15, 0.45], "pos": [0.0, 0.0, 0.0]},
+    "box": {"size": [0.55, 0.55, 0.40], "pos": [0.0, 0.0, 0.0]},
+    "wall": {"size": [1.80, 0.08, 2.30], "pos": [0.0, 0.0, 0.0]},
+    "bar": {"size": [1.30, 0.032, 0.032], "pos": [0.0, -0.05, 2.18]},
+    "slant_board": {"size": [0.46, 0.40, 0.16], "pos": [0.0, 0.0, 0.0]},
+}
+
+
+def _resolve_apparatus_map(motion: dict) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for item in motion.get("apparatus") or []:
+        kind = item["kind"]
+        defs = APPARATUS_DEFAULTS[kind]
+        pos = Vector(item.get("position_m", defs["pos"]))
+        size = Vector(item.get("size_m", defs["size"]))
+        yaw_rad = math.radians(float(item.get("yaw_deg", 0.0)))
+        slope_deg = float(item.get("slope_deg", 20.0))
+        r_yaw = Matrix.Rotation(yaw_rad, 3, "Z")
+        ax_x = (r_yaw @ Vector((1.0, 0.0, 0.0))).normalized()
+        ax_y = (r_yaw @ Vector((0.0, 1.0, 0.0))).normalized()
+        ax_z = Vector((0.0, 0.0, 1.0))
+
+        if kind == "slant_board":
+            theta = math.radians(slope_deg)
+            rise = size.y * math.tan(theta)
+            lip = max(0.008, size.z - rise)
+            origin = pos + Vector((0.0, 0.0, lip + 0.5 * rise))
+            r_surf = r_yaw @ Matrix.Rotation(theta, 3, "X")
+            u = (r_surf @ Vector((1.0, 0.0, 0.0))).normalized()
+            v = (r_surf @ Vector((0.0, 1.0, 0.0))).normalized()
+            n = (r_surf @ Vector((0.0, 0.0, 1.0))).normalized()
+            half_u = 0.5 * size.x
+            half_v = 0.5 * size.y / max(1e-4, math.cos(theta))
+            radius = 0.0
+        elif kind == "wall":
+            origin = pos + r_yaw @ Vector((0.0, -0.5 * size.y, 0.0))
+            u = ax_x
+            v = ax_z
+            n = (-ax_y).normalized()
+            half_u = 0.5 * size.x
+            half_v = size.z
+            radius = 0.0
+        elif kind == "bar":
+            origin = pos.copy()
+            u = ax_x
+            v = ax_y
+            n = ax_z
+            half_u = 0.5 * size.x
+            half_v = 0.5 * size.y
+            radius = 0.5 * size.y
+        else:
+            origin = pos + Vector((0.0, 0.0, size.z))
+            u = ax_x
+            v = ax_y
+            n = ax_z
+            half_u = 0.5 * size.x
+            half_v = 0.5 * size.y
+            radius = 0.0
+
+        out[item["id"]] = {
+            "id": item["id"],
+            "kind": kind,
+            "pos": pos,
+            "size": size,
+            "origin": origin,
+            "u": u,
+            "v": v,
+            "n": n,
+            "half_u": half_u,
+            "half_v": half_v,
+            "radius": radius,
+        }
+    return out
+
+
+def _default_surface_contact(effector: str, app: dict) -> str:
+    if effector == "sit_bones":
+        return "sit"
+    if effector.startswith("heel_"):
+        return "heel"
+    if effector.startswith("shin_"):
+        return "shin"
+    if effector.startswith("elbow_"):
+        return "elbow"
+    if effector.startswith("hand_"):
+        return "grip" if app["kind"] == "bar" else "palm"
+    if app["kind"] == "bench" and app["pos"].y > 0.15:
+        return "instep"
+    return "sole"
+
+
+def _resolve_kf_surface_pins(motion: dict, kf_idx: int, app_map: dict[str, dict]) -> dict[str, dict]:
+    kf = motion["keyframes"][kf_idx]
+    raw = kf["surface_pins"] if "surface_pins" in kf else (motion.get("surface_pins") or [])
+    out: dict[str, dict] = {}
+    for entry in raw:
+        eff = entry["effector"]
+        surf_id = entry["surface"]
+        app = app_map[surf_id]
+        has_offset = "offset_m" in entry and entry["offset_m"] is not None
+        off = Vector(entry["offset_m"]) if has_offset else Vector((0.0, 0.0, 0.0))
+        off_key = (round(off.x, 5), round(off.y, 5), round(off.z, 5)) if has_offset else None
+        out[eff] = {
+            "effector": eff,
+            "surface": surf_id,
+            "kind": app["kind"],
+            "contact": entry.get("contact") or _default_surface_contact(eff, app),
+            "has_offset": has_offset,
+            "offset_m": off,
+            "offset_key": off_key,
+            "weight": float(entry.get("weight", 1.0)),
+        }
+    return out
+
+
+def _apparatus_surface_point(app: dict, fk_pt: Vector, has_offset: bool, off: Vector) -> Vector:
+    origin = app["origin"]
+    u = app["u"]
+    v = app["v"]
+    n = app["n"]
+    if has_offset:
+        return origin + u * off.x + v * off.y + n * off.z
+    kind = app["kind"]
+    if kind == "slant_board" and abs(n.z) > 0.2:
+        z_plane = origin.z - ((fk_pt.x - origin.x) * n.x + (fk_pt.y - origin.y) * n.y) / n.z
+        proj_pt = Vector((fk_pt.x, fk_pt.y, z_plane))
+    else:
+        proj_pt = fk_pt
+    d = proj_pt - origin
+    pad_u = min(0.04, 0.25 * app["half_u"])
+    cu = max(-(app["half_u"] - pad_u), min(app["half_u"] - pad_u, d.dot(u)))
+    if kind == "wall":
+        pad_v = min(0.04, 0.25 * app["half_v"])
+        cv = max(pad_v, min(app["half_v"] - pad_v, d.dot(v)))
+    elif kind == "bar":
+        cv = 0.0
+    else:
+        pad_v = min(0.04, 0.25 * app["half_v"])
+        cv = max(-(app["half_v"] - pad_v), min(app["half_v"] - pad_v, d.dot(v)))
+    return origin + u * cu + v * cv
 
 
 def _resolve_kf_self_pins(motion: dict, kf_idx: int) -> dict[str, dict]:
@@ -1238,8 +1566,10 @@ def capture_pin_keyframes(
     pin_verts: dict[str, list[int]],
 ) -> list[dict] | None:
     kfs = motion["keyframes"]
+    app_map = _resolve_apparatus_map(motion)
     pin_sets = [_resolve_kf_pins(motion, i) for i in range(len(kfs))]
-    if not any(pin_sets):
+    surf_sets = [_resolve_kf_surface_pins(motion, i, app_map) for i in range(len(kfs))]
+    if not any(pin_sets) and not any(surf_sets):
         return None
 
     dofs_spec = rig_schema["dofs"]
@@ -1247,19 +1577,52 @@ def capture_pin_keyframes(
     pelvis_rest = pelvis_pb.bone.matrix_local.to_3x3()
     anchors_list: list[dict] = []
 
+    def _active_surf_leg(surfs: dict[str, dict], side: str) -> tuple[str | None, dict | None]:
+        for kind in ("foot", "heel", "shin"):
+            sp = surfs.get(f"{kind}_{side}")
+            if sp is not None and sp["weight"] > 1e-5:
+                return sp["contact"] if kind == "foot" and sp["contact"] == "instep" else kind, sp
+        return None, None
+
     for k_idx, kf in enumerate(kfs):
         if fig_obj is not None and fig_obj.data.shape_keys:
             for kb in fig_obj.data.shape_keys.key_blocks:
                 if kb.name != "Basis":
                     kb.value = 0.0
         pins = pin_sets[k_idx]
+        surfs = surf_sets[k_idx]
         micro_vals, _ik_vals, exp_union = expand_keyframe_dofs(kf.get("dofs", {}), rig_schema)
         _apply_coupled_rhythms(micro_vals, set(micro_vals.keys()), rig_schema)
         screw_cfg = rig_schema.get("biomechanics", {}).get("screw_home", {})
         unlock_range_deg = float(screw_cfg.get("unlock_range_deg", 30.0))
         open_chain_internal_deg = float(screw_cfg.get("open_chain_internal_deg", 8.0))
         open_tib_rad: dict[str, float] = {"L": 0.0, "R": 0.0}
-        leg_kinds = {s: _parse_leg_pin(pins, s) for s in ("L", "R")}
+
+        leg_sources: dict[str, dict] = {}
+        leg_kinds: dict[str, str | None] = {}
+        for side in ("L", "R"):
+            fl_kind = _parse_leg_pin(pins, side)
+            if fl_kind is not None:
+                leg_kinds[side] = fl_kind
+                leg_sources[side] = {
+                    "surface": "floor",
+                    "kind": fl_kind,
+                    "weight": 1.0,
+                    "offset_key": None,
+                    "spec": None,
+                }
+            else:
+                sf_kind, sf_spec = _active_surf_leg(surfs, side)
+                leg_kinds[side] = sf_kind
+                if sf_kind is not None and sf_spec is not None:
+                    leg_sources[side] = {
+                        "surface": sf_spec["surface"],
+                        "kind": sf_kind,
+                        "weight": sf_spec["weight"],
+                        "offset_key": sf_spec["offset_key"],
+                        "spec": sf_spec,
+                    }
+
         for side in ("L", "R"):
             if leg_kinds[side] != "foot":
                 tib_name = f"tibial_external_rotation_{side}"
@@ -1276,7 +1639,17 @@ def capture_pin_keyframes(
         pelvis_pb.location = pelvis_rest.inverted() @ poff
         bpy.context.view_layer.update()
 
-        sit_bones = "sit_bones" in pins
+        sit_sp = surfs.get("sit_bones")
+        if "sit_bones" in pins:
+            sit_bones = True
+            sit_target_z = 0.0
+        elif sit_sp is not None and sit_sp["weight"] > 1e-5:
+            sit_bones = True
+            sit_target_z = app_map[sit_sp["surface"]]["origin"].z + sit_sp["offset_m"].z
+        else:
+            sit_bones = False
+            sit_target_z = 0.0
+
         prev = anchors_list[k_idx - 1] if k_idx > 0 else None
 
         if sit_bones:
@@ -1284,34 +1657,48 @@ def capture_pin_keyframes(
                 apply_pose_space_correctives(arm_obj, fig_obj, micro_vals)
                 bpy.context.view_layer.update()
             sit_min_z = _min_z_verts(fig_obj, pin_verts["sit"])
-            poff.z -= sit_min_z
+            poff.z += sit_target_z - sit_min_z
             pelvis_pb.location = pelvis_rest.inverted() @ poff
             bpy.context.view_layer.update()
         else:
             prev_deltas: list[Vector] = []
             new_zs: list[float] = []
             for side in ("L", "R"):
-                kind = leg_kinds[side]
-                if kind is None:
+                lsrc = leg_sources.get(side)
+                if lsrc is None or lsrc["kind"] == "instep":
                     continue
+                kind = lsrc["kind"]
                 prev_leg = prev["legs"].get(side) if prev else None
-                if prev_leg and prev_leg["kind"] == kind:
-                    if kind == "shin":
-                        cur = arm_obj.pose.bones[f"shin_{side}"].head
-                        prev_deltas.append(prev_leg["knee"] - cur)
-                    else:
-                        cur = arm_obj.pose.bones[f"hindfoot_{side}"].head
-                        prev_deltas.append(prev_leg["ankle"] - cur)
+                if (
+                    prev_leg
+                    and prev_leg.get("surface", "floor") == lsrc["surface"]
+                    and prev_leg["kind"] == kind
+                    and prev_leg.get("offset_key") == lsrc["offset_key"]
+                ):
+                    cur = arm_obj.pose.bones[f"shin_{side}"].head if kind == "shin" else arm_obj.pose.bones[f"hindfoot_{side}"].head
+                    prev_deltas.append(
+                        (prev_leg["knee"] - cur) if kind == "shin" else (prev_leg["ankle"] - cur)
+                    )
                 else:
+                    surf_z = 0.0
+                    if lsrc["surface"] != "floor":
+                        sp = lsrc["spec"]
+                        app = app_map[lsrc["surface"]]
+                        ref_pt = (
+                            arm_obj.pose.bones[f"shin_{side}"].head
+                            if kind == "shin"
+                            else arm_obj.pose.bones[f"hindfoot_{side}"].head
+                        )
+                        surf_z = _apparatus_surface_point(app, ref_pt, sp["has_offset"], sp["offset_m"]).z
                     if kind == "foot":
                         rest_ank_z = arm_obj.data.bones[f"hindfoot_{side}"].head_local.z
-                        new_zs.append(rest_ank_z - arm_obj.pose.bones[f"hindfoot_{side}"].head.z)
+                        new_zs.append(surf_z + rest_ank_z - arm_obj.pose.bones[f"hindfoot_{side}"].head.z)
                     elif kind == "heel":
-                        new_zs.append(-_min_z_verts(fig_obj, pin_verts[f"heel_{side}"]))
+                        new_zs.append(surf_z - _min_z_verts(fig_obj, pin_verts[f"heel_{side}"]))
                     else:
                         kz = _min_z_verts(fig_obj, pin_verts[f"shin_knee_{side}"])
                         az = _min_z_verts(fig_obj, pin_verts[f"shin_ankle_{side}"])
-                        new_zs.append(-min(kz, az))
+                        new_zs.append(surf_z - min(kz, az))
             if prev_deltas:
                 avg_d = sum(prev_deltas, Vector((0.0, 0.0, 0.0))) / len(prev_deltas)
                 poff.x += avg_d.x
@@ -1332,96 +1719,351 @@ def capture_pin_keyframes(
 
         legs: dict[str, dict] = {}
         for side in ("L", "R"):
-            kind = leg_kinds[side]
-            if kind is None:
+            lsrc = leg_sources.get(side)
+            if lsrc is None:
                 continue
+            kind = lsrc["kind"]
+            src_surf = lsrc["surface"]
             prev_leg = prev["legs"].get(side) if prev else None
-            if prev_leg and prev_leg["kind"] == kind:
-                legs[side] = {k: (v.copy() if isinstance(v, Vector) else v) for k, v in prev_leg.items()}
+            if (
+                prev_leg
+                and prev_leg.get("surface", "floor") == src_surf
+                and prev_leg["kind"] == kind
+                and prev_leg.get("offset_key") == lsrc["offset_key"]
+            ):
+                legs[side] = {
+                    **{k: (v.copy() if isinstance(v, Vector) else v) for k, v in prev_leg.items()},
+                    "weight": lsrc["weight"],
+                }
                 continue
-            if kind == "foot":
-                hf = arm_obj.pose.bones[f"hindfoot_{side}"]
-                ff = arm_obj.pose.bones[f"forefoot_{side}"]
-                fwd = Vector((ff.tail.x - hf.head.x, ff.tail.y - hf.head.y, 0.0))
-                fwd = fwd.normalized() if fwd.length >= 1e-5 else Vector((0.0, -1.0, 0.0))
-                rest_ank_z = arm_obj.data.bones[f"hindfoot_{side}"].head_local.z
-                legs[side] = {
-                    "kind": "foot",
-                    "ankle": Vector((hf.head.x, hf.head.y, rest_ank_z)),
-                    "fwd": fwd,
-                }
-            elif kind == "heel":
-                hf = arm_obj.pose.bones[f"hindfoot_{side}"]
-                h_min = _min_z_verts(fig_obj, pin_verts[f"heel_{side}"])
-                legs[side] = {
-                    "kind": "heel",
-                    "ankle": Vector((hf.head.x, hf.head.y, max(0.035, hf.head.z - h_min))),
-                }
+
+            if src_surf == "floor":
+                if kind == "foot":
+                    hf = arm_obj.pose.bones[f"hindfoot_{side}"]
+                    ff = arm_obj.pose.bones[f"forefoot_{side}"]
+                    fwd = Vector((ff.tail.x - hf.head.x, ff.tail.y - hf.head.y, 0.0))
+                    fwd = fwd.normalized() if fwd.length >= 1e-5 else Vector((0.0, -1.0, 0.0))
+                    rest_ank_z = arm_obj.data.bones[f"hindfoot_{side}"].head_local.z
+                    legs[side] = {
+                        "kind": "foot",
+                        "surface": "floor",
+                        "ankle": Vector((hf.head.x, hf.head.y, rest_ank_z)),
+                        "fwd": fwd,
+                        "weight": 1.0,
+                        "offset_key": None,
+                    }
+                elif kind == "heel":
+                    hf = arm_obj.pose.bones[f"hindfoot_{side}"]
+                    h_min = _min_z_verts(fig_obj, pin_verts[f"heel_{side}"])
+                    legs[side] = {
+                        "kind": "heel",
+                        "surface": "floor",
+                        "ankle": Vector((hf.head.x, hf.head.y, max(0.035, hf.head.z - h_min))),
+                        "weight": 1.0,
+                        "offset_key": None,
+                    }
+                else:
+                    thigh_pb = arm_obj.pose.bones[f"thigh_{side}"]
+                    tt_pb = arm_obj.pose.bones[f"thigh_twist_{side}"]
+                    shin_pb = arm_obj.pose.bones[f"shin_{side}"]
+                    hip_pos = thigh_pb.head.copy()
+                    knee_pt = shin_pb.head.copy()
+                    ankle_pt = shin_pb.tail.copy()
+                    l1 = (tt_pb.bone.tail_local - thigh_pb.bone.head_local).length
+                    l2 = (shin_pb.bone.tail_local - shin_pb.bone.head_local).length
+
+                    k_xy = Vector((knee_pt.x - hip_pos.x, knee_pt.y - hip_pos.y, 0.0))
+                    k_xy = k_xy.normalized() if k_xy.length >= 1e-5 else Vector((0.0, -1.0, 0.0))
+                    s_xy = Vector((ankle_pt.x - knee_pt.x, ankle_pt.y - knee_pt.y, 0.0))
+                    s_xy = s_xy.normalized() if s_xy.length >= 1e-5 else Vector((0.0, 1.0, 0.0))
+
+                    snap_fk = _snap_bones(arm_obj, _leg_bone_names(side))
+                    dz_f0 = max(-(l1 - 0.002), min(l1 - 0.002, 0.055 - hip_pos.z))
+                    r_f0 = math.sqrt(max(0.0, l1 * l1 - dz_f0 * dz_f0))
+                    k_nom = Vector((hip_pos.x + k_xy.x * r_f0, hip_pos.y + k_xy.y * r_f0, hip_pos.z + dz_f0))
+                    dz_s0 = max(-(l2 - 0.002), min(l2 - 0.002, 0.050 - k_nom.z))
+                    r_s0 = math.sqrt(max(0.0, l2 * l2 - dz_s0 * dz_s0))
+                    a_nom = Vector((k_nom.x + s_xy.x * r_s0, k_nom.y + s_xy.y * r_s0, k_nom.z + dz_s0))
+                    solve_shin_ik(arm_obj, side, k_nom, a_nom, pelvis_world_rot, tib_rad=open_tib_rad[side])
+                    bpy.context.view_layer.update()
+
+                    k_min = _min_z_verts(fig_obj, pin_verts[f"shin_knee_{side}"])
+                    a_min = min(
+                        _min_z_verts(fig_obj, pin_verts[f"shin_ankle_{side}"]),
+                        _min_z_verts(fig_obj, pin_verts[f"foot_{side}"]),
+                    )
+                    k_thick = max(0.035, 0.055 - k_min)
+                    a_thick = max(0.035, 0.050 - a_min)
+                    _restore_bones(arm_obj, snap_fk)
+                    bpy.context.view_layer.update()
+
+                    dz_fem = max(-(l1 - 0.002), min(l1 - 0.002, k_thick - hip_pos.z))
+                    r_fem_xy = math.sqrt(max(0.0, l1 * l1 - dz_fem * dz_fem))
+                    knee_anchor = Vector((hip_pos.x + k_xy.x * r_fem_xy, hip_pos.y + k_xy.y * r_fem_xy, hip_pos.z + dz_fem))
+
+                    dz_shin = max(-(l2 - 0.002), min(l2 - 0.002, a_thick - knee_anchor.z))
+                    r_shin_xy = math.sqrt(max(0.0, l2 * l2 - dz_shin * dz_shin))
+                    ankle_anchor = Vector(
+                        (knee_anchor.x + s_xy.x * r_shin_xy, knee_anchor.y + s_xy.y * r_shin_xy, knee_anchor.z + dz_shin)
+                    )
+                    legs[side] = {
+                        "kind": "shin",
+                        "surface": "floor",
+                        "knee": knee_anchor,
+                        "ankle": ankle_anchor,
+                        "weight": 1.0,
+                        "offset_key": None,
+                    }
             else:
-                thigh_pb = arm_obj.pose.bones[f"thigh_{side}"]
-                tt_pb = arm_obj.pose.bones[f"thigh_twist_{side}"]
-                shin_pb = arm_obj.pose.bones[f"shin_{side}"]
-                hip_pos = thigh_pb.head.copy()
-                knee_pt = shin_pb.head.copy()
-                ankle_pt = shin_pb.tail.copy()
-                l1 = (tt_pb.bone.tail_local - thigh_pb.bone.head_local).length
-                l2 = (shin_pb.bone.tail_local - shin_pb.bone.head_local).length
-
-                k_xy = Vector((knee_pt.x - hip_pos.x, knee_pt.y - hip_pos.y, 0.0))
-                k_xy = k_xy.normalized() if k_xy.length >= 1e-5 else Vector((0.0, -1.0, 0.0))
-                s_xy = Vector((ankle_pt.x - knee_pt.x, ankle_pt.y - knee_pt.y, 0.0))
-                s_xy = s_xy.normalized() if s_xy.length >= 1e-5 else Vector((0.0, 1.0, 0.0))
-
-                snap_fk = _snap_bones(arm_obj, _leg_bone_names(side))
-                dz_f0 = max(-(l1 - 0.002), min(l1 - 0.002, 0.055 - hip_pos.z))
-                r_f0 = math.sqrt(max(0.0, l1 * l1 - dz_f0 * dz_f0))
-                k_nom = Vector((hip_pos.x + k_xy.x * r_f0, hip_pos.y + k_xy.y * r_f0, hip_pos.z + dz_f0))
-                dz_s0 = max(-(l2 - 0.002), min(l2 - 0.002, 0.050 - k_nom.z))
-                r_s0 = math.sqrt(max(0.0, l2 * l2 - dz_s0 * dz_s0))
-                a_nom = Vector((k_nom.x + s_xy.x * r_s0, k_nom.y + s_xy.y * r_s0, k_nom.z + dz_s0))
-                solve_shin_ik(arm_obj, side, k_nom, a_nom, pelvis_world_rot, tib_rad=open_tib_rad[side])
-                bpy.context.view_layer.update()
-
-                k_min = _min_z_verts(fig_obj, pin_verts[f"shin_knee_{side}"])
-                a_min = min(
-                    _min_z_verts(fig_obj, pin_verts[f"shin_ankle_{side}"]),
-                    _min_z_verts(fig_obj, pin_verts[f"foot_{side}"]),
-                )
-                k_thick = max(0.035, 0.055 - k_min)
-                a_thick = max(0.035, 0.050 - a_min)
-                _restore_bones(arm_obj, snap_fk)
-                bpy.context.view_layer.update()
-
-                dz_fem = max(-(l1 - 0.002), min(l1 - 0.002, k_thick - hip_pos.z))
-                r_fem_xy = math.sqrt(max(0.0, l1 * l1 - dz_fem * dz_fem))
-                knee_anchor = Vector((hip_pos.x + k_xy.x * r_fem_xy, hip_pos.y + k_xy.y * r_fem_xy, hip_pos.z + dz_fem))
-
-                dz_shin = max(-(l2 - 0.002), min(l2 - 0.002, a_thick - knee_anchor.z))
-                r_shin_xy = math.sqrt(max(0.0, l2 * l2 - dz_shin * dz_shin))
-                ankle_anchor = Vector(
-                    (knee_anchor.x + s_xy.x * r_shin_xy, knee_anchor.y + s_xy.y * r_shin_xy, knee_anchor.z + dz_shin)
-                )
-                legs[side] = {"kind": "shin", "knee": knee_anchor, "ankle": ankle_anchor}
+                sp = lsrc["spec"]
+                app = app_map[src_surf]
+                n = app["n"].copy()
+                if kind == "foot":
+                    hf = arm_obj.pose.bones[f"hindfoot_{side}"]
+                    ff = arm_obj.pose.bones[f"forefoot_{side}"]
+                    p_surf = _apparatus_surface_point(app, hf.head, sp["has_offset"], sp["offset_m"])
+                    fwd_h = Vector((ff.tail.x - hf.head.x, ff.tail.y - hf.head.y, 0.0))
+                    fwd_proj = fwd_h - n * fwd_h.dot(n)
+                    fwd = fwd_proj.normalized() if fwd_proj.length >= 1e-5 else (-app["v"]).normalized()
+                    rest_ank_z = arm_obj.data.bones[f"hindfoot_{side}"].head_local.z
+                    legs[side] = {
+                        "kind": "foot",
+                        "surface": src_surf,
+                        "ankle": p_surf + n * rest_ank_z,
+                        "fwd": fwd,
+                        "normal": n,
+                        "surf_pt": p_surf,
+                        "weight": sp["weight"],
+                        "offset_key": sp["offset_key"],
+                    }
+                elif kind == "instep":
+                    mf = arm_obj.pose.bones[f"midfoot_{side}"]
+                    p_surf = _apparatus_surface_point(app, mf.head, sp["has_offset"], sp["offset_m"])
+                    hip_pos = arm_obj.pose.bones[f"thigh_{side}"].head
+                    b_vec = Vector((p_surf.x - hip_pos.x, p_surf.y - hip_pos.y, 0.0))
+                    b_proj = b_vec - n * b_vec.dot(n)
+                    back_dir = b_proj.normalized() if b_proj.length >= 1e-4 else app["v"].copy()
+                    snap_fk = _snap_bones(arm_obj, _leg_bone_names(side))
+                    solve_instep_ik(arm_obj, side, p_surf + n * 0.055, back_dir, pelvis_world_rot, plane_normal=n, tib_rad=open_tib_rad[side])
+                    bpy.context.view_layer.update()
+                    foot_min_z = _min_z_verts(fig_obj, pin_verts[f"foot_{side}"])
+                    ank_h = max(0.035, 0.055 - (foot_min_z - p_surf.z))
+                    _restore_bones(arm_obj, snap_fk)
+                    bpy.context.view_layer.update()
+                    legs[side] = {
+                        "kind": "instep",
+                        "surface": src_surf,
+                        "ankle": p_surf + n * ank_h,
+                        "back_dir": back_dir,
+                        "normal": n,
+                        "surf_pt": p_surf,
+                        "weight": sp["weight"],
+                        "offset_key": sp["offset_key"],
+                    }
+                elif kind == "heel":
+                    hf = arm_obj.pose.bones[f"hindfoot_{side}"]
+                    p_surf = _apparatus_surface_point(app, hf.head, sp["has_offset"], sp["offset_m"])
+                    h_min = _min_z_verts(fig_obj, pin_verts[f"heel_{side}"])
+                    legs[side] = {
+                        "kind": "heel",
+                        "surface": src_surf,
+                        "ankle": p_surf + n * max(0.035, hf.head.z - h_min),
+                        "weight": sp["weight"],
+                        "offset_key": sp["offset_key"],
+                    }
+                else:
+                    shin_pb = arm_obj.pose.bones[f"shin_{side}"]
+                    p_surf = _apparatus_surface_point(app, shin_pb.head, sp["has_offset"], sp["offset_m"])
+                    legs[side] = {
+                        "kind": "shin",
+                        "surface": src_surf,
+                        "knee": Vector((p_surf.x, p_surf.y, p_surf.z + 0.055)),
+                        "ankle": Vector((p_surf.x, p_surf.y, p_surf.z + 0.050)) + app["v"] * 0.38,
+                        "weight": sp["weight"],
+                        "offset_key": sp["offset_key"],
+                    }
 
         hands: dict[str, dict] = {}
+        elbows: dict[str, dict] = {}
         for side, sx in (("L", 1.0), ("R", -1.0)):
-            if f"hand_{side}" not in pins:
-                continue
+            sf_hand = surfs.get(f"hand_{side}")
+            has_fl_hand = f"hand_{side}" in pins
+            has_sf_hand = sf_hand is not None and sf_hand["weight"] > 1e-5
             prev_hand = prev["hands"].get(side) if prev else None
-            if prev_hand:
-                hands[side] = {k: (v.copy() if isinstance(v, Vector) else v) for k, v in prev_hand.items()}
-                continue
-            h_pt = arm_obj.pose.bones[f"hand_{side}"].head.copy()
-            fwd = Vector((sx * 0.08, -0.997, 0.0)).normalized()
-            solve_arm_ik(arm_obj, side, Vector((h_pt.x, h_pt.y, 0.032)), fwd, Vector((sx * 0.12, 1.0, 0.10)).normalized())
-            bpy.context.view_layer.update()
-            min_hand_z = _min_z_verts(fig_obj, pin_verts[f"hand_{side}"])
-            hands[side] = {
-                "wrist": Vector((h_pt.x, h_pt.y, 0.032 - min_hand_z)),
-                "fwd": fwd,
-            }
+            if has_fl_hand:
+                if prev_hand and prev_hand.get("surface", "floor") == "floor":
+                    hands[side] = {k: (v.copy() if isinstance(v, Vector) else v) for k, v in prev_hand.items()}
+                else:
+                    h_pt = arm_obj.pose.bones[f"hand_{side}"].head.copy()
+                    fwd = Vector((sx * 0.08, -0.997, 0.0)).normalized()
+                    solve_arm_ik(arm_obj, side, Vector((h_pt.x, h_pt.y, 0.032)), fwd, Vector((sx * 0.12, 1.0, 0.10)).normalized())
+                    bpy.context.view_layer.update()
+                    min_hand_z = _min_z_verts(fig_obj, pin_verts[f"hand_{side}"])
+                    hands[side] = {
+                        "surface": "floor",
+                        "contact": "palm",
+                        "kind": "floor",
+                        "glide": False,
+                        "wrist": Vector((h_pt.x, h_pt.y, 0.032 - min_hand_z)),
+                        "fwd": fwd,
+                        "normal": Vector((0.0, 0.0, 1.0)),
+                        "flatten_thumb": True,
+                        "pole_mode": "floor",
+                        "weight": 1.0,
+                        "offset_key": None,
+                    }
+            elif has_sf_hand and sf_hand is not None:
+                app = app_map[sf_hand["surface"]]
+                if (
+                    prev_hand
+                    and prev_hand.get("surface") == sf_hand["surface"]
+                    and prev_hand.get("contact") == sf_hand["contact"]
+                    and not prev_hand.get("glide")
+                    and prev_hand.get("offset_key") == sf_hand["offset_key"]
+                ):
+                    hands[side] = {
+                        **{k: (v.copy() if isinstance(v, Vector) else v) for k, v in prev_hand.items()},
+                        "weight": sf_hand["weight"],
+                    }
+                elif app["kind"] == "bar" or sf_hand["contact"] == "grip":
+                    bar_back = app["v"]
+                    bar_up = app["n"]
+                    bar_r = app["radius"]
+                    hand_pb = arm_obj.pose.bones[f"hand_{side}"]
+                    mid_pb = arm_obj.pose.bones[f"middle_01_{side}"]
+                    p_palm_fk = hand_pb.head * 0.6 + mid_pb.head * 0.4
+                    grip_pt = _apparatus_surface_point(app, p_palm_fk, sf_hand["has_offset"], sf_hand["offset_m"])
+                    hand_fwd = (-bar_back * 0.25 + bar_up * 0.968).normalized()
+                    palm_nrm = (bar_back * 0.968 + bar_up * 0.25).normalized()
+                    palm_dist = 0.4 * (mid_pb.bone.head_local - hand_pb.bone.head_local).length
+                    wrist = grip_pt + palm_nrm * (bar_r + 0.014) - hand_fwd * palm_dist
+                    hands[side] = {
+                        "surface": sf_hand["surface"],
+                        "contact": sf_hand["contact"],
+                        "kind": app["kind"],
+                        "glide": False,
+                        "wrist": wrist,
+                        "grip_pt": grip_pt,
+                        "fwd": hand_fwd,
+                        "normal": palm_nrm,
+                        "flatten_thumb": False,
+                        "pole_mode": "fk_bar",
+                        "weight": sf_hand["weight"],
+                        "offset_key": sf_hand["offset_key"],
+                    }
+                elif app["kind"] == "wall":
+                    if not sf_hand["has_offset"]:
+                        hands[side] = {
+                            "surface": sf_hand["surface"],
+                            "contact": sf_hand["contact"],
+                            "kind": "wall",
+                            "glide": True,
+                            "origin": app["origin"].copy(),
+                            "normal": app["n"].copy(),
+                            "u": app["u"].copy(),
+                            "v": app["v"].copy(),
+                            "weight": sf_hand["weight"],
+                        }
+                    else:
+                        hand_pb = arm_obj.pose.bones[f"hand_{side}"]
+                        mid_pb = arm_obj.pose.bones[f"middle_01_{side}"]
+                        p_surf = _apparatus_surface_point(app, hand_pb.head, True, sf_hand["offset_m"])
+                        palm_dist = 0.4 * (mid_pb.bone.head_local - hand_pb.bone.head_local).length
+                        hand_fwd = app["v"].copy()
+                        palm_nrm = app["n"].copy()
+                        wrist = p_surf + palm_nrm * 0.022 - hand_fwd * palm_dist
+                        hands[side] = {
+                            "surface": sf_hand["surface"],
+                            "contact": sf_hand["contact"],
+                            "kind": "wall",
+                            "glide": False,
+                            "wrist": wrist,
+                            "surf_pt": p_surf,
+                            "fwd": hand_fwd,
+                            "normal": palm_nrm,
+                            "flatten_thumb": True,
+                            "pole_mode": "fk",
+                            "weight": sf_hand["weight"],
+                            "offset_key": sf_hand["offset_key"],
+                        }
+                else:
+                    h_pt = arm_obj.pose.bones[f"hand_{side}"].head.copy()
+                    p_surf = _apparatus_surface_point(app, h_pt, sf_hand["has_offset"], sf_hand["offset_m"])
+                    n = app["n"].copy()
+                    fwd_base = Vector((sx * 0.08, -0.997, 0.0))
+                    fwd = (fwd_base - n * fwd_base.dot(n)).normalized()
+                    solve_arm_ik(
+                        arm_obj,
+                        side,
+                        p_surf + n * 0.032,
+                        fwd,
+                        Vector((sx * 0.12, 1.0, 0.10)).normalized(),
+                        palm_normal=n,
+                        flatten_thumb=True,
+                    )
+                    bpy.context.view_layer.update()
+                    min_hz = _min_z_verts(fig_obj, pin_verts[f"hand_{side}"])
+                    hand_h = 0.032 - (min_hz - p_surf.z)
+                    hands[side] = {
+                        "surface": sf_hand["surface"],
+                        "contact": sf_hand["contact"],
+                        "kind": app["kind"],
+                        "glide": False,
+                        "wrist": p_surf + n * hand_h,
+                        "surf_pt": p_surf,
+                        "fwd": fwd,
+                        "normal": n,
+                        "flatten_thumb": True,
+                        "pole_mode": "floor",
+                        "weight": sf_hand["weight"],
+                        "offset_key": sf_hand["offset_key"],
+                    }
 
-        anchors_list.append({"pins": pins, "sit_bones": sit_bones, "legs": legs, "hands": hands})
+            sf_elb = surfs.get(f"elbow_{side}")
+            if sf_elb is not None and sf_elb["weight"] > 1e-5:
+                app = app_map[sf_elb["surface"]]
+                prev_elb = prev.get("elbows", {}).get(side) if prev else None
+                if (
+                    prev_elb
+                    and prev_elb.get("surface") == sf_elb["surface"]
+                    and not prev_elb.get("glide")
+                    and prev_elb.get("offset_key") == sf_elb["offset_key"]
+                ):
+                    elbows[side] = {
+                        **{k: (v.copy() if isinstance(v, Vector) else v) for k, v in prev_elb.items()},
+                        "weight": sf_elb["weight"],
+                    }
+                elif app["kind"] == "wall" and not sf_elb["has_offset"]:
+                    elbows[side] = {
+                        "surface": sf_elb["surface"],
+                        "kind": "wall",
+                        "glide": True,
+                        "origin": app["origin"].copy(),
+                        "normal": app["n"].copy(),
+                        "weight": sf_elb["weight"],
+                    }
+                else:
+                    e_pt = arm_obj.pose.bones[f"forearm_{side}"].head
+                    p_surf = _apparatus_surface_point(app, e_pt, sf_elb["has_offset"], sf_elb["offset_m"])
+                    elbows[side] = {
+                        "surface": sf_elb["surface"],
+                        "kind": app["kind"],
+                        "glide": False,
+                        "target": p_surf + app["n"] * 0.032,
+                        "normal": app["n"].copy(),
+                        "surf_pt": p_surf,
+                        "weight": sf_elb["weight"],
+                        "offset_key": sf_elb["offset_key"],
+                    }
+
+        anchors_list.append({
+            "pins": pins,
+            "sit_bones": sit_bones,
+            "sit_target_z": sit_target_z,
+            "legs": legs,
+            "hands": hands,
+            "elbows": elbows,
+        })
     return anchors_list
 
 
@@ -1435,14 +2077,15 @@ def _compute_pin_pelvis_shift(
     shift = pelvis_extra_world.copy()
     if anchor["sit_bones"]:
         if sit_min_z is not None:
-            shift.z -= sit_min_z
+            shift.z += anchor.get("sit_target_z", 0.0) - sit_min_z
         return shift
 
     legs = anchor["legs"]
-    if legs:
+    wb_sides = [s for s in sorted(legs.keys()) if legs[s]["kind"] != "instep"]
+    if wb_sides:
         cur_pts: list[Vector] = []
         tgt_pts: list[Vector] = []
-        for side in sorted(legs.keys()):
+        for side in wb_sides:
             leg = legs[side]
             if leg["kind"] == "shin":
                 cur_pts.append(arm_obj.pose.bones[f"shin_{side}"].head.copy())
@@ -1455,7 +2098,7 @@ def _compute_pin_pelvis_shift(
         shift.y += avg_d.y
         shift.z += min((t.z - c.z) for t, c in zip(tgt_pts, cur_pts))
         shift_delta = shift - pelvis_extra_world
-        for side in sorted(legs.keys()):
+        for side in wb_sides:
             leg = legs[side]
             if leg["kind"] != "shin":
                 continue
@@ -1477,9 +2120,10 @@ def _compute_pin_pelvis_shift(
         return shift
 
     hands = anchor["hands"]
-    if hands:
-        cur_pts = [arm_obj.pose.bones[f"hand_{s}"].head.copy() for s in sorted(hands.keys())]
-        tgt_pts = [hands[s]["wrist"] for s in sorted(hands.keys())]
+    anchor_hands = [s for s in sorted(hands.keys()) if not hands[s].get("glide")]
+    if anchor_hands:
+        cur_pts = [arm_obj.pose.bones[f"hand_{s}"].head.copy() for s in anchor_hands]
+        tgt_pts = [hands[s]["wrist"] for s in anchor_hands]
         avg_d = sum((t - c for t, c in zip(tgt_pts, cur_pts)), Vector((0.0, 0.0, 0.0))) / len(cur_pts)
         shift.x += avg_d.x
         shift.y += avg_d.y
@@ -1500,7 +2144,17 @@ def _solve_pin_leg(
     closed_tib_rad: float,
     open_tib_rad: float,
 ) -> None:
+    weight = float(leg.get("weight", 1.0))
+    if weight <= 1e-5:
+        return
+    need_blend = weight < 1.0 - 1e-5
+    if need_blend:
+        bnames = _leg_bone_names(side)
+        snap_fk = _snap_bones(arm_obj, bnames)
+
     kind = leg["kind"]
+    n = leg.get("normal")
+    n_dir = n.normalized() if n is not None else Vector((0.0, 0.0, 1.0))
     if kind == "foot":
         fcg = rig_schema.get("biomechanics", {}).get("foot_contact_geometry", {})
         heel_offset_y = float(fcg.get("heel_offset_y", 0.053))
@@ -1508,22 +2162,24 @@ def _solve_pin_leg(
         sole_z = float(fcg.get("sole_z", 0.0))
         ankle0 = leg["ankle"]
         fwd = leg["fwd"]
-        foot_left = Vector((0.0, 0.0, 1.0)).cross(fwd).normalized()
+        foot_left = n_dir.cross(fwd).normalized()
+        surf_pt = leg.get("surf_pt")
+        pivot_base = surf_pt.copy() if surf_pt is not None else Vector((ankle0.x, ankle0.y, sole_z))
         roll_deg = float(ik_vals.get(f"foot_roll_{side}", 0.0))
         arch_deg = max(0.0, float(micro_vals.get(f"midfoot_arch_flexion_{side}", 0.0)))
         if roll_deg > 1e-4:
-            pivot = Vector((ankle0.x, ankle0.y, sole_z)) + fwd * (-ball_offset_y)
+            pivot = pivot_base + fwd * (-ball_offset_y)
             r_roll = Matrix.Rotation(math.radians(roll_deg), 3, foot_left)
             ankle_target = pivot + r_roll @ (ankle0 - pivot)
             ff_cancel = roll_deg
         elif roll_deg < -1e-4:
-            pivot = Vector((ankle0.x, ankle0.y, sole_z)) + fwd * (-heel_offset_y)
+            pivot = pivot_base + fwd * (-heel_offset_y)
             r_roll = Matrix.Rotation(math.radians(roll_deg), 3, foot_left)
             ankle_target = pivot + r_roll @ (ankle0 - pivot)
             ff_cancel = 0.0
         elif arch_deg > 1e-4:
             arch_lift_deg = -0.45 * arch_deg
-            pivot = Vector((ankle0.x, ankle0.y, sole_z)) + fwd * (-heel_offset_y)
+            pivot = pivot_base + fwd * (-heel_offset_y)
             r_roll = Matrix.Rotation(math.radians(arch_lift_deg), 3, foot_left)
             ankle_target = pivot + r_roll @ (ankle0 - pivot)
             ff_cancel = arch_lift_deg
@@ -1543,11 +2199,26 @@ def _solve_pin_leg(
             bone_r_world=bone_r_world,
             closed_fem_twist_rad=closed_fem_twist_rad,
             tib_rad=closed_tib_rad,
+            plane_normal=n_dir if n is not None else None,
+        )
+    elif kind == "instep":
+        solve_instep_ik(
+            arm_obj,
+            side,
+            leg["ankle"],
+            leg["back_dir"],
+            pelvis_world_rot,
+            plane_normal=n_dir,
+            tib_rad=open_tib_rad,
         )
     elif kind == "heel":
         solve_heel_ik(arm_obj, side, leg["ankle"], pelvis_world_rot, tib_rad=open_tib_rad)
     else:
         solve_shin_ik(arm_obj, side, leg["knee"], leg["ankle"], pelvis_world_rot, tib_rad=open_tib_rad)
+
+    if need_blend:
+        snap_ik = _snap_bones(arm_obj, bnames)
+        _slerp_bones(arm_obj, snap_fk, snap_ik, weight)
 def apply_pose(
     arm_obj: bpy.types.Object,
     rig_schema: dict,
@@ -1654,7 +2325,9 @@ def apply_pose(
                 tgt = {
                     "kind": la["kind"],
                     **{
-                        k: la[k].lerp(lb[k], span_w).normalized() if k == "fwd" else la[k].lerp(lb[k], span_w)
+                        k: la[k].lerp(lb[k], span_w).normalized()
+                        if k in ("fwd", "back_dir", "normal")
+                        else (la[k] * (1.0 - alpha) + lb[k] * alpha if k == "weight" else (la[k].lerp(lb[k], span_w) if isinstance(la[k], Vector) else la[k]))
                         for k in la
                         if k != "kind"
                     },
@@ -1768,29 +2441,177 @@ def apply_pose(
         for side, sx in (("L", 1.0), ("R", -1.0)):
             ha = anc_a["hands"].get(side)
             hb = anc_b["hands"].get(side)
-            if ha is None and hb is None:
+            ea = anc_a.get("elbows", {}).get(side)
+            eb = anc_b.get("elbows", {}).get(side)
+            if ha is None and hb is None and ea is None and eb is None:
                 continue
-            abd = micro_vals.get(f"shoulder_abduction_{side}", 0.0)
-            flare = max(0.12, math.sin(math.radians(max(0.0, abd - 10.0))))
-            elbow_pole = Vector((sx * flare, 1.0, 0.10)).normalized()
-            if ha is not None and hb is not None:
-                wrist = ha["wrist"].lerp(hb["wrist"], span_w)
-                fwd = ha["fwd"].lerp(hb["fwd"], span_w).normalized()
-                solve_arm_ik(arm_obj, side, wrist, fwd, elbow_pole)
+
+            def _solve_arm_pin_state(h_anc: dict | None, e_anc: dict | None) -> None:
+                if h_anc is None and e_anc is None:
+                    return
+                if (
+                    h_anc is not None
+                    and e_anc is not None
+                    and h_anc.get("glide")
+                    and e_anc.get("glide")
+                    and h_anc.get("surface") == e_anc.get("surface")
+                ):
+                    w = min(float(h_anc.get("weight", 1.0)), float(e_anc.get("weight", 1.0)))
+                    if w <= 1e-5:
+                        return
+                    bnames = _arm_bone_names(side)
+                    snap_fk_l = _snap_bones(arm_obj, bnames) if w < 1.0 - 1e-5 else None
+                    _solve_wall_arm_glide(arm_obj, side, h_anc["origin"], h_anc["normal"])
+                    if snap_fk_l is not None:
+                        snap_ik_l = _snap_bones(arm_obj, bnames)
+                        _slerp_bones(arm_obj, snap_fk_l, snap_ik_l, w)
+                    return
+
+                if h_anc is not None:
+                    w = float(h_anc.get("weight", 1.0))
+                    if w <= 1e-5:
+                        return
+                    fl_t = bool(h_anc.get("flatten_thumb", True))
+                    bnames = _arm_bone_names(side) if fl_t else _arm_bone_names(side)[:5]
+                    snap_fk_l = _snap_bones(arm_obj, bnames) if w < 1.0 - 1e-5 else None
+                    ua_pb = arm_obj.pose.bones[f"upper_arm_{side}"]
+                    fa_pb = arm_obj.pose.bones[f"forearm_{side}"]
+                    hand_pb = arm_obj.pose.bones[f"hand_{side}"]
+                    sh_pos = ua_pb.head.copy()
+                    fk_elbow = fa_pb.head.copy()
+                    if h_anc.get("glide"):
+                        n_wall = h_anc["normal"].normalized()
+                        orig = h_anc["origin"]
+                        fk_wr = hand_pb.head.copy()
+                        wr_tgt = fk_wr - n_wall * ((fk_wr - orig).dot(n_wall) - 0.022)
+                        u = (wr_tgt - sh_pos).normalized() if (wr_tgt - sh_pos).length > 1e-5 else Vector((sx, 0.0, 0.0))
+                        pole = (fk_elbow - sh_pos) - u * (fk_elbow - sh_pos).dot(u)
+                        if pole.length < 1e-4:
+                            pole = Vector((sx * 0.65, 0.70, -0.30)) - u * Vector((sx * 0.65, 0.70, -0.30)).dot(u)
+                        m_hand_fk = hand_pb.matrix.to_3x3()
+                        fk_palm_facing = (m_hand_fk.col[0] * sx).normalized()
+                        p_nrm = -n_wall if fk_palm_facing.dot(n_wall) > 0.0 else n_wall
+                        h_fwd = (wr_tgt - fk_elbow).normalized() if (wr_tgt - fk_elbow).length > 1e-5 else Vector((0.0, 0.0, 1.0))
+                        solve_arm_ik(arm_obj, side, wr_tgt, h_fwd, pole.normalized(), p_nrm, True)
+                    else:
+                        pmode = h_anc.get("pole_mode", "floor")
+                        wr_tgt = h_anc["wrist"]
+                        if pmode == "floor":
+                            abd = micro_vals.get(f"shoulder_abduction_{side}", 0.0)
+                            flare = max(0.12, math.sin(math.radians(max(0.0, abd - 10.0))))
+                            elbow_pole = Vector((sx * flare, 1.0, 0.10)).normalized()
+                        else:
+                            u = (wr_tgt - sh_pos).normalized() if (wr_tgt - sh_pos).length > 1e-5 else Vector((0.0, 0.0, -1.0))
+                            pole_fk = (fk_elbow - sh_pos) - u * (fk_elbow - sh_pos).dot(u)
+                            fb = (
+                                Vector((sx * 0.55, -0.55, -0.60)).normalized()
+                                if pmode == "fk_bar"
+                                else Vector((sx * 0.65, 0.70, -0.30)).normalized()
+                            )
+                            fb_p = fb - u * fb.dot(u)
+                            if pole_fk.length >= 0.03:
+                                elbow_pole = pole_fk.normalized()
+                            elif fb_p.length > 1e-4:
+                                elbow_pole = fb_p.normalized()
+                            else:
+                                elbow_pole = Vector((sx, 0.0, 0.0))
+                        solve_arm_ik(
+                            arm_obj,
+                            side,
+                            wr_tgt,
+                            h_anc["fwd"],
+                            elbow_pole,
+                            h_anc.get("normal"),
+                            fl_t,
+                        )
+                    if snap_fk_l is not None:
+                        snap_ik_l = _snap_bones(arm_obj, bnames)
+                        _slerp_bones(arm_obj, snap_fk_l, snap_ik_l, w)
+                    return
+
+                if e_anc is not None:
+                    w = float(e_anc.get("weight", 1.0))
+                    if w <= 1e-5:
+                        return
+                    bnames_e = [f"upper_arm_{side}", f"upper_arm_twist_{side}"]
+                    snap_fk_l = _snap_bones(arm_obj, bnames_e) if w < 1.0 - 1e-5 else None
+                    if e_anc.get("glide"):
+                        n_w = e_anc["normal"].normalized()
+                        ua_pb = arm_obj.pose.bones[f"upper_arm_{side}"]
+                        uat_pb = arm_obj.pose.bones[f"upper_arm_twist_{side}"]
+                        fa_pb = arm_obj.pose.bones[f"forearm_{side}"]
+                        sh_pos = ua_pb.head.copy()
+                        l1 = (uat_pb.bone.tail_local - ua_pb.bone.head_local).length
+                        d_sh = max(-(l1 - 0.01), min(l1 - 0.01, (sh_pos - e_anc["origin"]).dot(n_w) - 0.032))
+                        c_sh = sh_pos - n_w * d_sh
+                        r_c = math.sqrt(max(1e-6, l1 * l1 - d_sh * d_sh))
+                        elb_in = (fa_pb.head - c_sh) - n_w * (fa_pb.head - c_sh).dot(n_w)
+                        if elb_in.length < 1e-4:
+                            elb_in = Vector((sx, 0.0, 0.0)) - n_w * (sx * n_w.x)
+                        solve_elbow_ik(arm_obj, side, c_sh + elb_in.normalized() * r_c)
+                    else:
+                        solve_elbow_ik(arm_obj, side, e_anc["target"])
+                    if snap_fk_l is not None:
+                        snap_ik_l = _snap_bones(arm_obj, bnames_e)
+                        _slerp_bones(arm_obj, snap_fk_l, snap_ik_l, w)
+
+            same_hand_point = (
+                ha is not None
+                and hb is not None
+                and ea is None
+                and eb is None
+                and not ha.get("glide")
+                and not hb.get("glide")
+                and ha.get("surface", "floor") == hb.get("surface", "floor")
+                and ha.get("contact", "palm") == hb.get("contact", "palm")
+                and float(ha.get("weight", 1.0)) >= 1.0 - 1e-5
+                and float(hb.get("weight", 1.0)) >= 1.0 - 1e-5
+            )
+            both_wall_glide = (
+                ha is not None
+                and hb is not None
+                and ea is not None
+                and eb is not None
+                and ha.get("glide")
+                and hb.get("glide")
+                and ea.get("glide")
+                and eb.get("glide")
+                and ha.get("surface") == hb.get("surface")
+                and ea.get("surface") == eb.get("surface")
+                and ha.get("surface") == ea.get("surface")
+            )
+            if same_hand_point:
+                nrm_ab = (
+                    ha["normal"].lerp(hb["normal"], span_w).normalized()
+                    if "normal" in ha and "normal" in hb
+                    else ha.get("normal")
+                )
+                merged_h = {
+                    **ha,
+                    "wrist": ha["wrist"].lerp(hb["wrist"], span_w),
+                    "fwd": ha["fwd"].lerp(hb["fwd"], span_w).normalized(),
+                    **({"normal": nrm_ab} if nrm_ab is not None else {}),
+                }
+                _solve_arm_pin_state(merged_h, None)
+            elif both_wall_glide:
+                w_avg = (
+                    min(float(ha.get("weight", 1.0)), float(ea.get("weight", 1.0))) * (1.0 - alpha)
+                    + min(float(hb.get("weight", 1.0)), float(eb.get("weight", 1.0))) * alpha
+                )
+                merged_orig = ha["origin"].lerp(hb["origin"], span_w)
+                merged_nrm = ha["normal"].lerp(hb["normal"], span_w).normalized()
+                _solve_arm_pin_state(
+                    {**ha, "origin": merged_orig, "normal": merged_nrm, "weight": w_avg},
+                    {**ea, "origin": merged_orig, "normal": merged_nrm, "weight": w_avg},
+                )
             else:
                 bnames = _arm_bone_names(side)
                 snap_fk = _snap_bones(arm_obj, bnames)
-                if ha is not None:
-                    solve_arm_ik(arm_obj, side, ha["wrist"], ha["fwd"], elbow_pole)
-                    snap_a = _snap_bones(arm_obj, bnames)
-                    _restore_bones(arm_obj, snap_fk)
-                else:
-                    snap_a = snap_fk
-                if hb is not None:
-                    solve_arm_ik(arm_obj, side, hb["wrist"], hb["fwd"], elbow_pole)
-                    snap_b = _snap_bones(arm_obj, bnames)
-                else:
-                    snap_b = snap_fk
+                _solve_arm_pin_state(ha, ea)
+                snap_a = _snap_bones(arm_obj, bnames)
+                _restore_bones(arm_obj, snap_fk)
+                _solve_arm_pin_state(hb, eb)
+                snap_b = _snap_bones(arm_obj, bnames)
                 _slerp_bones(arm_obj, snap_a, snap_b, alpha)
 
         bpy.context.view_layer.update()
@@ -2152,6 +2973,8 @@ def compile_single_motion(
         "ground_contact": ground_contact,
         **({"floor_pins": motion["floor_pins"]} if "floor_pins" in motion else {}),
         **({"self_pins": motion["self_pins"]} if "self_pins" in motion else {}),
+        **({"apparatus": motion["apparatus"]} if "apparatus" in motion else {}),
+        **({"surface_pins": motion["surface_pins"]} if "surface_pins" in motion else {}),
         "category": motion.get("category", "mobility"),
         "equipment": motion.get("equipment", ["bodyweight"]),
         "focus": motion.get("focus", []),
@@ -2169,6 +2992,7 @@ def compile_single_motion(
                 **({"pelvis_offset_m": kf["pelvis_offset_m"]} if "pelvis_offset_m" in kf else {}),
                 **({"floor_pins": kf["floor_pins"]} if "floor_pins" in kf else {}),
                 **({"self_pins": kf["self_pins"]} if "self_pins" in kf else {}),
+                **({"surface_pins": kf["surface_pins"]} if "surface_pins" in kf else {}),
                 "active_muscles": kf.get("active_muscles", motion.get("muscles", {"primary": [], "secondary": []})),
                 "dofs": kf.get("dofs", {}),
             }

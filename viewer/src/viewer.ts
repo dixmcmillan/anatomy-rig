@@ -4,6 +4,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   RigSolver,
+  type ApparatusSpec,
   type EasingMode,
   type FloorPinId,
   type MotionAnchors,
@@ -12,6 +13,7 @@ import {
   type RigSchema,
   type SampledPose,
   type SelfPinSpec,
+  type SurfacePinSpec,
 } from "./solver";
 
 export type CameraPreset =
@@ -43,6 +45,7 @@ export interface MotionPhase {
   pelvis_offset_m?: [number, number, number];
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
+  surface_pins?: SurfacePinSpec[];
   active_muscles: MuscleActivation;
   dofs: Record<string, number>;
 }
@@ -70,6 +73,8 @@ export interface MotionEntry {
   ground_contact?: string;
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
+  apparatus?: ApparatusSpec[];
+  surface_pins?: SurfacePinSpec[];
   category?: MotionCategory;
   equipment?: string[];
   focus?: string[];
@@ -164,6 +169,8 @@ export class MovementViewer {
   private shadowFloorMesh: THREE.Mesh | null = null;
   private gridHelper: THREE.GridHelper | null = null;
   private propGroup = new THREE.Group();
+  private apparatusGroup = new THREE.Group();
+  private apparatusKey = "";
   private barbellGroup: THREE.Group | null = null;
   private trxGroup: THREE.Group | null = null;
   private trxStrapL: THREE.Mesh | null = null;
@@ -498,6 +505,8 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       ground_contact: motion.ground_contact ?? "both_feet",
       ...(motion.floor_pins !== undefined ? { floor_pins: motion.floor_pins } : {}),
       ...(motion.self_pins !== undefined ? { self_pins: motion.self_pins } : {}),
+      ...(motion.apparatus !== undefined ? { apparatus: motion.apparatus } : {}),
+      ...(motion.surface_pins !== undefined ? { surface_pins: motion.surface_pins } : {}),
       category: motion.category,
       equipment: motion.equipment,
       focus: motion.focus,
@@ -514,6 +523,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
         ...(kf.pelvis_offset_m !== undefined ? { pelvis_offset_m: kf.pelvis_offset_m } : {}),
         ...(kf.floor_pins !== undefined ? { floor_pins: kf.floor_pins } : {}),
         ...(kf.self_pins !== undefined ? { self_pins: kf.self_pins } : {}),
+        ...(kf.surface_pins !== undefined ? { surface_pins: kf.surface_pins } : {}),
         active_muscles: kf.active_muscles ?? defaultMuscles,
         dofs: kf.dofs ?? {},
       })),
@@ -727,6 +737,180 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     trx.visible = false;
     this.trxGroup = trx;
     this.propGroup.add(trx);
+    this.propGroup.add(this.apparatusGroup);
+  }
+
+  private syncApparatusProps(): void {
+    const list = this.currentMotion?.apparatus ?? [];
+    const key = list.length > 0 ? JSON.stringify(list) : "";
+    if (key !== this.apparatusKey) {
+      this.apparatusKey = key;
+      this.disposeObjectSubtree(this.apparatusGroup);
+      this.apparatusGroup.clear();
+
+      const defaults: Record<string, { size: [number, number, number]; pos: [number, number, number] }> = {
+        bench: { size: [0.32, 1.15, 0.45], pos: [0, 0, 0] },
+        box: { size: [0.55, 0.55, 0.4], pos: [0, 0, 0] },
+        wall: { size: [1.8, 0.08, 2.3], pos: [0, 0, 0] },
+        bar: { size: [1.3, 0.032, 0.032], pos: [0, -0.05, 2.18] },
+        slant_board: { size: [0.46, 0.4, 0.16], pos: [0, 0, 0] },
+      };
+
+      const padMat = new THREE.MeshStandardMaterial({ color: 0x262d38, roughness: 0.76, metalness: 0.08 });
+      const boxMat = new THREE.MeshStandardMaterial({ color: 0x2d3542, roughness: 0.84, metalness: 0.06 });
+      const steelDarkMat = new THREE.MeshStandardMaterial({ color: 0x1c2330, roughness: 0.46, metalness: 0.62 });
+      const barMat = new THREE.MeshStandardMaterial({ color: 0xb4becb, roughness: 0.3, metalness: 0.76 });
+      const knurlMat = new THREE.MeshStandardMaterial({ color: 0x566070, roughness: 0.52, metalness: 0.5 });
+      const wedgeMat = new THREE.MeshStandardMaterial({ color: 0x2a323e, roughness: 0.86, metalness: 0.06 });
+      const gripMat = new THREE.MeshStandardMaterial({ color: 0x1c222b, roughness: 0.94, metalness: 0.02 });
+      const wallMat = new THREE.MeshStandardMaterial({
+        color: 0x6f84a6,
+        roughness: 0.35,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.16,
+        depthWrite: false,
+      });
+
+      for (const item of list) {
+        const defs = defaults[item.kind] ?? defaults.box;
+        const pos = item.position_m ?? defs.pos;
+        const size = item.size_m ?? defs.size;
+        const [w, d, h] = size;
+
+        const grp = new THREE.Group();
+        grp.position.set(pos[0], pos[2], -pos[1]);
+        grp.rotation.y = THREE.MathUtils.degToRad(item.yaw_deg ?? 0);
+
+        if (item.kind === "bench") {
+          const padH = Math.min(0.065, h * 0.4);
+          const pad = new THREE.Mesh(new THREE.BoxGeometry(w, padH, d), padMat);
+          pad.position.set(0, h - padH * 0.5, 0);
+          pad.castShadow = true;
+          pad.receiveShadow = true;
+          grp.add(pad);
+
+          const frameH = Math.max(0.02, h - padH);
+          const spine = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, d * 0.78), steelDarkMat);
+          spine.position.set(0, h - padH - 0.025, 0);
+          spine.castShadow = true;
+          grp.add(spine);
+
+          for (const zSign of [-1, 1]) {
+            const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, frameH, 0.05), steelDarkMat);
+            post.position.set(0, frameH * 0.5, zSign * d * 0.34);
+            post.castShadow = true;
+            grp.add(post);
+
+            const foot = new THREE.Mesh(new THREE.BoxGeometry(w * 0.92, 0.024, 0.05), steelDarkMat);
+            foot.position.set(0, 0.012, zSign * d * 0.34);
+            foot.castShadow = true;
+            foot.receiveShadow = true;
+            grp.add(foot);
+          }
+        } else if (item.kind === "box") {
+          const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), boxMat);
+          box.position.set(0, h * 0.5, 0);
+          box.castShadow = true;
+          box.receiveShadow = true;
+          grp.add(box);
+          for (const xSign of [-1, 1]) {
+            const trim = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.026, d * 0.32), steelDarkMat);
+            trim.position.set(xSign * (w * 0.5 + 0.002), h * 0.78, 0);
+            grp.add(trim);
+          }
+        } else if (item.kind === "wall") {
+          const panelGeo = new THREE.BoxGeometry(w, h, d);
+          const panel = new THREE.Mesh(panelGeo, wallMat);
+          panel.position.set(0, h * 0.5, 0);
+          grp.add(panel);
+
+          const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(panelGeo),
+            new THREE.LineBasicMaterial({ color: 0x8ea7cf, transparent: true, opacity: 0.45 })
+          );
+          edges.position.copy(panel.position);
+          grp.add(edges);
+
+          const tickVerts: number[] = [];
+          const zFront = d * 0.5 + 0.002;
+          for (let yTick = 0.25; yTick < h - 0.05; yTick += 0.25) {
+            tickVerts.push(-w * 0.46, yTick, zFront, w * 0.46, yTick, zFront);
+          }
+          if (tickVerts.length > 0) {
+            const tickGeo = new THREE.BufferGeometry();
+            tickGeo.setAttribute("position", new THREE.Float32BufferAttribute(tickVerts, 3));
+            grp.add(
+              new THREE.LineSegments(
+                tickGeo,
+                new THREE.LineBasicMaterial({ color: 0x7c97c2, transparent: true, opacity: 0.26 })
+              )
+            );
+          }
+        } else if (item.kind === "bar") {
+          const barR = Math.max(0.01, 0.5 * d);
+          const barGeo = new THREE.CylinderGeometry(barR, barR, w, 24);
+          barGeo.rotateZ(Math.PI / 2);
+          const bar = new THREE.Mesh(barGeo, barMat);
+          bar.castShadow = true;
+          grp.add(bar);
+
+          const knurlGeo = new THREE.CylinderGeometry(barR * 1.12, barR * 1.12, 0.16, 20);
+          knurlGeo.rotateZ(Math.PI / 2);
+          for (const xSign of [-1, 1]) {
+            const knurl = new THREE.Mesh(knurlGeo, knurlMat);
+            knurl.position.x = xSign * Math.min(0.28, w * 0.3);
+            knurl.castShadow = true;
+            grp.add(knurl);
+          }
+
+          const postH = Math.max(0.2, pos[2]);
+          const postGeo = new THREE.CylinderGeometry(0.018, 0.018, postH, 16);
+          const flangeGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.016, 20);
+          for (const xSign of [-1, 1]) {
+            const post = new THREE.Mesh(postGeo, steelDarkMat);
+            post.position.set(xSign * (0.5 * w), -0.5 * postH, 0);
+            post.castShadow = true;
+            grp.add(post);
+
+            const flange = new THREE.Mesh(flangeGeo, steelDarkMat);
+            flange.position.set(xSign * (0.5 * w), -postH + 0.008, 0);
+            flange.receiveShadow = true;
+            grp.add(flange);
+          }
+        } else if (item.kind === "slant_board") {
+          const theta = THREE.MathUtils.degToRad(item.slope_deg ?? 20);
+          const rise = d * Math.tan(theta);
+          const lip = Math.max(0.008, h - rise);
+          const halfD = 0.5 * d;
+          const shape = new THREE.Shape();
+          shape.moveTo(-halfD, 0);
+          shape.lineTo(halfD, 0);
+          shape.lineTo(halfD, lip);
+          shape.lineTo(-halfD, lip + rise);
+          shape.closePath();
+
+          const wedgeGeo = new THREE.ExtrudeGeometry(shape, { depth: w, steps: 1, bevelEnabled: false });
+          wedgeGeo.translate(0, 0, -0.5 * w);
+          wedgeGeo.rotateY(-Math.PI / 2);
+          wedgeGeo.computeVertexNormals();
+          const wedge = new THREE.Mesh(wedgeGeo, wedgeMat);
+          wedge.castShadow = true;
+          wedge.receiveShadow = true;
+          grp.add(wedge);
+
+          const deckLen = Math.hypot(d, rise);
+          const deck = new THREE.Mesh(new THREE.BoxGeometry(w * 0.94, 0.004, deckLen * 0.96), gripMat);
+          deck.position.set(0, lip + 0.5 * rise + 0.001, 0);
+          deck.rotation.x = theta;
+          deck.receiveShadow = true;
+          grp.add(deck);
+        }
+
+        this.apparatusGroup.add(grp);
+      }
+    }
+    this.apparatusGroup.visible = this.showProps && list.length > 0;
   }
 
   private getPalmGripCenter(handBone: THREE.Object3D, midBone: THREE.Object3D | null, out: THREE.Vector3): THREE.Vector3 {
@@ -740,6 +924,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
   }
 
   private updateProps(): void {
+    this.syncApparatusProps();
     const propKind: MotionProp = this.currentMotion?.prop ?? "none";
     const visible = this.showProps && propKind !== "none" && !!this.currentRoot && !!this.handBoneL && !!this.handBoneR;
     if (!visible) {

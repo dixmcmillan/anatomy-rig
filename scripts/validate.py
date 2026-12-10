@@ -127,6 +127,19 @@ def validate_rig_schema(rig: dict) -> list[str]:
 
 VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor", "hands_and_feet"}
 VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
+APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
+VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board"}
+VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg"}
+VALID_SURFACE_PIN_EFFECTORS = {
+    "sit_bones",
+    "foot_L", "foot_R",
+    "heel_L", "heel_R",
+    "shin_L", "shin_R",
+    "hand_L", "hand_R",
+    "elbow_L", "elbow_R",
+}
+VALID_SURFACE_PIN_CONTACTS = {"sole", "instep", "heel", "shin", "palm", "grip", "elbow", "sit"}
+VALID_SURFACE_PIN_KEYS = {"effector", "surface", "contact", "offset_m", "weight"}
 VALID_SELF_PIN_EFFECTORS = {"hand_L", "hand_R", "elbow_L", "elbow_R"}
 VALID_SELF_PIN_TARGETS = {
     "hand_L", "hand_R",
@@ -242,10 +255,125 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                     f"(choose at most one of foot_{side}/heel_{side}/shin_{side})"
                 )
 
+    def check_apparatus(val: object) -> set[str]:
+        ids: set[str] = set()
+        if val is None:
+            return ids
+        if not isinstance(val, list):
+            errors.append(f"{label} (apparatus): apparatus must be a list")
+            return ids
+        for idx, item in enumerate(val):
+            a_ctx = f"{label} (apparatus[{idx}])"
+            if not isinstance(item, dict):
+                errors.append(f"{a_ctx}: apparatus entry must be an object")
+                continue
+            extra_keys = set(item.keys()) - VALID_APPARATUS_KEYS
+            if extra_keys:
+                errors.append(f"{a_ctx}: unknown apparatus property {sorted(extra_keys)}")
+            aid = item.get("id")
+            if not isinstance(aid, str) or not APPARATUS_ID_RE.fullmatch(aid):
+                errors.append(f"{a_ctx}: invalid apparatus id '{aid}' (must match ^[a-z0-9_-]+$)")
+            elif aid == "floor":
+                errors.append(f"{a_ctx}: apparatus id 'floor' is reserved")
+            elif aid in ids:
+                errors.append(f"{a_ctx}: duplicate apparatus id '{aid}'")
+            else:
+                ids.add(aid)
+            kind = item.get("kind")
+            if not isinstance(kind, str) or kind not in VALID_APPARATUS_KINDS:
+                errors.append(f"{a_ctx}: invalid apparatus kind '{kind}'")
+            pos = item.get("position_m")
+            if pos is not None and (
+                not isinstance(pos, list) or len(pos) != 3 or not all(_is_number(x) for x in pos)
+            ):
+                errors.append(f"{a_ctx}: position_m must be a list of 3 numbers")
+            sz = item.get("size_m")
+            if sz is not None and (
+                not isinstance(sz, list) or len(sz) != 3 or not all(_is_number(x) and float(x) > 0.0 for x in sz)
+            ):
+                errors.append(f"{a_ctx}: size_m must be a list of 3 positive numbers")
+            yaw = item.get("yaw_deg")
+            if yaw is not None and (not _is_number(yaw) or float(yaw) < -180.0 or float(yaw) > 180.0):
+                errors.append(f"{a_ctx}: yaw_deg {yaw!r} must be within [-180, 180]")
+            slope = item.get("slope_deg")
+            if slope is not None and (not _is_number(slope) or float(slope) < 5.0 or float(slope) > 45.0):
+                errors.append(f"{a_ctx}: slope_deg {slope!r} must be within [5, 45]")
+        return ids
+
+    def check_surface_pins(
+        val: object,
+        ctx: str,
+        apparatus_ids: set[str],
+        active_floor_pins: set[str] | None = None,
+    ) -> set[str]:
+        active_effectors: set[str] = set()
+        if val is None:
+            return active_effectors
+        if not isinstance(val, list):
+            errors.append(f"{label} ({ctx}): surface_pins must be a list")
+            return active_effectors
+        seen_effectors: set[str] = set()
+        fl_pins = active_floor_pins or set()
+        leg_by_side: dict[str, list[str]] = {"L": [], "R": []}
+        for idx, pin in enumerate(val):
+            p_ctx = f"{label} ({ctx}[{idx}])"
+            if not isinstance(pin, dict):
+                errors.append(f"{p_ctx}: surface pin entry must be an object")
+                continue
+            extra_keys = set(pin.keys()) - VALID_SURFACE_PIN_KEYS
+            if extra_keys:
+                errors.append(f"{p_ctx}: unknown surface pin property {sorted(extra_keys)}")
+            eff = pin.get("effector")
+            surf = pin.get("surface")
+            if not isinstance(eff, str) or eff not in VALID_SURFACE_PIN_EFFECTORS:
+                errors.append(f"{p_ctx}: invalid surface pin effector '{eff}'")
+                continue
+            if not isinstance(surf, str) or surf not in apparatus_ids:
+                errors.append(f"{p_ctx}: unknown surface pin apparatus '{surf}'")
+                continue
+            contact = pin.get("contact")
+            if contact is not None and (not isinstance(contact, str) or contact not in VALID_SURFACE_PIN_CONTACTS):
+                errors.append(f"{p_ctx}: invalid surface pin contact '{contact}'")
+            weight = pin.get("weight", 1.0)
+            if not _is_number(weight) or float(weight) < 0.0 or float(weight) > 1.0:
+                errors.append(f"{p_ctx}: surface pin weight {weight!r} must be within [0, 1]")
+            off = pin.get("offset_m")
+            if off is not None and (
+                not isinstance(off, list) or len(off) != 3 or not all(_is_number(x) for x in off)
+            ):
+                errors.append(f"{p_ctx}: offset_m must be a list of 3 numbers")
+            if eff in seen_effectors:
+                errors.append(f"{p_ctx}: duplicate surface pin effector '{eff}'")
+                continue
+            seen_effectors.add(eff)
+            if _is_number(weight) and float(weight) > 0.0:
+                active_effectors.add(eff)
+                if eff in fl_pins:
+                    errors.append(
+                        f"{p_ctx}: surface pin '{eff}' conflicts with active floor_pin '{eff}'"
+                    )
+                if eff in ("foot_L", "heel_L", "shin_L"):
+                    leg_by_side["L"].append(eff)
+                elif eff in ("foot_R", "heel_R", "shin_R"):
+                    leg_by_side["R"].append(eff)
+
+        for side in ("L", "R"):
+            surf_legs = leg_by_side[side]
+            if not surf_legs:
+                continue
+            floor_legs = sorted(p for p in fl_pins if p in (f"foot_{side}", f"heel_{side}", f"shin_{side}"))
+            combined = floor_legs + surf_legs
+            if len(combined) > 1:
+                errors.append(
+                    f"{label} ({ctx}): conflicting {side} leg pins {combined} across floor_pins/surface_pins"
+                )
+        return active_effectors
+
     def check_self_pins(
         val: object,
         ctx: str,
         active_floor_pins: set[str] | None = None,
+        active_surface_pins: set[str] | None = None,
     ) -> None:
         if val is None:
             return
@@ -255,6 +383,7 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
         seen_effectors: set[str] = set()
         seen_sides: dict[str, str] = {}
         fl_pins = active_floor_pins or set()
+        sf_pins = active_surface_pins or set()
         for idx, pin in enumerate(val):
             p_ctx = f"{label} ({ctx}[{idx}])"
             if not isinstance(pin, dict):
@@ -300,11 +429,17 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             if eff == tgt or tgt in SAME_ARM_FORBIDDEN_TARGETS[side]:
                 errors.append(f"{p_ctx}: self pin '{eff}' cannot target same-arm landmark '{tgt}'")
 
-            if _is_number(weight) and float(weight) > 0.0 and f"hand_{side}" in fl_pins:
-                errors.append(
-                    f"{p_ctx}: self pin '{eff}' conflicts with active floor_pin 'hand_{side}'"
-                )
+            if _is_number(weight) and float(weight) > 0.0:
+                if f"hand_{side}" in fl_pins:
+                    errors.append(
+                        f"{p_ctx}: self pin '{eff}' conflicts with active floor_pin 'hand_{side}'"
+                    )
+                if f"hand_{side}" in sf_pins or f"elbow_{side}" in sf_pins:
+                    errors.append(
+                        f"{p_ctx}: self pin '{eff}' conflicts with active surface_pin on arm_{side}"
+                    )
 
+    apparatus_ids = check_apparatus(motion.get("apparatus"))
     check_muscles(motion.get("muscles"), "muscles")
     check_floor_pins(motion.get("floor_pins"), "floor_pins")
     top_floor_pins = (
@@ -312,7 +447,8 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
         if isinstance(motion.get("floor_pins"), list)
         else set()
     )
-    check_self_pins(motion.get("self_pins"), "self_pins", top_floor_pins)
+    top_surface_pins = check_surface_pins(motion.get("surface_pins"), "surface_pins", apparatus_ids, top_floor_pins)
+    check_self_pins(motion.get("self_pins"), "self_pins", top_floor_pins, top_surface_pins)
 
     keyframes = motion.get("keyframes", [])
     if not isinstance(keyframes, list) or len(keyframes) < 2:
@@ -348,10 +484,20 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             if "floor_pins" in kf and isinstance(kf.get("floor_pins"), list)
             else top_floor_pins
         )
+        if "surface_pins" in kf:
+            kf_surface_pins = check_surface_pins(
+                kf.get("surface_pins"), f"keyframe[{idx}].surface_pins", apparatus_ids, kf_floor_pins
+            )
+        elif "floor_pins" in kf and motion.get("surface_pins") is not None:
+            kf_surface_pins = check_surface_pins(
+                motion.get("surface_pins"), f"keyframe[{idx}].surface_pins", apparatus_ids, kf_floor_pins
+            )
+        else:
+            kf_surface_pins = top_surface_pins
         if "self_pins" in kf:
-            check_self_pins(kf.get("self_pins"), f"keyframe[{idx}].self_pins", kf_floor_pins)
-        elif "floor_pins" in kf and motion.get("self_pins") is not None:
-            check_self_pins(motion.get("self_pins"), f"keyframe[{idx}].self_pins", kf_floor_pins)
+            check_self_pins(kf.get("self_pins"), f"keyframe[{idx}].self_pins", kf_floor_pins, kf_surface_pins)
+        elif ("floor_pins" in kf or "surface_pins" in kf) and motion.get("self_pins") is not None:
+            check_self_pins(motion.get("self_pins"), f"keyframe[{idx}].self_pins", kf_floor_pins, kf_surface_pins)
 
         kf_dofs = kf.get("dofs", {})
         if not isinstance(kf_dofs, dict):

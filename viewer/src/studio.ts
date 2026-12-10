@@ -1,4 +1,6 @@
 import {
+  type ApparatusKind,
+  type ApparatusSpec,
   type EasingMode,
   type FloorPinId,
   type GroundContactMode,
@@ -10,6 +12,9 @@ import {
   type SelfPinMode,
   type SelfPinSpec,
   type SelfPinTarget,
+  type SurfacePinContact,
+  type SurfacePinEffector,
+  type SurfacePinSpec,
 } from "./solver";
 import {
   type CameraPreset,
@@ -314,6 +319,55 @@ const SAME_ARM_FORBIDDEN_TARGETS: Record<"L" | "R", Set<SelfPinTarget>> = {
   R: new Set<SelfPinTarget>(["hand_R", "forearm_R"]),
 };
 
+const APPARATUS_ID_RE = /^[a-z0-9_-]+$/;
+const VALID_APPARATUS_KINDS = new Set<ApparatusKind>(["bench", "box", "wall", "bar", "slant_board"]);
+const VALID_SURFACE_PIN_EFFECTORS = new Set<SurfacePinEffector>([
+  "sit_bones",
+  "foot_L",
+  "foot_R",
+  "heel_L",
+  "heel_R",
+  "shin_L",
+  "shin_R",
+  "hand_L",
+  "hand_R",
+  "elbow_L",
+  "elbow_R",
+]);
+const VALID_SURFACE_PIN_CONTACTS = new Set<SurfacePinContact>([
+  "sole",
+  "instep",
+  "heel",
+  "shin",
+  "palm",
+  "grip",
+  "elbow",
+  "sit",
+]);
+
+function cloneApparatus(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
+  if (list === undefined) return undefined;
+  return list.map((item) => ({
+    id: item.id,
+    kind: item.kind,
+    ...(item.position_m ? { position_m: [...item.position_m] as [number, number, number] } : {}),
+    ...(item.size_m ? { size_m: [...item.size_m] as [number, number, number] } : {}),
+    ...(item.yaw_deg !== undefined ? { yaw_deg: item.yaw_deg } : {}),
+    ...(item.slope_deg !== undefined ? { slope_deg: item.slope_deg } : {}),
+  }));
+}
+
+function cloneSurfacePins(pins?: SurfacePinSpec[]): SurfacePinSpec[] | undefined {
+  if (pins === undefined) return undefined;
+  return pins.map((p) => ({
+    effector: p.effector,
+    surface: p.surface,
+    ...(p.contact !== undefined ? { contact: p.contact } : {}),
+    ...(p.offset_m ? { offset_m: [...p.offset_m] as [number, number, number] } : {}),
+    ...(p.weight !== undefined ? { weight: p.weight } : {}),
+  }));
+}
+
 function cloneSelfPins(pins?: SelfPinSpec[]): SelfPinSpec[] | undefined {
   if (pins === undefined) return undefined;
   return pins.map((p) => ({
@@ -431,6 +485,8 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
     ...(doc.ground_contact !== undefined ? { ground_contact: doc.ground_contact } : {}),
     ...(doc.floor_pins !== undefined ? { floor_pins: [...doc.floor_pins] } : {}),
     ...(doc.self_pins !== undefined ? { self_pins: cloneSelfPins(doc.self_pins) } : {}),
+    ...(doc.apparatus !== undefined ? { apparatus: cloneApparatus(doc.apparatus) } : {}),
+    ...(doc.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(doc.surface_pins) } : {}),
     ...(doc.category !== undefined ? { category: doc.category } : {}),
     ...(doc.equipment ? { equipment: [...doc.equipment] } : {}),
     ...(doc.focus ? { focus: [...doc.focus] } : {}),
@@ -454,6 +510,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
       ...(kf.pelvis_offset_m ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] } : {}),
       ...(kf.floor_pins !== undefined ? { floor_pins: [...kf.floor_pins] } : {}),
       ...(kf.self_pins !== undefined ? { self_pins: cloneSelfPins(kf.self_pins) } : {}),
+      ...(kf.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(kf.surface_pins) } : {}),
       dofs: { ...(kf.dofs ?? {}) },
       ...(kf.active_muscles
         ? {
@@ -482,6 +539,8 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
     ground_contact: (entry.ground_contact as GroundContactMode) ?? "both_feet",
     ...(entry.floor_pins !== undefined ? { floor_pins: [...entry.floor_pins] } : {}),
     ...(entry.self_pins !== undefined ? { self_pins: cloneSelfPins(entry.self_pins) } : {}),
+    ...(entry.apparatus !== undefined ? { apparatus: cloneApparatus(entry.apparatus) } : {}),
+    ...(entry.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(entry.surface_pins) } : {}),
     category: entry.category ?? "mobility",
     equipment: entry.equipment ? [...entry.equipment] : ["bodyweight"],
     focus: entry.focus ? [...entry.focus] : [],
@@ -498,6 +557,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
       ...(ph.pelvis_offset_m ? { pelvis_offset_m: [...ph.pelvis_offset_m] as [number, number, number] } : {}),
       ...(ph.floor_pins !== undefined ? { floor_pins: [...ph.floor_pins] } : {}),
       ...(ph.self_pins !== undefined ? { self_pins: cloneSelfPins(ph.self_pins) } : {}),
+      ...(ph.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(ph.surface_pins) } : {}),
       dofs: { ...(ph.dofs ?? {}) },
       active_muscles: ph.active_muscles
         ? {
@@ -750,6 +810,12 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
       : doc.self_pins !== undefined
         ? cloneSelfPins(doc.self_pins)
         : undefined;
+  const inheritedSurfacePins =
+    a.surface_pins !== undefined
+      ? cloneSurfacePins(a.surface_pins)
+      : doc.surface_pins !== undefined
+        ? cloneSurfacePins(doc.surface_pins)
+        : undefined;
   const srcMuscles = a.active_muscles ?? doc.muscles ?? { primary: [], secondary: [] };
   return {
     t: clampedT,
@@ -759,6 +825,7 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
     ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
     ...(inheritedPins !== undefined ? { floor_pins: inheritedPins } : {}),
     ...(inheritedSelfPins !== undefined ? { self_pins: inheritedSelfPins } : {}),
+    ...(inheritedSurfacePins !== undefined ? { surface_pins: inheritedSurfacePins } : {}),
     dofs,
     active_muscles: {
       primary: [...srcMuscles.primary],
@@ -801,6 +868,9 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     if (kf.self_pins !== undefined && ((doc.self_pins?.length ?? 0) > 0 || kf.self_pins.length > 0)) {
       outKf.self_pins = normalizeSelfPins(kf.self_pins);
     }
+    if (kf.surface_pins !== undefined && ((doc.surface_pins?.length ?? 0) > 0 || kf.surface_pins.length > 0)) {
+      outKf.surface_pins = cloneSurfacePins(kf.surface_pins);
+    }
     outKf.dofs = cleanDofs;
     if (kf.active_muscles) {
       outKf.active_muscles = {
@@ -826,6 +896,8 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     ground_contact: doc.ground_contact ?? "both_feet",
     ...(doc.floor_pins?.length ? { floor_pins: orderFloorPins(doc.floor_pins) } : {}),
     ...(doc.self_pins?.length ? { self_pins: normalizeSelfPins(doc.self_pins) } : {}),
+    ...(doc.apparatus?.length ? { apparatus: cloneApparatus(doc.apparatus) } : {}),
+    ...(doc.surface_pins?.length ? { surface_pins: cloneSurfacePins(doc.surface_pins) } : {}),
     ...(doc.category ? { category: doc.category } : {}),
     ...(equipment.length > 0 ? { equipment } : {}),
     ...(focus.length > 0 ? { focus } : {}),
@@ -915,10 +987,157 @@ export function validateImportedMotion(
   };
   const docFloorPins = checkFloorPins(obj.floor_pins, "floor_pins");
 
-  const checkSelfPins = (
+  const checkApparatus = (val: unknown): { list?: ApparatusSpec[]; ids: Set<string> } => {
+    const ids = new Set<string>();
+    if (val === undefined || val === null) return { ids };
+    if (!Array.isArray(val)) {
+      errors.push("apparatus: must be an array");
+      return { ids };
+    }
+    const list: ApparatusSpec[] = [];
+    val.forEach((rawItem, idx) => {
+      const aCtx = `apparatus[${idx}]`;
+      if (!rawItem || typeof rawItem !== "object" || Array.isArray(rawItem)) {
+        errors.push(`${aCtx}: entry must be an object`);
+        return;
+      }
+      const item = rawItem as Record<string, unknown>;
+      if (typeof item.id !== "string" || !APPARATUS_ID_RE.test(item.id)) {
+        errors.push(`${aCtx}: invalid id '${String(item.id)}'`);
+        return;
+      }
+      if (item.id === "floor") {
+        errors.push(`${aCtx}: apparatus id 'floor' is reserved`);
+        return;
+      }
+      if (ids.has(item.id)) {
+        errors.push(`${aCtx}: duplicate id '${item.id}'`);
+        return;
+      }
+      ids.add(item.id);
+      if (typeof item.kind !== "string" || !VALID_APPARATUS_KINDS.has(item.kind as ApparatusKind)) {
+        errors.push(`${aCtx}: invalid kind '${String(item.kind)}'`);
+        return;
+      }
+      const spec: ApparatusSpec = { id: item.id, kind: item.kind as ApparatusKind };
+      if (item.position_m !== undefined) {
+        if (!Array.isArray(item.position_m) || item.position_m.length !== 3 || !item.position_m.every((x) => Number.isFinite(Number(x)))) {
+          errors.push(`${aCtx}: position_m must be 3 finite numbers`);
+        } else {
+          spec.position_m = [Number(item.position_m[0]), Number(item.position_m[1]), Number(item.position_m[2])];
+        }
+      }
+      if (item.size_m !== undefined) {
+        if (!Array.isArray(item.size_m) || item.size_m.length !== 3 || !item.size_m.every((x) => Number.isFinite(Number(x)) && Number(x) > 0)) {
+          errors.push(`${aCtx}: size_m must be 3 positive numbers`);
+        } else {
+          spec.size_m = [Number(item.size_m[0]), Number(item.size_m[1]), Number(item.size_m[2])];
+        }
+      }
+      if (item.yaw_deg !== undefined) {
+        const y = Number(item.yaw_deg);
+        if (!Number.isFinite(y) || y < -180 || y > 180) errors.push(`${aCtx}: yaw_deg must be within [-180, 180]`);
+        else spec.yaw_deg = y;
+      }
+      if (item.slope_deg !== undefined) {
+        const sl = Number(item.slope_deg);
+        if (!Number.isFinite(sl) || sl < 5 || sl > 45) errors.push(`${aCtx}: slope_deg must be within [5, 45]`);
+        else spec.slope_deg = sl;
+      }
+      list.push(spec);
+    });
+    return { list, ids };
+  };
+  const { list: docApparatus, ids: apparatusIds } = checkApparatus(obj.apparatus);
+
+  const checkSurfacePins = (
     val: unknown,
     ctx: string,
     activeFloorPins: FloorPinId[] | undefined
+  ): SurfacePinSpec[] | undefined => {
+    if (val === undefined || val === null) return undefined;
+    if (!Array.isArray(val)) {
+      errors.push(`${ctx}: surface_pins must be an array`);
+      return undefined;
+    }
+    const flSet = new Set(activeFloorPins ?? []);
+    const seenEff = new Set<SurfacePinEffector>();
+    const legL: string[] = [];
+    const legR: string[] = [];
+    const validPins: SurfacePinSpec[] = [];
+    val.forEach((rawPin, i) => {
+      const pCtx = `${ctx}[${i}]`;
+      if (!rawPin || typeof rawPin !== "object" || Array.isArray(rawPin)) {
+        errors.push(`${pCtx}: surface_pin entry must be an object`);
+        return;
+      }
+      const p = rawPin as Record<string, unknown>;
+      if (typeof p.effector !== "string" || !VALID_SURFACE_PIN_EFFECTORS.has(p.effector as SurfacePinEffector)) {
+        errors.push(`${pCtx}: invalid effector '${String(p.effector)}'`);
+        return;
+      }
+      if (typeof p.surface !== "string" || !apparatusIds.has(p.surface)) {
+        errors.push(`${pCtx}: unknown surface apparatus '${String(p.surface)}'`);
+        return;
+      }
+      const eff = p.effector as SurfacePinEffector;
+      let contact: SurfacePinContact | undefined;
+      if (p.contact !== undefined) {
+        if (typeof p.contact === "string" && VALID_SURFACE_PIN_CONTACTS.has(p.contact as SurfacePinContact)) {
+          contact = p.contact as SurfacePinContact;
+        } else {
+          errors.push(`${pCtx}: invalid contact '${String(p.contact)}'`);
+        }
+      }
+      let weight = 1;
+      if (p.weight !== undefined) {
+        const w = Number(p.weight);
+        if (!Number.isFinite(w) || w < 0 || w > 1) errors.push(`${pCtx}: weight must be within [0, 1]`);
+        else weight = w;
+      }
+      let offsetM: [number, number, number] | undefined;
+      if (p.offset_m !== undefined) {
+        if (!Array.isArray(p.offset_m) || p.offset_m.length !== 3 || !p.offset_m.every((x) => Number.isFinite(Number(x)))) {
+          errors.push(`${pCtx}: offset_m must be an array of 3 numbers`);
+        } else {
+          offsetM = [Number(p.offset_m[0]), Number(p.offset_m[1]), Number(p.offset_m[2])];
+        }
+      }
+      if (seenEff.has(eff)) {
+        errors.push(`${pCtx}: duplicate effector '${eff}'`);
+        return;
+      }
+      seenEff.add(eff);
+      if (weight > 0) {
+        if (flSet.has(eff as FloorPinId)) {
+          errors.push(`${pCtx}: '${eff}' conflicts with active floor_pin '${eff}'`);
+        }
+        if (eff === "foot_L" || eff === "heel_L" || eff === "shin_L") legL.push(eff);
+        else if (eff === "foot_R" || eff === "heel_R" || eff === "shin_R") legR.push(eff);
+      }
+      validPins.push({
+        effector: eff,
+        surface: p.surface,
+        ...(contact !== undefined ? { contact } : {}),
+        ...(offsetM ? { offset_m: offsetM } : {}),
+        ...(p.weight !== undefined ? { weight } : {}),
+      });
+    });
+    if (legL.length > 0 && legL.length + (activeFloorPins ?? []).filter((p) => LEFT_LEG_PINS.includes(p)).length > 1) {
+      errors.push(`${ctx}: conflicting L leg pins across floor_pins/surface_pins`);
+    }
+    if (legR.length > 0 && legR.length + (activeFloorPins ?? []).filter((p) => RIGHT_LEG_PINS.includes(p)).length > 1) {
+      errors.push(`${ctx}: conflicting R leg pins across floor_pins/surface_pins`);
+    }
+    return validPins;
+  };
+  const docSurfacePins = checkSurfacePins(obj.surface_pins, "surface_pins", docFloorPins);
+
+  const checkSelfPins = (
+    val: unknown,
+    ctx: string,
+    activeFloorPins: FloorPinId[] | undefined,
+    activeSurfacePins: SurfacePinSpec[] | undefined
   ): SelfPinSpec[] | undefined => {
     if (val === undefined || val === null) return undefined;
     if (!Array.isArray(val)) {
@@ -926,6 +1145,9 @@ export function validateImportedMotion(
       return undefined;
     }
     const flSet = new Set(activeFloorPins ?? []);
+    const sfActive = new Set(
+      (activeSurfacePins ?? []).filter((sp) => (sp.weight ?? 1) > 0).map((sp) => sp.effector)
+    );
     const seenEff = new Set<SelfPinEffector>();
     const seenSide = new Map<"L" | "R", SelfPinEffector>();
     const validPins: SelfPinSpec[] = [];
@@ -989,6 +1211,9 @@ export function validateImportedMotion(
       if (weight > 0 && flSet.has(`hand_${side}` as FloorPinId)) {
         errors.push(`${pCtx}: '${eff}' conflicts with active floor_pin 'hand_${side}'`);
       }
+      if (weight > 0 && (sfActive.has(`hand_${side}`) || sfActive.has(`elbow_${side}`))) {
+        errors.push(`${pCtx}: '${eff}' conflicts with active surface_pin on arm_${side}`);
+      }
       validPins.push({
         effector: eff,
         target: tgt,
@@ -999,7 +1224,7 @@ export function validateImportedMotion(
     });
     return validPins;
   };
-  const docSelfPins = checkSelfPins(obj.self_pins, "self_pins", docFloorPins);
+  const docSelfPins = checkSelfPins(obj.self_pins, "self_pins", docFloorPins, docSurfacePins);
 
   let category: MotionCategory = "mobility";
   if (obj.category !== undefined) {
@@ -1140,12 +1365,24 @@ export function validateImportedMotion(
 
       const kfFloorPins = checkFloorPins(kf.floor_pins, `keyframe[${idx}].floor_pins`);
       const effFloorPins = kf.floor_pins !== undefined ? kfFloorPins : docFloorPins;
+      const kfSurfacePins =
+        kf.surface_pins !== undefined
+          ? checkSurfacePins(kf.surface_pins, `keyframe[${idx}].surface_pins`, effFloorPins)
+          : undefined;
+      if (kf.surface_pins === undefined && kf.floor_pins !== undefined && obj.surface_pins !== undefined) {
+        checkSurfacePins(obj.surface_pins, `keyframe[${idx}].surface_pins`, effFloorPins);
+      }
+      const effSurfacePins = kf.surface_pins !== undefined ? kfSurfacePins : docSurfacePins;
       const kfSelfPins =
         kf.self_pins !== undefined
-          ? checkSelfPins(kf.self_pins, `keyframe[${idx}].self_pins`, effFloorPins)
+          ? checkSelfPins(kf.self_pins, `keyframe[${idx}].self_pins`, effFloorPins, effSurfacePins)
           : undefined;
-      if (kf.self_pins === undefined && kf.floor_pins !== undefined && obj.self_pins !== undefined) {
-        checkSelfPins(obj.self_pins, `keyframe[${idx}].self_pins`, effFloorPins);
+      if (
+        kf.self_pins === undefined &&
+        (kf.floor_pins !== undefined || kf.surface_pins !== undefined) &&
+        obj.self_pins !== undefined
+      ) {
+        checkSelfPins(obj.self_pins, `keyframe[${idx}].self_pins`, effFloorPins, effSurfacePins);
       }
       const activeMuscles = checkMuscles(kf.active_muscles, `keyframe[${idx}].active_muscles`);
       parsedKfs.push({
@@ -1156,6 +1393,7 @@ export function validateImportedMotion(
         ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
         ...(kfFloorPins !== undefined ? { floor_pins: kfFloorPins } : {}),
         ...(kfSelfPins !== undefined ? { self_pins: kfSelfPins } : {}),
+        ...(kfSurfacePins !== undefined ? { surface_pins: kfSurfacePins } : {}),
         dofs: cleanDofs,
         ...(activeMuscles ? { active_muscles: activeMuscles } : {}),
       });
@@ -1195,6 +1433,8 @@ export function validateImportedMotion(
       ground_contact: groundContact,
       ...(docFloorPins !== undefined ? { floor_pins: docFloorPins } : {}),
       ...(docSelfPins !== undefined ? { self_pins: docSelfPins } : {}),
+      ...(docApparatus !== undefined ? { apparatus: docApparatus } : {}),
+      ...(docSurfacePins !== undefined ? { surface_pins: docSurfacePins } : {}),
       category,
       equipment: parseStrList(obj.equipment) ?? ["bodyweight"],
       focus: parseStrList(obj.focus) ?? [],
@@ -2216,6 +2456,7 @@ export class MotionStudio {
       ...(src.pelvis_offset_m ? { pelvis_offset_m: [...src.pelvis_offset_m] as [number, number, number] } : {}),
       ...(src.floor_pins !== undefined ? { floor_pins: [...src.floor_pins] } : {}),
       ...(src.self_pins !== undefined ? { self_pins: cloneSelfPins(src.self_pins) } : {}),
+      ...(src.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(src.surface_pins) } : {}),
       dofs: { ...(src.dofs ?? {}) },
       ...(src.active_muscles
         ? {
@@ -2265,6 +2506,11 @@ export class MotionStudio {
       last.self_pins = cloneSelfPins(first.self_pins);
     } else {
       delete last.self_pins;
+    }
+    if (first.surface_pins !== undefined) {
+      last.surface_pins = cloneSurfacePins(first.surface_pins);
+    } else {
+      delete last.surface_pins;
     }
     if (first.active_muscles) {
       last.active_muscles = {
@@ -3743,6 +3989,12 @@ export class MotionStudio {
       const spMm = (diag.selfPinErrorM ?? 0) * 1000;
       const spTone = spMm <= 15 ? "ok" : spMm <= 40 ? "warn" : "danger";
       addPill(`Self Pin: ${spMm.toFixed(1)}mm`, spTone, "Max active self-pin contact residual (mm)");
+    }
+
+    if (diag.surfacePinActive) {
+      const sfMm = (diag.surfacePinErrorM ?? 0) * 1000;
+      const sfTone = sfMm <= 10 ? "ok" : sfMm <= 25 ? "warn" : "danger";
+      addPill(`Surface Pin: ${sfMm.toFixed(1)}mm`, sfTone, "Max active apparatus surface-pin residual (mm)");
     }
 
     if (diag.clampedDofs.length > 0) {

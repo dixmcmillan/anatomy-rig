@@ -1,0 +1,165 @@
+{
+  "id": "slant-board-squat",
+  "name": "Slant-Board Squat (20° Heel-Elevated Wedge)",
+  "description": "Deep knee-over-toes squat planting both soles flush against an inclined 20-degree wedge to allow maximum knee flexion with an upright torso.",
+  "fps": 30,
+  "duration_s": 4.4,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "wedge",
+      "kind": "slant_board",
+      "position_m": [0.0, -0.08, 0.0],
+      "size_m": [0.56, 0.42, 0.165],
+      "yaw_deg": 0.0,
+      "slope_deg": 20.0
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "foot_L",
+      "surface": "wedge",
+      "contact": "sole",
+      "weight": 1.0
+    },
+    {
+      "effector": "foot_R",
+      "surface": "wedge",
+      "contact": "sole",
+      "weight": 1.0
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "slant_board"],
+  "focus": ["knee", "hip", "ankle_foot"],
+  "difficulty": "intermediate",
+  "tags": ["slant-board", "atg-squat", "knees-over-toes", "wedge", "surface-pins"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "erector_spinae", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Wedge Stance Setup",
+      "cue": "Stand tall on the 20-degree wedge with both soles evenly weighted from heel to ball.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "hip_flexion_L": 18,
+        "hip_flexion_R": 18,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 20,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_L": -14,
+        "ankle_dorsiflexion_R": -14,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R"],
+        "secondary": ["calves_L", "calves_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Deep Knee-Over-Toes Bottom",
+      "cue": "Track knees smoothly forward over toes into deep flexion while keeping the torso upright.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 16,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": 4,
+        "hip_flexion_L": 116,
+        "hip_flexion_R": 116,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": 16,
+        "ankle_dorsiflexion_R": 16,
+        "shoulder_flexion_L": 66,
+        "shoulder_flexion_R": 66,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 28,
+        "elbow_flexion_R": 28
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["tibialis_anterior_L", "tibialis_anterior_R", "calves_L", "calves_R", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "ATG Bottom Hold",
+      "cue": "Own full knee flexion at the bottom with heels heavy against the high wedge edge.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 16,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": 4,
+        "hip_flexion_L": 116,
+        "hip_flexion_R": 116,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": 16,
+        "ankle_dorsiflexion_R": 16,
+        "shoulder_flexion_L": 66,
+        "shoulder_flexion_R": 66,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 28,
+        "elbow_flexion_R": 28
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["tibialis_anterior_L", "tibialis_anterior_R", "calves_L", "calves_R", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Stand Upright",
+      "cue": "Drive evenly through the wedge surface back to tall lockout.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "hip_flexion_L": 18,
+        "hip_flexion_R": 18,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 20,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_L": -14,
+        "ankle_dorsiflexion_R": -14,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "bulgarian-split-squat",
+  "name": "Bulgarian Split Squat (Rear Foot Elevated)",
+  "description": "Single-leg squat anchoring the lead foot flat to the floor while pinning the trail instep onto a rear bench pad through deep unilateral knee and hip flexion.",
+  "fps": 30,
+  "duration_s": 4.4,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L"],
+  "apparatus": [
+    {
+      "id": "rear_bench",
+      "kind": "bench",
+      "position_m": [0.0, 0.72, 0.0],
+      "size_m": [0.42, 0.70, 0.44],
+      "yaw_deg": 0.0
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "foot_R",
+      "surface": "rear_bench",
+      "contact": "instep",
+      "offset_m": [-0.115, -0.18, 0.0],
+      "weight": 1.0
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "bench"],
+  "focus": ["hip", "knee", "full_body"],
+  "difficulty": "intermediate",
+  "tags": ["split-squat", "rfess", "bench", "surface-pins", "unilateral"],
+  "recommended_views": ["three_quarter", "side_left", "front"],
+  "muscles": {
+    "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+    "secondary": ["hamstrings_L", "quadriceps_R", "calves_L", "abdominals", "erector_spinae"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Split Stance Setup",
+      "cue": "Plant the lead left foot squarely on the floor with the right instep balanced on the rear bench pad.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 12,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "hip_flexion_L": 28,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": -14,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 48,
+        "ankle_dorsiflexion_R": -30,
+        "shoulder_flexion_L": 24,
+        "shoulder_abduction_L": 14,
+        "elbow_flexion_L": 48,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 48,
+        "hand_fist_L": 30,
+        "hand_fist_R": 30
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "quadriceps_L"],
+        "secondary": ["abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Deep Split Bottom",
+      "cue": "Lower straight down until the lead thigh nears parallel while keeping the rear instep anchored on the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 16,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 6,
+        "hip_flexion_L": 96,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 104,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": -12,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 84,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 52,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 68,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_R": 68,
+        "hand_fist_L": 45,
+        "hand_fist_R": 45
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_L", "quadriceps_R", "calves_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Bottom Drive Pause",
+      "cue": "Hold tension through the whole lead foot before driving back up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 16,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 6,
+        "hip_flexion_L": 96,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 104,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": -12,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 84,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 52,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 68,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_R": 68,
+        "hand_fist_L": 45,
+        "hand_fist_R": 45
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_L", "quadriceps_R", "calves_L", "abdominals"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Lockout Return",
+      "cue": "Drive evenly through heel and midfoot back to tall split stance.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 12,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "hip_flexion_L": 28,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": -14,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 48,
+        "ankle_dorsiflexion_R": -30,
+        "shoulder_flexion_L": 24,
+        "shoulder_abduction_L": 14,
+        "elbow_flexion_L": 48,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 48,
+        "hand_fist_L": 30,
+        "hand_fist_R": 30
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "gluteus_maximus_L"],
+        "secondary": ["calves_L", "abdominals"]
+      }
+    }
+  ]
+}

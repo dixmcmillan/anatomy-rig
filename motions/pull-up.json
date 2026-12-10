@@ -1,0 +1,224 @@
+{
+  "id": "pull-up",
+  "name": "Pull-Up (Overhand Bar Grip)",
+  "description": "Closed-chain vertical pull pinning both hands onto an overhead steel bar so scapular depression, shoulder adduction, and elbow flexion elevate the hanging body cleanly.",
+  "fps": 30,
+  "duration_s": 4.4,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "pullup_bar",
+      "kind": "bar",
+      "position_m": [0.0, -0.05, 2.22],
+      "size_m": [1.30, 0.032, 0.032],
+      "yaw_deg": 0.0
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "pullup_bar",
+      "contact": "grip",
+      "offset_m": [0.28, 0.0, 0.0],
+      "weight": 1.0
+    },
+    {
+      "effector": "hand_R",
+      "surface": "pullup_bar",
+      "contact": "grip",
+      "offset_m": [-0.28, 0.0, 0.0],
+      "weight": 1.0
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "pullup_bar"],
+  "focus": ["upper_pull", "shoulder", "core"],
+  "difficulty": "intermediate",
+  "tags": ["pull-up", "bar", "hanging", "surface-pins", "lats"],
+  "recommended_views": ["three_quarter", "front", "side_right"],
+  "muscles": {
+    "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+    "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Active Bar Hang",
+      "cue": "Wrap both hands outside shoulder width in an overhand grip with ribs lightly stacked and core engaged.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -2,
+        "hip_flexion_L": 8,
+        "hip_flexion_R": 8,
+        "knee_flexion_L": 14,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_L": -20,
+        "ankle_dorsiflexion_R": -20,
+        "clavicle_elevation_L": 18,
+        "clavicle_elevation_R": 18,
+        "scapula_upward_rotation_L": 28,
+        "scapula_upward_rotation_R": 28,
+        "shoulder_flexion_L": 152,
+        "shoulder_flexion_R": 152,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 85,
+        "hand_grip_R": 85
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_L", "forearm_flexors_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["abdominals", "trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 0.6,
+      "label": "Scapular Pull",
+      "cue": "Depress and pack shoulder blades down before bending the elbows sharply.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -5,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -6,
+        "neck_flexion": -10,
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "knee_flexion_L": 18,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_L": -20,
+        "ankle_dorsiflexion_R": -20,
+        "clavicle_elevation_L": 4,
+        "clavicle_elevation_R": 4,
+        "scapula_upward_rotation_L": 14,
+        "scapula_upward_rotation_R": 14,
+        "scapula_posterior_tilt_L": 8,
+        "scapula_posterior_tilt_R": 8,
+        "shoulder_flexion_L": 135,
+        "shoulder_flexion_R": 135,
+        "shoulder_abduction_L": 26,
+        "shoulder_abduction_R": 26,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36,
+        "hand_grip_L": 88,
+        "hand_grip_R": 88
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Chin Over Bar Top",
+      "cue": "Drive elbows down and back until upper chest rises smoothly toward bar height.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -6,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": -10,
+        "neck_flexion": -14,
+        "hip_flexion_L": 14,
+        "hip_flexion_R": 14,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": -25,
+        "ankle_dorsiflexion_R": -25,
+        "clavicle_elevation_L": -4,
+        "clavicle_elevation_R": -4,
+        "scapula_upward_rotation_L": 4,
+        "scapula_upward_rotation_R": 4,
+        "scapula_posterior_tilt_L": 14,
+        "scapula_posterior_tilt_R": 14,
+        "shoulder_flexion_L": 22,
+        "shoulder_flexion_R": 22,
+        "shoulder_abduction_L": 38,
+        "shoulder_abduction_R": 38,
+        "shoulder_external_rotation_L": 35,
+        "shoulder_external_rotation_R": 35,
+        "elbow_flexion_L": 118,
+        "elbow_flexion_R": 118,
+        "hand_grip_L": 90,
+        "hand_grip_R": 90
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Top Isometric Hold",
+      "cue": "Pause briefly at peak elbow flexion with shoulders packed away from the ears.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -6,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": -10,
+        "neck_flexion": -14,
+        "hip_flexion_L": 14,
+        "hip_flexion_R": 14,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": -25,
+        "ankle_dorsiflexion_R": -25,
+        "clavicle_elevation_L": -4,
+        "clavicle_elevation_R": -4,
+        "scapula_upward_rotation_L": 4,
+        "scapula_upward_rotation_R": 4,
+        "scapula_posterior_tilt_L": 14,
+        "scapula_posterior_tilt_R": 14,
+        "shoulder_flexion_L": 22,
+        "shoulder_flexion_R": 22,
+        "shoulder_abduction_L": 38,
+        "shoulder_abduction_R": 38,
+        "shoulder_external_rotation_L": 35,
+        "shoulder_external_rotation_R": 35,
+        "elbow_flexion_L": 118,
+        "elbow_flexion_R": 118,
+        "hand_grip_L": 90,
+        "hand_grip_R": 90
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Controlled Eccentric Lower",
+      "cue": "Lower under control back into an active straight hang without shrugging.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -2,
+        "hip_flexion_L": 8,
+        "hip_flexion_R": 8,
+        "knee_flexion_L": 14,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_L": -20,
+        "ankle_dorsiflexion_R": -20,
+        "clavicle_elevation_L": 18,
+        "clavicle_elevation_R": 18,
+        "scapula_upward_rotation_L": 28,
+        "scapula_upward_rotation_R": 28,
+        "shoulder_flexion_L": 152,
+        "shoulder_flexion_R": 152,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "hand_grip_L": 85,
+        "hand_grip_R": 85
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["biceps_L", "biceps_R", "abdominals"]
+      }
+    }
+  ]
+}

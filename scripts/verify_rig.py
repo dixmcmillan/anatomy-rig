@@ -249,6 +249,9 @@ def _verify_manifest_and_glbs(dist_dir: Path, motions_dir: Path, rig_schema: dic
     assert by_id["overhead-press"].get("prop") == "barbell", "overhead-press missing prop='barbell'"
     assert by_id["barbell-romanian-deadlift"].get("prop") == "barbell", "barbell-romanian-deadlift missing prop='barbell'"
     assert by_id["trx-suspension-row"].get("prop") == "trx", "trx-suspension-row missing prop='trx'"
+    for slug in ("bulgarian-split-squat", "pull-up", "wall-angels", "slant-board-squat"):
+        app_list = by_id[slug].get("apparatus")
+        assert isinstance(app_list, list) and len(app_list) >= 1, f"{slug} missing non-empty apparatus list in manifest"
 
     print(
         f"[PASS] manifest & universal GLBs: {len(by_id)} motions checked "
@@ -985,6 +988,217 @@ def _verify_self_pin_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads:
     )
 
 
+def _group_plane_min_signed_dist(
+    fig_obj: bpy.types.Object,
+    prefixes: tuple[str, ...],
+    side_suffix: str,
+    origin: Vector,
+    normal: Vector,
+) -> float:
+    vg = {g.index: g.name for g in fig_obj.vertex_groups}
+    deps = bpy.context.evaluated_depsgraph_get()
+    ev = fig_obj.evaluated_get(deps).to_mesh()
+    mw = fig_obj.matrix_world
+    n = normal.normalized()
+    try:
+        dists = [
+            ((mw @ ev.vertices[v.index].co) - origin).dot(n)
+            for v in fig_obj.data.vertices
+            if v.groups
+            and vg[max(v.groups, key=lambda g: g.weight).group].startswith(prefixes)
+            and vg[max(v.groups, key=lambda g: g.weight).group].endswith(side_suffix)
+        ]
+        return min(dists)
+    finally:
+        fig_obj.evaluated_get(deps).to_mesh_clear()
+
+
+def _verify_apparatus_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads: dict[str, Vector]) -> None:
+    leg_len_l = (
+        (bone_heads["shin_L"] - bone_heads["thigh_L"]).length
+        + (bone_heads["hindfoot_L"] - bone_heads["shin_L"]).length
+    )
+    leg_len_r = (
+        (bone_heads["shin_R"] - bone_heads["thigh_R"]).length
+        + (bone_heads["hindfoot_R"] - bone_heads["shin_R"]).length
+    )
+    arm_len_l = (
+        (bone_heads["forearm_L"] - bone_heads["upper_arm_L"]).length
+        + (bone_heads["hand_L"] - bone_heads["forearm_L"]).length
+    )
+    arm_len_r = (
+        (bone_heads["forearm_R"] - bone_heads["upper_arm_R"]).length
+        + (bone_heads["hand_R"] - bone_heads["forearm_R"]).length
+    )
+
+    # 1. bulgarian-split-squat (floor foot_L + bench instep foot_R)
+    fps = int(by_id["bulgarian-split-squat"]["fps"])
+    arm_bs, fig_bs = _import_glb(dist_dir / by_id["bulgarian-split-squat"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    bs_fl0 = _bone_head_world(arm_bs, "hindfoot_L")
+    bs_hr0 = _bone_head_world(arm_bs, "hindfoot_R")
+    foot_prefixes = ("hindfoot_", "midfoot_", "forefoot_", "toe_")
+    bs_fl_d = bs_hr_d = bs_bench_err = 0.0
+    for t_s in [0.0, 1.0, 1.7, 2.4, 3.4, 4.4]:
+        _eval_at(fps, t_s)
+        mz = _deformed_min_z(fig_bs)
+        assert abs(mz) < 0.008, f"bulgarian-split-squat t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
+        fl_d = (_bone_head_world(arm_bs, "hindfoot_L") - bs_fl0).length
+        hr_d = (_bone_head_world(arm_bs, "hindfoot_R") - bs_hr0).length
+        assert fl_d < 0.005 and hr_d < 0.005, (
+            f"bulgarian-split-squat t={t_s}: foot drift L={fl_d:.4f}, R={hr_d:.4f} (>= 0.005m)"
+        )
+        bs_fl_d = max(bs_fl_d, fl_d)
+        bs_hr_d = max(bs_hr_d, hr_d)
+        fz_r = _group_plane_min_signed_dist(fig_bs, foot_prefixes, "_R", Vector((0.0, 0.54, 0.44)), Vector((0.0, 0.0, 1.0)))
+        assert -0.008 < fz_r < 0.015, f"bulgarian-split-squat t={t_s}: bench instep gap {fz_r:.4f}m out of [-0.008, 0.015]"
+        bs_bench_err = max(bs_bench_err, abs(fz_r))
+        str_l = (_bone_head_world(arm_bs, "hindfoot_L") - _bone_head_world(arm_bs, "thigh_L")).length / leg_len_l
+        str_r = (_bone_head_world(arm_bs, "hindfoot_R") - _bone_head_world(arm_bs, "thigh_R")).length / leg_len_r
+        assert str_l < 0.995 and str_r < 0.995, (
+            f"bulgarian-split-squat t={t_s}: leg stretch str_L={str_l:.4f}, str_R={str_r:.4f} (>= 0.995)"
+        )
+    _eval_at(fps, 1.7)
+    bs_knee_l = 180.0 - math.degrees(
+        (_bone_head_world(arm_bs, "thigh_L") - _bone_head_world(arm_bs, "shin_L")).angle(
+            _bone_head_world(arm_bs, "hindfoot_L") - _bone_head_world(arm_bs, "shin_L")
+        )
+    )
+    bs_rear_kz = _bone_head_world(arm_bs, "shin_R").z
+    assert bs_knee_l >= 85.0 and bs_rear_kz > 0.04, (
+        f"bulgarian-split-squat depth/clearance failed: kL={bs_knee_l:.1f}deg, rear_knee_z={bs_rear_kz:.3f}m"
+    )
+
+    # 2. pull-up (hanging bar grip root lift)
+    fps = int(by_id["pull-up"]["fps"])
+    arm_pu, fig_pu = _import_glb(dist_dir / by_id["pull-up"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    pu_hl0 = _bone_head_world(arm_pu, "hand_L")
+    pu_hr0 = _bone_head_world(arm_pu, "hand_R")
+    pu_pz0 = _bone_head_world(arm_pu, "pelvis").z
+    pu_drift = 0.0
+    for t_s in [0.0, 0.6, 1.8, 2.5, 3.5, 4.4]:
+        _eval_at(fps, t_s)
+        d_hl = (_bone_head_world(arm_pu, "hand_L") - pu_hl0).length
+        d_hr = (_bone_head_world(arm_pu, "hand_R") - pu_hr0).length
+        assert d_hl < 0.002 and d_hr < 0.002, (
+            f"pull-up t={t_s}: bar grip drift L={d_hl:.5f}m, R={d_hr:.5f}m (>= 0.002m)"
+        )
+        pu_drift = max(pu_drift, d_hl, d_hr)
+        mz = _deformed_min_z(fig_pu)
+        assert mz > 0.05, f"pull-up t={t_s}: floor clearance min_z={mz:.3f}m <= 0.05m"
+        str_l = (_bone_head_world(arm_pu, "hand_L") - _bone_head_world(arm_pu, "upper_arm_L")).length / arm_len_l
+        str_r = (_bone_head_world(arm_pu, "hand_R") - _bone_head_world(arm_pu, "upper_arm_R")).length / arm_len_r
+        assert str_l < 0.995 and str_r < 0.995, (
+            f"pull-up t={t_s}: arm stretch str_L={str_l:.4f}, str_R={str_r:.4f} (>= 0.995)"
+        )
+    _eval_at(fps, 1.8)
+    pu_rise = _bone_head_world(arm_pu, "pelvis").z - pu_pz0
+    pu_head_top = (arm_pu.matrix_world @ arm_pu.pose.bones["head"].tail).z
+    assert pu_rise >= 0.35 and pu_head_top > 2.22, (
+        f"pull-up top failed: pelvis_rise={pu_rise:.3f}m, head_top={pu_head_top:.3f}m"
+    )
+
+    # 3. wall-angels (coupled elbow + wrist glide along vertical wall)
+    fps = int(by_id["wall-angels"]["fps"])
+    arm_wa, fig_wa = _import_glb(dist_dir / by_id["wall-angels"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    wa_fl0 = _bone_head_world(arm_wa, "hindfoot_L")
+    wa_fr0 = _bone_head_world(arm_wa, "hindfoot_R")
+    wa_wr_zs: list[float] = []
+    wa_max_y_err = wa_max_torso_y = 0.0
+    vg_wa = {g.index: g.name for g in fig_wa.vertex_groups}
+    torso_bones = {
+        "pelvis",
+        "spine_lumbar_lower",
+        "spine_lumbar_upper",
+        "spine_thoracic_lower",
+        "spine_thoracic_mid",
+        "spine_thoracic_upper",
+        "head",
+    }
+    torso_vidxs = [
+        v.index
+        for v in fig_wa.data.vertices
+        if v.groups and vg_wa[max(v.groups, key=lambda g: g.weight).group] in torso_bones
+    ]
+    for t_s in [0.0, 1.4, 2.6, 3.4, 4.3, 5.2]:
+        _eval_at(fps, t_s)
+        fl_d = (_bone_head_world(arm_wa, "hindfoot_L") - wa_fl0).length
+        fr_d = (_bone_head_world(arm_wa, "hindfoot_R") - wa_fr0).length
+        assert fl_d < 0.005 and fr_d < 0.005, f"wall-angels t={t_s}: foot drift {fl_d:.4f}/{fr_d:.4f} >= 0.005m"
+        for side in ("L", "R"):
+            elb_y = _bone_head_world(arm_wa, f"forearm_{side}").y
+            wr_y = _bone_head_world(arm_wa, f"hand_{side}").y
+            err_e = abs(elb_y - 0.093)
+            err_w = abs(wr_y - 0.103)
+            assert err_e < 0.005 and err_w < 0.005, (
+                f"wall-angels t={t_s} {side}: wall clearance err elb={err_e:.4f}m, wr={err_w:.4f}m"
+            )
+            wa_max_y_err = max(wa_max_y_err, err_e, err_w)
+            str_a = (_bone_head_world(arm_wa, f"hand_{side}") - _bone_head_world(arm_wa, f"upper_arm_{side}")).length / (
+                arm_len_l if side == "L" else arm_len_r
+            )
+            assert str_a < 0.995, f"wall-angels t={t_s} {side}: arm stretch={str_a:.4f} >= 0.995"
+        wa_wr_zs.append(_bone_head_world(arm_wa, "hand_L").z)
+        deps = bpy.context.evaluated_depsgraph_get()
+        ev = fig_wa.evaluated_get(deps).to_mesh()
+        try:
+            max_ty = max((fig_wa.matrix_world @ ev.vertices[i].co).y for i in torso_vidxs)
+        finally:
+            fig_wa.evaluated_get(deps).to_mesh_clear()
+        assert max_ty <= 0.120, f"wall-angels t={t_s}: torso clipped wall max_y={max_ty:.4f}m > 0.120m"
+        wa_max_torso_y = max(wa_max_torso_y, max_ty)
+    wa_travel = max(wa_wr_zs) - min(wa_wr_zs)
+    assert wa_travel >= 0.35, f"wall-angels wrist vertical travel {wa_travel:.3f}m < 0.35m"
+
+    # 4. slant-board-squat (both soles on 20-deg wedge)
+    fps = int(by_id["slant-board-squat"]["fps"])
+    arm_sb, fig_sb = _import_glb(dist_dir / by_id["slant-board-squat"]["glb"], fps=fps)
+    _eval_at(fps, 0.0)
+    sb_fl0 = _bone_head_world(arm_sb, "hindfoot_L")
+    sb_fr0 = _bone_head_world(arm_sb, "hindfoot_R")
+    sb_pz0 = _bone_head_world(arm_sb, "pelvis").z
+    wedge_theta = math.radians(20.0)
+    wedge_rise = 0.42 * math.tan(wedge_theta)
+    wedge_lip = max(0.008, 0.165 - wedge_rise)
+    wedge_orig = Vector((0.0, -0.08, wedge_lip + 0.5 * wedge_rise))
+    wedge_n = Vector((0.0, -math.sin(wedge_theta), math.cos(wedge_theta)))
+    sb_drift = sb_plane_err = 0.0
+    for t_s in [0.0, 1.0, 1.7, 2.4, 3.4, 4.4]:
+        _eval_at(fps, t_s)
+        fl_d = (_bone_head_world(arm_sb, "hindfoot_L") - sb_fl0).length
+        fr_d = (_bone_head_world(arm_sb, "hindfoot_R") - sb_fr0).length
+        assert fl_d < 0.005 and fr_d < 0.005, f"slant-board-squat t={t_s}: ankle drift {fl_d:.4f}/{fr_d:.4f} >= 0.005m"
+        sb_drift = max(sb_drift, fl_d, fr_d)
+        for suf in ("_L", "_R"):
+            p_err = _group_plane_min_signed_dist(fig_sb, foot_prefixes, suf, wedge_orig, wedge_n)
+            assert abs(p_err) < 0.008, f"slant-board-squat t={t_s} foot{suf}: wedge plane dist {p_err:.4f}m >= 0.008m"
+            sb_plane_err = max(sb_plane_err, abs(p_err))
+        str_l = (_bone_head_world(arm_sb, "hindfoot_L") - _bone_head_world(arm_sb, "thigh_L")).length / leg_len_l
+        str_r = (_bone_head_world(arm_sb, "hindfoot_R") - _bone_head_world(arm_sb, "thigh_R")).length / leg_len_r
+        assert str_l < 0.995 and str_r < 0.995, (
+            f"slant-board-squat t={t_s}: leg stretch {str_l:.4f}/{str_r:.4f} >= 0.995"
+        )
+    _eval_at(fps, 1.7)
+    sb_drop = sb_pz0 - _bone_head_world(arm_sb, "pelvis").z
+    sb_knee_l = 180.0 - math.degrees(
+        (_bone_head_world(arm_sb, "thigh_L") - _bone_head_world(arm_sb, "shin_L")).angle(
+            _bone_head_world(arm_sb, "hindfoot_L") - _bone_head_world(arm_sb, "shin_L")
+        )
+    )
+    assert sb_drop >= 0.35 and sb_knee_l >= 115.0, (
+        f"slant-board-squat depth failed: drop={sb_drop:.3f}m, knee_L={sb_knee_l:.1f}deg"
+    )
+
+    print(
+        f"[PASS] apparatus motions: bulgarian=(fl={bs_fl_d:.4f}, bench={bs_bench_err:.4f}m, kL={bs_knee_l:.1f}deg), "
+        f"pull-up=(grip_drift={pu_drift:.5f}m, rise={pu_rise:.3f}m, head_top={pu_head_top:.3f}m), "
+        f"wall-angels=(wall_err={wa_max_y_err:.4f}m, travel={wa_travel:.3f}m, torso_y={wa_max_torso_y:.4f}m), "
+        f"slant-board=(drift={sb_drift:.4f}m, plane_err={sb_plane_err:.4f}m, k={sb_knee_l:.1f}deg)"
+    )
+
+
 def main() -> int:
     args = parse_args()
     dist_dir = Path(args.dist_dir)
@@ -1011,6 +1225,7 @@ def main() -> int:
     _verify_floor_motions(dist_dir, by_id)
     _verify_phase3b_standing_motions(dist_dir, by_id, bone_heads)
     _verify_self_pin_motions(dist_dir, by_id, bone_heads)
+    _verify_apparatus_motions(dist_dir, by_id, bone_heads)
 
     print("ALL_RIG_VERIFICATIONS_PASSED")
     return 0

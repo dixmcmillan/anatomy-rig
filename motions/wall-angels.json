@@ -1,0 +1,222 @@
+{
+  "id": "wall-angels",
+  "name": "Wall Angels (Scapular Overhead Slide)",
+  "description": "Standing thoracic and overhead mobility drill anchoring both feet while sliding elbows and wrists flush along a vertical back wall from low W into overhead Y.",
+  "fps": 30,
+  "duration_s": 5.2,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "id": "back_wall",
+      "kind": "wall",
+      "position_m": [0.0, 0.165, 0.0],
+      "size_m": [1.80, 0.08, 2.30],
+      "yaw_deg": 0.0
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "elbow_L",
+      "surface": "back_wall",
+      "contact": "elbow",
+      "weight": 1.0
+    },
+    {
+      "effector": "elbow_R",
+      "surface": "back_wall",
+      "contact": "elbow",
+      "weight": 1.0
+    },
+    {
+      "effector": "hand_L",
+      "surface": "back_wall",
+      "contact": "palm",
+      "weight": 1.0
+    },
+    {
+      "effector": "hand_R",
+      "surface": "back_wall",
+      "contact": "palm",
+      "weight": 1.0
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bodyweight", "wall"],
+  "focus": ["shoulder", "thoracic_spine"],
+  "difficulty": "foundational",
+  "tags": ["wall-angels", "scapula", "thoracic", "wall", "surface-pins"],
+  "recommended_views": ["three_quarter", "front", "side_right"],
+  "muscles": {
+    "primary": ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R", "erector_spinae", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Low W Set Position",
+      "cue": "Stand lightly against the wall, ribs braced, with backs of wrists and elbows resting flush on the plane.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -4,
+        "clavicle_posterior_rotation_L": 8,
+        "clavicle_posterior_rotation_R": 8,
+        "clavicle_protraction_L": -10,
+        "clavicle_protraction_R": -10,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10,
+        "scapula_posterior_tilt_L": 14,
+        "scapula_posterior_tilt_R": 14,
+        "scapula_upward_rotation_L": 10,
+        "scapula_upward_rotation_R": 10,
+        "shoulder_abduction_L": 48,
+        "shoulder_abduction_R": 48,
+        "shoulder_external_rotation_L": 65,
+        "shoulder_external_rotation_R": 65,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "serratus_L", "serratus_R"],
+        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "90/90 Goalpost Slide",
+      "cue": "Keep forearms vertical and elbows tracking smoothly out to shoulder height without flaring the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -6,
+        "clavicle_elevation_L": 6,
+        "clavicle_elevation_R": 6,
+        "clavicle_posterior_rotation_L": 14,
+        "clavicle_posterior_rotation_R": 14,
+        "clavicle_protraction_L": -12,
+        "clavicle_protraction_R": -12,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10,
+        "scapula_posterior_tilt_L": 20,
+        "scapula_posterior_tilt_R": 20,
+        "scapula_upward_rotation_L": 24,
+        "scapula_upward_rotation_R": 24,
+        "shoulder_abduction_L": 86,
+        "shoulder_abduction_R": 86,
+        "shoulder_external_rotation_L": 78,
+        "shoulder_external_rotation_R": 78,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Overhead Y Reach",
+      "cue": "Glide hands high along the wall into a Y shape while rotating the scapulae cleanly upward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -4,
+        "clavicle_elevation_L": 16,
+        "clavicle_elevation_R": 16,
+        "clavicle_posterior_rotation_L": 20,
+        "clavicle_posterior_rotation_R": 20,
+        "clavicle_protraction_L": -12,
+        "clavicle_protraction_R": -12,
+        "scapula_protraction_L": -8,
+        "scapula_protraction_R": -8,
+        "scapula_posterior_tilt_L": 26,
+        "scapula_posterior_tilt_R": 26,
+        "scapula_upward_rotation_L": 40,
+        "scapula_upward_rotation_R": 40,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 140,
+        "shoulder_abduction_R": 140,
+        "shoulder_external_rotation_L": 76,
+        "shoulder_external_rotation_R": 76,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 42
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Overhead Wall Hold",
+      "cue": "Hold full upward rotation with knuckles and elbows maintaining light wall contact.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -4,
+        "clavicle_elevation_L": 16,
+        "clavicle_elevation_R": 16,
+        "clavicle_posterior_rotation_L": 20,
+        "clavicle_posterior_rotation_R": 20,
+        "clavicle_protraction_L": -12,
+        "clavicle_protraction_R": -12,
+        "scapula_protraction_L": -8,
+        "scapula_protraction_R": -8,
+        "scapula_posterior_tilt_L": 26,
+        "scapula_posterior_tilt_R": 26,
+        "scapula_upward_rotation_L": 40,
+        "scapula_upward_rotation_R": 40,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 140,
+        "shoulder_abduction_R": 140,
+        "shoulder_external_rotation_L": 76,
+        "shoulder_external_rotation_R": 76,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 42
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Controlled W Return",
+      "cue": "Draw elbows smoothly back down the wall into low W while keeping ribs anchored.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -4,
+        "clavicle_posterior_rotation_L": 8,
+        "clavicle_posterior_rotation_R": 8,
+        "clavicle_protraction_L": -10,
+        "clavicle_protraction_R": -10,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10,
+        "scapula_posterior_tilt_L": 14,
+        "scapula_posterior_tilt_R": 14,
+        "scapula_upward_rotation_L": 10,
+        "scapula_upward_rotation_R": 10,
+        "shoulder_abduction_L": 48,
+        "shoulder_abduction_R": 48,
+        "shoulder_external_rotation_L": 65,
+        "shoulder_external_rotation_R": 65,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "serratus_L", "serratus_R"],
+        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}
