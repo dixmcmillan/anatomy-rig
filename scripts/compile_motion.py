@@ -268,6 +268,150 @@ def solve_leg_ik(
     _set_bone_local_delta(forefoot_pb, r_forefoot_rel)
 
 
+def _bone_world_delta(pb: bpy.types.PoseBone) -> Matrix:
+    return pb.matrix.to_3x3() @ pb.bone.matrix_local.to_3x3().inverted()
+
+
+def _set_bone_target_world(pb: bpy.types.PoseBone, parent_world_delta: Matrix, m_target: Matrix) -> Matrix:
+    m_rest = pb.bone.matrix_local.to_3x3()
+    r_world = m_target @ m_rest.inverted()
+    _set_bone_world_rel(pb, parent_world_delta, r_world)
+    return r_world
+
+
+def _group_min_z(
+    fig_obj: bpy.types.Object,
+    prefixes: tuple[str, ...],
+    side_suffix: str | None = None,
+) -> float:
+    vg_names = {vg.index: vg.name for vg in fig_obj.vertex_groups}
+    deps = bpy.context.evaluated_depsgraph_get()
+    ev_mesh = fig_obj.evaluated_get(deps).to_mesh()
+    mw = fig_obj.matrix_world
+    try:
+        zs = []
+        for v in fig_obj.data.vertices:
+            if not v.groups:
+                continue
+            gname = vg_names[max(v.groups, key=lambda g: g.weight).group]
+            if not gname.startswith(prefixes):
+                continue
+            if side_suffix is not None and not gname.endswith(f"_{side_suffix}"):
+                continue
+            zs.append((mw @ ev_mesh.vertices[v.index].co).z)
+        if not zs:
+            return 0.0
+        return min(zs)
+    finally:
+        fig_obj.evaluated_get(deps).to_mesh_clear()
+
+
+def keep_toes_flat(arm_obj: bpy.types.Object, side: str) -> None:
+    """Keep all 5 toes flat on the floor plane regardless of forefoot ankle pitch."""
+    ff_pb = arm_obj.pose.bones[f"forefoot_{side}"]
+    r_ff = _bone_world_delta(ff_pb)
+    for ti in range(1, 6):
+        t1 = arm_obj.pose.bones[f"toe_{ti}_01_{side}"]
+        t2 = arm_obj.pose.bones[f"toe_{ti}_02_{side}"]
+        _set_bone_world_rel(t1, r_ff, Matrix.Identity(3))
+        t2.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+
+
+def solve_arm_ik(
+    arm_obj: bpy.types.Object,
+    side: str,
+    wrist_target: Vector,
+    hand_fwd: Vector,
+    elbow_pole: Vector,
+) -> None:
+    """Analytical 2-bone arm IK anchoring flat palm on Z=0 while splitting twist & forearm pronation."""
+    sx = 1.0 if side == "L" else -1.0
+    scap_pb = arm_obj.pose.bones[f"scapula_{side}"]
+    ua_pb = arm_obj.pose.bones[f"upper_arm_{side}"]
+    uat_pb = arm_obj.pose.bones[f"upper_arm_twist_{side}"]
+    fa_pb = arm_obj.pose.bones[f"forearm_{side}"]
+    fat_pb = arm_obj.pose.bones[f"forearm_twist_{side}"]
+    hand_pb = arm_obj.pose.bones[f"hand_{side}"]
+
+    sh_pos = ua_pb.head.copy()
+    l1 = (uat_pb.bone.tail_local - ua_pb.bone.head_local).length
+    l2 = (fat_pb.bone.tail_local - fa_pb.bone.head_local).length
+
+    delta = wrist_target - sh_pos
+    dist = delta.length
+    if dist < 1e-5:
+        return
+    min_d = abs(l1 - l2) + 0.01
+    max_d = l1 + l2 - 0.001
+    d_clamped = max(min_d, min(max_d, dist))
+    u = delta / dist
+
+    v = elbow_pole - u * elbow_pole.dot(u)
+    if v.length < 1e-5:
+        v = Vector((sx * 0.15, 1.0, 0.0)).normalized()
+    else:
+        v.normalize()
+
+    a = (l1 * l1 - l2 * l2 + d_clamped * d_clamped) / (2.0 * d_clamped)
+    h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    elbow_pos = sh_pos + u * a + v * h
+
+    d_ua = (elbow_pos - sh_pos).normalized()
+    z_ua = (-v) - d_ua * (-v).dot(d_ua)
+    z_ua = z_ua.normalized() if z_ua.length > 1e-5 else Vector((0.0, -1.0, 0.0))
+    x_ua = d_ua.cross(z_ua).normalized()
+    z_ua = x_ua.cross(d_ua).normalized()
+    m_ua = Matrix((x_ua, d_ua, z_ua)).transposed()
+
+    r_scap = _bone_world_delta(scap_pb)
+    m_ua_rest = ua_pb.bone.matrix_local.to_3x3()
+    r_ua_world = m_ua @ m_ua_rest.inverted()
+    r_ua_rel = r_scap.inverted() @ r_ua_world
+    q_ua_local = (m_ua_rest.inverted() @ r_ua_rel @ m_ua_rest).to_quaternion()
+    q_swing, tw_y = q_ua_local.to_swing_twist("Y")
+    ua_pb.rotation_quaternion = q_swing @ Matrix.Rotation(0.55 * tw_y, 3, "Y").to_quaternion()
+    uat_pb.rotation_quaternion = Matrix.Rotation(0.45 * tw_y, 3, "Y").to_quaternion()
+    r_uat_world = r_ua_world
+
+    # Rest hand_L +X faces palmarly while hand_R +X faces dorsally; -sx aligns both palms to -Z down
+    col_y_h = hand_fwd.normalized()
+    col_x_h = Vector((0.0, 0.0, -sx))
+    col_z_h = col_x_h.cross(col_y_h).normalized()
+    col_x_h = col_y_h.cross(col_z_h).normalized()
+    m_hand = Matrix((col_x_h, col_y_h, col_z_h)).transposed()
+
+    d_fa = (wrist_target - elbow_pos).normalized()
+    z_fa = (-v) - d_fa * (-v).dot(d_fa)
+    z_fa = z_fa.normalized() if z_fa.length > 1e-5 else Vector((0.0, -1.0, 0.0))
+    x_fa = d_fa.cross(z_fa).normalized()
+    z_fa = x_fa.cross(d_fa).normalized()
+    m_fa_hinge = Matrix((x_fa, d_fa, z_fa)).transposed()
+
+    z_h_proj = col_z_h - d_fa * col_z_h.dot(d_fa)
+    if z_h_proj.length > 1e-4:
+        z_h_proj.normalize()
+        pron_rad = math.atan2(d_fa.dot(z_fa.cross(z_h_proj)), z_fa.dot(z_h_proj))
+    else:
+        pron_rad = 0.0
+
+    m_fa_rest_inv = fa_pb.bone.matrix_local.to_3x3().inverted()
+    r_fa_prox = Matrix.Rotation(0.30 * pron_rad, 3, d_fa) @ m_fa_hinge @ m_fa_rest_inv
+    r_fa_full = Matrix.Rotation(pron_rad, 3, d_fa) @ m_fa_hinge @ m_fa_rest_inv
+    _set_bone_world_rel(fa_pb, r_uat_world, r_fa_prox)
+    fat_pb.rotation_quaternion = Matrix.Rotation(0.70 * pron_rad, 3, "Y").to_quaternion()
+    r_hand_world = _set_bone_target_world(hand_pb, r_fa_full, m_hand)
+
+    # Flatten thumb gently onto the floor plane while keeping authored finger spread intact
+    th1 = arm_obj.pose.bones[f"thumb_01_{side}"]
+    th_dir = (col_y_h * 0.65 + col_z_h * 0.76).normalized()
+    th_x = col_x_h
+    th_z = th_x.cross(th_dir).normalized()
+    th_x = th_dir.cross(th_z).normalized()
+    _set_bone_target_world(th1, r_hand_world, Matrix((th_x, th_dir, th_z)).transposed())
+    for seg in ("thumb_02_", "thumb_03_"):
+        arm_obj.pose.bones[f"{seg}{side}"].rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
+
+
 def apply_patellar_glide(
     arm_obj: bpy.types.Object,
     rig_schema: dict,
@@ -359,6 +503,7 @@ def apply_pose(
     ik_vals: dict[str, float] | None = None,
     explicit_micro_union: set[str] | None = None,
     fig_obj: bpy.types.Object | None = None,
+    quad_lock: dict | None = None,
 ) -> None:
     dofs_spec = rig_schema["dofs"]
     micro_vals = dict(dof_values)
@@ -561,6 +706,26 @@ def apply_pose(
                 tib_rad=closed_tib_rad[side],
             )
 
+    if ground_contact == "hands_and_feet" and quad_lock is not None:
+        bpy.context.view_layer.update()
+        ff_mid = (arm_obj.pose.bones["forefoot_L"].head + arm_obj.pose.bones["forefoot_R"].head) * 0.5
+        world_shift = (quad_lock["forefoot_mid"] - ff_mid) + pelvis_extra_world
+        pelvis_pb.location = pelvis_rest.inverted() @ world_shift
+        bpy.context.view_layer.update()
+        keep_toes_flat(arm_obj, "L")
+        keep_toes_flat(arm_obj, "R")
+        for side, sx in (("L", 1.0), ("R", -1.0)):
+            abd = micro_vals.get(f"shoulder_abduction_{side}", 0.0)
+            flare = max(0.12, math.sin(math.radians(max(0.0, abd - 10.0))))
+            elbow_pole = Vector((sx * flare, 1.0, 0.10)).normalized()
+            solve_arm_ik(
+                arm_obj,
+                side,
+                quad_lock["hands"][side]["wrist"],
+                quad_lock["hands"][side]["fwd"],
+                elbow_pole,
+            )
+
     bpy.context.view_layer.update()
     apply_patellar_glide(arm_obj, rig_schema, micro_vals)
 
@@ -625,9 +790,10 @@ def compile_single_motion(
 
     rest_anchors = compute_rest_foot_anchors(arm_obj)
 
-    # Capture planted stance foot coordinates from t=0 so IK locks feet in place throughout the motion
+    # Capture planted stance foot (or hands+forefeet quad) anchors from t=0
     stance_lock: dict[str, dict[str, Vector]] | None = None
-    if ground_contact not in ("none", "floor"):
+    quad_lock: dict | None = None
+    if ground_contact not in ("none", "floor", "hands_and_feet"):
         dof0, ik0, exp0, poff0 = sample_motion_at(motion, rig_schema, 0.0)
         apply_pose(
             arm_obj,
@@ -656,6 +822,62 @@ def compile_single_motion(
                 "ankle": Vector((hf.head.x, hf.head.y, rest_ankle_z)),
                 "fwd": fwd,
             }
+    elif ground_contact == "hands_and_feet" and fig_obj is not None:
+        dof0, ik0, exp0, poff0 = sample_motion_at(motion, rig_schema, 0.0)
+        apply_pose(
+            arm_obj,
+            rig_schema,
+            dof0,
+            poff0,
+            rest_anchors,
+            "none",
+            stance_lock=None,
+            ik_vals=ik0,
+            explicit_micro_union=exp0,
+            fig_obj=fig_obj,
+        )
+        bpy.context.view_layer.update()
+        pelvis_pb = arm_obj.pose.bones["pelvis"]
+        pelvis_rest = pelvis_pb.bone.matrix_local.to_3x3()
+        ff_mid0 = (arm_obj.pose.bones["forefoot_L"].head + arm_obj.pose.bones["forefoot_R"].head) * 0.5
+        hd_mid0 = (arm_obj.pose.bones["hand_L"].head + arm_obj.pose.bones["hand_R"].head) * 0.5
+        y_center = (ff_mid0.y + hd_mid0.y) * 0.5
+        init_ff_mid = Vector((0.0, ff_mid0.y - y_center, 0.029))
+        pelvis_pb.location = pelvis_rest.inverted() @ (init_ff_mid - ff_mid0 + poff0)
+        bpy.context.view_layer.update()
+        keep_toes_flat(arm_obj, "L")
+        keep_toes_flat(arm_obj, "R")
+        bpy.context.view_layer.update()
+
+        min_foot_z = _group_min_z(fig_obj, ("forefoot_", "toe_"))
+        forefoot_target = Vector((init_ff_mid.x, init_ff_mid.y, init_ff_mid.z - min_foot_z))
+        pelvis_pb.location = pelvis_rest.inverted() @ (forefoot_target - ff_mid0 + poff0)
+        bpy.context.view_layer.update()
+
+        hand_xy: dict[str, tuple[float, float, Vector]] = {}
+        for side, sx in (("L", 1.0), ("R", -1.0)):
+            h_pt = arm_obj.pose.bones[f"hand_{side}"].head.copy()
+            fwd = Vector((sx * 0.08, -0.997, 0.0)).normalized()
+            hand_xy[side] = (h_pt.x, h_pt.y, fwd)
+            solve_arm_ik(
+                arm_obj,
+                side,
+                Vector((h_pt.x, h_pt.y, 0.032)),
+                fwd,
+                Vector((sx * 0.12, 1.0, 0.10)).normalized(),
+            )
+        bpy.context.view_layer.update()
+
+        hand_targets: dict[str, dict[str, Vector]] = {}
+        hand_prefixes = ("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_")
+        for side in ("L", "R"):
+            hx, hy, fwd = hand_xy[side]
+            min_hand_z = _group_min_z(fig_obj, hand_prefixes, side_suffix=side)
+            hand_targets[side] = {
+                "wrist": Vector((hx, hy, 0.032 - min_hand_z)),
+                "fwd": fwd,
+            }
+        quad_lock = {"forefoot_mid": forefoot_target, "hands": hand_targets}
 
     for frame in range(total_frames + 1):
         t = (frame / total_frames) * duration_s
@@ -672,6 +894,7 @@ def compile_single_motion(
             ik_vals=ik_vals,
             explicit_micro_union=exp_union,
             fig_obj=fig_obj,
+            quad_lock=quad_lock,
         )
         for pb in arm_obj.pose.bones:
             pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)

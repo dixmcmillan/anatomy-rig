@@ -216,7 +216,7 @@ def _verify_manifest_and_glbs(dist_dir: Path, motions_dir: Path, rig_schema: dic
     for slug, entry in sorted(by_id.items()):
         glb_path = dist_dir / entry["glb"]
         assert glb_path.exists(), f"Missing compiled GLB: {glb_path}"
-        assert entry.get("ground_contact") in {"both_feet", "left_foot", "right_foot", "floor", "none"}, (
+        assert entry.get("ground_contact") in {"both_feet", "left_foot", "right_foot", "floor", "hands_and_feet", "none"}, (
             f"{slug}: invalid ground_contact {entry.get('ground_contact')!r}"
         )
         assert entry.get("category") in {
@@ -512,25 +512,120 @@ def _chain_bend_deg(
     return math.degrees((p1 - p0).angle(p2 - p1))
 
 
-def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
-    # 1. push-up
-    fps = int(by_id["push-up"]["fps"])
-    arm_pu, fig_pu = _import_glb(dist_dir / by_id["push-up"]["glb"], fps=fps)
-    pu_times = [0.0, 1.0, 1.65, 2.15, 3.2, 4.0]
-    min_zs = []
-    for t_s in pu_times:
-        _eval_at(fps, t_s)
-        mz = _deformed_min_z(fig_pu)
-        assert abs(mz) < 0.008, f"push-up t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
-        min_zs.append(mz)
+def _verify_push_up(dist_dir: Path, entry: dict) -> None:
+    fps = int(entry["fps"])
+    arm_pu, fig_pu = _import_glb(dist_dir / entry["glb"], fps=fps)
+    dom_verts = _dominant_verts_map(fig_pu)
+    hand_idxs = [
+        vi
+        for gn, idxs in dom_verts.items()
+        if gn.startswith(("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_"))
+        for vi in idxs
+    ]
+    foot_idxs = [vi for gn, idxs in dom_verts.items() if gn.startswith(("forefoot_", "toe_")) for vi in idxs]
+    chest_idxs = [vi for gn, idxs in dom_verts.items() if gn.startswith("spine_thoracic_") for vi in idxs]
+    head_idxs = [vi for gn, idxs in dom_verts.items() if gn == "head" for vi in idxs]
+    inner_l_idxs = [
+        vi
+        for gn, idxs in dom_verts.items()
+        if gn.endswith("_L") and gn.startswith(("thigh_twist_", "shin_", "forefoot_", "toe_"))
+        for vi in idxs
+    ]
+
     _eval_at(fps, 0.0)
-    pu_top_z = _bone_head_world(arm_pu, "pelvis").z
+    hl0 = _bone_head_world(arm_pu, "hand_L")
+    hr0 = _bone_head_world(arm_pu, "hand_R")
+    fl0 = _bone_head_world(arm_pu, "forefoot_L")
+    fr0 = _bone_head_world(arm_pu, "forefoot_R")
+    ff_mid0 = (fl0 + fr0) * 0.5
+    pelvis_top_z = _bone_head_world(arm_pu, "pelvis").z
+
+    times = [0.0, 0.4, 0.8, 1.2, 1.65, 2.15, 3.1, 4.0]
+    max_hand_drift = 0.0
+    max_foot_mid_drift = 0.0
+    max_forearm_tilt = 0.0
+    down = Vector((0.0, 0.0, -1.0))
+
+    for t_s in times:
+        _eval_at(fps, t_s)
+        hl = _bone_head_world(arm_pu, "hand_L")
+        hr = _bone_head_world(arm_pu, "hand_R")
+        fl = _bone_head_world(arm_pu, "forefoot_L")
+        fr = _bone_head_world(arm_pu, "forefoot_R")
+        ff_mid = (fl + fr) * 0.5
+
+        d_h = max((hl - hl0).length, (hr - hr0).length)
+        d_f_mid = (ff_mid - ff_mid0).length
+        d_f = max((fl - fl0).length, (fr - fr0).length)
+        max_hand_drift = max(max_hand_drift, d_h)
+        max_foot_mid_drift = max(max_foot_mid_drift, d_f_mid)
+        assert d_h < 0.003, f"push-up t={t_s}: hand XYZ drift {d_h:.5f}m >= 0.003m"
+        assert d_f_mid < 0.003, f"push-up t={t_s}: forefoot midpoint XYZ drift {d_f_mid:.5f}m >= 0.003m"
+        assert d_f < 0.012, f"push-up t={t_s}: forefoot per-side XYZ drift {d_f:.5f}m >= 0.012m"
+        assert abs(fl.x - fr.x) < 0.14, f"push-up t={t_s}: forefoot stance width {abs(fl.x - fr.x):.3f}m >= 0.14m"
+
+        for side in ("L", "R"):
+            fa_dir = (_bone_head_world(arm_pu, f"hand_{side}") - _bone_head_world(arm_pu, f"forearm_{side}")).normalized()
+            fa_tilt = math.degrees(fa_dir.angle(down))
+            max_forearm_tilt = max(max_forearm_tilt, fa_tilt)
+            assert fa_tilt < 14.0, f"push-up t={t_s} {side}: forearm tilt {fa_tilt:.1f} deg >= 14 deg"
+
+        th_pb = arm_pu.pose.bones["spine_thoracic_upper"]
+        hd_pb = arm_pu.pose.bones["head"]
+        th_dir = ((arm_pu.matrix_world @ th_pb.tail) - (arm_pu.matrix_world @ th_pb.head)).normalized()
+        hd_dir = ((arm_pu.matrix_world @ hd_pb.tail) - (arm_pu.matrix_world @ hd_pb.head)).normalized()
+        # Account for rest-pose thoracic (+4.8 deg) vs cranium (-3.1 deg) axis offset (~0.137); zero extension keeps delta <= 0.125
+        assert hd_dir.z <= th_dir.z + 0.125, (
+            f"push-up t={t_s}: cervical extension detected head.z={hd_dir.z:.3f} vs thoracic.z={th_dir.z:.3f}"
+        )
+
+        deps = bpy.context.evaluated_depsgraph_get()
+        ev = fig_pu.evaluated_get(deps).to_mesh()
+        mw = fig_pu.matrix_world
+        try:
+            min_hand_z = min((mw @ ev.vertices[i].co).z for i in hand_idxs)
+            min_foot_z = min((mw @ ev.vertices[i].co).z for i in foot_idxs)
+            min_all_z = min((mw @ v.co).z for v in ev.vertices)
+            min_inner_x = min((mw @ ev.vertices[i].co).x for i in inner_l_idxs)
+            min_head_z = min((mw @ ev.vertices[i].co).z for i in head_idxs)
+        finally:
+            fig_pu.evaluated_get(deps).to_mesh_clear()
+
+        assert abs(min_hand_z) < 0.008, f"push-up t={t_s}: hand min_z={min_hand_z:.4f}m out of [-0.008, 0.008]"
+        assert abs(min_foot_z) < 0.008, f"push-up t={t_s}: foot min_z={min_foot_z:.4f}m out of [-0.008, 0.008]"
+        assert min_all_z > -0.008, f"push-up t={t_s}: mesh floor clip min_z={min_all_z:.4f}m <= -0.008"
+        assert min_head_z > 0.015, f"push-up t={t_s}: head floor clearance min_z={min_head_z:.4f}m <= 0.015m"
+        assert min_inner_x > -0.005, f"push-up t={t_s}: L leg crossed midline min_x={min_inner_x:.4f}m"
+
     _eval_at(fps, 1.65)
-    pu_bot_z = _bone_head_world(arm_pu, "pelvis").z
-    pu_drop = pu_top_z - pu_bot_z
+    pelvis_bot_z = _bone_head_world(arm_pu, "pelvis").z
+    pu_drop = pelvis_top_z - pelvis_bot_z
     assert pu_drop > 0.14, f"push-up pelvis drop {pu_drop:.3f}m <= 0.14m"
 
-    # 2. 90-90-hip-pails-rails
+    sh_l = _bone_head_world(arm_pu, "upper_arm_L")
+    elb_l = _bone_head_world(arm_pu, "forearm_L")
+    elbow_lat = abs(elb_l.x - sh_l.x)
+    sh_fwd = elb_l.y - sh_l.y
+    assert elbow_lat < 0.08, f"push-up t=1.65 elbow lateral flare {elbow_lat:.3f}m >= 0.08m"
+    assert sh_fwd > 0.14, f"push-up t=1.65 shoulder forward reach {sh_fwd:.3f}m <= 0.14m"
+
+    deps = bpy.context.evaluated_depsgraph_get()
+    ev = fig_pu.evaluated_get(deps).to_mesh()
+    try:
+        min_chest_z = min((fig_pu.matrix_world @ ev.vertices[i].co).z for i in chest_idxs)
+    finally:
+        fig_pu.evaluated_get(deps).to_mesh_clear()
+    assert min_chest_z > 0.02, f"push-up t=1.65 chest clearance {min_chest_z:.4f}m <= 0.02m"
+
+    print(
+        f"[PASS] push-up: hand_drift={max_hand_drift:.4f}m, foot_mid_drift={max_foot_mid_drift:.4f}m, "
+        f"fa_tilt={max_forearm_tilt:.1f}deg, drop={pu_drop:.3f}m, chest_z={min_chest_z:.3f}m, "
+        f"elbow_lat={elbow_lat:.3f}m, sh_fwd={sh_fwd:.3f}m"
+    )
+
+
+def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
+    # 1. 90-90-hip-pails-rails
     fps = int(by_id["90-90-hip-pails-rails"]["fps"])
     arm_pr, fig_pr = _import_glb(dist_dir / by_id["90-90-hip-pails-rails"]["glb"], fps=fps)
     pr_times = [0.0, 1.6, 3.0, 4.4, 5.4, 7.0]
@@ -545,7 +640,7 @@ def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
     pr_hinge_deg = math.degrees(q0.rotation_difference(q44).angle)
     assert pr_hinge_deg > 20.0, f"90-90-hip-pails-rails pelvis hinge {pr_hinge_deg:.1f} deg <= 20 deg"
 
-    # 3. shin-box-switch
+    # 2. shin-box-switch
     fps = int(by_id["shin-box-switch"]["fps"])
     arm_sb, fig_sb = _import_glb(dist_dir / by_id["shin-box-switch"]["glb"], fps=fps)
     sb_times = [0.0, 1.3, 2.4, 3.4, 4.4, 5.5, 6.6]
@@ -564,10 +659,7 @@ def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
     sb_rise_z = _bone_head_world(arm_sb, "pelvis").z
     assert sb_rise_z > 0.45, f"shin-box-switch t=3.4 pelvis rise {sb_rise_z:.3f}m <= 0.45m"
 
-    print(
-        f"[PASS] floor motions: push-up drop={pu_drop:.3f}m (min_z {[round(z, 4) for z in min_zs]}), "
-        f"90/90 hinge={pr_hinge_deg:.1f} deg, shin-box rise={sb_rise_z:.3f}m"
-    )
+    print(f"[PASS] floor motions: 90/90 hinge={pr_hinge_deg:.1f} deg, shin-box rise={sb_rise_z:.3f}m")
 
 
 def _verify_phase3b_standing_motions(
@@ -724,6 +816,7 @@ def main() -> int:
     _verify_thoracic_spine(dist_dir, by_id["thoracic-spine-mobility"])
     _verify_overhead_press(dist_dir, by_id["overhead-press"], bone_heads)
     _verify_hand_grip(dist_dir, by_id["hand-grip-articulation"])
+    _verify_push_up(dist_dir, by_id["push-up"])
     _verify_floor_motions(dist_dir, by_id)
     _verify_phase3b_standing_motions(dist_dir, by_id, bone_heads)
 

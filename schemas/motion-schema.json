@@ -12,7 +12,7 @@
     "loop": { "type": "boolean", "default": true },
     "ground_contact": {
       "type": "string",
-      "enum": ["none", "both_feet", "left_foot", "right_foot", "floor"],
+      "enum": ["none", "both_feet", "left_foot", "right_foot", "floor", "hands_and_feet"],
       "default": "both_feet"
     },
     "category": {

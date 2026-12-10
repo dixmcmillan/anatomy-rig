@@ -123,7 +123,7 @@ def validate_rig_schema(rig: dict) -> list[str]:
     return errors
 
 
-VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor"}
+VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor", "hands_and_feet"}
 VALID_CATEGORIES = {"strength", "cars", "pails_rails", "mobility", "locomotion", "articulation"}
 VALID_DIFFICULTIES = {"foundational", "intermediate", "advanced"}
 VALID_PROPS = {"none", "barbell", "trx"}
