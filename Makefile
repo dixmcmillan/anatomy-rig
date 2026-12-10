@@ -1,7 +1,7 @@
 BLENDER ?= blender
 PYTHON ?= python3
 
-.PHONY: help validate build-rig compile-motions build viewer-install viewer-dev viewer-build clean
+.PHONY: help validate build-rig compile-motions build test viewer-install viewer-dev viewer-build viewer-lib clean
 
 help:
 	@echo "Targets:"
@@ -9,9 +9,11 @@ help:
 	@echo "  make build-rig        - Generate canonical biomechanical rig + base figure (.blend and .glb)"
 	@echo "  make compile-motions  - Compile all motions/*.json into animated .glb + manifest in dist/"
 	@echo "  make build            - Run full pipeline: validate -> build-rig -> compile-motions -> sync viewer assets"
+	@echo "  make test             - Build and run headless Blender biomechanical regression checks"
 	@echo "  make viewer-install   - Install viewer npm dependencies"
 	@echo "  make viewer-dev       - Build assets and launch interactive Three.js viewer"
 	@echo "  make viewer-build     - Type-check and production-build the viewer bundle"
+	@echo "  make viewer-lib       - Build embeddable Three.js library + TypeScript declarations"
 	@echo "  make clean            - Remove generated dist/ outputs"
 
 validate:
@@ -31,6 +33,9 @@ sync-viewer-assets:
 
 build: validate compile-motions sync-viewer-assets
 
+test: build
+	$(BLENDER) --background --python-exit-code 1 --python scripts/verify_rig.py -- --dist-dir dist --schema schemas/rig-schema.json --motions-dir motions --viewer-assets viewer/public/assets
+
 viewer-install:
 	cd viewer && npm install
 
@@ -40,5 +45,8 @@ viewer-dev: build
 viewer-build: build
 	cd viewer && npm run build
 
+viewer-lib:
+	cd viewer && npm run build:lib
+
 clean:
-	rm -rf dist viewer/public/assets viewer/dist
+	rm -rf dist viewer/public/assets viewer/dist viewer/dist-lib

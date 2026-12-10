@@ -1,6 +1,7 @@
 # Build outputs (reproducible via `make build`)
 dist/
 viewer/dist/
+viewer/dist-lib/
 viewer/public/assets/
 
 # Dependencies & caches
