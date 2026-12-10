@@ -127,6 +127,68 @@ body {
   display: none;
 }
 
+.btn-icon {
+  min-width: 28px;
+  padding: 5px 8px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.shortcuts-wrap {
+  position: relative;
+}
+
+.shortcuts-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  width: 256px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(16, 22, 33, 0.98);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.shortcuts-popover[hidden] {
+  display: none;
+}
+
+.shortcuts-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--panel-border);
+  margin-bottom: 2px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text);
+}
+
+.shortcut-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--panel-border);
+  background: #0f141d;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
 .workspace {
   flex: 1;
   display: grid;
@@ -374,8 +436,32 @@ body {
   gap: 4px;
 }
 
+.scrubber-rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.loop-range-bar {
+  position: absolute;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: rgba(245, 182, 66, 0.28);
+  border: 1px solid rgba(245, 182, 66, 0.65);
+  pointer-events: none;
+}
+
+.loop-range-bar[hidden] {
+  display: none;
+}
+
 #scrubber {
+  position: relative;
+  z-index: 1;
   width: 100%;
+  margin: 0;
   accent-color: var(--accent);
   cursor: pointer;
 }
@@ -383,6 +469,8 @@ body {
 .phase-markers {
   display: flex;
   justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
   font-size: 10px;
   color: var(--muted);
 }
@@ -390,14 +478,28 @@ body {
 .phase-markers button {
   background: none;
   border: none;
+  border-bottom: 1.5px solid transparent;
   color: var(--muted);
   cursor: pointer;
-  padding: 0;
+  padding: 1px 3px;
+  border-radius: 3px;
   font-size: 10px;
+  transition: color 0.12s, background 0.12s, border-color 0.12s;
 }
 
 .phase-markers button:hover {
   color: var(--text);
+}
+
+.phase-markers button.active {
+  color: #fff;
+  border-bottom-color: var(--accent);
+}
+
+.phase-markers button.looped {
+  background: rgba(245, 182, 66, 0.16);
+  color: #fbd38d;
+  border-bottom-color: var(--secondary-muscle);
 }
 
 .time-readout {

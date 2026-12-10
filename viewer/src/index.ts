@@ -2,6 +2,7 @@ export {
   MovementViewer,
   type CameraPreset,
   type FrameState,
+  type LoopRange,
   type MotionCategory,
   type MotionDifficulty,
   type MotionEntry,

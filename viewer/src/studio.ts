@@ -29,7 +29,7 @@ import {
   type MuscleZoneSpec,
 } from "./viewer";
 
-export type StudioPresetKind = "standing" | "plank" | "seated_90_90";
+export type StudioPresetKind = "standing" | "plank" | "seated_90_90" | "bar_hang" | "bench_split";
 export type InspectorTab = "joints" | "muscles";
 
 export interface DofControlItem {
@@ -509,6 +509,85 @@ function mirrorSideSuffix(name: string): string {
   return name;
 }
 
+function isMirroredSignMidlineDof(key: string): boolean {
+  return (
+    key === "pelvis_lateral_tilt" ||
+    key.endsWith("_lateral_flexion_left") ||
+    key.endsWith("_rotation_left")
+  );
+}
+
+/**
+ * Mirrors all L/R DOFs, signed midline lateral/rotational DOFs, pelvis X offset, pins, and muscles in-place.
+ */
+export function mirrorKeyframePose(kf: MotionKeyframe, _doc: MotionDocument, schema: RigSchema): void {
+  const mirroredDofs: Record<string, number> = {};
+  for (const [k, rawVal] of Object.entries(kf.dofs ?? {})) {
+    if (k.endsWith("_L") || k.endsWith("_R")) {
+      mirroredDofs[mirrorSideSuffix(k)] = roundNum(rawVal, 2);
+    } else if (isMirroredSignMidlineDof(k)) {
+      let nextVal = roundNum(-rawVal, 2);
+      const spec = schema.dofs[k] ?? schema.macro_dofs?.[k] ?? schema.ik_dofs?.[k];
+      if (spec) {
+        nextVal = roundNum(Math.max(spec.min_deg, Math.min(spec.max_deg, nextVal)), 2);
+      }
+      mirroredDofs[k] = nextVal;
+    } else {
+      mirroredDofs[k] = roundNum(rawVal, 2);
+    }
+  }
+  kf.dofs = mirroredDofs;
+
+  if (kf.pelvis_offset_m) {
+    kf.pelvis_offset_m = [
+      roundNum(-kf.pelvis_offset_m[0], 4),
+      roundNum(kf.pelvis_offset_m[1], 4),
+      roundNum(kf.pelvis_offset_m[2], 4),
+    ];
+  }
+
+  if (kf.floor_pins !== undefined) {
+    kf.floor_pins = orderFloorPins(kf.floor_pins.map((fp) => mirrorSideSuffix(fp) as FloorPinId));
+  }
+
+  if (kf.self_pins !== undefined) {
+    kf.self_pins = normalizeSelfPins(
+      kf.self_pins.map((sp) => ({
+        ...sp,
+        effector: mirrorSideSuffix(sp.effector) as SelfPinEffector,
+        target: mirrorSideSuffix(sp.target) as SelfPinTarget,
+        ...(sp.offset_m
+          ? {
+              offset_m: [-sp.offset_m[0], sp.offset_m[1], sp.offset_m[2]] as [number, number, number],
+            }
+          : {}),
+      }))
+    );
+  }
+
+  if (kf.surface_pins !== undefined) {
+    kf.surface_pins = normalizeSurfacePins(
+      kf.surface_pins.map((sp) => ({
+        ...sp,
+        effector: mirrorSideSuffix(sp.effector) as SurfacePinEffector,
+        ...(sp.offset_m !== undefined
+          ? {
+              offset_m: [-sp.offset_m[0], sp.offset_m[1], sp.offset_m[2]] as [number, number, number],
+            }
+          : {}),
+      }))
+    );
+  }
+
+  if (kf.active_muscles) {
+    const mirList = (arr: string[]) => Array.from(new Set(arr.map((m) => mirrorSideSuffix(m))));
+    kf.active_muscles = {
+      primary: mirList(kf.active_muscles.primary),
+      secondary: mirList(kf.active_muscles.secondary),
+    };
+  }
+}
+
 function uniqueApparatusId(kind: ApparatusKind, existing: ApparatusSpec[]): string {
   const taken = new Set(existing.map((a) => a.id));
   taken.add("floor");
@@ -972,6 +1051,160 @@ export function createPresetMotion(preset: StudioPresetKind, existingIds: Set<st
           t: 4.0,
           label: "Return Upright",
           cue: "Reset to balanced upright 90/90 posture.",
+          easing: "smooth",
+          dofs: { ...baseDofs },
+          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+        },
+      ],
+    };
+  }
+
+  if (preset === "bar_hang") {
+    const baseDofs: Record<string, number> = {
+      pelvis_anterior_tilt: -4,
+      lumbar_flexion: 4,
+      thoracic_flexion: -2,
+      hip_flexion_L: 8,
+      hip_flexion_R: 8,
+      knee_flexion_L: 14,
+      knee_flexion_R: 14,
+      ankle_dorsiflexion_L: -20,
+      ankle_dorsiflexion_R: -20,
+      clavicle_elevation_L: 18,
+      clavicle_elevation_R: 18,
+      scapula_upward_rotation_L: 28,
+      scapula_upward_rotation_R: 28,
+      shoulder_flexion_L: 152,
+      shoulder_flexion_R: 152,
+      shoulder_abduction_L: 20,
+      shoulder_abduction_R: 20,
+      elbow_flexion_L: 24,
+      elbow_flexion_R: 24,
+      hand_grip_L: 85,
+      hand_grip_R: 85,
+    };
+    const muscles: MuscleActivation = {
+      primary: ["forearm_flexors_L", "forearm_flexors_R", "latissimus_L", "latissimus_R"],
+      secondary: ["trapezius_upper_L", "trapezius_upper_R", "abdominals"],
+    };
+    return {
+      id: uniqueId("custom-bar-hang", existingIds),
+      name: "Custom Overhead Bar Hang",
+      description: "Active dead-hang base gripped onto an overhead pull-up bar.",
+      fps: 30,
+      duration_s: 4.0,
+      loop: true,
+      ground_contact: "none",
+      apparatus: [
+        {
+          id: "pullup_bar",
+          kind: "bar",
+          position_m: [0, -0.05, 2.22],
+          size_m: [1.3, 0.032, 0.032],
+          yaw_deg: 0,
+        },
+      ],
+      surface_pins: [
+        { effector: "hand_L", surface: "pullup_bar", contact: "grip", offset_m: [0.28, 0, 0] },
+        { effector: "hand_R", surface: "pullup_bar", contact: "grip", offset_m: [-0.28, 0, 0] },
+      ],
+      category: "strength",
+      equipment: ["bodyweight", "pullup_bar"],
+      focus: ["upper_pull", "shoulder", "core"],
+      difficulty: "intermediate",
+      tags: ["pull-up", "bar", "custom"],
+      prop: "none",
+      recommended_views: ["three_quarter", "front", "side_right"],
+      muscles,
+      keyframes: [
+        {
+          t: 0.0,
+          label: "Active Hang",
+          cue: "Wrap both hands outside shoulder width; ribs stacked under the bar.",
+          easing: "smooth",
+          dofs: { ...baseDofs },
+          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+        },
+        {
+          t: 4.0,
+          label: "Return Hang",
+          cue: "Return smoothly to full-arm overhead hang.",
+          easing: "smooth",
+          dofs: { ...baseDofs },
+          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+        },
+      ],
+    };
+  }
+
+  if (preset === "bench_split") {
+    const baseDofs: Record<string, number> = {
+      pelvis_anterior_tilt: 12,
+      lumbar_flexion: 4,
+      thoracic_flexion: 4,
+      hip_flexion_L: 28,
+      hip_abduction_L: 4,
+      knee_flexion_L: 18,
+      ankle_dorsiflexion_L: 4,
+      hip_flexion_R: -14,
+      hip_abduction_R: 4,
+      knee_flexion_R: 48,
+      ankle_dorsiflexion_R: -30,
+      shoulder_flexion_L: 24,
+      shoulder_abduction_L: 14,
+      elbow_flexion_L: 48,
+      shoulder_flexion_R: 24,
+      shoulder_abduction_R: 14,
+      elbow_flexion_R: 48,
+      hand_fist_L: 30,
+      hand_fist_R: 30,
+    };
+    const muscles: MuscleActivation = {
+      primary: ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+      secondary: ["hamstrings_L", "abdominals", "erector_spinae"],
+    };
+    return {
+      id: uniqueId("custom-bench-split", existingIds),
+      name: "Custom Rear Bench Split Stance",
+      description: "Rear-foot-elevated split stance anchoring the lead foot flat with the back instep on a bench.",
+      fps: 30,
+      duration_s: 4.0,
+      loop: true,
+      ground_contact: "none",
+      floor_pins: ["foot_L"],
+      apparatus: [
+        {
+          id: "rear_bench",
+          kind: "bench",
+          position_m: [0, 0.72, 0],
+          size_m: [0.42, 0.7, 0.44],
+          yaw_deg: 0,
+        },
+      ],
+      surface_pins: [
+        { effector: "foot_R", surface: "rear_bench", contact: "instep", offset_m: [-0.115, -0.18, 0] },
+      ],
+      category: "strength",
+      equipment: ["bodyweight", "bench"],
+      focus: ["hip", "knee", "full_body"],
+      difficulty: "intermediate",
+      tags: ["split-squat", "bench", "custom"],
+      prop: "none",
+      recommended_views: ["three_quarter", "side_left", "front"],
+      muscles,
+      keyframes: [
+        {
+          t: 0.0,
+          label: "Split Stance Setup",
+          cue: "Plant lead foot flat with trail instep rested lightly on rear bench.",
+          easing: "smooth",
+          dofs: { ...baseDofs },
+          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+        },
+        {
+          t: 4.0,
+          label: "Return Split Stance",
+          cue: "Drive smoothly up to balanced tall split stance.",
           easing: "smooth",
           dofs: { ...baseDofs },
           active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
@@ -1746,6 +1979,15 @@ interface DraftCacheEntry {
   baseline: MotionDocument;
 }
 
+interface PoseClipboard {
+  dofs: Record<string, number>;
+  pelvis_offset_m?: [number, number, number];
+  floor_pins: FloorPinId[];
+  self_pins: SelfPinSpec[];
+  surface_pins: SurfacePinSpec[];
+  active_muscles?: MuscleActivation;
+}
+
 interface DofRowRefs {
   item: DofControlItem;
   sideMode: "single" | "pair" | "L" | "R";
@@ -1866,11 +2108,15 @@ export class MotionStudio {
   private devApiAvailable = false;
   private hasBaseRig = false;
   private busyAction: null | "save" | "bake" = null;
+  private poseClipboard: PoseClipboard | null = null;
 
   // Timeline DOM refs
   private btnAddKf!: HTMLButtonElement;
   private btnDupKf!: HTMLButtonElement;
   private btnDelKf!: HTMLButtonElement;
+  private btnCopyPose!: HTMLButtonElement;
+  private btnPastePose!: HTMLButtonElement;
+  private btnFlipPose!: HTMLButtonElement;
   private btnLoopEnd!: HTMLButtonElement;
   private inputDuration!: HTMLInputElement;
   private inputKfTime!: HTMLInputElement;
@@ -2561,6 +2807,28 @@ export class MotionStudio {
     this.btnDelKf.textContent = "Delete";
     this.btnDelKf.addEventListener("click", () => this.deleteSelectedKeyframe());
 
+    this.btnCopyPose = document.createElement("button");
+    this.btnCopyPose.type = "button";
+    this.btnCopyPose.className = "btn btn-sm";
+    this.btnCopyPose.textContent = "Copy Pose";
+    this.btnCopyPose.title = "Copy selected keyframe DOFs, offset, pins, and muscles";
+    this.btnCopyPose.addEventListener("click", () => this.copySelectedPose());
+
+    this.btnPastePose = document.createElement("button");
+    this.btnPastePose.type = "button";
+    this.btnPastePose.className = "btn btn-sm";
+    this.btnPastePose.textContent = "Paste Pose";
+    this.btnPastePose.title = "Paste copied pose onto selected keyframe";
+    this.btnPastePose.disabled = !this.poseClipboard;
+    this.btnPastePose.addEventListener("click", () => this.pastePoseToSelected());
+
+    this.btnFlipPose = document.createElement("button");
+    this.btnFlipPose.type = "button";
+    this.btnFlipPose.className = "btn btn-sm";
+    this.btnFlipPose.textContent = "Flip L↔R";
+    this.btnFlipPose.title = "Mirror selected keyframe L↔R across DOFs, pins, offset, and muscles";
+    this.btnFlipPose.addEventListener("click", () => this.flipSelectedKeyframeLR());
+
     this.btnLoopEnd = document.createElement("button");
     this.btnLoopEnd.type = "button";
     this.btnLoopEnd.className = "btn btn-sm";
@@ -2568,7 +2836,15 @@ export class MotionStudio {
     this.btnLoopEnd.title = "Copy keyframe t=0 DOFs, offset, and muscles to final keyframe at duration";
     this.btnLoopEnd.addEventListener("click", () => this.matchEndToStart());
 
-    crudGroup.append(this.btnAddKf, this.btnDupKf, this.btnDelKf, this.btnLoopEnd);
+    crudGroup.append(
+      this.btnAddKf,
+      this.btnDupKf,
+      this.btnDelKf,
+      this.btnCopyPose,
+      this.btnPastePose,
+      this.btnFlipPose,
+      this.btnLoopEnd
+    );
 
     const timingGroup = document.createElement("div");
     timingGroup.className = "timeline-timing-group";
@@ -2731,7 +3007,11 @@ export class MotionStudio {
     kfs.push(newKf);
     kfs.sort((a, b) => a.t - b.t);
     this.selectedKfIndex = kfs.indexOf(newKf);
-    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true, seekToSelectedKf: true });
+    this.commitDraftUpdate({
+      recomputeAnchors: this.draftUsesFloorPins(),
+      rebuildJoints: true,
+      seekToSelectedKf: true,
+    });
     this.callbacks.onToast(`Inserted keyframe at ${newKf.t.toFixed(2)}s`, "info");
   }
 
@@ -2779,7 +3059,11 @@ export class MotionStudio {
     kfs.push(dup);
     kfs.sort((a, b) => a.t - b.t);
     this.selectedKfIndex = kfs.indexOf(dup);
-    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true, seekToSelectedKf: true });
+    this.commitDraftUpdate({
+      recomputeAnchors: this.draftUsesFloorPins(),
+      rebuildJoints: true,
+      seekToSelectedKf: true,
+    });
     this.callbacks.onToast(`Duplicated keyframe at ${dup.t.toFixed(2)}s`, "info");
   }
 
@@ -2790,7 +3074,104 @@ export class MotionStudio {
     this.pushUndoSnapshot();
     kfs.splice(this.selectedKfIndex, 1);
     this.selectedKfIndex = Math.max(0, Math.min(kfs.length - 1, this.selectedKfIndex - 1));
-    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true, seekToSelectedKf: true });
+    this.commitDraftUpdate({
+      recomputeAnchors: this.draftUsesFloorPins(),
+      rebuildJoints: true,
+      seekToSelectedKf: true,
+    });
+  }
+
+  private copySelectedPose(): void {
+    const doc = this.activeDraft;
+    const kf = doc?.keyframes[this.selectedKfIndex];
+    if (!doc || !kf) return;
+    const m = kf.active_muscles ?? doc.muscles;
+    this.poseClipboard = {
+      dofs: { ...(kf.dofs ?? {}) },
+      ...(kf.pelvis_offset_m
+        ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] }
+        : {}),
+      floor_pins: orderFloorPins(resolveKeyframePins(doc, this.selectedKfIndex)),
+      self_pins: normalizeSelfPins(resolveKeyframeSelfPins(doc, this.selectedKfIndex)),
+      surface_pins: normalizeSurfacePins(resolveKeyframeSurfacePins(doc, this.selectedKfIndex)),
+      ...(m
+        ? {
+            active_muscles: {
+              primary: [...m.primary],
+              secondary: [...m.secondary],
+            },
+          }
+        : {}),
+    };
+    this.btnPastePose.disabled = false;
+    this.callbacks.onToast(`Copied pose from keyframe ${this.selectedKfIndex + 1}`, "info");
+  }
+
+  private pastePoseToSelected(): void {
+    const doc = this.activeDraft;
+    const kf = doc?.keyframes[this.selectedKfIndex];
+    const clip = this.poseClipboard;
+    if (!doc || !kf || !clip) return;
+
+    this.pushUndoSnapshot();
+    kf.dofs = { ...clip.dofs };
+    if (clip.pelvis_offset_m) {
+      kf.pelvis_offset_m = [...clip.pelvis_offset_m] as [number, number, number];
+    } else {
+      delete kf.pelvis_offset_m;
+    }
+    if (clip.active_muscles) {
+      kf.active_muscles = {
+        primary: [...clip.active_muscles.primary],
+        secondary: [...clip.active_muscles.secondary],
+      };
+    }
+
+    if (doc.floor_pins !== undefined || clip.floor_pins.length > 0) {
+      if (doc.floor_pins !== undefined) materializeKeyframeFloorPins(doc);
+      kf.floor_pins = [...clip.floor_pins];
+    } else {
+      delete kf.floor_pins;
+    }
+
+    if (doc.self_pins !== undefined || clip.self_pins.length > 0) {
+      if (doc.self_pins !== undefined) materializeKeyframeSelfPins(doc);
+      kf.self_pins = cloneSelfPins(clip.self_pins) ?? [];
+    } else {
+      delete kf.self_pins;
+    }
+
+    const validApps = new Set((doc.apparatus ?? []).map((a) => a.id));
+    const keptSf = clip.surface_pins.filter((sp) => validApps.has(sp.surface));
+    const droppedSf = clip.surface_pins.length - keptSf.length;
+    if (doc.surface_pins !== undefined || keptSf.length > 0) {
+      if (doc.surface_pins !== undefined) materializeKeyframeSurfacePins(doc);
+      kf.surface_pins = cloneSurfacePins(keptSf) ?? [];
+    } else {
+      delete kf.surface_pins;
+    }
+
+    this.commitDraftUpdate({ recomputeAnchors: true, rebuildJoints: true, seekToSelectedKf: true });
+    this.callbacks.onToast(
+      droppedSf > 0
+        ? `Pasted pose (skipped ${droppedSf} surface pin${droppedSf > 1 ? "s" : ""} missing matching apparatus)`
+        : "Pasted pose to selected keyframe",
+      droppedSf > 0 ? "warn" : "info"
+    );
+  }
+
+  private flipSelectedKeyframeLR(): void {
+    const doc = this.activeDraft;
+    const kf = doc?.keyframes[this.selectedKfIndex];
+    if (!doc || !kf) return;
+
+    this.pushUndoSnapshot();
+    materializeKeyframeFloorPins(doc);
+    materializeKeyframeSelfPins(doc);
+    materializeKeyframeSurfacePins(doc);
+    mirrorKeyframePose(kf, doc, this.schema);
+    this.commitDraftUpdate({ recomputeAnchors: true, rebuildJoints: true, seekToSelectedKf: true });
+    this.callbacks.onToast("Flipped keyframe pose L↔R", "info");
   }
 
   private matchEndToStart(): void {
@@ -2828,7 +3209,11 @@ export class MotionStudio {
       };
     }
     this.selectedKfIndex = kfs.length - 1;
-    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true, seekToSelectedKf: true });
+    this.commitDraftUpdate({
+      recomputeAnchors: this.draftUsesFloorPins(),
+      rebuildJoints: true,
+      seekToSelectedKf: true,
+    });
     this.callbacks.onToast("Matched final keyframe pose & muscles to t=0", "info");
   }
 

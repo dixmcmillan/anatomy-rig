@@ -94,6 +94,12 @@ export interface MotionManifest {
   motions: MotionEntry[];
 }
 
+export interface LoopRange {
+  start: number;
+  end: number;
+  label?: string;
+}
+
 export interface FrameState {
   time: number;
   duration: number;
@@ -103,6 +109,7 @@ export interface FrameState {
   primaryMuscles: string[];
   secondaryMuscles: string[];
   diagnostics?: PoseDiagnostics | null;
+  loopRange?: LoopRange | null;
 }
 
 export interface MovementViewerOptions {
@@ -184,6 +191,7 @@ export class MovementViewer {
 
   private playing = true;
   private speed = 1.0;
+  private loopRange: LoopRange | null = null;
   private showProps = true;
   private autoMuscleHighlight = true;
   private manualPrimary = new Set<string>();
@@ -563,6 +571,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.draftMotion = null;
     this.draftAnchors = null;
     this.lastDiagnostics = null;
+    this.loopRange = null;
     this.clearCurrentFigure();
     this.attachLoadedFigure(gltf.scene);
 
@@ -602,6 +611,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
     this.draftMotion = motion;
     this.draftTime = Math.max(0, Math.min(motion.duration_s, options.initialTime ?? 0));
+    this.loopRange = null;
     this.draftAnchors = this.solver.captureAnchors(motion);
     this.currentMotion = this.toDraftEntry(motion);
     this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors, this.draftTime);
@@ -631,6 +641,20 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       this.draftTime = Math.max(0, Math.min(motion.duration_s, this.draftTime));
     }
 
+    if (this.loopRange) {
+      const clampedEnd = Math.min(motion.duration_s, this.loopRange.end);
+      const clampedStart = Math.min(this.loopRange.start, clampedEnd);
+      if (clampedEnd - clampedStart < 0.02) {
+        this.loopRange = null;
+      } else {
+        this.loopRange = {
+          ...this.loopRange,
+          start: clampedStart,
+          end: clampedEnd,
+        };
+      }
+    }
+
     if (needAnchors) {
       this.draftAnchors = this.solver.captureAnchors(motion);
     }
@@ -648,6 +672,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.draftMotion = null;
     this.draftAnchors = null;
     this.lastDiagnostics = null;
+    this.loopRange = null;
     if (targetId && this.manifest?.motions.some((m) => m.id === targetId)) {
       await this.loadMotion(targetId, options);
     }
@@ -1054,6 +1079,60 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.speed = Math.max(0.1, Math.min(2.5, rate));
   }
 
+  public setLoopRange(range: LoopRange | null): void {
+    if (!range || !this.currentMotion) {
+      this.loopRange = null;
+      this.emitFrameState();
+      return;
+    }
+    const dur = Math.max(0.02, this.currentMotion.duration_s);
+    const start = Math.max(0, Math.min(dur, range.start));
+    const end = Math.max(0, Math.min(dur, range.end));
+    if (end - start < 0.02) {
+      this.loopRange = null;
+      this.emitFrameState();
+      return;
+    }
+    this.loopRange = {
+      start,
+      end,
+      ...(range.label ? { label: range.label } : {}),
+    };
+    const curTime = this.lastFrameState?.time ?? 0;
+    if (curTime < start - 1e-4 || curTime > end + 1e-4) {
+      this.seek(start);
+    } else {
+      this.emitFrameState();
+    }
+  }
+
+  public getLoopRange(): LoopRange | null {
+    return this.loopRange ? { ...this.loopRange } : null;
+  }
+
+  public stepFrame(deltaFrames: number): void {
+    if (!this.currentMotion) return;
+    this.pause();
+    const fps = Math.max(12, this.currentMotion.fps || 30);
+    const dur = Math.max(1e-4, this.currentMotion.duration_s);
+    const cur = this.lastFrameState?.time ?? 0;
+    const step = deltaFrames / fps;
+    const lo = this.loopRange ? this.loopRange.start : 0;
+    const hi = this.loopRange ? this.loopRange.end : dur;
+    const isLooped = Boolean(this.loopRange || (this.currentMotion.loop ?? true));
+    let next = cur + step;
+    if (isLooped) {
+      if (next < lo - 1e-5) {
+        next = Math.max(lo, hi - 1 / fps);
+      } else if (next > hi + 1e-5) {
+        next = lo;
+      }
+    } else {
+      next = Math.max(lo, Math.min(hi, next));
+    }
+    this.seek(next);
+  }
+
   public seek(timeSeconds: number): void {
     if (!this.currentMotion) return;
     const clamped = Math.max(0, Math.min(this.currentMotion.duration_s, timeSeconds));
@@ -1181,6 +1260,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       primaryMuscles: primary,
       secondaryMuscles: secondary,
       diagnostics: this.lastDiagnostics,
+      loopRange: this.loopRange ? { ...this.loopRange } : null,
     };
     this.lastFrameState = state;
     for (const listener of this.frameListeners) {
@@ -1203,7 +1283,14 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     if (this.solver && this.draftMotion && this.draftAnchors && this.playing) {
       const dur = Math.max(1e-4, this.draftMotion.duration_s);
       const next = this.draftTime + dt * this.speed;
-      if (this.draftMotion.loop ?? true) {
+      if (this.loopRange) {
+        const span = Math.max(0.02, this.loopRange.end - this.loopRange.start);
+        if (next < this.loopRange.start || next >= this.loopRange.end) {
+          this.draftTime = this.loopRange.start + ((((next - this.loopRange.start) % span) + span) % span);
+        } else {
+          this.draftTime = next;
+        }
+      } else if (this.draftMotion.loop ?? true) {
         this.draftTime = next % dur;
       } else if (next >= dur) {
         this.draftTime = dur;
@@ -1214,6 +1301,15 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       this.lastDiagnostics = this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, this.draftTime);
     } else if (this.mixer && this.playing) {
       this.mixer.update(dt * this.speed);
+      if (this.loopRange && this.action && this.currentMotion) {
+        const dur = Math.max(1e-4, this.currentMotion.duration_s);
+        const cur = ((this.action.time % dur) + dur) % dur;
+        if (cur < this.loopRange.start - 1e-4 || cur >= this.loopRange.end) {
+          this.action.paused = false;
+          this.action.time = this.loopRange.start;
+          this.mixer.update(0);
+        }
+      }
     }
 
     if (this.targetCamPos && this.targetLookAt) {

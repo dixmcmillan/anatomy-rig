@@ -44,10 +44,21 @@ const EQUIPMENT_LABELS: Record<string, string> = {
   barbell: "Barbell",
   trx: "TRX",
   floor: "Floor",
+  bench: "Bench",
+  box: "Box",
+  wall: "Wall",
+  pullup_bar: "Pull-Up Bar",
+  slant_board: "Slant Board",
 };
 
 function formatEquipment(eq: string): string {
-  return EQUIPMENT_LABELS[eq] ?? eq.charAt(0).toUpperCase() + eq.slice(1);
+  return (
+    EQUIPMENT_LABELS[eq] ??
+    eq
+      .split("_")
+      .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : ""))
+      .join(" ")
+  );
 }
 
 function getOrderedGroupNames(zones: MuscleZoneSpec[]): string[] {
@@ -113,9 +124,13 @@ async function init(): Promise<void> {
   const cameraPresetsEl = document.getElementById("camera-presets")!;
   const speedGroup = document.getElementById("speed-group")!;
   const btnPlay = document.getElementById("btn-play") as HTMLButtonElement;
+  const btnLoopPhase = document.getElementById("btn-loop-phase") as HTMLButtonElement;
+  const loopRangeBar = document.getElementById("loop-range-bar")!;
   const scrubber = document.getElementById("scrubber") as HTMLInputElement;
   const phaseMarkersEl = document.getElementById("phase-markers")!;
   const timeReadout = document.getElementById("time-readout")!;
+  const btnShortcuts = document.getElementById("btn-shortcuts") as HTMLButtonElement;
+  const shortcutsPopover = document.getElementById("shortcuts-popover")!;
   const cuePhase = document.getElementById("cue-phase")!;
   const cueText = document.getElementById("cue-text")!;
   const toggleAuto = document.getElementById("toggle-auto-muscles") as HTMLInputElement;
@@ -251,11 +266,12 @@ async function init(): Promise<void> {
   });
 
   // Render camera preset buttons
-  for (const p of PRESETS) {
+  PRESETS.forEach((p, idx) => {
     const btn = document.createElement("button");
     btn.className = "btn";
     btn.type = "button";
     btn.textContent = p.label;
+    btn.title = `${p.label} (${idx + 1})`;
     btn.dataset.preset = p.id;
     btn.addEventListener("click", () => {
       viewer.setCameraPreset(p.id);
@@ -263,7 +279,22 @@ async function init(): Promise<void> {
       btn.classList.add("active");
     });
     cameraPresetsEl.appendChild(btn);
+  });
+
+  function toggleShortcutsPopover(forceOpen?: boolean): void {
+    const nextOpen = forceOpen ?? shortcutsPopover.hidden;
+    shortcutsPopover.hidden = !nextOpen;
+    btnShortcuts.setAttribute("aria-expanded", String(nextOpen));
+    btnShortcuts.classList.toggle("active", nextOpen);
   }
+
+  btnShortcuts.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    toggleShortcutsPopover();
+  });
+  shortcutsPopover.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+  });
 
   // Render speed buttons
   for (const s of SPEEDS) {
@@ -544,6 +575,7 @@ async function init(): Promise<void> {
     category?: MotionCategory;
     equipment?: string[];
     prop?: string;
+    apparatusCount?: number;
     dirty?: boolean;
   }): void {
     activeMotionTitle.textContent = opts.dirty ? `${opts.name} *` : opts.name;
@@ -554,29 +586,113 @@ async function init(): Promise<void> {
     }
     activeMotionBadges.replaceChildren(...badges);
 
-    const hasProp = (opts.prop ?? "none") !== "none";
+    const hasProp = (opts.prop ?? "none") !== "none" || (opts.apparatusCount ?? 0) > 0;
     btnToggleProps.hidden = !hasProp;
-    btnToggleProps.textContent = opts.prop === "trx" ? "TRX Straps" : "Barbell";
+    btnToggleProps.textContent =
+      opts.prop === "trx" ? "TRX Straps" : opts.prop === "barbell" ? "Barbell" : "Props";
   }
 
-  function renderPhaseMarkerButtons(phases: Array<{ t: number; label: string }>): void {
+  interface RenderedPhaseSpan {
+    index: number;
+    start: number;
+    end: number;
+    label: string;
+    btn: HTMLButtonElement | null;
+  }
+  let renderedPhases: RenderedPhaseSpan[] = [];
+  let activeMotionDuration = 1;
+
+  function resolvePhaseSpan(phaseIndex: number): RenderedPhaseSpan | null {
+    if (renderedPhases.length === 0) return null;
+    const clampedIdx = Math.max(0, Math.min(renderedPhases.length - 1, phaseIndex));
+    const sp = renderedPhases[clampedIdx];
+    if (sp.end - sp.start < 0.02 && clampedIdx > 0) {
+      return renderedPhases[clampedIdx - 1];
+    }
+    return sp;
+  }
+
+  function findPhaseIndexAt(t: number): number {
+    if (renderedPhases.length === 0) return 0;
+    let activeIdx = 0;
+    for (let i = 0; i < renderedPhases.length; i++) {
+      if (t >= renderedPhases[i].start - 1e-4) activeIdx = i;
+    }
+    return activeIdx;
+  }
+
+  function toggleLoopForPhaseIndex(phaseIndex: number, forceEnable = false): void {
+    const span = resolvePhaseSpan(phaseIndex);
+    if (!span || span.end - span.start < 0.02) return;
+    const cur = viewer.getLoopRange();
+    const matchesCurrent =
+      cur !== null && Math.abs(cur.start - span.start) < 0.01 && Math.abs(cur.end - span.end) < 0.01;
+    if (!forceEnable && matchesCurrent) {
+      viewer.setLoopRange(null);
+      showToast("Cleared phase loop", "info");
+      return;
+    }
+    viewer.setLoopRange({ start: span.start, end: span.end, label: span.label });
+    viewer.play();
+    btnPlay.textContent = "Pause";
+    showToast(`Looping phase: ${span.label || `${span.start.toFixed(2)}s–${span.end.toFixed(2)}s`}`, "info");
+  }
+
+  btnLoopPhase.addEventListener("click", () => {
+    const t = viewer.getFrameState()?.time ?? 0;
+    const curRange = viewer.getLoopRange();
+    if (curRange) {
+      viewer.setLoopRange(null);
+      showToast("Cleared phase loop", "info");
+      return;
+    }
+    toggleLoopForPhaseIndex(findPhaseIndexAt(t), true);
+  });
+
+  function renderPhaseMarkerButtons(phases: Array<{ t: number; label: string }>, duration: number): void {
     phaseMarkersEl.innerHTML = "";
+    activeMotionDuration = Math.max(0.01, duration);
+    renderedPhases = [];
     for (let i = 0; i < phases.length; i++) {
       const ph = phases[i];
-      if (!ph.label) continue;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = ph.label;
-      b.addEventListener("click", () => {
-        if (isStudioMode && studio) {
-          studio.selectKeyframe(i, true);
-        } else {
-          viewer.pause();
-          viewer.seek(ph.t);
-        }
-        btnPlay.textContent = "Play";
+      const nextT = i + 1 < phases.length ? phases[i + 1].t : activeMotionDuration;
+      let btn: HTMLButtonElement | null = null;
+      if (ph.label) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = ph.label;
+        b.title = "Click to jump · Shift+Click or Double-Click to loop phase";
+        b.addEventListener("click", (ev) => {
+          if (ev.shiftKey) {
+            toggleLoopForPhaseIndex(i, true);
+            return;
+          }
+          const curLoop = viewer.getLoopRange();
+          if (curLoop && (ph.t < curLoop.start - 0.01 || ph.t > curLoop.end + 0.01)) {
+            viewer.setLoopRange(null);
+          }
+          if (isStudioMode && studio) {
+            studio.selectKeyframe(i, true);
+          } else {
+            viewer.pause();
+            viewer.seek(ph.t);
+          }
+          btnPlay.textContent = "Play";
+        });
+        b.addEventListener("dblclick", (ev) => {
+          ev.preventDefault();
+          toggleLoopForPhaseIndex(i, true);
+        });
+        phaseMarkersEl.appendChild(b);
+        btn = b;
+      }
+      renderedPhases.push({
+        index: i,
+        start: ph.t,
+        end: nextT,
+        label: ph.label || `Phase ${i + 1}`,
+        btn,
       });
-      phaseMarkersEl.appendChild(b);
     }
   }
 
@@ -603,10 +719,12 @@ async function init(): Promise<void> {
                 category: draft.category,
                 equipment: draft.equipment,
                 prop: draft.prop,
+                apparatusCount: draft.apparatus?.length ?? 0,
                 dirty,
               });
               renderPhaseMarkerButtons(
-                draft.keyframes.map((kf) => ({ t: kf.t, label: kf.label ?? "" }))
+                draft.keyframes.map((kf) => ({ t: kf.t, label: kf.label ?? "" })),
+                draft.duration_s
               );
               const defaultPreset = draft.recommended_views?.[0] ?? "three_quarter";
               cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
@@ -802,7 +920,16 @@ async function init(): Promise<void> {
       presentEquipment.add(eq);
     }
   }
-  const orderedEquip = ["bodyweight", "barbell", "trx", "floor"].filter((eq) => presentEquipment.has(eq));
+  const orderedEquip = [
+    "bodyweight",
+    "floor",
+    "bench",
+    "pullup_bar",
+    "wall",
+    "slant_board",
+    "barbell",
+    "trx",
+  ].filter((eq) => presentEquipment.has(eq));
   for (const eq of presentEquipment) {
     if (!orderedEquip.includes(eq)) orderedEquip.push(eq);
   }
@@ -843,6 +970,7 @@ async function init(): Promise<void> {
       category: entry.category,
       equipment: entry.equipment,
       prop: entry.prop,
+      apparatusCount: entry.apparatus?.length ?? 0,
     });
 
     const loaded = await viewer.loadMotion(entry.id);
@@ -852,7 +980,7 @@ async function init(): Promise<void> {
     cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
       b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === defaultPreset);
     });
-    renderPhaseMarkerButtons(loaded.phases);
+    renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
   }
 
   async function setWorkspaceMode(mode: "view" | "studio"): Promise<void> {
@@ -913,8 +1041,9 @@ async function init(): Promise<void> {
           category: restored.category,
           equipment: restored.equipment,
           prop: restored.prop,
+          apparatusCount: restored.apparatus?.length ?? 0,
         });
-        renderPhaseMarkerButtons(restored.phases);
+        renderPhaseMarkerButtons(restored.phases, restored.duration_s);
       }
       renderLibrary();
       renderMuscleList(currentPrimary, currentSecondary, true);
@@ -949,6 +1078,9 @@ async function init(): Promise<void> {
     if (!presetMenu.hidden) {
       presetMenu.hidden = true;
       btnNewMotion.setAttribute("aria-expanded", "false");
+    }
+    if (!shortcutsPopover.hidden) {
+      toggleShortcutsPopover(false);
     }
   });
 
@@ -986,11 +1118,56 @@ async function init(): Promise<void> {
       studio.redo();
       return;
     }
+    if (ev.key === "Escape" && !shortcutsPopover.hidden) {
+      ev.preventDefault();
+      toggleShortcutsPopover(false);
+      return;
+    }
     if (ev.key === " " && !isTextInputElement(ev.target) && !(ev.target instanceof HTMLButtonElement)) {
       ev.preventDefault();
       const playing = viewer.togglePlay();
       btnPlay.textContent = playing ? "Pause" : "Play";
       return;
+    }
+    if (!isTextInputElement(ev.target) && !mod && !ev.altKey) {
+      if (ev.key === "?") {
+        ev.preventDefault();
+        toggleShortcutsPopover();
+        return;
+      }
+      if (ev.key === "ArrowLeft" || ev.key === ",") {
+        ev.preventDefault();
+        viewer.stepFrame(-1);
+        btnPlay.textContent = "Play";
+        return;
+      }
+      if (ev.key === "ArrowRight" || ev.key === ".") {
+        ev.preventDefault();
+        viewer.stepFrame(1);
+        btnPlay.textContent = "Play";
+        return;
+      }
+      if (ev.key.toLowerCase() === "l") {
+        ev.preventDefault();
+        btnLoopPhase.click();
+        return;
+      }
+      if (ev.key.toLowerCase() === "p" && !btnToggleProps.hidden) {
+        ev.preventDefault();
+        btnToggleProps.click();
+        return;
+      }
+      if (/^[1-6]$/.test(ev.key) && !ev.shiftKey) {
+        const preset = PRESETS[Number(ev.key) - 1];
+        if (preset) {
+          ev.preventDefault();
+          viewer.setCameraPreset(preset.id);
+          cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
+            b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === preset.id);
+          });
+          return;
+        }
+      }
     }
     if (isStudioMode && studio && !isTextInputElement(ev.target)) {
       if (ev.key === "[") {
@@ -1016,6 +1193,30 @@ async function init(): Promise<void> {
     cuePhase.textContent = state.phaseLabel;
     cueText.textContent = state.cue;
     btnPlay.textContent = state.playing ? "Pause" : "Play";
+
+    const lr = state.loopRange ?? null;
+    const dur = Math.max(0.01, state.duration);
+    if (lr) {
+      loopRangeBar.hidden = false;
+      loopRangeBar.style.left = `${(lr.start / dur) * 100}%`;
+      loopRangeBar.style.width = `${Math.max(1.5, ((lr.end - lr.start) / dur) * 100)}%`;
+      btnLoopPhase.classList.add("active");
+      btnLoopPhase.textContent = "Looping";
+    } else {
+      loopRangeBar.hidden = true;
+      btnLoopPhase.classList.remove("active");
+      btnLoopPhase.textContent = "Loop Phase";
+    }
+
+    const activePhaseIdx = findPhaseIndexAt(state.time);
+    for (let i = 0; i < renderedPhases.length; i++) {
+      const rp = renderedPhases[i];
+      if (!rp.btn) continue;
+      rp.btn.classList.toggle("active", i === activePhaseIdx);
+      const isLooped =
+        lr !== null && Math.abs(lr.start - rp.start) < 0.01 && Math.abs(lr.end - rp.end) < 0.01;
+      rp.btn.classList.toggle("looped", isLooped);
+    }
 
     if (isStudioMode && studio) {
       studio.onFrameState(state);

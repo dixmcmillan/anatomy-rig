@@ -31,10 +31,32 @@
           </div>
         </div>
         <div class="topbar-right">
-          <button id="btn-toggle-props" class="btn active" type="button" hidden title="Toggle Barbell / TRX prop">
+          <button id="btn-toggle-props" class="btn active" type="button" hidden title="Toggle props & apparatus (P)">
             Props
           </button>
           <div class="camera-presets" id="camera-presets"></div>
+          <div class="shortcuts-wrap">
+            <button
+              id="btn-shortcuts"
+              class="btn btn-icon"
+              type="button"
+              aria-expanded="false"
+              title="Keyboard shortcuts (?)"
+            >
+              ?
+            </button>
+            <div id="shortcuts-popover" class="shortcuts-popover" hidden role="dialog" aria-label="Keyboard shortcuts">
+              <div class="shortcuts-title">Keyboard Shortcuts</div>
+              <div class="shortcut-row"><kbd class="shortcut-key">Space</kbd><span>Play / Pause</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">← / →</kbd><span>Step 1 frame</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">1 – 6</kbd><span>Camera views</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">L</kbd><span>Loop current phase</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">P</kbd><span>Toggle props / apparatus</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">[ / ]</kbd><span>Prev / Next keyframe (Studio)</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">⌘/Ctrl+Z</kbd><span>Undo (Shift+Z Redo)</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">⌘/Ctrl+S</kbd><span>Save Draft (Studio)</span></div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -54,6 +76,8 @@
                 <button type="button" data-preset="standing">Standing Neutral</button>
                 <button type="button" data-preset="plank">Floor Plank</button>
                 <button type="button" data-preset="seated_90_90">90/90 Floor Base</button>
+                <button type="button" data-preset="bar_hang">Overhead Bar Hang</button>
+                <button type="button" data-preset="bench_split">Rear Bench Split</button>
               </div>
             </div>
             <button id="btn-import-json" class="btn btn-sm" type="button">Import JSON</button>
@@ -95,9 +119,15 @@
 
           <div class="playback-bar">
             <button id="btn-play" class="btn primary" type="button">Pause</button>
+            <button id="btn-loop-phase" class="btn btn-sm" type="button" title="Loop current phase (L) · Shift+Click a phase label">
+              Loop Phase
+            </button>
             <div class="scrubber-wrap">
               <div id="studio-kf-track" class="studio-kf-track studio-only"></div>
-              <input id="scrubber" type="range" min="0" max="1" step="0.005" value="0" />
+              <div class="scrubber-rail">
+                <div id="loop-range-bar" class="loop-range-bar" hidden></div>
+                <input id="scrubber" type="range" min="0" max="1" step="0.005" value="0" />
+              </div>
               <div id="phase-markers" class="phase-markers"></div>
             </div>
             <span id="time-readout" class="time-readout">0.00s / 0.00s</span>
