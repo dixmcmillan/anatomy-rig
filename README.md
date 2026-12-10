@@ -25,8 +25,16 @@ Requirements: **Blender** (`blender` on PATH), **Python 3.10+**, **Node 20+**.
 ```bash
 make viewer-install
 make build          # validate schemas -> build rig in Blender -> compile sample motions
+make test           # run headless Blender biomechanical regression checks
 make viewer-dev     # launch interactive 3D viewer at http://localhost:5173
+make viewer-lib     # build embeddable ESM Three.js library + TypeScript declarations
 ```
+
+## Host Integrations
+
+- **Three.js / Browser / WebView Library**: [`viewer/src/index.ts`](viewer/src/index.ts) exports `MovementViewer`, `mountMovementViewer`, and `attachPostMessageBridge` (built to `viewer/dist-lib/` via `make viewer-lib`).
+- **Fable 4**: [`integrations/fable/README.md`](integrations/fable/README.md) (`AnatomyRigViewer.fs` bindings).
+- **Godot 4**: [`integrations/godot/README.md`](integrations/godot/README.md) (`GLTFDocument` loader + lossless `muscle_highlight.gdshader`).
 
 ## Licensing Note
 

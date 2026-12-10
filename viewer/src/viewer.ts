@@ -63,6 +63,14 @@ export interface FrameState {
   secondaryMuscles: string[];
 }
 
+export interface MovementViewerOptions {
+  showFloor?: boolean;
+  showGrid?: boolean;
+  backgroundColor?: string | number | null;
+  initialPreset?: CameraPreset;
+  autoPlay?: boolean;
+}
+
 const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
   three_quarter: { pos: [1.95, 1.38, 2.35], target: [0, 0.92, 0] },
   front:         { pos: [0.0,  1.22, 3.05], target: [0, 0.92, 0] },
@@ -102,6 +110,9 @@ export class MovementViewer {
   private muscleMaterials = new Map<string, THREE.MeshStandardMaterial>();
   private restMuscleColors = new Map<string, THREE.Color>();
   private envRenderTarget: THREE.WebGLRenderTarget | null = null;
+  private floorMesh: THREE.Mesh | null = null;
+  private shadowFloorMesh: THREE.Mesh | null = null;
+  private gridHelper: THREE.GridHelper | null = null;
 
   private playing = true;
   private speed = 1.0;
@@ -111,19 +122,23 @@ export class MovementViewer {
 
   private targetCamPos: THREE.Vector3 | null = null;
   private targetLookAt: THREE.Vector3 | null = null;
-  private frameCallback: ((state: FrameState) => void) | null = null;
+  private frameListeners = new Set<(state: FrameState) => void>();
+  private lastFrameState: FrameState | null = null;
   private rafId = 0;
   private resizeObserver: ResizeObserver;
 
-  constructor(container: HTMLElement) {
+  constructor(container: HTMLElement, options: MovementViewerOptions = {}) {
     this.container = container;
+    this.playing = options.autoPlay ?? true;
 
     this.scene = new THREE.Scene();
+    if (options.backgroundColor != null) {
+      this.scene.background = new THREE.Color(options.backgroundColor);
+    }
 
     const width = Math.max(1, container.clientWidth);
     const height = Math.max(1, container.clientHeight);
     this.camera = new THREE.PerspectiveCamera(40, width / height, 0.05, 50);
-    this.camera.position.set(...CAMERA_PRESETS.three_quarter.pos);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -136,7 +151,6 @@ export class MovementViewer {
     container.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-    this.controls.target.set(...CAMERA_PRESETS.three_quarter.target);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.enablePan = true;
@@ -150,7 +164,10 @@ export class MovementViewer {
       this.targetLookAt = null;
     });
 
+    this.setCameraPreset(options.initialPreset ?? "three_quarter", true);
     this.setupStudioEnvironment();
+    this.setFloorVisible(options.showFloor ?? true);
+    this.setGridVisible(options.showGrid ?? true);
 
     this.resizeObserver = new ResizeObserver(() => this.handleResize());
     this.resizeObserver.observe(container);
@@ -220,6 +237,7 @@ export class MovementViewer {
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     this.scene.add(floor);
+    this.floorMesh = floor;
 
     const shadowGeo = new THREE.CircleGeometry(2.8, 64);
     const shadowMat = new THREE.ShadowMaterial({ opacity: 0.42 });
@@ -228,12 +246,14 @@ export class MovementViewer {
     shadowFloor.position.y = 0.0005;
     shadowFloor.receiveShadow = true;
     this.scene.add(shadowFloor);
+    this.shadowFloorMesh = shadowFloor;
 
     const grid = new THREE.GridHelper(4.4, 16, 0x2d3a4f, 0x1c2433);
     grid.material.transparent = true;
     grid.material.opacity = 0.22;
     grid.position.y = 0.0012;
     this.scene.add(grid);
+    this.gridHelper = grid;
   }
 
   public async loadManifest(manifestUrl: string, assetBaseUrl = "/assets"): Promise<MotionManifest> {
@@ -364,6 +384,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
     if (this.currentRoot) {
       this.scene.remove(this.currentRoot);
+      this.disposeObjectSubtree(this.currentRoot);
     }
     if (this.mixer) {
       this.mixer.stopAllAction();
@@ -414,11 +435,40 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     return entry;
   }
 
-  public setCameraPreset(preset: CameraPreset): void {
+  public setCameraPreset(preset: CameraPreset, immediate = false): void {
     const cfg = CAMERA_PRESETS[preset];
     if (!cfg) return;
+    if (immediate) {
+      this.targetCamPos = null;
+      this.targetLookAt = null;
+      this.camera.position.set(...cfg.pos);
+      this.controls.target.set(...cfg.target);
+      this.controls.update();
+      return;
+    }
     this.targetCamPos = new THREE.Vector3(...cfg.pos);
     this.targetLookAt = new THREE.Vector3(...cfg.target);
+  }
+
+  public getManifest(): MotionManifest | null {
+    return this.manifest;
+  }
+
+  public getCurrentMotion(): MotionEntry | null {
+    return this.currentMotion;
+  }
+
+  public getFrameState(): FrameState | null {
+    return this.lastFrameState;
+  }
+
+  public setFloorVisible(visible: boolean): void {
+    if (this.floorMesh) this.floorMesh.visible = visible;
+    if (this.shadowFloorMesh) this.shadowFloorMesh.visible = visible;
+  }
+
+  public setGridVisible(visible: boolean): void {
+    if (this.gridHelper) this.gridHelper.visible = visible;
   }
 
   public play(): void {
@@ -470,8 +520,21 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.emitFrameState();
   }
 
-  public onFrame(cb: (state: FrameState) => void): void {
-    this.frameCallback = cb;
+  public setHighlightedMuscles(primary: string[], secondary: string[] = []): void {
+    this.autoMuscleHighlight = false;
+    this.manualPrimary = new Set(primary);
+    this.manualSecondary = new Set(secondary.filter((id) => !this.manualPrimary.has(id)));
+    this.emitFrameState();
+  }
+
+  public onFrame(cb: (state: FrameState) => void): () => void {
+    this.frameListeners.add(cb);
+    if (this.lastFrameState) {
+      cb(this.lastFrameState);
+    }
+    return () => {
+      this.frameListeners.delete(cb);
+    };
   }
 
   private getCurrentPhase(t: number): MotionPhase | null {
@@ -531,16 +594,18 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
     this.applyMuscleHighlights(primary, secondary);
 
-    if (this.frameCallback) {
-      this.frameCallback({
-        time: t,
-        duration: this.currentMotion.duration_s,
-        playing: this.playing,
-        phaseLabel: phase?.label ?? this.currentMotion.name,
-        cue: phase?.cue ?? this.currentMotion.description,
-        primaryMuscles: primary,
-        secondaryMuscles: secondary,
-      });
+    const state: FrameState = {
+      time: t,
+      duration: this.currentMotion.duration_s,
+      playing: this.playing,
+      phaseLabel: phase?.label ?? this.currentMotion.name,
+      cue: phase?.cue ?? this.currentMotion.description,
+      primaryMuscles: primary,
+      secondaryMuscles: secondary,
+    };
+    this.lastFrameState = state;
+    for (const listener of this.frameListeners) {
+      listener(state);
     }
   }
 
@@ -583,10 +648,41 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.renderer.render(this.scene, this.camera);
   };
 
+  private disposeObjectSubtree(root: THREE.Object3D): void {
+    root.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) {
+        const mesh = obj as THREE.Mesh;
+        mesh.geometry?.dispose();
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const mat of mats) {
+          mat?.dispose();
+        }
+      }
+    });
+  }
+
   public dispose(): void {
     cancelAnimationFrame(this.rafId);
     this.resizeObserver.disconnect();
+    this.frameListeners.clear();
     this.controls.dispose();
+    if (this.currentRoot) {
+      this.disposeObjectSubtree(this.currentRoot);
+    }
+    if (this.floorMesh) {
+      this.floorMesh.geometry.dispose();
+      (this.floorMesh.material as THREE.Material).dispose();
+    }
+    if (this.shadowFloorMesh) {
+      this.shadowFloorMesh.geometry.dispose();
+      (this.shadowFloorMesh.material as THREE.Material).dispose();
+    }
+    if (this.gridHelper) {
+      this.gridHelper.geometry.dispose();
+      const gm = this.gridHelper.material;
+      if (Array.isArray(gm)) gm.forEach((m) => m.dispose());
+      else gm.dispose();
+    }
     this.muscleMaskTexture?.dispose();
     this.envRenderTarget?.dispose();
     this.renderer.dispose();
