@@ -126,6 +126,7 @@ def validate_rig_schema(rig: dict) -> list[str]:
 
 
 VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor", "hands_and_feet"}
+VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
 VALID_CATEGORIES = {"strength", "cars", "pails_rails", "mobility", "locomotion", "articulation"}
 VALID_DIFFICULTIES = {"foundational", "intermediate", "advanced"}
 VALID_PROPS = {"none", "barbell", "trx"}
@@ -196,7 +197,35 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                 if not isinstance(m_id, str) or m_id not in muscle_ids:
                     errors.append(f"{label} ({ctx}): unknown muscle zone '{m_id}'")
 
+    def check_floor_pins(val: object, ctx: str) -> None:
+        if val is None:
+            return
+        if not isinstance(val, list):
+            errors.append(f"{label} ({ctx}): floor_pins must be a list")
+            return
+        seen: set[str] = set()
+        leg_by_side: dict[str, list[str]] = {"L": [], "R": []}
+        for pin in val:
+            if not isinstance(pin, str) or pin not in VALID_FLOOR_PINS:
+                errors.append(f"{label} ({ctx}): unknown floor pin '{pin}'")
+                continue
+            if pin in seen:
+                errors.append(f"{label} ({ctx}): duplicate floor pin '{pin}'")
+                continue
+            seen.add(pin)
+            if pin in ("foot_L", "heel_L", "shin_L"):
+                leg_by_side["L"].append(pin)
+            elif pin in ("foot_R", "heel_R", "shin_R"):
+                leg_by_side["R"].append(pin)
+        for side in ("L", "R"):
+            if len(leg_by_side[side]) > 1:
+                errors.append(
+                    f"{label} ({ctx}): conflicting {side} leg floor pins {leg_by_side[side]} "
+                    f"(choose at most one of foot_{side}/heel_{side}/shin_{side})"
+                )
+
     check_muscles(motion.get("muscles"), "muscles")
+    check_floor_pins(motion.get("floor_pins"), "floor_pins")
 
     keyframes = motion.get("keyframes", [])
     if not isinstance(keyframes, list) or len(keyframes) < 2:
@@ -225,6 +254,8 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             not isinstance(poff, list) or len(poff) != 3 or not all(_is_number(x) for x in poff)
         ):
             errors.append(f"{label} keyframe[{idx}]: pelvis_offset_m must be a list of 3 numbers")
+
+        check_floor_pins(kf.get("floor_pins"), f"keyframe[{idx}].floor_pins")
 
         kf_dofs = kf.get("dofs", {})
         if not isinstance(kf_dofs, dict):

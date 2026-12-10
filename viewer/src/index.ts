@@ -26,7 +26,11 @@ export {
 export {
   RigSolver,
   type EasingMode,
+  type FloorPinId,
   type GroundContactMode,
+  type HandPinAnchor,
+  type KfPinAnchor,
+  type LegPinAnchor,
   type MotionAnchors,
   type MotionDocument,
   type MotionKeyframe,

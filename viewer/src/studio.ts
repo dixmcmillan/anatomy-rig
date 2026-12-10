@@ -1,5 +1,6 @@
 import {
   type EasingMode,
+  type FloorPinId,
   type GroundContactMode,
   type MotionDocument,
   type MotionKeyframe,
@@ -216,6 +217,43 @@ const GROUND_CONTACT_LABELS: Record<GroundContactMode, string> = {
   none: "none (Floating / Neutral)",
 };
 
+const FLOOR_PIN_ORDER: FloorPinId[] = [
+  "sit_bones",
+  "foot_L",
+  "foot_R",
+  "heel_L",
+  "heel_R",
+  "shin_L",
+  "shin_R",
+  "hand_L",
+  "hand_R",
+];
+const VALID_FLOOR_PINS = new Set<FloorPinId>(FLOOR_PIN_ORDER);
+const LEFT_LEG_PINS: FloorPinId[] = ["foot_L", "heel_L", "shin_L"];
+const RIGHT_LEG_PINS: FloorPinId[] = ["foot_R", "heel_R", "shin_R"];
+
+function orderFloorPins(pins: Iterable<FloorPinId>): FloorPinId[] {
+  const s = new Set(pins);
+  return FLOOR_PIN_ORDER.filter((p) => s.has(p));
+}
+
+function resolveKeyframePins(doc: MotionDocument, kfIdx: number): Set<FloorPinId> {
+  const kf = doc.keyframes[kfIdx];
+  const raw = kf?.floor_pins !== undefined ? kf.floor_pins : (doc.floor_pins ?? []);
+  return new Set<FloorPinId>(raw);
+}
+
+function materializeKeyframeFloorPins(doc: MotionDocument): void {
+  if (doc.floor_pins === undefined) return;
+  const base = orderFloorPins(doc.floor_pins);
+  for (const kf of doc.keyframes) {
+    if (kf.floor_pins === undefined) {
+      kf.floor_pins = [...base];
+    }
+  }
+  delete doc.floor_pins;
+}
+
 const VALID_CATEGORIES = new Set<MotionCategory>([
   "strength",
   "cars",
@@ -269,6 +307,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
     duration_s: doc.duration_s,
     ...(doc.loop !== undefined ? { loop: doc.loop } : {}),
     ...(doc.ground_contact !== undefined ? { ground_contact: doc.ground_contact } : {}),
+    ...(doc.floor_pins !== undefined ? { floor_pins: [...doc.floor_pins] } : {}),
     ...(doc.category !== undefined ? { category: doc.category } : {}),
     ...(doc.equipment ? { equipment: [...doc.equipment] } : {}),
     ...(doc.focus ? { focus: [...doc.focus] } : {}),
@@ -290,6 +329,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
       ...(kf.cue !== undefined ? { cue: kf.cue } : {}),
       ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
       ...(kf.pelvis_offset_m ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] } : {}),
+      ...(kf.floor_pins !== undefined ? { floor_pins: [...kf.floor_pins] } : {}),
       dofs: { ...(kf.dofs ?? {}) },
       ...(kf.active_muscles
         ? {
@@ -316,6 +356,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
     duration_s: entry.duration_s,
     loop: entry.loop ?? true,
     ground_contact: (entry.ground_contact as GroundContactMode) ?? "both_feet",
+    ...(entry.floor_pins !== undefined ? { floor_pins: [...entry.floor_pins] } : {}),
     category: entry.category ?? "mobility",
     equipment: entry.equipment ? [...entry.equipment] : ["bodyweight"],
     focus: entry.focus ? [...entry.focus] : [],
@@ -330,6 +371,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
       cue: ph.cue ?? "",
       easing: ph.easing ?? "smooth",
       ...(ph.pelvis_offset_m ? { pelvis_offset_m: [...ph.pelvis_offset_m] as [number, number, number] } : {}),
+      ...(ph.floor_pins !== undefined ? { floor_pins: [...ph.floor_pins] } : {}),
       dofs: { ...(ph.dofs ?? {}) },
       active_muscles: ph.active_muscles
         ? {
@@ -570,6 +612,12 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
     }
   }
 
+  const inheritedPins =
+    a.floor_pins !== undefined
+      ? [...a.floor_pins]
+      : doc.floor_pins !== undefined
+        ? [...doc.floor_pins]
+        : undefined;
   const srcMuscles = a.active_muscles ?? doc.muscles ?? { primary: [], secondary: [] };
   return {
     t: clampedT,
@@ -577,6 +625,7 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
     cue: a.cue ?? "",
     easing: b.easing ?? "smooth",
     ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
+    ...(inheritedPins !== undefined ? { floor_pins: inheritedPins } : {}),
     dofs,
     active_muscles: {
       primary: [...srcMuscles.primary],
@@ -613,6 +662,9 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     if (hasPoff && poff) {
       outKf.pelvis_offset_m = [roundNum(poff[0], 4), roundNum(poff[1], 4), roundNum(poff[2], 4)];
     }
+    if (kf.floor_pins !== undefined && ((doc.floor_pins?.length ?? 0) > 0 || kf.floor_pins.length > 0)) {
+      outKf.floor_pins = orderFloorPins(kf.floor_pins);
+    }
     outKf.dofs = cleanDofs;
     if (kf.active_muscles) {
       outKf.active_muscles = {
@@ -636,6 +688,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     duration_s: roundNum(Math.max(0.5, doc.duration_s), 3),
     loop: doc.loop ?? true,
     ground_contact: doc.ground_contact ?? "both_feet",
+    ...(doc.floor_pins?.length ? { floor_pins: orderFloorPins(doc.floor_pins) } : {}),
     ...(doc.category ? { category: doc.category } : {}),
     ...(equipment.length > 0 ? { equipment } : {}),
     ...(focus.length > 0 ? { focus } : {}),
@@ -691,6 +744,39 @@ export function validateImportedMotion(
       errors.push(`Invalid ground_contact '${String(obj.ground_contact)}'`);
     }
   }
+
+  const checkFloorPins = (val: unknown, ctx: string): FloorPinId[] | undefined => {
+    if (val === undefined || val === null) return undefined;
+    if (!Array.isArray(val)) {
+      errors.push(`${ctx}: floor_pins must be an array`);
+      return undefined;
+    }
+    const seen = new Set<FloorPinId>();
+    const legL: string[] = [];
+    const legR: string[] = [];
+    for (const item of val) {
+      if (typeof item !== "string" || !VALID_FLOOR_PINS.has(item as FloorPinId)) {
+        errors.push(`${ctx}: unknown floor pin '${String(item)}'`);
+        continue;
+      }
+      const pin = item as FloorPinId;
+      if (seen.has(pin)) {
+        errors.push(`${ctx}: duplicate floor pin '${pin}'`);
+        continue;
+      }
+      seen.add(pin);
+      if (LEFT_LEG_PINS.includes(pin)) legL.push(pin);
+      else if (RIGHT_LEG_PINS.includes(pin)) legR.push(pin);
+    }
+    if (legL.length > 1) {
+      errors.push(`${ctx}: conflicting L leg floor pins ${legL.join(", ")} (choose at most one of foot_L/heel_L/shin_L)`);
+    }
+    if (legR.length > 1) {
+      errors.push(`${ctx}: conflicting R leg floor pins ${legR.join(", ")} (choose at most one of foot_R/heel_R/shin_R)`);
+    }
+    return orderFloorPins(seen);
+  };
+  const docFloorPins = checkFloorPins(obj.floor_pins, "floor_pins");
 
   let category: MotionCategory = "mobility";
   if (obj.category !== undefined) {
@@ -829,6 +915,7 @@ export function validateImportedMotion(
         }
       }
 
+      const kfFloorPins = checkFloorPins(kf.floor_pins, `keyframe[${idx}].floor_pins`);
       const activeMuscles = checkMuscles(kf.active_muscles, `keyframe[${idx}].active_muscles`);
       parsedKfs.push({
         t: Math.max(0, Math.min(durationNum || 0, Number.isFinite(tVal) ? tVal : 0)),
@@ -836,6 +923,7 @@ export function validateImportedMotion(
         cue: typeof kf.cue === "string" ? kf.cue : "",
         easing,
         ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
+        ...(kfFloorPins !== undefined ? { floor_pins: kfFloorPins } : {}),
         dofs: cleanDofs,
         ...(activeMuscles ? { active_muscles: activeMuscles } : {}),
       });
@@ -873,6 +961,7 @@ export function validateImportedMotion(
       duration_s: durationNum,
       loop: typeof obj.loop === "boolean" ? obj.loop : true,
       ground_contact: groundContact,
+      ...(docFloorPins !== undefined ? { floor_pins: docFloorPins } : {}),
       category,
       equipment: parseStrList(obj.equipment) ?? ["bodyweight"],
       focus: parseStrList(obj.focus) ?? [],
@@ -919,6 +1008,18 @@ interface DofRowRefs {
 
 interface PelvisOffsetRowRefs {
   axisIdx: 0 | 1 | 2;
+  rowEl: HTMLElement;
+  sliderEl: HTMLInputElement;
+  valueEl: HTMLElement;
+  resetBtn: HTMLButtonElement;
+}
+
+interface FloorPinChipRef {
+  pins: FloorPinId[];
+  btnEl: HTMLButtonElement;
+}
+
+interface PelvicTuckRowRefs {
   rowEl: HTMLElement;
   sliderEl: HTMLInputElement;
   valueEl: HTMLElement;
@@ -1003,6 +1104,8 @@ export class MotionStudio {
   private accordionsHostEl!: HTMLElement;
   private groundContactSelect: HTMLSelectElement | null = null;
   private pelvisOffsetRefs: PelvisOffsetRowRefs[] = [];
+  private floorPinChipRefs: FloorPinChipRef[] = [];
+  private pelvisTuckRefs: PelvicTuckRowRefs | null = null;
   private dofRowRefs: DofRowRefs[] = [];
   private muscleRowEls = new Map<string, HTMLButtonElement>();
 
@@ -1865,6 +1968,7 @@ export class MotionStudio {
       cue: src.cue ?? "",
       easing: src.easing ?? "smooth",
       ...(src.pelvis_offset_m ? { pelvis_offset_m: [...src.pelvis_offset_m] as [number, number, number] } : {}),
+      ...(src.floor_pins !== undefined ? { floor_pins: [...src.floor_pins] } : {}),
       dofs: { ...(src.dofs ?? {}) },
       ...(src.active_muscles
         ? {
@@ -1904,6 +2008,11 @@ export class MotionStudio {
       last.pelvis_offset_m = [...first.pelvis_offset_m] as [number, number, number];
     } else {
       delete last.pelvis_offset_m;
+    }
+    if (first.floor_pins !== undefined) {
+      last.floor_pins = [...first.floor_pins];
+    } else {
+      delete last.floor_pins;
     }
     if (first.active_muscles) {
       last.active_muscles = {
@@ -2139,11 +2248,18 @@ export class MotionStudio {
     return [spec.min_deg, spec.max_deg];
   }
 
+  private draftUsesFloorPins(): boolean {
+    if (!this.activeDraft) return false;
+    return this.activeDraft.keyframes.some((_, i) => resolveKeyframePins(this.activeDraft!, i).size > 0);
+  }
+
   private renderJointAccordions(): void {
     const host = this.accordionsHostEl;
     host.innerHTML = "";
     this.dofRowRefs = [];
     this.pelvisOffsetRefs = [];
+    this.floorPinChipRefs = [];
+    this.pelvisTuckRefs = null;
     this.groundContactSelect = null;
 
     const doc = this.activeDraft;
@@ -2220,12 +2336,14 @@ export class MotionStudio {
         }
       }
 
+      const hasPelvisExtraAuthored =
+        Boolean(kf?.pelvis_offset_m?.some((v) => Math.abs(v) > 1e-4)) ||
+        Boolean(this.activeDraft && resolveKeyframePins(this.activeDraft, this.selectedKfIndex).size > 0);
       const showPelvisExtras =
         acc.id === "pelvis" &&
-        (!this.authoredOnly || Boolean(kf?.pelvis_offset_m?.some((v) => Math.abs(v) > 1e-4))) &&
+        (!this.authoredOnly || hasPelvisExtraAuthored) &&
         (!hasQuery ||
-          "ground contact stance".includes(query) ||
-          "pelvis offset x y z".includes(query));
+          "ground contact stance floor pins sit bones heel shin hand pelvic tuck isolated pelvis offset x y z".includes(query));
 
       if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
         continue;
@@ -2320,6 +2438,258 @@ export class MotionStudio {
     gcWrap.append(gcLbl, sel);
     bodyEl.appendChild(gcWrap);
 
+    // Floor Pins (per-keyframe)
+    const pinsBlock = document.createElement("div");
+    pinsBlock.className = "floor-pins-block";
+
+    const pinsHeader = document.createElement("div");
+    pinsHeader.className = "floor-pins-header";
+    const pinsLbl = document.createElement("span");
+    pinsLbl.className = "dof-label";
+    pinsLbl.textContent = "Floor Pins (Keyframe)";
+    pinsLbl.title = "Pin sit bones, heels, shins, feet, or hands to Z=0 on this keyframe";
+
+    const applyAllBtn = document.createElement("button");
+    applyAllBtn.type = "button";
+    applyAllBtn.className = "btn-apply-pins";
+    applyAllBtn.textContent = "Apply to All";
+    applyAllBtn.title = "Apply this keyframe's floor pins across all keyframes";
+    applyAllBtn.addEventListener("click", () => {
+      const doc = this.activeDraft;
+      if (!doc) return;
+      this.pushUndoSnapshot();
+      const active = orderFloorPins(resolveKeyframePins(doc, this.selectedKfIndex));
+      if (active.length > 0) doc.floor_pins = [...active];
+      else delete doc.floor_pins;
+      for (const k of doc.keyframes) {
+        delete k.floor_pins;
+      }
+      this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+      this.callbacks.onToast(
+        active.length > 0 ? `Applied floor pins to all keyframes (${active.join(", ")})` : "Cleared floor pins across all keyframes",
+        "info"
+      );
+    });
+    pinsHeader.append(pinsLbl, applyAllBtn);
+
+    const pinsGrid = document.createElement("div");
+    pinsGrid.className = "floor-pins-grid";
+
+    const togglePins = (targetPins: FloorPinId[]) => {
+      const doc = this.activeDraft;
+      const kf = doc?.keyframes[this.selectedKfIndex];
+      if (!doc || !kf) return;
+      this.pushUndoSnapshot();
+      materializeKeyframeFloorPins(doc);
+      const cur = new Set<FloorPinId>(kf.floor_pins ?? []);
+      const allActive = targetPins.every((p) => cur.has(p));
+      if (allActive) {
+        for (const p of targetPins) cur.delete(p);
+      } else {
+        for (const p of targetPins) {
+          if (LEFT_LEG_PINS.includes(p)) {
+            for (const c of LEFT_LEG_PINS) cur.delete(c);
+          } else if (RIGHT_LEG_PINS.includes(p)) {
+            for (const c of RIGHT_LEG_PINS) cur.delete(c);
+          }
+          cur.add(p);
+        }
+      }
+      kf.floor_pins = orderFloorPins(cur);
+      this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+    };
+
+    const pinSpecs: Array<{ label: string; pins: FloorPinId[] }> = this.symmetryLock
+      ? [
+          { label: "Sit Bones", pins: ["sit_bones"] },
+          { label: "Feet (L/R)", pins: ["foot_L", "foot_R"] },
+          { label: "Heels (L/R)", pins: ["heel_L", "heel_R"] },
+          { label: "Shins (L/R)", pins: ["shin_L", "shin_R"] },
+          { label: "Hands (L/R)", pins: ["hand_L", "hand_R"] },
+        ]
+      : [
+          { label: "Sit Bones", pins: ["sit_bones"] },
+          { label: "Foot L", pins: ["foot_L"] },
+          { label: "Foot R", pins: ["foot_R"] },
+          { label: "Heel L", pins: ["heel_L"] },
+          { label: "Heel R", pins: ["heel_R"] },
+          { label: "Shin L", pins: ["shin_L"] },
+          { label: "Shin R", pins: ["shin_R"] },
+          { label: "Hand L", pins: ["hand_L"] },
+          { label: "Hand R", pins: ["hand_R"] },
+        ];
+
+    for (const spec of pinSpecs) {
+      const chipBtn = document.createElement("button");
+      chipBtn.type = "button";
+      chipBtn.className = "pin-chip";
+      chipBtn.textContent = spec.label;
+      chipBtn.addEventListener("click", () => togglePins(spec.pins));
+      pinsGrid.appendChild(chipBtn);
+      this.floorPinChipRefs.push({ pins: spec.pins, btnEl: chipBtn });
+    }
+    pinsBlock.append(pinsHeader, pinsGrid);
+    bodyEl.appendChild(pinsBlock);
+
+    // Pelvic Tuck Post – Ant (Isolated): rotates pelvis while counter-rotating lumbar & hips
+    const pelvisSpec = this.schema.dofs["pelvis_anterior_tilt"];
+    const minTuck = pelvisSpec ? Math.max(pelvisSpec.min_deg, -35) : -35;
+    const maxTuck = pelvisSpec ? Math.min(pelvisSpec.max_deg, 45) : 45;
+
+    const tuckRow = document.createElement("div");
+    tuckRow.className = "dof-row isolated-tuck-row";
+    const tuckTop = document.createElement("div");
+    tuckTop.className = "dof-row-top";
+    const tuckTitle = document.createElement("div");
+    tuckTitle.className = "dof-row-title";
+    const tuckLbl = document.createElement("span");
+    tuckLbl.className = "dof-label";
+    tuckLbl.textContent = "Pelvic Tuck Post – Ant (Isolated)";
+    const tuckBadge = document.createElement("span");
+    tuckBadge.className = "dof-chip macro";
+    tuckBadge.textContent = "ISO";
+    tuckBadge.title = "Isolates pelvic tilt from torso and thighs";
+    tuckTitle.append(tuckLbl, tuckBadge);
+
+    const tuckMeta = document.createElement("div");
+    tuckMeta.className = "dof-row-meta";
+    const tuckValEl = document.createElement("span");
+    tuckValEl.className = "dof-val";
+    tuckValEl.textContent = "0.0°";
+    const tuckResetBtn = document.createElement("button");
+    tuckResetBtn.type = "button";
+    tuckResetBtn.className = "dof-reset";
+    tuckResetBtn.textContent = "×";
+    tuckResetBtn.title = "Reset pelvic tilt to 0° while keeping torso & thighs steady";
+    tuckMeta.append(tuckValEl, tuckResetBtn);
+    tuckTop.append(tuckTitle, tuckMeta);
+
+    const tuckHint = document.createElement("div");
+    tuckHint.className = "dof-hint";
+    tuckHint.textContent = "Rotates pelvis while counter-rotating lumbar & hips";
+
+    const tuckSlider = document.createElement("input");
+    tuckSlider.type = "range";
+    tuckSlider.className = "dof-slider";
+    tuckSlider.min = String(minTuck);
+    tuckSlider.max = String(maxTuck);
+    tuckSlider.step = "0.5";
+    tuckSlider.value = "0";
+
+    interface TuckDragSnap {
+      p0: number;
+      useMicroLumbar: boolean;
+      l0: number;
+      lLower0: number;
+      lUpper0: number;
+      hL0: number;
+      hR0: number;
+    }
+    let tuckSnap: TuckDragSnap | null = null;
+    const captureTuckSnap = (dofs: Record<string, number>): TuckDragSnap => ({
+      p0: dofs.pelvis_anterior_tilt ?? 0,
+      useMicroLumbar: "lumbar_lower_flexion" in dofs || "lumbar_upper_flexion" in dofs,
+      l0: dofs.lumbar_flexion ?? 0,
+      lLower0: dofs.lumbar_lower_flexion ?? 0,
+      lUpper0: dofs.lumbar_upper_flexion ?? 0,
+      hL0: dofs.hip_flexion_L ?? 0,
+      hR0: dofs.hip_flexion_R ?? 0,
+    });
+
+    const applyIsolatedTuck = (targetP: number, snap: TuckDragSnap) => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      let minD = (pelvisSpec?.min_deg ?? -95) - snap.p0;
+      let maxD = (pelvisSpec?.max_deg ?? 105) - snap.p0;
+      if (!snap.useMicroLumbar) {
+        const lSpec = this.schema.macro_dofs?.lumbar_flexion;
+        if (lSpec) {
+          minD = Math.max(minD, snap.l0 - lSpec.max_deg);
+          maxD = Math.min(maxD, snap.l0 - lSpec.min_deg);
+        }
+      } else {
+        const ll = this.schema.dofs.lumbar_lower_flexion;
+        const lu = this.schema.dofs.lumbar_upper_flexion;
+        if (ll) {
+          minD = Math.max(minD, (snap.lLower0 - ll.max_deg) / 0.45);
+          maxD = Math.min(maxD, (snap.lLower0 - ll.min_deg) / 0.45);
+        }
+        if (lu) {
+          minD = Math.max(minD, (snap.lUpper0 - lu.max_deg) / 0.55);
+          maxD = Math.min(maxD, (snap.lUpper0 - lu.min_deg) / 0.55);
+        }
+      }
+      const d = Math.max(minD, Math.min(maxD, targetP - snap.p0));
+      kf.dofs.pelvis_anterior_tilt = roundNum(snap.p0 + d, 1);
+      if (!snap.useMicroLumbar) {
+        kf.dofs.lumbar_flexion = roundNum(snap.l0 - d, 1);
+      } else {
+        kf.dofs.lumbar_lower_flexion = roundNum(snap.lLower0 - 0.45 * d, 1);
+        kf.dofs.lumbar_upper_flexion = roundNum(snap.lUpper0 - 0.55 * d, 1);
+      }
+      const hLSpec = this.schema.dofs.hip_flexion_L;
+      const hRSpec = this.schema.dofs.hip_flexion_R;
+      const nextHL = snap.hL0 + d;
+      const nextHR = snap.hR0 + d;
+      kf.dofs.hip_flexion_L = roundNum(
+        hLSpec ? Math.max(hLSpec.min_deg, Math.min(hLSpec.max_deg, nextHL)) : nextHL,
+        1
+      );
+      kf.dofs.hip_flexion_R = roundNum(
+        hRSpec ? Math.max(hRSpec.min_deg, Math.min(hRSpec.max_deg, nextHR)) : nextHR,
+        1
+      );
+      this.commitDraftUpdate({
+        recomputeAnchors: this.selectedKfIndex === 0 || this.draftUsesFloorPins(),
+        seekToSelectedKf: true,
+      });
+    };
+
+    tuckSlider.addEventListener("pointerdown", () => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      this.beginDragEdit();
+      tuckSnap = captureTuckSnap(kf.dofs);
+    });
+    tuckSlider.addEventListener("input", () => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      if (!tuckSnap) {
+        this.beginDragEdit();
+        tuckSnap = captureTuckSnap(kf.dofs);
+      }
+      applyIsolatedTuck(parseFloat(tuckSlider.value), tuckSnap);
+    });
+    tuckSlider.addEventListener("change", () => {
+      tuckSnap = null;
+      this.commitDragEdit();
+    });
+    const resetIsolatedTuck = () => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf || !("pelvis_anterior_tilt" in kf.dofs)) return;
+      this.pushUndoSnapshot();
+      const snap = captureTuckSnap(kf.dofs);
+      applyIsolatedTuck(0, snap);
+      if (Math.abs(kf.dofs.pelvis_anterior_tilt ?? 0) < 0.05) {
+        delete kf.dofs.pelvis_anterior_tilt;
+        this.commitDraftUpdate({
+          recomputeAnchors: this.selectedKfIndex === 0 || this.draftUsesFloorPins(),
+          seekToSelectedKf: true,
+        });
+      }
+    };
+    tuckResetBtn.addEventListener("click", resetIsolatedTuck);
+    tuckSlider.addEventListener("dblclick", resetIsolatedTuck);
+
+    tuckRow.append(tuckTop, tuckHint, tuckSlider);
+    bodyEl.appendChild(tuckRow);
+    this.pelvisTuckRefs = {
+      rowEl: tuckRow,
+      sliderEl: tuckSlider,
+      valueEl: tuckValEl,
+      resetBtn: tuckResetBtn,
+    };
+
     const axisLabels: Array<[0 | 1 | 2, string]> = [
       [0, "Pelvis Offset X (m)"],
       [1, "Pelvis Offset Y (m)"],
@@ -2356,7 +2726,10 @@ export class MotionStudio {
         if (kf.pelvis_offset_m.every((v) => Math.abs(v) < 1e-5)) {
           delete kf.pelvis_offset_m;
         }
-        this.commitDraftUpdate({ recomputeAnchors: this.selectedKfIndex === 0, seekToSelectedKf: true });
+        this.commitDraftUpdate({
+          recomputeAnchors: this.selectedKfIndex === 0 || this.draftUsesFloorPins(),
+          seekToSelectedKf: true,
+        });
       });
 
       right.append(valEl, resetBtn);
@@ -2380,7 +2753,7 @@ export class MotionStudio {
           delete kf.pelvis_offset_m;
         }
         this.commitDraftUpdate({
-          recomputeAnchors: this.selectedKfIndex === 0,
+          recomputeAnchors: this.selectedKfIndex === 0 || this.draftUsesFloorPins(),
           seekToSelectedKf: true,
         });
       });
@@ -2476,7 +2849,7 @@ export class MotionStudio {
         kf.dofs[entry.secondaryKey] = v;
       }
       this.commitDraftUpdate({
-        recomputeAnchors: this.selectedKfIndex === 0,
+        recomputeAnchors: this.selectedKfIndex === 0 || this.draftUsesFloorPins(),
         seekToSelectedKf: true,
       });
     };
@@ -2491,7 +2864,7 @@ export class MotionStudio {
       delete kf.dofs[entry.primaryKey];
       if (entry.secondaryKey) delete kf.dofs[entry.secondaryKey];
       this.commitDraftUpdate({
-        recomputeAnchors: this.selectedKfIndex === 0,
+        recomputeAnchors: this.selectedKfIndex === 0 || this.draftUsesFloorPins(),
         rebuildJoints: this.authoredOnly,
         seekToSelectedKf: true,
       });
@@ -2525,6 +2898,33 @@ export class MotionStudio {
 
     if (this.groundContactSelect) {
       this.groundContactSelect.value = doc.ground_contact ?? "both_feet";
+    }
+
+    const activePins = resolveKeyframePins(doc, this.selectedKfIndex);
+    for (const chip of this.floorPinChipRefs) {
+      const allActive = chip.pins.every((p) => activePins.has(p));
+      const anyActive = chip.pins.some((p) => activePins.has(p));
+      const isAsym = !allActive && anyActive;
+      chip.btnEl.classList.toggle("active", allActive);
+      chip.btnEl.classList.toggle("asym", isAsym);
+      chip.btnEl.title = isAsym
+        ? "Only one side is currently pinned; click to pin both L/R"
+        : allActive
+          ? "Pinned to floor on this keyframe (click to release)"
+          : "Click to pin to Z=0 on this keyframe";
+    }
+
+    if (this.pelvisTuckRefs) {
+      const ptVal = kf.dofs.pelvis_anterior_tilt ?? 0;
+      const authoredTilt = "pelvis_anterior_tilt" in kf.dofs;
+      const clampedVal = Math.max(
+        parseFloat(this.pelvisTuckRefs.sliderEl.min),
+        Math.min(parseFloat(this.pelvisTuckRefs.sliderEl.max), ptVal)
+      );
+      this.pelvisTuckRefs.sliderEl.value = String(clampedVal);
+      this.pelvisTuckRefs.valueEl.textContent = `${roundNum(ptVal, 1).toFixed(1)}°`;
+      this.pelvisTuckRefs.rowEl.classList.toggle("authored", authoredTilt);
+      this.pelvisTuckRefs.resetBtn.hidden = !authoredTilt;
     }
 
     for (const ref of this.pelvisOffsetRefs) {

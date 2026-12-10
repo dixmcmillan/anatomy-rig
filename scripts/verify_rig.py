@@ -629,10 +629,21 @@ def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
     fps = int(by_id["90-90-hip-pails-rails"]["fps"])
     arm_pr, fig_pr = _import_glb(dist_dir / by_id["90-90-hip-pails-rails"]["glb"], fps=fps)
     pr_times = [0.0, 1.6, 3.0, 4.4, 5.4, 7.0]
+    _eval_at(fps, 0.0)
+    pr_anchors = {
+        **{f"knee_{s}": _bone_head_world(arm_pr, f"shin_{s}") for s in ("L", "R")},
+        **{f"ankle_{s}": _bone_head_world(arm_pr, f"hindfoot_{s}") for s in ("L", "R")},
+    }
+    pr_shin_drift = 0.0
     for t_s in pr_times:
         _eval_at(fps, t_s)
         mz = _deformed_min_z(fig_pr)
         assert abs(mz) < 0.008, f"90-90-hip-pails-rails t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
+        for s in ("L", "R"):
+            dk = (_bone_head_world(arm_pr, f"shin_{s}") - pr_anchors[f"knee_{s}"]).length
+            da = (_bone_head_world(arm_pr, f"hindfoot_{s}") - pr_anchors[f"ankle_{s}"]).length
+            pr_shin_drift = max(pr_shin_drift, dk, da)
+    assert pr_shin_drift < 0.02, f"90-90-hip-pails-rails shin drift {pr_shin_drift:.4f}m >= 0.02m"
     _eval_at(fps, 0.0)
     q0 = arm_pr.pose.bones["pelvis"].rotation_quaternion.copy()
     _eval_at(fps, 4.4)
@@ -643,11 +654,29 @@ def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
     # 2. shin-box-switch
     fps = int(by_id["shin-box-switch"]["fps"])
     arm_sb, fig_sb = _import_glb(dist_dir / by_id["shin-box-switch"]["glb"], fps=fps)
+    sb_seated_times = [0.0, 1.3, 2.4, 4.4, 5.5, 6.6]
     sb_times = [0.0, 1.3, 2.4, 3.4, 4.4, 5.5, 6.6]
     for t_s in sb_times:
         _eval_at(fps, t_s)
         mz = _deformed_min_z(fig_sb)
         assert abs(mz) < 0.008, f"shin-box-switch t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
+    for t_s in sb_seated_times:
+        _eval_at(fps, t_s)
+        pz = _bone_head_world(arm_sb, "pelvis").z
+        assert pz < 0.25, f"shin-box-switch t={t_s}: seated pelvis bounce z={pz:.3f}m >= 0.25m"
+    for t_s in [0.65, 1.85, 4.95, 6.05]:
+        _eval_at(fps, t_s)
+        mz = _deformed_min_z(fig_sb)
+        assert mz > -0.015, f"shin-box-switch t={t_s}: sweep plunge min_z={mz:.4f}m <= -0.015m"
+    _eval_at(fps, 2.4)
+    sb_k24 = {s: _bone_head_world(arm_sb, f"shin_{s}") for s in ("L", "R")}
+    sb_knee_drift = 0.0
+    for t_s in [2.4, 3.4, 4.4]:
+        _eval_at(fps, t_s)
+        for s in ("L", "R"):
+            sb_knee_drift = max(sb_knee_drift, (_bone_head_world(arm_sb, f"shin_{s}") - sb_k24[s]).length)
+    assert sb_knee_drift < 0.025, f"shin-box-switch 90R->rise knee drift {sb_knee_drift:.4f}m >= 0.025m"
+
     _eval_at(fps, 0.0)
     rel_l0 = _bone_head_world(arm_sb, "shin_L") - _bone_head_world(arm_sb, "pelvis")
     _eval_at(fps, 2.4)
@@ -659,7 +688,10 @@ def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
     sb_rise_z = _bone_head_world(arm_sb, "pelvis").z
     assert sb_rise_z > 0.45, f"shin-box-switch t=3.4 pelvis rise {sb_rise_z:.3f}m <= 0.45m"
 
-    print(f"[PASS] floor motions: 90/90 hinge={pr_hinge_deg:.1f} deg, shin-box rise={sb_rise_z:.3f}m")
+    print(
+        f"[PASS] floor motions: 90/90 hinge={pr_hinge_deg:.1f} deg shin_drift={pr_shin_drift*1000:.1f}mm, "
+        f"shin-box rise={sb_rise_z:.3f}m knee_drift={sb_knee_drift*1000:.1f}mm"
+    )
 
 
 def _verify_phase3b_standing_motions(

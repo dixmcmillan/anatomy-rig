@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   RigSolver,
   type EasingMode,
+  type FloorPinId,
   type MotionAnchors,
   type MotionDocument,
   type PoseDiagnostics,
@@ -39,6 +40,7 @@ export interface MotionPhase {
   cue: string;
   easing?: EasingMode;
   pelvis_offset_m?: [number, number, number];
+  floor_pins?: FloorPinId[];
   active_muscles: MuscleActivation;
   dofs: Record<string, number>;
 }
@@ -64,6 +66,7 @@ export interface MotionEntry {
   duration_s: number;
   loop: boolean;
   ground_contact?: string;
+  floor_pins?: FloorPinId[];
   category?: MotionCategory;
   equipment?: string[];
   focus?: string[];
@@ -490,6 +493,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       duration_s: motion.duration_s,
       loop: motion.loop ?? true,
       ground_contact: motion.ground_contact ?? "both_feet",
+      ...(motion.floor_pins !== undefined ? { floor_pins: motion.floor_pins } : {}),
       category: motion.category,
       equipment: motion.equipment,
       focus: motion.focus,
@@ -502,6 +506,9 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
         t: kf.t,
         label: kf.label ?? "",
         cue: kf.cue ?? "",
+        ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
+        ...(kf.pelvis_offset_m !== undefined ? { pelvis_offset_m: kf.pelvis_offset_m } : {}),
+        ...(kf.floor_pins !== undefined ? { floor_pins: kf.floor_pins } : {}),
         active_muscles: kf.active_muscles ?? defaultMuscles,
         dofs: kf.dofs ?? {},
       })),
