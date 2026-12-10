@@ -1,0 +1,2848 @@
+import {
+  type EasingMode,
+  type GroundContactMode,
+  type MotionDocument,
+  type MotionKeyframe,
+  type PoseDiagnostics,
+  type RigSchema,
+} from "./solver";
+import {
+  type CameraPreset,
+  type FrameState,
+  type MotionCategory,
+  type MotionDifficulty,
+  type MotionEntry,
+  type MotionManifest,
+  type MotionProp,
+  type MovementViewer,
+  type MuscleActivation,
+  type MuscleZoneSpec,
+} from "./viewer";
+
+export type StudioPresetKind = "standing" | "plank" | "seated_90_90";
+export type InspectorTab = "joints" | "muscles";
+
+export interface DofControlItem {
+  key: string;
+  label: string;
+  bilateral: boolean;
+  isMacro?: boolean;
+  isIk?: boolean;
+  micro?: boolean;
+}
+
+export interface StudioAccordionSpec {
+  id: string;
+  title: string;
+  microLabel?: string;
+  items: DofControlItem[];
+}
+
+export const STUDIO_ACCORDIONS: StudioAccordionSpec[] = [
+  {
+    id: "pelvis",
+    title: "Pelvis & Stance / Ground",
+    items: [
+      { key: "pelvis_anterior_tilt", label: "Pelvis Anterior / Posterior Tilt", bilateral: false },
+      { key: "pelvis_lateral_tilt", label: "Pelvis Lateral Tilt (L High)", bilateral: false },
+      { key: "pelvis_rotation_left", label: "Pelvis Rotation (Left)", bilateral: false },
+      { key: "foot_roll", label: "Foot Roll (Heel / Ball Pivot)", bilateral: true, isIk: true },
+    ],
+  },
+  {
+    id: "spine",
+    title: "Spine & Neck",
+    microLabel: "Expand Micro Segments",
+    items: [
+      { key: "spine_flexion", label: "Full Spine Flexion", bilateral: false, isMacro: true },
+      { key: "spine_lateral_flexion_left", label: "Full Spine Side Bend (L)", bilateral: false, isMacro: true },
+      { key: "spine_rotation_left", label: "Full Spine Rotation (L)", bilateral: false, isMacro: true },
+      { key: "lumbar_flexion", label: "Lumbar Flexion", bilateral: false, isMacro: true },
+      { key: "lumbar_lateral_flexion_left", label: "Lumbar Side Bend (L)", bilateral: false, isMacro: true },
+      { key: "lumbar_rotation_left", label: "Lumbar Rotation (L)", bilateral: false, isMacro: true },
+      { key: "thoracic_flexion", label: "Thoracic Flexion", bilateral: false, isMacro: true },
+      { key: "thoracic_lateral_flexion_left", label: "Thoracic Side Bend (L)", bilateral: false, isMacro: true },
+      { key: "thoracic_rotation_left", label: "Thoracic Rotation (L)", bilateral: false, isMacro: true },
+      { key: "neck_flexion", label: "Neck Flexion", bilateral: false, isMacro: true },
+      { key: "neck_lateral_flexion_left", label: "Neck Side Bend (L)", bilateral: false, isMacro: true },
+      { key: "neck_rotation_left", label: "Neck Rotation (L)", bilateral: false, isMacro: true },
+
+      { key: "lumbar_lower_flexion", label: "Lumbar Lower Flexion", bilateral: false, micro: true },
+      { key: "lumbar_lower_lateral_flexion_left", label: "Lumbar Lower Side Bend (L)", bilateral: false, micro: true },
+      { key: "lumbar_lower_rotation_left", label: "Lumbar Lower Rotation (L)", bilateral: false, micro: true },
+      { key: "lumbar_upper_flexion", label: "Lumbar Upper Flexion", bilateral: false, micro: true },
+      { key: "lumbar_upper_lateral_flexion_left", label: "Lumbar Upper Side Bend (L)", bilateral: false, micro: true },
+      { key: "lumbar_upper_rotation_left", label: "Lumbar Upper Rotation (L)", bilateral: false, micro: true },
+      { key: "thoracic_lower_flexion", label: "Thoracic Lower Flexion", bilateral: false, micro: true },
+      { key: "thoracic_lower_lateral_flexion_left", label: "Thoracic Lower Side Bend (L)", bilateral: false, micro: true },
+      { key: "thoracic_lower_rotation_left", label: "Thoracic Lower Rotation (L)", bilateral: false, micro: true },
+      { key: "thoracic_mid_flexion", label: "Thoracic Mid Flexion", bilateral: false, micro: true },
+      { key: "thoracic_mid_lateral_flexion_left", label: "Thoracic Mid Side Bend (L)", bilateral: false, micro: true },
+      { key: "thoracic_mid_rotation_left", label: "Thoracic Mid Rotation (L)", bilateral: false, micro: true },
+      { key: "thoracic_upper_flexion", label: "Thoracic Upper Flexion", bilateral: false, micro: true },
+      { key: "thoracic_upper_lateral_flexion_left", label: "Thoracic Upper Side Bend (L)", bilateral: false, micro: true },
+      { key: "thoracic_upper_rotation_left", label: "Thoracic Upper Rotation (L)", bilateral: false, micro: true },
+      { key: "neck_lower_flexion", label: "Neck Lower Flexion", bilateral: false, micro: true },
+      { key: "neck_lower_lateral_flexion_left", label: "Neck Lower Side Bend (L)", bilateral: false, micro: true },
+      { key: "neck_lower_rotation_left", label: "Neck Lower Rotation (L)", bilateral: false, micro: true },
+      { key: "neck_upper_flexion", label: "Neck Upper Flexion", bilateral: false, micro: true },
+      { key: "neck_upper_lateral_flexion_left", label: "Neck Upper Side Bend (L)", bilateral: false, micro: true },
+      { key: "neck_upper_rotation_left", label: "Neck Upper Rotation (L)", bilateral: false, micro: true },
+      { key: "head_flexion", label: "Head Flexion", bilateral: false, micro: true },
+      { key: "head_lateral_flexion_left", label: "Head Side Bend (L)", bilateral: false, micro: true },
+      { key: "head_rotation_left", label: "Head Rotation (L)", bilateral: false, micro: true },
+    ],
+  },
+  {
+    id: "shoulders",
+    title: "Shoulders & Arms",
+    microLabel: "Expand Fingers & Arm Micro",
+    items: [
+      { key: "clavicle_elevation", label: "Clavicle Elevation", bilateral: true },
+      { key: "clavicle_protraction", label: "Clavicle Protraction", bilateral: true },
+      { key: "clavicle_posterior_rotation", label: "Clavicle Posterior Rotation", bilateral: true },
+      { key: "scapula_upward_rotation", label: "Scapula Upward Rotation", bilateral: true },
+      { key: "scapula_protraction", label: "Scapula Protraction", bilateral: true },
+      { key: "scapula_posterior_tilt", label: "Scapula Posterior Tilt", bilateral: true },
+      { key: "shoulder_flexion", label: "Shoulder Flexion", bilateral: true },
+      { key: "shoulder_abduction", label: "Shoulder Abduction", bilateral: true },
+      { key: "shoulder_external_rotation", label: "Shoulder External Rotation", bilateral: true, isMacro: true },
+      { key: "elbow_flexion", label: "Elbow Flexion", bilateral: true },
+      { key: "forearm_pronation", label: "Forearm Pronation", bilateral: true, isMacro: true },
+      { key: "wrist_flexion", label: "Wrist Flexion", bilateral: true },
+      { key: "wrist_radial_deviation", label: "Wrist Radial Deviation", bilateral: true },
+      { key: "hand_grip", label: "Hand Grip", bilateral: true, isMacro: true },
+      { key: "hand_fist", label: "Hand Fist", bilateral: true, isMacro: true },
+      { key: "hand_pinch", label: "Hand Pinch", bilateral: true, isMacro: true },
+      { key: "hand_spread", label: "Hand Spread", bilateral: true, isMacro: true },
+
+      { key: "shoulder_proximal_external_rotation", label: "Shoulder Proximal Ext. Rot.", bilateral: true, micro: true },
+      { key: "upper_arm_twist_external", label: "Upper Arm Twist Ext.", bilateral: true, micro: true },
+      { key: "forearm_proximal_pronation", label: "Forearm Proximal Pronation", bilateral: true, micro: true },
+      { key: "forearm_distal_pronation", label: "Forearm Distal Pronation", bilateral: true, micro: true },
+      { key: "palm_pinky_cup", label: "Palm Pinky Cup", bilateral: true, micro: true },
+      { key: "palm_pinky_adduction", label: "Palm Pinky Adduction", bilateral: true, micro: true },
+      { key: "thumb_cmc_flexion", label: "Thumb CMC Flexion", bilateral: true, micro: true },
+      { key: "thumb_cmc_abduction", label: "Thumb CMC Abduction", bilateral: true, micro: true },
+      { key: "thumb_cmc_opposition", label: "Thumb CMC Opposition", bilateral: true, micro: true },
+      { key: "thumb_mcp_flexion", label: "Thumb MCP Flexion", bilateral: true, micro: true },
+      { key: "thumb_ip_flexion", label: "Thumb IP Flexion", bilateral: true, micro: true },
+      { key: "index_convergence", label: "Index Convergence", bilateral: true, micro: true },
+      { key: "index_mcp_flexion", label: "Index MCP Flexion", bilateral: true, micro: true },
+      { key: "index_abduction", label: "Index Abduction", bilateral: true, micro: true },
+      { key: "index_pip_flexion", label: "Index PIP Flexion", bilateral: true, micro: true },
+      { key: "index_dip_flexion", label: "Index DIP Flexion", bilateral: true, micro: true },
+      { key: "middle_mcp_flexion", label: "Middle MCP Flexion", bilateral: true, micro: true },
+      { key: "middle_abduction", label: "Middle Abduction", bilateral: true, micro: true },
+      { key: "middle_pip_flexion", label: "Middle PIP Flexion", bilateral: true, micro: true },
+      { key: "middle_dip_flexion", label: "Middle DIP Flexion", bilateral: true, micro: true },
+      { key: "ring_convergence", label: "Ring Convergence", bilateral: true, micro: true },
+      { key: "ring_mcp_flexion", label: "Ring MCP Flexion", bilateral: true, micro: true },
+      { key: "ring_abduction", label: "Ring Abduction", bilateral: true, micro: true },
+      { key: "ring_pip_flexion", label: "Ring PIP Flexion", bilateral: true, micro: true },
+      { key: "ring_dip_flexion", label: "Ring DIP Flexion", bilateral: true, micro: true },
+      { key: "pinky_convergence", label: "Pinky Convergence", bilateral: true, micro: true },
+      { key: "pinky_mcp_flexion", label: "Pinky MCP Flexion", bilateral: true, micro: true },
+      { key: "pinky_abduction", label: "Pinky Abduction", bilateral: true, micro: true },
+      { key: "pinky_pip_flexion", label: "Pinky PIP Flexion", bilateral: true, micro: true },
+      { key: "pinky_dip_flexion", label: "Pinky DIP Flexion", bilateral: true, micro: true },
+    ],
+  },
+  {
+    id: "hips",
+    title: "Hips & Knees",
+    microLabel: "Expand Micro Segments",
+    items: [
+      { key: "hip_flexion", label: "Hip Flexion", bilateral: true },
+      { key: "hip_abduction", label: "Hip Abduction", bilateral: true },
+      { key: "hip_external_rotation", label: "Hip External Rotation", bilateral: true, isMacro: true },
+      { key: "knee_flexion", label: "Knee Flexion", bilateral: true },
+      { key: "tibial_external_rotation", label: "Tibial External Rotation", bilateral: true },
+
+      { key: "hip_proximal_external_rotation", label: "Hip Proximal Ext. Rot.", bilateral: true, micro: true },
+      { key: "thigh_twist_external", label: "Thigh Twist Ext.", bilateral: true, micro: true },
+    ],
+  },
+  {
+    id: "feet",
+    title: "Feet & Toes",
+    microLabel: "Expand Individual Toes & Foot Micro",
+    items: [
+      { key: "ankle_dorsiflexion", label: "Ankle Dorsiflexion", bilateral: true },
+      { key: "ankle_inversion", label: "Ankle Inversion", bilateral: true },
+      { key: "foot_arch_dome", label: "Foot Arch Dome", bilateral: true, isMacro: true },
+      { key: "toe_extension", label: "Toe Extension", bilateral: true, isMacro: true },
+      { key: "toe_curl", label: "Toe Curl", bilateral: true, isMacro: true },
+      { key: "toe_splay", label: "Toe Splay", bilateral: true, isMacro: true },
+
+      { key: "midfoot_arch_flexion", label: "Midfoot Arch Flexion", bilateral: true, micro: true },
+      { key: "midfoot_supination", label: "Midfoot Supination", bilateral: true, micro: true },
+      { key: "forefoot_dorsiflexion", label: "Forefoot Dorsiflexion", bilateral: true, micro: true },
+      { key: "forefoot_inversion", label: "Forefoot Inversion", bilateral: true, micro: true },
+      { key: "toe_1_01_extension", label: "Toe 1 (Big) MCP Ext.", bilateral: true, micro: true },
+      { key: "toe_1_abduction", label: "Toe 1 Abduction", bilateral: true, micro: true },
+      { key: "toe_1_02_extension", label: "Toe 1 IP Extension", bilateral: true, micro: true },
+      { key: "toe_2_01_extension", label: "Toe 2 MCP Extension", bilateral: true, micro: true },
+      { key: "toe_2_abduction", label: "Toe 2 Abduction", bilateral: true, micro: true },
+      { key: "toe_2_02_extension", label: "Toe 2 DIP Extension", bilateral: true, micro: true },
+      { key: "toe_3_01_extension", label: "Toe 3 MCP Extension", bilateral: true, micro: true },
+      { key: "toe_3_abduction", label: "Toe 3 Abduction", bilateral: true, micro: true },
+      { key: "toe_3_02_extension", label: "Toe 3 DIP Extension", bilateral: true, micro: true },
+      { key: "toe_4_01_extension", label: "Toe 4 MCP Extension", bilateral: true, micro: true },
+      { key: "toe_4_abduction", label: "Toe 4 Abduction", bilateral: true, micro: true },
+      { key: "toe_4_02_extension", label: "Toe 4 DIP Extension", bilateral: true, micro: true },
+      { key: "toe_5_01_extension", label: "Toe 5 (Pinky) MCP Ext.", bilateral: true, micro: true },
+      { key: "toe_5_abduction", label: "Toe 5 Abduction", bilateral: true, micro: true },
+      { key: "toe_5_02_extension", label: "Toe 5 DIP Extension", bilateral: true, micro: true },
+    ],
+  },
+];
+
+const GROUND_CONTACTS: GroundContactMode[] = [
+  "both_feet",
+  "left_foot",
+  "right_foot",
+  "hands_and_feet",
+  "floor",
+  "none",
+];
+
+const GROUND_CONTACT_LABELS: Record<GroundContactMode, string> = {
+  both_feet: "both_feet (Stance IK)",
+  left_foot: "left_foot (Single-Leg IK)",
+  right_foot: "right_foot (Single-Leg IK)",
+  hands_and_feet: "hands_and_feet (Quad Lock IK)",
+  floor: "floor (Lowest Vert Flush)",
+  none: "none (Floating / Neutral)",
+};
+
+const VALID_CATEGORIES = new Set<MotionCategory>([
+  "strength",
+  "cars",
+  "pails_rails",
+  "mobility",
+  "locomotion",
+  "articulation",
+]);
+
+const VALID_DIFFICULTIES = new Set<MotionDifficulty>(["foundational", "intermediate", "advanced"]);
+const VALID_PROPS = new Set<MotionProp>(["none", "barbell", "trx"]);
+const VALID_EASINGS = new Set<EasingMode>(["smooth", "linear", "ease_in", "ease_out"]);
+const VALID_VIEWS = new Set<CameraPreset>([
+  "three_quarter",
+  "front",
+  "side_right",
+  "side_left",
+  "back",
+  "top",
+]);
+const SLUG_RE = /^[a-z0-9-]+$/;
+
+function roundNum(val: number, decimals = 2): number {
+  const factor = Math.pow(10, decimals);
+  const rounded = Math.round(val * factor) / factor;
+  return Object.is(rounded, -0) ? 0 : rounded;
+}
+
+function easeBlend(u: number, mode: string = "smooth"): number {
+  const c = Math.max(0, Math.min(1, u));
+  if (mode === "linear") return c;
+  if (mode === "ease_in") return c * c * (2 - c);
+  if (mode === "ease_out") return 1 - (1 - c) * (1 - c);
+  return c * c * (3 - 2 * c);
+}
+
+function uniqueId(base: string, existingIds: Set<string>): string {
+  const clean = base.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "custom-motion";
+  if (!existingIds.has(clean)) return clean;
+  let i = 2;
+  while (existingIds.has(`${clean}-${i}`)) i += 1;
+  return `${clean}-${i}`;
+}
+
+export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
+  return {
+    id: doc.id,
+    name: doc.name,
+    ...(doc.description !== undefined ? { description: doc.description } : {}),
+    fps: doc.fps,
+    duration_s: doc.duration_s,
+    ...(doc.loop !== undefined ? { loop: doc.loop } : {}),
+    ...(doc.ground_contact !== undefined ? { ground_contact: doc.ground_contact } : {}),
+    ...(doc.category !== undefined ? { category: doc.category } : {}),
+    ...(doc.equipment ? { equipment: [...doc.equipment] } : {}),
+    ...(doc.focus ? { focus: [...doc.focus] } : {}),
+    ...(doc.difficulty !== undefined ? { difficulty: doc.difficulty } : {}),
+    ...(doc.tags ? { tags: [...doc.tags] } : {}),
+    ...(doc.prop !== undefined ? { prop: doc.prop } : {}),
+    ...(doc.recommended_views ? { recommended_views: [...doc.recommended_views] } : {}),
+    ...(doc.muscles
+      ? {
+          muscles: {
+            primary: [...doc.muscles.primary],
+            secondary: [...doc.muscles.secondary],
+          },
+        }
+      : {}),
+    keyframes: doc.keyframes.map((kf) => ({
+      t: kf.t,
+      ...(kf.label !== undefined ? { label: kf.label } : {}),
+      ...(kf.cue !== undefined ? { cue: kf.cue } : {}),
+      ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
+      ...(kf.pelvis_offset_m ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] } : {}),
+      dofs: { ...(kf.dofs ?? {}) },
+      ...(kf.active_muscles
+        ? {
+            active_muscles: {
+              primary: [...kf.active_muscles.primary],
+              secondary: [...kf.active_muscles.secondary],
+            },
+          }
+        : {}),
+    })),
+  };
+}
+
+export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
+  const defaultMuscles: MuscleActivation = {
+    primary: [...(entry.muscles?.primary ?? [])],
+    secondary: [...(entry.muscles?.secondary ?? [])],
+  };
+  return {
+    id: entry.id,
+    name: entry.name,
+    description: entry.description ?? "",
+    fps: entry.fps ?? 30,
+    duration_s: entry.duration_s,
+    loop: entry.loop ?? true,
+    ground_contact: (entry.ground_contact as GroundContactMode) ?? "both_feet",
+    category: entry.category ?? "mobility",
+    equipment: entry.equipment ? [...entry.equipment] : ["bodyweight"],
+    focus: entry.focus ? [...entry.focus] : [],
+    difficulty: entry.difficulty ?? "foundational",
+    tags: entry.tags ? [...entry.tags] : [],
+    prop: entry.prop ?? "none",
+    recommended_views: entry.recommended_views?.length ? [...entry.recommended_views] : ["three_quarter", "side_right", "front"],
+    muscles: defaultMuscles,
+    keyframes: entry.phases.map((ph) => ({
+      t: ph.t,
+      label: ph.label ?? "",
+      cue: ph.cue ?? "",
+      easing: ph.easing ?? "smooth",
+      ...(ph.pelvis_offset_m ? { pelvis_offset_m: [...ph.pelvis_offset_m] as [number, number, number] } : {}),
+      dofs: { ...(ph.dofs ?? {}) },
+      active_muscles: ph.active_muscles
+        ? {
+            primary: [...ph.active_muscles.primary],
+            secondary: [...ph.active_muscles.secondary],
+          }
+        : {
+            primary: [...defaultMuscles.primary],
+            secondary: [...defaultMuscles.secondary],
+          },
+    })),
+  };
+}
+
+export function createPresetMotion(preset: StudioPresetKind, existingIds: Set<string>): MotionDocument {
+  if (preset === "plank") {
+    const baseDofs: Record<string, number> = {
+      pelvis_anterior_tilt: 66.9,
+      lumbar_flexion: 10,
+      thoracic_flexion: 4,
+      neck_flexion: 2,
+      hip_flexion_L: -6,
+      hip_flexion_R: -6,
+      hip_abduction_L: -4,
+      hip_abduction_R: -4,
+      ankle_dorsiflexion_L: 32,
+      ankle_dorsiflexion_R: 32,
+      scapula_protraction_L: 14,
+      scapula_protraction_R: 14,
+      shoulder_flexion_L: 79,
+      shoulder_flexion_R: 79,
+      shoulder_abduction_L: -6,
+      shoulder_abduction_R: -6,
+      elbow_flexion_L: 4,
+      elbow_flexion_R: 4,
+      hand_spread_L: 12,
+      hand_spread_R: 12,
+    };
+    const muscles: MuscleActivation = {
+      primary: ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R", "abdominals"],
+      secondary: ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    };
+    return {
+      id: uniqueId("custom-plank", existingIds),
+      name: "Custom Floor Plank",
+      description: "Closed-chain plank starting position ready for push-up, scapular, or core variations.",
+      fps: 30,
+      duration_s: 4.0,
+      loop: true,
+      ground_contact: "hands_and_feet",
+      category: "strength",
+      equipment: ["bodyweight", "floor"],
+      focus: ["upper_push", "core"],
+      difficulty: "foundational",
+      tags: ["plank", "custom"],
+      prop: "none",
+      recommended_views: ["side_right", "three_quarter", "front"],
+      muscles,
+      keyframes: [
+        {
+          t: 0.0,
+          label: "Plank Start",
+          cue: "Hands and balls of feet anchored flush; thighs squeezed and pelvis softly tucked.",
+          easing: "smooth",
+          dofs: { ...baseDofs },
+          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+        },
+        {
+          t: 4.0,
+          label: "Plank End",
+          cue: "Return smoothly to full protracted plank lockout.",
+          easing: "smooth",
+          dofs: { ...baseDofs },
+          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+        },
+      ],
+    };
+  }
+
+  if (preset === "seated_90_90") {
+    const baseDofs: Record<string, number> = {
+      pelvis_anterior_tilt: 8,
+      hip_flexion_L: 86,
+      hip_abduction_L: 12,
+      hip_external_rotation_L: 78,
+      knee_flexion_L: 90,
+      ankle_dorsiflexion_L: 12,
+      hip_flexion_R: 6,
+      hip_abduction_R: 80,
+      hip_external_rotation_R: 15,
+      knee_flexion_R: 90,
+      ankle_dorsiflexion_R: 12,
+      shoulder_flexion_L: 24,
+      shoulder_abduction_L: 18,
+      elbow_flexion_L: 20,
+      shoulder_flexion_R: 20,
+      shoulder_abduction_R: 24,
+      elbow_flexion_R: 20,
+      hand_fist_L: 45,
+      hand_fist_R: 45,
+    };
+    const muscles: MuscleActivation = {
+      primary: ["gluteus_maximus_L", "gluteus_medius_L"],
+      secondary: ["abdominals", "obliques_L", "obliques_R"],
+    };
+    return {
+      id: uniqueId("custom-90-90", existingIds),
+      name: "Custom 90/90 Floor Base",
+      description: "Seated 90/90 hip base with floor contact grounding.",
+      fps: 30,
+      duration_s: 4.0,
+      loop: true,
+      ground_contact: "floor",
+      category: "mobility",
+      equipment: ["bodyweight", "floor"],
+      focus: ["hip"],
+      difficulty: "foundational",
+      tags: ["90-90", "hip", "custom"],
+      prop: "none",
+      recommended_views: ["three_quarter", "front", "side_left"],
+      muscles,
+      keyframes: [
+        {
+          t: 0.0,
+          label: "90/90 Upright",
+          cue: "Front shin square across body, trail leg bent 90 degrees to side.",
+          easing: "smooth",
+          dofs: { ...baseDofs },
+          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+        },
+        {
+          t: 4.0,
+          label: "Return Upright",
+          cue: "Reset to balanced upright 90/90 posture.",
+          easing: "smooth",
+          dofs: { ...baseDofs },
+          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+        },
+      ],
+    };
+  }
+
+  return {
+    id: uniqueId("custom-standing", existingIds),
+    name: "Custom Standing Movement",
+    description: "Neutral standing baseline with both feet anchored on the ground.",
+    fps: 30,
+    duration_s: 3.0,
+    loop: true,
+    ground_contact: "both_feet",
+    category: "mobility",
+    equipment: ["bodyweight"],
+    focus: ["full_body"],
+    difficulty: "foundational",
+    tags: ["custom"],
+    prop: "none",
+    recommended_views: ["three_quarter", "front", "side_right"],
+    muscles: { primary: [], secondary: [] },
+    keyframes: [
+      {
+        t: 0.0,
+        label: "Neutral Stance",
+        cue: "Tall posture, ribs stacked over pelvis, feet rooted to the floor.",
+        easing: "smooth",
+        dofs: {},
+        active_muscles: { primary: [], secondary: [] },
+      },
+      {
+        t: 3.0,
+        label: "Return Standing",
+        cue: "Finish smoothly back in balanced stance.",
+        easing: "smooth",
+        dofs: {},
+        active_muscles: { primary: [], secondary: [] },
+      },
+    ],
+  };
+}
+
+export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): MotionKeyframe {
+  const kfs = doc.keyframes;
+  const clampedT = roundNum(Math.max(0, Math.min(doc.duration_s, t)), 3);
+  if (kfs.length === 0) {
+    return {
+      t: clampedT,
+      label: "New Phase",
+      cue: "",
+      easing: "smooth",
+      dofs: {},
+      active_muscles: doc.muscles
+        ? { primary: [...doc.muscles.primary], secondary: [...doc.muscles.secondary] }
+        : { primary: [], secondary: [] },
+    };
+  }
+
+  let a = kfs[0];
+  let b = kfs[0];
+  let w = 0;
+
+  if (clampedT <= kfs[0].t) {
+    a = b = kfs[0];
+    w = 0;
+  } else if (clampedT >= kfs[kfs.length - 1].t) {
+    a = b = kfs[kfs.length - 1];
+    w = 0;
+  } else {
+    for (let i = 0; i < kfs.length - 1; i++) {
+      if (kfs[i].t <= clampedT && clampedT <= kfs[i + 1].t) {
+        a = kfs[i];
+        b = kfs[i + 1];
+        const dt = b.t - a.t;
+        w = dt > 1e-6 ? easeBlend((clampedT - a.t) / dt, b.easing ?? "smooth") : 0;
+        break;
+      }
+    }
+  }
+
+  const dofs: Record<string, number> = {};
+  const keys = new Set<string>([...Object.keys(a.dofs ?? {}), ...Object.keys(b.dofs ?? {})]);
+  for (const k of keys) {
+    const v = (a.dofs?.[k] ?? 0) * (1 - w) + (b.dofs?.[k] ?? 0) * w;
+    if (Math.abs(v) >= 1e-3 || (w === 0 && k in (a.dofs ?? {})) || (w === 1 && k in (b.dofs ?? {}))) {
+      dofs[k] = roundNum(v, 2);
+    }
+  }
+
+  let pelvisOffset: [number, number, number] | undefined;
+  if (a.pelvis_offset_m || b.pelvis_offset_m) {
+    const pa = a.pelvis_offset_m ?? [0, 0, 0];
+    const pb = b.pelvis_offset_m ?? [0, 0, 0];
+    const blended: [number, number, number] = [
+      roundNum(pa[0] * (1 - w) + pb[0] * w, 4),
+      roundNum(pa[1] * (1 - w) + pb[1] * w, 4),
+      roundNum(pa[2] * (1 - w) + pb[2] * w, 4),
+    ];
+    if (Math.abs(blended[0]) >= 1e-4 || Math.abs(blended[1]) >= 1e-4 || Math.abs(blended[2]) >= 1e-4) {
+      pelvisOffset = blended;
+    }
+  }
+
+  const srcMuscles = a.active_muscles ?? doc.muscles ?? { primary: [], secondary: [] };
+  return {
+    t: clampedT,
+    label: `Phase @ ${clampedT.toFixed(2)}s`,
+    cue: a.cue ?? "",
+    easing: b.easing ?? "smooth",
+    ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
+    dofs,
+    active_muscles: {
+      primary: [...srcMuscles.primary],
+      secondary: [...srcMuscles.secondary],
+    },
+  };
+}
+
+export function serializeMotionDocument(doc: MotionDocument): string {
+  const sortedKfs = [...doc.keyframes].sort((x, y) => x.t - y.t);
+  let prevOutT = -1;
+  const cleanKfs = sortedKfs.map((kf, idx) => {
+    const cleanDofs: Record<string, number> = {};
+    for (const [k, v] of Object.entries(kf.dofs ?? {})) {
+      if (Number.isFinite(v)) {
+        cleanDofs[k] = roundNum(v, 2);
+      }
+    }
+    let t = idx === 0 ? 0 : roundNum(Math.max(0, Math.min(doc.duration_s, kf.t)), 3);
+    if (idx > 0 && t <= prevOutT) {
+      t = roundNum(Math.min(doc.duration_s, prevOutT + 0.01), 3);
+    }
+    prevOutT = t;
+    const poff = kf.pelvis_offset_m;
+    const hasPoff =
+      poff &&
+      (Math.abs(poff[0]) >= 1e-5 || Math.abs(poff[1]) >= 1e-5 || Math.abs(poff[2]) >= 1e-5);
+    const outKf: Record<string, unknown> = {
+      t,
+      label: kf.label ?? "",
+      cue: kf.cue ?? "",
+      easing: kf.easing ?? "smooth",
+    };
+    if (hasPoff && poff) {
+      outKf.pelvis_offset_m = [roundNum(poff[0], 4), roundNum(poff[1], 4), roundNum(poff[2], 4)];
+    }
+    outKf.dofs = cleanDofs;
+    if (kf.active_muscles) {
+      outKf.active_muscles = {
+        primary: [...kf.active_muscles.primary],
+        secondary: [...kf.active_muscles.secondary],
+      };
+    }
+    return outKf;
+  });
+
+  const cleanList = (arr?: string[]) => (arr ?? []).map((s) => s.trim()).filter((s) => s.length > 0);
+  const equipment = cleanList(doc.equipment);
+  const focus = cleanList(doc.focus);
+  const tags = cleanList(doc.tags);
+
+  const out: Record<string, unknown> = {
+    id: doc.id,
+    name: doc.name,
+    description: doc.description ?? "",
+    fps: Math.max(12, Math.min(120, Math.round(doc.fps || 30))),
+    duration_s: roundNum(Math.max(0.5, doc.duration_s), 3),
+    loop: doc.loop ?? true,
+    ground_contact: doc.ground_contact ?? "both_feet",
+    ...(doc.category ? { category: doc.category } : {}),
+    ...(equipment.length > 0 ? { equipment } : {}),
+    ...(focus.length > 0 ? { focus } : {}),
+    ...(doc.difficulty ? { difficulty: doc.difficulty } : {}),
+    ...(tags.length > 0 ? { tags } : {}),
+    ...(doc.prop && doc.prop !== "none" ? { prop: doc.prop } : {}),
+    ...(doc.recommended_views?.length ? { recommended_views: [...doc.recommended_views] } : {}),
+    ...(doc.muscles
+      ? {
+          muscles: {
+            primary: [...doc.muscles.primary],
+            secondary: [...doc.muscles.secondary],
+          },
+        }
+      : {}),
+    keyframes: cleanKfs,
+  };
+
+  return JSON.stringify(out, null, 2) + "\n";
+}
+
+export function validateImportedMotion(
+  raw: unknown,
+  schema: RigSchema
+): { ok: true; motion: MotionDocument; warnings: string[] } | { ok: false; errors: string[] } {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ok: false, errors: ["JSON root must be an object"] };
+  }
+  const obj = raw as Record<string, unknown>;
+
+  if (typeof obj.id !== "string" || !SLUG_RE.test(obj.id)) {
+    errors.push("Invalid or missing 'id' (must match ^[a-z0-9-]+$)");
+  }
+  if (typeof obj.name !== "string" || !obj.name.trim()) {
+    errors.push("Missing non-empty 'name'");
+  }
+  const fpsNum = Number(obj.fps);
+  if (!Number.isFinite(fpsNum) || fpsNum < 12 || fpsNum > 120) {
+    errors.push("'fps' must be an integer between 12 and 120");
+  }
+  const durationNum = Number(obj.duration_s);
+  if (!Number.isFinite(durationNum) || durationNum <= 0) {
+    errors.push("'duration_s' must be a number > 0");
+  }
+
+  let groundContact: GroundContactMode = "both_feet";
+  if (obj.ground_contact !== undefined) {
+    if (typeof obj.ground_contact === "string" && GROUND_CONTACTS.includes(obj.ground_contact as GroundContactMode)) {
+      groundContact = obj.ground_contact as GroundContactMode;
+    } else {
+      errors.push(`Invalid ground_contact '${String(obj.ground_contact)}'`);
+    }
+  }
+
+  let category: MotionCategory = "mobility";
+  if (obj.category !== undefined) {
+    if (typeof obj.category === "string" && VALID_CATEGORIES.has(obj.category as MotionCategory)) {
+      category = obj.category as MotionCategory;
+    } else {
+      errors.push(`Invalid category '${String(obj.category)}'`);
+    }
+  }
+
+  let difficulty: MotionDifficulty = "foundational";
+  if (obj.difficulty !== undefined) {
+    if (typeof obj.difficulty === "string" && VALID_DIFFICULTIES.has(obj.difficulty as MotionDifficulty)) {
+      difficulty = obj.difficulty as MotionDifficulty;
+    } else {
+      errors.push(`Invalid difficulty '${String(obj.difficulty)}'`);
+    }
+  }
+
+  let prop: MotionProp = "none";
+  if (obj.prop !== undefined) {
+    if (typeof obj.prop === "string" && VALID_PROPS.has(obj.prop as MotionProp)) {
+      prop = obj.prop as MotionProp;
+    } else {
+      errors.push(`Invalid prop '${String(obj.prop)}'`);
+    }
+  }
+
+  const validMuscles = new Set(schema.muscle_zones.map((z) => z.id));
+  const checkMuscles = (val: unknown, ctx: string): MuscleActivation | undefined => {
+    if (val === undefined || val === null) return undefined;
+    if (typeof val !== "object" || Array.isArray(val)) {
+      errors.push(`${ctx} must be an object`);
+      return undefined;
+    }
+    const m = val as Record<string, unknown>;
+    const prim: string[] = [];
+    const sec: string[] = [];
+    for (const [tier, target] of [
+      ["primary", prim],
+      ["secondary", sec],
+    ] as const) {
+      const arr = m[tier];
+      if (arr !== undefined) {
+        if (!Array.isArray(arr)) {
+          errors.push(`${ctx}.${tier} must be an array`);
+        } else {
+          for (const item of arr) {
+            if (typeof item !== "string" || !validMuscles.has(item)) {
+              errors.push(`${ctx}.${tier}: unknown muscle zone '${String(item)}'`);
+            } else if (tier === "primary" || !prim.includes(item)) {
+              target.push(item);
+            }
+          }
+        }
+      }
+    }
+    return { primary: prim, secondary: sec };
+  };
+
+  const docMuscles = checkMuscles(obj.muscles, "muscles") ?? { primary: [], secondary: [] };
+
+  const allDofSpecs: Record<string, { min_deg: number; max_deg: number }> = {
+    ...schema.dofs,
+    ...(schema.macro_dofs ?? {}),
+    ...(schema.ik_dofs ?? {}),
+  };
+
+  if (!Array.isArray(obj.keyframes) || obj.keyframes.length < 2) {
+    errors.push("'keyframes' must be an array with at least 2 keyframes");
+  }
+
+  const parsedKfs: MotionKeyframe[] = [];
+  if (Array.isArray(obj.keyframes)) {
+    obj.keyframes.forEach((rawKf, idx) => {
+      if (!rawKf || typeof rawKf !== "object" || Array.isArray(rawKf)) {
+        errors.push(`keyframe[${idx}] must be an object`);
+        return;
+      }
+      const kf = rawKf as Record<string, unknown>;
+      const tVal = Number(kf.t);
+      if (!Number.isFinite(tVal) || tVal < 0 || (Number.isFinite(durationNum) && tVal > durationNum + 1e-4)) {
+        errors.push(`keyframe[${idx}]: t=${String(kf.t)} out of [0, ${durationNum}]`);
+      }
+
+      let easing: EasingMode = "smooth";
+      if (kf.easing !== undefined) {
+        if (typeof kf.easing === "string" && VALID_EASINGS.has(kf.easing as EasingMode)) {
+          easing = kf.easing as EasingMode;
+        } else {
+          errors.push(`keyframe[${idx}]: invalid easing '${String(kf.easing)}'`);
+        }
+      }
+
+      let pelvisOffset: [number, number, number] | undefined;
+      if (kf.pelvis_offset_m !== undefined) {
+        if (
+          Array.isArray(kf.pelvis_offset_m) &&
+          kf.pelvis_offset_m.length === 3 &&
+          kf.pelvis_offset_m.every((n) => Number.isFinite(Number(n)))
+        ) {
+          pelvisOffset = [
+            Number(kf.pelvis_offset_m[0]),
+            Number(kf.pelvis_offset_m[1]),
+            Number(kf.pelvis_offset_m[2]),
+          ];
+        } else {
+          errors.push(`keyframe[${idx}]: pelvis_offset_m must be [x, y, z] numbers`);
+        }
+      }
+
+      if (!kf.dofs || typeof kf.dofs !== "object" || Array.isArray(kf.dofs)) {
+        errors.push(`keyframe[${idx}]: missing 'dofs' object`);
+        return;
+      }
+      const cleanDofs: Record<string, number> = {};
+      for (const [dofName, rawDeg] of Object.entries(kf.dofs as Record<string, unknown>)) {
+        const spec = allDofSpecs[dofName];
+        if (!spec) {
+          errors.push(`keyframe[${idx}]: unknown DOF '${dofName}'`);
+          continue;
+        }
+        const deg = Number(rawDeg);
+        if (!Number.isFinite(deg)) {
+          errors.push(`keyframe[${idx}]: DOF '${dofName}' value is not finite`);
+          continue;
+        }
+        if (deg < spec.min_deg || deg > spec.max_deg) {
+          const clamped = Math.max(spec.min_deg, Math.min(spec.max_deg, deg));
+          warnings.push(
+            `keyframe[${idx}] '${dofName}' clamped ${deg}° -> ${clamped}° [${spec.min_deg}, ${spec.max_deg}]`
+          );
+          cleanDofs[dofName] = clamped;
+        } else {
+          cleanDofs[dofName] = deg;
+        }
+      }
+
+      const activeMuscles = checkMuscles(kf.active_muscles, `keyframe[${idx}].active_muscles`);
+      parsedKfs.push({
+        t: Math.max(0, Math.min(durationNum || 0, Number.isFinite(tVal) ? tVal : 0)),
+        label: typeof kf.label === "string" ? kf.label : "",
+        cue: typeof kf.cue === "string" ? kf.cue : "",
+        easing,
+        ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
+        dofs: cleanDofs,
+        ...(activeMuscles ? { active_muscles: activeMuscles } : {}),
+      });
+    });
+  }
+
+  parsedKfs.sort((a, b) => a.t - b.t);
+  for (let i = 1; i < parsedKfs.length; i++) {
+    if (parsedKfs[i].t <= parsedKfs[i - 1].t) {
+      errors.push(`Keyframe timestamps must strictly increase (keyframe ${i}: ${parsedKfs[i].t}s)`);
+    }
+  }
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+
+  const parseStrList = (val: unknown): string[] | undefined => {
+    if (!Array.isArray(val)) return undefined;
+    return val.filter((x): x is string => typeof x === "string" && x.trim().length > 0).map((x) => x.trim());
+  };
+
+  const viewsRaw = Array.isArray(obj.recommended_views)
+    ? obj.recommended_views.filter((v): v is CameraPreset => typeof v === "string" && VALID_VIEWS.has(v as CameraPreset))
+    : undefined;
+
+  return {
+    ok: true,
+    warnings,
+    motion: {
+      id: obj.id as string,
+      name: (obj.name as string).trim(),
+      description: typeof obj.description === "string" ? obj.description : "",
+      fps: Math.round(fpsNum),
+      duration_s: durationNum,
+      loop: typeof obj.loop === "boolean" ? obj.loop : true,
+      ground_contact: groundContact,
+      category,
+      equipment: parseStrList(obj.equipment) ?? ["bodyweight"],
+      focus: parseStrList(obj.focus) ?? [],
+      difficulty,
+      tags: parseStrList(obj.tags) ?? [],
+      prop,
+      recommended_views: viewsRaw?.length ? viewsRaw : ["three_quarter", "side_right", "front"],
+      muscles: docMuscles,
+      keyframes: parsedKfs,
+    },
+  };
+}
+
+export interface StudioElements {
+  metadataDrawer: HTMLElement;
+  kfTrack: HTMLElement;
+  timelinePanel: HTMLElement;
+  inspector: HTMLElement;
+}
+
+export interface StudioCallbacks {
+  onDraftChanged: (draft: MotionDocument, dirty: boolean) => void;
+  onToast: (message: string, tone?: "info" | "warn" | "error") => void;
+}
+
+interface DraftCacheEntry {
+  draft: MotionDocument;
+  baseline: MotionDocument;
+}
+
+interface DofRowRefs {
+  item: DofControlItem;
+  sideMode: "single" | "pair" | "L" | "R";
+  primaryKey: string;
+  secondaryKey: string | null;
+  rowEl: HTMLElement;
+  sliderEl: HTMLInputElement;
+  valueEl: HTMLElement;
+  coupledEl: HTMLElement;
+  symBadgeEl: HTMLElement | null;
+  resetBtn: HTMLButtonElement;
+}
+
+interface PelvisOffsetRowRefs {
+  axisIdx: 0 | 1 | 2;
+  rowEl: HTMLElement;
+  sliderEl: HTMLInputElement;
+  valueEl: HTMLElement;
+  resetBtn: HTMLButtonElement;
+}
+
+const MUSCLE_GROUP_ORDER = [
+  "Core & Spine",
+  "Chest & Back",
+  "Shoulders & Arms",
+  "Hips & Thighs",
+  "Lower Leg & Foot",
+];
+
+function getOrderedMuscleGroups(zones: MuscleZoneSpec[]): string[] {
+  const present = new Set(zones.map((z) => z.group ?? "Other"));
+  const out: string[] = [];
+  for (const name of MUSCLE_GROUP_ORDER) {
+    if (present.has(name)) {
+      out.push(name);
+      present.delete(name);
+    }
+  }
+  for (const extra of present) {
+    if (extra !== "Other") out.push(extra);
+  }
+  if (present.has("Other")) out.push("Other");
+  return out;
+}
+
+/**
+ * Orchestrates live authoring controls in Studio mode on top of MovementViewer draft APIs.
+ */
+export class MotionStudio {
+  private viewer: MovementViewer;
+  private manifest: MotionManifest;
+  private schema: RigSchema;
+  private elements: StudioElements;
+  private callbacks: StudioCallbacks;
+
+  private active = false;
+  private draftCache = new Map<string, DraftCacheEntry>();
+  private activeDraft: MotionDocument | null = null;
+  private baselineDraft: MotionDocument | null = null;
+  private undoStack: MotionDocument[] = [];
+  private redoStack: MotionDocument[] = [];
+  private pendingDragSnapshot: MotionDocument | null = null;
+
+  private selectedKfIndex = 0;
+  private symmetryLock = true;
+  private authoredOnly = false;
+  private dofFilterQuery = "";
+  private metadataOpen = false;
+  private openAccordions = new Set<string>(["pelvis", "spine", "shoulders"]);
+  private expandedMicro = new Set<string>();
+
+  // Timeline DOM refs
+  private btnAddKf!: HTMLButtonElement;
+  private btnDupKf!: HTMLButtonElement;
+  private btnDelKf!: HTMLButtonElement;
+  private btnLoopEnd!: HTMLButtonElement;
+  private inputDuration!: HTMLInputElement;
+  private inputKfTime!: HTMLInputElement;
+  private selectKfEasing!: HTMLSelectElement;
+  private inputKfLabel!: HTMLInputElement;
+  private inputKfCue!: HTMLInputElement;
+
+  // Inspector DOM refs
+  private toggleSymLock!: HTMLInputElement;
+  private asymHintEl!: HTMLElement;
+  private diagBarEl!: HTMLElement;
+  private tabJointsBtn!: HTMLButtonElement;
+  private tabMusclesBtn!: HTMLButtonElement;
+  private tabMusclesCountEl!: HTMLElement;
+  private jointsPaneEl!: HTMLElement;
+  private musclesPaneEl!: HTMLElement;
+  private jointsFilterInput!: HTMLInputElement;
+  private authoredOnlyBtn!: HTMLButtonElement;
+  private accordionsHostEl!: HTMLElement;
+  private groundContactSelect: HTMLSelectElement | null = null;
+  private pelvisOffsetRefs: PelvisOffsetRowRefs[] = [];
+  private dofRowRefs: DofRowRefs[] = [];
+  private muscleRowEls = new Map<string, HTMLButtonElement>();
+
+  // Footer refs
+  private btnUndo!: HTMLButtonElement;
+  private btnRedo!: HTMLButtonElement;
+  private btnReset!: HTMLButtonElement;
+  private btnExportJson!: HTMLButtonElement;
+  private btnCopyJson!: HTMLButtonElement;
+  private btnSaveDraft!: HTMLButtonElement;
+  private btnSaveBake!: HTMLButtonElement;
+
+  // Metadata DOM refs
+  private metaHeaderToggle!: HTMLButtonElement;
+  private metaIdInput!: HTMLInputElement;
+  private metaNameInput!: HTMLInputElement;
+  private metaDescInput!: HTMLTextAreaElement;
+  private metaGcSelect!: HTMLSelectElement;
+  private metaCategorySelect!: HTMLSelectElement;
+  private metaDiffSelect!: HTMLSelectElement;
+  private metaPropSelect!: HTMLSelectElement;
+  private metaFpsInput!: HTMLInputElement;
+  private metaLoopCheck!: HTMLInputElement;
+  private metaEquipInput!: HTMLInputElement;
+  private metaFocusInput!: HTMLInputElement;
+  private metaTagsInput!: HTMLInputElement;
+
+  constructor(opts: {
+    viewer: MovementViewer;
+    manifest: MotionManifest;
+    schema: RigSchema;
+    elements: StudioElements;
+    callbacks: StudioCallbacks;
+  }) {
+    this.viewer = opts.viewer;
+    this.manifest = opts.manifest;
+    this.schema = opts.schema;
+    this.elements = opts.elements;
+    this.callbacks = opts.callbacks;
+
+    this.buildMetadataDrawer();
+    this.buildTimelinePanel();
+    this.buildInspectorPanel();
+  }
+
+  public setActive(isActive: boolean): void {
+    this.active = isActive;
+  }
+
+  public isActive(): boolean {
+    return this.active;
+  }
+
+  public getActiveDraft(): MotionDocument | null {
+    return this.activeDraft;
+  }
+
+  public isDirty(motionId: string): boolean {
+    const cached = this.draftCache.get(motionId);
+    if (!cached) return false;
+    return serializeMotionDocument(cached.draft) !== serializeMotionDocument(cached.baseline);
+  }
+
+  public getCustomDrafts(): MotionDocument[] {
+    const manifestIds = new Set(this.manifest.motions.map((m) => m.id));
+    const customs: MotionDocument[] = [];
+    for (const [id, entry] of this.draftCache.entries()) {
+      if (!manifestIds.has(id)) {
+        customs.push(entry.draft);
+      }
+    }
+    return customs;
+  }
+
+  public async openCachedDraft(motionId: string, options: { preserveCamera?: boolean } = {}): Promise<boolean> {
+    const cached = this.draftCache.get(motionId);
+    if (!cached) return false;
+    await this.activateDraft(cloneMotionDocument(cached.draft), cloneMotionDocument(cached.baseline), {
+      preserveCamera: options.preserveCamera,
+      initialTime: 0,
+    });
+    return true;
+  }
+
+  private getAllExistingIds(): Set<string> {
+    const ids = new Set<string>(this.manifest.motions.map((m) => m.id));
+    for (const id of this.draftCache.keys()) ids.add(id);
+    if (this.activeDraft) ids.add(this.activeDraft.id);
+    return ids;
+  }
+
+  private saveToCache(): void {
+    if (!this.activeDraft || !this.baselineDraft) return;
+    this.draftCache.set(this.activeDraft.id, {
+      draft: cloneMotionDocument(this.activeDraft),
+      baseline: cloneMotionDocument(this.baselineDraft),
+    });
+  }
+
+  public async openManifestEntry(
+    entry: MotionEntry,
+    options: { preserveCamera?: boolean; initialTime?: number } = {}
+  ): Promise<void> {
+    let draft: MotionDocument | null = null;
+    let baseline: MotionDocument | null = null;
+
+    const cached = this.draftCache.get(entry.id);
+    if (cached) {
+      draft = cloneMotionDocument(cached.draft);
+      baseline = cloneMotionDocument(cached.baseline);
+    } else {
+      // Forward-compatible Slice 3 hook: read raw motions/:id.json if dev middleware serves JSON.
+      try {
+        const res = await fetch(`/api/motions/${encodeURIComponent(entry.id)}`);
+        const ctype = res.headers.get("content-type") ?? "";
+        if (res.ok && ctype.includes("application/json")) {
+          const parsed = (await res.json()) as unknown;
+          const v = validateImportedMotion(parsed, this.schema);
+          if (v.ok) {
+            draft = cloneMotionDocument(v.motion);
+            baseline = cloneMotionDocument(v.motion);
+          }
+        }
+      } catch {
+        // Static/dev-without-middleware fallback below
+      }
+      if (!draft || !baseline) {
+        const fromManifest = entryToMotionDocument(entry);
+        draft = cloneMotionDocument(fromManifest);
+        baseline = cloneMotionDocument(fromManifest);
+      }
+    }
+
+    await this.activateDraft(draft, baseline, options);
+  }
+
+  public async cloneManifestEntry(entry: MotionEntry): Promise<MotionDocument> {
+    let baseDoc = entryToMotionDocument(entry);
+    const cached = this.draftCache.get(entry.id);
+    if (cached) baseDoc = cloneMotionDocument(cached.draft);
+
+    const cloned = cloneMotionDocument(baseDoc);
+    cloned.id = uniqueId(`${entry.id}-custom`, this.getAllExistingIds());
+    cloned.name = `${baseDoc.name} (Custom)`;
+    await this.activateDraft(cloned, cloneMotionDocument(cloned), { preserveCamera: false, initialTime: 0 });
+    this.callbacks.onToast(`Cloned "${entry.name}" into Studio draft (${cloned.id})`, "info");
+    return cloned;
+  }
+
+  public async createNewFromPreset(preset: StudioPresetKind): Promise<MotionDocument> {
+    const doc = createPresetMotion(preset, this.getAllExistingIds());
+    this.metadataOpen = true;
+    this.syncMetadataDrawerVisibility();
+    await this.activateDraft(doc, cloneMotionDocument(doc), { preserveCamera: false, initialTime: 0 });
+    this.callbacks.onToast(`Created "${doc.name}" from preset`, "info");
+    return doc;
+  }
+
+  public async importJsonFile(file: File): Promise<MotionDocument | null> {
+    let parsed: unknown;
+    try {
+      const text = await file.text();
+      parsed = JSON.parse(text);
+    } catch (err) {
+      this.callbacks.onToast(`Invalid JSON file: ${String(err)}`, "error");
+      return null;
+    }
+
+    const result = validateImportedMotion(parsed, this.schema);
+    if (!result.ok) {
+      this.callbacks.onToast(`Import validation failed: ${result.errors[0]}`, "error");
+      return null;
+    }
+
+    const doc = result.motion;
+    await this.activateDraft(doc, cloneMotionDocument(doc), { preserveCamera: false, initialTime: 0 });
+    if (result.warnings.length > 0) {
+      this.callbacks.onToast(`Imported "${doc.name}" (${result.warnings.length} ROM clamp warning(s))`, "warn");
+    } else {
+      this.callbacks.onToast(`Imported "${doc.name}" into Studio`, "info");
+    }
+    return doc;
+  }
+
+  private async activateDraft(
+    draft: MotionDocument,
+    baseline: MotionDocument,
+    options: { preserveCamera?: boolean; initialTime?: number }
+  ): Promise<void> {
+    this.activeDraft = draft;
+    this.baselineDraft = baseline;
+    this.undoStack = [];
+    this.redoStack = [];
+    this.pendingDragSnapshot = null;
+
+    const targetTime = Math.max(0, Math.min(draft.duration_s, options.initialTime ?? 0));
+    this.selectedKfIndex = this.findNearestKeyframeIndex(targetTime);
+
+    this.viewer.setAutoMuscleHighlight(true);
+    await this.viewer.loadMotionDraft(draft, {
+      preserveCamera: options.preserveCamera,
+      initialTime: targetTime,
+    });
+
+    this.saveToCache();
+    this.syncAllUi(true);
+    this.callbacks.onDraftChanged(draft, this.isDirty(draft.id));
+  }
+
+  private findNearestKeyframeIndex(t: number): number {
+    if (!this.activeDraft || this.activeDraft.keyframes.length === 0) return 0;
+    const kfs = this.activeDraft.keyframes;
+    let best = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < kfs.length; i++) {
+      const d = Math.abs(kfs[i].t - t);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    }
+    return best;
+  }
+
+  private pushUndoSnapshot(snapshot?: MotionDocument): void {
+    const src = snapshot ?? this.activeDraft;
+    if (!src) return;
+    this.undoStack.push(cloneMotionDocument(src));
+    if (this.undoStack.length > 60) {
+      this.undoStack.shift();
+    }
+    this.redoStack = [];
+    this.updateHistoryButtons();
+  }
+
+  private beginDragEdit(): void {
+    if (!this.pendingDragSnapshot && this.activeDraft) {
+      this.pendingDragSnapshot = cloneMotionDocument(this.activeDraft);
+    }
+  }
+
+  private commitDragEdit(): void {
+    if (!this.pendingDragSnapshot || !this.activeDraft) {
+      this.pendingDragSnapshot = null;
+      return;
+    }
+    const before = serializeMotionDocument(this.pendingDragSnapshot);
+    const after = serializeMotionDocument(this.activeDraft);
+    if (before !== after) {
+      this.pushUndoSnapshot(this.pendingDragSnapshot);
+    }
+    this.pendingDragSnapshot = null;
+  }
+
+  public undo(): void {
+    if (!this.active || this.undoStack.length === 0 || !this.activeDraft) return;
+    const prev = this.undoStack.pop()!;
+    this.redoStack.push(cloneMotionDocument(this.activeDraft));
+    this.applyReplacedDraft(prev, true);
+  }
+
+  public redo(): void {
+    if (!this.active || this.redoStack.length === 0 || !this.activeDraft) return;
+    const next = this.redoStack.pop()!;
+    this.undoStack.push(cloneMotionDocument(this.activeDraft));
+    this.applyReplacedDraft(next, true);
+  }
+
+  public resetToBaseline(): void {
+    if (!this.activeDraft || !this.baselineDraft) return;
+    if (serializeMotionDocument(this.activeDraft) === serializeMotionDocument(this.baselineDraft)) {
+      this.callbacks.onToast("Draft matches baseline", "info");
+      return;
+    }
+    this.pushUndoSnapshot();
+    this.applyReplacedDraft(cloneMotionDocument(this.baselineDraft), true);
+    this.callbacks.onToast("Reset draft to baseline", "info");
+  }
+
+  private applyReplacedDraft(doc: MotionDocument, rebuildJoints: boolean): void {
+    this.activeDraft = doc;
+    this.selectedKfIndex = Math.max(0, Math.min(doc.keyframes.length - 1, this.selectedKfIndex));
+    const kfTime = doc.keyframes[this.selectedKfIndex]?.t ?? 0;
+    this.viewer.pause();
+    this.viewer.updateMotionDraft(doc, { preserveTime: true, recomputeAnchors: true });
+    this.viewer.seek(kfTime);
+    this.saveToCache();
+    this.syncAllUi(rebuildJoints);
+    this.callbacks.onDraftChanged(doc, this.isDirty(doc.id));
+  }
+
+  private commitDraftUpdate(options: {
+    recomputeAnchors: boolean;
+    rebuildJoints?: boolean;
+    seekToSelectedKf?: boolean;
+  }): void {
+    if (!this.activeDraft) return;
+    if (options.seekToSelectedKf) {
+      const kf = this.activeDraft.keyframes[this.selectedKfIndex];
+      if (kf) {
+        this.viewer.pause();
+        this.viewer.updateMotionDraft(this.activeDraft, {
+          preserveTime: true,
+          recomputeAnchors: options.recomputeAnchors,
+        });
+        this.viewer.seek(kf.t);
+      }
+    } else {
+      this.viewer.updateMotionDraft(this.activeDraft, {
+        preserveTime: true,
+        recomputeAnchors: options.recomputeAnchors,
+      });
+    }
+    this.saveToCache();
+    if (options.rebuildJoints) {
+      this.renderJointAccordions();
+    } else {
+      this.syncJointRowValues();
+    }
+    this.syncMusclePainterRows();
+    this.renderDiagnostics(this.viewer.getDiagnostics());
+    this.renderKeyframeHandles();
+    this.syncTimelineInputs();
+    this.updateHistoryButtons();
+    this.callbacks.onDraftChanged(this.activeDraft, this.isDirty(this.activeDraft.id));
+  }
+
+  public onFrameState(state: FrameState): void {
+    if (!this.active || !this.activeDraft) return;
+    if (state.diagnostics !== undefined) {
+      this.renderDiagnostics(state.diagnostics);
+    }
+    if (this.viewer.isPlaying()) {
+      this.syncMusclePainterRows();
+    }
+  }
+
+  public stepKeyframe(delta: -1 | 1): void {
+    if (!this.active || !this.activeDraft) return;
+    const len = this.activeDraft.keyframes.length;
+    if (len === 0) return;
+    const nextIdx = Math.max(0, Math.min(len - 1, this.selectedKfIndex + delta));
+    this.selectKeyframe(nextIdx, true);
+  }
+
+  public selectKeyframe(index: number, seekViewer = true): void {
+    if (!this.activeDraft || this.activeDraft.keyframes.length === 0) return;
+    this.selectedKfIndex = Math.max(0, Math.min(this.activeDraft.keyframes.length - 1, index));
+    if (seekViewer) {
+      this.viewer.pause();
+      this.viewer.seek(this.activeDraft.keyframes[this.selectedKfIndex].t);
+    }
+    this.renderKeyframeHandles();
+    this.syncTimelineInputs();
+    if (this.authoredOnly) {
+      this.renderJointAccordions();
+    } else {
+      this.syncJointRowValues();
+    }
+    this.syncMusclePainterRows();
+  }
+
+  // ==================== UI Builders ====================
+
+  private buildMetadataDrawer(): void {
+    const host = this.elements.metadataDrawer;
+    host.innerHTML = "";
+
+    const headerBtn = document.createElement("button");
+    headerBtn.type = "button";
+    headerBtn.className = "meta-drawer-toggle";
+    headerBtn.innerHTML = `<span>Motion Metadata</span><span class="meta-chevron">▾</span>`;
+    headerBtn.addEventListener("click", () => {
+      this.metadataOpen = !this.metadataOpen;
+      this.syncMetadataDrawerVisibility();
+    });
+    this.metaHeaderToggle = headerBtn;
+
+    const body = document.createElement("div");
+    body.className = "meta-drawer-body";
+
+    const makeTextRow = (label: string, inputEl: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) => {
+      const wrap = document.createElement("label");
+      wrap.className = "meta-field";
+      const lbl = document.createElement("span");
+      lbl.className = "meta-label";
+      lbl.textContent = label;
+      wrap.append(lbl, inputEl);
+      body.appendChild(wrap);
+    };
+
+    this.metaIdInput = document.createElement("input");
+    this.metaIdInput.type = "text";
+    this.metaIdInput.className = "studio-input mono";
+    this.metaIdInput.placeholder = "lowercase-slug";
+    this.metaIdInput.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      const val = this.metaIdInput.value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+      if (!val || !SLUG_RE.test(val)) {
+        this.metaIdInput.value = this.activeDraft.id;
+        this.callbacks.onToast("Slug must contain lowercase letters, numbers, and hyphens", "warn");
+        return;
+      }
+      if (val !== this.activeDraft.id) {
+        this.pushUndoSnapshot();
+        this.draftCache.delete(this.activeDraft.id);
+        this.activeDraft.id = val;
+        if (this.baselineDraft) this.baselineDraft.id = val;
+        this.metaIdInput.value = val;
+        this.commitDraftUpdate({ recomputeAnchors: false });
+      }
+    });
+    makeTextRow("Slug ID", this.metaIdInput);
+
+    this.metaNameInput = document.createElement("input");
+    this.metaNameInput.type = "text";
+    this.metaNameInput.className = "studio-input";
+    this.metaNameInput.addEventListener("focus", () => this.beginDragEdit());
+    this.metaNameInput.addEventListener("input", () => {
+      if (!this.activeDraft) return;
+      this.activeDraft.name = this.metaNameInput.value;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+    this.metaNameInput.addEventListener("change", () => {
+      if (this.activeDraft && !this.activeDraft.name.trim()) {
+        this.activeDraft.name = "Untitled Movement";
+        this.metaNameInput.value = this.activeDraft.name;
+      }
+      this.commitDragEdit();
+    });
+    makeTextRow("Name", this.metaNameInput);
+
+    this.metaDescInput = document.createElement("textarea");
+    this.metaDescInput.className = "studio-input studio-textarea";
+    this.metaDescInput.rows = 2;
+    this.metaDescInput.addEventListener("focus", () => this.beginDragEdit());
+    this.metaDescInput.addEventListener("input", () => {
+      if (!this.activeDraft) return;
+      this.activeDraft.description = this.metaDescInput.value;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+    this.metaDescInput.addEventListener("change", () => this.commitDragEdit());
+    makeTextRow("Description", this.metaDescInput);
+
+    const grid = document.createElement("div");
+    grid.className = "meta-grid-2";
+
+    this.metaGcSelect = document.createElement("select");
+    this.metaGcSelect.className = "studio-select";
+    for (const gc of GROUND_CONTACTS) {
+      const opt = document.createElement("option");
+      opt.value = gc;
+      opt.textContent = gc;
+      this.metaGcSelect.appendChild(opt);
+    }
+    this.metaGcSelect.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.ground_contact = this.metaGcSelect.value as GroundContactMode;
+      if (this.groundContactSelect) this.groundContactSelect.value = this.metaGcSelect.value;
+      this.commitDraftUpdate({ recomputeAnchors: true });
+    });
+
+    this.metaCategorySelect = document.createElement("select");
+    this.metaCategorySelect.className = "studio-select";
+    for (const cat of VALID_CATEGORIES) {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      this.metaCategorySelect.appendChild(opt);
+    }
+    this.metaCategorySelect.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.category = this.metaCategorySelect.value as MotionCategory;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+
+    this.metaDiffSelect = document.createElement("select");
+    this.metaDiffSelect.className = "studio-select";
+    for (const diff of VALID_DIFFICULTIES) {
+      const opt = document.createElement("option");
+      opt.value = diff;
+      opt.textContent = diff;
+      this.metaDiffSelect.appendChild(opt);
+    }
+    this.metaDiffSelect.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.difficulty = this.metaDiffSelect.value as MotionDifficulty;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+
+    this.metaPropSelect = document.createElement("select");
+    this.metaPropSelect.className = "studio-select";
+    for (const p of VALID_PROPS) {
+      const opt = document.createElement("option");
+      opt.value = p;
+      opt.textContent = p;
+      this.metaPropSelect.appendChild(opt);
+    }
+    this.metaPropSelect.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.prop = this.metaPropSelect.value as MotionProp;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+
+    this.metaFpsInput = document.createElement("input");
+    this.metaFpsInput.type = "number";
+    this.metaFpsInput.min = "12";
+    this.metaFpsInput.max = "120";
+    this.metaFpsInput.step = "1";
+    this.metaFpsInput.className = "studio-input";
+    this.metaFpsInput.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      const val = Math.max(12, Math.min(120, Math.round(Number(this.metaFpsInput.value) || 30)));
+      this.pushUndoSnapshot();
+      this.activeDraft.fps = val;
+      this.metaFpsInput.value = String(val);
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+
+    this.metaLoopCheck = document.createElement("input");
+    this.metaLoopCheck.type = "checkbox";
+    this.metaLoopCheck.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.loop = this.metaLoopCheck.checked;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+
+    const wrapCell = (label: string, el: HTMLElement) => {
+      const cell = document.createElement("label");
+      cell.className = "meta-field";
+      const sp = document.createElement("span");
+      sp.className = "meta-label";
+      sp.textContent = label;
+      cell.append(sp, el);
+      grid.appendChild(cell);
+    };
+    wrapCell("Ground", this.metaGcSelect);
+    wrapCell("Category", this.metaCategorySelect);
+    wrapCell("Difficulty", this.metaDiffSelect);
+    wrapCell("Prop", this.metaPropSelect);
+    wrapCell("FPS", this.metaFpsInput);
+
+    const loopCell = document.createElement("label");
+    loopCell.className = "meta-field meta-check-field";
+    const loopLabel = document.createElement("span");
+    loopLabel.className = "meta-label";
+    loopLabel.textContent = "Loop";
+    loopCell.append(loopLabel, this.metaLoopCheck);
+    grid.appendChild(loopCell);
+
+    body.appendChild(grid);
+
+    const parseCsv = (str: string) =>
+      str
+        .split(",")
+        .map((s) => s.trim())
+        .filter((s) => s.length > 0);
+
+    this.metaEquipInput = document.createElement("input");
+    this.metaEquipInput.type = "text";
+    this.metaEquipInput.className = "studio-input";
+    this.metaEquipInput.placeholder = "bodyweight, floor";
+    this.metaEquipInput.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.equipment = parseCsv(this.metaEquipInput.value);
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+    makeTextRow("Equipment", this.metaEquipInput);
+
+    this.metaFocusInput = document.createElement("input");
+    this.metaFocusInput.type = "text";
+    this.metaFocusInput.className = "studio-input";
+    this.metaFocusInput.placeholder = "hip, shoulder, core";
+    this.metaFocusInput.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.focus = parseCsv(this.metaFocusInput.value);
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+    makeTextRow("Focus", this.metaFocusInput);
+
+    this.metaTagsInput = document.createElement("input");
+    this.metaTagsInput.type = "text";
+    this.metaTagsInput.className = "studio-input";
+    this.metaTagsInput.placeholder = "comma, separated, tags";
+    this.metaTagsInput.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.tags = parseCsv(this.metaTagsInput.value);
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+    makeTextRow("Tags", this.metaTagsInput);
+
+    host.append(headerBtn, body);
+    this.syncMetadataDrawerVisibility();
+  }
+
+  private syncMetadataDrawerVisibility(): void {
+    this.elements.metadataDrawer.classList.toggle("open", this.metadataOpen);
+    this.metaHeaderToggle.setAttribute("aria-expanded", String(this.metadataOpen));
+  }
+
+  private syncMetadataFields(): void {
+    const d = this.activeDraft;
+    if (!d) return;
+    if (document.activeElement !== this.metaIdInput) this.metaIdInput.value = d.id;
+    if (document.activeElement !== this.metaNameInput) this.metaNameInput.value = d.name;
+    if (document.activeElement !== this.metaDescInput) this.metaDescInput.value = d.description ?? "";
+    this.metaGcSelect.value = d.ground_contact ?? "both_feet";
+    this.metaCategorySelect.value = d.category ?? "mobility";
+    this.metaDiffSelect.value = d.difficulty ?? "foundational";
+    this.metaPropSelect.value = d.prop ?? "none";
+    this.metaFpsInput.value = String(d.fps ?? 30);
+    this.metaLoopCheck.checked = d.loop ?? true;
+    this.metaEquipInput.value = (d.equipment ?? []).join(", ");
+    this.metaFocusInput.value = (d.focus ?? []).join(", ");
+    this.metaTagsInput.value = (d.tags ?? []).join(", ");
+  }
+
+  private buildTimelinePanel(): void {
+    const panel = this.elements.timelinePanel;
+    panel.innerHTML = "";
+
+    const actionsRow = document.createElement("div");
+    actionsRow.className = "timeline-actions-row";
+
+    const crudGroup = document.createElement("div");
+    crudGroup.className = "timeline-crud-group";
+
+    this.btnAddKf = document.createElement("button");
+    this.btnAddKf.type = "button";
+    this.btnAddKf.className = "btn btn-sm";
+    this.btnAddKf.textContent = "+ Keyframe";
+    this.btnAddKf.title = "Sample pose at current playhead and insert a keyframe";
+    this.btnAddKf.addEventListener("click", () => this.addKeyframeAtPlayhead());
+
+    this.btnDupKf = document.createElement("button");
+    this.btnDupKf.type = "button";
+    this.btnDupKf.className = "btn btn-sm";
+    this.btnDupKf.textContent = "Duplicate";
+    this.btnDupKf.title = "Clone selected keyframe right after current timestamp";
+    this.btnDupKf.addEventListener("click", () => this.duplicateSelectedKeyframe());
+
+    this.btnDelKf = document.createElement("button");
+    this.btnDelKf.type = "button";
+    this.btnDelKf.className = "btn btn-sm btn-danger-subtle";
+    this.btnDelKf.textContent = "Delete";
+    this.btnDelKf.addEventListener("click", () => this.deleteSelectedKeyframe());
+
+    this.btnLoopEnd = document.createElement("button");
+    this.btnLoopEnd.type = "button";
+    this.btnLoopEnd.className = "btn btn-sm";
+    this.btnLoopEnd.textContent = "Loop End = Start";
+    this.btnLoopEnd.title = "Copy keyframe t=0 DOFs, offset, and muscles to final keyframe at duration";
+    this.btnLoopEnd.addEventListener("click", () => this.matchEndToStart());
+
+    crudGroup.append(this.btnAddKf, this.btnDupKf, this.btnDelKf, this.btnLoopEnd);
+
+    const timingGroup = document.createElement("div");
+    timingGroup.className = "timeline-timing-group";
+
+    this.inputDuration = document.createElement("input");
+    this.inputDuration.type = "number";
+    this.inputDuration.min = "0.5";
+    this.inputDuration.max = "60";
+    this.inputDuration.step = "0.1";
+    this.inputDuration.className = "studio-input num-compact";
+    this.inputDuration.addEventListener("change", () => this.handleDurationChange());
+
+    this.inputKfTime = document.createElement("input");
+    this.inputKfTime.type = "number";
+    this.inputKfTime.min = "0";
+    this.inputKfTime.step = "0.05";
+    this.inputKfTime.className = "studio-input num-compact";
+    this.inputKfTime.addEventListener("change", () => this.handleSelectedKfTimeChange());
+
+    this.selectKfEasing = document.createElement("select");
+    this.selectKfEasing.className = "studio-select compact";
+    for (const mode of ["smooth", "linear", "ease_in", "ease_out"] as EasingMode[]) {
+      const opt = document.createElement("option");
+      opt.value = mode;
+      opt.textContent = mode;
+      this.selectKfEasing.appendChild(opt);
+    }
+    this.selectKfEasing.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      const kf = this.activeDraft.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      this.pushUndoSnapshot();
+      kf.easing = this.selectKfEasing.value as EasingMode;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+
+    const mkInline = (lblText: string, el: HTMLElement) => {
+      const wrap = document.createElement("label");
+      wrap.className = "inline-field";
+      const sp = document.createElement("span");
+      sp.textContent = lblText;
+      wrap.append(sp, el);
+      timingGroup.appendChild(wrap);
+    };
+    mkInline("Dur (s)", this.inputDuration);
+    mkInline("KF t (s)", this.inputKfTime);
+    mkInline("Easing", this.selectKfEasing);
+
+    actionsRow.append(crudGroup, timingGroup);
+
+    const cueRow = document.createElement("div");
+    cueRow.className = "timeline-cue-row";
+
+    this.inputKfLabel = document.createElement("input");
+    this.inputKfLabel.type = "text";
+    this.inputKfLabel.className = "studio-input kf-label-input";
+    this.inputKfLabel.placeholder = "Phase Label (e.g. Bottom Pause)";
+    this.inputKfLabel.addEventListener("focus", () => this.beginDragEdit());
+    this.inputKfLabel.addEventListener("input", () => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      kf.label = this.inputKfLabel.value;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+    this.inputKfLabel.addEventListener("change", () => this.commitDragEdit());
+
+    this.inputKfCue = document.createElement("input");
+    this.inputKfCue.type = "text";
+    this.inputKfCue.className = "studio-input kf-cue-input";
+    this.inputKfCue.placeholder = "Coaching cue displayed to client in this phase…";
+    this.inputKfCue.addEventListener("focus", () => this.beginDragEdit());
+    this.inputKfCue.addEventListener("input", () => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      kf.cue = this.inputKfCue.value;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+    this.inputKfCue.addEventListener("change", () => this.commitDragEdit());
+
+    cueRow.append(this.inputKfLabel, this.inputKfCue);
+    panel.append(actionsRow, cueRow);
+  }
+
+  private renderKeyframeHandles(): void {
+    const track = this.elements.kfTrack;
+    track.innerHTML = "";
+    const doc = this.activeDraft;
+    if (!doc) return;
+    const dur = Math.max(0.01, doc.duration_s);
+
+    doc.keyframes.forEach((kf, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = idx === this.selectedKfIndex ? "kf-diamond active" : "kf-diamond";
+      const pct = Math.max(0, Math.min(100, (kf.t / dur) * 100));
+      btn.style.left = `${pct}%`;
+      btn.title = `${kf.t.toFixed(2)}s — ${kf.label || `Keyframe ${idx + 1}`}`;
+      btn.setAttribute("aria-label", btn.title);
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        this.selectKeyframe(idx, true);
+      });
+      track.appendChild(btn);
+    });
+  }
+
+  private syncTimelineInputs(): void {
+    const doc = this.activeDraft;
+    if (!doc) return;
+    const kf = doc.keyframes[this.selectedKfIndex];
+
+    if (document.activeElement !== this.inputDuration) {
+      this.inputDuration.value = String(roundNum(doc.duration_s, 2));
+    }
+    this.btnDelKf.disabled = doc.keyframes.length <= 2 || this.selectedKfIndex === 0;
+    this.btnDelKf.title =
+      this.selectedKfIndex === 0
+        ? "Cannot delete t=0 anchor keyframe"
+        : doc.keyframes.length <= 2
+          ? "Motions require at least 2 keyframes"
+          : "Delete selected keyframe";
+
+    if (!kf) return;
+    if (document.activeElement !== this.inputKfTime) {
+      this.inputKfTime.value = String(roundNum(kf.t, 2));
+    }
+    this.inputKfTime.max = String(doc.duration_s);
+    this.inputKfTime.disabled = this.selectedKfIndex === 0;
+    this.selectKfEasing.value = kf.easing ?? "smooth";
+    if (document.activeElement !== this.inputKfLabel) {
+      this.inputKfLabel.value = kf.label ?? "";
+    }
+    if (document.activeElement !== this.inputKfCue) {
+      this.inputKfCue.value = kf.cue ?? "";
+    }
+  }
+
+  private addKeyframeAtPlayhead(): void {
+    if (!this.activeDraft) return;
+    const tNow = this.viewer.getFrameState()?.time ?? 0;
+    const kfs = this.activeDraft.keyframes;
+    let insertT = roundNum(Math.max(0.01, Math.min(this.activeDraft.duration_s, tNow)), 2);
+
+    const exact = kfs.find((kf) => Math.abs(kf.t - insertT) < 0.015);
+    if (exact) {
+      // Find next open neighbor midpoint or nudge slightly forward
+      const nextKf = kfs.find((kf) => kf.t > exact.t + 0.02);
+      if (nextKf) {
+        insertT = roundNum((exact.t + nextKf.t) * 0.5, 2);
+      } else if (exact.t + 0.05 <= this.activeDraft.duration_s) {
+        insertT = roundNum(exact.t + 0.05, 2);
+      } else {
+        this.callbacks.onToast("Playhead is on an existing keyframe; scrub elsewhere to insert", "warn");
+        return;
+      }
+    }
+
+    this.pushUndoSnapshot();
+    const newKf = sampleAuthoredKeyframeAt(this.activeDraft, insertT);
+    kfs.push(newKf);
+    kfs.sort((a, b) => a.t - b.t);
+    this.selectedKfIndex = kfs.indexOf(newKf);
+    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true, seekToSelectedKf: true });
+    this.callbacks.onToast(`Inserted keyframe at ${newKf.t.toFixed(2)}s`, "info");
+  }
+
+  private duplicateSelectedKeyframe(): void {
+    if (!this.activeDraft) return;
+    const kfs = this.activeDraft.keyframes;
+    const src = kfs[this.selectedKfIndex];
+    if (!src) return;
+
+    const nextKf = kfs[this.selectedKfIndex + 1];
+    let dupT = nextKf
+      ? roundNum((src.t + nextKf.t) * 0.5, 2)
+      : roundNum(Math.min(this.activeDraft.duration_s, src.t + 0.25), 2);
+
+    if (Math.abs(dupT - src.t) < 0.015 || (nextKf && Math.abs(nextKf.t - dupT) < 0.015)) {
+      const prevKf = kfs[this.selectedKfIndex - 1];
+      if (prevKf && src.t - prevKf.t >= 0.04) {
+        dupT = roundNum((prevKf.t + src.t) * 0.5, 2);
+      } else {
+        this.callbacks.onToast("Not enough timeline room beside this keyframe; increase Duration", "warn");
+        return;
+      }
+    }
+
+    this.pushUndoSnapshot();
+    const dup: MotionKeyframe = {
+      t: dupT,
+      label: src.label ? `${src.label} (Copy)` : "Duplicate Phase",
+      cue: src.cue ?? "",
+      easing: src.easing ?? "smooth",
+      ...(src.pelvis_offset_m ? { pelvis_offset_m: [...src.pelvis_offset_m] as [number, number, number] } : {}),
+      dofs: { ...(src.dofs ?? {}) },
+      ...(src.active_muscles
+        ? {
+            active_muscles: {
+              primary: [...src.active_muscles.primary],
+              secondary: [...src.active_muscles.secondary],
+            },
+          }
+        : {}),
+    };
+    kfs.push(dup);
+    kfs.sort((a, b) => a.t - b.t);
+    this.selectedKfIndex = kfs.indexOf(dup);
+    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true, seekToSelectedKf: true });
+    this.callbacks.onToast(`Duplicated keyframe at ${dup.t.toFixed(2)}s`, "info");
+  }
+
+  private deleteSelectedKeyframe(): void {
+    if (!this.activeDraft) return;
+    const kfs = this.activeDraft.keyframes;
+    if (this.selectedKfIndex === 0 || kfs.length <= 2) return;
+    this.pushUndoSnapshot();
+    kfs.splice(this.selectedKfIndex, 1);
+    this.selectedKfIndex = Math.max(0, Math.min(kfs.length - 1, this.selectedKfIndex - 1));
+    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true, seekToSelectedKf: true });
+  }
+
+  private matchEndToStart(): void {
+    if (!this.activeDraft || this.activeDraft.keyframes.length < 2) return;
+    this.pushUndoSnapshot();
+    const kfs = this.activeDraft.keyframes;
+    const first = kfs[0];
+    const last = kfs[kfs.length - 1];
+    last.t = roundNum(this.activeDraft.duration_s, 3);
+    last.dofs = { ...(first.dofs ?? {}) };
+    if (first.pelvis_offset_m) {
+      last.pelvis_offset_m = [...first.pelvis_offset_m] as [number, number, number];
+    } else {
+      delete last.pelvis_offset_m;
+    }
+    if (first.active_muscles) {
+      last.active_muscles = {
+        primary: [...first.active_muscles.primary],
+        secondary: [...first.active_muscles.secondary],
+      };
+    }
+    this.selectedKfIndex = kfs.length - 1;
+    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true, seekToSelectedKf: true });
+    this.callbacks.onToast("Matched final keyframe pose & muscles to t=0", "info");
+  }
+
+  private handleDurationChange(): void {
+    if (!this.activeDraft) return;
+    const oldDur = this.activeDraft.duration_s;
+    const newDur = roundNum(Math.max(0.5, Math.min(60, Number(this.inputDuration.value) || oldDur)), 2);
+    this.inputDuration.value = String(newDur);
+    if (Math.abs(newDur - oldDur) < 1e-4) return;
+
+    this.pushUndoSnapshot();
+    const kfs = this.activeDraft.keyframes;
+    const last = kfs[kfs.length - 1];
+    const lastWasAtEnd = Math.abs(last.t - oldDur) < 0.025;
+    this.activeDraft.duration_s = newDur;
+
+    for (let i = 1; i < kfs.length; i++) {
+      if (i === kfs.length - 1 && lastWasAtEnd) {
+        kfs[i].t = newDur;
+      } else {
+        kfs[i].t = roundNum(Math.min(newDur, Math.max(kfs[i - 1].t + 0.01, kfs[i].t)), 3);
+      }
+    }
+    this.commitDraftUpdate({ recomputeAnchors: false, seekToSelectedKf: true });
+  }
+
+  private handleSelectedKfTimeChange(): void {
+    if (!this.activeDraft || this.selectedKfIndex === 0) return;
+    const kfs = this.activeDraft.keyframes;
+    const kf = kfs[this.selectedKfIndex];
+    if (!kf) return;
+
+    let nextT = roundNum(Math.max(0.01, Math.min(this.activeDraft.duration_s, Number(this.inputKfTime.value) || kf.t)), 3);
+    while (kfs.some((other, idx) => idx !== this.selectedKfIndex && Math.abs(other.t - nextT) < 0.01)) {
+      nextT = roundNum(Math.min(this.activeDraft.duration_s, nextT + 0.01), 3);
+      if (nextT >= this.activeDraft.duration_s) break;
+    }
+
+    this.pushUndoSnapshot();
+    kf.t = nextT;
+    kfs.sort((a, b) => a.t - b.t);
+    this.selectedKfIndex = kfs.indexOf(kf);
+    this.commitDraftUpdate({ recomputeAnchors: false, seekToSelectedKf: true });
+  }
+
+  // ==================== Inspector Panel ====================
+
+  private buildInspectorPanel(): void {
+    const root = this.elements.inspector;
+    root.innerHTML = "";
+
+    const header = document.createElement("div");
+    header.className = "panel-header studio-inspector-header";
+    const h2 = document.createElement("h2");
+    h2.textContent = "Pose Studio";
+
+    const symWrap = document.createElement("label");
+    symWrap.className = "toggle sym-toggle";
+    this.toggleSymLock = document.createElement("input");
+    this.toggleSymLock.type = "checkbox";
+    this.toggleSymLock.checked = true;
+    this.toggleSymLock.addEventListener("change", () => {
+      this.symmetryLock = this.toggleSymLock.checked;
+      this.renderJointAccordions();
+      this.syncAsymmetryHint();
+    });
+    const symSpan = document.createElement("span");
+    symSpan.textContent = "L/R Symmetry";
+    symWrap.append(this.toggleSymLock, symSpan);
+
+    this.asymHintEl = document.createElement("span");
+    this.asymHintEl.className = "asym-hint-pill";
+    this.asymHintEl.textContent = "Asymmetric";
+    this.asymHintEl.hidden = true;
+
+    const headerRight = document.createElement("div");
+    headerRight.className = "inspector-header-right";
+    headerRight.append(this.asymHintEl, symWrap);
+    header.append(h2, headerRight);
+
+    this.diagBarEl = document.createElement("div");
+    this.diagBarEl.className = "diagnostics-bar";
+
+    const tabsRow = document.createElement("div");
+    tabsRow.className = "studio-tabs-row";
+    const seg = document.createElement("div");
+    seg.className = "segmented";
+
+    this.tabJointsBtn = document.createElement("button");
+    this.tabJointsBtn.type = "button";
+    this.tabJointsBtn.className = "seg-btn active";
+    this.tabJointsBtn.textContent = "Joints";
+    this.tabJointsBtn.addEventListener("click", () => this.switchInspectorTab("joints"));
+
+    this.tabMusclesBtn = document.createElement("button");
+    this.tabMusclesBtn.type = "button";
+    this.tabMusclesBtn.className = "seg-btn";
+    this.tabMusclesCountEl = document.createElement("span");
+    this.tabMusclesCountEl.className = "count-pill";
+    this.tabMusclesCountEl.textContent = "0";
+    this.tabMusclesBtn.append("Muscles ", this.tabMusclesCountEl);
+    this.tabMusclesBtn.addEventListener("click", () => this.switchInspectorTab("muscles"));
+
+    seg.append(this.tabJointsBtn, this.tabMusclesBtn);
+    tabsRow.appendChild(seg);
+
+    // Joints Pane
+    this.jointsPaneEl = document.createElement("div");
+    this.jointsPaneEl.className = "studio-pane";
+
+    const filterRow = document.createElement("div");
+    filterRow.className = "studio-filter-row";
+
+    this.jointsFilterInput = document.createElement("input");
+    this.jointsFilterInput.type = "search";
+    this.jointsFilterInput.className = "library-search";
+    this.jointsFilterInput.placeholder = "Filter joints (elbow, hip, grip…)";
+    this.jointsFilterInput.addEventListener("input", () => {
+      this.dofFilterQuery = this.jointsFilterInput.value;
+      this.renderJointAccordions();
+    });
+
+    this.authoredOnlyBtn = document.createElement("button");
+    this.authoredOnlyBtn.type = "button";
+    this.authoredOnlyBtn.className = "chip";
+    this.authoredOnlyBtn.textContent = "Authored";
+    this.authoredOnlyBtn.title = "Show only DOFs authored on this keyframe";
+    this.authoredOnlyBtn.addEventListener("click", () => {
+      this.authoredOnly = !this.authoredOnly;
+      this.authoredOnlyBtn.classList.toggle("active", this.authoredOnly);
+      this.renderJointAccordions();
+    });
+
+    filterRow.append(this.jointsFilterInput, this.authoredOnlyBtn);
+
+    this.accordionsHostEl = document.createElement("div");
+    this.accordionsHostEl.className = "accordions-scroll";
+
+    this.jointsPaneEl.append(filterRow, this.accordionsHostEl);
+
+    // Muscles Pane
+    this.musclesPaneEl = document.createElement("div");
+    this.musclesPaneEl.className = "studio-pane";
+    this.musclesPaneEl.hidden = true;
+    this.buildMusclesPane();
+
+    // Footer History & Export
+    const footer = document.createElement("div");
+    footer.className = "studio-footer";
+
+    const row1 = document.createElement("div");
+    row1.className = "studio-footer-row";
+
+    this.btnUndo = document.createElement("button");
+    this.btnUndo.type = "button";
+    this.btnUndo.className = "btn btn-sm";
+    this.btnUndo.textContent = "Undo";
+    this.btnUndo.addEventListener("click", () => this.undo());
+
+    this.btnRedo = document.createElement("button");
+    this.btnRedo.type = "button";
+    this.btnRedo.className = "btn btn-sm";
+    this.btnRedo.textContent = "Redo";
+    this.btnRedo.addEventListener("click", () => this.redo());
+
+    this.btnReset = document.createElement("button");
+    this.btnReset.type = "button";
+    this.btnReset.className = "btn btn-sm";
+    this.btnReset.textContent = "Reset";
+    this.btnReset.addEventListener("click", () => this.resetToBaseline());
+
+    row1.append(this.btnUndo, this.btnRedo, this.btnReset);
+
+    const row2 = document.createElement("div");
+    row2.className = "studio-footer-row";
+
+    this.btnExportJson = document.createElement("button");
+    this.btnExportJson.type = "button";
+    this.btnExportJson.className = "btn btn-sm primary";
+    this.btnExportJson.textContent = "Export JSON";
+    this.btnExportJson.addEventListener("click", () => this.downloadJson());
+
+    this.btnCopyJson = document.createElement("button");
+    this.btnCopyJson.type = "button";
+    this.btnCopyJson.className = "btn btn-sm";
+    this.btnCopyJson.textContent = "Copy JSON";
+    this.btnCopyJson.addEventListener("click", () => void this.copyJson());
+
+    this.btnSaveDraft = document.createElement("button");
+    this.btnSaveDraft.type = "button";
+    this.btnSaveDraft.className = "btn btn-sm";
+    this.btnSaveDraft.textContent = "Save Draft";
+    this.btnSaveDraft.disabled = true;
+    this.btnSaveDraft.title = "Requires local Vite dev middleware (Slice 3) — use Export JSON";
+
+    this.btnSaveBake = document.createElement("button");
+    this.btnSaveBake.type = "button";
+    this.btnSaveBake.className = "btn btn-sm";
+    this.btnSaveBake.textContent = "Save & Bake";
+    this.btnSaveBake.disabled = true;
+    this.btnSaveBake.title = "Requires local Vite dev middleware (Slice 3) — use Export JSON";
+
+    row2.append(this.btnExportJson, this.btnCopyJson, this.btnSaveDraft, this.btnSaveBake);
+    footer.append(row1, row2);
+
+    root.append(header, this.diagBarEl, tabsRow, this.jointsPaneEl, this.musclesPaneEl, footer);
+  }
+
+  private switchInspectorTab(tab: InspectorTab): void {
+    this.tabJointsBtn.classList.toggle("active", tab === "joints");
+    this.tabMusclesBtn.classList.toggle("active", tab === "muscles");
+    this.jointsPaneEl.hidden = tab !== "joints";
+    this.musclesPaneEl.hidden = tab !== "muscles";
+  }
+
+  private getDofBounds(key: string): [number, number] | null {
+    const spec =
+      this.schema.dofs[key] ??
+      this.schema.macro_dofs?.[key] ??
+      this.schema.ik_dofs?.[key];
+    if (!spec) return null;
+    return [spec.min_deg, spec.max_deg];
+  }
+
+  private renderJointAccordions(): void {
+    const host = this.accordionsHostEl;
+    host.innerHTML = "";
+    this.dofRowRefs = [];
+    this.pelvisOffsetRefs = [];
+    this.groundContactSelect = null;
+
+    const doc = this.activeDraft;
+    const kf = doc?.keyframes[this.selectedKfIndex];
+    const query = this.dofFilterQuery.trim().toLowerCase();
+
+    for (const acc of STUDIO_ACCORDIONS) {
+      const hasQuery = query.length > 0;
+      const microExpanded = this.expandedMicro.has(acc.id) || hasQuery || this.authoredOnly;
+
+      const visibleEntries: Array<{
+        item: DofControlItem;
+        sideMode: "single" | "pair" | "L" | "R";
+        primaryKey: string;
+        secondaryKey: string | null;
+        label: string;
+      }> = [];
+
+      let hiddenMicroCount = 0;
+
+      for (const item of acc.items) {
+        if (item.micro && !microExpanded) {
+          hiddenMicroCount += 1;
+          continue;
+        }
+        if (item.bilateral) {
+          if (this.symmetryLock) {
+            const kL = `${item.key}_L`;
+            const kR = `${item.key}_R`;
+            const label = `${item.label} (L/R)`;
+            if (hasQuery && !label.toLowerCase().includes(query) && !item.key.toLowerCase().includes(query)) {
+              continue;
+            }
+            const authored = kf ? kL in kf.dofs || kR in kf.dofs : false;
+            if (this.authoredOnly && !authored) continue;
+            visibleEntries.push({
+              item,
+              sideMode: "pair",
+              primaryKey: kL,
+              secondaryKey: kR,
+              label,
+            });
+          } else {
+            for (const side of ["L", "R"] as const) {
+              const fullKey = `${item.key}_${side}`;
+              const label = `${item.label} (${side})`;
+              if (hasQuery && !label.toLowerCase().includes(query) && !fullKey.toLowerCase().includes(query)) {
+                continue;
+              }
+              const authored = kf ? fullKey in kf.dofs : false;
+              if (this.authoredOnly && !authored) continue;
+              visibleEntries.push({
+                item,
+                sideMode: side,
+                primaryKey: fullKey,
+                secondaryKey: null,
+                label,
+              });
+            }
+          }
+        } else {
+          if (hasQuery && !item.label.toLowerCase().includes(query) && !item.key.toLowerCase().includes(query)) {
+            continue;
+          }
+          const authored = kf ? item.key in kf.dofs : false;
+          if (this.authoredOnly && !authored) continue;
+          visibleEntries.push({
+            item,
+            sideMode: "single",
+            primaryKey: item.key,
+            secondaryKey: null,
+            label: item.label,
+          });
+        }
+      }
+
+      const showPelvisExtras =
+        acc.id === "pelvis" &&
+        (!this.authoredOnly || Boolean(kf?.pelvis_offset_m?.some((v) => Math.abs(v) > 1e-4))) &&
+        (!hasQuery ||
+          "ground contact stance".includes(query) ||
+          "pelvis offset x y z".includes(query));
+
+      if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
+        continue;
+      }
+
+      const isOpen = hasQuery || this.authoredOnly || this.openAccordions.has(acc.id);
+      const secEl = document.createElement("div");
+      secEl.className = isOpen ? "dof-accordion open" : "dof-accordion";
+
+      const headBtn = document.createElement("button");
+      headBtn.type = "button";
+      headBtn.className = "dof-acc-header";
+      headBtn.setAttribute("aria-expanded", String(isOpen));
+      headBtn.innerHTML = `<span class="dof-acc-left"><span class="group-chevron">▾</span><span>${acc.title}</span></span><span class="group-count">${visibleEntries.length}</span>`;
+      headBtn.addEventListener("click", () => {
+        const nextOpen = !secEl.classList.contains("open");
+        secEl.classList.toggle("open", nextOpen);
+        headBtn.setAttribute("aria-expanded", String(nextOpen));
+        if (nextOpen) this.openAccordions.add(acc.id);
+        else this.openAccordions.delete(acc.id);
+      });
+
+      const bodyEl = document.createElement("div");
+      bodyEl.className = "dof-acc-body";
+
+      if (acc.id === "pelvis" && showPelvisExtras) {
+        this.appendPelvisControls(bodyEl);
+      }
+
+      for (const entry of visibleEntries) {
+        const bounds = this.getDofBounds(entry.primaryKey);
+        if (!bounds) continue;
+        const rowRefs = this.createDofSliderRow(entry, bounds[0], bounds[1]);
+        bodyEl.appendChild(rowRefs.rowEl);
+        this.dofRowRefs.push(rowRefs);
+      }
+
+      if (acc.microLabel && !hasQuery && !this.authoredOnly) {
+        const microToggle = document.createElement("button");
+        microToggle.type = "button";
+        microToggle.className = "btn-micro-expand";
+        const isMicroOpen = this.expandedMicro.has(acc.id);
+        microToggle.textContent = isMicroOpen ? `− Hide ${acc.microLabel.replace(/^Expand\s+/, "")}` : `+ ${acc.microLabel}`;
+        microToggle.addEventListener("click", () => {
+          if (this.expandedMicro.has(acc.id)) this.expandedMicro.delete(acc.id);
+          else this.expandedMicro.add(acc.id);
+          this.renderJointAccordions();
+        });
+        bodyEl.appendChild(microToggle);
+      }
+
+      secEl.append(headBtn, bodyEl);
+      host.appendChild(secEl);
+    }
+
+    if (host.childElementCount === 0) {
+      const empty = document.createElement("div");
+      empty.className = "muscle-empty-hint";
+      empty.textContent = this.authoredOnly
+        ? "No DOFs authored on this keyframe yet."
+        : "No joints match your filter.";
+      host.appendChild(empty);
+    }
+
+    this.syncJointRowValues();
+  }
+
+  private appendPelvisControls(bodyEl: HTMLElement): void {
+    const gcWrap = document.createElement("label");
+    gcWrap.className = "pelvis-gc-row";
+    const gcLbl = document.createElement("span");
+    gcLbl.className = "dof-label";
+    gcLbl.textContent = "Ground Contact";
+
+    const sel = document.createElement("select");
+    sel.className = "studio-select compact";
+    for (const gc of GROUND_CONTACTS) {
+      const opt = document.createElement("option");
+      opt.value = gc;
+      opt.textContent = GROUND_CONTACT_LABELS[gc];
+      sel.appendChild(opt);
+    }
+    sel.value = this.activeDraft?.ground_contact ?? "both_feet";
+    sel.addEventListener("change", () => {
+      if (!this.activeDraft) return;
+      this.pushUndoSnapshot();
+      this.activeDraft.ground_contact = sel.value as GroundContactMode;
+      this.metaGcSelect.value = sel.value;
+      this.commitDraftUpdate({ recomputeAnchors: true });
+    });
+    this.groundContactSelect = sel;
+    gcWrap.append(gcLbl, sel);
+    bodyEl.appendChild(gcWrap);
+
+    const axisLabels: Array<[0 | 1 | 2, string]> = [
+      [0, "Pelvis Offset X (m)"],
+      [1, "Pelvis Offset Y (m)"],
+      [2, "Pelvis Offset Z (m)"],
+    ];
+    for (const [axisIdx, label] of axisLabels) {
+      const row = document.createElement("div");
+      row.className = "dof-row";
+
+      const top = document.createElement("div");
+      top.className = "dof-row-top";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "dof-label";
+      nameEl.textContent = label;
+
+      const right = document.createElement("div");
+      right.className = "dof-row-meta";
+
+      const valEl = document.createElement("span");
+      valEl.className = "dof-val";
+      valEl.textContent = "0.000m";
+
+      const resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "dof-reset";
+      resetBtn.textContent = "×";
+      resetBtn.title = "Reset axis offset to 0";
+      resetBtn.addEventListener("click", () => {
+        const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+        if (!kf?.pelvis_offset_m) return;
+        this.pushUndoSnapshot();
+        kf.pelvis_offset_m[axisIdx] = 0;
+        if (kf.pelvis_offset_m.every((v) => Math.abs(v) < 1e-5)) {
+          delete kf.pelvis_offset_m;
+        }
+        this.commitDraftUpdate({ recomputeAnchors: this.selectedKfIndex === 0, seekToSelectedKf: true });
+      });
+
+      right.append(valEl, resetBtn);
+      top.append(nameEl, right);
+
+      const slider = document.createElement("input");
+      slider.type = "range";
+      slider.className = "dof-slider";
+      slider.min = "-0.5";
+      slider.max = "0.5";
+      slider.step = "0.005";
+      slider.value = "0";
+      slider.addEventListener("pointerdown", () => this.beginDragEdit());
+      slider.addEventListener("input", () => {
+        const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+        if (!kf) return;
+        const val = roundNum(parseFloat(slider.value), 3);
+        if (!kf.pelvis_offset_m) kf.pelvis_offset_m = [0, 0, 0];
+        kf.pelvis_offset_m[axisIdx] = val;
+        if (kf.pelvis_offset_m.every((v) => Math.abs(v) < 1e-5)) {
+          delete kf.pelvis_offset_m;
+        }
+        this.commitDraftUpdate({
+          recomputeAnchors: this.selectedKfIndex === 0,
+          seekToSelectedKf: true,
+        });
+      });
+      slider.addEventListener("change", () => this.commitDragEdit());
+      slider.addEventListener("dblclick", () => resetBtn.click());
+
+      row.append(top, slider);
+      bodyEl.appendChild(row);
+      this.pelvisOffsetRefs.push({ axisIdx, rowEl: row, sliderEl: slider, valueEl: valEl, resetBtn });
+    }
+  }
+
+  private createDofSliderRow(
+    entry: {
+      item: DofControlItem;
+      sideMode: "single" | "pair" | "L" | "R";
+      primaryKey: string;
+      secondaryKey: string | null;
+      label: string;
+    },
+    minDeg: number,
+    maxDeg: number
+  ): DofRowRefs {
+    const rowEl = document.createElement("div");
+    rowEl.className = "dof-row";
+
+    const top = document.createElement("div");
+    top.className = "dof-row-top";
+
+    const left = document.createElement("div");
+    left.className = "dof-row-title";
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "dof-label";
+    nameEl.textContent = entry.label;
+    left.appendChild(nameEl);
+
+    if (entry.item.isMacro) {
+      const mTag = document.createElement("span");
+      mTag.className = "dof-chip macro";
+      mTag.textContent = "macro";
+      left.appendChild(mTag);
+    } else if (entry.item.isIk) {
+      const ikTag = document.createElement("span");
+      ikTag.className = "dof-chip ik";
+      ikTag.textContent = "IK";
+      left.appendChild(ikTag);
+    }
+
+    let symBadgeEl: HTMLElement | null = null;
+    if (entry.sideMode === "pair") {
+      symBadgeEl = document.createElement("span");
+      symBadgeEl.className = "dof-chip sym";
+      symBadgeEl.textContent = "L=R";
+      left.appendChild(symBadgeEl);
+    }
+
+    const right = document.createElement("div");
+    right.className = "dof-row-meta";
+
+    const coupledEl = document.createElement("span");
+    coupledEl.className = "dof-coupled-val";
+    coupledEl.hidden = true;
+
+    const valueEl = document.createElement("span");
+    valueEl.className = "dof-val";
+    valueEl.textContent = "0.0°";
+
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "dof-reset";
+    resetBtn.textContent = "×";
+    resetBtn.title = "Clear authored DOF on this keyframe";
+
+    right.append(coupledEl, valueEl, resetBtn);
+    top.append(left, right);
+
+    const sliderEl = document.createElement("input");
+    sliderEl.type = "range";
+    sliderEl.className = "dof-slider";
+    sliderEl.min = String(minDeg);
+    sliderEl.max = String(maxDeg);
+    sliderEl.step = "0.5";
+    sliderEl.value = "0";
+
+    const applyValue = (deg: number) => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      const v = roundNum(deg, 2);
+      kf.dofs[entry.primaryKey] = v;
+      if (entry.secondaryKey) {
+        kf.dofs[entry.secondaryKey] = v;
+      }
+      this.commitDraftUpdate({
+        recomputeAnchors: this.selectedKfIndex === 0,
+        seekToSelectedKf: true,
+      });
+    };
+
+    const clearAuthored = () => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      if (!(entry.primaryKey in kf.dofs) && !(entry.secondaryKey && entry.secondaryKey in kf.dofs)) {
+        return;
+      }
+      this.pushUndoSnapshot();
+      delete kf.dofs[entry.primaryKey];
+      if (entry.secondaryKey) delete kf.dofs[entry.secondaryKey];
+      this.commitDraftUpdate({
+        recomputeAnchors: this.selectedKfIndex === 0,
+        rebuildJoints: this.authoredOnly,
+        seekToSelectedKf: true,
+      });
+    };
+
+    sliderEl.addEventListener("pointerdown", () => this.beginDragEdit());
+    sliderEl.addEventListener("input", () => applyValue(parseFloat(sliderEl.value)));
+    sliderEl.addEventListener("change", () => this.commitDragEdit());
+    sliderEl.addEventListener("dblclick", clearAuthored);
+    resetBtn.addEventListener("click", clearAuthored);
+
+    rowEl.append(top, sliderEl);
+    return {
+      item: entry.item,
+      sideMode: entry.sideMode,
+      primaryKey: entry.primaryKey,
+      secondaryKey: entry.secondaryKey,
+      rowEl,
+      sliderEl,
+      valueEl,
+      coupledEl,
+      symBadgeEl,
+      resetBtn,
+    };
+  }
+
+  private syncJointRowValues(): void {
+    const doc = this.activeDraft;
+    const kf = doc?.keyframes[this.selectedKfIndex];
+    if (!doc || !kf) return;
+
+    if (this.groundContactSelect) {
+      this.groundContactSelect.value = doc.ground_contact ?? "both_feet";
+    }
+
+    for (const ref of this.pelvisOffsetRefs) {
+      const val = kf.pelvis_offset_m?.[ref.axisIdx] ?? 0;
+      const isAuthored = Math.abs(val) >= 1e-4;
+      ref.sliderEl.value = String(val);
+      ref.valueEl.textContent = `${val >= 0 ? "" : ""}${val.toFixed(3)}m`;
+      ref.rowEl.classList.toggle("authored", isAuthored);
+      ref.resetBtn.hidden = !isAuthored;
+    }
+
+    const sampled = this.viewer.sampleDraftAt(kf.t);
+    for (const ref of this.dofRowRefs) {
+      const hasPrimary = ref.primaryKey in kf.dofs;
+      const hasSecondary = ref.secondaryKey ? ref.secondaryKey in kf.dofs : false;
+      const authored = hasPrimary || hasSecondary;
+
+      const rawPrimary = kf.dofs[ref.primaryKey] ?? 0;
+      const rawSecondary = ref.secondaryKey ? (kf.dofs[ref.secondaryKey] ?? 0) : rawPrimary;
+      const isAsymmetric =
+        ref.sideMode === "pair" &&
+        (hasPrimary !== hasSecondary || Math.abs(rawPrimary - rawSecondary) > 0.05);
+
+      const authoredVal = hasPrimary ? rawPrimary : rawSecondary;
+      const coupledVal = !ref.item.isMacro
+        ? (ref.item.isIk ? sampled?.ikVals[ref.primaryKey] : sampled?.microVals[ref.primaryKey]) ?? 0
+        : 0;
+      const hasCoupled = !authored && Math.abs(coupledVal) >= 0.05;
+
+      const displayVal = authored ? authoredVal : hasCoupled ? coupledVal : 0;
+      ref.sliderEl.value = String(displayVal);
+      ref.valueEl.textContent = `${roundNum(authored ? authoredVal : 0, 1).toFixed(1)}°`;
+      ref.coupledEl.hidden = !hasCoupled;
+      if (hasCoupled) {
+        ref.coupledEl.textContent = `~${roundNum(coupledVal, 1).toFixed(1)}°`;
+        ref.coupledEl.title = "Driven automatically by a macro DOF or coupled rhythm";
+      }
+
+      if (ref.symBadgeEl) {
+        ref.symBadgeEl.textContent = isAsymmetric ? "L≠R" : "L=R";
+        ref.symBadgeEl.classList.toggle("asym", isAsymmetric);
+        ref.symBadgeEl.title = isAsymmetric
+          ? `Currently asymmetric (${rawPrimary.toFixed(1)}° L vs ${rawSecondary.toFixed(1)}° R); dragging slider aligns both sides`
+          : "Symmetric pair (L/R move together)";
+      }
+
+      ref.rowEl.classList.toggle("authored", authored);
+      ref.rowEl.classList.toggle("coupled", hasCoupled);
+      ref.rowEl.classList.toggle("asymmetric", isAsymmetric);
+      ref.resetBtn.hidden = !authored;
+    }
+
+    this.syncAsymmetryHint();
+  }
+
+  private syncAsymmetryHint(): void {
+    const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+    if (!kf || !this.symmetryLock) {
+      this.asymHintEl.hidden = true;
+      return;
+    }
+    let hasAsym = false;
+    for (const [k, v] of Object.entries(kf.dofs)) {
+      if (k.endsWith("_L")) {
+        const rk = `${k.slice(0, -2)}_R`;
+        if (!(rk in kf.dofs) || Math.abs(v - kf.dofs[rk]) > 0.05) {
+          hasAsym = true;
+          break;
+        }
+      } else if (k.endsWith("_R")) {
+        const lk = `${k.slice(0, -2)}_L`;
+        if (!(lk in kf.dofs)) {
+          hasAsym = true;
+          break;
+        }
+      }
+    }
+    this.asymHintEl.hidden = !hasAsym;
+    this.asymHintEl.title =
+      "This keyframe contains L/R differences; uncheck L/R Symmetry to edit left and right independently";
+  }
+
+  private buildMusclesPane(): void {
+    const pane = this.musclesPaneEl;
+    pane.innerHTML = "";
+
+    const toolbar = document.createElement("div");
+    toolbar.className = "muscle-painter-toolbar";
+
+    const hint = document.createElement("span");
+    hint.className = "painter-hint";
+    hint.textContent = "Click to cycle: Off → Primary → Secondary";
+
+    const btns = document.createElement("div");
+    btns.className = "painter-btn-row";
+
+    const btnApplyAll = document.createElement("button");
+    btnApplyAll.type = "button";
+    btnApplyAll.className = "btn btn-sm";
+    btnApplyAll.textContent = "Apply to Whole Motion";
+    btnApplyAll.addEventListener("click", () => {
+      if (!this.activeDraft) return;
+      const srcKf = this.activeDraft.keyframes[this.selectedKfIndex];
+      if (!srcKf) return;
+      const base = srcKf.active_muscles ?? this.activeDraft.muscles ?? { primary: [], secondary: [] };
+      this.pushUndoSnapshot();
+      const copied: MuscleActivation = {
+        primary: [...base.primary],
+        secondary: [...base.secondary],
+      };
+      this.activeDraft.muscles = { primary: [...copied.primary], secondary: [...copied.secondary] };
+      for (const kf of this.activeDraft.keyframes) {
+        kf.active_muscles = { primary: [...copied.primary], secondary: [...copied.secondary] };
+      }
+      this.commitDraftUpdate({ recomputeAnchors: false });
+      this.callbacks.onToast("Applied active muscles to all keyframes", "info");
+    });
+
+    const btnClear = document.createElement("button");
+    btnClear.type = "button";
+    btnClear.className = "btn btn-sm btn-danger-subtle";
+    btnClear.textContent = "Clear Phase";
+    btnClear.addEventListener("click", () => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf) return;
+      this.pushUndoSnapshot();
+      kf.active_muscles = { primary: [], secondary: [] };
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    });
+
+    btns.append(btnApplyAll, btnClear);
+    toolbar.append(hint, btns);
+
+    const listEl = document.createElement("div");
+    listEl.className = "muscle-painter-list";
+
+    const zones = this.schema.muscle_zones;
+    const validIds = new Set(zones.map((z) => z.id));
+    const groups = getOrderedMuscleGroups(zones);
+    const byGroup = new Map<string, MuscleZoneSpec[]>();
+    for (const g of groups) byGroup.set(g, []);
+    for (const z of zones) byGroup.get(z.group ?? "Other")?.push(z);
+
+    for (const groupName of groups) {
+      const groupWrap = document.createElement("div");
+      groupWrap.className = "muscle-group";
+
+      const hdr = document.createElement("div");
+      hdr.className = "muscle-group-header static";
+      const titleEl = document.createElement("span");
+      titleEl.className = "group-title";
+      titleEl.textContent = groupName;
+      hdr.appendChild(titleEl);
+
+      const itemsEl = document.createElement("div");
+      itemsEl.className = "muscle-group-items";
+
+      for (const mz of byGroup.get(groupName) ?? []) {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "muscle-row";
+
+        const lbl = document.createElement("span");
+        lbl.className = "muscle-label";
+        lbl.textContent = mz.label;
+
+        const badge = document.createElement("span");
+        badge.className = "muscle-badge";
+
+        row.append(lbl, badge);
+        row.addEventListener("click", () => this.cycleMuscleZone(mz.id, validIds));
+        this.muscleRowEls.set(mz.id, row);
+        itemsEl.appendChild(row);
+      }
+
+      groupWrap.append(hdr, itemsEl);
+      listEl.appendChild(groupWrap);
+    }
+
+    pane.append(toolbar, listEl);
+  }
+
+  private cycleMuscleZone(id: string, validIds: Set<string>): void {
+    const doc = this.activeDraft;
+    const kf = doc?.keyframes[this.selectedKfIndex];
+    if (!doc || !kf) return;
+
+    this.pushUndoSnapshot();
+    const cur = kf.active_muscles ?? doc.muscles ?? { primary: [], secondary: [] };
+    const prim = new Set(cur.primary);
+    const sec = new Set(cur.secondary);
+
+    const nextState: "primary" | "secondary" | "off" = prim.has(id)
+      ? "secondary"
+      : sec.has(id)
+        ? "off"
+        : "primary";
+
+    const targetIds = [id];
+    if (this.symmetryLock && (id.endsWith("_L") || id.endsWith("_R"))) {
+      const mirror = id.endsWith("_L") ? `${id.slice(0, -2)}_R` : `${id.slice(0, -2)}_L`;
+      if (validIds.has(mirror)) targetIds.push(mirror);
+    }
+
+    for (const tid of targetIds) {
+      prim.delete(tid);
+      sec.delete(tid);
+      if (nextState === "primary") prim.add(tid);
+      else if (nextState === "secondary") sec.add(tid);
+    }
+
+    kf.active_muscles = { primary: Array.from(prim), secondary: Array.from(sec) };
+    this.commitDraftUpdate({ recomputeAnchors: false });
+  }
+
+  private syncMusclePainterRows(): void {
+    const doc = this.activeDraft;
+    const kf = doc?.keyframes[this.selectedKfIndex];
+    if (!doc || !kf) return;
+    const active = kf.active_muscles ?? doc.muscles ?? { primary: [], secondary: [] };
+    const pSet = new Set(active.primary);
+    const sSet = new Set(active.secondary);
+
+    this.tabMusclesCountEl.textContent = String(pSet.size + sSet.size);
+
+    for (const [id, row] of this.muscleRowEls.entries()) {
+      const isP = pSet.has(id);
+      const isS = !isP && sSet.has(id);
+      row.classList.toggle("primary", isP);
+      row.classList.toggle("secondary", isS);
+      const badge = row.querySelector(".muscle-badge");
+      if (badge) badge.textContent = isP ? "Primary" : isS ? "Secondary" : "";
+    }
+  }
+
+  private renderDiagnostics(diag: PoseDiagnostics | null): void {
+    const bar = this.diagBarEl;
+    bar.innerHTML = "";
+    if (!diag) return;
+
+    const gc = this.activeDraft?.ground_contact ?? "both_feet";
+    const addPill = (text: string, tone: "ok" | "warn" | "danger", title = "") => {
+      const pill = document.createElement("span");
+      pill.className = `diag-pill ${tone}`;
+      pill.textContent = text;
+      if (title) pill.title = title;
+      bar.appendChild(pill);
+    };
+
+    const floorMm = diag.minFloorZ * 1000;
+    const floorTone = Math.abs(floorMm) <= 5 ? "ok" : Math.abs(floorMm) <= 20 ? "warn" : "danger";
+    addPill(`Floor Z: ${floorMm >= 0 ? "+" : ""}${floorMm.toFixed(1)}mm`, floorTone, "Lowest foot/hand/body vertex above floor (mm)");
+
+    if (gc === "hands_and_feet") {
+      const handMm = diag.handDriftM * 1000;
+      addPill(`Hand Lock: ${handMm.toFixed(1)}mm`, handMm <= 1.5 ? "ok" : handMm <= 6 ? "warn" : "danger");
+      const footMm = diag.footDriftM * 1000;
+      addPill(`Foot Lock: ${footMm.toFixed(1)}mm`, footMm <= 2 ? "ok" : footMm <= 8 ? "warn" : "danger");
+      const faMax = Math.max(diag.forearmTiltDeg.L, diag.forearmTiltDeg.R);
+      addPill(
+        `Forearm: ${Math.round(diag.forearmTiltDeg.L)}°/${Math.round(diag.forearmTiltDeg.R)}°`,
+        faMax <= 18 ? "ok" : faMax <= 28 ? "warn" : "danger",
+        "Forearm tilt from vertical (L / R)"
+      );
+    } else if (gc === "both_feet" || gc === "left_foot" || gc === "right_foot") {
+      const footMm = diag.footDriftM * 1000;
+      addPill(`Foot Lock: ${footMm.toFixed(1)}mm`, footMm <= 2 ? "ok" : footMm <= 8 ? "warn" : "danger");
+    }
+
+    const maxStretch = Math.max(diag.legStretch.L, diag.legStretch.R, diag.armStretch.L, diag.armStretch.R);
+    if (maxStretch >= 0.994) {
+      addPill("IK Clamped", "danger", `Limb stretch reached ${(maxStretch * 100).toFixed(1)}%`);
+    } else if (maxStretch >= 0.97) {
+      addPill(`Stretch ${(maxStretch * 100).toFixed(0)}%`, "warn", "IK limb near full extension");
+    } else {
+      addPill("Stretch OK", "ok");
+    }
+
+    if (diag.clampedDofs.length > 0) {
+      addPill(
+        `ROM Clamped (${diag.clampedDofs.length})`,
+        "warn",
+        `Clamped DOFs: ${diag.clampedDofs.join(", ")}`
+      );
+    }
+  }
+
+  private updateHistoryButtons(): void {
+    this.btnUndo.disabled = this.undoStack.length === 0;
+    this.btnRedo.disabled = this.redoStack.length === 0;
+    this.btnReset.disabled = !this.activeDraft || !this.baselineDraft || !this.isDirty(this.activeDraft.id);
+  }
+
+  private syncAllUi(rebuildJoints: boolean): void {
+    this.syncMetadataFields();
+    this.renderKeyframeHandles();
+    this.syncTimelineInputs();
+    if (rebuildJoints) {
+      this.renderJointAccordions();
+    } else {
+      this.syncJointRowValues();
+    }
+    this.syncMusclePainterRows();
+    this.renderDiagnostics(this.viewer.getDiagnostics());
+    this.updateHistoryButtons();
+  }
+
+  private downloadJson(): void {
+    if (!this.activeDraft) return;
+    const json = serializeMotionDocument(this.activeDraft);
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${this.activeDraft.id}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    this.callbacks.onToast(`Exported ${this.activeDraft.id}.json`, "info");
+  }
+
+  private async copyJson(): Promise<void> {
+    if (!this.activeDraft) return;
+    const json = serializeMotionDocument(this.activeDraft);
+    try {
+      await navigator.clipboard.writeText(json);
+      this.callbacks.onToast(`Copied ${this.activeDraft.id}.json to clipboard`, "info");
+    } catch {
+      this.downloadJson();
+    }
+  }
+}

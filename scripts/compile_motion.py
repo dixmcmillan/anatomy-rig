@@ -943,6 +943,8 @@ def compile_single_motion(
                 "t": kf["t"],
                 "label": kf.get("label", ""),
                 "cue": kf.get("cue", ""),
+                "easing": kf.get("easing", "smooth"),
+                **({"pelvis_offset_m": kf["pelvis_offset_m"]} if "pelvis_offset_m" in kf else {}),
                 "active_muscles": kf.get("active_muscles", motion.get("muscles", {"primary": [], "secondary": []})),
                 "dofs": kf.get("dofs", {}),
             }

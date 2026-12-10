@@ -4,10 +4,12 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   RigSolver,
+  type EasingMode,
   type MotionAnchors,
   type MotionDocument,
   type PoseDiagnostics,
   type RigSchema,
+  type SampledPose,
 } from "./solver";
 
 export type CameraPreset =
@@ -35,6 +37,8 @@ export interface MotionPhase {
   t: number;
   label: string;
   cue: string;
+  easing?: EasingMode;
+  pelvis_offset_m?: [number, number, number];
   active_muscles: MuscleActivation;
   dofs: Record<string, number>;
 }
@@ -87,6 +91,7 @@ export interface FrameState {
   cue: string;
   primaryMuscles: string[];
   secondaryMuscles: string[];
+  diagnostics?: PoseDiagnostics | null;
 }
 
 export interface MovementViewerOptions {
@@ -513,7 +518,10 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     return this.rigSchema;
   }
 
-  public async loadMotion(motionId: string): Promise<MotionEntry> {
+  public async loadMotion(
+    motionId: string,
+    options: { preserveCamera?: boolean } = {}
+  ): Promise<MotionEntry> {
     if (!this.manifest) {
       throw new Error("Call loadManifest() before loadMotion()");
     }
@@ -546,30 +554,34 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       this.mixer.update(0);
     }
     this.updateProps();
-    if (entry.recommended_views.length > 0) {
+    if (!options.preserveCamera && entry.recommended_views.length > 0) {
       this.setCameraPreset(entry.recommended_views[0]);
     }
     this.emitFrameState();
     return entry;
   }
 
-  public async loadMotionDraft(motion: MotionDocument): Promise<MotionEntry> {
+  public async loadMotionDraft(
+    motion: MotionDocument,
+    options: { preserveCamera?: boolean; initialTime?: number } = {}
+  ): Promise<MotionEntry> {
     const schema = await this.loadRigSchema();
-    const baseRel = this.manifest?.base_figure ?? "base-figure.glb";
-    const gltf = await this.loader.loadAsync(`${this.assetBaseUrl}/${baseRel}`);
+    if (!this.solver || !this.currentRoot) {
+      const baseRel = this.manifest?.base_figure ?? "base-figure.glb";
+      const gltf = await this.loader.loadAsync(`${this.assetBaseUrl}/${baseRel}`);
+      this.clearCurrentFigure();
+      this.attachLoadedFigure(gltf.scene);
+      this.solver = new RigSolver(schema, this.currentRoot!);
+    }
 
-    this.clearCurrentFigure();
-    this.attachLoadedFigure(gltf.scene);
-
-    this.solver = new RigSolver(schema, this.currentRoot!);
     this.draftMotion = motion;
-    this.draftTime = 0;
+    this.draftTime = Math.max(0, Math.min(motion.duration_s, options.initialTime ?? 0));
     this.draftAnchors = this.solver.captureAnchors(motion);
     this.currentMotion = this.toDraftEntry(motion);
-    this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors, 0);
+    this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors, this.draftTime);
 
     this.updateProps();
-    if (this.currentMotion.recommended_views.length > 0) {
+    if (!options.preserveCamera && this.currentMotion.recommended_views.length > 0) {
       this.setCameraPreset(this.currentMotion.recommended_views[0]);
     }
     this.emitFrameState();
@@ -601,14 +613,17 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.emitFrameState();
   }
 
-  public async exitDraftMode(motionId?: string): Promise<void> {
+  public async exitDraftMode(
+    motionId?: string,
+    options: { preserveCamera?: boolean } = {}
+  ): Promise<void> {
     const targetId = motionId ?? this.draftMotion?.id ?? this.manifest?.motions[0]?.id;
     this.solver = null;
     this.draftMotion = null;
     this.draftAnchors = null;
     this.lastDiagnostics = null;
     if (targetId && this.manifest?.motions.some((m) => m.id === targetId)) {
-      await this.loadMotion(targetId);
+      await this.loadMotion(targetId, options);
     }
   }
 
@@ -618,6 +633,22 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
   public getDiagnostics(): PoseDiagnostics | null {
     return this.lastDiagnostics;
+  }
+
+  public getRigSchema(): RigSchema | null {
+    return this.rigSchema;
+  }
+
+  public getDraftMotion(): MotionDocument | null {
+    return this.draftMotion;
+  }
+
+  public sampleDraftAt(t: number): SampledPose | null {
+    return this.solver && this.draftMotion ? this.solver.sampleMotionAt(this.draftMotion, t) : null;
+  }
+
+  public isPlaying(): boolean {
+    return this.playing;
   }
 
   private setupProps(): void {
@@ -914,7 +945,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     const dur = Math.max(1e-4, this.currentMotion.duration_s);
     const t =
       this.solver && this.draftMotion
-        ? this.draftTime % dur
+        ? this.draftTime
         : this.action
           ? this.action.time % dur
           : 0;
@@ -936,6 +967,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       cue: phase?.cue ?? this.currentMotion.description,
       primaryMuscles: primary,
       secondaryMuscles: secondary,
+      diagnostics: this.lastDiagnostics,
     };
     this.lastFrameState = state;
     for (const listener of this.frameListeners) {

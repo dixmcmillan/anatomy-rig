@@ -1,4 +1,6 @@
 import "./style.css";
+import { type MotionDocument } from "./solver";
+import { MotionStudio, type StudioPresetKind } from "./studio";
 import {
   CameraPreset,
   MotionCategory,
@@ -84,11 +86,23 @@ function makeBadge(text: string, extraClass?: string): HTMLSpanElement {
   return span;
 }
 
+function isTextInputElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return true;
+  if (target instanceof HTMLInputElement) {
+    return target.type !== "range" && target.type !== "checkbox" && target.type !== "button";
+  }
+  return target.isContentEditable;
+}
+
 async function init(): Promise<void> {
+  const appEl = document.getElementById("app")!;
   const host = document.getElementById("canvas-host")!;
   const workspaceEl = document.getElementById("workspace")!;
   const btnToggleLibrary = document.getElementById("btn-toggle-library") as HTMLButtonElement;
   const btnToggleProps = document.getElementById("btn-toggle-props") as HTMLButtonElement;
+  const modeViewBtn = document.getElementById("mode-view") as HTMLButtonElement;
+  const modeStudioBtn = document.getElementById("mode-studio") as HTMLButtonElement;
   const activeMotionTitle = document.getElementById("active-motion-title")!;
   const activeMotionBadges = document.getElementById("active-motion-badges")!;
   const libraryCountEl = document.getElementById("library-count")!;
@@ -111,6 +125,16 @@ async function init(): Promise<void> {
   const btnClearMuscles = document.getElementById("btn-clear-muscles") as HTMLButtonElement;
   const muscleListEl = document.getElementById("muscle-list")!;
 
+  const btnNewMotion = document.getElementById("btn-new-motion") as HTMLButtonElement;
+  const presetMenu = document.getElementById("preset-menu")!;
+  const btnImportJson = document.getElementById("btn-import-json") as HTMLButtonElement;
+  const importInput = document.getElementById("studio-import-input") as HTMLInputElement;
+  const studioKfTrackEl = document.getElementById("studio-kf-track")!;
+  const studioTimelinePanelEl = document.getElementById("studio-timeline-panel")!;
+  const studioInspectorEl = document.getElementById("studio-inspector")!;
+  const studioMetadataDrawerEl = document.getElementById("studio-metadata-drawer")!;
+  const studioToastEl = document.getElementById("studio-toast")!;
+
   const viewer = new MovementViewer(host);
   let manifest: MotionManifest;
   try {
@@ -119,6 +143,17 @@ async function init(): Promise<void> {
     cuePhase.textContent = "Assets not built yet";
     cueText.textContent = `Run "make build" from the repository root first. (${String(err)})`;
     return;
+  }
+
+  let toastTimer = 0;
+  function showToast(message: string, tone: "info" | "warn" | "error" = "info"): void {
+    window.clearTimeout(toastTimer);
+    studioToastEl.textContent = message;
+    studioToastEl.className = `studio-toast ${tone}`;
+    studioToastEl.hidden = false;
+    toastTimer = window.setTimeout(() => {
+      studioToastEl.hidden = true;
+    }, 3400);
   }
 
   let propsVisible = true;
@@ -411,22 +446,140 @@ async function init(): Promise<void> {
     scrubbing = false;
   });
 
-  // Library state & selection
+  // Library state & Studio integration
   let selectedCategory: "all" | MotionCategory = "all";
   let selectedEquipment = "all";
   let searchQuery = "";
   let activeMotionId = "";
+  let lastManifestMotionId = manifest.motions[0]?.id ?? "";
+  let isStudioMode = false;
+  let savedViewAutoMuscles = true;
+  let studio: MotionStudio | null = null;
+  let studioInitPromise: Promise<MotionStudio> | null = null;
 
-  const exerciseCards = new Map<string, HTMLButtonElement>();
+  function renderHeaderSummary(opts: {
+    name: string;
+    category?: MotionCategory;
+    equipment?: string[];
+    prop?: string;
+    dirty?: boolean;
+  }): void {
+    activeMotionTitle.textContent = opts.dirty ? `${opts.name} *` : opts.name;
+    const cat = opts.category ?? "mobility";
+    const badges: HTMLSpanElement[] = [makeBadge(CATEGORY_LABELS[cat] ?? cat, `cat-${cat}`)];
+    for (const eq of opts.equipment ?? ["bodyweight"]) {
+      badges.push(makeBadge(formatEquipment(eq)));
+    }
+    activeMotionBadges.replaceChildren(...badges);
+
+    const hasProp = (opts.prop ?? "none") !== "none";
+    btnToggleProps.hidden = !hasProp;
+    btnToggleProps.textContent = opts.prop === "trx" ? "TRX Straps" : "Barbell";
+  }
+
+  function renderPhaseMarkerButtons(phases: Array<{ t: number; label: string }>): void {
+    phaseMarkersEl.innerHTML = "";
+    for (let i = 0; i < phases.length; i++) {
+      const ph = phases[i];
+      if (!ph.label) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = ph.label;
+      b.addEventListener("click", () => {
+        if (isStudioMode && studio) {
+          studio.selectKeyframe(i, true);
+        } else {
+          viewer.pause();
+          viewer.seek(ph.t);
+        }
+        btnPlay.textContent = "Play";
+      });
+      phaseMarkersEl.appendChild(b);
+    }
+  }
+
+  async function ensureStudio(): Promise<MotionStudio> {
+    if (studio) return studio;
+    if (!studioInitPromise) {
+      studioInitPromise = viewer.loadRigSchema().then((schema) => {
+        const instance = new MotionStudio({
+          viewer,
+          manifest,
+          schema,
+          elements: {
+            metadataDrawer: studioMetadataDrawerEl,
+            kfTrack: studioKfTrackEl,
+            timelinePanel: studioTimelinePanelEl,
+            inspector: studioInspectorEl,
+          },
+          callbacks: {
+            onDraftChanged: (draft: MotionDocument, dirty: boolean) => {
+              activeMotionId = draft.id;
+              scrubber.max = String(draft.duration_s);
+              renderHeaderSummary({
+                name: draft.name,
+                category: draft.category,
+                equipment: draft.equipment,
+                prop: draft.prop,
+                dirty,
+              });
+              renderPhaseMarkerButtons(
+                draft.keyframes.map((kf) => ({ t: kf.t, label: kf.label ?? "" }))
+              );
+              const defaultPreset = draft.recommended_views?.[0] ?? "three_quarter";
+              cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
+                b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === defaultPreset);
+              });
+              renderLibrary();
+            },
+            onToast: showToast,
+          },
+        });
+        studio = instance;
+        return instance;
+      });
+    }
+    return studioInitPromise;
+  }
+
+  const exerciseCards = new Map<string, HTMLDivElement>();
   for (const m of manifest.motions) {
-    const card = document.createElement("button");
-    card.type = "button";
+    const card = document.createElement("div");
     card.className = "exercise-card";
     card.dataset.motionId = m.id;
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+
+    const topRow = document.createElement("div");
+    topRow.className = "exercise-card-top";
 
     const titleEl = document.createElement("div");
     titleEl.className = "exercise-title";
     titleEl.textContent = m.name;
+
+    const cardActions = document.createElement("div");
+    cardActions.className = "exercise-card-actions";
+
+    const dirtyDot = document.createElement("span");
+    dirtyDot.className = "dirty-dot studio-only";
+    dirtyDot.title = "Unsaved edits in Studio draft";
+
+    const cloneBtn = document.createElement("button");
+    cloneBtn.type = "button";
+    cloneBtn.className = "btn-clone-card studio-only";
+    cloneBtn.textContent = "Clone";
+    cloneBtn.title = "Clone into an editable custom Studio variation";
+    cloneBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      void (async () => {
+        if (!isStudioMode) await setWorkspaceMode("studio");
+        const s = await ensureStudio();
+        await s.cloneManifestEntry(m);
+      })();
+    });
+
+    cardActions.append(dirtyDot, cloneBtn);
+    topRow.append(titleEl, cardActions);
 
     const descEl = document.createElement("div");
     descEl.className = "exercise-desc";
@@ -440,9 +593,46 @@ async function init(): Promise<void> {
       badgeRow.appendChild(makeBadge(formatEquipment(eq)));
     }
 
-    card.append(titleEl, descEl, badgeRow);
+    card.append(topRow, descEl, badgeRow);
     card.addEventListener("click", () => void selectMotion(m));
+    card.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        void selectMotion(m);
+      }
+    });
     exerciseCards.set(m.id, card);
+  }
+
+  function makeCustomDraftCard(draft: MotionDocument): HTMLDivElement {
+    const card = document.createElement("div");
+    card.className = "exercise-card custom-draft";
+    if (draft.id === activeMotionId) card.classList.add("active");
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+
+    const topRow = document.createElement("div");
+    topRow.className = "exercise-card-top";
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "exercise-title";
+    titleEl.textContent = draft.name;
+
+    const badgeRow = document.createElement("div");
+    badgeRow.className = "badge-row";
+    badgeRow.appendChild(makeBadge("Draft", "cat-pails_rails"));
+    const cat = draft.category ?? "mobility";
+    badgeRow.appendChild(makeBadge(CATEGORY_LABELS[cat] ?? cat, `cat-${cat}`));
+
+    topRow.append(titleEl);
+    card.append(topRow, badgeRow);
+    card.addEventListener("click", () => {
+      void (async () => {
+        const s = await ensureStudio();
+        await s.openCachedDraft(draft.id);
+      })();
+    });
+    return card;
   }
 
   function renderLibrary(): void {
@@ -474,7 +664,14 @@ async function init(): Promise<void> {
         ? String(manifest.motions.length)
         : `${matches.length}/${manifest.motions.length}`;
 
-    if (matches.length === 0) {
+    const frag = document.createDocumentFragment();
+    if (isStudioMode && studio) {
+      for (const custom of studio.getCustomDrafts()) {
+        frag.appendChild(makeCustomDraftCard(custom));
+      }
+    }
+
+    if (matches.length === 0 && frag.childElementCount === 0) {
       const empty = document.createElement("div");
       empty.className = "muscle-empty-hint";
       empty.textContent = "No movements match the current filters.";
@@ -482,10 +679,10 @@ async function init(): Promise<void> {
       return;
     }
 
-    const frag = document.createDocumentFragment();
     for (const m of matches) {
       const card = exerciseCards.get(m.id)!;
       card.classList.toggle("active", m.id === activeMotionId);
+      card.classList.toggle("dirty", Boolean(studio?.isDirty(m.id)));
       frag.appendChild(card);
     }
     libraryListEl.replaceChildren(frag);
@@ -537,20 +734,24 @@ async function init(): Promise<void> {
   });
 
   async function selectMotion(entry: MotionEntry): Promise<void> {
+    lastManifestMotionId = entry.id;
     activeMotionId = entry.id;
-    renderLibrary();
 
-    activeMotionTitle.textContent = entry.name;
-    const cat = entry.category ?? "mobility";
-    const badges: HTMLSpanElement[] = [makeBadge(CATEGORY_LABELS[cat] ?? cat, `cat-${cat}`)];
-    for (const eq of entry.equipment ?? ["bodyweight"]) {
-      badges.push(makeBadge(formatEquipment(eq)));
+    if (isStudioMode) {
+      const s = await ensureStudio();
+      await s.openManifestEntry(entry, { preserveCamera: false, initialTime: 0 });
+      viewer.pause();
+      btnPlay.textContent = "Play";
+      return;
     }
-    activeMotionBadges.replaceChildren(...badges);
 
-    const hasProp = (entry.prop ?? "none") !== "none";
-    btnToggleProps.hidden = !hasProp;
-    btnToggleProps.textContent = entry.prop === "trx" ? "TRX Straps" : "Barbell";
+    renderLibrary();
+    renderHeaderSummary({
+      name: entry.name,
+      category: entry.category,
+      equipment: entry.equipment,
+      prop: entry.prop,
+    });
 
     const loaded = await viewer.loadMotion(entry.id);
     scrubber.max = String(loaded.duration_s);
@@ -559,21 +760,153 @@ async function init(): Promise<void> {
     cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
       b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === defaultPreset);
     });
+    renderPhaseMarkerButtons(loaded.phases);
+  }
 
-    phaseMarkersEl.innerHTML = "";
-    for (const ph of loaded.phases) {
-      if (!ph.label) continue;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = ph.label;
-      b.addEventListener("click", () => {
-        viewer.pause();
-        btnPlay.textContent = "Play";
-        viewer.seek(ph.t);
-      });
-      phaseMarkersEl.appendChild(b);
+  async function setWorkspaceMode(mode: "view" | "studio"): Promise<void> {
+    if (mode === "studio" && !isStudioMode) {
+      isStudioMode = true;
+      savedViewAutoMuscles = toggleAuto.checked;
+      viewer.pause();
+      btnPlay.textContent = "Play";
+
+      appEl.classList.add("studio-mode");
+      workspaceEl.classList.add("studio-mode");
+      modeViewBtn.classList.remove("active");
+      modeViewBtn.setAttribute("aria-selected", "false");
+      modeStudioBtn.classList.add("active");
+      modeStudioBtn.setAttribute("aria-selected", "true");
+
+      const currentEntry =
+        manifest.motions.find((m) => m.id === activeMotionId) ??
+        manifest.motions.find((m) => m.id === lastManifestMotionId) ??
+        manifest.motions[0];
+      const curTime = viewer.getFrameState()?.time ?? 0;
+
+      const s = await ensureStudio();
+      s.setActive(true);
+      if (currentEntry) {
+        await s.openManifestEntry(currentEntry, {
+          preserveCamera: true,
+          initialTime: curTime,
+        });
+      }
+      renderLibrary();
+    } else if (mode === "view" && isStudioMode) {
+      isStudioMode = false;
+      studio?.setActive(false);
+
+      appEl.classList.remove("studio-mode");
+      workspaceEl.classList.remove("studio-mode");
+      modeStudioBtn.classList.remove("active");
+      modeStudioBtn.setAttribute("aria-selected", "false");
+      modeViewBtn.classList.add("active");
+      modeViewBtn.setAttribute("aria-selected", "true");
+
+      toggleAuto.checked = savedViewAutoMuscles;
+      viewer.setAutoMuscleHighlight(savedViewAutoMuscles);
+      filterMode = savedViewAutoMuscles ? "active" : "all";
+
+      const fallbackId = manifest.motions.some((m) => m.id === activeMotionId)
+        ? activeMotionId
+        : lastManifestMotionId;
+      await viewer.exitDraftMode(fallbackId, { preserveCamera: true });
+
+      const restored = viewer.getCurrentMotion();
+      if (restored) {
+        activeMotionId = restored.id;
+        scrubber.max = String(restored.duration_s);
+        renderHeaderSummary({
+          name: restored.name,
+          category: restored.category,
+          equipment: restored.equipment,
+          prop: restored.prop,
+        });
+        renderPhaseMarkerButtons(restored.phases);
+      }
+      renderLibrary();
+      renderMuscleList(currentPrimary, currentSecondary, true);
     }
   }
+
+  modeViewBtn.addEventListener("click", () => void setWorkspaceMode("view"));
+  modeStudioBtn.addEventListener("click", () => void setWorkspaceMode("studio"));
+
+  // Preset dropdown & JSON Import
+  btnNewMotion.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    const nextHidden = !presetMenu.hidden;
+    presetMenu.hidden = nextHidden;
+    btnNewMotion.setAttribute("aria-expanded", String(!nextHidden));
+  });
+
+  presetMenu.querySelectorAll("button[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preset = (btn as HTMLButtonElement).dataset.preset as StudioPresetKind;
+      presetMenu.hidden = true;
+      btnNewMotion.setAttribute("aria-expanded", "false");
+      void (async () => {
+        if (!isStudioMode) await setWorkspaceMode("studio");
+        const s = await ensureStudio();
+        await s.createNewFromPreset(preset);
+      })();
+    });
+  });
+
+  document.addEventListener("click", () => {
+    if (!presetMenu.hidden) {
+      presetMenu.hidden = true;
+      btnNewMotion.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  btnImportJson.addEventListener("click", () => {
+    importInput.click();
+  });
+
+  importInput.addEventListener("change", () => {
+    const file = importInput.files?.[0];
+    importInput.value = "";
+    if (!file) return;
+    void (async () => {
+      if (!isStudioMode) await setWorkspaceMode("studio");
+      const s = await ensureStudio();
+      await s.importJsonFile(file);
+    })();
+  });
+
+  // Global keyboard shortcuts
+  window.addEventListener("keydown", (ev) => {
+    const mod = ev.metaKey || ev.ctrlKey;
+    if (mod && ev.key.toLowerCase() === "z" && isStudioMode && studio && !isTextInputElement(ev.target)) {
+      ev.preventDefault();
+      if (ev.shiftKey) studio.redo();
+      else studio.undo();
+      return;
+    }
+    if (mod && ev.key.toLowerCase() === "y" && isStudioMode && studio && !isTextInputElement(ev.target)) {
+      ev.preventDefault();
+      studio.redo();
+      return;
+    }
+    if (ev.key === " " && !isTextInputElement(ev.target) && !(ev.target instanceof HTMLButtonElement)) {
+      ev.preventDefault();
+      const playing = viewer.togglePlay();
+      btnPlay.textContent = playing ? "Pause" : "Play";
+      return;
+    }
+    if (isStudioMode && studio && !isTextInputElement(ev.target)) {
+      if (ev.key === "[") {
+        ev.preventDefault();
+        studio.stepKeyframe(-1);
+        btnPlay.textContent = "Play";
+      } else if (ev.key === "]") {
+        ev.preventDefault();
+        studio.stepKeyframe(1);
+        btnPlay.textContent = "Play";
+      }
+    }
+  });
 
   renderLibrary();
 
@@ -585,13 +918,20 @@ async function init(): Promise<void> {
     timeReadout.textContent = `${state.time.toFixed(2)}s / ${state.duration.toFixed(2)}s`;
     cuePhase.textContent = state.phaseLabel;
     cueText.textContent = state.cue;
+    btnPlay.textContent = state.playing ? "Pause" : "Play";
 
-    renderMuscleList(state.primaryMuscles, state.secondaryMuscles);
+    if (isStudioMode && studio) {
+      studio.onFrameState(state);
+    } else {
+      renderMuscleList(state.primaryMuscles, state.secondaryMuscles);
+    }
   });
 
   if (manifest.motions.length > 0) {
     await selectMotion(manifest.motions[0]);
   }
+  // Quietly prefetch rig-schema.json so Studio toggle is instant
+  void viewer.loadRigSchema().catch(() => undefined);
 }
 
 void init();
