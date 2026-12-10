@@ -7,5 +7,5 @@
     "allowImportingTsExtensions": false,
     "outDir": "./dist-lib"
   },
-  "include": ["src/index.ts", "src/viewer.ts", "src/embed.ts"]
+  "include": ["src/index.ts", "src/viewer.ts", "src/embed.ts", "src/solver.ts"]
 }

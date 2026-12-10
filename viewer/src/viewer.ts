@@ -2,6 +2,13 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import {
+  RigSolver,
+  type MotionAnchors,
+  type MotionDocument,
+  type PoseDiagnostics,
+  type RigSchema,
+} from "./solver";
 
 export type CameraPreset =
   | "three_quarter"
@@ -124,11 +131,17 @@ export class MovementViewer {
   private clock = new THREE.Clock();
 
   private manifest: MotionManifest | null = null;
+  private rigSchema: RigSchema | null = null;
   private assetBaseUrl = "/assets";
   private currentMotion: MotionEntry | null = null;
   private currentRoot: THREE.Object3D | null = null;
   private mixer: THREE.AnimationMixer | null = null;
   private action: THREE.AnimationAction | null = null;
+  private solver: RigSolver | null = null;
+  private draftMotion: MotionDocument | null = null;
+  private draftAnchors: MotionAnchors | null = null;
+  private draftTime = 0;
+  private lastDiagnostics: PoseDiagnostics | null = null;
   private muscleMaskTexture: THREE.Texture | null = null;
   private muscleZoneIndex = new Map<string, number>();
   private muscleStateArray = new Float32Array(35);
@@ -410,29 +423,27 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     mat.needsUpdate = true;
   }
 
-  public async loadMotion(motionId: string): Promise<MotionEntry> {
-    if (!this.manifest) {
-      throw new Error("Call loadManifest() before loadMotion()");
-    }
-    const entry = this.manifest.motions.find((m) => m.id === motionId);
-    if (!entry) {
-      throw new Error(`Unknown motion id: ${motionId}`);
-    }
-
-    const url = `${this.assetBaseUrl}/${entry.glb}`;
-    const gltf = await this.loader.loadAsync(url);
-
+  private clearCurrentFigure(): void {
     if (this.currentRoot) {
       this.scene.remove(this.currentRoot);
       this.disposeObjectSubtree(this.currentRoot);
+      this.currentRoot = null;
     }
     if (this.mixer) {
       this.mixer.stopAllAction();
+      this.mixer = null;
     }
+    this.action = null;
     this.muscleMaterials.clear();
     this.restMuscleColors.clear();
+    this.handBoneL = null;
+    this.handBoneR = null;
+    this.middleBoneL = null;
+    this.middleBoneR = null;
+  }
 
-    this.currentRoot = gltf.scene;
+  private attachLoadedFigure(root: THREE.Object3D): void {
+    this.currentRoot = root;
     this.scene.add(this.currentRoot);
     this.handBoneL = this.currentRoot.getObjectByName("hand_L") ?? null;
     this.handBoneR = this.currentRoot.getObjectByName("hand_R") ?? null;
@@ -460,9 +471,68 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
         }
       }
     });
+  }
 
-    this.mixer = new THREE.AnimationMixer(this.currentRoot);
-    this.action = null;
+  private toDraftEntry(motion: MotionDocument): MotionEntry {
+    const defaultMuscles = motion.muscles ?? { primary: [], secondary: [] };
+    return {
+      id: motion.id,
+      name: motion.name,
+      description: motion.description ?? "",
+      glb: `${this.manifest?.base_figure ?? "base-figure.glb"}`,
+      fps: motion.fps,
+      duration_s: motion.duration_s,
+      loop: motion.loop ?? true,
+      ground_contact: motion.ground_contact ?? "both_feet",
+      category: motion.category,
+      equipment: motion.equipment,
+      focus: motion.focus,
+      difficulty: motion.difficulty,
+      tags: motion.tags,
+      prop: motion.prop ?? "none",
+      recommended_views: motion.recommended_views ?? ["three_quarter", "side_right", "front"],
+      muscles: defaultMuscles,
+      phases: motion.keyframes.map((kf) => ({
+        t: kf.t,
+        label: kf.label ?? "",
+        cue: kf.cue ?? "",
+        active_muscles: kf.active_muscles ?? defaultMuscles,
+        dofs: kf.dofs ?? {},
+      })),
+    };
+  }
+
+  public async loadRigSchema(schemaUrl?: string): Promise<RigSchema> {
+    if (this.rigSchema && !schemaUrl) return this.rigSchema;
+    const url = schemaUrl ?? `${this.assetBaseUrl}/rig-schema.json`;
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`Failed to fetch rig schema (${res.status}): ${url}`);
+    }
+    this.rigSchema = (await res.json()) as RigSchema;
+    return this.rigSchema;
+  }
+
+  public async loadMotion(motionId: string): Promise<MotionEntry> {
+    if (!this.manifest) {
+      throw new Error("Call loadManifest() before loadMotion()");
+    }
+    const entry = this.manifest.motions.find((m) => m.id === motionId);
+    if (!entry) {
+      throw new Error(`Unknown motion id: ${motionId}`);
+    }
+
+    const url = `${this.assetBaseUrl}/${entry.glb}`;
+    const gltf = await this.loader.loadAsync(url);
+
+    this.solver = null;
+    this.draftMotion = null;
+    this.draftAnchors = null;
+    this.lastDiagnostics = null;
+    this.clearCurrentFigure();
+    this.attachLoadedFigure(gltf.scene);
+
+    this.mixer = new THREE.AnimationMixer(this.currentRoot!);
     if (gltf.animations.length > 0) {
       this.action = this.mixer.clipAction(gltf.animations[0]);
       this.action.setLoop(entry.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
@@ -481,6 +551,73 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     }
     this.emitFrameState();
     return entry;
+  }
+
+  public async loadMotionDraft(motion: MotionDocument): Promise<MotionEntry> {
+    const schema = await this.loadRigSchema();
+    const baseRel = this.manifest?.base_figure ?? "base-figure.glb";
+    const gltf = await this.loader.loadAsync(`${this.assetBaseUrl}/${baseRel}`);
+
+    this.clearCurrentFigure();
+    this.attachLoadedFigure(gltf.scene);
+
+    this.solver = new RigSolver(schema, this.currentRoot!);
+    this.draftMotion = motion;
+    this.draftTime = 0;
+    this.draftAnchors = this.solver.captureAnchors(motion);
+    this.currentMotion = this.toDraftEntry(motion);
+    this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors, 0);
+
+    this.updateProps();
+    if (this.currentMotion.recommended_views.length > 0) {
+      this.setCameraPreset(this.currentMotion.recommended_views[0]);
+    }
+    this.emitFrameState();
+    return this.currentMotion;
+  }
+
+  public updateMotionDraft(
+    motion: MotionDocument,
+    options: { preserveTime?: boolean; recomputeAnchors?: boolean } = {}
+  ): void {
+    if (!this.solver) {
+      throw new Error("Call loadMotionDraft() before updateMotionDraft()");
+    }
+    const needAnchors = options.recomputeAnchors ?? true;
+
+    this.draftMotion = motion;
+    this.currentMotion = this.toDraftEntry(motion);
+    if (!options.preserveTime) {
+      this.draftTime = 0;
+    } else {
+      this.draftTime = Math.max(0, Math.min(motion.duration_s, this.draftTime));
+    }
+
+    if (needAnchors) {
+      this.draftAnchors = this.solver.captureAnchors(motion);
+    }
+    this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors!, this.draftTime);
+    this.updateProps();
+    this.emitFrameState();
+  }
+
+  public async exitDraftMode(motionId?: string): Promise<void> {
+    const targetId = motionId ?? this.draftMotion?.id ?? this.manifest?.motions[0]?.id;
+    this.solver = null;
+    this.draftMotion = null;
+    this.draftAnchors = null;
+    this.lastDiagnostics = null;
+    if (targetId && this.manifest?.motions.some((m) => m.id === targetId)) {
+      await this.loadMotion(targetId);
+    }
+  }
+
+  public isDraftMode(): boolean {
+    return this.solver !== null && this.draftMotion !== null;
+  }
+
+  public getDiagnostics(): PoseDiagnostics | null {
+    return this.lastDiagnostics;
   }
 
   private setupProps(): void {
@@ -674,8 +811,16 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
   }
 
   public seek(timeSeconds: number): void {
-    if (!this.action || !this.mixer || !this.currentMotion) return;
+    if (!this.currentMotion) return;
     const clamped = Math.max(0, Math.min(this.currentMotion.duration_s, timeSeconds));
+    if (this.solver && this.draftMotion && this.draftAnchors) {
+      this.draftTime = clamped;
+      this.lastDiagnostics = this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, this.draftTime);
+      this.updateProps();
+      this.emitFrameState();
+      return;
+    }
+    if (!this.action || !this.mixer) return;
     this.action.time = clamped;
     this.mixer.update(0);
     this.updateProps();
@@ -766,7 +911,13 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
   private emitFrameState(): void {
     if (!this.currentMotion) return;
-    const t = this.action ? this.action.time % Math.max(1e-4, this.currentMotion.duration_s) : 0;
+    const dur = Math.max(1e-4, this.currentMotion.duration_s);
+    const t =
+      this.solver && this.draftMotion
+        ? this.draftTime % dur
+        : this.action
+          ? this.action.time % dur
+          : 0;
     const phase = this.getCurrentPhase(t);
     const primary = this.autoMuscleHighlight
       ? (phase?.active_muscles.primary ?? this.currentMotion.muscles.primary)
@@ -804,7 +955,19 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.rafId = requestAnimationFrame(this.tick);
     const dt = Math.min(0.05, this.clock.getDelta());
 
-    if (this.mixer && this.playing) {
+    if (this.solver && this.draftMotion && this.draftAnchors && this.playing) {
+      const dur = Math.max(1e-4, this.draftMotion.duration_s);
+      const next = this.draftTime + dt * this.speed;
+      if (this.draftMotion.loop ?? true) {
+        this.draftTime = next % dur;
+      } else if (next >= dur) {
+        this.draftTime = dur;
+        this.playing = false;
+      } else {
+        this.draftTime = next;
+      }
+      this.lastDiagnostics = this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, this.draftTime);
+    } else if (this.mixer && this.playing) {
       this.mixer.update(dt * this.speed);
     }
 

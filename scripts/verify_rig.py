@@ -258,7 +258,7 @@ def _verify_manifest_and_glbs(dist_dir: Path, motions_dir: Path, rig_schema: dic
 
 
 def _verify_viewer_assets_sync(dist_dir: Path, viewer_assets: Path, motions: dict[str, dict]) -> None:
-    rel_paths = ["base-figure.glb", "muscle-mask.png", "motions/manifest.json"] + [
+    rel_paths = ["base-figure.glb", "rig-schema.json", "muscle-mask.png", "motions/manifest.json"] + [
         entry["glb"] for entry in motions.values()
     ]
     for rel in rel_paths:

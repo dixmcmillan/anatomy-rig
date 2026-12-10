@@ -22,3 +22,24 @@ export {
   type ViewerCommand,
   type ViewerEvent,
 } from "./embed";
+
+export {
+  RigSolver,
+  type EasingMode,
+  type GroundContactMode,
+  type MotionAnchors,
+  type MotionDocument,
+  type MotionKeyframe,
+  type PoseDiagnostics,
+  type QuadLockHandSide,
+  type RigBiomechanicsSpec,
+  type RigBoneSpec,
+  type RigCoupledRhythmSpec,
+  type RigDofSpec,
+  type RigIkDofSpec,
+  type RigMacroDofSpec,
+  type RigMacroTarget,
+  type RigSchema,
+  type SampledPose,
+  type StanceLockSide,
+} from "./solver";

@@ -1,7 +1,7 @@
 BLENDER ?= blender
 PYTHON ?= python3
 
-.PHONY: help validate build-rig compile-motions build test viewer-install viewer-dev viewer-build viewer-lib clean
+.PHONY: help validate build-rig compile-motions build test test-parity viewer-install viewer-dev viewer-build viewer-lib clean
 
 help:
 	@echo "Targets:"
@@ -10,6 +10,7 @@ help:
 	@echo "  make compile-motions  - Compile all motions/*.json into animated .glb + manifest in dist/"
 	@echo "  make build            - Run full pipeline: validate -> build-rig -> compile-motions -> sync viewer assets"
 	@echo "  make test             - Build and run headless Blender biomechanical regression checks"
+	@echo "  make test-parity      - Compare live TypeScript RigSolver against Blender-baked GLB clips"
 	@echo "  make viewer-install   - Install viewer npm dependencies"
 	@echo "  make viewer-dev       - Build assets and launch interactive Three.js viewer"
 	@echo "  make viewer-build     - Type-check and production-build the viewer bundle"
@@ -21,6 +22,7 @@ validate:
 
 build-rig:
 	mkdir -p dist/motions
+	cp schemas/rig-schema.json dist/rig-schema.json
 	$(BLENDER) --background --python-exit-code 1 --python scripts/build_rig.py -- --schema schemas/rig-schema.json --rig-source rig/mpfb_body_cc0.json.gz --out-dir dist
 
 compile-motions: build-rig
@@ -35,6 +37,9 @@ build: validate compile-motions sync-viewer-assets
 
 test: build
 	$(BLENDER) --background --python-exit-code 1 --python scripts/verify_rig.py -- --dist-dir dist --schema schemas/rig-schema.json --motions-dir motions --viewer-assets viewer/public/assets
+
+test-parity: build viewer-lib
+	node scripts/verify_solver_parity.mjs
 
 viewer-install:
 	cd viewer && npm install

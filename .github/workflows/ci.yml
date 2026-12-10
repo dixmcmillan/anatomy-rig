@@ -40,4 +40,4 @@ jobs:
         run: |
           test -f viewer/dist-lib/index.js
           test -f viewer/dist-lib/index.d.ts
-          node -e 'import("./viewer/dist-lib/index.js").then(m => { for (const k of ["MovementViewer","mountMovementViewer","attachPostMessageBridge"]) if (!(k in m)) process.exit(1); })'
+          node -e 'import("./viewer/dist-lib/index.js").then(m => { for (const k of ["MovementViewer","RigSolver","mountMovementViewer","attachPostMessageBridge"]) if (!(k in m)) process.exit(1); })'
