@@ -1108,13 +1108,13 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     grp.add(bell);
 
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.068, -0.068, 0),
-      new THREE.Vector3(-0.072, -0.024, 0),
-      new THREE.Vector3(-0.054, 0.0, 0),
+      new THREE.Vector3(-0.074, -0.070, 0),
+      new THREE.Vector3(-0.082, -0.026, 0),
+      new THREE.Vector3(-0.068, 0.0, 0),
       new THREE.Vector3(0.0, 0.0, 0),
-      new THREE.Vector3(0.054, 0.0, 0),
-      new THREE.Vector3(0.072, -0.024, 0),
-      new THREE.Vector3(0.068, -0.068, 0),
+      new THREE.Vector3(0.068, 0.0, 0),
+      new THREE.Vector3(0.082, -0.026, 0),
+      new THREE.Vector3(0.074, -0.070, 0),
     ]);
     const handleGeo = new THREE.TubeGeometry(curve, 28, 0.0145, 14, false);
     const handle = new THREE.Mesh(handleGeo, handleMat);
@@ -1125,7 +1125,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     ringGeo.rotateX(Math.PI / 2);
     for (const sign of [-1, 1]) {
       const ring = new THREE.Mesh(ringGeo, accentMat);
-      ring.position.set(sign * 0.068, -0.056, 0);
+      ring.position.set(sign * 0.075, -0.058, 0);
       grp.add(ring);
     }
     return grp;
@@ -1403,12 +1403,12 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
           if (handleAxis.lengthSq() < 1e-6) handleAxis.set(1, 0, 0);
           else handleAxis.normalize();
           const avgArm = basisL.armDir.clone().add(basisR.armDir).normalize();
-          const swingBlend = THREE.MathUtils.clamp((0.2 - avgArm.y) / 0.35, 0, 1);
-          const bellDir = WORLD_DOWN.clone()
-            .lerp(avgArm.clone().multiplyScalar(0.8).addScaledVector(WORLD_DOWN, 0.3), swingBlend)
-            .normalize();
-          obj.position.copy(mid);
-          obj.quaternion.copy(makeBasisQuatXFirst(handleAxis, bellDir.clone().negate()));
+          const gobletBlend = THREE.MathUtils.smoothstep(avgArm.y, 0.35, 0.55);
+          const swingDir = avgArm.clone().multiplyScalar(0.88).addScaledVector(WORLD_DOWN, 0.16).normalize();
+          const bellDir = swingDir.lerp(WORLD_DOWN, gobletBlend).normalize();
+          const bellUp = bellDir.clone().negate();
+          obj.position.copy(mid).addScaledVector(bellUp, 0.03 * gobletBlend);
+          obj.quaternion.copy(makeBasisQuatXFirst(handleAxis, bellUp));
         } else {
           const hb = spec.attach === "hand_L" ? basisL : basisR;
           if (!hb) continue;

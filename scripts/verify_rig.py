@@ -1230,6 +1230,16 @@ def _verify_phase7_library_motions(dist_dir: Path, by_id: dict, bone_heads: dict
         assert mz > -0.012, f"{label} t={t_s}: floor clipping min_z={mz:.4f}m"
         return mz
 
+    def _palm_center(arm_obj, side: str) -> Vector:
+        w = _bone_head_world(arm_obj, f"hand_{side}")
+        m = _bone_head_world(arm_obj, f"middle_01_{side}")
+        i = _bone_head_world(arm_obj, f"index_01_{side}")
+        p = _bone_head_world(arm_obj, f"pinky_01_{side}")
+        fd = (m - w).normalized()
+        rd = (i - p).normalized()
+        pn = fd.cross(rd).normalized() if side == "L" else rd.cross(fd).normalized()
+        return w.lerp(m, 0.7) + pn * 0.022
+
     # 1. Dowel shoulder passthrough
     m = by_id["dowel-shoulder-passthrough"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
@@ -1274,22 +1284,26 @@ def _verify_phase7_library_motions(dist_dir: Path, by_id: dict, bone_heads: dict
     m = by_id["kettlebell-goblet-squat"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
     pz = []
-    for t_s in (0.0, 1.5, 2.3):
+    for t_s in (0.0, 1.65, 2.3):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         pz.append(_bone_head_world(arm_obj, "pelvis").z)
         assert _bone_head_world(arm_obj, "hindfoot_L").z < 0.12, f"goblet squat t={t_s}: foot_L lifted"
         assert _bone_head_world(arm_obj, "hindfoot_R").z < 0.12, f"goblet squat t={t_s}: foot_R lifted"
+        goblet_span = (_palm_center(arm_obj, "L") - _palm_center(arm_obj, "R")).length
+        assert 0.13 <= goblet_span <= 0.20, f"goblet squat t={t_s}: palm horn grip span={goblet_span:.3f}m"
     assert max(pz) - min(pz) >= 0.32, f"goblet squat depth too shallow: {max(pz) - min(pz):.3f}m"
 
     # 5. Kettlebell swing
     m = by_id["kettlebell-swing"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
     hy = []
-    for t_s in (0.0, 0.9, 1.8, 2.5):
+    for t_s in (0.0, 0.9, 1.3, 2.4):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         hy.append(_bone_head_world(arm_obj, "hand_L").y)
+        swing_span = (_palm_center(arm_obj, "L") - _palm_center(arm_obj, "R")).length
+        assert 0.07 <= swing_span <= 0.13, f"kettlebell swing t={t_s}: palm bar grip span={swing_span:.3f}m"
     assert max(hy) - min(hy) >= 0.30, f"kettlebell swing Y arc too small: {max(hy) - min(hy):.3f}m"
 
     # 6. Indian club shoulder circles (double)
