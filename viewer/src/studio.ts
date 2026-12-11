@@ -1,4 +1,7 @@
 import {
+  type AccessoryAttach,
+  type AccessoryKind,
+  type AccessorySpec,
   type ApparatusKind,
   type ApparatusSpec,
   type EasingMode,
@@ -320,7 +323,7 @@ const SAME_ARM_FORBIDDEN_TARGETS: Record<"L" | "R", Set<SelfPinTarget>> = {
 };
 
 const APPARATUS_ID_RE = /^[a-z0-9_-]+$/;
-const VALID_APPARATUS_KINDS = new Set<ApparatusKind>(["bench", "box", "wall", "bar", "slant_board"]);
+const VALID_APPARATUS_KINDS = new Set<ApparatusKind>(["bench", "box", "wall", "bar", "slant_board", "yoga_block"]);
 const VALID_SURFACE_PIN_EFFECTORS = new Set<SurfacePinEffector>([
   "sit_bones",
   "foot_L",
@@ -345,13 +348,14 @@ const VALID_SURFACE_PIN_CONTACTS = new Set<SurfacePinContact>([
   "sit",
 ]);
 
-const APPARATUS_KINDS: ApparatusKind[] = ["bench", "box", "wall", "bar", "slant_board"];
+const APPARATUS_KINDS: ApparatusKind[] = ["bench", "box", "wall", "bar", "slant_board", "yoga_block"];
 const APPARATUS_KIND_LABELS: Record<ApparatusKind, string> = {
   bench: "Bench",
   box: "Box",
   wall: "Wall",
   bar: "Pull-Up Bar",
   slant_board: "Slant Board",
+  yoga_block: "Yoga Block",
 };
 const APPARATUS_SOLVER_DEFAULTS: Record<
   ApparatusKind,
@@ -362,6 +366,7 @@ const APPARATUS_SOLVER_DEFAULTS: Record<
   wall: { size_m: [1.8, 0.08, 2.3], position_m: [0, 0, 0] },
   bar: { size_m: [1.3, 0.032, 0.032], position_m: [0, -0.05, 2.18] },
   slant_board: { size_m: [0.46, 0.4, 0.16], position_m: [0, 0, 0], slope_deg: 20 },
+  yoga_block: { size_m: [0.23, 0.15, 0.09], position_m: [0, 0, 0] },
 };
 const APPARATUS_NEW_DEFAULTS: Record<
   ApparatusKind,
@@ -372,6 +377,40 @@ const APPARATUS_NEW_DEFAULTS: Record<
   wall: { size_m: [1.8, 0.08, 2.3], position_m: [0, 0.165, 0] },
   bar: { size_m: [1.3, 0.032, 0.032], position_m: [0, -0.05, 2.22] },
   slant_board: { size_m: [0.46, 0.4, 0.16], position_m: [0, -0.08, 0], slope_deg: 20 },
+  yoga_block: { size_m: [0.23, 0.15, 0.09], position_m: [0, -0.35, 0] },
+};
+
+const ACCESSORY_KINDS: AccessoryKind[] = [
+  "dumbbell",
+  "kettlebell",
+  "yoga_block",
+  "indian_club",
+  "thigh_band",
+  "dowel",
+];
+const ACCESSORY_KIND_LABELS: Record<AccessoryKind, string> = {
+  dumbbell: "Dumbbell",
+  kettlebell: "Kettlebell",
+  yoga_block: "Yoga Block",
+  indian_club: "Indian Club",
+  thigh_band: "Thigh Band",
+  dowel: "Dowel",
+};
+const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
+  both_hands: "Both Hands (Double / Grip)",
+  hand_L: "Left Hand",
+  hand_R: "Right Hand",
+  between_hands: "Between Hands",
+  between_knees: "Between Knees",
+  thighs: "Around Thighs",
+};
+const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> = {
+  dumbbell: ["both_hands", "hand_L", "hand_R"],
+  kettlebell: ["both_hands", "hand_L", "hand_R"],
+  yoga_block: ["between_hands", "between_knees", "both_hands", "hand_L", "hand_R"],
+  indian_club: ["both_hands", "hand_L", "hand_R"],
+  thigh_band: ["thighs"],
+  dowel: ["both_hands", "hand_L", "hand_R"],
 };
 
 const SURFACE_PIN_EFFECTORS: SurfacePinEffector[] = [
@@ -434,6 +473,24 @@ function cloneApparatus(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
     ...(item.yaw_deg !== undefined ? { yaw_deg: item.yaw_deg } : {}),
     ...(item.slope_deg !== undefined ? { slope_deg: item.slope_deg } : {}),
   }));
+}
+
+function cloneAccessories(list?: AccessorySpec[]): AccessorySpec[] | undefined {
+  if (list === undefined) return undefined;
+  return list.map((item) => ({ kind: item.kind, attach: item.attach }));
+}
+
+function normalizeAccessories(list?: AccessorySpec[]): AccessorySpec[] | undefined {
+  if (list === undefined) return undefined;
+  const seen = new Set<string>();
+  const out: AccessorySpec[] = [];
+  for (const item of list) {
+    const key = `${item.kind}:${item.attach}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ kind: item.kind, attach: item.attach });
+  }
+  return out;
 }
 
 function cloneSurfacePins(pins?: SurfacePinSpec[]): SurfacePinSpec[] | undefined {
@@ -846,6 +903,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
     ...(doc.self_pins !== undefined ? { self_pins: cloneSelfPins(doc.self_pins) } : {}),
     ...(doc.apparatus !== undefined ? { apparatus: cloneApparatus(doc.apparatus) } : {}),
     ...(doc.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(doc.surface_pins) } : {}),
+    ...(doc.accessories !== undefined ? { accessories: cloneAccessories(doc.accessories) } : {}),
     ...(doc.category !== undefined ? { category: doc.category } : {}),
     ...(doc.equipment ? { equipment: [...doc.equipment] } : {}),
     ...(doc.focus ? { focus: [...doc.focus] } : {}),
@@ -900,6 +958,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
     ...(entry.self_pins !== undefined ? { self_pins: cloneSelfPins(entry.self_pins) } : {}),
     ...(entry.apparatus !== undefined ? { apparatus: cloneApparatus(entry.apparatus) } : {}),
     ...(entry.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(entry.surface_pins) } : {}),
+    ...(entry.accessories !== undefined ? { accessories: cloneAccessories(entry.accessories) } : {}),
     category: entry.category ?? "mobility",
     equipment: entry.equipment ? [...entry.equipment] : ["bodyweight"],
     focus: entry.focus ? [...entry.focus] : [],
@@ -1411,6 +1470,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     ...(doc.self_pins?.length ? { self_pins: normalizeSelfPins(doc.self_pins) } : {}),
     ...(doc.apparatus?.length ? { apparatus: normalizeApparatusList(doc.apparatus) } : {}),
     ...(doc.surface_pins?.length ? { surface_pins: normalizeSurfacePins(doc.surface_pins) } : {}),
+    ...(doc.accessories?.length ? { accessories: normalizeAccessories(doc.accessories) } : {}),
     ...(doc.category ? { category: doc.category } : {}),
     ...(equipment.length > 0 ? { equipment } : {}),
     ...(focus.length > 0 ? { focus } : {}),
@@ -1562,6 +1622,44 @@ export function validateImportedMotion(
     return { list, ids };
   };
   const { list: docApparatus, ids: apparatusIds } = checkApparatus(obj.apparatus);
+
+  const checkAccessories = (val: unknown): AccessorySpec[] | undefined => {
+    if (val === undefined || val === null) return undefined;
+    if (!Array.isArray(val)) {
+      errors.push("accessories: must be an array");
+      return undefined;
+    }
+    const seen = new Set<string>();
+    const list: AccessorySpec[] = [];
+    val.forEach((rawItem, idx) => {
+      const accCtx = `accessories[${idx}]`;
+      if (!rawItem || typeof rawItem !== "object" || Array.isArray(rawItem)) {
+        errors.push(`${accCtx}: entry must be an object`);
+        return;
+      }
+      const item = rawItem as Record<string, unknown>;
+      const kind = item.kind;
+      const attach = item.attach;
+      if (typeof kind !== "string" || !(kind in ACCESSORY_VALID_ATTACHES)) {
+        errors.push(`${accCtx}: invalid kind '${String(kind)}'`);
+        return;
+      }
+      const validAttaches = ACCESSORY_VALID_ATTACHES[kind as AccessoryKind];
+      if (typeof attach !== "string" || !validAttaches.includes(attach as AccessoryAttach)) {
+        errors.push(`${accCtx}: invalid attach '${String(attach)}' for kind '${kind}'`);
+        return;
+      }
+      const pairKey = `${kind}:${attach}`;
+      if (seen.has(pairKey)) {
+        errors.push(`${accCtx}: duplicate accessory (${kind}, ${attach})`);
+        return;
+      }
+      seen.add(pairKey);
+      list.push({ kind: kind as AccessoryKind, attach: attach as AccessoryAttach });
+    });
+    return list;
+  };
+  const docAccessories = checkAccessories(obj.accessories);
 
   const checkSurfacePins = (
     val: unknown,
@@ -1948,6 +2046,7 @@ export function validateImportedMotion(
       ...(docSelfPins !== undefined ? { self_pins: docSelfPins } : {}),
       ...(docApparatus !== undefined ? { apparatus: docApparatus } : {}),
       ...(docSurfacePins !== undefined ? { surface_pins: docSurfacePins } : {}),
+      ...(docAccessories !== undefined ? { accessories: docAccessories } : {}),
       category,
       equipment: parseStrList(obj.equipment) ?? ["bodyweight"],
       focus: parseStrList(obj.focus) ?? [],
@@ -2146,6 +2245,8 @@ export class MotionStudio {
   private surfacePinsListHostEl: HTMLElement | null = null;
   private surfacePinRowRefs: SurfacePinRowRefs[] = [];
   private surfacePinsSignature = "__unset__";
+  private accessoriesListHostEl: HTMLElement | null = null;
+  private accessoriesSignature = "__unset__";
   private pelvisTuckRefs: PelvicTuckRowRefs | null = null;
   private dofRowRefs: DofRowRefs[] = [];
   private muscleRowEls = new Map<string, HTMLButtonElement>();
@@ -3460,6 +3561,8 @@ export class MotionStudio {
     this.surfacePinsListHostEl = null;
     this.surfacePinRowRefs = [];
     this.surfacePinsSignature = "__unset__";
+    this.accessoriesListHostEl = null;
+    this.accessoriesSignature = "__unset__";
     this.pelvisTuckRefs = null;
     this.groundContactSelect = null;
 
@@ -3542,12 +3645,13 @@ export class MotionStudio {
         Boolean(this.activeDraft && resolveKeyframePins(this.activeDraft, this.selectedKfIndex).size > 0) ||
         Boolean(this.activeDraft && resolveKeyframeSelfPins(this.activeDraft, this.selectedKfIndex).length > 0) ||
         Boolean(this.activeDraft && (this.activeDraft.apparatus?.length ?? 0) > 0) ||
+        Boolean(this.activeDraft && (this.activeDraft.accessories?.length ?? 0) > 0) ||
         Boolean(this.activeDraft && resolveKeyframeSurfacePins(this.activeDraft, this.selectedKfIndex).length > 0);
       const showPelvisExtras =
         acc.id === "pelvis" &&
         (!this.authoredOnly || hasPelvisExtraAuthored) &&
         (!hasQuery ||
-          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
+          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block accessories dumbbell kettlebell indian club thigh band dowel surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
       if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
         continue;
@@ -4122,6 +4226,63 @@ export class MotionStudio {
     appBlock.append(appHeader, appListHost);
     bodyEl.appendChild(appBlock);
 
+    // Accessories (motion-level equipment held in hands or worn around thighs/knees)
+    const accBlock = document.createElement("div");
+    accBlock.className = "accessories-block";
+
+    const accHeader = document.createElement("div");
+    accHeader.className = "floor-pins-header";
+    const accLbl = document.createElement("span");
+    accLbl.className = "dof-label";
+    accLbl.textContent = "Accessories (Motion)";
+    accLbl.title = "Handheld weights/props and bands rendered live with the skeleton";
+
+    const accAddBar = document.createElement("div");
+    accAddBar.className = "apparatus-add-bar";
+    const accKindSel = document.createElement("select");
+    accKindSel.className = "studio-select compact apparatus-kind-select";
+    for (const kind of ACCESSORY_KINDS) {
+      const opt = document.createElement("option");
+      opt.value = kind;
+      opt.textContent = ACCESSORY_KIND_LABELS[kind];
+      accKindSel.appendChild(opt);
+    }
+    const accAddBtn = document.createElement("button");
+    accAddBtn.type = "button";
+    accAddBtn.className = "btn-apply-pins";
+    accAddBtn.textContent = "+ Add";
+    accAddBtn.title = "Add an accessory prop to this movement";
+    accAddBtn.addEventListener("click", () => {
+      const doc = this.activeDraft;
+      if (!doc) return;
+      const kind = accKindSel.value as AccessoryKind;
+      const existing = doc.accessories ?? [];
+      const validAttaches = ACCESSORY_VALID_ATTACHES[kind];
+      const nextAttach = validAttaches.find(
+        (att) => !existing.some((item) => item.kind === kind && item.attach === att)
+      );
+      if (!nextAttach) {
+        this.callbacks.onToast(`All ${ACCESSORY_KIND_LABELS[kind]} attachments are already added`, "warn");
+        return;
+      }
+      this.pushUndoSnapshot();
+      doc.accessories = [...existing, { kind, attach: nextAttach }];
+      this.commitDraftUpdate({
+        recomputeAnchors: false,
+        rebuildJoints: this.authoredOnly,
+        seekToSelectedKf: true,
+      });
+      this.callbacks.onToast(`Added ${ACCESSORY_KIND_LABELS[kind]} (${ACCESSORY_ATTACH_LABELS[nextAttach]})`, "info");
+    });
+    accAddBar.append(accKindSel, accAddBtn);
+    accHeader.append(accLbl, accAddBar);
+
+    const accListHost = document.createElement("div");
+    accListHost.className = "accessories-list";
+    this.accessoriesListHostEl = accListHost;
+    accBlock.append(accHeader, accListHost);
+    bodyEl.appendChild(accBlock);
+
     // Surface Pins (per-keyframe effector -> apparatus plane / bar grip anchors)
     const surfBlock = document.createElement("div");
     surfBlock.className = "surface-pins-block";
@@ -4622,6 +4783,7 @@ export class MotionStudio {
     }
 
     this.syncApparatusSection();
+    this.syncAccessoriesSection();
     this.syncSurfacePinsSection();
 
     if (this.pelvisTuckRefs) {
@@ -4958,6 +5120,89 @@ export class MotionStudio {
       if (ref.slopeInput && document.activeElement !== ref.slopeInput) {
         ref.slopeInput.value = String(roundNum(app.slope_deg ?? defs.slope_deg ?? 20, 1));
       }
+    }
+  }
+
+  private renderAccessoryRows(): void {
+    const doc = this.activeDraft;
+    const host = this.accessoriesListHostEl;
+    if (!doc || !host) return;
+    host.innerHTML = "";
+
+    const list = doc.accessories ?? [];
+    if (list.length === 0) {
+      const hint = document.createElement("div");
+      hint.className = "pin-empty-hint";
+      hint.textContent = "No accessories yet. Add a dumbbell, kettlebell, block, club, band, or dowel.";
+      host.appendChild(hint);
+      return;
+    }
+
+    list.forEach((acc, index) => {
+      const row = document.createElement("div");
+      row.className = "accessory-row";
+
+      const lbl = document.createElement("span");
+      lbl.className = "dof-label accessory-kind-lbl";
+      lbl.textContent = ACCESSORY_KIND_LABELS[acc.kind];
+
+      const attSel = document.createElement("select");
+      attSel.className = "studio-select compact accessory-attach-select";
+      for (const att of ACCESSORY_VALID_ATTACHES[acc.kind]) {
+        const opt = document.createElement("option");
+        opt.value = att;
+        opt.textContent = ACCESSORY_ATTACH_LABELS[att];
+        attSel.appendChild(opt);
+      }
+      attSel.value = acc.attach;
+      attSel.addEventListener("change", () => {
+        const curDoc = this.activeDraft;
+        const item = curDoc?.accessories?.[index];
+        if (!curDoc || !item) return;
+        const nextAttach = attSel.value as AccessoryAttach;
+        if (nextAttach === item.attach) return;
+        if ((curDoc.accessories ?? []).some((other, j) => j !== index && other.kind === item.kind && other.attach === nextAttach)) {
+          attSel.value = item.attach;
+          this.callbacks.onToast(`${ACCESSORY_KIND_LABELS[item.kind]} (${nextAttach}) is already added`, "warn");
+          return;
+        }
+        this.pushUndoSnapshot();
+        item.attach = nextAttach;
+        this.commitDraftUpdate({ recomputeAnchors: false, seekToSelectedKf: true });
+      });
+
+      const rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.className = "dof-reset";
+      rmBtn.textContent = "×";
+      rmBtn.title = `Remove ${ACCESSORY_KIND_LABELS[acc.kind]}`;
+      rmBtn.addEventListener("click", () => {
+        const curDoc = this.activeDraft;
+        if (!curDoc?.accessories) return;
+        this.pushUndoSnapshot();
+        const remaining = curDoc.accessories.filter((_, j) => j !== index);
+        if (remaining.length > 0) curDoc.accessories = remaining;
+        else delete curDoc.accessories;
+        this.commitDraftUpdate({
+          recomputeAnchors: false,
+          rebuildJoints: this.authoredOnly,
+          seekToSelectedKf: true,
+        });
+      });
+
+      row.append(lbl, attSel, rmBtn);
+      host.appendChild(row);
+    });
+  }
+
+  private syncAccessoriesSection(): void {
+    const doc = this.activeDraft;
+    if (!doc || !this.accessoriesListHostEl) return;
+    const list = doc.accessories ?? [];
+    const sig = list.length === 0 ? "none" : list.map((a) => `${a.kind}:${a.attach}`).join("|");
+    if (sig !== this.accessoriesSignature) {
+      this.accessoriesSignature = sig;
+      this.renderAccessoryRows();
     }
   }
 

@@ -1541,6 +1541,7 @@ body.resizing-sidebar {
 }
 
 .apparatus-block,
+.accessories-block,
 .surface-pins-block {
   display: flex;
   flex-direction: column;
@@ -1566,10 +1567,32 @@ body.resizing-sidebar {
 }
 
 .apparatus-list,
+.accessories-list,
 .surface-pins-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+}
+
+.accessory-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.accessory-kind-lbl {
+  min-width: 72px;
+  flex-shrink: 0;
+}
+
+.accessory-attach-select {
+  flex: 1 1 auto;
   min-width: 0;
 }
 

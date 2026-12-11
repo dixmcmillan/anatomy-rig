@@ -26,6 +26,9 @@ export {
 
 export {
   RigSolver,
+  type AccessoryAttach,
+  type AccessoryKind,
+  type AccessorySpec,
   type ApparatusKind,
   type ApparatusSpec,
   type EasingMode,

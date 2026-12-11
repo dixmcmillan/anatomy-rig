@@ -128,8 +128,17 @@ def validate_rig_schema(rig: dict) -> list[str]:
 VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor", "hands_and_feet"}
 VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
 APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
-VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board"}
+VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block"}
 VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg"}
+VALID_ACCESSORY_KEYS = {"kind", "attach"}
+VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
+    "dumbbell": {"hand_L", "hand_R", "both_hands"},
+    "kettlebell": {"hand_L", "hand_R", "both_hands"},
+    "yoga_block": {"hand_L", "hand_R", "both_hands", "between_hands", "between_knees"},
+    "indian_club": {"hand_L", "hand_R", "both_hands"},
+    "thigh_band": {"thighs"},
+    "dowel": {"both_hands", "hand_L", "hand_R"},
+}
 VALID_SURFACE_PIN_EFFECTORS = {
     "sit_bones",
     "foot_L", "foot_R",
@@ -439,7 +448,41 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                         f"{p_ctx}: self pin '{eff}' conflicts with active surface_pin on arm_{side}"
                     )
 
+    def check_accessories(val: object) -> None:
+        if val is None:
+            return
+        if not isinstance(val, list):
+            errors.append(f"{label} (accessories): accessories must be a list")
+            return
+        seen_pairs: set[tuple[str, str]] = set()
+        for idx, item in enumerate(val):
+            acc_ctx = f"{label} (accessories[{idx}])"
+            if not isinstance(item, dict):
+                errors.append(f"{acc_ctx}: accessory entry must be an object")
+                continue
+            extra_keys = set(item.keys()) - VALID_ACCESSORY_KEYS
+            if extra_keys:
+                errors.append(f"{acc_ctx}: unknown accessory property {sorted(extra_keys)}")
+            kind = item.get("kind")
+            attach = item.get("attach")
+            if not isinstance(kind, str) or kind not in VALID_ACCESSORY_ATTACH_BY_KIND:
+                errors.append(f"{acc_ctx}: invalid accessory kind '{kind}'")
+                continue
+            valid_attaches = VALID_ACCESSORY_ATTACH_BY_KIND[kind]
+            if not isinstance(attach, str) or attach not in valid_attaches:
+                errors.append(
+                    f"{acc_ctx}: invalid attach '{attach}' for accessory kind '{kind}' "
+                    f"(expected one of {sorted(valid_attaches)})"
+                )
+                continue
+            pair = (kind, attach)
+            if pair in seen_pairs:
+                errors.append(f"{acc_ctx}: duplicate accessory ({kind}, {attach})")
+            else:
+                seen_pairs.add(pair)
+
     apparatus_ids = check_apparatus(motion.get("apparatus"))
+    check_accessories(motion.get("accessories"))
     check_muscles(motion.get("muscles"), "muscles")
     check_floor_pins(motion.get("floor_pins"), "floor_pins")
     top_floor_pins = (

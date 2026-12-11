@@ -15,7 +15,7 @@
         },
         "kind": {
           "type": "string",
-          "enum": ["bench", "box", "wall", "bar", "slant_board"]
+          "enum": ["bench", "box", "wall", "bar", "slant_board", "yoga_block"]
         },
         "position_m": {
           "type": "array",
@@ -122,6 +122,21 @@
           "default": 1
         }
       }
+    },
+    "accessory": {
+      "type": "object",
+      "required": ["kind", "attach"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["dumbbell", "kettlebell", "yoga_block", "indian_club", "thigh_band", "dowel"]
+        },
+        "attach": {
+          "type": "string",
+          "enum": ["hand_L", "hand_R", "both_hands", "between_hands", "between_knees", "thighs"]
+        }
+      }
     }
   },
   "required": ["id", "name", "fps", "duration_s", "keyframes"],
@@ -156,6 +171,10 @@
     "surface_pins": {
       "type": "array",
       "items": { "$ref": "#/$defs/surfacePin" }
+    },
+    "accessories": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/accessory" }
     },
     "category": {
       "type": "string",

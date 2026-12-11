@@ -26,7 +26,28 @@ export type FloorPinId =
   | "hand_L"
   | "hand_R";
 
-export type ApparatusKind = "bench" | "box" | "wall" | "bar" | "slant_board";
+export type ApparatusKind = "bench" | "box" | "wall" | "bar" | "slant_board" | "yoga_block";
+
+export type AccessoryKind =
+  | "dumbbell"
+  | "kettlebell"
+  | "yoga_block"
+  | "indian_club"
+  | "thigh_band"
+  | "dowel";
+
+export type AccessoryAttach =
+  | "hand_L"
+  | "hand_R"
+  | "both_hands"
+  | "between_hands"
+  | "between_knees"
+  | "thighs";
+
+export interface AccessorySpec {
+  kind: AccessoryKind;
+  attach: AccessoryAttach;
+}
 
 export interface ApparatusSpec {
   id: string;
@@ -203,6 +224,7 @@ export interface MotionDocument {
   self_pins?: SelfPinSpec[];
   apparatus?: ApparatusSpec[];
   surface_pins?: SurfacePinSpec[];
+  accessories?: AccessorySpec[];
   category?: MotionCategory;
   equipment?: string[];
   focus?: string[];
@@ -1680,6 +1702,7 @@ export class RigSolver {
     wall: { size: [1.8, 0.08, 2.3], pos: [0, 0, 0] },
     bar: { size: [1.3, 0.032, 0.032], pos: [0, -0.05, 2.18] },
     slant_board: { size: [0.46, 0.4, 0.16], pos: [0, 0, 0] },
+    yoga_block: { size: [0.23, 0.15, 0.09], pos: [0, 0, 0] },
   };
 
   private resolveApparatusMap(motion: MotionDocument): Map<string, ResolvedApparatus> {

@@ -4,6 +4,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   RigSolver,
+  type AccessorySpec,
   type ApparatusSpec,
   type EasingMode,
   type FloorPinId,
@@ -75,6 +76,7 @@ export interface MotionEntry {
   self_pins?: SelfPinSpec[];
   apparatus?: ApparatusSpec[];
   surface_pins?: SurfacePinSpec[];
+  accessories?: AccessorySpec[];
   category?: MotionCategory;
   equipment?: string[];
   focus?: string[];
@@ -139,6 +141,80 @@ const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const TRX_ANCHOR_L = new THREE.Vector3(0.16, 2.40, 1.35);
 const TRX_ANCHOR_R = new THREE.Vector3(-0.16, 2.40, 1.35);
+const WORLD_DOWN = new THREE.Vector3(0, -1, 0);
+const BAND_RADIAL_SEGS = 18;
+const BAND_VERT_COUNT = BAND_RADIAL_SEGS * 4;
+
+interface HandBasis {
+  palmCenter: THREE.Vector3;
+  fingerDir: THREE.Vector3;
+  radialDir: THREE.Vector3;
+  palmNormal: THREE.Vector3;
+  armDir: THREE.Vector3;
+}
+
+interface AccessoryBinding {
+  spec: AccessorySpec;
+  objs: THREE.Object3D[];
+  shaftMesh?: THREE.Mesh;
+  capL?: THREE.Mesh;
+  capR?: THREE.Mesh;
+  bandMesh?: THREE.Mesh;
+}
+
+function createRoundedBlockGeometry(w: number, d: number, h: number): THREE.BufferGeometry {
+  const b = Math.max(0.002, Math.min(0.009, w * 0.12, d * 0.12, h * 0.15));
+  const hw = Math.max(0.002, 0.5 * w - b);
+  const hd = Math.max(0.002, 0.5 * d - b);
+  const shape = new THREE.Shape();
+  shape.moveTo(-hw, -hd);
+  shape.lineTo(hw, -hd);
+  shape.lineTo(hw, hd);
+  shape.lineTo(-hw, hd);
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: Math.max(0.004, h - 2 * b),
+    steps: 1,
+    bevelEnabled: true,
+    bevelThickness: b,
+    bevelSize: b,
+    bevelSegments: 3,
+  });
+  geo.translate(0, 0, b);
+  geo.rotateX(-Math.PI / 2);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function makeBasisQuatXFirst(xTarget: THREE.Vector3, yHint: THREE.Vector3): THREE.Quaternion {
+  const x = xTarget.clone();
+  if (x.lengthSq() < 1e-8) x.set(1, 0, 0);
+  else x.normalize();
+  const y = yHint.clone().addScaledVector(x, -yHint.dot(x));
+  if (y.lengthSq() < 1e-8) {
+    const fb = Math.abs(x.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+    y.copy(fb).addScaledVector(x, -fb.dot(x));
+  }
+  y.normalize();
+  const z = new THREE.Vector3().crossVectors(x, y).normalize();
+  y.crossVectors(z, x).normalize();
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+}
+
+function makeBasisQuatYFirst(yTarget: THREE.Vector3, xHint: THREE.Vector3): THREE.Quaternion {
+  const y = yTarget.clone();
+  if (y.lengthSq() < 1e-8) y.set(0, 1, 0);
+  else y.normalize();
+  const x = xHint.clone().addScaledVector(y, -xHint.dot(y));
+  if (x.lengthSq() < 1e-8) {
+    const fb = Math.abs(y.x) < 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+    x.copy(fb).addScaledVector(y, -fb.dot(y));
+  }
+  x.normalize();
+  const z = new THREE.Vector3().crossVectors(x, y).normalize();
+  x.crossVectors(y, z).normalize();
+  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+}
 
 /**
  * Self-contained 3D movement viewer designed for standalone use and thin Fable/WebView bindings.
@@ -178,16 +254,29 @@ export class MovementViewer {
   private propGroup = new THREE.Group();
   private apparatusGroup = new THREE.Group();
   private apparatusKey = "";
+  private accessoryGroup = new THREE.Group();
+  private accessoryKey = "";
+  private accessoryBindings: AccessoryBinding[] = [];
   private barbellGroup: THREE.Group | null = null;
   private trxGroup: THREE.Group | null = null;
   private trxStrapL: THREE.Mesh | null = null;
   private trxStrapR: THREE.Mesh | null = null;
   private trxHandleL: THREE.Mesh | null = null;
   private trxHandleR: THREE.Mesh | null = null;
+  private forearmBoneL: THREE.Object3D | null = null;
+  private forearmBoneR: THREE.Object3D | null = null;
   private handBoneL: THREE.Object3D | null = null;
   private handBoneR: THREE.Object3D | null = null;
   private middleBoneL: THREE.Object3D | null = null;
   private middleBoneR: THREE.Object3D | null = null;
+  private indexBoneL: THREE.Object3D | null = null;
+  private indexBoneR: THREE.Object3D | null = null;
+  private pinkyBoneL: THREE.Object3D | null = null;
+  private pinkyBoneR: THREE.Object3D | null = null;
+  private thighBoneL: THREE.Object3D | null = null;
+  private thighBoneR: THREE.Object3D | null = null;
+  private shinBoneL: THREE.Object3D | null = null;
+  private shinBoneR: THREE.Object3D | null = null;
 
   private playing = true;
   private speed = 1.0;
@@ -463,19 +552,39 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.action = null;
     this.muscleMaterials.clear();
     this.restMuscleColors.clear();
+    this.forearmBoneL = null;
+    this.forearmBoneR = null;
     this.handBoneL = null;
     this.handBoneR = null;
     this.middleBoneL = null;
     this.middleBoneR = null;
+    this.indexBoneL = null;
+    this.indexBoneR = null;
+    this.pinkyBoneL = null;
+    this.pinkyBoneR = null;
+    this.thighBoneL = null;
+    this.thighBoneR = null;
+    this.shinBoneL = null;
+    this.shinBoneR = null;
   }
 
   private attachLoadedFigure(root: THREE.Object3D): void {
     this.currentRoot = root;
     this.scene.add(this.currentRoot);
+    this.forearmBoneL = this.currentRoot.getObjectByName("forearm_L") ?? null;
+    this.forearmBoneR = this.currentRoot.getObjectByName("forearm_R") ?? null;
     this.handBoneL = this.currentRoot.getObjectByName("hand_L") ?? null;
     this.handBoneR = this.currentRoot.getObjectByName("hand_R") ?? null;
     this.middleBoneL = this.currentRoot.getObjectByName("middle_01_L") ?? null;
     this.middleBoneR = this.currentRoot.getObjectByName("middle_01_R") ?? null;
+    this.indexBoneL = this.currentRoot.getObjectByName("index_01_L") ?? null;
+    this.indexBoneR = this.currentRoot.getObjectByName("index_01_R") ?? null;
+    this.pinkyBoneL = this.currentRoot.getObjectByName("pinky_01_L") ?? null;
+    this.pinkyBoneR = this.currentRoot.getObjectByName("pinky_01_R") ?? null;
+    this.thighBoneL = this.currentRoot.getObjectByName("thigh_L") ?? null;
+    this.thighBoneR = this.currentRoot.getObjectByName("thigh_R") ?? null;
+    this.shinBoneL = this.currentRoot.getObjectByName("shin_L") ?? null;
+    this.shinBoneR = this.currentRoot.getObjectByName("shin_R") ?? null;
 
     this.currentRoot.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
@@ -515,6 +624,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       ...(motion.self_pins !== undefined ? { self_pins: motion.self_pins } : {}),
       ...(motion.apparatus !== undefined ? { apparatus: motion.apparatus } : {}),
       ...(motion.surface_pins !== undefined ? { surface_pins: motion.surface_pins } : {}),
+      ...(motion.accessories !== undefined ? { accessories: motion.accessories } : {}),
       category: motion.category,
       equipment: motion.equipment,
       focus: motion.focus,
@@ -763,6 +873,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     this.trxGroup = trx;
     this.propGroup.add(trx);
     this.propGroup.add(this.apparatusGroup);
+    this.propGroup.add(this.accessoryGroup);
   }
 
   private syncApparatusProps(): void {
@@ -779,6 +890,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
         wall: { size: [1.8, 0.08, 2.3], pos: [0, 0, 0] },
         bar: { size: [1.3, 0.032, 0.032], pos: [0, -0.05, 2.18] },
         slant_board: { size: [0.46, 0.4, 0.16], pos: [0, 0, 0] },
+        yoga_block: { size: [0.23, 0.15, 0.09], pos: [0, 0, 0] },
       };
 
       const padMat = new THREE.MeshStandardMaterial({ color: 0x262d38, roughness: 0.76, metalness: 0.08 });
@@ -788,6 +900,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       const knurlMat = new THREE.MeshStandardMaterial({ color: 0x566070, roughness: 0.52, metalness: 0.5 });
       const wedgeMat = new THREE.MeshStandardMaterial({ color: 0x2a323e, roughness: 0.86, metalness: 0.06 });
       const gripMat = new THREE.MeshStandardMaterial({ color: 0x1c222b, roughness: 0.94, metalness: 0.02 });
+      const yogaBlockMat = new THREE.MeshStandardMaterial({ color: 0x3b6e82, roughness: 0.86, metalness: 0.02 });
       const wallMat = new THREE.MeshStandardMaterial({
         color: 0x6f84a6,
         roughness: 0.35,
@@ -930,12 +1043,446 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
           deck.rotation.x = theta;
           deck.receiveShadow = true;
           grp.add(deck);
+        } else if (item.kind === "yoga_block") {
+          const blk = new THREE.Mesh(createRoundedBlockGeometry(w, d, h), yogaBlockMat);
+          blk.castShadow = true;
+          blk.receiveShadow = true;
+          grp.add(blk);
         }
 
         this.apparatusGroup.add(grp);
       }
     }
     this.apparatusGroup.visible = this.showProps && list.length > 0;
+  }
+
+  private createDumbbellMesh(): THREE.Group {
+    const grp = new THREE.Group();
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xaab4c2, roughness: 0.34, metalness: 0.72 });
+    const hexMat = new THREE.MeshStandardMaterial({ color: 0x232933, roughness: 0.82, metalness: 0.08 });
+    const handleGeo = new THREE.CylinderGeometry(0.0155, 0.0155, 0.135, 18);
+    handleGeo.rotateZ(Math.PI / 2);
+    const handle = new THREE.Mesh(handleGeo, steelMat);
+    handle.castShadow = true;
+    grp.add(handle);
+
+    const headGeo = new THREE.CylinderGeometry(0.062, 0.062, 0.072, 6);
+    headGeo.rotateZ(Math.PI / 2);
+    const ringGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.014, 16);
+    ringGeo.rotateZ(Math.PI / 2);
+    for (const sign of [-1, 1]) {
+      const head = new THREE.Mesh(headGeo, hexMat);
+      head.position.x = sign * 0.098;
+      head.castShadow = true;
+      head.receiveShadow = true;
+      grp.add(head);
+
+      const collar = new THREE.Mesh(ringGeo, steelMat);
+      collar.position.x = sign * 0.064;
+      grp.add(collar);
+    }
+    return grp;
+  }
+
+  private createKettlebellMesh(): THREE.Group {
+    const grp = new THREE.Group();
+    const ironMat = new THREE.MeshStandardMaterial({ color: 0x212730, roughness: 0.68, metalness: 0.34 });
+    const handleMat = new THREE.MeshStandardMaterial({ color: 0x5c6676, roughness: 0.42, metalness: 0.56 });
+    const accentMat = new THREE.MeshStandardMaterial({ color: 0x2fa4b8, roughness: 0.55, metalness: 0.12 });
+
+    const profile = [
+      new THREE.Vector2(0.0, -0.212),
+      new THREE.Vector2(0.048, -0.212),
+      new THREE.Vector2(0.056, -0.204),
+      new THREE.Vector2(0.080, -0.175),
+      new THREE.Vector2(0.090, -0.138),
+      new THREE.Vector2(0.084, -0.098),
+      new THREE.Vector2(0.064, -0.064),
+      new THREE.Vector2(0.032, -0.050),
+      new THREE.Vector2(0.0, -0.050),
+    ];
+    const bellGeo = new THREE.LatheGeometry(profile, 24);
+    const bell = new THREE.Mesh(bellGeo, ironMat);
+    bell.castShadow = true;
+    bell.receiveShadow = true;
+    grp.add(bell);
+
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.068, -0.068, 0),
+      new THREE.Vector3(-0.072, -0.024, 0),
+      new THREE.Vector3(-0.054, 0.0, 0),
+      new THREE.Vector3(0.0, 0.0, 0),
+      new THREE.Vector3(0.054, 0.0, 0),
+      new THREE.Vector3(0.072, -0.024, 0),
+      new THREE.Vector3(0.068, -0.068, 0),
+    ]);
+    const handleGeo = new THREE.TubeGeometry(curve, 28, 0.0145, 14, false);
+    const handle = new THREE.Mesh(handleGeo, handleMat);
+    handle.castShadow = true;
+    grp.add(handle);
+
+    const ringGeo = new THREE.TorusGeometry(0.016, 0.003, 10, 18);
+    ringGeo.rotateX(Math.PI / 2);
+    for (const sign of [-1, 1]) {
+      const ring = new THREE.Mesh(ringGeo, accentMat);
+      ring.position.set(sign * 0.068, -0.056, 0);
+      grp.add(ring);
+    }
+    return grp;
+  }
+
+  private createIndianClubMesh(): THREE.Group {
+    const grp = new THREE.Group();
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0x8a5832, roughness: 0.62, metalness: 0.04 });
+    const gripMat = new THREE.MeshStandardMaterial({ color: 0x1d232c, roughness: 0.9, metalness: 0.02 });
+    const profile = [
+      new THREE.Vector2(0.0, -0.068),
+      new THREE.Vector2(0.017, -0.064),
+      new THREE.Vector2(0.018, -0.052),
+      new THREE.Vector2(0.014, -0.042),
+      new THREE.Vector2(0.014, 0.048),
+      new THREE.Vector2(0.017, 0.080),
+      new THREE.Vector2(0.026, 0.145),
+      new THREE.Vector2(0.039, 0.220),
+      new THREE.Vector2(0.041, 0.275),
+      new THREE.Vector2(0.034, 0.320),
+      new THREE.Vector2(0.020, 0.346),
+      new THREE.Vector2(0.0, 0.354),
+    ];
+    const club = new THREE.Mesh(new THREE.LatheGeometry(profile, 24), woodMat);
+    club.castShadow = true;
+    grp.add(club);
+
+    const gripSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.0148, 0.0148, 0.09, 18), gripMat);
+    gripSleeve.position.y = 0.003;
+    grp.add(gripSleeve);
+    return grp;
+  }
+
+  private createYogaBlockMesh(w = 0.23, d = 0.15, h = 0.09): THREE.Group {
+    const grp = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color: 0x3b6e82, roughness: 0.86, metalness: 0.02 });
+    const geo = createRoundedBlockGeometry(w, d, h);
+    geo.translate(0, -0.5 * h, 0);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    grp.add(mesh);
+    return grp;
+  }
+
+  private createDowelBinding(spec: AccessorySpec): AccessoryBinding {
+    const grp = new THREE.Group();
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0xd2b48c, roughness: 0.72, metalness: 0.02 });
+    const capMat = new THREE.MeshStandardMaterial({ color: 0x1d232d, roughness: 0.9, metalness: 0.02 });
+    const shaftGeo = new THREE.CylinderGeometry(0.0135, 0.0135, 1.0, 18);
+    shaftGeo.rotateZ(Math.PI / 2);
+    const shaft = new THREE.Mesh(shaftGeo, woodMat);
+    shaft.castShadow = true;
+    grp.add(shaft);
+
+    const capGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.024, 16);
+    capGeo.rotateZ(Math.PI / 2);
+    const capL = new THREE.Mesh(capGeo, capMat);
+    const capR = new THREE.Mesh(capGeo, capMat);
+    capL.castShadow = true;
+    capR.castShadow = true;
+    grp.add(capL, capR);
+    return { spec, objs: [grp], shaftMesh: shaft, capL, capR };
+  }
+
+  private createThighBandBinding(spec: AccessorySpec): AccessoryBinding {
+    const geo = new THREE.BufferGeometry();
+    const positions = new Float32Array(BAND_VERT_COUNT * 3);
+    const indices: number[] = [];
+    const ringCount = BAND_RADIAL_SEGS * 2;
+    for (let i = 0; i < ringCount; i++) {
+      const iNext = (i + 1) % ringCount;
+      const a0 = i * 2;
+      const a1 = i * 2 + 1;
+      const b0 = iNext * 2;
+      const b1 = iNext * 2 + 1;
+      indices.push(a0, a1, b0, b0, a1, b1);
+    }
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geo.setIndex(indices);
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0x2fa4b8,
+      roughness: 0.85,
+      metalness: 0.02,
+      side: THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.frustumCulled = false;
+    return { spec, objs: [mesh], bandMesh: mesh };
+  }
+
+  private syncAccessories(): void {
+    const list = this.currentMotion?.accessories ?? [];
+    const key = list.length > 0 ? JSON.stringify(list) : "";
+    if (key !== this.accessoryKey) {
+      this.accessoryKey = key;
+      this.disposeObjectSubtree(this.accessoryGroup);
+      this.accessoryGroup.clear();
+      this.accessoryBindings = [];
+
+      for (const spec of list) {
+        let binding: AccessoryBinding;
+        if (spec.kind === "dumbbell") {
+          const objs =
+            spec.attach === "both_hands"
+              ? [this.createDumbbellMesh(), this.createDumbbellMesh()]
+              : [this.createDumbbellMesh()];
+          binding = { spec, objs };
+        } else if (spec.kind === "kettlebell") {
+          const objs = [this.createKettlebellMesh()];
+          binding = { spec, objs };
+        } else if (spec.kind === "indian_club") {
+          const objs =
+            spec.attach === "both_hands"
+              ? [this.createIndianClubMesh(), this.createIndianClubMesh()]
+              : [this.createIndianClubMesh()];
+          binding = { spec, objs };
+        } else if (spec.kind === "yoga_block") {
+          if (spec.attach === "both_hands") {
+            binding = { spec, objs: [this.createYogaBlockMesh(0.23, 0.15, 0.09), this.createYogaBlockMesh(0.23, 0.15, 0.09)] };
+          } else if (spec.attach === "between_knees") {
+            binding = { spec, objs: [this.createYogaBlockMesh(0.09, 0.23, 0.15)] };
+          } else {
+            binding = { spec, objs: [this.createYogaBlockMesh(0.23, 0.15, 0.09)] };
+          }
+        } else if (spec.kind === "thigh_band") {
+          binding = this.createThighBandBinding(spec);
+        } else {
+          binding = this.createDowelBinding(spec);
+        }
+
+        for (const obj of binding.objs) {
+          this.accessoryGroup.add(obj);
+        }
+        this.accessoryBindings.push(binding);
+      }
+    }
+    this.accessoryGroup.visible =
+      this.showProps && this.accessoryBindings.length > 0 && Boolean(this.currentRoot);
+  }
+
+  private getHandBasis(side: "L" | "R"): HandBasis | null {
+    const handB = side === "L" ? this.handBoneL : this.handBoneR;
+    const midB = side === "L" ? this.middleBoneL : this.middleBoneR;
+    const idxB = side === "L" ? this.indexBoneL : this.indexBoneR;
+    const pnkB = side === "L" ? this.pinkyBoneL : this.pinkyBoneR;
+    const elbB = side === "L" ? this.forearmBoneL : this.forearmBoneR;
+    if (!handB || !midB || !idxB || !pnkB || !elbB) return null;
+
+    const wrist = new THREE.Vector3();
+    const mid = new THREE.Vector3();
+    const idx = new THREE.Vector3();
+    const pnk = new THREE.Vector3();
+    const elb = new THREE.Vector3();
+    handB.getWorldPosition(wrist);
+    midB.getWorldPosition(mid);
+    idxB.getWorldPosition(idx);
+    pnkB.getWorldPosition(pnk);
+    elbB.getWorldPosition(elb);
+
+    const fingerRaw = mid.clone().sub(wrist);
+    const radialRaw = idx.clone().sub(pnk);
+    if (fingerRaw.lengthSq() < 1e-8 || radialRaw.lengthSq() < 1e-8) return null;
+    const fingerDir = fingerRaw.normalize();
+    const radialDir = radialRaw.normalize();
+    const palmNormal =
+      side === "L"
+        ? new THREE.Vector3().crossVectors(fingerDir, radialDir).normalize()
+        : new THREE.Vector3().crossVectors(radialDir, fingerDir).normalize();
+    const fingerOrtho =
+      side === "L"
+        ? new THREE.Vector3().crossVectors(radialDir, palmNormal).normalize()
+        : new THREE.Vector3().crossVectors(palmNormal, radialDir).normalize();
+    const palmCenter = wrist.clone().lerp(mid, 0.7).addScaledVector(palmNormal, 0.022);
+    const armDir = wrist.clone().sub(elb).normalize();
+    return { palmCenter, fingerDir: fingerOrtho, radialDir, palmNormal, armDir };
+  }
+
+  private updateThighBandGeometry(bandMesh: THREE.Mesh): void {
+    if (!this.thighBoneL || !this.thighBoneR || !this.shinBoneL || !this.shinBoneR) return;
+    const thL = new THREE.Vector3();
+    const thR = new THREE.Vector3();
+    const shL = new THREE.Vector3();
+    const shR = new THREE.Vector3();
+    this.thighBoneL.getWorldPosition(thL);
+    this.thighBoneR.getWorldPosition(thR);
+    this.shinBoneL.getWorldPosition(shL);
+    this.shinBoneR.getWorldPosition(shR);
+
+    const pL = thL.clone().lerp(shL, 0.70);
+    const pR = thR.clone().lerp(shR, 0.70);
+    const latVec = pL.clone().sub(pR);
+    const dist = latVec.length();
+    if (dist < 1e-4) return;
+    const dHalf = 0.5 * dist;
+    const latDir = latVec.multiplyScalar(1 / dist);
+    const center = pL.clone().add(pR).multiplyScalar(0.5);
+
+    const femL = thL.clone().sub(shL).normalize();
+    const femR = thR.clone().sub(shR).normalize();
+    const avgAxis = femL.add(femR).normalize();
+    const fwdDir = new THREE.Vector3().crossVectors(latDir, avgAxis);
+    if (fwdDir.lengthSq() < 1e-6) fwdDir.set(0, 0, 1);
+    else fwdDir.normalize();
+    const bandUp = new THREE.Vector3().crossVectors(fwdDir, latDir).normalize();
+
+    const rx = 0.076;
+    const rz = 0.082;
+    const halfW = 0.028;
+    const posAttr = bandMesh.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const arr = posAttr.array as Float32Array;
+    const p = new THREE.Vector3();
+
+    let vIdx = 0;
+    const emitVert = (u: number, v: number) => {
+      for (const s of [1, -1]) {
+        p.copy(center)
+          .addScaledVector(latDir, u)
+          .addScaledVector(fwdDir, v)
+          .addScaledVector(bandUp, s * halfW);
+        arr[vIdx++] = p.x;
+        arr[vIdx++] = p.y;
+        arr[vIdx++] = p.z;
+      }
+    };
+
+    for (let i = 0; i < BAND_RADIAL_SEGS; i++) {
+      const phi = -0.5 * Math.PI + (Math.PI * i) / (BAND_RADIAL_SEGS - 1);
+      emitVert(dHalf + rx * Math.cos(phi), rz * Math.sin(phi));
+    }
+    for (let i = 0; i < BAND_RADIAL_SEGS; i++) {
+      const phi = 0.5 * Math.PI + (Math.PI * i) / (BAND_RADIAL_SEGS - 1);
+      emitVert(-dHalf + rx * Math.cos(phi), rz * Math.sin(phi));
+    }
+
+    posAttr.needsUpdate = true;
+    bandMesh.geometry.computeVertexNormals();
+  }
+
+  private updateAccessories(): void {
+    if (!this.showProps || this.accessoryBindings.length === 0 || !this.currentRoot) return;
+    this.currentRoot.updateWorldMatrix(true, true);
+    const basisL = this.getHandBasis("L");
+    const basisR = this.getHandBasis("R");
+
+    for (const b of this.accessoryBindings) {
+      const { spec, objs } = b;
+      if (spec.kind === "dumbbell") {
+        const sides: Array<HandBasis | null> =
+          spec.attach === "hand_L" ? [basisL] : spec.attach === "hand_R" ? [basisR] : [basisL, basisR];
+        sides.forEach((hb, idx) => {
+          const obj = objs[idx];
+          if (!obj || !hb) return;
+          obj.position.copy(hb.palmCenter);
+          obj.quaternion.copy(makeBasisQuatXFirst(hb.radialDir, hb.palmNormal));
+        });
+      } else if (spec.kind === "indian_club") {
+        const sides: Array<HandBasis | null> =
+          spec.attach === "hand_L" ? [basisL] : spec.attach === "hand_R" ? [basisR] : [basisL, basisR];
+        sides.forEach((hb, idx) => {
+          const obj = objs[idx];
+          if (!obj || !hb) return;
+          obj.position.copy(hb.palmCenter);
+          obj.quaternion.copy(makeBasisQuatYFirst(hb.radialDir, hb.fingerDir));
+        });
+      } else if (spec.kind === "kettlebell") {
+        const obj = objs[0];
+        if (!obj) continue;
+        if (spec.attach === "both_hands") {
+          if (!basisL || !basisR) continue;
+          const mid = basisL.palmCenter.clone().add(basisR.palmCenter).multiplyScalar(0.5);
+          const handleAxis = basisL.palmCenter.clone().sub(basisR.palmCenter);
+          if (handleAxis.lengthSq() < 1e-6) handleAxis.set(1, 0, 0);
+          else handleAxis.normalize();
+          const avgArm = basisL.armDir.clone().add(basisR.armDir).normalize();
+          const swingBlend = THREE.MathUtils.clamp((0.2 - avgArm.y) / 0.35, 0, 1);
+          const bellDir = WORLD_DOWN.clone()
+            .lerp(avgArm.clone().multiplyScalar(0.8).addScaledVector(WORLD_DOWN, 0.3), swingBlend)
+            .normalize();
+          obj.position.copy(mid);
+          obj.quaternion.copy(makeBasisQuatXFirst(handleAxis, bellDir.clone().negate()));
+        } else {
+          const hb = spec.attach === "hand_L" ? basisL : basisR;
+          if (!hb) continue;
+          const bellDir =
+            hb.armDir.y < 0.1
+              ? hb.armDir.clone().multiplyScalar(0.55).addScaledVector(WORLD_DOWN, 0.65).normalize()
+              : hb.palmNormal.clone().multiplyScalar(-0.55).addScaledVector(hb.fingerDir, -0.85).normalize();
+          obj.position.copy(hb.palmCenter);
+          obj.quaternion.copy(makeBasisQuatXFirst(hb.radialDir, bellDir.clone().negate()));
+        }
+      } else if (spec.kind === "yoga_block") {
+        if (spec.attach === "between_hands") {
+          if (!basisL || !basisR || !objs[0]) continue;
+          const mid = basisL.palmCenter.clone().add(basisR.palmCenter).multiplyScalar(0.5);
+          const lat = basisL.palmCenter.clone().sub(basisR.palmCenter).normalize();
+          const avgPalmUp = basisL.fingerDir.clone().add(basisR.fingerDir).normalize();
+          objs[0].position.copy(mid);
+          objs[0].quaternion.copy(makeBasisQuatXFirst(lat, avgPalmUp));
+        } else if (spec.attach === "between_knees") {
+          const obj = objs[0];
+          if (!obj || !this.thighBoneL || !this.thighBoneR || !this.shinBoneL || !this.shinBoneR) continue;
+          const thL = new THREE.Vector3();
+          const thR = new THREE.Vector3();
+          const shL = new THREE.Vector3();
+          const shR = new THREE.Vector3();
+          this.thighBoneL.getWorldPosition(thL);
+          this.thighBoneR.getWorldPosition(thR);
+          this.shinBoneL.getWorldPosition(shL);
+          this.shinBoneR.getWorldPosition(shR);
+          const pL = thL.clone().lerp(shL, 0.74);
+          const pR = thR.clone().lerp(shR, 0.74);
+          const lat = pL.clone().sub(pR).normalize();
+          const avgFem = thL.sub(shL).add(thR.sub(shR)).normalize();
+          obj.position.copy(pL).add(pR).multiplyScalar(0.5);
+          obj.quaternion.copy(makeBasisQuatXFirst(lat, avgFem));
+        } else {
+          const sides: Array<HandBasis | null> =
+            spec.attach === "hand_L" ? [basisL] : spec.attach === "hand_R" ? [basisR] : [basisL, basisR];
+          sides.forEach((hb, idx) => {
+            const obj = objs[idx];
+            if (!obj || !hb) return;
+            obj.position.copy(hb.palmCenter).addScaledVector(hb.palmNormal, 0.045);
+            obj.quaternion.copy(makeBasisQuatXFirst(hb.radialDir, hb.palmNormal));
+          });
+        }
+      } else if (spec.kind === "thigh_band" && b.bandMesh) {
+        this.updateThighBandGeometry(b.bandMesh);
+      } else if (spec.kind === "dowel" && b.objs[0]) {
+        const obj = b.objs[0];
+        if (spec.attach === "both_hands") {
+          if (!basisL || !basisR) continue;
+          const axis = basisL.palmCenter.clone().sub(basisR.palmCenter);
+          const dist = axis.length();
+          if (dist < 1e-4) continue;
+          axis.multiplyScalar(1 / dist);
+          const len = Math.max(1.32, dist + 0.36);
+          obj.position.copy(basisL.palmCenter).add(basisR.palmCenter).multiplyScalar(0.5);
+          const avgFinger = basisL.fingerDir.clone().add(basisR.fingerDir).normalize();
+          obj.quaternion.copy(makeBasisQuatXFirst(axis, avgFinger));
+          if (b.shaftMesh) b.shaftMesh.scale.x = len;
+          if (b.capL) b.capL.position.x = 0.5 * len;
+          if (b.capR) b.capR.position.x = -0.5 * len;
+        } else {
+          const hb = spec.attach === "hand_L" ? basisL : basisR;
+          if (!hb) continue;
+          const len = 1.15;
+          obj.position.copy(hb.palmCenter).addScaledVector(hb.radialDir, 0.18);
+          obj.quaternion.copy(makeBasisQuatXFirst(hb.radialDir, hb.palmNormal));
+          if (b.shaftMesh) b.shaftMesh.scale.x = len;
+          if (b.capL) b.capL.position.x = 0.5 * len;
+          if (b.capR) b.capR.position.x = -0.5 * len;
+        }
+      }
+    }
   }
 
   private getPalmGripCenter(handBone: THREE.Object3D, midBone: THREE.Object3D | null, out: THREE.Vector3): THREE.Vector3 {
@@ -950,6 +1497,8 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
   private updateProps(): void {
     this.syncApparatusProps();
+    this.syncAccessories();
+    this.updateAccessories();
     const propKind: MotionProp = this.currentMotion?.prop ?? "none";
     const visible = this.showProps && propKind !== "none" && !!this.currentRoot && !!this.handBoneL && !!this.handBoneR;
     if (!visible) {

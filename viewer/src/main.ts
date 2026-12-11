@@ -49,6 +49,12 @@ const EQUIPMENT_LABELS: Record<string, string> = {
   wall: "Wall",
   pullup_bar: "Pull-Up Bar",
   slant_board: "Slant Board",
+  dumbbell: "Dumbbell",
+  kettlebell: "Kettlebell",
+  yoga_block: "Yoga Block",
+  indian_club: "Indian Club",
+  thigh_band: "Thigh Band",
+  dowel: "Dowel",
 };
 
 function formatEquipment(eq: string): string {
@@ -576,6 +582,7 @@ async function init(): Promise<void> {
     equipment?: string[];
     prop?: string;
     apparatusCount?: number;
+    accessoriesCount?: number;
     dirty?: boolean;
   }): void {
     activeMotionTitle.textContent = opts.dirty ? `${opts.name} *` : opts.name;
@@ -586,7 +593,8 @@ async function init(): Promise<void> {
     }
     activeMotionBadges.replaceChildren(...badges);
 
-    const hasProp = (opts.prop ?? "none") !== "none" || (opts.apparatusCount ?? 0) > 0;
+    const hasProp =
+      (opts.prop ?? "none") !== "none" || (opts.apparatusCount ?? 0) > 0 || (opts.accessoriesCount ?? 0) > 0;
     btnToggleProps.hidden = !hasProp;
     btnToggleProps.textContent =
       opts.prop === "trx" ? "TRX Straps" : opts.prop === "barbell" ? "Barbell" : "Props";
@@ -720,6 +728,7 @@ async function init(): Promise<void> {
                 equipment: draft.equipment,
                 prop: draft.prop,
                 apparatusCount: draft.apparatus?.length ?? 0,
+                accessoriesCount: draft.accessories?.length ?? 0,
                 dirty,
               });
               renderPhaseMarkerButtons(
@@ -927,6 +936,12 @@ async function init(): Promise<void> {
     "pullup_bar",
     "wall",
     "slant_board",
+    "yoga_block",
+    "dumbbell",
+    "kettlebell",
+    "indian_club",
+    "thigh_band",
+    "dowel",
     "barbell",
     "trx",
   ].filter((eq) => presentEquipment.has(eq));
@@ -971,6 +986,7 @@ async function init(): Promise<void> {
       equipment: entry.equipment,
       prop: entry.prop,
       apparatusCount: entry.apparatus?.length ?? 0,
+      accessoriesCount: entry.accessories?.length ?? 0,
     });
 
     const loaded = await viewer.loadMotion(entry.id);
@@ -1042,6 +1058,7 @@ async function init(): Promise<void> {
           equipment: restored.equipment,
           prop: restored.prop,
           apparatusCount: restored.apparatus?.length ?? 0,
+          accessoriesCount: restored.accessories?.length ?? 0,
         });
         renderPhaseMarkerButtons(restored.phases, restored.duration_s);
       }

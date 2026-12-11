@@ -1100,6 +1100,7 @@ APPARATUS_DEFAULTS: dict[str, dict] = {
     "wall": {"size": [1.80, 0.08, 2.30], "pos": [0.0, 0.0, 0.0]},
     "bar": {"size": [1.30, 0.032, 0.032], "pos": [0.0, -0.05, 2.18]},
     "slant_board": {"size": [0.46, 0.40, 0.16], "pos": [0.0, 0.0, 0.0]},
+    "yoga_block": {"size": [0.23, 0.15, 0.09], "pos": [0.0, 0.0, 0.0]},
 }
 
 
@@ -2975,6 +2976,7 @@ def compile_single_motion(
         **({"self_pins": motion["self_pins"]} if "self_pins" in motion else {}),
         **({"apparatus": motion["apparatus"]} if "apparatus" in motion else {}),
         **({"surface_pins": motion["surface_pins"]} if "surface_pins" in motion else {}),
+        **({"accessories": motion["accessories"]} if "accessories" in motion else {}),
         "category": motion.get("category", "mobility"),
         "equipment": motion.get("equipment", ["bodyweight"]),
         "focus": motion.get("focus", []),
