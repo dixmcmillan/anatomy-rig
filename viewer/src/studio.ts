@@ -2207,6 +2207,7 @@ export class MotionStudio {
   private devApiAvailable = false;
   private hasBaseRig = false;
   private busyAction: null | "save" | "bake" = null;
+  private draftRequestSeq = 0;
   private poseClipboard: PoseClipboard | null = null;
 
   // Timeline DOM refs
@@ -2300,6 +2301,9 @@ export class MotionStudio {
 
   public setActive(isActive: boolean): void {
     this.active = isActive;
+    if (!isActive) {
+      this.draftRequestSeq += 1;
+    }
   }
 
   public isActive(): boolean {
@@ -2328,13 +2332,18 @@ export class MotionStudio {
   }
 
   public async openCachedDraft(motionId: string, options: { preserveCamera?: boolean } = {}): Promise<boolean> {
+    const seq = ++this.draftRequestSeq;
     const cached = this.draftCache.get(motionId);
     if (!cached) return false;
-    await this.activateDraft(cloneMotionDocument(cached.draft), cloneMotionDocument(cached.baseline), {
-      preserveCamera: options.preserveCamera,
-      initialTime: 0,
-    });
-    return true;
+    return this.activateDraft(
+      cloneMotionDocument(cached.draft),
+      cloneMotionDocument(cached.baseline),
+      {
+        preserveCamera: options.preserveCamera,
+        initialTime: 0,
+      },
+      seq
+    );
   }
 
   private getAllExistingIds(): Set<string> {
@@ -2352,71 +2361,125 @@ export class MotionStudio {
     });
   }
 
-  public async openManifestEntry(
-    entry: MotionEntry,
-    options: { preserveCamera?: boolean; initialTime?: number } = {}
-  ): Promise<void> {
-    let draft: MotionDocument | null = null;
-    let baseline: MotionDocument | null = null;
+  private entryHasAuthoredDofs(entry: MotionEntry): boolean {
+    return entry.phases.some((ph) => ph.dofs !== undefined);
+  }
 
-    const cached = this.draftCache.get(entry.id);
-    if (cached) {
-      draft = cloneMotionDocument(cached.draft);
-      baseline = cloneMotionDocument(cached.baseline);
-    } else {
-      // Forward-compatible Slice 3 hook: read raw motions/:id.json if dev middleware serves JSON.
+  private async fetchAuthoredMotion(entryId: string): Promise<MotionDocument | null> {
+    // Prefer live dev API, then static motions-source JSON synced alongside viewer assets.
+    const slug = encodeURIComponent(entryId);
+    const urls = [`/api/motions/${slug}`, `/assets/motions-source/${slug}.json`];
+    for (const url of urls) {
       try {
-        const res = await fetch(`/api/motions/${encodeURIComponent(entry.id)}`);
+        const res = await fetch(url);
         const ctype = res.headers.get("content-type") ?? "";
         if (res.ok && ctype.includes("application/json")) {
           const parsed = (await res.json()) as unknown;
           const v = validateImportedMotion(parsed, this.schema);
           if (v.ok) {
-            draft = cloneMotionDocument(v.motion);
-            baseline = cloneMotionDocument(v.motion);
+            return cloneMotionDocument(v.motion);
           }
         }
       } catch {
-        // Static/dev-without-middleware fallback below
-      }
-      if (!draft || !baseline) {
-        const fromManifest = entryToMotionDocument(entry);
-        draft = cloneMotionDocument(fromManifest);
-        baseline = cloneMotionDocument(fromManifest);
+        // Try next authored motion source
       }
     }
-
-    await this.activateDraft(draft, baseline, options);
+    return null;
   }
 
-  public async cloneManifestEntry(entry: MotionEntry): Promise<MotionDocument> {
-    let baseDoc = entryToMotionDocument(entry);
+  private async resolveMotionDocument(
+    entry: MotionEntry,
+    requestSeq: number
+  ): Promise<{ draft: MotionDocument; baseline: MotionDocument } | null> {
+    if (!this.active || requestSeq !== this.draftRequestSeq) {
+      return null;
+    }
     const cached = this.draftCache.get(entry.id);
-    if (cached) baseDoc = cloneMotionDocument(cached.draft);
+    if (cached) {
+      return {
+        draft: cloneMotionDocument(cached.draft),
+        baseline: cloneMotionDocument(cached.baseline),
+      };
+    }
+    const authored = await this.fetchAuthoredMotion(entry.id);
+    if (!this.active || requestSeq !== this.draftRequestSeq) {
+      return null;
+    }
+    if (authored) {
+      return {
+        draft: cloneMotionDocument(authored),
+        baseline: cloneMotionDocument(authored),
+      };
+    }
+    if (this.entryHasAuthoredDofs(entry)) {
+      const fromManifest = entryToMotionDocument(entry);
+      return {
+        draft: cloneMotionDocument(fromManifest),
+        baseline: cloneMotionDocument(fromManifest),
+      };
+    }
+    this.callbacks.onToast(
+      `Authored keyframes unavailable for "${entry.name}" (slim manifest has no DOFs). Import a motion JSON or run via local dev server.`,
+      "error"
+    );
+    return null;
+  }
+
+  public async openManifestEntry(
+    entry: MotionEntry,
+    options: { preserveCamera?: boolean; initialTime?: number } = {}
+  ): Promise<boolean> {
+    const seq = ++this.draftRequestSeq;
+    const resolved = await this.resolveMotionDocument(entry, seq);
+    if (!resolved || !this.active || seq !== this.draftRequestSeq) return false;
+    return this.activateDraft(resolved.draft, resolved.baseline, options, seq);
+  }
+
+  public async cloneManifestEntry(entry: MotionEntry): Promise<MotionDocument | null> {
+    const seq = ++this.draftRequestSeq;
+    const resolved = await this.resolveMotionDocument(entry, seq);
+    if (!resolved || !this.active || seq !== this.draftRequestSeq) return null;
+    const baseDoc = resolved.draft;
 
     const cloned = cloneMotionDocument(baseDoc);
     cloned.id = uniqueId(`${entry.id}-custom`, this.getAllExistingIds());
     cloned.name = `${baseDoc.name} (Custom)`;
-    await this.activateDraft(cloned, cloneMotionDocument(cloned), { preserveCamera: false, initialTime: 0 });
+    const activated = await this.activateDraft(
+      cloned,
+      cloneMotionDocument(cloned),
+      { preserveCamera: false, initialTime: 0 },
+      seq
+    );
+    if (!activated) return null;
     this.callbacks.onToast(`Cloned "${entry.name}" into Studio draft (${cloned.id})`, "info");
     return cloned;
   }
 
-  public async createNewFromPreset(preset: StudioPresetKind): Promise<MotionDocument> {
+  public async createNewFromPreset(preset: StudioPresetKind): Promise<MotionDocument | null> {
+    const seq = ++this.draftRequestSeq;
     const doc = createPresetMotion(preset, this.getAllExistingIds());
+    const activated = await this.activateDraft(
+      doc,
+      cloneMotionDocument(doc),
+      { preserveCamera: false, initialTime: 0 },
+      seq
+    );
+    if (!activated) return null;
     this.metadataOpen = true;
     this.syncMetadataDrawerVisibility();
-    await this.activateDraft(doc, cloneMotionDocument(doc), { preserveCamera: false, initialTime: 0 });
     this.callbacks.onToast(`Created "${doc.name}" from preset`, "info");
     return doc;
   }
 
   public async importJsonFile(file: File): Promise<MotionDocument | null> {
+    const seq = ++this.draftRequestSeq;
     let parsed: unknown;
     try {
       const text = await file.text();
+      if (!this.active || seq !== this.draftRequestSeq) return null;
       parsed = JSON.parse(text);
     } catch (err) {
+      if (!this.active || seq !== this.draftRequestSeq) return null;
       this.callbacks.onToast(`Invalid JSON file: ${String(err)}`, "error");
       return null;
     }
@@ -2428,7 +2491,13 @@ export class MotionStudio {
     }
 
     const doc = result.motion;
-    await this.activateDraft(doc, cloneMotionDocument(doc), { preserveCamera: false, initialTime: 0 });
+    const activated = await this.activateDraft(
+      doc,
+      cloneMotionDocument(doc),
+      { preserveCamera: false, initialTime: 0 },
+      seq
+    );
+    if (!activated) return null;
     if (result.warnings.length > 0) {
       this.callbacks.onToast(`Imported "${doc.name}" (${result.warnings.length} ROM clamp warning(s))`, "warn");
     } else {
@@ -2440,26 +2509,32 @@ export class MotionStudio {
   private async activateDraft(
     draft: MotionDocument,
     baseline: MotionDocument,
-    options: { preserveCamera?: boolean; initialTime?: number }
-  ): Promise<void> {
+    options: { preserveCamera?: boolean; initialTime?: number },
+    requestSeq: number
+  ): Promise<boolean> {
+    const isStale = (): boolean => !this.active || requestSeq !== this.draftRequestSeq;
+    if (isStale()) return false;
+
+    const targetTime = Math.max(0, Math.min(draft.duration_s, options.initialTime ?? 0));
+    await this.viewer.loadMotionDraft(draft, {
+      preserveCamera: options.preserveCamera,
+      initialTime: targetTime,
+      isCanceled: isStale,
+    });
+    if (isStale()) return false;
+
     this.activeDraft = draft;
     this.baselineDraft = baseline;
     this.undoStack = [];
     this.redoStack = [];
     this.pendingDragSnapshot = null;
-
-    const targetTime = Math.max(0, Math.min(draft.duration_s, options.initialTime ?? 0));
     this.selectedKfIndex = this.findNearestKeyframeIndex(targetTime);
 
     this.viewer.setAutoMuscleHighlight(true);
-    await this.viewer.loadMotionDraft(draft, {
-      preserveCamera: options.preserveCamera,
-      initialTime: targetTime,
-    });
-
     this.saveToCache();
     this.syncAllUi(true);
     this.callbacks.onDraftChanged(draft, this.isDirty(draft.id));
+    return true;
   }
 
   private findNearestKeyframeIndex(t: number): number {

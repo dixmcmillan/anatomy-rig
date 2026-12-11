@@ -55,4 +55,4 @@ let initViewer () =
     }
 ```
 
-For iframe / Tauri / WebView shells where Fable runs outside the viewer DOM, host the built `viewer/dist/` bundle in the frame and connect via `attachPostMessageBridge`.
+For iframe / Tauri / WebView shells where Fable runs outside the viewer DOM, host the built `viewer/dist/` bundle in the frame and connect via `attachPostMessageBridge`. Because `attachPostMessageBridge` defaults to same-origin (`window.location.origin`), cross-origin hosts must pass an explicit `allowedOrigins` list (or `"*"` only when explicitly opting into wildcard access).

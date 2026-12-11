@@ -1,0 +1,709 @@
+export type CameraPreset =
+  | "three_quarter"
+  | "front"
+  | "side_right"
+  | "side_left"
+  | "back"
+  | "top";
+
+export const CAMERA_PRESET_IDS: readonly CameraPreset[] = [
+  "three_quarter",
+  "front",
+  "side_right",
+  "side_left",
+  "back",
+  "top",
+] as const;
+
+export type MotionCategory =
+  | "strength"
+  | "cars"
+  | "pails_rails"
+  | "mobility"
+  | "locomotion"
+  | "articulation";
+
+export const MOTION_CATEGORIES: readonly MotionCategory[] = [
+  "strength",
+  "cars",
+  "pails_rails",
+  "mobility",
+  "locomotion",
+  "articulation",
+] as const;
+
+export type MotionDifficulty = "foundational" | "intermediate" | "advanced";
+
+export const MOTION_DIFFICULTIES: readonly MotionDifficulty[] = [
+  "foundational",
+  "intermediate",
+  "advanced",
+] as const;
+
+export type MotionProp = "none" | "barbell" | "trx";
+
+export const MOTION_PROPS: readonly MotionProp[] = ["none", "barbell", "trx"] as const;
+
+export type GroundContactMode =
+  | "none"
+  | "both_feet"
+  | "left_foot"
+  | "right_foot"
+  | "floor"
+  | "hands_and_feet";
+
+const GROUND_CONTACT_MODES: readonly GroundContactMode[] = [
+  "none",
+  "both_feet",
+  "left_foot",
+  "right_foot",
+  "floor",
+  "hands_and_feet",
+] as const;
+
+export type FloorPinId =
+  | "sit_bones"
+  | "foot_L"
+  | "foot_R"
+  | "heel_L"
+  | "heel_R"
+  | "shin_L"
+  | "shin_R"
+  | "hand_L"
+  | "hand_R";
+
+export type ApparatusKind = "bench" | "box" | "wall" | "bar" | "slant_board" | "yoga_block";
+
+export type AccessoryKind =
+  | "dumbbell"
+  | "kettlebell"
+  | "yoga_block"
+  | "indian_club"
+  | "thigh_band"
+  | "dowel";
+
+export type AccessoryAttach =
+  | "hand_L"
+  | "hand_R"
+  | "both_hands"
+  | "between_hands"
+  | "between_knees"
+  | "thighs";
+
+export interface AccessorySpec {
+  kind: AccessoryKind;
+  attach: AccessoryAttach;
+}
+
+export interface ApparatusSpec {
+  id: string;
+  kind: ApparatusKind;
+  position_m?: [number, number, number];
+  size_m?: [number, number, number];
+  yaw_deg?: number;
+  slope_deg?: number;
+}
+
+export type SurfacePinEffector =
+  | "sit_bones"
+  | "foot_L"
+  | "foot_R"
+  | "heel_L"
+  | "heel_R"
+  | "shin_L"
+  | "shin_R"
+  | "hand_L"
+  | "hand_R"
+  | "elbow_L"
+  | "elbow_R";
+
+export type SurfacePinContact =
+  | "sole"
+  | "instep"
+  | "heel"
+  | "shin"
+  | "palm"
+  | "grip"
+  | "elbow"
+  | "sit";
+
+export interface SurfacePinSpec {
+  effector: SurfacePinEffector;
+  surface: string;
+  contact?: SurfacePinContact;
+  offset_m?: [number, number, number];
+  weight?: number;
+}
+
+export type SelfPinEffector = "hand_L" | "hand_R" | "elbow_L" | "elbow_R";
+
+export type SelfPinTarget =
+  | "hand_L"
+  | "hand_R"
+  | "forearm_L"
+  | "forearm_R"
+  | "foot_L"
+  | "foot_R"
+  | "ankle_L"
+  | "ankle_R"
+  | "shin_L"
+  | "shin_R"
+  | "knee_L"
+  | "knee_R"
+  | "thigh_L"
+  | "thigh_R"
+  | "hip_L"
+  | "hip_R"
+  | "chest"
+  | "occiput";
+
+export type SelfPinMode = "grab" | "palm" | "touch";
+
+export interface SelfPinSpec {
+  effector: SelfPinEffector;
+  target: SelfPinTarget;
+  mode?: SelfPinMode;
+  offset_m?: [number, number, number];
+  weight?: number;
+}
+
+export type EasingMode = "smooth" | "linear" | "ease_in" | "ease_out";
+
+export interface MuscleZoneSpec {
+  id: string;
+  label: string;
+  group?: string;
+  bone: string;
+  material: string;
+}
+
+export interface MuscleActivation {
+  primary: string[];
+  secondary: string[];
+}
+
+export interface MotionPhase {
+  t: number;
+  label: string;
+  cue: string;
+  easing?: EasingMode;
+  pelvis_offset_m?: [number, number, number];
+  floor_pins?: FloorPinId[];
+  self_pins?: SelfPinSpec[];
+  surface_pins?: SurfacePinSpec[];
+  active_muscles: MuscleActivation;
+  dofs?: Record<string, number>;
+}
+
+export interface MotionEntry {
+  id: string;
+  name: string;
+  description: string;
+  glb: string;
+  fps: number;
+  duration_s: number;
+  loop: boolean;
+  ground_contact?: GroundContactMode | string;
+  floor_pins?: FloorPinId[];
+  self_pins?: SelfPinSpec[];
+  apparatus?: ApparatusSpec[];
+  surface_pins?: SurfacePinSpec[];
+  accessories?: AccessorySpec[];
+  category?: MotionCategory;
+  equipment?: string[];
+  focus?: string[];
+  difficulty?: MotionDifficulty;
+  tags?: string[];
+  prop?: MotionProp;
+  recommended_views: CameraPreset[];
+  muscles: MuscleActivation;
+  phases: MotionPhase[];
+}
+
+export interface MotionManifest {
+  schema_version: string;
+  base_figure: string;
+  muscle_mask?: string;
+  muscle_zones: MuscleZoneSpec[];
+  motions: MotionEntry[];
+}
+
+export interface LoopRange {
+  start: number;
+  end: number;
+  label?: string;
+}
+
+export type ViewerThemePreset = "dark" | "light" | "style-a2";
+
+export interface ViewerThemePalette {
+  id: "dark" | "style-a2";
+  backdrop: string | null;
+  bodyClay: string;
+  jointBand: string | null;
+  primaryMuscle: string;
+  secondaryMuscle: string;
+  floor: string;
+  gridPrimary: string;
+  gridSecondary: string;
+}
+
+export const VIEWER_THEME_PALETTES: Record<"dark" | "style-a2", ViewerThemePalette> = {
+  dark: {
+    id: "dark",
+    backdrop: null,
+    bodyClay: "#b5aba6",
+    jointBand: null,
+    primaryMuscle: "#f96348",
+    secondaryMuscle: "#f5b642",
+    floor: "#141a24",
+    gridPrimary: "#2d3a4f",
+    gridSecondary: "#1c2433",
+  },
+  "style-a2": {
+    id: "style-a2",
+    backdrop: "#f5f6f8",
+    bodyClay: "#beb6ac",
+    jointBand: "#2a313d",
+    primaryMuscle: "#2850c8",
+    secondaryMuscle: "#6d8fe0",
+    floor: "#eceff3",
+    gridPrimary: "#cfd6e0",
+    gridSecondary: "#dfe4ec",
+  },
+};
+
+export function resolveViewerThemePalette(theme?: ViewerThemePreset): ViewerThemePalette {
+  if (theme === "light" || theme === "style-a2") {
+    return VIEWER_THEME_PALETTES["style-a2"];
+  }
+  return VIEWER_THEME_PALETTES.dark;
+}
+
+export const MOTION_SLUG_PATTERN = /^[a-z0-9-]+$/;
+
+const CAMERA_PRESET_SET = new Set<string>(CAMERA_PRESET_IDS);
+const CATEGORY_SET = new Set<string>(MOTION_CATEGORIES);
+const DIFFICULTY_SET = new Set<string>(MOTION_DIFFICULTIES);
+const PROP_SET = new Set<string>(MOTION_PROPS);
+const GROUND_CONTACT_SET = new Set<string>(GROUND_CONTACT_MODES);
+const APPARATUS_KINDS = new Set<string>(["bench", "box", "wall", "bar", "slant_board", "yoga_block"]);
+const ACCESSORY_KINDS = new Set<string>([
+  "dumbbell",
+  "kettlebell",
+  "yoga_block",
+  "indian_club",
+  "thigh_band",
+  "dowel",
+]);
+const ACCESSORY_ATTACHES = new Set<string>([
+  "hand_L",
+  "hand_R",
+  "both_hands",
+  "between_hands",
+  "between_knees",
+  "thighs",
+]);
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+export function isMotionSlug(value: unknown): value is string {
+  return typeof value === "string" && MOTION_SLUG_PATTERN.test(value);
+}
+
+export function isCameraPreset(value: unknown): value is CameraPreset {
+  return typeof value === "string" && CAMERA_PRESET_SET.has(value);
+}
+
+function hasControlChars(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) return true;
+  }
+  return false;
+}
+
+function isSafeRelativeAssetPath(value: unknown): value is string {
+  if (!isNonEmptyString(value)) return false;
+  if (value.trim() !== value || /\s/.test(value) || hasControlChars(value)) return false;
+  if (value.includes("%") || value.includes("\\") || value.includes("?") || value.includes("#")) return false;
+  if (value.startsWith("/")) return false;
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) return false;
+  const segments = value.split("/");
+  return segments.every((seg) => seg.length > 0 && seg !== "." && seg !== "..");
+}
+
+function isFiniteVector3(value: unknown, positiveOnly = false): value is [number, number, number] {
+  if (!Array.isArray(value) || value.length !== 3) return false;
+  return value.every((item) => isFiniteNumber(item) && (!positiveOnly || item > 0));
+}
+
+function validateMuscleActivation(
+  raw: unknown,
+  ctx: string,
+  validMuscleIds: Set<string>,
+  errors: string[]
+): void {
+  if (!isPlainObject(raw)) {
+    errors.push(`${ctx}: must be an object with primary and secondary arrays`);
+    return;
+  }
+  for (const tier of ["primary", "secondary"] as const) {
+    const arr = raw[tier];
+    if (!Array.isArray(arr)) {
+      errors.push(`${ctx}.${tier}: must be an array`);
+      continue;
+    }
+    for (let i = 0; i < arr.length; i++) {
+      const id = arr[i];
+      if (!isNonEmptyString(id)) {
+        errors.push(`${ctx}.${tier}[${i}]: must be a non-empty string`);
+      } else if (!validMuscleIds.has(id)) {
+        errors.push(`${ctx}.${tier}[${i}]: unknown muscle zone '${id}'`);
+      }
+    }
+  }
+}
+
+export type ManifestValidationResult =
+  | { ok: true; manifest: MotionManifest }
+  | { ok: false; errors: string[] };
+
+export function validateMotionManifest(input: unknown): ManifestValidationResult {
+  const errors: string[] = [];
+  if (!isPlainObject(input)) {
+    return { ok: false, errors: ["manifest: root value must be an object"] };
+  }
+
+  if (!isNonEmptyString(input.schema_version)) {
+    errors.push("manifest.schema_version: must be a non-empty string");
+  }
+  if (!isSafeRelativeAssetPath(input.base_figure)) {
+    errors.push("manifest.base_figure: must be a safe relative asset path");
+  }
+  if (input.muscle_mask !== undefined && !isSafeRelativeAssetPath(input.muscle_mask)) {
+    errors.push("manifest.muscle_mask: must be a safe relative asset path");
+  }
+
+  const validMuscleIds = new Set<string>();
+  if (!Array.isArray(input.muscle_zones)) {
+    errors.push("manifest.muscle_zones: must be an array");
+  } else {
+    input.muscle_zones.forEach((zone, idx) => {
+      const ctx = `manifest.muscle_zones[${idx}]`;
+      if (!isPlainObject(zone)) {
+        errors.push(`${ctx}: must be an object`);
+        return;
+      }
+      if (!isNonEmptyString(zone.id)) {
+        errors.push(`${ctx}.id: must be a non-empty string`);
+      } else if (validMuscleIds.has(zone.id)) {
+        errors.push(`${ctx}.id: duplicate muscle zone '${zone.id}'`);
+      } else {
+        validMuscleIds.add(zone.id);
+      }
+      if (!isNonEmptyString(zone.label)) {
+        errors.push(`${ctx}.label: must be a non-empty string`);
+      }
+      if (zone.group !== undefined && !isNonEmptyString(zone.group)) {
+        errors.push(`${ctx}.group: must be a non-empty string`);
+      }
+      if (!isNonEmptyString(zone.bone)) {
+        errors.push(`${ctx}.bone: must be a non-empty string`);
+      }
+      if (!isNonEmptyString(zone.material)) {
+        errors.push(`${ctx}.material: must be a non-empty string`);
+      }
+    });
+  }
+
+  const seenMotionIds = new Set<string>();
+  if (!Array.isArray(input.motions)) {
+    errors.push("manifest.motions: must be an array");
+  } else {
+    input.motions.forEach((motion, idx) => {
+      const ctx = `manifest.motions[${idx}]`;
+      if (!isPlainObject(motion)) {
+        errors.push(`${ctx}: must be an object`);
+        return;
+      }
+
+      if (!isMotionSlug(motion.id)) {
+        errors.push(`${ctx}.id: must match ${MOTION_SLUG_PATTERN}`);
+      } else if (seenMotionIds.has(motion.id)) {
+        errors.push(`${ctx}.id: duplicate motion id '${motion.id}'`);
+      } else {
+        seenMotionIds.add(motion.id);
+      }
+
+      if (!isNonEmptyString(motion.name)) {
+        errors.push(`${ctx}.name: must be a non-empty string`);
+      }
+      if (typeof motion.description !== "string") {
+        errors.push(`${ctx}.description: must be a string`);
+      }
+      if (!isSafeRelativeAssetPath(motion.glb)) {
+        errors.push(`${ctx}.glb: must be a safe relative asset path`);
+      }
+      if (typeof motion.fps !== "number" || !Number.isInteger(motion.fps) || motion.fps < 12 || motion.fps > 120) {
+        errors.push(`${ctx}.fps: must be an integer between 12 and 120`);
+      }
+      const durationValid = isFiniteNumber(motion.duration_s) && motion.duration_s > 0;
+      if (!durationValid) {
+        errors.push(`${ctx}.duration_s: must be a finite number > 0`);
+      }
+      if (typeof motion.loop !== "boolean") {
+        errors.push(`${ctx}.loop: must be a boolean`);
+      }
+      if (
+        motion.ground_contact !== undefined &&
+        (typeof motion.ground_contact !== "string" || !GROUND_CONTACT_SET.has(motion.ground_contact))
+      ) {
+        errors.push(`${ctx}.ground_contact: invalid ground contact mode`);
+      }
+      if (motion.category !== undefined && (typeof motion.category !== "string" || !CATEGORY_SET.has(motion.category))) {
+        errors.push(`${ctx}.category: invalid category`);
+      }
+      if (
+        motion.difficulty !== undefined &&
+        (typeof motion.difficulty !== "string" || !DIFFICULTY_SET.has(motion.difficulty))
+      ) {
+        errors.push(`${ctx}.difficulty: invalid difficulty`);
+      }
+      if (motion.prop !== undefined && (typeof motion.prop !== "string" || !PROP_SET.has(motion.prop))) {
+        errors.push(`${ctx}.prop: invalid prop`);
+      }
+      for (const listField of ["equipment", "focus", "tags"] as const) {
+        const listVal = motion[listField];
+        if (listVal !== undefined) {
+          if (!Array.isArray(listVal) || !listVal.every((item) => isNonEmptyString(item))) {
+            errors.push(`${ctx}.${listField}: must be an array of non-empty strings`);
+          }
+        }
+      }
+      if (motion.apparatus !== undefined) {
+        if (!Array.isArray(motion.apparatus)) {
+          errors.push(`${ctx}.apparatus: must be an array`);
+        } else {
+          motion.apparatus.forEach((app, appIdx) => {
+            const aCtx = `${ctx}.apparatus[${appIdx}]`;
+            if (!isPlainObject(app) || !isNonEmptyString(app.id) || typeof app.kind !== "string" || !APPARATUS_KINDS.has(app.kind)) {
+              errors.push(`${aCtx}: invalid apparatus entry`);
+              return;
+            }
+            if (app.position_m !== undefined && !isFiniteVector3(app.position_m)) {
+              errors.push(`${aCtx}.position_m: must be a 3-number tuple`);
+            }
+            if (app.size_m !== undefined && !isFiniteVector3(app.size_m, true)) {
+              errors.push(`${aCtx}.size_m: must be a 3-positive-number tuple`);
+            }
+            if (app.yaw_deg !== undefined && (!isFiniteNumber(app.yaw_deg) || app.yaw_deg < -180 || app.yaw_deg > 180)) {
+              errors.push(`${aCtx}.yaw_deg: must be within [-180, 180]`);
+            }
+            if (app.slope_deg !== undefined && (!isFiniteNumber(app.slope_deg) || app.slope_deg < 5 || app.slope_deg > 45)) {
+              errors.push(`${aCtx}.slope_deg: must be within [5, 45]`);
+            }
+          });
+        }
+      }
+      if (motion.accessories !== undefined) {
+        if (!Array.isArray(motion.accessories)) {
+          errors.push(`${ctx}.accessories: must be an array`);
+        } else {
+          motion.accessories.forEach((acc, accIdx) => {
+            if (
+              !isPlainObject(acc) ||
+              typeof acc.kind !== "string" ||
+              !ACCESSORY_KINDS.has(acc.kind) ||
+              typeof acc.attach !== "string" ||
+              !ACCESSORY_ATTACHES.has(acc.attach)
+            ) {
+              errors.push(`${ctx}.accessories[${accIdx}]: invalid accessory entry`);
+            }
+          });
+        }
+      }
+
+      if (!Array.isArray(motion.recommended_views) || !motion.recommended_views.every((v) => isCameraPreset(v))) {
+        errors.push(`${ctx}.recommended_views: must be an array of valid camera presets`);
+      }
+
+      validateMuscleActivation(motion.muscles, `${ctx}.muscles`, validMuscleIds, errors);
+
+      if (!Array.isArray(motion.phases) || motion.phases.length === 0) {
+        errors.push(`${ctx}.phases: must be a non-empty array`);
+      } else {
+        let prevT = -Infinity;
+        motion.phases.forEach((phase, pIdx) => {
+          const pCtx = `${ctx}.phases[${pIdx}]`;
+          if (!isPlainObject(phase)) {
+            errors.push(`${pCtx}: must be an object`);
+            return;
+          }
+          if (!isFiniteNumber(phase.t) || phase.t < 0 || (durationValid && phase.t > (motion.duration_s as number) + 1e-6)) {
+            errors.push(`${pCtx}.t: must be within [0, duration_s]`);
+          } else if (phase.t <= prevT) {
+            errors.push(`${pCtx}.t: must strictly increase`);
+          } else {
+            prevT = phase.t;
+          }
+          if (typeof phase.label !== "string") {
+            errors.push(`${pCtx}.label: must be a string`);
+          }
+          if (typeof phase.cue !== "string") {
+            errors.push(`${pCtx}.cue: must be a string`);
+          }
+          validateMuscleActivation(phase.active_muscles, `${pCtx}.active_muscles`, validMuscleIds, errors);
+          if (phase.dofs !== undefined) {
+            if (!isPlainObject(phase.dofs) || !Object.values(phase.dofs).every((v) => isFiniteNumber(v))) {
+              errors.push(`${pCtx}.dofs: must be a map of finite numbers when present`);
+            }
+          }
+        });
+      }
+    });
+  }
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+  return { ok: true, manifest: input as unknown as MotionManifest };
+}
+
+export function parseMotionManifest(input: unknown): MotionManifest {
+  const result = validateMotionManifest(input);
+  if (!result.ok) {
+    throw new Error(`Invalid motion manifest:\n- ${result.errors.join("\n- ")}`);
+  }
+  return result.manifest;
+}
+
+export function resolveAssetUrl(assetBaseUrl: string, relativePath: string): string {
+  if (!isSafeRelativeAssetPath(relativePath)) {
+    throw new Error(`Invalid relative asset path: ${String(relativePath)}`);
+  }
+  if (typeof assetBaseUrl !== "string") {
+    throw new Error(`Invalid assetBaseUrl: ${String(assetBaseUrl)}`);
+  }
+  const trimmedBase = assetBaseUrl.trim();
+  if (hasControlChars(trimmedBase) || trimmedBase.includes("\\") || trimmedBase.includes("?") || trimmedBase.includes("#")) {
+    throw new Error(`Invalid assetBaseUrl: ${assetBaseUrl}`);
+  }
+  if (trimmedBase.startsWith("//")) {
+    throw new Error(`Protocol-relative assetBaseUrl is not allowed: ${assetBaseUrl}`);
+  }
+
+  const SYNTHETIC_ORIGIN = "https://anatomy-rig.invalid";
+  const isAbsoluteUrl = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmedBase);
+  if (isAbsoluteUrl) {
+    let parsedBase: URL;
+    try {
+      parsedBase = new URL(trimmedBase);
+    } catch {
+      throw new Error(`Malformed assetBaseUrl: ${assetBaseUrl}`);
+    }
+    if (parsedBase.origin === "null" || (parsedBase.protocol !== "http:" && parsedBase.protocol !== "https:")) {
+      throw new Error(`Unsupported assetBaseUrl protocol: ${assetBaseUrl}`);
+    }
+    const basePathname = parsedBase.pathname.endsWith("/") ? parsedBase.pathname : `${parsedBase.pathname}/`;
+    const baseDirUrl = new URL(`${parsedBase.origin}${basePathname}`);
+    const resolved = new URL(relativePath, baseDirUrl);
+    if (resolved.origin !== baseDirUrl.origin || !resolved.pathname.startsWith(baseDirUrl.pathname)) {
+      throw new Error(`Resolved asset URL escapes assetBaseUrl: ${relativePath}`);
+    }
+    return resolved.href;
+  }
+
+  if (!trimmedBase) {
+    const resolved = new URL(relativePath, `${SYNTHETIC_ORIGIN}/`);
+    if (resolved.origin !== SYNTHETIC_ORIGIN || !resolved.pathname.startsWith("/")) {
+      throw new Error(`Resolved asset path escapes root: ${relativePath}`);
+    }
+    return relativePath;
+  }
+
+  const isRootRelative = trimmedBase.startsWith("/");
+  const baseHref = isRootRelative ? `${SYNTHETIC_ORIGIN}${trimmedBase}` : `${SYNTHETIC_ORIGIN}/${trimmedBase}`;
+  const baseWithSlash = baseHref.endsWith("/") ? baseHref : `${baseHref}/`;
+  const baseDirUrl = new URL(baseWithSlash);
+  const resolved = new URL(relativePath, baseDirUrl);
+  if (resolved.origin !== SYNTHETIC_ORIGIN || !resolved.pathname.startsWith(baseDirUrl.pathname)) {
+    throw new Error(`Resolved asset path escapes assetBaseUrl: ${relativePath}`);
+  }
+  return isRootRelative ? resolved.pathname : resolved.pathname.slice(1);
+}
+
+export interface MotionRegistry {
+  readonly manifest: MotionManifest;
+  getMotion(id: string): MotionEntry | undefined;
+  hasMotion(id: string): boolean;
+  listMotions(): readonly MotionEntry[];
+  listMotionIds(): string[];
+  getMuscleZone(id: string): MuscleZoneSpec | undefined;
+  hasMuscleZone(id: string): boolean;
+  resolveAssetUrl(assetBaseUrl: string, relativePath: string): string;
+  resolveMotionGlbUrl(assetBaseUrl: string, motionId: string): string;
+  resolveMuscleMaskUrl(assetBaseUrl: string): string | null;
+}
+
+export function createMotionRegistry(manifest: MotionManifest): MotionRegistry {
+  const motionsById = new Map<string, MotionEntry>();
+  for (const entry of manifest.motions) {
+    motionsById.set(entry.id, entry);
+  }
+  const zonesById = new Map<string, MuscleZoneSpec>();
+  for (const zone of manifest.muscle_zones) {
+    zonesById.set(zone.id, zone);
+  }
+
+  return {
+    manifest,
+    getMotion: (id: string) => motionsById.get(id),
+    hasMotion: (id: string) => motionsById.has(id),
+    listMotions: () => manifest.motions,
+    listMotionIds: () => manifest.motions.map((m) => m.id),
+    getMuscleZone: (id: string) => zonesById.get(id),
+    hasMuscleZone: (id: string) => zonesById.has(id),
+    resolveAssetUrl: (assetBaseUrl: string, relativePath: string) =>
+      resolveAssetUrl(assetBaseUrl, relativePath),
+    resolveMotionGlbUrl: (assetBaseUrl: string, motionId: string) => {
+      const entry = motionsById.get(motionId);
+      if (!entry) {
+        throw new Error(`Unknown motion id: ${motionId}`);
+      }
+      return resolveAssetUrl(assetBaseUrl, entry.glb);
+    },
+    resolveMuscleMaskUrl: (assetBaseUrl: string) =>
+      manifest.muscle_mask ? resolveAssetUrl(assetBaseUrl, manifest.muscle_mask) : null,
+  };
+}
+
+export function parseMotionRegistry(input: unknown): MotionRegistry {
+  return createMotionRegistry(parseMotionManifest(input));
+}
+
+export async function fetchMotionManifest(
+  manifestUrl: string,
+  fetchImpl?: typeof fetch
+): Promise<MotionManifest> {
+  const fetcher = fetchImpl ?? (typeof globalThis.fetch === "function" ? globalThis.fetch : undefined);
+  if (!fetcher) {
+    throw new Error("No fetch implementation available");
+  }
+  const res = await fetcher(manifestUrl);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch manifest (${res.status}): ${manifestUrl}`);
+  }
+  const raw: unknown = await res.json();
+  return parseMotionManifest(raw);
+}

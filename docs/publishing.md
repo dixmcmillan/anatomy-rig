@@ -1,0 +1,144 @@
+# Packaging & Static Asset Publishing Runbook
+
+`anatomy-rig` ships two versioned artifacts consumed by downstream applications (such as Coach OS):
+
+1. **npm package (`anatomy-rig-viewer`)** — built from [`viewer/`](../viewer/package.json), exposing:
+   - `anatomy-rig-viewer` (`MovementViewer`, `mountMovementViewer`, `attachPostMessageBridge`, `RigSolver`, and types) with `three` and `@types/three` (`>=0.175.0 <0.190.0`, tested on `0.186.x`) as optional peer dependencies. TypeScript consumers importing `anatomy-rig-viewer` should install `@types/three` alongside `three`; `"anatomy-rig-viewer/registry"` requires neither.
+   - `anatomy-rig-viewer/registry` — a zero-`three`, browser-free ESM entry point (`validateMotionManifest`, `parseMotionManifest`, `createMotionRegistry`, `resolveAssetUrl`, `resolveViewerThemePalette`) safe for Cloudflare Worker / Node SSR.
+2. **Static 3D asset bundle (`dist/`)** — compiled by Blender (`make build`):
+   - `base-figure.glb`
+   - `muscle-mask.png`
+   - `motions/*.glb`
+   - `motions/manifest.json` (slim runtime manifest retaining metadata, `recommended_views`, `muscles`, and `phases[].{t,label,cue,active_muscles}` while stripping authoring `dofs` and per-keyframe constraint specs).
+
+---
+
+## 1. Local Build & Pre-Release Verification
+
+Run the full validation, Blender build, parity, library build, and dry-run checks before publishing:
+
+```bash
+make validate
+python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+make build
+make test
+cd viewer && npm run build && npm run build:lib && npm test && cd ..
+make test-parity
+make publish-assets-dry-run
+```
+
+Inspect the npm tarball contents without publishing:
+
+```bash
+cd viewer && npm pack --dry-run
+```
+
+Confirm `package.json`, `LICENSE`, and `dist-lib/{index.js,index.d.ts,registry.js,registry.d.ts}` are present and `"private"` is absent.
+
+---
+
+## 2. Publishing `anatomy-rig-viewer` to npmjs.org
+
+1. Bump `viewer/package.json` `"version"` (and commit + tag if releasing a new version).
+2. Rebuild and test:
+   ```bash
+   cd viewer
+   npm ci
+   npm run build:lib
+   npm test
+   ```
+3. Publish to npm (requires `npm login` or `NPM_TOKEN`):
+   ```bash
+   npm publish --access public
+   ```
+
+---
+
+## 3. Cloudflare R2 Provisioning & Versioned Asset Upload
+
+### One-Time Bucket Setup
+
+1. Create a public R2 bucket (for example `anatomy-rig-assets`):
+   ```bash
+   npx wrangler r2 bucket create anatomy-rig-assets
+   ```
+2. Enable public access on the bucket via either a custom domain (recommended, e.g. `https://assets.example.com`) or an `r2.dev` public URL in the Cloudflare dashboard.
+3. Apply the CORS policy in [`config/r2-cors.json`](../config/r2-cors.json) (allows `GET` and `HEAD` for `.json`, `.glb`, and `.png` fetched by `fetch()`, `GLTFLoader`, and WebGL `TextureLoader`):
+   ```bash
+   npx wrangler r2 bucket cors set anatomy-rig-assets --file config/r2-cors.json
+   npx wrangler r2 bucket cors list anatomy-rig-assets
+   ```
+   > **Note**: In `config/r2-cors.json`, `origins` defaults to `["*"]` for open public consumption. Restrict `allowed.origins` to specific host origins if hosting a private bucket.
+
+### Single-Command Versioned Publish
+
+After `make build` regenerates `dist/`:
+
+```bash
+# Dry run first (validates slim manifest, GLB/PNG headers, CORS JSON, and prints plan)
+R2_BUCKET=anatomy-rig-assets make publish-assets-dry-run
+
+# Live upload to /v<version>/... (immutable 1-year cache) + /latest/... (5-min cache)
+R2_BUCKET=anatomy-rig-assets make publish-assets
+```
+
+Available flags on [`scripts/publish_r2_assets.mjs`](../scripts/publish_r2_assets.mjs):
+
+- `--version <semver>` — override version prefix (defaults to `viewer/package.json` `version`).
+- `--bucket <name>` — target R2 bucket (or `R2_BUCKET` env var).
+- `--latest-prefix <name>` — alias prefix alongside `v<version>` (defaults to `latest` or `R2_LATEST_PREFIX`).
+- `--no-latest` — upload only `/v<version>/...`.
+- `--alias-only` — promote the committed `/v<version>/...` objects directly from R2 into `--latest-prefix` (verifying bucket existence, slim manifest, and GLB/PNG headers) without reading local `dist/` or modifying immutable `v<version>/` keys. Cannot be combined with `--no-latest`.
+- `--cors-file <path>` / `--skip-cors` — customize or skip applying bucket CORS.
+- `--concurrency <1..16>` — parallel object upload workers (default `4`).
+- `--force` — allow overwriting an existing immutable `/v<version>/` release in R2 (normally blocked to protect 1-year `immutable` caches).
+- `--dry-run` — validate everything and print the plan without uploading.
+
+Each prefix uploads binary `.glb`/`.png` assets first and uploads `motions/manifest.json` last so readers never observe a manifest pointing to an un-uploaded clip. Binary `.blend` and authoring `rig-schema.json` files are excluded from the upload bundle.
+
+> **Sequential publishing note**: Because `wrangler r2 object put` does not expose S3 `If-None-Match` conditional writes, run releases sequentially (or serialize automated release jobs under a single GitHub Actions `concurrency:` group). The pre-upload `motions/manifest.json` check guards against accidental re-publishes of an existing release rather than concurrent multi-writer races.
+
+---
+
+## 4. Downstream Host Integration (Coach OS)
+
+Configure Coach OS with the versioned R2 base URL:
+
+```env
+ANATOMY_RIG_ASSET_BASE_URL=https://<your-r2-domain>/v0.1.0
+```
+
+- **SSR / Validation (no Three.js bundled in server chunks)**:
+  ```ts
+  import { createMotionRegistry, fetchMotionManifest, resolveAssetUrl } from "anatomy-rig-viewer/registry";
+  ```
+- **Client 3D Viewer (Style A2 light studio + poster snapshot)**:
+  ```ts
+  import { mountMovementViewer } from "anatomy-rig-viewer";
+
+  const { viewer } = await mountMovementViewer(container, {
+    manifestUrl: `${assetBaseUrl}/motions/manifest.json`,
+    assetBaseUrl,
+    initialMotion: "bodyweight-squat",
+    theme: "style-a2",
+  });
+
+  // Safe even with preserveDrawingBuffer: false (requires CORS headers on R2)
+  const posterBlob = await viewer.captureSnapshot({ width: 650, height: 800, mimeType: "image/png" });
+  ```
+- **Hardened iframe / WebView `postMessage` bridge**:
+  ```ts
+  import { attachPostMessageBridge } from "anatomy-rig-viewer";
+
+  const detach = attachPostMessageBridge(viewer, {
+    allowedOrigins: ["https://coach.example.com"],
+    targetOrigin: "https://coach.example.com",
+  });
+  ```
+  By default, `attachPostMessageBridge` restricts incoming messages to `targetOrigin` (if concrete) or `window.location.origin` (never `"*"` unless explicitly configured with `allowedOrigins: "*"`).
+
+---
+
+## 5. License & Surface-Mesh Attribution
+
+All code, schemas, scripts, and `anatomy-rig-viewer` sources are MIT-licensed ([`LICENSE`](../LICENSE)). The bundled `base-figure.glb` mannequin derives from **MPFB2 / MakeHuman** (**CC0 1.0 Public Domain**). Any future upgrades incorporating **Z-Anatomy / BodyParts3D** meshes must retain **CC BY-SA 4.0** attribution on derivative 3D assets.

@@ -3,103 +3,54 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
+  resolveAssetUrl,
+  resolveViewerThemePalette,
+  type CameraPreset,
+  type LoopRange,
+  type MotionCategory,
+  type MotionDifficulty,
+  type MotionEntry,
+  type MotionManifest,
+  type MotionPhase,
+  type MotionProp,
+  type MuscleActivation,
+  type MuscleZoneSpec,
+  type ViewerThemePalette,
+  type ViewerThemePreset,
+} from "./registry.js";
+import {
   RigSolver,
   type AccessorySpec,
-  type ApparatusSpec,
-  type EasingMode,
-  type FloorPinId,
   type MotionAnchors,
   type MotionDocument,
   type PoseDiagnostics,
   type RigSchema,
   type SampledPose,
-  type SelfPinSpec,
-  type SurfacePinSpec,
-} from "./solver";
+} from "./solver.js";
 
-export type CameraPreset =
-  | "three_quarter"
-  | "front"
-  | "side_right"
-  | "side_left"
-  | "back"
-  | "top";
+export type {
+  CameraPreset,
+  LoopRange,
+  MotionCategory,
+  MotionDifficulty,
+  MotionEntry,
+  MotionManifest,
+  MotionPhase,
+  MotionProp,
+  MuscleActivation,
+  MuscleZoneSpec,
+  ViewerThemePalette,
+  ViewerThemePreset,
+};
 
-export interface MuscleZoneSpec {
-  id: string;
-  label: string;
-  group?: string;
-  bone: string;
-  material: string;
-}
-
-export interface MuscleActivation {
-  primary: string[];
-  secondary: string[];
-}
-
-export interface MotionPhase {
-  t: number;
-  label: string;
-  cue: string;
-  easing?: EasingMode;
-  pelvis_offset_m?: [number, number, number];
-  floor_pins?: FloorPinId[];
-  self_pins?: SelfPinSpec[];
-  surface_pins?: SurfacePinSpec[];
-  active_muscles: MuscleActivation;
-  dofs: Record<string, number>;
-}
-
-export type MotionCategory =
-  | "strength"
-  | "cars"
-  | "pails_rails"
-  | "mobility"
-  | "locomotion"
-  | "articulation";
-
-export type MotionDifficulty = "foundational" | "intermediate" | "advanced";
-
-export type MotionProp = "none" | "barbell" | "trx";
-
-export interface MotionEntry {
-  id: string;
-  name: string;
-  description: string;
-  glb: string;
-  fps: number;
-  duration_s: number;
-  loop: boolean;
-  ground_contact?: string;
-  floor_pins?: FloorPinId[];
-  self_pins?: SelfPinSpec[];
-  apparatus?: ApparatusSpec[];
-  surface_pins?: SurfacePinSpec[];
-  accessories?: AccessorySpec[];
-  category?: MotionCategory;
-  equipment?: string[];
-  focus?: string[];
-  difficulty?: MotionDifficulty;
-  tags?: string[];
-  prop?: MotionProp;
-  recommended_views: CameraPreset[];
-  muscles: MuscleActivation;
-  phases: MotionPhase[];
-}
-
-export interface MotionManifest {
-  schema_version: string;
-  base_figure: string;
-  muscle_mask?: string;
-  muscle_zones: MuscleZoneSpec[];
-  motions: MotionEntry[];
-}
-
-export interface LoopRange {
-  start: number;
-  end: number;
-  label?: string;
+export interface CaptureSnapshotOptions {
+  mimeType?: "image/png" | "image/webp" | "image/jpeg";
+  quality?: number;
+  width?: number;
+  height?: number;
+  cameraPreset?: CameraPreset;
+  timeSeconds?: number;
+  backgroundColor?: string;
 }
 
 export interface FrameState {
@@ -119,6 +70,7 @@ export interface MovementViewerOptions {
   showGrid?: boolean;
   showProps?: boolean;
   backgroundColor?: string | number | null;
+  theme?: ViewerThemePreset;
   initialPreset?: CameraPreset;
   autoPlay?: boolean;
 }
@@ -133,8 +85,6 @@ const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; targ
 };
 
 const REST_MUSCLE_COLOR = new THREE.Color(0xb5aba6);
-const PRIMARY_MUSCLE_COLOR = new THREE.Color(0xf96348);
-const SECONDARY_MUSCLE_COLOR = new THREE.Color(0xf5b642);
 const BLACK = new THREE.Color(0x000000);
 const X_AXIS = new THREE.Vector3(1, 0, 0);
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
@@ -241,16 +191,40 @@ export class MovementViewer {
   private draftMotion: MotionDocument | null = null;
   private draftAnchors: MotionAnchors | null = null;
   private draftTime = 0;
+  private motionLoadSeq = 0;
   private lastDiagnostics: PoseDiagnostics | null = null;
   private muscleMaskTexture: THREE.Texture | null = null;
+  private fallbackMaskTexture: THREE.DataTexture;
+  private muscleMaskUniform: { value: THREE.Texture };
+  private muscleTexSizeUniform = { value: new THREE.Vector2(1024, 1024) };
+  private hasMuscleMaskUniform = { value: 0.0 };
   private muscleZoneIndex = new Map<string, number>();
   private muscleStateArray = new Float32Array(35);
   private muscleMaterials = new Map<string, THREE.MeshStandardMaterial>();
   private restMuscleColors = new Map<string, THREE.Color>();
+  private bodyShellMaterials: Array<{
+    material: THREE.MeshStandardMaterial;
+    baseColor: THREE.Color;
+    baseRoughness: number;
+  }> = [];
+  private primaryMuscleColor = new THREE.Color(0xf96348);
+  private secondaryMuscleColor = new THREE.Color(0xf5b642);
+  private jointBandColor = new THREE.Color(0x2a313d);
+  private restClayColor = new THREE.Color(0xb5aba6);
+  private jointBandUniform = { value: 0.0 };
+  private emissiveScaleUniform = { value: 1.0 };
+  private themePalette: ViewerThemePalette;
+  private explicitBackgroundColor: string | number | null | undefined;
   private envRenderTarget: THREE.WebGLRenderTarget | null = null;
+  private hemiLight: THREE.HemisphereLight | null = null;
+  private keyLight: THREE.DirectionalLight | null = null;
+  private contactLight: THREE.DirectionalLight | null = null;
+  private fillLight: THREE.DirectionalLight | null = null;
+  private rimLight: THREE.DirectionalLight | null = null;
   private floorMesh: THREE.Mesh | null = null;
   private shadowFloorMesh: THREE.Mesh | null = null;
   private gridHelper: THREE.GridHelper | null = null;
+  private gridVisible = true;
   private propGroup = new THREE.Group();
   private apparatusGroup = new THREE.Group();
   private apparatusKey = "";
@@ -290,12 +264,23 @@ export class MovementViewer {
   private targetLookAt: THREE.Vector3 | null = null;
   private frameListeners = new Set<(state: FrameState) => void>();
   private lastFrameState: FrameState | null = null;
+  private lastActivePrimary: string[] = [];
+  private lastActiveSecondary: string[] = [];
   private rafId = 0;
+  private disposed = false;
   private resizeObserver: ResizeObserver;
 
   constructor(container: HTMLElement, options: MovementViewerOptions = {}) {
     this.container = container;
     this.playing = options.autoPlay ?? true;
+    this.explicitBackgroundColor = options.backgroundColor;
+    this.themePalette = resolveViewerThemePalette(options.theme);
+    this.loader.setCrossOrigin("anonymous");
+    this.textureLoader.setCrossOrigin("anonymous");
+
+    this.fallbackMaskTexture = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1, THREE.RGBAFormat);
+    this.fallbackMaskTexture.needsUpdate = true;
+    this.muscleMaskUniform = { value: this.fallbackMaskTexture };
 
     this.scene = new THREE.Scene();
     if (options.backgroundColor != null) {
@@ -334,6 +319,7 @@ export class MovementViewer {
     this.setupStudioEnvironment();
     this.setupProps();
     this.scene.add(this.propGroup);
+    this.setTheme(options.theme ?? "dark");
     this.setFloorVisible(options.showFloor ?? true);
     this.setGridVisible(options.showGrid ?? true);
     this.setPropsVisible(options.showProps ?? true);
@@ -355,6 +341,7 @@ export class MovementViewer {
 
     const hemi = new THREE.HemisphereLight(0xdce6f7, 0x232936, 0.45);
     this.scene.add(hemi);
+    this.hemiLight = hemi;
 
     const keyLight = new THREE.DirectionalLight(0xfff6ec, 1.65);
     keyLight.position.set(2.6, 4.4, 3.0);
@@ -371,6 +358,7 @@ export class MovementViewer {
     keyLight.shadow.normalBias = 0.02;
     keyLight.shadow.radius = 3.5;
     this.scene.add(keyLight);
+    this.keyLight = keyLight;
 
     const contactLight = new THREE.DirectionalLight(0xffffff, 0.35);
     contactLight.position.set(0.0, 4.0, 0.15);
@@ -387,14 +375,17 @@ export class MovementViewer {
     contactLight.shadow.normalBias = 0.015;
     contactLight.shadow.radius = 5.0;
     this.scene.add(contactLight);
+    this.contactLight = contactLight;
 
     const fillLight = new THREE.DirectionalLight(0xb8d0f5, 0.55);
     fillLight.position.set(-2.8, 2.2, 1.8);
     this.scene.add(fillLight);
+    this.fillLight = fillLight;
 
     const rimLight = new THREE.DirectionalLight(0x8ab8ff, 0.95);
     rimLight.position.set(-1.8, 2.8, -3.0);
     this.scene.add(rimLight);
+    this.rimLight = rimLight;
 
     const floorGeo = new THREE.CircleGeometry(2.8, 64);
     const floorMat = new THREE.MeshStandardMaterial({
@@ -417,16 +408,114 @@ export class MovementViewer {
     this.scene.add(shadowFloor);
     this.shadowFloorMesh = shadowFloor;
 
-    const grid = new THREE.GridHelper(4.4, 16, 0x2d3a4f, 0x1c2433);
-    grid.material.transparent = true;
-    grid.material.opacity = 0.22;
+    this.rebuildGridHelper(0x2d3a4f, 0x1c2433, 0.22);
+  }
+
+  private rebuildGridHelper(primaryHex: number | string, secondaryHex: number | string, opacity: number): void {
+    if (this.gridHelper) {
+      this.scene.remove(this.gridHelper);
+      this.gridHelper.geometry.dispose();
+      const gm = this.gridHelper.material;
+      if (Array.isArray(gm)) gm.forEach((m) => m.dispose());
+      else gm.dispose();
+      this.gridHelper = null;
+    }
+    const grid = new THREE.GridHelper(4.4, 16, primaryHex, secondaryHex);
+    const gm = grid.material;
+    const mats = Array.isArray(gm) ? gm : [gm];
+    for (const m of mats) {
+      m.transparent = true;
+      m.opacity = opacity;
+    }
     grid.position.y = 0.0012;
+    grid.visible = this.gridVisible;
     this.scene.add(grid);
     this.gridHelper = grid;
   }
 
+  public getTheme(): "dark" | "style-a2" {
+    return this.themePalette.id;
+  }
+
+  public setTheme(theme: ViewerThemePreset): void {
+    const palette = resolveViewerThemePalette(theme);
+    this.themePalette = palette;
+    const isLight = palette.id === "style-a2";
+
+    if (this.explicitBackgroundColor !== undefined) {
+      this.scene.background =
+        this.explicitBackgroundColor != null ? new THREE.Color(this.explicitBackgroundColor) : null;
+    } else {
+      this.scene.background = palette.backdrop ? new THREE.Color(palette.backdrop) : null;
+    }
+
+    this.primaryMuscleColor.set(palette.primaryMuscle);
+    this.secondaryMuscleColor.set(palette.secondaryMuscle);
+    this.restClayColor.set(palette.bodyClay);
+    if (palette.jointBand) {
+      this.jointBandColor.set(palette.jointBand);
+    }
+    this.jointBandUniform.value = palette.jointBand ? 1.0 : 0.0;
+    this.emissiveScaleUniform.value = isLight ? 0.22 : 1.0;
+
+    for (const entry of this.bodyShellMaterials) {
+      if (isLight) {
+        entry.material.color.set(palette.bodyClay);
+        entry.material.roughness = 0.76;
+      } else {
+        entry.material.color.copy(entry.baseColor);
+        entry.material.roughness = entry.baseRoughness;
+      }
+      entry.material.needsUpdate = true;
+    }
+
+    if (this.hemiLight && this.keyLight && this.contactLight && this.fillLight && this.rimLight) {
+      if (isLight) {
+        this.scene.environmentIntensity = 0.55;
+        this.renderer.toneMappingExposure = 1.02;
+        this.hemiLight.color.set(0xffffff);
+        this.hemiLight.groundColor.set(0xd5dce6);
+        this.hemiLight.intensity = 0.95;
+        this.keyLight.color.set(0xfffaf4);
+        this.keyLight.intensity = 1.35;
+        this.contactLight.intensity = 0.30;
+        this.fillLight.color.set(0xdbe6f7);
+        this.fillLight.intensity = 0.60;
+        this.rimLight.color.set(0xeef4ff);
+        this.rimLight.intensity = 0.55;
+      } else {
+        this.scene.environmentIntensity = 0.45;
+        this.renderer.toneMappingExposure = 1.08;
+        this.hemiLight.color.set(0xdce6f7);
+        this.hemiLight.groundColor.set(0x232936);
+        this.hemiLight.intensity = 0.45;
+        this.keyLight.color.set(0xfff6ec);
+        this.keyLight.intensity = 1.65;
+        this.contactLight.intensity = 0.35;
+        this.fillLight.color.set(0xb8d0f5);
+        this.fillLight.intensity = 0.55;
+        this.rimLight.color.set(0x8ab8ff);
+        this.rimLight.intensity = 0.95;
+      }
+    }
+
+    if (this.floorMesh && this.floorMesh.material instanceof THREE.MeshStandardMaterial) {
+      this.floorMesh.material.color.set(palette.floor);
+      this.floorMesh.material.roughness = isLight ? 0.94 : 0.92;
+      this.floorMesh.material.metalness = isLight ? 0.0 : 0.04;
+      this.floorMesh.material.needsUpdate = true;
+    }
+    if (this.shadowFloorMesh && this.shadowFloorMesh.material instanceof THREE.ShadowMaterial) {
+      this.shadowFloorMesh.material.opacity = isLight ? 0.16 : 0.42;
+      this.shadowFloorMesh.material.needsUpdate = true;
+    }
+
+    this.rebuildGridHelper(palette.gridPrimary, palette.gridSecondary, isLight ? 0.45 : 0.22);
+    this.applyMuscleHighlights(this.lastActivePrimary, this.lastActiveSecondary);
+  }
+
   public async loadManifest(manifestUrl: string, assetBaseUrl = "/assets"): Promise<MotionManifest> {
-    this.assetBaseUrl = assetBaseUrl.replace(/\/$/, "");
+    this.assetBaseUrl = assetBaseUrl.trim();
     const res = await fetch(manifestUrl);
     if (!res.ok) {
       throw new Error(`Failed to fetch manifest (${res.status}): ${manifestUrl}`);
@@ -443,7 +532,8 @@ export class MovementViewer {
       this.muscleMaskTexture = null;
     }
     if (this.manifest.muscle_mask) {
-      const tex = await this.textureLoader.loadAsync(`${this.assetBaseUrl}/${this.manifest.muscle_mask}`);
+      const maskUrl = resolveAssetUrl(this.assetBaseUrl, this.manifest.muscle_mask);
+      const tex = await this.textureLoader.loadAsync(maskUrl);
       tex.flipY = false;
       tex.colorSpace = THREE.NoColorSpace;
       tex.minFilter = THREE.NearestFilter;
@@ -453,35 +543,91 @@ export class MovementViewer {
       tex.wrapT = THREE.ClampToEdgeWrapping;
       tex.needsUpdate = true;
       this.muscleMaskTexture = tex;
+      const texImg = tex.image as { width?: number; height?: number } | undefined;
+      this.muscleTexSizeUniform.value.set(texImg?.width || 1024, texImg?.height || 1024);
+      this.muscleMaskUniform.value = tex;
+      this.hasMuscleMaskUniform.value = 1.0;
+    } else {
+      this.muscleMaskUniform.value = this.fallbackMaskTexture;
+      this.hasMuscleMaskUniform.value = 0.0;
     }
 
     return this.manifest;
   }
 
-  private attachMuscleMaskShader(mat: THREE.MeshStandardMaterial, maskTex: THREE.Texture): void {
-    const texImg = maskTex.image as { width?: number; height?: number } | undefined;
-    const texSize = new THREE.Vector2(texImg?.width || 1024, texImg?.height || 1024);
+  private attachBodySurfaceShader(mat: THREE.MeshStandardMaterial): void {
+    if (!this.bodyShellMaterials.some((entry) => entry.material === mat)) {
+      this.bodyShellMaterials.push({
+        material: mat,
+        baseColor: mat.color.clone(),
+        baseRoughness: mat.roughness,
+      });
+    }
+    if (this.themePalette.id === "style-a2") {
+      mat.color.set(this.themePalette.bodyClay);
+      mat.roughness = 0.76;
+    }
+    if (mat.userData.__anatomyShaderAttached) {
+      mat.needsUpdate = true;
+      return;
+    }
+    mat.userData.__anatomyShaderAttached = true;
 
-    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v1";
+    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v2";
     mat.onBeforeCompile = (shader) => {
-      shader.uniforms.uMuscleMask = { value: maskTex };
-      shader.uniforms.uMuscleTexSize = { value: texSize };
+      shader.uniforms.uMuscleMask = this.muscleMaskUniform;
+      shader.uniforms.uMuscleTexSize = this.muscleTexSizeUniform;
+      shader.uniforms.uHasMuscleMask = this.hasMuscleMaskUniform;
       shader.uniforms.uMuscleState = { value: this.muscleStateArray };
-      shader.uniforms.uPrimaryColor = { value: PRIMARY_MUSCLE_COLOR };
-      shader.uniforms.uSecondaryColor = { value: SECONDARY_MUSCLE_COLOR };
+      shader.uniforms.uPrimaryColor = { value: this.primaryMuscleColor };
+      shader.uniforms.uSecondaryColor = { value: this.secondaryMuscleColor };
+      shader.uniforms.uJointBandColor = { value: this.jointBandColor };
+      shader.uniforms.uJointBandStrength = this.jointBandUniform;
+      shader.uniforms.uEmissiveScale = this.emissiveScaleUniform;
 
       shader.vertexShader = shader.vertexShader
-        .replace("#include <common>", "#include <common>\nvarying vec2 vMuscleUv;")
-        .replace("#include <uv_vertex>", "#include <uv_vertex>\nvMuscleUv = uv;");
+        .replace("#include <common>", "#include <common>\nvarying vec2 vMuscleUv;\nvarying vec3 vRestPos;")
+        .replace("#include <uv_vertex>", "#include <uv_vertex>\nvMuscleUv = uv;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRestPos = position;");
 
       const fragHeader = `
 #include <common>
 uniform sampler2D uMuscleMask;
 uniform vec2 uMuscleTexSize;
+uniform float uHasMuscleMask;
 uniform float uMuscleState[35];
 uniform vec3 uPrimaryColor;
 uniform vec3 uSecondaryColor;
+uniform vec3 uJointBandColor;
+uniform float uJointBandStrength;
+uniform float uEmissiveScale;
 varying vec2 vMuscleUv;
+varying vec3 vRestPos;
+
+float bandMask(float dist, float halfWidth, float feather) {
+  return 1.0 - smoothstep(halfWidth - feather, halfWidth + feather, abs(dist));
+}
+
+float evalJointBand(vec3 p) {
+  if (uJointBandStrength < 0.001) return 0.0;
+  float ax = abs(p.x);
+  float neckGate = 1.0 - smoothstep(0.078, 0.096, ax);
+  float neck = bandMask(p.y - 1.522, 0.009, 0.003) * neckGate;
+  float waistGate = 1.0 - smoothstep(0.165, 0.195, ax);
+  float waist = bandMask(p.y - 0.990, 0.011, 0.003) * waistGate;
+  vec2 elbowDir = normalize(vec2(0.165, -0.986));
+  float elbowDist = dot(vec2(ax, p.y) - vec2(0.2205, 1.1777), elbowDir);
+  float elbowGate = smoothstep(0.155, 0.175, ax);
+  float elbow = bandMask(elbowDist, 0.009, 0.003) * elbowGate;
+  vec2 wristDir = normalize(vec2(0.140, -0.990));
+  float wristDist = dot(vec2(ax, p.y) - vec2(0.2535, 0.9436), wristDir);
+  float wristGate = smoothstep(0.195, 0.215, ax);
+  float wrist = bandMask(wristDist, 0.008, 0.003) * wristGate;
+  float knee = bandMask(p.y - 0.474, 0.010, 0.003);
+  float ankle = bandMask(p.y - 0.088, 0.008, 0.003);
+  float band = max(max(neck, waist), max(max(elbow, wrist), max(knee, ankle)));
+  return clamp(band * uJointBandStrength, 0.0, 1.0);
+}
 
 vec2 evalMuscleTexel(vec2 sampleUv) {
   vec3 raw = floor(texture2D(uMuscleMask, sampleUv).rgb * 255.0 + 0.5);
@@ -505,6 +651,7 @@ vec2 evalMuscleTexel(vec2 sampleUv) {
 }
 
 vec2 sampleMuscleStrength(vec2 uv) {
+  if (uHasMuscleMask < 0.5) return vec2(0.0);
   vec2 texCoord = uv * uMuscleTexSize - 0.5;
   vec2 base = floor(texCoord);
   vec2 f = fract(texCoord);
@@ -522,6 +669,8 @@ vec2 sampleMuscleStrength(vec2 uv) {
         .replace(
           "#include <color_fragment>",
           `#include <color_fragment>
+float jBand = evalJointBand(vRestPos);
+diffuseColor.rgb = mix(diffuseColor.rgb, uJointBandColor, jBand);
 vec2 mStr = sampleMuscleStrength(vMuscleUv);
 float musclePrim = clamp(mStr.x, 0.0, 1.0);
 float muscleSec = clamp(mStr.y, 0.0, 1.0) * (1.0 - musclePrim);
@@ -532,7 +681,7 @@ diffuseColor.rgb = mix(diffuseColor.rgb, uSecondaryColor, muscleSec * 0.78);
         .replace(
           "#include <emissivemap_fragment>",
           `#include <emissivemap_fragment>
-totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor * (muscleSec * 0.14);
+totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor * (muscleSec * 0.14)) * uEmissiveScale;
 `
         );
     };
@@ -550,6 +699,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       this.mixer = null;
     }
     this.action = null;
+    this.bodyShellMaterials = [];
     this.muscleMaterials.clear();
     this.restMuscleColors.clear();
     this.forearmBoneL = null;
@@ -594,8 +744,8 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
         const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
         for (const mat of mats) {
           if (mat instanceof THREE.MeshStandardMaterial) {
-            if (this.muscleMaskTexture && mat.name === "mat_body_shell") {
-              this.attachMuscleMaskShader(mat, this.muscleMaskTexture);
+            if (mat.name === "mat_body_shell") {
+              this.attachBodySurfaceShader(mat);
             } else if (mat.name.startsWith("mat_muscle_")) {
               const muscleId = mat.name.replace(/^mat_muscle_/, "");
               this.muscleMaterials.set(muscleId, mat);
@@ -650,7 +800,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
   public async loadRigSchema(schemaUrl?: string): Promise<RigSchema> {
     if (this.rigSchema && !schemaUrl) return this.rigSchema;
-    const url = schemaUrl ?? `${this.assetBaseUrl}/rig-schema.json`;
+    const url = schemaUrl ?? resolveAssetUrl(this.assetBaseUrl, "rig-schema.json");
     const res = await fetch(url);
     if (!res.ok) {
       throw new Error(`Failed to fetch rig schema (${res.status}): ${url}`);
@@ -661,7 +811,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
   public async loadMotion(
     motionId: string,
-    options: { preserveCamera?: boolean } = {}
+    options: { preserveCamera?: boolean; isCanceled?: () => boolean } = {}
   ): Promise<MotionEntry> {
     if (!this.manifest) {
       throw new Error("Call loadManifest() before loadMotion()");
@@ -671,11 +821,19 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       throw new Error(`Unknown motion id: ${motionId}`);
     }
 
+    if (options.isCanceled?.()) {
+      return this.currentMotion ?? entry;
+    }
+    const seq = ++this.motionLoadSeq;
+    const isStale = (): boolean => seq !== this.motionLoadSeq || Boolean(options.isCanceled?.());
+
     const ver = this.motionVersion.get(entry.id);
-    const url = ver
-      ? `${this.assetBaseUrl}/${entry.glb}?v=${ver}`
-      : `${this.assetBaseUrl}/${entry.glb}`;
+    const baseGlbUrl = resolveAssetUrl(this.assetBaseUrl, entry.glb);
+    const url = ver ? `${baseGlbUrl}?v=${ver}` : baseGlbUrl;
     const gltf = await this.loader.loadAsync(url);
+    if (isStale()) {
+      return this.currentMotion ?? entry;
+    }
 
     this.solver = null;
     this.draftMotion = null;
@@ -708,15 +866,30 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
   public async loadMotionDraft(
     motion: MotionDocument,
-    options: { preserveCamera?: boolean; initialTime?: number } = {}
+    options: { preserveCamera?: boolean; initialTime?: number; isCanceled?: () => boolean } = {}
   ): Promise<MotionEntry> {
+    if (options.isCanceled?.()) {
+      return this.currentMotion ?? this.toDraftEntry(motion);
+    }
+    const seq = ++this.motionLoadSeq;
+    const isStale = (): boolean => seq !== this.motionLoadSeq || Boolean(options.isCanceled?.());
+
     const schema = await this.loadRigSchema();
+    if (isStale()) {
+      return this.currentMotion ?? this.toDraftEntry(motion);
+    }
     if (!this.solver || !this.currentRoot) {
       const baseRel = this.manifest?.base_figure ?? "base-figure.glb";
-      const gltf = await this.loader.loadAsync(`${this.assetBaseUrl}/${baseRel}`);
+      const gltf = await this.loader.loadAsync(resolveAssetUrl(this.assetBaseUrl, baseRel));
+      if (isStale()) {
+        return this.currentMotion ?? this.toDraftEntry(motion);
+      }
       this.clearCurrentFigure();
       this.attachLoadedFigure(gltf.scene);
       this.solver = new RigSolver(schema, this.currentRoot!);
+    }
+    if (isStale()) {
+      return this.currentMotion ?? this.toDraftEntry(motion);
     }
 
     this.draftMotion = motion;
@@ -775,8 +948,12 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
   public async exitDraftMode(
     motionId?: string,
-    options: { preserveCamera?: boolean } = {}
+    options: { preserveCamera?: boolean; isCanceled?: () => boolean } = {}
   ): Promise<void> {
+    if (options.isCanceled?.()) {
+      return;
+    }
+    this.motionLoadSeq += 1;
     const targetId = motionId ?? this.draftMotion?.id ?? this.manifest?.motions[0]?.id;
     this.solver = null;
     this.draftMotion = null;
@@ -1600,6 +1777,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
   }
 
   public setGridVisible(visible: boolean): void {
+    this.gridVisible = visible;
     if (this.gridHelper) this.gridHelper.visible = visible;
   }
 
@@ -1747,6 +1925,8 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
   }
 
   private applyMuscleHighlights(primary: string[], secondary: string[]): void {
+    this.lastActivePrimary = [...primary];
+    this.lastActiveSecondary = [...secondary];
     this.muscleStateArray.fill(0.0);
     for (const id of secondary) {
       const idx = this.muscleZoneIndex.get(id);
@@ -1763,17 +1943,21 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
 
     const pSet = new Set(primary);
     const sSet = new Set(secondary);
+    const emissiveMult = this.themePalette.id === "style-a2" ? 0.22 : 1.0;
     for (const [id, mat] of this.muscleMaterials.entries()) {
       if (pSet.has(id)) {
-        mat.color.copy(PRIMARY_MUSCLE_COLOR);
-        mat.emissive.copy(PRIMARY_MUSCLE_COLOR);
-        mat.emissiveIntensity = 0.42;
+        mat.color.copy(this.primaryMuscleColor);
+        mat.emissive.copy(this.primaryMuscleColor);
+        mat.emissiveIntensity = 0.42 * emissiveMult;
       } else if (sSet.has(id)) {
-        mat.color.copy(SECONDARY_MUSCLE_COLOR);
-        mat.emissive.copy(SECONDARY_MUSCLE_COLOR);
-        mat.emissiveIntensity = 0.25;
+        mat.color.copy(this.secondaryMuscleColor);
+        mat.emissive.copy(this.secondaryMuscleColor);
+        mat.emissiveIntensity = 0.25 * emissiveMult;
       } else {
-        const restColor = this.restMuscleColors.get(id) ?? REST_MUSCLE_COLOR;
+        const restColor =
+          this.themePalette.id === "style-a2"
+            ? this.restClayColor
+            : (this.restMuscleColors.get(id) ?? REST_MUSCLE_COLOR);
         mat.color.copy(restColor);
         mat.emissive.copy(BLACK);
         mat.emissiveIntensity = 0.0;
@@ -1781,15 +1965,19 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     }
   }
 
-  private emitFrameState(): void {
-    if (!this.currentMotion) return;
+  private getCurrentPlaybackTime(): number {
+    if (!this.currentMotion) return 0;
     const dur = Math.max(1e-4, this.currentMotion.duration_s);
-    const t =
-      this.solver && this.draftMotion
-        ? this.draftTime
-        : this.action
-          ? this.action.time % dur
-          : 0;
+    if (this.solver && this.draftMotion) {
+      return this.draftTime;
+    }
+    return this.action ? this.action.time % dur : 0;
+  }
+
+  private resolveHighlightsAt(t: number): { phase: MotionPhase | null; primary: string[]; secondary: string[] } {
+    if (!this.currentMotion) {
+      return { phase: null, primary: [], secondary: [] };
+    }
     const phase = this.getCurrentPhase(t);
     const primary = this.autoMuscleHighlight
       ? (phase?.active_muscles.primary ?? this.currentMotion.muscles.primary)
@@ -1797,6 +1985,154 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
     const secondary = this.autoMuscleHighlight
       ? (phase?.active_muscles.secondary ?? this.currentMotion.muscles.secondary)
       : Array.from(this.manualSecondary);
+    return { phase, primary, secondary };
+  }
+
+  private applyPoseSilent(timeSeconds: number): void {
+    if (!this.currentMotion) return;
+    const clamped = Math.max(0, Math.min(this.currentMotion.duration_s, timeSeconds));
+    if (this.solver && this.draftMotion && this.draftAnchors) {
+      this.draftTime = clamped;
+      this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, this.draftTime);
+    } else if (this.action && this.mixer) {
+      this.action.time = clamped;
+      this.mixer.update(0);
+    }
+    const { primary, secondary } = this.resolveHighlightsAt(clamped);
+    this.applyMuscleHighlights(primary, secondary);
+    this.updateProps();
+  }
+
+  private renderSnapshotCanvas(options: CaptureSnapshotOptions = {}): HTMLCanvasElement {
+    if (this.disposed) {
+      throw new Error("Cannot capture snapshot after MovementViewer has been disposed");
+    }
+
+    const validateDim = (val: number | undefined, label: string): number | undefined => {
+      if (val === undefined) return undefined;
+      if (typeof val !== "number" || !Number.isFinite(val) || val <= 0) {
+        throw new Error(`Invalid snapshot ${label}: ${String(val)}`);
+      }
+      return Math.max(1, Math.min(4096, Math.round(val)));
+    };
+
+    const reqWidth = validateDim(options.width, "width");
+    const reqHeight = validateDim(options.height, "height");
+    const prevSize = new THREE.Vector2();
+    this.renderer.getSize(prevSize);
+    const prevPixelRatio = this.renderer.getPixelRatio();
+    const prevTime = this.getCurrentPlaybackTime();
+    const prevActionTime = this.action?.time ?? 0;
+    const prevSceneBg = this.scene.background;
+    const snapCamera = this.camera.clone();
+
+    try {
+      if (options.timeSeconds !== undefined && this.currentMotion) {
+        this.applyPoseSilent(options.timeSeconds);
+      } else {
+        this.updateProps();
+      }
+
+      if (options.cameraPreset) {
+        const cfg = CAMERA_PRESETS[options.cameraPreset];
+        if (cfg) {
+          snapCamera.position.set(...cfg.pos);
+          snapCamera.lookAt(...cfg.target);
+        }
+      }
+
+      if (reqWidth !== undefined || reqHeight !== undefined) {
+        const aspect = prevSize.x > 0 && prevSize.y > 0 ? prevSize.x / prevSize.y : 1;
+        const outW = reqWidth ?? Math.max(1, Math.round((reqHeight as number) * aspect));
+        const outH = reqHeight ?? Math.max(1, Math.round((reqWidth as number) / aspect));
+        this.renderer.setPixelRatio(1);
+        this.renderer.setSize(outW, outH, false);
+        snapCamera.aspect = outW / outH;
+      }
+      snapCamera.updateProjectionMatrix();
+      snapCamera.updateMatrixWorld();
+
+      if (options.backgroundColor !== undefined) {
+        this.scene.background = new THREE.Color(options.backgroundColor);
+      } else if (options.mimeType === "image/jpeg" && this.scene.background === null) {
+        this.scene.background = new THREE.Color(0x0f131a);
+      }
+
+      this.renderer.render(this.scene, snapCamera);
+
+      // Copy pixels synchronously in the same JS turn so preserveDrawingBuffer: false remains safe.
+      const glCanvas = this.renderer.domElement;
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = Math.max(1, glCanvas.width);
+      outCanvas.height = Math.max(1, glCanvas.height);
+      const ctx = outCanvas.getContext("2d");
+      if (!ctx) {
+        throw new Error("Failed to acquire 2D canvas context for snapshot capture");
+      }
+      if (options.backgroundColor !== undefined) {
+        ctx.fillStyle = options.backgroundColor;
+        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+      } else if (options.mimeType === "image/jpeg") {
+        ctx.fillStyle = this.themePalette.backdrop ?? "#0f131a";
+        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+      }
+      ctx.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
+      return outCanvas;
+    } finally {
+      this.scene.background = prevSceneBg;
+      this.renderer.setPixelRatio(prevPixelRatio);
+      this.renderer.setSize(Math.max(1, prevSize.x), Math.max(1, prevSize.y), false);
+      if (options.timeSeconds !== undefined && this.currentMotion) {
+        if (this.solver && this.draftMotion && this.draftAnchors) {
+          this.applyPoseSilent(prevTime);
+        } else if (this.action && this.mixer) {
+          this.action.time = prevActionTime;
+          this.mixer.update(0);
+          const restoredTime = Math.max(0, Math.min(this.currentMotion.duration_s, prevActionTime));
+          const { primary, secondary } = this.resolveHighlightsAt(restoredTime);
+          this.applyMuscleHighlights(primary, secondary);
+          this.updateProps();
+        }
+      }
+      this.renderer.render(this.scene, this.camera);
+    }
+  }
+
+  /**
+   * Render and capture the current (or requested) frame as an image Blob.
+   * Copies synchronously from the WebGL drawing buffer so it works with preserveDrawingBuffer: false.
+   */
+  public async captureSnapshot(options: CaptureSnapshotOptions = {}): Promise<Blob> {
+    const mimeType = options.mimeType ?? "image/png";
+    const outCanvas = this.renderSnapshotCanvas(options);
+    return await new Promise<Blob>((resolve, reject) => {
+      outCanvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            reject(new Error(`Failed to encode snapshot as ${mimeType}`));
+            return;
+          }
+          resolve(blob);
+        },
+        mimeType,
+        options.quality
+      );
+    });
+  }
+
+  /**
+   * Synchronous convenience wrapper returning a data URL for the captured frame.
+   */
+  public captureSnapshotDataUrl(options: CaptureSnapshotOptions = {}): string {
+    const mimeType = options.mimeType ?? "image/png";
+    const outCanvas = this.renderSnapshotCanvas(options);
+    return outCanvas.toDataURL(mimeType, options.quality);
+  }
+
+  private emitFrameState(): void {
+    if (!this.currentMotion) return;
+    const t = this.getCurrentPlaybackTime();
+    const { phase, primary, secondary } = this.resolveHighlightsAt(t);
 
     this.applyMuscleHighlights(primary, secondary);
 
@@ -1899,6 +2235,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
   }
 
   public dispose(): void {
+    this.disposed = true;
     cancelAnimationFrame(this.rafId);
     this.resizeObserver.disconnect();
     this.frameListeners.clear();
@@ -1922,6 +2259,7 @@ totalEmissiveRadiance += uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor *
       else gm.dispose();
     }
     this.muscleMaskTexture?.dispose();
+    this.fallbackMaskTexture.dispose();
     this.envRenderTarget?.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();

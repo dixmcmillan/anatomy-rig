@@ -1,21 +1,24 @@
 BLENDER ?= blender
 PYTHON ?= python3
 
-.PHONY: help validate build-rig compile-motions build test test-parity viewer-install viewer-dev viewer-build viewer-lib clean
+.PHONY: help validate build-rig compile-motions build test test-parity viewer-install viewer-dev viewer-build viewer-lib viewer-test publish-assets-dry-run publish-assets clean
 
 help:
 	@echo "Targets:"
-	@echo "  make validate         - Validate rig schema and all motions/*.json against anatomical ROM limits"
-	@echo "  make build-rig        - Generate canonical biomechanical rig + base figure (.blend and .glb)"
-	@echo "  make compile-motions  - Compile all motions/*.json into animated .glb + manifest in dist/"
-	@echo "  make build            - Run full pipeline: validate -> build-rig -> compile-motions -> sync viewer assets"
-	@echo "  make test             - Build and run headless Blender biomechanical regression checks"
-	@echo "  make test-parity      - Compare live TypeScript RigSolver against Blender-baked GLB clips"
-	@echo "  make viewer-install   - Install viewer npm dependencies"
-	@echo "  make viewer-dev       - Build assets and launch interactive Three.js viewer"
-	@echo "  make viewer-build     - Type-check and production-build the viewer bundle"
-	@echo "  make viewer-lib       - Build embeddable Three.js library + TypeScript declarations"
-	@echo "  make clean            - Remove generated dist/ outputs"
+	@echo "  make validate               - Validate rig schema and all motions/*.json against anatomical ROM limits"
+	@echo "  make build-rig              - Generate canonical biomechanical rig + base figure (.blend and .glb)"
+	@echo "  make compile-motions        - Compile all motions/*.json into animated .glb + slim manifest in dist/"
+	@echo "  make build                  - Run full pipeline: validate -> build-rig -> compile-motions -> sync viewer assets"
+	@echo "  make test                   - Build and run headless Blender biomechanical regression checks"
+	@echo "  make test-parity            - Compare live TypeScript RigSolver against Blender-baked GLB clips"
+	@echo "  make viewer-install         - Install viewer npm dependencies"
+	@echo "  make viewer-dev             - Build assets and launch interactive Three.js viewer"
+	@echo "  make viewer-build           - Type-check and production-build the viewer bundle"
+	@echo "  make viewer-lib             - Build embeddable Three.js library + TypeScript declarations"
+	@echo "  make viewer-test            - Run Node unit tests for registry, embed bridge, and R2 publisher"
+	@echo "  make publish-assets-dry-run - Validate dist/ + R2 CORS config and print versioned upload plan"
+	@echo "  make publish-assets         - Apply CORS and upload versioned dist/ bundle to Cloudflare R2 (R2_BUCKET required)"
+	@echo "  make clean                  - Remove generated dist/ outputs"
 
 validate:
 	$(PYTHON) scripts/validate.py
@@ -30,8 +33,9 @@ compile-motions: build-rig
 
 sync-viewer-assets:
 	rm -rf viewer/public/assets
-	mkdir -p viewer/public/assets
+	mkdir -p viewer/public/assets/motions-source
 	cp -R dist/. viewer/public/assets/
+	cp motions/*.json viewer/public/assets/motions-source/
 
 build: validate compile-motions sync-viewer-assets
 
@@ -52,6 +56,15 @@ viewer-build: build
 
 viewer-lib:
 	cd viewer && npm run build:lib
+
+viewer-test: viewer-lib
+	cd viewer && npm test
+
+publish-assets-dry-run:
+	node scripts/publish_r2_assets.mjs --dry-run
+
+publish-assets:
+	node scripts/publish_r2_assets.mjs
 
 clean:
 	rm -rf dist viewer/public/assets viewer/dist viewer/dist-lib
