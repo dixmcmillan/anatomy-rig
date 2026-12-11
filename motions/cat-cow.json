@@ -1,0 +1,180 @@
+{
+  "id": "cat-cow",
+  "name": "Cat-Cow Segmental Spinal Flow",
+  "description": "Quadruped tabletop flow anchoring both palms and shins to the floor while rippling smoothly through full lumbar-thoracic-cervical flexion (Cat) and segmental spinal extension (Cow).",
+  "fps": 30,
+  "duration_s": 5.6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R", "hand_L", "hand_R"],
+  "category": "mobility",
+  "equipment": ["bodyweight", "floor"],
+  "focus": ["thoracic_spine", "core", "hip"],
+  "difficulty": "foundational",
+  "tags": ["cat-cow", "quadruped", "spine-mobility", "flexion-extension", "floor-pins"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals", "erector_spinae", "serratus_L", "serratus_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R", "pectoralis_L", "pectoralis_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Quadruped Neutral",
+      "cue": "Stack shoulders directly over planted palms and hips over shins with a long neutral spine.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_flexion_R": 96,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 84,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 12,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Cat Spinal Dome",
+      "cue": "Tuck pelvis posteriorly, push the floor away through protracted shoulder blades, and round each vertebra toward the ceiling.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 54,
+        "lumbar_flexion": 18,
+        "thoracic_flexion": 36,
+        "neck_flexion": 32,
+        "hip_flexion_L": 62,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_flexion_R": 62,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -35,
+        "clavicle_protraction_L": 14,
+        "clavicle_protraction_R": 14,
+        "scapula_protraction_L": 18,
+        "scapula_protraction_R": 18,
+        "shoulder_flexion_L": 72,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 10,
+        "shoulder_flexion_R": 72,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["pectoralis_L", "pectoralis_R"]
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Neutral Transition",
+      "cue": "Glide evenly back through neutral tabletop while keeping elbows straight and hands glued.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_flexion_R": 96,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 84,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 12,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "abdominals"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Cow Thoracic Extension",
+      "cue": "Tip tailbone upward, soften sternum through retracted shoulder blades, and lift the gaze forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 105,
+        "lumbar_flexion": -10,
+        "thoracic_flexion": -22,
+        "neck_flexion": -28,
+        "hip_flexion_L": 110,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_flexion_R": 110,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -35,
+        "clavicle_protraction_L": -8,
+        "clavicle_protraction_R": -8,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10,
+        "shoulder_flexion_L": 84,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 10,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Return to Neutral",
+      "cue": "Reset smoothly to neutral quadruped posture ready for the next flexion wave.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_flexion_R": 96,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 84,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 12,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["erector_spinae"]
+      }
+    }
+  ]
+}

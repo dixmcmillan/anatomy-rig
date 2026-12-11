@@ -1,0 +1,172 @@
+{
+  "id": "dowel-shoulder-passthrough",
+  "name": "Dowel Shoulder Passthrough (Dislocates)",
+  "description": "Wide overhand dowel sweep moving continuously from the front waist overhead and behind the back while keeping elbows extended to open shoulder flexion, extension, and scapular upward rotation.",
+  "fps": 30,
+  "duration_s": 5.2,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dowel",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["dowel"],
+  "focus": ["shoulder", "thoracic_spine"],
+  "difficulty": "foundational",
+  "tags": ["dowel", "passthrough", "shoulder-mobility", "overhead"],
+  "recommended_views": ["three_quarter", "front", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Wide Front Grip",
+      "cue": "Hold the dowel wide in front of the thighs with ribs braced and elbows soft.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "clavicle_elevation_L": -4,
+        "clavicle_elevation_R": -4,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 40,
+        "shoulder_abduction_R": 40,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 72,
+        "forearm_pronation_R": 72,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.1,
+      "label": "Overhead Reach",
+      "cue": "Lift the dowel overhead with straight arms as scapulae elevate and rotate upward smoothly.",
+      "easing": "smooth",
+      "dofs": {
+        "thoracic_flexion": -4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "clavicle_elevation_L": 16,
+        "clavicle_elevation_R": 16,
+        "scapula_upward_rotation_L": 24,
+        "scapula_upward_rotation_R": 24,
+        "shoulder_flexion_L": 146,
+        "shoulder_flexion_R": 146,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "shoulder_external_rotation_L": 28,
+        "shoulder_external_rotation_R": 28,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Behind-Back Tap",
+      "cue": "Pass the dowel behind your hips without flaring ribs forward or bending the elbows.",
+      "easing": "smooth",
+      "dofs": {
+        "thoracic_flexion": -2,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "clavicle_protraction_L": -10,
+        "clavicle_protraction_R": -10,
+        "scapula_protraction_L": -14,
+        "scapula_protraction_R": -14,
+        "shoulder_flexion_L": -42,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_L": 44,
+        "shoulder_abduction_R": 44,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -22,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 42,
+        "forearm_pronation_R": 42,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Overhead Return",
+      "cue": "Sweep the dowel cleanly back up through overhead flexion with steady core tension.",
+      "easing": "smooth",
+      "dofs": {
+        "thoracic_flexion": -4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "clavicle_elevation_L": 16,
+        "clavicle_elevation_R": 16,
+        "scapula_upward_rotation_L": 24,
+        "scapula_upward_rotation_R": 24,
+        "shoulder_flexion_L": 146,
+        "shoulder_flexion_R": 146,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "shoulder_external_rotation_L": 28,
+        "shoulder_external_rotation_R": 28,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Return Waist Hold",
+      "cue": "Lower softly back to the starting waist position.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "clavicle_elevation_L": -4,
+        "clavicle_elevation_R": -4,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 40,
+        "shoulder_abduction_R": 40,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 72,
+        "forearm_pronation_R": 72,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

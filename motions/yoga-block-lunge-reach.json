@@ -1,0 +1,189 @@
+{
+  "id": "yoga-block-lunge-reach",
+  "name": "Yoga Block Lunge Thoracic Reach",
+  "description": "Supported runner's lunge anchoring the right palm onto an upright yoga block to elevate the floor and unlock deep thoracic rotation and overhead left-arm reach without low-back rounding.",
+  "fps": 30,
+  "duration_s": 5.2,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "id": "support_block",
+      "kind": "yoga_block",
+      "position_m": [-0.14, -0.34, 0.0],
+      "size_m": [0.15, 0.09, 0.23],
+      "yaw_deg": 0.0
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_R",
+      "surface": "support_block",
+      "contact": "palm",
+      "offset_m": [0.0, 0.0, 0.0]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["yoga_block", "floor"],
+  "focus": ["hip", "thoracic_spine", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["yoga-block", "lunge", "thoracic-rotation", "mobility", "apparatus"],
+  "recommended_views": ["three_quarter", "side_left", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "quadriceps_R", "obliques_L", "deltoid_L"],
+    "secondary": ["pectoralis_L", "serratus_R", "erector_spinae", "triceps_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Block-Supported Lunge",
+      "cue": "Plant both feet in a long lunge and press your right palm firmly atop the upright yoga block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 50,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 6,
+        "neck_flexion": -16,
+        "hip_flexion_L": 100,
+        "hip_abduction_L": 16,
+        "hip_external_rotation_L": 8,
+        "knee_flexion_L": 86,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": -8,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": 36,
+        "foot_roll_R": 48,
+        "clavicle_protraction_R": 12,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_R": 70,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_R": 12,
+        "shoulder_flexion_L": 54,
+        "shoulder_abduction_L": 14,
+        "elbow_flexion_L": 65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "quadriceps_R"],
+        "secondary": ["serratus_R", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Open Thoracic Sky Reach",
+      "cue": "Push down into the block with the right arm while rotating the chest left and sweeping your left hand overhead.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 48,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -4,
+        "thoracic_rotation_left": 38,
+        "thoracic_lateral_flexion_left": -10,
+        "neck_flexion": -14,
+        "neck_rotation_left": 30,
+        "hip_flexion_L": 102,
+        "hip_abduction_L": 16,
+        "hip_external_rotation_L": 8,
+        "knee_flexion_L": 88,
+        "ankle_dorsiflexion_L": 26,
+        "hip_flexion_R": -8,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": 36,
+        "foot_roll_R": 48,
+        "clavicle_protraction_R": 10,
+        "scapula_protraction_R": 12,
+        "shoulder_flexion_R": 68,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_R": 10,
+        "clavicle_protraction_L": -14,
+        "scapula_protraction_L": -14,
+        "scapula_upward_rotation_L": 26,
+        "shoulder_flexion_L": 138,
+        "shoulder_abduction_L": 42,
+        "shoulder_external_rotation_L": 30,
+        "elbow_flexion_L": 6
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "deltoid_L", "gluteus_maximus_L"],
+        "secondary": ["pectoralis_L", "quadriceps_R", "serratus_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Rotation Pause",
+      "cue": "Pause at full thoracic rotation, expanding through the collarbones while keeping the left knee stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 48,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -4,
+        "thoracic_rotation_left": 38,
+        "thoracic_lateral_flexion_left": -10,
+        "neck_flexion": -14,
+        "neck_rotation_left": 30,
+        "hip_flexion_L": 102,
+        "hip_abduction_L": 16,
+        "hip_external_rotation_L": 8,
+        "knee_flexion_L": 88,
+        "ankle_dorsiflexion_L": 26,
+        "hip_flexion_R": -8,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": 36,
+        "foot_roll_R": 48,
+        "clavicle_protraction_R": 10,
+        "scapula_protraction_R": 12,
+        "shoulder_flexion_R": 68,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_R": 10,
+        "clavicle_protraction_L": -14,
+        "scapula_protraction_L": -14,
+        "scapula_upward_rotation_L": 26,
+        "shoulder_flexion_L": 138,
+        "shoulder_abduction_L": 42,
+        "shoulder_external_rotation_L": 30,
+        "elbow_flexion_L": 6
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "deltoid_L", "gluteus_maximus_L"],
+        "secondary": ["pectoralis_L", "quadriceps_R", "serratus_R"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Return to Lunge",
+      "cue": "Unwind the upper spine smoothly and return the left arm down beside the front shin.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 50,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 6,
+        "neck_flexion": -16,
+        "hip_flexion_L": 100,
+        "hip_abduction_L": 16,
+        "hip_external_rotation_L": 8,
+        "knee_flexion_L": 86,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": -8,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": 36,
+        "foot_roll_R": 48,
+        "clavicle_protraction_R": 12,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_R": 70,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_R": 12,
+        "shoulder_flexion_L": 54,
+        "shoulder_abduction_L": 14,
+        "elbow_flexion_L": 65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "quadriceps_R"],
+        "secondary": ["serratus_R", "triceps_R", "erector_spinae"]
+      }
+    }
+  ]
+}

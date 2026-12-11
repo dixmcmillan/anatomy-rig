@@ -1,0 +1,168 @@
+{
+  "id": "kettlebell-swing",
+  "name": "Russian Kettlebell Swing",
+  "description": "Ballistic hip-hinge swing snapping cleanly from deep hamstring hike load into full glute-and-core plank lockout as the kettlebell floats to chest height.",
+  "fps": 30,
+  "duration_s": 2.4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "kettlebell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["kettlebell"],
+  "focus": ["posterior_chain", "hip", "core"],
+  "difficulty": "intermediate",
+  "tags": ["kettlebell", "swing", "hinge", "power"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+    "secondary": ["erector_spinae", "abdominals", "deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Backswing Hike Load",
+      "cue": "Fold deeply at the hips with high forearms touching inner thighs and neutral lumbar spine.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 60,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 2,
+        "neck_flexion": -22,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "forearm_flexors_L", "forearm_flexors_R", "latissimus_L", "latissimus_R"]
+      }
+    },
+    {
+      "t": 0.9,
+      "label": "Explosive Float Apex",
+      "cue": "Snap hips through to vertical standing plank as the bell weightlessly floats at shoulder height.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -2,
+        "lumbar_flexion": -2,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "scapula_protraction_L": -6,
+        "scapula_protraction_R": -6,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Taming the Drop",
+      "cue": "Wait for arms to reconnect with ribs before snapping hips back.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 16,
+        "hip_flexion_L": 22,
+        "hip_flexion_R": 22,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_flexion_L": 56,
+        "shoulder_flexion_R": 56,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "latissimus_L", "latissimus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Backswing Reload",
+      "cue": "Hinge crisply back into high athletic hamstring tension.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 60,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 2,
+        "neck_flexion": -22,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "forearm_flexors_L", "forearm_flexors_R", "latissimus_L", "latissimus_R"]
+      }
+    }
+  ]
+}

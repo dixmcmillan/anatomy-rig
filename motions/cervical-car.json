@@ -1,0 +1,174 @@
+{
+  "id": "cervical-car",
+  "name": "Cervical Spine CAR (Controlled Articular Rotation)",
+  "description": "Isolated cervical joint circle tracing end-range neck flexion, collarbone rotation, lateral ear-to-shoulder tilt, and extension while irradiating tension through clenched fists so the ribcage stays still.",
+  "fps": 30,
+  "duration_s": 7.2,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "cars",
+  "equipment": ["bodyweight"],
+  "focus": ["thoracic_spine", "shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["cars", "cervical", "neck", "mobility", "end-range"],
+  "recommended_views": ["front", "three_quarter", "side_left"],
+  "muscles": {
+    "primary": ["trapezius_upper_L", "trapezius_upper_R"],
+    "secondary": ["erector_spinae", "abdominals", "forearm_flexors_L", "forearm_flexors_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Irradiated Tall Setup",
+      "cue": "Stand tall, lock ribs down with light abdominal tension, and clench both fists to keep the shoulders quiet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 80,
+        "hand_fist_R": 80
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "Chin to Chest Flexion",
+      "cue": "Tuck your chin smoothly down toward the sternum without letting the upper back round forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "neck_flexion": 42,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 80,
+        "hand_fist_R": 80
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["abdominals", "forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 2.2,
+      "label": "Left Collarbone Scrape",
+      "cue": "Scrape your chin slowly along the left collarbone into full left cervical rotation.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "neck_flexion": 32,
+        "neck_rotation_left": 48,
+        "neck_lateral_flexion_left": 16,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 80,
+        "hand_fist_R": 80
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_L"],
+        "secondary": ["trapezius_upper_R", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Left Ear Tilt to Extension",
+      "cue": "Drop the left ear back toward the left shoulder while keeping the left trapezius depressed.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "neck_flexion": -26,
+        "neck_rotation_left": 24,
+        "neck_lateral_flexion_left": 26,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 80,
+        "hand_fist_R": 80
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_L", "erector_spinae"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Posterior Extension Arc",
+      "cue": "Draw a high overhead circle across the back toward the right shoulder without pinching the lower neck.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "neck_flexion": -34,
+        "neck_rotation_left": -18,
+        "neck_lateral_flexion_left": -18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 80,
+        "hand_fist_R": 80
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_R", "erector_spinae"],
+        "secondary": ["trapezius_upper_L", "abdominals"]
+      }
+    },
+    {
+      "t": 5.8,
+      "label": "Right Collarbone Return",
+      "cue": "Rotate smoothly across the right collarbone and guide the chin back toward the center of the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "neck_flexion": 32,
+        "neck_rotation_left": -48,
+        "neck_lateral_flexion_left": -16,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 80,
+        "hand_fist_R": 80
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_R"],
+        "secondary": ["trapezius_upper_L", "abdominals"]
+      }
+    },
+    {
+      "t": 7.2,
+      "label": "Return to Neutral",
+      "cue": "Finish by lifting the head smoothly to neutral crown-tall posture.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_fist_L": 80,
+        "hand_fist_R": 80
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+      }
+    }
+  ]
+}

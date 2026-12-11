@@ -1,0 +1,163 @@
+{
+  "id": "banded-glute-bridge",
+  "name": "Banded Glute Bridge",
+  "description": "Supine glute bridge with a looped resistance band wrapped around the distal thighs, driving simultaneous hip extension and external-rotation tension while keeping ribs softly stacked over the pelvis.",
+  "fps": 30,
+  "duration_s": 4.0,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["thigh_band", "floor"],
+  "focus": ["hip", "posterior_chain", "core"],
+  "difficulty": "foundational",
+  "tags": ["glute-bridge", "thigh-band", "glutes", "supine", "activation"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "abdominals", "erector_spinae"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Supine Setup",
+      "cue": "Lie supine with feet hip-width flat on the floor, knees tracking outward gently against the thigh band.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 2,
+        "neck_flexion": 4,
+        "hip_flexion_L": 48,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 6,
+        "knee_flexion_L": 104,
+        "ankle_dorsiflexion_L": -34,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_R": 6,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_R": -34,
+        "shoulder_flexion_L": 10,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 10,
+        "forearm_pronation_L": 75,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Bridge Peak",
+      "cue": "Drive evenly through both heels to elevate the hips while pressing outward firmly against the thigh band.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "lumbar_flexion": -14,
+        "thoracic_flexion": -10,
+        "neck_flexion": 24,
+        "hip_flexion_L": 16,
+        "hip_abduction_L": 22,
+        "hip_external_rotation_L": 14,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -15,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": 22,
+        "hip_external_rotation_R": 14,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -15,
+        "shoulder_flexion_L": 16,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 10,
+        "forearm_pronation_L": 75,
+        "shoulder_flexion_R": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Isometric Band Squeeze",
+      "cue": "Pause at full hip extension, ribs tucked down and knees held wide against band tension.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "lumbar_flexion": -14,
+        "thoracic_flexion": -10,
+        "neck_flexion": 24,
+        "hip_flexion_L": 16,
+        "hip_abduction_L": 22,
+        "hip_external_rotation_L": 14,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -15,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": 22,
+        "hip_external_rotation_R": 14,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -15,
+        "shoulder_flexion_L": 16,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 10,
+        "forearm_pronation_L": 75,
+        "shoulder_flexion_R": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Controlled Lower",
+      "cue": "Lower pelvis back to the mat under control while keeping steady outward pressure into the band.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 2,
+        "neck_flexion": 4,
+        "hip_flexion_L": 48,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 6,
+        "knee_flexion_L": 104,
+        "ankle_dorsiflexion_L": -34,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": 12,
+        "hip_external_rotation_R": 6,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_R": -34,
+        "shoulder_flexion_L": 10,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 10,
+        "forearm_pronation_L": 75,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["abdominals"]
+      }
+    }
+  ]
+}

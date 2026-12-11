@@ -1,0 +1,187 @@
+{
+  "id": "single-arm-dumbbell-row",
+  "name": "Single-Arm Dumbbell Row (Bench Supported)",
+  "description": "Three-point hinge row anchoring both feet to the floor and the left palm onto a support bench while pulling a single right dumbbell back toward the hip through scapular retraction and shoulder extension.",
+  "fps": 30,
+  "duration_s": 4.0,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "id": "support_bench",
+      "kind": "bench",
+      "position_m": [0.16, -0.52, 0.0],
+      "size_m": [0.38, 0.86, 0.60],
+      "yaw_deg": 0.0
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "support_bench",
+      "contact": "palm",
+      "offset_m": [0.02, 0.06, 0.0]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell", "bench"],
+  "focus": ["upper_pull", "core", "posterior_chain"],
+  "difficulty": "intermediate",
+  "tags": ["dumbbell", "row", "unilateral", "bench", "lats", "single"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
+    "secondary": ["forearm_flexors_R", "erector_spinae", "obliques_L", "obliques_R", "triceps_L"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Long Hang Setup",
+      "cue": "Plant both feet, press left palm firmly into the bench, and let the right dumbbell hang straight down under the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 68,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 2,
+        "neck_flexion": -28,
+        "hip_flexion_L": 78,
+        "hip_abduction_L": 8,
+        "knee_flexion_L": 24,
+        "ankle_dorsiflexion_L": 14,
+        "hip_flexion_R": 64,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 8,
+        "clavicle_protraction_L": 8,
+        "scapula_protraction_L": 10,
+        "shoulder_flexion_L": 72,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 8,
+        "scapula_protraction_R": 14,
+        "clavicle_protraction_R": 10,
+        "shoulder_flexion_R": 68,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_R": 12,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R", "erector_spinae"],
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "triceps_L"]
+      }
+    },
+    {
+      "t": 1.35,
+      "label": "Elbow Drive to Hip",
+      "cue": "Pull the elbow back toward your right hip pocket while packing the shoulder blade cleanly toward spine.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 68,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 2,
+        "thoracic_rotation_left": -6,
+        "neck_flexion": -28,
+        "hip_flexion_L": 78,
+        "hip_abduction_L": 8,
+        "knee_flexion_L": 24,
+        "ankle_dorsiflexion_L": 14,
+        "hip_flexion_R": 64,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 8,
+        "clavicle_protraction_L": 8,
+        "scapula_protraction_L": 10,
+        "shoulder_flexion_L": 72,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 8,
+        "clavicle_protraction_R": -12,
+        "scapula_protraction_R": -18,
+        "shoulder_flexion_R": -26,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 108,
+        "hand_grip_R": 84
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Peak Back Squeeze",
+      "cue": "Pause cleanly with forearm vertical and zero trunk heave.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 68,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 2,
+        "thoracic_rotation_left": -6,
+        "neck_flexion": -28,
+        "hip_flexion_L": 78,
+        "hip_abduction_L": 8,
+        "knee_flexion_L": 24,
+        "ankle_dorsiflexion_L": 14,
+        "hip_flexion_R": 64,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 8,
+        "clavicle_protraction_L": 8,
+        "scapula_protraction_L": 10,
+        "shoulder_flexion_L": 72,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 8,
+        "clavicle_protraction_R": -12,
+        "scapula_protraction_R": -18,
+        "shoulder_flexion_R": -26,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 108,
+        "hand_grip_R": 84
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Controlled Eccentric Lower",
+      "cue": "Lower under full lat stretch back into the neutral bottom hang.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 68,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 2,
+        "neck_flexion": -28,
+        "hip_flexion_L": 78,
+        "hip_abduction_L": 8,
+        "knee_flexion_L": 24,
+        "ankle_dorsiflexion_L": 14,
+        "hip_flexion_R": 64,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 8,
+        "clavicle_protraction_L": 8,
+        "scapula_protraction_L": 10,
+        "shoulder_flexion_L": 72,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 8,
+        "scapula_protraction_R": 14,
+        "clavicle_protraction_R": 10,
+        "shoulder_flexion_R": 68,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_R": 12,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R", "erector_spinae"],
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "id": "double-yoga-block-pike-fold",
+  "name": "Double Yoga Block Supported Pike Fold",
+  "description": "Standing overhead reach flowing down into a double yoga-block supported hamstring pike fold where both palms anchor onto twin upright blocks to lengthen the posterior chain cleanly.",
+  "fps": 30,
+  "duration_s": 5.2,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "id": "block_left",
+      "kind": "yoga_block",
+      "position_m": [0.18, -0.34, 0.0],
+      "size_m": [0.15, 0.09, 0.23],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "block_right",
+      "kind": "yoga_block",
+      "position_m": [-0.18, -0.34, 0.0],
+      "size_m": [0.15, 0.09, 0.23],
+      "yaw_deg": 0.0
+    }
+  ],
+  "surface_pins": [],
+  "category": "mobility",
+  "equipment": ["yoga_block"],
+  "focus": ["posterior_chain", "hip", "thoracic_spine"],
+  "difficulty": "foundational",
+  "tags": ["yoga-block", "pike", "forward-fold", "hamstrings", "double", "apparatus"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L", "hamstrings_R", "erector_spinae"],
+    "secondary": ["calves_L", "calves_R", "gluteus_maximus_L", "gluteus_maximus_R", "deltoid_L", "deltoid_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Overhead Tall Reach",
+      "cue": "Stand tall with feet hip-width apart and lengthen both arms overhead before hinging at the hips.",
+      "easing": "smooth",
+      "surface_pins": [],
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 158,
+        "shoulder_flexion_R": 158,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_external_rotation_L": 18,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Double-Block Pike Fold",
+      "cue": "Hinge from the pelvis with soft straight knees and place both palms solidly onto the pair of yoga blocks.",
+      "easing": "ease_out",
+      "surface_pins": [
+        {
+          "effector": "hand_L",
+          "surface": "block_left",
+          "contact": "palm",
+          "offset_m": [0.0, 0.0, 0.0]
+        },
+        {
+          "effector": "hand_R",
+          "surface": "block_right",
+          "contact": "palm",
+          "offset_m": [0.0, 0.0, 0.0]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 88,
+        "lumbar_flexion": 26,
+        "thoracic_flexion": 20,
+        "neck_flexion": 10,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 16,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 98,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 4,
+        "clavicle_protraction_L": 10,
+        "clavicle_protraction_R": 10,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "erector_spinae"],
+        "secondary": ["calves_L", "calves_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Supported Pike Lengthen",
+      "cue": "Breathe smoothly in the fold, pressing gently into the blocks to lengthen both hamstrings and spine.",
+      "easing": "smooth",
+      "surface_pins": [
+        {
+          "effector": "hand_L",
+          "surface": "block_left",
+          "contact": "palm",
+          "offset_m": [0.0, 0.0, 0.0]
+        },
+        {
+          "effector": "hand_R",
+          "surface": "block_right",
+          "contact": "palm",
+          "offset_m": [0.0, 0.0, 0.0]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 88,
+        "lumbar_flexion": 26,
+        "thoracic_flexion": 20,
+        "neck_flexion": 10,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 16,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 98,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 4,
+        "clavicle_protraction_L": 10,
+        "clavicle_protraction_R": 10,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "erector_spinae"],
+        "secondary": ["calves_L", "calves_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Sweep Overhead",
+      "cue": "Drive hips forward smoothly to stand tall and sweep both arms back overhead.",
+      "easing": "smooth",
+      "surface_pins": [],
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 158,
+        "shoulder_flexion_R": 158,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_external_rotation_L": 18,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

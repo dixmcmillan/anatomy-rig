@@ -1,0 +1,153 @@
+{
+  "id": "single-indian-club-mill",
+  "name": "Single-Arm Indian Club Mill",
+  "description": "Classic rhythmic shoulder mill swinging a weighted Indian club with the right arm through an overhead external-rotation halo and long front pendulum arc while keeping the torso tall and braced.",
+  "fps": 30,
+  "duration_s": 4.8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "indian_club",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["indian_club"],
+  "focus": ["shoulder", "thoracic_spine", "hand_wrist"],
+  "difficulty": "intermediate",
+  "tags": ["indian-club", "mill", "shoulder-mobility", "unilateral", "rotational"],
+  "recommended_views": ["three_quarter", "front", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_R", "forearm_flexors_R", "trapezius_upper_R"],
+    "secondary": ["triceps_R", "biceps_R", "serratus_R", "obliques_L", "obliques_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Order Position",
+      "cue": "Stand tall with left fist tight for tension and hold the club upright in front of the right shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 10,
+        "hand_fist_L": 70,
+        "shoulder_flexion_R": 16,
+        "shoulder_abduction_R": 10,
+        "shoulder_external_rotation_R": 10,
+        "elbow_flexion_R": 94,
+        "forearm_pronation_R": -18,
+        "wrist_radial_deviation_R": 10,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["biceps_R", "forearm_flexors_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.1,
+      "label": "Outside Cast",
+      "cue": "Tip the club laterally into an outer arc as the elbow extends and the right shoulder guides cleanly.",
+      "easing": "smooth",
+      "dofs": {
+        "thoracic_rotation_left": 8,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 10,
+        "hand_fist_L": 70,
+        "shoulder_flexion_R": 32,
+        "shoulder_abduction_R": 58,
+        "shoulder_external_rotation_R": 38,
+        "elbow_flexion_R": 28,
+        "forearm_pronation_R": 16,
+        "wrist_radial_deviation_R": -8,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "forearm_flexors_R"],
+        "secondary": ["trapezius_upper_R", "serratus_R", "obliques_L"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Rear Pendulum Halo",
+      "cue": "Float the club behind the shoulder into full external rotation and upward scapular rotation while keeping ribs stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "thoracic_flexion": -4,
+        "thoracic_rotation_left": -6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 10,
+        "hand_fist_L": 70,
+        "clavicle_elevation_R": 14,
+        "scapula_upward_rotation_R": 24,
+        "shoulder_flexion_R": 152,
+        "shoulder_abduction_R": 28,
+        "shoulder_external_rotation_R": 72,
+        "elbow_flexion_R": 112,
+        "forearm_pronation_R": -32,
+        "wrist_flexion_R": -12,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "trapezius_upper_R", "triceps_R"],
+        "secondary": ["serratus_R", "forearm_flexors_R", "obliques_L"]
+      }
+    },
+    {
+      "t": 3.6,
+      "label": "Inside Front Sweep",
+      "cue": "Sweep the club down across your midline with a long forearm lever before folding up to the order start.",
+      "easing": "smooth",
+      "dofs": {
+        "thoracic_rotation_left": 10,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 10,
+        "hand_fist_L": 70,
+        "shoulder_flexion_R": 44,
+        "shoulder_abduction_R": -14,
+        "shoulder_external_rotation_R": -28,
+        "elbow_flexion_R": 22,
+        "forearm_pronation_R": 42,
+        "wrist_radial_deviation_R": -12,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "forearm_flexors_R"],
+        "secondary": ["biceps_R", "obliques_R"]
+      }
+    },
+    {
+      "t": 4.8,
+      "label": "Return to Order",
+      "cue": "Catch smoothly back upright in order position ready for the next seamless revolution.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 10,
+        "hand_fist_L": 70,
+        "shoulder_flexion_R": 16,
+        "shoulder_abduction_R": 10,
+        "shoulder_external_rotation_R": 10,
+        "elbow_flexion_R": 94,
+        "forearm_pronation_R": -18,
+        "wrist_radial_deviation_R": 10,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["biceps_R", "forearm_flexors_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

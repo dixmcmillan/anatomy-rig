@@ -1,0 +1,163 @@
+{
+  "id": "dumbbell-lateral-raise",
+  "name": "Dumbbell Lateral Raise (Scaption)",
+  "description": "Double dumbbell scaption raise lifting from a braced athletic stance to shoulder height along the 25-degree scapular plane with controlled scapular upward rotation and eccentric lowering.",
+  "fps": 30,
+  "duration_s": 3.8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["dumbbell", "deltoid", "scaption", "lateral-raise", "double"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R", "forearm_flexors_L", "forearm_flexors_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Athletic Hang Setup",
+      "cue": "Stand tall with soft knees, slight forward hip hinge, and dumbbells resting cleanly outside the thighs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 2,
+        "hip_flexion_L": 12,
+        "hip_flexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "forearm_pronation_L": 18,
+        "forearm_pronation_R": 18,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Top Scaption Pause",
+      "cue": "Sweep dumbbells wide along the scapular plane to shoulder height without shrugging your neck.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 2,
+        "hip_flexion_L": 12,
+        "hip_flexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "clavicle_elevation_L": 10,
+        "clavicle_elevation_R": 10,
+        "scapula_upward_rotation_L": 22,
+        "scapula_upward_rotation_R": 22,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "shoulder_abduction_L": 86,
+        "shoulder_abduction_R": 86,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "forearm_pronation_L": 42,
+        "forearm_pronation_R": 42,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R", "forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.85,
+      "label": "Isometric Top Control",
+      "cue": "Hold briefly at horizontal with elbows slightly bent and wrists neutral.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 2,
+        "hip_flexion_L": 12,
+        "hip_flexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "clavicle_elevation_L": 10,
+        "clavicle_elevation_R": 10,
+        "scapula_upward_rotation_L": 22,
+        "scapula_upward_rotation_R": 22,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "shoulder_abduction_L": 86,
+        "shoulder_abduction_R": 86,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "forearm_pronation_L": 42,
+        "forearm_pronation_R": 42,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Controlled Eccentric Lower",
+      "cue": "Lower dumbbells smoothly over two seconds while keeping tension through the lateral delts.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 2,
+        "hip_flexion_L": 12,
+        "hip_flexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "forearm_pronation_L": 18,
+        "forearm_pronation_R": 18,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "abdominals"]
+      }
+    }
+  ]
+}

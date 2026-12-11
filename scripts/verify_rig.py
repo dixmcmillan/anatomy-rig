@@ -1199,6 +1199,219 @@ def _verify_apparatus_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads
     )
 
 
+def _verify_phase7_library_motions(dist_dir: Path, by_id: dict, bone_heads: dict[str, Vector]) -> None:
+    expected_accessories = {
+        "dowel-shoulder-passthrough": [("dowel", "both_hands")],
+        "dumbbell-lateral-raise": [("dumbbell", "both_hands")],
+        "single-arm-dumbbell-row": [("dumbbell", "hand_R")],
+        "kettlebell-goblet-squat": [("kettlebell", "both_hands"), ("thigh_band", "thighs")],
+        "kettlebell-swing": [("kettlebell", "both_hands")],
+        "indian-club-shoulder-circles": [("indian_club", "both_hands")],
+        "single-indian-club-mill": [("indian_club", "hand_R")],
+        "banded-glute-bridge": [("thigh_band", "thighs")],
+    }
+    library_ids = list(expected_accessories.keys()) + [
+        "yoga-block-lunge-reach",
+        "double-yoga-block-pike-fold",
+        "cervical-car",
+        "cat-cow",
+    ]
+    for mid in library_ids:
+        assert mid in by_id, f"Missing Phase 7 library motion in manifest: {mid}"
+    for mid, pairs in expected_accessories.items():
+        actual = [(a.get("kind"), a.get("attach")) for a in by_id[mid].get("accessories", [])]
+        assert actual == pairs, f"{mid}: expected manifest accessories {pairs}, got {actual}"
+
+    arm_len_l = (bone_heads["hand_L"] - bone_heads["upper_arm_L"]).length
+    arm_len_r = (bone_heads["hand_R"] - bone_heads["upper_arm_R"]).length
+
+    def _check_min_z(fig_obj, label: str, t_s: float) -> float:
+        mz = _deformed_min_z(fig_obj)
+        assert mz > -0.012, f"{label} t={t_s}: floor clipping min_z={mz:.4f}m"
+        return mz
+
+    # 1. Dowel shoulder passthrough
+    m = by_id["dowel-shoulder-passthrough"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hl_z, hl_y = [], []
+    for t_s in (0.0, 1.1, 2.4, 3.8):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hl = _bone_head_world(arm_obj, "hand_L")
+        hl_z.append(hl.z)
+        hl_y.append(hl.y)
+    assert max(hl_z) > 1.70, f"dowel passthrough overhead height too low: {max(hl_z):.3f}m"
+    assert max(hl_y) > 0.15, f"dowel passthrough behind-back Y too small: {max(hl_y):.3f}m"
+
+    # 2. Dumbbell lateral raise
+    m = by_id["dumbbell-lateral-raise"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hl_z = []
+    for t_s in (0.0, 1.3, 2.2):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hl_z.append(_bone_head_world(arm_obj, "hand_L").z)
+    assert max(hl_z) - min(hl_z) >= 0.40, f"dumbbell lateral raise lift too small: {max(hl_z) - min(hl_z):.3f}m"
+
+    # 3. Single-arm dumbbell row (bench surface pin on hand_L)
+    m = by_id["single-arm-dumbbell-row"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hr_z = []
+    row_bench_err = 0.0
+    for t_s in (0.0, 1.35, 2.1, 4.0):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hl = _bone_head_world(arm_obj, "hand_L")
+        ua_l = _bone_head_world(arm_obj, "upper_arm_L")
+        stretch_l = (hl - ua_l).length / arm_len_l
+        assert stretch_l < 0.995, f"single-arm row t={t_s}: left arm saturated stretch={stretch_l:.4f}"
+        row_bench_err = max(row_bench_err, abs(hl.z - 0.635))
+        hr_z.append(_bone_head_world(arm_obj, "hand_R").z)
+    assert row_bench_err < 0.020, f"single-arm row hand_L bench z error too high: {row_bench_err:.4f}m"
+    assert max(hr_z) - min(hr_z) >= 0.14, f"single-arm row pull travel too small: {max(hr_z) - min(hr_z):.3f}m"
+
+    # 4. Kettlebell goblet squat
+    m = by_id["kettlebell-goblet-squat"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    pz = []
+    for t_s in (0.0, 1.5, 2.3):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        pz.append(_bone_head_world(arm_obj, "pelvis").z)
+        assert _bone_head_world(arm_obj, "hindfoot_L").z < 0.12, f"goblet squat t={t_s}: foot_L lifted"
+        assert _bone_head_world(arm_obj, "hindfoot_R").z < 0.12, f"goblet squat t={t_s}: foot_R lifted"
+    assert max(pz) - min(pz) >= 0.32, f"goblet squat depth too shallow: {max(pz) - min(pz):.3f}m"
+
+    # 5. Kettlebell swing
+    m = by_id["kettlebell-swing"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hy = []
+    for t_s in (0.0, 0.9, 1.8, 2.5):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hy.append(_bone_head_world(arm_obj, "hand_L").y)
+    assert max(hy) - min(hy) >= 0.30, f"kettlebell swing Y arc too small: {max(hy) - min(hy):.3f}m"
+
+    # 6. Indian club shoulder circles (double)
+    m = by_id["indian-club-shoulder-circles"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hz = []
+    for t_s in (0.0, 1.1, 2.2, 3.4):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hz.append(_bone_head_world(arm_obj, "hand_L").z)
+    assert max(hz) - min(hz) >= 0.45, f"double indian club circle height range too small: {max(hz) - min(hz):.3f}m"
+
+    # 7. Single Indian club mill
+    m = by_id["single-indian-club-mill"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hr_z, elb_r_z = [], []
+    for t_s in (0.0, 1.1, 2.3, 3.6):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hr_z.append(_bone_head_world(arm_obj, "hand_R").z)
+        elb_r_z.append(_bone_head_world(arm_obj, "forearm_R").z)
+        assert _bone_head_world(arm_obj, "hand_L").z <= 1.15, "single mill left arm should stay lowered"
+    assert max(hr_z) >= 1.45 and max(elb_r_z) >= 1.55, (
+        f"single mill halo height too low: hand={max(hr_z):.3f}m, elbow={max(elb_r_z):.3f}m"
+    )
+
+    # 8. Banded glute bridge
+    m = by_id["banded-glute-bridge"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    _eval_at(m["fps"], 0.0)
+    _check_min_z(fig_obj, m["id"], 0.0)
+    p_bot = _bone_head_world(arm_obj, "pelvis").z
+    _eval_at(m["fps"], 1.8)
+    _check_min_z(fig_obj, m["id"], 1.8)
+    p_peak = _bone_head_world(arm_obj, "pelvis").z
+    hf_l_z = _bone_head_world(arm_obj, "hindfoot_L").z
+    hf_r_z = _bone_head_world(arm_obj, "hindfoot_R").z
+    bridge_rise = p_peak - p_bot
+    assert bridge_rise >= 0.08, f"glute bridge pelvis rise too small: {bridge_rise:.3f}m"
+    assert hf_l_z < 0.18 and hf_r_z < 0.18, f"glute bridge feet lifted: L={hf_l_z:.3f}m R={hf_r_z:.3f}m"
+
+    # 9. Yoga block lunge reach
+    m = by_id["yoga-block-lunge-reach"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hl_z = []
+    block_r_err = 0.0
+    for t_s in (0.0, 1.8, 3.0, 5.2):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hr = _bone_head_world(arm_obj, "hand_R")
+        ua_r = _bone_head_world(arm_obj, "upper_arm_R")
+        stretch_r = (hr - ua_r).length / arm_len_r
+        assert stretch_r < 0.995, f"yoga-block-lunge-reach t={t_s}: right arm saturated stretch={stretch_r:.4f}"
+        block_r_err = max(block_r_err, abs(hr.z - 0.265))
+        hl_z.append(_bone_head_world(arm_obj, "hand_L").z)
+    assert block_r_err < 0.020, f"yoga-block-lunge-reach hand_R block z err too high: {block_r_err:.4f}m"
+    assert max(hl_z) - min(hl_z) >= 0.35, f"yoga-block-lunge-reach reach range too small: {max(hl_z) - min(hl_z):.3f}m"
+
+    # 10. Double yoga block pike fold
+    m = by_id["double-yoga-block-pike-fold"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    _eval_at(m["fps"], 0.0)
+    _check_min_z(fig_obj, m["id"], 0.0)
+    pike_top_z = _bone_head_world(arm_obj, "hand_L").z
+    assert pike_top_z > 1.75, f"double-block pike overhead reach too low: {pike_top_z:.3f}m"
+    _eval_at(m["fps"], 2.6)
+    _check_min_z(fig_obj, m["id"], 2.6)
+    hl = _bone_head_world(arm_obj, "hand_L")
+    hr = _bone_head_world(arm_obj, "hand_R")
+    ua_l = _bone_head_world(arm_obj, "upper_arm_L")
+    ua_r = _bone_head_world(arm_obj, "upper_arm_R")
+    stretch_l = (hl - ua_l).length / arm_len_l
+    stretch_r = (hr - ua_r).length / arm_len_r
+    assert stretch_l < 0.995 and stretch_r < 0.995, f"double-block pike saturated stretch L={stretch_l:.4f} R={stretch_r:.4f}"
+    pike_block_err = max(abs(hl.z - 0.265), abs(hr.z - 0.265))
+    assert pike_block_err < 0.020, f"double-block pike hand z error too high: {pike_block_err:.4f}m"
+
+    # 11. Cervical CAR
+    m = by_id["cervical-car"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hx, hy = [], []
+    for t_s in (0.0, 1.0, 2.2, 3.4, 4.6, 5.8):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hd = _bone_head_world(arm_obj, "head")
+        hx.append(hd.x)
+        hy.append(hd.y)
+    assert max(hx) - min(hx) >= 0.06, f"cervical CAR lateral excursion too small: {max(hx) - min(hx):.3f}m"
+    assert max(hy) - min(hy) >= 0.05, f"cervical CAR sagittal excursion too small: {max(hy) - min(hy):.3f}m"
+
+    # 12. Cat-Cow
+    m = by_id["cat-cow"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    cat_thor_z = 0.0
+    cow_thor_z = 0.0
+    for t_s in (0.0, 1.5, 2.8, 4.2, 5.6):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hl = _bone_head_world(arm_obj, "hand_L")
+        hr = _bone_head_world(arm_obj, "hand_R")
+        assert hl.z < 0.06 and hr.z < 0.06, f"cat-cow t={t_s}: hands lifted L={hl.z:.3f}m R={hr.z:.3f}m"
+        assert _bone_head_world(arm_obj, "hindfoot_L").z < 0.14, f"cat-cow t={t_s}: shin/ankle L lifted"
+        assert _bone_head_world(arm_obj, "hindfoot_R").z < 0.14, f"cat-cow t={t_s}: shin/ankle R lifted"
+        ua_l = _bone_head_world(arm_obj, "upper_arm_L")
+        ua_r = _bone_head_world(arm_obj, "upper_arm_R")
+        assert (hl - ua_l).length / arm_len_l < 0.995, f"cat-cow t={t_s}: left arm saturated"
+        assert (hr - ua_r).length / arm_len_r < 0.995, f"cat-cow t={t_s}: right arm saturated"
+        tz = _bone_head_world(arm_obj, "spine_thoracic_mid").z
+        if abs(t_s - 1.5) < 1e-3:
+            cat_thor_z = tz
+        elif abs(t_s - 4.2) < 1e-3:
+            cow_thor_z = tz
+    cat_cow_arch = cat_thor_z - cow_thor_z
+    assert cat_cow_arch >= 0.05, f"cat-cow thoracic flexion-extension arch too small: {cat_cow_arch:.3f}m"
+
+    print(
+        f"[PASS] phase7 library motions (12 clips): row_bench_err={row_bench_err:.4f}m, "
+        f"bridge_rise={bridge_rise:.3f}m, lunge_block_err={block_r_err:.4f}m, "
+        f"pike_block_err={pike_block_err:.4f}m, cat_cow_arch={cat_cow_arch:.3f}m"
+    )
+
+
 def main() -> int:
     args = parse_args()
     dist_dir = Path(args.dist_dir)
@@ -1226,6 +1439,7 @@ def main() -> int:
     _verify_phase3b_standing_motions(dist_dir, by_id, bone_heads)
     _verify_self_pin_motions(dist_dir, by_id, bone_heads)
     _verify_apparatus_motions(dist_dir, by_id, bone_heads)
+    _verify_phase7_library_motions(dist_dir, by_id, bone_heads)
 
     print("ALL_RIG_VERIFICATIONS_PASSED")
     return 0

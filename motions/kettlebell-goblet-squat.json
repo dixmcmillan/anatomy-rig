@@ -1,0 +1,159 @@
+{
+  "id": "kettlebell-goblet-squat",
+  "name": "Kettlebell Goblet Squat (Banded)",
+  "description": "Upright anterior-loaded squat holding a kettlebell by the horns at the chest while driving both knees outward against a distal thigh band.",
+  "fps": 30,
+  "duration_s": 4.2,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "kettlebell",
+      "attach": "both_hands"
+    },
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["kettlebell", "thigh_band"],
+  "focus": ["knee", "hip", "core"],
+  "difficulty": "foundational",
+  "tags": ["kettlebell", "goblet-squat", "thigh-band", "glute-activation"],
+  "recommended_views": ["three_quarter", "front", "side_right"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+    "secondary": ["abdominals", "erector_spinae", "biceps_L", "biceps_R", "calves_L", "calves_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Goblet Rack Stance",
+      "cue": "Pin elbows tightly below the kettlebell horns with slight outward tension against the band.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "shoulder_flexion_L": 34,
+        "shoulder_flexion_R": 34,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "forearm_pronation_L": -12,
+        "forearm_pronation_R": -12,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["biceps_L", "biceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.65,
+      "label": "Deep Banded Bottom",
+      "cue": "Pull hips between your heels while pushing knees out into the band and keeping chest upright behind the bell.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 2,
+        "neck_flexion": -14,
+        "hip_flexion_L": 114,
+        "hip_flexion_R": 114,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_external_rotation_L": 14,
+        "hip_external_rotation_R": 14,
+        "knee_flexion_L": 116,
+        "knee_flexion_R": 116,
+        "ankle_dorsiflexion_L": 28,
+        "ankle_dorsiflexion_R": 28,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 118,
+        "elbow_flexion_R": 118,
+        "forearm_pronation_L": -10,
+        "forearm_pronation_R": -10,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["abdominals", "erector_spinae", "biceps_L", "biceps_R", "calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Bottom Pause",
+      "cue": "Own the bottom position against the thigh band with flat feet and packed lats.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 2,
+        "neck_flexion": -14,
+        "hip_flexion_L": 114,
+        "hip_flexion_R": 114,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_external_rotation_L": 14,
+        "hip_external_rotation_R": 14,
+        "knee_flexion_L": 116,
+        "knee_flexion_R": 116,
+        "ankle_dorsiflexion_L": 28,
+        "ankle_dorsiflexion_R": 28,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 118,
+        "elbow_flexion_R": 118,
+        "forearm_pronation_L": -10,
+        "forearm_pronation_R": -10,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["abdominals", "erector_spinae", "biceps_L", "biceps_R"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Full Lockout",
+      "cue": "Drive evenly through both feet to stand tall with glutes and abs engaged.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "shoulder_flexion_L": 34,
+        "shoulder_flexion_R": 34,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "forearm_pronation_L": -12,
+        "forearm_pronation_R": -12,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}
