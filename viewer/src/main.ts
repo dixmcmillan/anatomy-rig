@@ -8,6 +8,7 @@ import {
   MotionManifest,
   MovementViewer,
   MuscleZoneSpec,
+  type ViewerThemePreset,
 } from "./viewer";
 
 type MuscleFilterMode = "active" | "all";
@@ -118,6 +119,8 @@ async function init(): Promise<void> {
   const workspaceEl = document.getElementById("workspace")!;
   const btnToggleLibrary = document.getElementById("btn-toggle-library") as HTMLButtonElement;
   const btnToggleProps = document.getElementById("btn-toggle-props") as HTMLButtonElement;
+  const themeDarkBtn = document.getElementById("theme-dark") as HTMLButtonElement;
+  const themeStyleA2Btn = document.getElementById("theme-style-a2") as HTMLButtonElement;
   const modeViewBtn = document.getElementById("mode-view") as HTMLButtonElement;
   const modeStudioBtn = document.getElementById("mode-studio") as HTMLButtonElement;
   const activeMotionTitle = document.getElementById("active-motion-title")!;
@@ -157,7 +160,26 @@ async function init(): Promise<void> {
   const studioToastEl = document.getElementById("studio-toast")!;
   const sidebarResizerEl = document.getElementById("sidebar-resizer")!;
 
-  const viewer = new MovementViewer(host);
+  const rawThemeParam = new URLSearchParams(window.location.search).get("theme");
+  const initialTheme: ViewerThemePreset =
+    rawThemeParam === "style-a2" || rawThemeParam === "light" ? "style-a2" : "dark";
+
+  const viewer = new MovementViewer(host, { theme: initialTheme });
+
+  function applyUiTheme(theme: ViewerThemePreset): void {
+    viewer.setTheme(theme);
+    const resolved = viewer.getTheme();
+    const isLight = resolved === "style-a2";
+    appEl.classList.toggle("theme-style-a2", isLight);
+    themeDarkBtn.classList.toggle("active", !isLight);
+    themeDarkBtn.setAttribute("aria-pressed", String(!isLight));
+    themeStyleA2Btn.classList.toggle("active", isLight);
+    themeStyleA2Btn.setAttribute("aria-pressed", String(isLight));
+  }
+
+  applyUiTheme(initialTheme);
+  themeDarkBtn.addEventListener("click", () => applyUiTheme("dark"));
+  themeStyleA2Btn.addEventListener("click", () => applyUiTheme("style-a2"));
   let manifest: MotionManifest;
   try {
     manifest = await viewer.loadManifest("/assets/motions/manifest.json", "/assets");
@@ -571,6 +593,7 @@ async function init(): Promise<void> {
   let searchQuery = "";
   let activeMotionId = "";
   let lastManifestMotionId = manifest.motions[0]?.id ?? "";
+  let selectMotionSeq = 0;
   let isStudioMode = false;
   let savedViewAutoMuscles = true;
   let studio: MotionStudio | null = null;
@@ -751,6 +774,7 @@ async function init(): Promise<void> {
           },
         });
         studio = instance;
+        instance.setActive(isStudioMode);
         return instance;
       });
     }
@@ -785,11 +809,9 @@ async function init(): Promise<void> {
     cloneBtn.title = "Clone into an editable custom Studio variation";
     cloneBtn.addEventListener("click", (ev) => {
       ev.stopPropagation();
-      void (async () => {
-        if (!isStudioMode) await setWorkspaceMode("studio");
-        const s = await ensureStudio();
+      void runStudioAction(async (s) => {
         await s.cloneManifestEntry(m);
-      })();
+      });
     });
 
     cardActions.append(dirtyDot, cloneBtn);
@@ -846,10 +868,9 @@ async function init(): Promise<void> {
     topRow.append(titleEl);
     card.append(topRow, badgeRow);
     card.addEventListener("click", () => {
-      void (async () => {
-        const s = await ensureStudio();
+      void runStudioAction(async (s) => {
         await s.openCachedDraft(draft.id);
-      })();
+      });
     });
     return card;
   }
@@ -968,17 +989,22 @@ async function init(): Promise<void> {
   });
 
   async function selectMotion(entry: MotionEntry): Promise<void> {
-    lastManifestMotionId = entry.id;
-    activeMotionId = entry.id;
-
+    const seq = ++selectMotionSeq;
     if (isStudioMode) {
       const s = await ensureStudio();
-      await s.openManifestEntry(entry, { preserveCamera: false, initialTime: 0 });
+      if (seq !== selectMotionSeq || !isStudioMode) return;
+      const opened = await s.openManifestEntry(entry, { preserveCamera: false, initialTime: 0 });
+      if (!opened || seq !== selectMotionSeq || !isStudioMode) return;
+      lastManifestMotionId = entry.id;
+      activeMotionId = entry.id;
       viewer.pause();
       btnPlay.textContent = "Play";
+      renderLibrary();
       return;
     }
 
+    lastManifestMotionId = entry.id;
+    activeMotionId = entry.id;
     renderLibrary();
     renderHeaderSummary({
       name: entry.name,
@@ -989,7 +1015,10 @@ async function init(): Promise<void> {
       accessoriesCount: entry.accessories?.length ?? 0,
     });
 
-    const loaded = await viewer.loadMotion(entry.id);
+    const loaded = await viewer.loadMotion(entry.id, {
+      isCanceled: () => seq !== selectMotionSeq || isStudioMode,
+    });
+    if (seq !== selectMotionSeq || isStudioMode) return;
     scrubber.max = String(loaded.duration_s);
 
     const defaultPreset = loaded.recommended_views[0] ?? "three_quarter";
@@ -999,9 +1028,25 @@ async function init(): Promise<void> {
     renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
   }
 
-  async function setWorkspaceMode(mode: "view" | "studio"): Promise<void> {
+  async function runStudioAction(action: (s: MotionStudio) => Promise<void>): Promise<void> {
+    const seq = ++selectMotionSeq;
+    if (!isStudioMode) {
+      await setWorkspaceMode("studio", { skipInitialOpen: true, expectedSeq: seq });
+      if (!isStudioMode || seq !== selectMotionSeq) return;
+    }
+    const s = await ensureStudio();
+    if (!isStudioMode || seq !== selectMotionSeq) return;
+    await action(s);
+  }
+
+  async function setWorkspaceMode(
+    mode: "view" | "studio",
+    options: { skipInitialOpen?: boolean; expectedSeq?: number } = {}
+  ): Promise<void> {
     if (mode === "studio" && !isStudioMode) {
+      const seq = options.expectedSeq ?? ++selectMotionSeq;
       isStudioMode = true;
+      studio?.setActive(true);
       savedViewAutoMuscles = toggleAuto.checked;
       viewer.pause();
       btnPlay.textContent = "Play";
@@ -1020,15 +1065,19 @@ async function init(): Promise<void> {
       const curTime = viewer.getFrameState()?.time ?? 0;
 
       const s = await ensureStudio();
+      if (!isStudioMode) return;
       s.setActive(true);
-      if (currentEntry) {
+      if (seq !== selectMotionSeq) return;
+      if (!options.skipInitialOpen && currentEntry) {
         await s.openManifestEntry(currentEntry, {
           preserveCamera: true,
           initialTime: curTime,
         });
       }
+      if (!isStudioMode || seq !== selectMotionSeq) return;
       renderLibrary();
     } else if (mode === "view" && isStudioMode) {
+      const seq = ++selectMotionSeq;
       isStudioMode = false;
       studio?.setActive(false);
 
@@ -1046,7 +1095,11 @@ async function init(): Promise<void> {
       const fallbackId = manifest.motions.some((m) => m.id === activeMotionId)
         ? activeMotionId
         : lastManifestMotionId;
-      await viewer.exitDraftMode(fallbackId, { preserveCamera: true });
+      await viewer.exitDraftMode(fallbackId, {
+        preserveCamera: true,
+        isCanceled: () => isStudioMode || seq !== selectMotionSeq,
+      });
+      if (isStudioMode || seq !== selectMotionSeq) return;
 
       const restored = viewer.getCurrentMotion();
       if (restored) {
@@ -1083,11 +1136,9 @@ async function init(): Promise<void> {
       const preset = (btn as HTMLButtonElement).dataset.preset as StudioPresetKind;
       presetMenu.hidden = true;
       btnNewMotion.setAttribute("aria-expanded", "false");
-      void (async () => {
-        if (!isStudioMode) await setWorkspaceMode("studio");
-        const s = await ensureStudio();
+      void runStudioAction(async (s) => {
         await s.createNewFromPreset(preset);
-      })();
+      });
     });
   });
 
@@ -1109,11 +1160,9 @@ async function init(): Promise<void> {
     const file = importInput.files?.[0];
     importInput.value = "";
     if (!file) return;
-    void (async () => {
-      if (!isStudioMode) await setWorkspaceMode("studio");
-      const s = await ensureStudio();
+    void runStudioAction(async (s) => {
       await s.importJsonFile(file);
-    })();
+    });
   });
 
   // Global keyboard shortcuts

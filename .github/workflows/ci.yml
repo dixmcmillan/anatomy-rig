@@ -21,6 +21,9 @@ jobs:
       - name: Check Python script syntax
         run: python3 -m py_compile scripts/*.py rig/*.py
 
+      - name: Run Python manifest unit tests
+        run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -36,8 +39,15 @@ jobs:
           npm run build
           npm run build:lib
 
-      - name: Smoke-check embeddable library exports and types
+      - name: Run viewer, registry, embed, and R2 publish tests
+        run: cd viewer && npm test
+
+      - name: Smoke-check embeddable library exports, Three-free registry, and npm tarball
         run: |
           test -f viewer/dist-lib/index.js
           test -f viewer/dist-lib/index.d.ts
+          test -f viewer/dist-lib/registry.js
+          test -f viewer/dist-lib/registry.d.ts
           node -e 'import("./viewer/dist-lib/index.js").then(m => { for (const k of ["MovementViewer","RigSolver","mountMovementViewer","attachPostMessageBridge"]) if (!(k in m)) process.exit(1); })'
+          node -e 'import("./viewer/dist-lib/registry.js").then(m => { for (const k of ["validateMotionManifest","parseMotionManifest","createMotionRegistry","resolveAssetUrl","resolveViewerThemePalette"]) if (!(k in m)) process.exit(1); })'
+          cd viewer && npm pack --dry-run

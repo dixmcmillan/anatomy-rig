@@ -20,6 +20,16 @@ from pathlib import Path
 import bpy
 from mathutils import Matrix, Quaternion, Vector
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.manifest_utils import (  # noqa: E402
+    build_runtime_manifest,
+    build_runtime_manifest_entry,
+    slim_existing_manifest_entry,
+)
+
 
 def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
@@ -2963,44 +2973,7 @@ def compile_single_motion(
     )
     print(f"Compiled {motion_id} ({total_frames + 1} frames @ {fps}fps) -> {glb_path}")
 
-    return {
-        "id": motion_id,
-        "name": motion["name"],
-        "description": motion.get("description", ""),
-        "glb": f"motions/{motion_id}.glb",
-        "fps": fps,
-        "duration_s": duration_s,
-        "loop": motion.get("loop", True),
-        "ground_contact": ground_contact,
-        **({"floor_pins": motion["floor_pins"]} if "floor_pins" in motion else {}),
-        **({"self_pins": motion["self_pins"]} if "self_pins" in motion else {}),
-        **({"apparatus": motion["apparatus"]} if "apparatus" in motion else {}),
-        **({"surface_pins": motion["surface_pins"]} if "surface_pins" in motion else {}),
-        **({"accessories": motion["accessories"]} if "accessories" in motion else {}),
-        "category": motion.get("category", "mobility"),
-        "equipment": motion.get("equipment", ["bodyweight"]),
-        "focus": motion.get("focus", []),
-        "difficulty": motion.get("difficulty", "foundational"),
-        "tags": motion.get("tags", []),
-        "prop": motion.get("prop", "none"),
-        "recommended_views": motion.get("recommended_views", ["three_quarter", "side_right", "front"]),
-        "muscles": motion.get("muscles", {"primary": [], "secondary": []}),
-        "phases": [
-            {
-                "t": kf["t"],
-                "label": kf.get("label", ""),
-                "cue": kf.get("cue", ""),
-                "easing": kf.get("easing", "smooth"),
-                **({"pelvis_offset_m": kf["pelvis_offset_m"]} if "pelvis_offset_m" in kf else {}),
-                **({"floor_pins": kf["floor_pins"]} if "floor_pins" in kf else {}),
-                **({"self_pins": kf["self_pins"]} if "self_pins" in kf else {}),
-                **({"surface_pins": kf["surface_pins"]} if "surface_pins" in kf else {}),
-                "active_muscles": kf.get("active_muscles", motion.get("muscles", {"primary": [], "secondary": []})),
-                "dofs": kf.get("dofs", {}),
-            }
-            for kf in motion["keyframes"]
-        ],
-    }
+    return build_runtime_manifest_entry(motion)
 
 
 def main() -> None:
@@ -3029,7 +3002,7 @@ def main() -> None:
                 existing = json.loads(manifest_path.read_text(encoding="utf-8"))
                 for item in existing.get("motions", []):
                     if isinstance(item, dict) and isinstance(item.get("id"), str):
-                        by_id[item["id"]] = item
+                        by_id[item["id"]] = slim_existing_manifest_entry(item)
             except json.JSONDecodeError:
                 by_id = {}
         by_id[entry["id"]] = entry
@@ -3038,13 +3011,7 @@ def main() -> None:
         motion_files = sorted(motions_dir.glob("*.json"))
         entries = [compile_single_motion(rig_path, rig_schema, mf, out_dir) for mf in motion_files]
 
-    manifest = {
-        "schema_version": rig_schema["schema_version"],
-        "base_figure": "base-figure.glb",
-        "muscle_mask": "muscle-mask.png",
-        "muscle_zones": rig_schema["muscle_zones"],
-        "motions": entries,
-    }
+    manifest = build_runtime_manifest(rig_schema, entries)
     tmp_manifest = manifest_path.with_suffix(".json.tmp")
     tmp_manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp_manifest, manifest_path)

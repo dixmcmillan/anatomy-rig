@@ -32,13 +32,20 @@ make viewer-lib     # build embeddable ESM Three.js library + TypeScript declara
 
 ## Host Integrations
 
-- **Three.js / Browser / WebView Library**: [`viewer/src/index.ts`](viewer/src/index.ts) exports `MovementViewer`, `mountMovementViewer`, and `attachPostMessageBridge` (built to `viewer/dist-lib/` via `make viewer-lib`).
+- **Three.js / Browser / WebView Library (`anatomy-rig-viewer`)**: [`viewer/src/index.ts`](viewer/src/index.ts) exports `MovementViewer`, `mountMovementViewer`, `attachPostMessageBridge`, and `RigSolver` (built to `viewer/dist-lib/index.js` + `index.d.ts` via `make viewer-lib`, with `three` as a peer dependency). Supports the Style A2 light theme preset (`theme: "style-a2"` / `"light"`) alongside the default dark studio preset, safe frame snapshots (`captureSnapshot()` / `captureSnapshotDataUrl()` even with `preserveDrawingBuffer: false`), and explicit `allowedOrigins` filtering on `attachPostMessageBridge`.
+- **Three-Free SSR Registry (`anatomy-rig-viewer/registry`)**: [`viewer/src/registry.ts`](viewer/src/registry.ts) exports pure manifest types, schema validators, theme palettes, and asset URL helpers with zero `three` or browser globals for server-side rendering and route validation.
 - **Fable 4**: [`integrations/fable/README.md`](integrations/fable/README.md) (`AnatomyRigViewer.fs` bindings).
 - **Godot 4**: [`integrations/godot/README.md`](integrations/godot/README.md) (`GLTFDocument` loader + lossless `muscle_highlight.gdshader`).
 
-## Licensing Note
+## Packaging & Static Asset Publishing
 
-Code, schemas, and generated procedural mannequin geometry in this repository are open-source. When upgrading the visual surface mesh in Phase 2:
-- **MPFB2 / MakeHuman** base meshes are **CC0** (public domain).
-- **Z-Anatomy / BodyParts3D** meshes are **CC BY-SA 4.0** (commercial use allowed; keep derivative 3D assets under CC BY-SA 4.0 with attribution).
+Compiled runtime assets (`dist/base-figure.glb`, `dist/muscle-mask.png`, `dist/motions/*.glb`, and slim runtime `dist/motions/manifest.json` without authoring `dofs`) can be published under versioned prefixes (`/v<version>/...` plus configurable latest alias) to a public Cloudflare R2 bucket with CORS headers via `make publish-assets` (or `make publish-assets-dry-run`). See [`docs/publishing.md`](docs/publishing.md) for npm package release and Cloudflare R2 setup instructions.
+
+## License & Attribution
+
+Code, schemas, scripts, and the `anatomy-rig-viewer` library in this repository are licensed under the **MIT License** ([`LICENSE`](LICENSE)).
+
+Surface-mesh provenance and attribution notes:
+- **MPFB2 / MakeHuman** base meshes (used to build the bundled procedural mannequin in [`rig/mpfb_body_cc0.json.gz`](rig/mpfb_body_cc0.json.gz)) are **CC0 1.0 Universal** (public domain).
+- **Z-Anatomy / BodyParts3D** meshes (for optional high-detail visual surface upgrades) are **CC BY-SA 4.0** (commercial use allowed; keep derivative 3D assets under CC BY-SA 4.0 with attribution).
 - Avoid bundling **SMPL / SMPL-X** meshes directly in commercial-use open-source distributions (their default license is non-commercial research only); retarget joint rotations onto your own CC0/CC BY-SA rig instead.

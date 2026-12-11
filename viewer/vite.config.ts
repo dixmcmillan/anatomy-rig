@@ -121,6 +121,7 @@ function studioDevApiPlugin(): Plugin {
   const distDir = path.join(repoRoot, "dist");
   const distMotionsDir = path.join(distDir, "motions");
   const publicMotionsDir = path.join(viewerDir, "public", "assets", "motions");
+  const publicMotionsSourceDir = path.join(viewerDir, "public", "assets", "motions-source");
   const rigBlendPath = path.join(distDir, "base-figure.blend");
   const schemaPath = path.join(repoRoot, "schemas", "rig-schema.json");
   const validatePy = path.join(repoRoot, "scripts", "validate.py");
@@ -227,6 +228,9 @@ function studioDevApiPlugin(): Plugin {
             const distManifest = path.join(distMotionsDir, "manifest.json");
             await copyFileAtomic(distGlb, path.join(publicMotionsDir, `${slug}.glb`));
             await copyFileAtomic(distManifest, path.join(publicMotionsDir, "manifest.json"));
+            if (existsSync(publicMotionsSourceDir)) {
+              await copyFileAtomic(motionPath, path.join(publicMotionsSourceDir, `${slug}.json`));
+            }
 
             const manifestObj = JSON.parse(await readFile(distManifest, "utf-8")) as {
               motions?: Array<Record<string, unknown>>;
@@ -338,6 +342,9 @@ function studioDevApiPlugin(): Plugin {
               }
 
               await writeTextAtomic(motionPath, canonical);
+              if (existsSync(publicMotionsSourceDir)) {
+                await writeTextAtomic(path.join(publicMotionsSourceDir, `${slug}.json`), canonical);
+              }
               sendJson(res, 200, { ok: true, id: slug, path: `motions/${slug}.json` });
             } catch (err) {
               sendJson(res, 500, { ok: false, errors: [String(err)], error: String(err) });

@@ -394,6 +394,15 @@ body {
   background: radial-gradient(circle at 50% 35%, #1d2534 0%, #0f131a 72%);
 }
 
+#app.theme-style-a2 .canvas-host {
+  background: #f5f6f8;
+}
+
+#app.theme-style-a2 {
+  --primary-muscle: #2850c8;
+  --secondary-muscle: #6d8fe0;
+}
+
 .cue-card {
   position: absolute;
   top: 14px;

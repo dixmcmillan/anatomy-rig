@@ -22,6 +22,12 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.manifest_utils import validate_slim_manifest  # noqa: E402
+
 
 def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
@@ -206,6 +212,8 @@ def _verify_manifest_and_glbs(dist_dir: Path, motions_dir: Path, rig_schema: dic
     assert manifest["schema_version"] == "2.0.0", f"Unexpected schema_version {manifest.get('schema_version')}"
     assert manifest.get("muscle_mask") == "muscle-mask.png", "Manifest missing muscle_mask='muscle-mask.png'"
     assert len(manifest.get("muscle_zones", [])) == len(rig_schema["muscle_zones"]), "Manifest zone count mismatch"
+    slim_errors = validate_slim_manifest(manifest)
+    assert not slim_errors, f"Manifest is not slim runtime format: {slim_errors}"
 
     expected_slugs = {p.stem for p in motions_dir.glob("*.json")}
     by_id = {entry["id"]: entry for entry in manifest.get("motions", [])}

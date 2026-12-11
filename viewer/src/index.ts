@@ -1,6 +1,7 @@
 export {
   MovementViewer,
   type CameraPreset,
+  type CaptureSnapshotOptions,
   type FrameState,
   type LoopRange,
   type MotionCategory,
@@ -12,7 +13,29 @@ export {
   type MovementViewerOptions,
   type MuscleActivation,
   type MuscleZoneSpec,
-} from "./viewer";
+  type ViewerThemePalette,
+  type ViewerThemePreset,
+} from "./viewer.js";
+
+export {
+  CAMERA_PRESET_IDS,
+  MOTION_CATEGORIES,
+  MOTION_DIFFICULTIES,
+  MOTION_PROPS,
+  MOTION_SLUG_PATTERN,
+  VIEWER_THEME_PALETTES,
+  createMotionRegistry,
+  fetchMotionManifest,
+  isCameraPreset,
+  isMotionSlug,
+  parseMotionManifest,
+  parseMotionRegistry,
+  resolveAssetUrl,
+  resolveViewerThemePalette,
+  validateMotionManifest,
+  type ManifestValidationResult,
+  type MotionRegistry,
+} from "./registry.js";
 
 export {
   attachPostMessageBridge,
@@ -22,7 +45,7 @@ export {
   type PostMessageBridgeOptions,
   type ViewerCommand,
   type ViewerEvent,
-} from "./embed";
+} from "./embed.js";
 
 export {
   RigSolver,
@@ -63,4 +86,4 @@ export {
   type RigSchema,
   type SampledPose,
   type StanceLockSide,
-} from "./solver";
+} from "./solver.js";

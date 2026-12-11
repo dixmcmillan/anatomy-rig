@@ -1,117 +1,44 @@
 import * as THREE from "three";
 import type {
+  AccessoryAttach,
+  AccessoryKind,
+  AccessorySpec,
+  ApparatusKind,
+  ApparatusSpec,
   CameraPreset,
+  EasingMode,
+  FloorPinId,
+  GroundContactMode,
   MotionCategory,
   MotionDifficulty,
   MotionProp,
   MuscleActivation,
-} from "./viewer";
+  SelfPinEffector,
+  SelfPinMode,
+  SelfPinSpec,
+  SelfPinTarget,
+  SurfacePinContact,
+  SurfacePinEffector,
+  SurfacePinSpec,
+} from "./registry.js";
 
-export type GroundContactMode =
-  | "none"
-  | "both_feet"
-  | "left_foot"
-  | "right_foot"
-  | "floor"
-  | "hands_and_feet";
-
-export type FloorPinId =
-  | "sit_bones"
-  | "foot_L"
-  | "foot_R"
-  | "heel_L"
-  | "heel_R"
-  | "shin_L"
-  | "shin_R"
-  | "hand_L"
-  | "hand_R";
-
-export type ApparatusKind = "bench" | "box" | "wall" | "bar" | "slant_board" | "yoga_block";
-
-export type AccessoryKind =
-  | "dumbbell"
-  | "kettlebell"
-  | "yoga_block"
-  | "indian_club"
-  | "thigh_band"
-  | "dowel";
-
-export type AccessoryAttach =
-  | "hand_L"
-  | "hand_R"
-  | "both_hands"
-  | "between_hands"
-  | "between_knees"
-  | "thighs";
-
-export interface AccessorySpec {
-  kind: AccessoryKind;
-  attach: AccessoryAttach;
-}
-
-export interface ApparatusSpec {
-  id: string;
-  kind: ApparatusKind;
-  position_m?: [number, number, number];
-  size_m?: [number, number, number];
-  yaw_deg?: number;
-  slope_deg?: number;
-}
-
-export type SurfacePinEffector =
-  | "sit_bones"
-  | "foot_L"
-  | "foot_R"
-  | "heel_L"
-  | "heel_R"
-  | "shin_L"
-  | "shin_R"
-  | "hand_L"
-  | "hand_R"
-  | "elbow_L"
-  | "elbow_R";
-
-export type SurfacePinContact = "sole" | "instep" | "heel" | "shin" | "palm" | "grip" | "elbow" | "sit";
-
-export interface SurfacePinSpec {
-  effector: SurfacePinEffector;
-  surface: string;
-  contact?: SurfacePinContact;
-  offset_m?: [number, number, number];
-  weight?: number;
-}
-
-export type SelfPinEffector = "hand_L" | "hand_R" | "elbow_L" | "elbow_R";
-
-export type SelfPinTarget =
-  | "hand_L"
-  | "hand_R"
-  | "forearm_L"
-  | "forearm_R"
-  | "foot_L"
-  | "foot_R"
-  | "ankle_L"
-  | "ankle_R"
-  | "shin_L"
-  | "shin_R"
-  | "knee_L"
-  | "knee_R"
-  | "thigh_L"
-  | "thigh_R"
-  | "hip_L"
-  | "hip_R"
-  | "chest"
-  | "occiput";
-
-export type SelfPinMode = "grab" | "palm" | "touch";
-
-export interface SelfPinSpec {
-  effector: SelfPinEffector;
-  target: SelfPinTarget;
-  mode?: SelfPinMode;
-  offset_m?: [number, number, number];
-  weight?: number;
-}
+export type {
+  AccessoryAttach,
+  AccessoryKind,
+  AccessorySpec,
+  ApparatusKind,
+  ApparatusSpec,
+  EasingMode,
+  FloorPinId,
+  GroundContactMode,
+  SelfPinEffector,
+  SelfPinMode,
+  SelfPinSpec,
+  SelfPinTarget,
+  SurfacePinContact,
+  SurfacePinEffector,
+  SurfacePinSpec,
+};
 
 export interface RigBoneSpec {
   name: string;
@@ -196,8 +123,6 @@ export interface RigSchema {
     material: string;
   }>;
 }
-
-export type EasingMode = "smooth" | "linear" | "ease_in" | "ease_out";
 
 export interface MotionKeyframe {
   t: number;

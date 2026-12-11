@@ -33,7 +33,13 @@ type MotionPhase =
     abstract label: string with get, set
     abstract cue: string with get, set
     abstract active_muscles: MuscleActivation with get, set
-    abstract dofs: obj with get, set
+    abstract dofs: obj option with get, set
+
+[<StringEnum>]
+type ViewerThemePreset =
+    | [<CompiledName("dark")>] Dark
+    | [<CompiledName("light")>] Light
+    | [<CompiledName("style-a2")>] StyleA2
 
 [<StringEnum>]
 type MotionCategory =
@@ -99,6 +105,7 @@ type MovementViewerOptions =
     abstract showGrid: bool option with get, set
     abstract showProps: bool option with get, set
     abstract backgroundColor: obj option with get, set
+    abstract theme: ViewerThemePreset option with get, set
     abstract initialPreset: CameraPreset option with get, set
     abstract autoPlay: bool option with get, set
 
@@ -112,6 +119,7 @@ type MountViewerConfig =
 [<AllowNullLiteral>]
 type PostMessageBridgeOptions =
     abstract channel: string option with get, set
+    abstract allowedOrigins: obj option with get, set
     abstract targetOrigin: string option with get, set
     abstract targetWindow: Window option with get, set
     abstract frameThrottleMs: int option with get, set
@@ -121,6 +129,10 @@ type MovementViewer(container: HTMLElement, ?options: MovementViewerOptions) =
     member _.loadManifest(manifestUrl: string, ?assetBaseUrl: string) : JS.Promise<MotionManifest> = jsNative
     member _.loadMotion(motionId: string) : JS.Promise<MotionEntry> = jsNative
     member _.setCameraPreset(preset: CameraPreset, ?immediate: bool) : unit = jsNative
+    member _.setTheme(theme: ViewerThemePreset) : unit = jsNative
+    member _.getTheme() : string = jsNative
+    member _.captureSnapshot(?options: obj) : JS.Promise<Blob> = jsNative
+    member _.captureSnapshotDataUrl(?options: obj) : string = jsNative
     member _.getManifest() : MotionManifest option = jsNative
     member _.getCurrentMotion() : MotionEntry option = jsNative
     member _.getFrameState() : FrameState option = jsNative
@@ -155,13 +167,14 @@ let attachPostMessageBridge (viewer: MovementViewer) (options: PostMessageBridge
     jsNative
 
 let inline createOptions
-    (?showFloor: bool, ?showGrid: bool, ?showProps: bool, ?backgroundColor: string, ?initialPreset: CameraPreset, ?autoPlay: bool)
+    (?showFloor: bool, ?showGrid: bool, ?showProps: bool, ?backgroundColor: string, ?theme: ViewerThemePreset, ?initialPreset: CameraPreset, ?autoPlay: bool)
     : MovementViewerOptions =
     createObj [
         if showFloor.IsSome then "showFloor" ==> showFloor.Value
         if showGrid.IsSome then "showGrid" ==> showGrid.Value
         if showProps.IsSome then "showProps" ==> showProps.Value
         if backgroundColor.IsSome then "backgroundColor" ==> backgroundColor.Value
+        if theme.IsSome then "theme" ==> theme.Value
         if initialPreset.IsSome then "initialPreset" ==> initialPreset.Value
         if autoPlay.IsSome then "autoPlay" ==> autoPlay.Value
     ] |> unbox
@@ -175,6 +188,7 @@ let inline createMountConfig
      ?showGrid: bool,
      ?showProps: bool,
      ?backgroundColor: string,
+     ?theme: ViewerThemePreset,
      ?initialPreset: CameraPreset,
      ?autoPlay: bool)
     : MountViewerConfig =
@@ -187,6 +201,7 @@ let inline createMountConfig
         if showGrid.IsSome then "showGrid" ==> showGrid.Value
         if showProps.IsSome then "showProps" ==> showProps.Value
         if backgroundColor.IsSome then "backgroundColor" ==> backgroundColor.Value
+        if theme.IsSome then "theme" ==> theme.Value
         if initialPreset.IsSome then "initialPreset" ==> initialPreset.Value
         if autoPlay.IsSome then "autoPlay" ==> autoPlay.Value
     ] |> unbox
