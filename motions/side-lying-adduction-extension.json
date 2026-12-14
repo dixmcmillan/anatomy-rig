@@ -1,0 +1,142 @@
+{
+  "id": "side-lying-adduction-extension",
+  "name": "Side-Lying Adduction into Extension",
+  "description": "Side-lying hip adduction and extension drill pressing the straight top left inner ankle downward onto a low step while gliding the hip forward into extension without rolling the pelvis backward.",
+  "fps": 30,
+  "duration_s": 4.4,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "id": "adduction_step",
+      "kind": "box",
+      "position_m": [0.83, 0.08, 0.0],
+      "size_m": [0.32, 0.62, 0.22],
+      "yaw_deg": 0.0
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["step", "floor"],
+  "focus": ["hip", "core"],
+  "difficulty": "intermediate",
+  "tags": ["side-lying", "adduction", "hip-extension", "step"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
+    "secondary": ["abdominals", "obliques_L", "obliques_R", "hamstrings_L"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Side-Lying Step Rest",
+      "cue": "Lie cleanly on the right side with bottom knee bent in front, pelvis stacked vertically, and straight top left inner ankle resting atop the step.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 44,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 64,
+        "ankle_dorsiflexion_R": -20,
+        "hip_flexion_L": 8,
+        "hip_abduction_L": -6,
+        "knee_flexion_L": 4,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Drive Down & Extend Hip",
+      "cue": "Press the straight left leg down firmly into the step while driving the hip cleanly forward into extension without rolling the pelvis back.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 44,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 64,
+        "ankle_dorsiflexion_R": -20,
+        "hip_flexion_L": -18,
+        "hip_abduction_L": -7.5,
+        "knee_flexion_L": 4,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_L", "abdominals", "obliques_L"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Forward Hip Extension Squeeze",
+      "cue": "Maintain downward adduction pressure into the step at full forward hip drive before relaxing.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 44,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 64,
+        "ankle_dorsiflexion_R": -20,
+        "hip_flexion_L": -18,
+        "hip_abduction_L": -7.5,
+        "knee_flexion_L": 4,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_L", "abdominals"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Relax Back to Start",
+      "cue": "Relax the adduction press smoothly and bring the top leg back to rest atop the step.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 44,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 64,
+        "ankle_dorsiflexion_R": -20,
+        "hip_flexion_L": 8,
+        "hip_abduction_L": -6,
+        "knee_flexion_L": 4,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

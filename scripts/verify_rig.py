@@ -1434,6 +1434,283 @@ def _verify_phase7_library_motions(dist_dir: Path, by_id: dict, bone_heads: dict
     )
 
 
+def _verify_phase8_hip_brief_motions(
+    dist_dir: Path, by_id: dict[str, dict], bone_heads: dict[str, Vector]
+) -> None:
+    """Verify the 9 coached hip brief exercises and their pole/sandbag/step interactions."""
+    expected_accessories: dict[str, list[tuple[str, str]]] = {
+        "seated-hip-ir-liftoff": [("yoga_block", "between_knees")],
+        "kickstand-kettlebell-deadlift": [("kettlebell", "hand_L")],
+        "single-hip-step-bridge": [("sandbag", "hip_L")],
+        "suitcase-step-and-balance": [("kettlebell", "hand_L")],
+        "suitcase-carry": [("kettlebell", "hand_L")],
+    }
+    expected_apparatus: dict[str, list[str]] = {
+        "seated-hip-ir-liftoff": ["bench", "pole"],
+        "two-pole-single-leg-hip-opener": ["pole", "pole"],
+        "single-hip-step-bridge": ["box"],
+        "side-lying-adduction-extension": ["box"],
+    }
+    phase8_ids = [
+        "seated-hip-ir-liftoff",
+        "modified-90-90-liftoff-rollover",
+        "two-pole-single-leg-hip-opener",
+        "kickstand-kettlebell-deadlift",
+        "kickstand-hip-hinge",
+        "single-hip-step-bridge",
+        "suitcase-step-and-balance",
+        "suitcase-carry",
+        "side-lying-adduction-extension",
+    ]
+    for mid in phase8_ids:
+        assert mid in by_id, f"Missing Phase 8 hip brief motion in manifest: {mid}"
+    for mid, pairs in expected_accessories.items():
+        actual = [(a.get("kind"), a.get("attach")) for a in by_id[mid].get("accessories", [])]
+        assert actual == pairs, f"{mid}: expected manifest accessories {pairs}, got {actual}"
+    for mid, kinds in expected_apparatus.items():
+        actual_app = [a.get("kind") for a in by_id[mid].get("apparatus", [])]
+        assert actual_app == kinds, f"{mid}: expected manifest apparatus {kinds}, got {actual_app}"
+
+    arm_len_l = (bone_heads["hand_L"] - bone_heads["upper_arm_L"]).length
+    arm_len_r = (bone_heads["hand_R"] - bone_heads["upper_arm_R"]).length
+
+    def _check_min_z(fig_obj, label: str, t_s: float) -> float:
+        mz = _deformed_min_z(fig_obj)
+        assert mz > -0.012, f"{label} t={t_s}: floor clipping min_z={mz:.4f}m"
+        return mz
+
+    def _arm_stretch(arm_obj, side: str) -> float:
+        hand = _bone_head_world(arm_obj, f"hand_{side}")
+        ua = _bone_head_world(arm_obj, f"upper_arm_{side}")
+        base_len = arm_len_l if side == "L" else arm_len_r
+        return (hand - ua).length / base_len
+
+    # 1. Seated hip IR lift-off (bench + dowel palm stack + block between knees)
+    m = by_id["seated-hip-ir-liftoff"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hf_r_0 = hf_r_top = None
+    for t_s in (0.0, 1.6, 3.8, 5.6):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        str_l, str_r = _arm_stretch(arm_obj, "L"), _arm_stretch(arm_obj, "R")
+        assert str_l < 0.96 and str_r < 0.96, (
+            f"seated-hip-ir-liftoff t={t_s}: arm stretch too high L={str_l:.3f} R={str_r:.3f}"
+        )
+        hl = _bone_head_world(arm_obj, "hand_L")
+        hr = _bone_head_world(arm_obj, "hand_R")
+        assert abs(hr.z - 1.215) < 0.03 and abs(hl.z - 1.250) < 0.03, (
+            f"seated-hip-ir-liftoff t={t_s}: dowel palm heights off L={hl.z:.3f}m R={hr.z:.3f}m"
+        )
+        hf_r = _bone_head_world(arm_obj, "hindfoot_R")
+        if abs(t_s - 0.0) < 1e-3:
+            hf_r_0 = hf_r.copy()
+        elif abs(t_s - 1.6) < 1e-3:
+            hf_r_top = hf_r.copy()
+    ir_lift_z = hf_r_top.z - hf_r_0.z
+    ir_swing_x = hf_r_0.x - hf_r_top.x
+    assert ir_lift_z >= 0.08, f"seated-hip-ir-liftoff right foot lift too small: {ir_lift_z:.3f}m"
+    assert ir_swing_x >= 0.12, f"seated-hip-ir-liftoff outward IR swing too small: {ir_swing_x:.3f}m"
+
+    # 2. Modified 90/90 with back-leg lift-off & roll-over
+    m = by_id["modified-90-90-liftoff-rollover"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    kn_r_0 = kn_r_lift = hf_r_0 = hf_r_lift = None
+    kn_l_mir = kn_l_lift = None
+    for t_s in (0.0, 1.6, 3.2, 4.8, 6.2, 7.1, 8.0):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        kn_l = _bone_head_world(arm_obj, "shin_L")
+        kn_r = _bone_head_world(arm_obj, "shin_R")
+        hf_r = _bone_head_world(arm_obj, "hindfoot_R")
+        if abs(t_s - 0.0) < 1e-3:
+            kn_r_0, hf_r_0 = kn_r.z, hf_r.z
+        elif abs(t_s - 1.6) < 1e-3:
+            kn_r_lift, hf_r_lift = kn_r.z, hf_r.z
+        elif abs(t_s - 3.2) < 1e-3:
+            assert kn_l.z > 0.25 and kn_r.z > 0.25, (
+                f"modified-90-90 t=3.2 rollover knees too low L={kn_l.z:.3f}m R={kn_r.z:.3f}m"
+            )
+        elif abs(t_s - 4.8) < 1e-3:
+            kn_l_mir = kn_l.z
+        elif abs(t_s - 6.2) < 1e-3:
+            kn_l_lift = kn_l.z
+    assert kn_r_lift - kn_r_0 >= 0.06 and hf_r_lift - hf_r_0 >= 0.08, (
+        f"modified-90-90 right lift-off too small: kn={kn_r_lift - kn_r_0:.3f}m hf={hf_r_lift - hf_r_0:.3f}m"
+    )
+    assert kn_l_lift - kn_l_mir >= 0.06, f"modified-90-90 mirrored left lift-off too small: {kn_l_lift - kn_l_mir:.3f}m"
+
+    # 3. Two-pole single-leg hip opener (supported hip airplane)
+    m = by_id["two-pole-single-leg-hip-opener"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hf_l_0 = kn_r_0 = hf_r_0 = kn_r_open = hf_r_open = None
+    for t_s in (0.0, 2.0, 3.0, 5.2):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        str_l, str_r = _arm_stretch(arm_obj, "L"), _arm_stretch(arm_obj, "R")
+        assert str_l < 0.98 and str_r < 0.98, (
+            f"two-pole-hip-opener t={t_s}: arm stretch too high L={str_l:.3f} R={str_r:.3f}"
+        )
+        hl = _bone_head_world(arm_obj, "hand_L")
+        hr = _bone_head_world(arm_obj, "hand_R")
+        assert abs(hl.z - 1.14) < 0.02 and abs(hr.z - 1.14) < 0.02, (
+            f"two-pole-hip-opener t={t_s}: hands off pole grip L={hl.z:.3f}m R={hr.z:.3f}m"
+        )
+        hf_l = _bone_head_world(arm_obj, "hindfoot_L")
+        kn_r = _bone_head_world(arm_obj, "shin_R")
+        hf_r = _bone_head_world(arm_obj, "hindfoot_R")
+        if abs(t_s - 0.0) < 1e-3:
+            hf_l_0, kn_r_0, hf_r_0 = hf_l.copy(), kn_r.z, hf_r.z
+        else:
+            assert (hf_l - hf_l_0).length < 0.02, (
+                f"two-pole-hip-opener t={t_s}: stance left ankle drifted {(hf_l - hf_l_0).length:.4f}m"
+            )
+            if abs(t_s - 2.0) < 1e-3:
+                kn_r_open, hf_r_open = kn_r.z, hf_r.z
+    assert kn_r_open - kn_r_0 >= 0.10 and hf_r_open - hf_r_0 >= 0.12, (
+        f"two-pole-hip-opener free hip excursion too small: kn={kn_r_open - kn_r_0:.3f}m hf={hf_r_open - hf_r_0:.3f}m"
+    )
+
+    # 4. Kickstand kettlebell deadlift
+    m = by_id["kickstand-kettlebell-deadlift"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    thor_0 = thor_bot = None
+    for t_s in (0.0, 1.6, 2.4, 3.2, 4.4):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hf_l = _bone_head_world(arm_obj, "hindfoot_L")
+        hf_r = _bone_head_world(arm_obj, "hindfoot_R")
+        assert hf_r.z > hf_l.z + 0.04, (
+            f"kickstand-kettlebell-deadlift t={t_s}: trail heel not elevated L={hf_l.z:.3f}m R={hf_r.z:.3f}m"
+        )
+        thor = _bone_head_world(arm_obj, "spine_thoracic_mid")
+        if abs(t_s - 0.0) < 1e-3:
+            thor_0 = thor.copy()
+        elif abs(t_s - 1.6) < 1e-3:
+            thor_bot = thor.copy()
+    assert thor_0.z - thor_bot.z >= 0.14 and thor_0.y - thor_bot.y >= 0.25, (
+        f"kickstand-kettlebell-deadlift hinge excursion too small: dz={thor_0.z - thor_bot.z:.3f}m dy={thor_0.y - thor_bot.y:.3f}m"
+    )
+
+    # 5. Kickstand hip hinge (bodyweight + hands on hips self-pins)
+    m = by_id["kickstand-hip-hinge"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    thor_0 = thor_bot = None
+    for t_s in (0.0, 1.5, 2.2, 3.8):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        hf_l = _bone_head_world(arm_obj, "hindfoot_L")
+        hf_r = _bone_head_world(arm_obj, "hindfoot_R")
+        assert hf_r.z > hf_l.z + 0.04, (
+            f"kickstand-hip-hinge t={t_s}: trail heel not elevated L={hf_l.z:.3f}m R={hf_r.z:.3f}m"
+        )
+        pel = _bone_head_world(arm_obj, "pelvis")
+        hl = _bone_head_world(arm_obj, "hand_L")
+        hr = _bone_head_world(arm_obj, "hand_R")
+        assert (hl - pel).length < 0.30 and (hr - pel).length < 0.30, (
+            f"kickstand-hip-hinge t={t_s}: hands off hips L={(hl - pel).length:.3f}m R={(hr - pel).length:.3f}m"
+        )
+        thor = _bone_head_world(arm_obj, "spine_thoracic_mid")
+        if abs(t_s - 0.0) < 1e-3:
+            thor_0 = thor.copy()
+        elif abs(t_s - 1.5) < 1e-3:
+            thor_bot = thor.copy()
+    assert thor_0.y - thor_bot.y >= 0.20, f"kickstand-hip-hinge excursion too small: {thor_0.y - thor_bot.y:.3f}m"
+
+    # 6. Single-hip step bridge (shoulders on step + sandbag on hip_L)
+    m = by_id["single-hip-step-bridge"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    pel_top = pel_bot = None
+    for t_s in (0.0, 1.6, 2.8, 4.4, 5.2):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        assert _bone_head_world(arm_obj, "hindfoot_L").z < 0.12 and _bone_head_world(arm_obj, "hindfoot_R").z < 0.12, (
+            f"single-hip-step-bridge t={t_s}: feet not planted"
+        )
+        pel = _bone_head_world(arm_obj, "pelvis")
+        hl = _bone_head_world(arm_obj, "hand_L")
+        assert (hl - pel).length < 0.30, f"single-hip-step-bridge t={t_s}: left hand off hip {(hl - pel).length:.3f}m"
+        if abs(t_s - 0.0) < 1e-3:
+            pel_top = pel.z
+        elif abs(t_s - 1.6) < 1e-3:
+            pel_bot = pel.z
+    assert pel_top - pel_bot >= 0.08 and pel_bot >= 0.20, (
+        f"single-hip-step-bridge drop/clearance invalid: top={pel_top:.3f}m bot={pel_bot:.3f}m"
+    )
+
+    # 7. Suitcase step-and-balance
+    m = by_id["suitcase-step-and-balance"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    kn_r_0 = kn_r_march = hf_r_march = None
+    for t_s in (0.0, 1.6, 2.8, 3.9, 4.8):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        ua_l_z = _bone_head_world(arm_obj, "upper_arm_L").z
+        ua_r_z = _bone_head_world(arm_obj, "upper_arm_R").z
+        assert abs(ua_l_z - ua_r_z) < 0.02, (
+            f"suitcase-step-and-balance t={t_s}: shoulder tilt L={ua_l_z:.3f}m R={ua_r_z:.3f}m"
+        )
+        kn_r_z = _bone_head_world(arm_obj, "shin_R").z
+        hf_r_z = _bone_head_world(arm_obj, "hindfoot_R").z
+        if abs(t_s - 0.0) < 1e-3:
+            kn_r_0 = kn_r_z
+        elif abs(t_s - 1.6) < 1e-3:
+            kn_r_march, hf_r_march = kn_r_z, hf_r_z
+    assert kn_r_march - kn_r_0 >= 0.35 and hf_r_march >= 0.42, (
+        f"suitcase-step-and-balance march lift too small: dkn={kn_r_march - kn_r_0:.3f}m hf={hf_r_march:.3f}m"
+    )
+
+    # 8. Suitcase carry
+    m = by_id["suitcase-carry"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hf_l_0 = hf_l_1 = hf_r_0 = hf_r_1 = None
+    for t_s in (0.0, 0.5, 1.0, 1.5, 2.0):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        ua_l_z = _bone_head_world(arm_obj, "upper_arm_L").z
+        ua_r_z = _bone_head_world(arm_obj, "upper_arm_R").z
+        assert abs(ua_l_z - ua_r_z) < 0.02, f"suitcase-carry t={t_s}: shoulder tilt L={ua_l_z:.3f}m R={ua_r_z:.3f}m"
+        hf_l_y = _bone_head_world(arm_obj, "hindfoot_L").y
+        hf_r_y = _bone_head_world(arm_obj, "hindfoot_R").y
+        if abs(t_s - 0.0) < 1e-3:
+            hf_l_0, hf_r_0 = hf_l_y, hf_r_y
+        elif abs(t_s - 1.0) < 1e-3:
+            hf_l_1, hf_r_1 = hf_l_y, hf_r_y
+    assert hf_l_1 - hf_l_0 >= 0.45 and hf_r_0 - hf_r_1 >= 0.45, (
+        f"suitcase-carry stride too small: L={hf_l_1 - hf_l_0:.3f}m R={hf_r_0 - hf_r_1:.3f}m"
+    )
+
+    # 9. Side-lying adduction into extension
+    m = by_id["side-lying-adduction-extension"]
+    arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+    hf_l_0 = hf_l_push = None
+    for t_s in (0.0, 1.6, 2.6, 4.4):
+        _eval_at(m["fps"], t_s)
+        _check_min_z(fig_obj, m["id"], t_s)
+        pel_z = _bone_head_world(arm_obj, "pelvis").z
+        th_l_z = _bone_head_world(arm_obj, "thigh_L").z
+        th_r_z = _bone_head_world(arm_obj, "thigh_R").z
+        assert pel_z < 0.30 and th_l_z - th_r_z >= 0.18, (
+            f"side-lying-adduction t={t_s}: not cleanly side-lying pel_z={pel_z:.3f}m dth={th_l_z - th_r_z:.3f}m"
+        )
+        hf_l = _bone_head_world(arm_obj, "hindfoot_L")
+        if abs(t_s - 0.0) < 1e-3:
+            hf_l_0 = hf_l.copy()
+        elif abs(t_s - 1.6) < 1e-3:
+            hf_l_push = hf_l.copy()
+    assert hf_l_0.z - hf_l_push.z >= 0.015 and hf_l_push.z >= 0.24, (
+        f"side-lying-adduction step press invalid: z0={hf_l_0.z:.3f}m z1={hf_l_push.z:.3f}m"
+    )
+    assert hf_l_push.y - hf_l_0.y >= 0.25, (
+        f"side-lying-adduction hip extension sweep too small: {hf_l_push.y - hf_l_0.y:.3f}m"
+    )
+
+    print(
+        f"[PASS] phase8 hip brief motions (9 clips): ir_lift={ir_lift_z:.3f}m, "
+        f"bridge_drop={pel_top - pel_bot:.3f}m, march_lift={kn_r_march - kn_r_0:.3f}m, "
+        f"adduction_ext={hf_l_push.y - hf_l_0.y:.3f}m"
+    )
+
+
 def main() -> int:
     args = parse_args()
     dist_dir = Path(args.dist_dir)
@@ -1462,6 +1739,7 @@ def main() -> int:
     _verify_self_pin_motions(dist_dir, by_id, bone_heads)
     _verify_apparatus_motions(dist_dir, by_id, bone_heads)
     _verify_phase7_library_motions(dist_dir, by_id, bone_heads)
+    _verify_phase8_hip_brief_motions(dist_dir, by_id, bone_heads)
 
     print("ALL_RIG_VERIFICATIONS_PASSED")
     return 0

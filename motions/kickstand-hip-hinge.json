@@ -1,0 +1,145 @@
+{
+  "id": "kickstand-hip-hinge",
+  "name": "Kickstand Hip Hinges",
+  "description": "Bodyweight kickstand hinge teaching pelvic back-shift and clean anterior hip crease clearance with hands resting on the hips, stopping smoothly short of any front-of-hip pinch.",
+  "fps": 30,
+  "duration_s": 3.8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "hip_L",
+      "mode": "palm",
+      "offset_m": [0.0, 0.0, 0.0]
+    },
+    {
+      "effector": "hand_R",
+      "target": "hip_R",
+      "mode": "palm",
+      "offset_m": [0.0, 0.0, 0.0]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bodyweight"],
+  "focus": ["hip", "posterior_chain", "core"],
+  "difficulty": "foundational",
+  "tags": ["kickstand", "hip-hinge", "bodyweight", "self-pins"],
+  "recommended_views": ["three_quarter", "side_left", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L", "gluteus_maximus_L"],
+    "secondary": ["erector_spinae", "abdominals", "gluteus_medius_L"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Tall Kickstand Braced",
+      "cue": "Place hands lightly on hips, load the flat front left foot, and set the right ball of foot behind as a light balance kickstand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "hip_flexion_L": 4,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": -12,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 48,
+        "shoulder_abduction_L": 24,
+        "elbow_flexion_L": 64,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Pre-Pinch Hinge Bottom",
+      "cue": "Draw the hips back first so the torso tips forward smoothly, stopping cleanly short of any front-of-hip pinch.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 46,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 2,
+        "neck_flexion": -16,
+        "hip_flexion_L": 58,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 6,
+        "hip_flexion_R": 24,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 34,
+        "ankle_dorsiflexion_R": 22,
+        "foot_roll_R": 48,
+        "shoulder_abduction_L": 24,
+        "elbow_flexion_L": 64,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "gluteus_maximus_L"],
+        "secondary": ["erector_spinae", "abdominals", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 2.2,
+      "label": "Controlled Pause",
+      "cue": "Feel long hamstring stretch without forcing extra depth into the hip crease.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 46,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 2,
+        "neck_flexion": -16,
+        "hip_flexion_L": 58,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 6,
+        "hip_flexion_R": 24,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 34,
+        "ankle_dorsiflexion_R": 22,
+        "foot_roll_R": 48,
+        "shoulder_abduction_L": 24,
+        "elbow_flexion_L": 64,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "gluteus_maximus_L"],
+        "secondary": ["erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Hips Forward to Tall",
+      "cue": "Drive the hips forward to stand upright, letting the chest follow the pelvis.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "hip_flexion_L": 4,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": -12,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 48,
+        "shoulder_abduction_L": 24,
+        "elbow_flexion_L": 64,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["abdominals", "gluteus_medius_L"]
+      }
+    }
+  ]
+}

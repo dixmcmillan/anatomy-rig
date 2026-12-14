@@ -1,0 +1,182 @@
+{
+  "id": "kickstand-kettlebell-deadlift",
+  "name": "Kickstand Kettlebell Deadlift (Hip-Drive Focus)",
+  "description": "Unilateral-biased kickstand deadlift loading the front flat left leg with a right ball-of-foot kickstand behind and kettlebell in the left hand, emphasizing hip-lead drive to a tall glute squeeze at lockout.",
+  "fps": 30,
+  "duration_s": 4.4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "kettlebell",
+      "attach": "hand_L"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["kettlebell"],
+  "focus": ["posterior_chain", "hip", "core"],
+  "difficulty": "intermediate",
+  "tags": ["kickstand", "deadlift", "kettlebell", "hip-drive", "hinge"],
+  "recommended_views": ["three_quarter", "side_left", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "hamstrings_L", "erector_spinae"],
+    "secondary": ["gluteus_medius_L", "abdominals", "forearm_flexors_L", "quadriceps_L"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Kickstand Tall Top",
+      "cue": "Load the flat front left foot with right foot perched lightly on the ball behind as a kickstand and the kettlebell hanging long in the left hand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "hip_flexion_L": 6,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": -12,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 26,
+        "ankle_dorsiflexion_R": 20,
+        "foot_roll_R": 48,
+        "shoulder_flexion_L": 2,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_R": 8,
+        "hand_fist_R": 60
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "gluteus_maximus_L"],
+        "secondary": ["forearm_flexors_L", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Shin-Height Hip Hinge Bottom",
+      "cue": "Push the left hip straight back with a flat braced spine until the kettlebell hangs near shin height without shifting onto the back toe.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 58,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 2,
+        "neck_flexion": -22,
+        "hip_flexion_L": 74,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 24,
+        "ankle_dorsiflexion_L": 8,
+        "hip_flexion_R": 34,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_R": 28,
+        "foot_roll_R": 48,
+        "clavicle_protraction_L": 8,
+        "scapula_protraction_L": 10,
+        "shoulder_flexion_L": 56,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": 40,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 12,
+        "hand_fist_R": 60
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "forearm_flexors_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Hip-Lead Drive Through",
+      "cue": "Push the hip forward powerfully first rather than lifting with the shoulders.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 26,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 2,
+        "neck_flexion": -10,
+        "hip_flexion_L": 36,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 14,
+        "ankle_dorsiflexion_L": 6,
+        "hip_flexion_R": 10,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_R": 24,
+        "foot_roll_R": 48,
+        "shoulder_flexion_L": 24,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 10,
+        "hand_fist_R": 60
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "hamstrings_L"],
+        "secondary": ["quadriceps_L", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Lockout & Glute Squeeze",
+      "cue": "Finish tall with hips fully extended, pelvis level, and left glute strongly contracted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -4,
+        "hip_flexion_L": 0,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": -14,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 48,
+        "shoulder_flexion_L": 0,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_R": 8,
+        "hand_fist_R": 60
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "abdominals"],
+        "secondary": ["gluteus_medius_L", "forearm_flexors_L"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Reset Stance",
+      "cue": "Reset tension cleanly over the front foot before the next hinge.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "hip_flexion_L": 6,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": -12,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 26,
+        "ankle_dorsiflexion_R": 20,
+        "foot_roll_R": 48,
+        "shoulder_flexion_L": 2,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_R": 8,
+        "hand_fist_R": 60
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "gluteus_maximus_L"],
+        "secondary": ["forearm_flexors_L", "gluteus_medius_L"]
+      }
+    }
+  ]
+}

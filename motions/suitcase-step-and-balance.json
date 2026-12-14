@@ -1,0 +1,162 @@
+{
+  "id": "suitcase-step-and-balance",
+  "name": "Suitcase Step-and-Balance",
+  "description": "Single-arm suitcase kettlebell balance stepping forward onto a planted left leg while raising the right knee into a high front march without letting the weight pull the torso sideways or drop the pelvis.",
+  "fps": 30,
+  "duration_s": 4.8,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "accessories": [
+    {
+      "kind": "kettlebell",
+      "attach": "hand_L"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["kettlebell"],
+  "focus": ["hip", "core", "ankle_foot"],
+  "difficulty": "intermediate",
+  "tags": ["suitcase", "kettlebell", "balance", "anti-lateral-flexion", "march"],
+  "recommended_views": ["front", "three_quarter", "side_left"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "obliques_R", "quadriceps_R"],
+    "secondary": ["abdominals", "foot_intrinsics_L", "forearm_flexors_L", "trapezius_upper_L"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Pointed-Toe Split Start",
+      "cue": "Stand tall holding the kettlebell in the left hand with left foot planted and right toes pointed gently behind.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, 0.0, 0.0],
+      "dofs": {
+        "hip_flexion_L": 6,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -4,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 38,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 10,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_L"],
+        "secondary": ["forearm_flexors_L", "abdominals"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Single-Leg Marching Balance",
+      "cue": "Step onto the left leg and pull the right knee up cleanly into a front march while keeping shoulders and hips completely level.",
+      "easing": "ease_out",
+      "pelvis_offset_m": [0.0, -0.04, 0.0],
+      "dofs": {
+        "hip_flexion_L": 2,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": 88,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 16,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "obliques_R", "quadriceps_R"],
+        "secondary": ["abdominals", "foot_intrinsics_L", "forearm_flexors_L", "trapezius_upper_L"]
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Stacked Crown Hold",
+      "cue": "Own the top balance without side-bending toward the bell or letting the right hip hike or drop.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, -0.04, 0.0],
+      "dofs": {
+        "hip_flexion_L": 2,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": 88,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 16,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "obliques_R"],
+        "secondary": ["abdominals", "foot_intrinsics_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 3.9,
+      "label": "Step Back & Plant",
+      "cue": "Reach the right leg gently backward to its pointed toe touch while keeping the left side stacked.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, -0.015, 0.0],
+      "dofs": {
+        "hip_flexion_L": 4,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": 18,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 12,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "obliques_R"],
+        "secondary": ["foot_intrinsics_L", "abdominals"]
+      }
+    },
+    {
+      "t": 4.8,
+      "label": "Return to Toe Touch",
+      "cue": "Plant firmly on the left foot with right toes lightly touching behind.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0.0, 0.0, 0.0],
+      "dofs": {
+        "hip_flexion_L": 6,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -4,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 38,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 10,
+        "hand_fist_R": 65
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_L"],
+        "secondary": ["forearm_flexors_L", "abdominals"]
+      }
+    }
+  ]
+}

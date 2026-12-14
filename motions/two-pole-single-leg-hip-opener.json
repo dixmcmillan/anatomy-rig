@@ -1,0 +1,188 @@
+{
+  "id": "two-pole-single-leg-hip-opener",
+  "name": "Two-Pole Single-Leg Hip Opener (Supported Hip Airplane)",
+  "description": "Single-leg hinged hip airplane steadied by twin trekking poles planted in front so the stance knee remains stacked over the ankle while rotating the pelvis and trunk outward.",
+  "fps": 30,
+  "duration_s": 5.2,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L"],
+  "apparatus": [
+    {
+      "id": "pole_left",
+      "kind": "pole",
+      "position_m": [0.25, -0.48, 0.0],
+      "size_m": [0.028, 0.028, 1.50],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "pole_right",
+      "kind": "pole",
+      "position_m": [-0.25, -0.48, 0.0],
+      "size_m": [0.028, 0.028, 1.50],
+      "yaw_deg": 0.0
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "pole_left",
+      "contact": "grip",
+      "offset_m": [0.0, 0.0, 1.14]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "pole_right",
+      "contact": "grip",
+      "offset_m": [0.0, 0.0, 1.14]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["pole"],
+  "focus": ["hip", "core", "ankle_foot"],
+  "difficulty": "intermediate",
+  "tags": ["hip-airplane", "hip-opener", "single-leg", "poles", "balance"],
+  "recommended_views": ["front", "three_quarter", "side_left"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "gluteus_maximus_L", "hamstrings_L"],
+    "secondary": ["gluteus_medius_R", "obliques_L", "obliques_R", "erector_spinae", "foot_intrinsics_L"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Square Hinged Airplane Start",
+      "cue": "Hinge ~55° over the grounded left leg with free right leg reaching straight back and both poles planted wide for light balance.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 54,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 2,
+        "neck_flexion": -20,
+        "hip_flexion_L": 58,
+        "hip_abduction_L": 2,
+        "hip_external_rotation_L": 0,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 8,
+        "hip_flexion_R": -14,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 6,
+        "shoulder_flexion_L": 56,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 22,
+        "shoulder_flexion_R": 56,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_R": 22,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "hamstrings_L"],
+        "secondary": ["foot_intrinsics_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Open Hip & Trunk Outward",
+      "cue": "Rotate pelvis and torso outward away from the left stance leg while using the poles to keep the left knee stacked over the ankle.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 50,
+        "pelvis_lateral_tilt": -26,
+        "pelvis_rotation_left": -12,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": -18,
+        "hip_flexion_L": 54,
+        "hip_abduction_L": 26,
+        "hip_external_rotation_L": 14,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 8,
+        "hip_flexion_R": -18,
+        "hip_abduction_R": 8,
+        "hip_external_rotation_R": 14,
+        "knee_flexion_R": 6,
+        "shoulder_flexion_L": 62,
+        "shoulder_abduction_L": 14,
+        "elbow_flexion_L": 18,
+        "shoulder_flexion_R": 62,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 18,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_maximus_L", "hamstrings_L"],
+        "secondary": ["gluteus_medius_R", "obliques_L", "obliques_R", "foot_intrinsics_L"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "End-Range Open Hold",
+      "cue": "Hold the open hip cleanly without letting the stance knee drift forward over the toes or collapsing weight into the poles.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 50,
+        "pelvis_lateral_tilt": -26,
+        "pelvis_rotation_left": -12,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": -18,
+        "hip_flexion_L": 54,
+        "hip_abduction_L": 26,
+        "hip_external_rotation_L": 14,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 8,
+        "hip_flexion_R": -18,
+        "hip_abduction_R": 8,
+        "hip_external_rotation_R": 14,
+        "knee_flexion_R": 6,
+        "shoulder_flexion_L": 62,
+        "shoulder_abduction_L": 14,
+        "elbow_flexion_L": 18,
+        "shoulder_flexion_R": 62,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 18,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_maximus_L"],
+        "secondary": ["hamstrings_L", "obliques_L", "obliques_R", "foot_intrinsics_L"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Close Back to Square",
+      "cue": "Control the pelvis smoothly back square toward the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 54,
+        "lumbar_flexion": 2,
+        "thoracic_flexion": 2,
+        "neck_flexion": -20,
+        "hip_flexion_L": 58,
+        "hip_abduction_L": 2,
+        "hip_external_rotation_L": 0,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 8,
+        "hip_flexion_R": -14,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 6,
+        "shoulder_flexion_L": 56,
+        "shoulder_abduction_L": 10,
+        "elbow_flexion_L": 22,
+        "shoulder_flexion_R": 56,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_R": 22,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "hamstrings_L"],
+        "secondary": ["foot_intrinsics_L", "erector_spinae"]
+      }
+    }
+  ]
+}

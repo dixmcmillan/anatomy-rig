@@ -1,0 +1,162 @@
+{
+  "id": "suitcase-carry",
+  "name": "Suitcase Carry",
+  "description": "Loaded single-arm kettlebell walking carry resisting lateral trunk bend and shoulder shrug while moving smoothly through a balanced reciprocal gait cycle.",
+  "fps": 30,
+  "duration_s": 2.0,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "kettlebell",
+      "attach": "hand_L"
+    }
+  ],
+  "category": "locomotion",
+  "equipment": ["kettlebell"],
+  "focus": ["core", "hip", "full_body"],
+  "difficulty": "foundational",
+  "tags": ["suitcase-carry", "kettlebell", "gait", "anti-lateral-flexion", "loaded-carry"],
+  "recommended_views": ["front", "three_quarter", "side_left"],
+  "muscles": {
+    "primary": ["obliques_R", "gluteus_medius_L", "gluteus_medius_R", "forearm_flexors_L"],
+    "secondary": ["abdominals", "trapezius_upper_L", "calves_L", "calves_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Left Heel Strike / Right Push-Off",
+      "cue": "Walk tall holding the kettlebell just off the left thigh with shoulders square and ribs stacked over the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 24,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 8,
+        "hip_flexion_R": -14,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": -14,
+        "shoulder_flexion_L": 2,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_L", "forearm_flexors_L"],
+        "secondary": ["abdominals", "trapezius_upper_L", "calves_R"]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Left Mid-Stance / Right Swing",
+      "cue": "Keep the carrying shoulder packed down level as the right leg swings cleanly forward.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 2,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 32,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 2,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": -10,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "obliques_R", "forearm_flexors_L"],
+        "secondary": ["abdominals", "trapezius_upper_L", "calves_L"]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "Right Heel Strike / Left Push-Off",
+      "cue": "Resist any lean toward the bell side as weight transfers cleanly onto the right foot.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": -14,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": -14,
+        "hip_flexion_R": 24,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 2,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": -16,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R", "forearm_flexors_L"],
+        "secondary": ["abdominals", "trapezius_upper_L", "calves_L"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Right Mid-Stance / Left Swing",
+      "cue": "Maintain calm breathing and quiet shoulder posture as the left leg swings through.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 32,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 54,
+        "ankle_dorsiflexion_L": 6,
+        "hip_flexion_R": 2,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_flexion_L": 2,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "obliques_R", "forearm_flexors_L"],
+        "secondary": ["abdominals", "trapezius_upper_L", "calves_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Continuous Stride Cycle",
+      "cue": "Continue smoothly through the next step without shifting trunk or shrugging.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 24,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 8,
+        "hip_flexion_R": -14,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": -14,
+        "shoulder_flexion_L": 2,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_L", "forearm_flexors_L"],
+        "secondary": ["abdominals", "trapezius_upper_L", "calves_R"]
+      }
+    }
+  ]
+}

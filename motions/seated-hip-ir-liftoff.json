@@ -1,0 +1,188 @@
+{
+  "id": "seated-hip-ir-liftoff",
+  "name": "Seated Internal Rotation Lift-Off",
+  "description": "Seated hip internal rotation lift-off from a flat bench, squeezing a yoga block between the knees and pressing both hands onto a vertical floor-planted dowel for trunk irradiation while swinging the right shin outward and upward.",
+  "fps": 30,
+  "duration_s": 5.6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L"],
+  "apparatus": [
+    {
+      "id": "seat_bench",
+      "kind": "bench",
+      "position_m": [0.0, 0.14, 0.0],
+      "size_m": [0.56, 0.44, 0.45],
+      "yaw_deg": 0.0
+    },
+    {
+      "id": "tension_dowel",
+      "kind": "pole",
+      "position_m": [-0.10, -0.28, 0.0],
+      "size_m": [0.028, 0.028, 1.18],
+      "yaw_deg": 0.0
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "seat_bench",
+      "contact": "sit",
+      "offset_m": [0.0, -0.02, 0.0]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "tension_dowel",
+      "contact": "palm",
+      "offset_m": [0.0, 0.0, 1.18]
+    },
+    {
+      "effector": "hand_L",
+      "surface": "tension_dowel",
+      "contact": "palm",
+      "offset_m": [0.0, 0.0, 1.215]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "yoga_block",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bench", "pole", "yoga_block"],
+  "focus": ["hip", "core"],
+  "difficulty": "foundational",
+  "tags": ["hip-ir", "lift-off", "seated", "dowel", "yoga-block"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_R", "quadriceps_R", "abdominals"],
+    "secondary": ["gluteus_medius_L", "obliques_L", "obliques_R", "triceps_L", "triceps_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Seated Block & Dowel Setup",
+      "cue": "Sit tall with knees bent 90° squeezing the yoga block and stack both hands atop the vertical dowel in front of the right shin.",
+      "easing": "smooth",
+      "floor_pins": ["foot_L", "foot_R"],
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -4,
+        "hip_flexion_L": 88,
+        "hip_abduction_L": 3,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 88,
+        "hip_abduction_R": 3,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_flexion_L": 46,
+        "shoulder_abduction_L": -6,
+        "elbow_flexion_L": 18,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": -4,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["triceps_L", "triceps_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Right Hip IR Lift-Off",
+      "cue": "Pin the knee inward against the block and press down into the dowel as the right shin swings outward and lifts cleanly off the floor.",
+      "easing": "ease_out",
+      "floor_pins": ["foot_L"],
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -4,
+        "hip_flexion_L": 88,
+        "hip_abduction_L": 3,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 90,
+        "hip_abduction_R": 1,
+        "hip_external_rotation_R": -32,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 46,
+        "shoulder_abduction_L": -6,
+        "elbow_flexion_L": 18,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": -4,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "quadriceps_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "obliques_L", "obliques_R", "triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "End-Range Block Squeeze Hold",
+      "cue": "Hold the foot elevated for 3–4 seconds while squeezing the block tighter with zero torso twist or hip hike.",
+      "easing": "smooth",
+      "floor_pins": ["foot_L"],
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -4,
+        "hip_flexion_L": 88,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 90,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": -32,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 46,
+        "shoulder_abduction_L": -6,
+        "elbow_flexion_L": 18,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": -4,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "quadriceps_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Controlled Floor Return",
+      "cue": "Float the right foot slowly back down to the floor while keeping pressure on the dowel and block.",
+      "easing": "smooth",
+      "floor_pins": ["foot_L", "foot_R"],
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -4,
+        "hip_flexion_L": 88,
+        "hip_abduction_L": 3,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 88,
+        "hip_abduction_R": 3,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_flexion_L": 46,
+        "shoulder_abduction_L": -6,
+        "elbow_flexion_L": 18,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": -4,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_medius_R", "triceps_L", "triceps_R"]
+      }
+    }
+  ]
+}
