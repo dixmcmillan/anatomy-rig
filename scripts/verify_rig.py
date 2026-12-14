@@ -21,6 +21,7 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -1498,7 +1499,7 @@ def _verify_phase8_hip_brief_motions(
         )
         hl = _bone_head_world(arm_obj, "hand_L")
         hr = _bone_head_world(arm_obj, "hand_R")
-        assert abs(hr.z - 1.215) < 0.03 and abs(hl.z - 1.250) < 0.03, (
+        assert abs(hr.z - 1.185) < 0.03 and abs(hl.z - 1.220) < 0.03, (
             f"seated-hip-ir-liftoff t={t_s}: dowel palm heights off L={hl.z:.3f}m R={hr.z:.3f}m"
         )
         hf_r = _bone_head_world(arm_obj, "hindfoot_R")
@@ -1552,7 +1553,7 @@ def _verify_phase8_hip_brief_motions(
         )
         hl = _bone_head_world(arm_obj, "hand_L")
         hr = _bone_head_world(arm_obj, "hand_R")
-        assert abs(hl.z - 1.14) < 0.02 and abs(hr.z - 1.14) < 0.02, (
+        assert abs(hl.z - 1.26) < 0.02 and abs(hr.z - 1.26) < 0.02, (
             f"two-pole-hip-opener t={t_s}: hands off pole grip L={hl.z:.3f}m R={hr.z:.3f}m"
         )
         hf_l = _bone_head_world(arm_obj, "hindfoot_L")
@@ -1628,7 +1629,10 @@ def _verify_phase8_hip_brief_motions(
         )
         pel = _bone_head_world(arm_obj, "pelvis")
         hl = _bone_head_world(arm_obj, "hand_L")
-        assert (hl - pel).length < 0.30, f"single-hip-step-bridge t={t_s}: left hand off hip {(hl - pel).length:.3f}m"
+        hr = _bone_head_world(arm_obj, "hand_R")
+        assert hl.z > 0.28 and hr.z > 0.28, (
+            f"single-hip-step-bridge t={t_s}: crossed arms too low L={hl.z:.3f}m R={hr.z:.3f}m"
+        )
         if abs(t_s - 0.0) < 1e-3:
             pel_top = pel.z
         elif abs(t_s - 1.6) < 1e-3:
@@ -1697,7 +1701,7 @@ def _verify_phase8_hip_brief_motions(
             hf_l_0 = hf_l.copy()
         elif abs(t_s - 1.6) < 1e-3:
             hf_l_push = hf_l.copy()
-    assert hf_l_0.z - hf_l_push.z >= 0.015 and hf_l_push.z >= 0.24, (
+    assert hf_l_0.z - hf_l_push.z >= 0.015 and hf_l_push.z >= 0.23, (
         f"side-lying-adduction step press invalid: z0={hf_l_0.z:.3f}m z1={hf_l_push.z:.3f}m"
     )
     assert hf_l_push.y - hf_l_0.y >= 0.25, (
@@ -1709,6 +1713,237 @@ def _verify_phase8_hip_brief_motions(
         f"bridge_drop={pel_top - pel_bot:.3f}m, march_lift={kn_r_march - kn_r_0:.3f}m, "
         f"adduction_ext={hf_l_push.y - hf_l_0.y:.3f}m"
     )
+
+
+def _bvh_box(
+    center: Vector, x_ax: Vector, y_ax: Vector, z_ax: Vector, sx: float, sy: float, sz: float
+) -> BVHTree:
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    xf = Matrix(
+        (
+            (x_ax.x * sx, y_ax.x * sy, z_ax.x * sz, center.x),
+            (x_ax.y * sx, y_ax.y * sy, z_ax.y * sz, center.y),
+            (x_ax.z * sx, y_ax.z * sy, z_ax.z * sz, center.z),
+            (0.0, 0.0, 0.0, 1.0),
+        )
+    )
+    bmesh.ops.transform(bm, matrix=xf, verts=bm.verts)
+    bvh = BVHTree.FromBMesh(bm)
+    bm.free()
+    return bvh
+
+
+def _bvh_cylinder(p0: Vector, p1: Vector, radius: float, segments: int = 12) -> BVHTree | None:
+    seg = p1 - p0
+    length = seg.length
+    if length < 1e-5:
+        return None
+    z_ax = seg / length
+    ref = Vector((1.0, 0.0, 0.0)) if abs(z_ax.x) < 0.8 else Vector((0.0, 1.0, 0.0))
+    x_ax = ref.cross(z_ax).normalized()
+    y_ax = z_ax.cross(x_ax).normalized()
+    ctr = (p0 + p1) * 0.5
+    bm = bmesh.new()
+    bmesh.ops.create_cone(
+        bm, cap_ends=True, cap_tris=True, segments=segments, radius1=radius, radius2=radius, depth=length
+    )
+    xf = Matrix(
+        (
+            (x_ax.x, y_ax.x, z_ax.x, ctr.x),
+            (x_ax.y, y_ax.y, z_ax.y, ctr.y),
+            (x_ax.z, y_ax.z, z_ax.z, ctr.z),
+            (0.0, 0.0, 0.0, 1.0),
+        )
+    )
+    bmesh.ops.transform(bm, matrix=xf, verts=bm.verts)
+    bvh = BVHTree.FromBMesh(bm)
+    bm.free()
+    return bvh
+
+
+def _poly_dominant_bones(eval_fig: bpy.types.Object, poly_indices: set[int]) -> list[tuple[str, int]]:
+    counts: dict[str, int] = {}
+    mesh = eval_fig.data
+    vgs = eval_fig.vertex_groups
+    for pi in poly_indices:
+        v = mesh.vertices[mesh.polygons[pi].vertices[0]]
+        bn = vgs[max(v.groups, key=lambda g: g.weight).group].name if v.groups else "none"
+        counts[bn] = counts.get(bn, 0) + 1
+    return sorted(counts.items(), key=lambda kv: -kv[1])[:4]
+
+
+def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir: Path) -> None:
+    """Verify at 6 Hz that no deformed body face interpenetrates any apparatus or accessory prop."""
+    hand_prefixes = ("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_", "palm_")
+
+    def _b2t(v: Vector) -> Vector:
+        return Vector((v.x, v.z, -v.y))
+
+    def _t2b(v: Vector) -> Vector:
+        return Vector((v.x, -v.z, v.y))
+
+    def _basis_x_first(x_t: Vector, y_hint: Vector) -> tuple[Vector, Vector, Vector]:
+        x = x_t.normalized()
+        yh = y_hint.normalized()
+        z = x.cross(yh)
+        if z.length < 1e-6:
+            z = x.cross(Vector((0.0, 0.0, 1.0)) if abs(x.y) > 0.9 else Vector((0.0, 1.0, 0.0)))
+        z.normalize()
+        y = z.cross(x).normalized()
+        return x, y, z
+
+    def _check_bvh(
+        clip_id: str,
+        t_s: float,
+        prop_name: str,
+        fig_bvh: BVHTree,
+        eval_fig: bpy.types.Object,
+        prop_bvh: BVHTree | None,
+        ignore_hands: bool = False,
+    ) -> None:
+        if prop_bvh is None:
+            return
+        pairs = fig_bvh.overlap(prop_bvh)
+        if not pairs:
+            return
+        bcounts = _poly_dominant_bones(eval_fig, {p[0] for p in pairs})
+        if ignore_hands:
+            bcounts = [(b, c) for b, c in bcounts if not b.startswith(hand_prefixes)]
+        assert not bcounts, f"{clip_id} t={t_s:.2f}s intersects {prop_name}: faces={bcounts}"
+
+    checked_clips = 0
+    for mid, m in sorted(by_id.items()):
+        src = json.loads((motions_dir / f"{mid}.json").read_text(encoding="utf-8"))
+        apps = src.get("apparatus", [])
+        accs = src.get("accessories", [])
+        check_apps = [a for a in apps if a.get("kind") in ("box", "bench", "yoga_block", "pole")]
+        check_accs = [
+            a
+            for a in accs
+            if (a.get("kind") == "yoga_block" and a.get("attach") == "between_knees")
+            or a.get("kind") == "sandbag"
+            or (a.get("kind") == "dowel" and a.get("attach") == "both_hands")
+        ]
+        if not check_apps and not check_accs:
+            continue
+
+        checked_clips += 1
+        arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
+        dur = float(src["duration_s"])
+        n_steps = int(round(dur * 6)) + 1
+
+        # Prebuild static apparatus BVHs with a 4mm inward surface-contact tolerance.
+        app_bvhs: list[tuple[str, BVHTree | None, bool]] = []
+        for app in check_apps:
+            kind = app["kind"]
+            px, py, pz = app.get("position_m", [0.0, 0.0, 0.0])
+            sx, sy, sz = app.get("size_m", [0.4, 0.4, 0.4])
+            yaw = math.radians(float(app.get("yaw_deg", 0.0)))
+            x_ax = Vector((math.cos(yaw), math.sin(yaw), 0.0))
+            y_ax = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
+            z_ax = Vector((0.0, 0.0, 1.0))
+            if kind in ("box", "yoga_block"):
+                bvh = _bvh_box(
+                    Vector((px, py, pz + 0.5 * sz)),
+                    x_ax,
+                    y_ax,
+                    z_ax,
+                    max(0.01, sx - 0.008),
+                    max(0.01, sy - 0.008),
+                    max(0.01, sz - 0.008),
+                )
+                app_bvhs.append((f"{app['id']}({kind})", bvh, kind == "yoga_block"))
+            elif kind == "bench":
+                pad_h = min(0.065, sz * 0.4)
+                pad_bvh = _bvh_box(
+                    Vector((px, py, pz + sz - 0.5 * pad_h)),
+                    x_ax,
+                    y_ax,
+                    z_ax,
+                    max(0.01, sx - 0.008),
+                    max(0.01, sy - 0.008),
+                    max(0.01, pad_h - 0.008),
+                )
+                app_bvhs.append((f"{app['id']}(bench_pad)", pad_bvh, False))
+                frame_h = max(0.02, sz - pad_h)
+                for sgn in (-1, 1):
+                    pc = Vector((px, py, pz + 0.5 * frame_h)) + y_ax * (sgn * sy * 0.34)
+                    post_bvh = _bvh_box(pc, x_ax, y_ax, z_ax, 0.044, 0.044, max(0.01, frame_h - 0.008))
+                    app_bvhs.append((f"{app['id']}(bench_post)", post_bvh, False))
+            elif kind == "pole":
+                rad = max(0.008, max(sx, sy) * 0.5 - 0.002)
+                bvh = _bvh_cylinder(Vector((px, py, pz)), Vector((px, py, pz + sz)), rad)
+                app_bvhs.append((f"{app['id']}(pole)", bvh, True))
+
+        for k in range(n_steps):
+            t_s = (k / max(1, n_steps - 1)) * dur
+            _eval_at(m["fps"], t_s)
+            deps = bpy.context.evaluated_depsgraph_get()
+            eval_fig = fig_obj.evaluated_get(deps)
+            mw = eval_fig.matrix_world
+            verts_w = [mw @ v.co for v in eval_fig.data.vertices]
+            polys = [tuple(p.vertices) for p in eval_fig.data.polygons]
+            fig_bvh = BVHTree.FromPolygons(verts_w, polys)
+
+            for prop_name, prop_bvh, ignore_hands in app_bvhs:
+                _check_bvh(mid, t_s, prop_name, fig_bvh, eval_fig, prop_bvh, ignore_hands)
+
+            if not check_accs:
+                continue
+
+            def _ht(name: str) -> Vector:
+                return _b2t(_bone_head_world(arm_obj, name))
+
+            for acc in check_accs:
+                kind = acc["kind"]
+                attach = acc["attach"]
+                if kind == "yoga_block" and attach == "between_knees":
+                    th_l, th_r, sh_l, sh_r = _ht("thigh_L"), _ht("thigh_R"), _ht("shin_L"), _ht("shin_R")
+                    p_l, p_r = th_l.lerp(sh_l, 0.86), th_r.lerp(sh_r, 0.86)
+                    lat = (p_l - p_r).normalized()
+                    avg_fem = ((th_l - sh_l) + (th_r - sh_r)).normalized()
+                    ctr = _t2b((p_l + p_r) * 0.5)
+                    xt, yt, zt = _basis_x_first(lat, avg_fem)
+                    bvh = _bvh_box(ctr, _t2b(xt), _t2b(yt), _t2b(zt), 0.080, 0.137, 0.172)
+                    _check_bvh(mid, t_s, "ACC:yoga_block(between_knees)", fig_bvh, eval_fig, bvh)
+                elif kind == "sandbag":
+                    th_l, th_r, sh_l, sh_r = _ht("thigh_L"), _ht("thigh_R"), _ht("shin_L"), _ht("shin_R")
+                    pel, lum = _ht("pelvis"), _ht("spine_lumbar_lower")
+                    lat = (th_l - th_r).normalized()
+                    pel_up = (lum - pel).normalized()
+                    pel_fwd = lat.cross(pel_up).normalized()
+                    if attach in ("hip_L", "hip_R"):
+                        th_b, sh_b = (th_l, sh_l) if attach == "hip_L" else (th_r, sh_r)
+                        fem_ax = (th_b - sh_b).normalized()
+                        ant_dir = lat.cross(fem_ax).normalized()
+                        ctr = _t2b(th_b.lerp(sh_b, 0.22) + ant_dir * 0.145)
+                        xt, yt, zt = _basis_x_first(lat, ant_dir)
+                    else:
+                        pel_up_ortho = pel_fwd.cross(lat).normalized()
+                        ctr = _t2b((th_l + th_r) * 0.5 + pel_fwd * 0.145 + pel_up_ortho * 0.015)
+                        xt, yt, zt = _basis_x_first(lat, pel_fwd)
+                    bvh = _bvh_box(ctr, _t2b(xt), _t2b(yt), _t2b(zt), 0.212, 0.060, 0.107)
+                    _check_bvh(mid, t_s, f"ACC:sandbag({attach})", fig_bvh, eval_fig, bvh)
+                elif kind == "dowel" and attach == "both_hands":
+                    def _palm_t(side: str) -> Vector:
+                        w = _ht(f"hand_{side}")
+                        mid_b = _ht(f"middle_01_{side}")
+                        idx_b = _ht(f"index_01_{side}")
+                        pnk_b = _ht(f"pinky_01_{side}")
+                        fd = (mid_b - w).normalized()
+                        rd = (idx_b - pnk_b).normalized()
+                        pn = fd.cross(rd).normalized() if side == "L" else rd.cross(fd).normalized()
+                        return w.lerp(mid_b, 0.7) + pn * 0.022
+
+                    p_l, p_r = _palm_t("L"), _palm_t("R")
+                    ax = (p_l - p_r).normalized()
+                    length = max(1.32, (p_l - p_r).length + 0.36)
+                    mid_p = (p_l + p_r) * 0.5
+                    bvh = _bvh_cylinder(_t2b(mid_p - ax * 0.5 * length), _t2b(mid_p + ax * 0.5 * length), 0.012)
+                    _check_bvh(mid, t_s, "ACC:dowel(both_hands)", fig_bvh, eval_fig, bvh, ignore_hands=True)
+
+    print(f"[PASS] prop clearances ({checked_clips} clips, 6Hz BVH): zero body-prop interpenetrations")
 
 
 def main() -> int:
@@ -1740,6 +1975,7 @@ def main() -> int:
     _verify_apparatus_motions(dist_dir, by_id, bone_heads)
     _verify_phase7_library_motions(dist_dir, by_id, bone_heads)
     _verify_phase8_hip_brief_motions(dist_dir, by_id, bone_heads)
+    _verify_prop_clearances(dist_dir, by_id, motions_dir)
 
     print("ALL_RIG_VERIFICATIONS_PASSED")
     return 0

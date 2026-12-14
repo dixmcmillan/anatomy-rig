@@ -11,8 +11,8 @@
     {
       "id": "aerobic_step",
       "kind": "box",
-      "position_m": [0.0, 0.42, 0.0],
-      "size_m": [0.78, 0.36, 0.22],
+      "position_m": [0.0, 0.44, 0.0],
+      "size_m": [0.78, 0.34, 0.165],
       "yaw_deg": 0.0
     }
   ],
@@ -20,20 +20,6 @@
     {
       "kind": "sandbag",
       "attach": "hip_L"
-    }
-  ],
-  "self_pins": [
-    {
-      "effector": "hand_L",
-      "target": "hip_L",
-      "mode": "palm",
-      "offset_m": [0.0, 0.0, 0.0]
-    },
-    {
-      "effector": "hand_R",
-      "target": "hip_R",
-      "mode": "palm",
-      "offset_m": [0.0, 0.0, 0.0]
     }
   ],
   "category": "strength",
@@ -66,13 +52,13 @@
         "hip_abduction_R": 8,
         "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -12,
-        "shoulder_flexion_L": 28,
-        "shoulder_abduction_L": -18,
-        "shoulder_external_rotation_L": -50,
+        "shoulder_flexion_L": 38,
+        "shoulder_abduction_L": -26,
+        "shoulder_external_rotation_L": -78,
         "elbow_flexion_L": 112,
-        "shoulder_flexion_R": 28,
-        "shoulder_abduction_R": -18,
-        "shoulder_external_rotation_R": -50,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_R": -26,
+        "shoulder_external_rotation_R": -78,
         "elbow_flexion_R": 112
       },
       "active_muscles": {
@@ -99,13 +85,13 @@
         "hip_abduction_R": 8,
         "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -18,
-        "shoulder_flexion_L": 28,
-        "shoulder_abduction_L": -18,
-        "shoulder_external_rotation_L": -50,
+        "shoulder_flexion_L": 38,
+        "shoulder_abduction_L": -26,
+        "shoulder_external_rotation_L": -78,
         "elbow_flexion_L": 112,
-        "shoulder_flexion_R": 28,
-        "shoulder_abduction_R": -18,
-        "shoulder_external_rotation_R": -50,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_R": -26,
+        "shoulder_external_rotation_R": -78,
         "elbow_flexion_R": 112
       },
       "active_muscles": {
@@ -132,13 +118,13 @@
         "hip_abduction_R": 8,
         "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -12,
-        "shoulder_flexion_L": 28,
-        "shoulder_abduction_L": -18,
-        "shoulder_external_rotation_L": -50,
+        "shoulder_flexion_L": 38,
+        "shoulder_abduction_L": -26,
+        "shoulder_external_rotation_L": -78,
         "elbow_flexion_L": 112,
-        "shoulder_flexion_R": 28,
-        "shoulder_abduction_R": -18,
-        "shoulder_external_rotation_R": -50,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_R": -26,
+        "shoulder_external_rotation_R": -78,
         "elbow_flexion_R": 112
       },
       "active_muscles": {
@@ -165,13 +151,13 @@
         "hip_abduction_R": 8,
         "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -12,
-        "shoulder_flexion_L": 28,
-        "shoulder_abduction_L": -18,
-        "shoulder_external_rotation_L": -50,
+        "shoulder_flexion_L": 38,
+        "shoulder_abduction_L": -26,
+        "shoulder_external_rotation_L": -78,
         "elbow_flexion_L": 112,
-        "shoulder_flexion_R": 28,
-        "shoulder_abduction_R": -18,
-        "shoulder_external_rotation_R": -50,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_R": -26,
+        "shoulder_external_rotation_R": -78,
         "elbow_flexion_R": 112
       },
       "active_muscles": {
@@ -198,13 +184,13 @@
         "hip_abduction_R": 8,
         "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -12,
-        "shoulder_flexion_L": 28,
-        "shoulder_abduction_L": -18,
-        "shoulder_external_rotation_L": -50,
+        "shoulder_flexion_L": 38,
+        "shoulder_abduction_L": -26,
+        "shoulder_external_rotation_L": -78,
         "elbow_flexion_L": 112,
-        "shoulder_flexion_R": 28,
-        "shoulder_abduction_R": -18,
-        "shoulder_external_rotation_R": -50,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_R": -26,
+        "shoulder_external_rotation_R": -78,
         "elbow_flexion_R": 112
       },
       "active_muscles": {

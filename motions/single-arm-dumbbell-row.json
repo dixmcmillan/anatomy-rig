@@ -11,8 +11,8 @@
     {
       "id": "support_bench",
       "kind": "bench",
-      "position_m": [0.16, -0.52, 0.0],
-      "size_m": [0.38, 0.86, 0.60],
+      "position_m": [0.16, -0.72, 0.0],
+      "size_m": [0.38, 0.66, 0.60],
       "yaw_deg": 0.0
     }
   ],
@@ -21,7 +21,7 @@
       "effector": "hand_L",
       "surface": "support_bench",
       "contact": "palm",
-      "offset_m": [0.02, 0.06, 0.0]
+      "offset_m": [0.02, 0.26, 0.0]
     }
   ],
   "accessories": [

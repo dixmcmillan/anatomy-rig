@@ -11,8 +11,8 @@
     {
       "id": "rear_bench",
       "kind": "bench",
-      "position_m": [0.0, 0.72, 0.0],
-      "size_m": [0.42, 0.70, 0.44],
+      "position_m": [0.0, 0.85, 0.0],
+      "size_m": [0.42, 0.36, 0.44],
       "yaw_deg": 0.0
     }
   ],
@@ -21,7 +21,7 @@
       "effector": "foot_R",
       "surface": "rear_bench",
       "contact": "instep",
-      "offset_m": [-0.115, -0.18, 0.0],
+      "offset_m": [-0.115, -0.20, 0.0],
       "weight": 1.0
     }
   ],

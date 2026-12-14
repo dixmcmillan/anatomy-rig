@@ -1395,15 +1395,15 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const strapMat = new THREE.MeshStandardMaterial({ color: 0x1a2028, roughness: 0.82, metalness: 0.08 });
     const accentMat = new THREE.MeshStandardMaterial({ color: 0x3b6e82, roughness: 0.78, metalness: 0.05 });
 
-    const bodyGeo = createRoundedBlockGeometry(0.24, 0.135, 0.072);
-    bodyGeo.translate(0, -0.036, 0);
+    const bodyGeo = createRoundedBlockGeometry(0.22, 0.115, 0.068);
+    bodyGeo.translate(0, -0.034, 0);
     const body = new THREE.Mesh(bodyGeo, canvasMat);
     body.castShadow = true;
     body.receiveShadow = true;
     grp.add(body);
 
-    const strapGeo = new THREE.BoxGeometry(0.024, 0.078, 0.142);
-    for (const xOff of [-0.078, 0.078]) {
+    const strapGeo = new THREE.BoxGeometry(0.022, 0.074, 0.122);
+    for (const xOff of [-0.070, 0.070]) {
       const strap = new THREE.Mesh(strapGeo, strapMat);
       strap.position.set(xOff, 0, 0);
       strap.castShadow = true;
@@ -1411,7 +1411,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     const patch = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.008, 0.045), accentMat);
-    patch.position.set(0, 0.037, 0);
+    patch.position.set(0, 0.035, 0);
     grp.add(patch);
     return grp;
   }
@@ -1494,7 +1494,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           if (spec.attach === "both_hands") {
             binding = { spec, objs: [this.createYogaBlockMesh(0.23, 0.15, 0.09), this.createYogaBlockMesh(0.23, 0.15, 0.09)] };
           } else if (spec.attach === "between_knees") {
-            binding = { spec, objs: [this.createYogaBlockMesh(0.09, 0.23, 0.15)] };
+            binding = { spec, objs: [this.createYogaBlockMesh(0.088, 0.18, 0.145)] };
           } else {
             binding = { spec, objs: [this.createYogaBlockMesh(0.23, 0.15, 0.09)] };
           }
@@ -1685,8 +1685,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           this.thighBoneR.getWorldPosition(thR);
           this.shinBoneL.getWorldPosition(shL);
           this.shinBoneR.getWorldPosition(shR);
-          const pL = thL.clone().lerp(shL, 0.74);
-          const pR = thR.clone().lerp(shR, 0.74);
+          const pL = thL.clone().lerp(shL, 0.86);
+          const pR = thR.clone().lerp(shR, 0.86);
           const lat = pL.clone().sub(pR).normalize();
           const avgFem = thL.sub(shL).add(thR.sub(shR)).normalize();
           obj.position.copy(pL).add(pR).multiplyScalar(0.5);
@@ -1726,16 +1726,28 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         pelFwd.normalize();
         const pelUpOrtho = new THREE.Vector3().crossVectors(pelFwd, latDir).normalize();
 
-        const baseAnchor =
-          spec.attach === "hip_L"
-            ? thL
-            : spec.attach === "hip_R"
-              ? thR
-              : thL.clone().add(thR).multiplyScalar(0.5);
-        const fwdOffset = spec.attach === "pelvis" ? 0.118 : 0.11;
-        const upOffset = spec.attach === "pelvis" ? 0.032 : 0.028;
-        obj.position.copy(baseAnchor).addScaledVector(pelFwd, fwdOffset).addScaledVector(pelUpOrtho, upOffset);
-        obj.quaternion.copy(makeBasisQuatXFirst(latDir, pelFwd));
+        if (spec.attach === "hip_L" || spec.attach === "hip_R") {
+          if (!this.shinBoneL || !this.shinBoneR) continue;
+          const sh = new THREE.Vector3();
+          const thBase = spec.attach === "hip_L" ? thL : thR;
+          (spec.attach === "hip_L" ? this.shinBoneL : this.shinBoneR).getWorldPosition(sh);
+          const femAxis = thBase.clone().sub(sh);
+          if (femAxis.lengthSq() < 1e-6) continue;
+          femAxis.normalize();
+          const antDir = new THREE.Vector3().crossVectors(latDir, femAxis);
+          if (antDir.lengthSq() < 1e-6) continue;
+          antDir.normalize();
+          const baseAnchor = thBase.clone().lerp(sh, 0.22);
+          obj.position.copy(baseAnchor).addScaledVector(antDir, 0.145);
+          obj.quaternion.copy(makeBasisQuatXFirst(latDir, antDir));
+        } else {
+          const baseAnchor = thL.clone().add(thR).multiplyScalar(0.5);
+          obj.position
+            .copy(baseAnchor)
+            .addScaledVector(pelFwd, 0.145)
+            .addScaledVector(pelUpOrtho, 0.015);
+          obj.quaternion.copy(makeBasisQuatXFirst(latDir, pelFwd));
+        }
       } else if (spec.kind === "dowel" && b.objs[0]) {
         const obj = b.objs[0];
         if (spec.attach === "both_hands") {
