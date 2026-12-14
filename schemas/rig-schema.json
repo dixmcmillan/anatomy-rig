@@ -1384,8 +1384,8 @@
       "bone": "pelvis",
       "world_axis": "Y",
       "sign": -1,
-      "min_deg": -35,
-      "max_deg": 35,
+      "min_deg": -100,
+      "max_deg": 100,
       "order": 1
     },
     "pelvis_rotation_left": {

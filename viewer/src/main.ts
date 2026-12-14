@@ -56,6 +56,9 @@ const EQUIPMENT_LABELS: Record<string, string> = {
   indian_club: "Indian Club",
   thigh_band: "Thigh Band",
   dowel: "Dowel",
+  pole: "Pole / Dowel",
+  sandbag: "Sandbag",
+  step: "Aerobic Step",
 };
 
 function formatEquipment(eq: string): string {
@@ -954,6 +957,7 @@ async function init(): Promise<void> {
     "bodyweight",
     "floor",
     "bench",
+    "step",
     "pullup_bar",
     "wall",
     "slant_board",
@@ -963,6 +967,8 @@ async function init(): Promise<void> {
     "indian_club",
     "thigh_band",
     "dowel",
+    "pole",
+    "sandbag",
     "barbell",
     "trx",
   ].filter((eq) => presentEquipment.has(eq));

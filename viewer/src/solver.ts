@@ -1628,6 +1628,7 @@ export class RigSolver {
     bar: { size: [1.3, 0.032, 0.032], pos: [0, -0.05, 2.18] },
     slant_board: { size: [0.46, 0.4, 0.16], pos: [0, 0, 0] },
     yoga_block: { size: [0.23, 0.15, 0.09], pos: [0, 0, 0] },
+    pole: { size: [0.028, 0.028, 1.5], pos: [0, -0.35, 0] },
   };
 
   private resolveApparatusMap(motion: MotionDocument): Map<string, ResolvedApparatus> {
@@ -1680,6 +1681,14 @@ export class RigSolver {
         halfU = 0.5 * size.x;
         halfV = 0.5 * size.y;
         radius = 0.5 * size.y;
+      } else if (kind === "pole") {
+        origin = pos.clone();
+        u = axX;
+        v = axY;
+        n = axZ;
+        halfU = 0.5 * size.x;
+        halfV = 0.5 * size.y;
+        radius = 0.5 * Math.max(size.x, size.y);
       } else {
         origin = pos.clone().add(new THREE.Vector3(0, 0, size.z));
         u = axX;
@@ -1699,7 +1708,7 @@ export class RigSolver {
     if (effector.startsWith("heel_")) return "heel";
     if (effector.startsWith("shin_")) return "shin";
     if (effector.startsWith("elbow_")) return "elbow";
-    if (effector.startsWith("hand_")) return app.kind === "bar" ? "grip" : "palm";
+    if (effector.startsWith("hand_")) return app.kind === "bar" || app.kind === "pole" ? "grip" : "palm";
     if (app.kind === "bench" && app.pos.y > 0.15) return "instep";
     return "sole";
   }
@@ -1761,6 +1770,9 @@ export class RigSolver {
       cv = Math.max(padV, Math.min(halfV - padV, d.dot(v)));
     } else if (kind === "bar") {
       cv = 0;
+    } else if (kind === "pole") {
+      const cz = Math.max(0.15, Math.min(app.size.z, d.dot(n)));
+      return origin.clone().addScaledVector(n, cz);
     } else {
       const padV = Math.min(0.04, 0.25 * halfV);
       cv = Math.max(-(halfV - padV), Math.min(halfV - padV, d.dot(v)));
@@ -2167,7 +2179,34 @@ export class RigSolver {
               surfPt: prevHand.surfPt?.clone(),
               weight: sfHand.weight,
             };
-          } else if (app.kind === "bar" || sfHand.contact === "grip") {
+          } else if (app.kind === "pole" && sfHand.contact === "grip") {
+            const poleR = app.radius;
+            const handInfo = this.boneInfos.get(`hand_${side}`)!;
+            const midInfo = this.boneInfos.get(`middle_01_${side}`)!;
+            const pPalmFk = this.getBoneHeadBl(`hand_${side}`).multiplyScalar(0.6).addScaledVector(this.getBoneHeadBl(`middle_01_${side}`), 0.4);
+            const gripPt = this.apparatusSurfacePoint(app, pPalmFk, sfHand.hasOffset, sfHand.offsetM);
+            const handFwd = app.v.clone().negate().normalize();
+            const palmNrm = app.u.clone().multiplyScalar(sx).normalize();
+            const palmDist = 0.4 * midInfo.restHeadBl.distanceTo(handInfo.restHeadBl);
+            const wrist = gripPt
+              .clone()
+              .addScaledVector(palmNrm, poleR + 0.014)
+              .addScaledVector(handFwd, -palmDist);
+            hands[side] = {
+              surface: sfHand.surface,
+              contact: sfHand.contact,
+              kind: app.kind,
+              glide: false,
+              wrist,
+              gripPt,
+              fwd: handFwd,
+              normal: palmNrm,
+              flattenThumb: false,
+              poleMode: "fk",
+              weight: sfHand.weight,
+              offsetKey: sfHand.offsetKey,
+            };
+          } else if (app.kind === "bar" || (sfHand.contact === "grip" && app.kind !== "pole")) {
             const barBack = app.v;
             const barUp = app.n;
             const barR = app.radius;

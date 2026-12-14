@@ -97,6 +97,13 @@ test("validates slim runtime manifest and legacy manifest with dofs", () => {
     "https://cdn.example.com/v0.1.0/muscle-mask.png"
   );
 
+  const withPoleAndSandbag = makeSampleManifest();
+  withPoleAndSandbag.motions[0].apparatus = [
+    { id: "support_pole", kind: "pole", position_m: [0.35, -0.5, 0], size_m: [0.028, 0.028, 1.5] },
+  ];
+  withPoleAndSandbag.motions[0].accessories = [{ kind: "sandbag", attach: "hip_L" }];
+  assert.equal(validateMotionManifest(withPoleAndSandbag).ok, true);
+
   const legacy = makeSampleManifest();
   legacy.motions[0].phases[0].dofs = { hip_flexion_L: 15, knee_flexion_L: 30 };
   assert.equal(validateMotionManifest(legacy).ok, true);

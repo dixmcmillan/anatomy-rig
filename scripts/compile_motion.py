@@ -1111,6 +1111,7 @@ APPARATUS_DEFAULTS: dict[str, dict] = {
     "bar": {"size": [1.30, 0.032, 0.032], "pos": [0.0, -0.05, 2.18]},
     "slant_board": {"size": [0.46, 0.40, 0.16], "pos": [0.0, 0.0, 0.0]},
     "yoga_block": {"size": [0.23, 0.15, 0.09], "pos": [0.0, 0.0, 0.0]},
+    "pole": {"size": [0.028, 0.028, 1.50], "pos": [0.0, -0.35, 0.0]},
 }
 
 
@@ -1156,6 +1157,14 @@ def _resolve_apparatus_map(motion: dict) -> dict[str, dict]:
             half_u = 0.5 * size.x
             half_v = 0.5 * size.y
             radius = 0.5 * size.y
+        elif kind == "pole":
+            origin = pos.copy()
+            u = ax_x
+            v = ax_y
+            n = ax_z
+            half_u = 0.5 * size.x
+            half_v = 0.5 * size.y
+            radius = 0.5 * max(size.x, size.y)
         else:
             origin = pos + Vector((0.0, 0.0, size.z))
             u = ax_x
@@ -1191,7 +1200,7 @@ def _default_surface_contact(effector: str, app: dict) -> str:
     if effector.startswith("elbow_"):
         return "elbow"
     if effector.startswith("hand_"):
-        return "grip" if app["kind"] == "bar" else "palm"
+        return "grip" if app["kind"] in ("bar", "pole") else "palm"
     if app["kind"] == "bench" and app["pos"].y > 0.15:
         return "instep"
     return "sole"
@@ -1242,6 +1251,9 @@ def _apparatus_surface_point(app: dict, fk_pt: Vector, has_offset: bool, off: Ve
         cv = max(pad_v, min(app["half_v"] - pad_v, d.dot(v)))
     elif kind == "bar":
         cv = 0.0
+    elif kind == "pole":
+        cz = max(0.15, min(app["size"].z, d.dot(n)))
+        return origin + n * cz
     else:
         pad_v = min(0.04, 0.25 * app["half_v"])
         cv = max(-(app["half_v"] - pad_v), min(app["half_v"] - pad_v, d.dot(v)))
@@ -1936,7 +1948,31 @@ def capture_pin_keyframes(
                         **{k: (v.copy() if isinstance(v, Vector) else v) for k, v in prev_hand.items()},
                         "weight": sf_hand["weight"],
                     }
-                elif app["kind"] == "bar" or sf_hand["contact"] == "grip":
+                elif app["kind"] == "pole" and sf_hand["contact"] == "grip":
+                    pole_r = app["radius"]
+                    hand_pb = arm_obj.pose.bones[f"hand_{side}"]
+                    mid_pb = arm_obj.pose.bones[f"middle_01_{side}"]
+                    p_palm_fk = hand_pb.head * 0.6 + mid_pb.head * 0.4
+                    grip_pt = _apparatus_surface_point(app, p_palm_fk, sf_hand["has_offset"], sf_hand["offset_m"])
+                    hand_fwd = (-app["v"]).normalized()
+                    palm_nrm = (app["u"] * sx).normalized()
+                    palm_dist = 0.4 * (mid_pb.bone.head_local - hand_pb.bone.head_local).length
+                    wrist = grip_pt + palm_nrm * (pole_r + 0.014) - hand_fwd * palm_dist
+                    hands[side] = {
+                        "surface": sf_hand["surface"],
+                        "contact": sf_hand["contact"],
+                        "kind": app["kind"],
+                        "glide": False,
+                        "wrist": wrist,
+                        "grip_pt": grip_pt,
+                        "fwd": hand_fwd,
+                        "normal": palm_nrm,
+                        "flatten_thumb": False,
+                        "pole_mode": "fk",
+                        "weight": sf_hand["weight"],
+                        "offset_key": sf_hand["offset_key"],
+                    }
+                elif app["kind"] == "bar" or (sf_hand["contact"] == "grip" and app["kind"] != "pole"):
                     bar_back = app["v"]
                     bar_up = app["n"]
                     bar_r = app["radius"]

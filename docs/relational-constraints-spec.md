@@ -44,14 +44,16 @@ Optional array of parametric world-fixed equipment/surfaces defined in **Blender
 ```
 
 - `id`: string matching `^[a-z0-9_-]+$`, unique within the motion. `"floor"` is reserved for `Z = 0` and cannot be used as an apparatus `id`.
-- `kind`: `"bench" | "box" | "wall" | "bar" | "slant_board"`.
-- `position_m`: optional `[x, y, z]` (`[0, 0, 0]` default for floor-resting props; bar center for `"bar"`). Represents footprint base center for `bench`, `box`, `wall`, and `slant_board`, and bar axis center for `bar`.
+- `kind`: `"bench" | "box" | "wall" | "bar" | "slant_board" | "yoga_block" | "pole"`.
+- `position_m`: optional `[x, y, z]` (`[0, 0, 0]` default for floor-resting props; bar center for `"bar"`). Represents footprint base center for `bench`, `box`, `wall`, `slant_board`, `yoga_block`, and `pole`, and bar axis center for `bar`.
 - `size_m`: optional `[width_x, depth_y, height_z]` in meters, defaulting cleanly by `kind`:
   - `bench`: `[0.32, 1.15, 0.45]`
   - `box`: `[0.55, 0.55, 0.40]`
   - `wall`: `[1.80, 0.08, 2.30]`
   - `bar`: `[1.30, 0.032, 0.032]` (default `position_m`: `[0.0, -0.05, 2.18]`)
   - `slant_board`: `[0.46, 0.40, 0.16]`
+  - `yoga_block`: `[0.23, 0.15, 0.09]`
+  - `pole`: `[0.028, 0.028, 1.50]` (default `position_m`: `[0.0, -0.35, 0.0]`)
 - `yaw_deg`: optional number in `[-180, 180]` (default `0.0`), rotation around canonical `+Z`.
 - `slope_deg`: optional number in `[5, 45]` (default `20.0`), incline angle used by `slant_board` (high edge toward `+Y` heel, descending toward `-Y` toes before `yaw_deg`).
 

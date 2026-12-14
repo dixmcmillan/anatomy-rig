@@ -72,7 +72,7 @@ export type FloorPinId =
   | "hand_L"
   | "hand_R";
 
-export type ApparatusKind = "bench" | "box" | "wall" | "bar" | "slant_board" | "yoga_block";
+export type ApparatusKind = "bench" | "box" | "wall" | "bar" | "slant_board" | "yoga_block" | "pole";
 
 export type AccessoryKind =
   | "dumbbell"
@@ -80,7 +80,8 @@ export type AccessoryKind =
   | "yoga_block"
   | "indian_club"
   | "thigh_band"
-  | "dowel";
+  | "dowel"
+  | "sandbag";
 
 export type AccessoryAttach =
   | "hand_L"
@@ -88,7 +89,10 @@ export type AccessoryAttach =
   | "both_hands"
   | "between_hands"
   | "between_knees"
-  | "thighs";
+  | "thighs"
+  | "hip_L"
+  | "hip_R"
+  | "pelvis";
 
 export interface AccessorySpec {
   kind: AccessoryKind;
@@ -287,7 +291,7 @@ const CATEGORY_SET = new Set<string>(MOTION_CATEGORIES);
 const DIFFICULTY_SET = new Set<string>(MOTION_DIFFICULTIES);
 const PROP_SET = new Set<string>(MOTION_PROPS);
 const GROUND_CONTACT_SET = new Set<string>(GROUND_CONTACT_MODES);
-const APPARATUS_KINDS = new Set<string>(["bench", "box", "wall", "bar", "slant_board", "yoga_block"]);
+const APPARATUS_KINDS = new Set<string>(["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole"]);
 const ACCESSORY_KINDS = new Set<string>([
   "dumbbell",
   "kettlebell",
@@ -295,6 +299,7 @@ const ACCESSORY_KINDS = new Set<string>([
   "indian_club",
   "thigh_band",
   "dowel",
+  "sandbag",
 ]);
 const ACCESSORY_ATTACHES = new Set<string>([
   "hand_L",
@@ -303,6 +308,9 @@ const ACCESSORY_ATTACHES = new Set<string>([
   "between_hands",
   "between_knees",
   "thighs",
+  "hip_L",
+  "hip_R",
+  "pelvis",
 ]);
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {

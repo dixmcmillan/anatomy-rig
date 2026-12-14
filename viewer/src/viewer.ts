@@ -237,6 +237,8 @@ export class MovementViewer {
   private trxStrapR: THREE.Mesh | null = null;
   private trxHandleL: THREE.Mesh | null = null;
   private trxHandleR: THREE.Mesh | null = null;
+  private pelvisBone: THREE.Object3D | null = null;
+  private spineLumbarBone: THREE.Object3D | null = null;
   private forearmBoneL: THREE.Object3D | null = null;
   private forearmBoneR: THREE.Object3D | null = null;
   private handBoneL: THREE.Object3D | null = null;
@@ -707,6 +709,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.handBoneL = null;
     this.handBoneR = null;
     this.middleBoneL = null;
+    this.pelvisBone = null;
+    this.spineLumbarBone = null;
     this.middleBoneR = null;
     this.indexBoneL = null;
     this.indexBoneR = null;
@@ -721,6 +725,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private attachLoadedFigure(root: THREE.Object3D): void {
     this.currentRoot = root;
     this.scene.add(this.currentRoot);
+    this.pelvisBone = this.currentRoot.getObjectByName("pelvis") ?? null;
+    this.spineLumbarBone = this.currentRoot.getObjectByName("spine_lumbar_lower") ?? null;
     this.forearmBoneL = this.currentRoot.getObjectByName("forearm_L") ?? null;
     this.forearmBoneR = this.currentRoot.getObjectByName("forearm_R") ?? null;
     this.handBoneL = this.currentRoot.getObjectByName("hand_L") ?? null;
@@ -1068,6 +1074,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         bar: { size: [1.3, 0.032, 0.032], pos: [0, -0.05, 2.18] },
         slant_board: { size: [0.46, 0.4, 0.16], pos: [0, 0, 0] },
         yoga_block: { size: [0.23, 0.15, 0.09], pos: [0, 0, 0] },
+        pole: { size: [0.028, 0.028, 1.5], pos: [0, -0.35, 0] },
       };
 
       const padMat = new THREE.MeshStandardMaterial({ color: 0x262d38, roughness: 0.76, metalness: 0.08 });
@@ -1225,6 +1232,40 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           blk.castShadow = true;
           blk.receiveShadow = true;
           grp.add(blk);
+        } else if (item.kind === "pole") {
+          const poleR = Math.max(0.01, 0.5 * Math.max(w, d));
+          const isDowel = h <= 1.3;
+          const woodMat = new THREE.MeshStandardMaterial({ color: 0xd2b48c, roughness: 0.72, metalness: 0.02 });
+          const shaftMat = isDowel ? woodMat : steelDarkMat;
+          const shaftLen = Math.max(0.2, h - 0.02);
+          const shaft = new THREE.Mesh(new THREE.CylinderGeometry(poleR, poleR * (isDowel ? 1.0 : 0.86), shaftLen, 18), shaftMat);
+          shaft.position.set(0, 0.5 * shaftLen + 0.01, 0);
+          shaft.castShadow = true;
+          grp.add(shaft);
+
+          const footCap = new THREE.Mesh(new THREE.CylinderGeometry(poleR * 1.18, poleR * 1.28, 0.026, 16), gripMat);
+          footCap.position.set(0, 0.013, 0);
+          footCap.castShadow = true;
+          grp.add(footCap);
+
+          const topCap = new THREE.Mesh(new THREE.CylinderGeometry(poleR * 1.12, poleR * 1.06, 0.024, 16), gripMat);
+          topCap.position.set(0, h - 0.012, 0);
+          topCap.castShadow = true;
+          grp.add(topCap);
+
+          if (!isDowel) {
+            const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.008, 16), gripMat);
+            basket.position.set(0, 0.048, 0);
+            grp.add(basket);
+
+            const gripTop = h - 0.024;
+            const gripBot = Math.max(0.55, h - 0.58);
+            const gripLen = Math.max(0.14, gripTop - gripBot);
+            const grip = new THREE.Mesh(new THREE.CylinderGeometry(poleR * 1.24, poleR * 1.22, gripLen, 18), gripMat);
+            grip.position.set(0, gripBot + 0.5 * gripLen, 0);
+            grip.castShadow = true;
+            grp.add(grip);
+          }
         }
 
         this.apparatusGroup.add(grp);
@@ -1348,6 +1389,33 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return grp;
   }
 
+  private createSandbagMesh(): THREE.Group {
+    const grp = new THREE.Group();
+    const canvasMat = new THREE.MeshStandardMaterial({ color: 0x2d353e, roughness: 0.88, metalness: 0.04 });
+    const strapMat = new THREE.MeshStandardMaterial({ color: 0x1a2028, roughness: 0.82, metalness: 0.08 });
+    const accentMat = new THREE.MeshStandardMaterial({ color: 0x3b6e82, roughness: 0.78, metalness: 0.05 });
+
+    const bodyGeo = createRoundedBlockGeometry(0.24, 0.135, 0.072);
+    bodyGeo.translate(0, -0.036, 0);
+    const body = new THREE.Mesh(bodyGeo, canvasMat);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    grp.add(body);
+
+    const strapGeo = new THREE.BoxGeometry(0.024, 0.078, 0.142);
+    for (const xOff of [-0.078, 0.078]) {
+      const strap = new THREE.Mesh(strapGeo, strapMat);
+      strap.position.set(xOff, 0, 0);
+      strap.castShadow = true;
+      grp.add(strap);
+    }
+
+    const patch = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.008, 0.045), accentMat);
+    patch.position.set(0, 0.037, 0);
+    grp.add(patch);
+    return grp;
+  }
+
   private createDowelBinding(spec: AccessorySpec): AccessoryBinding {
     const grp = new THREE.Group();
     const woodMat = new THREE.MeshStandardMaterial({ color: 0xd2b48c, roughness: 0.72, metalness: 0.02 });
@@ -1432,6 +1500,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           }
         } else if (spec.kind === "thigh_band") {
           binding = this.createThighBandBinding(spec);
+        } else if (spec.kind === "sandbag") {
+          binding = { spec, objs: [this.createSandbagMesh()] };
         } else {
           binding = this.createDowelBinding(spec);
         }
@@ -1633,6 +1703,39 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         }
       } else if (spec.kind === "thigh_band" && b.bandMesh) {
         this.updateThighBandGeometry(b.bandMesh);
+      } else if (spec.kind === "sandbag" && b.objs[0]) {
+        const obj = b.objs[0];
+        if (!this.thighBoneL || !this.thighBoneR || !this.pelvisBone || !this.spineLumbarBone) continue;
+        const thL = new THREE.Vector3();
+        const thR = new THREE.Vector3();
+        const pel = new THREE.Vector3();
+        const lum = new THREE.Vector3();
+        this.thighBoneL.getWorldPosition(thL);
+        this.thighBoneR.getWorldPosition(thR);
+        this.pelvisBone.getWorldPosition(pel);
+        this.spineLumbarBone.getWorldPosition(lum);
+
+        const latDir = thL.clone().sub(thR);
+        if (latDir.lengthSq() < 1e-6) continue;
+        latDir.normalize();
+        const pelUp = lum.clone().sub(pel);
+        if (pelUp.lengthSq() < 1e-6) continue;
+        pelUp.normalize();
+        const pelFwd = new THREE.Vector3().crossVectors(latDir, pelUp);
+        if (pelFwd.lengthSq() < 1e-6) continue;
+        pelFwd.normalize();
+        const pelUpOrtho = new THREE.Vector3().crossVectors(pelFwd, latDir).normalize();
+
+        const baseAnchor =
+          spec.attach === "hip_L"
+            ? thL
+            : spec.attach === "hip_R"
+              ? thR
+              : thL.clone().add(thR).multiplyScalar(0.5);
+        const fwdOffset = spec.attach === "pelvis" ? 0.118 : 0.11;
+        const upOffset = spec.attach === "pelvis" ? 0.032 : 0.028;
+        obj.position.copy(baseAnchor).addScaledVector(pelFwd, fwdOffset).addScaledVector(pelUpOrtho, upOffset);
+        obj.quaternion.copy(makeBasisQuatXFirst(latDir, pelFwd));
       } else if (spec.kind === "dowel" && b.objs[0]) {
         const obj = b.objs[0];
         if (spec.attach === "both_hands") {
