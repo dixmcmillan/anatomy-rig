@@ -31,3 +31,19 @@ Once `schemas/rig-schema.json` is fixed for a milestone, these tracks are indepe
 - Schema or motion edits: `make validate` exits `0` with zero ROM or unknown-ID errors.
 - Rig or compiler edits: `make build` regenerates `dist/base-figure.glb` and all `dist/motions/*.glb` cleanly via headless Blender.
 - Viewer edits: `make viewer-build` passes TypeScript checking and Vite bundling with zero errors.
+
+## Public OSS Hygiene & Privacy Airlock
+
+This repository is public OSS. Treat every motion file (`motions/*.json`), description, coaching cue, PR, issue, and commit message as public:
+
+- When a movement is motivated by a private coaching session or client case, generalize the exercise name, description, phase cues, and commit/PR text into neutral clinical biomechanics before writing anything here.
+- Never include client names, personal emails, session transcript quotes, private domains, or references to private downstream repositories, issues, PRs, or internal coaching docs.
+
+## Downstream Publishing Contract
+
+See [`docs/publishing.md`](docs/publishing.md) for full release steps. `anatomy-rig` exposes two versioned artifacts consumed by downstream apps (such as Coach OS):
+
+1. **R2 Static Asset Bundle (`dist/` -> `/v<version>/`)**: `base-figure.glb`, `muscle-mask.png`, `motions/*.glb`, and slim runtime `motions/manifest.json` published via `R2_BUCKET=anatomy-rig-assets make publish-assets`.
+   - **Motion-only additions** (new or updated `motions/*.json` using existing schema DOFs, props, and viewer features) only need a bumped `viewer/package.json` version, `make build && make test && make test-parity`, an R2 asset upload, and an asset-base-URL bump downstream — no npm release or downstream viewer code change is required.
+2. **npm Package (`anatomy-rig-viewer`)**: embeddable Three.js viewer + Three-free `anatomy-rig-viewer/registry` subpath (`viewer/dist-lib/`).
+   - **Engine/schema/prop additions** (changes to `viewer/`, `anatomy-rig-viewer/registry`, shaders, camera presets, or new accessory/apparatus types) also require publishing a new `anatomy-rig-viewer` version to npm (`cd viewer && npm ci && npm run build:lib && npm test && npm publish --access public`) and bumping the dependency downstream.
