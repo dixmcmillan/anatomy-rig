@@ -2082,11 +2082,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private getCurrentPlaybackTime(): number {
     if (!this.currentMotion) return 0;
-    const dur = Math.max(1e-4, this.currentMotion.duration_s);
     if (this.solver && this.draftMotion) {
       return this.draftTime;
     }
-    return this.action ? this.action.time % dur : 0;
+    // Three.js wraps the action when playback advances. A seek can sample the
+    // exact endpoint, so keep that time for the final phase and highlights.
+    return Math.min(this.action?.time ?? 0, this.currentMotion.duration_s);
   }
 
   private resolveHighlightsAt(t: number): { phase: MotionPhase | null; primary: string[]; secondary: string[] } {
