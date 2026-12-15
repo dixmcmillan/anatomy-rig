@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { collectPosePoints, fitPreset } from "./framing.js";
 import {
   resolveAssetUrl,
   resolveViewerThemePalette,
@@ -94,6 +95,7 @@ const TRX_ANCHOR_R = new THREE.Vector3(-0.16, 2.40, 1.35);
 const WORLD_DOWN = new THREE.Vector3(0, -1, 0);
 const BAND_RADIAL_SEGS = 18;
 const BAND_VERT_COUNT = BAND_RADIAL_SEGS * 4;
+const MAX_FRAMING_INTERVALS = 64;
 
 interface HandBasis {
   palmCenter: THREE.Vector3;
@@ -262,6 +264,8 @@ export class MovementViewer {
   private manualPrimary = new Set<string>();
   private manualSecondary = new Set<string>();
 
+  private activePreset: CameraPreset | null = null;
+  private framingPoints: Float32Array | null = null;
   private targetCamPos: THREE.Vector3 | null = null;
   private targetLookAt: THREE.Vector3 | null = null;
   private frameListeners = new Set<(state: FrameState) => void>();
@@ -312,7 +316,8 @@ export class MovementViewer {
     this.controls.maxDistance = 6.0;
     this.controls.maxPolarAngle = Math.PI * 0.49; // Keep camera above the floor plane
     this.controls.addEventListener("start", () => {
-      // Cancel preset tween if user manually grabs the orbit
+      // Manual orbit, pan or zoom owns the camera until another preset is selected.
+      this.activePreset = null;
       this.targetCamPos = null;
       this.targetLookAt = null;
     });
@@ -863,9 +868,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.mixer.update(0);
     }
     this.updateProps();
-    if (!options.preserveCamera && entry.recommended_views.length > 0) {
-      this.setCameraPreset(entry.recommended_views[0]);
-    }
+    this.frameLoadedMotion(options.preserveCamera);
     this.emitFrameState();
     return entry;
   }
@@ -906,9 +909,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors, this.draftTime);
 
     this.updateProps();
-    if (!options.preserveCamera && this.currentMotion.recommended_views.length > 0) {
-      this.setCameraPreset(this.currentMotion.recommended_views[0]);
-    }
+    this.frameLoadedMotion(options.preserveCamera);
     this.emitFrameState();
     return this.currentMotion;
   }
@@ -924,6 +925,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
     this.draftMotion = motion;
     this.currentMotion = this.toDraftEntry(motion);
+    // Keep the editor's view steady. Re-sample only when a fit is requested.
+    this.framingPoints = null;
     if (!options.preserveTime) {
       this.draftTime = 0;
     } else {
@@ -1847,19 +1850,70 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
   }
 
+  private frameLoadedMotion(preserveCamera = false): void {
+    this.framingPoints = null;
+    if (preserveCamera) {
+      this.activePreset = null;
+      this.targetCamPos = null;
+      this.targetLookAt = null;
+      return;
+    }
+    this.setCameraPreset(this.currentMotion!.recommended_views[0] ?? this.activePreset ?? "three_quarter", true);
+  }
+
+  private getFramingPoints(): Float32Array {
+    if (this.framingPoints) return this.framingPoints;
+    if (!this.currentMotion || !this.currentRoot) return new Float32Array();
+
+    // Include authored extremes and positions between them. Reuse the same
+    // world-space samples across presets, viewport changes and snapshots.
+    const { phases, duration_s } = this.currentMotion;
+    const times = new Set<number>();
+    const phaseStride = Math.max(1, Math.ceil(phases.length / MAX_FRAMING_INTERVALS));
+    for (let i = 0; i < phases.length; i += phaseStride) times.add(phases[i].t);
+    // Eight samples per second catch fast transitions. Cap both loops so
+    // long recordings and dense phase lists don't scale with the frame count.
+    const intervals = THREE.MathUtils.clamp(Math.ceil(duration_s * 8), 16, MAX_FRAMING_INTERVALS);
+    for (let i = 0; i <= intervals; i++) times.add(duration_s * i / intervals);
+    const previousTime = this.action?.time ?? this.draftTime;
+    const points: number[] = [];
+    try {
+      for (const time of times) {
+        this.applyPoseSilent(time, false);
+        collectPosePoints(this.currentRoot, points);
+        if (this.showProps) collectPosePoints(this.propGroup, points);
+      }
+    } finally {
+      this.applyPoseSilent(previousTime, false);
+      this.currentRoot.updateMatrixWorld(true);
+      this.propGroup.updateMatrixWorld(true);
+    }
+    this.framingPoints = new Float32Array(points);
+    return this.framingPoints;
+  }
+
   public setCameraPreset(preset: CameraPreset, immediate = false): void {
     const cfg = CAMERA_PRESETS[preset];
     if (!cfg) return;
+    const { position, target } = fitPreset(cfg, this.camera, this.getFramingPoints(), this.controls.minDistance);
+    if (!this.activePreset && this.controls.enableDamping) {
+      // Flush any remaining drag inertia before applying the requested angle.
+      this.controls.enableDamping = false;
+      this.controls.update();
+      this.controls.enableDamping = true;
+    }
+    this.activePreset = preset;
+    this.controls.maxDistance = Math.max(6, position.distanceTo(target) * 1.25);
     if (immediate) {
       this.targetCamPos = null;
       this.targetLookAt = null;
-      this.camera.position.set(...cfg.pos);
-      this.controls.target.set(...cfg.target);
+      this.camera.position.copy(position);
+      this.controls.target.copy(target);
       this.controls.update();
       return;
     }
-    this.targetCamPos = new THREE.Vector3(...cfg.pos);
-    this.targetLookAt = new THREE.Vector3(...cfg.target);
+    this.targetCamPos = position;
+    this.targetLookAt = target;
   }
 
   public getManifest(): MotionManifest | null {
@@ -1897,8 +1951,13 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   public setPropsVisible(visible: boolean): void {
+    const changed = this.showProps !== visible;
     this.showProps = visible;
     this.updateProps();
+    if (changed) {
+      this.framingPoints = null;
+      if (this.activePreset) this.setCameraPreset(this.activePreset, true);
+    }
   }
 
   public play(): void {
@@ -2104,7 +2163,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return { phase, primary, secondary };
   }
 
-  private applyPoseSilent(timeSeconds: number): void {
+  private applyPoseSilent(timeSeconds: number, updateHighlights = true): void {
     if (!this.currentMotion) return;
     const clamped = Math.max(0, Math.min(this.currentMotion.duration_s, timeSeconds));
     if (this.solver && this.draftMotion && this.draftAnchors) {
@@ -2114,8 +2173,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.action.time = clamped;
       this.mixer.update(0);
     }
-    const { primary, secondary } = this.resolveHighlightsAt(clamped);
-    this.applyMuscleHighlights(primary, secondary);
+    if (updateHighlights) {
+      const { primary, secondary } = this.resolveHighlightsAt(clamped);
+      this.applyMuscleHighlights(primary, secondary);
+    }
     this.updateProps();
   }
 
@@ -2149,14 +2210,6 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         this.updateProps();
       }
 
-      if (options.cameraPreset) {
-        const cfg = CAMERA_PRESETS[options.cameraPreset];
-        if (cfg) {
-          snapCamera.position.set(...cfg.pos);
-          snapCamera.lookAt(...cfg.target);
-        }
-      }
-
       if (reqWidth !== undefined || reqHeight !== undefined) {
         const aspect = prevSize.x > 0 && prevSize.y > 0 ? prevSize.x / prevSize.y : 1;
         const outW = reqWidth ?? Math.max(1, Math.round((reqHeight as number) * aspect));
@@ -2164,6 +2217,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         this.renderer.setPixelRatio(1);
         this.renderer.setSize(outW, outH, false);
         snapCamera.aspect = outW / outH;
+      }
+      const preset = options.cameraPreset ?? (snapCamera.aspect !== this.camera.aspect ? this.activePreset : null);
+      if (preset && CAMERA_PRESETS[preset]) {
+        const fit = fitPreset(CAMERA_PRESETS[preset], snapCamera, this.getFramingPoints(), this.controls.minDistance);
+        snapCamera.position.copy(fit.position);
+        snapCamera.lookAt(fit.target);
       }
       snapCamera.updateProjectionMatrix();
       snapCamera.updateMatrixWorld();
@@ -2272,9 +2331,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private handleResize(): void {
     const width = Math.max(1, this.container.clientWidth);
     const height = Math.max(1, this.container.clientHeight);
+    const aspectChanged = this.camera.aspect !== width / height;
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
+    if (aspectChanged && this.activePreset) this.setCameraPreset(this.activePreset, true);
   }
 
   private tick = (): void => {
@@ -2320,6 +2381,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         this.camera.position.distanceTo(this.targetCamPos) < 0.015 &&
         this.controls.target.distanceTo(this.targetLookAt) < 0.015
       ) {
+        this.camera.position.copy(this.targetCamPos);
+        this.controls.target.copy(this.targetLookAt);
         this.targetCamPos = null;
         this.targetLookAt = null;
       }
