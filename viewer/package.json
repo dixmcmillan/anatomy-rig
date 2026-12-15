@@ -10,11 +10,13 @@
   "exports": {
     ".": {
       "types": "./dist-lib/index.d.ts",
-      "import": "./dist-lib/index.js"
+      "import": "./dist-lib/index.js",
+      "default": "./dist-lib/index.js"
     },
     "./registry": {
       "types": "./dist-lib/registry.d.ts",
-      "import": "./dist-lib/registry.js"
+      "import": "./dist-lib/registry.js",
+      "default": "./dist-lib/registry.js"
     }
   },
   "files": [
