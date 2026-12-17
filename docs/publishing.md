@@ -13,6 +13,53 @@
 
 ---
 
+## Private viewer
+
+Use these commands to put the interactive site on a private host. This
+workflow is independent of npm and R2. Any branch works, including local
+changes you have yet to commit. Check `git status --short` before deploying.
+
+### One-time setup
+
+Use the [build prerequisites](../README.md#quickstart). Configure the
+publisher and viewer URL in the clone's local Git config. Linked worktrees
+share these settings. Substitute your own values.
+
+```sh
+git config --local anatomyRig.deployProgram "/absolute/path/to/publish-viewer"
+git config --local anatomyRig.viewerUrl "https://viewer.example"
+```
+
+The program must be an executable that takes the absolute path to
+`viewer/dist` as its only argument, publishes the static site at the root of
+the configured HTTPS origin, and exits successfully once the site is ready.
+It owns authentication, host checks, release selection and rollback. Keep
+the program and its credentials outside this public repository.
+
+### Deploy on demand
+
+- Run `make deploy-homelab` for the first deploy in each worktree and after
+  editing motions, rig inputs, schemas or the compiler. It runs the full
+  Blender and Vite build. The first run installs missing viewer dependencies
+  with `npm ci`.
+- Run `make deploy-homelab-quick` for viewer-only changes. It checks the
+  inputs and cached runtime files against the last full deployment build,
+  validates motions and reruns TypeScript and Vite without Blender. If the
+  cache is missing or stale, run the full command.
+- To delegate the choice, ask an agent to use
+  [`$deploy-viewer`](../.agents/skills/deploy-viewer/SKILL.md) in this worktree.
+  There is no deployment trigger on a push, merge or CI run.
+
+Both commands check the hosted page, manifest and first animation against
+the local build. A failed check after publishing can mean the new release
+is already live. Inspect the current release before retrying and use your
+publisher's rollback procedure if needed.
+
+The hosted viewer supports playback and local previews. Review comments,
+saving motions and baking clips require the development server.
+
+---
+
 ## 1. Local Build & Pre-Release Verification
 
 Run the full validation, Blender build, parity, library build, and dry-run checks before publishing:
