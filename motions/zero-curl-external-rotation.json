@@ -1,0 +1,213 @@
+{
+  "id": "zero-curl-external-rotation",
+  "name": "Zero Curl External Rotation",
+  "description": "The elbows stay near the torso as a curl transitions into outward rotation and a slow lower.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["shoulder", "upper_pull"],
+  "difficulty": "foundational",
+  "tags": ["zero-curl-external-rotation"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
+    "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+  },
+  "duration_s": 6.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Keep the upper arms close to the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "shoulder_flexion_L": 2,
+        "shoulder_flexion_R": 2,
+        "forearm_pronation_L": -64,
+        "forearm_pronation_R": -64
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Curl",
+      "cue": "Curl until the forearms are level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "shoulder_flexion_L": 2,
+        "shoulder_flexion_R": 2,
+        "forearm_pronation_L": -64,
+        "forearm_pronation_R": -64
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Open",
+      "cue": "Rotate both forearms away from each other without moving the elbows.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "shoulder_flexion_L": 2,
+        "shoulder_flexion_R": 2,
+        "forearm_pronation_L": -64,
+        "forearm_pronation_R": -64,
+        "shoulder_external_rotation_L": 54,
+        "shoulder_external_rotation_R": 54
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["biceps_L", "biceps_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Hold outward",
+      "cue": "Maintain outward rotation as the elbows start to extend.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "shoulder_flexion_L": 2,
+        "shoulder_flexion_R": 2,
+        "forearm_pronation_L": -64,
+        "forearm_pronation_R": -64,
+        "shoulder_external_rotation_L": 54,
+        "shoulder_external_rotation_R": 54
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Lower",
+      "cue": "Lower the weights slowly with the shoulders still turned out.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "shoulder_flexion_L": 2,
+        "shoulder_flexion_R": 2,
+        "forearm_pronation_L": -64,
+        "forearm_pronation_R": -64,
+        "shoulder_external_rotation_L": 51,
+        "shoulder_external_rotation_R": 51
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 6.6,
+      "label": "Reset",
+      "cue": "Turn back to the starting grip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "shoulder_flexion_L": 2,
+        "shoulder_flexion_R": 2,
+        "forearm_pronation_L": -64,
+        "forearm_pronation_R": -64
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+      }
+    }
+  ]
+}

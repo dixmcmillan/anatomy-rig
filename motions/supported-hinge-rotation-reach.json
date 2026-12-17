@@ -1,0 +1,156 @@
+{
+  "id": "supported-hinge-rotation-reach",
+  "name": "Supported Internal Rotation Reach Back",
+  "description": "Hinge over the right foot with the opposite leg long and both hands on the bench. Turn over the standing hip and reach back through the free heel.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.642, 0],
+      "size_m": [0.762, 0.398, 0.605]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [0.2, 0.12, 0]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [-0.2, 0.12, 0]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["supported-hinge-rotation-reach"],
+  "recommended_views": ["back", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_R"],
+    "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hinge over the right foot with the opposite leg long and both hands on the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 26,
+        "hip_flexion_R": 91,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": -11,
+        "knee_flexion_L": 9,
+        "pelvis_anterior_tilt": 73,
+        "neck_flexion": -21,
+        "shoulder_abduction_R": 9,
+        "shoulder_flexion_R": 105,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_L": 107,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Rotate",
+      "cue": "Turn over the standing hip and reach back through the free heel.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 18,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 26,
+        "hip_flexion_R": 91,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": -9,
+        "knee_flexion_L": 9,
+        "pelvis_anterior_tilt": 73,
+        "neck_flexion": -21,
+        "shoulder_abduction_R": 9,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_L": 107,
+        "elbow_flexion_L": 12,
+        "pelvis_rotation_left": -11,
+        "spine_rotation_left": -9,
+        "hip_external_rotation_R": -12,
+        "hip_external_rotation_L": -14
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Reach the free heel away and keep the spine long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 18,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 26,
+        "hip_flexion_R": 91,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": -9,
+        "knee_flexion_L": 9,
+        "pelvis_anterior_tilt": 73,
+        "neck_flexion": -21,
+        "shoulder_abduction_R": 9,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_L": 107,
+        "elbow_flexion_L": 12,
+        "pelvis_rotation_left": -11,
+        "spine_rotation_left": -9,
+        "hip_external_rotation_R": -12,
+        "hip_external_rotation_L": -14
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Square the hips over the planted foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 26,
+        "hip_flexion_R": 91,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": -11,
+        "knee_flexion_L": 9,
+        "pelvis_anterior_tilt": 73,
+        "neck_flexion": -21,
+        "shoulder_abduction_R": 9,
+        "shoulder_flexion_R": 105,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_L": 107,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

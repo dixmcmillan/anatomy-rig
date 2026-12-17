@@ -1,0 +1,137 @@
+{
+  "id": "side-lying-lateral-leg-raise",
+  "name": "Side-Lying Lateral Leg Raise",
+  "description": "Lie on the right side with the lower leg bent and the upper leg long. Lead with the upper heel and keep the toes facing ahead.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["hip"],
+  "difficulty": "foundational",
+  "tags": ["side-lying-lateral-leg-raise"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_L"],
+    "secondary": ["obliques_L", "obliques_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Lie on the right side with the lower leg bent and the upper leg long.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 8,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -5
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Lead with the upper heel and keep the toes facing ahead.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 3,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": 31
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the waist long on both sides.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 3,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": 31
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lower to the starting height with the hips stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 8,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -5
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

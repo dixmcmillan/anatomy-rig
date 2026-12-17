@@ -1,0 +1,144 @@
+{
+  "id": "half-kneeling-dowel-paddle",
+  "name": "Half-Kneeling Paddle Stretch",
+  "description": "Start with the left end of the dowel high and the right knee down. Draw the right end toward the hip in a paddle stroke while opening the left arm.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "shin_R"],
+  "accessories": [
+    {
+      "kind": "dowel",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["dowel"],
+  "focus": ["shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["half-kneeling-dowel-paddle"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R"],
+    "secondary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Start with the left end of the dowel high and the right knee down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 30,
+        "hip_abduction_R": 6,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74,
+        "shoulder_flexion_L": 106,
+        "shoulder_abduction_L": -20,
+        "elbow_flexion_L": 22,
+        "shoulder_flexion_R": 39,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_R": 42
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Draw the right end toward the hip in a paddle stroke while opening the left arm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 30,
+        "hip_abduction_R": 6,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74,
+        "shoulder_flexion_L": 63,
+        "shoulder_abduction_L": 44,
+        "elbow_flexion_L": 9,
+        "shoulder_flexion_R": 11,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_R": 23,
+        "spine_rotation_left": 25,
+        "spine_lateral_flexion_left": -16
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the pelvis centered over the kneeling leg.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 30,
+        "hip_abduction_R": 6,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74,
+        "shoulder_flexion_L": 63,
+        "shoulder_abduction_L": 44,
+        "elbow_flexion_L": 9,
+        "shoulder_flexion_R": 11,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_R": 23,
+        "spine_rotation_left": 25,
+        "spine_lateral_flexion_left": -16
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Guide the left hand back up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 30,
+        "hip_abduction_R": 6,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74,
+        "shoulder_flexion_L": 106,
+        "shoulder_abduction_L": -20,
+        "elbow_flexion_L": 22,
+        "shoulder_flexion_R": 39,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_R": 42
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"]
+      }
+    }
+  ]
+}

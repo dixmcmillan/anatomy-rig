@@ -758,18 +758,35 @@ def _verify_phase3b_standing_motions(
     )
 
     # 4. shoulder-car
-    fps = int(by_id["shoulder-car"]["fps"])
-    arm_sc, _ = _import_glb(dist_dir / by_id["shoulder-car"]["glb"], fps=fps)
-    sc_drift = _assert_ankle_drift(arm_sc, [0.0, 0.9, 1.8, 2.7, 3.6, 4.6, 5.4, 6.4], fps, "shoulder-car")
-    _eval_at(fps, 1.8)
-    v_up = _bone_head_world(arm_sc, "forearm_R") - _bone_head_world(arm_sc, "upper_arm_R")
-    sc_overhead_deg = math.degrees(v_up.angle(Vector((0.0, 0.0, -1.0))))
-    _eval_at(fps, 3.6)
-    v_ext = _bone_head_world(arm_sc, "forearm_R") - _bone_head_world(arm_sc, "upper_arm_R")
-    sc_ext_ratio = v_ext.normalized().y
-    assert sc_overhead_deg >= 120.0 and sc_ext_ratio > 0.15, (
-        f"shoulder-car ROM failed: overhead={sc_overhead_deg:.1f} deg, post_y={sc_ext_ratio:.3f}"
-    )
+    car = by_id["shoulder-car"]
+    fps = int(car["fps"])
+    arm_sc, _ = _import_glb(dist_dir / car["glb"], fps=fps)
+    sc_drift = _assert_ankle_drift(arm_sc, [p["t"] for p in car["phases"]], fps, car["id"])
+    starts = {}
+    for phase in car["phases"]:
+        starts.setdefault(phase["label"], round(phase["t"] * fps))
+
+    # Trace both sweeps from overhead to extension. In Blender +Y is posterior.
+    sc_overhead_deg = 180.0
+    for high, back in (("High turn", "To your side"), ("Press down", "Peel open")):
+        first, last = starts[high], starts[back]
+        step = 1 if first < last else -1
+        elbow_y = wrist_y = -math.inf
+        for frame in range(first, last + step, step):
+            _eval_at(fps, frame / fps)
+            shoulder = _bone_head_world(arm_sc, "upper_arm_R")
+            arm = _bone_head_world(arm_sc, "forearm_R") - shoulder
+            wrist = _bone_head_world(arm_sc, "hand_R") - shoulder
+            if frame == first:
+                elevation = math.degrees(arm.angle(Vector((0, 0, -1))))
+                sc_overhead_deg = min(sc_overhead_deg, elevation)
+            if frame == last:
+                assert arm.normalized().y > 0.15, f"shoulder-car {back}: missing extension"
+            forward = max(elbow_y - arm.y, wrist_y - wrist.y)
+            assert forward < 0.005, f"shoulder-car {high}: forward sweep {forward:.3f}m at frame {frame}"
+            elbow_y = max(elbow_y, arm.y)
+            wrist_y = max(wrist_y, wrist.y)
+    assert sc_overhead_deg >= 150.0, f"shoulder-car overhead reach {sc_overhead_deg:.1f} deg"
 
     # 5. hip-car (left-leg single stance)
     fps = int(by_id["hip-car"]["fps"])

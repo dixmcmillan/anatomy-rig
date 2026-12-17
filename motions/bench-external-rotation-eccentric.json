@@ -1,0 +1,132 @@
+{
+  "id": "bench-external-rotation-eccentric",
+  "name": "Supported Shoulder External Rotation Eccentric",
+  "description": "Support the right elbow out to the side with the forearm raised. Slowly lower the forearm forward while keeping the elbow fixed.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    },
+    {
+      "kind": "bench",
+      "id": "support",
+      "position_m": [-0.386, 0, 0],
+      "size_m": [0.22, 0.34, 0.976]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    },
+    {
+      "effector": "elbow_R",
+      "surface": "support",
+      "contact": "elbow"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "dumbbell"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["bench-external-rotation-eccentric"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["biceps_R", "trapezius_upper_R"]
+  },
+  "duration_s": 5.4,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Support the right elbow out to the side with the forearm raised.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 84,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_R": 83,
+        "hand_grip_R": 67
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Slow lower",
+      "cue": "Slowly lower the forearm forward while keeping the elbow fixed.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 84,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_R": -9,
+        "hand_grip_R": 67
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Reset",
+      "cue": "Bring the forearm up for the next eccentric.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 84,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_R": 83,
+        "hand_grip_R": 67
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "trapezius_upper_R"]
+      }
+    }
+  ]
+}

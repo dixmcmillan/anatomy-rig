@@ -57,6 +57,11 @@ const EQUIPMENT_LABELS: Record<string, string> = {
   thigh_band: "Thigh Band",
   dowel: "Dowel",
   pole: "Pole / Dowel",
+  stability_ball: "Stability Ball",
+  balance_dome: "Balance Dome",
+  balance_platform: "Balance Dome (Flat Side Up)",
+  slider: "Slider",
+  resistance_band: "Resistance Band",
   sandbag: "Sandbag",
   step: "Aerobic Step",
 };

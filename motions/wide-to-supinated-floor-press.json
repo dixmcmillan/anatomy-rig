@@ -1,0 +1,183 @@
+{
+  "id": "wide-to-supinated-floor-press",
+  "name": "Wide to Supinated Floor Press",
+  "description": "A wide dumbbell press alternates with a palms-up press close to the ribs.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell", "floor"],
+  "focus": ["upper_push", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["wide-to-supinated-floor-press"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+    "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 5.4,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Wide setup",
+      "cue": "Set the elbows wide and hold the wrists over them.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_abduction_L": 54,
+        "shoulder_abduction_R": 54,
+        "elbow_flexion_L": 82,
+        "elbow_flexion_R": 82,
+        "forearm_pronation_L": 72,
+        "forearm_pronation_R": 72,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Wide press",
+      "cue": "Press both weights up above the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 82,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Rotate and lower",
+      "cue": "Turn the palms toward the face as the elbows come in next to the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 98,
+        "forearm_pronation_L": -80,
+        "forearm_pronation_R": -80,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81,
+        "shoulder_external_rotation_L": 2,
+        "shoulder_external_rotation_R": 2
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Supinated press",
+      "cue": "Push up with the palms still facing the head.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 82,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": -80,
+        "forearm_pronation_R": -80,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Reset",
+      "cue": "Rotate back into the wide start as the elbows lower.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_abduction_L": 54,
+        "shoulder_abduction_R": 54,
+        "elbow_flexion_L": 82,
+        "elbow_flexion_R": 82,
+        "forearm_pronation_L": 72,
+        "forearm_pronation_R": 72,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

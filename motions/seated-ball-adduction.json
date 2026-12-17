@@ -1,0 +1,146 @@
+{
+  "id": "seated-ball-adduction",
+  "name": "Seated Stability Ball Adduction Isometric",
+  "description": "Sit tall with the ball between the inner knees. Squeeze the ball inward while keeping the feet planted.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.347]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "stability_ball",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "stability_ball"],
+  "focus": ["hip", "core"],
+  "difficulty": "foundational",
+  "tags": ["seated-ball-adduction"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R"],
+    "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+  },
+  "duration_s": 6.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Sit tall with the ball between the inner knees.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 31,
+        "hip_abduction_R": 31,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": -11,
+        "shoulder_abduction_R": -11,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "hip_external_rotation_L": 22,
+        "hip_external_rotation_R": 22
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Squeeze",
+      "cue": "Squeeze the ball inward while keeping the feet planted.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 27,
+        "hip_abduction_R": 27,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": -11,
+        "shoulder_abduction_R": -11,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "hip_external_rotation_L": 22,
+        "hip_external_rotation_R": 22
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Hold",
+      "cue": "Maintain steady inward pressure without rocking back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 27,
+        "hip_abduction_R": 27,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": -11,
+        "shoulder_abduction_R": -11,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "hip_external_rotation_L": 22,
+        "hip_external_rotation_R": 22
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Reset",
+      "cue": "Let the ball expand slowly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 31,
+        "hip_abduction_R": 31,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": -11,
+        "shoulder_abduction_R": -11,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "hip_external_rotation_L": 22,
+        "hip_external_rotation_R": 22
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    }
+  ]
+}

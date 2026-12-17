@@ -301,3 +301,22 @@ export { MovementViewer, attachPostMessageBridge, parseMotionRegistry, opts, pal
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("training props accept only compatible attachment points", () => {
+  const sample = makeSampleManifest();
+  const motion = sample.motions[0];
+  motion.apparatus = ["stability_ball", "balance_dome", "balance_platform"].map(kind => ({ kind, id: kind }));
+  motion.accessories = [
+    { kind: "stability_ball", attach: "between_knees" },
+    { kind: "resistance_band", attach: "between_toes" },
+    { kind: "slider", attach: "both_feet" },
+  ];
+  assert.deepEqual(parseMotionManifest(sample).motions[0].accessories, motion.accessories);
+  for (const [kind, attach] of [
+    ["slider", "hand_L"], ["resistance_band", "both_feet"], ["stability_ball", "thighs"],
+    ["dumbbell", "between_toes"], ["constructor", "hand_R"],
+  ]) {
+    motion.accessories = [{ kind, attach }];
+    assert.equal(validateMotionManifest(sample).ok, false, kind + "/" + attach);
+  }
+});

@@ -1,0 +1,165 @@
+{
+  "id": "quadruped-bench-shoulder-stretch",
+  "name": "Quadruped Anterior Shoulder Stretch",
+  "description": "Place the right hand outside the shoulder on a raised bench. Rotate the chest away from the bent arm to open the front of the shoulder.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R", "hand_L"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [-0.53, -0.55, 0],
+      "size_m": [0.26, 0.38, 0.4]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_R",
+      "surface": "bench",
+      "contact": "palm"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bench"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["quadruped-bench-shoulder-stretch"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_R"],
+    "secondary": ["deltoid_R", "serratus_L"]
+  },
+  "duration_s": 5.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Place the right hand outside the shoulder on a raised bench.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 9,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 56,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 83,
+        "shoulder_external_rotation_R": 58
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "serratus_L"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Turn away",
+      "cue": "Rotate the chest away from the bent arm to open the front of the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 81,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 9,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 70,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 83,
+        "shoulder_external_rotation_R": 58,
+        "spine_rotation_left": 23,
+        "clavicle_protraction_R": -10
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "serratus_L"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Hold",
+      "cue": "Keep the upper arm steady and breathe.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 81,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 9,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 70,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 83,
+        "shoulder_external_rotation_R": 58,
+        "spine_rotation_left": 23,
+        "clavicle_protraction_R": -10
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "serratus_L"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Reset",
+      "cue": "Bring the sternum back between the arms.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 9,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 56,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 83,
+        "shoulder_external_rotation_R": 58
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "serratus_L"]
+      }
+    }
+  ]
+}

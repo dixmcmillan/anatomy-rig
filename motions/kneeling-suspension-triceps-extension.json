@@ -1,0 +1,143 @@
+{
+  "id": "kneeling-suspension-triceps-extension",
+  "name": "Kneeling Suspension Triceps Extension",
+  "description": "Kneel facing away from the anchor with the handles beside the forehead. Straighten the elbows and move the body back as one unit.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R"],
+  "prop": "trx",
+  "category": "strength",
+  "equipment": ["trx"],
+  "focus": ["upper_push", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["suspension", "rear-anchor"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["triceps_L", "triceps_R"],
+    "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Kneel facing away from the anchor with the handles beside the forehead.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 62,
+        "hip_flexion_L": 52,
+        "hip_flexion_R": 52,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 94,
+        "elbow_flexion_R": 94,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": 148,
+        "shoulder_flexion_R": 148,
+        "neck_flexion": -16
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Extend",
+      "cue": "Straighten the elbows and move the body back as one unit.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 44,
+        "hip_flexion_L": 36,
+        "hip_flexion_R": 36,
+        "knee_flexion_L": 100,
+        "knee_flexion_R": 100,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": 158,
+        "shoulder_flexion_R": 158,
+        "neck_flexion": -13
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the upper arms beside the head.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 44,
+        "hip_flexion_L": 36,
+        "hip_flexion_R": 36,
+        "knee_flexion_L": 100,
+        "knee_flexion_R": 100,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": 158,
+        "shoulder_flexion_R": 158,
+        "neck_flexion": -13
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Bend the elbows under control to bring the hands beside the head.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 62,
+        "hip_flexion_L": 52,
+        "hip_flexion_R": 52,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 94,
+        "elbow_flexion_R": 94,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": 148,
+        "shoulder_flexion_R": 148,
+        "neck_flexion": -16
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

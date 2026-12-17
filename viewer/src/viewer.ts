@@ -1,3 +1,4 @@
+import { addBallSupport, createToePressArrow, createTrainingProp, updateToePressArrow, updateTrainingProp } from "./training-props.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -96,6 +97,7 @@ const WORLD_DOWN = new THREE.Vector3(0, -1, 0);
 const BAND_RADIAL_SEGS = 18;
 const BAND_VERT_COUNT = BAND_RADIAL_SEGS * 4;
 const MAX_FRAMING_INTERVALS = 64;
+const DEFAULT_MIN_DISTANCE = 0.65;
 
 interface HandBasis {
   palmCenter: THREE.Vector3;
@@ -230,10 +232,12 @@ export class MovementViewer {
   private propGroup = new THREE.Group();
   private apparatusGroup = new THREE.Group();
   private apparatusKey = "";
+  private toePressArrow: THREE.Mesh | null = null;
   private accessoryGroup = new THREE.Group();
   private accessoryKey = "";
   private accessoryBindings: AccessoryBinding[] = [];
   private barbellGroup: THREE.Group | null = null;
+  private trxAnchorBeam: THREE.Mesh | null = null;
   private trxGroup: THREE.Group | null = null;
   private trxStrapL: THREE.Mesh | null = null;
   private trxStrapR: THREE.Mesh | null = null;
@@ -312,7 +316,7 @@ export class MovementViewer {
     this.controls.dampingFactor = 0.08;
     this.controls.enablePan = true;
     this.controls.panSpeed = 0.7;
-    this.controls.minDistance = 0.65;
+    this.controls.minDistance = DEFAULT_MIN_DISTANCE;
     this.controls.maxDistance = 6.0;
     this.controls.maxPolarAngle = Math.PI * 0.49; // Keep camera above the floor plane
     this.controls.addEventListener("start", () => {
@@ -1038,6 +1042,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     anchorBeamGeo.rotateZ(Math.PI / 2);
     const anchorBeam = new THREE.Mesh(anchorBeamGeo, collarMat);
     anchorBeam.position.set(0, TRX_ANCHOR_L.y, TRX_ANCHOR_L.z);
+    this.trxAnchorBeam = anchorBeam;
     trx.add(anchorBeam);
 
     const strapGeo = new THREE.CylinderGeometry(0.010, 0.010, 1.0, 12);
@@ -1064,11 +1069,14 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private syncApparatusProps(): void {
     const list = this.currentMotion?.apparatus ?? [];
-    const key = list.length > 0 ? JSON.stringify(list) : "";
+    const tilting = this.currentMotion?.tags?.includes("tilting-platform");
+    const toePress = this.currentMotion?.tags?.includes("standing-hallux-press");
+    const key = list.length > 0 ? JSON.stringify([list, tilting, toePress]) : "";
     if (key !== this.apparatusKey) {
       this.apparatusKey = key;
       this.disposeObjectSubtree(this.apparatusGroup);
       this.apparatusGroup.clear();
+      this.toePressArrow = null;
 
       const defaults: Record<string, { size: [number, number, number]; pos: [number, number, number] }> = {
         bench: { size: [0.32, 1.15, 0.45], pos: [0, 0, 0] },
@@ -1077,6 +1085,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         bar: { size: [1.3, 0.032, 0.032], pos: [0, -0.05, 2.18] },
         slant_board: { size: [0.46, 0.4, 0.16], pos: [0, 0, 0] },
         yoga_block: { size: [0.23, 0.15, 0.09], pos: [0, 0, 0] },
+        stability_ball: { size: [0.6, 0.6, 0.6], pos: [0, 0, 0] },
+        balance_dome: { size: [0.62, 0.62, 0.23], pos: [0, 0, 0] },
+        balance_platform: { size: [0.62, 0.62, 0.23], pos: [0, 0, 0] },
         pole: { size: [0.028, 0.028, 1.5], pos: [0, -0.35, 0] },
       };
 
@@ -1107,7 +1118,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         grp.position.set(pos[0], pos[2], -pos[1]);
         grp.rotation.y = THREE.MathUtils.degToRad(item.yaw_deg ?? 0);
 
-        if (item.kind === "bench") {
+        if (item.kind === "stability_ball" || item.kind === "balance_dome" || item.kind === "balance_platform") {
+          addBallSupport(grp, item.kind, w, d, h);
+        } else if (item.kind === "bench") {
           const padH = Math.min(0.065, h * 0.4);
           const pad = new THREE.Mesh(new THREE.BoxGeometry(w, padH, d), padMat);
           pad.position.set(0, h - padH * 0.5, 0);
@@ -1235,6 +1248,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           blk.castShadow = true;
           blk.receiveShadow = true;
           grp.add(blk);
+          if (toePress && item.id === "toe_support") {
+            this.toePressArrow = createToePressArrow(h, d);
+            grp.add(this.toePressArrow);
+          }
         } else if (item.kind === "pole") {
           const poleR = Math.max(0.01, 0.5 * Math.max(w, d));
           const isDowel = h <= 1.3;
@@ -1428,6 +1445,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const shaft = new THREE.Mesh(shaftGeo, woodMat);
     shaft.castShadow = true;
     grp.add(shaft);
+    if (this.currentMotion?.tags?.includes("padded-bar")) {
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.48, 24), capMat);
+      pad.rotation.z = Math.PI / 2;
+      pad.castShadow = true;
+      grp.add(pad);
+    }
 
     const capGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.024, 16);
     capGeo.rotateZ(Math.PI / 2);
@@ -1469,7 +1492,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private syncAccessories(): void {
     const list = this.currentMotion?.accessories ?? [];
-    const key = list.length > 0 ? JSON.stringify(list) : "";
+    const padded = this.currentMotion?.tags?.includes("padded-bar");
+    const key = list.length > 0 ? JSON.stringify([list, padded]) : "";
     if (key !== this.accessoryKey) {
       this.accessoryKey = key;
       this.disposeObjectSubtree(this.accessoryGroup);
@@ -1478,7 +1502,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
       for (const spec of list) {
         let binding: AccessoryBinding;
-        if (spec.kind === "dumbbell") {
+        if (spec.kind === "stability_ball" || spec.kind === "slider" || spec.kind === "resistance_band") {
+          binding = { spec, objs: createTrainingProp(spec) };
+        } else if (spec.kind === "dumbbell") {
           const objs =
             spec.attach === "both_hands"
               ? [this.createDumbbellMesh(), this.createDumbbellMesh()]
@@ -1625,7 +1651,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
     for (const b of this.accessoryBindings) {
       const { spec, objs } = b;
-      if (spec.kind === "dumbbell") {
+      if (spec.kind === "stability_ball" || spec.kind === "slider" || spec.kind === "resistance_band") {
+        if (basisL && basisR) {
+          updateTrainingProp(spec, objs, this.currentRoot, basisL.palmCenter, basisR.palmCenter, this.currentMotion?.apparatus);
+        }
+      } else if (spec.kind === "dumbbell") {
         const sides: Array<HandBasis | null> =
           spec.attach === "hand_L" ? [basisL] : spec.attach === "hand_R" ? [basisR] : [basisL, basisR];
         sides.forEach((hb, idx) => {
@@ -1792,6 +1822,22 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private updateProps(): void {
     this.syncApparatusProps();
+    if (this.toePressArrow && this.currentMotion) {
+      updateToePressArrow(this.toePressArrow, this.currentMotion.phases, this.getCurrentPlaybackTime());
+    }
+    if (this.showProps && this.currentMotion?.tags?.includes("tilting-platform") && this.handBoneL && this.handBoneR) {
+      const index = this.currentMotion.apparatus?.findIndex(item => item.kind === "balance_platform") ?? -1;
+      const support = this.apparatusGroup.children[index];
+      if (support) {
+        const left = this.handBoneL.getWorldPosition(new THREE.Vector3());
+        const right = this.handBoneR.getWorldPosition(new THREE.Vector3());
+        const angle = Math.atan2(left.y - right.y, Math.max(0.05, left.x - right.x));
+        support.rotation.z = THREE.MathUtils.clamp(angle, -0.35, 0.35);
+        // Keep the center of the deck under the two wrists as the dome rolls.
+        const height = this.currentMotion.apparatus?.[index].size_m?.[2] ?? 0.23;
+        support.position.x = (left.x + right.x) / 2 + height * Math.sin(support.rotation.z);
+      }
+    }
     this.syncAccessories();
     this.updateAccessories();
     const propKind: MotionProp = this.currentMotion?.prop ?? "none";
@@ -1823,6 +1869,15 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (propKind === "trx" && this.trxGroup && this.trxStrapL && this.trxStrapR && this.trxHandleL && this.trxHandleR) {
       if (this.barbellGroup) this.barbellGroup.visible = false;
       this.trxGroup.visible = true;
+      const tags = this.currentMotion?.tags ?? [];
+      const anchorL = TRX_ANCHOR_L.clone();
+      const anchorR = TRX_ANCHOR_R.clone();
+      if (tags.includes("rear-anchor")) {
+        anchorL.z *= -1;
+        anchorR.z *= -1;
+      }
+      if (this.trxAnchorBeam) this.trxAnchorBeam.position.z = anchorL.z;
+      this.trxHandleL.visible = this.trxStrapL.visible = !tags.includes("right-strap-only");
 
       const updateStrap = (
         anchor: THREE.Vector3,
@@ -1845,13 +1900,14 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         handle.quaternion.setFromUnitVectors(X_AXIS, radialAxis);
       };
 
-      updateStrap(TRX_ANCHOR_L, gripL, this.handBoneL!, this.trxStrapL, this.trxHandleL);
-      updateStrap(TRX_ANCHOR_R, gripR, this.handBoneR!, this.trxStrapR, this.trxHandleR);
+      updateStrap(anchorL, gripL, this.handBoneL!, this.trxStrapL, this.trxHandleL);
+      updateStrap(anchorR, gripR, this.handBoneR!, this.trxStrapR, this.trxHandleR);
     }
   }
 
   private frameLoadedMotion(preserveCamera = false): void {
     this.framingPoints = null;
+    this.updateKneeDetail();
     if (preserveCamera) {
       this.activePreset = null;
       this.targetCamPos = null;
@@ -1861,7 +1917,76 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.setCameraPreset(this.currentMotion!.recommended_views[0] ?? this.activePreset ?? "three_quarter", true);
   }
 
-  private getFramingPoints(): Float32Array {
+  private updateKneeDetail(): void {
+    const shin = this.shinBoneR;
+    if (!shin) return;
+    const enabled = !!this.currentMotion?.tags?.includes("right-knee-detail");
+    // Draft changes can reuse the same skeleton. Keep at most one marker.
+    const existing = shin.getObjectByName("tibial-tuberosity-marker");
+    if (existing) {
+      existing.visible = enabled;
+      return;
+    }
+    if (!enabled) return;
+    // Approximate the surface landmark on this figure. Local +Y runs down
+    // the shin, +Z faces anteriorly. The bone alone drives the marker.
+    const marker = new THREE.Group();
+    marker.name = "tibial-tuberosity-marker";
+    marker.position.set(0, 0.047, 0.016);
+    for (const [radius, color, z] of [[0.008, 0xfffcf2, 0], [0.0056, 0xd65b04, 0.0002]]) {
+      const dot = new THREE.Mesh(
+        new THREE.CircleGeometry(radius, 32),
+        new THREE.MeshBasicMaterial({ color, toneMapped: false })
+      );
+      dot.position.z = z;
+      marker.add(dot);
+    }
+    shin.add(marker);
+  }
+
+  private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
+    const toePress = this.currentMotion?.tags?.includes("standing-hallux-press");
+    if (toePress && preset === "front") {
+      return fitPreset({ pos: [0, 0.8, 1], target: [0, 0, 0] }, camera, this.getFramingPoints("side_right"), this.controls.minDistance);
+    }
+    if (toePress && preset === "side_right") {
+      // Look across the inside of the right foot so the lesser toes cannot hide the pad.
+      const heel = this.currentRoot?.getObjectByName("hindfoot_R");
+      if (heel) {
+        const foot = heel.getWorldPosition(new THREE.Vector3());
+        const points: number[] = [];
+        for (const x of [-0.07, 0.07]) for (const y of [0, 0.135]) for (const z of [-0.09, 0.2]) {
+          points.push(foot.x + x, y, foot.z + z);
+        }
+        return fitPreset({ pos: [1, 0.43, 0.46], target: [0, 0, 0] }, camera, new Float32Array(points), this.controls.minDistance);
+      }
+    }
+    if (preset === "front" && this.shinBoneR && this.currentMotion?.tags?.includes("right-knee-detail")) {
+      // Center on the joint, independent of the turning landmark or foot.
+      const knee = this.shinBoneR.getWorldPosition(new THREE.Vector3());
+      const points = new Float32Array([
+        knee.x - 0.125, knee.y - 0.14, knee.z,
+        knee.x + 0.125, knee.y + 0.10, knee.z,
+      ]);
+      return fitPreset({ pos: [0, 0.30, 1], target: [0, 0, 0] }, camera, points, this.controls.minDistance);
+    }
+    return fitPreset(CAMERA_PRESETS[preset], camera, this.getFramingPoints(preset), this.controls.minDistance);
+  }
+
+  private getFramingPoints(preset: CameraPreset): Float32Array {
+    if (this.currentMotion?.tags?.includes("foot-detail") && preset === this.currentMotion.recommended_views[0]) {
+      const points: number[] = [];
+      for (const side of ["L", "R"]) {
+        for (const bone of ["hindfoot", "toe_1_02"]) {
+          const pos = this.currentRoot?.getObjectByName(bone + "_" + side)?.getWorldPosition(new THREE.Vector3());
+          if (!pos) continue;
+          for (const x of [-0.09, 0.09]) for (const y of [0, 0.24]) for (const z of [-0.09, 0.09]) {
+            points.push(pos.x + x, y, pos.z + z);
+          }
+        }
+      }
+      if (points.length) return new Float32Array(points);
+    }
     if (this.framingPoints) return this.framingPoints;
     if (!this.currentMotion || !this.currentRoot) return new Float32Array();
 
@@ -1893,9 +2018,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   public setCameraPreset(preset: CameraPreset, immediate = false): void {
-    const cfg = CAMERA_PRESETS[preset];
-    if (!cfg) return;
-    const { position, target } = fitPreset(cfg, this.camera, this.getFramingPoints(), this.controls.minDistance);
+    if (!CAMERA_PRESETS[preset]) return;
+    const tags = this.currentMotion?.tags;
+    this.controls.minDistance = tags?.includes("right-knee-detail") || tags?.includes("standing-hallux-press") ? 0.28 : DEFAULT_MIN_DISTANCE;
+    const { position, target } = this.fitCameraPreset(preset, this.camera);
     if (!this.activePreset && this.controls.enableDamping) {
       // Flush any remaining drag inertia before applying the requested angle.
       this.controls.enableDamping = false;
@@ -2220,7 +2346,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       }
       const preset = options.cameraPreset ?? (snapCamera.aspect !== this.camera.aspect ? this.activePreset : null);
       if (preset && CAMERA_PRESETS[preset]) {
-        const fit = fitPreset(CAMERA_PRESETS[preset], snapCamera, this.getFramingPoints(), this.controls.minDistance);
+        const fit = this.fitCameraPreset(preset, snapCamera);
         snapCamera.position.copy(fit.position);
         snapCamera.lookAt(fit.target);
       }

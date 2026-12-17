@@ -1,0 +1,142 @@
+{
+  "id": "lumbar-cat-stretch",
+  "name": "Lumbar Cat Stretch",
+  "description": "Start on all fours with hands beneath the shoulders. Tuck the tailbone toward the ribs to round the low back.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R", "hand_L", "hand_R"],
+  "category": "mobility",
+  "equipment": ["floor"],
+  "focus": ["core", "posterior_chain"],
+  "difficulty": "foundational",
+  "tags": ["lumbar-cat-stretch"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals"],
+    "secondary": ["erector_spinae"]
+  },
+  "duration_s": 4.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Start on all fours with hands beneath the shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Round",
+      "cue": "Tuck the tailbone toward the ribs to round the low back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 61,
+        "lumbar_flexion": 34,
+        "thoracic_flexion": 6,
+        "neck_flexion": -8,
+        "hip_flexion_L": 69,
+        "hip_flexion_R": 69,
+        "knee_flexion_L": 95,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Hold",
+      "cue": "Hold the curve low in the back with the upper chest steady.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 61,
+        "lumbar_flexion": 34,
+        "thoracic_flexion": 6,
+        "neck_flexion": -8,
+        "hip_flexion_L": 69,
+        "hip_flexion_R": 69,
+        "knee_flexion_L": 95,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 4.8,
+      "label": "Reset",
+      "cue": "Uncurl just to neutral.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["erector_spinae"]
+      }
+    }
+  ]
+}

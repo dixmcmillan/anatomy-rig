@@ -1,0 +1,178 @@
+{
+  "id": "hollow-ankle-taps",
+  "name": "Modified Hollow Ankle Taps",
+  "description": "Curl the shoulders up and lift both knees over the hips. Lower the right foot as the right hand reaches toward the ankle.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["hollow-ankle-taps"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["abdominals", "obliques_L", "obliques_R"],
+    "secondary": ["quadriceps_L", "quadriceps_R"]
+  },
+  "duration_s": 4.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Curl the shoulders up and lift both knees over the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 20,
+        "shoulder_flexion_L": 62,
+        "shoulder_flexion_R": 62,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "thoracic_flexion": 19
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Right",
+      "cue": "Lower the right foot as the right hand reaches toward the ankle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 20,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 1,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 60,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 100,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": -14,
+        "thoracic_flexion": 19,
+        "spine_lateral_flexion_left": -15
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Center",
+      "cue": "Return to center with both thighs vertical.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 20,
+        "shoulder_flexion_L": 62,
+        "shoulder_flexion_R": 62,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "thoracic_flexion": 19
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Left",
+      "cue": "Lower the left foot as the left hand reaches toward the ankle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 20,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 54,
+        "shoulder_abduction_L": 1,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 60,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 100,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": -14,
+        "ankle_dorsiflexion_R": 4,
+        "thoracic_flexion": 19,
+        "spine_lateral_flexion_left": 15
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reset",
+      "cue": "Return to center with both thighs vertical.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 20,
+        "shoulder_flexion_L": 62,
+        "shoulder_flexion_R": 62,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "thoracic_flexion": 19
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R"]
+      }
+    }
+  ]
+}

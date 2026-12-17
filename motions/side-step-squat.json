@@ -1,0 +1,219 @@
+{
+  "id": "side-step-squat",
+  "name": "Side Step Squats",
+  "description": "A lateral step widens the stance before a squat in each direction.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "locomotion",
+  "equipment": ["dumbbell"],
+  "focus": ["hip", "knee"],
+  "difficulty": "foundational",
+  "tags": ["side-step-squat"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+  },
+  "duration_s": 6.1,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Stand with the feet together and the weight at one side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "knee_flexion_L": 15,
+        "knee_flexion_R": 15,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 0.85,
+      "label": "Step right",
+      "cue": "Open the right foot to the side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": 18,
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 27,
+        "knee_flexion_L": 15,
+        "knee_flexion_R": 38,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.135, 0, 0]
+    },
+    {
+      "t": 2.05,
+      "label": "Load",
+      "cue": "Sit the hips back and keep the knees tracking over the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 109,
+        "hip_flexion_R": 109,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": 23,
+        "ankle_dorsiflexion_R": 23,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 28,
+        "neck_flexion": -17,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.18, 0, 0]
+    },
+    {
+      "t": 3.05,
+      "label": "Gather",
+      "cue": "Bring the left foot toward the right without losing balance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "knee_flexion_L": 15,
+        "knee_flexion_R": 15,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.32, 0, 0]
+    },
+    {
+      "t": 3.95,
+      "label": "Step left",
+      "cue": "Reverse the path with the left foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 18,
+        "hip_flexion_L": 27,
+        "hip_flexion_R": 10,
+        "knee_flexion_L": 38,
+        "knee_flexion_R": 15,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.18, 0, 0]
+    },
+    {
+      "t": 5.1,
+      "label": "Load left",
+      "cue": "Shift the weight into the left leg.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 109,
+        "hip_flexion_R": 109,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": 23,
+        "ankle_dorsiflexion_R": 23,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 28,
+        "neck_flexion": -17,
+        "shoulder_flexion_R": 24,
+        "shoulder_flexion_L": 24
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.14, 0, 0]
+    },
+    {
+      "t": 6.1,
+      "label": "Reset",
+      "cue": "Bring the right foot back to center.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "knee_flexion_L": 15,
+        "knee_flexion_R": 15,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      }
+    }
+  ]
+}

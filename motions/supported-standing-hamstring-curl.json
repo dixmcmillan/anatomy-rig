@@ -1,0 +1,129 @@
+{
+  "id": "supported-standing-hamstring-curl",
+  "name": "Supported Standing Hamstring Curl",
+  "description": "Lean slightly forward over the left leg with hands on the support. Draw the right heel toward the seat while keeping the thigh quiet.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "apparatus": [
+    {
+      "kind": "bar",
+      "id": "bar",
+      "position_m": [0, -0.563, 1.113],
+      "size_m": [1.1, 0.035, 0.035]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bar"],
+  "focus": ["posterior_chain", "knee"],
+  "difficulty": "foundational",
+  "tags": ["supported-standing-hamstring-curl"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["hamstrings_R"],
+    "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Lean slightly forward over the left leg with hands on the support.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "hip_flexion_L": 28,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 7,
+        "hip_flexion_R": 12,
+        "knee_flexion_R": 28,
+        "ankle_dorsiflexion_R": 14,
+        "shoulder_flexion_L": 56,
+        "shoulder_flexion_R": 56,
+        "hand_grip_L": 68,
+        "hand_grip_R": 68,
+        "elbow_flexion_L": 34,
+        "elbow_flexion_R": 34
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Curl",
+      "cue": "Draw the right heel toward the seat while keeping the thigh quiet.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "hip_flexion_L": 28,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 7,
+        "hip_flexion_R": 13,
+        "knee_flexion_R": 125,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_flexion_L": 56,
+        "shoulder_flexion_R": 56,
+        "hand_grip_L": 68,
+        "hand_grip_R": 68,
+        "elbow_flexion_L": 34,
+        "elbow_flexion_R": 34
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the ankle flexed at the top.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "hip_flexion_L": 28,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 7,
+        "hip_flexion_R": 13,
+        "knee_flexion_R": 125,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_flexion_L": 56,
+        "shoulder_flexion_R": 56,
+        "hand_grip_L": 68,
+        "hand_grip_R": 68,
+        "elbow_flexion_L": 34,
+        "elbow_flexion_R": 34
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Slowly straighten the knee without shifting the trunk.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "hip_flexion_L": 28,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 7,
+        "hip_flexion_R": 12,
+        "knee_flexion_R": 28,
+        "ankle_dorsiflexion_R": 14,
+        "shoulder_flexion_L": 56,
+        "shoulder_flexion_R": 56,
+        "hand_grip_L": 68,
+        "hand_grip_R": 68,
+        "elbow_flexion_L": 34,
+        "elbow_flexion_R": 34
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
+      }
+    }
+  ]
+}

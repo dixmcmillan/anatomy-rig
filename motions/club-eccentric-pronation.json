@@ -1,0 +1,141 @@
+{
+  "id": "club-eccentric-pronation",
+  "name": "Indian Club Eccentric Pronation",
+  "description": "Slow forearm rotation controls the fall of a short club without moving the elbow.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "indian_club",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["indian_club"],
+  "focus": ["hand_wrist"],
+  "difficulty": "foundational",
+  "tags": ["club-eccentric-pronation"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["forearm_flexors_R"],
+    "secondary": ["biceps_R"]
+  },
+  "duration_s": 5.5,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Balance",
+      "cue": "Hold the club upright with the right forearm level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -18,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 88,
+        "shoulder_flexion_R": 3,
+        "hand_grip_R": 81,
+        "shoulder_flexion_L": 33,
+        "shoulder_external_rotation_L": -51
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_R"],
+        "secondary": ["biceps_R"]
+      }
+    },
+    {
+      "t": 3.3,
+      "label": "Lower",
+      "cue": "Resist as the club tips outward and the palm turns up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -18,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 88,
+        "shoulder_flexion_R": 3,
+        "hand_grip_R": 81,
+        "shoulder_flexion_L": 33,
+        "shoulder_external_rotation_L": -51,
+        "forearm_pronation_R": -78
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_R"],
+        "secondary": ["biceps_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Pause",
+      "cue": "Keep the elbow next to the ribs at the bottom.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -18,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 88,
+        "shoulder_flexion_R": 3,
+        "hand_grip_R": 81,
+        "shoulder_flexion_L": 33,
+        "shoulder_external_rotation_L": -51,
+        "forearm_pronation_R": -78
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_R"],
+        "secondary": ["biceps_R"]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Rotate the forearm back to vertical.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -18,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 88,
+        "shoulder_flexion_R": 3,
+        "hand_grip_R": 81,
+        "shoulder_flexion_L": 33,
+        "shoulder_external_rotation_L": -51
+      },
+      "active_muscles": {
+        "primary": ["forearm_flexors_R"],
+        "secondary": ["biceps_R"]
+      }
+    }
+  ]
+}

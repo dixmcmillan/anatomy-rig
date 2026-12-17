@@ -1,0 +1,171 @@
+{
+  "id": "bench-bridge-march",
+  "name": "Bench Bridge March",
+  "description": "Rest the upper back across the bench and raise the hips. Lift the right knee while driving down through the left foot.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.48, 0],
+      "size_m": [1.4, 0.32, 0.341]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "floor"],
+  "focus": ["hip", "posterior_chain"],
+  "difficulty": "foundational",
+  "tags": ["bench-bridge-march"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+  },
+  "duration_s": 4.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Rest the upper back across the bench and raise the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Right",
+      "cue": "Lift the right knee while driving down through the left foot.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -3
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Center",
+      "cue": "Replace the foot without dropping the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Left",
+      "cue": "Lift the left knee while driving down through the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -3
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reset",
+      "cue": "Replace the foot without dropping the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    }
+  ]
+}

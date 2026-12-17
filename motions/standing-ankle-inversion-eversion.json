@@ -1,0 +1,115 @@
+{
+  "id": "standing-ankle-inversion-eversion",
+  "name": "Supported Ankle Inversion and Eversion",
+  "description": "The unloaded foot turns through the ankle while the supporting leg stays still.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "category": "mobility",
+  "equipment": ["bodyweight"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["standing-ankle-inversion-eversion"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["tibialis_anterior_R"],
+    "secondary": ["calves_R", "foot_intrinsics_R", "gluteus_medius_L"]
+  },
+  "duration_s": 5.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Unweight",
+      "cue": "Shift onto the left leg and lighten the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 25,
+        "ankle_dorsiflexion_L": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["calves_R", "foot_intrinsics_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Inversion",
+      "cue": "Tip the right sole inward with the knee facing forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 25,
+        "ankle_dorsiflexion_L": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "ankle_inversion_R": 27
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["calves_R", "foot_intrinsics_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Eversion",
+      "cue": "Pass through neutral and turn the sole outward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 25,
+        "ankle_dorsiflexion_L": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "ankle_inversion_R": -19
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["calves_R", "foot_intrinsics_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Reset",
+      "cue": "Center the foot before changing sides.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 25,
+        "ankle_dorsiflexion_L": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["calves_R", "foot_intrinsics_R", "gluteus_medius_L"]
+      }
+    }
+  ]
+}

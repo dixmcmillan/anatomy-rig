@@ -1,0 +1,153 @@
+{
+  "id": "wall-bridge",
+  "name": "Wall Bridge",
+  "description": "Set both heels close to the wall with the knees bent. Press down and lift the hips toward a line with the thighs.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [0, -0.754, 0],
+      "size_m": [1.5, 0.06, 2.1]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["wall", "floor"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["wall-bridge"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+    "secondary": ["abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Set both heels close to the wall with the knees bent.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": -19,
+        "ankle_dorsiflexion_R": -19
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Press down and lift the hips toward a line with the thighs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 24,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 16,
+        "hip_flexion_R": 16,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "lumbar_flexion": -14,
+        "thoracic_flexion": -10
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the heels heavy and the ribs quiet.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 24,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 16,
+        "hip_flexion_R": 16,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "lumbar_flexion": -14,
+        "thoracic_flexion": -10
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Set the spine down gradually.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": -19,
+        "ankle_dorsiflexion_R": -19
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals"]
+      }
+    }
+  ]
+}

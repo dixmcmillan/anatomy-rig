@@ -1,0 +1,183 @@
+{
+  "id": "seated-dowel-extension",
+  "name": "Seated Dowel Shoulder and Elbow Extension",
+  "description": "Bent elbows straighten behind the body as both shoulders extend.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dowel",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bench", "dowel"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["seated-dowel-extension"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["triceps_L", "triceps_R"],
+    "secondary": ["deltoid_L", "deltoid_R"]
+  },
+  "duration_s": 5.4,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Behind the back",
+      "cue": "Sit near the edge with the dowel behind the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -32,
+        "shoulder_flexion_R": -32,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 16,
+        "hand_grip_L": 73,
+        "hand_grip_R": 73,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.1,
+      "label": "Bend",
+      "cue": "Draw the elbows together and pull the dowel toward the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -57,
+        "shoulder_flexion_R": -57,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 47,
+        "elbow_flexion_R": 47,
+        "hand_grip_L": 73,
+        "hand_grip_R": 73,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Extend",
+      "cue": "Straighten the elbows with the hands reaching backward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -55,
+        "shoulder_flexion_R": -55,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "hand_grip_L": 73,
+        "hand_grip_R": 73,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.7,
+      "label": "Lift",
+      "cue": "Keep the shoulder blades set as the dowel floats up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -60,
+        "shoulder_flexion_R": -60,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "hand_grip_L": 73,
+        "hand_grip_R": 73,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Reset",
+      "cue": "Lower the dowel behind the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -32,
+        "shoulder_flexion_R": -32,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 16,
+        "hand_grip_L": 73,
+        "hand_grip_R": 73,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

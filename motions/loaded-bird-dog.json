@@ -1,0 +1,218 @@
+{
+  "id": "loaded-bird-dog",
+  "name": "Loaded Bird Dog",
+  "description": "A weighted arm reaches forward while the opposite hip extends from a three-point base.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_R", "hand_L"],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["core", "shoulder", "hip"],
+  "difficulty": "foundational",
+  "tags": ["loaded-bird-dog"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals"],
+    "secondary": ["gluteus_maximus_L", "deltoid_R", "obliques_L", "obliques_R", "serratus_L"]
+  },
+  "duration_s": 6.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Hold the weight under the right shoulder and brace on the left palm.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 85,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_maximus_L", "deltoid_R", "obliques_L", "obliques_R", "serratus_L"]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Unweight",
+      "cue": "Bring the left knee under the trunk and bend the right elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 118,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 131,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 91,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_maximus_L", "deltoid_R", "obliques_L", "obliques_R", "serratus_L"]
+      },
+      "floor_pins": ["shin_R", "hand_L"]
+    },
+    {
+      "t": 2.6,
+      "label": "Fly",
+      "cue": "Extend the left leg behind and reach the weight ahead.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": -14,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -12,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 177,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_maximus_L", "deltoid_R", "obliques_L", "obliques_R", "serratus_L"]
+      },
+      "floor_pins": ["shin_R", "hand_L"]
+    },
+    {
+      "t": 3.9,
+      "label": "Hold",
+      "cue": "Keep the pelvis level and reach in opposite directions.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": -14,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -12,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 177,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_maximus_L", "deltoid_R", "obliques_L", "obliques_R", "serratus_L"]
+      },
+      "floor_pins": ["shin_R", "hand_L"]
+    },
+    {
+      "t": 5.3,
+      "label": "Tuck",
+      "cue": "Bend the knee and draw the elbow in.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 118,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 131,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 91,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_maximus_L", "deltoid_R", "obliques_L", "obliques_R", "serratus_L"]
+      },
+      "floor_pins": ["shin_R", "hand_L"]
+    },
+    {
+      "t": 6.3,
+      "label": "Reset",
+      "cue": "Set the knee back down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 85,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["gluteus_maximus_L", "deltoid_R", "obliques_L", "obliques_R", "serratus_L"]
+      }
+    }
+  ]
+}

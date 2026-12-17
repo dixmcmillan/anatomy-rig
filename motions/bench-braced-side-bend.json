@@ -1,0 +1,164 @@
+{
+  "id": "bench-braced-side-bend",
+  "name": "Bench-Braced Thoracic Side Bend",
+  "description": "Brace the left leg and both hands on the bench with the right foot grounded. Bow the ribs to the right while pressing through both hands.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.523, 0],
+      "size_m": [0.86, 0.36, 0.614]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [0.098, -0.07, 0]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [-0.27, -0.07, 0]
+    },
+    {
+      "effector": "foot_L",
+      "surface": "bench",
+      "contact": "sole",
+      "offset_m": [0.279, 0.074, 0]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bench"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["bench-braced-side-bend"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R"],
+    "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Brace the left leg and both hands on the bench with the right foot grounded.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 67,
+        "hip_flexion_R": 89,
+        "knee_flexion_R": 33,
+        "ankle_dorsiflexion_R": 11,
+        "hip_flexion_L": 118,
+        "knee_flexion_L": 105,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "shoulder_flexion_L": 91,
+        "shoulder_flexion_R": 91,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "neck_flexion": -17
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Bend",
+      "cue": "Bow the ribs to the right while pressing through both hands.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 67,
+        "hip_flexion_R": 89,
+        "knee_flexion_R": 33,
+        "ankle_dorsiflexion_R": 11,
+        "hip_flexion_L": 118,
+        "knee_flexion_L": 105,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "shoulder_flexion_L": 91,
+        "shoulder_flexion_R": 91,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "neck_flexion": 5,
+        "spine_lateral_flexion_left": -27,
+        "spine_rotation_left": -17,
+        "thoracic_flexion": 15
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Stay broad across the shoulder blades.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 67,
+        "hip_flexion_R": 89,
+        "knee_flexion_R": 33,
+        "ankle_dorsiflexion_R": 11,
+        "hip_flexion_L": 118,
+        "knee_flexion_L": 105,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "shoulder_flexion_L": 91,
+        "shoulder_flexion_R": 91,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "neck_flexion": 5,
+        "spine_lateral_flexion_left": -27,
+        "spine_rotation_left": -17,
+        "thoracic_flexion": 15
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Bring the rib cage back between the arms.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 67,
+        "hip_flexion_R": 89,
+        "knee_flexion_R": 33,
+        "ankle_dorsiflexion_R": 11,
+        "hip_flexion_L": 118,
+        "knee_flexion_L": 105,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "shoulder_flexion_L": 91,
+        "shoulder_flexion_R": 91,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "neck_flexion": -17
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

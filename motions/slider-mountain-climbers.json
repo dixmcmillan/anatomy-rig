@@ -1,0 +1,179 @@
+{
+  "id": "slider-mountain-climbers",
+  "name": "Slider Mountain Climbers",
+  "description": "Begin in a high plank with a slider under each forefoot. Pull the right knee toward the ribs and slide the foot forward.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "slider",
+      "attach": "both_feet"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["slider"],
+  "focus": ["core", "hip"],
+  "difficulty": "foundational",
+  "tags": ["slider-mountain-climbers"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["serratus_L", "serratus_R"]
+  },
+  "duration_s": 3.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Begin in a high plank with a slider under each forefoot.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 77,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "wrist_flexion_L": -64,
+        "wrist_flexion_R": -64,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Right",
+      "cue": "Pull the right knee toward the ribs and slide the foot forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 77,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 114,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 145,
+        "ankle_dorsiflexion_R": 12,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "wrist_flexion_L": -64,
+        "wrist_flexion_R": -64,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Center",
+      "cue": "Slide the foot back to the plank.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 77,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "wrist_flexion_L": -64,
+        "wrist_flexion_R": -64,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Left",
+      "cue": "Pull the left knee toward the ribs and slide the foot forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 77,
+        "hip_flexion_L": 114,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 145,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": 12,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "wrist_flexion_L": -64,
+        "wrist_flexion_R": -64,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Reset",
+      "cue": "Slide the foot back to the plank.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 77,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "wrist_flexion_L": -64,
+        "wrist_flexion_R": -64,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "balance-platform-plank-tilt",
+  "name": "Balance Platform Plank Tilts",
+  "description": "Hold the rim with both hands and set a long plank. Tip the right edge toward the floor while keeping the hips steady.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "balance_platform",
+      "id": "balance_platform",
+      "position_m": [0, -0.746, 0],
+      "size_m": [0.67, 0.67, 0.215]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["balance_platform"],
+  "focus": ["core", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["plank", "tilting-platform"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"],
+    "secondary": ["abdominals", "triceps_L", "triceps_R"]
+  },
+  "duration_s": 4.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hold the rim with both hands and set a long plank.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 69,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -58,
+        "wrist_flexion_R": -58,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"],
+        "secondary": ["abdominals", "triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Right",
+      "cue": "Tip the right edge toward the floor while keeping the hips steady.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 69,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 14,
+        "wrist_flexion_L": -58,
+        "wrist_flexion_R": -58,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "spine_rotation_left": 9,
+        "clavicle_protraction_L": -5,
+        "clavicle_protraction_R": 7,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"],
+        "secondary": ["abdominals", "triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Center",
+      "cue": "Level the platform before switching sides.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 69,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -58,
+        "wrist_flexion_R": -58,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"],
+        "secondary": ["abdominals", "triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Left",
+      "cue": "Tip the left edge toward the floor while keeping the hips steady.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 69,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -58,
+        "wrist_flexion_R": -58,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "spine_rotation_left": -9,
+        "clavicle_protraction_R": -5,
+        "clavicle_protraction_L": 7,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"],
+        "secondary": ["abdominals", "triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reset",
+      "cue": "Level the platform before switching sides.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 69,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -58,
+        "wrist_flexion_R": -58,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"],
+        "secondary": ["abdominals", "triceps_L", "triceps_R"]
+      }
+    }
+  ]
+}

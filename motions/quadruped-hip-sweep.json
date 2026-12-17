@@ -1,0 +1,202 @@
+{
+  "id": "quadruped-hip-sweep",
+  "name": "Quadruped Hip Adduction and Abduction",
+  "description": "A straight leg sweeps in and out from the hip behind a stable tabletop position.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "hand_L", "hand_R"],
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["hip", "core"],
+  "difficulty": "foundational",
+  "tags": ["quadruped-hip-sweep"],
+  "recommended_views": ["back", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_medius_R"],
+    "secondary": ["gluteus_maximus_L", "abdominals"]
+  },
+  "duration_s": 6.4,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Tabletop",
+      "cue": "Set the hands under the shoulders and center the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -45,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Extend",
+      "cue": "Reach the right heel back to hip height.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": -6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": 3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Abduct",
+      "cue": "Sweep the straight leg out to the right.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": -6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": 3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 30,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Adduct",
+      "cue": "Bring the heel just across the center line.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": -6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": 3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": -11,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Center",
+      "cue": "Return the leg directly behind the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": -6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": 3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Reset",
+      "cue": "Bring the knee under the hip again.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -45,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    }
+  ]
+}

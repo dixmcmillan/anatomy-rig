@@ -1,0 +1,109 @@
+{
+  "id": "dumbbell-stiff-leg-deadlift",
+  "name": "Dumbbell Stiff-Leg Deadlift",
+  "description": "Stand with soft knees and a dumbbell at each thigh. Push the hips back and follow the legs with the weights while keeping the knees nearly straight.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["dumbbell-stiff-leg-deadlift"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L", "hamstrings_R"],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Stand with soft knees and a dumbbell at each thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Hinge",
+      "cue": "Push the hips back and follow the legs with the weights while keeping the knees nearly straight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 82,
+        "hip_flexion_R": 82,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "pelvis_anterior_tilt": 72,
+        "shoulder_flexion_L": 75,
+        "shoulder_flexion_R": 75,
+        "neck_flexion": -24
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Extend the hips and finish tall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"]
+      }
+    }
+  ]
+}

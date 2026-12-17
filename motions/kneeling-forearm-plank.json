@@ -1,0 +1,122 @@
+{
+  "id": "kneeling-forearm-plank",
+  "name": "Kneeling Forearm Plank",
+  "description": "Rest on both forearms and knees with the hips slightly flexed. Lengthen the hips into a line from the shoulders to the knees.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R"],
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["kneeling-forearm-plank"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals", "serratus_L", "serratus_R"],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+  },
+  "duration_s": 6.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Rest on both forearms and knees with the hips slightly flexed.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80.4,
+        "hip_flexion_L": 13,
+        "hip_flexion_R": 13,
+        "knee_flexion_L": 34,
+        "knee_flexion_R": 34,
+        "ankle_dorsiflexion_L": -45,
+        "ankle_dorsiflexion_R": -45,
+        "shoulder_flexion_L": 80,
+        "shoulder_flexion_R": 80,
+        "elbow_flexion_L": 84,
+        "elbow_flexion_R": 84,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75,
+        "neck_flexion": -4
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Brace",
+      "cue": "Lengthen the hips into a line from the shoulders to the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 74.6,
+        "knee_flexion_L": 26,
+        "knee_flexion_R": 26,
+        "ankle_dorsiflexion_L": -45,
+        "ankle_dorsiflexion_R": -45,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "elbow_flexion_L": 84,
+        "elbow_flexion_R": 84,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75,
+        "neck_flexion": -3
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Hold",
+      "cue": "Press the forearms down and keep the ribs over the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 74.6,
+        "knee_flexion_L": 26,
+        "knee_flexion_R": 26,
+        "ankle_dorsiflexion_L": -45,
+        "ankle_dorsiflexion_R": -45,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "elbow_flexion_L": 84,
+        "elbow_flexion_R": 84,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75,
+        "neck_flexion": -3
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 6.2,
+      "label": "Reset",
+      "cue": "Bend at the hips to unload the forearms.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80.4,
+        "hip_flexion_L": 13,
+        "hip_flexion_R": 13,
+        "knee_flexion_L": 34,
+        "knee_flexion_R": 34,
+        "ankle_dorsiflexion_L": -45,
+        "ankle_dorsiflexion_R": -45,
+        "shoulder_flexion_L": 80,
+        "shoulder_flexion_R": 80,
+        "elbow_flexion_L": 84,
+        "elbow_flexion_R": 84,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75,
+        "neck_flexion": -4
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    }
+  ]
+}

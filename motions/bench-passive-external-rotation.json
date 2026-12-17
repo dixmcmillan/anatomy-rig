@@ -1,0 +1,237 @@
+{
+  "id": "bench-passive-external-rotation",
+  "name": "Passive Weighted External Rotation",
+  "description": "A supine bench stretch uses light weights and controlled upper arm rotation.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bench",
+    "dumbbell"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "bench-passive-external-rotation"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "pectoralis_L",
+      "pectoralis_R"
+    ],
+    "secondary": [
+      "deltoid_L",
+      "deltoid_R",
+      "biceps_L",
+      "biceps_R"
+    ]
+  },
+  "duration_s": 4.9,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Open",
+      "cue": "Lie back on the bench and open the arms with the elbows bent.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 68,
+        "shoulder_abduction_R": 68,
+        "elbow_flexion_L": 89,
+        "elbow_flexion_R": 89,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "pectoralis_L",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Rotate out",
+      "cue": "Turn the arms backward while keeping the shoulder blades heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -6,
+        "shoulder_abduction_L": 73,
+        "shoulder_abduction_R": 73,
+        "elbow_flexion_L": 89,
+        "elbow_flexion_R": 89,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72,
+        "shoulder_external_rotation_L": 75,
+        "shoulder_external_rotation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "pectoralis_L",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Hold",
+      "cue": "Let the forearms settle toward the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -6,
+        "shoulder_abduction_L": 73,
+        "shoulder_abduction_R": 73,
+        "elbow_flexion_L": 89,
+        "elbow_flexion_R": 89,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72,
+        "shoulder_external_rotation_L": 79,
+        "shoulder_external_rotation_R": 79
+      },
+      "active_muscles": {
+        "primary": [
+          "pectoralis_L",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.9,
+      "label": "Reset",
+      "cue": "Guide the weights back up over the elbows.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 68,
+        "shoulder_abduction_R": 68,
+        "elbow_flexion_L": 89,
+        "elbow_flexion_R": 89,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "pectoralis_L",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    }
+  ],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [
+        0,
+        0.28,
+        0
+      ],
+      "size_m": [
+        0.307,
+        1.07,
+        0.34
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ]
+}

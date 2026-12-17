@@ -1,0 +1,164 @@
+{
+  "id": "quadruped-overhead-band-row",
+  "name": "Quadruped Overhead Band Row",
+  "description": "A single high band row from a three-point kneeling base.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R", "hand_L"],
+  "apparatus": [
+    {
+      "kind": "pole",
+      "id": "pole",
+      "position_m": [-0.34, -1.65, 0],
+      "size_m": [0.028, 0.028, 1.12]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["resistance_band"],
+  "focus": ["shoulder", "upper_pull"],
+  "difficulty": "foundational",
+  "tags": ["quadruped-overhead-band-row"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["latissimus_R"],
+    "secondary": ["biceps_R", "deltoid_R", "abdominals", "serratus_L"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Extend the right arm toward the high anchor with the left palm planted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 177,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R"],
+        "secondary": ["biceps_R", "deltoid_R", "abdominals", "serratus_L"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Row",
+      "cue": "Draw the elbow toward the ribs and the hand beside the ear.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 69,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 101,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": 90,
+        "scapula_protraction_R": -9
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R"],
+        "secondary": ["biceps_R", "deltoid_R", "abdominals", "serratus_L"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Pause",
+      "cue": "Stay square through the hips as the shoulder blade draws back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 69,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 101,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": 90,
+        "scapula_protraction_R": -9
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R"],
+        "secondary": ["biceps_R", "deltoid_R", "abdominals", "serratus_L"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Reach long again without losing the supporting shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 177,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R"],
+        "secondary": ["biceps_R", "deltoid_R", "abdominals", "serratus_L"]
+      }
+    }
+  ]
+}

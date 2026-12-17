@@ -1,0 +1,174 @@
+{
+  "id": "side-supported-hip-extension-adduction",
+  "name": "Side-Supported Hip Extension and Opposite Adduction",
+  "description": "The top ankle presses into an elevated support as the lower leg flexes at the hip.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "box",
+      "id": "box",
+      "position_m": [0.86, 0.08, 0],
+      "size_m": [0.26, 0.44, 0.193]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["floor", "step"],
+  "focus": ["hip", "core"],
+  "difficulty": "foundational",
+  "tags": ["side-supported-hip-extension-adduction"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L"],
+    "secondary": ["obliques_R", "abdominals"]
+  },
+  "duration_s": 5.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Stack",
+      "cue": "Rest the upper ankle on the step and line up the shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 67,
+        "hip_abduction_R": 3,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": -6,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -5
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["obliques_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Press",
+      "cue": "Push the inner ankle down into the step and brace the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": 3,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": -6,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -6
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["obliques_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Draw forward",
+      "cue": "Drive the top hip into extension and draw the lower knee up toward the midline.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 96,
+        "hip_abduction_R": -9,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": -6,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -6
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["obliques_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Hold",
+      "cue": "Maintain pressure through the supported ankle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 96,
+        "hip_abduction_R": -9,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": -6,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -6
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["obliques_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Reset",
+      "cue": "Return the lower leg and ease off the step.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 67,
+        "hip_abduction_R": 3,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": -6,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -5
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["obliques_R", "abdominals"]
+      }
+    }
+  ]
+}

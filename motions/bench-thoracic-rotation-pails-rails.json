@@ -1,0 +1,167 @@
+{
+  "id": "bench-thoracic-rotation-pails-rails",
+  "name": "Bench Thoracic Rotation PAILs and RAILs",
+  "description": "Sit sideways and turn right with the rear hand braced on the bench. Try to rotate the sternum back toward center against the bracing hand.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.2, 0],
+      "size_m": [0.66, 0.592, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    },
+    {
+      "effector": "hand_R",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [-0.227, -0.115, 0]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": ["bench"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["bench-thoracic-rotation-pails-rails"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R"],
+    "secondary": ["erector_spinae"]
+  },
+  "duration_s": 6.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Sit sideways and turn right with the rear hand braced on the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": -29,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": 15,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 8,
+        "spine_rotation_left": -32,
+        "neck_rotation_left": -24,
+        "spine_lateral_flexion_left": -23,
+        "thoracic_flexion": 13,
+        "lumbar_flexion": 10,
+        "clavicle_elevation_R": -9,
+        "clavicle_protraction_R": 5
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 2,
+      "label": "PAILs",
+      "cue": "Try to rotate the sternum back toward center against the bracing hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": 15,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 8,
+        "spine_rotation_left": -33,
+        "neck_rotation_left": -24,
+        "clavicle_protraction_R": 5,
+        "spine_lateral_flexion_left": -23,
+        "thoracic_flexion": 13,
+        "lumbar_flexion": 10,
+        "clavicle_elevation_R": -9
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "RAILs",
+      "cue": "Reverse the effort and actively turn farther toward the rear hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": 15,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 8,
+        "spine_rotation_left": -44,
+        "neck_rotation_left": -24,
+        "clavicle_protraction_R": 5,
+        "spine_lateral_flexion_left": -23,
+        "thoracic_flexion": 13,
+        "lumbar_flexion": 10,
+        "clavicle_elevation_R": -9
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 6.3,
+      "label": "Reset",
+      "cue": "Ease the effort and return to the starting rotation.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": -29,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": 15,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 8,
+        "spine_rotation_left": -32,
+        "neck_rotation_left": -24,
+        "spine_lateral_flexion_left": -23,
+        "thoracic_flexion": 13,
+        "lumbar_flexion": 10,
+        "clavicle_elevation_R": -9,
+        "clavicle_protraction_R": 5
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae"]
+      }
+    }
+  ]
+}

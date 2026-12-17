@@ -1,0 +1,129 @@
+{
+  "id": "rear-foot-plantarflexion-press",
+  "name": "Rear Foot Plantar Flexion Stretch and Press",
+  "description": "A trailing foot rests on the top of the toes, then presses into the floor.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.64, 0],
+      "size_m": [0.76, 0.3, 0.892]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bench"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["rear-foot-plantarflexion-press"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["tibialis_anterior_R"],
+    "secondary": ["calves_R", "foot_intrinsics_R"]
+  },
+  "duration_s": 4.9,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Trail the foot",
+      "cue": "Use the bench for balance and point the right toes behind you.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "hip_flexion_L": 23,
+        "knee_flexion_L": 23,
+        "ankle_dorsiflexion_L": 14,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 23,
+        "ankle_dorsiflexion_R": -45,
+        "forefoot_dorsiflexion_R": -28,
+        "toe_curl_R": 20,
+        "shoulder_flexion_L": 48,
+        "shoulder_flexion_R": 48,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["calves_R", "foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Settle",
+      "cue": "Bend the left knee to bring the top of the right toes to the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 39,
+        "ankle_dorsiflexion_L": 21,
+        "hip_flexion_R": -9,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": -50,
+        "forefoot_dorsiflexion_R": -28,
+        "toe_curl_R": 20,
+        "shoulder_flexion_L": 48,
+        "shoulder_flexion_R": 48,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["calves_R", "foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Press",
+      "cue": "Press the top of the foot down while the heel stays high.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 39,
+        "ankle_dorsiflexion_L": 21,
+        "hip_flexion_R": -9,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": -50,
+        "forefoot_dorsiflexion_R": -28,
+        "toe_curl_R": 20,
+        "shoulder_flexion_L": 48,
+        "shoulder_flexion_R": 48,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 4.9,
+      "label": "Reset",
+      "cue": "Shift forward to unload the toes.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "hip_flexion_L": 23,
+        "knee_flexion_L": 23,
+        "ankle_dorsiflexion_L": 14,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 23,
+        "ankle_dorsiflexion_R": -45,
+        "forefoot_dorsiflexion_R": -28,
+        "toe_curl_R": 20,
+        "shoulder_flexion_L": 48,
+        "shoulder_flexion_R": 48,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["calves_R", "foot_intrinsics_R"]
+      }
+    }
+  ]
+}

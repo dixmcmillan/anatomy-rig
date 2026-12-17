@@ -1,0 +1,231 @@
+{
+  "id": "kneeling-ball-thoracic-cars",
+  "name": "Stability Ball Thoracic CARs",
+  "description": "The rib cage circles over a quiet pelvis while the arms cradle a ball.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R"],
+  "accessories": [
+    {
+      "kind": "stability_ball",
+      "attach": "between_hands"
+    }
+  ],
+  "category": "cars",
+  "equipment": ["stability_ball"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["kneeling-ball-thoracic-cars"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+    "secondary": ["abdominals"]
+  },
+  "duration_s": 9.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Round",
+      "cue": "Sit toward the heels, hug the ball and round the upper back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "hip_flexion_L": 55,
+        "hip_flexion_R": 55,
+        "knee_flexion_L": 140,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "thoracic_flexion": 31,
+        "neck_flexion": 18
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Turn",
+      "cue": "Rotate the rib cage right with the ball close.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "hip_flexion_L": 55,
+        "hip_flexion_R": 55,
+        "knee_flexion_L": 140,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "spine_rotation_left": -34,
+        "thoracic_flexion": 17
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Side bend",
+      "cue": "Tilt the right shoulder down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "hip_flexion_L": 55,
+        "hip_flexion_R": 55,
+        "knee_flexion_L": 140,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "spine_rotation_left": -26,
+        "spine_lateral_flexion_left": -26
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 4.8,
+      "label": "Extend",
+      "cue": "Turn the chest upward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "hip_flexion_L": 55,
+        "hip_flexion_R": 55,
+        "knee_flexion_L": 140,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "thoracic_flexion": -23,
+        "neck_flexion": -12
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Sweep left",
+      "cue": "Bring the left shoulder down as the chest turns left.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "hip_flexion_L": 55,
+        "hip_flexion_R": 55,
+        "knee_flexion_L": 140,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "spine_rotation_left": 31,
+        "spine_lateral_flexion_left": 24
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 7.8,
+      "label": "Close",
+      "cue": "Curl around the ball on the left.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "hip_flexion_L": 55,
+        "hip_flexion_R": 55,
+        "knee_flexion_L": 140,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "spine_rotation_left": 31,
+        "thoracic_flexion": 19
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 9.2,
+      "label": "Reset",
+      "cue": "Round through center.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 6,
+        "hip_flexion_L": 55,
+        "hip_flexion_R": 55,
+        "knee_flexion_L": 140,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "shoulder_flexion_L": 46,
+        "shoulder_flexion_R": 46,
+        "thoracic_flexion": 31,
+        "neck_flexion": 18
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["abdominals"]
+      }
+    }
+  ]
+}

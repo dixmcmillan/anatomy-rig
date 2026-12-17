@@ -1,0 +1,187 @@
+{
+  "id": "floor-half-angel-fly",
+  "name": "Floor Half-Angel Fly",
+  "description": "A dumbbell fly continues into a wide arc toward the hips before returning above the chest.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell", "floor"],
+  "focus": ["upper_push", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["floor-half-angel-fly"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+    "secondary": ["serratus_L", "serratus_R"]
+  },
+  "duration_s": 6.1,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Over the chest",
+      "cue": "Start with the bells above the chest and soft elbows.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 82,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65,
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": -10,
+        "ankle_dorsiflexion_R": -10,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Open wide",
+      "cue": "Open the arms to a T with the weights clear of the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 65,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": -10,
+        "ankle_dorsiflexion_R": -10,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Sweep down",
+      "cue": "Trace a low arc toward the pockets.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 11,
+        "shoulder_flexion_R": 11,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": -10,
+        "ankle_dorsiflexion_R": -10,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Sweep out",
+      "cue": "Reverse the arc until the arms are wide again.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 65,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": -10,
+        "ankle_dorsiflexion_R": -10,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 6.1,
+      "label": "Reset",
+      "cue": "Bring the weights back over the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 82,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 65,
+        "forearm_pronation_R": 65,
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": -10,
+        "ankle_dorsiflexion_R": -10,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

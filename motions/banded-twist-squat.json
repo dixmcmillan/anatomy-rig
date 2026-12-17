@@ -1,0 +1,187 @@
+{
+  "id": "banded-twist-squat",
+  "name": "Banded Twist Squats",
+  "description": "Start in a narrow stance with the band just above the knees. Turn right and squat with the knees moving apart. Keep most pressure on the right foot.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["thigh_band"],
+  "focus": ["hip", "knee", "core"],
+  "difficulty": "foundational",
+  "tags": ["banded-twist-squat"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 6.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Start in a narrow stance with the band just above the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Right",
+      "cue": "Turn right and squat with the knees moving apart. Keep most pressure on the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 32,
+        "hip_flexion_L": 58,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 76,
+        "knee_flexion_R": 98,
+        "ankle_dorsiflexion_L": 32,
+        "ankle_dorsiflexion_R": 24,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "hip_external_rotation_R": 41,
+        "pelvis_anterior_tilt": 24,
+        "pelvis_rotation_left": -30,
+        "spine_rotation_left": -14,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.1,
+      "label": "Center",
+      "cue": "Draw the thighs back toward center as you rise.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 4.8,
+      "label": "Left",
+      "cue": "Turn left and squat with the knees moving apart. Keep most pressure on the left foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 32,
+        "hip_abduction_R": 19,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 58,
+        "knee_flexion_L": 98,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 32,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "hip_external_rotation_L": 41,
+        "pelvis_anterior_tilt": 24,
+        "pelvis_rotation_left": 30,
+        "spine_rotation_left": 14,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 6.2,
+      "label": "Reset",
+      "cue": "Draw the thighs back toward center as you rise.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

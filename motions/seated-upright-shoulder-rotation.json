@@ -1,0 +1,172 @@
+{
+  "id": "seated-upright-shoulder-rotation",
+  "name": "Seated Upright Shoulder Rotation",
+  "description": "The straight working arm rotates beside the bench while the shoulder blade stays down.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "articulation",
+  "equipment": ["bench", "dumbbell"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["seated-upright-shoulder-rotation"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["forearm_flexors_R", "trapezius_upper_R"]
+  },
+  "duration_s": 6.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hang",
+      "cue": "Sit tall with the weight clear of the right side of the seat.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 1,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["forearm_flexors_R", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Turn inward",
+      "cue": "Turn the upper arm inward while keeping the elbow long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 1,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_R": -59
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["forearm_flexors_R", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Rotate out",
+      "cue": "Rotate the arm outward while the ribs stay stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 1,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_R": 64
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["forearm_flexors_R", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Reach down",
+      "cue": "Gently reach the knuckles down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 1,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "hand_grip_R": 78,
+        "clavicle_elevation_R": -7,
+        "shoulder_external_rotation_R": 64
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["latissimus_R"]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Reset",
+      "cue": "Settle the shoulder and return to neutral.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 1,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["forearm_flexors_R", "trapezius_upper_R"]
+      }
+    }
+  ]
+}

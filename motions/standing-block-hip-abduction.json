@@ -1,0 +1,125 @@
+{
+  "id": "standing-block-hip-abduction",
+  "name": "Standing Block Hip Abduction",
+  "description": "Lightly rest the right foot on the block. Lift the right leg outward while keeping the pelvis level.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "apparatus": [
+    {
+      "kind": "yoga_block",
+      "id": "yoga_block",
+      "position_m": [-0.37, -0.21, 0],
+      "size_m": [0.16, 0.24, 0.05]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["yoga_block"],
+  "focus": ["hip"],
+  "difficulty": "foundational",
+  "tags": ["standing-block-hip-abduction"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_R"],
+    "secondary": ["gluteus_medius_L", "abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Lightly rest the right foot on the block.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 17,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 22,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": -4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_medius_L", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Lift the right leg outward while keeping the pelvis level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 39,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 18,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_medius_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the toes forward and the trunk tall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 39,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 18,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_medius_L", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Touch the foot down on the block without shifting weight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 17,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 22,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": -4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_medius_L", "abdominals"]
+      }
+    }
+  ]
+}

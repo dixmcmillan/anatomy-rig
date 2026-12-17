@@ -1628,6 +1628,9 @@ export class RigSolver {
     bar: { size: [1.3, 0.032, 0.032], pos: [0, -0.05, 2.18] },
     slant_board: { size: [0.46, 0.4, 0.16], pos: [0, 0, 0] },
     yoga_block: { size: [0.23, 0.15, 0.09], pos: [0, 0, 0] },
+    stability_ball: { size: [0.6, 0.6, 0.6], pos: [0, 0, 0] },
+    balance_dome: { size: [0.62, 0.62, 0.23], pos: [0, 0, 0] },
+    balance_platform: { size: [0.62, 0.62, 0.23], pos: [0, 0, 0] },
     pole: { size: [0.028, 0.028, 1.5], pos: [0, -0.35, 0] },
   };
 
@@ -3794,6 +3797,8 @@ export class RigSolver {
     let minFloorZ = 0;
     if (groundContact === "floor" && this.skinnedMesh) {
       this.root.updateMatrixWorld(true);
+      // Match the baked support surface, including hip and knee correctives.
+      this.applyPoseSpaceCorrectives(microVals, boneRWorld);
       const mz = this.computeMinZ();
       worldShift.z -= mz;
       this.setPoseLocLocal("pelvis", worldShift.clone().applyMatrix3(pelvisInfo.restWorldRotBlInv));

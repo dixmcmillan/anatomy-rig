@@ -1,0 +1,263 @@
+{
+  "id": "wall-hamstring-activation",
+  "name": "Wall Hamstring Activation",
+  "description": "Supine wall heel press with a block between the knees. Build hamstring tension by drawing the heels down without sliding, then let the pelvis roll slightly off the floor. Hold and breathe or lower and repeat.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [0, -0.542, 0],
+      "size_m": [1.5, 0.06, 2.1]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "yoga_block",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["wall", "yoga_block", "floor"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["wall-hamstring-activation", "motor-control", "isometric"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L", "hamstrings_R"],
+    "secondary": []
+  },
+  "duration_s": 13,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Settle",
+      "cue": "Relax your head and shoulders. Place both feet flat on the wall, knees over hips. Lightly squeeze the block between your knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -84,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -21.4,
+        "shoulder_flexion_R": -21.4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 14.7,
+        "elbow_flexion_R": 14.7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "hip_abduction_L": 0.92,
+        "hip_abduction_R": 0.92,
+        "knee_flexion_L": 95,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": 5.55,
+        "ankle_dorsiflexion_R": 5.55,
+        "lumbar_lower_flexion": -11.85,
+        "thoracic_lower_flexion": 5.85
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Heel press",
+      "cue": "Press gently into the wall. Draw your heels down without sliding. Feel the backs of your thighs tighten.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -84,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -21.4,
+        "shoulder_flexion_R": -21.4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 14.7,
+        "elbow_flexion_R": 14.7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "hip_abduction_L": 0.92,
+        "hip_abduction_R": 0.92,
+        "knee_flexion_L": 95,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": 5.55,
+        "ankle_dorsiflexion_R": 5.55,
+        "lumbar_lower_flexion": -11.85,
+        "thoracic_lower_flexion": 5.85
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4,
+      "label": "Pelvic roll",
+      "cue": "Keep your belly soft. Let that tension roll your pelvis up while the rest of your back stays heavy on the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -84,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -21.4,
+        "shoulder_flexion_R": -21.4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 14.7,
+        "elbow_flexion_R": 14.7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "hip_abduction_L": 0.92,
+        "hip_abduction_R": 0.92,
+        "knee_flexion_L": 95,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": 5.55,
+        "ankle_dorsiflexion_R": 5.55,
+        "lumbar_lower_flexion": -11.85,
+        "thoracic_lower_flexion": 5.85
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": []
+      }
+    },
+    {
+      "t": 6,
+      "label": "Hold and breathe",
+      "cue": "Maintain that connection and breathe comfortably. For short reps, roll back down now.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0, 0.002997, 0],
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -21.4,
+        "shoulder_flexion_R": -21.4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 14.7,
+        "elbow_flexion_R": 14.7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 84.025,
+        "hip_flexion_R": 84.025,
+        "hip_abduction_L": 0.92,
+        "hip_abduction_R": 0.92,
+        "knee_flexion_L": 99.376,
+        "knee_flexion_R": 99.376,
+        "ankle_dorsiflexion_L": 10.901,
+        "ankle_dorsiflexion_R": 10.901,
+        "lumbar_lower_flexion": -11,
+        "lumbar_upper_flexion": 4.5,
+        "thoracic_lower_flexion": 11.5
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": []
+      }
+    },
+    {
+      "t": 10,
+      "label": "Roll down",
+      "cue": "Slowly roll your pelvis back down. Keep your feet in the same spot on the wall.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0, 0.002997, 0],
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -21.4,
+        "shoulder_flexion_R": -21.4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 14.7,
+        "elbow_flexion_R": 14.7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 84.025,
+        "hip_flexion_R": 84.025,
+        "hip_abduction_L": 0.92,
+        "hip_abduction_R": 0.92,
+        "knee_flexion_L": 99.376,
+        "knee_flexion_R": 99.376,
+        "ankle_dorsiflexion_L": 10.901,
+        "ankle_dorsiflexion_R": 10.901,
+        "lumbar_lower_flexion": -11,
+        "lumbar_upper_flexion": 4.5,
+        "thoracic_lower_flexion": 11.5
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": []
+      }
+    },
+    {
+      "t": 12,
+      "label": "Release",
+      "cue": "Relax the backs of your thighs, then begin again.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -84,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -21.4,
+        "shoulder_flexion_R": -21.4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 14.7,
+        "elbow_flexion_R": 14.7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "hip_abduction_L": 0.92,
+        "hip_abduction_R": 0.92,
+        "knee_flexion_L": 95,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": 5.55,
+        "ankle_dorsiflexion_R": 5.55,
+        "lumbar_lower_flexion": -11.85,
+        "thoracic_lower_flexion": 5.85
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 13,
+      "label": "Settle",
+      "cue": "Relax your head and shoulders. Place both feet flat on the wall, knees over hips. Lightly squeeze the block between your knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -84,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -21.4,
+        "shoulder_flexion_R": -21.4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 14.7,
+        "elbow_flexion_R": 14.7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "hip_abduction_L": 0.92,
+        "hip_abduction_R": 0.92,
+        "knee_flexion_L": 95,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": 5.55,
+        "ankle_dorsiflexion_R": 5.55,
+        "lumbar_lower_flexion": -11.85,
+        "thoracic_lower_flexion": 5.85
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}

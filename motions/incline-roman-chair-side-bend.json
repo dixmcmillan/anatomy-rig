@@ -1,0 +1,147 @@
+{
+  "id": "incline-roman-chair-side-bend",
+  "name": "Roman Chair Side Bend",
+  "description": "Lie sideways across the elevated hip support with arms folded across the chest. Lower the rib cage toward the floor along the side of the support.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0.062, -0.005, 0],
+      "size_m": [0.179, 0.38, 0.342]
+    },
+    {
+      "kind": "bar",
+      "id": "bar",
+      "position_m": [0.622, 0, 0.288],
+      "size_m": [0.26, 0.071, 0.071]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["roman_chair"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["incline-roman-chair-side-bend"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R"],
+    "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Lie sideways across the elevated hip support with arms folded across the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 48,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "shoulder_abduction_L": -25,
+        "shoulder_abduction_R": -25,
+        "elbow_flexion_L": 119,
+        "elbow_flexion_R": 119,
+        "shoulder_external_rotation_L": -43,
+        "shoulder_external_rotation_R": -43
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Bend",
+      "cue": "Lower the rib cage toward the floor along the side of the support.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 48,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "shoulder_abduction_L": -25,
+        "shoulder_abduction_R": -25,
+        "elbow_flexion_L": 119,
+        "elbow_flexion_R": 119,
+        "shoulder_external_rotation_L": -43,
+        "shoulder_external_rotation_R": -43,
+        "spine_lateral_flexion_left": -29,
+        "neck_lateral_flexion_left": -8
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the chest facing forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 48,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "shoulder_abduction_L": -25,
+        "shoulder_abduction_R": -25,
+        "elbow_flexion_L": 119,
+        "elbow_flexion_R": 119,
+        "shoulder_external_rotation_L": -43,
+        "shoulder_external_rotation_R": -43,
+        "spine_lateral_flexion_left": -29,
+        "neck_lateral_flexion_left": -8
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lift the trunk back in line with the legs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 48,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "shoulder_abduction_L": -25,
+        "shoulder_abduction_R": -25,
+        "elbow_flexion_L": 119,
+        "elbow_flexion_R": 119,
+        "shoulder_external_rotation_L": -43,
+        "shoulder_external_rotation_R": -43
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    }
+  ]
+}

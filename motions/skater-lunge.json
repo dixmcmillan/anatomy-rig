@@ -1,0 +1,182 @@
+{
+  "id": "skater-lunge",
+  "name": "Skater Lunges",
+  "description": "Begin in a low athletic stance with hands in front. Shift over the bent right leg and sweep the left foot out to the side.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["bodyweight"],
+  "focus": ["hip", "knee"],
+  "difficulty": "foundational",
+  "tags": ["skater-lunge"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R"]
+  },
+  "duration_s": 3.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Begin in a low athletic stance with hands in front.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 37,
+        "hip_flexion_R": 37,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 17,
+        "ankle_dorsiflexion_R": 17,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 22
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 0.85,
+      "label": "Right",
+      "cue": "Shift over the bent right leg and sweep the left foot out to the side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 36,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 23,
+        "hip_flexion_R": 79,
+        "knee_flexion_L": 20,
+        "knee_flexion_R": 69,
+        "ankle_dorsiflexion_L": -21,
+        "ankle_dorsiflexion_R": 24,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 38,
+        "pelvis_lateral_tilt": -9,
+        "spine_rotation_left": -12,
+        "neck_flexion": -19
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 1.65,
+      "label": "Center",
+      "cue": "Draw the trailing foot under the hip and stay low.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 37,
+        "hip_flexion_R": 37,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 17,
+        "ankle_dorsiflexion_R": 17,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 22
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Left",
+      "cue": "Shift over the bent left leg and sweep the right foot out to the side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 36,
+        "hip_flexion_L": 79,
+        "hip_flexion_R": 23,
+        "knee_flexion_L": 69,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": -21,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 38,
+        "pelvis_lateral_tilt": 9,
+        "spine_rotation_left": 12,
+        "neck_flexion": -19
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 3.3,
+      "label": "Reset",
+      "cue": "Draw the trailing foot under the hip and stay low.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 37,
+        "hip_flexion_R": 37,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 17,
+        "ankle_dorsiflexion_R": 17,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 22
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R"]
+      }
+    }
+  ]
+}

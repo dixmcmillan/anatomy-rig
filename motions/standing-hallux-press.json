@@ -1,0 +1,224 @@
+{
+  "id": "standing-hallux-press",
+  "name": "Standing Big Toe Press from Passive Extension",
+  "description": "Support the right big toe near its comfortable limit of extension. Press straight down into a firm mini block, folded band or towel while keeping the toe angle and stance steady.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "yoga_block",
+      "id": "toe_support",
+      "position_m": [-0.1445, -0.189, 0],
+      "size_m": [0.022, 0.022, 0.02345]
+    }
+  ],
+  "category": "articulation",
+  "equipment": ["bodyweight", "yoga_block"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["standing-hallux-press", "foot-detail", "isometric"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["foot_intrinsics_R"],
+    "secondary": []
+  },
+  "duration_s": 15.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set the toe",
+      "cue": "Rest your right big toe on a firm support. Adjust the height to bring it near the top of your comfortable range.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 55,
+        "ankle_inversion_L": 1.5,
+        "ankle_inversion_R": 1.5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Three points",
+      "cue": "Stand centered on both feet. Feel your right heel and the base of both your big toe and little toe on the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 55,
+        "ankle_inversion_L": 1.5,
+        "ankle_inversion_R": 1.5,
+        "clavicle_elevation_L": 1,
+        "clavicle_elevation_R": 1
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Press",
+      "cue": "Build pressure straight down through the center of your big toe pad. Keep the toe at the same angle.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 55,
+        "ankle_inversion_L": 1.5,
+        "ankle_inversion_R": 1.5
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_R"],
+        "secondary": []
+      }
+    },
+    {
+      "t": 8,
+      "label": "Hold",
+      "cue": "Stay centered on the pad without rolling to its edge. Relax the other toes and let your arch keep its shape.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 55,
+        "ankle_inversion_L": 1.5,
+        "ankle_inversion_R": 1.5,
+        "clavicle_elevation_L": 1,
+        "clavicle_elevation_R": 1
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_R"],
+        "secondary": []
+      }
+    },
+    {
+      "t": 10.8,
+      "label": "Ease off",
+      "cue": "Slowly release the pressure. Keep your weight centered without rocking forward or back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 55,
+        "ankle_inversion_L": 1.5,
+        "ankle_inversion_R": 1.5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": ["foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 13.1,
+      "label": "Rest",
+      "cue": "Let the support hold your toe up. Keep all three points of contact as you breathe.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 55,
+        "ankle_inversion_L": 1.5,
+        "ankle_inversion_R": 1.5,
+        "clavicle_elevation_L": 1,
+        "clavicle_elevation_R": 1
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 15.6,
+      "label": "Set the toe",
+      "cue": "Rest your right big toe on a firm support. Adjust the height to bring it near the top of your comfortable range.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 55,
+        "ankle_inversion_L": 1.5,
+        "ankle_inversion_R": 1.5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}

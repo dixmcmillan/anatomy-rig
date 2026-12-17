@@ -1,0 +1,157 @@
+{
+  "id": "dumbbell-arm-bar-roll",
+  "name": "Dumbbell Arm Bar Shoulder Roll",
+  "description": "Balance one weight above the right shoulder and extend the left arm out. Roll toward the left shoulder while keeping the weight vertical.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["floor", "dumbbell"],
+  "focus": ["shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["dumbbell-arm-bar-roll"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["serratus_R"],
+    "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Balance one weight above the right shoulder and extend the left arm out.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 88,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": -7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 4,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["serratus_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Roll",
+      "cue": "Roll toward the left shoulder while keeping the weight vertical.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 87,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 4,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 65,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": -9,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_R": 81,
+        "pelvis_lateral_tilt": -16,
+        "spine_rotation_left": -17,
+        "scapula_protraction_R": 14
+      },
+      "active_muscles": {
+        "primary": ["serratus_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Reach the right knuckles toward the ceiling.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 87,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 4,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 65,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": -9,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_R": 81,
+        "pelvis_lateral_tilt": -16,
+        "spine_rotation_left": -17,
+        "scapula_protraction_R": 14
+      },
+      "active_muscles": {
+        "primary": ["serratus_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Unwind the ribs to settle the shoulder blade.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 88,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": -7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 4,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["serratus_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

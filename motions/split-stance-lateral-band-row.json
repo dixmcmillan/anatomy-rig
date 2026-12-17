@@ -1,0 +1,124 @@
+{
+  "id": "split-stance-lateral-band-row",
+  "name": "Split-Stance Lateral Band Row",
+  "description": "Hold the band in the left hand with the right foot forward. Pull the elbow down and bend the arm against the lateral pull.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "pole",
+      "id": "pole",
+      "position_m": [1.48, 0.215, 0],
+      "size_m": [0.028, 0.028, 1.39]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_L"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["resistance_band"],
+  "focus": ["upper_pull", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["split-stance-lateral-band-row"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["biceps_L"],
+    "secondary": ["deltoid_L", "latissimus_L", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 3.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hold the band in the left hand with the right foot forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 42,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": -20,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 29,
+        "hip_abduction_R": 6,
+        "hip_abduction_L": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_R": 106,
+        "hand_grip_L": 70,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_L": 72,
+        "elbow_flexion_L": 8,
+        "shoulder_abduction_R": -15,
+        "shoulder_external_rotation_R": -37
+      },
+      "active_muscles": {
+        "primary": ["biceps_L"],
+        "secondary": ["deltoid_L", "latissimus_L", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Row",
+      "cue": "Pull the elbow down and bend the arm against the lateral pull.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 42,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": -20,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 29,
+        "hip_abduction_R": 6,
+        "hip_abduction_L": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_R": 106,
+        "hand_grip_L": 70,
+        "shoulder_flexion_L": -8,
+        "shoulder_abduction_L": 43,
+        "elbow_flexion_L": 79,
+        "shoulder_abduction_R": -15,
+        "shoulder_external_rotation_R": -37,
+        "shoulder_external_rotation_L": 70,
+        "scapula_protraction_L": -8
+      },
+      "active_muscles": {
+        "primary": ["biceps_L"],
+        "secondary": ["deltoid_L", "latissimus_L", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Reset",
+      "cue": "Reach out to shoulder level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 42,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": -20,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 29,
+        "hip_abduction_R": 6,
+        "hip_abduction_L": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_R": 106,
+        "hand_grip_L": 70,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_L": 72,
+        "elbow_flexion_L": 8,
+        "shoulder_abduction_R": -15,
+        "shoulder_external_rotation_R": -37
+      },
+      "active_muscles": {
+        "primary": ["biceps_L"],
+        "secondary": ["deltoid_L", "latissimus_L", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

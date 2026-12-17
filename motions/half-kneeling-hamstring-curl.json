@@ -1,0 +1,130 @@
+{
+  "id": "half-kneeling-hamstring-curl",
+  "name": "Half-Kneeling Hamstring Curl",
+  "description": "Start on the right knee with the left foot planted in front. Bend the back knee to draw the heel up while keeping the hip extended.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L"],
+  "apparatus": [
+    {
+      "kind": "pole",
+      "id": "pole",
+      "position_m": [-0.265, -0.417, 0],
+      "size_m": [0.028, 0.028, 1.35]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["pole", "floor"],
+  "focus": ["posterior_chain", "knee"],
+  "difficulty": "foundational",
+  "tags": ["half-kneeling-hamstring-curl"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["hamstrings_R"],
+    "secondary": ["gluteus_maximus_L", "abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Start on the right knee with the left foot planted in front.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_R": 35,
+        "elbow_flexion_R": 68,
+        "hand_grip_R": 68,
+        "shoulder_flexion_L": 15,
+        "elbow_flexion_L": 40
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Curl",
+      "cue": "Bend the back knee to draw the heel up while keeping the hip extended.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -5,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_R": 35,
+        "elbow_flexion_R": 68,
+        "hand_grip_R": 68,
+        "shoulder_flexion_L": 15,
+        "elbow_flexion_L": 40
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the right thigh still and draw the toes toward the shin.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -5,
+        "knee_flexion_R": 140,
+        "ankle_dorsiflexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_R": 35,
+        "elbow_flexion_R": 68,
+        "hand_grip_R": 68,
+        "shoulder_flexion_L": 15,
+        "elbow_flexion_L": 40
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lengthen the lower leg back to the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_R": 35,
+        "elbow_flexion_R": 68,
+        "hand_grip_R": 68,
+        "shoulder_flexion_L": 15,
+        "elbow_flexion_L": 40
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    }
+  ]
+}

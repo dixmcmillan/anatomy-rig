@@ -1,0 +1,203 @@
+{
+  "id": "hip-flexion-twist-bridge",
+  "name": "Hip Flexion to Twist Bridge",
+  "description": "A bent-knee lift flows into a trunk roll and a hip bridge.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["core", "hip"],
+  "difficulty": "foundational",
+  "tags": ["hip-flexion-twist-bridge"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+  },
+  "duration_s": 6.7,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Plant both feet and stretch the arms out to the sides.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Flex",
+      "cue": "Draw the right knee over the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Rotate",
+      "cue": "Turn the pelvis left as the right knee crosses the midline.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 88,
+        "hip_abduction_L": 18,
+        "hip_abduction_R": -15,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -34,
+        "pelvis_lateral_tilt": -25,
+        "spine_rotation_left": 24
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Plant",
+      "cue": "Return to center and set the right heel down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Bridge",
+      "cue": "Drive through the heels to lift the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 24,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 16,
+        "hip_flexion_R": 16,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -15,
+        "ankle_dorsiflexion_R": -15,
+        "lumbar_flexion": -14,
+        "thoracic_flexion": -10
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 6.7,
+      "label": "Reset",
+      "cue": "Roll the hips down before switching sides.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    }
+  ]
+}

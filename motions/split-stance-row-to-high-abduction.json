@@ -1,0 +1,172 @@
+{
+  "id": "split-stance-row-to-high-abduction",
+  "name": "Split-Stance Row to Vertical Abduction",
+  "description": "A high single-arm dumbbell row finishes with the forearm turning upward in a split stance.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["upper_pull", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["split-stance-row-to-high-abduction"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["biceps_R", "latissimus_R", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 4.9,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Take a staggered stance with a light dumbbell in the right hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 42,
+        "knee_flexion_L": 54,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": -20,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": 29,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_L": -8,
+        "elbow_flexion_L": 94,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_R": 6,
+        "shoulder_abduction_R": 3,
+        "clavicle_protraction_R": 11
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "latissimus_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Row",
+      "cue": "Pull the elbow back level with the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 42,
+        "knee_flexion_L": 54,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": -20,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": 29,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_L": -8,
+        "elbow_flexion_L": 94,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_R": 94,
+        "shoulder_abduction_R": 77,
+        "clavicle_protraction_R": -5,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "latissimus_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Lift",
+      "cue": "Raise the elbow and rotate the forearm upward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 42,
+        "knee_flexion_L": 54,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": -20,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": 29,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_L": -8,
+        "elbow_flexion_L": 94,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -9,
+        "elbow_flexion_R": 89,
+        "shoulder_abduction_R": 103,
+        "clavicle_protraction_R": -9,
+        "scapula_protraction_R": -8,
+        "shoulder_external_rotation_R": 71,
+        "spine_rotation_left": -14
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "latissimus_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.3,
+      "label": "Recenter",
+      "cue": "Return the elbow beside the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 42,
+        "knee_flexion_L": 54,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": -20,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": 29,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_L": -8,
+        "elbow_flexion_L": 94,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_R": 94,
+        "shoulder_abduction_R": 77,
+        "clavicle_protraction_R": -5,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "latissimus_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 4.9,
+      "label": "Reset",
+      "cue": "Extend the arm to shoulder height.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 42,
+        "knee_flexion_L": 54,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": -20,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": 29,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_L": -8,
+        "elbow_flexion_L": 94,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_R": 6,
+        "shoulder_abduction_R": 3,
+        "clavicle_protraction_R": 11
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "latissimus_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

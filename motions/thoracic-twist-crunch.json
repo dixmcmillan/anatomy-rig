@@ -1,0 +1,183 @@
+{
+  "id": "thoracic-twist-crunch",
+  "name": "Thoracic Twist Crunch",
+  "description": "Rest the heels on a bench and reach straight up. Curl and rotate the upper back to reach outside the right knee.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.595, 0],
+      "size_m": [0.78, 0.46, 0.417]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "floor"],
+  "focus": ["core", "thoracic_spine"],
+  "difficulty": "foundational",
+  "tags": ["thoracic-twist-crunch"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R", "abdominals"],
+    "secondary": ["serratus_L", "serratus_R"]
+  },
+  "duration_s": 4.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Rest the heels on a bench and reach straight up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 80,
+        "shoulder_flexion_R": 80,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Right",
+      "cue": "Curl and rotate the upper back to reach outside the right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 62,
+        "shoulder_flexion_R": 63,
+        "shoulder_abduction_L": -25,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "thoracic_flexion": 24,
+        "thoracic_rotation_left": -28
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Center",
+      "cue": "Lower the shoulder blades together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 80,
+        "shoulder_flexion_R": 80,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Left",
+      "cue": "Curl and rotate the upper back to reach outside the left knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 63,
+        "shoulder_flexion_R": 62,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": -25,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "thoracic_flexion": 24,
+        "thoracic_rotation_left": 28
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reset",
+      "cue": "Lower the shoulder blades together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 80,
+        "shoulder_flexion_R": 80,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

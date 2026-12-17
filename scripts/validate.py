@@ -128,7 +128,7 @@ def validate_rig_schema(rig: dict) -> list[str]:
 VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor", "hands_and_feet"}
 VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
 APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
-VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole"}
+VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform"}
 VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg"}
 VALID_ACCESSORY_KEYS = {"kind", "attach"}
 VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
@@ -138,6 +138,9 @@ VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "indian_club": {"hand_L", "hand_R", "both_hands"},
     "thigh_band": {"thighs"},
     "dowel": {"both_hands", "hand_L", "hand_R"},
+    "stability_ball": {"between_hands", "between_knees"},
+    "slider": {"foot_R", "foot_L", "both_feet"},
+    "resistance_band": {"hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L"},
     "sandbag": {"hip_L", "hip_R", "pelvis"},
 }
 VALID_SURFACE_PIN_EFFECTORS = {

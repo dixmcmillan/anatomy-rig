@@ -1,0 +1,178 @@
+{
+  "id": "suspension-iron-angels",
+  "name": "Suspension Iron Angels",
+  "description": "A straight-arm suspension fly transitions into a controlled overhead arc from a forward lean.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "prop": "trx",
+  "category": "strength",
+  "equipment": ["trx"],
+  "focus": ["shoulder", "upper_push"],
+  "difficulty": "intermediate",
+  "tags": ["suspension", "rear-anchor"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+    "secondary": ["serratus_L", "serratus_R", "abdominals"]
+  },
+  "duration_s": 6.1,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Brace",
+      "cue": "Lean into the handles with arms long at chest height.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "shoulder_abduction_L": -7,
+        "shoulder_abduction_R": -7,
+        "pelvis_anterior_tilt": 24,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 27,
+        "ankle_dorsiflexion_R": 27,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85,
+        "neck_flexion": -12
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Fly",
+      "cue": "Open both arms wide and maintain a straight body line.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "pelvis_anterior_tilt": 31,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 33,
+        "ankle_dorsiflexion_R": 33,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 27,
+        "shoulder_flexion_R": 27,
+        "neck_flexion": -12,
+        "shoulder_external_rotation_L": 36,
+        "shoulder_external_rotation_R": 36
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Sweep up",
+      "cue": "Keep tension in the straps as the hands trace an arc overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "shoulder_abduction_L": 27,
+        "shoulder_abduction_R": 27,
+        "pelvis_anterior_tilt": 23,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 26,
+        "ankle_dorsiflexion_R": 26,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 154,
+        "shoulder_flexion_R": 154,
+        "neck_flexion": -12,
+        "shoulder_external_rotation_L": 21,
+        "shoulder_external_rotation_R": 21
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Open wide",
+      "cue": "Return the arms to shoulder level.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "pelvis_anterior_tilt": 31,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 33,
+        "ankle_dorsiflexion_R": 33,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 27,
+        "shoulder_flexion_R": 27,
+        "neck_flexion": -12,
+        "shoulder_external_rotation_L": 36,
+        "shoulder_external_rotation_R": 36
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 6.1,
+      "label": "Reset",
+      "cue": "Bring the handles together in front of the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "shoulder_abduction_L": -7,
+        "shoulder_abduction_R": -7,
+        "pelvis_anterior_tilt": 24,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 27,
+        "ankle_dorsiflexion_R": 27,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85,
+        "neck_flexion": -12
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "suspension-horse-squat",
+  "name": "Suspension Horse Squat",
+  "description": "Turn the feet out in a wide stance and hold both handles. Lower between the thighs while reaching the arms forward.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "prop": "trx",
+  "category": "strength",
+  "equipment": ["trx"],
+  "focus": ["hip", "knee"],
+  "difficulty": "foundational",
+  "tags": ["suspension-horse-squat"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["gluteus_medius_L", "gluteus_medius_R", "biceps_L", "biceps_R"]
+  },
+  "duration_s": 4.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Turn the feet out in a wide stance and hold both handles.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 71,
+        "elbow_flexion_R": 71,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "hip_abduction_L": 24,
+        "hip_abduction_R": 24,
+        "hip_external_rotation_L": 31,
+        "hip_external_rotation_R": 31,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "hip_flexion_L": 7,
+        "hip_flexion_R": 7,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 41,
+        "shoulder_flexion_R": 41,
+        "pelvis_anterior_tilt": 4
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "biceps_L", "biceps_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lower",
+      "cue": "Lower between the thighs while reaching the arms forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "hip_abduction_L": 32,
+        "hip_abduction_R": 32,
+        "hip_external_rotation_L": 31,
+        "hip_external_rotation_R": 31,
+        "knee_flexion_L": 97,
+        "knee_flexion_R": 97,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 24,
+        "shoulder_flexion_L": 104,
+        "shoulder_flexion_R": 104,
+        "pelvis_anterior_tilt": 19,
+        "neck_flexion": -10
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "biceps_L", "biceps_R"]
+      }
+    },
+    {
+      "t": 2.2,
+      "label": "Hold",
+      "cue": "Keep the chest lifted and the knees tracking over the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "hip_abduction_L": 32,
+        "hip_abduction_R": 32,
+        "hip_external_rotation_L": 31,
+        "hip_external_rotation_R": 31,
+        "knee_flexion_L": 97,
+        "knee_flexion_R": 97,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 24,
+        "shoulder_flexion_L": 104,
+        "shoulder_flexion_R": 104,
+        "pelvis_anterior_tilt": 19,
+        "neck_flexion": -10
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "biceps_L", "biceps_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Reset",
+      "cue": "Drive up through both feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 71,
+        "elbow_flexion_R": 71,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "hip_abduction_L": 24,
+        "hip_abduction_R": 24,
+        "hip_external_rotation_L": 31,
+        "hip_external_rotation_R": 31,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "hip_flexion_L": 7,
+        "hip_flexion_R": 7,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 41,
+        "shoulder_flexion_R": 41,
+        "pelvis_anterior_tilt": 4
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "biceps_L", "biceps_R"]
+      }
+    }
+  ]
+}

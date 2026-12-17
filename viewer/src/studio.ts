@@ -1,3 +1,4 @@
+import { ACCESSORY_VALID_ATTACHES } from "./registry.js";
 import {
   type AccessoryAttach,
   type AccessoryKind,
@@ -323,7 +324,7 @@ const SAME_ARM_FORBIDDEN_TARGETS: Record<"L" | "R", Set<SelfPinTarget>> = {
 };
 
 const APPARATUS_ID_RE = /^[a-z0-9_-]+$/;
-const VALID_APPARATUS_KINDS = new Set<ApparatusKind>(["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole"]);
+const VALID_APPARATUS_KINDS = new Set<ApparatusKind>(["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform"]);
 const VALID_SURFACE_PIN_EFFECTORS = new Set<SurfacePinEffector>([
   "sit_bones",
   "foot_L",
@@ -348,7 +349,7 @@ const VALID_SURFACE_PIN_CONTACTS = new Set<SurfacePinContact>([
   "sit",
 ]);
 
-const APPARATUS_KINDS: ApparatusKind[] = ["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole"];
+const APPARATUS_KINDS: ApparatusKind[] = ["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform"];
 const APPARATUS_KIND_LABELS: Record<ApparatusKind, string> = {
   bench: "Bench",
   box: "Box",
@@ -356,6 +357,9 @@ const APPARATUS_KIND_LABELS: Record<ApparatusKind, string> = {
   bar: "Pull-Up Bar",
   slant_board: "Slant Board",
   yoga_block: "Yoga Block",
+  stability_ball: "Stability Ball",
+  balance_dome: "Balance Dome",
+  balance_platform: "Balance Dome (Flat Side Up)",
   pole: "Pole / Dowel",
 };
 const APPARATUS_SOLVER_DEFAULTS: Record<
@@ -368,6 +372,9 @@ const APPARATUS_SOLVER_DEFAULTS: Record<
   bar: { size_m: [1.3, 0.032, 0.032], position_m: [0, -0.05, 2.18] },
   slant_board: { size_m: [0.46, 0.4, 0.16], position_m: [0, 0, 0], slope_deg: 20 },
   yoga_block: { size_m: [0.23, 0.15, 0.09], position_m: [0, 0, 0] },
+  stability_ball: { size_m: [0.6, 0.6, 0.6], position_m: [0, 0, 0] },
+  balance_dome: { size_m: [0.62, 0.62, 0.23], position_m: [0, 0, 0] },
+  balance_platform: { size_m: [0.62, 0.62, 0.23], position_m: [0, 0, 0] },
   pole: { size_m: [0.028, 0.028, 1.5], position_m: [0, -0.35, 0] },
 };
 const APPARATUS_NEW_DEFAULTS: Record<
@@ -380,6 +387,9 @@ const APPARATUS_NEW_DEFAULTS: Record<
   bar: { size_m: [1.3, 0.032, 0.032], position_m: [0, -0.05, 2.22] },
   slant_board: { size_m: [0.46, 0.4, 0.16], position_m: [0, -0.08, 0], slope_deg: 20 },
   yoga_block: { size_m: [0.23, 0.15, 0.09], position_m: [0, -0.35, 0] },
+  stability_ball: { size_m: [0.6, 0.6, 0.6], position_m: [0, 0, 0] },
+  balance_dome: { size_m: [0.62, 0.62, 0.23], position_m: [0, 0, 0] },
+  balance_platform: { size_m: [0.62, 0.62, 0.23], position_m: [0, 0, 0] },
   pole: { size_m: [0.028, 0.028, 1.5], position_m: [0, -0.45, 0] },
 };
 
@@ -391,6 +401,7 @@ const ACCESSORY_KINDS: AccessoryKind[] = [
   "thigh_band",
   "dowel",
   "sandbag",
+  "stability_ball", "slider", "resistance_band",
 ];
 const ACCESSORY_KIND_LABELS: Record<AccessoryKind, string> = {
   dumbbell: "Dumbbell",
@@ -399,6 +410,9 @@ const ACCESSORY_KIND_LABELS: Record<AccessoryKind, string> = {
   indian_club: "Indian Club",
   thigh_band: "Thigh Band",
   dowel: "Dowel",
+  stability_ball: "Stability Ball",
+  slider: "Slider",
+  resistance_band: "Resistance Band",
   sandbag: "Sandbag",
 };
 const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
@@ -410,16 +424,13 @@ const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
   thighs: "Around Thighs",
   hip_L: "Left Hip Crease",
   hip_R: "Right Hip Crease",
+  foot_R: "Right Foot",
+  foot_L: "Left Foot",
+  both_feet: "Both Feet",
+  between_toes: "Between Big Toes",
+  toe_R: "Right Big Toe to Right Hand",
+  toe_L: "Left Big Toe to Left Hand",
   pelvis: "Across Pelvis",
-};
-const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> = {
-  dumbbell: ["both_hands", "hand_L", "hand_R"],
-  kettlebell: ["both_hands", "hand_L", "hand_R"],
-  yoga_block: ["between_hands", "between_knees", "both_hands", "hand_L", "hand_R"],
-  indian_club: ["both_hands", "hand_L", "hand_R"],
-  thigh_band: ["thighs"],
-  dowel: ["both_hands", "hand_L", "hand_R"],
-  sandbag: ["hip_L", "hip_R", "pelvis"],
 };
 
 const SURFACE_PIN_EFFECTORS: SurfacePinEffector[] = [
@@ -1649,7 +1660,7 @@ export function validateImportedMotion(
       const item = rawItem as Record<string, unknown>;
       const kind = item.kind;
       const attach = item.attach;
-      if (typeof kind !== "string" || !(kind in ACCESSORY_VALID_ATTACHES)) {
+      if (typeof kind !== "string" || !Object.hasOwn(ACCESSORY_VALID_ATTACHES, kind)) {
         errors.push(`${accCtx}: invalid kind '${String(kind)}'`);
         return;
       }
@@ -3735,7 +3746,7 @@ export class MotionStudio {
         acc.id === "pelvis" &&
         (!this.authoredOnly || hasPelvisExtraAuthored) &&
         (!hasQuery ||
-          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole accessories dumbbell kettlebell indian club thigh band dowel sandbag surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
+          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole accessories dumbbell kettlebell indian club thigh band dowel sandbag resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
       if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
         continue;

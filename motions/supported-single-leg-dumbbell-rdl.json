@@ -1,0 +1,152 @@
+{
+  "id": "supported-single-leg-dumbbell-rdl",
+  "name": "Supported Single-Leg Romanian Deadlift",
+  "description": "Set the left hand on the support and balance on the right foot with a dumbbell. Hinge forward as the left leg lifts behind and the weight lowers toward the shin.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0.285, -0.577, 0],
+      "size_m": [0.311, 0.38, 0.775]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [0, 0.12, 0]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "dumbbell"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["supported-single-leg-dumbbell-rdl"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_R"],
+    "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Set the left hand on the support and balance on the right foot with a dumbbell.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 32,
+        "hip_flexion_R": 77,
+        "ankle_dorsiflexion_R": 11,
+        "hip_flexion_L": 23,
+        "knee_flexion_L": 31,
+        "pelvis_anterior_tilt": 61,
+        "neck_flexion": -13,
+        "shoulder_abduction_R": 9,
+        "shoulder_flexion_R": 61,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 74,
+        "shoulder_flexion_L": 83,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Hinge",
+      "cue": "Hinge forward as the left leg lifts behind and the weight lowers toward the shin.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 36,
+        "hip_flexion_R": 103,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": -11,
+        "knee_flexion_L": 9,
+        "pelvis_anterior_tilt": 84,
+        "neck_flexion": -21,
+        "shoulder_abduction_R": 9,
+        "shoulder_flexion_R": 73,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 74,
+        "shoulder_flexion_L": 107,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Reach the free heel away and keep the spine long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 36,
+        "hip_flexion_R": 103,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": -11,
+        "knee_flexion_L": 9,
+        "pelvis_anterior_tilt": 84,
+        "neck_flexion": -21,
+        "shoulder_abduction_R": 9,
+        "shoulder_flexion_R": 73,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 74,
+        "shoulder_flexion_L": 107,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Stand through the right hip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 32,
+        "hip_flexion_R": 77,
+        "ankle_dorsiflexion_R": 11,
+        "hip_flexion_L": 23,
+        "knee_flexion_L": 31,
+        "pelvis_anterior_tilt": 61,
+        "neck_flexion": -13,
+        "shoulder_abduction_R": 9,
+        "shoulder_flexion_R": 61,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 74,
+        "shoulder_flexion_L": 83,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "id": "crawl-in-place",
+  "name": "Crawl in Place",
+  "description": "Opposite hands and knees lift together while the trunk stays square.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "locomotion",
+  "equipment": ["floor"],
+  "focus": ["core", "hip", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["crawl-in-place"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["abdominals", "serratus_L", "serratus_R"],
+    "secondary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"]
+  },
+  "duration_s": 3.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Tabletop",
+      "cue": "Spread the fingers and keep the knees under the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 85,
+        "hip_flexion_R": 85,
+        "knee_flexion_L": 106,
+        "knee_flexion_R": 106,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": 0,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "wrist_flexion_L": -76,
+        "wrist_flexion_R": -76
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 0.8,
+      "label": "Right hand and left knee",
+      "cue": "Float the right palm and the left knee together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 118,
+        "hip_flexion_R": 85,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 106,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 94,
+        "shoulder_abduction_L": 0,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 49,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "wrist_flexion_L": -76,
+        "wrist_flexion_R": -28
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Set down",
+      "cue": "Place the hand and the knee back in their original positions.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 85,
+        "hip_flexion_R": 85,
+        "knee_flexion_L": 106,
+        "knee_flexion_R": 106,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": 0,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "wrist_flexion_L": -76,
+        "wrist_flexion_R": -76
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Left hand and right knee",
+      "cue": "Lift the opposite diagonal while keeping the ribs still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 85,
+        "hip_flexion_R": 118,
+        "knee_flexion_L": 106,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_flexion_L": 94,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": 0,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_L": 49,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "wrist_flexion_L": -28,
+        "wrist_flexion_R": -76
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Reset",
+      "cue": "Return to four points of contact.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 85,
+        "hip_flexion_R": 85,
+        "knee_flexion_L": 106,
+        "knee_flexion_R": 106,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": 0,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "wrist_flexion_L": -76,
+        "wrist_flexion_R": -76
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"]
+      }
+    }
+  ]
+}

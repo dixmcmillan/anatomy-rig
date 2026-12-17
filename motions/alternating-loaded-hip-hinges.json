@@ -1,0 +1,175 @@
+{
+  "id": "alternating-loaded-hip-hinges",
+  "name": "Alternating Loaded Hip Hinges",
+  "description": "Stand wide with a dumbbell in each hand near the waist. Hinge toward the right hip and load the right heel.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["alternating-loaded-hip-hinges"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+    "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+  },
+  "duration_s": 6.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Stand wide with a dumbbell in each hand near the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 93,
+        "elbow_flexion_R": 93,
+        "shoulder_flexion_L": 7,
+        "shoulder_flexion_R": 7,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Right",
+      "cue": "Hinge toward the right hip and load the right heel.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_flexion_L": 51,
+        "hip_flexion_R": 72,
+        "knee_flexion_L": 14,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 9,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 66,
+        "elbow_flexion_R": 66,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "pelvis_anterior_tilt": 46,
+        "neck_flexion": -18,
+        "pelvis_rotation_left": -12,
+        "pelvis_lateral_tilt": -8
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Center",
+      "cue": "Drive the hips forward to center.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 93,
+        "elbow_flexion_R": 93,
+        "shoulder_flexion_L": 7,
+        "shoulder_flexion_R": 7,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Left",
+      "cue": "Hinge toward the left hip and load the left heel.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_flexion_L": 72,
+        "hip_flexion_R": 51,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 9,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 66,
+        "elbow_flexion_R": 66,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "pelvis_anterior_tilt": 46,
+        "neck_flexion": -18,
+        "pelvis_rotation_left": 12,
+        "pelvis_lateral_tilt": 8
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Reset",
+      "cue": "Drive the hips forward to center.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 12,
+        "hip_abduction_R": 12,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 93,
+        "elbow_flexion_R": 93,
+        "shoulder_flexion_L": 7,
+        "shoulder_flexion_R": 7,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
+      }
+    }
+  ]
+}

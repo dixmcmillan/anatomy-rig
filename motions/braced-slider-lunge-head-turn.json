@@ -1,0 +1,154 @@
+{
+  "id": "braced-slider-lunge-head-turn",
+  "name": "Braced Slider Lunge with Head Turn",
+  "description": "A rear foot slides back from a supported stance while the front hip and knee bend.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L"],
+  "apparatus": [
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [0, -0.507, 0],
+      "size_m": [1.5, 0.06, 2.1]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "wall",
+      "contact": "palm"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "slider",
+      "attach": "foot_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["wall", "slider"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["braced-slider-lunge-head-turn"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L"],
+    "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
+  },
+  "duration_s": 5.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Brace",
+      "cue": "Rest the left hand on the support and place the right foot on the slider.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 11,
+        "hip_flexion_L": 24,
+        "knee_flexion_L": 22,
+        "ankle_dorsiflexion_L": 9,
+        "hip_flexion_R": 4,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": 29,
+        "shoulder_flexion_L": 90,
+        "shoulder_flexion_R": 14,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 32,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Slide back",
+      "cue": "Push the slider back and lower onto the left leg.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 33,
+        "hip_flexion_L": 85,
+        "knee_flexion_L": 78,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": -2,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_R": 40,
+        "shoulder_flexion_L": 90,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 32,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -18
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
+      }
+    },
+    {
+      "t": 3.1,
+      "label": "Turn",
+      "cue": "Turn the head right and keep the shoulders square.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 33,
+        "hip_flexion_L": 85,
+        "knee_flexion_L": 78,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": -2,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_R": 40,
+        "shoulder_flexion_L": 90,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 32,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -18,
+        "neck_rotation_left": -45
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Reset",
+      "cue": "Draw the slider back under the hip and stand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 11,
+        "hip_flexion_L": 24,
+        "knee_flexion_L": 22,
+        "ankle_dorsiflexion_L": 9,
+        "hip_flexion_R": 4,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": 29,
+        "shoulder_flexion_L": 90,
+        "shoulder_flexion_R": 14,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 32,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
+      }
+    }
+  ]
+}

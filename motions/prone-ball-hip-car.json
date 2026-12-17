@@ -1,0 +1,213 @@
+{
+  "id": "prone-ball-hip-car",
+  "name": "Prone Stability Ball Hip CAR",
+  "description": "One bent leg traces a controlled hip circle with the chest supported by the ball.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L"],
+  "apparatus": [
+    {
+      "kind": "stability_ball",
+      "id": "stability_ball",
+      "position_m": [0, -0.433, 0],
+      "size_m": [0.349, 0.349, 0.349]
+    }
+  ],
+  "category": "cars",
+  "equipment": ["stability_ball"],
+  "focus": ["hip"],
+  "difficulty": "foundational",
+  "tags": ["prone-ball-hip-car"],
+  "recommended_views": ["back", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_R"],
+    "secondary": ["gluteus_medius_R", "abdominals"]
+  },
+  "duration_s": 7.9,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Hug the ball and bend the right knee to a right angle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "hip_flexion_L": 111,
+        "hip_flexion_R": 116,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 22,
+        "knee_flexion_L": 120,
+        "knee_flexion_R": 144,
+        "ankle_dorsiflexion_L": -36,
+        "ankle_dorsiflexion_R": -32,
+        "neck_flexion": -9,
+        "shoulder_flexion_L": 45,
+        "shoulder_flexion_R": 45,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 91,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Lift",
+      "cue": "Bring the heel up behind the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "hip_flexion_L": 111,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 41,
+        "knee_flexion_L": 120,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -36,
+        "ankle_dorsiflexion_R": -36,
+        "neck_flexion": -9,
+        "shoulder_flexion_L": 45,
+        "shoulder_flexion_R": 45,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 91,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Extend",
+      "cue": "Raise the thigh and keep the knee bent.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "hip_flexion_L": 111,
+        "hip_flexion_R": -15,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "knee_flexion_L": 120,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": -36,
+        "ankle_dorsiflexion_R": -36,
+        "neck_flexion": -9,
+        "shoulder_flexion_L": 45,
+        "shoulder_flexion_R": 45,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 91,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hip_external_rotation_R": -15
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Open",
+      "cue": "Sweep the knee out to the side.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "hip_flexion_L": 111,
+        "hip_flexion_R": 27,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 64,
+        "knee_flexion_L": 120,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": -36,
+        "ankle_dorsiflexion_R": -36,
+        "neck_flexion": -9,
+        "shoulder_flexion_L": 45,
+        "shoulder_flexion_R": 45,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 91,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hip_external_rotation_R": -27
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 6.1,
+      "label": "Rotate",
+      "cue": "Draw the knee forward while turning the foot inward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "hip_flexion_L": 111,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 54,
+        "knee_flexion_L": 120,
+        "knee_flexion_R": 141,
+        "ankle_dorsiflexion_L": -36,
+        "ankle_dorsiflexion_R": -12,
+        "neck_flexion": -9,
+        "shoulder_flexion_L": 45,
+        "shoulder_flexion_R": 45,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 91,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hip_external_rotation_R": 25
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 7.9,
+      "label": "Reset",
+      "cue": "Bring the knee underneath the hip again.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 80,
+        "hip_flexion_L": 111,
+        "hip_flexion_R": 116,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 22,
+        "knee_flexion_L": 120,
+        "knee_flexion_R": 144,
+        "ankle_dorsiflexion_L": -36,
+        "ankle_dorsiflexion_R": -32,
+        "neck_flexion": -9,
+        "shoulder_flexion_L": 45,
+        "shoulder_flexion_R": 45,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 91,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    }
+  ]
+}

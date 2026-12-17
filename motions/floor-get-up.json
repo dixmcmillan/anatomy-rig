@@ -1,0 +1,269 @@
+{
+  "id": "floor-get-up",
+  "name": "Floor Get-Up Practice",
+  "description": "From the back, roll onto one arm, come through a kneeling lunge and stand.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "locomotion",
+  "equipment": ["floor"],
+  "focus": ["full_body"],
+  "difficulty": "intermediate",
+  "tags": ["floor-get-up"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["abdominals", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 12.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "On the back",
+      "cue": "Start with the right knee bent and the left leg long.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 46,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -12,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Roll",
+      "cue": "Roll toward the left forearm and reach across with the right arm.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -60,
+        "pelvis_lateral_tilt": -24,
+        "hip_flexion_L": 35,
+        "hip_flexion_R": 65,
+        "knee_flexion_R": 102,
+        "shoulder_flexion_L": 14,
+        "shoulder_abduction_L": 32,
+        "elbow_flexion_L": 74,
+        "shoulder_flexion_R": 72,
+        "neck_flexion": 18,
+        "spine_flexion": 21
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["serratus_L"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Sit",
+      "cue": "Push into the left hand to bring the chest upright.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -8,
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 100,
+        "knee_flexion_R": 99,
+        "ankle_dorsiflexion_R": -14,
+        "shoulder_flexion_L": -25,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 12,
+        "shoulder_flexion_R": 27,
+        "spine_flexion": 7
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Sweep",
+      "cue": "Fold the left leg underneath and come onto the knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 42,
+        "hip_flexion_L": 36,
+        "knee_flexion_L": 104,
+        "ankle_dorsiflexion_L": -43,
+        "hip_flexion_R": 116,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 16,
+        "shoulder_flexion_L": 34,
+        "shoulder_flexion_R": 34,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 15,
+        "neck_flexion": -18
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Half kneel",
+      "cue": "Stack the torso over the left knee and plant the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 87,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": -4,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 22,
+        "shoulder_flexion_R": 22,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 42
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 6.6,
+      "label": "Stand",
+      "cue": "Push through the right foot and bring the feet together.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 8.1,
+      "label": "Step back",
+      "cue": "Step the left leg back and lower the knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 87,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": -4,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 22,
+        "shoulder_flexion_R": 22,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 42
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 9.7,
+      "label": "Sit through",
+      "cue": "Bring the left leg forward and support the trunk on the left hand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -8,
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 100,
+        "knee_flexion_R": 99,
+        "ankle_dorsiflexion_R": -14,
+        "shoulder_flexion_L": -25,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 12,
+        "shoulder_flexion_R": 27,
+        "spine_flexion": 7
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 10.8,
+      "label": "Lower",
+      "cue": "Roll back through the forearm.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -60,
+        "pelvis_lateral_tilt": -24,
+        "hip_flexion_L": 35,
+        "hip_flexion_R": 65,
+        "knee_flexion_R": 102,
+        "shoulder_flexion_L": 14,
+        "shoulder_abduction_L": 32,
+        "elbow_flexion_L": 74,
+        "shoulder_flexion_R": 72,
+        "neck_flexion": 18,
+        "spine_flexion": 21
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 12.3,
+      "label": "Reset",
+      "cue": "Rest the shoulders and head back on the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 46,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -12,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

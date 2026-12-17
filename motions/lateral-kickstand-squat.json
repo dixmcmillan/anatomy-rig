@@ -1,0 +1,139 @@
+{
+  "id": "lateral-kickstand-squat",
+  "name": "Lateral Kickstand Squat",
+  "description": "Set the left foot wide as a kickstand and hold the weights at your sides. Bend the right knee and sit into the right hip with the left leg long.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["hip", "knee"],
+  "difficulty": "foundational",
+  "tags": ["lateral-kickstand-squat"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["quadriceps_R"],
+    "secondary": ["gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Set the left foot wide as a kickstand and hold the weights at your sides.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 21,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 14,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R"],
+        "secondary": ["gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Sit right",
+      "cue": "Bend the right knee and sit into the right hip with the left leg long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 46,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 102,
+        "knee_flexion_L": 16,
+        "knee_flexion_R": 99,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 26,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "pelvis_anterior_tilt": 29,
+        "shoulder_flexion_L": 33,
+        "shoulder_flexion_R": 33,
+        "neck_flexion": -16
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R"],
+        "secondary": ["gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the left foot light.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 46,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 102,
+        "knee_flexion_L": 16,
+        "knee_flexion_R": 99,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 26,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "pelvis_anterior_tilt": 29,
+        "shoulder_flexion_L": 33,
+        "shoulder_flexion_R": 33,
+        "neck_flexion": -16
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R"],
+        "secondary": ["gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Rise through the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 21,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 14,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R"],
+        "secondary": ["gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "standing-stick-thoracic-opener",
+  "name": "Standing Thoracic Opener with Stick",
+  "description": "Hold an upright pole at shoulder height in a wide stance. Hinge back and turn the rib cage away from the hand.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "pole",
+      "id": "pole",
+      "position_m": [-0.487, -0.427, 0],
+      "size_m": [0.028, 0.028, 1.73]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_R",
+      "surface": "pole",
+      "contact": "grip",
+      "offset_m": [0, 0, 1.29]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["pole"],
+  "focus": ["shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["standing-stick-thoracic-opener"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R"],
+    "secondary": ["deltoid_R", "latissimus_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hold an upright pole at shoulder height in a wide stance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -15,
+        "shoulder_abduction_R": 48,
+        "elbow_flexion_L": 112,
+        "elbow_flexion_R": 8,
+        "shoulder_flexion_R": 54,
+        "hand_grip_R": 75,
+        "shoulder_flexion_L": 18
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["deltoid_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Hinge and turn",
+      "cue": "Hinge back and turn the rib cage away from the hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 42,
+        "hip_flexion_R": 42,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -15,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 112,
+        "elbow_flexion_R": 8,
+        "shoulder_flexion_R": 56,
+        "hand_grip_R": 75,
+        "shoulder_flexion_L": 18,
+        "pelvis_anterior_tilt": 35,
+        "spine_rotation_left": 17
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["deltoid_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the supporting arm long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 42,
+        "hip_flexion_R": 42,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -15,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 112,
+        "elbow_flexion_R": 8,
+        "shoulder_flexion_R": 56,
+        "hand_grip_R": 75,
+        "shoulder_flexion_L": 18,
+        "pelvis_anterior_tilt": 35,
+        "spine_rotation_left": 17
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["deltoid_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Return to a tall stance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -15,
+        "shoulder_abduction_R": 48,
+        "elbow_flexion_L": 112,
+        "elbow_flexion_R": 8,
+        "shoulder_flexion_R": 54,
+        "hand_grip_R": 75,
+        "shoulder_flexion_L": 18
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["deltoid_R", "latissimus_R"]
+      }
+    }
+  ]
+}
