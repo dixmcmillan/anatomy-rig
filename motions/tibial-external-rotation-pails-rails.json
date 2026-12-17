@@ -1,0 +1,247 @@
+{
+  "id": "tibial-external-rotation-pails-rails",
+  "name": "Tibial External Rotation PAILs/RAILs",
+  "description": "Use the right hand to guide the upper shin outward over a resting heel. Keep the thigh still.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "floor",
+  "floor_pins": [
+    "sit_bones",
+    "heel_R",
+    "heel_L"
+  ],
+  "self_pins": [
+    {
+      "effector": "hand_R",
+      "target": "shin_R",
+      "mode": "palm",
+      "offset_m": [
+        -0.04,
+        0,
+        0.09
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "knee"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "tibia",
+    "seated",
+    "external-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "hamstrings_R"
+    ],
+    "secondary": [
+      "tibialis_anterior_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Sit on the floor with the right knee bent, heel down and toes up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 14,
+        "thoracic_flexion": 10,
+        "hip_flexion_R": 114,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": 26,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 26,
+        "knee_flexion_L": 8,
+        "shoulder_abduction_L": 24,
+        "shoulder_flexion_L": 12,
+        "elbow_flexion_L": 44,
+        "shoulder_flexion_R": 32,
+        "elbow_flexion_R": 65
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Guide the shin outward below the knee. Keep the thigh facing ahead.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 14,
+        "thoracic_flexion": 10,
+        "hip_flexion_R": 114,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": 26,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 26,
+        "knee_flexion_L": 8,
+        "shoulder_abduction_L": 24,
+        "shoulder_flexion_L": 12,
+        "elbow_flexion_L": 44,
+        "shoulder_flexion_R": 32,
+        "elbow_flexion_R": 65,
+        "tibial_external_rotation_R": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Turn the shin inward against the hand without rolling the ankle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 14,
+        "thoracic_flexion": 10,
+        "hip_flexion_R": 114,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": 26,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 26,
+        "knee_flexion_L": 8,
+        "shoulder_abduction_L": 24,
+        "shoulder_flexion_L": 12,
+        "elbow_flexion_L": 44,
+        "shoulder_flexion_R": 32,
+        "elbow_flexion_R": 65,
+        "tibial_external_rotation_R": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Try to rotate outward as the grip lightens.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 14,
+        "thoracic_flexion": 10,
+        "hip_flexion_R": 114,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": 26,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 26,
+        "knee_flexion_L": 8,
+        "shoulder_abduction_L": 24,
+        "shoulder_flexion_L": 12,
+        "elbow_flexion_L": 44,
+        "shoulder_flexion_R": 32,
+        "elbow_flexion_R": 65,
+        "tibial_external_rotation_R": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Let the lower leg unwind over the heel.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 14,
+        "thoracic_flexion": 10,
+        "hip_flexion_R": 114,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": 26,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 26,
+        "knee_flexion_L": 8,
+        "shoulder_abduction_L": 24,
+        "shoulder_flexion_L": 12,
+        "elbow_flexion_L": 44,
+        "shoulder_flexion_R": 32,
+        "elbow_flexion_R": 65,
+        "tibial_external_rotation_R": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Sit on the floor with the right knee bent, heel down and toes up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "lumbar_flexion": 14,
+        "thoracic_flexion": 10,
+        "hip_flexion_R": 114,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": 26,
+        "hip_flexion_L": 98,
+        "hip_abduction_L": 26,
+        "knee_flexion_L": 8,
+        "shoulder_abduction_L": 24,
+        "shoulder_flexion_L": 12,
+        "elbow_flexion_L": 44,
+        "shoulder_flexion_R": 32,
+        "elbow_flexion_R": 65
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    }
+  ]
+}

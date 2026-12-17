@@ -1,0 +1,240 @@
+{
+  "id": "wrist-extension-passive-range-hold",
+  "name": "Wrist Extension Passive Range Hold",
+  "description": "Use the left hand to set right wrist extension, withdraw the support and keep the knuckles high.",
+  "fps": 24,
+  "duration_s": 7.0,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "wrist",
+    "extension",
+    "passive-range-hold"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "biceps_R"
+    ],
+    "secondary": [
+      "forearm_flexors_L",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Support",
+      "cue": "Place the left hand under the right palm.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hand_R",
+          "mode": "touch",
+          "offset_m": [
+            0.026,
+            0,
+            0
+          ]
+        }
+      ],
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Guide",
+      "cue": "Lift the right knuckles with help from below.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hand_R",
+          "mode": "touch",
+          "offset_m": [
+            0.026,
+            0,
+            0
+          ]
+        }
+      ],
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": -54
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Withdraw",
+      "cue": "Move the left hand away while the right wrist stays extended.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": -54
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Hold",
+      "cue": "Keep the right elbow at the ribs and the fingers long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": -54
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Lower",
+      "cue": "Lower the hand slowly until the wrist is straight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7.0,
+      "label": "Rejoin",
+      "cue": "Bring the supporting palm back under the hand.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hand_R",
+          "mode": "touch",
+          "offset_m": [
+            0.026,
+            0,
+            0
+          ]
+        }
+      ],
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

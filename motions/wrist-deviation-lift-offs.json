@@ -1,0 +1,268 @@
+{
+  "id": "wrist-deviation-lift-offs",
+  "name": "Radial and Ulnar Deviation Lift-Offs",
+  "description": "Use the left hand as a light stop on each side of the right hand and lift away toward the opposite edge.",
+  "fps": 24,
+  "duration_s": 7.0,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "wrist",
+    "radial-deviation",
+    "ulnar-deviation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_R"
+    ],
+    "secondary": [
+      "biceps_R",
+      "forearm_flexors_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Little finger support",
+      "cue": "Rest the little finger edge against the left hand.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hand_R",
+          "mode": "touch",
+          "offset_m": [
+            0,
+            0.065,
+            0
+          ]
+        }
+      ],
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Radial lift",
+      "cue": "Lift off toward the thumb with the palm facing down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_radial_deviation_R": 22
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Pause",
+      "cue": "Hold the thumb side clear without turning the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_radial_deviation_R": 22
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Change sides",
+      "cue": "Return to center and place the support at the thumb edge.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hand_R",
+          "mode": "touch",
+          "offset_m": [
+            0,
+            -0.065,
+            0
+          ]
+        }
+      ],
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Ulnar lift",
+      "cue": "Lead away from the support with the little finger.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_radial_deviation_R": -29
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Pause",
+      "cue": "Hold the new angle with the fingers straight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_radial_deviation_R": -29
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 7.0,
+      "label": "Reset",
+      "cue": "Replace the support beside the little finger.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hand_R",
+          "mode": "touch",
+          "offset_m": [
+            0,
+            0.065,
+            0
+          ]
+        }
+      ],
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

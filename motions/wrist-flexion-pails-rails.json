@@ -1,0 +1,219 @@
+{
+  "id": "wrist-flexion-pails-rails",
+  "name": "Assisted Wrist Flexion PAILs/RAILs",
+  "description": "Guide the right knuckles down with the left hand as the right forearm stays level.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "hand_R",
+      "mode": "touch",
+      "offset_m": [
+        -0.056,
+        0,
+        0
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "wrist",
+    "flexion",
+    "assisted"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_R"
+    ],
+    "secondary": [
+      "biceps_R",
+      "forearm_flexors_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Hold the forearm palm down and cover the back of the right hand with the left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Fold the hand gently toward the palm side of the forearm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Try to raise the knuckles against the guiding hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Draw the palm closer to the forearm without curling the fingers.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Reduce the effort and ease the hand back in line.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": 59
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Hold the forearm palm down and cover the back of the right hand with the left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 88,
+        "shoulder_external_rotation_R": -48,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 7,
+        "wrist_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    }
+  ]
+}

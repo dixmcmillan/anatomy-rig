@@ -1,0 +1,269 @@
+{
+  "id": "kneeling-knee-flexion-pails-rails",
+  "name": "Kneeling Knee Flexion PAILs/RAILs",
+  "description": "Ease the hips toward the heels over both planted shins and alternate efforts to straighten and bend the knees.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "knee"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "kneeling",
+    "knee-flexion"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R",
+      "hamstrings_L",
+      "hamstrings_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Kneel with the shins parallel and arms reaching forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_flexion_L": 37,
+        "hip_flexion_R": 37,
+        "knee_flexion_L": 119,
+        "knee_flexion_R": 119,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Sit back until the front of the thighs lengthens.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_flexion_L": 72,
+        "hip_flexion_R": 72,
+        "knee_flexion_L": 145,
+        "knee_flexion_R": 145,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "lumbar_flexion": -8
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Push the shins down as if rising into tall kneeling.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_flexion_L": 72,
+        "hip_flexion_R": 72,
+        "knee_flexion_L": 145,
+        "knee_flexion_R": 145,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "lumbar_flexion": -8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Try to pull the heels closer to the hips while keeping the feet down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_flexion_L": 72,
+        "hip_flexion_R": 72,
+        "knee_flexion_L": 145,
+        "knee_flexion_R": 145,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "lumbar_flexion": -8
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Release the pull and bring the hips forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_flexion_L": 72,
+        "hip_flexion_R": 72,
+        "knee_flexion_L": 145,
+        "knee_flexion_R": 145,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "lumbar_flexion": -8
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Kneel with the shins parallel and arms reaching forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_flexion_L": 37,
+        "hip_flexion_R": 37,
+        "knee_flexion_L": 119,
+        "knee_flexion_R": 119,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
