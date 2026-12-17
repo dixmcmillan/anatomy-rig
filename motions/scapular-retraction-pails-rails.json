@@ -1,0 +1,242 @@
+{
+  "id": "scapular-retraction-pails-rails",
+  "name": "Wall Scapular Retraction PAILs/RAILs",
+  "description": "Stand with the elbows braced behind the ribs against a wall and draw the shoulder blades toward one another.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        0.2,
+        0
+      ],
+      "size_m": [
+        1.5,
+        0.08,
+        2
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "elbow_L",
+      "surface": "wall",
+      "contact": "elbow"
+    },
+    {
+      "effector": "elbow_R",
+      "surface": "wall",
+      "contact": "elbow"
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "wall"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "wall",
+    "scapula",
+    "retraction"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L",
+      "deltoid_R",
+      "serratus_L",
+      "serratus_R"
+    ],
+    "secondary": [
+      "latissimus_L",
+      "latissimus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Stand with the back to the wall and elbows bent.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "shoulder_flexion_L": -13,
+        "shoulder_flexion_R": -13
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Bring the shoulder blades together while the elbows stay on the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "shoulder_flexion_L": -13,
+        "shoulder_flexion_R": -13,
+        "clavicle_protraction_L": -17,
+        "clavicle_protraction_R": -17,
+        "scapula_protraction_L": -14,
+        "scapula_protraction_R": -14
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Try to spread the shoulder blades without losing elbow contact.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "shoulder_flexion_L": -13,
+        "shoulder_flexion_R": -13,
+        "clavicle_protraction_L": -17,
+        "clavicle_protraction_R": -17,
+        "scapula_protraction_L": -14,
+        "scapula_protraction_R": -14
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Press the elbows backward and draw the blades together.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "shoulder_flexion_L": -13,
+        "shoulder_flexion_R": -13,
+        "clavicle_protraction_L": -17,
+        "clavicle_protraction_R": -17,
+        "scapula_protraction_L": -14,
+        "scapula_protraction_R": -14
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "latissimus_L",
+          "latissimus_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Reduce the pressure and let the blades widen.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "shoulder_flexion_L": -13,
+        "shoulder_flexion_R": -13,
+        "clavicle_protraction_L": -17,
+        "clavicle_protraction_R": -17,
+        "scapula_protraction_L": -14,
+        "scapula_protraction_R": -14
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Stand with the back to the wall and elbows bent.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "shoulder_flexion_L": -13,
+        "shoulder_flexion_R": -13
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

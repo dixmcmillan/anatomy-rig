@@ -1,0 +1,268 @@
+{
+  "id": "scapular-protraction-pails-rails",
+  "name": "Quadruped Scapular Protraction PAILs/RAILs",
+  "description": "Press the floor away to spread the shoulder blades and alternate efforts to narrow and widen them.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_L",
+    "shin_R",
+    "hand_L",
+    "hand_R"
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "quadruped",
+    "scapula",
+    "protraction"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "serratus_L",
+      "serratus_R"
+    ],
+    "secondary": [
+      "erector_spinae",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Set the hands beneath the shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Spread the shoulder blades while keeping the elbows steady.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": -3,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "scapula_protraction_L": 18,
+        "scapula_protraction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Try to draw the shoulder blades together against the floor support.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": -3,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "scapula_protraction_L": 18,
+        "scapula_protraction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Press both palms down and reach the upper back away from the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": -3,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "scapula_protraction_L": 18,
+        "scapula_protraction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Let the chest settle back between the arms.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": -3,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "scapula_protraction_L": 18,
+        "scapula_protraction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Set the hands beneath the shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    }
+  ]
+}

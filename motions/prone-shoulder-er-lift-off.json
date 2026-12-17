@@ -1,0 +1,199 @@
+{
+  "id": "prone-shoulder-er-lift-off",
+  "name": "Prone Shoulder External Rotation Lift-Off",
+  "description": "Raise the right hand above the floor in a goalpost position with the upper arm supported.",
+  "fps": 24,
+  "duration_s": 5.0,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "id": "yoga_block",
+      "kind": "yoga_block",
+      "position_m": [
+        -0.41,
+        -0.53,
+        0
+      ],
+      "size_m": [
+        0.14,
+        0.13,
+        0.119
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "yoga_block"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "prone",
+    "external-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R"
+    ],
+    "secondary": [
+      "trapezius_upper_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Lie face down with the right elbow on a block and both hands pointing forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": -6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_abduction_L": 90,
+        "shoulder_abduction_R": 90,
+        "shoulder_external_rotation_L": 60,
+        "shoulder_external_rotation_R": 60,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lift off",
+      "cue": "Rotate the right upper arm to lift the forearm.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": -6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_abduction_L": 90,
+        "shoulder_abduction_R": 90,
+        "shoulder_external_rotation_L": 60,
+        "shoulder_external_rotation_R": 92,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "trapezius_upper_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Hold",
+      "cue": "Keep the elbow low and the wrist straight.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": -6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_abduction_L": 90,
+        "shoulder_abduction_R": 90,
+        "shoulder_external_rotation_L": 60,
+        "shoulder_external_rotation_R": 92,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "trapezius_upper_R"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Lower",
+      "cue": "Lower until the hand returns beside the head.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": -6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_abduction_L": 90,
+        "shoulder_abduction_R": 90,
+        "shoulder_external_rotation_L": 60,
+        "shoulder_external_rotation_R": 60,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    }
+  ]
+}

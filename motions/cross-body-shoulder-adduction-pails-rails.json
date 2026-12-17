@@ -1,0 +1,208 @@
+{
+  "id": "cross-body-shoulder-adduction-pails-rails",
+  "name": "Cross-Body Shoulder Adduction PAILs/RAILs",
+  "description": "Guide the right arm across the chest with the opposite hand and keep both shoulders level.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "forearm_R",
+      "mode": "palm",
+      "offset_m": [
+        0.015,
+        0,
+        0.065
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "horizontal-adduction",
+    "cross-body"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R",
+      "pectoralis_R"
+    ],
+    "secondary": [
+      "deltoid_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Cup the right forearm near the elbow with the left hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": -14,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 25,
+        "shoulder_flexion_R": 83,
+        "shoulder_external_rotation_R": -25,
+        "shoulder_flexion_L": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Guide the upper arm across the chest until the back of the shoulder lengthens.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": -42,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 25,
+        "shoulder_flexion_R": 83,
+        "shoulder_external_rotation_R": -25,
+        "shoulder_flexion_L": 45,
+        "clavicle_protraction_R": 10,
+        "scapula_protraction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Try to move the right arm outward against the left hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": -42,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 25,
+        "shoulder_flexion_R": 83,
+        "shoulder_external_rotation_R": -25,
+        "shoulder_flexion_L": 45,
+        "clavicle_protraction_R": 10,
+        "scapula_protraction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Draw the arm across the chest as the left hand yields.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": -42,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 25,
+        "shoulder_flexion_R": 83,
+        "shoulder_external_rotation_R": -25,
+        "shoulder_flexion_L": 45,
+        "clavicle_protraction_R": 10,
+        "scapula_protraction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Soften the grip and guide the arm away from the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": -42,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 25,
+        "shoulder_flexion_R": 83,
+        "shoulder_external_rotation_R": -25,
+        "shoulder_flexion_L": 45,
+        "clavicle_protraction_R": 10,
+        "scapula_protraction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_L"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Cup the right forearm near the elbow with the left hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": -14,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 25,
+        "shoulder_flexion_R": 83,
+        "shoulder_external_rotation_R": -25,
+        "shoulder_flexion_L": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_L"
+        ]
+      }
+    }
+  ]
+}
