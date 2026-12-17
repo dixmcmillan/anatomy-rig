@@ -1,0 +1,170 @@
+{
+  "id": "suspension-snow-angels",
+  "name": "Suspension Snow Angels",
+  "description": "From an upright stance the hands trace broad arcs between the hips and overhead.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "prop": "trx",
+  "category": "mobility",
+  "equipment": ["trx"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["suspension", "rear-anchor"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 6.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Low",
+      "cue": "Stand just in front of the straps with the handles beside the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_external_rotation_L": 26,
+        "shoulder_external_rotation_R": 26
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Spread",
+      "cue": "Open the arms wide to a T.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 81,
+        "shoulder_abduction_R": 81,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_external_rotation_L": 26,
+        "shoulder_external_rotation_R": 26,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.1,
+      "label": "Overhead",
+      "cue": "Continue the arc until the hands are overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 166,
+        "shoulder_abduction_R": 166,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_external_rotation_L": 26,
+        "shoulder_external_rotation_R": 26,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4,
+        "clavicle_elevation_L": 9,
+        "clavicle_elevation_R": 9
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Sweep down",
+      "cue": "Reverse the arc at the same speed.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 81,
+        "shoulder_abduction_R": 81,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_external_rotation_L": 26,
+        "shoulder_external_rotation_R": 26,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 6.3,
+      "label": "Reset",
+      "cue": "Finish with both hands beside the thighs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_external_rotation_L": 26,
+        "shoulder_external_rotation_R": 26
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

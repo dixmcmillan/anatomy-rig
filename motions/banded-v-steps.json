@@ -1,0 +1,249 @@
+{
+  "id": "banded-v-steps",
+  "name": "Banded V-Steps",
+  "description": "A low diagonal step opens the band before returning along the same path.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ],
+  "category": "locomotion",
+  "equipment": ["thigh_band"],
+  "focus": ["hip", "knee"],
+  "difficulty": "foundational",
+  "tags": ["banded-v-steps"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+  },
+  "duration_s": 6.1,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Set a band above the knees and hold a shallow squat.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 1,
+        "hip_abduction_R": 1,
+        "hip_flexion_L": 46,
+        "hip_flexion_R": 46,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 23
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 0.85,
+      "label": "Step right",
+      "cue": "Step diagonally back to the right.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 1,
+        "hip_abduction_R": 21,
+        "hip_flexion_L": 46,
+        "hip_flexion_R": 19,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 36,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 29,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 23
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.135, 0.1, 0]
+    },
+    {
+      "t": 2.05,
+      "label": "Load",
+      "cue": "Sit the hips back and keep the knees tracking over the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "hip_flexion_L": 59,
+        "hip_flexion_R": 28,
+        "knee_flexion_L": 53,
+        "knee_flexion_R": 53,
+        "ankle_dorsiflexion_L": 21,
+        "ankle_dorsiflexion_R": 21,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 29
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.18, 0.1, 0]
+    },
+    {
+      "t": 3.05,
+      "label": "Gather",
+      "cue": "Bring the left foot toward the right without losing balance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 1,
+        "hip_abduction_R": 1,
+        "hip_flexion_L": 46,
+        "hip_flexion_R": 46,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 23
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.32, 0.2, 0]
+    },
+    {
+      "t": 3.95,
+      "label": "Step left",
+      "cue": "Reverse the path with the left foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 21,
+        "hip_abduction_R": 1,
+        "hip_flexion_L": 19,
+        "hip_flexion_R": 46,
+        "knee_flexion_L": 36,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 29,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 23
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.18, 0.1, 0]
+    },
+    {
+      "t": 5.1,
+      "label": "Load left",
+      "cue": "Shift the weight into the left leg.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "hip_flexion_L": 28,
+        "hip_flexion_R": 59,
+        "knee_flexion_L": 53,
+        "knee_flexion_R": 53,
+        "ankle_dorsiflexion_L": 21,
+        "ankle_dorsiflexion_R": 21,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 29
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      },
+      "pelvis_offset_m": [-0.14, 0.1, 0]
+    },
+    {
+      "t": 6.1,
+      "label": "Reset",
+      "cue": "Bring the right foot back to center.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 1,
+        "hip_abduction_R": 1,
+        "hip_flexion_L": 46,
+        "hip_flexion_R": 46,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 23
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+      }
+    }
+  ]
+}

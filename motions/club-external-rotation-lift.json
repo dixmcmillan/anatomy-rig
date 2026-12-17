@@ -1,0 +1,156 @@
+{
+  "id": "club-external-rotation-lift",
+  "name": "Indian Club External Rotation and Abduction",
+  "description": "A bent-elbow shoulder rotation flows into a lateral elbow lift.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "indian_club",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["indian_club"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["club-external-rotation-lift"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["biceps_R", "forearm_flexors_R"]
+  },
+  "duration_s": 5.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Balance",
+      "cue": "Set the right elbow beside the ribs with the club upright.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Open",
+      "cue": "Turn the forearm outward without moving the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": 63
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Lift",
+      "cue": "Raise the elbow out to the side while maintaining the bend.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": 70,
+        "forearm_pronation_R": 26
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Lower",
+      "cue": "Bring the elbow back beside the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": 63
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Reset",
+      "cue": "Rotate the club back toward the front.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["biceps_R", "forearm_flexors_R"]
+      }
+    }
+  ]
+}

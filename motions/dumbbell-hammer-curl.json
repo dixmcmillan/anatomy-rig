@@ -1,0 +1,135 @@
+{
+  "id": "dumbbell-hammer-curl",
+  "name": "Dumbbell Hammer Curl",
+  "description": "Stand with the palms facing each other. Bend both elbows and keep the thumbs on top.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["upper_pull", "hand_wrist"],
+  "difficulty": "foundational",
+  "tags": ["dumbbell-hammer-curl"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["biceps_L", "biceps_R", "forearm_flexors_L", "forearm_flexors_R"],
+    "secondary": ["deltoid_L", "deltoid_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Stand with the palms facing each other.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R", "forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Curl",
+      "cue": "Bend both elbows and keep the thumbs on top.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 122,
+        "elbow_flexion_R": 122,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R", "forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep both elbows beside the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 122,
+        "elbow_flexion_R": 122,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R", "forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lower the weights beside the thighs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["biceps_L", "biceps_R", "forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

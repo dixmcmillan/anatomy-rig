@@ -1,0 +1,144 @@
+{
+  "id": "half-kneeling-ball-hip-flexor-stretch",
+  "name": "Stability Ball Hip Flexor Stretch",
+  "description": "Kneel on the right knee with the ball ahead and the left foot wide. Tuck the pelvis and press the ball forward while shifting onto the front foot.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "shin_R"],
+  "apparatus": [
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [0, -0.784, 0],
+      "size_m": [1.5, 0.06, 2.1]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "stability_ball",
+      "attach": "between_hands"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["stability_ball"],
+  "focus": ["hip", "core"],
+  "difficulty": "foundational",
+  "tags": ["half-kneeling-ball-hip-flexor-stretch"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_R"],
+    "secondary": ["abdominals"]
+  },
+  "duration_s": 5.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Kneel on the right knee with the ball ahead and the left foot wide.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 26,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 29,
+        "elbow_flexion_R": 29
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Shift",
+      "cue": "Tuck the pelvis and press the ball forward while shifting onto the front foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 82,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -18,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 26,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 61,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "pelvis_anterior_tilt": -8,
+        "lumbar_flexion": 7
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Hold",
+      "cue": "Keep the back hip extended and the ribs stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 82,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -18,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 26,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 61,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "pelvis_anterior_tilt": -8,
+        "lumbar_flexion": 7
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Reset",
+      "cue": "Move the hips back over the right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 26,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 29,
+        "elbow_flexion_R": 29
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    }
+  ]
+}

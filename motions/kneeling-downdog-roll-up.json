@@ -1,0 +1,214 @@
+{
+  "id": "kneeling-downdog-roll-up",
+  "name": "Kneeling Down Dog to Vertical Roll-Up",
+  "description": "A rounded spine uncurls from hands and knees to tall kneeling with the hands pulling apart.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R"],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "between_hands"
+    }
+  ],
+  "category": "articulation",
+  "equipment": ["resistance_band"],
+  "focus": ["core", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["kneeling-downdog-roll-up"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals", "erector_spinae"],
+    "secondary": ["serratus_L", "serratus_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+  },
+  "duration_s": 6.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Fold",
+      "cue": "Keep outward tension on the loop with both hands down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 111,
+        "knee_flexion_R": 111,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -42,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "pelvis_anterior_tilt": 88,
+        "lumbar_flexion": 6,
+        "hip_flexion_L": 103,
+        "hip_flexion_R": 103,
+        "shoulder_flexion_L": 139,
+        "shoulder_flexion_R": 139,
+        "elbow_flexion_L": 21,
+        "elbow_flexion_R": 21,
+        "wrist_flexion_L": -71,
+        "wrist_flexion_R": -71
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Round",
+      "cue": "Draw the ribs up and tuck the head as the hands lift.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -42,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "pelvis_anterior_tilt": 58,
+        "lumbar_flexion": 20,
+        "thoracic_flexion": 17,
+        "neck_flexion": 23,
+        "hip_flexion_L": 70,
+        "hip_flexion_R": 70,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 55,
+        "elbow_flexion_R": 55,
+        "wrist_flexion_L": -42,
+        "wrist_flexion_R": -42
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Stack",
+      "cue": "Bring the hips over the knees and unroll the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -42,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "pelvis_anterior_tilt": 3,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Stand tall",
+      "cue": "Squeeze the hips and lift the crown of the head.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -42,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "pelvis_anterior_tilt": 3,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 4.9,
+      "label": "Curl",
+      "cue": "Roll forward one region at a time.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -42,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "pelvis_anterior_tilt": 58,
+        "lumbar_flexion": 20,
+        "thoracic_flexion": 17,
+        "neck_flexion": 23,
+        "hip_flexion_L": 70,
+        "hip_flexion_R": 70,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 55,
+        "elbow_flexion_R": 55,
+        "wrist_flexion_L": -42,
+        "wrist_flexion_R": -42
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 6.3,
+      "label": "Reset",
+      "cue": "Place the hands down again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_L": 111,
+        "knee_flexion_R": 111,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -42,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "pelvis_anterior_tilt": 88,
+        "lumbar_flexion": 6,
+        "hip_flexion_L": 103,
+        "hip_flexion_R": 103,
+        "shoulder_flexion_L": 139,
+        "shoulder_flexion_R": 139,
+        "elbow_flexion_L": 21,
+        "elbow_flexion_R": 21,
+        "wrist_flexion_L": -71,
+        "wrist_flexion_R": -71
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    }
+  ]
+}

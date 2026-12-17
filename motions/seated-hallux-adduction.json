@@ -1,0 +1,147 @@
+{
+  "id": "seated-hallux-adduction",
+  "name": "Seated Big Toe Adduction against a Band",
+  "description": "A light loop around the big toes resists the return toward the second toes.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "between_toes"
+    }
+  ],
+  "category": "articulation",
+  "equipment": ["bench", "toe_band"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["foot-detail", "hallux"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["foot_intrinsics_L", "foot_intrinsics_R"],
+    "secondary": ["calves_L", "calves_R"]
+  },
+  "duration_s": 4.7,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Spread",
+      "cue": "Separate the feet to draw both big toes toward the space between the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 35,
+        "toe_1_abduction_L": -20,
+        "toe_1_abduction_R": -20
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R"],
+        "secondary": ["calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Adduct",
+      "cue": "Bring each big toe toward its neighboring toe against the band.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 35,
+        "foot_arch_dome_L": 4,
+        "foot_arch_dome_R": 4
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R"],
+        "secondary": ["calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Sustain",
+      "cue": "Keep the toes long and hold the tension.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 35,
+        "foot_arch_dome_L": 4,
+        "foot_arch_dome_R": 4
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R"],
+        "secondary": ["calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Reset",
+      "cue": "Let the loop guide the big toes apart from their neighbors.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 35,
+        "toe_1_abduction_L": -20,
+        "toe_1_abduction_R": -20
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R"],
+        "secondary": ["calves_L", "calves_R"]
+      }
+    }
+  ]
+}

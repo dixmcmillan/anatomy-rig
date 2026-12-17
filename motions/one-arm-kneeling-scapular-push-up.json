@@ -1,0 +1,169 @@
+{
+  "id": "one-arm-kneeling-scapular-push-up",
+  "name": "One-Arm Kneeling Scapular Push-Up",
+  "description": "Set the left palm on a block and tuck the other arm against the ribs. Press the support away and spread the left shoulder blade without bending the elbow.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R"],
+  "apparatus": [
+    {
+      "kind": "yoga_block",
+      "id": "pad",
+      "position_m": [0.22, -0.66, 0],
+      "size_m": [0.15, 0.22, 0.115]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "pad",
+      "contact": "palm"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["yoga_block"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["one-arm-kneeling-scapular-push-up"],
+  "recommended_views": ["side_left", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["serratus_L"],
+    "secondary": ["abdominals", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Set the left palm on a block and tuck the other arm against the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 84,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 15,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -14,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_R": -38,
+        "clavicle_protraction_L": -9,
+        "scapula_protraction_L": -8
+      },
+      "active_muscles": {
+        "primary": ["serratus_L"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Protract",
+      "cue": "Press the support away and spread the left shoulder blade without bending the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 79,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 13,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 15,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -14,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_R": -38,
+        "clavicle_protraction_L": 16,
+        "scapula_protraction_L": 14
+      },
+      "active_muscles": {
+        "primary": ["serratus_L"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Stay tall over the supporting arm.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 79,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 13,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 15,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -14,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_R": -38,
+        "clavicle_protraction_L": 16,
+        "scapula_protraction_L": 14
+      },
+      "active_muscles": {
+        "primary": ["serratus_L"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Let the chest sink slightly between the shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 84,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 15,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -14,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_R": -38,
+        "clavicle_protraction_L": -9,
+        "scapula_protraction_L": -8
+      },
+      "active_muscles": {
+        "primary": ["serratus_L"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

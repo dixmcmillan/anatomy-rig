@@ -1,0 +1,150 @@
+{
+  "id": "suspension-overhead-push-up",
+  "name": "Suspension Overhead Push-Up",
+  "description": "Face away from the high anchor and lean forward with bent elbows beside the chest. Press the handles in a rising arc until the arms are overhead.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "prop": "trx",
+  "category": "strength",
+  "equipment": ["trx"],
+  "focus": ["upper_push", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["suspension", "rear-anchor"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+    "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R", "abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Face away from the high anchor and lean forward with bent elbows beside the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 97,
+        "elbow_flexion_R": 97,
+        "shoulder_abduction_L": 54,
+        "shoulder_abduction_R": 54,
+        "pelvis_anterior_tilt": 28,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": 28,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 28,
+        "shoulder_flexion_R": 28,
+        "shoulder_external_rotation_L": 66,
+        "shoulder_external_rotation_R": 66,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Press",
+      "cue": "Press the handles in a rising arc until the arms are overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "pelvis_anterior_tilt": 13,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": 13,
+        "ankle_dorsiflexion_R": 13,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 155,
+        "shoulder_flexion_R": 155,
+        "shoulder_external_rotation_L": 27,
+        "shoulder_external_rotation_R": 27,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Maintain a straight line through the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "pelvis_anterior_tilt": 13,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": 13,
+        "ankle_dorsiflexion_R": 13,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 155,
+        "shoulder_flexion_R": 155,
+        "shoulder_external_rotation_L": 27,
+        "shoulder_external_rotation_R": 27,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Open the arms and bend the elbows back to chest level.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 97,
+        "elbow_flexion_R": 97,
+        "shoulder_abduction_L": 54,
+        "shoulder_abduction_R": 54,
+        "pelvis_anterior_tilt": 28,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": 28,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 28,
+        "shoulder_flexion_R": 28,
+        "shoulder_external_rotation_L": 66,
+        "shoulder_external_rotation_R": 66,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    }
+  ]
+}

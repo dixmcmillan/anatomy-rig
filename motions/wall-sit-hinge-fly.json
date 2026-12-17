@@ -1,0 +1,157 @@
+{
+  "id": "wall-sit-hinge-fly",
+  "name": "Wall Sit Hinge Flies",
+  "description": "Hold a wall sit with a band around the thighs and weights out front. Hinge forward and open the arms into a wide fly.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [0, 0.531, 0],
+      "size_m": [1.5, 0.06, 2.1]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    },
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["wall", "dumbbell", "thigh_band"],
+  "focus": ["shoulder", "hip"],
+  "difficulty": "foundational",
+  "tags": ["wall-sit-hinge-fly"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hold a wall sit with a band around the thighs and weights out front.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 3,
+        "hip_flexion_L": 88,
+        "hip_flexion_R": 88,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 71,
+        "hand_grip_R": 71
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Open",
+      "cue": "Hinge forward and open the arms into a wide fly.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "hip_flexion_L": 119,
+        "hip_flexion_R": 119,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 27,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 68,
+        "shoulder_abduction_R": 68,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 71,
+        "hand_grip_R": 71,
+        "neck_flexion": -16
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Maintain the outward pressure above the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "hip_flexion_L": 119,
+        "hip_flexion_R": 119,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 27,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 68,
+        "shoulder_abduction_R": 68,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 71,
+        "hand_grip_R": 71,
+        "neck_flexion": -16
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Close the arms as the back returns to the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 3,
+        "hip_flexion_L": 88,
+        "hip_flexion_R": 88,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 71,
+        "hand_grip_R": 71
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

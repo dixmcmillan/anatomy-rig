@@ -1,0 +1,169 @@
+{
+  "id": "alternating-leg-lifts",
+  "name": "Alternating Bent-Knee Leg Lifts",
+  "description": "Lie back with bent knees and reach both arms overhead. Bring the right knee over the hip without lifting the opposite heel.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["core", "hip"],
+  "difficulty": "foundational",
+  "tags": ["alternating-leg-lifts"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["obliques_L", "obliques_R"]
+  },
+  "duration_s": 4.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Lie back with bent knees and reach both arms overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Right",
+      "cue": "Bring the right knee over the hip without lifting the opposite heel.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 93,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_L": -34
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Center",
+      "cue": "Lower the foot until it touches the mat.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Left",
+      "cue": "Bring the left knee over the hip without lifting the opposite heel.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 89,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reset",
+      "cue": "Lower the foot until it touches the mat.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

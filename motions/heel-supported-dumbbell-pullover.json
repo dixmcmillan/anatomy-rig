@@ -1,0 +1,137 @@
+{
+  "id": "heel-supported-dumbbell-pullover",
+  "name": "Heel-Supported Dumbbell Pullover",
+  "description": "Press the heels into the bench and hold two weights above the chest. Reach both arms overhead while keeping the pelvis tucked.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.595, 0],
+      "size_m": [0.78, 0.46, 0.417]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "floor", "dumbbell"],
+  "focus": ["upper_pull", "posterior_chain"],
+  "difficulty": "foundational",
+  "tags": ["heel-supported-dumbbell-pullover"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["latissimus_L", "latissimus_R", "hamstrings_L", "hamstrings_R"],
+    "secondary": ["abdominals", "pectoralis_L", "pectoralis_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Press the heels into the bench and hold two weights above the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -94,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 86,
+        "hip_flexion_R": 86,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "lumbar_flexion": -8,
+        "thoracic_flexion": 3,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals", "pectoralis_L", "pectoralis_R"]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reach overhead",
+      "cue": "Reach both arms overhead while keeping the pelvis tucked.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -94,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 153,
+        "shoulder_flexion_R": 153,
+        "shoulder_abduction_L": -7,
+        "shoulder_abduction_R": -7,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 86,
+        "hip_flexion_R": 86,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "lumbar_flexion": -8,
+        "thoracic_flexion": 3,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals", "pectoralis_L", "pectoralis_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Pull the weights back over the chest without releasing the heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -94,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 86,
+        "hip_flexion_R": 86,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "lumbar_flexion": -8,
+        "thoracic_flexion": 3,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals", "pectoralis_L", "pectoralis_R"]
+      }
+    }
+  ]
+}

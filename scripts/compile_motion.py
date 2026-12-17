@@ -1111,6 +1111,9 @@ APPARATUS_DEFAULTS: dict[str, dict] = {
     "bar": {"size": [1.30, 0.032, 0.032], "pos": [0.0, -0.05, 2.18]},
     "slant_board": {"size": [0.46, 0.40, 0.16], "pos": [0.0, 0.0, 0.0]},
     "yoga_block": {"size": [0.23, 0.15, 0.09], "pos": [0.0, 0.0, 0.0]},
+    "stability_ball": {"size": [0.6, 0.6, 0.6], "pos": [0.0, 0.0, 0.0]},
+    "balance_dome": {"size": [0.62, 0.62, 0.23], "pos": [0.0, 0.0, 0.0]},
+    "balance_platform": {"size": [0.62, 0.62, 0.23], "pos": [0.0, 0.0, 0.0]},
     "pole": {"size": [0.028, 0.028, 1.50], "pos": [0.0, -0.35, 0.0]},
 }
 
@@ -2799,6 +2802,9 @@ def apply_pose(
     apply_patellar_glide(arm_obj, rig_schema, micro_vals)
 
     if ground_contact == "floor" and fig_obj is not None:
+        # Hip and knee correctives change the support surface in seated and
+        # supine poses. Measure the mesh that the player will actually show.
+        apply_pose_space_correctives(arm_obj, fig_obj, micro_vals)
         bpy.context.view_layer.update()
         deps = bpy.context.evaluated_depsgraph_get()
         ev_mesh = fig_obj.evaluated_get(deps).to_mesh()

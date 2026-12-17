@@ -1,0 +1,203 @@
+{
+  "id": "prone-block-swimmer",
+  "name": "Prone Yoga Block Swimmer",
+  "description": "One arm traces an arc between two blocks while the trunk rests on the mat.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "yoga_block",
+      "id": "pad",
+      "position_m": [-0.3, -1.105, 0],
+      "size_m": [0.15, 0.22, 0.04]
+    },
+    {
+      "kind": "yoga_block",
+      "id": "rear",
+      "position_m": [-0.34, 0.095, 0],
+      "size_m": [0.15, 0.22, 0.065]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["yoga_block"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["prone-block-swimmer"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["trapezius_upper_R", "triceps_R", "latissimus_R"]
+  },
+  "duration_s": 6.9,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach ahead",
+      "cue": "Start with the hand over the forward block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 87,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": 175,
+        "shoulder_external_rotation_L": 82,
+        "shoulder_external_rotation_R": 32
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "triceps_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Open",
+      "cue": "Lift clear and sweep out to shoulder level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 87,
+        "shoulder_abduction_R": 87,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -32,
+        "shoulder_external_rotation_L": 82,
+        "shoulder_external_rotation_R": 40
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "triceps_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Reach back",
+      "cue": "Rotate the upper arm inward and reach for the rear block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 87,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -17,
+        "shoulder_external_rotation_L": 82,
+        "shoulder_external_rotation_R": -57
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "triceps_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 3.7,
+      "label": "Hover",
+      "cue": "Pause just above the rear block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 87,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -17,
+        "shoulder_external_rotation_L": 82,
+        "shoulder_external_rotation_R": -57
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "triceps_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 5.3,
+      "label": "Reverse",
+      "cue": "Turn the thumb upward as the hand sweeps out.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 87,
+        "shoulder_abduction_R": 87,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -32,
+        "shoulder_external_rotation_L": 82,
+        "shoulder_external_rotation_R": 40
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "triceps_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 6.9,
+      "label": "Reset",
+      "cue": "Reach forward over the first block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 87,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": 175,
+        "shoulder_external_rotation_L": 82,
+        "shoulder_external_rotation_R": 32
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "triceps_R", "latissimus_R"]
+      }
+    }
+  ]
+}

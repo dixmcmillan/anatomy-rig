@@ -1,0 +1,191 @@
+{
+  "id": "sumo-wall-sit-hip-thrust",
+  "name": "Sumo Wall Sit to Hip Thrust",
+  "description": "A wide wall squat leads into a short loaded hip thrust.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [0, 0.531, 0],
+      "size_m": [1.5, 0.06, 2.1]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["wall", "dumbbell"],
+  "focus": ["hip", "knee"],
+  "difficulty": "foundational",
+  "tags": ["sumo-wall-sit-hip-thrust"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "gluteus_medius_L", "gluteus_medius_R"]
+  },
+  "duration_s": 6.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Stand wide against the wall and hold the weight in front.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 23,
+        "hip_abduction_R": 23,
+        "hip_external_rotation_L": 32,
+        "hip_external_rotation_R": 32,
+        "hip_flexion_L": 45,
+        "hip_flexion_R": 45,
+        "knee_flexion_L": 39,
+        "knee_flexion_R": 39,
+        "pelvis_anterior_tilt": 2,
+        "ankle_dorsiflexion_L": -5,
+        "ankle_dorsiflexion_R": -5,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Slide down",
+      "cue": "Lower along the wall with the knees over the toes.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 38,
+        "hip_abduction_R": 38,
+        "hip_external_rotation_L": 32,
+        "hip_external_rotation_R": 32,
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 83,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "pelvis_anterior_tilt": 2,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 3.1,
+      "label": "Thrust",
+      "cue": "Drive the pelvis forward as the shoulders stay against the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 38,
+        "hip_abduction_R": 38,
+        "hip_external_rotation_L": 32,
+        "hip_external_rotation_R": 32,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "knee_flexion_L": 64,
+        "knee_flexion_R": 64,
+        "pelvis_anterior_tilt": -11,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "neck_flexion": 13
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 4.3,
+      "label": "Reset hips",
+      "cue": "Settle back into the wall sit.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 38,
+        "hip_abduction_R": 38,
+        "hip_external_rotation_L": 32,
+        "hip_external_rotation_R": 32,
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 83,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "pelvis_anterior_tilt": 2,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 6.2,
+      "label": "Reset",
+      "cue": "Slide up the wall to stand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 23,
+        "hip_abduction_R": 23,
+        "hip_external_rotation_L": 32,
+        "hip_external_rotation_R": 32,
+        "hip_flexion_L": 45,
+        "hip_flexion_R": 45,
+        "knee_flexion_L": 39,
+        "knee_flexion_R": 39,
+        "pelvis_anterior_tilt": 2,
+        "ankle_dorsiflexion_L": -5,
+        "ankle_dorsiflexion_R": -5,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

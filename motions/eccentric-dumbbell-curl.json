@@ -1,0 +1,171 @@
+{
+  "id": "eccentric-dumbbell-curl",
+  "name": "Eccentric Dumbbell Curl",
+  "description": "A brief assisted curl sets up a slow one-arm lowering phase.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["upper_pull"],
+  "difficulty": "foundational",
+  "tags": ["eccentric-dumbbell-curl"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["biceps_R"],
+    "secondary": ["forearm_flexors_R"]
+  },
+  "duration_s": 6.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set the weight",
+      "cue": "Start with the right elbow bent and the weight near the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -22,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 124,
+        "hand_grip_R": 80,
+        "forearm_pronation_R": -74,
+        "shoulder_flexion_R": 8,
+        "shoulder_flexion_L": 24,
+        "shoulder_external_rotation_L": -46,
+        "forearm_pronation_L": -70
+      },
+      "active_muscles": {
+        "primary": ["biceps_R"],
+        "secondary": ["forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.7,
+      "label": "Release",
+      "cue": "Take the assisting hand away and keep the elbow close.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 124,
+        "hand_grip_R": 80,
+        "forearm_pronation_R": -74,
+        "shoulder_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": ["biceps_R"],
+        "secondary": ["forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.3,
+      "label": "Eccentric lower",
+      "cue": "Resist the weight as the right elbow slowly straightens.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_R": 80,
+        "forearm_pronation_R": -74,
+        "shoulder_flexion_R": 3
+      },
+      "active_muscles": {
+        "primary": ["biceps_R"],
+        "secondary": ["forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Assist",
+      "cue": "Bring the other palm under the weight to help raise it.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -25,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 35,
+        "hand_grip_R": 80,
+        "forearm_pronation_R": -74,
+        "shoulder_flexion_R": 7,
+        "shoulder_flexion_L": 25,
+        "shoulder_external_rotation_L": -56,
+        "forearm_pronation_L": -64
+      },
+      "active_muscles": {
+        "primary": ["biceps_R"],
+        "secondary": ["forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 6.2,
+      "label": "Reset",
+      "cue": "Use both arms to return to the top.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -22,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 124,
+        "hand_grip_R": 80,
+        "forearm_pronation_R": -74,
+        "shoulder_flexion_R": 8,
+        "shoulder_flexion_L": 24,
+        "shoulder_external_rotation_L": -46,
+        "forearm_pronation_L": -70
+      },
+      "active_muscles": {
+        "primary": ["biceps_R"],
+        "secondary": ["forearm_flexors_R"]
+      }
+    }
+  ]
+}

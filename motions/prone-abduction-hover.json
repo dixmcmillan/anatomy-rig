@@ -1,0 +1,133 @@
+{
+  "id": "prone-abduction-hover",
+  "name": "Prone Shoulder Abduction Hovers",
+  "description": "Lie face down with straight arms hovering alongside the body. Sweep the hovering arms outward into a wide T.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "equipment": ["floor"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["prone-abduction-hover"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R", "triceps_L", "triceps_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Lie face down with straight arms hovering alongside the body.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -12,
+        "shoulder_flexion_R": -12,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Sweep out",
+      "cue": "Sweep the hovering arms outward into a wide T.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 68,
+        "shoulder_abduction_R": 68,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -33,
+        "shoulder_flexion_R": -33,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the upper arms off the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 68,
+        "shoulder_abduction_R": 68,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -33,
+        "shoulder_flexion_R": -33,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Draw both hands back toward the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -12,
+        "shoulder_flexion_R": -12,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "triceps_L", "triceps_R"]
+      }
+    }
+  ]
+}

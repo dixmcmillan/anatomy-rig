@@ -1,0 +1,179 @@
+{
+  "id": "stability-ball-dead-bug",
+  "name": "Stability Ball Dead Bug",
+  "description": "Balance the ball between both hands and the knees above the abdomen. Reach the right arm back and lengthen the left leg while pressing the opposite pair into the ball.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "stability_ball",
+      "id": "stability_ball",
+      "position_m": [0, 0.213, 0.336],
+      "size_m": [0.443, 0.443, 0.443]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["stability_ball"],
+  "focus": ["core", "hip", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["stability-ball-dead-bug"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals", "obliques_L", "obliques_R"],
+    "secondary": ["quadriceps_L", "quadriceps_R", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 6.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Balance the ball between both hands and the knees above the abdomen.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 81,
+        "shoulder_flexion_R": 81,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": -17,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 37,
+        "forearm_pronation_R": 37,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Right",
+      "cue": "Reach the right arm back and lengthen the left leg while pressing the opposite pair into the ball.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 81,
+        "shoulder_flexion_R": 168,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 37,
+        "forearm_pronation_R": 37,
+        "hip_flexion_L": 15,
+        "hip_flexion_R": 93,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -5,
+        "ankle_dorsiflexion_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Center",
+      "cue": "Return the limbs without shifting the ball.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 81,
+        "shoulder_flexion_R": 81,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": -17,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 37,
+        "forearm_pronation_R": 37,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Left",
+      "cue": "Reach the left arm back and lengthen the right leg while pressing the opposite pair into the ball.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 168,
+        "shoulder_flexion_R": 81,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": -17,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 37,
+        "forearm_pronation_R": 37,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 15,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": -5
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 6.8,
+      "label": "Reset",
+      "cue": "Return the limbs without shifting the ball.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 81,
+        "shoulder_flexion_R": 81,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": -17,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 37,
+        "forearm_pronation_R": 37,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "obliques_L", "obliques_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

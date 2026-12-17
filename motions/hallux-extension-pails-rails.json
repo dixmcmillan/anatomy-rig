@@ -1,0 +1,181 @@
+{
+  "id": "hallux-extension-pails-rails",
+  "name": "Big Toe Extension PAILs and RAILs",
+  "description": "Seated end-range big toe extension with alternating downward pressure and active lift.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "toe_R"
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": ["bench", "toe_strap"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["foot-detail", "hallux"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["foot_intrinsics_R"],
+    "secondary": ["tibialis_anterior_R", "calves_R"]
+  },
+  "duration_s": 6.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set extension",
+      "cue": "Use the loop to raise the right big toe while keeping the ball of the foot down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 102,
+        "hip_flexion_R": 102,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 37,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 54,
+        "pelvis_anterior_tilt": 12,
+        "hand_grip_R": 62,
+        "toe_1_01_extension_R": 38
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "PAILs",
+      "cue": "Press the toe pad down into the loop without lowering it.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 102,
+        "hip_flexion_R": 102,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 37,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 54,
+        "pelvis_anterior_tilt": 12,
+        "hand_grip_R": 62,
+        "toe_1_01_extension_R": 38,
+        "toe_1_02_extension_R": -5
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_R"],
+        "secondary": ["calves_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "RAILs",
+      "cue": "Reverse the effort and lift the toe away from the loop.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 102,
+        "hip_flexion_R": 102,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 37,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 54,
+        "pelvis_anterior_tilt": 12,
+        "hand_grip_R": 62,
+        "toe_1_01_extension_R": 54,
+        "toe_1_02_extension_R": 5
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 5.1,
+      "label": "Hold the lift",
+      "cue": "Keep the smaller toes quiet as the big toe stays high.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 102,
+        "hip_flexion_R": 102,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 37,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 54,
+        "pelvis_anterior_tilt": 12,
+        "hand_grip_R": 62,
+        "toe_1_01_extension_R": 54,
+        "toe_1_02_extension_R": 5
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 6.6,
+      "label": "Reset",
+      "cue": "Let the loop take the weight again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 102,
+        "hip_flexion_R": 102,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 37,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 54,
+        "pelvis_anterior_tilt": 12,
+        "hand_grip_R": 62,
+        "toe_1_01_extension_R": 38
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
+      }
+    }
+  ]
+}

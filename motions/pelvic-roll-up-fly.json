@@ -1,0 +1,125 @@
+{
+  "id": "pelvic-roll-up-fly",
+  "name": "Pelvic Roll-Up with Dumbbell Fly",
+  "description": "Hold the weights above the chest with the knees drawn in. Roll the pelvis off the floor while opening both arms out wide.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell", "floor"],
+  "focus": ["core", "upper_push"],
+  "difficulty": "foundational",
+  "tags": ["pelvic-roll-up-fly"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["abdominals", "pectoralis_L", "pectoralis_R"],
+    "secondary": ["deltoid_L", "deltoid_R"]
+  },
+  "duration_s": 3.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hold the weights above the chest with the knees drawn in.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": -8,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 107,
+        "hip_flexion_R": 107,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "pectoralis_L", "pectoralis_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Open and curl",
+      "cue": "Roll the pelvis off the floor while opening both arms out wide.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 20,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": 65,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 16,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 95,
+        "hip_flexion_R": 95,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 86,
+        "knee_flexion_R": 86,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74,
+        "lumbar_flexion": -13,
+        "thoracic_flexion": -5
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "pectoralis_L", "pectoralis_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Reset",
+      "cue": "Close the arms over the chest and unroll the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": -8,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 107,
+        "hip_flexion_R": 107,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "pectoralis_L", "pectoralis_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

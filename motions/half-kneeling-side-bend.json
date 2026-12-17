@@ -1,0 +1,142 @@
+{
+  "id": "half-kneeling-side-bend",
+  "name": "Half-Kneeling Dumbbell Side Bend",
+  "description": "Kneel on the right knee with a dumbbell at each shoulder. Bend to the right without rotating the chest.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "shin_R"],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["floor", "dumbbell"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["half-kneeling-side-bend"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R"],
+    "secondary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Kneel on the right knee with a dumbbell at each shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 29,
+        "shoulder_flexion_R": 29,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Side bend",
+      "cue": "Bend to the right without rotating the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 29,
+        "shoulder_flexion_R": 29,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "spine_lateral_flexion_left": -26
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep both hips level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 29,
+        "shoulder_flexion_R": 29,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "spine_lateral_flexion_left": -26
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lift the ribs back over the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 29,
+        "shoulder_flexion_R": 29,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

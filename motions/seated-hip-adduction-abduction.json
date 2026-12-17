@@ -1,0 +1,135 @@
+{
+  "id": "seated-hip-adduction-abduction",
+  "name": "Seated Hip Adduction and Abduction",
+  "description": "A seated single-leg drill with the hands braced beside the hips and one foot lifted.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.46]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bench"],
+  "focus": ["hip"],
+  "difficulty": "foundational",
+  "tags": ["seated-hip-adduction-abduction"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_R"],
+    "secondary": ["gluteus_maximus_R", "abdominals"]
+  },
+  "duration_s": 5.7,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Brace",
+      "cue": "Sit tall and float the right foot while keeping the left foot planted.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 105,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 13,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 92,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -6,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Draw in",
+      "cue": "Bring the right thigh toward the other knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 105,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 1,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 92,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -6,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_external_rotation_R": 2
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.3,
+      "label": "Open",
+      "cue": "Carry the knee outward without leaning.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 105,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 35,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 92,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -6,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_external_rotation_R": 8
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.7,
+      "label": "Reset",
+      "cue": "Center the leg and keep the pelvis level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 105,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 13,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 92,
+        "shoulder_flexion_L": -6,
+        "shoulder_flexion_R": -6,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    }
+  ]
+}

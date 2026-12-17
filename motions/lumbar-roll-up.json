@@ -1,0 +1,145 @@
+{
+  "id": "lumbar-roll-up",
+  "name": "Lumbar Roll-Up",
+  "description": "Start with feet on the floor and arms out for support. Roll the low back toward the mat and draw both knees inward.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["lumbar-roll-up"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals"],
+    "secondary": ["obliques_L", "obliques_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Start with feet on the floor and arms out for support.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 74,
+        "shoulder_abduction_R": 74,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Curl",
+      "cue": "Roll the low back toward the mat and draw both knees inward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 12,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 74,
+        "shoulder_abduction_R": 74,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 76,
+        "hip_flexion_R": 76,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 114,
+        "knee_flexion_R": 114,
+        "ankle_dorsiflexion_L": -6,
+        "ankle_dorsiflexion_R": -6,
+        "lumbar_flexion": -8,
+        "thoracic_flexion": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the shoulder blades heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 12,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 74,
+        "shoulder_abduction_R": 74,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 76,
+        "hip_flexion_R": 76,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 114,
+        "knee_flexion_R": 114,
+        "ankle_dorsiflexion_L": -6,
+        "ankle_dorsiflexion_R": -6,
+        "lumbar_flexion": -8,
+        "thoracic_flexion": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Unroll until the feet settle softly.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 74,
+        "shoulder_abduction_R": 74,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

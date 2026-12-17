@@ -1,0 +1,171 @@
+{
+  "id": "band-cross-body-to-overhead",
+  "name": "Banded Cross-Body to Overhead Stretch",
+  "description": "A lateral anchor guides a straight arm across the chest and over the head.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "pole",
+      "id": "pole",
+      "position_m": [1.59, -0.28, 0],
+      "size_m": [0.028, 0.028, 1.6]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["resistance_band"],
+  "focus": ["shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["band-cross-body-to-overhead"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["obliques_R", "latissimus_R"]
+  },
+  "duration_s": 6.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Across",
+      "cue": "Stand wide and reach the right arm across the chest toward the band.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 23,
+        "hip_abduction_R": 23,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -32,
+        "elbow_flexion_L": 75,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_R": 84,
+        "hand_grip_R": 75,
+        "spine_rotation_left": 37
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["obliques_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Arc overhead",
+      "cue": "Turn the chest forward as the right arm lifts.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 23,
+        "hip_abduction_R": 23,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 75,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_R": 162,
+        "hand_grip_R": 75,
+        "spine_rotation_left": 10
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["obliques_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 3.3,
+      "label": "Side bend",
+      "cue": "Reach over the head toward the left as the right side lengthens.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 23,
+        "hip_abduction_R": 23,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -14,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_R": 177,
+        "hand_grip_R": 75,
+        "spine_lateral_flexion_left": 37,
+        "pelvis_lateral_tilt": 5
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["obliques_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Stand tall",
+      "cue": "Unbend the waist with the hand high.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 23,
+        "hip_abduction_R": 23,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 75,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_R": 162,
+        "hand_grip_R": 75,
+        "spine_rotation_left": 10
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["obliques_R", "latissimus_R"]
+      }
+    },
+    {
+      "t": 6.3,
+      "label": "Reset",
+      "cue": "Return across the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 23,
+        "hip_abduction_R": 23,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": -32,
+        "elbow_flexion_L": 75,
+        "elbow_flexion_R": 6,
+        "shoulder_flexion_R": 84,
+        "hand_grip_R": 75,
+        "spine_rotation_left": 37
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["obliques_R", "latissimus_R"]
+      }
+    }
+  ]
+}

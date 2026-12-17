@@ -1,0 +1,221 @@
+{
+  "id": "seated-pick-up-to-stand",
+  "name": "Seated Pick Up and Stand",
+  "description": "A seated hip hinge picks up two weights before standing from the bench.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.488, 0],
+      "size_m": [0.52, 0.347, 0.352]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "dumbbell"],
+  "focus": ["full_body"],
+  "difficulty": "foundational",
+  "tags": ["seated-pick-up-to-stand"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae"]
+  },
+  "duration_s": 8.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Sit",
+      "cue": "Sit at the edge with the feet under the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hip_flexion_L": 89,
+        "hip_flexion_R": 89,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_flexion_L": 15,
+        "shoulder_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Pick up",
+      "cue": "Fold forward and grasp a weight outside each foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 48,
+        "hip_flexion_L": 135,
+        "hip_flexion_R": 135,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "lumbar_flexion": 12,
+        "neck_flexion": -12,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "thoracic_flexion": 11
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 3.3,
+      "label": "Stand",
+      "cue": "Keep the weights close as the legs straighten.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 3,
+        "hip_flexion_L": 8,
+        "hip_flexion_R": 8,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 5.1,
+      "label": "Sit back",
+      "cue": "Reach the hips back to the seat.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 30,
+        "hip_flexion_L": 109,
+        "hip_flexion_R": 109,
+        "knee_flexion_L": 95,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_L": 16,
+        "ankle_dorsiflexion_R": 16,
+        "shoulder_flexion_L": 34,
+        "shoulder_flexion_R": 34
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 6.7,
+      "label": "Set down",
+      "cue": "Hinge forward to replace the weights.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 48,
+        "hip_flexion_L": 135,
+        "hip_flexion_R": 135,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "lumbar_flexion": 12,
+        "neck_flexion": -12,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "thoracic_flexion": 11
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 8.3,
+      "label": "Reset",
+      "cue": "Come upright on the seat.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hip_flexion_L": 89,
+        "hip_flexion_R": 89,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_flexion_L": 15,
+        "shoulder_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae"]
+      }
+    }
+  ]
+}

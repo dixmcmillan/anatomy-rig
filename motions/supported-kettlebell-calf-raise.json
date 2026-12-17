@@ -1,0 +1,125 @@
+{
+  "id": "supported-kettlebell-calf-raise",
+  "name": "Supported Single-Leg Kettlebell Calf Raise",
+  "description": "A lightly supported left foot on a step lets the loaded right calf raise and lower the body.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "apparatus": [
+    {
+      "kind": "box",
+      "id": "box",
+      "position_m": [0.16, -0.34, 0],
+      "size_m": [0.27, 0.36, 0.169]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "kettlebell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["kettlebell", "step"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["supported-kettlebell-calf-raise"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["calves_R"],
+    "secondary": ["foot_intrinsics_R", "forearm_flexors_R", "gluteus_medius_R"]
+  },
+  "duration_s": 4.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Offset stance",
+      "cue": "Set the left foot lightly on the step and hold the bell on the right.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_R": 7,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4,
+        "hip_flexion_L": 52,
+        "knee_flexion_L": 65,
+        "ankle_dorsiflexion_L": 13,
+        "shoulder_abduction_R": 7,
+        "hand_grip_R": 80,
+        "shoulder_abduction_L": 32,
+        "elbow_flexion_L": 75
+      },
+      "active_muscles": {
+        "primary": ["calves_R"],
+        "secondary": ["foot_intrinsics_R", "forearm_flexors_R", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Rise",
+      "cue": "Press through the ball of the right foot as the left knee opens.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_R": 7,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4,
+        "hip_flexion_L": 44,
+        "knee_flexion_L": 54,
+        "ankle_dorsiflexion_L": 10,
+        "shoulder_abduction_R": 7,
+        "hand_grip_R": 80,
+        "shoulder_abduction_L": 32,
+        "elbow_flexion_L": 75,
+        "foot_roll_R": 32
+      },
+      "active_muscles": {
+        "primary": ["calves_R"],
+        "secondary": ["foot_intrinsics_R", "forearm_flexors_R", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Steady",
+      "cue": "Keep the weight over the right forefoot.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_R": 7,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4,
+        "hip_flexion_L": 44,
+        "knee_flexion_L": 54,
+        "ankle_dorsiflexion_L": 10,
+        "shoulder_abduction_R": 7,
+        "hand_grip_R": 80,
+        "shoulder_abduction_L": 32,
+        "elbow_flexion_L": 75,
+        "foot_roll_R": 32
+      },
+      "active_muscles": {
+        "primary": ["calves_R"],
+        "secondary": ["foot_intrinsics_R", "forearm_flexors_R", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Reset",
+      "cue": "Return the right heel to the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_R": 7,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4,
+        "hip_flexion_L": 52,
+        "knee_flexion_L": 65,
+        "ankle_dorsiflexion_L": 13,
+        "shoulder_abduction_R": 7,
+        "hand_grip_R": 80,
+        "shoulder_abduction_L": 32,
+        "elbow_flexion_L": 75
+      },
+      "active_muscles": {
+        "primary": ["calves_R"],
+        "secondary": ["foot_intrinsics_R", "forearm_flexors_R", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

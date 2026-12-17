@@ -1,0 +1,179 @@
+{
+  "id": "standing-ball-scapular-cars",
+  "name": "Stability Ball Scapular CARs",
+  "description": "The shoulder blades glide through a circle with the ball at chest height.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "stability_ball",
+      "attach": "between_hands"
+    }
+  ],
+  "category": "cars",
+  "equipment": ["stability_ball"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["standing-ball-scapular-cars"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"],
+    "secondary": ["deltoid_L", "deltoid_R"]
+  },
+  "duration_s": 5.4,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Hold the ball with straight arms in front of the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85,
+        "clavicle_protraction_L": 18,
+        "clavicle_protraction_R": 18,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Elevate",
+      "cue": "Move both shoulder blades toward the ears.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85,
+        "clavicle_elevation_L": 23,
+        "clavicle_elevation_R": 23,
+        "clavicle_protraction_L": 9,
+        "clavicle_protraction_R": 9
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Retract",
+      "cue": "Draw the shoulder blades together.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85,
+        "clavicle_protraction_L": -15,
+        "clavicle_protraction_R": -15,
+        "scapula_protraction_L": -7,
+        "scapula_protraction_R": -7,
+        "clavicle_elevation_L": 7,
+        "clavicle_elevation_R": 7
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Depress",
+      "cue": "Pull the shoulder blades down without bending the elbows.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85,
+        "clavicle_elevation_L": -9,
+        "clavicle_elevation_R": -9,
+        "clavicle_protraction_L": -5,
+        "clavicle_protraction_R": -5
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Reset",
+      "cue": "Reach the ball away again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85,
+        "clavicle_protraction_L": 18,
+        "clavicle_protraction_R": 18,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

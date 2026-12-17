@@ -1,0 +1,146 @@
+{
+  "id": "suspension-lat-pull",
+  "name": "Suspension Lat Pull",
+  "description": "Hinge back with a wide stance and extend both arms in line with the straps. Pull the elbows down toward the ribs and lift the sternum.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "prop": "trx",
+  "category": "strength",
+  "equipment": ["trx"],
+  "focus": ["shoulder", "upper_pull"],
+  "difficulty": "foundational",
+  "tags": ["suspension", "lat-pull"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["latissimus_L", "latissimus_R"],
+    "secondary": ["biceps_L", "biceps_R", "abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hinge back with a wide stance and extend both arms in line with the straps.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "pelvis_anterior_tilt": 64,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 52,
+        "knee_flexion_R": 52,
+        "ankle_dorsiflexion_L": 26,
+        "ankle_dorsiflexion_R": 26,
+        "hip_abduction_L": 18,
+        "hip_abduction_R": 18,
+        "neck_flexion": -21,
+        "shoulder_flexion_L": 159,
+        "shoulder_flexion_R": 159
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["biceps_L", "biceps_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Pull",
+      "cue": "Pull the elbows down toward the ribs and lift the sternum.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 86,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "pelvis_anterior_tilt": 33,
+        "hip_flexion_L": 62,
+        "hip_flexion_R": 62,
+        "knee_flexion_L": 49,
+        "knee_flexion_R": 49,
+        "ankle_dorsiflexion_L": 20,
+        "ankle_dorsiflexion_R": 20,
+        "hip_abduction_L": 18,
+        "hip_abduction_R": 18,
+        "neck_flexion": -12,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "scapula_protraction_L": -9,
+        "scapula_protraction_R": -9
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["biceps_L", "biceps_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the upper shoulders away from the ears.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 86,
+        "elbow_flexion_R": 86,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "pelvis_anterior_tilt": 33,
+        "hip_flexion_L": 62,
+        "hip_flexion_R": 62,
+        "knee_flexion_L": 49,
+        "knee_flexion_R": 49,
+        "ankle_dorsiflexion_L": 20,
+        "ankle_dorsiflexion_R": 20,
+        "hip_abduction_L": 18,
+        "hip_abduction_R": 18,
+        "neck_flexion": -12,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "scapula_protraction_L": -9,
+        "scapula_protraction_R": -9
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["biceps_L", "biceps_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Sit back and lengthen through the side of the trunk.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "pelvis_anterior_tilt": 64,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 52,
+        "knee_flexion_R": 52,
+        "ankle_dorsiflexion_L": 26,
+        "ankle_dorsiflexion_R": 26,
+        "hip_abduction_L": 18,
+        "hip_abduction_R": 18,
+        "neck_flexion": -21,
+        "shoulder_flexion_L": 159,
+        "shoulder_flexion_R": 159
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["biceps_L", "biceps_R", "abdominals"]
+      }
+    }
+  ]
+}

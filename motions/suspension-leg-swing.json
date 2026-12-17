@@ -1,0 +1,157 @@
+{
+  "id": "suspension-leg-swing",
+  "name": "Suspension Balancing Leg Swings",
+  "description": "A supported single-leg stance lets the free leg swing from the hip.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "prop": "trx",
+  "category": "mobility",
+  "equipment": ["trx"],
+  "focus": ["hip"],
+  "difficulty": "foundational",
+  "tags": ["suspension-leg-swing"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L"],
+    "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
+  },
+  "duration_s": 5.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Balance",
+      "cue": "Use both handles for balance and soften the left knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "pelvis_anterior_tilt": 32,
+        "hip_flexion_L": 47,
+        "knee_flexion_L": 27,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": 26,
+        "knee_flexion_R": 54,
+        "shoulder_flexion_L": 64,
+        "shoulder_flexion_R": 64,
+        "neck_flexion": -20
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Back",
+      "cue": "Swing the right leg behind the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "pelvis_anterior_tilt": 32,
+        "hip_flexion_L": 47,
+        "knee_flexion_L": 27,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": -18,
+        "knee_flexion_R": 45,
+        "shoulder_flexion_L": 64,
+        "shoulder_flexion_R": 64,
+        "neck_flexion": -20
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Forward",
+      "cue": "Draw the knee ahead while keeping the pelvis square.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "pelvis_anterior_tilt": 32,
+        "hip_flexion_L": 47,
+        "knee_flexion_L": 27,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": 83,
+        "knee_flexion_R": 65,
+        "shoulder_flexion_L": 64,
+        "shoulder_flexion_R": 64,
+        "neck_flexion": -20
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Extend",
+      "cue": "Let the leg sweep back without arching the lower back.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "pelvis_anterior_tilt": 32,
+        "hip_flexion_L": 47,
+        "knee_flexion_L": 27,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": -18,
+        "knee_flexion_R": 45,
+        "shoulder_flexion_L": 64,
+        "shoulder_flexion_R": 64,
+        "neck_flexion": -20
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Reset",
+      "cue": "Settle the foot under the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "pelvis_anterior_tilt": 32,
+        "hip_flexion_L": 47,
+        "knee_flexion_L": 27,
+        "ankle_dorsiflexion_L": 12,
+        "hip_flexion_R": 26,
+        "knee_flexion_R": 54,
+        "shoulder_flexion_L": 64,
+        "shoulder_flexion_R": 64,
+        "neck_flexion": -20
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
+      }
+    }
+  ]
+}

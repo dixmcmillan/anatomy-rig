@@ -1,6 +1,6 @@
 {
   "name": "anatomy-rig-viewer",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Embeddable Three.js biomechanical 3D movement viewer, RigSolver, and Three-free motion manifest registry for anatomy-rig.",
   "license": "MIT",
   "type": "module",

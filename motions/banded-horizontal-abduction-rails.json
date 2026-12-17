@@ -1,0 +1,156 @@
+{
+  "id": "banded-horizontal-abduction-rails",
+  "name": "Horizontal Shoulder Abduction RAILs",
+  "description": "A lateral band draws the straight arm behind the shoulder as the chest turns away.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "pole",
+      "id": "pole",
+      "position_m": [1.48, 0.215, 0],
+      "size_m": [0.028, 0.028, 1.39]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_L"
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": ["resistance_band"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["banded-horizontal-abduction-rails"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_L"],
+    "secondary": ["trapezius_upper_L", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 5.5,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set tension",
+      "cue": "Stand side-on to the anchor and take up the slack.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 42,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": -20,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 29,
+        "hip_abduction_R": 6,
+        "hip_abduction_L": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_R": 106,
+        "hand_grip_L": 70,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_L": 72,
+        "elbow_flexion_L": 8,
+        "shoulder_abduction_R": -15,
+        "shoulder_external_rotation_R": -37
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L"],
+        "secondary": ["trapezius_upper_L", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Turn away",
+      "cue": "Rotate the chest right with the arm long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 42,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": -20,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 29,
+        "hip_abduction_R": 6,
+        "hip_abduction_L": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_R": 106,
+        "hand_grip_L": 70,
+        "shoulder_flexion_L": -14,
+        "shoulder_abduction_L": 73,
+        "elbow_flexion_L": 8,
+        "shoulder_abduction_R": -15,
+        "shoulder_external_rotation_R": -37,
+        "spine_rotation_left": -28,
+        "clavicle_protraction_L": -6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L"],
+        "secondary": ["trapezius_upper_L", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.7,
+      "label": "RAILs",
+      "cue": "Try to sweep the arm farther behind you without turning the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 42,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": -20,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 29,
+        "hip_abduction_R": 6,
+        "hip_abduction_L": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_R": 106,
+        "hand_grip_L": 70,
+        "shoulder_flexion_L": -28,
+        "shoulder_abduction_L": 73,
+        "elbow_flexion_L": 8,
+        "shoulder_abduction_R": -15,
+        "shoulder_external_rotation_R": -37,
+        "spine_rotation_left": -28,
+        "scapula_protraction_L": -8,
+        "clavicle_protraction_L": -8
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L"],
+        "secondary": ["trapezius_upper_L", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Release the effort and turn back toward center.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 42,
+        "knee_flexion_R": 54,
+        "ankle_dorsiflexion_R": 12,
+        "hip_flexion_L": -20,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": 29,
+        "hip_abduction_R": 6,
+        "hip_abduction_L": 6,
+        "pelvis_anterior_tilt": 7,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_R": 106,
+        "hand_grip_L": 70,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_L": 72,
+        "elbow_flexion_L": 8,
+        "shoulder_abduction_R": -15,
+        "shoulder_external_rotation_R": -37
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L"],
+        "secondary": ["trapezius_upper_L", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

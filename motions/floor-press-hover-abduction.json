@@ -1,0 +1,179 @@
+{
+  "id": "floor-press-hover-abduction",
+  "name": "Floor Press Hover with Abduction",
+  "description": "The elbows open and close beneath the weights without resting between repetitions.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell", "floor"],
+  "focus": ["upper_push", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["floor-press-hover-abduction"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+    "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 5.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Narrow setup",
+      "cue": "Keep the upper arms close to the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Hover",
+      "cue": "Raise the elbows a few centimeters.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 16,
+        "shoulder_flexion_R": 16,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "forearm_pronation_L": 4,
+        "forearm_pronation_R": 4,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Open",
+      "cue": "Sweep the elbows out while keeping the weights over the elbows.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 21,
+        "shoulder_flexion_R": 21,
+        "shoulder_abduction_L": 59,
+        "shoulder_abduction_R": 59,
+        "elbow_flexion_L": 79,
+        "elbow_flexion_R": 79,
+        "forearm_pronation_L": 52,
+        "forearm_pronation_R": 52,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Close",
+      "cue": "Bring both elbows in without touching down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 16,
+        "shoulder_flexion_R": 16,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "forearm_pronation_L": 4,
+        "forearm_pronation_R": 4,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Reset",
+      "cue": "Rest the upper arms on the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 88,
+        "elbow_flexion_R": 88,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

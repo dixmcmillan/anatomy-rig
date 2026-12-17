@@ -1,0 +1,145 @@
+{
+  "id": "stability-ball-hover-squat",
+  "name": "Stability Ball Hover Squat",
+  "description": "Place the ball behind the hips and stand with feet just beyond hip width. Sit back until the hips hover over the ball.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "stability_ball",
+      "id": "stability_ball",
+      "position_m": [0, 0.344, 0],
+      "size_m": [0.412, 0.412, 0.412]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["stability_ball"],
+  "focus": ["hip", "knee"],
+  "difficulty": "foundational",
+  "tags": ["stability-ball-hover-squat"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Place the ball behind the hips and stand with feet just beyond hip width.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 11,
+        "hip_abduction_R": 11,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 93,
+        "elbow_flexion_R": 93,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "shoulder_flexion_L": -22,
+        "shoulder_flexion_R": -22
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lower",
+      "cue": "Sit back until the hips hover over the ball.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 11,
+        "hip_abduction_R": 11,
+        "hip_flexion_L": 97,
+        "hip_flexion_R": 97,
+        "knee_flexion_L": 98,
+        "knee_flexion_R": 98,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_dorsiflexion_R": 22,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 93,
+        "elbow_flexion_R": 93,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "shoulder_flexion_L": -22,
+        "shoulder_flexion_R": -22,
+        "pelvis_anterior_tilt": 21,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Stay just clear of the surface.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 11,
+        "hip_abduction_R": 11,
+        "hip_flexion_L": 97,
+        "hip_flexion_R": 97,
+        "knee_flexion_L": 98,
+        "knee_flexion_R": 98,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_dorsiflexion_R": 22,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 93,
+        "elbow_flexion_R": 93,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "shoulder_flexion_L": -22,
+        "shoulder_flexion_R": -22,
+        "pelvis_anterior_tilt": 21,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Stand through both heels without bouncing.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 11,
+        "hip_abduction_R": 11,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 93,
+        "elbow_flexion_R": 93,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "shoulder_flexion_L": -22,
+        "shoulder_flexion_R": -22
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    }
+  ]
+}

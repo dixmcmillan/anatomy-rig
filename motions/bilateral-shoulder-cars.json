@@ -1,0 +1,241 @@
+{
+  "id": "bilateral-shoulder-cars",
+  "name": "Bilateral Shoulder CARs",
+  "description": "Two straight arms trace controlled circles in both directions from a wide seated stance.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "category": "cars",
+  "equipment": ["bench"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["bilateral-shoulder-cars"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+  },
+  "duration_s": 11.9,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Sit tall with both arms long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 19,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Flex",
+      "cue": "Reach forward, keeping the elbows long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 19,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 81,
+        "shoulder_flexion_R": 81,
+        "shoulder_abduction_L": -8,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "shoulder_external_rotation_L": 27,
+        "shoulder_external_rotation_R": 27
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Overhead",
+      "cue": "Lift the arms beside the ears.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 19,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 167,
+        "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "shoulder_external_rotation_L": 40,
+        "shoulder_external_rotation_R": 40
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Rotate",
+      "cue": "Turn the thumbs inward as the arms separate.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 19,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 96,
+        "shoulder_flexion_R": 96,
+        "shoulder_abduction_L": 68,
+        "shoulder_abduction_R": 68,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "shoulder_external_rotation_L": -55,
+        "shoulder_external_rotation_R": -55
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 6.2,
+      "label": "Extend",
+      "cue": "Finish the circle behind the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 19,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -35,
+        "shoulder_flexion_R": -35,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "shoulder_external_rotation_L": -67,
+        "shoulder_external_rotation_R": -67
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 7.8,
+      "label": "Reverse",
+      "cue": "Sweep out wide and rotate outward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 19,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 96,
+        "shoulder_flexion_R": 96,
+        "shoulder_abduction_L": 68,
+        "shoulder_abduction_R": 68,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "shoulder_external_rotation_L": -32,
+        "shoulder_external_rotation_R": -32
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 9.4,
+      "label": "Reach up",
+      "cue": "Bring the arms back alongside the ears.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 19,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 167,
+        "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "shoulder_external_rotation_L": 40,
+        "shoulder_external_rotation_R": 40
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 11.9,
+      "label": "Reset",
+      "cue": "Lower both hands in front of the body.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 19,
+        "hip_abduction_R": 19,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R"]
+      }
+    }
+  ]
+}

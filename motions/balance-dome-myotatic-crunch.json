@@ -1,0 +1,148 @@
+{
+  "id": "balance-dome-myotatic-crunch",
+  "name": "Balance Dome Myotatic Crunch",
+  "description": "The upper back extends over a dome before the ribs curl toward the pelvis.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "balance_dome",
+      "id": "balance_dome",
+      "position_m": [0, 0.169, 0],
+      "size_m": [0.61, 0.61, 0.222]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["balance_dome"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["balance-dome-myotatic-crunch"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals"],
+    "secondary": ["obliques_L", "obliques_R"]
+  },
+  "duration_s": 5.0,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lengthen",
+      "cue": "Rest the low back across the dome and reach both arms overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": -3,
+        "shoulder_flexion_L": 169,
+        "shoulder_flexion_R": 169,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 12,
+        "hip_flexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": -33,
+        "ankle_dorsiflexion_R": -33,
+        "thoracic_flexion": -12
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.9,
+      "label": "Curl",
+      "cue": "Lift the upper back and reach diagonally up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 21,
+        "shoulder_flexion_L": 145,
+        "shoulder_flexion_R": 145,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 12,
+        "hip_flexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": -33,
+        "ankle_dorsiflexion_R": -33,
+        "thoracic_flexion": 31,
+        "lumbar_flexion": 25
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Pause",
+      "cue": "Hold the ribs close to the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 21,
+        "shoulder_flexion_L": 145,
+        "shoulder_flexion_R": 145,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 12,
+        "hip_flexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": -33,
+        "ankle_dorsiflexion_R": -33,
+        "thoracic_flexion": 31,
+        "lumbar_flexion": 25
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Reset",
+      "cue": "Uncurl slowly over the dome.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": -3,
+        "shoulder_flexion_L": 169,
+        "shoulder_flexion_R": 169,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 12,
+        "hip_flexion_R": 12,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": -33,
+        "ankle_dorsiflexion_R": -33,
+        "thoracic_flexion": -12
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

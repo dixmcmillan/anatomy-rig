@@ -1,0 +1,172 @@
+{
+  "id": "suspension-alligator",
+  "name": "Suspension Alligators",
+  "description": "Lean back with both hands reaching toward the anchor. Pull upright with the right arm overhead and the left hand toward the thigh.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "prop": "trx",
+  "category": "strength",
+  "equipment": ["trx"],
+  "focus": ["shoulder", "upper_pull"],
+  "difficulty": "foundational",
+  "tags": ["suspension-alligator"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"],
+    "secondary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 6.4,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Lean back with both hands reaching toward the anchor.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "pelvis_anterior_tilt": -23,
+        "hip_flexion_L": -15,
+        "hip_flexion_R": -15,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": -19,
+        "ankle_dorsiflexion_R": -19,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 86,
+        "shoulder_flexion_R": 86,
+        "neck_flexion": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Right",
+      "cue": "Pull upright with the right arm overhead and the left hand toward the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 12,
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 3,
+        "shoulder_flexion_R": 157,
+        "neck_flexion": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Center",
+      "cue": "Bring the handles together and lean back with straight arms.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "pelvis_anterior_tilt": -23,
+        "hip_flexion_L": -15,
+        "hip_flexion_R": -15,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": -19,
+        "ankle_dorsiflexion_R": -19,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 86,
+        "shoulder_flexion_R": 86,
+        "neck_flexion": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Left",
+      "cue": "Pull upleft with the left arm overhead and the right hand toward the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 8,
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 157,
+        "shoulder_flexion_R": 3,
+        "neck_flexion": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 6.4,
+      "label": "Reset",
+      "cue": "Bring the handles together and lean back with straight arms.",
+      "easing": "smooth",
+      "dofs": {
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "pelvis_anterior_tilt": -23,
+        "hip_flexion_L": -15,
+        "hip_flexion_R": -15,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": -19,
+        "ankle_dorsiflexion_R": -19,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 86,
+        "shoulder_flexion_R": 86,
+        "neck_flexion": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["obliques_L", "obliques_R", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

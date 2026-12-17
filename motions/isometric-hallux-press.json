@@ -1,0 +1,121 @@
+{
+  "id": "isometric-hallux-press",
+  "name": "Big Toe Isometric Press",
+  "description": "A standing press isolates the big toe while the lesser toes and heel stay down.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "articulation",
+  "equipment": ["bodyweight"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["isometric-hallux-press", "foot-detail"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["foot_intrinsics_R"],
+    "secondary": ["calves_R"]
+  },
+  "duration_s": 4.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set the foot",
+      "cue": "Start with the big toe slightly lifted and the other toes quiet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 15
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Press",
+      "cue": "Press the toe pad into the floor without curling the tip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "foot_arch_dome_R": 5
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_R"],
+        "secondary": ["calves_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Isometric hold",
+      "cue": "Keep the base of the toe grounded and maintain pressure.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "foot_arch_dome_R": 5
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_R"],
+        "secondary": ["calves_R"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Reset",
+      "cue": "Ease off and allow the toe to rise again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "toe_1_01_extension_R": 15
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
+      }
+    }
+  ]
+}

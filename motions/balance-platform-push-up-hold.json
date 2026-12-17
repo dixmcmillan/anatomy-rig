@@ -1,0 +1,145 @@
+{
+  "id": "balance-platform-push-up-hold",
+  "name": "Balance Platform Push-Up Hold",
+  "description": "Set both hands on the edges with the flat side up. Bend both elbows to lower the chest over the platform.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "balance_platform",
+      "id": "balance_platform",
+      "position_m": [0, -0.626, 0],
+      "size_m": [0.69, 0.69, 0.208]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["balance_platform"],
+  "focus": ["upper_push", "core"],
+  "difficulty": "foundational",
+  "tags": ["balance-platform-push-up-hold"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+    "secondary": ["abdominals", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 5.7,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Set both hands on the edges with the flat side up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 69,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -48,
+        "wrist_flexion_R": -48,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lower",
+      "cue": "Bend both elbows to lower the chest over the platform.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 74,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "elbow_flexion_L": 85,
+        "elbow_flexion_R": 85,
+        "shoulder_abduction_L": 11,
+        "shoulder_abduction_R": 11,
+        "wrist_flexion_L": -48,
+        "wrist_flexion_R": -48,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.9,
+      "label": "Hold",
+      "cue": "Keep the chest suspended and the platform level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 74,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "elbow_flexion_L": 85,
+        "elbow_flexion_R": 85,
+        "shoulder_abduction_L": 11,
+        "shoulder_abduction_R": 11,
+        "wrist_flexion_L": -48,
+        "wrist_flexion_R": -48,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 5.7,
+      "label": "Reset",
+      "cue": "Press both arms straight without losing alignment.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 69,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "toe_1_01_extension_L": 49,
+        "toe_1_01_extension_R": 49,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -48,
+        "wrist_flexion_R": -48,
+        "forearm_pronation_L": 74,
+        "forearm_pronation_R": 74,
+        "neck_flexion": -14
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["abdominals", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

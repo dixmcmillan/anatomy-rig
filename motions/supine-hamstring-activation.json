@@ -1,0 +1,159 @@
+{
+  "id": "supine-hamstring-activation",
+  "name": "Supine Hamstring Activation",
+  "description": "Support the heels on a bench and draw the knees toward a block. Press the heels down and curl the pelvis up while the ribs stay low.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.595, 0],
+      "size_m": [0.78, 0.46, 0.417]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "yoga_block",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "yoga_block", "floor"],
+  "focus": ["posterior_chain", "core"],
+  "difficulty": "foundational",
+  "tags": ["supine-hamstring-activation"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L", "hamstrings_R"],
+    "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+  },
+  "duration_s": 5.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Support the heels on a bench and draw the knees toward a block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 31,
+        "shoulder_flexion_R": 31,
+        "shoulder_abduction_L": 27,
+        "shoulder_abduction_R": 27,
+        "elbow_flexion_L": 54,
+        "elbow_flexion_R": 54,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Heel pressure",
+      "cue": "Press the heels down and curl the pelvis up while the ribs stay low.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 19,
+        "shoulder_flexion_L": 31,
+        "shoulder_flexion_R": 31,
+        "shoulder_abduction_L": 27,
+        "shoulder_abduction_R": 27,
+        "elbow_flexion_L": 54,
+        "elbow_flexion_R": 54,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 85,
+        "hip_flexion_R": 85,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 108,
+        "knee_flexion_R": 108,
+        "ankle_dorsiflexion_L": 18,
+        "ankle_dorsiflexion_R": 18,
+        "lumbar_flexion": -11,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Hold",
+      "cue": "Keep the heels heavy and the front of the thighs relaxed.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 19,
+        "shoulder_flexion_L": 31,
+        "shoulder_flexion_R": 31,
+        "shoulder_abduction_L": 27,
+        "shoulder_abduction_R": 27,
+        "elbow_flexion_L": 54,
+        "elbow_flexion_R": 54,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 85,
+        "hip_flexion_R": 85,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 108,
+        "knee_flexion_R": 108,
+        "ankle_dorsiflexion_L": 18,
+        "ankle_dorsiflexion_R": 18,
+        "lumbar_flexion": -11,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Reset",
+      "cue": "Soften the pressure and roll the pelvis down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 31,
+        "shoulder_flexion_R": 31,
+        "shoulder_abduction_L": 27,
+        "shoulder_abduction_R": 27,
+        "elbow_flexion_L": 54,
+        "elbow_flexion_R": 54,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["hamstrings_L", "hamstrings_R"]
+      }
+    }
+  ]
+}

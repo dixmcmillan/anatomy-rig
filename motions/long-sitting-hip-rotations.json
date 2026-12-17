@@ -1,0 +1,158 @@
+{
+  "id": "long-sitting-hip-rotations",
+  "name": "Seated Hip Internal and External Rotation",
+  "description": "A bent knee remains raised as the lower leg sweeps across and away from the straight leg.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "equipment": ["floor"],
+  "focus": ["hip"],
+  "difficulty": "foundational",
+  "tags": ["long-sitting-hip-rotations"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_R"],
+    "secondary": ["gluteus_maximus_R", "abdominals"]
+  },
+  "duration_s": 5.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Sit",
+      "cue": "Lean back on the hands with the right knee raised.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 85,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 133,
+        "knee_flexion_R": 87,
+        "hip_abduction_R": 8,
+        "pelvis_anterior_tilt": -12,
+        "shoulder_flexion_L": -39,
+        "shoulder_flexion_R": -39,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -65,
+        "wrist_flexion_R": -65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Rotate out",
+      "cue": "Sweep the right foot inward over the opposite leg.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 85,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 133,
+        "knee_flexion_R": 87,
+        "hip_abduction_R": 8,
+        "pelvis_anterior_tilt": -12,
+        "shoulder_flexion_L": -39,
+        "shoulder_flexion_R": -39,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -65,
+        "wrist_flexion_R": -65,
+        "hip_external_rotation_R": 32
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.9,
+      "label": "Center",
+      "cue": "Bring the foot underneath the knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 85,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 133,
+        "knee_flexion_R": 87,
+        "hip_abduction_R": 8,
+        "pelvis_anterior_tilt": -12,
+        "shoulder_flexion_L": -39,
+        "shoulder_flexion_R": -39,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -65,
+        "wrist_flexion_R": -65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Rotate in",
+      "cue": "Move the right foot outward without shifting the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 85,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 133,
+        "knee_flexion_R": 87,
+        "hip_abduction_R": 8,
+        "pelvis_anterior_tilt": -12,
+        "shoulder_flexion_L": -39,
+        "shoulder_flexion_R": -39,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -65,
+        "wrist_flexion_R": -65,
+        "hip_external_rotation_R": -31
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.8,
+      "label": "Reset",
+      "cue": "Center the foot again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 85,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 133,
+        "knee_flexion_R": 87,
+        "hip_abduction_R": 8,
+        "pelvis_anterior_tilt": -12,
+        "shoulder_flexion_L": -39,
+        "shoulder_flexion_R": -39,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "wrist_flexion_L": -65,
+        "wrist_flexion_R": -65
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    }
+  ]
+}

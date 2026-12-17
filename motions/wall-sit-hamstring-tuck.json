@@ -1,0 +1,147 @@
+{
+  "id": "wall-sit-hamstring-tuck",
+  "name": "Wall Sit Hamstring Tucks",
+  "description": "Settle against the wall and hold the block between the knees. Pull the heels back without sliding and tuck the pelvis under.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [0, 0.531, 0],
+      "size_m": [1.5, 0.06, 2.1]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "yoga_block",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["wall", "yoga_block"],
+  "focus": ["posterior_chain", "hip", "core"],
+  "difficulty": "foundational",
+  "tags": ["wall-sit-hamstring-tuck"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L", "hamstrings_R", "abdominals"],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Settle against the wall and hold the block between the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 3,
+        "hip_flexion_L": 88,
+        "hip_flexion_R": 88,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 22,
+        "shoulder_flexion_R": 22,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Tuck",
+      "cue": "Pull the heels back without sliding and tuck the pelvis under.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -8,
+        "hip_flexion_L": 77,
+        "hip_flexion_R": 77,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 22,
+        "shoulder_flexion_R": 22,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36,
+        "thoracic_flexion": 4,
+        "lumbar_flexion": 9
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep squeezing the block and breathe out.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -8,
+        "hip_flexion_L": 77,
+        "hip_flexion_R": 77,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 22,
+        "shoulder_flexion_R": 22,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36,
+        "thoracic_flexion": 4,
+        "lumbar_flexion": 9
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Release the tuck while keeping the squat height.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 3,
+        "hip_flexion_L": 88,
+        "hip_flexion_R": 88,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 22,
+        "shoulder_flexion_R": 22,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
+      }
+    }
+  ]
+}

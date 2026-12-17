@@ -1,0 +1,175 @@
+{
+  "id": "soft-knee-march",
+  "name": "Supported Soft-Knee March",
+  "description": "Alternating supported knee lifts with the stance knee kept slightly bent.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "pole",
+      "id": "pole_r",
+      "position_m": [-0.285, -0.421, 0],
+      "size_m": [0.028, 0.028, 1.52]
+    },
+    {
+      "kind": "pole",
+      "id": "pole_l",
+      "position_m": [0.285, -0.421, 0],
+      "size_m": [0.028, 0.028, 1.52]
+    }
+  ],
+  "category": "locomotion",
+  "equipment": ["pole"],
+  "focus": ["hip", "ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["soft-knee-march"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+    "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+  },
+  "duration_s": 2.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Find balance",
+      "cue": "Hold the poles and soften both knees.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "hip_flexion_L": 12.6,
+        "hip_flexion_R": 12.6,
+        "ankle_dorsiflexion_L": 8.4,
+        "ankle_dorsiflexion_R": 8.4,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.7,
+      "label": "Right step",
+      "cue": "Drive the right knee forward and draw the toes up.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 60,
+        "hip_flexion_L": 12.6,
+        "hip_flexion_R": 54,
+        "ankle_dorsiflexion_L": 8.4,
+        "ankle_dorsiflexion_R": 8,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "tibialis_anterior_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Transfer",
+      "cue": "Set the right foot back under the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "hip_flexion_L": 12.6,
+        "hip_flexion_R": 12.6,
+        "ankle_dorsiflexion_L": 8.4,
+        "ankle_dorsiflexion_R": 8.4,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.1,
+      "label": "Left step",
+      "cue": "Lift the left knee without leaning to either side.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 60,
+        "knee_flexion_R": 21,
+        "hip_flexion_L": 54,
+        "hip_flexion_R": 12.6,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8.4,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["quadriceps_L", "tibialis_anterior_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Reset",
+      "cue": "Return the left foot to the starting line.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "hip_flexion_L": 12.6,
+        "hip_flexion_R": 12.6,
+        "ankle_dorsiflexion_L": 8.4,
+        "ankle_dorsiflexion_R": 8.4,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "hand_grip_L": 70,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+      }
+    }
+  ]
+}

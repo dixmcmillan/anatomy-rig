@@ -1,0 +1,203 @@
+{
+  "id": "knees-up-cross-crunch",
+  "name": "Knees-Up Dumbbell Cross Crunch",
+  "description": "Raise the bent legs and hold the weights above the elbows. Curl the left shoulder toward the right thigh while pressing the left weight up.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    },
+    {
+      "kind": "yoga_block",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["floor", "dumbbell", "yoga_block"],
+  "focus": ["core", "shoulder"],
+  "difficulty": "intermediate",
+  "tags": ["knees-up-cross-crunch"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R", "abdominals"],
+    "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 4.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Raise the bent legs and hold the weights above the elbows.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 30,
+        "shoulder_abduction_R": 30,
+        "elbow_flexion_L": 95,
+        "elbow_flexion_R": 95,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_L": 42,
+        "shoulder_external_rotation_R": 42
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Right",
+      "cue": "Curl the left shoulder toward the right thigh while pressing the left weight up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 20,
+        "shoulder_flexion_L": 73,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": -17,
+        "shoulder_abduction_R": 30,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 95,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_R": 42,
+        "thoracic_flexion": 24,
+        "thoracic_rotation_left": -24
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Center",
+      "cue": "Settle the shoulder back and bend the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 30,
+        "shoulder_abduction_R": 30,
+        "elbow_flexion_L": 95,
+        "elbow_flexion_R": 95,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_L": 42,
+        "shoulder_external_rotation_R": 42
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Left",
+      "cue": "Curl the right shoulder toward the left thigh while pressing the right weight up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 20,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 73,
+        "shoulder_abduction_L": 30,
+        "shoulder_abduction_R": -17,
+        "elbow_flexion_L": 95,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_L": 42,
+        "thoracic_flexion": 24,
+        "thoracic_rotation_left": 24
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reset",
+      "cue": "Settle the shoulder back and bend the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 30,
+        "shoulder_abduction_R": 30,
+        "elbow_flexion_L": 95,
+        "elbow_flexion_R": 95,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_L": 42,
+        "shoulder_external_rotation_R": 42
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

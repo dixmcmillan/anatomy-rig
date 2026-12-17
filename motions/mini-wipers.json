@@ -1,0 +1,185 @@
+{
+  "id": "mini-wipers",
+  "name": "Mini Wipers with Block",
+  "description": "Hold a block between the knees with the shins parallel to the floor. Tilt the knees a short distance right while squeezing the block.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "yoga_block",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["floor", "yoga_block"],
+  "focus": ["core", "hip"],
+  "difficulty": "foundational",
+  "tags": ["mini-wipers"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R", "abdominals"],
+    "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+  },
+  "duration_s": 4.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hold a block between the knees with the shins parallel to the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 147,
+        "shoulder_flexion_R": 147,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Right",
+      "cue": "Tilt the knees a short distance right while squeezing the block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 147,
+        "shoulder_flexion_R": 147,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "pelvis_lateral_tilt": 15,
+        "spine_rotation_left": -14,
+        "hip_external_rotation_R": 12,
+        "hip_external_rotation_L": -12
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Center",
+      "cue": "Use the lower side of the waist to draw the knees back up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 147,
+        "shoulder_flexion_R": 147,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Left",
+      "cue": "Tilt the knees a short distance left while squeezing the block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 147,
+        "shoulder_flexion_R": 147,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "pelvis_lateral_tilt": -15,
+        "spine_rotation_left": 14,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": -12
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reset",
+      "cue": "Use the lower side of the waist to draw the knees back up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 9,
+        "shoulder_flexion_L": 147,
+        "shoulder_flexion_R": 147,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 93,
+        "knee_flexion_R": 93,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

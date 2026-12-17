@@ -1,0 +1,205 @@
+{
+  "id": "suspension-lunge-fly",
+  "name": "Suspension Lunge Flies",
+  "description": "A forward lunge opens the front of the shoulders with the anchor behind the body.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "prop": "trx",
+  "category": "strength",
+  "equipment": ["trx"],
+  "focus": ["hip", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["suspension", "rear-anchor"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
+  },
+  "duration_s": 7.7,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Stand with the straps behind you and both arms long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Step through",
+      "cue": "Step the left foot forward and open both arms.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 84,
+        "hip_flexion_R": -13,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": 15,
+        "ankle_dorsiflexion_R": 28,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": -15,
+        "shoulder_flexion_R": -15,
+        "foot_roll_R": 41,
+        "shoulder_external_rotation_L": 49,
+        "shoulder_external_rotation_R": 49,
+        "pelvis_anterior_tilt": 9
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
+      },
+      "pelvis_offset_m": [0, -0.18, 0]
+    },
+    {
+      "t": 2.8,
+      "label": "Pause",
+      "cue": "Keep the sternum lifted and both arms wide.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 84,
+        "hip_flexion_R": -13,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": 15,
+        "ankle_dorsiflexion_R": 28,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": -15,
+        "shoulder_flexion_R": -15,
+        "foot_roll_R": 41,
+        "shoulder_external_rotation_L": 49,
+        "shoulder_external_rotation_R": 49,
+        "pelvis_anterior_tilt": 9
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
+      },
+      "pelvis_offset_m": [0, -0.18, 0]
+    },
+    {
+      "t": 4.3,
+      "label": "Return",
+      "cue": "Push back to the starting stance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 6.1,
+      "label": "Other leg",
+      "cue": "Step the right foot forward with the arms wide.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": -13,
+        "hip_flexion_R": 84,
+        "knee_flexion_L": 76,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": 28,
+        "ankle_dorsiflexion_R": 15,
+        "shoulder_abduction_L": 72,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": -15,
+        "shoulder_flexion_R": -15,
+        "foot_roll_L": 41,
+        "shoulder_external_rotation_L": 49,
+        "shoulder_external_rotation_R": 49,
+        "pelvis_anterior_tilt": 9
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
+      },
+      "pelvis_offset_m": [0, -0.18, 0]
+    },
+    {
+      "t": 7.7,
+      "label": "Reset",
+      "cue": "Bring both feet together as the arms return.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 79,
+        "hand_grip_R": 79,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

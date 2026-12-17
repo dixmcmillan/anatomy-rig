@@ -1,0 +1,164 @@
+{
+  "id": "bench-braced-cat-cow",
+  "name": "Bench-Braced Cat Cow",
+  "description": "Brace both hands on a bench with the knees soft and the hips back. Round the spine and draw the ribs away from the bench.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.481, 0],
+      "size_m": [0.78, 0.32, 0.684]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [0.215, 0, 0]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [-0.215, 0, 0]
+    }
+  ],
+  "category": "articulation",
+  "equipment": ["bench"],
+  "focus": ["core"],
+  "difficulty": "foundational",
+  "tags": ["bench-braced-cat-cow"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals", "erector_spinae"],
+    "secondary": ["serratus_L", "serratus_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Cow",
+      "cue": "Brace both hands on a bench with the knees soft and the hips back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 76,
+        "hip_flexion_L": 101,
+        "hip_flexion_R": 101,
+        "knee_flexion_L": 52,
+        "knee_flexion_R": 52,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 24,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 79,
+        "shoulder_flexion_R": 79,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "wrist_flexion_L": -66,
+        "wrist_flexion_R": -66,
+        "lumbar_flexion": -7,
+        "thoracic_flexion": -9,
+        "neck_flexion": -19
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Cat",
+      "cue": "Round the spine and draw the ribs away from the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 51,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 49,
+        "knee_flexion_R": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_dorsiflexion_R": 22,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 79,
+        "shoulder_flexion_R": 79,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "wrist_flexion_L": -66,
+        "wrist_flexion_R": -66,
+        "lumbar_flexion": 20,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Turn the tailbone under as the head drops.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 51,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 49,
+        "knee_flexion_R": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_dorsiflexion_R": 22,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 79,
+        "shoulder_flexion_R": 79,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "wrist_flexion_L": -66,
+        "wrist_flexion_R": -66,
+        "lumbar_flexion": 20,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lift the chest through neutral into a gentle arch.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 76,
+        "hip_flexion_L": 101,
+        "hip_flexion_R": 101,
+        "knee_flexion_L": 52,
+        "knee_flexion_R": 52,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 24,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 79,
+        "shoulder_flexion_R": 79,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "wrist_flexion_L": -66,
+        "wrist_flexion_R": -66,
+        "lumbar_flexion": -7,
+        "thoracic_flexion": -9,
+        "neck_flexion": -19
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

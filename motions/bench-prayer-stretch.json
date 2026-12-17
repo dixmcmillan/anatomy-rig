@@ -1,0 +1,194 @@
+{
+  "id": "bench-prayer-stretch",
+  "name": "Bench Prayer Shoulder Stretch",
+  "description": "The elbows stay on a bench as the hips sit back and the hands reach behind the head.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.747, 0],
+      "size_m": [0.8, 0.152, 0.319]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "elbow_L",
+      "surface": "bench",
+      "contact": "elbow",
+      "offset_m": [0.214, 0, 0.026]
+    },
+    {
+      "effector": "elbow_R",
+      "surface": "bench",
+      "contact": "elbow",
+      "offset_m": [-0.214, 0, 0.026]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["bench"],
+  "focus": ["shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["bench-prayer-stretch"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["latissimus_L", "latissimus_R"],
+    "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+  },
+  "duration_s": 6.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Brace elbows",
+      "cue": "Set the elbows on a low bench and raise the forearms.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 71,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 145,
+        "shoulder_flexion_R": 145,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 95,
+        "elbow_flexion_R": 95
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Sink",
+      "cue": "Lower the sternum between the arms as the hips sit back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -11,
+        "neck_flexion": -24,
+        "hip_flexion_L": 122,
+        "hip_flexion_R": 122,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 172,
+        "shoulder_flexion_R": 172,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 112,
+        "elbow_flexion_R": 112
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Open elbows",
+      "cue": "Reach the hands away while the upper arms stay down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -11,
+        "neck_flexion": -24,
+        "hip_flexion_L": 122,
+        "hip_flexion_R": 122,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 172,
+        "shoulder_flexion_R": 172,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Bend",
+      "cue": "Fold the forearms back overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": -11,
+        "neck_flexion": -24,
+        "hip_flexion_L": 122,
+        "hip_flexion_R": 122,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 172,
+        "shoulder_flexion_R": 172,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 112,
+        "elbow_flexion_R": 112
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 6.3,
+      "label": "Reset",
+      "cue": "Lift the ribs and bring the hips forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 71,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 145,
+        "shoulder_flexion_R": 145,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 95,
+        "elbow_flexion_R": 95
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    }
+  ]
+}

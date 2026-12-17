@@ -188,3 +188,128 @@ test("public seated, prone, standing and overhead poses fit phone and wide views
     }
   }
 });
+
+test("training props track the correct limbs, and switching motions resets the straps", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const { motions } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const viewer = makeViewer(motions[0], null);
+  const load = async (id) => {
+    const entry = motions.find(m => m.id === id);
+    const data = fs.readFileSync(new URL(entry.glb, assets));
+    viewer.manifest.motions = [entry];
+    viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(data).buffer, "");
+    await viewer.loadMotion(id);
+    viewer.seek(entry.phases[1].t);
+  };
+  const at = name => viewer.currentRoot.getObjectByName(name).getWorldPosition(new THREE.Vector3());
+  await load("slider-mountain-climbers");
+  assert.equal(viewer.accessoryBindings[0].objs.length, 2);
+  for (const [index, side] of ["L", "R"].entries()) {
+    const disc = viewer.accessoryBindings[0].objs[index];
+    const foot = at("forefoot_" + side);
+    assert.ok(Math.abs(disc.position.x - foot.x) < 1e-5);
+    assert.ok(Math.abs(disc.position.z - foot.z) < 1e-5);
+    assert.ok(disc.position.y < 0.01);
+  }
+  await load("seated-hallux-adduction");
+  const band = viewer.accessoryBindings[0].objs[0];
+  assert.ok(Math.abs(band.scale.y - at("toe_1_02_L").distanceTo(at("toe_1_02_R"))) < 1e-5);
+  const detail = viewer.controls.getDistance();
+  viewer.setCameraPreset("side_right", true);
+  assert.ok(viewer.controls.getDistance() > detail * 1.5);
+  await load("seated-ball-adduction");
+  const ball = viewer.accessoryBindings[0].objs[0];
+  assert.ok(ball.position.distanceTo(at("shin_L").lerp(at("shin_R"), 0.5)) < 1e-5);
+  await load("balance-platform-plank-tilt");
+  const platform = viewer.apparatusGroup.children[0];
+  const tilt = platform.rotation.z;
+  viewer.seek(viewer.currentMotion.phases[3].t);
+  assert.ok(tilt * platform.rotation.z < 0);
+  await load("suspension-lunge-fly");
+  assert.ok(viewer.trxAnchorBeam.position.z < 0);
+  await load("suspension-single-arm-lat-pull");
+  assert.ok(viewer.trxAnchorBeam.position.z > 0);
+  assert.equal(viewer.trxHandleL.visible, false);
+  assert.equal(viewer.trxStrapL.visible, false);
+  await load("trx-suspension-row");
+  assert.equal(viewer.trxHandleL.visible, true);
+  assert.equal(viewer.trxStrapL.visible, true);
+});
+
+test("seated tibial rotations frame the braced knee and turn the shin marker with the foot", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const { motions } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const viewer = makeViewer(motions[0], null);
+  const load = async id => {
+    const entry = motions.find(m => m.id === id);
+    const data = fs.readFileSync(new URL(entry.glb, assets));
+    viewer.manifest.motions = [entry];
+    viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(data).buffer, "");
+    await viewer.loadMotion(id);
+  };
+  const bone = name => viewer.currentRoot.getObjectByName(name);
+  const position = name => bone(name).getWorldPosition(new THREE.Vector3());
+  const marker = "tibial-tuberosity-marker";
+  for (const id of ["seated-tibial-rotation", "floor-seated-tibial-rotation"]) {
+    await load(id);
+    const shin = bone("shin_R");
+    assert.equal(bone(marker).parent, shin);
+    const start = position(marker);
+    const still = ["thigh_R", "shin_R", "hindfoot_R", "hand_L", "hand_R"];
+    const initial = still.map(position);
+    const ankle = bone("hindfoot_R").quaternion.clone();
+    const toe = shin.worldToLocal(position("toe_1_02_R"));
+    const front = cameraState(viewer);
+    const distance = viewer.controls.getDistance();
+    assert.ok(distance < 0.55);
+    for (const [time, direction] of [[6, 1], [10.5, -1]]) {
+      viewer.seek(time);
+      assert.deepEqual(cameraState(viewer), front);
+      assert.ok((position(marker).x - start.x) * direction > 0.003);
+      still.forEach((name, i) => assert.ok(position(name).distanceTo(initial[i]) < 0.0001, name));
+      assert.ok(ankle.angleTo(bone("hindfoot_R").quaternion) < 0.001);
+      assert.ok(shin.worldToLocal(position("toe_1_02_R")).distanceTo(toe) < 0.0001);
+    }
+    viewer.setCameraPreset("three_quarter", true);
+    assert.ok(viewer.controls.getDistance() > distance * 2);
+  }
+  await load("bodyweight-squat");
+  assert.equal(bone(marker), undefined);
+  assert.equal(viewer.controls.minDistance, 0.65);
+});
+
+test("the supported big toe stays fixed while the press cue builds, holds and releases", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const { motions } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const entry = motions.find(m => m.id === "standing-hallux-press");
+  const bytes = fs.readFileSync(new URL(entry.glb, assets));
+  const viewer = makeViewer(entry, await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer, ""));
+  await viewer.loadMotion(entry.id);
+  const arrow = viewer.propGroup.getObjectByName("toe-press-arrow");
+  const close = viewer.controls.getDistance();
+  const [setup, , press, hold, release, rest] = entry.phases;
+  const fixed = ["pelvis", "hindfoot_L", "hindfoot_R", "midfoot_R", "toe_1_01_R", "toe_1_02_R", "toe_5_02_R"]
+    .map(name => viewer.currentRoot.getObjectByName(name));
+  const pose = () => fixed.map(bone => bone.getWorldPosition(new THREE.Vector3()));
+  const start = pose();
+  const tipHeight = time => {
+    viewer.seek(time);
+    const points = pose();
+    assert.ok(points.every((p, i) => p.distanceTo(start[i]) < 0.0001), "isometric stance drift");
+    return arrow.visible ? new THREE.Box3().setFromObject(arrow).min.y : null;
+  };
+  assert.equal(tipHeight(setup.t), null);
+  const high = tipHeight(press.t);
+  const low = tipHeight(hold.t);
+  assert.ok(low > start[5].y && high > low);
+  assert.equal(tipHeight(release.t), low);
+  assert.ok(tipHeight((release.t + rest.t) / 2) > low);
+  assert.equal(tipHeight(rest.t), null);
+  viewer.setCameraPreset("front", true);
+  const both = viewer.controls.getDistance();
+  viewer.setCameraPreset("three_quarter", true);
+  assert.ok(close < both && both < viewer.controls.getDistance());
+});

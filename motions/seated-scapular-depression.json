@@ -1,0 +1,145 @@
+{
+  "id": "seated-scapular-depression",
+  "name": "Scapular Depression with Forward Reach",
+  "description": "Hold the block in the left hand with the arm extended in front. Glide the shoulder blade down without dropping the arm.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "yoga_block",
+      "attach": "hand_L"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "yoga_block"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["seated-scapular-depression"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["latissimus_L"],
+    "secondary": ["serratus_L", "deltoid_L"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hold the block in the left hand with the arm extended in front.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 35,
+        "hand_grip_L": 47,
+        "clavicle_elevation_L": 16
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L"],
+        "secondary": ["serratus_L", "deltoid_L"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Depress",
+      "cue": "Glide the shoulder blade down without dropping the arm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 35,
+        "hand_grip_L": 47,
+        "clavicle_elevation_L": -9,
+        "scapula_protraction_L": 6
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L"],
+        "secondary": ["serratus_L", "deltoid_L"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the neck tall and the elbow long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 35,
+        "hand_grip_L": 47,
+        "clavicle_elevation_L": -9,
+        "scapula_protraction_L": 6
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L"],
+        "secondary": ["serratus_L", "deltoid_L"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Let the shoulder blade rise again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 25,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 35,
+        "hand_grip_L": 47,
+        "clavicle_elevation_L": 16
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L"],
+        "secondary": ["serratus_L", "deltoid_L"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "seated-dowel-front-raise",
+  "name": "Seated Dowel Front Raise",
+  "description": "Sit tall with a wide grip on the dowel and palms up. Raise the dowel in front of the chest and continue overhead.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dowel",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "dowel"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["seated-dowel-front-raise"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R"],
+    "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Sit tall with a wide grip on the dowel and palms up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72,
+        "forearm_pronation_L": -61,
+        "forearm_pronation_R": -61
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Raise the dowel in front of the chest and continue overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 148,
+        "shoulder_flexion_R": 148,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72,
+        "forearm_pronation_L": -61,
+        "forearm_pronation_R": -61,
+        "clavicle_elevation_L": 10,
+        "clavicle_elevation_R": 10
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the dowel level and the ribs stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 148,
+        "shoulder_flexion_R": 148,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72,
+        "forearm_pronation_L": -61,
+        "forearm_pronation_R": -61,
+        "clavicle_elevation_L": 10,
+        "clavicle_elevation_R": 10
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lower to just above the thighs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "hand_grip_L": 72,
+        "hand_grip_R": 72,
+        "forearm_pronation_L": -61,
+        "forearm_pronation_R": -61
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

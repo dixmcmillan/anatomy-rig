@@ -1,0 +1,141 @@
+{
+  "id": "side-lying-bent-knee-abduction",
+  "name": "Side-Lying Bent-Knee Hip Abduction",
+  "description": "Stack the hips with the lower leg long and the upper knee bent. Lift the bent leg as one unit without rolling the hips back.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["hip"],
+  "difficulty": "foundational",
+  "tags": ["side-lying-bent-knee-abduction"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["gluteus_medius_L"],
+    "secondary": ["gluteus_maximus_L", "abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Stack the hips with the lower leg long and the upper knee bent.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 3,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 56,
+        "knee_flexion_L": 93,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -3,
+        "hip_external_rotation_L": -4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Lift the bent leg as one unit without rolling the hips back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 3,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 56,
+        "knee_flexion_L": 93,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": 27,
+        "hip_external_rotation_L": -5
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the knee angle unchanged.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 3,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 56,
+        "knee_flexion_L": 93,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": 27,
+        "hip_external_rotation_L": -5
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lower both knee and foot together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 3,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 56,
+        "knee_flexion_L": 93,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -3,
+        "hip_external_rotation_L": -4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals"]
+      }
+    }
+  ]
+}

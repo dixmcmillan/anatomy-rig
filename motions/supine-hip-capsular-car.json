@@ -1,0 +1,139 @@
+{
+  "id": "supine-hip-capsular-car",
+  "name": "Supine Hip Capsular Rotation",
+  "description": "The bent leg sweeps through internal and external rotation around a stationary thigh.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "cars",
+  "equipment": ["floor"],
+  "focus": ["hip"],
+  "difficulty": "foundational",
+  "tags": ["supine-hip-capsular-car"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["gluteus_medius_L", "gluteus_medius_R"],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 6.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set the axis",
+      "cue": "Lie on the back and raise the right thigh above the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Internal rotation",
+      "cue": "Arc the foot away from the midline without moving the knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -34,
+        "hip_external_rotation_R": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "External rotation",
+      "cue": "Reverse and carry the foot across the midline while the pelvis stays still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -34,
+        "hip_external_rotation_R": 27
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 6.3,
+      "label": "Reset",
+      "cue": "Return the shin to neutral.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -34
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

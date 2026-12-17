@@ -1,0 +1,159 @@
+{
+  "id": "balance-platform-band-bridge",
+  "name": "Banded Balance Platform Bridge",
+  "description": "Place the feet on the flat side and spread the band above the knees. Press down through both heels and extend the hips.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "balance_platform",
+      "id": "balance_platform",
+      "position_m": [0, -0.61, 0],
+      "size_m": [0.62, 0.62, 0.223]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["thigh_band", "balance_platform"],
+  "focus": ["hip", "posterior_chain"],
+  "difficulty": "foundational",
+  "tags": ["balance-platform-band-bridge"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+    "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Place the feet on the flat side and spread the band above the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 73,
+        "hip_flexion_R": 73,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Press down through both heels and extend the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 26,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 45,
+        "hip_flexion_R": 45,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -33,
+        "ankle_dorsiflexion_R": -33,
+        "lumbar_flexion": -14,
+        "thoracic_flexion": -12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Hold the knees in line with the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "neck_flexion": 26,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 45,
+        "hip_flexion_R": 45,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -33,
+        "ankle_dorsiflexion_R": -33,
+        "lumbar_flexion": -14,
+        "thoracic_flexion": -12
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lower the hips while keeping the platform steady.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 73,
+        "hip_flexion_R": 73,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

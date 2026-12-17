@@ -1,0 +1,139 @@
+{
+  "id": "standing-assisted-dowel-flexion",
+  "name": "Standing Dowel-Assisted Shoulder Flexion",
+  "description": "Take a wide grip at the front of the thighs. Guide the right end overhead using the left hand to assist.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dowel",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["dowel"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["standing-assisted-dowel-flexion"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["trapezius_upper_L", "serratus_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Take a wide grip at the front of the thighs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Guide the right end overhead using the left hand to assist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -20,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 70,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_flexion_L": 55,
+        "shoulder_flexion_R": 148
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the right elbow long and the shoulders low.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -20,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 70,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_flexion_L": 55,
+        "shoulder_flexion_R": 148
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Return the stick to horizontal.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_L", "serratus_R"]
+      }
+    }
+  ]
+}

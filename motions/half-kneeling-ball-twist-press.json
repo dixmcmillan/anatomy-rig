@@ -1,0 +1,168 @@
+{
+  "id": "half-kneeling-ball-twist-press",
+  "name": "Half-Kneeling Ball Wall Twist Press",
+  "description": "Kneel with the ball against a wall in front of the chest. Press the left hand forward as the chest turns right around the ball.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "shin_R"],
+  "apparatus": [
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [0, -0.802, 0],
+      "size_m": [1.5, 0.06, 2.1]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "stability_ball",
+      "attach": "between_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["stability_ball"],
+  "focus": ["core", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["half-kneeling-ball-twist-press"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["obliques_L", "obliques_R"],
+    "secondary": ["pectoralis_L", "pectoralis_R", "serratus_L", "serratus_R"]
+  },
+  "duration_s": 4.6,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Kneel with the ball against a wall in front of the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 61,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 53,
+        "elbow_flexion_R": 53
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["pectoralis_L", "pectoralis_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Right",
+      "cue": "Press the left hand forward as the chest turns right around the ball.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 77,
+        "shoulder_flexion_R": 48,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 73,
+        "spine_rotation_left": -23
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["pectoralis_L", "pectoralis_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Center",
+      "cue": "Return to even pressure through both hands.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 61,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 53,
+        "elbow_flexion_R": 53
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["pectoralis_L", "pectoralis_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Left",
+      "cue": "Press the right hand forward as the chest turns left around the ball.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 48,
+        "shoulder_flexion_R": 77,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 73,
+        "elbow_flexion_R": 24,
+        "spine_rotation_left": 23
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["pectoralis_L", "pectoralis_R", "serratus_L", "serratus_R"]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Reset",
+      "cue": "Return to even pressure through both hands.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 61,
+        "shoulder_flexion_R": 61,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 53,
+        "elbow_flexion_R": 53
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["pectoralis_L", "pectoralis_R", "serratus_L", "serratus_R"]
+      }
+    }
+  ]
+}

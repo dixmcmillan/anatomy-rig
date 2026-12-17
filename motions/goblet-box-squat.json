@@ -1,0 +1,167 @@
+{
+  "id": "goblet-box-squat",
+  "name": "Goblet Box Squat",
+  "description": "Hold the weight at the chest with the box just behind you. Reach back and down to touch the box with the hips.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "kind": "box",
+      "id": "box",
+      "position_m": [0, 0.445, 0],
+      "size_m": [0.62, 0.425, 0.369]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "kettlebell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["box", "kettlebell"],
+  "focus": ["hip", "knee"],
+  "difficulty": "foundational",
+  "tags": ["squat", "box"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+  },
+  "duration_s": 4.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Hold the weight at the chest with the box just behind you.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -22,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.1,
+      "label": "Sit back",
+      "cue": "Reach back and down to touch the box with the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_flexion_L": 109,
+        "hip_flexion_R": 109,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": 23,
+        "ankle_dorsiflexion_R": 23,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -22,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "pelvis_anterior_tilt": 28,
+        "neck_flexion": -17
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Hold",
+      "cue": "Keep tension as the hips touch the box.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_flexion_L": 109,
+        "hip_flexion_R": 109,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": 23,
+        "ankle_dorsiflexion_R": 23,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -22,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9,
+        "pelvis_anterior_tilt": 28,
+        "neck_flexion": -17
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.3,
+      "label": "Reset",
+      "cue": "Push through the floor and straighten the legs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 10,
+        "hip_abduction_R": 10,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 116,
+        "elbow_flexion_R": 116,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -22,
+        "hip_external_rotation_L": 9,
+        "hip_external_rotation_R": 9
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    }
+  ]
+}

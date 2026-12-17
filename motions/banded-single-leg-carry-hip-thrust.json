@@ -1,0 +1,147 @@
+{
+  "id": "banded-single-leg-carry-hip-thrust",
+  "name": "Banded Single-Leg Carry Hip Thrust",
+  "description": "Balance on the right foot with the weights hanging and a band above the knees. Drive the right hip forward while pushing the left thigh back into the loop.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    },
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell", "thigh_band"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["banded-single-leg-carry-hip-thrust"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_R"],
+    "secondary": ["hamstrings_R", "gluteus_medius_R", "abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Balance on the right foot with the weights hanging and a band above the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 19,
+        "hip_flexion_R": 53,
+        "knee_flexion_L": 54,
+        "knee_flexion_R": 33,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 29,
+        "shoulder_flexion_L": 29,
+        "shoulder_flexion_R": 29
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Extend",
+      "cue": "Drive the right hip forward while pushing the left thigh back into the loop.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": -11,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 35,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 2,
+        "shoulder_flexion_L": 1,
+        "shoulder_flexion_R": 1
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the pelvis level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": -11,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 35,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 2,
+        "shoulder_flexion_L": 1,
+        "shoulder_flexion_R": 1
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Hinge on the supporting leg without setting the left foot down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 19,
+        "hip_flexion_R": 53,
+        "knee_flexion_L": 54,
+        "knee_flexion_R": 33,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 29,
+        "shoulder_flexion_L": 29,
+        "shoulder_flexion_R": 29
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "gluteus_medius_R", "abdominals"]
+      }
+    }
+  ]
+}

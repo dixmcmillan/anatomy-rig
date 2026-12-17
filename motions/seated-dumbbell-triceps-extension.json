@@ -1,0 +1,152 @@
+{
+  "id": "seated-dumbbell-triceps-extension",
+  "name": "Seated Dumbbell Triceps Extension",
+  "description": "Sit near the edge with the trunk inclined and elbows drawn back. Straighten both elbows and reach the weights behind you.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.15, 0],
+      "size_m": [0.41, 0.269, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [0, 0, 0.021]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell", "bench"],
+  "focus": ["upper_push"],
+  "difficulty": "foundational",
+  "tags": ["seated-dumbbell-triceps-extension"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["triceps_L", "triceps_R"],
+    "secondary": ["deltoid_L", "deltoid_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Sit near the edge with the trunk inclined and elbows drawn back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 125,
+        "hip_flexion_R": 125,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -3,
+        "shoulder_flexion_R": -3,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 94,
+        "elbow_flexion_R": 94,
+        "pelvis_anterior_tilt": 20,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Extend",
+      "cue": "Straighten both elbows and reach the weights behind you.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 125,
+        "hip_flexion_R": 125,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -8,
+        "shoulder_flexion_R": -8,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 20,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the shoulders quiet and the neck long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 125,
+        "hip_flexion_R": 125,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -8,
+        "shoulder_flexion_R": -8,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 20,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Bend the elbows without letting the upper arms swing.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 125,
+        "hip_flexion_R": 125,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": -3,
+        "shoulder_flexion_R": -3,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 94,
+        "elbow_flexion_R": 94,
+        "pelvis_anterior_tilt": 20,
+        "hand_grip_L": 81,
+        "hand_grip_R": 81
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    }
+  ]
+}

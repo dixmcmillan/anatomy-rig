@@ -1,0 +1,122 @@
+{
+  "id": "quadruped-dumbbell-shoulder-extension",
+  "name": "Quadruped Dumbbell Shoulder Extension",
+  "description": "Support the body on both knees and the left hand with the right arm behind the hip. Lift the straight arm in a short arc toward the ceiling.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R", "hand_L"],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["shoulder", "upper_pull"],
+  "difficulty": "foundational",
+  "tags": ["quadruped-dumbbell-shoulder-extension"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["triceps_R", "latissimus_R", "abdominals"]
+  },
+  "duration_s": 1.9,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Support the body on both knees and the left hand with the right arm behind the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": -22,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 9,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["triceps_R", "latissimus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.9,
+      "label": "Lift",
+      "cue": "Lift the straight arm in a short arc toward the ceiling.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": -49,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 9,
+        "hand_grip_R": 82,
+        "clavicle_protraction_R": -6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["triceps_R", "latissimus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.9,
+      "label": "Reset",
+      "cue": "Lower the weight to hip height.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 85,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "knee_flexion_L": 109,
+        "knee_flexion_R": 109,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": -22,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 9,
+        "hand_grip_R": 82
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["triceps_R", "latissimus_R", "abdominals"]
+      }
+    }
+  ]
+}

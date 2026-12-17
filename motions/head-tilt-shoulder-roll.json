@@ -1,0 +1,203 @@
+{
+  "id": "head-tilt-shoulder-roll",
+  "name": "Head-Tilted Shoulder Roll",
+  "description": "A single loaded shoulder rolls through elevation, retraction, depression and protraction with a steady head tilt.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["dumbbell"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["head-tilt-shoulder-roll"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["trapezius_upper_R"],
+    "secondary": ["deltoid_R", "forearm_flexors_R"]
+  },
+  "duration_s": 5,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Tilt",
+      "cue": "Hold the weight on the right and tip the left ear toward the left shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 3,
+        "hand_grip_R": 79,
+        "neck_lateral_flexion_left": 20,
+        "shoulder_flexion_L": 12,
+        "shoulder_external_rotation_L": -53
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_R"],
+        "secondary": ["deltoid_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Shrug",
+      "cue": "Lift the right shoulder while keeping the elbow straight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 3,
+        "hand_grip_R": 79,
+        "neck_lateral_flexion_left": 20,
+        "shoulder_flexion_L": 12,
+        "shoulder_external_rotation_L": -53,
+        "clavicle_elevation_R": 22
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_R"],
+        "secondary": ["deltoid_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Roll back",
+      "cue": "Draw the shoulder blade back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 3,
+        "hand_grip_R": 79,
+        "neck_lateral_flexion_left": 20,
+        "shoulder_flexion_L": 12,
+        "shoulder_external_rotation_L": -53,
+        "clavicle_elevation_R": 12,
+        "clavicle_protraction_R": -17,
+        "scapula_protraction_R": -9
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_R"],
+        "secondary": ["deltoid_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Reach the weight down beside the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 3,
+        "hand_grip_R": 79,
+        "neck_lateral_flexion_left": 20,
+        "shoulder_flexion_L": 12,
+        "shoulder_external_rotation_L": -53,
+        "clavicle_elevation_R": -9,
+        "clavicle_protraction_R": -8
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_R"],
+        "secondary": ["deltoid_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Roll forward",
+      "cue": "Let the shoulder blade glide forward around the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 3,
+        "hand_grip_R": 79,
+        "neck_lateral_flexion_left": 20,
+        "shoulder_flexion_L": 12,
+        "shoulder_external_rotation_L": -53,
+        "clavicle_protraction_R": 15,
+        "scapula_protraction_R": 9
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_R"],
+        "secondary": ["deltoid_R", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Finish with the shoulder centered.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 3,
+        "hand_grip_R": 79,
+        "neck_lateral_flexion_left": 20,
+        "shoulder_flexion_L": 12,
+        "shoulder_external_rotation_L": -53
+      },
+      "active_muscles": {
+        "primary": ["trapezius_upper_R"],
+        "secondary": ["deltoid_R", "forearm_flexors_R"]
+      }
+    }
+  ]
+}

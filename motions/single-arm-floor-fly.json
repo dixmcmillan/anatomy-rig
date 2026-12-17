@@ -1,0 +1,123 @@
+{
+  "id": "single-arm-floor-fly",
+  "name": "Single-Arm Floor Fly",
+  "description": "Extend the right arm to the side with a light dumbbell. Bring the right hand up over the chest in a wide arc.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["floor", "dumbbell"],
+  "focus": ["upper_push", "shoulder"],
+  "difficulty": "foundational",
+  "tags": ["single-arm-floor-fly"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_R"],
+    "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+  },
+  "duration_s": 3.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Extend the right arm to the side with a light dumbbell.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 69,
+        "elbow_flexion_L": 120,
+        "elbow_flexion_R": 9,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_L": -40
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Fly",
+      "cue": "Bring the right hand up over the chest in a wide arc.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": -12,
+        "elbow_flexion_L": 120,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_L": -40
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Reset",
+      "cue": "Open slowly without turning the trunk.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": 6,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 12,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 69,
+        "elbow_flexion_L": 120,
+        "elbow_flexion_R": 9,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "hip_flexion_L": 48,
+        "hip_flexion_R": 48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_L": -40
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}

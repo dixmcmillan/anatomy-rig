@@ -1,0 +1,154 @@
+{
+  "id": "kneeling-overhead-lift-off",
+  "name": "Kneeling Overhead Lift-Off",
+  "description": "Reach the right hand across the top of the block from all fours. Float the right hand above the block without rolling the chest.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["shin_L", "shin_R", "hand_L"],
+  "apparatus": [
+    {
+      "kind": "yoga_block",
+      "id": "pad",
+      "position_m": [-0.298, -1.11, 0],
+      "size_m": [0.15, 0.22, 0.16]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["yoga_block"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["kneeling-overhead-lift-off"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["deltoid_R"],
+    "secondary": ["trapezius_upper_R", "serratus_L", "abdominals"]
+  },
+  "duration_s": 5.2,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Reach the right hand across the top of the block from all fours.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 164,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "serratus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Float the right hand above the block without rolling the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 180,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 6,
+        "clavicle_elevation_R": 13,
+        "scapula_upward_rotation_R": 21
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "serratus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Hold",
+      "cue": "Keep reaching long with the elbow straight.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 180,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 6,
+        "clavicle_elevation_R": 13,
+        "scapula_upward_rotation_R": 21
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "serratus_L", "abdominals"]
+      }
+    },
+    {
+      "t": 5.2,
+      "label": "Reset",
+      "cue": "Touch down lightly.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -24,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 164,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R", "serratus_L", "abdominals"]
+      }
+    }
+  ]
+}

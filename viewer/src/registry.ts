@@ -72,7 +72,7 @@ export type FloorPinId =
   | "hand_L"
   | "hand_R";
 
-export type ApparatusKind = "bench" | "box" | "wall" | "bar" | "slant_board" | "yoga_block" | "pole";
+export type ApparatusKind = "bench" | "box" | "wall" | "bar" | "slant_board" | "yoga_block" | "pole" | "stability_ball" | "balance_dome" | "balance_platform";
 
 export type AccessoryKind =
   | "dumbbell"
@@ -81,7 +81,10 @@ export type AccessoryKind =
   | "indian_club"
   | "thigh_band"
   | "dowel"
-  | "sandbag";
+  | "sandbag"
+  | "stability_ball"
+  | "slider"
+  | "resistance_band";
 
 export type AccessoryAttach =
   | "hand_L"
@@ -92,7 +95,13 @@ export type AccessoryAttach =
   | "thighs"
   | "hip_L"
   | "hip_R"
-  | "pelvis";
+  | "pelvis"
+  | "foot_R"
+  | "foot_L"
+  | "both_feet"
+  | "between_toes"
+  | "toe_R"
+  | "toe_L";
 
 export interface AccessorySpec {
   kind: AccessoryKind;
@@ -291,27 +300,19 @@ const CATEGORY_SET = new Set<string>(MOTION_CATEGORIES);
 const DIFFICULTY_SET = new Set<string>(MOTION_DIFFICULTIES);
 const PROP_SET = new Set<string>(MOTION_PROPS);
 const GROUND_CONTACT_SET = new Set<string>(GROUND_CONTACT_MODES);
-const APPARATUS_KINDS = new Set<string>(["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole"]);
-const ACCESSORY_KINDS = new Set<string>([
-  "dumbbell",
-  "kettlebell",
-  "yoga_block",
-  "indian_club",
-  "thigh_band",
-  "dowel",
-  "sandbag",
-]);
-const ACCESSORY_ATTACHES = new Set<string>([
-  "hand_L",
-  "hand_R",
-  "both_hands",
-  "between_hands",
-  "between_knees",
-  "thighs",
-  "hip_L",
-  "hip_R",
-  "pelvis",
-]);
+const APPARATUS_KINDS = new Set<string>(["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform"]);
+export const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> = {
+  dumbbell: ["both_hands", "hand_L", "hand_R"],
+  kettlebell: ["both_hands", "hand_L", "hand_R"],
+  yoga_block: ["between_hands", "between_knees", "both_hands", "hand_L", "hand_R"],
+  indian_club: ["both_hands", "hand_L", "hand_R"],
+  thigh_band: ["thighs"],
+  dowel: ["both_hands", "hand_L", "hand_R"],
+  stability_ball: ["between_hands", "between_knees"],
+  slider: ["foot_R", "foot_L", "both_feet"],
+  resistance_band: ["hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L"],
+  sandbag: ["hip_L", "hip_R", "pelvis"],
+};
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -532,9 +533,9 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
             if (
               !isPlainObject(acc) ||
               typeof acc.kind !== "string" ||
-              !ACCESSORY_KINDS.has(acc.kind) ||
+              !Object.hasOwn(ACCESSORY_VALID_ATTACHES, acc.kind) ||
               typeof acc.attach !== "string" ||
-              !ACCESSORY_ATTACHES.has(acc.attach)
+              !ACCESSORY_VALID_ATTACHES[acc.kind as AccessoryKind].includes(acc.attach as AccessoryAttach)
             ) {
               errors.push(`${ctx}.accessories[${accIdx}]: invalid accessory entry`);
             }

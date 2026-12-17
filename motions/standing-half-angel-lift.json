@@ -1,0 +1,139 @@
+{
+  "id": "standing-half-angel-lift",
+  "name": "Standing Dumbbell Half-Angel Lift",
+  "description": "Start with the weights by the thighs and thumbs angled outward. Open both arms out to shoulder height, keeping a small elbow bend.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["dumbbell"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["standing-half-angel-lift"],
+  "recommended_views": ["front", "three_quarter", "side_right"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R"],
+    "secondary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Start with the weights by the thighs and thumbs angled outward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_flexion_L": 6,
+        "shoulder_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lift",
+      "cue": "Open both arms out to shoulder height, keeping a small elbow bend.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 78,
+        "shoulder_abduction_R": 78,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_external_rotation_L": 23,
+        "shoulder_external_rotation_R": 23
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Keep the ribs stacked as the arms reach wide.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": 78,
+        "shoulder_abduction_R": 78,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_external_rotation_L": 23,
+        "shoulder_external_rotation_R": 23
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lower the weights together along the same arc.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "shoulder_flexion_L": 6,
+        "shoulder_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "double-push-up",
+  "name": "Double Push-Up",
+  "description": "Two continuous push-ups with a brief change of direction at the top.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "hands_and_feet",
+  "category": "strength",
+  "equipment": ["floor"],
+  "focus": ["upper_push", "core"],
+  "difficulty": "intermediate",
+  "tags": ["double-push-up"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+    "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+  },
+  "duration_s": 3.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "High plank",
+      "cue": "Press the floor away and align the hips and ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 66.9,
+        "lumbar_flexion": 10,
+        "thoracic_flexion": 4,
+        "neck_flexion": 2,
+        "hip_flexion_L": -6,
+        "hip_flexion_R": -6,
+        "hip_abduction_L": -4.0,
+        "hip_abduction_R": -4.0,
+        "ankle_dorsiflexion_L": 32,
+        "ankle_dorsiflexion_R": 32,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_L": 79,
+        "shoulder_flexion_R": 79,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_spread_L": 12,
+        "hand_spread_R": 12
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "abdominals"],
+        "secondary": ["triceps_L", "triceps_R"]
+      }
+    },
+    {
+      "t": 0.9,
+      "label": "First descent",
+      "cue": "Bend both elbows and lower the torso in one piece.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 79.3,
+        "lumbar_flexion": 10,
+        "thoracic_flexion": 4,
+        "neck_flexion": 2,
+        "hip_flexion_L": -6,
+        "hip_flexion_R": -6,
+        "hip_abduction_L": -4.0,
+        "hip_abduction_R": -4.0,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -42,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "hand_spread_L": 12,
+        "hand_spread_R": 12
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "First press",
+      "cue": "Drive the floor away to return to a high plank.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 66.9,
+        "lumbar_flexion": 10,
+        "thoracic_flexion": 4,
+        "neck_flexion": 2,
+        "hip_flexion_L": -6,
+        "hip_flexion_R": -6,
+        "hip_abduction_L": -4.0,
+        "hip_abduction_R": -4.0,
+        "ankle_dorsiflexion_L": 32,
+        "ankle_dorsiflexion_R": 32,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_L": 79,
+        "shoulder_flexion_R": 79,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_spread_L": 12,
+        "hand_spread_R": 12
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Second descent",
+      "cue": "Lower again without losing the trunk position.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 79.3,
+        "lumbar_flexion": 10,
+        "thoracic_flexion": 4,
+        "neck_flexion": 2,
+        "hip_flexion_L": -6,
+        "hip_flexion_R": -6,
+        "hip_abduction_L": -4.0,
+        "hip_abduction_R": -4.0,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -42,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10,
+        "shoulder_flexion_L": 18,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "hand_spread_L": 12,
+        "hand_spread_R": 12
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.3,
+      "label": "Reset",
+      "cue": "Finish the second press with both arms straight.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 66.9,
+        "lumbar_flexion": 10,
+        "thoracic_flexion": 4,
+        "neck_flexion": 2,
+        "hip_flexion_L": -6,
+        "hip_flexion_R": -6,
+        "hip_abduction_L": -4.0,
+        "hip_abduction_R": -4.0,
+        "ankle_dorsiflexion_L": 32,
+        "ankle_dorsiflexion_R": 32,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_L": 79,
+        "shoulder_flexion_R": 79,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_spread_L": 12,
+        "hand_spread_R": 12
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "abdominals"],
+        "secondary": ["triceps_L", "triceps_R"]
+      }
+    }
+  ]
+}

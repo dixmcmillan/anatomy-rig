@@ -1,0 +1,145 @@
+{
+  "id": "prone-shoulder-abduction-pails",
+  "name": "Prone Shoulder Abduction PAILs",
+  "description": "A progressive isometric press into the support with one arm out at shoulder height.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "yoga_block",
+      "id": "pad",
+      "position_m": [-0.44, -0.78, 0],
+      "size_m": [0.15, 0.22, 0.065]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": ["yoga_block"],
+  "focus": ["shoulder"],
+  "difficulty": "foundational",
+  "tags": ["prone-shoulder-abduction-pails"],
+  "recommended_views": ["top", "three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["pectoralis_R"],
+    "secondary": ["deltoid_R", "serratus_R"]
+  },
+  "duration_s": 5.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set the arm",
+      "cue": "Rest the upper arm out to the right with a right angle at the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 87,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 85,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -12,
+        "shoulder_flexion_R": -5,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 80
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "serratus_R"]
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Build pressure",
+      "cue": "Press the arm down as if to draw the elbow toward the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 87,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 85,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -12,
+        "shoulder_flexion_R": -5,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 80,
+        "clavicle_protraction_R": 4,
+        "scapula_protraction_R": 3
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["latissimus_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Sustain",
+      "cue": "Maintain the effort without twisting the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 87,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 85,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -12,
+        "shoulder_flexion_R": -5,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 80,
+        "clavicle_protraction_R": 4,
+        "scapula_protraction_R": 3
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["latissimus_R", "serratus_R"]
+      }
+    },
+    {
+      "t": 5.8,
+      "label": "Reset",
+      "cue": "Fade the effort gradually.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 87,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 85,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 70,
+        "shoulder_flexion_L": -12,
+        "shoulder_flexion_R": -5,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 80
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "serratus_R"]
+      }
+    }
+  ]
+}

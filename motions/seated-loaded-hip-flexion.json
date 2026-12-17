@@ -1,0 +1,143 @@
+{
+  "id": "seated-loaded-hip-flexion",
+  "name": "Seated Dumbbell Hip Flexion Lift",
+  "description": "Support a dumbbell above the right knee while sitting tall. Lift the thigh against the weight without leaning backward.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "dumbbell"],
+  "focus": ["hip", "core"],
+  "difficulty": "foundational",
+  "tags": ["seated-loaded-hip-flexion"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["quadriceps_R"],
+    "secondary": ["abdominals"]
+  },
+  "duration_s": 3.8,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Support a dumbbell above the right knee while sitting tall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 34,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 1,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 30,
+        "hand_grip_R": 73
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Flex",
+      "cue": "Lift the thigh against the weight without leaning backward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 116,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 112,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 21,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 1,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 71,
+        "hand_grip_R": 73
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Hold",
+      "cue": "Pause with the thigh elevated.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 116,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 112,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 21,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 1,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 71,
+        "hand_grip_R": 73
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Reset",
+      "cue": "Lower the foot lightly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 34,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 1,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 30,
+        "hand_grip_R": 73
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R"],
+        "secondary": ["abdominals"]
+      }
+    }
+  ]
+}

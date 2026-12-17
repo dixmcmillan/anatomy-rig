@@ -1,0 +1,184 @@
+{
+  "id": "alternating-loaded-seated-calf-raise",
+  "name": "Alternating Seated Calf Raise with Band and Dumbbells",
+  "description": "The heels alternate under load while a thigh band maintains outward tension.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, 0.08, 0],
+      "size_m": [0.56, 0.39, 0.44]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit"
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    },
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "thigh_band", "dumbbell"],
+  "focus": ["ankle_foot"],
+  "difficulty": "foundational",
+  "tags": ["alternating-loaded-seated-calf-raise"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["calves_L", "calves_R"],
+    "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L", "foot_intrinsics_R"]
+  },
+  "duration_s": 4,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Load the thighs",
+      "cue": "Sit with a weight above each knee and press out against the loop.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 99,
+        "hip_flexion_R": 99,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 33,
+        "shoulder_flexion_R": 33,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 25,
+        "elbow_flexion_R": 25,
+        "pelvis_anterior_tilt": 9,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["calves_L", "calves_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L", "foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Right heel",
+      "cue": "Lift the right heel under its weight as the left foot stays flat.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 99,
+        "hip_flexion_R": 99,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 33,
+        "shoulder_flexion_R": 40,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 25,
+        "elbow_flexion_R": 31,
+        "pelvis_anterior_tilt": 9,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "foot_roll_R": 32
+      },
+      "active_muscles": {
+        "primary": ["calves_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower",
+      "cue": "Settle the right heel while maintaining outward pressure.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 99,
+        "hip_flexion_R": 99,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 33,
+        "shoulder_flexion_R": 33,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 25,
+        "elbow_flexion_R": 25,
+        "pelvis_anterior_tilt": 9,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["calves_L", "calves_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L", "foot_intrinsics_R"]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Left heel",
+      "cue": "Press through the left forefoot and lift the left weight with the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 99,
+        "hip_flexion_R": 99,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 40,
+        "shoulder_flexion_R": 33,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 31,
+        "elbow_flexion_R": 25,
+        "pelvis_anterior_tilt": 9,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80,
+        "foot_roll_L": 32
+      },
+      "active_muscles": {
+        "primary": ["calves_L"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L"]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Lower the left heel and keep the band taut.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 99,
+        "hip_flexion_R": 99,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 33,
+        "shoulder_flexion_R": 33,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 25,
+        "elbow_flexion_R": 25,
+        "pelvis_anterior_tilt": 9,
+        "hand_grip_L": 80,
+        "hand_grip_R": 80
+      },
+      "active_muscles": {
+        "primary": ["calves_L", "calves_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L", "foot_intrinsics_R"]
+      }
+    }
+  ]
+}

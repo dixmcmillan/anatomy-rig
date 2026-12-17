@@ -1,0 +1,171 @@
+{
+  "id": "supine-lumbar-rolls",
+  "name": "Lumbar Rocking Rolls",
+  "description": "A tucked seated position rolls back onto the upper back and returns to balance.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "equipment": ["floor"],
+  "focus": ["core", "hip"],
+  "difficulty": "foundational",
+  "tags": ["supine-lumbar-rolls"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals"],
+    "secondary": ["obliques_L", "obliques_R"]
+  },
+  "duration_s": 4.3,
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Tuck",
+      "cue": "Sit with the knees close and round the back.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 129,
+        "hip_flexion_R": 129,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -12,
+        "lumbar_flexion": 25,
+        "thoracic_flexion": 17
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.1,
+      "label": "Rock back",
+      "cue": "Keep the legs close as the low back rolls onto the mat.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 128,
+        "hip_flexion_R": 128,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -65,
+        "lumbar_flexion": 27,
+        "thoracic_flexion": 22
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.1,
+      "label": "Balance",
+      "cue": "Roll onto the shoulder blades with the head clear of the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 128,
+        "knee_flexion_R": 128,
+        "hip_flexion_L": 133,
+        "hip_flexion_R": 133,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "neck_flexion": 30,
+        "pelvis_anterior_tilt": -95,
+        "lumbar_flexion": 14,
+        "thoracic_flexion": 26
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.1,
+      "label": "Rock forward",
+      "cue": "Follow the arc of the spine back toward sitting.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 112,
+        "hip_flexion_R": 112,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -65,
+        "lumbar_flexion": 27,
+        "thoracic_flexion": 22
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 4.3,
+      "label": "Reset",
+      "cue": "Balance on the sitting bones again.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 129,
+        "hip_flexion_R": 129,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -12,
+        "lumbar_flexion": 25,
+        "thoracic_flexion": 17
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    }
+  ]
+}
