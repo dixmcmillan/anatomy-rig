@@ -30,6 +30,19 @@ make viewer-dev     # launch interactive 3D viewer at http://localhost:5173
 make viewer-lib     # build embeddable ESM Three.js library + TypeScript declarations
 ```
 
+## Deploy a private viewer
+
+After [one-time setup](docs/publishing.md#private-viewer), run either command
+from the branch you want to share. Both include uncommitted edits.
+
+```sh
+make deploy-homelab        # Rebuild the rig, motions and viewer, then publish
+make deploy-homelab-quick  # Rebuild the viewer using matching cached motions
+```
+
+You can also ask an agent to `$deploy-viewer`. Deployments are manual.
+Pushing a branch or merging a PR leaves the hosted viewer alone.
+
 ## Review movements locally
 
 Run `make viewer-dev` and open the localhost URL in **View**. With assets already built, `npm --prefix viewer run dev` skips the rebuild.

@@ -1,7 +1,7 @@
 BLENDER ?= blender
 PYTHON ?= python3
 
-.PHONY: help validate build-rig compile-motions build test test-parity viewer-install viewer-dev viewer-build viewer-lib viewer-test publish-assets-dry-run publish-assets clean
+.PHONY: help validate build-rig compile-motions build test test-parity viewer-install viewer-dev viewer-build viewer-lib viewer-test deploy-homelab deploy-homelab-quick publish-assets-dry-run publish-assets clean
 
 help:
 	@echo "Targets:"
@@ -16,6 +16,8 @@ help:
 	@echo "  make viewer-build           - Type-check and production-build the viewer bundle"
 	@echo "  make viewer-lib             - Build embeddable Three.js library + TypeScript declarations"
 	@echo "  make viewer-test            - Run Node unit tests for registry, embed bridge, and R2 publisher"
+	@echo "  make deploy-homelab         - Build and deploy the static viewer to the configured private host"
+	@echo "  make deploy-homelab-quick   - Deploy viewer changes using verified local motion assets"
 	@echo "  make publish-assets-dry-run - Validate dist/ + R2 CORS config and print versioned upload plan"
 	@echo "  make publish-assets         - Apply CORS and upload versioned dist/ bundle to Cloudflare R2 (R2_BUCKET required)"
 	@echo "  make clean                  - Remove generated dist/ outputs"
@@ -34,7 +36,7 @@ compile-motions: build-rig
 sync-viewer-assets:
 	rm -rf viewer/public/assets
 	mkdir -p viewer/public/assets/motions-source
-	cp -R dist/. viewer/public/assets/
+	cp -R dist/base-figure.glb dist/muscle-mask.png dist/rig-schema.json dist/motions viewer/public/assets/
 	cp motions/*.json viewer/public/assets/motions-source/
 
 build: validate compile-motions sync-viewer-assets
@@ -59,6 +61,12 @@ viewer-lib:
 
 viewer-test: viewer-lib
 	cd viewer && npm test
+
+deploy-homelab:
+	$(PYTHON) scripts/deploy_viewer.py
+
+deploy-homelab-quick:
+	$(PYTHON) scripts/deploy_viewer.py --quick
 
 publish-assets-dry-run:
 	node scripts/publish_r2_assets.mjs --dry-run
