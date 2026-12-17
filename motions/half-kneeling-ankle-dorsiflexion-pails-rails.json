@@ -1,0 +1,225 @@
+{
+  "id": "half-kneeling-ankle-dorsiflexion-pails-rails",
+  "name": "Half-Kneeling Ankle Dorsiflexion PAILs/RAILs",
+  "description": "Advance the right knee over the middle toes while the heel and forefoot stay planted.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_R",
+    "shin_L"
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "bent-knee",
+    "dorsiflexion"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_R",
+      "tibialis_anterior_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Set the right foot forward and rest the left shin on the mat.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 91,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_R": 4,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -50,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "elbow_flexion_L": 48,
+        "elbow_flexion_R": 48
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Move the knee toward the second toe without lifting the heel.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 99,
+        "knee_flexion_R": 108,
+        "ankle_dorsiflexion_R": 19,
+        "knee_flexion_L": 70,
+        "ankle_dorsiflexion_L": -50,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "elbow_flexion_L": 48,
+        "elbow_flexion_R": 48,
+        "pelvis_anterior_tilt": 10,
+        "hip_flexion_L": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Drive the ball of the foot into the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 99,
+        "knee_flexion_R": 108,
+        "ankle_dorsiflexion_R": 19,
+        "knee_flexion_L": 70,
+        "ankle_dorsiflexion_L": -50,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "elbow_flexion_L": 48,
+        "elbow_flexion_R": 48,
+        "pelvis_anterior_tilt": 10,
+        "hip_flexion_L": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Try to lift the whole forefoot toward the shin while keeping the heel heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 99,
+        "knee_flexion_R": 108,
+        "ankle_dorsiflexion_R": 19,
+        "knee_flexion_L": 70,
+        "ankle_dorsiflexion_L": -50,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "elbow_flexion_L": 48,
+        "elbow_flexion_R": 48,
+        "pelvis_anterior_tilt": 10,
+        "hip_flexion_L": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Relax the ankle and rock back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 99,
+        "knee_flexion_R": 108,
+        "ankle_dorsiflexion_R": 19,
+        "knee_flexion_L": 70,
+        "ankle_dorsiflexion_L": -50,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "elbow_flexion_L": 48,
+        "elbow_flexion_R": 48,
+        "pelvis_anterior_tilt": 10,
+        "hip_flexion_L": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Set the right foot forward and rest the left shin on the mat.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_R": 91,
+        "knee_flexion_R": 95,
+        "ankle_dorsiflexion_R": 4,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -50,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 26,
+        "shoulder_flexion_R": 26,
+        "elbow_flexion_L": 48,
+        "elbow_flexion_R": 48
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "foot_intrinsics_R"
+        ]
+      }
+    }
+  ]
+}

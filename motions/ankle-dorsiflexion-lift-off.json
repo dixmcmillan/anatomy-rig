@@ -1,0 +1,206 @@
+{
+  "id": "ankle-dorsiflexion-lift-off",
+  "name": "Ankle Dorsiflexion Passive Range Lift-Off",
+  "description": "Start with the right forefoot elevated on a small block and peel it away without moving the heel.",
+  "fps": 24,
+  "duration_s": 5.0,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "heel_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.08,
+        0
+      ],
+      "size_m": [
+        0.56,
+        0.4,
+        0.44
+      ]
+    },
+    {
+      "id": "yoga_block",
+      "kind": "yoga_block",
+      "position_m": [
+        -0.16,
+        -0.6,
+        0
+      ],
+      "size_m": [
+        0.17,
+        0.09,
+        0.051
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "bench",
+    "yoga_block"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "seated",
+    "dorsiflexion",
+    "lift-off"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Rest the forefoot on the block with the heel below it.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 86,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 87,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 21,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lift off",
+      "cue": "Draw the whole forefoot upward with the toes relaxed.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 86,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 87,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 35,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Hold",
+      "cue": "Keep the heel and knee still as the foot clears the support.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 86,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 87,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 35,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Lower",
+      "cue": "Set the ball of the foot back on the block.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 86,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 87,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 21,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R"
+        ]
+      }
+    }
+  ]
+}

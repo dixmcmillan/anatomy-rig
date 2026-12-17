@@ -1,0 +1,274 @@
+{
+  "id": "straight-knee-ankle-dorsiflexion-pails-rails",
+  "name": "Straight-Knee Ankle Dorsiflexion PAILs/RAILs",
+  "description": "Lean into a wall in a staggered stance with a long back knee and the right heel down.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_R",
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        -0.575,
+        0
+      ],
+      "size_m": [
+        1.6,
+        0.06,
+        2.1
+      ],
+      "yaw_deg": 180
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_R",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        0.22,
+        1.4,
+        0.014
+      ]
+    },
+    {
+      "effector": "hand_L",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        -0.22,
+        1.4,
+        0.014
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "wall"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "standing",
+    "calf",
+    "dorsiflexion"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_R",
+      "tibialis_anterior_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Step the right foot back with both palms against the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 7,
+        "hip_flexion_L": 21,
+        "knee_flexion_L": 15,
+        "ankle_dorsiflexion_L": 1,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 12,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 42
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Bring the body forward in one line until the calf lengthens.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 15,
+        "hip_flexion_L": 21,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 22,
+        "hip_flexion_R": -11,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 27,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 67,
+        "elbow_flexion_R": 67
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Press the back forefoot down as if starting a heel raise.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 15,
+        "hip_flexion_L": 21,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 22,
+        "hip_flexion_R": -11,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 27,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 67,
+        "elbow_flexion_R": 67
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Keep the heel planted and try to draw the toes and forefoot upward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 15,
+        "hip_flexion_L": 21,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 22,
+        "hip_flexion_R": -11,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 27,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 67,
+        "elbow_flexion_R": 67
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Ease the pressure and straighten the front leg slightly.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 15,
+        "hip_flexion_L": 21,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 22,
+        "hip_flexion_R": -11,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 27,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 67,
+        "elbow_flexion_R": 67
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Step the right foot back with both palms against the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 7,
+        "hip_flexion_L": 21,
+        "knee_flexion_L": 15,
+        "ankle_dorsiflexion_L": 1,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 12,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_L": 42,
+        "elbow_flexion_R": 42
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    }
+  ]
+}

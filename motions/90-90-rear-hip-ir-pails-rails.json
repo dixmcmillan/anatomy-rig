@@ -1,0 +1,267 @@
+{
+  "id": "90-90-rear-hip-ir-pails-rails",
+  "name": "90/90 Rear Hip Internal Rotation PAILs/RAILs",
+  "description": "Turn toward the trailing right thigh and alternate pressure through the instep with an attempt to lift it.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "floor",
+  "floor_pins": [
+    "sit_bones",
+    "shin_L",
+    "shin_R"
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "90-90",
+    "internal-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_R",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Sit with the left shin in front and the right shin trailing.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Turn the ribs toward the right knee until the back hip takes up the stretch.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36,
+        "thoracic_rotation_left": -24,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Press the right ankle down as if turning the thigh outward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36,
+        "thoracic_rotation_left": -24,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Try to lift the ankle while keeping the knee heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36,
+        "thoracic_rotation_left": -24,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Relax the foot and slowly face forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36,
+        "thoracic_rotation_left": -24,
+        "lumbar_flexion": 6,
+        "thoracic_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Sit with the left shin in front and the right shin trailing.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 15,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    }
+  ]
+}

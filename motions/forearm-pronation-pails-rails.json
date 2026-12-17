@@ -1,0 +1,207 @@
+{
+  "id": "forearm-pronation-pails-rails",
+  "name": "Forearm Pronation PAILs/RAILs",
+  "description": "Cradle the right hand with the left and turn the palm down around the long axis of the forearm.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "hand_R",
+      "mode": "touch",
+      "offset_m": [
+        0.032,
+        0,
+        0
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "forearm",
+    "elbow",
+    "pronation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_R",
+      "biceps_R"
+    ],
+    "secondary": [
+      "forearm_flexors_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Keep the right elbow beside the ribs and take the right hand in the left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 85,
+        "shoulder_external_rotation_R": -42,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 24
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Use the left hand to guide the right palm toward the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 85,
+        "shoulder_external_rotation_R": -42,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 74
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Try to turn the palm up against the left hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 85,
+        "shoulder_external_rotation_R": -42,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 74
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Turn the palm down under its own power.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 85,
+        "shoulder_external_rotation_R": -42,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 74
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Keep the wrist long as the left hand guides the forearm back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 85,
+        "shoulder_external_rotation_R": -42,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 74
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Keep the right elbow beside the ribs and take the right hand in the left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": -14,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 98,
+        "elbow_flexion_R": 85,
+        "shoulder_external_rotation_R": -42,
+        "shoulder_flexion_R": 13,
+        "shoulder_flexion_L": 28,
+        "forearm_pronation_R": 24
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L"
+        ]
+      }
+    }
+  ]
+}

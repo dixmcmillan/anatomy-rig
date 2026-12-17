@@ -1,0 +1,361 @@
+{
+  "id": "wrist-cars",
+  "name": "Wrist CARs",
+  "description": "Circle the knuckles around steady forearms with the fingers held together.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "cars",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "wrist",
+    "deviation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_L",
+      "forearm_flexors_R"
+    ],
+    "secondary": [
+      "biceps_L",
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Level",
+      "cue": "Hold both forearms level with palms down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Flex",
+      "cue": "Point the fingers toward the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_flexion_L": 60,
+        "wrist_flexion_R": 60
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Thumb side",
+      "cue": "Sweep toward the thumbs without rolling the forearms.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_radial_deviation_L": 21,
+        "wrist_radial_deviation_R": 21
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Extend",
+      "cue": "Lift the knuckles toward the ceiling.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_flexion_L": -58,
+        "wrist_flexion_R": -58
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "biceps_L",
+          "biceps_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Little finger side",
+      "cue": "Sweep outward toward the little fingers.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_radial_deviation_L": -29,
+        "wrist_radial_deviation_R": -29
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Close",
+      "cue": "Curl the hands down again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_flexion_L": 60,
+        "wrist_flexion_R": 60
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reverse little finger side",
+      "cue": "Lead out with the little fingers.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_radial_deviation_L": -29,
+        "wrist_radial_deviation_R": -29
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reverse extend",
+      "cue": "Raise both hands.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_flexion_L": -58,
+        "wrist_flexion_R": -58
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "biceps_L",
+          "biceps_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reverse thumb side",
+      "cue": "Move toward the thumbs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_radial_deviation_L": 21,
+        "wrist_radial_deviation_R": 21
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 9,
+      "label": "Reverse flex",
+      "cue": "Finish with fingertips down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10,
+        "wrist_flexion_L": 60,
+        "wrist_flexion_R": 60
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Reset",
+      "cue": "Align the hands with the forearms.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 92,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_L": 78,
+        "forearm_pronation_R": 78,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    }
+  ]
+}

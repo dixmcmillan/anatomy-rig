@@ -1,0 +1,254 @@
+{
+  "id": "quadruped-wrist-extension-pails-rails",
+  "name": "Quadruped Wrist Extension PAILs/RAILs",
+  "description": "Rock the shoulders toward the fingertips over flat palms and alternate pressing and unloading the fingers.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_L",
+    "shin_R",
+    "hand_L",
+    "hand_R"
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "quadruped",
+    "wrist",
+    "extension"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_L",
+      "forearm_flexors_R"
+    ],
+    "secondary": [
+      "serratus_L",
+      "serratus_R",
+      "triceps_L",
+      "triceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Kneel with palms flat and fingers pointing forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 112,
+        "knee_flexion_R": 112,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 104,
+        "shoulder_flexion_R": 104,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Glide forward until the palm side of the forearms lengthens.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 87,
+        "hip_flexion_R": 87,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 87,
+        "knee_flexion_R": 87,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Push the fingers and palms down without bending the elbows.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 87,
+        "hip_flexion_R": 87,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 87,
+        "knee_flexion_R": 87,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Try to lift the fingers and hands while keeping the heels of the hands heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 87,
+        "hip_flexion_R": 87,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 87,
+        "knee_flexion_R": 87,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "triceps_L",
+          "triceps_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Rest the fingers and shift the shoulders back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 87,
+        "hip_flexion_R": 87,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 87,
+        "knee_flexion_R": 87,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Kneel with palms flat and fingers pointing forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 112,
+        "knee_flexion_R": 112,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 104,
+        "shoulder_flexion_R": 104,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

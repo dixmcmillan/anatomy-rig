@@ -1,0 +1,253 @@
+{
+  "id": "kneeling-ankle-plantarflexion-pails-rails",
+  "name": "Kneeling Ankle Plantarflexion PAILs/RAILs",
+  "description": "Kneel with the feet pointed back and transfer weight toward the insteps without curling the toes.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "kneeling",
+    "plantarflexion"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_L",
+      "tibialis_anterior_R",
+      "calves_L",
+      "calves_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Start with the tops of the feet down and the hips above the heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "knee_flexion_L": 131,
+        "knee_flexion_R": 131,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Ease the hips back and lengthen the ankles.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 13,
+        "hip_flexion_L": 59,
+        "hip_flexion_R": 59,
+        "knee_flexion_L": 142,
+        "knee_flexion_R": 142,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.09,
+        0
+      ]
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Press the tops of the feet down as if pulling them toward the shins.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 13,
+        "hip_flexion_L": 59,
+        "hip_flexion_R": 59,
+        "knee_flexion_L": 142,
+        "knee_flexion_R": 142,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.09,
+        0
+      ]
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Point the feet away from the shins as the pressure eases.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 13,
+        "hip_flexion_L": 59,
+        "hip_flexion_R": 59,
+        "knee_flexion_L": 142,
+        "knee_flexion_R": 142,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.09,
+        0
+      ]
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Release the effort and bring the weight forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 13,
+        "hip_flexion_L": 59,
+        "hip_flexion_R": 59,
+        "knee_flexion_L": 142,
+        "knee_flexion_R": 142,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "ankle_dorsiflexion_L": -49,
+        "ankle_dorsiflexion_R": -49,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.09,
+        0
+      ]
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Start with the tops of the feet down and the hips above the heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "knee_flexion_L": 131,
+        "knee_flexion_R": 131,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "overhead-shoulder-axial-rotation",
+  "name": "Overhead Shoulder Axial Rotation",
+  "description": "Keep the right upper arm above the shoulder and turn the elbow crease through both directions.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "cars",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "axial-rotation",
+    "flexion"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R"
+    ],
+    "secondary": [
+      "serratus_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Fix the arm",
+      "cue": "Reach up beside the ear and keep the ribs down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 18,
+        "shoulder_flexion_R": 151,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Rotate out",
+      "cue": "Turn the elbow crease outward with the wrist straight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 18,
+        "shoulder_flexion_R": 151,
+        "hand_grip_R": 18,
+        "shoulder_external_rotation_R": 54
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Rotate in",
+      "cue": "Spiral inward from the shoulder with the elbow in place.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 18,
+        "shoulder_flexion_R": 151,
+        "hand_grip_R": 18,
+        "shoulder_external_rotation_R": -48
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Reverse rotate out",
+      "cue": "Turn the upper arm out again with the same small bend in the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 18,
+        "shoulder_flexion_R": 151,
+        "hand_grip_R": 18,
+        "shoulder_external_rotation_R": 54
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Unwind to the starting angle.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 18,
+        "shoulder_flexion_R": 151,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

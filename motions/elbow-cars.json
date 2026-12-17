@@ -1,0 +1,288 @@
+{
+  "id": "elbow-cars",
+  "name": "Elbow CARs",
+  "description": "Alternate palm-up and palm-down arcs through elbow flexion and extension.",
+  "fps": 24,
+  "duration_s": 12.0,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "cars",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "elbow",
+    "forearm",
+    "supination"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "biceps_L",
+      "biceps_R",
+      "triceps_L",
+      "triceps_R"
+    ],
+    "secondary": [
+      "forearm_flexors_L",
+      "forearm_flexors_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Long arms",
+      "cue": "Keep the upper arms beside the ribs and the thumbs forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Supinate",
+      "cue": "Turn the palms forward with the wrists long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": -78,
+        "forearm_pronation_R": -78
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Curl",
+      "cue": "Fold the elbows with the palms facing the shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 126,
+        "elbow_flexion_R": 126,
+        "forearm_pronation_L": -78,
+        "forearm_pronation_R": -78
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Pronate",
+      "cue": "Keep the elbows bent as the palms turn away.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 126,
+        "elbow_flexion_R": 126,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Lengthen",
+      "cue": "Extend the elbows with the palms back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Reverse pronate",
+      "cue": "Bend with the palms facing away.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 126,
+        "elbow_flexion_R": 126,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 9.0,
+      "label": "Reverse curl",
+      "cue": "Turn the palms toward the upper arms.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 126,
+        "elbow_flexion_R": 126,
+        "forearm_pronation_L": -78,
+        "forearm_pronation_R": -78
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 10.5,
+      "label": "Reverse supinate",
+      "cue": "Straighten with the palms forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": -78,
+        "forearm_pronation_R": -78
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 12.0,
+      "label": "Reset",
+      "cue": "Return the thumbs to the front.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 16,
+        "shoulder_abduction_R": 16,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "standing-elevated-hip-flexion-lift-off",
+  "name": "Standing Elevated Hip Flexion Lift-Off",
+  "description": "Float the right foot from a high box and return it to the same spot while standing tall on the left leg.",
+  "fps": 24,
+  "duration_s": 5.0,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "apparatus": [
+    {
+      "id": "box",
+      "kind": "box",
+      "position_m": [
+        -0.23,
+        -0.52,
+        0
+      ],
+      "size_m": [
+        0.31,
+        0.38,
+        0.437
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "box"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "standing",
+    "hip-flexion",
+    "balance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "gluteus_medius_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Rest the right sole on the box with the left leg tall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "hip_flexion_R": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "foot_intrinsics_L"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lift off",
+      "cue": "Draw the right knee straight up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "hip_flexion_R": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Hold",
+      "cue": "Keep the sole level and avoid leaning back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "hip_flexion_R": 107,
+        "knee_flexion_R": 107,
+        "ankle_dorsiflexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Lower",
+      "cue": "Set the whole foot down together.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "hip_flexion_R": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "foot_intrinsics_L"
+        ]
+      }
+    }
+  ]
+}

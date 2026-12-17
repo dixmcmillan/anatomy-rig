@@ -1,0 +1,140 @@
+{
+  "id": "behind-back-shoulder-ir-lift-off",
+  "name": "Behind-the-Back Shoulder Internal Rotation Lift-Off",
+  "description": "Peel the back of the right hand away from the low back without leaning forward.",
+  "fps": 24,
+  "duration_s": 5.0,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "standing",
+    "internal-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "back",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "latissimus_R",
+      "deltoid_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Rest the back of the right hand at the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 91,
+        "shoulder_flexion_R": -30,
+        "shoulder_external_rotation_R": -100,
+        "forearm_pronation_R": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lift off",
+      "cue": "Rotate inward and lift the hand behind you.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 91,
+        "shoulder_flexion_R": -39,
+        "shoulder_external_rotation_R": -117,
+        "forearm_pronation_R": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Hold",
+      "cue": "Keep the elbow bent and the chest facing ahead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 91,
+        "shoulder_flexion_R": -39,
+        "shoulder_external_rotation_R": -117,
+        "forearm_pronation_R": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Lower",
+      "cue": "Bring the hand back to the waist quietly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 91,
+        "shoulder_flexion_R": -30,
+        "shoulder_external_rotation_R": -100,
+        "forearm_pronation_R": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}
