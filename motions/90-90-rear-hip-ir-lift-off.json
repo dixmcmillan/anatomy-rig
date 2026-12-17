@@ -1,0 +1,187 @@
+{
+  "id": "90-90-rear-hip-ir-lift-off",
+  "name": "90/90 Rear Hip Internal Rotation Lift-Off",
+  "description": "Float the trailing foot from a seated 90/90 position without rolling into a switch.",
+  "fps": 24,
+  "duration_s": 5.0,
+  "loop": true,
+  "ground_contact": "floor",
+  "floor_pins": [
+    "sit_bones",
+    "shin_L"
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "90-90",
+    "internal-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "back",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "hamstrings_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Set the right knee out to the side with the foot behind you.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 4,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lift off",
+      "cue": "Turn the right thigh inward to raise the foot.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": -6,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Hold",
+      "cue": "Keep the knee close to the floor and both shoulders level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": -6,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Lower",
+      "cue": "Return the right ankle slowly to the mat.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_L": 86,
+        "hip_abduction_L": 12,
+        "hip_external_rotation_L": 78,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 6,
+        "hip_abduction_R": 80,
+        "hip_external_rotation_R": 4,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "shoulder_flexion_L": 24,
+        "shoulder_flexion_R": 24,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 36,
+        "elbow_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

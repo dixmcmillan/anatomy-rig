@@ -1,0 +1,272 @@
+{
+  "id": "bear-sit-hip-abduction-pails-rails",
+  "name": "Bear Sit Hip Abduction PAILs/RAILs",
+  "description": "Open the knees over planted heels and alternate inward and outward efforts against the hands.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "floor",
+  "floor_pins": [
+    "sit_bones",
+    "heel_L",
+    "heel_R"
+  ],
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "knee_L",
+      "mode": "touch",
+      "offset_m": [
+        -0.065,
+        0.045,
+        0.005
+      ]
+    },
+    {
+      "effector": "hand_R",
+      "target": "knee_R",
+      "mode": "touch",
+      "offset_m": [
+        0.065,
+        0.045,
+        0.005
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "bear-sit",
+    "abduction"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Sit wide with the knees bent and hands inside the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -12,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
+        "hip_abduction_L": 32,
+        "hip_abduction_R": 32,
+        "hip_external_rotation_L": 25,
+        "hip_external_rotation_R": 25,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 54,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Sit taller and guide the knees apart until the inner thighs lengthen.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -12,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
+        "hip_abduction_L": 35,
+        "hip_abduction_R": 35,
+        "hip_external_rotation_L": 28,
+        "hip_external_rotation_R": 28,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 54,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "lumbar_flexion": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Try to close the knees into the hands.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -12,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
+        "hip_abduction_L": 35,
+        "hip_abduction_R": 35,
+        "hip_external_rotation_L": 28,
+        "hip_external_rotation_R": 28,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 54,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "lumbar_flexion": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Draw the knees away from the hands without sliding the heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -12,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
+        "hip_abduction_L": 35,
+        "hip_abduction_R": 35,
+        "hip_external_rotation_L": 28,
+        "hip_external_rotation_R": 28,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 54,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "lumbar_flexion": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Let the thighs soften and ease the knees inward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -12,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
+        "hip_abduction_L": 35,
+        "hip_abduction_R": 35,
+        "hip_external_rotation_L": 28,
+        "hip_external_rotation_R": 28,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 54,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24,
+        "lumbar_flexion": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Sit wide with the knees bent and hands inside the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -12,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
+        "hip_abduction_L": 32,
+        "hip_abduction_R": 32,
+        "hip_external_rotation_L": 25,
+        "hip_external_rotation_R": 25,
+        "knee_flexion_L": 102,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 54,
+        "shoulder_abduction_L": 35,
+        "shoulder_abduction_R": 35,
+        "elbow_flexion_L": 24,
+        "elbow_flexion_R": 24
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

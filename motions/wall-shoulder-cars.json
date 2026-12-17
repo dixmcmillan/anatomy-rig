@@ -1,0 +1,379 @@
+{
+  "id": "wall-shoulder-cars",
+  "name": "Standing Shoulder CARs Against a Wall",
+  "description": "Brace the left palm against a wall and circle the free arm without turning the chest.",
+  "fps": 24,
+  "duration_s": 12,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0.405,
+        0,
+        0
+      ],
+      "size_m": [
+        1.3,
+        0.06,
+        2.15
+      ],
+      "yaw_deg": -90
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        0.12,
+        1.08,
+        0
+      ]
+    }
+  ],
+  "category": "cars",
+  "equipment": [
+    "bodyweight",
+    "wall"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "wall",
+    "unilateral"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R",
+      "serratus_R"
+    ],
+    "secondary": [
+      "latissimus_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Brace",
+      "cue": "Keep gentle contact with the wall and the right hand beside the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Reach",
+      "cue": "Raise the straight right arm in front with the thumb leading.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": 86,
+        "shoulder_external_rotation_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Overhead",
+      "cue": "Reach high while keeping the lower ribs down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": 161,
+        "shoulder_external_rotation_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Turn inward",
+      "cue": "Rotate the upper arm as you start to open out to the side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 43,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": 146,
+        "shoulder_external_rotation_R": -50
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Sweep",
+      "cue": "Send the knuckles wide and back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 88,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": 75,
+        "shoulder_external_rotation_R": -68
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "latissimus_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Behind",
+      "cue": "Reach behind the hip without tipping forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 25,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": -36,
+        "shoulder_external_rotation_R": -55
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Side",
+      "cue": "Bring the thumb forward at the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reverse behind",
+      "cue": "Reach back from the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 25,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": -36,
+        "shoulder_external_rotation_R": -55
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reverse sweep",
+      "cue": "Lead out wide with the hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 88,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": 75,
+        "shoulder_external_rotation_R": -68
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "latissimus_R"
+        ]
+      }
+    },
+    {
+      "t": 9,
+      "label": "Reverse turn inward",
+      "cue": "Rotate the arm as it moves overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 43,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": 146,
+        "shoulder_external_rotation_R": -50
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Reverse overhead",
+      "cue": "Line up the upper arm with the ear.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": 161,
+        "shoulder_external_rotation_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 11,
+      "label": "Reverse reach",
+      "cue": "Lower in front of the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4,
+        "shoulder_flexion_R": 86,
+        "shoulder_external_rotation_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 12,
+      "label": "Reset",
+      "cue": "Return to the starting stance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 35,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "id": "quadruped-hip-capsular-cars",
+  "name": "Quadruped Hip Capsular CARs",
+  "description": "Rotate the right femur in place with the knee suspended and the heel tracing a short arc.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_L",
+    "hand_L",
+    "hand_R"
+  ],
+  "category": "cars",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "axial-rotation",
+    "quadruped"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "back",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Suspend",
+      "cue": "Support the trunk on the palms and left shin. Bend the raised leg to a square corner.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 28,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -16,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Internal rotation",
+      "cue": "Sweep the heel to the right without shifting the knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 28,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -16,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": -32
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "External rotation",
+      "cue": "Bring the foot back across the line of the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 28,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -16,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": 35
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Reverse internal rotation",
+      "cue": "Sweep the foot out again while the belt line stays level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 28,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -16,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": -32
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Center the heel over the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 28,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -16,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}
