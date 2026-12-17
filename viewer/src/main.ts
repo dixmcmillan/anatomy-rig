@@ -1,4 +1,6 @@
+/// <reference types="vite/client" />
 import "./style.css";
+import { mountReviews } from "./reviews";
 import { type MotionDocument } from "./solver";
 import { MotionStudio, type StudioPresetKind } from "./studio";
 import {
@@ -837,6 +839,7 @@ async function init(): Promise<void> {
       badgeRow.appendChild(makeBadge(formatEquipment(eq)));
     }
 
+    badgeRow.appendChild(makeBadge("", "review-only review-badge"));
     card.append(topRow, descEl, badgeRow);
     card.addEventListener("click", () => void selectMotion(m));
     card.addEventListener("keydown", (ev) => {
@@ -885,7 +888,7 @@ async function init(): Promise<void> {
 
   function renderLibrary(): void {
     const q = searchQuery.trim().toLowerCase();
-    const matches = manifest.motions.filter((m) => {
+    const filtered = manifest.motions.filter((m) => {
       const cat = m.category ?? "mobility";
       if (selectedCategory !== "all" && cat !== selectedCategory) return false;
       const eqs = m.equipment ?? ["bodyweight"];
@@ -907,6 +910,7 @@ async function init(): Promise<void> {
       return true;
     });
 
+    const matches = isStudioMode || !reviews ? filtered : reviews.library(filtered);
     libraryCountEl.textContent =
       matches.length === manifest.motions.length
         ? String(manifest.motions.length)
@@ -931,6 +935,7 @@ async function init(): Promise<void> {
       const card = exerciseCards.get(m.id)!;
       card.classList.toggle("active", m.id === activeMotionId);
       card.classList.toggle("dirty", Boolean(studio?.isDirty(m.id)));
+      if (reviews && !isStudioMode) card.querySelector(".review-badge")!.textContent = reviews.badge(m.id);
       frag.appendChild(card);
     }
     libraryListEl.replaceChildren(frag);
@@ -1016,6 +1021,7 @@ async function init(): Promise<void> {
 
     lastManifestMotionId = entry.id;
     activeMotionId = entry.id;
+    reviews?.setMotion(null);
     renderLibrary();
     renderHeaderSummary({
       name: entry.name,
@@ -1037,6 +1043,7 @@ async function init(): Promise<void> {
       b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === defaultPreset);
     });
     renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
+    reviews?.setMotion(loaded);
   }
 
   async function runStudioAction(action: (s: MotionStudio) => Promise<void>): Promise<void> {
@@ -1057,6 +1064,7 @@ async function init(): Promise<void> {
     if (mode === "studio" && !isStudioMode) {
       const seq = options.expectedSeq ?? ++selectMotionSeq;
       isStudioMode = true;
+      reviews?.setMotion(null);
       studio?.setActive(true);
       savedViewAutoMuscles = toggleAuto.checked;
       viewer.pause();
@@ -1125,6 +1133,7 @@ async function init(): Promise<void> {
           accessoriesCount: restored.accessories?.length ?? 0,
         });
         renderPhaseMarkerButtons(restored.phases, restored.duration_s);
+        reviews?.setMotion(restored);
       }
       renderLibrary();
       renderMuscleList(currentPrimary, currentSecondary, true);
@@ -1207,6 +1216,12 @@ async function init(): Promise<void> {
       return;
     }
     if (!isTextInputElement(ev.target) && !mod && !ev.altKey) {
+      if (reviews && !isStudioMode && ev.key.toLowerCase() === "c" && !ev.repeat && !ev.isComposing) {
+        ev.preventDefault();
+        toggleShortcutsPopover(false);
+        reviews.begin();
+        return;
+      }
       if (ev.key === "?") {
         ev.preventDefault();
         toggleShortcutsPopover();
@@ -1259,6 +1274,9 @@ async function init(): Promise<void> {
     }
   });
 
+  const reviews = import.meta.env.DEV && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+    ? mountReviews(viewer, renderLibrary, selectMotion)
+    : null;
   renderLibrary();
 
   // Live HUD updates

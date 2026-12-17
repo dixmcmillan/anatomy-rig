@@ -313,3 +313,25 @@ test("the supported big toe stays fixed while the press cue builds, holds and re
   viewer.setCameraPreset("three_quarter", true);
   assert.ok(close < both && both < viewer.controls.getDistance());
 });
+
+test("review jumps restore manual camera framing and refit named presets", async () => {
+  const viewer = floorMotion();
+  await viewer.loadMotion("floor");
+  const side = viewer.getCameraView();
+  assert.equal(side.preset, "side_right");
+  const manual = { preset: null, position: [1, 1.3, 2], target: [0.1, 0.6, 0.2] };
+  viewer.restoreCameraView(manual);
+  const saved = viewer.getCameraView();
+  viewer.setCameraPreset("front");
+  viewer.restoreCameraView(saved);
+  assert.equal(viewer.targetCamPos, null);
+  assert.equal(viewer.activePreset, null);
+  const expected = [...manual.position, ...manual.target];
+  cameraState(viewer).forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < 1e-6));
+  viewer.container.clientWidth = 512;
+  viewer.handleResize();
+  viewer.restoreCameraView(side);
+  assert.equal(viewer.activePreset, "side_right");
+  assert.notDeepEqual(viewer.getCameraView().position, side.position);
+  checkFit(viewer, [0, 1, 2]);
+});

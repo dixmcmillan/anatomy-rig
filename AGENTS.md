@@ -18,6 +18,10 @@ Treat these three files as the interface boundary across workstreams. Any change
 - **Building or extending the real-time Motion Studio & TypeScript solver (`viewer/`)**: read `docs/motion-studio-spec.md` first.
 - **Building or extending relational constraints (`self_pins`, `apparatus`, `surface_pins`)**: read `docs/relational-constraints-spec.md` first.
 
+## Local movement reviews
+
+When asked to work on review comments, run `python3 scripts/reviews.py list` in this clone. Group open comments by motion, starting with high priority. Use the saved time, phase and camera for context. Keep private notes out of tracked files, commits and PRs. After verifying a fix, run `python3 scripts/reviews.py ready <comment-id> ...` for just the addressed comments. Leave resolution to the reviewer. See [Review movements locally](README.md#review-movements-locally).
+
 ## Parallel Workstreams (Orchestrator Guidance)
 
 Once `schemas/rig-schema.json` is fixed for a milestone, these tracks are independent and safe to delegate in parallel worktrees:
