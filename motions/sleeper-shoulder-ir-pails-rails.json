@@ -1,0 +1,233 @@
+{
+  "id": "sleeper-shoulder-ir-pails-rails",
+  "name": "Sleeper Shoulder Internal Rotation PAILs/RAILs",
+  "description": "Rest on the right side with the elbow bent. Use the left hand to guide the forearm toward the feet.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "floor",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "hand_R",
+      "mode": "touch",
+      "offset_m": [
+        0,
+        0.03,
+        0
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "side-lying",
+    "sleeper",
+    "internal-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R",
+      "pectoralis_R"
+    ],
+    "secondary": [
+      "latissimus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Lie on the right side and place the left palm near the right wrist.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 86,
+        "hip_flexion_L": 34,
+        "hip_flexion_R": 34,
+        "knee_flexion_L": 57,
+        "knee_flexion_R": 57,
+        "hip_abduction_L": 3,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_R": 90,
+        "shoulder_external_rotation_R": -96,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": -24,
+        "elbow_flexion_L": 92,
+        "neck_lateral_flexion_left": -28
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Guide the forearm toward the mat with the shoulder staying back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 86,
+        "hip_flexion_L": 34,
+        "hip_flexion_R": 34,
+        "knee_flexion_L": 57,
+        "knee_flexion_R": 57,
+        "hip_abduction_L": 3,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_R": 90,
+        "shoulder_external_rotation_R": -119,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": -24,
+        "elbow_flexion_L": 92,
+        "neck_lateral_flexion_left": -28
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Press the right wrist back toward upright into the left palm.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 86,
+        "hip_flexion_L": 34,
+        "hip_flexion_R": 34,
+        "knee_flexion_L": 57,
+        "knee_flexion_R": 57,
+        "hip_abduction_L": 3,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_R": 90,
+        "shoulder_external_rotation_R": -119,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": -24,
+        "elbow_flexion_L": 92,
+        "neck_lateral_flexion_left": -28
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Try to turn the forearm farther toward the feet as the guiding hand softens.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 86,
+        "hip_flexion_L": 34,
+        "hip_flexion_R": 34,
+        "knee_flexion_L": 57,
+        "knee_flexion_R": 57,
+        "hip_abduction_L": 3,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_R": 90,
+        "shoulder_external_rotation_R": -119,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": -24,
+        "elbow_flexion_L": 92,
+        "neck_lateral_flexion_left": -28
+      },
+      "active_muscles": {
+        "primary": [
+          "pectoralis_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Release the pressure and guide the forearm upright.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 86,
+        "hip_flexion_L": 34,
+        "hip_flexion_R": 34,
+        "knee_flexion_L": 57,
+        "knee_flexion_R": 57,
+        "hip_abduction_L": 3,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_R": 90,
+        "shoulder_external_rotation_R": -119,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": -24,
+        "elbow_flexion_L": 92,
+        "neck_lateral_flexion_left": -28
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Lie on the right side and place the left palm near the right wrist.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 86,
+        "hip_flexion_L": 34,
+        "hip_flexion_R": 34,
+        "knee_flexion_L": 57,
+        "knee_flexion_R": 57,
+        "hip_abduction_L": 3,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_R": 0,
+        "elbow_flexion_R": 90,
+        "shoulder_external_rotation_R": -96,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": -24,
+        "elbow_flexion_L": 92,
+        "neck_lateral_flexion_left": -28
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

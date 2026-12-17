@@ -1,0 +1,270 @@
+{
+  "id": "frog-hip-ir-pails-rails",
+  "name": "Frog Hip Internal Rotation PAILs/RAILs",
+  "description": "From a wide kneeling base, alternate an inward drag of the feet with an outward effort while the knees stay planted.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_L",
+    "shin_R",
+    "hand_L",
+    "hand_R"
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "frog",
+    "internal-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "back",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L",
+      "gluteus_medius_R",
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "serratus_L",
+      "serratus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Spread the knees and place the feet wider than the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 54,
+        "hip_abduction_R": 54,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -28,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_L": -16,
+        "hip_external_rotation_R": -16
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Shift the hips back a little with both insteps heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 82,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": 54,
+        "hip_abduction_R": 54,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -28,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_L": 103,
+        "shoulder_flexion_R": 103,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_L": -16,
+        "hip_external_rotation_R": -16,
+        "lumbar_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Try to drag the ankles toward each other without moving the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 82,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": 54,
+        "hip_abduction_R": 54,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -28,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_L": 103,
+        "shoulder_flexion_R": 103,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_L": -16,
+        "hip_external_rotation_R": -16,
+        "lumbar_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Try to slide the feet apart while keeping the thighs still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 82,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": 54,
+        "hip_abduction_R": 54,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -28,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_L": 103,
+        "shoulder_flexion_R": 103,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_L": -16,
+        "hip_external_rotation_R": -16,
+        "lumbar_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Soften the hips and move the chest forward again.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 82,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": 54,
+        "hip_abduction_R": 54,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -28,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_L": 103,
+        "shoulder_flexion_R": 103,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_L": -16,
+        "hip_external_rotation_R": -16,
+        "lumbar_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Spread the knees and place the feet wider than the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 54,
+        "hip_abduction_R": 54,
+        "knee_flexion_L": 94,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -28,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_L": -16,
+        "hip_external_rotation_R": -16
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": "bench-shoulder-flexion-pails-rails",
+  "name": "Bench-Supported Shoulder Flexion PAILs/RAILs",
+  "description": "Kneel facing the bench with both arms reaching along its top and the chest between them.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_L",
+    "shin_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        -0.95,
+        0
+      ],
+      "size_m": [
+        0.74,
+        0.34,
+        0.37
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_R",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [
+        -0.26,
+        0,
+        0
+      ]
+    },
+    {
+      "effector": "hand_L",
+      "surface": "bench",
+      "contact": "palm",
+      "offset_m": [
+        0.26,
+        0,
+        0
+      ]
+    }
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "bench"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "kneeling",
+    "overhead",
+    "flexion"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "latissimus_L",
+      "latissimus_R",
+      "deltoid_L",
+      "deltoid_R"
+    ],
+    "secondary": [
+      "serratus_L",
+      "serratus_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Set both palms on the bench and kneel with the hips behind the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 72,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 113,
+        "hip_flexion_R": 113,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 130,
+        "knee_flexion_R": 130,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": 146,
+        "shoulder_flexion_R": 146,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Lower the chest between the upper arms while keeping the ribs in.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": -6,
+        "neck_flexion": -8,
+        "hip_flexion_L": 128,
+        "hip_flexion_R": 128,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 128,
+        "knee_flexion_R": 128,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": 170,
+        "shoulder_flexion_R": 170,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Press the palms down into the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": -6,
+        "neck_flexion": -8,
+        "hip_flexion_L": 128,
+        "hip_flexion_R": 128,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 128,
+        "knee_flexion_R": 128,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": 170,
+        "shoulder_flexion_R": 170,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Try to lift both hands while the chest stays low.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": -6,
+        "neck_flexion": -8,
+        "hip_flexion_L": 128,
+        "hip_flexion_R": 128,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 128,
+        "knee_flexion_R": 128,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": 170,
+        "shoulder_flexion_R": 170,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Rest the palms and bring the chest back up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": -6,
+        "neck_flexion": -8,
+        "hip_flexion_L": 128,
+        "hip_flexion_R": 128,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 128,
+        "knee_flexion_R": 128,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": 170,
+        "shoulder_flexion_R": 170,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Set both palms on the bench and kneel with the hips behind the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 72,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 113,
+        "hip_flexion_R": 113,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 130,
+        "knee_flexion_R": 130,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": 146,
+        "shoulder_flexion_R": 146,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    }
+  ]
+}

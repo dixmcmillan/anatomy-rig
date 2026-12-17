@@ -1,0 +1,219 @@
+{
+  "id": "half-kneeling-hip-extension-pails-rails",
+  "name": "Half-Kneeling Hip Extension PAILs/RAILs",
+  "description": "Shift forward over the left foot while keeping the right shin down and the pelvis upright.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_R",
+    "foot_L"
+  ],
+  "category": "pails_rails",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "half-kneeling",
+    "extension"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_R",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Kneel on the right knee with the left foot forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 90,
+        "knee_flexion_L": 93,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 0,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 28,
+        "elbow_flexion_R": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Tuck the pelvis slightly and move forward until the front of the right hip lengthens.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 108,
+        "ankle_dorsiflexion_L": 21,
+        "hip_flexion_R": -17,
+        "knee_flexion_R": 73,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 28,
+        "elbow_flexion_R": 28,
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "PAILs",
+      "cue": "Build light pressure. Drag the back knee forward against the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 108,
+        "ankle_dorsiflexion_L": 21,
+        "hip_flexion_R": -17,
+        "knee_flexion_R": 73,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 28,
+        "elbow_flexion_R": 28,
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "RAILs",
+      "cue": "Ease off and reverse the effort. Drive that knee backward without arching the spine.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 108,
+        "ankle_dorsiflexion_L": 21,
+        "hip_flexion_R": -17,
+        "knee_flexion_R": 73,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 28,
+        "elbow_flexion_R": 28,
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Release",
+      "cue": "Settle onto the shin and shift back under control.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 108,
+        "ankle_dorsiflexion_L": 21,
+        "hip_flexion_R": -17,
+        "knee_flexion_R": 73,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 28,
+        "elbow_flexion_R": 28,
+        "pelvis_anterior_tilt": -4,
+        "lumbar_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Return",
+      "cue": "Kneel on the right knee with the left foot forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 90,
+        "knee_flexion_L": 93,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 0,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 28,
+        "elbow_flexion_R": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "gluteus_maximus_L"
+        ]
+      }
+    }
+  ]
+}
