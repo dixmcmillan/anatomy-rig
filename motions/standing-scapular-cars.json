@@ -1,0 +1,323 @@
+{
+  "id": "standing-scapular-cars",
+  "name": "Standing Scapular CARs",
+  "description": "Circle both shoulder blades over the rib cage with the arms hanging and neck still.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "cars",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "scapula",
+    "standing"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "back",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "serratus_L",
+      "serratus_R",
+      "trapezius_upper_L",
+      "trapezius_upper_R"
+    ],
+    "secondary": [
+      "latissimus_L",
+      "latissimus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set",
+      "cue": "Let the arms hang just clear of the thighs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Elevate",
+      "cue": "Glide both shoulders toward the ears.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_elevation_L": 21,
+        "clavicle_elevation_R": 21
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Retract",
+      "cue": "Sweep the shoulder tips behind the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_protraction_L": -14,
+        "clavicle_protraction_R": -14,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "latissimus_L",
+          "latissimus_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Depress",
+      "cue": "Slide the shoulder blades toward the back pockets.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_elevation_L": -9,
+        "clavicle_elevation_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Protract",
+      "cue": "Reach the shoulder tips forward without rounding the spine.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_protraction_L": 16,
+        "clavicle_protraction_R": 16,
+        "scapula_protraction_L": 12,
+        "scapula_protraction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Sweep up",
+      "cue": "Finish the circle with a smooth shrug.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_elevation_L": 21,
+        "clavicle_elevation_R": 21
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reverse protract",
+      "cue": "Spread the blades apart first.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_protraction_L": 16,
+        "clavicle_protraction_R": 16,
+        "scapula_protraction_L": 12,
+        "scapula_protraction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reverse depress",
+      "cue": "Glide down with the elbows quiet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_elevation_L": -9,
+        "clavicle_elevation_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reverse retract",
+      "cue": "Draw the blades together.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_protraction_L": -14,
+        "clavicle_protraction_R": -14,
+        "scapula_protraction_L": -10,
+        "scapula_protraction_R": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "latissimus_L",
+          "latissimus_R"
+        ]
+      }
+    },
+    {
+      "t": 9,
+      "label": "Reverse elevate",
+      "cue": "Finish the backward circle high.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_elevation_L": 21,
+        "clavicle_elevation_R": 21
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Reset",
+      "cue": "Settle the shoulders halfway down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    }
+  ]
+}

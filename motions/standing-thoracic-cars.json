@@ -1,0 +1,436 @@
+{
+  "id": "standing-thoracic-cars",
+  "name": "Standing Thoracic CARs",
+  "description": "Trace a circle with the sternum while the belt line stays level and faces ahead.",
+  "fps": 24,
+  "duration_s": 14,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "cars",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "thoracic_spine"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "standing",
+    "rib-cage",
+    "segmentation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "erector_spinae"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Stack",
+      "cue": "Stand tall with both elbows tucked beside the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Round",
+      "cue": "Curl the breastbone down toward the navel.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": 32
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Turn left",
+      "cue": "Keep the chin aligned with the sternum as you turn left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": 18,
+        "thoracic_rotation_left": 31,
+        "thoracic_lateral_flexion_left": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Open",
+      "cue": "Lift the chest over the left ribs without pushing the hips forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": -11,
+        "thoracic_rotation_left": 26,
+        "thoracic_lateral_flexion_left": 17
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Extend",
+      "cue": "Move across the top of the circle with the low back quiet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": -19
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Arc right",
+      "cue": "Bring the right ribs closer to the right hip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": -11,
+        "thoracic_rotation_left": -26,
+        "thoracic_lateral_flexion_left": -17
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Close",
+      "cue": "Turn down over the right side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": 18,
+        "thoracic_rotation_left": -31,
+        "thoracic_lateral_flexion_left": -12
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Round again",
+      "cue": "Meet the center of the lower arc.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": 32
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reverse close",
+      "cue": "Lead back toward the right ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": 18,
+        "thoracic_rotation_left": -31,
+        "thoracic_lateral_flexion_left": -12
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 9,
+      "label": "Reverse arc right",
+      "cue": "Lift through the right side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": -11,
+        "thoracic_rotation_left": -26,
+        "thoracic_lateral_flexion_left": -17
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Reverse extend",
+      "cue": "Cross the top with the pelvis still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": -19
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 11,
+      "label": "Reverse open",
+      "cue": "Travel down the left side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": -11,
+        "thoracic_rotation_left": 26,
+        "thoracic_lateral_flexion_left": 17
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 12,
+      "label": "Reverse turn left",
+      "cue": "Turn the breastbone toward the left pocket.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": 18,
+        "thoracic_rotation_left": 31,
+        "thoracic_lateral_flexion_left": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 13,
+      "label": "Reverse round",
+      "cue": "Round back to the middle.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50,
+        "thoracic_flexion": 32
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 14,
+      "label": "Reset",
+      "cue": "Uncurl to a tall stance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 102,
+        "elbow_flexion_R": 102,
+        "hand_fist_L": 50,
+        "hand_fist_R": 50
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "id": "seated-knee-cars",
+  "name": "Seated Knee CARs",
+  "description": "Keep the right thigh on the bench while the shin turns through a bend and a reach.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.08,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.4,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "cars",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "knee"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "seated",
+    "tibial-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R",
+      "hamstrings_R"
+    ],
+    "secondary": [
+      "tibialis_anterior_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hang",
+      "cue": "Let the right lower leg hang free.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Turn in",
+      "cue": "Aim the shin inward without moving the kneecap sideways.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": -19
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reach",
+      "cue": "Lengthen the knee and unwind the shin near the top.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": -4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Turn out",
+      "cue": "Soften the knee and turn the shin outward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 38,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": 19
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Fold",
+      "cue": "Bring the heel back under the bench edge.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 98,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": 26
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reverse turn out",
+      "cue": "Lead the reach with the shin turned out.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 38,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": 19
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reverse reach",
+      "cue": "Ease the rotation as the knee straightens.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": -4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reverse turn in",
+      "cue": "Fold with the shin turning inward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": -19
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Let the foot hang straight ahead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}
