@@ -1,0 +1,375 @@
+{
+  "id": "segmental-spinal-roll-down",
+  "name": "Segmental Spinal Roll-Down",
+  "description": "Unweighted Jefferson curl with a head-first descent and a pelvis-first return.",
+  "fps": 24,
+  "duration_s": 11.25,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "articulation",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "thoracic_spine",
+    "posterior_chain"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "jefferson-curl",
+    "segmentation",
+    "standing"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "erector_spinae",
+      "abdominals"
+    ],
+    "secondary": [
+      "hamstrings_L",
+      "hamstrings_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Stand",
+      "cue": "Stand tall with soft knees and empty hands.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Nod",
+      "cue": "Tuck the chin and let the head lead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 33
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Upper back",
+      "cue": "Let the upper ribs curl over the breastbone.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 36,
+        "thoracic_upper_flexion": 18,
+        "thoracic_mid_flexion": 10,
+        "shoulder_flexion_L": 28,
+        "shoulder_flexion_R": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Middle back",
+      "cue": "Round through the lower ribs and let the hands hang.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 34,
+        "thoracic_upper_flexion": 20,
+        "thoracic_mid_flexion": 17,
+        "thoracic_lower_flexion": 12,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Low back",
+      "cue": "Curl the lumbar spine as the pelvis begins to tip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 20,
+        "hip_flexion_R": 20,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 29,
+        "thoracic_flexion": 43,
+        "lumbar_upper_flexion": 20,
+        "lumbar_lower_flexion": 9,
+        "pelvis_anterior_tilt": 14,
+        "shoulder_flexion_L": 86,
+        "shoulder_flexion_R": 86
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Fold",
+      "cue": "Finish the hinge at the hips with the feet heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 54,
+        "hip_flexion_R": 54,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 20,
+        "thoracic_flexion": 35,
+        "lumbar_flexion": 34,
+        "pelvis_anterior_tilt": 48,
+        "shoulder_flexion_L": 117,
+        "shoulder_flexion_R": 117
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 6.25,
+      "label": "Unhinge",
+      "cue": "Bring the pelvis upright with the ribs still rounded.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 20,
+        "hip_flexion_R": 20,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 29,
+        "thoracic_flexion": 43,
+        "lumbar_upper_flexion": 20,
+        "lumbar_lower_flexion": 9,
+        "pelvis_anterior_tilt": 14,
+        "shoulder_flexion_L": 86,
+        "shoulder_flexion_R": 86
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Stack the waist",
+      "cue": "Uncurl the low back first.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 34,
+        "thoracic_upper_flexion": 20,
+        "thoracic_mid_flexion": 17,
+        "thoracic_lower_flexion": 12,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 8.75,
+      "label": "Stack the ribs",
+      "cue": "Build height through the middle back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 36,
+        "thoracic_upper_flexion": 18,
+        "thoracic_mid_flexion": 10,
+        "shoulder_flexion_L": 28,
+        "shoulder_flexion_R": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 10.0,
+      "label": "Raise the chest",
+      "cue": "Let the shoulders settle above the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "neck_flexion": 33
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 11.25,
+      "label": "Finish",
+      "cue": "Bring the head up last.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}
