@@ -55,8 +55,30 @@ the local build. A failed check after publishing can mean the new release
 is already live. Inspect the current release before retrying and use your
 publisher's rollback procedure if needed.
 
-The hosted viewer supports playback and local previews. Review comments,
-saving motions and baking clips require the development server.
+### Shared reviews
+
+To share comments across devices, serve `scripts/review_api.py` as a WSGI
+app (`review_api:application`) behind your private authenticated HTTPS proxy.
+Only forward the exact path `/api/reviews`. Preserve Host and Origin, limit
+requests to 32 KiB, and keep the upstream socket private. Access to this
+endpoint grants read and write access to the entire queue.
+
+Set these environment variables on the server.
+
+- `REVIEW_ORIGIN` is the HTTPS origin without a trailing slash.
+- `REVIEW_MOTIONS` points to the active build's read-only `assets/motions-source`.
+- `REVIEW_STATE` is a persistent, writable directory outside the web root.
+  Back up its `movement-reviews.sqlite3` with SQLite's backup command.
+
+After configuring `anatomyRig.viewerUrl`, run
+`git config --local anatomyRig.sharedReviews true` and redeploy. The deploy
+command enables the existing review controls and checks the API. For a
+manual Vite build, set `VITE_SHARED_REVIEWS=1`. Static builds default to
+reviews off. Studio saving and baking still require the development server.
+
+The same Git setting routes local review requests and agent commands to the
+shared queue. Failures surface without switching databases. Set it to
+`false` to resume using the local database. No notes are copied automatically.
 
 ---
 

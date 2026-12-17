@@ -153,7 +153,7 @@ function studioDevApiPlugin(): Plugin {
         const method = (req.method || "GET").toUpperCase();
 
         if (urlPath === "/api/reviews") {
-          // The dev server may be bound to a LAN interface. Reviews are local to this clone.
+          // The dev server may be bound to a LAN interface. Only loopback may use the review bridge.
           const host = req.headers.host ?? "";
           const origin = req.headers.origin;
           const local = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress);
@@ -178,7 +178,7 @@ function studioDevApiPlugin(): Plugin {
             }
             sendJson(res, 200, JSON.parse(result.stdout));
           } catch {
-            sendJson(res, 500, { error: "Local review storage unavailable." });
+            sendJson(res, 500, { error: "Review storage unavailable." });
           }
           return;
         }

@@ -36,7 +36,7 @@ function layoutMarkers(track: HTMLElement) {
   track.style.height = `${ends.length * 26}px`;
 }
 
-/** Attach local review controls to the standalone viewer, independent of Studio drafts. */
+/** Attach review controls to the standalone viewer, independent of Studio drafts. */
 export function mountReviews(
   viewer: MovementViewer,
   renderLibrary: () => void,
@@ -160,7 +160,7 @@ export function mountReviews(
     check.hidden = outstanding(id).length > 0;
     check.textContent = reviewed.has(id) ? "Mark unreviewed" : "Mark reviewed";
     const items = notes.get(id) ?? [];
-    if (!items.length) list.textContent = "Press C to pause and comment on this moment.";
+    if (!items.length) list.textContent = "Tap Pin current time or press C to pause and comment.";
     const timed = outstanding(id).filter(n => n.anchor).sort((a, b) => a.anchor!.time - b.anchor!.time);
     const markers: HTMLButtonElement[] = [];
     for (const note of items) {
@@ -231,6 +231,9 @@ export function mountReviews(
     panel.inert = writing;
     try {
       const response = await fetch("/api/reviews", {
+        cache: "no-store",
+        redirect: "error",
+        mode: "same-origin",
         method: update ? "POST" : "GET",
         headers: { "X-Movement-Review": "1", "Content-Type": "application/json" },
         body: JSON.stringify(update),
@@ -251,7 +254,7 @@ export function mountReviews(
           setAnchor(null);
         }
       }
-      message.textContent = update && update.motion === motion?.id ? "Saved locally" : "";
+      message.textContent = update && update.motion === motion?.id ? "Saved" : "";
       render();
       renderLibrary();
     } catch {

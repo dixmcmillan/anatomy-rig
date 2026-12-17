@@ -43,11 +43,15 @@ make deploy-homelab-quick  # Rebuild the viewer using matching cached motions
 You can also ask an agent to `$deploy-viewer`. Deployments are manual.
 Pushing a branch or merging a PR leaves the hosted viewer alone.
 
-## Review movements locally
+## Review movements
 
-Run `make viewer-dev` and open the localhost URL in **View**. With assets already built, `npm --prefix viewer run dev` skips the rebuild.
+On a [private viewer with shared reviews enabled](docs/publishing.md#shared-reviews),
+open **View** and tap **Comments** beside **Muscles**. Your devices and agents use
+one queue. Open **Comments** or tap **Refresh** to see the latest changes.
 
-- Press **C** to pause and pin a comment to the current time, phase and camera angle. Select **Whole demo** for a general change or a new variation. Choose a priority and save.
+For a local viewer, run `make viewer-dev` and open the localhost URL in **View**. With assets already built, `npm --prefix viewer run dev` skips the rebuild.
+
+- Tap **Pin current time** or press **C** to pause and pin a comment to the current time, phase and camera angle. Select **Whole demo** for a general change or a new variation. Choose a priority and save.
 - Click a numbered timeline marker or a timestamp in **Comments** to replay that view. Use **Re-pin here** to move an unsaved note. Drafts stay with their demo until you leave the page.
 - Use **Mark reviewed** for a demo that looks good. **Next demo** skips ahead without marking it. Filter the library by review status, combine it with search or equipment filters, and turn on **Priority first** to see urgent requests first.
 
@@ -61,7 +65,11 @@ python3 scripts/reviews.py list --status verify  # Fixes awaiting a second look
 
 Use **Refresh** after an agent finishes. **Resolve** closes a comment and **Reopen** returns it to the agent queue. A demo counts as reviewed once all its comments are resolved.
 
-Saved reviews live in `movement-reviews.sqlite3` under the clone’s shared Git directory. They stay local to this clone and are excluded from commits, exports, static builds and the npm package. The review controls require the local development server and are hidden in Studio.
+By default, the development viewer and agent commands use `movement-reviews.sqlite3`
+in the shared Git directory. Enabling shared reviews points both at the private
+server. Existing local reviews stay in place and remain accessible with
+`python3 scripts/reviews.py --local list`. Reviews stay out of Git, static
+assets and npm packages. Studio hides the review controls.
 
 ## Host Integrations
 
