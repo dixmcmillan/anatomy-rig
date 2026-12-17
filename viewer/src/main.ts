@@ -1274,7 +1274,10 @@ async function init(): Promise<void> {
     }
   });
 
-  const reviews = import.meta.env.DEV && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+  const reviewsEnabled = import.meta.env.DEV
+    ? ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+    : import.meta.env.VITE_SHARED_REVIEWS === "1";
+  const reviews = reviewsEnabled
     ? mountReviews(viewer, renderLibrary, selectMotion)
     : null;
   renderLibrary();

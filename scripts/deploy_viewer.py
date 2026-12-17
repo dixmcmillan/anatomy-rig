@@ -98,9 +98,16 @@ if __name__ == "__main__":
     if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
             or parsed.path or parsed.params or parsed.query or parsed.fragment):
         sys.exit("Set anatomyRig.viewerUrl to the HTTPS root of the deployed viewer.")
+    from reviews import remote_snapshot, shared_origin
+
     try:
+        shared = shared_origin()
+        os.environ["VITE_SHARED_REVIEWS"] = "1" if shared else "0"
         publish(ROOT, program, url, args.quick)
+        if shared:
+            remote_snapshot(shared)
+            print("Verified shared reviews")
     except subprocess.CalledProcessError as error:
         sys.exit(error.returncode)
-    except OSError as error:
+    except (OSError, ValueError) as error:
         sys.exit(str(error))

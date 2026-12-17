@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts import reviews
+from scripts import review_api as reviews
 
 
 class ReviewTests(unittest.TestCase):

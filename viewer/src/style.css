@@ -1957,7 +1957,7 @@ body.resizing-sidebar {
   }
 }
 
-/* Review tools belong only to View on the local dev server. */
+/* Review tools are available in View when a review API is configured. */
 .review-tabs,
 #review-panel,
 #review-toolbar {
