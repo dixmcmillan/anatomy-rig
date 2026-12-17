@@ -2017,17 +2017,44 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return this.framingPoints;
   }
 
+  /** Capture the selected preset or the exact orbit, pan and zoom for later replay. */
+  public getCameraView() {
+    return {
+      preset: this.activePreset,
+      position: this.camera.position.toArray(),
+      target: this.controls.target.toArray(),
+    };
+  }
+
+  /** Refit a named view to the current viewport, or restore a manually framed shot. */
+  public restoreCameraView(view: ReturnType<MovementViewer["getCameraView"]>): void {
+    if (view.preset) {
+      this.setCameraPreset(view.preset, true);
+      return;
+    }
+    this.activePreset = null;
+    this.targetCamPos = null;
+    this.targetLookAt = null;
+    this.flushOrbitDamping();
+    this.camera.position.fromArray(view.position);
+    this.controls.target.fromArray(view.target);
+    this.controls.update();
+  }
+
+  private flushOrbitDamping(): void {
+    if (this.controls.enableDamping) {
+      this.controls.enableDamping = false;
+      this.controls.update();
+      this.controls.enableDamping = true;
+    }
+  }
+
   public setCameraPreset(preset: CameraPreset, immediate = false): void {
     if (!CAMERA_PRESETS[preset]) return;
     const tags = this.currentMotion?.tags;
     this.controls.minDistance = tags?.includes("right-knee-detail") || tags?.includes("standing-hallux-press") ? 0.28 : DEFAULT_MIN_DISTANCE;
     const { position, target } = this.fitCameraPreset(preset, this.camera);
-    if (!this.activePreset && this.controls.enableDamping) {
-      // Flush any remaining drag inertia before applying the requested angle.
-      this.controls.enableDamping = false;
-      this.controls.update();
-      this.controls.enableDamping = true;
-    }
+    if (!this.activePreset) this.flushOrbitDamping();
     this.activePreset = preset;
     this.controls.maxDistance = Math.max(6, position.distanceTo(target) * 1.25);
     if (immediate) {

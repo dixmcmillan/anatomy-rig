@@ -58,6 +58,7 @@
               <div class="shortcut-row"><kbd class="shortcut-key">Space</kbd><span>Play / Pause</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">← / →</kbd><span>Step 1 frame</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">1 – 6</kbd><span>Camera views</span></div>
+              <div class="shortcut-row review-only"><kbd class="shortcut-key">C</kbd><span>Pause and comment here</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">L</kbd><span>Loop current phase</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">P</kbd><span>Toggle props / apparatus</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">[ / ]</kbd><span>Prev / Next keyframe (Studio)</span></div>
@@ -132,6 +133,7 @@
             </button>
             <div class="scrubber-wrap">
               <div id="studio-kf-track" class="studio-kf-track studio-only"></div>
+              <div id="review-markers" class="review-only" aria-label="Timed comments"></div>
               <div class="scrubber-rail">
                 <div id="loop-range-bar" class="loop-range-bar" hidden></div>
                 <input id="scrubber" type="range" min="0" max="1" step="0.005" value="0" />
@@ -142,6 +144,17 @@
             <div class="speed-group" id="speed-group"></div>
           </div>
 
+          <div id="review-toolbar" class="review-only review-row" hidden>
+            <select id="review-filter" aria-label="Filter library by review status">
+              <option value="all">All demos</option>
+              <option value="unreviewed">Unreviewed</option>
+              <option value="open">Open comments</option>
+              <option value="verify">Ready to verify</option>
+              <option value="reviewed">Reviewed</option>
+            </select>
+            <label><input type="checkbox" id="review-sort" /> Priority first</label>
+            <button id="review-next">Next demo →</button>
+          </div>
           <div id="studio-timeline-panel" class="studio-timeline-panel studio-only"></div>
         </section>
 
@@ -154,6 +167,38 @@
             aria-label="Resize Studio sidebar"
             title="Drag to resize · Double-click to reset"
           ></div>
+          <div class="review-only review-tabs" role="group" aria-label="View sidebar">
+            <button id="muscles-tab" aria-pressed="true" aria-controls="view-sidebar-content">Muscles</button>
+            <button id="comments-tab" aria-pressed="false" aria-controls="review-panel" title="Pause and comment here (C)">
+              Comments <span id="review-count"></span>
+            </button>
+          </div>
+          <section id="review-panel" class="review-only" aria-label="Movement comments" hidden>
+            <div class="review-row">
+              <strong id="review-state"></strong>
+              <button id="review-refresh">Refresh</button>
+            </div>
+            <div id="review-list"></div>
+            <form id="review-form">
+              <div class="review-row review-scope" role="group" aria-label="Comment applies to">
+                <button type="button" id="review-pin" aria-pressed="false">Pin current time</button>
+                <button type="button" id="review-whole" aria-pressed="true">Whole demo</button>
+              </div>
+              <div id="review-context"></div>
+              <textarea id="review-text" aria-label="Comment" placeholder="What should change or be added?" rows="3" maxlength="4000" required></textarea>
+              <div class="review-row">
+                <select id="review-priority" aria-label="Comment priority">
+                  <option value="normal">Normal</option>
+                  <option value="high">High priority</option>
+                </select>
+                <button type="submit" class="review-save">Save comment</button>
+              </div>
+            </form>
+            <div id="review-message" role="status"></div>
+            <div class="review-row">
+              <button id="review-check">Mark reviewed</button>
+            </div>
+          </section>
           <div id="view-sidebar-content" class="view-sidebar-content">
             <div class="panel-header">
               <h2>Muscle Highlights</h2>

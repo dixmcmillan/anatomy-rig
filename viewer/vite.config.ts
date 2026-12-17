@@ -152,6 +152,37 @@ function studioDevApiPlugin(): Plugin {
 
         const method = (req.method || "GET").toUpperCase();
 
+        if (urlPath === "/api/reviews") {
+          // The dev server may be bound to a LAN interface. Reviews are local to this clone.
+          const host = req.headers.host ?? "";
+          const origin = req.headers.origin;
+          const local = ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress);
+          if (!local || !/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host)
+            || (origin && origin !== `http://${host}` && origin !== `https://${host}`)
+            || req.headers["x-movement-review"] !== "1") {
+            sendJson(res, 403, { error: "Reviews are available only on localhost." });
+            return;
+          }
+          if (method !== "GET" && method !== "POST") {
+            sendJson(res, 405, { error: "Use GET or POST." });
+            return;
+          }
+          try {
+            const stdinText = method === "POST" ? await readRequestBody(req, 32768) : "null";
+            const result = await runProcess(pythonBin, [path.join(repoRoot, "scripts/reviews.py"), "viewer"], {
+              cwd: repoRoot, stdinText,
+            });
+            if (result.code !== 0) {
+              sendJson(res, 400, { error: "Could not process review. Check the movement and try again." });
+              return;
+            }
+            sendJson(res, 200, JSON.parse(result.stdout));
+          } catch {
+            sendJson(res, 500, { error: "Local review storage unavailable." });
+          }
+          return;
+        }
+
         if (method === "GET" && urlPath === "/api/studio/capabilities") {
           sendJson(res, 200, {
             devApi: true,
