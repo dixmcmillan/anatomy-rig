@@ -123,10 +123,9 @@
         "wrist_flexion_R": 59
       },
       "active_muscles": {
-        "primary": [
-          "forearm_flexors_L"
-        ],
+        "primary": [],
         "secondary": [
+          "forearm_flexors_L",
           "biceps_R"
         ]
       }

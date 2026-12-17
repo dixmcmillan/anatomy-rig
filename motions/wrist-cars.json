@@ -143,11 +143,10 @@
         "wrist_flexion_R": -58
       },
       "active_muscles": {
-        "primary": [
-          "biceps_L",
-          "biceps_R"
-        ],
+        "primary": [],
         "secondary": [
+          "biceps_L",
+          "biceps_R",
           "abdominals"
         ]
       }
@@ -262,11 +261,10 @@
         "wrist_flexion_R": -58
       },
       "active_muscles": {
-        "primary": [
-          "biceps_L",
-          "biceps_R"
-        ],
+        "primary": [],
         "secondary": [
+          "biceps_L",
+          "biceps_R",
           "abdominals"
         ]
       }

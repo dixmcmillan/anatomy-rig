@@ -16,13 +16,27 @@
       "kind": "bench",
       "position_m": [
         0,
-        -0.95,
+        -1.015,
         0
       ],
       "size_m": [
         0.74,
-        0.34,
+        0.245,
         0.37
+      ]
+    },
+    {
+      "id": "yoga_block",
+      "kind": "yoga_block",
+      "position_m": [
+        0,
+        -0.095,
+        0
+      ],
+      "size_m": [
+        0.53,
+        0.585,
+        0.018
       ]
     }
   ],
@@ -33,7 +47,7 @@
       "contact": "palm",
       "offset_m": [
         -0.26,
-        0,
+        0.068,
         0
       ]
     },
@@ -43,7 +57,7 @@
       "contact": "palm",
       "offset_m": [
         0.26,
-        0,
+        0.068,
         0
       ]
     }
@@ -52,7 +66,8 @@
   "equipment": [
     "bodyweight",
     "floor",
-    "bench"
+    "bench",
+    "yoga_block"
   ],
   "focus": [
     "shoulder"
@@ -86,7 +101,7 @@
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Set both palms on the bench and kneel with the hips behind the knees.",
+      "cue": "Set both palms on the bench and kneel on a thin pad with the hips behind the knees.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 72,
@@ -258,7 +273,7 @@
     {
       "t": 10,
       "label": "Return",
-      "cue": "Set both palms on the bench and kneel with the hips behind the knees.",
+      "cue": "Set both palms on the bench and kneel on a thin pad with the hips behind the knees.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 72,

@@ -73,7 +73,8 @@
   ],
   "muscles": {
     "primary": [
-      "abdominals"
+      "trapezius_upper_L",
+      "trapezius_upper_R"
     ],
     "secondary": [
       "erector_spinae",
@@ -104,11 +105,10 @@
         "shoulder_external_rotation_R": -40
       },
       "active_muscles": {
-        "primary": [
-          "abdominals"
-        ],
+        "primary": [],
         "secondary": [
-          "erector_spinae"
+          "erector_spinae",
+          "deltoid_R"
         ]
       }
     },
@@ -136,11 +136,10 @@
         "neck_lateral_flexion_left": 14
       },
       "active_muscles": {
-        "primary": [
-          "abdominals"
-        ],
+        "primary": [],
         "secondary": [
-          "erector_spinae"
+          "erector_spinae",
+          "deltoid_R"
         ]
       }
     },
@@ -169,10 +168,11 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_R"
+          "trapezius_upper_R"
         ],
         "secondary": [
-          "abdominals"
+          "deltoid_R",
+          "erector_spinae"
         ]
       }
     },
@@ -201,7 +201,7 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "trapezius_upper_L"
         ],
         "secondary": [
           "erector_spinae"
@@ -232,11 +232,10 @@
         "neck_lateral_flexion_left": 14
       },
       "active_muscles": {
-        "primary": [
-          "abdominals"
-        ],
+        "primary": [],
         "secondary": [
-          "erector_spinae"
+          "erector_spinae",
+          "deltoid_R"
         ]
       }
     },
@@ -263,11 +262,10 @@
         "shoulder_external_rotation_R": -40
       },
       "active_muscles": {
-        "primary": [
-          "abdominals"
-        ],
+        "primary": [],
         "secondary": [
-          "erector_spinae"
+          "erector_spinae",
+          "deltoid_R"
         ]
       }
     }

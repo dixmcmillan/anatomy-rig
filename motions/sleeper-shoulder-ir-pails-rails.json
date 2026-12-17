@@ -6,6 +6,22 @@
   "duration_s": 10,
   "loop": true,
   "ground_contact": "floor",
+  "apparatus": [
+    {
+      "id": "yoga_block",
+      "kind": "yoga_block",
+      "position_m": [
+        -0.715,
+        -0.02,
+        0
+      ],
+      "size_m": [
+        0.21,
+        0.24,
+        0.112
+      ]
+    }
+  ],
   "self_pins": [
     {
       "effector": "hand_L",
@@ -21,7 +37,8 @@
   "category": "pails_rails",
   "equipment": [
     "bodyweight",
-    "floor"
+    "floor",
+    "yoga_block"
   ],
   "focus": [
     "shoulder"
@@ -51,7 +68,7 @@
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Lie on the right side and place the left palm near the right wrist.",
+      "cue": "Lie on the right side with the head supported and place the left palm near the right wrist.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 86,
@@ -59,14 +76,15 @@
         "hip_flexion_R": 34,
         "knee_flexion_L": 57,
         "knee_flexion_R": 57,
-        "hip_abduction_L": 3,
+        "hip_abduction_L": -13,
+        "hip_external_rotation_L": -6,
         "shoulder_flexion_R": 82,
         "shoulder_abduction_R": 0,
         "elbow_flexion_R": 90,
         "shoulder_external_rotation_R": -96,
-        "shoulder_flexion_L": 60,
-        "shoulder_abduction_L": -24,
-        "elbow_flexion_L": 92,
+        "shoulder_flexion_L": 36,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 105,
         "neck_lateral_flexion_left": -28
       },
       "active_muscles": {
@@ -89,14 +107,15 @@
         "hip_flexion_R": 34,
         "knee_flexion_L": 57,
         "knee_flexion_R": 57,
-        "hip_abduction_L": 3,
+        "hip_abduction_L": -13,
+        "hip_external_rotation_L": -6,
         "shoulder_flexion_R": 82,
         "shoulder_abduction_R": 0,
         "elbow_flexion_R": 90,
         "shoulder_external_rotation_R": -119,
-        "shoulder_flexion_L": 60,
-        "shoulder_abduction_L": -24,
-        "elbow_flexion_L": 92,
+        "shoulder_flexion_L": 36,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 105,
         "neck_lateral_flexion_left": -28
       },
       "active_muscles": {
@@ -119,14 +138,15 @@
         "hip_flexion_R": 34,
         "knee_flexion_L": 57,
         "knee_flexion_R": 57,
-        "hip_abduction_L": 3,
+        "hip_abduction_L": -13,
+        "hip_external_rotation_L": -6,
         "shoulder_flexion_R": 82,
         "shoulder_abduction_R": 0,
         "elbow_flexion_R": 90,
         "shoulder_external_rotation_R": -119,
-        "shoulder_flexion_L": 60,
-        "shoulder_abduction_L": -24,
-        "elbow_flexion_L": 92,
+        "shoulder_flexion_L": 36,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 105,
         "neck_lateral_flexion_left": -28
       },
       "active_muscles": {
@@ -149,14 +169,15 @@
         "hip_flexion_R": 34,
         "knee_flexion_L": 57,
         "knee_flexion_R": 57,
-        "hip_abduction_L": 3,
+        "hip_abduction_L": -13,
+        "hip_external_rotation_L": -6,
         "shoulder_flexion_R": 82,
         "shoulder_abduction_R": 0,
         "elbow_flexion_R": 90,
         "shoulder_external_rotation_R": -119,
-        "shoulder_flexion_L": 60,
-        "shoulder_abduction_L": -24,
-        "elbow_flexion_L": 92,
+        "shoulder_flexion_L": 36,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 105,
         "neck_lateral_flexion_left": -28
       },
       "active_muscles": {
@@ -180,14 +201,15 @@
         "hip_flexion_R": 34,
         "knee_flexion_L": 57,
         "knee_flexion_R": 57,
-        "hip_abduction_L": 3,
+        "hip_abduction_L": -13,
+        "hip_external_rotation_L": -6,
         "shoulder_flexion_R": 82,
         "shoulder_abduction_R": 0,
         "elbow_flexion_R": 90,
         "shoulder_external_rotation_R": -119,
-        "shoulder_flexion_L": 60,
-        "shoulder_abduction_L": -24,
-        "elbow_flexion_L": 92,
+        "shoulder_flexion_L": 36,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 105,
         "neck_lateral_flexion_left": -28
       },
       "active_muscles": {
@@ -202,7 +224,7 @@
     {
       "t": 10,
       "label": "Return",
-      "cue": "Lie on the right side and place the left palm near the right wrist.",
+      "cue": "Lie on the right side with the head supported and place the left palm near the right wrist.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 86,
@@ -210,14 +232,15 @@
         "hip_flexion_R": 34,
         "knee_flexion_L": 57,
         "knee_flexion_R": 57,
-        "hip_abduction_L": 3,
+        "hip_abduction_L": -13,
+        "hip_external_rotation_L": -6,
         "shoulder_flexion_R": 82,
         "shoulder_abduction_R": 0,
         "elbow_flexion_R": 90,
         "shoulder_external_rotation_R": -96,
-        "shoulder_flexion_L": 60,
-        "shoulder_abduction_L": -24,
-        "elbow_flexion_L": 92,
+        "shoulder_flexion_L": 36,
+        "shoulder_abduction_L": 8,
+        "elbow_flexion_L": 105,
         "neck_lateral_flexion_left": -28
       },
       "active_muscles": {

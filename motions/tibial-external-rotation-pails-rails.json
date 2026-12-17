@@ -64,6 +64,7 @@
         "thoracic_flexion": 10,
         "hip_flexion_R": 114,
         "hip_abduction_R": 8,
+        "tibial_external_rotation_R": 0,
         "knee_flexion_R": 101,
         "ankle_dorsiflexion_R": 26,
         "hip_flexion_L": 98,
@@ -95,6 +96,7 @@
         "thoracic_flexion": 10,
         "hip_flexion_R": 114,
         "hip_abduction_R": 8,
+        "tibial_external_rotation_R": 28,
         "knee_flexion_R": 101,
         "ankle_dorsiflexion_R": 26,
         "hip_flexion_L": 98,
@@ -104,8 +106,7 @@
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
         "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65,
-        "tibial_external_rotation_R": 28
+        "elbow_flexion_R": 65
       },
       "active_muscles": {
         "primary": [
@@ -127,6 +128,7 @@
         "thoracic_flexion": 10,
         "hip_flexion_R": 114,
         "hip_abduction_R": 8,
+        "tibial_external_rotation_R": 28,
         "knee_flexion_R": 101,
         "ankle_dorsiflexion_R": 26,
         "hip_flexion_L": 98,
@@ -136,8 +138,7 @@
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
         "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65,
-        "tibial_external_rotation_R": 28
+        "elbow_flexion_R": 65
       },
       "active_muscles": {
         "primary": [
@@ -159,6 +160,7 @@
         "thoracic_flexion": 10,
         "hip_flexion_R": 114,
         "hip_abduction_R": 8,
+        "tibial_external_rotation_R": 28,
         "knee_flexion_R": 101,
         "ankle_dorsiflexion_R": 26,
         "hip_flexion_L": 98,
@@ -168,8 +170,7 @@
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
         "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65,
-        "tibial_external_rotation_R": 28
+        "elbow_flexion_R": 65
       },
       "active_muscles": {
         "primary": [
@@ -191,6 +192,7 @@
         "thoracic_flexion": 10,
         "hip_flexion_R": 114,
         "hip_abduction_R": 8,
+        "tibial_external_rotation_R": 28,
         "knee_flexion_R": 101,
         "ankle_dorsiflexion_R": 26,
         "hip_flexion_L": 98,
@@ -200,8 +202,7 @@
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
         "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65,
-        "tibial_external_rotation_R": 28
+        "elbow_flexion_R": 65
       },
       "active_muscles": {
         "primary": [
@@ -223,6 +224,7 @@
         "thoracic_flexion": 10,
         "hip_flexion_R": 114,
         "hip_abduction_R": 8,
+        "tibial_external_rotation_R": 0,
         "knee_flexion_R": 101,
         "ankle_dorsiflexion_R": 26,
         "hip_flexion_L": 98,

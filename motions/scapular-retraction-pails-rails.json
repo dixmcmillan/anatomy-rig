@@ -28,14 +28,24 @@
   ],
   "surface_pins": [
     {
-      "effector": "elbow_L",
-      "surface": "wall",
-      "contact": "elbow"
-    },
-    {
       "effector": "elbow_R",
       "surface": "wall",
-      "contact": "elbow"
+      "contact": "elbow",
+      "offset_m": [
+        -0.26,
+        1.216,
+        -0.021
+      ]
+    },
+    {
+      "effector": "elbow_L",
+      "surface": "wall",
+      "contact": "elbow",
+      "offset_m": [
+        0.26,
+        1.216,
+        -0.021
+      ]
     }
   ],
   "category": "pails_rails",

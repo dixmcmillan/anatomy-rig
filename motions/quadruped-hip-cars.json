@@ -3,7 +3,7 @@
   "name": "Quadruped Hip CARs",
   "description": "Circle the bent right thigh from a tucked position through abduction into extension.",
   "fps": 24,
-  "duration_s": 10,
+  "duration_s": 15.0,
   "loop": true,
   "ground_contact": "none",
   "floor_pins": [
@@ -76,9 +76,9 @@
       }
     },
     {
-      "t": 1,
+      "t": 1.5,
       "label": "Tuck",
-      "cue": "Draw the knee forward outside the right arm.",
+      "cue": "Draw the knee forward toward the right elbow.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -110,7 +110,7 @@
       }
     },
     {
-      "t": 2,
+      "t": 3.0,
       "label": "Open",
       "cue": "Take the knee out wide while the pelvis stays square.",
       "easing": "smooth",
@@ -144,7 +144,7 @@
       }
     },
     {
-      "t": 3,
+      "t": 4.5,
       "label": "Turn",
       "cue": "Roll the thigh inward as the heel sweeps up.",
       "easing": "smooth",
@@ -178,7 +178,7 @@
       }
     },
     {
-      "t": 4,
+      "t": 6.0,
       "label": "Reach back",
       "cue": "Bring the thigh behind the hip without arching the back.",
       "easing": "smooth",
@@ -211,7 +211,7 @@
       }
     },
     {
-      "t": 5,
+      "t": 7.5,
       "label": "Return",
       "cue": "Fold the knee back below the hip.",
       "easing": "smooth",
@@ -244,7 +244,7 @@
       }
     },
     {
-      "t": 6,
+      "t": 9.0,
       "label": "Reverse reach back",
       "cue": "Drive the thigh back first.",
       "easing": "smooth",
@@ -277,7 +277,7 @@
       }
     },
     {
-      "t": 7,
+      "t": 10.5,
       "label": "Reverse turn",
       "cue": "Carry the heel outward with the knee bent.",
       "easing": "smooth",
@@ -311,7 +311,7 @@
       }
     },
     {
-      "t": 8,
+      "t": 12.0,
       "label": "Reverse open",
       "cue": "Open the knee to the side.",
       "easing": "smooth",
@@ -345,9 +345,9 @@
       }
     },
     {
-      "t": 9,
+      "t": 13.5,
       "label": "Reverse tuck",
-      "cue": "Guide the knee toward the outside of the arm.",
+      "cue": "Guide the knee toward the right elbow.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -379,7 +379,7 @@
       }
     },
     {
-      "t": 10,
+      "t": 15.0,
       "label": "Reset",
       "cue": "Reset on the left shin.",
       "easing": "smooth",

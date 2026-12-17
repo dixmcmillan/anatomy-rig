@@ -156,10 +156,9 @@
         "lumbar_flexion": 10
       },
       "active_muscles": {
-        "primary": [
-          "abdominals"
-        ],
+        "primary": [],
         "secondary": [
+          "abdominals",
           "deltoid_L",
           "deltoid_R"
         ]

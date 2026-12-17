@@ -26,10 +26,9 @@
     "front"
   ],
   "muscles": {
-    "primary": [
-      "biceps_R"
-    ],
+    "primary": [],
     "secondary": [
+      "biceps_R",
       "forearm_flexors_L",
       "abdominals"
     ]
@@ -134,10 +133,9 @@
         "wrist_flexion_R": -54
       },
       "active_muscles": {
-        "primary": [
-          "biceps_R"
-        ],
+        "primary": [],
         "secondary": [
+          "biceps_R",
           "abdominals"
         ]
       }
@@ -162,10 +160,9 @@
         "wrist_flexion_R": -54
       },
       "active_muscles": {
-        "primary": [
-          "biceps_R"
-        ],
+        "primary": [],
         "secondary": [
+          "biceps_R",
           "abdominals"
         ]
       }
@@ -189,10 +186,9 @@
         "hand_grip_R": 7
       },
       "active_muscles": {
-        "primary": [
-          "biceps_R"
-        ],
+        "primary": [],
         "secondary": [
+          "biceps_R",
           "abdominals"
         ]
       }

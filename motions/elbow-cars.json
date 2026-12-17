@@ -3,7 +3,7 @@
   "name": "Elbow CARs",
   "description": "Alternate palm-up and palm-down arcs through elbow flexion and extension.",
   "fps": 24,
-  "duration_s": 8,
+  "duration_s": 12.0,
   "loop": true,
   "ground_contact": "both_feet",
   "category": "cars",
@@ -64,7 +64,7 @@
       }
     },
     {
-      "t": 1,
+      "t": 1.5,
       "label": "Supinate",
       "cue": "Turn the palms forward with the wrists long.",
       "easing": "smooth",
@@ -92,7 +92,7 @@
       }
     },
     {
-      "t": 2,
+      "t": 3.0,
       "label": "Curl",
       "cue": "Fold the elbows with the palms facing the shoulders.",
       "easing": "smooth",
@@ -120,7 +120,7 @@
       }
     },
     {
-      "t": 3,
+      "t": 4.5,
       "label": "Pronate",
       "cue": "Keep the elbows bent as the palms turn away.",
       "easing": "smooth",
@@ -148,7 +148,7 @@
       }
     },
     {
-      "t": 4,
+      "t": 6.0,
       "label": "Lengthen",
       "cue": "Extend the elbows with the palms back.",
       "easing": "smooth",
@@ -176,7 +176,7 @@
       }
     },
     {
-      "t": 5,
+      "t": 7.5,
       "label": "Reverse pronate",
       "cue": "Bend with the palms facing away.",
       "easing": "smooth",
@@ -204,7 +204,7 @@
       }
     },
     {
-      "t": 6,
+      "t": 9.0,
       "label": "Reverse curl",
       "cue": "Turn the palms toward the upper arms.",
       "easing": "smooth",
@@ -232,7 +232,7 @@
       }
     },
     {
-      "t": 7,
+      "t": 10.5,
       "label": "Reverse supinate",
       "cue": "Straighten with the palms forward.",
       "easing": "smooth",
@@ -260,7 +260,7 @@
       }
     },
     {
-      "t": 8,
+      "t": 12.0,
       "label": "Reset",
       "cue": "Return the thumbs to the front.",
       "easing": "smooth",

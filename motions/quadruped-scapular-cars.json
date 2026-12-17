@@ -66,7 +66,9 @@
         "shoulder_abduction_L": 5,
         "shoulder_abduction_R": 5,
         "elbow_flexion_L": 4,
-        "elbow_flexion_R": 4
+        "elbow_flexion_R": 4,
+        "clavicle_elevation_L": 0,
+        "clavicle_elevation_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -138,6 +140,8 @@
         "shoulder_abduction_R": 5,
         "elbow_flexion_L": 4,
         "elbow_flexion_R": 4,
+        "clavicle_elevation_L": 0,
+        "clavicle_elevation_R": 0,
         "clavicle_protraction_L": -10,
         "clavicle_protraction_R": -10,
         "scapula_protraction_L": -10,
@@ -212,6 +216,8 @@
         "shoulder_abduction_R": 5,
         "elbow_flexion_L": 4,
         "elbow_flexion_R": 4,
+        "clavicle_elevation_L": 0,
+        "clavicle_elevation_R": 0,
         "clavicle_protraction_L": 9,
         "clavicle_protraction_R": 9,
         "scapula_protraction_L": 12,
@@ -287,6 +293,8 @@
         "shoulder_abduction_R": 5,
         "elbow_flexion_L": 4,
         "elbow_flexion_R": 4,
+        "clavicle_elevation_L": 0,
+        "clavicle_elevation_R": 0,
         "clavicle_protraction_L": 9,
         "clavicle_protraction_R": 9,
         "scapula_protraction_L": 12,
@@ -361,6 +369,8 @@
         "shoulder_abduction_R": 5,
         "elbow_flexion_L": 4,
         "elbow_flexion_R": 4,
+        "clavicle_elevation_L": 0,
+        "clavicle_elevation_R": 0,
         "clavicle_protraction_L": -10,
         "clavicle_protraction_R": -10,
         "scapula_protraction_L": -10,
@@ -435,7 +445,9 @@
         "shoulder_abduction_L": 5,
         "shoulder_abduction_R": 5,
         "elbow_flexion_L": 4,
-        "elbow_flexion_R": 4
+        "elbow_flexion_R": 4,
+        "clavicle_elevation_L": 0,
+        "clavicle_elevation_R": 0
       },
       "active_muscles": {
         "primary": [

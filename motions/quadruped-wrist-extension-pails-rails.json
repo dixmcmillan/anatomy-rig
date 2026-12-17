@@ -173,11 +173,10 @@
         "elbow_flexion_R": 4
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
+        "primary": [],
         "secondary": [
+          "triceps_L",
+          "triceps_R",
           "serratus_L",
           "serratus_R"
         ]
