@@ -1,0 +1,515 @@
+{
+  "id": "bent-knee-heel-drop-off-a-step",
+  "name": "Bent Knee Heel Drop off a Step",
+  "description": "Stand with the balls of both feet on the step and the heels free. Keep the same bend in both knees as the heels descend. Pause below the edge and rise again.",
+  "fps": 24,
+  "duration_s": 6.75,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "step",
+      "kind": "box",
+      "position_m": [
+        0,
+        -0.208,
+        0
+      ],
+      "size_m": [
+        0.56,
+        0.3,
+        0.14
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "box"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "achilles",
+    "eccentric",
+    "step",
+    "bent-knee"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_L",
+      "calves_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R",
+      "quadriceps_L",
+      "quadriceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lower",
+      "cue": "Keep the same bend in both knees as the heels descend.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.04083,
+        0.14573
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": -2,
+        "ankle_dorsiflexion_R": -2,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": 26.84,
+        "forefoot_dorsiflexion_R": 26.84,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Lower",
+      "cue": "Keep the same bend in both knees as the heels descend.",
+      "easing": "ease_in",
+      "pelvis_offset_m": [
+        0,
+        -0.02802,
+        0.13203
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 6,
+        "ankle_dorsiflexion_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": 17.08,
+        "forefoot_dorsiflexion_R": 17.08,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Lower",
+      "cue": "Keep the same bend in both knees as the heels descend.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.01735,
+        0.11668
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": 7.32,
+        "forefoot_dorsiflexion_R": 7.32,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.375,
+      "label": "Drop",
+      "cue": "Lower both heels below the edge with the balls of the feet still.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.01089,
+        0.10504
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 20,
+        "ankle_dorsiflexion_R": 20,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.125,
+      "label": "Drop",
+      "cue": "Lower both heels below the edge with the balls of the feet still.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00642,
+        0.09606
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 28,
+        "ankle_dorsiflexion_R": 28,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": -2.72,
+        "forefoot_dorsiflexion_R": -2.72,
+        "midfoot_arch_flexion_L": 6.96,
+        "midfoot_arch_flexion_R": 6.96,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Pause",
+      "cue": "Pause with the heels below the step.",
+      "easing": "ease_out",
+      "pelvis_offset_m": [
+        0,
+        -0.0028,
+        0.08555
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 37,
+        "ankle_dorsiflexion_R": 37,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": -5.78,
+        "forefoot_dorsiflexion_R": -5.78,
+        "midfoot_arch_flexion_L": 14.79,
+        "midfoot_arch_flexion_R": 14.79,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Rise",
+      "cue": "Press through both forefeet to lift the heels together.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.0028,
+        0.08555
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 37,
+        "ankle_dorsiflexion_R": 37,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": -5.78,
+        "forefoot_dorsiflexion_R": -5.78,
+        "midfoot_arch_flexion_L": 14.79,
+        "midfoot_arch_flexion_R": 14.79,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Rise",
+      "cue": "Press through both forefeet to lift the heels together.",
+      "easing": "ease_in",
+      "pelvis_offset_m": [
+        0,
+        -0.00642,
+        0.09606
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 28,
+        "ankle_dorsiflexion_R": 28,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": -2.72,
+        "forefoot_dorsiflexion_R": -2.72,
+        "midfoot_arch_flexion_L": 6.96,
+        "midfoot_arch_flexion_R": 6.96,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.75,
+      "label": "Rise",
+      "cue": "Press through both forefeet to lift the heels together.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.01089,
+        0.10504
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 20,
+        "ankle_dorsiflexion_R": 20,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Rise",
+      "cue": "Press through both forefeet to lift the heels together.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.01981,
+        0.12066
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 12,
+        "ankle_dorsiflexion_R": 12,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": 9.76,
+        "forefoot_dorsiflexion_R": 9.76,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6.75,
+      "label": "High",
+      "cue": "Finish high on the balls of both feet.",
+      "easing": "ease_out",
+      "pelvis_offset_m": [
+        0,
+        -0.04083,
+        0.14573
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.8,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 26,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": -2,
+        "ankle_dorsiflexion_R": -2,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_L": 26.84,
+        "forefoot_dorsiflexion_R": 26.84,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    }
+  ]
+}

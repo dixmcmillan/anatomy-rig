@@ -36,6 +36,7 @@ function alternatives(reason: string, ...family: string[]) {
 progress("glute-bridge", "bridge-march", "Lift one foot while keeping the pelvis level.", "Keep both feet planted throughout the bridge.");
 progress("glute-bridge", "banded-glute-bridge", "Press outward against a thigh band as you lift.", "Remove the thigh band.");
 progress("banded-glute-bridge", "balance-platform-band-bridge", "Move the feet to a tilting platform.", "Return both feet to the floor.");
+progress("long-lever-heel-bridge", "hamstring-bridge-walkout", "Walk the heels out and back while holding the bridge.", "Keep both heels in place during the bridge.");
 progress("bridge-march", "bench-bridge-march", "Support the upper back on a bench during the march.", "Return the upper back to the floor.");
 progress("mini-squat", "bodyweight-squat", "Move through a deeper two-leg squat.", "Shorten the squat while keeping both feet down.");
 progress("mini-squat", "single-leg-mini-squat", "Keep the shallow range and balance on one leg.", "Use two legs for the shallow squat.");
@@ -58,6 +59,8 @@ progress("single-leg-forward-reach", "single-leg-cross-body-reach", "Reach acros
 progress("walk-in-place", "walk-in-place-long-step", "Lengthen the step.", "Shorten the step.");
 progress("standing-calf-raise", "dumbbell-calf-raise", "Add dumbbell resistance and remove hand support.", "Use light wall support without dumbbells.");
 progress("bent-knee-soleus-raise", "bent-knee-single-leg-heel-lowering", "Control the lowering on one bent leg.", "Lift and lower on both feet.");
+progress("standing-calf-raise", "straight-knee-heel-drop-off-a-step", "Lower both heels below a step with the knees nearly straight.", "Return to level ground with wall support.");
+progress("bent-knee-soleus-raise", "bent-knee-heel-drop-off-a-step", "Keep both knees bent and lower the heels past the edge of a step.", "Stop at floor level with both knees bent.");
 progress("seated-tibialis-raise", "standing-tibialis-raise", "Raise the forefoot in standing.", "Sit down for the forefoot lift.");
 progress("side-lying-bent-knee-abduction", "side-lying-lateral-leg-raise", "Straighten the top knee for a longer lever.", "Bend the top knee for a shorter lever.");
 progress("side-lying-hip-internal-rotation", "side-lying-hip-ir-isometric", "Add a block and a sustained squeeze.", "Rotate the hip without the block.");
@@ -135,6 +138,7 @@ prepare("cervical-retraction-into-extension", "prone-neck-extension-to-neutral",
 prepare("standing-assisted-dowel-flexion", "overhead-press", "Explore reaching overhead before pressing a weight.");
 
 pair("half-kneeling-ankle-rock", "bodyweight-squat", "Explore forward ankle movement alongside squat depth.");
+pair("wall-squat", "bodyweight-squat", "Compare a squat with the back supported against a wall and a free-standing squat.");
 pair("bodyweight-squat", "glute-bridge", "Pair a knee-dominant pattern with hip extension on the floor.");
 pair("bridge-march", "banded-glute-bridge", "Compare pelvic control with outward band tension.");
 pair("side-lying-external-rotation", "standing-band-internal-rotation", "Explore external and internal shoulder rotation.");
@@ -144,6 +148,7 @@ pair("90-90-hip-pails-rails", "90-90-rear-hip-ir-pails-rails", "Explore rotation
 pair("90-90-front-hip-er-lift-off", "90-90-rear-hip-ir-lift-off", "Compare the front and rear hip lift-offs.");
 pair("forearm-pronation-pails-rails", "forearm-supination-pails-rails", "Work with both directions of forearm rotation.");
 pair("tibial-external-rotation-pails-rails", "tibial-internal-rotation-pails-rails", "Compare both directions of shin rotation.");
+pair("resisted-wrist-extension-isometric", "eccentric-dumbbell-wrist-extension", "Compare holding the dumbbell still in wrist extension with lowering it slowly.");
 pair("eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "Pair wrist extension and flexion under load.");
 pair("half-kneeling-ball-twist-press", "half-kneeling-band-press-hold", "Explore rotation and resistance to rotation from half kneeling.");
 pair("push-up", "trx-suspension-row", "Pair a horizontal push with a horizontal pull.");
@@ -172,6 +177,9 @@ pair("cat-cow", "bird-dog", "Compare moving the spine with keeping it steady on 
 pair("shoulder-car", "standing-scapular-cars", "Explore shoulder and shoulder blade circles separately.");
 pair("half-kneeling-adductor-stretch", "bear-sit-hip-abduction-pails-rails", "Pair an inner thigh stretch with active hip abduction.");
 pair("eccentric-dumbbell-curl", "slow-dumbbell-triceps-kickback", "Pair bending and straightening the elbow with slow lowering.");
+pair("standing-hip-abduction-hold", "wall-hip-abduction-press", "Compare holding the leg out in space with pressing the raised knee into a wall.");
+pair("standing-hip-hitch", "balancing-hip-dip", "Compare tilting the pelvis over a steady knee with bending the stance knee.");
+pair("reverse-step-up", "forward-step-down", "Practice rising backward onto a step and lowering forward off it.");
 pair("forward-step-up", "forward-step-down", "Practice ascending and descending a step.");
 pair("side-supported-hip-extension-adduction", "side-supported-hip-flexion", "Compare the free leg moving behind and in front of the body.");
 pair("quadruped-arm-reach", "quadruped-leg-extension", "Compare arm and leg reaches while on all fours.");
@@ -179,7 +187,7 @@ pair("quadruped-arm-reach", "quadruped-leg-extension", "Compare arm and leg reac
 alternatives("Hip rotation in 90/90", "90-90-front-hip-er-lift-off", "90-90-hip-pails-rails", "90-90-rear-hip-ir-lift-off", "90-90-rear-hip-ir-pails-rails", "modified-90-90-liftoff-rollover", "seated-shin-grab-stretch", "shin-box-switch");
 alternatives("Active hip rotation", "frog-hip-ir-pails-rails", "long-sitting-hip-rotations", "seated-hip-ir-er", "seated-hip-ir-liftoff", "side-lying-hip-internal-rotation", "side-lying-hip-ir-isometric");
 alternatives("Hip circles", "hip-car", "prone-ball-hip-car", "quadruped-hip-capsular-cars", "quadruped-hip-cars", "side-lying-hip-capsular-car", "supine-hip-capsular-car");
-alternatives("Hip abduction", "banded-seated-hip-abduction-hold", "bear-sit-hip-abduction-pails-rails", "side-lying-bent-knee-abduction", "side-lying-lateral-leg-raise", "standing-block-hip-abduction", "standing-hip-abduction-hold");
+alternatives("Hip abduction", "banded-seated-hip-abduction-hold", "bear-sit-hip-abduction-pails-rails", "side-lying-bent-knee-abduction", "side-lying-lateral-leg-raise", "standing-block-hip-abduction", "standing-hip-abduction-hold", "wall-hip-abduction-press");
 alternatives("Hip adduction", "half-kneeling-adductor-stretch", "seated-ball-adduction", "seated-hip-adduction-abduction", "side-lying-adduction-extension", "side-supported-hip-extension-adduction", "standing-slider-adduction");
 alternatives("Hip extension mobility", "half-kneeling-ball-hip-flexor-stretch", "half-kneeling-hip-extension-pails-rails", "suspension-leg-swing");
 alternatives("Active hip flexion", "long-sitting-block-hover", "seated-loaded-hip-flexion", "side-supported-hip-flexion", "standing-elevated-hip-flexion-lift-off", "supine-straight-leg-raise");
@@ -190,13 +198,13 @@ alternatives("Hip hinges", "alternating-loaded-hip-hinges", "barbell-romanian-de
 alternatives("Bridges with a band", "balance-platform-band-bridge", "banded-glute-bridge", "banded-hip-abduction-bridge");
 alternatives("Bridges with a march", "bench-bridge-march", "bridge-march", "elevated-bridge-march", "hip-flexion-twist-bridge");
 alternatives("Hip extension", "banded-single-leg-carry-hip-thrust", "glute-bridge", "single-hip-step-bridge", "sumo-wall-sit-hip-thrust", "wall-bridge");
-alternatives("Heel-supported bridges", "long-lever-heel-bridge", "single-leg-heel-dig-bridge");
-alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-box-squat", "kettlebell-goblet-squat", "mid-range-squat-isometric", "mini-squat", "offset-dumbbell-front-squat", "padded-bar-box-squat", "slant-board-squat", "stability-ball-hover-squat", "suspension-horse-squat", "suspension-hover-squat");
+alternatives("Heel-supported bridges", "hamstring-bridge-walkout", "long-lever-heel-bridge", "single-leg-heel-dig-bridge");
+alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-box-squat", "kettlebell-goblet-squat", "mid-range-squat-isometric", "mini-squat", "offset-dumbbell-front-squat", "padded-bar-box-squat", "slant-board-squat", "stability-ball-hover-squat", "suspension-horse-squat", "suspension-hover-squat", "wall-squat");
 alternatives("Lateral squat", "adductor-twist-squat", "banded-twist-squat", "cossack-squat-flow", "lateral-kickstand-squat", "side-step-squat");
 alternatives("Single-leg knee control", "balancing-hip-dip", "forward-step-down", "loaded-eccentric-step-down", "single-leg-mini-squat");
 alternatives("Lunge with a slider", "braced-slider-lunge-head-turn", "wall-slider-hamstring-lunge");
 alternatives("Split squat", "bulgarian-split-squat", "dumbbell-split-squat-slow-lowering", "split-squat");
-alternatives("Step up", "forward-step-up", "lateral-step-up");
+alternatives("Step up", "forward-step-up", "lateral-step-up", "reverse-step-up");
 alternatives("Single-leg balance", "single-arm-overhead-balance", "single-leg-balance-with-arm-sweep", "single-leg-balance-with-head-turns", "single-leg-balance", "single-leg-diagonal-arm-sweep", "single-leg-hip-opening-balance", "single-leg-knee-extension-balance", "single-leg-overhead-ball-lift");
 alternatives("Standing weight shifts", "diagonal-weight-shift", "forward-and-backward-weight-shift", "lateral-weight-shift");
 alternatives("Single-leg reaches", "single-leg-cross-body-reach", "single-leg-forward-reach", "single-leg-hand-reaches-around-a-clock", "single-leg-side-bend-and-reach", "three-direction-toe-reach");
@@ -208,7 +216,7 @@ alternatives("Knee flexion", "kneeling-knee-flexion-pails-rails", "seated-knee-f
 alternatives("Hamstring curl", "half-kneeling-hamstring-curl", "supported-standing-hamstring-curl");
 alternatives("Heel pressure", "heel-dig-with-block", "seated-heel-drag-hold", "standing-bent-knee-hamstring-hold", "supine-hamstring-activation", "wall-hamstring-activation");
 alternatives("Shin rotation", "floor-seated-tibial-rotation", "knee-tibial-rotation", "seated-knee-cars", "seated-tibial-rotation", "tibial-external-rotation-pails-rails", "tibial-internal-rotation-pails-rails");
-alternatives("Calf raises while standing", "bent-knee-single-leg-heel-lowering", "bent-knee-soleus-raise", "dumbbell-calf-raise", "single-leg-calf-isometric", "standing-calf-raise", "supported-kettlebell-calf-raise");
+alternatives("Calf raises while standing", "bent-knee-heel-drop-off-a-step", "bent-knee-single-leg-heel-lowering", "bent-knee-soleus-raise", "dumbbell-calf-raise", "single-leg-calf-isometric", "standing-calf-raise", "straight-knee-heel-drop-off-a-step", "supported-kettlebell-calf-raise");
 alternatives("Calf raises while seated", "alternating-loaded-seated-calf-raise", "seated-banded-calf-raise", "seated-block-calf-raise");
 alternatives("Ankle control", "ankle-pump", "seated-ankle-cars", "seated-heel-and-toe-rock", "standing-ankle-inversion-eversion");
 alternatives("Ankle dorsiflexion", "ankle-dorsiflexion-lift-off", "half-kneeling-ankle-dorsiflexion-pails-rails", "half-kneeling-ankle-rock", "seated-tibialis-raise", "standing-tibialis-raise", "straight-knee-ankle-dorsiflexion-pails-rails");
@@ -248,7 +256,7 @@ alternatives("Elbow flexion", "band-resisted-elbow-flexion", "dumbbell-hammer-cu
 alternatives("Elbow extension", "kneeling-suspension-triceps-extension", "prone-triceps-pulse-extension", "seated-dumbbell-triceps-extension", "slow-dumbbell-triceps-kickback");
 alternatives("Forearm rotation", "club-eccentric-pronation", "elbow-cars", "forearm-pronation-pails-rails", "forearm-supination-pails-rails", "seated-forearm-turn");
 alternatives("Wrist deviation", "eccentric-dumbbell-radial-deviation", "wrist-deviation-lift-offs", "wrist-side-to-side-deviation");
-alternatives("Wrist flexion and extension", "active-wrist-flexion-and-extension", "eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "quadruped-wrist-extension-pails-rails", "wrist-extension-passive-range-hold", "wrist-flexion-pails-rails", "wrist-tenodesis-motion");
+alternatives("Wrist flexion and extension", "active-wrist-flexion-and-extension", "eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "quadruped-wrist-extension-pails-rails", "resisted-wrist-extension-isometric", "wrist-extension-passive-range-hold", "wrist-flexion-pails-rails", "wrist-tenodesis-motion");
 alternatives("Finger coordination", "finger-knuckle-extension", "finger-spread-and-close", "finger-tendon-gliding-sequence", "hand-grip-articulation", "index-finger-middle-joint-curl", "index-finger-side-glide", "index-finger-tip-curl", "sequential-finger-curls");
 alternatives("Thumb control", "thumb-abduction", "thumb-and-index-pinch-release", "thumb-knuckle-flexion", "thumb-sweep-across-palm", "thumb-tip-flexion");
 alternatives("Cervical rotation", "cervical-car", "neutral-cervical-rotation-isometric", "seated-cervical-rotation-pails-rails", "seated-cervical-rotation");
