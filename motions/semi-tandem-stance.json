@@ -1,0 +1,179 @@
+{
+  "id": "semi-tandem-stance",
+  "name": "Semi-Tandem Stance",
+  "description": "Stand with the left big toe beside the right instep. Lower the arms and hold the narrow, staggered stance.",
+  "fps": 24,
+  "duration_s": 6.5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "balance",
+    "staggered",
+    "narrow-stance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R",
+      "gluteus_medius_L",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "calves_L",
+      "calves_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Settle",
+      "cue": "Lower the arms with the left big toe beside the right instep.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 13.25,
+        "hip_abduction_R": -5.62,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": 4.75,
+        "tibial_external_rotation_R": 12,
+        "hip_flexion_L": 4.75,
+        "hip_abduction_L": -5.62,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 13.25,
+        "tibial_external_rotation_L": 12,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Hold",
+      "cue": "Keep both soles down and the shoulders level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 13.25,
+        "hip_abduction_R": -5.62,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": 4.75,
+        "tibial_external_rotation_R": 12,
+        "hip_flexion_L": 4.75,
+        "hip_abduction_L": -5.62,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 13.25,
+        "tibial_external_rotation_L": 12,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Open",
+      "cue": "Float the arms out without changing the foot position.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 13.25,
+        "hip_abduction_R": -5.62,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": 4.75,
+        "tibial_external_rotation_R": 12,
+        "hip_flexion_L": 4.75,
+        "hip_abduction_L": -5.62,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 13.25,
+        "tibial_external_rotation_L": 12,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Reset",
+      "cue": "Stand with the left big toe beside the right instep.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 13.25,
+        "hip_abduction_R": -5.62,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": 4.75,
+        "tibial_external_rotation_R": 12,
+        "hip_flexion_L": 4.75,
+        "hip_abduction_L": -5.62,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 13.25,
+        "tibial_external_rotation_L": 12,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    }
+  ]
+}
