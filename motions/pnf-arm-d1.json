@@ -1,0 +1,319 @@
+{
+  "id": "pnf-arm-d1",
+  "name": "PNF Arm D1",
+  "description": "Stand with the right arm low and out to the side. Close the hand and turn the arm outward as it sweeps up across the body. Reverse the turn and open the hand on the way down.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder",
+    "hand_wrist"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pnf",
+    "d1",
+    "diagonal",
+    "upper-limb",
+    "standing"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R",
+      "pectoralis_R"
+    ],
+    "secondary": [
+      "serratus_R",
+      "biceps_R",
+      "forearm_flexors_R",
+      "latissimus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Flexion",
+      "cue": "Curl the fingers and turn the palm up as you reach up and across.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 10,
+        "hand_grip_L": 17,
+        "shoulder_flexion_R": -20,
+        "shoulder_abduction_R": 31,
+        "shoulder_external_rotation_R": -31,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_R": 48,
+        "wrist_flexion_R": -28,
+        "wrist_radial_deviation_R": -16,
+        "clavicle_protraction_R": -6,
+        "scapula_protraction_R": -6,
+        "hand_grip_R": -5,
+        "hand_spread_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Flexion",
+      "cue": "Curl the fingers and turn the palm up as you reach up and across.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 10,
+        "hand_grip_L": 17,
+        "shoulder_flexion_R": -20,
+        "shoulder_abduction_R": 31,
+        "shoulder_external_rotation_R": -31,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_R": 36.7,
+        "wrist_flexion_R": -12.1,
+        "wrist_radial_deviation_R": -7,
+        "clavicle_protraction_R": -6,
+        "scapula_protraction_R": -6,
+        "hand_grip_R": -3.5,
+        "hand_spread_R": 7,
+        "hand_fist_R": 26.4
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "serratus_R",
+          "biceps_R",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "High reach",
+      "cue": "Keep the hand closed and the wrist bent toward the thumb.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 10,
+        "hand_grip_L": 17,
+        "shoulder_flexion_R": 110,
+        "shoulder_abduction_R": -44,
+        "shoulder_external_rotation_R": 29,
+        "elbow_flexion_R": 17,
+        "forearm_pronation_R": -46,
+        "wrist_flexion_R": 25,
+        "wrist_radial_deviation_R": 14,
+        "clavicle_protraction_R": 20,
+        "scapula_protraction_R": 15,
+        "hand_fist_R": 88
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_R",
+          "biceps_R",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Extension",
+      "cue": "Open the hand and turn the arm inward as you sweep down and out.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 10,
+        "hand_grip_L": 17,
+        "shoulder_flexion_R": 110,
+        "shoulder_abduction_R": -44,
+        "shoulder_external_rotation_R": 29,
+        "elbow_flexion_R": 17,
+        "forearm_pronation_R": -46,
+        "wrist_flexion_R": 25,
+        "wrist_radial_deviation_R": 14,
+        "clavicle_protraction_R": 20,
+        "scapula_protraction_R": 15,
+        "hand_fist_R": 88
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Extension",
+      "cue": "Open the hand and turn the arm inward as you sweep down and out.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 10,
+        "hand_grip_L": 17,
+        "shoulder_flexion_R": 110,
+        "shoulder_abduction_R": -44,
+        "shoulder_external_rotation_R": 29,
+        "elbow_flexion_R": 17,
+        "forearm_pronation_R": -34.7,
+        "wrist_flexion_R": 9.1,
+        "wrist_radial_deviation_R": 5,
+        "clavicle_protraction_R": 20,
+        "scapula_protraction_R": 15,
+        "hand_spread_R": 3,
+        "hand_fist_R": 61.6,
+        "hand_grip_R": -1.5
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Low reach",
+      "cue": "Reach past the right hip with the wrist bent back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 10,
+        "hand_grip_L": 17,
+        "shoulder_flexion_R": -20,
+        "shoulder_abduction_R": 31,
+        "shoulder_external_rotation_R": -31,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_R": 48,
+        "wrist_flexion_R": -28,
+        "wrist_radial_deviation_R": -16,
+        "clavicle_protraction_R": -6,
+        "scapula_protraction_R": -6,
+        "hand_grip_R": -5,
+        "hand_spread_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Low reach",
+      "cue": "Reach past the right hip with the wrist bent back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 10,
+        "hand_grip_L": 17,
+        "shoulder_flexion_R": -20,
+        "shoulder_abduction_R": 31,
+        "shoulder_external_rotation_R": -31,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_R": 48,
+        "wrist_flexion_R": -28,
+        "wrist_radial_deviation_R": -16,
+        "clavicle_protraction_R": -6,
+        "scapula_protraction_R": -6,
+        "hand_grip_R": -5,
+        "hand_spread_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "triceps_R"
+        ]
+      }
+    }
+  ]
+}
