@@ -503,6 +503,10 @@ body {
   color: #bdc8d9;
 }
 
+#app:not(.has-motion) :is(.skip-playback, .playback-bar) {
+  display: none;
+}
+
 .playback-bar {
   flex: none;
   display: flex;

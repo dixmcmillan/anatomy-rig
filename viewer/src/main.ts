@@ -771,6 +771,7 @@ async function init(): Promise<void> {
     accessoriesCount?: number;
     dirty?: boolean;
   }): void {
+    appEl.classList.add("has-motion");
     activeMotionTitle.textContent = opts.dirty ? `${opts.name} *` : opts.name;
     document.getElementById("drawer-motion")!.textContent = activeMotionTitle.textContent;
     const cat = opts.category ?? "mobility";
@@ -1301,6 +1302,7 @@ async function init(): Promise<void> {
     }
     if (mod || !singleKeyShortcuts.checked || !(ev.target instanceof HTMLElement)) return;
     if (ev.target.isContentEditable || ev.target.closest("input, textarea, select, dialog")) return;
+    if (!viewer.getCurrentMotion() && ev.key !== "?") return;
     if (ev.key === " " && !ev.target.closest("button, a, [role='button']")) {
       ev.preventDefault();
       const playing = viewer.togglePlay();
