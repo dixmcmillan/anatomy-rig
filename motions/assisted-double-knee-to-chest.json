@@ -1,0 +1,332 @@
+{
+  "id": "assisted-double-knee-to-chest",
+  "name": "Assisted Double Knee to Chest",
+  "description": "Lie on the back with one hand on each knee. Use both arms to draw the knees toward the chest, then ease them away together.",
+  "fps": 24,
+  "duration_s": 5.25,
+  "loop": true,
+  "ground_contact": "floor",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "knee_L",
+      "mode": "palm",
+      "offset_m": [
+        0.034,
+        0.036,
+        -0.02
+      ]
+    },
+    {
+      "effector": "hand_R",
+      "target": "knee_R",
+      "mode": "palm",
+      "offset_m": [
+        -0.034,
+        0.036,
+        -0.02
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "assisted",
+    "stretch"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "top",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "biceps_L",
+      "biceps_R"
+    ],
+    "secondary": [
+      "forearm_flexors_L",
+      "forearm_flexors_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Draw in",
+      "cue": "Bend both elbows to draw the knees toward the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 120,
+        "hip_flexion_R": 120,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 125,
+        "knee_flexion_R": 125,
+        "ankle_dorsiflexion_L": -13,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "shoulder_flexion_L": 92,
+        "shoulder_flexion_R": 92,
+        "elbow_flexion_L": 60,
+        "elbow_flexion_R": 60,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 16,
+        "scapula_protraction_R": 16,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "hand_grip_L": -10,
+        "hand_grip_R": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Hold",
+      "cue": "Rest the head on the floor and hold one knee in each hand.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "knee_L",
+          "mode": "palm",
+          "offset_m": [
+            0.034,
+            0.033,
+            -0.02
+          ]
+        },
+        {
+          "effector": "hand_R",
+          "target": "knee_R",
+          "mode": "palm",
+          "offset_m": [
+            -0.034,
+            0.033,
+            -0.02
+          ]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 134,
+        "hip_flexion_R": 134,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 139,
+        "knee_flexion_R": 139,
+        "ankle_dorsiflexion_L": -13,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "shoulder_flexion_L": 92,
+        "shoulder_flexion_R": 92,
+        "elbow_flexion_L": 60,
+        "elbow_flexion_R": 60,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 16,
+        "scapula_protraction_R": 16,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "hand_grip_L": -10,
+        "hand_grip_R": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Ease out",
+      "cue": "Let the elbows open as both knees move away from the chest.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "knee_L",
+          "mode": "palm",
+          "offset_m": [
+            0.034,
+            0.033,
+            -0.02
+          ]
+        },
+        {
+          "effector": "hand_R",
+          "target": "knee_R",
+          "mode": "palm",
+          "offset_m": [
+            -0.034,
+            0.033,
+            -0.02
+          ]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 134,
+        "hip_flexion_R": 134,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 139,
+        "knee_flexion_R": 139,
+        "ankle_dorsiflexion_L": -13,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "shoulder_flexion_L": 92,
+        "shoulder_flexion_R": 92,
+        "elbow_flexion_L": 60,
+        "elbow_flexion_R": 60,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 16,
+        "scapula_protraction_R": 16,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "hand_grip_L": -10,
+        "hand_grip_R": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Settle",
+      "cue": "Keep both feet lifted and the hands on the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 120,
+        "hip_flexion_R": 120,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 125,
+        "knee_flexion_R": 125,
+        "ankle_dorsiflexion_L": -13,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "shoulder_flexion_L": 92,
+        "shoulder_flexion_R": 92,
+        "elbow_flexion_L": 60,
+        "elbow_flexion_R": 60,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 16,
+        "scapula_protraction_R": 16,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "hand_grip_L": -10,
+        "hand_grip_R": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Reset",
+      "cue": "Keep one hand on each knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 120,
+        "hip_flexion_R": 120,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 125,
+        "knee_flexion_R": 125,
+        "ankle_dorsiflexion_L": -13,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 15,
+        "shoulder_flexion_L": 92,
+        "shoulder_flexion_R": 92,
+        "elbow_flexion_L": 60,
+        "elbow_flexion_R": 60,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 16,
+        "scapula_protraction_R": 16,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12,
+        "hand_grip_L": -10,
+        "hand_grip_R": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}
