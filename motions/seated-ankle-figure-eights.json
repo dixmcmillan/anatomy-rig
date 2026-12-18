@@ -1,0 +1,617 @@
+{
+  "id": "seated-ankle-figure-eights",
+  "name": "Seated Ankle Figure Eights",
+  "description": "Trace a sideways eight with the right forefoot. Cross the center between loops while the knee stays still.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "seated",
+    "ankle",
+    "foot-control",
+    "right-foot-detail"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_R",
+      "calves_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "quadriceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Inward loop",
+      "cue": "Lift the forefoot toward the midline.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -17.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Inward loop",
+      "cue": "Lift the forefoot toward the midline.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -5.69,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 8.8
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "Round the top",
+      "cue": "Turn the sole in as the forefoot starts down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -1.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 16.26
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Round the top",
+      "cue": "Turn the sole in as the forefoot starts down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -5.69,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 21.25
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Point",
+      "cue": "Point the foot and ease out of the inward turn.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -17.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 23.0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Point",
+      "cue": "Point the foot and ease out of the inward turn.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -28.31,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 21.25
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Cross center",
+      "cue": "Lift back through center and keep the knee still.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -33.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 16.26
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Cross center",
+      "cue": "Lift back through center and keep the knee still.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -28.31,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 8.8
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Outward loop",
+      "cue": "Raise the forefoot toward the outside.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -17.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Outward loop",
+      "cue": "Raise the forefoot toward the outside.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -5.69,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": -8.8
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Round the top",
+      "cue": "Turn the sole out as the forefoot starts down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -1.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": -16.26
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Round the top",
+      "cue": "Turn the sole out as the forefoot starts down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -5.69,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": -21.25
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Point",
+      "cue": "Point the foot and ease out of the outward turn.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -17.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": -23.0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Point",
+      "cue": "Point the foot and ease out of the outward turn.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -28.31,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": -21.25
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 7.0,
+      "label": "Cross center",
+      "cue": "Return through the middle without moving the thigh.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -33.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": -16.26
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Cross center",
+      "cue": "Return through the middle without moving the thigh.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -28.31,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": -8.8
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Inward loop",
+      "cue": "Lift the forefoot toward the midline.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -17.0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "ankle_inversion_R": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    }
+  ],
+  "floor_pins": [
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.105,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ]
+}

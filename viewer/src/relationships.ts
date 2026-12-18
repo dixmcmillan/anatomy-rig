@@ -151,6 +151,10 @@ prepare("wrist-side-to-side-deviation", "pnf-arm-d2", "Practice tipping the wris
 prepare("supine-march", "pnf-leg-d1", "Lift the knee straight up before drawing it across the body.");
 prepare("supine-hip-capsular-car", "pnf-leg-d2", "Practice turning the thigh inward before adding the outward knee sweep.");
 prepare("active-wrist-flexion-and-extension", "wrist-cars", "Explore bending and extending the wrist before circling.");
+prepare("thumb-and-index-pinch-release", "thumb-to-each-finger-opposition", "Practice one fingertip contact before working across the hand.");
+prepare("seated-short-foot", "single-leg-short-foot-with-knee-drive", "Find the arch lift while seated before balancing on one foot.");
+prepare("single-leg-balance", "single-leg-short-foot-with-knee-drive", "Steady the pelvis during the knee drive before adding the arch lift.");
+prepare("push-up", "high-plank-shoulder-taps", "Establish the high plank on both hands before lifting one hand.");
 prepare("bench-sit-to-stand", "floor-get-up", "Practice rising to standing from a bench.");
 prepare("half-kneel-to-stand", "floor-get-up", "Practice the rise from one knee before adding the roll and sit-through.");
 prepare("seated-good-morning", "seated-pick-up-to-stand", "Practice the seated hinge before adding weights and standing up.");
@@ -192,6 +196,9 @@ pair("resisted-wrist-extension-isometric", "eccentric-dumbbell-wrist-extension",
 pair("even-tempo-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-extension", "Compare equal lifting and lowering times with a longer lowering phase.");
 pair("eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "Pair wrist extension and flexion under load.");
 pair("half-kneeling-ball-twist-press", "half-kneeling-band-press-hold", "Explore rotation and resistance to rotation from half kneeling.");
+pair("sequential-finger-curls", "individual-finger-lifts", "Alternate curling and lifting one finger at a time.");
+pair("seated-ankle-cars", "seated-ankle-figure-eights", "Compare a single ankle circle with two loops that cross at the center.");
+pair("half-kneeling-band-press-hold", "tall-kneeling-band-anti-rotation-press", "Compare a split stance with both knees down against the same sideways pull.");
 pair("push-up", "trx-suspension-row", "Pair a horizontal push with a horizontal pull.");
 pair("pull-up", "overhead-press", "Pair an overhead pull with an overhead press.");
 pair("push-up", "pike-push-up", "Compare lowering the chest from a plank with lowering the head from a pike.");

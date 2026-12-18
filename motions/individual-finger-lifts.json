@@ -1,0 +1,606 @@
+{
+  "id": "individual-finger-lifts",
+  "name": "Individual Finger Lifts",
+  "description": "Rest the right palm on a flat support. Raise and lower one finger at a time, working from index to little finger.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "bench",
+    "box"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "seated",
+    "dexterity",
+    "extension",
+    "right-hand-detail"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": [
+      "forearm_flexors_R",
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Index finger",
+      "cue": "Lift just the index finger. Keep the palm down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 0.875,
+      "label": "Lower",
+      "cue": "Lower the index finger to the support.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -28,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Rest",
+      "cue": "Let all four fingers rest on the surface.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Middle finger",
+      "cue": "Lift just the middle finger. Keep the palm down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.875,
+      "label": "Lower",
+      "cue": "Lower the middle finger to the support.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -28,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Rest",
+      "cue": "Let all four fingers rest on the surface.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Ring finger",
+      "cue": "Lift just the ring finger. Keep the palm down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.875,
+      "label": "Lower",
+      "cue": "Lower the ring finger to the support.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -28,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.75,
+      "label": "Rest",
+      "cue": "Let all four fingers rest on the surface.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Little finger",
+      "cue": "Lift just the little finger. Keep the palm down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6.875,
+      "label": "Lower",
+      "cue": "Lower the little finger to the support.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -28
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 7.75,
+      "label": "Rest",
+      "cue": "Let all four fingers rest on the surface.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Index finger",
+      "cue": "Lift just the index finger. Keep the palm down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14.71,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20.07,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 70.29,
+        "shoulder_external_rotation_R": 5.72,
+        "forearm_pronation_R": 66.57,
+        "wrist_flexion_R": 7.48,
+        "wrist_radial_deviation_R": 5.35,
+        "thumb_cmc_flexion_R": -21.33,
+        "thumb_cmc_abduction_R": 16.01,
+        "thumb_cmc_opposition_R": -7.28,
+        "index_mcp_flexion_R": -5.95,
+        "middle_mcp_flexion_R": -7.12,
+        "ring_mcp_flexion_R": -6.71,
+        "pinky_mcp_flexion_R": -12.49
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    }
+  ],
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.105,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    },
+    {
+      "id": "hand_support",
+      "kind": "box",
+      "position_m": [
+        -0.36,
+        -0.42,
+        0
+      ],
+      "size_m": [
+        0.21,
+        0.21,
+        0.91165
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ]
+}

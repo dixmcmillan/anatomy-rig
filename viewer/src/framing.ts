@@ -2,7 +2,11 @@ import * as THREE from "three";
 
 // Bound CPU skinning work on load. getVertexPosition includes bone and morph
 // deformation, unlike geometry bounds, which describe the standing rest pose.
-export function collectPosePoints(root: THREE.Object3D, points: number[]): void {
+export function collectPosePoints(
+  root: THREE.Object3D,
+  points: number[],
+  detail?: { bones: RegExp; points: number[] }
+): void {
   root.updateMatrixWorld(true);
   const point = new THREE.Vector3();
   root.traverseVisible((object) => {
@@ -10,9 +14,14 @@ export function collectPosePoints(root: THREE.Object3D, points: number[]): void 
     if (!mesh.isMesh) return;
     const count = mesh.geometry.attributes.position.count;
     const stride = Math.max(1, Math.ceil(count / 1024));
+    const skin = mesh as THREE.SkinnedMesh;
     for (let i = 0; i < count; i += stride) {
       mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld);
       points.push(point.x, point.y, point.z);
+      if (detail && skin.isSkinnedMesh) {
+        const bone = skin.skeleton.bones[skin.geometry.attributes.skinIndex.getX(i)];
+        if (detail.bones.test(bone.name)) detail.points.push(point.x, point.y, point.z);
+      }
     }
   });
 }
