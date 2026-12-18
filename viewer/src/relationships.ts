@@ -101,6 +101,7 @@ progress("supine-march", "supine-single-leg-stretch", "Extend one leg as the oth
 
 prepare("glute-bridge", "bridge-march", "Practice lifting the hips with both feet planted.");
 prepare("kneeling-forearm-plank", "push-up", "Practice holding the trunk steady during hand support.");
+prepare("quadruped-knee-hover", "crawl-in-place", "Hold both knees just off the floor before lifting opposite limbs.");
 prepare("kickstand-hip-hinge", "barbell-romanian-deadlift", "Learn the hinge with a staggered stance before adding a barbell.");
 prepare("single-leg-balance", "single-leg-hip-airplane", "Practice steady single-leg support before adding hip rotation.");
 prepare("half-kneeling-ankle-rock", "half-kneeling-ankle-dorsiflexion-pails-rails", "Explore the knee-forward ankle motion before adding isometric efforts.");
@@ -140,6 +141,9 @@ pair("seated-cervical-extension-isometric", "seated-cervical-flexion-isometric",
 pair("double-yoga-block-pike-fold", "segmental-spinal-roll-down", "Compare a hip fold with segmental spinal flexion.");
 pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as part of a floor transition.");
 pair("prone-chest-lift", "bent-knee-curl-up", "Pair trunk extension with trunk flexion.");
+pair("prone-chest-lift", "prone-press-up", "Compare lifting the chest with the back muscles and pressing up through the hands.");
+pair("kneeling-forearm-plank", "kneeling-side-bridge", "Support the trunk on both forearms facing down and on one forearm facing sideways.");
+pair("single-knee-to-chest", "supine-heel-slide", "Compare bending the knee with the heel supported and drawing the thigh toward the chest.");
 pair("prone-femoral-nerve-glide", "supine-sciatic-knee-glide", "Compare front and back leg glide patterns.");
 pair("seated-dowel-front-raise", "seated-dowel-extension", "Move the dowel in front of and behind the body.");
 pair("seated-rotation-with-shrug", "seated-scapular-depression", "Compare lifting and lowering the shoulder girdle.");
@@ -194,7 +198,8 @@ alternatives("Ankle dorsiflexion", "ankle-dorsiflexion-lift-off", "half-kneeling
 alternatives("Ankle plantarflexion", "kneeling-ankle-plantarflexion-pails-rails", "rear-foot-plantarflexion-press");
 alternatives("Toe coordination", "active-toe-curl-and-release", "big-toe-side-glide", "footwork-toe-articulation", "seated-short-foot", "seated-toe-fan", "seated-toe-yoga");
 alternatives("Big toe control", "hallux-extension-pails-rails", "isometric-hallux-press", "seated-hallux-adduction", "standing-hallux-press");
-alternatives("Pelvic control", "bent-knee-fallout", "mini-wipers", "supine-lumbar-rolls", "supine-pelvic-tilt");
+alternatives("Pelvic control", "bent-knee-fallout", "mini-wipers", "supine-lumbar-rolls", "supine-pelvic-tilt", "lower-trunk-rotations");
+alternatives("Lumbar extension", "prone-press-up", "standing-lumbar-extension");
 alternatives("Supine trunk stability", "alternating-leg-lifts", "bent-knee-hollow-hold", "dead-bug-arm-lowering", "dead-bug", "double-knee-fold", "hollow-ankle-taps", "offset-dead-bug-leg-reach", "stability-ball-dead-bug", "supine-march", "supine-single-leg-stretch", "tabletop-heel-tap");
 alternatives("Trunk flexion", "balance-dome-myotatic-crunch", "bent-knee-curl-up", "lumbar-roll-up", "pelvic-roll-up-fly", "reverse-crunch");
 alternatives("Trunk flexion with rotation", "knees-up-cross-crunch", "thoracic-twist-crunch");

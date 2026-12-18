@@ -1,0 +1,236 @@
+{
+  "id": "single-knee-to-chest",
+  "name": "Single Knee to Chest",
+  "description": "Lie on the back with the left foot planted. Hold the right knee with both hands and guide it toward the chest.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "knee_R",
+      "mode": "palm",
+      "offset_m": [
+        0.037,
+        0.029,
+        0
+      ]
+    },
+    {
+      "effector": "hand_R",
+      "target": "knee_R",
+      "mode": "palm",
+      "offset_m": [
+        -0.037,
+        -0.012,
+        0
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "knee-to-chest",
+    "stretch"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "biceps_L",
+      "biceps_R",
+      "abdominals"
+    ],
+    "secondary": [
+      "forearm_flexors_L",
+      "forearm_flexors_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Draw in",
+      "cue": "Guide the right knee toward the chest with both hands.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 123,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": -6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 128,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "shoulder_flexion_L": 40,
+        "shoulder_flexion_R": 40,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Pause",
+      "cue": "Keep the left foot down and the head resting on the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 134,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": -6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 139,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "shoulder_flexion_L": 40,
+        "shoulder_flexion_R": 40,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Release",
+      "cue": "Let the thigh move away as the elbows open.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 134,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": -6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 139,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "shoulder_flexion_L": 40,
+        "shoulder_flexion_R": 40,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "biceps_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Keep a light hold on the right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 123,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": -6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 128,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -13,
+        "shoulder_abduction_L": 20,
+        "shoulder_abduction_R": 20,
+        "shoulder_flexion_L": 40,
+        "shoulder_flexion_R": 40,
+        "elbow_flexion_L": 65,
+        "elbow_flexion_R": 65,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

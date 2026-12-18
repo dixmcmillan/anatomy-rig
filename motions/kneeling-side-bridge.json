@@ -1,0 +1,232 @@
+{
+  "id": "kneeling-side-bridge",
+  "name": "Kneeling Side Bridge",
+  "description": "Rest the left hand on the hip and support the right side on the forearm and bent knees. Lift the hips until the shoulder, hip and knee form a line.",
+  "fps": 24,
+  "duration_s": 5.5,
+  "loop": true,
+  "ground_contact": "floor",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "hip_L",
+      "mode": "palm"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "hip",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "side-bridge",
+    "side-plank",
+    "bent-knee",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_R",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "serratus_R",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Press the right forearm and knee down to lift the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "ankle_dorsiflexion_L": -22,
+        "ankle_dorsiflexion_R": -22,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "elbow_flexion_R": 85.75,
+        "forearm_pronation_R": 84,
+        "wrist_flexion_R": 4.7,
+        "shoulder_external_rotation_R": -1.55,
+        "shoulder_abduction_L": 16,
+        "shoulder_flexion_L": -28,
+        "elbow_flexion_L": 50,
+        "shoulder_external_rotation_L": -52,
+        "pelvis_lateral_tilt": 67.59,
+        "lumbar_lateral_flexion_left": 4.14,
+        "thoracic_lateral_flexion_left": 3.43,
+        "hip_abduction_R": -19.31,
+        "hip_abduction_L": 6,
+        "hip_external_rotation_R": 0.67,
+        "ankle_inversion_R": 0.6,
+        "shoulder_abduction_R": 49.06
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "serratus_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Hold",
+      "cue": "Keep the shoulder above the elbow and the hips stacked.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0.0024,
+        0,
+        0
+      ],
+      "dofs": {
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "ankle_dorsiflexion_L": -22,
+        "ankle_dorsiflexion_R": -22,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "elbow_flexion_R": 85.75,
+        "forearm_pronation_R": 84,
+        "wrist_flexion_R": 4.7,
+        "shoulder_external_rotation_R": -1.55,
+        "shoulder_abduction_L": 16,
+        "shoulder_flexion_L": -28,
+        "elbow_flexion_L": 50,
+        "shoulder_external_rotation_L": -52,
+        "pelvis_lateral_tilt": 72.19,
+        "lumbar_lateral_flexion_left": 2.14,
+        "thoracic_lateral_flexion_left": 0.38,
+        "hip_abduction_R": -4.35,
+        "hip_abduction_L": -9,
+        "hip_external_rotation_R": 3.7,
+        "ankle_inversion_R": 1,
+        "shoulder_abduction_R": 58.68
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "abdominals",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Lower",
+      "cue": "Lower the hips slowly, keeping the chest facing forward.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0.0024,
+        0,
+        0
+      ],
+      "dofs": {
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "ankle_dorsiflexion_L": -22,
+        "ankle_dorsiflexion_R": -22,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "elbow_flexion_R": 85.75,
+        "forearm_pronation_R": 84,
+        "wrist_flexion_R": 4.7,
+        "shoulder_external_rotation_R": -1.55,
+        "shoulder_abduction_L": 16,
+        "shoulder_flexion_L": -28,
+        "elbow_flexion_L": 50,
+        "shoulder_external_rotation_L": -52,
+        "pelvis_lateral_tilt": 72.19,
+        "lumbar_lateral_flexion_left": 2.14,
+        "thoracic_lateral_flexion_left": 0.38,
+        "hip_abduction_R": -4.35,
+        "hip_abduction_L": -9,
+        "hip_external_rotation_R": 3.7,
+        "ankle_inversion_R": 1,
+        "shoulder_abduction_R": 58.68
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "serratus_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Keep the right elbow under the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "ankle_dorsiflexion_L": -22,
+        "ankle_dorsiflexion_R": -22,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "elbow_flexion_R": 85.75,
+        "forearm_pronation_R": 84,
+        "wrist_flexion_R": 4.7,
+        "shoulder_external_rotation_R": -1.55,
+        "shoulder_abduction_L": 16,
+        "shoulder_flexion_L": -28,
+        "elbow_flexion_L": 50,
+        "shoulder_external_rotation_L": -52,
+        "pelvis_lateral_tilt": 67.59,
+        "lumbar_lateral_flexion_left": 4.14,
+        "thoracic_lateral_flexion_left": 3.43,
+        "hip_abduction_R": -19.31,
+        "hip_abduction_L": 6,
+        "hip_external_rotation_R": 0.67,
+        "ankle_inversion_R": 0.6,
+        "shoulder_abduction_R": 49.06
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

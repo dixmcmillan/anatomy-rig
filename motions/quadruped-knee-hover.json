@@ -1,0 +1,216 @@
+{
+  "id": "quadruped-knee-hover",
+  "name": "Quadruped Knee Hover",
+  "description": "Start on hands and knees with toes tucked. Raise both knees just clear of the floor without shifting the hands or feet.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "hands_and_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "shoulder",
+    "knee"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "quadruped",
+    "bear-plank",
+    "hover",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals",
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "serratus_L",
+      "serratus_R",
+      "triceps_L",
+      "triceps_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hover",
+      "cue": "Press through the palms and toes to lift both knees a little.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 83.4,
+        "hip_flexion_R": 83.4,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 110.45,
+        "knee_flexion_R": 110.45,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": -7,
+        "shoulder_abduction_R": -7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "scapula_protraction_L": 6,
+        "scapula_protraction_R": 6,
+        "pelvis_anterior_tilt": 83.45,
+        "lumbar_flexion": -2.7,
+        "thoracic_flexion": 5,
+        "neck_flexion": -1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R",
+          "triceps_L",
+          "triceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Hold",
+      "cue": "Keep the back level and the knees under the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 86.5,
+        "hip_flexion_R": 86.5,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 105.8,
+        "knee_flexion_R": 105.8,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": -7,
+        "shoulder_abduction_R": -7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "scapula_protraction_L": 6,
+        "scapula_protraction_R": 6,
+        "pelvis_anterior_tilt": 86.5,
+        "lumbar_flexion": -1.5,
+        "thoracic_flexion": 5,
+        "neck_flexion": -1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Lower",
+      "cue": "Bend the knees slowly until they touch down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 86.5,
+        "hip_flexion_R": 86.5,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 105.8,
+        "knee_flexion_R": 105.8,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": -7,
+        "shoulder_abduction_R": -7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "scapula_protraction_L": 6,
+        "scapula_protraction_R": 6,
+        "pelvis_anterior_tilt": 86.5,
+        "lumbar_flexion": -1.5,
+        "thoracic_flexion": 5,
+        "neck_flexion": -1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R",
+          "triceps_L",
+          "triceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Keep the toes tucked and the hands under the shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 83.4,
+        "hip_flexion_R": 83.4,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 110.45,
+        "knee_flexion_R": 110.45,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "shoulder_abduction_L": -7,
+        "shoulder_abduction_R": -7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "scapula_protraction_L": 6,
+        "scapula_protraction_R": 6,
+        "pelvis_anterior_tilt": 83.45,
+        "lumbar_flexion": -2.7,
+        "thoracic_flexion": 5,
+        "neck_flexion": -1
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    }
+  ]
+}

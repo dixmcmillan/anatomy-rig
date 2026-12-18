@@ -1,0 +1,196 @@
+{
+  "id": "standing-lumbar-extension",
+  "name": "Standing Lumbar Extension",
+  "description": "Stand with hands at the hips. Gently lean the trunk back, then return to an upright stance.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "hip_L",
+      "mode": "palm"
+    },
+    {
+      "effector": "hand_R",
+      "target": "hip_R",
+      "mode": "palm"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "core",
+    "posterior_chain"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "standing",
+    "spinal-extension",
+    "lumbar"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "erector_spinae"
+    ],
+    "secondary": [
+      "abdominals",
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Extend",
+      "cue": "Keep the feet planted and gently arch the lower back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_L": -35,
+        "shoulder_flexion_R": -35,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "shoulder_external_rotation_L": -54,
+        "shoulder_external_rotation_R": -54,
+        "forearm_pronation_L": 54,
+        "forearm_pronation_R": 54
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Pause",
+      "cue": "Let the chest open without tipping the head back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_L": -35,
+        "shoulder_flexion_R": -35,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "shoulder_external_rotation_L": -54,
+        "shoulder_external_rotation_R": -54,
+        "forearm_pronation_L": 54,
+        "forearm_pronation_R": 54,
+        "lumbar_flexion": -18,
+        "thoracic_flexion": -8,
+        "neck_flexion": 4,
+        "hip_flexion_L": -4,
+        "hip_flexion_R": -4
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Return",
+      "cue": "Bring the ribs back over the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_L": -35,
+        "shoulder_flexion_R": -35,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "shoulder_external_rotation_L": -54,
+        "shoulder_external_rotation_R": -54,
+        "forearm_pronation_L": 54,
+        "forearm_pronation_R": 54,
+        "lumbar_flexion": -18,
+        "thoracic_flexion": -8,
+        "neck_flexion": 4,
+        "hip_flexion_L": -4,
+        "hip_flexion_R": -4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Stand tall with knees soft and hands on the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_L": -35,
+        "shoulder_flexion_R": -35,
+        "elbow_flexion_L": 52,
+        "elbow_flexion_R": 52,
+        "shoulder_external_rotation_L": -54,
+        "shoulder_external_rotation_R": -54,
+        "forearm_pronation_L": 54,
+        "forearm_pronation_R": 54
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "erector_spinae",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}
