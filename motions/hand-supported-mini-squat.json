@@ -1,0 +1,282 @@
+{
+  "id": "hand-supported-mini-squat",
+  "name": "Hand-Supported Mini Squat",
+  "description": "Hold a pole in the right hand. Bend both knees a short distance and stand again with the hand at the same height.",
+  "fps": 24,
+  "duration_s": 4.25,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "kind": "pole",
+      "id": "support",
+      "position_m": [
+        -0.335,
+        -0.409,
+        0
+      ],
+      "size_m": [
+        0.036,
+        0.036,
+        1.3
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_R",
+      "surface": "support",
+      "contact": "grip",
+      "offset_m": [
+        -0.0067,
+        0.042,
+        1.165
+      ]
+    }
+  ],
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "pole"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "squat",
+    "bilateral",
+    "supported"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R",
+      "forearm_flexors_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lower",
+      "cue": "Hold the pole with the right hand as both knees bend.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_R": 55,
+        "hand_grip_R": 56,
+        "shoulder_abduction_L": 12,
+        "shoulder_flexion_L": 5,
+        "elbow_flexion_L": 14,
+        "hand_grip_L": 12,
+        "thumb_cmc_flexion_R": 49,
+        "pinky_mcp_flexion_R": 3,
+        "ring_mcp_flexion_R": 33,
+        "index_mcp_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 1.625,
+      "label": "Pause",
+      "cue": "Pause with both heels down and the hips slightly back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 10,
+        "neck_flexion": -7,
+        "hip_flexion_L": 35,
+        "hip_flexion_R": 35,
+        "knee_flexion_L": 39,
+        "knee_flexion_R": 39,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_R": 35,
+        "elbow_flexion_R": 55,
+        "hand_grip_R": 56,
+        "shoulder_abduction_L": 12,
+        "shoulder_flexion_L": 35,
+        "elbow_flexion_L": 20,
+        "hand_grip_L": 12,
+        "thumb_cmc_flexion_R": 49,
+        "pinky_mcp_flexion_R": 3,
+        "ring_mcp_flexion_R": 33,
+        "index_mcp_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 2.375,
+      "label": "Stand",
+      "cue": "Straighten both legs while keeping the grip in place.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 10,
+        "neck_flexion": -7,
+        "hip_flexion_L": 35,
+        "hip_flexion_R": 35,
+        "knee_flexion_L": 39,
+        "knee_flexion_R": 39,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_R": 35,
+        "elbow_flexion_R": 55,
+        "hand_grip_R": 56,
+        "shoulder_abduction_L": 12,
+        "shoulder_flexion_L": 35,
+        "elbow_flexion_L": 20,
+        "hand_grip_L": 12,
+        "thumb_cmc_flexion_R": 49,
+        "pinky_mcp_flexion_R": 3,
+        "ring_mcp_flexion_R": 33,
+        "index_mcp_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Settle",
+      "cue": "Stand tall with the knees soft and the pole upright.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_R": 55,
+        "hand_grip_R": 56,
+        "shoulder_abduction_L": 12,
+        "shoulder_flexion_L": 5,
+        "elbow_flexion_L": 14,
+        "hand_grip_L": 12,
+        "thumb_cmc_flexion_R": 49,
+        "pinky_mcp_flexion_R": 3,
+        "ring_mcp_flexion_R": 33,
+        "index_mcp_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Reset",
+      "cue": "Stand with both feet flat and the right hand on the pole.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_R": 18,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_R": 55,
+        "hand_grip_R": 56,
+        "shoulder_abduction_L": 12,
+        "shoulder_flexion_L": 5,
+        "elbow_flexion_L": 14,
+        "hand_grip_L": 12,
+        "thumb_cmc_flexion_R": 49,
+        "pinky_mcp_flexion_R": 3,
+        "ring_mcp_flexion_R": 33,
+        "index_mcp_flexion_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "forearm_flexors_R"
+        ]
+      }
+    }
+  ]
+}

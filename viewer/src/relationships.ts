@@ -38,6 +38,7 @@ progress("glute-bridge", "banded-glute-bridge", "Press outward against a thigh b
 progress("banded-glute-bridge", "balance-platform-band-bridge", "Move the feet to a tilting platform.", "Return both feet to the floor.");
 progress("long-lever-heel-bridge", "hamstring-bridge-walkout", "Walk the heels out and back while holding the bridge.", "Keep both heels in place during the bridge.");
 progress("bridge-march", "bench-bridge-march", "Support the upper back on a bench during the march.", "Return the upper back to the floor.");
+progress("hand-supported-mini-squat", "mini-squat", "Keep the shallow knee bend and free both hands.", "Hold a pole with one hand for balance.");
 progress("mini-squat", "bodyweight-squat", "Move through a deeper two-leg squat.", "Shorten the squat while keeping both feet down.");
 progress("mini-squat", "single-leg-mini-squat", "Keep the shallow range and balance on one leg.", "Use two legs for the shallow squat.");
 progress("bodyweight-squat", "goblet-box-squat", "Add a weight at the chest and a box for depth.", "Remove the load and the box.");
@@ -47,6 +48,8 @@ progress("split-squat", "bulgarian-split-squat", "Elevate the back foot on a ben
 progress("split-squat", "dumbbell-split-squat-slow-lowering", "Add dumbbells and control a slow descent.", "Use an unloaded split stance.");
 progress("two-pole-single-leg-hip-opener", "single-leg-hip-airplane", "Remove pole support during the hinged rotation.", "Use two poles for balance.");
 progress("kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "Add a kettlebell to the staggered hinge.", "Remove the kettlebell.");
+progress("semi-tandem-stance", "quiet-tandem-stance", "Step into a full heel-to-toe stance.", "Place the rear toes beside the front instep.");
+progress("quiet-tandem-stance", "tandem-stance-head-nod", "Add a head nod while holding the heel-to-toe stance.", "Keep the gaze level throughout the hold.");
 progress("semi-tandem-stance", "tandem-stance-head-nod", "Line up the feet heel to toe and add a head nod.", "Place the rear toes beside the front instep and look ahead.");
 progress("unloaded-step-and-hold", "suitcase-step-and-balance", "Carry a weight on one side during the step.", "Practice the step and balance without a weight.");
 progress("y-pattern-toe-reaches", "eight-direction-star-excursion", "Add the side, front diagonal and straight back reaches.", "Use just the forward and two back diagonal reaches.");
@@ -179,6 +182,8 @@ pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as pa
 pair("prone-chest-lift", "bent-knee-curl-up", "Pair trunk extension with trunk flexion.");
 pair("prone-chest-lift", "prone-press-up", "Compare lifting the chest with the back muscles and pressing up through the hands.");
 pair("kneeling-forearm-plank", "kneeling-side-bridge", "Support the trunk on both forearms facing down and on one forearm facing sideways.");
+pair("assisted-double-knee-to-chest", "single-knee-to-chest", "Compare drawing in both knees with holding one knee while the other foot stays down.");
+pair("assisted-double-knee-to-chest", "double-knee-fold", "Compare guiding the knees with the hands and lifting both legs with the arms on the floor.");
 pair("single-knee-to-chest", "supine-heel-slide", "Compare bending the knee with the heel supported and drawing the thigh toward the chest.");
 pair("prone-femoral-nerve-glide", "supine-sciatic-knee-glide", "Compare front and back leg glide patterns.");
 pair("seated-dowel-front-raise", "seated-dowel-extension", "Move the dowel in front of and behind the body.");
@@ -194,6 +199,8 @@ pair("half-kneeling-adductor-stretch", "bear-sit-hip-abduction-pails-rails", "Pa
 pair("eccentric-dumbbell-curl", "slow-dumbbell-triceps-kickback", "Pair bending and straightening the elbow with slow lowering.");
 pair("standing-hip-abduction-hold", "wall-hip-abduction-press", "Compare holding the leg out in space with pressing the raised knee into a wall.");
 pair("standing-hip-hitch", "balancing-hip-dip", "Compare tilting the pelvis over a steady knee with bending the stance knee.");
+pair("lateral-step-down", "loaded-eccentric-step-down", "Compare a free-arm heel tap with a slower descent using a kettlebell and a support pole.");
+pair("lateral-step-down", "forward-step-down", "Compare reaching the heel beside the step and reaching it forward.");
 pair("reverse-step-up", "forward-step-down", "Practice rising backward onto a step and lowering forward off it.");
 pair("forward-step-up", "forward-step-down", "Practice ascending and descending a step.");
 pair("side-supported-hip-extension-adduction", "side-supported-hip-flexion", "Compare the free leg moving behind and in front of the body.");
