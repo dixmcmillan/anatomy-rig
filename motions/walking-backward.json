@@ -1,5 +1,5 @@
 {
-  "id": "backward-walking",
+  "id": "walking-backward",
   "name": "Backward Walking",
   "description": "Walk backward with alternating steps and shift over each landing. Walk forward to return to the starting stance.",
   "fps": 24,
