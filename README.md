@@ -30,6 +30,15 @@ make viewer-dev     # launch interactive 3D viewer at http://localhost:5173
 make viewer-lib     # build embeddable ESM Three.js library + TypeScript declarations
 ```
 
+## Explore a movement
+
+Open **Library** and search for an exercise or equipment name. Use **Clear all** to reset the filters. On small screens, the library and inspector open over the viewer. Choose an exercise or press Escape to return to the model.
+
+- Select a phase or use the arrows beside the timeline to jump between phases. **Loop Phase** repeats the entire named phase, including consecutive poses with the same label.
+- Select a muscle to highlight it manually. **Resume by phase** restores the exercise’s highlights. Selecting a new exercise also restores them.
+- Choose **Reset view** to return to the suggested camera angle. Focus the model to orbit with the arrow keys, pan with Shift and arrows, zoom with + or −, or reset with Home. Open **?** to see or disable single-key shortcuts.
+- In **Studio**, the inspector shows which keyframe receives edits. Scrubbing previews the movement independently. Use **Jump** to return to the selected keyframe. Closely spaced keyframes appear in a time picker.
+
 ## Deploy a private viewer
 
 After [one-time setup](docs/publishing.md#private-viewer), run either command
@@ -46,7 +55,7 @@ Pushing a branch or merging a PR leaves the hosted viewer alone.
 ## Review movements
 
 On a [private viewer with shared reviews enabled](docs/publishing.md#shared-reviews),
-open **View** and tap **Comments** beside **Muscles**. Your devices and agents use
+open **View** and select **Comments**. On small screens, open **Muscles & notes** first. Your devices and agents use
 one queue. Open **Comments** or tap **Refresh** to see the latest changes.
 
 For a local viewer, run `make viewer-dev` and open the localhost URL in **View**. With assets already built, `npm --prefix viewer run dev` skips the rebuild.

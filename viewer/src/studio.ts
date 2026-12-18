@@ -1,4 +1,5 @@
 import { ACCESSORY_VALID_ATTACHES } from "./registry.js";
+import { bindTabs } from "./tabs";
 import {
   type AccessoryAttach,
   type AccessoryKind,
@@ -2245,6 +2246,10 @@ export class MotionStudio {
   private inputKfCue!: HTMLInputElement;
 
   // Inspector DOM refs
+  private editTarget = document.createElement("span");
+  private previousKf = document.createElement("button");
+  private nextKf = document.createElement("button");
+  private selectInspectorTab!: ReturnType<typeof bindTabs>;
   private toggleSymLock!: HTMLInputElement;
   private asymHintEl!: HTMLElement;
   private diagBarEl!: HTMLElement;
@@ -2311,6 +2316,7 @@ export class MotionStudio {
 
     this.buildMetadataDrawer();
     this.buildTimelinePanel();
+    new ResizeObserver(() => this.renderKeyframeHandles()).observe(this.elements.kfTrack);
     this.buildInspectorPanel();
     void this.probeDevApi();
   }
@@ -3098,6 +3104,7 @@ export class MotionStudio {
     this.inputKfLabel.type = "text";
     this.inputKfLabel.className = "studio-input kf-label-input";
     this.inputKfLabel.placeholder = "Phase Label (e.g. Bottom Pause)";
+    this.inputKfLabel.setAttribute("aria-label", "Phase label");
     this.inputKfLabel.addEventListener("focus", () => this.beginDragEdit());
     this.inputKfLabel.addEventListener("input", () => {
       const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
@@ -3111,6 +3118,7 @@ export class MotionStudio {
     this.inputKfCue.type = "text";
     this.inputKfCue.className = "studio-input kf-cue-input";
     this.inputKfCue.placeholder = "Coaching cue displayed to client in this phase…";
+    this.inputKfCue.setAttribute("aria-label", "Coaching cue");
     this.inputKfCue.addEventListener("focus", () => this.beginDragEdit());
     this.inputKfCue.addEventListener("input", () => {
       const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
@@ -3126,15 +3134,34 @@ export class MotionStudio {
 
   private renderKeyframeHandles(): void {
     const track = this.elements.kfTrack;
-    track.innerHTML = "";
     const doc = this.activeDraft;
     if (!doc) return;
     const dur = Math.max(0.01, doc.duration_s);
+    const width = track.clientWidth;
+    // Keep the same time scale as the scrubber. Where two targets would
+    // overlap, a native picker keeps every pose individually selectable.
+    const crowded = doc.keyframes.some((kf, i, frames) =>
+      i > 0 && (kf.t - frames[i - 1].t) * width / dur < 24
+    );
+    if (crowded) {
+      const picker = track.querySelector("select") ?? document.createElement("select");
+      picker.setAttribute("aria-label", "Edit keyframe");
+      picker.replaceChildren(...doc.keyframes.map((kf, i) =>
+        new Option(`${i + 1} · ${kf.t.toFixed(2)}s · ${kf.label || "Untitled"}`, String(i))
+      ));
+      picker.selectedIndex = this.selectedKfIndex;
+      picker.onchange = () => this.selectKeyframe(picker.selectedIndex);
+      if (!picker.parentNode) track.replaceChildren(picker);
+      return;
+    }
 
+    track.replaceChildren();
     doc.keyframes.forEach((kf, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = idx === this.selectedKfIndex ? "kf-diamond active" : "kf-diamond";
+      btn.tabIndex = -1;
+      btn.setAttribute("aria-pressed", String(idx === this.selectedKfIndex));
       const pct = Math.max(0, Math.min(100, (kf.t / dur) * 100));
       btn.style.left = `${pct}%`;
       btn.title = `${kf.t.toFixed(2)}s — ${kf.label || `Keyframe ${idx + 1}`}`;
@@ -3164,6 +3191,14 @@ export class MotionStudio {
           : "Delete selected keyframe";
 
     if (!kf) return;
+    const frameCount = doc.keyframes.length;
+    const target = `Editing ${this.selectedKfIndex + 1}/${frameCount} · ${kf.t.toFixed(2)} s · ${kf.label || "Untitled"}`;
+    if (this.editTarget.textContent !== target) {
+      this.editTarget.textContent = target;
+      this.editTarget.title = target;
+    }
+    this.previousKf.disabled = this.selectedKfIndex === 0;
+    this.nextKf.disabled = this.selectedKfIndex === frameCount - 1;
     if (document.activeElement !== this.inputKfTime) {
       this.inputKfTime.value = String(roundNum(kf.t, 2));
     }
@@ -3457,6 +3492,31 @@ export class MotionStudio {
 
   // ==================== Inspector Panel ====================
 
+  /** Edits target the selected keyframe even when playback or scrubbing moves away. */
+  private buildKeyframeNav() {
+    const nav = document.createElement("div");
+    nav.className = "keyframe-nav";
+    this.editTarget.className = "keyframe-target";
+    this.editTarget.setAttribute("role", "status");
+    this.previousKf.type = this.nextKf.type = "button";
+    this.previousKf.className = this.nextKf.className = "btn btn-sm";
+    this.previousKf.textContent = "←";
+    this.nextKf.textContent = "→";
+    this.previousKf.setAttribute("aria-label", "Previous keyframe");
+    this.nextKf.setAttribute("aria-label", "Next keyframe");
+    this.previousKf.addEventListener("click", () => this.stepKeyframe(-1));
+    this.nextKf.addEventListener("click", () => this.stepKeyframe(1));
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.className = "btn btn-sm";
+    jump.textContent = "Jump";
+    jump.title = "Jump to selected keyframe";
+    jump.setAttribute("aria-label", jump.title);
+    jump.addEventListener("click", () => this.selectKeyframe(this.selectedKfIndex));
+    nav.append(this.editTarget, jump, this.previousKf, this.nextKf);
+    return nav;
+  }
+
   private buildInspectorPanel(): void {
     const root = this.elements.inspector;
     root.innerHTML = "";
@@ -3497,15 +3557,21 @@ export class MotionStudio {
     tabsRow.className = "studio-tabs-row";
     const seg = document.createElement("div");
     seg.className = "segmented";
+    seg.setAttribute("role", "tablist");
+    seg.setAttribute("aria-label", "Pose inspector");
 
     this.tabJointsBtn = document.createElement("button");
     this.tabJointsBtn.type = "button";
+    this.tabJointsBtn.setAttribute("role", "tab");
+    this.tabJointsBtn.setAttribute("aria-controls", "studio-joints");
     this.tabJointsBtn.className = "seg-btn active";
     this.tabJointsBtn.textContent = "Joints";
     this.tabJointsBtn.addEventListener("click", () => this.switchInspectorTab("joints"));
 
     this.tabMusclesBtn = document.createElement("button");
     this.tabMusclesBtn.type = "button";
+    this.tabMusclesBtn.setAttribute("role", "tab");
+    this.tabMusclesBtn.setAttribute("aria-controls", "studio-muscles");
     this.tabMusclesBtn.className = "seg-btn";
     this.tabMusclesCountEl = document.createElement("span");
     this.tabMusclesCountEl.className = "count-pill";
@@ -3514,11 +3580,15 @@ export class MotionStudio {
     this.tabMusclesBtn.addEventListener("click", () => this.switchInspectorTab("muscles"));
 
     seg.append(this.tabJointsBtn, this.tabMusclesBtn);
+    this.selectInspectorTab = bindTabs(this.tabJointsBtn, this.tabMusclesBtn);
     tabsRow.appendChild(seg);
 
     // Joints Pane
     this.jointsPaneEl = document.createElement("div");
     this.jointsPaneEl.className = "studio-pane";
+    this.jointsPaneEl.id = "studio-joints";
+    this.jointsPaneEl.setAttribute("role", "tabpanel");
+    this.jointsPaneEl.setAttribute("aria-label", "Joints");
 
     const filterRow = document.createElement("div");
     filterRow.className = "studio-filter-row";
@@ -3527,6 +3597,7 @@ export class MotionStudio {
     this.jointsFilterInput.type = "search";
     this.jointsFilterInput.className = "library-search";
     this.jointsFilterInput.placeholder = "Filter joints (elbow, hip, grip…)";
+    this.jointsFilterInput.setAttribute("aria-label", "Filter joints");
     this.jointsFilterInput.addEventListener("input", () => {
       this.dofFilterQuery = this.jointsFilterInput.value;
       this.renderJointAccordions();
@@ -3534,12 +3605,14 @@ export class MotionStudio {
 
     this.authoredOnlyBtn = document.createElement("button");
     this.authoredOnlyBtn.type = "button";
-    this.authoredOnlyBtn.className = "chip";
+    this.authoredOnlyBtn.className = "btn btn-sm";
     this.authoredOnlyBtn.textContent = "Authored";
+    this.authoredOnlyBtn.setAttribute("aria-pressed", String(this.authoredOnly));
     this.authoredOnlyBtn.title = "Show only DOFs authored on this keyframe";
     this.authoredOnlyBtn.addEventListener("click", () => {
       this.authoredOnly = !this.authoredOnly;
       this.authoredOnlyBtn.classList.toggle("active", this.authoredOnly);
+      this.authoredOnlyBtn.setAttribute("aria-pressed", String(this.authoredOnly));
       this.renderJointAccordions();
     });
 
@@ -3553,6 +3626,9 @@ export class MotionStudio {
     // Muscles Pane
     this.musclesPaneEl = document.createElement("div");
     this.musclesPaneEl.className = "studio-pane";
+    this.musclesPaneEl.id = "studio-muscles";
+    this.musclesPaneEl.setAttribute("role", "tabpanel");
+    this.musclesPaneEl.setAttribute("aria-label", "Muscles");
     this.musclesPaneEl.hidden = true;
     this.buildMusclesPane();
 
@@ -3617,12 +3693,11 @@ export class MotionStudio {
     row2.append(this.btnExportJson, this.btnCopyJson, this.btnSaveDraft, this.btnSaveBake);
     footer.append(row1, row2);
 
-    root.append(header, this.diagBarEl, tabsRow, this.jointsPaneEl, this.musclesPaneEl, footer);
+    root.append(header, this.buildKeyframeNav(), this.diagBarEl, tabsRow, this.jointsPaneEl, this.musclesPaneEl, footer);
   }
 
   private switchInspectorTab(tab: InspectorTab): void {
-    this.tabJointsBtn.classList.toggle("active", tab === "joints");
-    this.tabMusclesBtn.classList.toggle("active", tab === "muscles");
+    this.selectInspectorTab(tab === "joints" ? this.tabJointsBtn : this.tabMusclesBtn);
     this.jointsPaneEl.hidden = tab !== "joints";
     this.musclesPaneEl.hidden = tab !== "muscles";
   }
@@ -4149,6 +4224,7 @@ export class MotionStudio {
       lbl.textContent = SELF_PIN_EFFECTOR_LABELS[eff];
 
       const tgtSel = document.createElement("select");
+      tgtSel.setAttribute("aria-label", `${lbl.textContent} self pin target`);
       tgtSel.className = "studio-select compact self-pin-select";
       const noneOpt = document.createElement("option");
       noneOpt.value = "";
@@ -4167,6 +4243,7 @@ export class MotionStudio {
       clearBtn.className = "dof-reset";
       clearBtn.textContent = "×";
       clearBtn.title = "Clear self pin";
+      clearBtn.setAttribute("aria-label", `Clear ${lbl.textContent} self pin`);
 
       const subEl = document.createElement("div");
       subEl.className = "self-pin-sub";
@@ -4175,6 +4252,7 @@ export class MotionStudio {
       const modeRow = document.createElement("div");
       modeRow.className = "self-pin-mode-row";
       const modeSel = document.createElement("select");
+      modeSel.setAttribute("aria-label", `${lbl.textContent} self pin mode`);
       modeSel.className = "studio-select compact";
       for (const m of SELF_PIN_MODES) {
         if (effIsElbow && m !== "touch") continue;
@@ -4195,6 +4273,7 @@ export class MotionStudio {
       wSlider.max = "1";
       wSlider.step = "0.05";
       wSlider.value = "1";
+      wSlider.setAttribute("aria-label", `${lbl.textContent} self pin weight`);
 
       const wValEl = document.createElement("span");
       wValEl.className = "dof-val";
@@ -4230,8 +4309,8 @@ export class MotionStudio {
       modeSel.addEventListener("change", () => {
         mutateSelfPin(eff, { mode: modeSel.value as SelfPinMode }, { recomputeAnchors: false });
       });
-      wSlider.addEventListener("pointerdown", () => this.beginDragEdit());
       wSlider.addEventListener("input", () => {
+        this.beginDragEdit();
         mutateSelfPin(eff, { weight: parseFloat(wSlider.value) }, { pushUndo: false, recomputeAnchors: false });
       });
       wSlider.addEventListener("change", () => this.commitDragEdit());
@@ -4281,6 +4360,7 @@ export class MotionStudio {
     const appAddBar = document.createElement("div");
     appAddBar.className = "apparatus-add-bar";
     const appKindSel = document.createElement("select");
+    appKindSel.setAttribute("aria-label", "New apparatus type");
     appKindSel.className = "studio-select compact apparatus-kind-select";
     for (const kind of APPARATUS_KINDS) {
       const opt = document.createElement("option");
@@ -4292,6 +4372,7 @@ export class MotionStudio {
     appAddBtn.type = "button";
     appAddBtn.className = "btn-apply-pins";
     appAddBtn.textContent = "+ Add";
+    appAddBtn.setAttribute("aria-label", "Add apparatus");
     appAddBtn.title = "Add a new apparatus prop to this movement";
     appAddBtn.addEventListener("click", () => {
       const doc = this.activeDraft;
@@ -4335,6 +4416,7 @@ export class MotionStudio {
     const accAddBar = document.createElement("div");
     accAddBar.className = "apparatus-add-bar";
     const accKindSel = document.createElement("select");
+    accKindSel.setAttribute("aria-label", "New accessory type");
     accKindSel.className = "studio-select compact apparatus-kind-select";
     for (const kind of ACCESSORY_KINDS) {
       const opt = document.createElement("option");
@@ -4346,6 +4428,7 @@ export class MotionStudio {
     accAddBtn.type = "button";
     accAddBtn.className = "btn-apply-pins";
     accAddBtn.textContent = "+ Add";
+    accAddBtn.setAttribute("aria-label", "Add accessory");
     accAddBtn.title = "Add an accessory prop to this movement";
     accAddBtn.addEventListener("click", () => {
       const doc = this.activeDraft;
@@ -4498,6 +4581,7 @@ export class MotionStudio {
     tuckResetBtn.className = "dof-reset";
     tuckResetBtn.textContent = "×";
     tuckResetBtn.title = "Reset pelvic tilt to 0° while keeping torso & thighs steady";
+    tuckResetBtn.setAttribute("aria-label", "Reset isolated pelvic tuck");
     tuckMeta.append(tuckValEl, tuckResetBtn);
     tuckTop.append(tuckTitle, tuckMeta);
 
@@ -4507,6 +4591,7 @@ export class MotionStudio {
 
     const tuckSlider = document.createElement("input");
     tuckSlider.type = "range";
+    tuckSlider.setAttribute("aria-label", `${tuckLbl.textContent} in degrees`);
     tuckSlider.className = "dof-slider";
     tuckSlider.min = String(minTuck);
     tuckSlider.max = String(maxTuck);
@@ -4655,6 +4740,7 @@ export class MotionStudio {
       resetBtn.className = "dof-reset";
       resetBtn.textContent = "×";
       resetBtn.title = "Reset axis offset to 0";
+      resetBtn.setAttribute("aria-label", `Reset ${label}`);
       resetBtn.addEventListener("click", () => {
         const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
         if (!kf?.pelvis_offset_m) return;
@@ -4674,15 +4760,16 @@ export class MotionStudio {
 
       const slider = document.createElement("input");
       slider.type = "range";
+      slider.setAttribute("aria-label", label);
       slider.className = "dof-slider";
       slider.min = "-0.5";
       slider.max = "0.5";
       slider.step = "0.005";
       slider.value = "0";
-      slider.addEventListener("pointerdown", () => this.beginDragEdit());
       slider.addEventListener("input", () => {
         const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
         if (!kf) return;
+        this.beginDragEdit();
         const val = roundNum(parseFloat(slider.value), 3);
         if (!kf.pelvis_offset_m) kf.pelvis_offset_m = [0, 0, 0];
         kf.pelvis_offset_m[axisIdx] = val;
@@ -4765,12 +4852,14 @@ export class MotionStudio {
     resetBtn.className = "dof-reset";
     resetBtn.textContent = "×";
     resetBtn.title = "Clear authored DOF on this keyframe";
+    resetBtn.setAttribute("aria-label", `Reset ${entry.label}`);
 
     right.append(coupledEl, valueEl, resetBtn);
     top.append(left, right);
 
     const sliderEl = document.createElement("input");
     sliderEl.type = "range";
+    sliderEl.setAttribute("aria-label", `${entry.label} in degrees`);
     sliderEl.className = "dof-slider";
     sliderEl.min = String(minDeg);
     sliderEl.max = String(maxDeg);
@@ -4807,8 +4896,10 @@ export class MotionStudio {
       });
     };
 
-    sliderEl.addEventListener("pointerdown", () => this.beginDragEdit());
-    sliderEl.addEventListener("input", () => applyValue(parseFloat(sliderEl.value)));
+    sliderEl.addEventListener("input", () => {
+      this.beginDragEdit();
+      applyValue(parseFloat(sliderEl.value));
+    });
     sliderEl.addEventListener("change", () => this.commitDragEdit());
     sliderEl.addEventListener("dblclick", clearAuthored);
     resetBtn.addEventListener("click", clearAuthored);
@@ -4843,6 +4934,7 @@ export class MotionStudio {
       const anyActive = chip.pins.some((p) => activePins.has(p));
       const isAsym = !allActive && anyActive;
       chip.btnEl.classList.toggle("active", allActive);
+      chip.btnEl.setAttribute("aria-pressed", isAsym ? "mixed" : String(allActive));
       chip.btnEl.classList.toggle("asym", isAsym);
       chip.btnEl.title = isAsym
         ? "Only one side is currently pinned; click to pin both L/R"
@@ -5000,6 +5092,7 @@ export class MotionStudio {
       });
 
       const kindSel = document.createElement("select");
+      kindSel.setAttribute("aria-label", `Apparatus type for ${app.id}`);
       kindSel.className = "studio-select compact apparatus-kind-inp";
       for (const kind of APPARATUS_KINDS) {
         const opt = document.createElement("option");
@@ -5031,6 +5124,7 @@ export class MotionStudio {
       rmBtn.className = "dof-reset";
       rmBtn.textContent = "×";
       rmBtn.title = `Remove ${app.id} (and prune referencing surface pins)`;
+      rmBtn.setAttribute("aria-label", rmBtn.title);
       rmBtn.addEventListener("click", () => {
         const curDoc = this.activeDraft;
         const item = curDoc?.apparatus?.[index];
@@ -5242,6 +5336,7 @@ export class MotionStudio {
       lbl.textContent = ACCESSORY_KIND_LABELS[acc.kind];
 
       const attSel = document.createElement("select");
+      attSel.setAttribute("aria-label", `Attach ${lbl.textContent} to`);
       attSel.className = "studio-select compact accessory-attach-select";
       for (const att of ACCESSORY_VALID_ATTACHES[acc.kind]) {
         const opt = document.createElement("option");
@@ -5271,6 +5366,7 @@ export class MotionStudio {
       rmBtn.className = "dof-reset";
       rmBtn.textContent = "×";
       rmBtn.title = `Remove ${ACCESSORY_KIND_LABELS[acc.kind]}`;
+      rmBtn.setAttribute("aria-label", rmBtn.title);
       rmBtn.addEventListener("click", () => {
         const curDoc = this.activeDraft;
         if (!curDoc?.accessories) return;
@@ -5414,6 +5510,7 @@ export class MotionStudio {
       lbl.textContent = SURFACE_PIN_EFFECTOR_LABELS[sp.effector];
 
       const surfSel = document.createElement("select");
+      surfSel.setAttribute("aria-label", `${lbl.textContent} surface`);
       surfSel.className = "studio-select compact self-pin-select";
       for (const app of apparatuses) {
         const opt = document.createElement("option");
@@ -5427,6 +5524,7 @@ export class MotionStudio {
       clearBtn.className = "dof-reset";
       clearBtn.textContent = "×";
       clearBtn.title = `Remove surface pin for ${SURFACE_PIN_EFFECTOR_LABELS[sp.effector]}`;
+      clearBtn.setAttribute("aria-label", clearBtn.title);
 
       const subEl = document.createElement("div");
       subEl.className = "self-pin-sub";
@@ -5434,6 +5532,7 @@ export class MotionStudio {
       const modeRow = document.createElement("div");
       modeRow.className = "self-pin-mode-row";
       const contactSel = document.createElement("select");
+      contactSel.setAttribute("aria-label", `${lbl.textContent} contact`);
       contactSel.className = "studio-select compact";
       const autoOpt = document.createElement("option");
       autoOpt.value = "";
@@ -5455,6 +5554,7 @@ export class MotionStudio {
       wSlider.max = "1";
       wSlider.step = "0.05";
       wSlider.value = String(sp.weight ?? 1.0);
+      wSlider.setAttribute("aria-label", `${lbl.textContent} surface pin weight`);
 
       const wValEl = document.createElement("span");
       wValEl.className = "dof-val";
@@ -5507,8 +5607,8 @@ export class MotionStudio {
           this.mutateSurfacePin(sp.effector, { contact: contactSel.value as SurfacePinContact });
         }
       });
-      wSlider.addEventListener("pointerdown", () => this.beginDragEdit());
       wSlider.addEventListener("input", () => {
+        this.beginDragEdit();
         this.mutateSurfacePin(
           sp.effector,
           { weight: parseFloat(wSlider.value) },
@@ -5565,6 +5665,7 @@ export class MotionStudio {
       addRow.className = "surface-pin-add-row";
 
       const effSel = document.createElement("select");
+      effSel.setAttribute("aria-label", "Body area to pin");
       effSel.className = "studio-select compact surface-pin-eff-select";
       for (const eff of unpinned) {
         const opt = document.createElement("option");
@@ -5574,6 +5675,7 @@ export class MotionStudio {
       }
 
       const appSel = document.createElement("select");
+      appSel.setAttribute("aria-label", "Apparatus to pin to");
       appSel.className = "studio-select compact surface-pin-app-select";
       for (const app of apparatuses) {
         const opt = document.createElement("option");
