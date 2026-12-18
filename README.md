@@ -32,12 +32,27 @@ make viewer-lib     # build embeddable ESM Three.js library + TypeScript declara
 
 ## Explore a movement
 
-Open **Library** and search for an exercise or equipment name. Use **Clear all** to reset the filters. On small screens, the library and inspector open over the viewer. Choose an exercise or press Escape to return to the model.
+Open **Library** and try **Examples** or enter a goal like “improve my squat”. Choose a refinement such as **Depth** or **Add weight**. Search runs locally using the exercise catalog and phrase matching. The viewer does not send your query to a search service or save it in your review notes.
+
+- Use **Filters** to combine body area, primary muscle, training goal, movement pattern, method, technique, starting position, difficulty, equipment and category. Remove individual filters or choose **Clear all**.
+- Tap a muscle on the model or choose **Find** beside a muscle in the inspector. “Glute med” finds gluteus medius on either side. Use **Include secondary matches** to add supporting roles. Search uses whole-exercise targets, independent of the phase playing.
+- **Related** shows variations of the current exercise. Try “easier than a hip airplane” or “what comes after a glute bridge?”. Each progression explains what changes. If a direction has no curated link, choose **All connections** to see other options.
+- “FRS hips” includes related CARs and PAILs/RAILs techniques. “FRC” selects entries explicitly tagged FRC. Method labels require evidence in the exercise metadata. A similar starting position alone cannot establish a PNF or DNS exercise.
+
+Recognized symptom phrases open guidance before exercise results. This is a library of demonstrations. Its keyword checks cannot assess symptoms, rule out urgent problems or determine which movements are safe for you. See the NHS guidance on [joint pain](https://www.nhs.uk/symptoms/joint-pain/), [back pain](https://www.nhs.uk/conditions/back-pain/) and [chest pain](https://www.nhs.uk/symptoms/chest-pain/).
+
+On small screens, the library and inspector open over the viewer. Choose an exercise or close the panel to return to the model.
 
 - Select a phase or use the arrows beside the timeline to jump between phases. **Loop Phase** repeats the entire named phase, including consecutive poses with the same label.
 - Select a muscle to highlight it manually. **Resume by phase** restores the exercise’s highlights. Selecting a new exercise also restores them.
 - Choose **Reset view** to return to the suggested camera angle. Focus the model to orbit with the arrow keys, pan with Shift and arrows, zoom with + or −, or reset with Home. Open **?** to see or disable single-key shortcuts.
 - In **Studio**, the inspector shows which keyframe receives edits. Scrubbing previews the movement independently. Use **Jump** to return to the selected keyframe. Closely spaced keyframes appear in a time picker.
+
+### Maintaining discovery data
+
+When adding a library movement, use its ID in [the catalog](viewer/src/catalog.ts) and add a meaningful connection in [the relationships file](viewer/src/relationships.ts). Use `alternatives` for a shared focus, `progress` for a change with a reason in both directions, `prepare` for a component skill or `pair` for complementary work. Keep the authored muscle roles, equipment, difficulty and method tags in the motion itself. Studio drafts can be searched before classification.
+
+Run `npm --prefix viewer test` after building the viewer library. The discovery tests check coverage against the source motions, every connection and its reverse, exact names, filter combinations and everyday queries.
 
 ## Deploy a private viewer
 

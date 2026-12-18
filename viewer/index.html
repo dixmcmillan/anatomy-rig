@@ -87,6 +87,17 @@
         </div>
       </header>
 
+      <dialog id="discovery-filters" aria-labelledby="filters-title" closedby="any">
+        <form method="dialog">
+          <header>
+            <h2 id="filters-title">Filter exercises</h2>
+            <button class="btn btn-sm" type="button" id="reset-filters">Reset filters</button>
+          </header>
+          <div class="facet-grid"></div>
+          <button class="btn primary" id="show-matches">Show results</button>
+        </form>
+      </dialog>
+
       <dialog id="panel-drawer" closedby="any">
         <div class="drawer-header">
           <span id="drawer-motion"></span>
@@ -124,15 +135,25 @@
               id="library-search"
               class="library-search"
               type="search"
-              placeholder="Search exercises, equipment…"
+              placeholder="Exercise, muscle or goal…"
               aria-label="Search exercises"
+              maxlength="240" autocomplete="off" spellcheck="false"
             />
-            <select id="category-filter" aria-label="Category">
-              <option value="">All categories</option>
-            </select>
-            <select id="equipment-filter" aria-label="Equipment">
-              <option value="">All equipment</option>
-            </select>
+            <div class="discovery-actions">
+              <button class="btn" id="open-filters" type="button" aria-haspopup="dialog">Filters</button>
+              <button class="btn" id="related-exercises" type="button" disabled>Related</button>
+              <button class="btn" id="search-examples" type="button" aria-expanded="false">Examples</button>
+            </div>
+            <div id="examples" hidden></div>
+            <div id="active-filters" aria-label="Applied filters"></div>
+            <div id="related-controls" hidden>
+              <label for="relationship-filter" id="related-anchor"></label>
+              <select id="relationship-filter"></select>
+            </div>
+            <label id="support-options" hidden>
+              <input id="include-support" type="checkbox" />
+              <span></span>
+            </label>
             <span id="review-filter-label" hidden></span>
           </div>
 
@@ -143,7 +164,7 @@
 
         <section class="stage-wrap">
           <div id="canvas-host" class="canvas-host" tabindex="0" role="group"
-            aria-label="3D model. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view.">
+            aria-label="3D model. Tap a muscle to find exercises or use the muscle list. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view.">
             <div id="motion-load-status" hidden>
               <span role="status" id="motion-load-message"></span>
               <button id="btn-retry-motion" type="button" class="btn primary" hidden>Retry</button>
@@ -274,7 +295,7 @@
 
             <div class="panel-footer">
               <p class="hint">
-                Drag to orbit · Right-drag to pan · Scroll to zoom · Select a muscle to highlight it manually.
+                Tap a muscle on the model or use Find to search. Select a muscle name to highlight it. Drag to orbit and scroll to zoom.
               </p>
             </div>
           </div>

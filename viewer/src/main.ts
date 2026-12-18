@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 import "./style.css";
+import { CATEGORY_LABELS, formatEquipment } from "./discovery";
+import { mountDiscovery } from "./library";
 import { Spherical, Vector3 } from "three";
 import { resolveViewerThemePalette } from "./registry";
 import { mountReviews } from "./reviews";
@@ -25,55 +27,6 @@ const MUSCLE_GROUP_ORDER = [
   "Hips & Thighs",
   "Lower Leg & Foot",
 ];
-
-const CATEGORY_LABELS: Record<MotionCategory, string> = {
-  strength: "Strength",
-  cars: "CARs",
-  pails_rails: "PAILs / RAILs",
-  mobility: "Mobility",
-  locomotion: "Flow",
-  articulation: "Articulation",
-};
-
-const EQUIPMENT_LABELS: Record<string, string> = {
-  bodyweight: "Bodyweight",
-  barbell: "Barbell",
-  trx: "TRX",
-  floor: "Floor",
-  bench: "Bench",
-  box: "Box",
-  wall: "Wall",
-  pullup_bar: "Pull-Up Bar",
-  slant_board: "Slant Board",
-  dumbbell: "Dumbbell",
-  kettlebell: "Kettlebell",
-  yoga_block: "Yoga Block",
-  indian_club: "Indian Club",
-  thigh_band: "Thigh Band",
-  dowel: "Dowel",
-  pole: "Pole / Dowel",
-  stability_ball: "Stability Ball",
-  balance_dome: "Balance Dome",
-  balance_platform: "Balance Dome (Flat Side Up)",
-  slider: "Slider",
-  resistance_band: "Resistance Band",
-  sandbag: "Sandbag",
-  step: "Aerobic Step",
-};
-
-function formatEquipment(eq: string): string {
-  return (
-    EQUIPMENT_LABELS[eq] ??
-    eq
-      .split("_")
-      .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : ""))
-      .join(" ")
-  );
-}
-
-function normalizeSearch(text: string) {
-  return text.toLowerCase().replace(/[\s_\/-]+/g, " ").trim();
-}
 
 function getOrderedGroupNames(zones: MuscleZoneSpec[]): string[] {
   const present = new Set(zones.map((mz) => mz.group ?? "Other"));
@@ -135,8 +88,6 @@ async function init(): Promise<void> {
   const activeMotionBadges = document.getElementById("active-motion-badges")!;
   const libraryCountEl = document.getElementById("library-count")!;
   const librarySearch = document.getElementById("library-search") as HTMLInputElement;
-  const category = document.getElementById("category-filter") as HTMLSelectElement;
-  const equipment = document.getElementById("equipment-filter") as HTMLSelectElement;
   const reviewFilterLabel = document.getElementById("review-filter-label")!;
   const clearFilters = document.getElementById("clear-filters")!;
   const libraryListEl = document.getElementById("library-list")!;
@@ -504,7 +455,34 @@ async function init(): Promise<void> {
     zonesByGroup.get(groupName)?.push(mz);
   }
 
+  const discovery = mountDiscovery(manifest.motions, applyFilters, () => {
+    if (drawer.open) drawer.close();
+    if (narrow.matches) openDrawer(libraryPanel);
+    else if (workspaceEl.classList.contains("library-collapsed")) btnToggleLibrary.click();
+  });
+
+  // A drag or pinch should only move the camera.
+  const canvas = host.querySelector("canvas")!;
+  let tap: PointerEvent | null = null;
+  function moved(event: MouseEvent) {
+    return !tap || Math.hypot(tap.clientX - event.clientX, tap.clientY - event.clientY) > 5;
+  }
+  canvas.addEventListener("pointerdown", event => {
+    tap = event.isPrimary && event.button === 0 ? event : null;
+  });
+  canvas.addEventListener("pointermove", event => {
+    if (moved(event)) tap = null;
+  });
+  // Opening on pointerup lets the same click dismiss the mobile dialog.
+  canvas.addEventListener("click", event => {
+    if (moved(event)) return;
+    tap = null;
+    const muscle = viewer.pickMuscle(event.clientX, event.clientY);
+    if (muscle) discovery.showMuscle(muscle);
+  });
+
   const muscleRows = new Map<string, HTMLButtonElement>();
+  const muscleItems = new Map<string, HTMLDivElement>();
   for (const mz of manifest.muscle_zones) {
     const row = document.createElement("button");
     row.type = "button";
@@ -521,6 +499,16 @@ async function init(): Promise<void> {
       viewer.toggleManualMuscle(mz.id);
       if (focused) (row.isConnected ? row : filterActiveBtn).focus();
     });
+    const find = document.createElement("button");
+    find.type = "button";
+    find.className = "btn find-muscle";
+    find.textContent = "Find";
+    find.setAttribute("aria-label", "Find exercises for " + mz.label);
+    find.onclick = () => discovery.showMuscle(mz);
+    const item = document.createElement("div");
+    item.className = "muscle-item";
+    item.append(row, find);
+    muscleItems.set(mz.id, item);
     muscleRows.set(mz.id, row);
   }
 
@@ -627,7 +615,7 @@ async function init(): Promise<void> {
           const section = allGroupSections.get(groupName);
           if (!section) continue;
           const zones = zonesByGroup.get(groupName) ?? [];
-          section.itemsEl.replaceChildren(...zones.map((mz) => muscleRows.get(mz.id)!));
+          section.itemsEl.replaceChildren(...zones.map((mz) => muscleItems.get(mz.id)!));
           const isCollapsed = collapsedGroups.has(groupName);
           section.groupEl.classList.toggle("collapsed", isCollapsed);
           section.headerBtn.setAttribute("aria-expanded", String(!isCollapsed));
@@ -677,7 +665,7 @@ async function init(): Promise<void> {
         const itemsEl = document.createElement("div");
         itemsEl.className = "muscle-group-items";
         for (const mz of activeZones) {
-          itemsEl.appendChild(muscleRows.get(mz.id)!);
+          itemsEl.appendChild(muscleItems.get(mz.id)!);
         }
 
         groupEl.append(headerEl, itemsEl);
@@ -941,6 +929,7 @@ async function init(): Promise<void> {
             },
             onMotionBaked: (entry: MotionEntry) => {
               viewer.upsertManifestMotion(entry);
+              discovery.upsert(entry);
               exerciseCards.set(entry.id, createExerciseCard(entry));
               lastManifestMotionId = entry.id;
               renderLibrary();
@@ -1009,7 +998,9 @@ async function init(): Promise<void> {
     }
 
     badgeRow.appendChild(makeBadge("", "review-only review-badge"));
-    card.append(topRow, descEl, badgeRow);
+    const reason = document.createElement("div");
+    reason.className = "match-reason";
+    card.append(topRow, reason, descEl, badgeRow);
     card.addEventListener("click", () => void selectMotion(m));
     return card;
   }
@@ -1055,51 +1046,38 @@ async function init(): Promise<void> {
 
   let lastSelection = "";
   function renderLibrary(): void {
-    const query = normalizeSearch(librarySearch.value);
     const reviewLabel = !isStudioMode && reviews ? reviews.filterLabel : "";
     reviewFilterLabel.hidden = !reviewLabel;
     reviewFilterLabel.textContent = reviewLabel;
-    clearFilters.hidden = !(librarySearch.value || category.value || equipment.value || reviewLabel);
-
-    function matchesFilters(m: MotionEntry | MotionDocument) {
-      const cat = m.category ?? "mobility";
-      const eqs = m.equipment ?? ["bodyweight"];
-      if (category.value && cat !== category.value) return false;
-      if (equipment.value && !eqs.includes(equipment.value)) return false;
-      if (!query) return true;
-      const fields = [
-        m.name, m.description, cat, CATEGORY_LABELS[cat],
-        ...eqs, ...eqs.map(formatEquipment), ...(m.focus ?? []), ...(m.tags ?? []),
-      ];
-      return normalizeSearch(fields.join(" ")).includes(query);
-    }
-
-    const filtered = manifest.motions.filter(matchesFilters);
-    const matches = isStudioMode || !reviews ? filtered : reviews.library(filtered);
     const drafts = isStudioMode && studio ? studio.getCustomDrafts() : [];
-    const customMatches = drafts.filter(matchesFilters);
+    const result = discovery.find(drafts, activeMotionId, Boolean(reviewLabel));
+    clearFilters.hidden = !(result.active || reviewLabel);
+    const matches = isStudioMode || !reviews ? result.matches : reviews.library(result.matches);
+    const customMatches = result.custom;
     const count = matches.length + customMatches.length;
     const total = manifest.motions.length + drafts.length;
     libraryCountEl.textContent = count === total ? String(total) : `${count}/${total}`;
 
+    document.getElementById("show-matches")!.textContent = count === 1 ? "Show 1 exercise" : `Show ${count} exercises`;
     const focus = document.activeElement;
     const scrollTop = libraryListEl.scrollTop;
     const frag = document.createDocumentFragment();
+    if (result.guide) frag.append(result.guide);
     for (const custom of customMatches) {
       frag.appendChild(makeCustomDraftCard(custom));
     }
 
-    if (!count) {
+    if (!count && !result.guide) {
       const empty = document.createElement("div");
       empty.className = "muscle-empty-hint";
       empty.textContent = "No movements match the current filters.";
-      libraryListEl.replaceChildren(empty);
-      return;
+      frag.append(empty);
     }
 
     for (const m of matches) {
       const card = exerciseCards.get(m.id)!;
       card.classList.toggle("active", m.id === activeMotionId);
+      card.querySelector(".match-reason")!.textContent = result.reasons.get(m.id) ?? "";
       card.querySelector(".exercise-title")!.setAttribute("aria-current", String(m.id === activeMotionId));
       card.classList.toggle("dirty", Boolean(studio?.isDirty(m.id)));
       if (reviews && !isStudioMode) card.querySelector(".review-badge")!.textContent = reviews.badge(m.id);
@@ -1114,24 +1092,13 @@ async function init(): Promise<void> {
     }
   }
 
-  for (const [id, label] of Object.entries(CATEGORY_LABELS)) {
-    category.add(new Option(label, id));
-  }
-  const presentEquipment = new Set(manifest.motions.flatMap(m => m.equipment ?? ["bodyweight"]));
-  for (const eq of [...presentEquipment].sort((a, b) => formatEquipment(a).localeCompare(formatEquipment(b)))) {
-    equipment.add(new Option(formatEquipment(eq), eq));
-  }
-
   function applyFilters() {
     libraryListEl.scrollTop = 0;
     renderLibrary();
   }
 
-  librarySearch.addEventListener("input", applyFilters);
-  category.addEventListener("change", applyFilters);
-  equipment.addEventListener("change", applyFilters);
   clearFilters.addEventListener("click", () => {
-    librarySearch.value = category.value = equipment.value = "";
+    discovery.clear();
     if (!isStudioMode && reviews?.filterLabel) reviews.clearFilter();
     applyFilters();
     librarySearch.focus();
