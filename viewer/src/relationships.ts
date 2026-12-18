@@ -161,8 +161,8 @@ pair("band-shoulder-external-rotation-at-shoulder-height", "shoulder-internal-ro
 pair("side-lying-clamshell", "side-lying-hip-internal-rotation", "Compare outward and inward hip rotation in side lying.");
 pair("90-90-hip-pails-rails", "90-90-rear-hip-ir-pails-rails", "Explore rotation of both hips in the 90/90 position.");
 pair("90-90-front-hip-er-lift-off", "90-90-rear-hip-ir-lift-off", "Compare the front and rear hip lift-offs.");
-pair("forearm-pronation-pails-rails", "forearm-supination-pails-rails", "Work with both directions of forearm rotation.");
 pair("club-concentric-pronation", "club-eccentric-pronation", "Compare lifting the club upright with slowing its outward fall.");
+pair("forearm-pronation-pails-rails", "forearm-supination-pails-rails", "Work with both directions of forearm rotation.");
 pair("tibial-external-rotation-pails-rails", "tibial-internal-rotation-pails-rails", "Compare both directions of shin rotation.");
 pair("resisted-wrist-extension-isometric", "eccentric-dumbbell-wrist-extension", "Compare holding the dumbbell still in wrist extension with lowering it slowly.");
 pair("even-tempo-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-extension", "Compare equal lifting and lowering times with a longer lowering phase.");
