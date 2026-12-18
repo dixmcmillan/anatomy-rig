@@ -136,6 +136,7 @@ prepare("single-leg-balance", "single-leg-hip-airplane", "Practice steady single
 prepare("half-kneeling-ankle-rock", "half-kneeling-ankle-dorsiflexion-pails-rails", "Explore the knee-forward ankle motion before adding isometric efforts.");
 prepare("shin-box-switch", "90-90-rear-hip-ir-lift-off", "Explore the seated hip positions before adding a lift-off.");
 prepare("quadruped-scapular-push-up", "double-push-up", "Practice pressing the floor away with the shoulder blades.");
+prepare("quadruped-scapular-push-up", "downward-dog-to-plank", "Practice pushing the floor away on hands and knees before shifting into high plank.");
 prepare("mini-squat", "forward-step-down", "Rehearse a small knee bend before stepping down.");
 prepare("standing-calf-raise", "single-leg-calf-isometric", "Practice rising onto both forefeet before a one-leg hold.");
 prepare("short-arc-knee-extension", "tall-kneeling-reverse-nordic", "Explore knee extension in a supported position before the kneeling lean.");
@@ -200,6 +201,10 @@ pair("staggered-stance-trunk-turns", "pelvis-and-trunk-counter-rotation", "Compa
 pair("standing-calf-raise", "standing-tibialis-raise", "Alternate lifting the heels and the forefeet.");
 pair("seated-cervical-extension-isometric", "seated-cervical-flexion-isometric", "Explore opposite directions of neck effort.");
 pair("double-yoga-block-pike-fold", "segmental-spinal-roll-down", "Compare a hip fold with segmental spinal flexion.");
+pair("downward-dog-to-plank", "kneeling-downdog-roll-up", "Compare a forward shift over planted hands with a roll up to tall kneeling.");
+pair("low-lunge-to-half-split", "standing-hamstring-sweep", "Hinge over the front heel from half kneeling or standing with the toes raised.");
+pair("warrior-ii-to-reverse-warrior", "triangle-pose", "Keep the wide stance. Reach back with the front knee bent in Reverse Warrior, then reach forward with both legs long in Triangle.");
+pair("wall-supported-side-to-side-leg-swing", "suspension-leg-swing", "Compare a side-to-side swing at the wall with a forward and backward swing using straps.");
 pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as part of a floor transition.");
 pair("oblique-sit-with-reach", "tripod-weight-transfer", "Compare a free-arm reach from a supported sit with one from a kneeling lunge.");
 pair("side-lying-shoulder-clock", "standing-scapular-cars", "Circle the upper shoulder on your side, then both shoulders in standing.");
