@@ -147,6 +147,8 @@ prepare("supine-march", "pnf-leg-d1", "Lift the knee straight up before drawing 
 prepare("supine-hip-capsular-car", "pnf-leg-d2", "Practice turning the thigh inward before adding the outward knee sweep.");
 prepare("active-wrist-flexion-and-extension", "wrist-cars", "Explore bending and extending the wrist before circling.");
 prepare("bench-sit-to-stand", "floor-get-up", "Practice rising to standing from a bench.");
+prepare("half-kneel-to-stand", "floor-get-up", "Practice the rise from one knee before adding the roll and sit-through.");
+prepare("seated-good-morning", "seated-pick-up-to-stand", "Practice the seated hinge before adding weights and standing up.");
 prepare("supine-pelvic-tilt", "dead-bug", "Practice pelvic control before reaching with opposite limbs.");
 prepare("seated-elbow-bend-and-straighten", "band-resisted-elbow-flexion", "Rehearse bending the elbow before using a band.");
 prepare("bench-braced-cat-cow", "segmental-spinal-roll-down", "Practice rounding the spine with hand support.");
@@ -159,6 +161,9 @@ pair("half-kneeling-ankle-rock", "bodyweight-squat", "Explore forward ankle move
 pair("wall-squat", "bodyweight-squat", "Compare a squat with the back supported against a wall and a free-standing squat.");
 pair("bodyweight-squat", "slow-eccentric-squat", "Compare a regular squat with a four-second descent and a quicker rise.");
 pair("bodyweight-squat", "glute-bridge", "Pair a knee-dominant pattern with hip extension on the floor.");
+pair("split-squat", "front-foot-elevated-deep-split-squat", "Compare a vertical descent with a deeper forward shift onto a step.");
+pair("kickstand-kettlebell-deadlift", "two-handed-floor-to-waist-kettlebell-lift", "Compare a staggered one-hand lift with a two-hand lift from an even stance.");
+pair("standing-assisted-dowel-flexion", "standing-overhead-shelf-reach", "Compare a dowel-assisted raise with reaching over a shelf unaided.");
 pair("bridge-march", "banded-glute-bridge", "Compare pelvic control with outward band tension.");
 pair("side-lying-external-rotation", "standing-band-internal-rotation", "Explore external and internal shoulder rotation.");
 pair("band-shoulder-external-rotation-at-shoulder-height", "shoulder-internal-rotation-at-90-abduction", "Explore both directions of rotation with the elbow at shoulder height.");

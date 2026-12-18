@@ -1,0 +1,202 @@
+{
+  "id": "seated-good-morning",
+  "name": "Seated Good Morning",
+  "description": "Hinge forward between wide knees and return upright without leaving the bench. Both feet stay planted.",
+  "fps": 24,
+  "duration_s": 6.125,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [0, 0, 0.0059]
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [0, 0.058, 0],
+      "size_m": [0.45, 0.29, 0.41]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "bench"],
+  "focus": ["hip", "posterior_chain"],
+  "difficulty": "foundational",
+  "tags": ["hinge", "seated", "wide-stance"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hinge",
+      "cue": "Sit wide and tip the pelvis forward with the arms out in front.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "hip_flexion_R": 87,
+        "hip_abduction_L": 29,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "knee_flexion_L": 84,
+        "knee_flexion_R": 84,
+        "ankle_dorsiflexion_L": -3,
+        "ankle_dorsiflexion_R": -3,
+        "shoulder_flexion_L": 53,
+        "shoulder_flexion_R": 53,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 31,
+        "elbow_flexion_R": 31,
+        "forearm_pronation_L": 46,
+        "forearm_pronation_R": 46,
+        "hand_grip_L": 14,
+        "hand_grip_R": 14
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.375,
+      "label": "Pause",
+      "cue": "Keep both feet flat and the seat in contact with the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 46,
+        "neck_flexion": -9.2,
+        "hip_flexion_L": 133,
+        "hip_flexion_R": 133,
+        "hip_abduction_L": 29,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "knee_flexion_L": 84,
+        "knee_flexion_R": 84,
+        "ankle_dorsiflexion_L": -3,
+        "ankle_dorsiflexion_R": -3,
+        "shoulder_flexion_L": 78.76,
+        "shoulder_flexion_R": 78.76,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 31,
+        "elbow_flexion_R": 31,
+        "forearm_pronation_L": 46,
+        "forearm_pronation_R": 46,
+        "hand_grip_L": 14,
+        "hand_grip_R": 14
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 3.125,
+      "label": "Sit tall",
+      "cue": "Bring the chest and pelvis upright together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 46,
+        "neck_flexion": -9.2,
+        "hip_flexion_L": 133,
+        "hip_flexion_R": 133,
+        "hip_abduction_L": 29,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "knee_flexion_L": 84,
+        "knee_flexion_R": 84,
+        "ankle_dorsiflexion_L": -3,
+        "ankle_dorsiflexion_R": -3,
+        "shoulder_flexion_L": 78.76,
+        "shoulder_flexion_R": 78.76,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 31,
+        "elbow_flexion_R": 31,
+        "forearm_pronation_L": 46,
+        "forearm_pronation_R": 46,
+        "hand_grip_L": 14,
+        "hand_grip_R": 14
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Stay seated with the knees apart.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "hip_flexion_R": 87,
+        "hip_abduction_L": 29,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "knee_flexion_L": 84,
+        "knee_flexion_R": 84,
+        "ankle_dorsiflexion_L": -3,
+        "ankle_dorsiflexion_R": -3,
+        "shoulder_flexion_L": 53,
+        "shoulder_flexion_R": 53,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 31,
+        "elbow_flexion_R": 31,
+        "forearm_pronation_L": 46,
+        "forearm_pronation_R": 46,
+        "hand_grip_L": 14,
+        "hand_grip_R": 14
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 6.125,
+      "label": "Reset",
+      "cue": "Stay seated with the knees apart.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "hip_flexion_R": 87,
+        "hip_abduction_L": 29,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "knee_flexion_L": 84,
+        "knee_flexion_R": 84,
+        "ankle_dorsiflexion_L": -3,
+        "ankle_dorsiflexion_R": -3,
+        "shoulder_flexion_L": 53,
+        "shoulder_flexion_R": 53,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 31,
+        "elbow_flexion_R": 31,
+        "forearm_pronation_L": 46,
+        "forearm_pronation_R": 46,
+        "hand_grip_L": 14,
+        "hand_grip_R": 14
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae", "abdominals"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"]
+      }
+    }
+  ]
+}
