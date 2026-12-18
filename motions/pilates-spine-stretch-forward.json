@@ -1,0 +1,367 @@
+{
+  "id": "pilates-spine-stretch-forward",
+  "name": "Pilates Spine Stretch Forward",
+  "description": "Sit tall with legs apart, feet flexed and arms forward. Round the spine over the legs, then roll back up from the base of the spine.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "thoracic_spine",
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "pilates",
+    "seated",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "erector_spinae",
+      "obliques_L",
+      "obliques_R",
+      "deltoid_L",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Nod",
+      "cue": "Sit tall with the feet flexed. Nod the head and start to round.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 86,
+        "shoulder_flexion_R": 86,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae",
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Round",
+      "cue": "Exhale and round forward. Keep the arms parallel to the mat.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 14,
+        "neck_flexion": 16,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 104,
+        "shoulder_flexion_R": 104,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae",
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Round",
+      "cue": "Exhale and round forward. Keep the arms parallel to the mat.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 20,
+        "thoracic_flexion": 25,
+        "neck_flexion": 20,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 131,
+        "shoulder_flexion_R": 131,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae",
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Round",
+      "cue": "Exhale and round forward. Keep the arms parallel to the mat.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 35,
+        "thoracic_flexion": 32,
+        "neck_flexion": 20,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 153,
+        "shoulder_flexion_R": 153,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae",
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Roll up",
+      "cue": "Inhale and stack the spine from the lower back upward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 35,
+        "thoracic_flexion": 32,
+        "neck_flexion": 20,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 153,
+        "shoulder_flexion_R": 153,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Roll up",
+      "cue": "Inhale and stack the spine from the lower back upward.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 11,
+        "thoracic_flexion": 29,
+        "neck_flexion": 18,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 126,
+        "shoulder_flexion_R": 126,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Sit tall",
+      "cue": "Bring the head back over the shoulders. Keep both heels down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 1,
+        "thoracic_flexion": 14,
+        "neck_flexion": 12,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 101,
+        "shoulder_flexion_R": 101,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Sit tall",
+      "cue": "Bring the head back over the shoulders. Keep both heels down.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 86,
+        "shoulder_flexion_R": 86,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Sit tall",
+      "cue": "Bring the head back over the shoulders. Keep both heels down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 0,
+        "neck_flexion": 0,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_L": 86,
+        "shoulder_flexion_R": 86,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

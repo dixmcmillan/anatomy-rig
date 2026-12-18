@@ -1,0 +1,362 @@
+{
+  "id": "pilates-swimming",
+  "name": "Pilates Swimming",
+  "description": "Lie face down with the chest lifted and arms overhead. Flutter the right arm with the left leg, then the left arm with the right leg. Keep the pelvis steady.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "posterior_chain",
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pilates",
+    "prone",
+    "alternating",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "erector_spinae",
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "deltoid_L",
+      "deltoid_R",
+      "hamstrings_L",
+      "hamstrings_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Flutter",
+      "cue": "Lift one arm and the opposite leg as the other pair lowers.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_R": 165,
+        "hip_flexion_R": 0.5,
+        "shoulder_flexion_L": 150,
+        "hip_flexion_L": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_R",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Flutter",
+      "cue": "Lift one arm and the opposite leg as the other pair lowers.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 165,
+        "hip_flexion_L": 0.5,
+        "shoulder_flexion_R": 150,
+        "hip_flexion_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_L"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Flutter",
+      "cue": "Lift one arm and the opposite leg as the other pair lowers.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_R": 165,
+        "hip_flexion_R": 0.5,
+        "shoulder_flexion_L": 150,
+        "hip_flexion_L": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_R",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Flutter",
+      "cue": "Lift one arm and the opposite leg as the other pair lowers.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 165,
+        "hip_flexion_L": 0.5,
+        "shoulder_flexion_R": 150,
+        "hip_flexion_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Keep reaching",
+      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_R": 165,
+        "hip_flexion_R": 0.5,
+        "shoulder_flexion_L": 150,
+        "hip_flexion_L": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_R",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Keep reaching",
+      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 165,
+        "hip_flexion_L": 0.5,
+        "shoulder_flexion_R": 150,
+        "hip_flexion_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_L"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Keep reaching",
+      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_R": 165,
+        "hip_flexion_R": 0.5,
+        "shoulder_flexion_L": 150,
+        "hip_flexion_L": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_R",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Keep reaching",
+      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 165,
+        "hip_flexion_L": 0.5,
+        "shoulder_flexion_R": 150,
+        "hip_flexion_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Keep reaching",
+      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": -6,
+        "thoracic_flexion": -11,
+        "neck_flexion": 5,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "forearm_pronation_L": 80,
+        "forearm_pronation_R": 80,
+        "hip_abduction_L": -1,
+        "hip_abduction_R": -1,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_R": 165,
+        "hip_flexion_R": 0.5,
+        "shoulder_flexion_L": 150,
+        "hip_flexion_L": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae",
+          "gluteus_maximus_R",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "hamstrings_R"
+        ]
+      }
+    }
+  ]
+}

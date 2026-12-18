@@ -1,0 +1,845 @@
+{
+  "id": "pilates-hundred",
+  "name": "Pilates Hundred",
+  "description": "Hold a curl with straight legs raised on a diagonal. Pump both arms just above the mat for one breath cycle, five pumps in and five out.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pilates",
+    "supine",
+    "breathing",
+    "arm-pumps"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R",
+      "quadriceps_L",
+      "quadriceps_R",
+      "deltoid_L",
+      "deltoid_R",
+      "triceps_L",
+      "triceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 0.25,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Inhale",
+      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Exhale",
+      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 40,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 19,
+        "shoulder_flexion_R": 19,
+        "forearm_pronation_L": 90,
+        "forearm_pronation_R": 90
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ]
+      }
+    }
+  ]
+}

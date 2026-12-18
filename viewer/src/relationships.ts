@@ -150,6 +150,11 @@ prepare("bench-sit-to-stand", "floor-get-up", "Practice rising to standing from 
 prepare("supine-pelvic-tilt", "dead-bug", "Practice pelvic control before reaching with opposite limbs.");
 prepare("seated-elbow-bend-and-straighten", "band-resisted-elbow-flexion", "Rehearse bending the elbow before using a band.");
 prepare("bench-braced-cat-cow", "segmental-spinal-roll-down", "Practice rounding the spine with hand support.");
+prepare("bent-knee-hollow-hold", "pilates-hundred", "Hold the curl with bent knees before adding straight legs and arm pumps.");
+prepare("supine-straight-leg-raise", "pilates-single-leg-circle", "Practice lifting a straight leg before tracing a circle with it.");
+prepare("supine-single-leg-stretch", "pilates-double-leg-stretch", "Control one leg reach before lengthening both legs together.");
+prepare("pilates-spine-stretch-forward", "pilates-saw", "Practice rounding forward in sitting before adding a turn and a cross-body reach.");
+prepare("prone-chest-lift", "pilates-swimming", "Hold a small chest lift before alternating opposite arms and legs.");
 prepare("quadruped-arm-reach", "quadruped-overhead-band-row", "Establish a steady three-point base before the band row.");
 prepare("supine-heel-slide", "kneeling-knee-flexion-pails-rails", "Practice active knee bending with the heel supported.");
 prepare("cervical-retraction-into-extension", "prone-neck-extension-to-neutral", "Practice the head movement seated before working face down.");
@@ -191,6 +196,7 @@ pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as pa
 pair("prone-chest-lift", "bent-knee-curl-up", "Pair trunk extension with trunk flexion.");
 pair("bent-knee-curl-up", "modified-curl-up", "Compare reaching past the hips with keeping both hands under the low back.");
 pair("prone-chest-lift", "prone-press-up", "Compare lifting the chest with the back muscles and pressing up through the hands.");
+pair("prone-bilateral-swimmer", "pilates-swimming", "Compare sweeping both arms toward the hips with fluttering opposite arms and legs.");
 pair("kneeling-forearm-plank", "kneeling-side-bridge", "Support the trunk on both forearms facing down and on one forearm facing sideways.");
 pair("assisted-double-knee-to-chest", "single-knee-to-chest", "Compare drawing in both knees with holding one knee while the other foot stays down.");
 pair("assisted-double-knee-to-chest", "double-knee-fold", "Compare guiding the knees with the hands and lifting both legs with the arms on the floor.");

@@ -1,0 +1,594 @@
+{
+  "id": "pilates-double-leg-stretch",
+  "name": "Pilates Double Leg Stretch",
+  "description": "Curl up with both hands on the shins. Extend both legs as the arms reach overhead, then circle the arms wide to gather the knees.",
+  "fps": 24,
+  "duration_s": 4.5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pilates",
+    "supine",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "top",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R",
+      "quadriceps_L",
+      "quadriceps_R",
+      "deltoid_L",
+      "deltoid_R",
+      "serratus_L",
+      "serratus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Inhale and reach the arms overhead as both legs lengthen away.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 114,
+        "hip_flexion_R": 114,
+        "hip_abduction_L": -3,
+        "hip_abduction_R": -3,
+        "knee_flexion_L": 116,
+        "knee_flexion_R": 116,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "shoulder_flexion_L": 64,
+        "shoulder_flexion_R": 64,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "shoulder_external_rotation_L": -27,
+        "shoulder_external_rotation_R": -27,
+        "elbow_flexion_L": 0,
+        "elbow_flexion_R": 0,
+        "forearm_pronation_L": 32,
+        "forearm_pronation_R": 32,
+        "wrist_flexion_L": 36,
+        "wrist_flexion_R": 36,
+        "hand_grip_L": 4,
+        "hand_grip_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Reach",
+      "cue": "Inhale and reach the arms overhead as both legs lengthen away.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 103,
+        "hip_flexion_R": 103,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "hip_abduction_L": -3,
+        "hip_abduction_R": -3,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_L": -4,
+        "shoulder_external_rotation_R": -4,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "forearm_pronation_L": 55,
+        "forearm_pronation_R": 55
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Reach",
+      "cue": "Inhale and reach the arms overhead as both legs lengthen away.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 70,
+        "hip_flexion_R": 70,
+        "knee_flexion_L": 46,
+        "knee_flexion_R": 46,
+        "hip_abduction_L": -2.6,
+        "hip_abduction_R": -2.6,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 128,
+        "shoulder_flexion_R": 128,
+        "shoulder_abduction_L": -2,
+        "shoulder_abduction_R": -2,
+        "shoulder_external_rotation_L": 7,
+        "shoulder_external_rotation_R": 7,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 45,
+        "forearm_pronation_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Reach",
+      "cue": "Inhale and reach the arms overhead as both legs lengthen away.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 41,
+        "hip_flexion_R": 41,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 167,
+        "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": -4,
+        "shoulder_abduction_R": -4,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12,
+        "elbow_flexion_L": 1,
+        "elbow_flexion_R": 1,
+        "forearm_pronation_L": 45,
+        "forearm_pronation_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "deltoid_L",
+          "deltoid_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Circle",
+      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 41,
+        "hip_flexion_R": 41,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 167,
+        "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": -4,
+        "shoulder_abduction_R": -4,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 12,
+        "elbow_flexion_L": 1,
+        "elbow_flexion_R": 1,
+        "forearm_pronation_L": 45,
+        "forearm_pronation_R": 45
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Circle",
+      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 56,
+        "hip_flexion_R": 56,
+        "knee_flexion_L": 25,
+        "knee_flexion_R": 25,
+        "hip_abduction_L": -2.6,
+        "hip_abduction_R": -2.6,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 158,
+        "shoulder_flexion_R": 158,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "shoulder_external_rotation_L": 16,
+        "shoulder_external_rotation_R": 16,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 56,
+        "forearm_pronation_R": 56
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Circle",
+      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 69,
+        "hip_flexion_R": 69,
+        "knee_flexion_L": 45,
+        "knee_flexion_R": 45,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 133,
+        "shoulder_flexion_R": 133,
+        "shoulder_abduction_L": 51,
+        "shoulder_abduction_R": 51,
+        "shoulder_external_rotation_L": 10,
+        "shoulder_external_rotation_R": 10,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 5,
+        "forearm_pronation_L": 60,
+        "forearm_pronation_R": 60
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Circle",
+      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 82,
+        "hip_flexion_R": 82,
+        "knee_flexion_L": 66,
+        "knee_flexion_R": 66,
+        "hip_abduction_L": -3,
+        "hip_abduction_R": -3,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 105,
+        "shoulder_flexion_R": 105,
+        "shoulder_abduction_L": 56,
+        "shoulder_abduction_R": 56,
+        "shoulder_external_rotation_L": 4,
+        "shoulder_external_rotation_R": 4,
+        "elbow_flexion_L": 7,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 64,
+        "forearm_pronation_R": 64
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Circle",
+      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 96,
+        "hip_flexion_R": 96,
+        "knee_flexion_L": 87,
+        "knee_flexion_R": 87,
+        "hip_abduction_L": -3,
+        "hip_abduction_R": -3,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 81,
+        "shoulder_flexion_R": 81,
+        "shoulder_abduction_L": 49,
+        "shoulder_abduction_R": 49,
+        "shoulder_external_rotation_L": -5,
+        "shoulder_external_rotation_R": -5,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 62,
+        "forearm_pronation_R": 62
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Gather",
+      "cue": "Bring the hands back to the shins. Keep the shoulder blades lifted.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "knee_flexion_L": 105,
+        "knee_flexion_R": 105,
+        "hip_abduction_L": -3,
+        "hip_abduction_R": -3,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "shoulder_flexion_L": 65,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_L": 30,
+        "shoulder_abduction_R": 30,
+        "shoulder_external_rotation_L": -15,
+        "shoulder_external_rotation_R": -15,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "forearm_pronation_L": 52,
+        "forearm_pronation_R": 52
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Gather",
+      "cue": "Bring the hands back to the shins. Keep the shoulder blades lifted.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 114,
+        "hip_flexion_R": 114,
+        "hip_abduction_L": -3,
+        "hip_abduction_R": -3,
+        "knee_flexion_L": 116,
+        "knee_flexion_R": 116,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "shoulder_flexion_L": 64,
+        "shoulder_flexion_R": 64,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "shoulder_external_rotation_L": -27,
+        "shoulder_external_rotation_R": -27,
+        "elbow_flexion_L": 0,
+        "elbow_flexion_R": 0,
+        "forearm_pronation_L": 32,
+        "forearm_pronation_R": 32,
+        "wrist_flexion_L": 36,
+        "wrist_flexion_R": 36,
+        "hand_grip_L": 4,
+        "hand_grip_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Gather",
+      "cue": "Bring the hands back to the shins. Keep the shoulder blades lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 114,
+        "hip_flexion_R": 114,
+        "hip_abduction_L": -3,
+        "hip_abduction_R": -3,
+        "knee_flexion_L": 116,
+        "knee_flexion_R": 116,
+        "ankle_dorsiflexion_L": -34,
+        "ankle_dorsiflexion_R": -34,
+        "shoulder_flexion_L": 64,
+        "shoulder_flexion_R": 64,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "shoulder_external_rotation_L": -27,
+        "shoulder_external_rotation_R": -27,
+        "elbow_flexion_L": 0,
+        "elbow_flexion_R": 0,
+        "forearm_pronation_L": 32,
+        "forearm_pronation_R": 32,
+        "wrist_flexion_L": 36,
+        "wrist_flexion_R": 36,
+        "hand_grip_L": 4,
+        "hand_grip_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R",
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

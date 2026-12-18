@@ -1,0 +1,1019 @@
+{
+  "id": "pilates-single-leg-circle",
+  "name": "Pilates Single Leg Circle",
+  "description": "Lie on your back with the left heel down and the right toes pointed up. Trace one circle in each direction with the straight right leg.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "pilates",
+    "supine",
+    "motor-control",
+    "circumduction"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "top",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "quadriceps_R",
+      "gluteus_medius_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Cross",
+      "cue": "Sweep the right leg across the midline and down. Keep the left heel still.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 90,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.25,
+      "label": "Cross",
+      "cue": "Sweep the right leg across the midline and down. Keep the left heel still.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 87.5,
+        "hip_abduction_R": -8,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Cross",
+      "cue": "Sweep the right leg across the midline and down. Keep the left heel still.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 80.5,
+        "hip_abduction_R": -13.9,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Cross",
+      "cue": "Sweep the right leg across the midline and down. Keep the left heel still.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 71,
+        "hip_abduction_R": -16,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Cross",
+      "cue": "Sweep the right leg across the midline and down. Keep the left heel still.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 61.5,
+        "hip_abduction_R": -13.9,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Cross",
+      "cue": "Sweep the right leg across the midline and down. Keep the left heel still.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 54.5,
+        "hip_abduction_R": -8,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Open",
+      "cue": "Circle out to the right and bring the toes back over the hip.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 52,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Open",
+      "cue": "Circle out to the right and bring the toes back over the hip.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 54.5,
+        "hip_abduction_R": 8,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Open",
+      "cue": "Circle out to the right and bring the toes back over the hip.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 61.5,
+        "hip_abduction_R": 13.9,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Open",
+      "cue": "Circle out to the right and bring the toes back over the hip.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 71,
+        "hip_abduction_R": 16,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Open",
+      "cue": "Circle out to the right and bring the toes back over the hip.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 80.5,
+        "hip_abduction_R": 13.9,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Open",
+      "cue": "Circle out to the right and bring the toes back over the hip.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 87.5,
+        "hip_abduction_R": 8,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Reverse",
+      "cue": "Reverse the circle. Open the right leg out and lower it.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 90,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Reverse",
+      "cue": "Reverse the circle. Open the right leg out and lower it.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 87.5,
+        "hip_abduction_R": 8,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Reverse",
+      "cue": "Reverse the circle. Open the right leg out and lower it.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 80.5,
+        "hip_abduction_R": 13.9,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Reverse",
+      "cue": "Reverse the circle. Open the right leg out and lower it.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 71,
+        "hip_abduction_R": 16,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reverse",
+      "cue": "Reverse the circle. Open the right leg out and lower it.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 61.5,
+        "hip_abduction_R": 13.9,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Reverse",
+      "cue": "Reverse the circle. Open the right leg out and lower it.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 54.5,
+        "hip_abduction_R": 8,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Return",
+      "cue": "Sweep across and up without rolling the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 52,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Return",
+      "cue": "Sweep across and up without rolling the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 54.5,
+        "hip_abduction_R": -8,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Return",
+      "cue": "Sweep across and up without rolling the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 61.5,
+        "hip_abduction_R": -13.9,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Return",
+      "cue": "Sweep across and up without rolling the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 71,
+        "hip_abduction_R": -16,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Return",
+      "cue": "Sweep across and up without rolling the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 80.5,
+        "hip_abduction_R": -13.9,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5.75,
+      "label": "Return",
+      "cue": "Sweep across and up without rolling the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 87.5,
+        "hip_abduction_R": -8,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Return",
+      "cue": "Sweep across and up without rolling the pelvis.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -11,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_flexion_R": -12.8,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "forearm_pronation_L": 86,
+        "forearm_pronation_R": 86,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 4.6,
+        "ankle_dorsiflexion_L": 3,
+        "hip_flexion_R": 90,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_R": -41,
+        "wrist_flexion_L": 6,
+        "wrist_flexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}
