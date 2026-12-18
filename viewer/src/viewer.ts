@@ -319,8 +319,12 @@ export class MovementViewer {
     this.controls.minDistance = DEFAULT_MIN_DISTANCE;
     this.controls.maxDistance = 6.0;
     this.controls.maxPolarAngle = Math.PI * 0.49; // Keep camera above the floor plane
-    this.controls.addEventListener("start", () => {
-      // Manual orbit, pan or zoom owns the camera until another preset is selected.
+    // OrbitControls starts on pointerdown, even for a tap to identify a muscle.
+    let interacting = false;
+    this.controls.addEventListener("start", () => { interacting = true; });
+    this.controls.addEventListener("end", () => { interacting = false; });
+    this.controls.addEventListener("change", () => {
+      if (!interacting) return;
       this.activePreset = null;
       this.targetCamPos = null;
       this.targetLookAt = null;
@@ -2083,6 +2087,43 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.manifest.motions.sort((a, b) => a.id.localeCompare(b.id));
     }
     this.motionVersion.set(entry.id, Date.now());
+  }
+
+  /** Identify the visible muscle at a client point using the rendered pose and shader mask. */
+  public pickMuscle(clientX: number, clientY: number): MuscleZoneSpec | null {
+    if (!this.currentRoot || !this.manifest) return null;
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(
+      2 * (clientX - rect.left) / rect.width - 1,
+      1 - 2 * (clientY - rect.top) / rect.height,
+    ), this.camera);
+    // A skinned mesh can have moved outside the bounds of its previous pose.
+    this.currentRoot.traverse(obj => {
+      if (obj instanceof THREE.SkinnedMesh) obj.computeBoundingSphere();
+    });
+    const hit = ray.intersectObject(this.currentRoot, true)[0];
+    if (!hit || !(hit.object instanceof THREE.Mesh)) return null;
+    const material = Array.isArray(hit.object.material)
+      ? hit.object.material[hit.face?.materialIndex ?? 0] : hit.object.material;
+    const zones = this.manifest.muscle_zones;
+    if (material.name !== "mat_body_shell") return zones.find(zone => zone.material === material.name) ?? null;
+    const image = this.muscleMaskTexture?.image as HTMLImageElement | undefined;
+    if (!image || !hit.uv) return null;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    const x = Math.min(image.width - 1, Math.floor(hit.uv.x * image.width));
+    const y = Math.min(image.height - 1, Math.floor(hit.uv.y * image.height));
+    ctx.drawImage(image, x, y, 1, 1, 0, 0, 1, 1);
+    // Mirror evalMuscleTexel's two six-bit zone IDs and their split weights.
+    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+    const first = (b >> 4) * 4 + (r >> 6);
+    const second = (b & 15) * 4 + (g >> 6);
+    if (!first && !second) return null;
+    return zones[((first >= second ? r : g) & 63) - 1] ?? null;
   }
 
   public getCurrentMotion(): MotionEntry | null {
