@@ -1,0 +1,221 @@
+{
+  "id": "scalene-stretch",
+  "name": "Scalene Stretch",
+  "description": "Sit tall with the hands resting over the upper breastbone. Tilt the head gently up and to the left to stretch the right side of the neck.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.075,
+        0
+      ],
+      "size_m": [
+        0.56,
+        0.36,
+        0.445
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "self_pins": [
+    {
+      "effector": "hand_R",
+      "target": "chest",
+      "mode": "palm",
+      "offset_m": [
+        -0.047,
+        -0.014,
+        0.104
+      ]
+    },
+    {
+      "effector": "hand_L",
+      "target": "chest",
+      "mode": "palm",
+      "offset_m": [
+        0.047,
+        -0.067,
+        0.126
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "thoracic_spine"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "neck",
+    "cervical",
+    "seated",
+    "scalene",
+    "stretch"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": [
+      "erector_spinae",
+      "deltoid_L",
+      "deltoid_R",
+      "trapezius_upper_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Tilt",
+      "cue": "Tip the left ear toward the shoulder and look slightly up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 30,
+        "shoulder_flexion_R": 30,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 130,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_L": -66,
+        "shoulder_external_rotation_R": -66
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "erector_spinae",
+          "deltoid_L",
+          "deltoid_R",
+          "trapezius_upper_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the hands on the breastbone and the right shoulder low.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 30,
+        "shoulder_flexion_R": 30,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 130,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_L": -66,
+        "shoulder_external_rotation_R": -66,
+        "neck_flexion": -9,
+        "neck_lateral_flexion_left": 21
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Bring the head back to center with the chest still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 30,
+        "shoulder_flexion_R": 30,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 130,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_L": -66,
+        "shoulder_external_rotation_R": -66,
+        "neck_flexion": -9,
+        "neck_lateral_flexion_left": 21
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "erector_spinae",
+          "deltoid_L",
+          "deltoid_R",
+          "trapezius_upper_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Rest the hands lightly on the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 30,
+        "shoulder_flexion_R": 30,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 130,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_L": -66,
+        "shoulder_external_rotation_R": -66
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

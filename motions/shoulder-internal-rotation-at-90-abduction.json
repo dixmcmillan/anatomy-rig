@@ -1,0 +1,200 @@
+{
+  "id": "shoulder-internal-rotation-at-90-abduction",
+  "name": "Shoulder Internal Rotation at 90° Abduction",
+  "description": "Stand with the right upper arm out to the side and the elbow bent at a right angle. Keep the elbow at shoulder height as the forearm rotates forward and down.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "shoulder",
+    "internal-rotation",
+    "90-90",
+    "abduction",
+    "rotator-cuff"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "side_right",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "pectoralis_R"
+    ],
+    "secondary": [
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Rotate",
+      "cue": "Turn the forearm forward with the elbow at shoulder height.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 82,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "clavicle_elevation_R": 8,
+        "scapula_upward_rotation_R": 13,
+        "shoulder_external_rotation_R": 56,
+        "clavicle_protraction_R": 10.6,
+        "forearm_pronation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Rotate",
+      "cue": "Turn the forearm forward with the elbow at shoulder height.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 79.15,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "clavicle_elevation_R": 8,
+        "scapula_upward_rotation_R": 13,
+        "shoulder_external_rotation_R": 12,
+        "clavicle_protraction_R": 2.5,
+        "forearm_pronation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Pause",
+      "cue": "Keep the upper arm level and the trunk still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 80,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "clavicle_elevation_R": 8,
+        "scapula_upward_rotation_R": 13,
+        "shoulder_external_rotation_R": -32,
+        "clavicle_protraction_R": -7.2,
+        "forearm_pronation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Return",
+      "cue": "Rotate the forearm upward without lifting the shoulder.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 80,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "clavicle_elevation_R": 8,
+        "scapula_upward_rotation_R": 13,
+        "shoulder_external_rotation_R": -32,
+        "clavicle_protraction_R": -7.2,
+        "forearm_pronation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Rotate the forearm upward without lifting the shoulder.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 79.15,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "clavicle_elevation_R": 8,
+        "scapula_upward_rotation_R": 13,
+        "shoulder_external_rotation_R": 12,
+        "clavicle_protraction_R": 2.5,
+        "forearm_pronation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "pectoralis_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Keep a right angle at the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 82,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "clavicle_elevation_R": 8,
+        "scapula_upward_rotation_R": 13,
+        "shoulder_external_rotation_R": 56,
+        "clavicle_protraction_R": 10.6,
+        "forearm_pronation_R": 12
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}
