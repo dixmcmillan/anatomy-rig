@@ -1,0 +1,391 @@
+{
+  "id": "single-leg-hand-reaches-around-a-clock",
+  "name": "Single-Leg Hand Reaches Around a Clock",
+  "description": "Balance on the right leg. Trace four points of an imaginary upright clock with the right hand, returning to the middle between reaches.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip",
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "single-leg",
+    "clock",
+    "hand-reach"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R",
+      "deltoid_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "calves_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Twelve",
+      "cue": "Reach up to twelve with the right hand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": -7,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Center",
+      "cue": "Bring the hand back in front of the right shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": -5,
+        "shoulder_flexion_R": 140,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Three",
+      "cue": "Reach to your right at three.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": -7,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Center",
+      "cue": "Bring the hand back in front of the right shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": 40,
+        "shoulder_flexion_R": 82,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12,
+        "thoracic_rotation_left": -4,
+        "neck_rotation_left": 2.0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Six",
+      "cue": "Reach down to six with the left foot still raised.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": -7,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 6.25,
+      "label": "Center",
+      "cue": "Bring the hand back in front of the right shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": -6,
+        "shoulder_flexion_R": 39,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Nine",
+      "cue": "Turn the chest left and reach across to nine.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": -7,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 8.75,
+      "label": "Center",
+      "cue": "Bring the hand back in front of the right shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": -30,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12,
+        "thoracic_rotation_left": 16,
+        "neck_rotation_left": -8.0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Reset",
+      "cue": "Hold the right hand in front of the right shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_R": 11,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 10,
+        "hip_external_rotation_R": 2,
+        "tibial_external_rotation_R": 4,
+        "hip_flexion_L": 21,
+        "hip_abduction_L": 2,
+        "knee_flexion_L": 49,
+        "ankle_dorsiflexion_L": 22,
+        "ankle_inversion_L": -2,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_R": -7,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 8,
+        "shoulder_abduction_L": 27,
+        "elbow_flexion_L": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

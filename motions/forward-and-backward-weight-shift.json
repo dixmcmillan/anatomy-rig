@@ -1,0 +1,225 @@
+{
+  "id": "forward-and-backward-weight-shift",
+  "name": "Forward and Backward Weight Shift",
+  "description": "Move the hips toward the balls of both feet and back toward the heels with both soles on the floor.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "balance",
+    "weight-shift",
+    "forward",
+    "backward"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_L",
+      "calves_R",
+      "tibialis_anterior_L",
+      "tibialis_anterior_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Forward",
+      "cue": "Shift toward the balls of both feet with the heels down.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.047,
+        0
+      ],
+      "dofs": {
+        "hip_flexion_R": 9,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 9,
+        "knee_flexion_L": 14,
+        "ankle_dorsiflexion_L": 5,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Center",
+      "cue": "Return to even pressure across both soles.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.129,
+        -0.009
+      ],
+      "dofs": {
+        "hip_flexion_R": 9,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 9,
+        "knee_flexion_L": 14,
+        "ankle_dorsiflexion_L": 5,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R",
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Back",
+      "cue": "Shift toward the heels with the toes down.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.047,
+        0
+      ],
+      "dofs": {
+        "hip_flexion_R": 9,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 9,
+        "knee_flexion_L": 14,
+        "ankle_dorsiflexion_L": 5,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Center",
+      "cue": "Return to even pressure across both soles.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        0.018,
+        -0.003
+      ],
+      "dofs": {
+        "hip_flexion_R": 9,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 9,
+        "knee_flexion_L": 14,
+        "ankle_dorsiflexion_L": 5,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R",
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Center the weight over both feet.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.047,
+        0
+      ],
+      "dofs": {
+        "hip_flexion_R": 9,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 9,
+        "knee_flexion_L": 14,
+        "ankle_dorsiflexion_L": 5,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R",
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    }
+  ]
+}

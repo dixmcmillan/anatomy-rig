@@ -46,6 +46,9 @@ progress("split-squat", "bulgarian-split-squat", "Elevate the back foot on a ben
 progress("split-squat", "dumbbell-split-squat-slow-lowering", "Add dumbbells and control a slow descent.", "Use an unloaded split stance.");
 progress("two-pole-single-leg-hip-opener", "single-leg-hip-airplane", "Remove pole support during the hinged rotation.", "Use two poles for balance.");
 progress("kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "Add a kettlebell to the staggered hinge.", "Remove the kettlebell.");
+progress("semi-tandem-stance", "tandem-stance-head-nod", "Line up the feet heel to toe and add a head nod.", "Place the rear toes beside the front instep and look ahead.");
+progress("unloaded-step-and-hold", "suitcase-step-and-balance", "Carry a weight on one side during the step.", "Practice the step and balance without a weight.");
+progress("y-pattern-toe-reaches", "eight-direction-star-excursion", "Add the side, front diagonal and straight back reaches.", "Use just the forward and two back diagonal reaches.");
 progress("single-leg-balance", "single-leg-balance-with-arm-sweep", "Sweep both arms without losing balance.", "Keep the arms quiet.");
 progress("single-leg-balance", "single-leg-balance-with-head-turns", "Turn the head while balancing on one foot.", "Keep the head facing forward.");
 progress("single-leg-balance", "single-leg-forward-reach", "Add a forward hinge and reach.", "Stay upright on one leg.");
@@ -104,6 +107,9 @@ prepare("glute-bridge", "bridge-march", "Practice lifting the hips with both fee
 prepare("kneeling-forearm-plank", "push-up", "Practice holding the trunk steady during hand support.");
 prepare("quadruped-knee-hover", "crawl-in-place", "Hold both knees just off the floor before lifting opposite limbs.");
 prepare("kickstand-hip-hinge", "barbell-romanian-deadlift", "Learn the hinge with a staggered stance before adding a barbell.");
+prepare("diagonal-weight-shift", "unloaded-step-and-hold", "Practice moving onto the front foot before lifting the rear foot.");
+prepare("single-leg-balance", "single-leg-hand-reaches-around-a-clock", "Steady the stance leg before reaching to each clock position.");
+prepare("three-direction-toe-reach", "y-pattern-toe-reaches", "Practice returning to center before adding the rear diagonals.");
 prepare("single-leg-balance", "single-leg-hip-airplane", "Practice steady single-leg support before adding hip rotation.");
 prepare("half-kneeling-ankle-rock", "half-kneeling-ankle-dorsiflexion-pails-rails", "Explore the knee-forward ankle motion before adding isometric efforts.");
 prepare("shin-box-switch", "90-90-rear-hip-ir-lift-off", "Explore the seated hip positions before adding a lift-off.");
@@ -184,8 +190,9 @@ alternatives("Lunge with a slider", "braced-slider-lunge-head-turn", "wall-slide
 alternatives("Split squat", "bulgarian-split-squat", "dumbbell-split-squat-slow-lowering", "split-squat");
 alternatives("Step up", "forward-step-up", "lateral-step-up");
 alternatives("Single-leg balance", "single-arm-overhead-balance", "single-leg-balance-with-arm-sweep", "single-leg-balance-with-head-turns", "single-leg-balance", "single-leg-diagonal-arm-sweep", "single-leg-hip-opening-balance", "single-leg-knee-extension-balance", "single-leg-overhead-ball-lift");
-alternatives("Single-leg reaches", "single-leg-cross-body-reach", "single-leg-forward-reach", "single-leg-side-bend-and-reach", "three-direction-toe-reach");
-alternatives("Narrow or staggered balance", "narrow-stance-head-turns", "staggered-stance-arm-raise", "staggered-stance-trunk-turns", "tandem-stance-head-nod");
+alternatives("Standing weight shifts", "diagonal-weight-shift", "forward-and-backward-weight-shift", "lateral-weight-shift");
+alternatives("Single-leg reaches", "single-leg-cross-body-reach", "single-leg-forward-reach", "single-leg-hand-reaches-around-a-clock", "single-leg-side-bend-and-reach", "three-direction-toe-reach");
+alternatives("Narrow or staggered balance", "narrow-stance-head-turns", "semi-tandem-stance", "staggered-stance-arm-raise", "staggered-stance-trunk-turns", "tandem-stance-head-nod");
 alternatives("Marching", "dumbbell-suitcase-march", "soft-knee-march", "walk-in-place-long-step", "walk-in-place", "wall-dorsiflexion-steps");
 alternatives("Weighted carries", "banded-farmer-side-steps", "dumbbell-suitcase-march", "suitcase-carry", "suitcase-step-and-balance");
 alternatives("Knee extension", "long-arc-knee-extension", "seated-knee-extension-pails-rails", "seated-mid-range-knee-extension-hold", "short-arc-knee-extension", "standing-terminal-knee-extension", "supine-quad-set");

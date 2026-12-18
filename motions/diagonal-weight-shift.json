@@ -1,0 +1,230 @@
+{
+  "id": "diagonal-weight-shift",
+  "name": "Diagonal Weight Shift",
+  "description": "With the right foot ahead of the left, move the hips diagonally between the two feet.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "balance",
+    "weight-shift",
+    "diagonal",
+    "staggered"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "side_right",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L",
+      "gluteus_medius_R",
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Forward",
+      "cue": "Shift forward and right over the front foot.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.024,
+        0
+      ],
+      "dofs": {
+        "hip_flexion_R": 20,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_R": -1,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 19,
+        "ankle_dorsiflexion_L": 19,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Center",
+      "cue": "Bring the hips back between the feet.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        -0.099,
+        -0.118,
+        -0.036
+      ],
+      "dofs": {
+        "hip_flexion_R": 20,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_R": -1,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 19,
+        "ankle_dorsiflexion_L": 19,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Back",
+      "cue": "Shift back and left toward the rear foot.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.024,
+        0
+      ],
+      "dofs": {
+        "hip_flexion_R": 20,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_R": -1,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 19,
+        "ankle_dorsiflexion_L": 19,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "calves_L"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Center",
+      "cue": "Bring the hips back between the feet.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0.099,
+        0.07,
+        -0.038
+      ],
+      "dofs": {
+        "hip_flexion_R": 20,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_R": -1,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 19,
+        "ankle_dorsiflexion_L": 19,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Settle between the front and back feet.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        -0.024,
+        0
+      ],
+      "dofs": {
+        "hip_flexion_R": 20,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_R": -1,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 19,
+        "ankle_dorsiflexion_L": 19,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    }
+  ]
+}
