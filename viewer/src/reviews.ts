@@ -41,6 +41,7 @@ export function mountReviews(
   viewer: MovementViewer,
   renderLibrary: () => void,
   selectMotion: (entry: MotionEntry) => Promise<void>,
+  openDetails: () => void,
 ) {
   const el = (id: string) => document.getElementById(id)!;
   const panel = el("review-panel");
@@ -112,6 +113,7 @@ export function mountReviews(
     el("view-sidebar-content").hidden = open;
     el("comments-tab").setAttribute("aria-pressed", String(open));
     el("muscles-tab").setAttribute("aria-pressed", String(!open));
+    if (open) openDetails();
     renderLibrary();
   }
 
@@ -143,9 +145,6 @@ export function mountReviews(
     viewer.setLoopRange(null);
     viewer.seek(at.time);
     viewer.restoreCameraView(at);
-    for (const b of document.querySelectorAll<HTMLElement>("#camera-presets [data-preset]")) {
-      b.classList.toggle("active", b.dataset.preset === at.preset);
-    }
     link.focus();
   }
 
@@ -298,5 +297,13 @@ export function mountReviews(
   };
   new ResizeObserver(() => layoutMarkers(track)).observe(track);
   void sync();
-  return { setMotion, begin, library, badge };
+  return {
+    setMotion, begin, library, badge,
+    get filterLabel() {
+      return panel.hidden || filter.value === "all" ? "" : filter.selectedOptions[0].text;
+    },
+    clearFilter() {
+      filter.value = "all";
+    },
+  };
 }

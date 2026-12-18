@@ -7,47 +7,58 @@
   </head>
   <body>
     <div id="app">
+      <a class="skip-playback" href="#btn-play">Skip to playback</a>
       <header class="topbar">
         <div class="topbar-left">
-          <button id="btn-toggle-library" class="btn active" type="button" title="Toggle exercise library">
+          <button id="btn-toggle-library" class="btn active" type="button" title="Toggle exercise library" aria-controls="library-panel">
             Library
           </button>
           <div class="brand">
             <span class="dot"></span>
             <strong>anatomy-rig</strong>
-            <span class="tag">v2.0 · 90-Bone Rig</span>
           </div>
           <div class="segmented mode-switch" role="tablist" aria-label="Workspace mode">
-            <button id="mode-view" class="seg-btn active" type="button" role="tab" aria-selected="true">
+            <button id="mode-view" class="seg-btn active" type="button" role="tab" aria-selected="true" aria-controls="workspace">
               View
             </button>
-            <button id="mode-studio" class="seg-btn" type="button" role="tab" aria-selected="false">
+            <button id="mode-studio" class="seg-btn" type="button" role="tab" aria-selected="false" aria-controls="workspace">
               Studio
             </button>
           </div>
+          <button id="btn-details" class="btn" type="button" aria-controls="details-panel" aria-haspopup="dialog">
+            <span class="view-details">Muscles<span class="review-only"> &amp; notes</span></span>
+            <span class="studio-only">Inspector</span>
+          </button>
           <div class="active-motion-summary">
             <span id="active-motion-title" class="active-motion-title">Loading…</span>
             <div id="active-motion-badges" class="active-motion-badges"></div>
           </div>
         </div>
         <div class="topbar-right">
-          <div class="segmented theme-switch" role="group" aria-label="Viewer theme">
+          <div class="segmented theme-switch" role="group" aria-label="Model theme">
             <button id="theme-dark" class="seg-btn active" type="button" data-theme="dark">
               Dark
             </button>
             <button id="theme-style-a2" class="seg-btn" type="button" data-theme="style-a2">
-              Style A2
+              Light
             </button>
           </div>
-          <button id="btn-toggle-props" class="btn active" type="button" hidden title="Toggle props & apparatus (P)">
+          <button id="btn-toggle-props" class="btn active" aria-pressed="true" type="button" hidden title="Toggle props & apparatus (P)">
             Props
           </button>
-          <div class="camera-presets" id="camera-presets"></div>
+          <div class="camera-presets" id="camera-presets" role="group" aria-label="Camera views">
+            <button id="btn-reset-view" type="button" class="btn" title="Restore the recommended camera view">Reset view</button>
+          </div>
+          <select id="camera-select" class="btn" aria-label="Camera view">
+            <option value="" disabled>Custom view</option>
+          </select>
           <div class="shortcuts-wrap">
             <button
               id="btn-shortcuts"
               class="btn btn-icon"
               type="button"
+              aria-label="Keyboard shortcuts"
+              aria-controls="shortcuts-popover"
               aria-expanded="false"
               title="Keyboard shortcuts (?)"
             >
@@ -55,9 +66,16 @@
             </button>
             <div id="shortcuts-popover" class="shortcuts-popover" hidden role="dialog" aria-label="Keyboard shortcuts">
               <div class="shortcuts-title">Keyboard Shortcuts</div>
+              <label class="toggle"><input id="single-key-shortcuts" type="checkbox" checked /> Enable single-key shortcuts</label>
               <div class="shortcut-row"><kbd class="shortcut-key">Space</kbd><span>Play / Pause</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">← / →</kbd><span>Step 1 frame</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">1 – 6</kbd><span>Camera views</span></div>
+              <div class="shortcuts-title">With the model focused</div>
+              <div class="shortcut-row"><kbd class="shortcut-key">Arrows</kbd><span>Orbit</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">Shift + arrows</kbd><span>Pan</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">+ / −</kbd><span>Zoom</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">Home</kbd><span>Reset view</span></div>
+              <div class="shortcuts-title">Other shortcuts</div>
               <div class="shortcut-row review-only"><kbd class="shortcut-key">C</kbd><span>Pause and comment here</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">L</kbd><span>Loop current phase</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">P</kbd><span>Toggle props / apparatus</span></div>
@@ -69,11 +87,19 @@
         </div>
       </header>
 
+      <dialog id="panel-drawer" closedby="any">
+        <div class="drawer-header">
+          <span id="drawer-motion"></span>
+          <button class="btn" type="button" id="drawer-close">Close</button>
+        </div>
+      </dialog>
+
       <main id="workspace" class="workspace">
         <aside id="library-panel" class="library-panel" aria-label="Movement Library">
           <div class="panel-header">
             <h2>Exercise Library</h2>
-            <span id="library-count" class="count-pill">0</span>
+            <span id="library-count" class="count-pill" role="status">0</span>
+            <button type="button" id="clear-filters" class="btn btn-sm" hidden>Clear all</button>
           </div>
 
           <div id="studio-library-bar" class="studio-library-bar studio-only">
@@ -98,17 +124,16 @@
               id="library-search"
               class="library-search"
               type="search"
-              placeholder="Search exercises, joints, CARs…"
+              placeholder="Search exercises, equipment…"
               aria-label="Search exercises"
             />
-            <div class="filter-section">
-              <span class="filter-label">Category</span>
-              <div id="category-chips" class="chip-row"></div>
-            </div>
-            <div class="filter-section">
-              <span class="filter-label">Equipment</span>
-              <div id="equipment-chips" class="chip-row"></div>
-            </div>
+            <select id="category-filter" aria-label="Category">
+              <option value="">All categories</option>
+            </select>
+            <select id="equipment-filter" aria-label="Equipment">
+              <option value="">All equipment</option>
+            </select>
+            <span id="review-filter-label" hidden></span>
           </div>
 
           <div id="library-list" class="library-list"></div>
@@ -117,11 +142,20 @@
         </aside>
 
         <section class="stage-wrap">
-          <div id="canvas-host" class="canvas-host"></div>
+          <div id="canvas-host" class="canvas-host" tabindex="0" role="group"
+            aria-label="3D model. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view.">
+            <div id="motion-load-status" hidden>
+              <span role="status" id="motion-load-message"></span>
+              <button id="btn-retry-motion" type="button" class="btn primary" hidden>Retry</button>
+            </div>
+          </div>
 
           <div class="cue-card" id="cue-card">
-            <div class="cue-phase" id="cue-phase">Loading…</div>
-            <div class="cue-text" id="cue-text"></div>
+            <div>
+              <div class="cue-phase" id="cue-phase">Loading…</div>
+              <div class="cue-text" id="cue-text"></div>
+            </div>
+            <div class="cue-sizing" id="cue-sizing" aria-hidden="true"></div>
           </div>
 
           <div id="studio-toast" class="studio-toast" hidden role="status" aria-live="polite"></div>
@@ -136,12 +170,16 @@
               <div id="review-markers" class="review-only" aria-label="Timed comments"></div>
               <div class="scrubber-rail">
                 <div id="loop-range-bar" class="loop-range-bar" hidden></div>
-                <input id="scrubber" type="range" min="0" max="1" step="0.005" value="0" />
+                <input id="scrubber" type="range" aria-label="Playback position in seconds" min="0" max="1" step="0.005" value="0" />
               </div>
-              <div id="phase-markers" class="phase-markers"></div>
+              <div class="phase-navigation" role="group" aria-label="Jump to phase">
+                <button type="button" id="previous-phase" aria-label="Previous phase">‹</button>
+                <div id="phase-markers" class="phase-markers"></div>
+                <button type="button" id="next-phase" aria-label="Next phase">›</button>
+              </div>
             </div>
             <span id="time-readout" class="time-readout">0.00s / 0.00s</span>
-            <div class="speed-group" id="speed-group"></div>
+            <div class="speed-group" id="speed-group" role="group" aria-label="Playback speed"></div>
           </div>
 
           <div id="review-toolbar" class="review-only review-row" hidden>
@@ -158,14 +196,17 @@
           <div id="studio-timeline-panel" class="studio-timeline-panel studio-only"></div>
         </section>
 
-        <aside class="sidebar">
+        <aside id="details-panel" class="sidebar" aria-label="Movement details">
           <div
             id="sidebar-resizer"
             class="sidebar-resizer studio-only"
             role="separator"
+            tabindex="0"
+            aria-controls="studio-inspector"
+            aria-valuemin="320"
             aria-orientation="vertical"
             aria-label="Resize Studio sidebar"
-            title="Drag to resize · Double-click to reset"
+            title="Drag or use left and right arrows to resize · Double-click or press Enter to reset"
           ></div>
           <div class="review-only review-tabs" role="group" aria-label="View sidebar">
             <button id="muscles-tab" aria-pressed="true" aria-controls="view-sidebar-content">Muscles</button>
@@ -210,26 +251,30 @@
 
             <div class="muscle-toolbar">
               <div class="segmented" role="tablist" aria-label="Muscle filter">
-                <button id="filter-active" class="seg-btn active" type="button" role="tab" aria-selected="true">
-                  Active <span id="active-muscle-count" class="count-pill">0</span>
+                <button id="filter-active" class="seg-btn active" type="button" role="tab" aria-selected="true" aria-controls="muscle-list">
+                  <span id="muscle-filter-label">Active</span> <span id="active-muscle-count" class="count-pill">0</span>
                 </button>
-                <button id="filter-all" class="seg-btn" type="button" role="tab" aria-selected="false">
+                <button id="filter-all" class="seg-btn" type="button" role="tab" aria-selected="false" aria-controls="muscle-list">
                   All
                 </button>
               </div>
               <button id="btn-clear-muscles" class="btn-clear" type="button" hidden>Clear</button>
             </div>
 
-            <div class="legend">
+            <div class="legend" id="phase-legend">
               <span><i class="swatch primary"></i>Primary</span>
               <span><i class="swatch secondary"></i>Secondary</span>
             </div>
+            <div class="legend" id="manual-legend" hidden>
+              <strong>Manual selection</strong>
+              <button class="btn btn-sm" type="button" id="btn-resume-muscles">Resume by phase</button>
+            </div>
 
-            <div id="muscle-list" class="muscle-list"></div>
+            <div id="muscle-list" class="muscle-list" role="tabpanel" aria-label="Muscles"></div>
 
             <div class="panel-footer">
               <p class="hint">
-                Drag to orbit · Right-drag to pan · Scroll to zoom · Toggle <em>Auto by phase</em> off to click muscles manually.
+                Drag to orbit · Right-drag to pan · Scroll to zoom · Select a muscle to highlight it manually.
               </p>
             </div>
           </div>

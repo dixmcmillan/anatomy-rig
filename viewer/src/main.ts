@@ -1,8 +1,11 @@
 /// <reference types="vite/client" />
 import "./style.css";
+import { Spherical, Vector3 } from "three";
+import { resolveViewerThemePalette } from "./registry";
 import { mountReviews } from "./reviews";
 import { type MotionDocument } from "./solver";
 import { MotionStudio, type StudioPresetKind } from "./studio";
+import { bindTabs } from "./tabs";
 import {
   CameraPreset,
   MotionCategory,
@@ -23,17 +26,7 @@ const MUSCLE_GROUP_ORDER = [
   "Lower Leg & Foot",
 ];
 
-const CATEGORY_FILTERS: { id: "all" | MotionCategory; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "strength", label: "Strength" },
-  { id: "cars", label: "CARs" },
-  { id: "pails_rails", label: "PAILs / RAILs" },
-  { id: "mobility", label: "Mobility" },
-  { id: "locomotion", label: "Flow" },
-  { id: "articulation", label: "Articulation" },
-];
-
-const CATEGORY_LABELS: Record<string, string> = {
+const CATEGORY_LABELS: Record<MotionCategory, string> = {
   strength: "Strength",
   cars: "CARs",
   pails_rails: "PAILs / RAILs",
@@ -76,6 +69,10 @@ function formatEquipment(eq: string): string {
       .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : ""))
       .join(" ")
   );
+}
+
+function normalizeSearch(text: string) {
+  return text.toLowerCase().replace(/[\s_\/-]+/g, " ").trim();
 }
 
 function getOrderedGroupNames(zones: MuscleZoneSpec[]): string[] {
@@ -133,12 +130,15 @@ async function init(): Promise<void> {
   const themeStyleA2Btn = document.getElementById("theme-style-a2") as HTMLButtonElement;
   const modeViewBtn = document.getElementById("mode-view") as HTMLButtonElement;
   const modeStudioBtn = document.getElementById("mode-studio") as HTMLButtonElement;
+  const selectMode = bindTabs(modeViewBtn, modeStudioBtn);
   const activeMotionTitle = document.getElementById("active-motion-title")!;
   const activeMotionBadges = document.getElementById("active-motion-badges")!;
   const libraryCountEl = document.getElementById("library-count")!;
   const librarySearch = document.getElementById("library-search") as HTMLInputElement;
-  const categoryChipsEl = document.getElementById("category-chips")!;
-  const equipmentChipsEl = document.getElementById("equipment-chips")!;
+  const category = document.getElementById("category-filter") as HTMLSelectElement;
+  const equipment = document.getElementById("equipment-filter") as HTMLSelectElement;
+  const reviewFilterLabel = document.getElementById("review-filter-label")!;
+  const clearFilters = document.getElementById("clear-filters")!;
   const libraryListEl = document.getElementById("library-list")!;
   const cameraPresetsEl = document.getElementById("camera-presets")!;
   const speedGroup = document.getElementById("speed-group")!;
@@ -150,11 +150,21 @@ async function init(): Promise<void> {
   const timeReadout = document.getElementById("time-readout")!;
   const btnShortcuts = document.getElementById("btn-shortcuts") as HTMLButtonElement;
   const shortcutsPopover = document.getElementById("shortcuts-popover")!;
+  const singleKeyShortcuts = document.getElementById("single-key-shortcuts") as HTMLInputElement;
+  const cueCard = document.getElementById("cue-card")!;
+  const cueSizing = document.getElementById("cue-sizing")!;
   const cuePhase = document.getElementById("cue-phase")!;
   const cueText = document.getElementById("cue-text")!;
+  const loadStatus = document.getElementById("motion-load-status")!;
+  const loadMessage = document.getElementById("motion-load-message")!;
+  const retryMotion = document.getElementById("btn-retry-motion")!;
   const toggleAuto = document.getElementById("toggle-auto-muscles") as HTMLInputElement;
+  const phaseLegend = document.getElementById("phase-legend")!;
+  const manualLegend = document.getElementById("manual-legend")!;
+  const muscleFilterLabel = document.getElementById("muscle-filter-label")!;
   const filterActiveBtn = document.getElementById("filter-active") as HTMLButtonElement;
   const filterAllBtn = document.getElementById("filter-all") as HTMLButtonElement;
+  const selectMuscleFilter = bindTabs(filterActiveBtn, filterAllBtn);
   const activeCountEl = document.getElementById("active-muscle-count")!;
   const btnClearMuscles = document.getElementById("btn-clear-muscles") as HTMLButtonElement;
   const muscleListEl = document.getElementById("muscle-list")!;
@@ -179,6 +189,9 @@ async function init(): Promise<void> {
   function applyUiTheme(theme: ViewerThemePreset): void {
     viewer.setTheme(theme);
     const resolved = viewer.getTheme();
+    const palette = resolveViewerThemePalette(resolved);
+    appEl.style.setProperty("--primary-muscle", palette.primaryMuscle);
+    appEl.style.setProperty("--secondary-muscle", palette.secondaryMuscle);
     const isLight = resolved === "style-a2";
     appEl.classList.toggle("theme-style-a2", isLight);
     themeDarkBtn.classList.toggle("active", !isLight);
@@ -190,12 +203,21 @@ async function init(): Promise<void> {
   applyUiTheme(initialTheme);
   themeDarkBtn.addEventListener("click", () => applyUiTheme("dark"));
   themeStyleA2Btn.addEventListener("click", () => applyUiTheme("style-a2"));
+  function showLoadStatus(message = "", retry?: () => void): void {
+    if (document.activeElement === retryMotion) host.focus();
+    loadStatus.hidden = !message;
+    loadMessage.textContent = message;
+    retryMotion.hidden = !retry;
+    retryMotion.onclick = retry ?? null;
+  }
+
   let manifest: MotionManifest;
   try {
     manifest = await viewer.loadManifest("/assets/motions/manifest.json", "/assets");
-  } catch (err) {
-    cuePhase.textContent = "Assets not built yet";
-    cueText.textContent = `Run "make build" from the repository root first. (${String(err)})`;
+  } catch {
+    activeMotionTitle.textContent = "Library unavailable";
+    cuePhase.textContent = "";
+    showLoadStatus("Could not load the exercise library.", () => location.reload());
     return;
   }
 
@@ -211,43 +233,94 @@ async function init(): Promise<void> {
   }
 
   let propsVisible = true;
+  const narrow = window.matchMedia("(max-width: 960px)");
+  const drawer = document.getElementById("panel-drawer") as HTMLDialogElement;
+  const libraryPanel = document.getElementById("library-panel")!;
+  const detailsPanel = document.getElementById("details-panel")!;
+  const btnDetails = document.getElementById("btn-details")!;
+
+  function syncLibraryToggle() {
+    const open = narrow.matches
+      ? drawer.open && drawer.contains(libraryPanel)
+      : !workspaceEl.classList.contains("library-collapsed");
+    btnToggleLibrary.classList.toggle("active", open);
+    btnToggleLibrary.setAttribute("aria-expanded", String(open));
+  }
+
+  // A native close event can arrive after another panel has opened.
+  function restorePanels() {
+    if (drawer.contains(libraryPanel)) workspaceEl.prepend(libraryPanel);
+    if (drawer.contains(detailsPanel)) workspaceEl.append(detailsPanel);
+  }
+
+  // Reuse the live panels so drafts, filters and the selected tab survive dismissal.
+  function openDrawer(panel: HTMLElement) {
+    if (!narrow.matches || drawer.open) return;
+    restorePanels();
+    drawer.setAttribute("aria-label", panel.getAttribute("aria-label")!);
+    drawer.append(panel);
+    drawer.showModal();
+    if (panel === libraryPanel) revealSelection();
+    syncLibraryToggle();
+  }
+
+  function closeLibraryDrawer() {
+    if (drawer.open && drawer.contains(libraryPanel)) {
+      drawer.close();
+      btnPlay.focus({ preventScroll: true });
+    }
+  }
+
+  document.getElementById("drawer-close")!.onclick = () => drawer.close();
+  drawer.addEventListener("close", () => {
+    if (drawer.open) return;
+    restorePanels();
+    applyStudioSidebarWidth();
+    if (!narrow.matches) revealSelection();
+    syncLibraryToggle();
+  });
+  narrow.addEventListener("change", () => {
+    if (drawer.open) drawer.close();
+    else if (!narrow.matches) revealSelection();
+    syncLibraryToggle();
+  });
+  syncLibraryToggle();
+  btnDetails.addEventListener("click", () => openDrawer(detailsPanel));
   btnToggleLibrary.addEventListener("click", () => {
-    const collapsed = workspaceEl.classList.toggle("library-collapsed");
-    btnToggleLibrary.classList.toggle("active", !collapsed);
+    if (narrow.matches) return openDrawer(libraryPanel);
+    workspaceEl.classList.toggle("library-collapsed");
+    applyStudioSidebarWidth();
+    revealSelection();
+    syncLibraryToggle();
   });
 
   // Resizable Studio right sidebar
   const DEFAULT_STUDIO_SIDEBAR_W = 424;
   const STUDIO_SIDEBAR_STORAGE_KEY = "anatomy-rig.studioSidebarWidth";
 
-  function clampStudioSidebarWidth(w: number): number {
-    const maxW = Math.max(360, Math.min(680, window.innerWidth - 360));
-    return Math.round(Math.max(320, Math.min(maxW, w)));
-  }
+  let preferredSidebarWidth = DEFAULT_STUDIO_SIDEBAR_W;
+  try {
+    const savedW = parseFloat(localStorage.getItem(STUDIO_SIDEBAR_STORAGE_KEY) ?? "");
+    if (Number.isFinite(savedW)) preferredSidebarWidth = savedW;
+  } catch { /* Use the default width when storage is unavailable. */ }
 
-  function applyStudioSidebarWidth(w: number, persist = false): number {
-    const clamped = clampStudioSidebarWidth(w);
+  // Reserve 320 px for the model without losing the preferred width on resize.
+  function applyStudioSidebarWidth(w = preferredSidebarWidth, persist = false) {
+    if (narrow.matches || !workspaceEl.classList.contains("studio-mode")) return;
+    const maxW = Math.max(320, Math.min(680, workspaceEl.clientWidth - libraryPanel.offsetWidth - 320));
+    const clamped = Math.round(Math.max(320, Math.min(maxW, w)));
     workspaceEl.style.setProperty("--studio-sidebar-w", `${clamped}px`);
+    sidebarResizerEl.setAttribute("aria-valuemax", String(maxW));
+    sidebarResizerEl.setAttribute("aria-valuenow", String(clamped));
+    sidebarResizerEl.setAttribute("aria-valuetext", `${clamped} pixels`);
     if (persist) {
+      preferredSidebarWidth = clamped;
       try {
         window.localStorage.setItem(STUDIO_SIDEBAR_STORAGE_KEY, String(clamped));
       } catch {
         // Ignore storage restrictions in embedded environments
       }
     }
-    return clamped;
-  }
-
-  try {
-    const savedW = window.localStorage.getItem(STUDIO_SIDEBAR_STORAGE_KEY);
-    if (savedW) {
-      const parsedW = parseFloat(savedW);
-      if (Number.isFinite(parsedW)) applyStudioSidebarWidth(parsedW);
-    } else {
-      applyStudioSidebarWidth(DEFAULT_STUDIO_SIDEBAR_W);
-    }
-  } catch {
-    applyStudioSidebarWidth(DEFAULT_STUDIO_SIDEBAR_W);
   }
 
   let dragSidebarState: { startX: number; startW: number; pointerId: number } | null = null;
@@ -282,41 +355,101 @@ async function init(): Promise<void> {
 
   sidebarResizerEl.addEventListener("pointerup", endSidebarDrag);
   sidebarResizerEl.addEventListener("pointercancel", endSidebarDrag);
-  sidebarResizerEl.addEventListener("dblclick", () => {
-    applyStudioSidebarWidth(DEFAULT_STUDIO_SIDEBAR_W);
+  function resetSidebarWidth() {
+    preferredSidebarWidth = DEFAULT_STUDIO_SIDEBAR_W;
+    applyStudioSidebarWidth();
     try {
       window.localStorage.removeItem(STUDIO_SIDEBAR_STORAGE_KEY);
     } catch {
       // Ignore storage restrictions
     }
+  }
+  sidebarResizerEl.addEventListener("dblclick", resetSidebarWidth);
+  sidebarResizerEl.addEventListener("keydown", (ev) => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const width = detailsPanel.offsetWidth;
+    switch (ev.key) {
+      case "ArrowLeft": applyStudioSidebarWidth(width + 16, true); break;
+      case "ArrowRight": applyStudioSidebarWidth(width - 16, true); break;
+      case "Enter": resetSidebarWidth(); break;
+      default: return;
+    }
+    ev.preventDefault();
   });
-
-  window.addEventListener("resize", () => {
-    const raw = workspaceEl.style.getPropertyValue("--studio-sidebar-w");
-    const cur = parseFloat(raw) || DEFAULT_STUDIO_SIDEBAR_W;
-    applyStudioSidebarWidth(cur);
-  });
+  window.addEventListener("resize", () => applyStudioSidebarWidth());
 
   btnToggleProps.addEventListener("click", () => {
     propsVisible = !propsVisible;
     viewer.setPropsVisible(propsVisible);
     btnToggleProps.classList.toggle("active", propsVisible);
+    btnToggleProps.setAttribute("aria-pressed", String(propsVisible));
   });
 
-  // Render camera preset buttons
-  PRESETS.forEach((p, idx) => {
+  const resetView = document.getElementById("btn-reset-view")!;
+  const cameraSelect = document.getElementById("camera-select") as HTMLSelectElement;
+  const presetButtons = PRESETS.map((p, idx) => {
+    cameraSelect.add(new Option(p.label, p.id));
     const btn = document.createElement("button");
     btn.className = "btn";
     btn.type = "button";
     btn.textContent = p.label;
     btn.title = `${p.label} (${idx + 1})`;
     btn.dataset.preset = p.id;
-    btn.addEventListener("click", () => {
-      viewer.setCameraPreset(p.id);
-      cameraPresetsEl.querySelectorAll(".btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-    });
-    cameraPresetsEl.appendChild(btn);
+    btn.addEventListener("click", () => viewer.setCameraPreset(p.id));
+    cameraPresetsEl.insertBefore(btn, resetView);
+    return btn;
+  });
+
+  resetView.addEventListener("click", () => {
+    viewer.setCameraPreset(viewer.getCurrentMotion()?.recommended_views[0] ?? "three_quarter");
+  });
+  cameraSelect.add(new Option("Reset view", "reset"));
+  cameraSelect.addEventListener("change", () => {
+    if (cameraSelect.value === "reset") resetView.click();
+    else presetButtons.find(btn => btn.dataset.preset === cameraSelect.value)?.click();
+    cameraSelect.value = viewer.getCameraView().preset ?? "";
+  });
+
+  // Use the viewer's camera for all inputs, including manual drags and restored comments.
+  let displayedPreset: CameraPreset | null | undefined;
+  viewer.onFrame(() => {
+    const { preset } = viewer.getCameraView();
+    if (displayedPreset === preset) return;
+    displayedPreset = preset;
+    cameraSelect.value = preset ?? "";
+    cameraPresetsEl.setAttribute("aria-label", preset ? "Camera views" : "Camera views, custom view");
+    for (const btn of presetButtons) {
+      const active = btn.dataset.preset === preset;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    }
+  });
+
+  host.addEventListener("keydown", (ev) => {
+    if (ev.target !== host || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const x = Number(ev.key === "ArrowRight") - Number(ev.key === "ArrowLeft");
+    const y = Number(ev.key === "ArrowDown") - Number(ev.key === "ArrowUp");
+    if (!x && !y && !["+", "=", "-", "Home"].includes(ev.key)) return;
+    ev.preventDefault();
+    if (ev.key === "Home") return resetView.click();
+
+    const view = viewer.getCameraView();
+    const target = new Vector3(...view.target);
+    const offset = new Vector3(...view.position).sub(target);
+    if (!x && !y) {
+      offset.multiplyScalar(ev.key === "-" ? 1.1 : 1 / 1.1);
+    } else if (ev.shiftKey) {
+      const right = new Vector3(0, 1, 0).cross(offset).normalize();
+      const up = new Vector3().crossVectors(offset, right).normalize();
+      const step = offset.length() * 0.04;
+      target.addScaledVector(right, x * step).addScaledVector(up, -y * step);
+    } else {
+      const orbit = new Spherical().setFromVector3(offset);
+      orbit.theta += x * Math.PI / 24;
+      orbit.phi += y * Math.PI / 24;
+      offset.setFromSpherical(orbit.makeSafe());
+    }
+    viewer.restoreCameraView({ preset: null, position: offset.add(target).toArray(), target: target.toArray() });
   });
 
   function toggleShortcutsPopover(forceOpen?: boolean): void {
@@ -333,17 +466,29 @@ async function init(): Promise<void> {
   shortcutsPopover.addEventListener("click", (ev) => {
     ev.stopPropagation();
   });
+  const shortcutsKey = "anatomy-rig.singleKeyShortcuts";
+  try {
+    singleKeyShortcuts.checked = localStorage.getItem(shortcutsKey) !== "off";
+  } catch { /* Storage may be unavailable in embedded browsers. */ }
+  singleKeyShortcuts.addEventListener("change", () => {
+    try {
+      localStorage.setItem(shortcutsKey, singleKeyShortcuts.checked ? "on" : "off");
+    } catch { /* The setting still applies for this page. */ }
+  });
 
   // Render speed buttons
   for (const s of SPEEDS) {
     const btn = document.createElement("button");
     btn.className = s === 1.0 ? "btn active" : "btn";
     btn.type = "button";
-    btn.textContent = `${s}x`;
+    btn.textContent = `${s}×`;
+    btn.setAttribute("aria-pressed", String(s === 1));
     btn.addEventListener("click", () => {
       viewer.setSpeed(s);
-      speedGroup.querySelectorAll(".btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      for (const option of speedGroup.querySelectorAll(".btn")) {
+        option.classList.toggle("active", option === btn);
+        option.setAttribute("aria-pressed", String(option === btn));
+      }
     });
     speedGroup.appendChild(btn);
   }
@@ -371,11 +516,10 @@ async function init(): Promise<void> {
     badgeSpan.className = "muscle-badge";
     row.append(labelSpan, badgeSpan);
     row.addEventListener("click", () => {
-      if (toggleAuto.checked) {
-        toggleAuto.checked = false;
-        viewer.setAutoMuscleHighlight(false);
-      }
+      const focused = document.activeElement === row;
+      if (toggleAuto.checked) setAutoMuscles(false);
       viewer.toggleManualMuscle(mz.id);
+      if (focused) (row.isConnected ? row : filterActiveBtn).focus();
     });
     muscleRows.set(mz.id, row);
   }
@@ -462,16 +606,17 @@ async function init(): Promise<void> {
       }
       row.classList.toggle("primary", isPrimary);
       row.classList.toggle("secondary", isSecondary);
+      row.setAttribute("aria-pressed", String(!isAuto && isPrimary));
       const badge = row.querySelector(".muscle-badge");
       if (badge) {
-        badge.textContent = isPrimary ? "Primary" : isSecondary ? "Secondary" : "";
+        badge.textContent = isPrimary ? (isAuto ? "Primary" : "Selected") : isSecondary ? "Secondary" : "";
       }
     }
 
-    filterActiveBtn.classList.toggle("active", filterMode === "active");
-    filterActiveBtn.setAttribute("aria-selected", String(filterMode === "active"));
-    filterAllBtn.classList.toggle("active", filterMode === "all");
-    filterAllBtn.setAttribute("aria-selected", String(filterMode === "all"));
+    phaseLegend.hidden = !isAuto;
+    manualLegend.hidden = isAuto;
+    muscleFilterLabel.textContent = isAuto ? "Active" : "Selected";
+    selectMuscleFilter(filterMode === "active" ? filterActiveBtn : filterAllBtn);
     activeCountEl.textContent = String(activeCount);
     btnClearMuscles.hidden = isAuto || activeCount === 0;
 
@@ -569,11 +714,17 @@ async function init(): Promise<void> {
     viewer.clearManualMuscles();
   });
 
-  toggleAuto.addEventListener("change", () => {
-    const isAuto = toggleAuto.checked;
+  function setAutoMuscles(isAuto: boolean): void {
+    toggleAuto.checked = isAuto;
     filterMode = isAuto ? "active" : "all";
     viewer.setAutoMuscleHighlight(isAuto);
-    renderMuscleList(currentPrimary, currentSecondary, true);
+    if (isAuto) viewer.clearManualMuscles();
+  }
+
+  toggleAuto.addEventListener("change", () => setAutoMuscles(toggleAuto.checked));
+  document.getElementById("btn-resume-muscles")!.addEventListener("click", () => {
+    setAutoMuscles(true);
+    toggleAuto.focus();
   });
 
   renderMuscleList([], [], true);
@@ -591,21 +742,23 @@ async function init(): Promise<void> {
     btnPlay.textContent = "Play";
   });
   scrubber.addEventListener("input", () => {
-    viewer.seek(parseFloat(scrubber.value));
+    const time = scrubber.valueAsNumber;
+    if (viewer.isPlaying()) viewer.pause();
+    const loop = viewer.getLoopRange();
+    if (loop && (time < loop.start || time >= loop.end)) viewer.setLoopRange(null);
+    viewer.seek(time);
   });
-  window.addEventListener("pointerup", () => {
+  function endScrub() {
     scrubbing = false;
-  });
+  }
+  window.addEventListener("pointerup", endScrub);
+  window.addEventListener("pointercancel", endScrub);
 
   // Library state & Studio integration
-  let selectedCategory: "all" | MotionCategory = "all";
-  let selectedEquipment = "all";
-  let searchQuery = "";
   let activeMotionId = "";
   let lastManifestMotionId = manifest.motions[0]?.id ?? "";
   let selectMotionSeq = 0;
   let isStudioMode = false;
-  let savedViewAutoMuscles = true;
   let studio: MotionStudio | null = null;
   let studioInitPromise: Promise<MotionStudio> | null = null;
 
@@ -618,7 +771,9 @@ async function init(): Promise<void> {
     accessoriesCount?: number;
     dirty?: boolean;
   }): void {
+    appEl.classList.add("has-motion");
     activeMotionTitle.textContent = opts.dirty ? `${opts.name} *` : opts.name;
+    document.getElementById("drawer-motion")!.textContent = activeMotionTitle.textContent;
     const cat = opts.category ?? "mobility";
     const badges: HTMLSpanElement[] = [makeBadge(CATEGORY_LABELS[cat] ?? cat, `cat-${cat}`)];
     for (const eq of opts.equipment ?? ["bodyweight"]) {
@@ -638,10 +793,25 @@ async function init(): Promise<void> {
     start: number;
     end: number;
     label: string;
-    btn: HTMLButtonElement | null;
+    btn: HTMLButtonElement;
   }
   let renderedPhases: RenderedPhaseSpan[] = [];
-  let activeMotionDuration = 1;
+  const previousPhase = document.getElementById("previous-phase") as HTMLButtonElement;
+  const nextPhase = document.getElementById("next-phase") as HTMLButtonElement;
+  previousPhase.onclick = () => renderedPhases[findPhaseIndexAt(scrubber.valueAsNumber) - 1]?.btn.click();
+  nextPhase.onclick = () => renderedPhases[findPhaseIndexAt(scrubber.valueAsNumber) + 1]?.btn.click();
+
+  // Scroll only the strip. Moving the entire page would hide the model on phones.
+  function revealPhase() {
+    const button = phaseMarkersEl.querySelector<HTMLButtonElement>(".active");
+    if (!button || phaseMarkersEl.querySelector(":focus-visible")) return;
+    const { clientWidth, scrollLeft } = phaseMarkersEl;
+    const { offsetLeft, offsetWidth } = button;
+    if (offsetLeft < scrollLeft || offsetLeft + offsetWidth > scrollLeft + clientWidth) {
+      phaseMarkersEl.scrollLeft = offsetLeft - Math.max(0, (clientWidth - offsetWidth) / 2);
+    }
+  }
+  new ResizeObserver(revealPhase).observe(phaseMarkersEl);
 
   function resolvePhaseSpan(phaseIndex: number): RenderedPhaseSpan | null {
     if (renderedPhases.length === 0) return null;
@@ -662,21 +832,13 @@ async function init(): Promise<void> {
     return activeIdx;
   }
 
-  function toggleLoopForPhaseIndex(phaseIndex: number, forceEnable = false): void {
+  function loopPhase(phaseIndex: number): void {
     const span = resolvePhaseSpan(phaseIndex);
     if (!span || span.end - span.start < 0.02) return;
-    const cur = viewer.getLoopRange();
-    const matchesCurrent =
-      cur !== null && Math.abs(cur.start - span.start) < 0.01 && Math.abs(cur.end - span.end) < 0.01;
-    if (!forceEnable && matchesCurrent) {
-      viewer.setLoopRange(null);
-      showToast("Cleared phase loop", "info");
-      return;
-    }
     viewer.setLoopRange({ start: span.start, end: span.end, label: span.label });
     viewer.play();
     btnPlay.textContent = "Pause";
-    showToast(`Looping phase: ${span.label || `${span.start.toFixed(2)}s–${span.end.toFixed(2)}s`}`, "info");
+    showToast(`Looping ${span.label}`);
   }
 
   btnLoopPhase.addEventListener("click", () => {
@@ -687,53 +849,60 @@ async function init(): Promise<void> {
       showToast("Cleared phase loop", "info");
       return;
     }
-    toggleLoopForPhaseIndex(findPhaseIndexAt(t), true);
+    loopPhase(findPhaseIndexAt(t));
   });
 
-  function renderPhaseMarkerButtons(phases: Array<{ t: number; label: string }>, duration: number): void {
-    phaseMarkersEl.innerHTML = "";
-    activeMotionDuration = Math.max(0.01, duration);
+  function renderPhaseMarkerButtons(phases: Array<{ t: number; label: string; cue?: string }>, duration: number): void {
+    // Superimpose the captions in one hidden grid cell. The tallest sets a
+    // steady height across playback, even when resizing changes line breaks.
+    cueSizing.replaceChildren(...phases.map(phase => {
+      const caption = document.createElement("div");
+      const title = document.createElement("div");
+      title.className = "cue-phase";
+      title.textContent = phase.label;
+      caption.append(title, phase.cue ?? "");
+      return caption;
+    }));
+    phaseMarkersEl.replaceChildren();
     renderedPhases = [];
-    for (let i = 0; i < phases.length; i++) {
-      const ph = phases[i];
-      const nextT = i + 1 < phases.length ? phases[i + 1].t : activeMotionDuration;
-      let btn: HTMLButtonElement | null = null;
-      if (ph.label) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = ph.label;
-        b.title = "Click to jump · Shift+Click or Double-Click to loop phase";
-        b.addEventListener("click", (ev) => {
-          if (ev.shiftKey) {
-            toggleLoopForPhaseIndex(i, true);
-            return;
-          }
-          const curLoop = viewer.getLoopRange();
-          if (curLoop && (ph.t < curLoop.start - 0.01 || ph.t > curLoop.end + 0.01)) {
-            viewer.setLoopRange(null);
-          }
-          if (isStudioMode && studio) {
-            studio.selectKeyframe(i, true);
-          } else {
-            viewer.pause();
-            viewer.seek(ph.t);
-          }
-          btnPlay.textContent = "Play";
-        });
-        b.addEventListener("dblclick", (ev) => {
-          ev.preventDefault();
-          toggleLoopForPhaseIndex(i, true);
-        });
-        phaseMarkersEl.appendChild(b);
-        btn = b;
+    for (const [index, phase] of phases.entries()) {
+      // A named phase can span multiple authored poses. Keep its first keyframe
+      // as the jump target and use the entire span for looping.
+      const previous = renderedPhases.at(-1);
+      const end = phases[index + 1]?.t ?? duration;
+      if (phase.label && previous?.label === phase.label) {
+        previous.end = end;
+        continue;
       }
-      renderedPhases.push({
-        index: i,
-        start: ph.t,
-        end: nextT,
-        label: ph.label || `Phase ${i + 1}`,
-        btn,
+      const span = {
+        index,
+        start: phase.t,
+        end,
+        label: phase.label || `Phase ${index + 1}`,
+        btn: document.createElement("button"),
+      };
+      const phaseIndex = renderedPhases.push(span) - 1;
+      const button = span.btn;
+      button.type = "button";
+      button.textContent = span.label;
+      button.title = "Jump to phase · Shift+click or double-click to loop";
+      button.addEventListener("click", (event) => {
+        if (event.shiftKey) {
+          loopPhase(phaseIndex);
+          return;
+        }
+        const loop = viewer.getLoopRange();
+        if (loop && (span.start < loop.start || span.start >= loop.end)) viewer.setLoopRange(null);
+        if (isStudioMode && studio) {
+          studio.selectKeyframe(span.index, true);
+        } else {
+          viewer.pause();
+          viewer.seek(span.start);
+        }
+        btnPlay.textContent = "Play";
       });
+      button.addEventListener("dblclick", () => loopPhase(phaseIndex));
+      phaseMarkersEl.appendChild(button);
     }
   }
 
@@ -765,13 +934,9 @@ async function init(): Promise<void> {
                 dirty,
               });
               renderPhaseMarkerButtons(
-                draft.keyframes.map((kf) => ({ t: kf.t, label: kf.label ?? "" })),
+                draft.keyframes.map((kf) => ({ t: kf.t, label: kf.label ?? "", cue: kf.cue })),
                 draft.duration_s
               );
-              const defaultPreset = draft.recommended_views?.[0] ?? "three_quarter";
-              cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
-                b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === defaultPreset);
-              });
               renderLibrary();
             },
             onMotionBaked: (entry: MotionEntry) => {
@@ -786,6 +951,9 @@ async function init(): Promise<void> {
         studio = instance;
         instance.setActive(isStudioMode);
         return instance;
+      }).catch(error => {
+        studioInitPromise = null;
+        throw error;
       });
     }
     return studioInitPromise;
@@ -795,13 +963,12 @@ async function init(): Promise<void> {
     const card = document.createElement("div");
     card.className = "exercise-card";
     card.dataset.motionId = m.id;
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
 
     const topRow = document.createElement("div");
     topRow.className = "exercise-card-top";
 
-    const titleEl = document.createElement("div");
+    const titleEl = document.createElement("button");
+    titleEl.type = "button";
     titleEl.className = "exercise-title";
     titleEl.textContent = m.name;
 
@@ -811,11 +978,13 @@ async function init(): Promise<void> {
     const dirtyDot = document.createElement("span");
     dirtyDot.className = "dirty-dot studio-only";
     dirtyDot.title = "Unsaved edits in Studio draft";
+    dirtyDot.setAttribute("aria-hidden", "true");
 
     const cloneBtn = document.createElement("button");
     cloneBtn.type = "button";
     cloneBtn.className = "btn-clone-card studio-only";
     cloneBtn.textContent = "Clone";
+    cloneBtn.setAttribute("aria-label", `Clone ${m.name}`);
     cloneBtn.title = "Clone into an editable custom Studio variation";
     cloneBtn.addEventListener("click", (ev) => {
       ev.stopPropagation();
@@ -842,12 +1011,6 @@ async function init(): Promise<void> {
     badgeRow.appendChild(makeBadge("", "review-only review-badge"));
     card.append(topRow, descEl, badgeRow);
     card.addEventListener("click", () => void selectMotion(m));
-    card.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter" || ev.key === " ") {
-        ev.preventDefault();
-        void selectMotion(m);
-      }
-    });
     return card;
   }
 
@@ -860,13 +1023,13 @@ async function init(): Promise<void> {
     const card = document.createElement("div");
     card.className = "exercise-card custom-draft";
     if (draft.id === activeMotionId) card.classList.add("active");
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
 
     const topRow = document.createElement("div");
     topRow.className = "exercise-card-top";
 
-    const titleEl = document.createElement("div");
+    const titleEl = document.createElement("button");
+    titleEl.type = "button";
+    if (draft.id === activeMotionId) titleEl.setAttribute("aria-current", "true");
     titleEl.className = "exercise-title";
     titleEl.textContent = draft.name;
 
@@ -886,44 +1049,47 @@ async function init(): Promise<void> {
     return card;
   }
 
+  function revealSelection() {
+    libraryListEl.querySelector(".exercise-card.active")?.scrollIntoView({ block: "nearest" });
+  }
+
+  let lastSelection = "";
   function renderLibrary(): void {
-    const q = searchQuery.trim().toLowerCase();
-    const filtered = manifest.motions.filter((m) => {
+    const query = normalizeSearch(librarySearch.value);
+    const reviewLabel = !isStudioMode && reviews ? reviews.filterLabel : "";
+    reviewFilterLabel.hidden = !reviewLabel;
+    reviewFilterLabel.textContent = reviewLabel;
+    clearFilters.hidden = !(librarySearch.value || category.value || equipment.value || reviewLabel);
+
+    function matchesFilters(m: MotionEntry | MotionDocument) {
       const cat = m.category ?? "mobility";
-      if (selectedCategory !== "all" && cat !== selectedCategory) return false;
       const eqs = m.equipment ?? ["bodyweight"];
-      if (selectedEquipment !== "all" && !eqs.includes(selectedEquipment)) return false;
-      if (q) {
-        const haystack = [
-          m.name,
-          m.description,
-          cat,
-          CATEGORY_LABELS[cat] ?? "",
-          ...eqs,
-          ...(m.focus ?? []),
-          ...(m.tags ?? []),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      return true;
-    });
-
-    const matches = isStudioMode || !reviews ? filtered : reviews.library(filtered);
-    libraryCountEl.textContent =
-      matches.length === manifest.motions.length
-        ? String(manifest.motions.length)
-        : `${matches.length}/${manifest.motions.length}`;
-
-    const frag = document.createDocumentFragment();
-    if (isStudioMode && studio) {
-      for (const custom of studio.getCustomDrafts()) {
-        frag.appendChild(makeCustomDraftCard(custom));
-      }
+      if (category.value && cat !== category.value) return false;
+      if (equipment.value && !eqs.includes(equipment.value)) return false;
+      if (!query) return true;
+      const fields = [
+        m.name, m.description, cat, CATEGORY_LABELS[cat],
+        ...eqs, ...eqs.map(formatEquipment), ...(m.focus ?? []), ...(m.tags ?? []),
+      ];
+      return normalizeSearch(fields.join(" ")).includes(query);
     }
 
-    if (matches.length === 0 && frag.childElementCount === 0) {
+    const filtered = manifest.motions.filter(matchesFilters);
+    const matches = isStudioMode || !reviews ? filtered : reviews.library(filtered);
+    const drafts = isStudioMode && studio ? studio.getCustomDrafts() : [];
+    const customMatches = drafts.filter(matchesFilters);
+    const count = matches.length + customMatches.length;
+    const total = manifest.motions.length + drafts.length;
+    libraryCountEl.textContent = count === total ? String(total) : `${count}/${total}`;
+
+    const focus = document.activeElement;
+    const scrollTop = libraryListEl.scrollTop;
+    const frag = document.createDocumentFragment();
+    for (const custom of customMatches) {
+      frag.appendChild(makeCustomDraftCard(custom));
+    }
+
+    if (!count) {
       const empty = document.createElement("div");
       empty.className = "muscle-empty-hint";
       empty.textContent = "No movements match the current filters.";
@@ -934,214 +1100,137 @@ async function init(): Promise<void> {
     for (const m of matches) {
       const card = exerciseCards.get(m.id)!;
       card.classList.toggle("active", m.id === activeMotionId);
+      card.querySelector(".exercise-title")!.setAttribute("aria-current", String(m.id === activeMotionId));
       card.classList.toggle("dirty", Boolean(studio?.isDirty(m.id)));
       if (reviews && !isStudioMode) card.querySelector(".review-badge")!.textContent = reviews.badge(m.id);
       frag.appendChild(card);
     }
     libraryListEl.replaceChildren(frag);
-  }
-
-  // Category chips
-  for (const c of CATEGORY_FILTERS) {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = c.id === "all" ? "chip active" : "chip";
-    chip.textContent = c.label;
-    chip.addEventListener("click", () => {
-      selectedCategory = c.id;
-      categoryChipsEl.querySelectorAll(".chip").forEach((el) => el.classList.remove("active"));
-      chip.classList.add("active");
-      renderLibrary();
-    });
-    categoryChipsEl.appendChild(chip);
-  }
-
-  // Equipment chips
-  const presentEquipment = new Set<string>();
-  for (const m of manifest.motions) {
-    for (const eq of m.equipment ?? ["bodyweight"]) {
-      presentEquipment.add(eq);
+    libraryListEl.scrollTop = scrollTop;
+    if (focus instanceof HTMLElement && libraryListEl.contains(focus)) focus.focus({ preventScroll: true });
+    if (activeMotionId !== lastSelection) {
+      lastSelection = activeMotionId;
+      revealSelection();
     }
   }
-  const orderedEquip = [
-    "bodyweight",
-    "floor",
-    "bench",
-    "step",
-    "pullup_bar",
-    "wall",
-    "slant_board",
-    "yoga_block",
-    "dumbbell",
-    "kettlebell",
-    "indian_club",
-    "thigh_band",
-    "dowel",
-    "pole",
-    "sandbag",
-    "barbell",
-    "trx",
-  ].filter((eq) => presentEquipment.has(eq));
-  for (const eq of presentEquipment) {
-    if (!orderedEquip.includes(eq)) orderedEquip.push(eq);
+
+  for (const [id, label] of Object.entries(CATEGORY_LABELS)) {
+    category.add(new Option(label, id));
   }
-  for (const eq of ["all", ...orderedEquip]) {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = eq === "all" ? "chip active" : "chip";
-    chip.textContent = eq === "all" ? "All" : formatEquipment(eq);
-    chip.addEventListener("click", () => {
-      selectedEquipment = eq;
-      equipmentChipsEl.querySelectorAll(".chip").forEach((el) => el.classList.remove("active"));
-      chip.classList.add("active");
-      renderLibrary();
-    });
-    equipmentChipsEl.appendChild(chip);
+  const presentEquipment = new Set(manifest.motions.flatMap(m => m.equipment ?? ["bodyweight"]));
+  for (const eq of [...presentEquipment].sort((a, b) => formatEquipment(a).localeCompare(formatEquipment(b)))) {
+    equipment.add(new Option(formatEquipment(eq), eq));
   }
 
-  librarySearch.addEventListener("input", () => {
-    searchQuery = librarySearch.value;
+  function applyFilters() {
+    libraryListEl.scrollTop = 0;
     renderLibrary();
+  }
+
+  librarySearch.addEventListener("input", applyFilters);
+  category.addEventListener("change", applyFilters);
+  equipment.addEventListener("change", applyFilters);
+  clearFilters.addEventListener("click", () => {
+    librarySearch.value = category.value = equipment.value = "";
+    if (!isStudioMode && reviews?.filterLabel) reviews.clearFilter();
+    applyFilters();
+    librarySearch.focus();
   });
 
-  async function selectMotion(entry: MotionEntry): Promise<void> {
-    const seq = ++selectMotionSeq;
-    if (isStudioMode) {
-      const s = await ensureStudio();
-      if (seq !== selectMotionSeq || !isStudioMode) return;
-      const opened = await s.openManifestEntry(entry, { preserveCamera: false, initialTime: 0 });
-      if (!opened || seq !== selectMotionSeq || !isStudioMode) return;
-      lastManifestMotionId = entry.id;
-      activeMotionId = entry.id;
+  function showWorkspace(studioMode: boolean): void {
+    if (isStudioMode === studioMode) return;
+    isStudioMode = studioMode;
+    studio?.setActive(studioMode);
+    if (studioMode) {
+      reviews?.setMotion(null);
       viewer.pause();
-      btnPlay.textContent = "Play";
-      renderLibrary();
-      return;
     }
+    appEl.classList.toggle("studio-mode", studioMode);
+    workspaceEl.classList.toggle("studio-mode", studioMode);
+    applyStudioSidebarWidth();
+    selectMode(studioMode ? modeStudioBtn : modeViewBtn);
+  }
 
-    lastManifestMotionId = entry.id;
-    activeMotionId = entry.id;
-    reviews?.setMotion(null);
+  // A failed switch must not expose a baked clip as an editable draft or vice versa.
+  function restoreLoadedWorkspace(): void {
+    if (isStudioMode === viewer.isDraftMode()) return;
+    showWorkspace(viewer.isDraftMode());
+    if (!isStudioMode) reviews?.setMotion(viewer.getCurrentMotion());
     renderLibrary();
-    renderHeaderSummary({
-      name: entry.name,
-      category: entry.category,
-      equipment: entry.equipment,
-      prop: entry.prop,
-      apparatusCount: entry.apparatus?.length ?? 0,
-      accessoriesCount: entry.accessories?.length ?? 0,
-    });
+  }
 
-    const loaded = await viewer.loadMotion(entry.id, {
-      isCanceled: () => seq !== selectMotionSeq || isStudioMode,
-    });
-    if (seq !== selectMotionSeq || isStudioMode) return;
-    scrubber.max = String(loaded.duration_s);
-
-    const defaultPreset = loaded.recommended_views[0] ?? "three_quarter";
-    cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
-      b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === defaultPreset);
-    });
-    renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
-    reviews?.setMotion(loaded);
+  // Keep the previous model, title and review draft together until its replacement is ready.
+  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false } = {}): Promise<void> {
+    closeLibraryDrawer();
+    const seq = ++selectMotionSeq;
+    const stale = () => seq !== selectMotionSeq;
+    showWorkspace(studioMode);
+    showLoadStatus(`Loading ${entry.name}…`);
+    try {
+      if (studioMode) {
+        const s = await ensureStudio();
+        if (stale()) return;
+        const opened = await s.openManifestEntry(entry, {
+          preserveCamera,
+          initialTime: preserveCamera ? viewer.getFrameState()?.time : 0,
+        });
+        if (stale()) return;
+        if (!opened) throw new Error("Draft unavailable");
+        lastManifestMotionId = entry.id;
+        viewer.pause();
+      } else {
+        const loaded = await viewer.loadMotion(entry.id, { preserveCamera, isCanceled: stale });
+        if (stale()) return;
+        lastManifestMotionId = activeMotionId = loaded.id;
+        scrubber.max = String(loaded.duration_s);
+        renderHeaderSummary({
+          ...loaded,
+          apparatusCount: loaded.apparatus?.length,
+          accessoriesCount: loaded.accessories?.length,
+        });
+        renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
+        if (reviews) reviews.setMotion(loaded);
+        else renderLibrary();
+      }
+      if (!toggleAuto.checked) setAutoMuscles(true);
+      showLoadStatus();
+    } catch {
+      if (stale()) return;
+      restoreLoadedWorkspace();
+      if (!viewer.getCurrentMotion()) {
+        activeMotionTitle.textContent = "No exercise loaded";
+        cuePhase.textContent = "";
+      }
+      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera }));
+    }
   }
 
   async function runStudioAction(action: (s: MotionStudio) => Promise<void>): Promise<void> {
+    closeLibraryDrawer();
+    showLoadStatus();
     const seq = ++selectMotionSeq;
-    if (!isStudioMode) {
-      await setWorkspaceMode("studio", { skipInitialOpen: true, expectedSeq: seq });
-      if (!isStudioMode || seq !== selectMotionSeq) return;
-    }
-    const s = await ensureStudio();
-    if (!isStudioMode || seq !== selectMotionSeq) return;
-    await action(s);
-  }
-
-  async function setWorkspaceMode(
-    mode: "view" | "studio",
-    options: { skipInitialOpen?: boolean; expectedSeq?: number } = {}
-  ): Promise<void> {
-    if (mode === "studio" && !isStudioMode) {
-      const seq = options.expectedSeq ?? ++selectMotionSeq;
-      isStudioMode = true;
-      reviews?.setMotion(null);
-      studio?.setActive(true);
-      savedViewAutoMuscles = toggleAuto.checked;
-      viewer.pause();
-      btnPlay.textContent = "Play";
-
-      appEl.classList.add("studio-mode");
-      workspaceEl.classList.add("studio-mode");
-      modeViewBtn.classList.remove("active");
-      modeViewBtn.setAttribute("aria-selected", "false");
-      modeStudioBtn.classList.add("active");
-      modeStudioBtn.setAttribute("aria-selected", "true");
-
-      const currentEntry =
-        manifest.motions.find((m) => m.id === activeMotionId) ??
-        manifest.motions.find((m) => m.id === lastManifestMotionId) ??
-        manifest.motions[0];
-      const curTime = viewer.getFrameState()?.time ?? 0;
-
+    showWorkspace(true);
+    try {
       const s = await ensureStudio();
-      if (!isStudioMode) return;
-      s.setActive(true);
       if (seq !== selectMotionSeq) return;
-      if (!options.skipInitialOpen && currentEntry) {
-        await s.openManifestEntry(currentEntry, {
-          preserveCamera: true,
-          initialTime: curTime,
-        });
-      }
-      if (!isStudioMode || seq !== selectMotionSeq) return;
-      renderLibrary();
-    } else if (mode === "view" && isStudioMode) {
-      const seq = ++selectMotionSeq;
-      isStudioMode = false;
-      studio?.setActive(false);
-
-      appEl.classList.remove("studio-mode");
-      workspaceEl.classList.remove("studio-mode");
-      modeStudioBtn.classList.remove("active");
-      modeStudioBtn.setAttribute("aria-selected", "false");
-      modeViewBtn.classList.add("active");
-      modeViewBtn.setAttribute("aria-selected", "true");
-
-      toggleAuto.checked = savedViewAutoMuscles;
-      viewer.setAutoMuscleHighlight(savedViewAutoMuscles);
-      filterMode = savedViewAutoMuscles ? "active" : "all";
-
-      const fallbackId = manifest.motions.some((m) => m.id === activeMotionId)
-        ? activeMotionId
-        : lastManifestMotionId;
-      await viewer.exitDraftMode(fallbackId, {
-        preserveCamera: true,
-        isCanceled: () => isStudioMode || seq !== selectMotionSeq,
-      });
-      if (isStudioMode || seq !== selectMotionSeq) return;
-
-      const restored = viewer.getCurrentMotion();
-      if (restored) {
-        activeMotionId = restored.id;
-        scrubber.max = String(restored.duration_s);
-        renderHeaderSummary({
-          name: restored.name,
-          category: restored.category,
-          equipment: restored.equipment,
-          prop: restored.prop,
-          apparatusCount: restored.apparatus?.length ?? 0,
-          accessoriesCount: restored.accessories?.length ?? 0,
-        });
-        renderPhaseMarkerButtons(restored.phases, restored.duration_s);
-        reviews?.setMotion(restored);
-      }
-      renderLibrary();
-      renderMuscleList(currentPrimary, currentSecondary, true);
+      await action(s);
+    } catch {
+      if (seq !== selectMotionSeq) return;
+      restoreLoadedWorkspace();
+      showLoadStatus("Could not open the draft.", () => void runStudioAction(action));
     }
   }
 
-  modeViewBtn.addEventListener("click", () => void setWorkspaceMode("view"));
-  modeStudioBtn.addEventListener("click", () => void setWorkspaceMode("studio"));
+  function setWorkspaceMode(studioMode: boolean): void {
+    if (studioMode === isStudioMode) return;
+    const entry = manifest.motions.find(m => m.id === activeMotionId)
+      ?? manifest.motions.find(m => m.id === lastManifestMotionId)
+      ?? manifest.motions[0];
+    if (entry) void selectMotion(entry, { studioMode, preserveCamera: true });
+  }
+
+  modeViewBtn.addEventListener("click", () => setWorkspaceMode(false));
+  modeStudioBtn.addEventListener("click", () => setWorkspaceMode(true));
 
   // Preset dropdown & JSON Import
   btnNewMotion.addEventListener("click", (ev) => {
@@ -1187,6 +1276,7 @@ async function init(): Promise<void> {
 
   // Global keyboard shortcuts
   window.addEventListener("keydown", (ev) => {
+    if (ev.defaultPrevented || ev.isComposing || ev.altKey) return;
     const mod = ev.metaKey || ev.ctrlKey;
     if (mod && ev.key.toLowerCase() === "s" && isStudioMode && studio?.hasDevApi()) {
       ev.preventDefault();
@@ -1207,70 +1297,54 @@ async function init(): Promise<void> {
     if (ev.key === "Escape" && !shortcutsPopover.hidden) {
       ev.preventDefault();
       toggleShortcutsPopover(false);
+      btnShortcuts.focus();
       return;
     }
-    if (ev.key === " " && !isTextInputElement(ev.target) && !(ev.target instanceof HTMLButtonElement)) {
+    if (mod || !singleKeyShortcuts.checked || !(ev.target instanceof HTMLElement)) return;
+    if (ev.target.isContentEditable || ev.target.closest("input, textarea, select, dialog")) return;
+    if (!viewer.getCurrentMotion() && ev.key !== "?") return;
+    if (ev.key === " " && !ev.target.closest("button, a, [role='button']")) {
       ev.preventDefault();
       const playing = viewer.togglePlay();
       btnPlay.textContent = playing ? "Pause" : "Play";
       return;
     }
-    if (!isTextInputElement(ev.target) && !mod && !ev.altKey) {
-      if (reviews && !isStudioMode && ev.key.toLowerCase() === "c" && !ev.repeat && !ev.isComposing) {
-        ev.preventDefault();
-        toggleShortcutsPopover(false);
-        reviews.begin();
-        return;
-      }
-      if (ev.key === "?") {
-        ev.preventDefault();
-        toggleShortcutsPopover();
-        return;
-      }
-      if (ev.key === "ArrowLeft" || ev.key === ",") {
-        ev.preventDefault();
-        viewer.stepFrame(-1);
-        btnPlay.textContent = "Play";
-        return;
-      }
-      if (ev.key === "ArrowRight" || ev.key === ".") {
-        ev.preventDefault();
-        viewer.stepFrame(1);
-        btnPlay.textContent = "Play";
-        return;
-      }
-      if (ev.key.toLowerCase() === "l") {
-        ev.preventDefault();
-        btnLoopPhase.click();
-        return;
-      }
-      if (ev.key.toLowerCase() === "p" && !btnToggleProps.hidden) {
-        ev.preventDefault();
-        btnToggleProps.click();
-        return;
-      }
-      if (/^[1-6]$/.test(ev.key) && !ev.shiftKey) {
-        const preset = PRESETS[Number(ev.key) - 1];
-        if (preset) {
-          ev.preventDefault();
-          viewer.setCameraPreset(preset.id);
-          cameraPresetsEl.querySelectorAll(".btn").forEach((b) => {
-            b.classList.toggle("active", (b as HTMLButtonElement).dataset.preset === preset.id);
-          });
-          return;
-        }
-      }
+    if (reviews && !isStudioMode && ev.key.toLowerCase() === "c" && !ev.repeat) {
+      ev.preventDefault();
+      toggleShortcutsPopover(false);
+      reviews.begin();
+      return;
     }
-    if (isStudioMode && studio && !isTextInputElement(ev.target)) {
-      if (ev.key === "[") {
-        ev.preventDefault();
-        studio.stepKeyframe(-1);
-        btnPlay.textContent = "Play";
-      } else if (ev.key === "]") {
-        ev.preventDefault();
-        studio.stepKeyframe(1);
-        btnPlay.textContent = "Play";
-      }
+    if (ev.key === "?") {
+      ev.preventDefault();
+      toggleShortcutsPopover();
+      return;
+    }
+    if (["ArrowLeft", "ArrowRight", ",", "."].includes(ev.key)) {
+      ev.preventDefault();
+      viewer.stepFrame(ev.key === "ArrowLeft" || ev.key === "," ? -1 : 1);
+      btnPlay.textContent = "Play";
+      return;
+    }
+    if (ev.key.toLowerCase() === "l") {
+      ev.preventDefault();
+      btnLoopPhase.click();
+      return;
+    }
+    if (ev.key.toLowerCase() === "p" && !btnToggleProps.hidden) {
+      ev.preventDefault();
+      btnToggleProps.click();
+      return;
+    }
+    if (/^[1-6]$/.test(ev.key) && !ev.shiftKey) {
+      ev.preventDefault();
+      viewer.setCameraPreset(PRESETS[Number(ev.key) - 1].id);
+      return;
+    }
+    if (isStudioMode && studio && (ev.key === "[" || ev.key === "]")) {
+      ev.preventDefault();
+      studio.stepKeyframe(ev.key === "[" ? -1 : 1);
+      btnPlay.textContent = "Play";
     }
   });
 
@@ -1278,7 +1352,7 @@ async function init(): Promise<void> {
     ? ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
     : import.meta.env.VITE_SHARED_REVIEWS === "1";
   const reviews = reviewsEnabled
-    ? mountReviews(viewer, renderLibrary, selectMotion)
+    ? mountReviews(viewer, renderLibrary, selectMotion, () => openDrawer(detailsPanel))
     : null;
   renderLibrary();
 
@@ -1288,29 +1362,42 @@ async function init(): Promise<void> {
       scrubber.value = state.time.toFixed(3);
     }
     timeReadout.textContent = `${state.time.toFixed(2)}s / ${state.duration.toFixed(2)}s`;
-    cuePhase.textContent = state.phaseLabel;
-    cueText.textContent = state.cue;
-    btnPlay.textContent = state.playing ? "Pause" : "Play";
+    if (cuePhase.textContent !== state.phaseLabel || cueText.textContent !== state.cue) {
+      cuePhase.textContent = state.phaseLabel;
+      cueText.textContent = state.cue;
+      cueCard.scrollTop = 0;
+    }
+    const playLabel = state.playing ? "Pause" : "Play";
+    if (btnPlay.textContent !== playLabel) btnPlay.textContent = playLabel;
 
     const lr = state.loopRange ?? null;
     const dur = Math.max(0.01, state.duration);
     if (lr) {
-      loopRangeBar.hidden = false;
       loopRangeBar.style.left = `${(lr.start / dur) * 100}%`;
       loopRangeBar.style.width = `${Math.max(1.5, ((lr.end - lr.start) / dur) * 100)}%`;
-      btnLoopPhase.classList.add("active");
-      btnLoopPhase.textContent = "Looping";
-    } else {
-      loopRangeBar.hidden = true;
-      btnLoopPhase.classList.remove("active");
-      btnLoopPhase.textContent = "Loop Phase";
+    }
+    if (btnLoopPhase.getAttribute("aria-pressed") !== String(!!lr)) {
+      loopRangeBar.hidden = !lr;
+      btnLoopPhase.classList.toggle("active", !!lr);
+      btnLoopPhase.setAttribute("aria-pressed", String(!!lr));
+      btnLoopPhase.textContent = lr ? "Looping" : "Loop Phase";
     }
 
     const activePhaseIdx = findPhaseIndexAt(state.time);
     for (let i = 0; i < renderedPhases.length; i++) {
       const rp = renderedPhases[i];
-      if (!rp.btn) continue;
-      rp.btn.classList.toggle("active", i === activePhaseIdx);
+      const active = i === activePhaseIdx;
+      if (rp.btn.classList.contains("active") !== active) {
+        rp.btn.classList.toggle("active", active);
+        if (active) {
+          previousPhase.disabled = i === 0;
+          nextPhase.disabled = i === renderedPhases.length - 1;
+          rp.btn.setAttribute("aria-current", "step");
+          revealPhase();
+        } else {
+          rp.btn.removeAttribute("aria-current");
+        }
+      }
       const isLooped =
         lr !== null && Math.abs(lr.start - rp.start) < 0.01 && Math.abs(lr.end - rp.end) < 0.01;
       rp.btn.classList.toggle("looped", isLooped);
