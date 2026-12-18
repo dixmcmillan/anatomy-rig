@@ -119,6 +119,13 @@ prepare("standing-reciprocal-arm-swing", "march-with-opposite-arm-swing", "Pract
 prepare("diagonal-weight-shift", "crossover-step", "Practice shifting diagonally before crossing one foot in front of the other.");
 prepare("high-knee-march", "forward-obstacle-step-over", "Practice lifting each foot clear of the floor before stepping over the block.");
 prepare("lateral-weight-shift", "lateral-obstacle-step-over", "Practice shifting from side to side before adding the block.");
+prepare("semi-tandem-stance", "tandem-walking", "Practice a narrow base of support before placing one foot in front of the other.");
+prepare("forward-step-up", "stair-ascent", "Practice rising onto one step before alternating feet on the stairs.");
+prepare("forward-step-down", "stair-descent", "Practice lowering from one step before descending with alternating feet.");
+prepare("standing-tibialis-raise", "heel-walking", "Practice lifting the forefeet before taking steps on the heels.");
+prepare("standing-calf-raise", "toe-walking", "Practice holding the heels up before stepping on the forefeet.");
+prepare("forward-and-backward-weight-shift", "backward-walking", "Practice shifting onto the rear foot before stepping backward.");
+prepare("lateral-weight-shift", "unloaded-lateral-walking", "Practice moving onto one foot before stepping sideways.");
 prepare("diagonal-weight-shift", "unloaded-step-and-hold", "Practice moving onto the front foot before lifting the rear foot.");
 prepare("single-leg-balance", "single-leg-hand-reaches-around-a-clock", "Steady the stance leg before reaching to each clock position.");
 prepare("three-direction-toe-reach", "y-pattern-toe-reaches", "Practice returning to center before adding the rear diagonals.");
@@ -161,6 +168,8 @@ pair("suspension-lat-pull", "quadruped-overhead-band-row", "Compare upright and 
 pair("controlled-foot-rollover", "terminal-stance-heel-rise", "Isolate the heel rise at the end of the rollover.");
 pair("high-knee-march", "march-with-opposite-arm-swing", "Compare a high knee lift and pause with a lower lift timed to the opposite arm.");
 pair("forward-obstacle-step-over", "lateral-obstacle-step-over", "Compare foot clearance when crossing the block forward and sideways.");
+pair("heel-walking", "toe-walking", "Compare walking on the heels with walking on the balls of the feet.");
+pair("stair-ascent", "stair-descent", "Compare lifting the body onto a higher step with lowering it to the next step.");
 pair("wall-dorsiflexion-steps", "swing-phase-knee-drive", "Compare foot clearance with wall support and during a free swing.");
 pair("staggered-stance-trunk-turns", "pelvis-and-trunk-counter-rotation", "Compare turning the ribs alone with turning the hips and ribs in opposite directions.");
 pair("standing-calf-raise", "standing-tibialis-raise", "Alternate lifting the heels and the forefeet.");
