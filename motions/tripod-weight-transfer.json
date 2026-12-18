@@ -1,0 +1,361 @@
+{
+  "id": "tripod-weight-transfer",
+  "name": "Tripod Weight Transfer",
+  "description": "From half kneeling with the left foot forward, support yourself on the right hand. Shift toward the front foot and back without moving the three supports.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "hand_R"
+  ],
+  "category": "locomotion",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "full_body",
+    "core",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "dns",
+    "tripod",
+    "weight-shift",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "gluteus_maximus_L"
+    ],
+    "secondary": [
+      "serratus_R",
+      "triceps_R",
+      "obliques_R",
+      "deltoid_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Three supports",
+      "cue": "Feel the right palm, right knee and left foot on the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 61.05,
+        "neck_flexion": -10,
+        "hip_flexion_L": 135,
+        "hip_abduction_L": 27.34,
+        "knee_flexion_L": 94.53,
+        "ankle_dorsiflexion_L": 14,
+        "hip_external_rotation_L": 33.27,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 15.09,
+        "hip_abduction_R": 13.6,
+        "knee_flexion_R": 56.02,
+        "ankle_dorsiflexion_R": -50,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 72.77,
+        "shoulder_abduction_R": 22.75,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 105,
+        "shoulder_abduction_L": 13,
+        "elbow_flexion_L": 48,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 23,
+        "spine_flexion": 17.31,
+        "thoracic_rotation_left": 2.15,
+        "pelvis_rotation_left": 26.09,
+        "pelvis_lateral_tilt": 10.02
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "gluteus_maximus_L",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Shift forward",
+      "cue": "Move the pelvis toward the left foot as the left arm reaches.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 61.05,
+        "neck_flexion": -10,
+        "hip_flexion_L": 135,
+        "hip_abduction_L": 27.34,
+        "knee_flexion_L": 94.53,
+        "ankle_dorsiflexion_L": 14,
+        "hip_external_rotation_L": 33.27,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 15.09,
+        "hip_abduction_R": 13.6,
+        "knee_flexion_R": 56.02,
+        "ankle_dorsiflexion_R": -50,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 72.77,
+        "shoulder_abduction_R": 22.75,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 105,
+        "shoulder_abduction_L": 13,
+        "elbow_flexion_L": 48,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 23,
+        "spine_flexion": 17.31,
+        "thoracic_rotation_left": 2.15,
+        "pelvis_rotation_left": 26.09,
+        "pelvis_lateral_tilt": 10.02
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "serratus_R",
+          "triceps_R",
+          "obliques_R",
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Shift forward",
+      "cue": "Move the pelvis toward the left foot as the left arm reaches.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 56.56,
+        "neck_flexion": -10,
+        "hip_flexion_L": 135,
+        "hip_abduction_L": 31.95,
+        "knee_flexion_L": 106.24,
+        "ankle_dorsiflexion_L": 14,
+        "hip_external_rotation_L": 30.14,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 1.89,
+        "hip_abduction_R": 12.04,
+        "knee_flexion_R": 47.66,
+        "ankle_dorsiflexion_R": -50,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 72.77,
+        "shoulder_abduction_R": 22.75,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 113,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 36,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 23,
+        "spine_flexion": 16.29,
+        "thoracic_rotation_left": -0.02,
+        "pelvis_rotation_left": 24.54,
+        "pelvis_lateral_tilt": 12.09
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "serratus_R",
+          "triceps_R",
+          "obliques_R",
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Front foot",
+      "cue": "Keep the left heel down and let the lower ribs expand.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 51.78,
+        "neck_flexion": -10,
+        "hip_flexion_L": 135,
+        "hip_abduction_L": 36.57,
+        "knee_flexion_L": 116.94,
+        "ankle_dorsiflexion_L": 14,
+        "hip_external_rotation_L": 27.81,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": -12.42,
+        "hip_abduction_R": 9.91,
+        "knee_flexion_R": 38.62,
+        "ankle_dorsiflexion_R": -50,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 72.77,
+        "shoulder_abduction_R": 22.75,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 123,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 22,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 23,
+        "spine_flexion": 13,
+        "thoracic_rotation_left": -3.69,
+        "pelvis_rotation_left": 24.08,
+        "pelvis_lateral_tilt": 14.27
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "serratus_R",
+          "triceps_R",
+          "obliques_R",
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Shift back",
+      "cue": "Press the left foot down to bring weight back over the right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 51.78,
+        "neck_flexion": -10,
+        "hip_flexion_L": 135,
+        "hip_abduction_L": 36.57,
+        "knee_flexion_L": 116.94,
+        "ankle_dorsiflexion_L": 14,
+        "hip_external_rotation_L": 27.81,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": -12.42,
+        "hip_abduction_R": 9.91,
+        "knee_flexion_R": 38.62,
+        "ankle_dorsiflexion_R": -50,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 72.77,
+        "shoulder_abduction_R": 22.75,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 123,
+        "shoulder_abduction_L": 11,
+        "elbow_flexion_L": 22,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 23,
+        "spine_flexion": 13,
+        "thoracic_rotation_left": -3.69,
+        "pelvis_rotation_left": 24.08,
+        "pelvis_lateral_tilt": 14.27
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "gluteus_maximus_L",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Shift back",
+      "cue": "Press the left foot down to bring weight back over the right knee.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 56.56,
+        "neck_flexion": -10,
+        "hip_flexion_L": 135,
+        "hip_abduction_L": 31.95,
+        "knee_flexion_L": 106.24,
+        "ankle_dorsiflexion_L": 14,
+        "hip_external_rotation_L": 30.14,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 1.89,
+        "hip_abduction_R": 12.04,
+        "knee_flexion_R": 47.66,
+        "ankle_dorsiflexion_R": -50,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 72.77,
+        "shoulder_abduction_R": 22.75,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 113,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 36,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 23,
+        "spine_flexion": 16.29,
+        "thoracic_rotation_left": -0.02,
+        "pelvis_rotation_left": 24.54,
+        "pelvis_lateral_tilt": 12.09
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "gluteus_maximus_L",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Shift back",
+      "cue": "Feel the right palm, right knee and left foot on the floor.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 61.05,
+        "neck_flexion": -10,
+        "hip_flexion_L": 135,
+        "hip_abduction_L": 27.34,
+        "knee_flexion_L": 94.53,
+        "ankle_dorsiflexion_L": 14,
+        "hip_external_rotation_L": 33.27,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 15.09,
+        "hip_abduction_R": 13.6,
+        "knee_flexion_R": 56.02,
+        "ankle_dorsiflexion_R": -50,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 72.77,
+        "shoulder_abduction_R": 22.75,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 105,
+        "shoulder_abduction_L": 13,
+        "elbow_flexion_L": 48,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 23,
+        "spine_flexion": 17.31,
+        "thoracic_rotation_left": 2.15,
+        "pelvis_rotation_left": 26.09,
+        "pelvis_lateral_tilt": 10.02
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "gluteus_maximus_L",
+          "quadriceps_L"
+        ]
+      }
+    }
+  ]
+}

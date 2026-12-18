@@ -150,6 +150,9 @@ prepare("bench-sit-to-stand", "floor-get-up", "Practice rising to standing from 
 prepare("half-kneel-to-stand", "floor-get-up", "Practice the rise from one knee before adding the roll and sit-through.");
 prepare("seated-good-morning", "seated-pick-up-to-stand", "Practice the seated hinge before adding weights and standing up.");
 prepare("supine-pelvic-tilt", "dead-bug", "Practice pelvic control before reaching with opposite limbs.");
+prepare("supine-pelvic-tilt", "supine-pelvic-clock", "Find the two ends of the tilt before connecting them through each hip.");
+prepare("supine-cross-body-reach", "supine-to-prone-segmental-roll", "Start the turn with a reach before letting the pelvis and legs follow.");
+prepare("half-kneeling-ankle-rock", "tripod-weight-transfer", "Practice shifting over the front foot before adding support through one palm.");
 prepare("seated-elbow-bend-and-straighten", "band-resisted-elbow-flexion", "Rehearse bending the elbow before using a band.");
 prepare("bench-braced-cat-cow", "segmental-spinal-roll-down", "Practice rounding the spine with hand support.");
 prepare("bent-knee-hollow-hold", "pilates-hundred", "Hold the curl with bent knees before adding straight legs and arm pumps.");
@@ -198,6 +201,8 @@ pair("standing-calf-raise", "standing-tibialis-raise", "Alternate lifting the he
 pair("seated-cervical-extension-isometric", "seated-cervical-flexion-isometric", "Explore opposite directions of neck effort.");
 pair("double-yoga-block-pike-fold", "segmental-spinal-roll-down", "Compare a hip fold with segmental spinal flexion.");
 pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as part of a floor transition.");
+pair("oblique-sit-with-reach", "tripod-weight-transfer", "Compare a free-arm reach from a supported sit with one from a kneeling lunge.");
+pair("side-lying-shoulder-clock", "standing-scapular-cars", "Circle the upper shoulder on your side, then both shoulders in standing.");
 pair("prone-chest-lift", "bent-knee-curl-up", "Pair trunk extension with trunk flexion.");
 pair("bent-knee-curl-up", "modified-curl-up", "Compare reaching past the hips with keeping both hands under the low back.");
 pair("prone-chest-lift", "prone-press-up", "Compare lifting the chest with the back muscles and pressing up through the hands.");

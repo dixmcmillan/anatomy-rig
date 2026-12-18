@@ -1,0 +1,622 @@
+{
+  "id": "side-lying-shoulder-clock",
+  "name": "Side-Lying Shoulder Clock",
+  "description": "Lie on the right side with knees bent and the right arm long. Imagine a clock on the left shoulder. Trace a circle toward the ear, forward, down toward the hip and back.",
+  "fps": 24,
+  "duration_s": 9,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "feldenkrais",
+    "side-lying",
+    "scapula",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "front",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "trapezius_upper_L",
+      "serratus_L"
+    ],
+    "secondary": [
+      "latissimus_L",
+      "deltoid_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Up and forward",
+      "cue": "Glide the left shoulder from the ear toward the front of the chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 51.21,
+        "shoulder_abduction_L": -16.05,
+        "elbow_flexion_L": 74.29,
+        "forearm_pronation_L": 22.41,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": 21,
+        "scapula_upward_rotation_L": 15,
+        "shoulder_external_rotation_L": -69.14,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -2.95
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Up and forward",
+      "cue": "Glide the left shoulder from the ear toward the front of the chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 49.42,
+        "shoulder_abduction_L": -17.36,
+        "elbow_flexion_L": 77.27,
+        "forearm_pronation_L": 22.67,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": 19,
+        "clavicle_protraction_L": 9,
+        "scapula_protraction_L": 6.5,
+        "scapula_upward_rotation_L": 13.7,
+        "shoulder_external_rotation_L": -71.19,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -2.51
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Up and forward",
+      "cue": "Glide the left shoulder from the ear toward the front of the chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 49.19,
+        "shoulder_abduction_L": -20.11,
+        "elbow_flexion_L": 78.77,
+        "forearm_pronation_L": 22.74,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": 13.5,
+        "clavicle_protraction_L": 15.6,
+        "scapula_protraction_L": 11.3,
+        "scapula_upward_rotation_L": 10,
+        "shoulder_external_rotation_L": -71.52,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -2.5
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Forward and down",
+      "cue": "Let the shoulder arc down toward the hip. Keep the elbow soft.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 50.61,
+        "shoulder_abduction_L": -23.54,
+        "elbow_flexion_L": 78.12,
+        "forearm_pronation_L": 22.58,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": 6,
+        "clavicle_protraction_L": 18,
+        "scapula_protraction_L": 13,
+        "scapula_upward_rotation_L": 5,
+        "shoulder_external_rotation_L": -69.85,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -2.96
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L"
+        ],
+        "secondary": [
+          "latissimus_L"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Forward and down",
+      "cue": "Let the shoulder arc down toward the hip. Keep the elbow soft.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 53.33,
+        "shoulder_abduction_L": -26.35,
+        "elbow_flexion_L": 75.65,
+        "forearm_pronation_L": 22.22,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": -1.5,
+        "clavicle_protraction_L": 15.6,
+        "scapula_protraction_L": 11.3,
+        "shoulder_external_rotation_L": -66.66,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -3.76
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L"
+        ],
+        "secondary": [
+          "latissimus_L"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Forward and down",
+      "cue": "Let the shoulder arc down toward the hip. Keep the elbow soft.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 56.73,
+        "shoulder_abduction_L": -27.19,
+        "elbow_flexion_L": 72.35,
+        "forearm_pronation_L": 21.74,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": -7,
+        "clavicle_protraction_L": 9,
+        "scapula_protraction_L": 6.5,
+        "scapula_upward_rotation_L": -3.7,
+        "shoulder_external_rotation_L": -63.17,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -4.6
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L"
+        ],
+        "secondary": [
+          "latissimus_L"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Down and back",
+      "cue": "Continue the circle behind you with the knees stacked.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 59.54,
+        "shoulder_abduction_L": -25.71,
+        "elbow_flexion_L": 69.45,
+        "forearm_pronation_L": 21.34,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": -9,
+        "scapula_upward_rotation_L": -5,
+        "shoulder_external_rotation_L": -60.83,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -5.14
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Down and back",
+      "cue": "Continue the circle behind you with the knees stacked.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 60.64,
+        "shoulder_abduction_L": -22.84,
+        "elbow_flexion_L": 67.84,
+        "forearm_pronation_L": 21.17,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": -7,
+        "clavicle_protraction_L": -9,
+        "scapula_protraction_L": -6.5,
+        "scapula_upward_rotation_L": -3.7,
+        "shoulder_external_rotation_L": -60.02,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -5.29
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Down and back",
+      "cue": "Continue the circle behind you with the knees stacked.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 60.15,
+        "shoulder_abduction_L": -19.85,
+        "elbow_flexion_L": 67.56,
+        "forearm_pronation_L": 21.28,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": -1.5,
+        "clavicle_protraction_L": -15.6,
+        "scapula_protraction_L": -11.3,
+        "shoulder_external_rotation_L": -60.38,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -5.17
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 6.75,
+      "label": "Back and up",
+      "cue": "Bring the shoulder back toward the ear to complete the circle.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 58.75,
+        "shoulder_abduction_L": -17.6,
+        "elbow_flexion_L": 68.07,
+        "forearm_pronation_L": 21.63,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": 6,
+        "clavicle_protraction_L": -18,
+        "scapula_protraction_L": -13,
+        "scapula_upward_rotation_L": 5,
+        "shoulder_external_rotation_L": -61.59,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -4.87
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Back and up",
+      "cue": "Bring the shoulder back toward the ear to complete the circle.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 56.59,
+        "shoulder_abduction_L": -16.49,
+        "elbow_flexion_L": 69.12,
+        "forearm_pronation_L": 21.68,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": 13.5,
+        "clavicle_protraction_L": -15.6,
+        "scapula_protraction_L": -11.3,
+        "scapula_upward_rotation_L": 10,
+        "shoulder_external_rotation_L": -63.54,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -4.32
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 8.25,
+      "label": "Back and up",
+      "cue": "Bring the shoulder back toward the ear to complete the circle.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 53.9,
+        "shoulder_abduction_L": -15.95,
+        "elbow_flexion_L": 71.19,
+        "forearm_pronation_L": 22.02,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": 19,
+        "clavicle_protraction_L": -9,
+        "scapula_protraction_L": -6.5,
+        "scapula_upward_rotation_L": 13.7,
+        "shoulder_external_rotation_L": -66.27,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -3.63
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 9,
+      "label": "Back and up",
+      "cue": "Bring the shoulder back toward the ear to complete the circle.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2.55,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 169,
+        "shoulder_abduction_R": -8,
+        "shoulder_external_rotation_R": 18,
+        "elbow_flexion_R": 5,
+        "shoulder_flexion_L": 51.21,
+        "shoulder_abduction_L": -16.05,
+        "elbow_flexion_L": 74.29,
+        "forearm_pronation_L": 22.41,
+        "hip_abduction_L": -6,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -25,
+        "neck_lateral_flexion_left": -29.5,
+        "hip_external_rotation_L": 7,
+        "clavicle_elevation_L": 21,
+        "scapula_upward_rotation_L": 15,
+        "shoulder_external_rotation_L": -69.14,
+        "forearm_pronation_R": 72,
+        "hip_external_rotation_R": -5,
+        "wrist_flexion_L": -2.95
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    }
+  ]
+}

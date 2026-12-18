@@ -1,0 +1,255 @@
+{
+  "id": "oblique-sit-with-reach",
+  "name": "Oblique Sit with Reach",
+  "description": "Sit on the right hip with the right leg folded and the left foot flat. Support the trunk on the right palm as the left arm reaches forward.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "sit_bones",
+    "hand_R",
+    "foot_L"
+  ],
+  "category": "locomotion",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "shoulder",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "dns",
+    "oblique-sitting",
+    "weight-shift",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "serratus_R",
+      "obliques_R",
+      "obliques_L"
+    ],
+    "secondary": [
+      "triceps_R",
+      "deltoid_L",
+      "gluteus_medius_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Side support",
+      "cue": "Press through the right palm, folded right leg and left foot.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 45,
+        "hip_flexion_R": 70,
+        "hip_abduction_R": -20.35,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_R": -25,
+        "hip_external_rotation_R": 40.65,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 92,
+        "hip_abduction_L": 52,
+        "knee_flexion_L": 96,
+        "hip_external_rotation_L": 8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": 61,
+        "elbow_flexion_R": 3,
+        "shoulder_flexion_L": 42,
+        "shoulder_abduction_L": 17,
+        "elbow_flexion_L": 64,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 41
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 0.875,
+      "label": "Reach",
+      "cue": "Reach the left hand forward as the ribs turn to the right.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 45,
+        "hip_flexion_R": 70,
+        "hip_abduction_R": -20.35,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_R": -25,
+        "hip_external_rotation_R": 40.65,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 92,
+        "hip_abduction_L": 52,
+        "knee_flexion_L": 96,
+        "hip_external_rotation_L": 8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": 61,
+        "elbow_flexion_R": 3,
+        "shoulder_flexion_L": 42,
+        "shoulder_abduction_L": 17,
+        "elbow_flexion_L": 64,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 41
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R",
+          "obliques_L"
+        ],
+        "secondary": [
+          "triceps_R",
+          "deltoid_L",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Stay tall",
+      "cue": "Keep the neck long as pressure moves toward the right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 45,
+        "hip_flexion_R": 70,
+        "hip_abduction_R": -20.35,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_R": -25,
+        "hip_external_rotation_R": 40.65,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 92,
+        "hip_abduction_L": 52,
+        "knee_flexion_L": 96,
+        "hip_external_rotation_L": 8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": 61,
+        "elbow_flexion_R": 3,
+        "shoulder_flexion_L": 92,
+        "shoulder_abduction_L": -8,
+        "elbow_flexion_L": 9,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 41,
+        "spine_flexion": 12,
+        "thoracic_rotation_left": -25,
+        "neck_rotation_left": -9,
+        "clavicle_protraction_L": 12,
+        "scapula_protraction_L": 9
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R",
+          "obliques_L"
+        ],
+        "secondary": [
+          "triceps_R",
+          "deltoid_L",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 3.875,
+      "label": "Return",
+      "cue": "Draw the left arm in and settle back onto the right hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 45,
+        "hip_flexion_R": 70,
+        "hip_abduction_R": -20.35,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_R": -25,
+        "hip_external_rotation_R": 40.65,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 92,
+        "hip_abduction_L": 52,
+        "knee_flexion_L": 96,
+        "hip_external_rotation_L": 8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": 61,
+        "elbow_flexion_R": 3,
+        "shoulder_flexion_L": 92,
+        "shoulder_abduction_L": -8,
+        "elbow_flexion_L": 9,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 41,
+        "spine_flexion": 12,
+        "thoracic_rotation_left": -25,
+        "neck_rotation_left": -9,
+        "clavicle_protraction_L": 12,
+        "scapula_protraction_L": 9
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Return",
+      "cue": "Settle back onto the right hip with the left foot planted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 45,
+        "hip_flexion_R": 70,
+        "hip_abduction_R": -20.35,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_R": -25,
+        "hip_external_rotation_R": 40.65,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 92,
+        "hip_abduction_L": 52,
+        "knee_flexion_L": 96,
+        "hip_external_rotation_L": 8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_R": 46,
+        "shoulder_abduction_R": 61,
+        "elbow_flexion_R": 3,
+        "shoulder_flexion_L": 42,
+        "shoulder_abduction_L": 17,
+        "elbow_flexion_L": 64,
+        "shoulder_external_rotation_L": 4,
+        "forearm_pronation_L": 41
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_R",
+          "obliques_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "gluteus_medius_R"
+        ]
+      }
+    }
+  ]
+}
