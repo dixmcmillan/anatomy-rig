@@ -112,6 +112,11 @@ progress("supine-march", "supine-single-leg-stretch", "Extend one leg as the oth
 prepare("glute-bridge", "bridge-march", "Practice lifting the hips with both feet planted.");
 prepare("kneeling-forearm-plank", "push-up", "Practice holding the trunk steady during hand support.");
 prepare("quadruped-knee-hover", "crawl-in-place", "Hold both knees just off the floor before lifting opposite limbs.");
+prepare("quadruped-knee-hover", "beast-to-loaded-beast", "Practice hovering on hands and toes before shifting the hips back.");
+prepare("beast-to-loaded-beast", "bear-sit-through", "Practice shifting weight in a hover before lifting the opposite hand and foot.");
+prepare("glute-bridge", "crab-reach", "Practice lifting the hips through both feet before adding a reach and a turn.");
+prepare("scapular-pull-up", "pull-up", "Practice starting the pull from the shoulder blades with straight elbows.");
+prepare("seated-scapular-depression", "tuck-l-sit", "Practice drawing the shoulder blade down before supporting the body on both hands.");
 prepare("kickstand-hip-hinge", "barbell-romanian-deadlift", "Learn the hinge with a staggered stance before adding a barbell.");
 prepare("exaggerated-heel-strike", "controlled-foot-rollover", "Practice landing on the heel before rolling onto the forefoot.");
 prepare("controlled-foot-rollover", "walk-in-place", "Follow the change in foot contact through a full step.");
@@ -189,6 +194,8 @@ pair("eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "
 pair("half-kneeling-ball-twist-press", "half-kneeling-band-press-hold", "Explore rotation and resistance to rotation from half kneeling.");
 pair("push-up", "trx-suspension-row", "Pair a horizontal push with a horizontal pull.");
 pair("pull-up", "overhead-press", "Pair an overhead pull with an overhead press.");
+pair("push-up", "pike-push-up", "Compare lowering the chest from a plank with lowering the head from a pike.");
+pair("bear-sit-through", "crab-reach", "Compare turning under the trunk in a bear hover with opening the chest from crab.");
 pair("suspension-lat-pull", "quadruped-overhead-band-row", "Compare upright and quadruped pulling positions.");
 pair("controlled-foot-rollover", "terminal-stance-heel-rise", "Isolate the heel rise at the end of the rollover.");
 pair("high-knee-march", "march-with-opposite-arm-swing", "Compare a high knee lift and pause with a lower lift timed to the opposite arm.");

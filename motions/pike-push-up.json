@@ -1,0 +1,171 @@
+{
+  "id": "pike-push-up",
+  "name": "Pike Push-Up",
+  "description": "Lower the head forward and down from an inverted V. Press through the hands to return to the pike.",
+  "fps": 24,
+  "duration_s": 4.25,
+  "loop": true,
+  "ground_contact": "hands_and_feet",
+  "category": "strength",
+  "equipment": ["bodyweight", "floor"],
+  "focus": ["upper_push", "shoulder", "core"],
+  "difficulty": "advanced",
+  "tags": ["push-up", "pike", "overhead-press"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+    "secondary": ["serratus_L", "serratus_R", "abdominals", "trapezius_upper_L", "trapezius_upper_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lower",
+      "cue": "Bend the elbows and take the head forward of the hands.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 105.0,
+        "lumbar_flexion": 37.0,
+        "thoracic_flexion": 10.0,
+        "neck_flexion": -4.0,
+        "hip_flexion_L": 87.0,
+        "hip_flexion_R": 87.0,
+        "knee_flexion_L": 6.0,
+        "knee_flexion_R": 6.0,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 168.671,
+        "shoulder_flexion_R": 168.671,
+        "shoulder_abduction_L": -4.0,
+        "shoulder_abduction_R": -4.0,
+        "scapula_protraction_L": 6.0,
+        "scapula_protraction_R": 6.0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals", "trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 1.92,
+      "label": "Hover",
+      "cue": "Pause with the head just above the floor and the hips high.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 105.0,
+        "lumbar_flexion": 31.0,
+        "thoracic_flexion": 12.0,
+        "neck_flexion": -4.0,
+        "hip_flexion_L": 62.0,
+        "hip_flexion_R": 62.0,
+        "knee_flexion_L": 6.0,
+        "knee_flexion_R": 6.0,
+        "ankle_dorsiflexion_L": 40.0,
+        "ankle_dorsiflexion_R": 40.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 120.0,
+        "shoulder_flexion_R": 120.0,
+        "shoulder_abduction_L": -4.0,
+        "shoulder_abduction_R": -4.0,
+        "scapula_protraction_L": 6.0,
+        "scapula_protraction_R": 6.0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals", "trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 2.33,
+      "label": "Press",
+      "cue": "Push through both palms to lift the head back between the arms.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 105.0,
+        "lumbar_flexion": 31.0,
+        "thoracic_flexion": 12.0,
+        "neck_flexion": -4.0,
+        "hip_flexion_L": 62.0,
+        "hip_flexion_R": 62.0,
+        "knee_flexion_L": 6.0,
+        "knee_flexion_R": 6.0,
+        "ankle_dorsiflexion_L": 40.0,
+        "ankle_dorsiflexion_R": 40.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 120.0,
+        "shoulder_flexion_R": 120.0,
+        "shoulder_abduction_L": -4.0,
+        "shoulder_abduction_R": -4.0,
+        "scapula_protraction_L": 6.0,
+        "scapula_protraction_R": 6.0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals", "trapezius_upper_L", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 3.83,
+      "label": "Pike",
+      "cue": "Reach the hips up with the arms long.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 105.0,
+        "lumbar_flexion": 37.0,
+        "thoracic_flexion": 10.0,
+        "neck_flexion": -4.0,
+        "hip_flexion_L": 87.0,
+        "hip_flexion_R": 87.0,
+        "knee_flexion_L": 6.0,
+        "knee_flexion_R": 6.0,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 168.671,
+        "shoulder_flexion_R": 168.671,
+        "shoulder_abduction_L": -4.0,
+        "shoulder_abduction_R": -4.0,
+        "scapula_protraction_L": 6.0,
+        "scapula_protraction_R": 6.0
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Pike",
+      "cue": "Keep the hands and forefeet in place.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 105.0,
+        "lumbar_flexion": 37.0,
+        "thoracic_flexion": 10.0,
+        "neck_flexion": -4.0,
+        "hip_flexion_L": 87.0,
+        "hip_flexion_R": 87.0,
+        "knee_flexion_L": 6.0,
+        "knee_flexion_R": 6.0,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 168.671,
+        "shoulder_flexion_R": 168.671,
+        "shoulder_abduction_L": -4.0,
+        "shoulder_abduction_R": -4.0,
+        "scapula_protraction_L": 6.0,
+        "scapula_protraction_R": 6.0
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R", "abdominals"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "id": "tuck-l-sit",
+  "name": "Tuck L-Sit on Blocks",
+  "description": "Support the body on two blocks, starting with the heels down. Draw both knees up, hold the tuck and return the heels to the floor.",
+  "fps": 24,
+  "duration_s": 5.25,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "block_l",
+      "kind": "yoga_block",
+      "position_m": [0.24, -0.08, 0],
+      "size_m": [0.14, 0.25, 0.19]
+    },
+    {
+      "id": "block_r",
+      "kind": "yoga_block",
+      "position_m": [-0.24, -0.08, 0],
+      "size_m": [0.14, 0.25, 0.19]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "block_l",
+      "contact": "palm",
+      "offset_m": [0, 0.07, 0]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "block_r",
+      "contact": "palm",
+      "offset_m": [0, 0.07, 0]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "yoga_block"],
+  "focus": ["core", "shoulder", "upper_push"],
+  "difficulty": "advanced",
+  "tags": ["l-sit", "tuck", "straight-arm-support", "isometric"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["abdominals", "triceps_L", "triceps_R"],
+    "secondary": ["obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Press down on the blocks and lift both heels together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -14.0,
+        "lumbar_flexion": 20.0,
+        "thoracic_flexion": 12.0,
+        "neck_flexion": -7.0,
+        "hip_flexion_L": 90.56,
+        "hip_flexion_R": 90.56,
+        "knee_flexion_L": 46.0,
+        "knee_flexion_R": 46.0,
+        "ankle_dorsiflexion_L": -2.0,
+        "ankle_dorsiflexion_R": -2.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 23.0,
+        "shoulder_flexion_R": 23.0,
+        "shoulder_abduction_L": -2.0,
+        "shoulder_abduction_R": -2.0,
+        "clavicle_elevation_L": 5.0,
+        "clavicle_elevation_R": 5.0,
+        "scapula_protraction_L": 9.0,
+        "scapula_protraction_R": 9.0,
+        "forearm_pronation_L": 85.0,
+        "forearm_pronation_R": 85.0,
+        "wrist_flexion_L": -84.0,
+        "wrist_flexion_R": -84.0
+      },
+      "pelvis_offset_m": [0, 0.13, -0.78],
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["abdominals", "forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Tuck",
+      "cue": "Draw the knees toward the chest as the feet come in.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -14.0,
+        "lumbar_flexion": 20.0,
+        "thoracic_flexion": 12.0,
+        "neck_flexion": -7.0,
+        "hip_flexion_L": 106.0,
+        "hip_flexion_R": 106.0,
+        "knee_flexion_L": 76.0,
+        "knee_flexion_R": 76.0,
+        "ankle_dorsiflexion_L": -8.0,
+        "ankle_dorsiflexion_R": -8.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 23.0,
+        "shoulder_flexion_R": 23.0,
+        "shoulder_abduction_L": -2.0,
+        "shoulder_abduction_R": -2.0,
+        "clavicle_elevation_L": -4.0,
+        "clavicle_elevation_R": -4.0,
+        "scapula_protraction_L": 9.0,
+        "scapula_protraction_R": 9.0,
+        "forearm_pronation_L": 85.0,
+        "forearm_pronation_R": 85.0,
+        "wrist_flexion_L": -84.0,
+        "wrist_flexion_R": -84.0
+      },
+      "pelvis_offset_m": [0, 0.13, -0.78],
+      "active_muscles": {
+        "primary": ["abdominals", "triceps_L", "triceps_R"],
+        "secondary": ["obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1.58,
+      "label": "Hold",
+      "cue": "Keep the arms long and the hips and feet above the floor.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -14.0,
+        "lumbar_flexion": 20.0,
+        "thoracic_flexion": 12.0,
+        "neck_flexion": -7.0,
+        "hip_flexion_L": 118.0,
+        "hip_flexion_R": 118.0,
+        "knee_flexion_L": 110.0,
+        "knee_flexion_R": 110.0,
+        "ankle_dorsiflexion_L": -14.0,
+        "ankle_dorsiflexion_R": -14.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 23.0,
+        "shoulder_flexion_R": 23.0,
+        "shoulder_abduction_L": -2.0,
+        "shoulder_abduction_R": -2.0,
+        "clavicle_elevation_L": -9.0,
+        "clavicle_elevation_R": -9.0,
+        "scapula_protraction_L": 9.0,
+        "scapula_protraction_R": 9.0,
+        "forearm_pronation_L": 85.0,
+        "forearm_pronation_R": 85.0,
+        "wrist_flexion_L": -84.0,
+        "wrist_flexion_R": -84.0
+      },
+      "pelvis_offset_m": [0, 0.13, -0.78],
+      "active_muscles": {
+        "primary": ["abdominals", "triceps_L", "triceps_R"],
+        "secondary": ["obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 3.58,
+      "label": "Lower",
+      "cue": "Ease the knees forward while maintaining pressure on both blocks.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -14.0,
+        "lumbar_flexion": 20.0,
+        "thoracic_flexion": 12.0,
+        "neck_flexion": -7.0,
+        "hip_flexion_L": 118.0,
+        "hip_flexion_R": 118.0,
+        "knee_flexion_L": 110.0,
+        "knee_flexion_R": 110.0,
+        "ankle_dorsiflexion_L": -14.0,
+        "ankle_dorsiflexion_R": -14.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 23.0,
+        "shoulder_flexion_R": 23.0,
+        "shoulder_abduction_L": -2.0,
+        "shoulder_abduction_R": -2.0,
+        "clavicle_elevation_L": -9.0,
+        "clavicle_elevation_R": -9.0,
+        "scapula_protraction_L": 9.0,
+        "scapula_protraction_R": 9.0,
+        "forearm_pronation_L": 85.0,
+        "forearm_pronation_R": 85.0,
+        "wrist_flexion_L": -84.0,
+        "wrist_flexion_R": -84.0
+      },
+      "pelvis_offset_m": [0, 0.13, -0.78],
+      "active_muscles": {
+        "primary": ["abdominals", "triceps_L", "triceps_R"],
+        "secondary": ["obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 4.42,
+      "label": "Lower",
+      "cue": "Reach the heels forward and lower them together.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -14.0,
+        "lumbar_flexion": 20.0,
+        "thoracic_flexion": 12.0,
+        "neck_flexion": -7.0,
+        "hip_flexion_L": 106.0,
+        "hip_flexion_R": 106.0,
+        "knee_flexion_L": 76.0,
+        "knee_flexion_R": 76.0,
+        "ankle_dorsiflexion_L": -8.0,
+        "ankle_dorsiflexion_R": -8.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 23.0,
+        "shoulder_flexion_R": 23.0,
+        "shoulder_abduction_L": -2.0,
+        "shoulder_abduction_R": -2.0,
+        "clavicle_elevation_L": -4.0,
+        "clavicle_elevation_R": -4.0,
+        "scapula_protraction_L": 9.0,
+        "scapula_protraction_R": 9.0,
+        "forearm_pronation_L": 85.0,
+        "forearm_pronation_R": 85.0,
+        "wrist_flexion_L": -84.0,
+        "wrist_flexion_R": -84.0
+      },
+      "pelvis_offset_m": [0, 0.13, -0.78],
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["abdominals", "forearm_flexors_L", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Reset",
+      "cue": "Rest the heels lightly with the hands beside the hips.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -14.0,
+        "lumbar_flexion": 20.0,
+        "thoracic_flexion": 12.0,
+        "neck_flexion": -7.0,
+        "hip_flexion_L": 90.56,
+        "hip_flexion_R": 90.56,
+        "knee_flexion_L": 46.0,
+        "knee_flexion_R": 46.0,
+        "ankle_dorsiflexion_L": -2.0,
+        "ankle_dorsiflexion_R": -2.0,
+        "tibial_external_rotation_L": 0.0,
+        "tibial_external_rotation_R": 0.0,
+        "shoulder_flexion_L": 23.0,
+        "shoulder_flexion_R": 23.0,
+        "shoulder_abduction_L": -2.0,
+        "shoulder_abduction_R": -2.0,
+        "clavicle_elevation_L": 5.0,
+        "clavicle_elevation_R": 5.0,
+        "scapula_protraction_L": 9.0,
+        "scapula_protraction_R": 9.0,
+        "forearm_pronation_L": 85.0,
+        "forearm_pronation_R": 85.0,
+        "wrist_flexion_L": -84.0,
+        "wrist_flexion_R": -84.0
+      },
+      "pelvis_offset_m": [0, 0.13, -0.78],
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R", "latissimus_L", "latissimus_R"],
+        "secondary": ["abdominals", "forearm_flexors_L", "forearm_flexors_R"]
+      }
+    }
+  ]
+}
