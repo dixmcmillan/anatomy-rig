@@ -1,0 +1,155 @@
+{
+  "id": "bent-knee-fallout",
+  "name": "Bent Knee Fallout",
+  "description": "Lie with both feet flat and knees pointing up. Open the right knee without tipping the pelvis.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "side_right",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R",
+      "gluteus_medius_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Open",
+      "cue": "Open the right knee without tipping the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Close",
+      "cue": "Guide the knee back over the foot.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 38,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 27,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -31,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hip_external_rotation_R": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Lie with both feet flat and knees pointing up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    }
+  ]
+}

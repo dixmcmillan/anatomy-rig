@@ -1,0 +1,166 @@
+{
+  "id": "seated-sciatic-head-and-knee-slider",
+  "name": "Seated Sciatic Head and Knee Slider",
+  "description": "Sit near the edge and let the chin dip. Lift the gaze as the right knee opens, keeping the ankle quiet. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "sciatic",
+    "seated",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R",
+      "hamstrings_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift gaze",
+      "cue": "Lift the gaze as the right knee opens, keeping the ankle quiet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 83,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -9,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "neck_flexion": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower gaze",
+      "cue": "Bend the knee as the chin dips again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 30,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -9,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "neck_flexion": -10
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Sit near the edge and let the chin dip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 83,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -9,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "neck_flexion": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

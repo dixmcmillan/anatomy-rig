@@ -1,0 +1,115 @@
+{
+  "id": "radial-nerve-behind-the-hip-glide",
+  "name": "Radial Nerve Behind the Hip Glide",
+  "description": "Start with the right palm up as if holding a coin. Sweep the hand behind the hip and turn the palm as if dropping the coin. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "radial",
+    "standing",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_R",
+      "biceps_R"
+    ],
+    "secondary": [
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Sweep the hand behind the hip and turn the palm as if dropping the coin.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 86,
+        "shoulder_flexion_R": 10,
+        "forearm_pronation_R": -70
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Bring the hand forward and turn the palm up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 12,
+        "shoulder_flexion_R": -23,
+        "shoulder_external_rotation_R": -25,
+        "forearm_pronation_R": 61,
+        "wrist_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Start with the right palm up as if holding a coin.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 16,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 86,
+        "shoulder_flexion_R": 10,
+        "forearm_pronation_R": -70
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "lateral-step-up",
+  "name": "Lateral Step Up",
+  "description": "Place the left foot on the step with the right beside it. Push through the left leg and lift the right knee.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "box",
+      "kind": "box",
+      "position_m": [
+        0.07,
+        -0.145,
+        0
+      ],
+      "size_m": [
+        0.27,
+        0.5,
+        0.125
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "foot_L",
+      "surface": "box",
+      "contact": "sole"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "box"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "step",
+    "lateral"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "gluteus_maximus_L"
+    ],
+    "secondary": [
+      "gluteus_medius_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Step up",
+      "cue": "Push through the left leg and lift the right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 15,
+        "hip_flexion_L": 58,
+        "knee_flexion_L": 61.5,
+        "ankle_dorsiflexion_L": 18.5,
+        "neck_flexion": -10,
+        "shoulder_flexion_L": 36,
+        "shoulder_flexion_R": 36,
+        "hip_flexion_R": 29,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": -5
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower",
+      "cue": "Lower the right foot beside the step.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "hip_flexion_L": 5,
+        "knee_flexion_L": 9,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 26,
+        "knee_flexion_R": 43,
+        "ankle_dorsiflexion_R": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Place the left foot on the step with the right beside it.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 15,
+        "hip_flexion_L": 58,
+        "knee_flexion_L": 61.5,
+        "ankle_dorsiflexion_L": 18.5,
+        "neck_flexion": -10,
+        "shoulder_flexion_L": 36,
+        "shoulder_flexion_R": 36,
+        "hip_flexion_R": 29,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": -5
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L"
+        ]
+      }
+    }
+  ]
+}

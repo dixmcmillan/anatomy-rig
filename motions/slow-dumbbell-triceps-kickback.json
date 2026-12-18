@@ -1,0 +1,147 @@
+{
+  "id": "slow-dumbbell-triceps-kickback",
+  "name": "Slow Dumbbell Triceps Kickback",
+  "description": "Hinge forward with the right elbow drawn behind the ribs. Straighten the arm without swinging the shoulder.",
+  "fps": 24,
+  "duration_s": 5.5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "dumbbell"
+  ],
+  "focus": [
+    "upper_push"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "triceps",
+    "eccentric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_R"
+    ],
+    "secondary": [
+      "erector_spinae",
+      "forearm_flexors_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Extend",
+      "cue": "Straighten the arm without swinging the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 92,
+        "pelvis_anterior_tilt": 52,
+        "neck_flexion": -23,
+        "hip_flexion_L": 65,
+        "hip_flexion_R": 65,
+        "knee_flexion_L": 22,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_L": 9,
+        "ankle_dorsiflexion_R": 9,
+        "shoulder_flexion_R": -38,
+        "shoulder_flexion_L": 58,
+        "hand_grip_R": 76
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "erector_spinae",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Bend",
+      "cue": "Bend the elbow slowly, keeping the upper arm steady.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 52,
+        "neck_flexion": -23,
+        "hip_flexion_L": 65,
+        "hip_flexion_R": 65,
+        "knee_flexion_L": 22,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_L": 9,
+        "ankle_dorsiflexion_R": 9,
+        "shoulder_flexion_R": -38,
+        "shoulder_flexion_L": 58,
+        "hand_grip_R": 76
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "erector_spinae",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Hinge forward with the right elbow drawn behind the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 92,
+        "pelvis_anterior_tilt": 52,
+        "neck_flexion": -23,
+        "hip_flexion_L": 65,
+        "hip_flexion_R": 65,
+        "knee_flexion_L": 22,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_L": 9,
+        "ankle_dorsiflexion_R": 9,
+        "shoulder_flexion_R": -38,
+        "shoulder_flexion_L": 58,
+        "hand_grip_R": 76
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "erector_spinae",
+          "forearm_flexors_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ]
+}

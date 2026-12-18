@@ -1,0 +1,154 @@
+{
+  "id": "single-leg-calf-isometric",
+  "name": "Single Leg Calf Isometric",
+  "description": "Stand over the right foot with the left foot clear. Rise onto the forefoot and pause at mid height.",
+  "fps": 24,
+  "duration_s": 9,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "achilles",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "gluteus_medius_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Rise onto the forefoot and pause at mid height.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 20,
+        "knee_flexion_L": 74,
+        "ankle_dorsiflexion_L": 1,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 3,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Stay over the base of the big toe and keep the heel still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 20,
+        "knee_flexion_L": 74,
+        "ankle_dorsiflexion_L": 1,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 3,
+        "foot_roll_R": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Lower",
+      "cue": "Ease the heel down without shifting sideways.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 20,
+        "knee_flexion_L": 74,
+        "ankle_dorsiflexion_L": 1,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 3,
+        "foot_roll_R": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 9,
+      "label": "Reset",
+      "cue": "Stand over the right foot with the left foot clear.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 20,
+        "knee_flexion_L": 74,
+        "ankle_dorsiflexion_L": 1,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 3,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "gluteus_medius_R"
+        ]
+      }
+    }
+  ]
+}

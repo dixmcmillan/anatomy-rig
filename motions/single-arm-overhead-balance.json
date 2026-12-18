@@ -1,0 +1,183 @@
+{
+  "id": "single-arm-overhead-balance",
+  "name": "Single Arm Overhead Balance",
+  "description": "Hold a weight above the right shoulder while balancing on the right foot. Lift the left knee without tilting toward the weight.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "dumbbell"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-lateral-flexion",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "abdominals"
+    ],
+    "secondary": [
+      "deltoid_R",
+      "gluteus_medius_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "March",
+      "cue": "Lift the left knee without tilting toward the weight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 32,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 7,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 157,
+        "shoulder_external_rotation_R": 6,
+        "forearm_pronation_R": 12,
+        "hand_grip_R": 77,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 32,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 7,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 157,
+        "shoulder_external_rotation_R": 6,
+        "forearm_pronation_R": 12,
+        "hand_grip_R": 77,
+        "hip_flexion_L": 73,
+        "knee_flexion_L": 88,
+        "ankle_dorsiflexion_L": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Lower",
+      "cue": "Lower the knee to a hover with the arm still overhead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 32,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 7,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 157,
+        "shoulder_external_rotation_R": 6,
+        "forearm_pronation_R": 12,
+        "hand_grip_R": 77,
+        "hip_flexion_L": 73,
+        "knee_flexion_L": 88,
+        "ankle_dorsiflexion_L": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Hold a weight above the right shoulder while balancing on the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 32,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 7,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_R": 157,
+        "shoulder_external_rotation_R": 6,
+        "forearm_pronation_R": 12,
+        "hand_grip_R": 77,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_medius_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "seated-elbow-bend-and-straighten",
+  "name": "Seated Elbow Bend and Straighten",
+  "description": "Let the right arm hang beside the bench. Bring the thumb toward the shoulder without moving the elbow forward.",
+  "fps": 24,
+  "duration_s": 3.0,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "elbow",
+    "mobility",
+    "seated"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "biceps_R",
+      "triceps_R"
+    ],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Bend",
+      "cue": "Bring the thumb toward the shoulder without moving the elbow forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 2,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Straighten",
+      "cue": "Lower the hand to straighten the arm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 2,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 125
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Reset",
+      "cue": "Let the right arm hang beside the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 2,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 9
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "triceps_R"
+        ]
+      }
+    }
+  ]
+}

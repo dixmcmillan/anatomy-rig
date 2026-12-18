@@ -1,0 +1,158 @@
+{
+  "id": "banded-external-rotation-hold",
+  "name": "Banded External Rotation Hold",
+  "description": "Hold a band between the hands with elbows tucked. Separate the hands by rotating the upper arms outward.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "resistance_band"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "rotator-cuff",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L",
+      "deltoid_R"
+    ],
+    "secondary": [
+      "biceps_L",
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Rotate out",
+      "cue": "Separate the hands by rotating the upper arms outward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_external_rotation_L": 0,
+        "shoulder_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Hold the band open with level forearms and quiet wrists.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_external_rotation_L": 37,
+        "shoulder_external_rotation_R": 37
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Unwind",
+      "cue": "Bring the hands in slowly without rounding the back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_external_rotation_L": 37,
+        "shoulder_external_rotation_R": 37
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Hold a band between the hands with elbows tucked.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 90,
+        "elbow_flexion_R": 90,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_external_rotation_L": 0,
+        "shoulder_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "between_hands"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "id": "half-kneeling-anti-rotation-row",
+  "name": "Half Kneeling Anti Rotation Row",
+  "description": "Kneel on the right shin facing the anchor. Row the right hand toward the waist while keeping both shoulders square.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "shin_R"
+  ],
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -0.46,
+        -1.15,
+        0
+      ],
+      "size_m": [
+        0.03,
+        0.03,
+        0.86
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "pole",
+    "resistance_band"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-rotation",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "latissimus_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Row",
+      "cue": "Row the right hand toward the waist while keeping both shoulders square.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 15,
+        "hand_grip_R": 76
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": -8,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 96,
+        "hand_grip_R": 76,
+        "scapula_protraction_R": -7
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Reach toward the anchor without letting the ribs turn.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": -8,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 96,
+        "hand_grip_R": 76,
+        "scapula_protraction_R": -7
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Kneel on the right shin facing the anchor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 15,
+        "hand_grip_R": 76
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "biceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ]
+}

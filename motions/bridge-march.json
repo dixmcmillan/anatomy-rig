@@ -1,0 +1,198 @@
+{
+  "id": "bridge-march",
+  "name": "Bridge March",
+  "description": "Begin in a bridge with the hands pointing up. Lift the right foot while keeping both sides of the pelvis high.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_L",
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R",
+      "hamstrings_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Lift the right foot while keeping both sides of the pelvis high.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "hip_flexion_L": 19.5,
+        "hip_flexion_R": 19.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -18,
+        "ankle_dorsiflexion_R": -18,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 30,
+        "lumbar_flexion": -24,
+        "thoracic_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "hamstrings_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "hip_flexion_L": 19.5,
+        "hip_flexion_R": 82,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -18,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 30,
+        "lumbar_flexion": -24,
+        "thoracic_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "hamstrings_L"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Set the foot back down without dropping the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "hip_flexion_L": 19.5,
+        "hip_flexion_R": 82,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 94,
+        "ankle_dorsiflexion_L": -18,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 30,
+        "lumbar_flexion": -24,
+        "thoracic_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "hamstrings_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Begin in a bridge with the hands pointing up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "hip_flexion_L": 19.5,
+        "hip_flexion_R": 19.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -18,
+        "ankle_dorsiflexion_R": -18,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 30,
+        "lumbar_flexion": -24,
+        "thoracic_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "hamstrings_L"
+        ]
+      }
+    }
+  ]
+}

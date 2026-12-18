@@ -1,0 +1,198 @@
+{
+  "id": "long-lever-heel-bridge",
+  "name": "Long Lever Heel Bridge",
+  "description": "Lie with heels well away from the hips and arms pointing up. Dig both heels in and lift the pelvis with a soft bend in the knees.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "posterior_chain",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "hamstrings",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "hamstrings_L",
+      "hamstrings_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Dig both heels in and lift the pelvis with a soft bend in the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 18.6,
+        "hip_flexion_R": 18.6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the pelvis level and maintain pressure through both heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "hip_flexion_L": 1.9,
+        "hip_flexion_R": 1.9,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 30,
+        "lumbar_flexion": -24,
+        "thoracic_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Lower",
+      "cue": "Return the hips to the floor without sliding the heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "hip_flexion_L": 1.9,
+        "hip_flexion_R": 1.9,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 30,
+        "lumbar_flexion": -24,
+        "thoracic_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Lie with heels well away from the hips and arms pointing up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 18.6,
+        "hip_flexion_R": 18.6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

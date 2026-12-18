@@ -1,0 +1,190 @@
+{
+  "id": "quadruped-leg-extension",
+  "name": "Quadruped Leg Extension",
+  "description": "Plant both palms and float the left knee. Reach the left leg back without arching the waist.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_R",
+    "hand_L",
+    "hand_R"
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "quadruped",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals",
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "serratus_L",
+      "gluteus_maximus_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Reach the left leg back without arching the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 102,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -19,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Return",
+      "cue": "Fold the knee back under the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -19,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Plant both palms and float the left knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 102,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    }
+  ]
+}

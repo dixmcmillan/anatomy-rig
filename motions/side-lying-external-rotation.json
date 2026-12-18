@@ -1,0 +1,152 @@
+{
+  "id": "side-lying-external-rotation",
+  "name": "Side Lying External Rotation",
+  "description": "Lie on the right side with the left elbow bent beside the ribs. Turn the left forearm up without rolling the chest back.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "rotator-cuff",
+    "side-lying"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "top",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L"
+    ],
+    "secondary": [
+      "biceps_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Rotate out",
+      "cue": "Turn the left forearm up without rolling the chest back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 6,
+        "shoulder_abduction_L": 5,
+        "elbow_flexion_L": 90,
+        "forearm_pronation_L": 0,
+        "hip_abduction_L": -9,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23,
+        "hip_external_rotation_L": 11,
+        "shoulder_external_rotation_L": -32
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Return",
+      "cue": "Lower the forearm toward the abdomen.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 6,
+        "shoulder_abduction_L": 5,
+        "elbow_flexion_L": 90,
+        "forearm_pronation_L": 0,
+        "hip_abduction_L": -9,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23,
+        "hip_external_rotation_L": 11,
+        "shoulder_external_rotation_L": 42
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Lie on the right side with the left elbow bent beside the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 6,
+        "shoulder_abduction_L": 5,
+        "elbow_flexion_L": 90,
+        "forearm_pronation_L": 0,
+        "hip_abduction_L": -9,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23,
+        "hip_external_rotation_L": 11,
+        "shoulder_external_rotation_L": -32
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_L"
+        ]
+      }
+    }
+  ]
+}

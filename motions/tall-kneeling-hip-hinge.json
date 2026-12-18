@@ -1,0 +1,144 @@
+{
+  "id": "tall-kneeling-hip-hinge",
+  "name": "Tall Kneeling Hip Hinge",
+  "description": "Start tall on both knees. Fold at the hips and send the pelvis toward the heels.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "posterior_chain"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "gluteal",
+    "slow-resistance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "hamstrings_L",
+      "hamstrings_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hinge",
+      "cue": "Fold at the hips and send the pelvis toward the heels.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Extend",
+      "cue": "Press the shins down and extend the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 80,
+        "hip_flexion_R": 80,
+        "knee_flexion_L": 138,
+        "knee_flexion_R": 138,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 15,
+        "pelvis_anterior_tilt": 38,
+        "neck_flexion": -18,
+        "shoulder_flexion_L": 96,
+        "shoulder_flexion_R": 96
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.28,
+        0
+      ]
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Start tall on both knees.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

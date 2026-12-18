@@ -1,0 +1,187 @@
+{
+  "id": "bent-knee-curl-up",
+  "name": "Bent Knee Curl Up",
+  "description": "Lie with the right knee bent and left leg long. Curl the shoulder blades up while reaching past the hips.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Curl",
+      "cue": "Curl the shoulder blades up while reaching past the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -15,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": 0,
+        "shoulder_flexion_R": 0,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -15,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": 0,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Lower the upper back and let the head settle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -15,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": 0,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Lie with the right knee bent and left leg long.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -15,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": 0,
+        "shoulder_flexion_R": 0,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

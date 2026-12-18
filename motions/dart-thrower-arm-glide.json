@@ -1,0 +1,120 @@
+{
+  "id": "dart-thrower-arm-glide",
+  "name": "Dart Thrower Arm Glide",
+  "description": "Form a loose pinch with the right thumb and index finger. Open the elbow toward an imaginary target to the side. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "standing",
+    "pinch",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_R",
+      "biceps_R"
+    ],
+    "secondary": [
+      "forearm_flexors_R",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Open the elbow toward an imaginary target to the side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 113,
+        "shoulder_external_rotation_R": 56,
+        "hand_pinch_R": 72,
+        "wrist_flexion_R": -16
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Bend the elbow and keep the pinch light.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 30,
+        "shoulder_external_rotation_R": 56,
+        "hand_pinch_R": 72,
+        "wrist_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Form a loose pinch with the right thumb and index finger.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 65,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 113,
+        "shoulder_external_rotation_R": 56,
+        "hand_pinch_R": 72,
+        "wrist_flexion_R": -16
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R",
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

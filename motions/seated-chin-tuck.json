@@ -1,0 +1,203 @@
+{
+  "id": "seated-chin-tuck",
+  "name": "Seated Chin Tuck",
+  "description": "Sit upright with the gaze level. Glide the head back while keeping the eyes on the horizon.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "thoracic_spine"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "neck",
+    "cervical",
+    "seated"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": [
+      "trapezius_upper_L",
+      "trapezius_upper_R",
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Draw back",
+      "cue": "Glide the head back while keeping the eyes on the horizon.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "neck_lower_flexion": 7,
+        "neck_upper_flexion": -4,
+        "head_flexion": -3
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "neck_lower_flexion": -13,
+        "neck_upper_flexion": 7,
+        "head_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Ease the head forward without rounding the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "neck_lower_flexion": -13,
+        "neck_upper_flexion": 7,
+        "head_flexion": 6
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Sit upright with the gaze level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "neck_lower_flexion": 7,
+        "neck_upper_flexion": -4,
+        "head_flexion": -3
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "erector_spinae"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "seated-sciatic-slump-slider-with-dorsiflexion",
+  "name": "Seated Sciatic Slump Slider with Dorsiflexion",
+  "description": "Let the upper back round a little and relax the ankle. Lift the head as the knee opens and the toes draw toward the shin. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "knee",
+    "hip",
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "sciatic",
+    "seated",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R",
+      "hamstrings_R"
+    ],
+    "secondary": [
+      "tibialis_anterior_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift gaze",
+      "cue": "Lift the head as the knee opens and the toes draw toward the shin.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 82,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -18,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "thoracic_flexion": 12,
+        "neck_flexion": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower gaze",
+      "cue": "Lower the gaze as the knee bends and the toes point away.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 8,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "thoracic_flexion": 12,
+        "neck_flexion": -19
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Let the upper back round a little and relax the ankle.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 82,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": -18,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "thoracic_flexion": 12,
+        "neck_flexion": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    }
+  ]
+}

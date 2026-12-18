@@ -1,0 +1,174 @@
+{
+  "id": "tandem-stance-head-nod",
+  "name": "Tandem Stance Head Nod",
+  "description": "Stand heel to toe with the right foot forward and look down slightly. Raise the gaze without rocking back.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ],
+    "secondary": [
+      "calves_L",
+      "calves_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Look up",
+      "cue": "Raise the gaze without rocking back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -7.8,
+        "hip_abduction_R": -7.8,
+        "shoulder_abduction_L": 45,
+        "shoulder_abduction_R": 45,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 13,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": -8,
+        "hip_flexion_L": -9,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 14,
+        "neck_flexion": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -7.8,
+        "hip_abduction_R": -7.8,
+        "shoulder_abduction_L": 45,
+        "shoulder_abduction_R": 45,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 13,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": -8,
+        "hip_flexion_L": -9,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 14,
+        "neck_flexion": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Nod",
+      "cue": "Lower the gaze with the feet still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -7.8,
+        "hip_abduction_R": -7.8,
+        "shoulder_abduction_L": 45,
+        "shoulder_abduction_R": 45,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 13,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": -8,
+        "hip_flexion_L": -9,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 14,
+        "neck_flexion": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Stand heel to toe with the right foot forward and look down slightly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -7.8,
+        "hip_abduction_R": -7.8,
+        "shoulder_abduction_L": 45,
+        "shoulder_abduction_R": 45,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 13,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": -8,
+        "hip_flexion_L": -9,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 14,
+        "neck_flexion": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "supine-serratus-punch",
+  "name": "Supine Serratus Punch",
+  "description": "Point both arms at the ceiling with elbows long. Reach higher by sliding the shoulder blades around the ribs.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "serratus",
+    "protraction"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "serratus_L",
+      "serratus_R"
+    ],
+    "secondary": [
+      "deltoid_L",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Reach higher by sliding the shoulder blades around the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "clavicle_protraction_L": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_L": 0,
+        "scapula_protraction_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Settle",
+      "cue": "Set the shoulder blades back down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "clavicle_protraction_L": 15,
+        "clavicle_protraction_R": 15,
+        "scapula_protraction_L": 18,
+        "scapula_protraction_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Point both arms at the ceiling with elbows long.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "clavicle_protraction_L": 0,
+        "clavicle_protraction_R": 0,
+        "scapula_protraction_L": 0,
+        "scapula_protraction_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

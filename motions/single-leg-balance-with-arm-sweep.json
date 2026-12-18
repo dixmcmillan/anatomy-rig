@@ -1,0 +1,161 @@
+{
+  "id": "single-leg-balance-with-arm-sweep",
+  "name": "Single Leg Balance with Arm Sweep",
+  "description": "Hold the left foot just off the floor. Sweep both arms up in a wide arc without leaning.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "calves_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Sweep up",
+      "cue": "Sweep both arms up in a wide arc without leaning.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 141,
+        "shoulder_abduction_R": 141,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Lower the arms and keep the right foot still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 141,
+        "shoulder_abduction_R": 141,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Hold the left foot just off the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

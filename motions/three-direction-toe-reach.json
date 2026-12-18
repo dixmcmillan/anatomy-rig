@@ -1,0 +1,235 @@
+{
+  "id": "three-direction-toe-reach",
+  "name": "Three Direction Toe Reach",
+  "description": "Balance on the right foot and reach the left toes forward, sideways and back.",
+  "fps": 24,
+  "duration_s": 9.0,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "calves_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Forward",
+      "cue": "Reach the left toes forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Center",
+      "cue": "Bend the left knee to clear the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 20,
+        "knee_flexion_L": 10,
+        "ankle_dorsiflexion_L": -21
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Side",
+      "cue": "Open the left leg to the side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Center",
+      "cue": "Return to a quiet hover.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 22,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 0,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -15
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Behind",
+      "cue": "Reach behind without arching the back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Reset",
+      "cue": "Return the foot under the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": -18,
+        "knee_flexion_L": 10,
+        "ankle_dorsiflexion_L": 3
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 9.0,
+      "label": "Reset",
+      "cue": "Stand over the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 28
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    }
+  ]
+}

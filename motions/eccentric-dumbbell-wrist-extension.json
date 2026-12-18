@@ -1,0 +1,173 @@
+{
+  "id": "eccentric-dumbbell-wrist-extension",
+  "name": "Eccentric Dumbbell Wrist Extension",
+  "description": "Hold the weight palm down with the elbow bent. Raise the back of the hand without lifting the elbow.",
+  "fps": 24,
+  "duration_s": 5.5,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "bench",
+    "dumbbell"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "eccentric",
+    "forearm",
+    "seated"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": [
+      "forearm_flexors_R",
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Raise the back of the hand without lifting the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 86,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 76,
+        "wrist_flexion_R": 25
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lower",
+      "cue": "Resist the drop into flexion while keeping the forearm still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 86,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 76,
+        "wrist_flexion_R": -28
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Hold the weight palm down with the elbow bent.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 86,
+        "forearm_pronation_R": 78,
+        "hand_grip_R": 76,
+        "wrist_flexion_R": 25
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ]
+}

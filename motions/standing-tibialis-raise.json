@@ -1,0 +1,151 @@
+{
+  "id": "standing-tibialis-raise",
+  "name": "Standing Tibialis Raise",
+  "description": "Stand tall with the feet parallel. Rock onto the heels and bring both forefeet up.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "standing",
+    "dorsiflexion"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_L",
+      "tibialis_anterior_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Rock onto the heels and bring both forefeet up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_flexion_L": 43,
+        "shoulder_flexion_R": 43,
+        "foot_roll_L": 0,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_flexion_L": 43,
+        "shoulder_flexion_R": 43,
+        "foot_roll_L": -17,
+        "foot_roll_R": -17
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Lower the forefeet quietly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_flexion_L": 43,
+        "shoulder_flexion_R": 43,
+        "foot_roll_L": -17,
+        "foot_roll_R": -17
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Stand tall with the feet parallel.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "shoulder_flexion_L": 43,
+        "shoulder_flexion_R": 43,
+        "foot_roll_L": 0,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    }
+  ]
+}

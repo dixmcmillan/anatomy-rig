@@ -1,0 +1,142 @@
+{
+  "id": "standing-bent-knee-hamstring-hold",
+  "name": "Standing Bent Knee Hamstring Hold",
+  "description": "Balance on the right foot with both thighs vertical. Curl the left heel up until the shin is horizontal.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "posterior_chain",
+    "knee"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "hamstrings",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "hamstrings_L"
+    ],
+    "secondary": [
+      "gluteus_medius_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Curl the left heel up until the shin is horizontal.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 4,
+        "knee_flexion_L": 25,
+        "ankle_dorsiflexion_L": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L"
+        ],
+        "secondary": [
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the left thigh beside the right and the hips level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 4,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L"
+        ],
+        "secondary": [
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Lower",
+      "cue": "Lower the foot slowly without lifting the knee forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 4,
+        "knee_flexion_L": 90,
+        "ankle_dorsiflexion_L": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L"
+        ],
+        "secondary": [
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Balance on the right foot with both thighs vertical.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 4,
+        "knee_flexion_L": 25,
+        "ankle_dorsiflexion_L": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L"
+        ],
+        "secondary": [
+          "gluteus_medius_R"
+        ]
+      }
+    }
+  ]
+}

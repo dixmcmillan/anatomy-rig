@@ -1,0 +1,123 @@
+{
+  "id": "ulnar-nerve-glide-with-head-tilt",
+  "name": "Ulnar Nerve Glide with Head Tilt",
+  "description": "Bring the right hand beside the head and tilt toward it. Keep the arm quiet and gently tip the head to the left. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "ulnar",
+    "standing",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "trapezius_upper_L",
+      "trapezius_upper_R"
+    ],
+    "secondary": [
+      "deltoid_R",
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Keep the arm quiet and gently tip the head to the left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 104,
+        "shoulder_external_rotation_R": 78,
+        "forearm_pronation_R": 54,
+        "wrist_flexion_R": -5,
+        "neck_lateral_flexion_left": -13
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Bring the ear back toward the raised hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 104,
+        "shoulder_external_rotation_R": 78,
+        "forearm_pronation_R": 54,
+        "wrist_flexion_R": -5,
+        "neck_lateral_flexion_left": 9
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Bring the right hand beside the head and tilt toward it.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 72,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 104,
+        "shoulder_external_rotation_R": 78,
+        "forearm_pronation_R": 54,
+        "wrist_flexion_R": -5,
+        "neck_lateral_flexion_left": -13
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

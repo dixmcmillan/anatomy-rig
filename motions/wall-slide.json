@@ -1,0 +1,362 @@
+{
+  "id": "wall-slide",
+  "name": "Wall Slide",
+  "description": "Face the wall with both hands resting against it. Slide the hands upward.",
+  "fps": 24,
+  "duration_s": 6.0,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        -0.406,
+        0
+      ],
+      "size_m": [
+        1.2,
+        0.05,
+        2.2
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "wall"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "wall",
+    "serratus"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "serratus_L",
+      "serratus_R"
+    ],
+    "secondary": [
+      "deltoid_L",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Slide",
+      "cue": "Slide the hands upward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 78,
+        "elbow_flexion_R": 78,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "wrist_flexion_L": -52,
+        "wrist_flexion_R": -52
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Reach",
+      "cue": "Allow the shoulder blades to turn upward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 62,
+        "shoulder_flexion_R": 62,
+        "wrist_flexion_L": -34,
+        "wrist_flexion_R": -34
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lengthen",
+      "cue": "Let the elbows open.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 63,
+        "elbow_flexion_R": 63,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "wrist_flexion_L": -26,
+        "wrist_flexion_R": -26
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "High reach",
+      "cue": "Keep the ribs over the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 43,
+        "elbow_flexion_R": 43,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 102,
+        "shoulder_flexion_R": 102,
+        "wrist_flexion_L": -27,
+        "wrist_flexion_R": -27
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Lower",
+      "cue": "Trace the same path back down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 119,
+        "shoulder_flexion_R": 119,
+        "wrist_flexion_L": -33,
+        "wrist_flexion_R": -33
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Bend",
+      "cue": "Allow the elbows to bend.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 43,
+        "elbow_flexion_R": 43,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 102,
+        "shoulder_flexion_R": 102,
+        "wrist_flexion_L": -27,
+        "wrist_flexion_R": -27
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Glide down",
+      "cue": "Keep light contact with the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 63,
+        "elbow_flexion_R": 63,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 83,
+        "shoulder_flexion_R": 83,
+        "wrist_flexion_L": -26,
+        "wrist_flexion_R": -26
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Settle",
+      "cue": "Return both hands to the start.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 76,
+        "elbow_flexion_R": 76,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 62,
+        "shoulder_flexion_R": 62,
+        "wrist_flexion_L": -34,
+        "wrist_flexion_R": -34
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Reset",
+      "cue": "Face the wall with both hands resting against it.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 78,
+        "elbow_flexion_R": 78,
+        "forearm_pronation_L": 84,
+        "forearm_pronation_R": 84,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12,
+        "thumb_cmc_opposition_R": -12,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "wrist_flexion_L": -52,
+        "wrist_flexion_R": -52
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

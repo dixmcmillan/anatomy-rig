@@ -1,0 +1,150 @@
+{
+  "id": "side-lying-sciatic-knee-glide",
+  "name": "Side-Lying Sciatic Knee Glide",
+  "description": "Lie on the right side with the knees drawn forward. Unfold the top knee without rolling the pelvis back. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "knee"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "side-lying",
+    "sciatic",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "front",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "hamstrings_L"
+    ],
+    "secondary": [
+      "obliques_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Unfold",
+      "cue": "Unfold the top knee without rolling the pelvis back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 65,
+        "knee_flexion_L": 99,
+        "ankle_dorsiflexion_L": -9,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": 2,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Fold",
+      "cue": "Fold the left knee back over the lower leg.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 65,
+        "knee_flexion_L": 30,
+        "ankle_dorsiflexion_L": -9,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": 2,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_L"
+        ],
+        "secondary": [
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Lie on the right side with the knees drawn forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 72,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 102,
+        "ankle_dorsiflexion_R": -6,
+        "hip_flexion_L": 65,
+        "knee_flexion_L": 99,
+        "ankle_dorsiflexion_L": -9,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": 2,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "obliques_L"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "single-leg-cross-body-reach",
+  "name": "Single Leg Cross Body Reach",
+  "description": "Balance on the right leg with the chest facing forward. Bend the right knee as the left hand reaches across the body.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "calves_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach across",
+      "cue": "Bend the right knee as the left hand reaches across the body.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": -24,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "pelvis_anterior_tilt": 18,
+        "hip_flexion_R": 32,
+        "thoracic_rotation_left": -24,
+        "shoulder_flexion_L": 62
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Unwind",
+      "cue": "Unwind to face forward and straighten the support leg.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": -24,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "pelvis_anterior_tilt": 18,
+        "hip_flexion_R": 32,
+        "thoracic_rotation_left": -24,
+        "shoulder_flexion_L": 62
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Balance on the right leg with the chest facing forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 42,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

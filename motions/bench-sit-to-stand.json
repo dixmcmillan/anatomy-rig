@@ -1,0 +1,226 @@
+{
+  "id": "bench-sit-to-stand",
+  "name": "Bench Sit to Stand",
+  "description": "Sit with both feet flat and arms forward. Hinge until the shoulders move over the knees.",
+  "fps": 24,
+  "duration_s": 7.0,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.488,
+        0
+      ],
+      "size_m": [
+        0.52,
+        0.347,
+        0.37
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "functional",
+    "chair-rise"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R",
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lean",
+      "cue": "Hinge until the shoulders move over the knees.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 89,
+        "hip_flexion_R": 89,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Stand",
+      "cue": "Press through both feet and stand tall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 32,
+        "hip_flexion_L": 119,
+        "hip_flexion_R": 119,
+        "knee_flexion_L": 99,
+        "knee_flexion_R": 99,
+        "ankle_dorsiflexion_L": 12,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "neck_flexion": -19.2
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Sit back",
+      "cue": "Reach forward and guide the hips back to the bench.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "shoulder_flexion_L": 16,
+        "shoulder_flexion_R": 16,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Sit",
+      "cue": "Settle on the seat and bring the trunk upright.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 32,
+        "hip_flexion_L": 119,
+        "hip_flexion_R": 119,
+        "knee_flexion_L": 99,
+        "knee_flexion_R": 99,
+        "ankle_dorsiflexion_L": 12,
+        "ankle_dorsiflexion_R": 12,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "neck_flexion": -19.2
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 7.0,
+      "label": "Reset",
+      "cue": "Sit with both feet flat and arms forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 89,
+        "hip_flexion_R": 89,
+        "knee_flexion_L": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2,
+        "shoulder_flexion_L": 42,
+        "shoulder_flexion_R": 42,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    }
+  ]
+}

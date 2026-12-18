@@ -1,0 +1,154 @@
+{
+  "id": "forward-step-down",
+  "name": "Forward Step Down",
+  "description": "Stand on the left leg on a low step. Bend the left knee and reach the right heel forward toward the floor.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "box",
+      "kind": "box",
+      "position_m": [
+        0.07,
+        -0.145,
+        0
+      ],
+      "size_m": [
+        0.27,
+        0.5,
+        0.125
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "foot_L",
+      "surface": "box",
+      "contact": "sole"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "box"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "step",
+    "eccentric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L"
+    ],
+    "secondary": [
+      "gluteus_medius_L",
+      "gluteus_maximus_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lower",
+      "cue": "Bend the left knee and reach the right heel forward toward the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "hip_flexion_L": 5,
+        "knee_flexion_L": 9,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 26,
+        "knee_flexion_R": 43,
+        "ankle_dorsiflexion_R": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Rise",
+      "cue": "Press into the step to rise.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "pelvis_anterior_tilt": 15,
+        "hip_flexion_L": 65,
+        "knee_flexion_L": 70,
+        "ankle_dorsiflexion_L": 20,
+        "neck_flexion": -10,
+        "shoulder_flexion_L": 36,
+        "shoulder_flexion_R": 36,
+        "hip_flexion_R": 42,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Stand on the left leg on a low step.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "hip_flexion_L": 5,
+        "knee_flexion_L": 9,
+        "ankle_dorsiflexion_L": 4,
+        "hip_flexion_R": 26,
+        "knee_flexion_R": 43,
+        "ankle_dorsiflexion_R": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    }
+  ]
+}

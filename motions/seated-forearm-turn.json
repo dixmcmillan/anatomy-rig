@@ -1,0 +1,162 @@
+{
+  "id": "seated-forearm-turn",
+  "name": "Seated Forearm Turn",
+  "description": "Keep the right elbow beside the ribs and start palm down. Turn the forearm until the palm faces up.",
+  "fps": 24,
+  "duration_s": 3.0,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "pronation",
+    "supination",
+    "seated"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "biceps_R"
+    ],
+    "secondary": [
+      "forearm_flexors_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Palm up",
+      "cue": "Turn the forearm until the palm faces up.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 87,
+        "forearm_pronation_R": 72
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Palm down",
+      "cue": "Roll back to palm down with the wrist straight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 87,
+        "forearm_pronation_R": -72
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Reset",
+      "cue": "Keep the right elbow beside the ribs and start palm down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 87,
+        "forearm_pronation_R": 72
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    }
+  ]
+}

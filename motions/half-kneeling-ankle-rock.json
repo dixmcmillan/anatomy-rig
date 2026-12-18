@@ -1,0 +1,132 @@
+{
+  "id": "half-kneeling-ankle-rock",
+  "name": "Half Kneeling Ankle Rock",
+  "description": "Kneel with the left foot forward. Move the left knee toward the toes while keeping the heel heavy.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "shin_R"
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "mobility",
+    "dorsiflexion"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_L"
+    ],
+    "secondary": [
+      "calves_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Rock forward",
+      "cue": "Move the left knee toward the toes while keeping the heel heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L"
+        ],
+        "secondary": [
+          "calves_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Return",
+      "cue": "Rock back until the shin is upright.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 89,
+        "knee_flexion_L": 113,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": -16,
+        "knee_flexion_R": 79,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L"
+        ],
+        "secondary": [
+          "calves_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Kneel with the left foot forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_L"
+        ],
+        "secondary": [
+          "calves_L"
+        ]
+      }
+    }
+  ]
+}

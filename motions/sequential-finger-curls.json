@@ -1,0 +1,268 @@
+{
+  "id": "sequential-finger-curls",
+  "name": "Sequential Finger Curls",
+  "description": "Curl one finger at a time from the index finger to the little finger.",
+  "fps": 24,
+  "duration_s": 6.25,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "seated",
+    "dexterity"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_R"
+    ],
+    "secondary": [
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Index",
+      "cue": "Curl the index finger and keep the others long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Middle",
+      "cue": "Curl the middle finger and keep the others long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "index_mcp_flexion_R": 40,
+        "index_pip_flexion_R": 52,
+        "index_dip_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Ring",
+      "cue": "Curl the ring finger and keep the others long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "middle_mcp_flexion_R": 40,
+        "middle_pip_flexion_R": 52,
+        "middle_dip_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Pinky",
+      "cue": "Curl the pinky finger and keep the others long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "ring_mcp_flexion_R": 40,
+        "ring_pip_flexion_R": 52,
+        "ring_dip_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Release",
+      "cue": "Let all four fingers open.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "pinky_mcp_flexion_R": 40,
+        "pinky_pip_flexion_R": 52,
+        "pinky_dip_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6.25,
+      "label": "Reset",
+      "cue": "Open the right hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

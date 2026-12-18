@@ -1,0 +1,209 @@
+{
+  "id": "half-kneeling-band-press-hold",
+  "name": "Half Kneeling Band Press Hold",
+  "description": "Kneel on the right shin with the left foot forward and a band pulling from the right. Press the right hand ahead while keeping the pelvis square.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "shin_R"
+  ],
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -1.2,
+        -0.34,
+        0
+      ],
+      "size_m": [
+        0.03,
+        0.03,
+        0.94
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "pole",
+    "resistance_band"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-rotation",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "abdominals"
+    ],
+    "secondary": [
+      "deltoid_R",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press",
+      "cue": "Press the right hand ahead while keeping the pelvis square.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 9,
+        "shoulder_flexion_R": 22,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 104,
+        "shoulder_external_rotation_R": -20,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 9,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 9,
+        "shoulder_external_rotation_R": 0,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Draw the elbow back with the trunk still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 9,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 9,
+        "shoulder_external_rotation_R": 0,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Kneel on the right shin with the left foot forward and a band pulling from the right.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 9,
+        "shoulder_flexion_R": 22,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 104,
+        "shoulder_external_rotation_R": -20,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ]
+}

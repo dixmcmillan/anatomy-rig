@@ -1,0 +1,215 @@
+{
+  "id": "banded-seated-hip-abduction-hold",
+  "name": "Banded Seated Hip Abduction Hold",
+  "description": "Sit tall with a loop above the knees and both feet planted. Press both knees outward against the band.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.364
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "bench",
+    "thigh_band"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "gluteal",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press out",
+      "cue": "Press both knees outward against the band.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "hip_external_rotation_L": 0,
+        "hip_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the feet planted and hold the band open.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 89,
+        "hip_flexion_R": 89,
+        "hip_abduction_L": 17,
+        "hip_abduction_R": 17,
+        "knee_flexion_L": 89,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "ankle_inversion_L": -11,
+        "ankle_inversion_R": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Release",
+      "cue": "Control the inward pull as you return.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 89,
+        "hip_flexion_R": 89,
+        "hip_abduction_L": 17,
+        "hip_abduction_R": 17,
+        "knee_flexion_L": 89,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "hip_external_rotation_L": 12,
+        "hip_external_rotation_R": 12,
+        "ankle_inversion_L": -11,
+        "ankle_inversion_R": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Sit tall with a loop above the knees and both feet planted.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 19,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "hip_external_rotation_L": 0,
+        "hip_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ]
+}

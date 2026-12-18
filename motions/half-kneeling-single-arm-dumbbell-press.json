@@ -1,0 +1,201 @@
+{
+  "id": "half-kneeling-single-arm-dumbbell-press",
+  "name": "Half Kneeling Single Arm Dumbbell Press",
+  "description": "Set the right knee down and hold the weight near the shoulder. Press upward without arching the lower back.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "shin_R"
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "dumbbell"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-extension",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals",
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "deltoid_R",
+      "triceps_R",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press",
+      "cue": "Press upward without arching the lower back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 112,
+        "shoulder_external_rotation_R": 16,
+        "hand_grip_R": 79,
+        "forearm_pronation_R": 32
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": 157,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 7,
+        "shoulder_external_rotation_R": 6,
+        "hand_grip_R": 79,
+        "forearm_pronation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Lower",
+      "cue": "Lower to shoulder height without leaning sideways.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": 157,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 7,
+        "shoulder_external_rotation_R": 6,
+        "hand_grip_R": 79,
+        "forearm_pronation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Set the right knee down and hold the weight near the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 112,
+        "shoulder_external_rotation_R": 16,
+        "hand_grip_R": 79,
+        "forearm_pronation_R": 32
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "bent-knee-single-leg-heel-lowering",
+  "name": "Bent Knee Single Leg Heel Lowering",
+  "description": "Balance on a bent right leg with the left knee relaxed. Lift the right heel without straightening the knee.",
+  "fps": 24,
+  "duration_s": 5.5,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "achilles",
+    "eccentric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_R"
+    ],
+    "secondary": [
+      "quadriceps_R",
+      "gluteus_medius_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Lift the right heel without straightening the knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 20,
+        "knee_flexion_L": 74,
+        "ankle_dorsiflexion_L": 1,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "knee_flexion_R": 28,
+        "hip_flexion_R": 17,
+        "ankle_dorsiflexion_R": 11,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lower",
+      "cue": "Resist the descent all the way to the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 20,
+        "knee_flexion_L": 74,
+        "ankle_dorsiflexion_L": 1,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "knee_flexion_R": 28,
+        "hip_flexion_R": 17,
+        "ankle_dorsiflexion_R": 11,
+        "foot_roll_R": 27
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Balance on a bent right leg with the left knee relaxed.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 20,
+        "knee_flexion_L": 74,
+        "ankle_dorsiflexion_L": 1,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "knee_flexion_R": 28,
+        "hip_flexion_R": 17,
+        "ankle_dorsiflexion_R": 11,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_R"
+        ]
+      }
+    }
+  ]
+}

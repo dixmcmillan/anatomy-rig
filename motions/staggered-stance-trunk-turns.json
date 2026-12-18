@@ -1,0 +1,182 @@
+{
+  "id": "staggered-stance-trunk-turns",
+  "name": "Staggered Stance Trunk Turns",
+  "description": "Stand in a staggered stance with arms forward and ribs turned left. Turn the ribs right without moving the feet.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R",
+      "gluteus_medius_L",
+      "gluteus_medius_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Right",
+      "cue": "Turn the ribs right without moving the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 11,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -5,
+        "hip_flexion_L": -7,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "thoracic_rotation_left": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 11,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -5,
+        "hip_flexion_L": -7,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "thoracic_rotation_left": -23
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Left",
+      "cue": "Return to the left while keeping both heels down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 11,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -5,
+        "hip_flexion_L": -7,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "thoracic_rotation_left": -23
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Stand in a staggered stance with arms forward and ribs turned left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 11,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -5,
+        "hip_flexion_L": -7,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 78,
+        "shoulder_flexion_R": 78,
+        "thoracic_rotation_left": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ]
+      }
+    }
+  ]
+}

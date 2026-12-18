@@ -1,0 +1,191 @@
+{
+  "id": "prone-t-raise",
+  "name": "Prone T Raise",
+  "description": "Lie face down with the arms straight out to the sides. Lift both arms slightly and draw the shoulder blades back.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "prone",
+    "scapular-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "top",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L",
+      "deltoid_R"
+    ],
+    "secondary": [
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Lift both arms slightly and draw the shoulder blades back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 88,
+        "shoulder_abduction_R": 88,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "neck_flexion": -6,
+        "neck_rotation_left": 0,
+        "shoulder_external_rotation_L": 56,
+        "shoulder_external_rotation_R": 56,
+        "scapula_protraction_L": 11,
+        "scapula_protraction_R": 11,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 88,
+        "shoulder_abduction_R": 88,
+        "shoulder_flexion_L": 0,
+        "shoulder_flexion_R": 0,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "neck_flexion": -6,
+        "neck_rotation_left": 0,
+        "shoulder_external_rotation_L": 56,
+        "shoulder_external_rotation_R": 56,
+        "scapula_protraction_L": -12,
+        "scapula_protraction_R": -12,
+        "clavicle_protraction_L": -9,
+        "clavicle_protraction_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Lower the arms without lifting the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 88,
+        "shoulder_abduction_R": 88,
+        "shoulder_flexion_L": 0,
+        "shoulder_flexion_R": 0,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "neck_flexion": -6,
+        "neck_rotation_left": 0,
+        "shoulder_external_rotation_L": 56,
+        "shoulder_external_rotation_R": 56,
+        "scapula_protraction_L": -12,
+        "scapula_protraction_R": -12,
+        "clavicle_protraction_L": -9,
+        "clavicle_protraction_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Lie face down with the arms straight out to the sides.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 88,
+        "shoulder_abduction_R": 88,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "neck_flexion": -6,
+        "neck_rotation_left": 0,
+        "shoulder_external_rotation_L": 56,
+        "shoulder_external_rotation_R": 56,
+        "scapula_protraction_L": 11,
+        "scapula_protraction_R": 11,
+        "clavicle_protraction_L": 12,
+        "clavicle_protraction_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    }
+  ]
+}

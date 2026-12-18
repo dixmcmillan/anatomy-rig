@@ -1,0 +1,168 @@
+{
+  "id": "dumbbell-scaption-hold",
+  "name": "Dumbbell Scaption Hold",
+  "description": "Stand with the thumbs forward and a weight in each hand. Raise the arms out and slightly forward below shoulder height.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "dumbbell"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "isometric",
+    "scaption"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L",
+      "deltoid_R"
+    ],
+    "secondary": [
+      "serratus_L",
+      "serratus_R",
+      "forearm_flexors_L",
+      "forearm_flexors_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Raise the arms out and slightly forward below shoulder height.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 75,
+        "hand_grip_R": 75,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R",
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the thumbs up and shoulders away from the ears.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 49,
+        "shoulder_abduction_R": 49,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 75,
+        "hand_grip_R": 75,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R",
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Lower",
+      "cue": "Lower smoothly with the elbows soft.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 49,
+        "shoulder_abduction_R": 49,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 75,
+        "hand_grip_R": 75,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R",
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Stand with the thumbs forward and a weight in each hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 75,
+        "hand_grip_R": 75,
+        "shoulder_flexion_L": 4,
+        "shoulder_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R",
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ]
+}

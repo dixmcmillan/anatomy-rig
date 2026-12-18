@@ -1,0 +1,150 @@
+{
+  "id": "narrow-stance-head-turns",
+  "name": "Narrow Stance Head Turns",
+  "description": "Stand with the feet close and the arms relaxed. Look over the left shoulder without turning the trunk.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ],
+    "secondary": [
+      "calves_L",
+      "calves_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Look left",
+      "cue": "Look over the left shoulder without turning the trunk.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "neck_rotation_left": 40
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Center",
+      "cue": "Bring the gaze back to center.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "neck_rotation_left": 40
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Stand with the feet close and the arms relaxed.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -4,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

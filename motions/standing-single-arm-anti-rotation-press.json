@@ -1,0 +1,176 @@
+{
+  "id": "standing-single-arm-anti-rotation-press",
+  "name": "Standing Single Arm Anti Rotation Press",
+  "description": "Stand with a band pulling the right hand to the right. Press forward without turning toward the anchor.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -1.22,
+        -0.39,
+        0
+      ],
+      "size_m": [
+        0.03,
+        0.03,
+        1.32
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "pole",
+    "resistance_band"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-rotation",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "abdominals"
+    ],
+    "secondary": [
+      "deltoid_R",
+      "triceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press",
+      "cue": "Press forward without turning toward the anchor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 104,
+        "shoulder_flexion_R": 22,
+        "shoulder_external_rotation_R": -20,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 9,
+        "shoulder_flexion_R": 84,
+        "shoulder_external_rotation_R": 0,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Draw the hand back while keeping the shoulders square.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 9,
+        "shoulder_flexion_R": 84,
+        "shoulder_external_rotation_R": 0,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Stand with a band pulling the right hand to the right.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 104,
+        "shoulder_flexion_R": 22,
+        "shoulder_external_rotation_R": -20,
+        "hand_grip_R": 70
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ]
+}

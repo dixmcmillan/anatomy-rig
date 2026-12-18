@@ -1,0 +1,234 @@
+{
+  "id": "quadruped-knee-to-elbow",
+  "name": "Quadruped Knee to Elbow",
+  "description": "Start with the right arm forward and left leg extended. Round gently and draw the right elbow toward the opposite knee.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_R",
+    "hand_L"
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "quadruped",
+    "diagonal"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals",
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "deltoid_R",
+      "gluteus_maximus_L",
+      "serratus_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Fold",
+      "cue": "Bend the knee and elbow as the trunk starts to round.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 7,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -17,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 161,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "serratus_L"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Draw in",
+      "cue": "Round gently as the right elbow moves toward the left knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 7,
+        "neck_flexion": 1,
+        "hip_flexion_L": 84,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 88,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 90,
+        "lumbar_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "serratus_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Unfold",
+      "cue": "Separate the knee and elbow without swaying sideways.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 12,
+        "neck_flexion": 8,
+        "hip_flexion_L": 121,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": -8,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 133,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -17,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 49,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": -20,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 132,
+        "lumbar_flexion": 7
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "serratus_L"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Lengthen",
+      "cue": "Lengthen the arm and leg apart again.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 7,
+        "neck_flexion": 1,
+        "hip_flexion_L": 84,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -42,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 88,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 90,
+        "lumbar_flexion": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "serratus_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Start with the right arm forward and left leg extended.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 7,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -17,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 161,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_L",
+          "serratus_L"
+        ]
+      }
+    }
+  ]
+}
