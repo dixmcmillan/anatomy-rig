@@ -13,6 +13,10 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 ## Keyframe Authoring Rules
 
 - **Omitted DOFs default to `0`°** (neutral standing pose: arms at sides, feet hip-width apart, facing forward). Repeat baseline stance or hand DOFs (such as `hip_abduction_*` or `hand_grip_*`) across intermediate keyframes when you want them held constant across phases.
+- **World heading** (`heading_deg` on a keyframe, outside `dofs`) turns the whole body around the vertical axis through the pelvis. Zero faces forward (Blender `-Y`, glTF `+Z`). Positive angles turn left about Blender `+Z`, negative angles turn right. An omitted heading is zero, so repeat it at each keyframe to hold a direction.
+  - Enter signed degrees in **Pelvis & Stance / Ground → World heading (°)**. The destination keyframe's easing interpolates the numbers directly. Going from `170` to `370` turns left 200°, while `170` to `10` turns right 160°. Use `-720` from zero for two right turns. **Flip L↔R** negates the heading.
+  - Use `pelvis_rotation_left` for local pelvic motion within ±90°. The solver applies world heading outside the pelvic rotations. `pelvis_offset_m`, the floor and apparatus stay in world coordinates. For walking, pin the support foot across consecutive keys, release the other foot during swing and pin it again at landing. See [Figure-Eight Walking](../motions/figure-eight-walking.json).
+  - For a loop, match the initial heading plus any whole turns and return to the starting contacts. **Loop End = Start** chooses the equivalent heading nearest the existing end value. Check the seam in the overhead view.
 - **Macro DOFs vs. Micro Segmental DOFs**:
   - **Macro DOFs** (`macro_dofs`) drive coordinated multi-bone chains from one angle using schema-calibrated ratios:
     - Spine & neck: `spine_flexion`, `spine_lateral_flexion_left`, `spine_rotation_left`; regional `lumbar_*`, `thoracic_*`, and `neck_*` (`*_flexion`, `*_lateral_flexion_left`, `*_rotation_left`).

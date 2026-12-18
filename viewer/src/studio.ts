@@ -605,7 +605,7 @@ function isMirroredSignMidlineDof(key: string): boolean {
 }
 
 /**
- * Mirrors all L/R DOFs, signed midline lateral/rotational DOFs, pelvis X offset, pins, and muscles in-place.
+ * Mirrors all L/R DOFs, signed midline lateral/rotational DOFs, world heading, pelvis X offset, pins, and muscles in-place.
  */
 export function mirrorKeyframePose(kf: MotionKeyframe, _doc: MotionDocument, schema: RigSchema): void {
   const mirroredDofs: Record<string, number> = {};
@@ -624,6 +624,7 @@ export function mirrorKeyframePose(kf: MotionKeyframe, _doc: MotionDocument, sch
     }
   }
   kf.dofs = mirroredDofs;
+  if (kf.heading_deg !== undefined) kf.heading_deg = -kf.heading_deg;
 
   if (kf.pelvis_offset_m) {
     kf.pelvis_offset_m = [
@@ -954,6 +955,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
       ...(kf.label !== undefined ? { label: kf.label } : {}),
       ...(kf.cue !== undefined ? { cue: kf.cue } : {}),
       ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
+      ...(kf.heading_deg !== undefined ? { heading_deg: kf.heading_deg } : {}),
       ...(kf.pelvis_offset_m ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] } : {}),
       ...(kf.floor_pins !== undefined ? { floor_pins: [...kf.floor_pins] } : {}),
       ...(kf.self_pins !== undefined ? { self_pins: cloneSelfPins(kf.self_pins) } : {}),
@@ -1002,6 +1004,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
       label: ph.label ?? "",
       cue: ph.cue ?? "",
       easing: ph.easing ?? "smooth",
+      ...(ph.heading_deg !== undefined ? { heading_deg: ph.heading_deg } : {}),
       ...(ph.pelvis_offset_m ? { pelvis_offset_m: [...ph.pelvis_offset_m] as [number, number, number] } : {}),
       ...(ph.floor_pins !== undefined ? { floor_pins: [...ph.floor_pins] } : {}),
       ...(ph.self_pins !== undefined ? { self_pins: cloneSelfPins(ph.self_pins) } : {}),
@@ -1424,6 +1427,9 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
     label: `Phase @ ${clampedT.toFixed(2)}s`,
     cue: a.cue ?? "",
     easing: b.easing ?? "smooth",
+    ...(a.heading_deg !== undefined || b.heading_deg !== undefined
+      ? { heading_deg: (a.heading_deg ?? 0) * (1 - w) + (b.heading_deg ?? 0) * w }
+      : {}),
     ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
     ...(inheritedPins !== undefined ? { floor_pins: inheritedPins } : {}),
     ...(inheritedSelfPins !== undefined ? { self_pins: inheritedSelfPins } : {}),
@@ -1461,6 +1467,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
       cue: kf.cue ?? "",
       easing: kf.easing ?? "smooth",
     };
+    if (kf.heading_deg !== undefined) outKf.heading_deg = kf.heading_deg;
     if (hasPoff && poff) {
       outKf.pelvis_offset_m = [roundNum(poff[0], 4), roundNum(poff[1], 4), roundNum(poff[2], 4)];
     }
@@ -1963,6 +1970,11 @@ export function validateImportedMotion(
         }
       }
 
+      const heading = kf.heading_deg;
+      if (heading !== undefined && !Number.isFinite(heading)) {
+        errors.push(`keyframe[${idx}]: heading_deg must be a finite number`);
+      }
+
       let pelvisOffset: [number, number, number] | undefined;
       if (kf.pelvis_offset_m !== undefined) {
         if (
@@ -2034,6 +2046,7 @@ export function validateImportedMotion(
         label: typeof kf.label === "string" ? kf.label : "",
         cue: typeof kf.cue === "string" ? kf.cue : "",
         easing,
+        ...(typeof heading === "number" ? { heading_deg: heading } : {}),
         ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
         ...(kfFloorPins !== undefined ? { floor_pins: kfFloorPins } : {}),
         ...(kfSelfPins !== undefined ? { self_pins: kfSelfPins } : {}),
@@ -2113,6 +2126,7 @@ interface DraftCacheEntry {
 
 interface PoseClipboard {
   dofs: Record<string, number>;
+  heading_deg?: number;
   pelvis_offset_m?: [number, number, number];
   floor_pins: FloorPinId[];
   self_pins: SelfPinSpec[];
@@ -2273,6 +2287,7 @@ export class MotionStudio {
   private jointsFilterInput!: HTMLInputElement;
   private authoredOnlyBtn!: HTMLButtonElement;
   private accordionsHostEl!: HTMLElement;
+  private headingInput: HTMLInputElement | null = null;
   private groundContactSelect: HTMLSelectElement | null = null;
   private pelvisOffsetRefs: PelvisOffsetRowRefs[] = [];
   private floorPinChipRefs: FloorPinChipRef[] = [];
@@ -3025,7 +3040,7 @@ export class MotionStudio {
     this.btnCopyPose.type = "button";
     this.btnCopyPose.className = "btn btn-sm";
     this.btnCopyPose.textContent = "Copy Pose";
-    this.btnCopyPose.title = "Copy selected keyframe DOFs, offset, pins, and muscles";
+    this.btnCopyPose.title = "Copy selected keyframe DOFs, heading, offset, pins, and muscles";
     this.btnCopyPose.addEventListener("click", () => this.copySelectedPose());
 
     this.btnPastePose = document.createElement("button");
@@ -3040,14 +3055,14 @@ export class MotionStudio {
     this.btnFlipPose.type = "button";
     this.btnFlipPose.className = "btn btn-sm";
     this.btnFlipPose.textContent = "Flip L↔R";
-    this.btnFlipPose.title = "Mirror selected keyframe L↔R across DOFs, pins, offset, and muscles";
+    this.btnFlipPose.title = "Mirror selected keyframe L↔R across DOFs, heading, pins, offset, and muscles";
     this.btnFlipPose.addEventListener("click", () => this.flipSelectedKeyframeLR());
 
     this.btnLoopEnd = document.createElement("button");
     this.btnLoopEnd.type = "button";
     this.btnLoopEnd.className = "btn btn-sm";
     this.btnLoopEnd.textContent = "Loop End = Start";
-    this.btnLoopEnd.title = "Copy keyframe t=0 DOFs, offset, and muscles to final keyframe at duration";
+    this.btnLoopEnd.title = "Match the first pose at the end, preserving full turns";
     this.btnLoopEnd.addEventListener("click", () => this.matchEndToStart());
 
     crudGroup.append(
@@ -3285,6 +3300,7 @@ export class MotionStudio {
       label: src.label ? `${src.label} (Copy)` : "Duplicate Phase",
       cue: src.cue ?? "",
       easing: src.easing ?? "smooth",
+      ...(src.heading_deg !== undefined ? { heading_deg: src.heading_deg } : {}),
       ...(src.pelvis_offset_m ? { pelvis_offset_m: [...src.pelvis_offset_m] as [number, number, number] } : {}),
       ...(src.floor_pins !== undefined ? { floor_pins: [...src.floor_pins] } : {}),
       ...(src.self_pins !== undefined ? { self_pins: cloneSelfPins(src.self_pins) } : {}),
@@ -3331,6 +3347,7 @@ export class MotionStudio {
     const m = kf.active_muscles ?? doc.muscles;
     this.poseClipboard = {
       dofs: { ...(kf.dofs ?? {}) },
+      ...(kf.heading_deg !== undefined ? { heading_deg: kf.heading_deg } : {}),
       ...(kf.pelvis_offset_m
         ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] }
         : {}),
@@ -3358,6 +3375,8 @@ export class MotionStudio {
 
     this.pushUndoSnapshot();
     kf.dofs = { ...clip.dofs };
+    if (clip.heading_deg !== undefined) kf.heading_deg = clip.heading_deg;
+    else delete kf.heading_deg;
     if (clip.pelvis_offset_m) {
       kf.pelvis_offset_m = [...clip.pelvis_offset_m] as [number, number, number];
     } else {
@@ -3425,6 +3444,11 @@ export class MotionStudio {
     const last = kfs[kfs.length - 1];
     last.t = roundNum(this.activeDraft.duration_s, 3);
     last.dofs = { ...(first.dofs ?? {}) };
+    // Match the start orientation without unwinding whole turns already authored at the end.
+    const start = first.heading_deg ?? 0;
+    const turns = Math.round(((last.heading_deg ?? start) - start) / 360);
+    if (turns || first.heading_deg !== undefined) last.heading_deg = start + 360 * turns;
+    else delete last.heading_deg;
     if (first.pelvis_offset_m) {
       last.pelvis_offset_m = [...first.pelvis_offset_m] as [number, number, number];
     } else {
@@ -3746,6 +3770,7 @@ export class MotionStudio {
     this.accessoriesListHostEl = null;
     this.accessoriesSignature = "__unset__";
     this.pelvisTuckRefs = null;
+    this.headingInput = null;
     this.groundContactSelect = null;
 
     const doc = this.activeDraft;
@@ -3823,6 +3848,7 @@ export class MotionStudio {
       }
 
       const hasPelvisExtraAuthored =
+        kf?.heading_deg !== undefined ||
         Boolean(kf?.pelvis_offset_m?.some((v) => Math.abs(v) > 1e-4)) ||
         Boolean(this.activeDraft && resolveKeyframePins(this.activeDraft, this.selectedKfIndex).size > 0) ||
         Boolean(this.activeDraft && resolveKeyframeSelfPins(this.activeDraft, this.selectedKfIndex).length > 0) ||
@@ -3832,7 +3858,7 @@ export class MotionStudio {
       const showPelvisExtras =
         acc.id === "pelvis" &&
         (!this.authoredOnly || hasPelvisExtraAuthored) &&
-        (!hasQuery ||
+        (!hasQuery || "world heading_deg".includes(query) ||
           "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole accessories dumbbell kettlebell indian club thigh band dowel sandbag resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
       if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
@@ -3927,6 +3953,33 @@ export class MotionStudio {
     this.groundContactSelect = sel;
     gcWrap.append(gcLbl, sel);
     bodyEl.appendChild(gcWrap);
+
+    const headingRow = document.createElement("label");
+    headingRow.className = "pelvis-gc-row";
+    headingRow.title = "Positive turns left, negative turns right. Keep counting past 360° for multiple turns.";
+    const headingLabel = document.createElement("span");
+    headingLabel.className = "dof-label";
+    headingLabel.textContent = "World heading (°)";
+    const heading = document.createElement("input");
+    heading.type = "number";
+    heading.step = "any";
+    heading.className = "studio-input mono";
+    heading.style.maxWidth = "45%";
+    heading.addEventListener("input", () => {
+      const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
+      if (!kf || heading.validity.badInput) return;
+      this.beginDragEdit();
+      if (heading.value === "") delete kf.heading_deg;
+      else kf.heading_deg = heading.valueAsNumber;
+      this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
+    });
+    heading.addEventListener("blur", () => {
+      heading.value = String(this.activeDraft?.keyframes[this.selectedKfIndex]?.heading_deg ?? 0);
+      this.commitDragEdit();
+    });
+    this.headingInput = heading;
+    headingRow.append(headingLabel, heading);
+    bodyEl.appendChild(headingRow);
 
     // Floor Pins (per-keyframe)
     const pinsBlock = document.createElement("div");
@@ -4937,6 +4990,9 @@ export class MotionStudio {
     const kf = doc?.keyframes[this.selectedKfIndex];
     if (!doc || !kf) return;
 
+    if (this.headingInput && document.activeElement !== this.headingInput) {
+      this.headingInput.value = String(kf.heading_deg ?? 0);
+    }
     if (this.groundContactSelect) {
       this.groundContactSelect.value = doc.ground_contact ?? "both_feet";
     }

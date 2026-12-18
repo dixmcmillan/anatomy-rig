@@ -529,6 +529,9 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
         if easing is not None and easing not in VALID_EASINGS:
             errors.append(f"{label} keyframe[{idx}]: invalid easing '{easing}'")
 
+        if not _is_number(kf.get("heading_deg", 0)):
+            errors.append(f"{label} keyframe[{idx}]: heading_deg must be a finite number")
+
         poff = kf.get("pelvis_offset_m")
         if poff is not None and (
             not isinstance(poff, list) or len(poff) != 3 or not all(_is_number(x) for x in poff)

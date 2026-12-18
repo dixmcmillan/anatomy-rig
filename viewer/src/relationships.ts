@@ -139,6 +139,8 @@ prepare("forward-step-down", "stair-descent", "Practice lowering from one step b
 prepare("standing-tibialis-raise", "heel-walking", "Practice lifting the forefeet before taking steps on the heels.");
 prepare("standing-calf-raise", "toe-walking", "Practice holding the heels up before stepping on the forefeet.");
 prepare("forward-and-backward-weight-shift", "walking-backward", "Practice shifting onto the rear foot before stepping backward.");
+prepare("diagonal-weight-shift", "figure-eight-walking", "Practice transferring weight diagonally before linking the two turns.");
+pair("tandem-walking", "figure-eight-walking", "Compare heel-to-toe steps on a line with shorter inside steps on a curve.");
 prepare("lateral-weight-shift", "unloaded-lateral-walking", "Practice moving onto one foot before stepping sideways.");
 prepare("diagonal-weight-shift", "unloaded-step-and-hold", "Practice moving onto the front foot before lifting the rear foot.");
 prepare("single-leg-balance", "single-leg-hand-reaches-around-a-clock", "Steady the stance leg before reaching to each clock position.");

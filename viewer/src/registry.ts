@@ -213,6 +213,7 @@ export interface MotionPhase {
   label: string;
   cue: string;
   easing?: EasingMode;
+  heading_deg?: number;
   pelvis_offset_m?: [number, number, number];
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
@@ -593,6 +594,9 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
             errors.push(`${pCtx}.cue: must be a string`);
           }
           validateMuscleActivation(phase.active_muscles, `${pCtx}.active_muscles`, validMuscleIds, errors);
+          if (phase.heading_deg !== undefined && !isFiniteNumber(phase.heading_deg)) {
+            errors.push(`${pCtx}.heading_deg: must be a finite number when present`);
+          }
           if (phase.dofs !== undefined) {
             if (!isPlainObject(phase.dofs) || !Object.values(phase.dofs).every((v) => isFiniteNumber(v))) {
               errors.push(`${pCtx}.dofs: must be a map of finite numbers when present`);

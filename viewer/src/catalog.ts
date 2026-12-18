@@ -109,6 +109,7 @@ export const catalog: Record<string, Classification> = {
   "elevated-bridge-march": ["Hip", "Supine", "Bridge", "Stability"],
   "even-tempo-dumbbell-wrist-extension": ["Wrist", "Seated", "Wrist control", "Strength"],
   "exaggerated-heel-strike": ["Ankle", "Standing", "Step", "Gait"],
+  "figure-eight-walking": ["Full body", "Standing", "Walk & carry", "Gait"],
   "finger-knuckle-extension": ["Hand", "Seated", "Hand & grip", "Motor control"],
   "finger-spread-and-close": ["Hand", "Seated", "Hand & grip", "Motor control"],
   "finger-tendon-gliding-sequence": ["Hand", "Seated", "Hand & grip", "Motor control", "Tendon glide"],

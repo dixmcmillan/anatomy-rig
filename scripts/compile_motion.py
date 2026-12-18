@@ -122,7 +122,7 @@ def sample_motion_at(
     motion: dict,
     rig_schema: dict,
     t: float,
-) -> tuple[dict[str, float], dict[str, float], set[str], Vector, int, int, float]:
+) -> tuple[dict[str, float], dict[str, float], set[str], Vector, float, int, int, float]:
     kfs = motion["keyframes"]
     if t <= kfs[0]["t"]:
         a = b = kfs[0]
@@ -165,7 +165,8 @@ def sample_motion_at(
     off_a = Vector(a.get("pelvis_offset_m", [0.0, 0.0, 0.0]))
     off_b = Vector(b.get("pelvis_offset_m", [0.0, 0.0, 0.0]))
     pelvis_off = off_a.lerp(off_b, w)
-    return micro_vals, ik_vals, exp_a | exp_b, pelvis_off, a_idx, b_idx, w
+    heading = a.get("heading_deg", 0.0) * (1.0 - w) + b.get("heading_deg", 0.0) * w
+    return micro_vals, ik_vals, exp_a | exp_b, pelvis_off, heading, a_idx, b_idx, w
 
 
 def world_axis_matrix(axis: str, rad: float) -> Matrix:
@@ -999,6 +1000,7 @@ def _apply_clinical_fk_dofs(
     arm_obj: bpy.types.Object,
     dofs_spec: dict,
     micro_vals: dict[str, float],
+    heading_deg: float,
 ) -> dict[str, Matrix]:
     by_bone: dict[str, list[tuple[int, str, float]]] = {}
     for dof_name, deg in micro_vals.items():
@@ -1038,6 +1040,11 @@ def _apply_clinical_fk_dofs(
             r_girdle = bone_r_world.get(clav, Matrix.Identity(3)) @ bone_r_world.get(scap, Matrix.Identity(3))
             r_ht = bone_r_world.get(ua, Matrix.Identity(3))
             bone_r_world[ua] = r_girdle.inverted() @ r_ht
+
+    # Turn about the pelvis before anatomical rotations. Offsets and IK targets stay in world space.
+    if heading_deg:
+        yaw = world_axis_matrix("Z", math.radians(math.fmod(heading_deg, 360.0)))
+        bone_r_world["pelvis"] = yaw @ bone_r_world.get("pelvis", Matrix.Identity(3))
 
     for bone_name, r_world in bone_r_world.items():
         if bone_name not in arm_obj.pose.bones:
@@ -1658,7 +1665,7 @@ def capture_pin_keyframes(
                     val = micro_vals.get(tib_name, 0.0) - open_chain_internal_deg * w_unlock
                     micro_vals[tib_name] = max(tib_spec["min_deg"], min(tib_spec["max_deg"], val))
                 open_tib_rad[side] = math.radians(micro_vals.get(tib_name, 0.0))
-        bone_r_world = _apply_clinical_fk_dofs(arm_obj, dofs_spec, micro_vals)
+        bone_r_world = _apply_clinical_fk_dofs(arm_obj, dofs_spec, micro_vals, kf.get("heading_deg", 0.0))
         pelvis_world_rot = bone_r_world.get("pelvis", Matrix.Identity(3))
 
         poff = Vector(kf.get("pelvis_offset_m", [0.0, 0.0, 0.0]))
@@ -2288,6 +2295,7 @@ def apply_pose(
     span_w: float = 0.0,
     self_pins_a: dict[str, dict] | None = None,
     self_pins_b: dict[str, dict] | None = None,
+    heading_deg: float = 0.0,
 ) -> None:
     dofs_spec = rig_schema["dofs"]
     micro_vals = dict(dof_values)
@@ -2340,7 +2348,7 @@ def apply_pose(
             if f"tibial_external_rotation_{side}" in explicit_micro_union:
                 closed_tib_rad[side] = math.radians(micro_vals.get(f"tibial_external_rotation_{side}", 0.0))
 
-    bone_r_world = _apply_clinical_fk_dofs(arm_obj, dofs_spec, micro_vals)
+    bone_r_world = _apply_clinical_fk_dofs(arm_obj, dofs_spec, micro_vals, heading_deg)
 
     pelvis_pb = arm_obj.pose.bones["pelvis"]
     pelvis_rest = pelvis_pb.bone.matrix_local.to_3x3()
@@ -2877,7 +2885,7 @@ def compile_single_motion(
     stance_lock: dict[str, dict[str, Vector]] | None = None
     quad_lock: dict | None = None
     if pin_anchors is None and ground_contact not in ("none", "floor", "hands_and_feet"):
-        dof0, ik0, exp0, poff0, _, _, _ = sample_motion_at(motion, rig_schema, 0.0)
+        dof0, ik0, exp0, poff0, heading0, _, _, _ = sample_motion_at(motion, rig_schema, 0.0)
         apply_pose(
             arm_obj,
             rig_schema,
@@ -2888,6 +2896,7 @@ def compile_single_motion(
             stance_lock=None,
             ik_vals=ik0,
             explicit_micro_union=exp0,
+            heading_deg=heading0,
             fig_obj=fig_obj,
         )
         bpy.context.view_layer.update()
@@ -2906,7 +2915,7 @@ def compile_single_motion(
                 "fwd": fwd,
             }
     elif pin_anchors is None and ground_contact == "hands_and_feet" and fig_obj is not None:
-        dof0, ik0, exp0, poff0, _, _, _ = sample_motion_at(motion, rig_schema, 0.0)
+        dof0, ik0, exp0, poff0, heading0, _, _, _ = sample_motion_at(motion, rig_schema, 0.0)
         apply_pose(
             arm_obj,
             rig_schema,
@@ -2917,6 +2926,7 @@ def compile_single_motion(
             stance_lock=None,
             ik_vals=ik0,
             explicit_micro_union=exp0,
+            heading_deg=heading0,
             fig_obj=fig_obj,
         )
         bpy.context.view_layer.update()
@@ -2969,7 +2979,7 @@ def compile_single_motion(
             for kb in fig_obj.data.shape_keys.key_blocks:
                 if kb.name != "Basis":
                     kb.value = 0.0
-        dof_vals, ik_vals, exp_union, pelvis_off, a_idx, b_idx, span_w = sample_motion_at(motion, rig_schema, t)
+        dof_vals, ik_vals, exp_union, pelvis_off, heading, a_idx, b_idx, span_w = sample_motion_at(motion, rig_schema, t)
         apply_pose(
             arm_obj,
             rig_schema,
@@ -2980,6 +2990,7 @@ def compile_single_motion(
             stance_lock=stance_lock,
             ik_vals=ik_vals,
             explicit_micro_union=exp_union,
+            heading_deg=heading,
             fig_obj=fig_obj,
             quad_lock=quad_lock,
             pin_anchors=pin_anchors,
