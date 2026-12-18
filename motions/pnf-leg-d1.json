@@ -1,0 +1,368 @@
+{
+  "id": "pnf-leg-d1",
+  "name": "PNF Leg D1",
+  "description": "Lie on your back with the legs apart. Draw the right knee up and across as the thigh turns outward and the sole tips inward. Reach down and out as the thigh turns inward and the foot points.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "knee",
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pnf",
+    "d1",
+    "diagonal",
+    "lower-limb",
+    "supine"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "top",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R",
+      "tibialis_anterior_R",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "hamstrings_R",
+      "gluteus_medius_R",
+      "calves_R",
+      "foot_intrinsics_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Flexion",
+      "cue": "Lift the toes and tip the sole inward as the knee rises across the body.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": -2.85,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 25,
+        "shoulder_abduction_R": 25,
+        "shoulder_flexion_L": -18.75,
+        "shoulder_flexion_R": -18.75,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_abduction_L": 29,
+        "hip_external_rotation_L": 12,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": -10,
+        "hip_flexion_R": -1.6,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_R": -23,
+        "ankle_dorsiflexion_R": -29,
+        "ankle_inversion_R": -13,
+        "toe_curl_R": 19,
+        "toe_1_abduction_R": 4,
+        "toe_2_abduction_R": 4,
+        "toe_3_abduction_R": 4,
+        "toe_4_abduction_R": 4,
+        "toe_5_abduction_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Flexion",
+      "cue": "Lift the toes and tip the sole inward as the knee rises across the body.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": -2.85,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 25,
+        "shoulder_abduction_R": 25,
+        "shoulder_flexion_L": -18.75,
+        "shoulder_flexion_R": -18.75,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_abduction_L": 29,
+        "hip_external_rotation_L": 12,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": -10,
+        "hip_flexion_R": -1.6,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_R": -23,
+        "ankle_dorsiflexion_R": -14.9,
+        "ankle_inversion_R": -3.7,
+        "toe_curl_R": 13.3,
+        "toe_1_abduction_R": 1.6,
+        "toe_2_abduction_R": 1.6,
+        "toe_3_abduction_R": 1.6,
+        "toe_4_abduction_R": 1.6,
+        "toe_5_abduction_R": 1.6,
+        "toe_extension_R": 9
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Knee bent",
+      "cue": "Keep the thigh turned out and the left heel down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": -2.85,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 25,
+        "shoulder_abduction_R": 25,
+        "shoulder_flexion_L": -18.75,
+        "shoulder_flexion_R": -18.75,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_abduction_L": 29,
+        "hip_external_rotation_L": 12,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": -10,
+        "hip_flexion_R": 77,
+        "hip_abduction_R": -19,
+        "hip_external_rotation_R": 25,
+        "knee_flexion_R": 73,
+        "ankle_dorsiflexion_R": 18,
+        "ankle_inversion_R": 18,
+        "toe_extension_R": 30,
+        "toe_1_abduction_R": -4,
+        "toe_2_abduction_R": -4,
+        "toe_3_abduction_R": -4,
+        "toe_4_abduction_R": -4,
+        "toe_5_abduction_R": -4
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Extension",
+      "cue": "Point the foot and tip the sole outward as you reach down and out.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": -2.85,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 25,
+        "shoulder_abduction_R": 25,
+        "shoulder_flexion_L": -18.75,
+        "shoulder_flexion_R": -18.75,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_abduction_L": 29,
+        "hip_external_rotation_L": 12,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": -10,
+        "hip_flexion_R": 77,
+        "hip_abduction_R": -19,
+        "hip_external_rotation_R": 25,
+        "knee_flexion_R": 73,
+        "ankle_dorsiflexion_R": 18,
+        "ankle_inversion_R": 18,
+        "toe_extension_R": 30,
+        "toe_1_abduction_R": -4,
+        "toe_2_abduction_R": -4,
+        "toe_3_abduction_R": -4,
+        "toe_4_abduction_R": -4,
+        "toe_5_abduction_R": -4
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_R",
+          "gluteus_medius_R",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "calves_R",
+          "foot_intrinsics_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Extension",
+      "cue": "Point the foot and tip the sole outward as you reach down and out.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": -2.85,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 25,
+        "shoulder_abduction_R": 25,
+        "shoulder_flexion_L": -18.75,
+        "shoulder_flexion_R": -18.75,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_abduction_L": 29,
+        "hip_external_rotation_L": 12,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": -10,
+        "hip_flexion_R": 77,
+        "hip_abduction_R": -19,
+        "hip_external_rotation_R": 25,
+        "knee_flexion_R": 73,
+        "ankle_dorsiflexion_R": 3.9,
+        "ankle_inversion_R": 8.7,
+        "toe_extension_R": 21,
+        "toe_1_abduction_R": -1.6,
+        "toe_2_abduction_R": -1.6,
+        "toe_3_abduction_R": -1.6,
+        "toe_4_abduction_R": -1.6,
+        "toe_5_abduction_R": -1.6,
+        "toe_curl_R": 5.7
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_R",
+          "gluteus_medius_R",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "calves_R",
+          "foot_intrinsics_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Leg long",
+      "cue": "Keep the right thigh turned in and the toes curled.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": -2.85,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 25,
+        "shoulder_abduction_R": 25,
+        "shoulder_flexion_L": -18.75,
+        "shoulder_flexion_R": -18.75,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_abduction_L": 29,
+        "hip_external_rotation_L": 12,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": -10,
+        "hip_flexion_R": -1.6,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_R": -23,
+        "ankle_dorsiflexion_R": -29,
+        "ankle_inversion_R": -13,
+        "toe_curl_R": 19,
+        "toe_1_abduction_R": 4,
+        "toe_2_abduction_R": 4,
+        "toe_3_abduction_R": 4,
+        "toe_4_abduction_R": 4,
+        "toe_5_abduction_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Leg long",
+      "cue": "Keep the right thigh turned in and the toes curled.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": -2.85,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 25,
+        "shoulder_abduction_R": 25,
+        "shoulder_flexion_L": -18.75,
+        "shoulder_flexion_R": -18.75,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_abduction_L": 29,
+        "hip_external_rotation_L": 12,
+        "knee_flexion_L": 4,
+        "ankle_dorsiflexion_L": -10,
+        "hip_flexion_R": -1.6,
+        "hip_abduction_R": 29,
+        "hip_external_rotation_R": -23,
+        "ankle_dorsiflexion_R": -29,
+        "ankle_inversion_R": -13,
+        "toe_curl_R": 19,
+        "toe_1_abduction_R": 4,
+        "toe_2_abduction_R": 4,
+        "toe_3_abduction_R": 4,
+        "toe_4_abduction_R": 4,
+        "toe_5_abduction_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "quadriceps_R"
+        ]
+      }
+    }
+  ]
+}

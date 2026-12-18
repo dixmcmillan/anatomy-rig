@@ -62,7 +62,12 @@ test("compound filters and method provenance", () => {
   assert.ok(r.results.some(e => e.reason.includes("Related technique")));
   assert.deepEqual(new Set(ids(r)), new Set(ids(find("", { method: "frs", area: "Hip" }))));
   assert.ok(find("FRC").results.every(({entry}) => entry.motion.tags.includes("frc")));
-  for (const query of ["PNF", "DNS", "dynamic neuromuscular stabilization"]) {
+  const pnf = ids(find("PNF"));
+  assert.deepEqual(pnf, ids(find("proprioceptive neuromuscular facilitation")));
+  assert.deepEqual(pnf, ids(find("", { method: "pnf" })));
+  for (const id of ["pnf-arm-d1", "pnf-arm-d2", "pnf-leg-d1", "pnf-leg-d2"]) assert.ok(pnf.includes(id), id);
+  assert.ok(!pnf.includes("band-cross-body-to-overhead"));
+  for (const query of ["DNS", "dynamic neuromuscular stabilization"]) {
     assert.equal(find(query).results.length, 0);
     assert.match(find(query).guide.message, /tagged/);
   }

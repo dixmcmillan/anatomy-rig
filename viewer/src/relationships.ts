@@ -141,6 +141,10 @@ prepare("standing-calf-raise", "single-leg-calf-isometric", "Practice rising ont
 prepare("short-arc-knee-extension", "tall-kneeling-reverse-nordic", "Explore knee extension in a supported position before the kneeling lean.");
 prepare("standing-low-scapular-set", "pull-up", "Practice setting the shoulder blades before pulling from a hang.");
 prepare("seated-forearm-turn", "forearm-pronation-pails-rails", "Practice turning the forearm before adding resistance.");
+prepare("seated-forearm-turn", "pnf-arm-d1", "Practice turning the palm up before combining it with a reach across the body.");
+prepare("wrist-side-to-side-deviation", "pnf-arm-d2", "Practice tipping the wrist toward the thumb before adding the overhead reach.");
+prepare("supine-march", "pnf-leg-d1", "Lift the knee straight up before drawing it across the body.");
+prepare("supine-hip-capsular-car", "pnf-leg-d2", "Practice turning the thigh inward before adding the outward knee sweep.");
 prepare("active-wrist-flexion-and-extension", "wrist-cars", "Explore bending and extending the wrist before circling.");
 prepare("bench-sit-to-stand", "floor-get-up", "Practice rising to standing from a bench.");
 prepare("supine-pelvic-tilt", "dead-bug", "Practice pelvic control before reaching with opposite limbs.");
@@ -161,6 +165,8 @@ pair("side-lying-clamshell", "side-lying-hip-internal-rotation", "Compare outwar
 pair("90-90-hip-pails-rails", "90-90-rear-hip-ir-pails-rails", "Explore rotation of both hips in the 90/90 position.");
 pair("90-90-front-hip-er-lift-off", "90-90-rear-hip-ir-lift-off", "Compare the front and rear hip lift-offs.");
 pair("forearm-pronation-pails-rails", "forearm-supination-pails-rails", "Work with both directions of forearm rotation.");
+pair("pnf-arm-d1", "pnf-arm-d2", "Compare closing the hand on the way up and across with opening it on the way up and out.");
+pair("pnf-leg-d1", "pnf-leg-d2", "Compare how the sole tips inward as the knee crosses the body and outward as the knee opens to the side.");
 pair("tibial-external-rotation-pails-rails", "tibial-internal-rotation-pails-rails", "Compare both directions of shin rotation.");
 pair("resisted-wrist-extension-isometric", "eccentric-dumbbell-wrist-extension", "Compare holding the dumbbell still in wrist extension with lowering it slowly.");
 pair("eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "Pair wrist extension and flexion under load.");
