@@ -121,6 +121,9 @@ prepare("kickstand-hip-hinge", "barbell-romanian-deadlift", "Learn the hinge wit
 prepare("exaggerated-heel-strike", "controlled-foot-rollover", "Practice landing on the heel before rolling onto the forefoot.");
 prepare("controlled-foot-rollover", "walk-in-place", "Follow the change in foot contact through a full step.");
 prepare("terminal-stance-heel-rise", "toe-off-drill", "Lift the heel with the forefoot down before releasing the toes.");
+prepare("terminal-stance-heel-rise", "ankling-drill", "Practice rolling onto the ball of one foot before alternating quick heel lifts.");
+prepare("wall-dorsiflexion-steps", "alternating-wall-march", "Practice the knee drive on one side before changing legs on every step.");
+prepare("mini-squat", "two-leg-snap-down-to-stick", "Find the bent-knee position slowly before dropping into it from a heel rise.");
 prepare("toe-off-drill", "swing-phase-knee-drive", "Practice lifting the toes clear before swinging the leg forward.");
 prepare("pelvis-and-trunk-counter-rotation", "walk-in-place", "Practice turning the hips and shoulders separately before adding steps.");
 prepare("standing-reciprocal-arm-swing", "march-with-opposite-arm-swing", "Practice alternating the arms with both feet planted before adding the march.");
@@ -211,6 +214,9 @@ pair("forward-obstacle-step-over", "lateral-obstacle-step-over", "Compare foot c
 pair("heel-walking", "toe-walking", "Compare walking on the heels with walking on the balls of the feet.");
 pair("stair-ascent", "stair-descent", "Compare lifting the body onto a higher step with lowering it to the next step.");
 pair("wall-dorsiflexion-steps", "swing-phase-knee-drive", "Compare foot clearance with wall support and during a free swing.");
+pair("march-with-opposite-arm-swing", "straight-leg-march", "Keep the opposite arm swing and compare a bent-knee lift with a long forward leg swing.");
+pair("unloaded-step-and-hold", "lateral-step-to-single-leg-stick", "Compare standing tall after a forward step with staying low after a sideways step.");
+pair("two-leg-snap-down-to-stick", "lateral-step-to-single-leg-stick", "Compare stopping on both feet with braking on one leg after a sideways step.");
 pair("staggered-stance-trunk-turns", "pelvis-and-trunk-counter-rotation", "Compare turning the ribs alone with turning the hips and ribs in opposite directions.");
 pair("standing-calf-raise", "standing-tibialis-raise", "Alternate lifting the heels and the forefeet.");
 pair("seated-cervical-extension-isometric", "seated-cervical-flexion-isometric", "Explore opposite directions of neck effort.");
