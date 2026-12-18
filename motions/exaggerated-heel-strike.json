@@ -1,0 +1,522 @@
+{
+  "id": "exaggerated-heel-strike",
+  "name": "Exaggerated Heel Strike",
+  "description": "Reach forward with the right heel, pause with the toes raised, then lower the forefoot as weight moves onto the right leg.",
+  "fps": 24,
+  "duration_s": 7.25,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "category": "locomotion",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "knee"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "gait",
+    "heel-strike",
+    "initial-contact",
+    "loading-response",
+    "foot-detail"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_R",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_R",
+      "gluteus_medius_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Reach the right heel forward with the toes raised.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 6.843,
+        "hip_abduction_L": -6.855,
+        "knee_flexion_L": 20.657,
+        "ankle_dorsiflexion_L": 13.181,
+        "hip_external_rotation_L": -5.187,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 30.188,
+        "hip_abduction_R": 6.155,
+        "knee_flexion_R": 29.044,
+        "ankle_dorsiflexion_R": 7.468,
+        "hip_external_rotation_R": 3.349,
+        "ankle_inversion_R": 3.65,
+        "tibial_external_rotation_R": 0.571,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Heel first",
+      "cue": "Pause on the right heel with the forefoot clear.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 9.362,
+        "hip_abduction_L": -6.042,
+        "knee_flexion_L": 27.76,
+        "ankle_dorsiflexion_L": 17.862,
+        "hip_external_rotation_L": -5.062,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 22.439,
+        "hip_abduction_R": 4.5,
+        "knee_flexion_R": 12.154,
+        "ankle_dorsiflexion_R": 7.393,
+        "hip_external_rotation_R": 4.629,
+        "ankle_inversion_R": 2.357,
+        "tibial_external_rotation_R": 0.741,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower",
+      "cue": "Lower the forefoot as the right knee bends.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 9.362,
+        "hip_abduction_L": -6.042,
+        "knee_flexion_L": 27.76,
+        "ankle_dorsiflexion_L": 17.862,
+        "hip_external_rotation_L": -5.062,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 22.439,
+        "hip_abduction_R": 4.5,
+        "knee_flexion_R": 12.154,
+        "ankle_dorsiflexion_R": 7.393,
+        "hip_external_rotation_R": 4.629,
+        "ankle_inversion_R": 2.357,
+        "tibial_external_rotation_R": 0.741,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Lower",
+      "cue": "Lower the forefoot as the right knee bends.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 7.241,
+        "hip_abduction_L": -3.959,
+        "knee_flexion_L": 27.523,
+        "ankle_dorsiflexion_L": 19.923,
+        "hip_external_rotation_L": -5.536,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 22.585,
+        "hip_abduction_R": 2.715,
+        "knee_flexion_R": 15.116,
+        "ankle_dorsiflexion_R": 3.38,
+        "hip_external_rotation_R": 5.37,
+        "ankle_inversion_R": 0.433,
+        "tibial_external_rotation_R": 0.083,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Lower the forefoot as the right knee bends.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 5.302,
+        "hip_abduction_L": -2.217,
+        "knee_flexion_L": 26.959,
+        "ankle_dorsiflexion_L": 21.457,
+        "hip_external_rotation_L": -5.818,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 22.024,
+        "hip_abduction_R": 1.202,
+        "knee_flexion_R": 16.203,
+        "ankle_dorsiflexion_R": -0.825,
+        "hip_external_rotation_R": 5.987,
+        "ankle_inversion_R": -1.127,
+        "tibial_external_rotation_R": -0.099,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Load",
+      "cue": "Settle over the right foot with the sole down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 2.129,
+        "hip_abduction_L": -0.539,
+        "knee_flexion_L": 24.795,
+        "ankle_dorsiflexion_L": 22.621,
+        "hip_external_rotation_L": -5.984,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 21.321,
+        "hip_abduction_R": -0.13,
+        "knee_flexion_R": 18.274,
+        "ankle_dorsiflexion_R": -2.91,
+        "hip_external_rotation_R": 6.487,
+        "ankle_inversion_R": -2.475,
+        "tibial_external_rotation_R": 0,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Rock back",
+      "cue": "Shift back onto the left foot and lift the right toes.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 2.129,
+        "hip_abduction_L": -0.539,
+        "knee_flexion_L": 24.795,
+        "ankle_dorsiflexion_L": 22.621,
+        "hip_external_rotation_L": -5.984,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 21.321,
+        "hip_abduction_R": -0.13,
+        "knee_flexion_R": 18.274,
+        "ankle_dorsiflexion_R": -2.91,
+        "hip_external_rotation_R": 6.487,
+        "ankle_inversion_R": -2.475,
+        "tibial_external_rotation_R": 0,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Rock back",
+      "cue": "Shift back onto the left foot and lift the right toes.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 5.302,
+        "hip_abduction_L": -2.217,
+        "knee_flexion_L": 26.959,
+        "ankle_dorsiflexion_L": 21.457,
+        "hip_external_rotation_L": -5.818,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 22.024,
+        "hip_abduction_R": 1.202,
+        "knee_flexion_R": 16.203,
+        "ankle_dorsiflexion_R": -0.825,
+        "hip_external_rotation_R": 5.987,
+        "ankle_inversion_R": -1.127,
+        "tibial_external_rotation_R": -0.099,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Rock back",
+      "cue": "Shift back onto the left foot and lift the right toes.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 7.241,
+        "hip_abduction_L": -3.959,
+        "knee_flexion_L": 27.523,
+        "ankle_dorsiflexion_L": 19.923,
+        "hip_external_rotation_L": -5.536,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 22.585,
+        "hip_abduction_R": 2.715,
+        "knee_flexion_R": 15.116,
+        "ankle_dorsiflexion_R": 3.38,
+        "hip_external_rotation_R": 5.37,
+        "ankle_inversion_R": 0.433,
+        "tibial_external_rotation_R": 0.083,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 6.25,
+      "label": "Lift",
+      "cue": "Lift the right heel away from the floor.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 9.362,
+        "hip_abduction_L": -6.042,
+        "knee_flexion_L": 27.76,
+        "ankle_dorsiflexion_L": 17.862,
+        "hip_external_rotation_L": -5.062,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 22.439,
+        "hip_abduction_R": 4.5,
+        "knee_flexion_R": 12.154,
+        "ankle_dorsiflexion_R": 7.393,
+        "hip_external_rotation_R": 4.629,
+        "ankle_inversion_R": 2.357,
+        "tibial_external_rotation_R": 0.741,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "calves_L"
+        ]
+      }
+    },
+    {
+      "t": 7.25,
+      "label": "Reset",
+      "cue": "Hold the right heel just above the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_rotation_left": 6,
+        "hip_flexion_L": 6.843,
+        "hip_abduction_L": -6.855,
+        "knee_flexion_L": 20.657,
+        "ankle_dorsiflexion_L": 13.181,
+        "hip_external_rotation_L": -5.187,
+        "tibial_external_rotation_L": 0,
+        "hip_flexion_R": 30.188,
+        "hip_abduction_R": 6.155,
+        "knee_flexion_R": 29.044,
+        "ankle_dorsiflexion_R": 7.468,
+        "hip_external_rotation_R": 3.349,
+        "ankle_inversion_R": 3.65,
+        "tibial_external_rotation_R": 0.571,
+        "spine_flexion": 3,
+        "neck_flexion": -2,
+        "spine_rotation_left": -10.2,
+        "neck_rotation_left": 4.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 27,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_medius_L"
+        ]
+      }
+    }
+  ]
+}
