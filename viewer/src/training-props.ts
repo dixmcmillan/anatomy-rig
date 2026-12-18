@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { AccessorySpec, ApparatusSpec, MotionPhase } from "./registry.js";
+import { requiresBandPole, type AccessorySpec, type ApparatusSpec, type MotionPhase } from "./registry.js";
 
 const up = new THREE.Vector3(0, 1, 0);
 const rubber = () => new THREE.MeshStandardMaterial({ color: 0x117f99, roughness: 0.58 });
@@ -72,14 +72,93 @@ export function addBallSupport(group: THREE.Group, kind: ApparatusSpec["kind"], 
   group.add(shell);
 }
 
+// Cross-section at the metatarsal heads in forefoot-local millimetres.
+// Local Y runs towards the toes, Z towards the dorsum. Fit the medial
+// bulge and flat sole independently of the animated toe joints.
+function forefootLoop(side: "L" | "R"): THREE.Mesh {
+  const outline = [
+    [-50, 1], [-46, 7], [-40, 11], [24, 23], [33, 23], [43, 16],
+    [49, 8], [50, -2], [48, -14], [42, -21], [31, -24], [-20, -23],
+    [-37, -19], [-45, -15], [-50, -8],
+  ];
+  const contour = (xScale: number, zScale: number) => outline.map(([x, z]) =>
+    new THREE.Vector2((side === "L" ? x : -x) * xScale / 1000, z * zScale / 1000));
+  const shape = new THREE.Shape(contour(1.065, 1.14));
+  shape.holes.push(new THREE.Path(contour(1, 1)));
+  const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.024, bevelEnabled: false });
+  geometry.rotateX(Math.PI / 2);
+  return new THREE.Mesh(geometry, rubber());
+}
+
+function placeLoop(loop: THREE.Object3D, root: THREE.Object3D, side: "L" | "R"): void {
+  const bone = root.getObjectByName("forefoot_" + side);
+  if (!bone) return;
+  bone.getWorldPosition(loop.position);
+  bone.getWorldQuaternion(loop.quaternion);
+}
+
+// Tails leave the centre of the cuff's width, outside the foot.
+function loopEdge(loop: THREE.Object3D, side: "L" | "R"): THREE.Vector3 {
+  return loop.localToWorld(new THREE.Vector3(side === "L" ? -0.052 : 0.052, -0.012, 0));
+}
+
+function span(obj: THREE.Object3D, start: THREE.Vector3, end: THREE.Vector3): void {
+  const axis = end.clone().sub(start);
+  obj.position.lerpVectors(start, end, 0.5);
+  obj.scale.y = axis.length();
+  obj.quaternion.setFromUnitVectors(up, axis.normalize());
+}
+
+const wrapSteps = 24;
+
+function shinStrap(): THREE.Mesh {
+  const material = rubber();
+  material.side = THREE.DoubleSide;
+  return new THREE.Mesh(new THREE.PlaneGeometry(1, 1, wrapSteps + 2, 1), material);
+}
+
+// In the shin's transverse plane, join the anchor to the two tangents
+// of the calf and wrap around the far arc. The strap stays below the joint.
+function wrapShin(obj: THREE.Object3D, shin: THREE.Object3D, anchor: THREE.Vector3, side: "L" | "R"): void {
+  const geometry = (obj as THREE.Mesh).geometry;
+  const positions = geometry.attributes.position;
+  obj.position.set(side === "L" ? -0.006 : 0.006, 0.08, -0.048).applyMatrix4(shin.matrixWorld);
+  shin.getWorldQuaternion(obj.quaternion);
+  const end = obj.worldToLocal(anchor.clone());
+  const radius = 0.0625;
+  const heading = Math.atan2(end.z, end.x);
+  const tangent = Math.acos(Math.min(1, radius / Math.hypot(end.x, end.z)));
+  const count = wrapSteps + 3;
+  for (let i = 0; i < count; i++) {
+    const tail = i === 0 || i === count - 1;
+    const angle = heading + tangent + (2 * Math.PI - 2 * tangent) * (i - 1) / wrapSteps;
+    const x = tail ? end.x : radius * Math.cos(angle);
+    const z = tail ? end.z : radius * Math.sin(angle);
+    const y = tail ? end.y : 0;
+    positions.setXYZ(i, x, y + 0.023, z);
+    positions.setXYZ(i + count, x, y - 0.023, z);
+  }
+  positions.needsUpdate = true;
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+}
+
 export function createTrainingProp(spec: AccessorySpec): THREE.Object3D[] {
   if (spec.kind === "stability_ball") return [ballShell()];
   if (spec.kind === "slider") {
-    return Array.from({ length: spec.attach === "both_feet" ? 2 : 1 }, () => {
+    const both = spec.attach === "both_feet" || spec.attach === "both_heels";
+    return Array.from({ length: both ? 2 : 1 }, () => {
       const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.11, 0.012, 40), rubber());
       disc.receiveShadow = true;
       return disc;
     });
+  }
+  if (spec.attach === "behind_shins") return [shinStrap(), shinStrap()];
+  const tail = () => new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 1, 12), rubber());
+  if (spec.attach === "between_forefeet") return [forefootLoop("L"), forefootLoop("R"), tail()];
+  if (spec.attach.startsWith("forefoot_")) {
+    const loop = forefootLoop(spec.attach.endsWith("_R") ? "R" : "L");
+    return spec.attach.startsWith("forefoot_to_hands_") ? [loop, tail(), tail()] : [loop, tail()];
   }
   const radius = spec.attach.includes("toe") ? 0.005 : 0.012;
   return [new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 12), rubber())];
@@ -94,7 +173,11 @@ export function updateTrainingProp(
   const side = spec.attach.endsWith("_R") ? "R" : "L";
   if (spec.kind === "slider") {
     objs.forEach((disc, i) => {
-      const foot = point("forefoot_" + (i ? "R" : side));
+      const leg = i ? "R" : side;
+      // Project the calcaneal pad as the toes lift.
+      const foot = spec.attach.includes("heel")
+        ? root.getObjectByName("hindfoot_" + leg)?.localToWorld(new THREE.Vector3(0, -0.022, -0.065))
+        : point("forefoot_" + leg);
       if (foot) disc.position.set(foot.x, 0.006, foot.z);
     });
   } else if (spec.kind === "stability_ball") {
@@ -104,6 +187,30 @@ export function updateTrainingProp(
     if (!start || !end) return;
     obj.position.lerpVectors(start, end, 0.5);
     obj.scale.setScalar(THREE.MathUtils.clamp(start.distanceTo(end) / 2 - (knees ? 0.065 : 0.02), 0.13, 0.4));
+  } else if (spec.attach === "between_forefeet") {
+    placeLoop(obj, root, "L");
+    placeLoop(objs[1], root, "R");
+    span(objs[2], loopEdge(obj, "R"), loopEdge(objs[1], "L"));
+  } else if (spec.attach.startsWith("forefoot_to_hands_")) {
+    placeLoop(obj, root, side);
+    span(objs[1], loopEdge(obj, "L"), left);
+    span(objs[2], loopEdge(obj, "R"), right);
+  } else if (requiresBandPole(spec.attach)) {
+    const anchor = apparatus.find(a => a.kind === "pole");
+    for (const part of objs) part.visible = Boolean(anchor);
+    if (!anchor) return;
+    // Tie just below the cap of the first pole, including the default Studio pole.
+    const [x, y, z] = anchor.position_m ?? [0, -0.35, 0];
+    const tie = new THREE.Vector3(x, z + (anchor.size_m?.[2] ?? 1.5) - 0.024, -y);
+    if (spec.attach === "behind_shins") {
+      for (const [i, leg] of (["L", "R"] as const).entries()) {
+        const shin = root.getObjectByName("shin_" + leg);
+        if (shin) wrapShin(objs[i], shin, tie, leg);
+      }
+    } else {
+      placeLoop(obj, root, side);
+      span(objs[1], loopEdge(obj, side), tie);
+    }
   } else {
     const anchor = apparatus.find(a => a.kind === "pole");
     const [x, y, z] = anchor?.position_m ?? [0, -1.5, 0];
@@ -114,9 +221,6 @@ export function updateTrainingProp(
     const end = spec.attach === "between_toes" ? point("toe_1_02_R") :
       spec.attach === "between_hands" || side === "R" ? right : left;
     if (!start || !end) return;
-    const axis = end.clone().sub(start);
-    obj.position.lerpVectors(start, end, 0.5);
-    obj.scale.y = axis.length();
-    obj.quaternion.setFromUnitVectors(up, axis.normalize());
+    span(obj, start, end);
   }
 }

@@ -310,13 +310,30 @@ test("training props accept only compatible attachment points", () => {
     { kind: "stability_ball", attach: "between_knees" },
     { kind: "resistance_band", attach: "between_toes" },
     { kind: "slider", attach: "both_feet" },
+    { kind: "slider", attach: "both_heels" },
+    { kind: "slider", attach: "heel_R" },
+    { kind: "resistance_band", attach: "between_forefeet" },
+    { kind: "resistance_band", attach: "forefoot_to_hands_L" },
   ];
   assert.deepEqual(parseMotionManifest(sample).motions[0].accessories, motion.accessories);
   for (const [kind, attach] of [
     ["slider", "hand_L"], ["resistance_band", "both_feet"], ["stability_ball", "thighs"],
+    ["resistance_band", "heel_R"], ["slider", "between_forefeet"], ["dumbbell", "behind_shins"],
     ["dumbbell", "between_toes"], ["constructor", "hand_R"],
   ]) {
     motion.accessories = [{ kind, attach }];
     assert.equal(validateMotionManifest(sample).ok, false, kind + "/" + attach);
+  }
+});
+
+test("anchored forefoot and shin straps need a pole", () => {
+  for (const attach of ["forefoot_to_pole_L", "forefoot_to_pole_R", "behind_shins"]) {
+    const sample = makeSampleManifest();
+    const motion = sample.motions[0];
+    motion.accessories = [{ kind: "resistance_band", attach }];
+    motion.apparatus = [{ id: "seat", kind: "bench" }];
+    assert.equal(validateMotionManifest(sample).ok, false);
+    motion.apparatus.push({ id: "anchor", kind: "pole" });
+    assert.equal(validateMotionManifest(sample).ok, true);
   }
 });

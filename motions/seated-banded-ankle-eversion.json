@@ -1,0 +1,265 @@
+{
+  "id": "seated-banded-ankle-eversion",
+  "name": "Seated Banded Ankle Eversion",
+  "description": "Sit on the bench with the heels down and the forefeet raised. Fit a loop around each forefoot with the band pulling inward between them.",
+  "fps": 24,
+  "duration_s": 5.5,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.49,
+        0.33,
+        0.36925
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "between_forefeet"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "resistance_band",
+    "bench"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "eversion",
+    "bilateral",
+    "foot-detail"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_L",
+      "calves_R"
+    ],
+    "secondary": [
+      "tibialis_anterior_L",
+      "tibialis_anterior_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Turn out",
+      "cue": "Keep the heels down and turn both soles outward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 78,
+        "knee_flexion_R": 78,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "ankle_inversion_L": 0,
+        "ankle_inversion_R": 0,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_external_rotation_L": 0,
+        "hip_external_rotation_R": 0,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Hold",
+      "cue": "Keep the kneecaps pointing forward and the toes lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 77.688,
+        "knee_flexion_R": 77.688,
+        "ankle_dorsiflexion_L": 6.671,
+        "ankle_dorsiflexion_R": 6.671,
+        "ankle_inversion_L": -18,
+        "ankle_inversion_R": -18,
+        "tibial_external_rotation_L": 10,
+        "tibial_external_rotation_R": 10,
+        "hip_external_rotation_L": 1.604,
+        "hip_external_rotation_R": 1.604,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Return",
+      "cue": "Let the band draw the forefeet together slowly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 77.688,
+        "knee_flexion_R": 77.688,
+        "ankle_dorsiflexion_L": 6.671,
+        "ankle_dorsiflexion_R": 6.671,
+        "ankle_inversion_L": -18,
+        "ankle_inversion_R": -18,
+        "tibial_external_rotation_L": 10,
+        "tibial_external_rotation_R": 10,
+        "hip_external_rotation_L": 1.604,
+        "hip_external_rotation_R": 1.604,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Bring the feet parallel without dropping the toes.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 78,
+        "knee_flexion_R": 78,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "ankle_inversion_L": 0,
+        "ankle_inversion_R": 0,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_external_rotation_L": 0,
+        "hip_external_rotation_R": 0,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Turn out",
+      "cue": "Keep the heels down and turn both soles outward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "knee_flexion_L": 78,
+        "knee_flexion_R": 78,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "ankle_inversion_L": 0,
+        "ankle_inversion_R": 0,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_external_rotation_L": 0,
+        "hip_external_rotation_R": 0,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_L",
+          "tibialis_anterior_R"
+        ]
+      }
+    }
+  ]
+}

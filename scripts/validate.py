@@ -139,8 +139,12 @@ VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "thigh_band": {"thighs"},
     "dowel": {"both_hands", "hand_L", "hand_R"},
     "stability_ball": {"between_hands", "between_knees"},
-    "slider": {"foot_R", "foot_L", "both_feet"},
-    "resistance_band": {"hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L"},
+    "slider": {"foot_R", "foot_L", "both_feet", "heel_R", "heel_L", "both_heels"},
+    "resistance_band": {
+        "hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L",
+        "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L",
+        "between_forefeet", "behind_shins",
+    },
     "sandbag": {"hip_L", "hip_R", "pelvis"},
 }
 VALID_SURFACE_PIN_EFFECTORS = {
@@ -479,6 +483,12 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                     f"(expected one of {sorted(valid_attaches)})"
                 )
                 continue
+            if attach in {"forefoot_to_pole_L", "forefoot_to_pole_R", "behind_shins"}:
+                apparatus = motion.get("apparatus")
+                if not isinstance(apparatus, list) or not any(
+                    isinstance(a, dict) and a.get("kind") == "pole" for a in apparatus
+                ):
+                    errors.append(f"{acc_ctx}: {attach} requires a pole apparatus")
             pair = (kind, attach)
             if pair in seen_pairs:
                 errors.append(f"{acc_ctx}: duplicate accessory ({kind}, {attach})")

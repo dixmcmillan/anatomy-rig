@@ -1,0 +1,273 @@
+{
+  "id": "banded-ankle-plantarflexion",
+  "name": "Banded Ankle Plantarflexion",
+  "description": "Sit with the right calf on a block and the heel free. Wrap the band under the ball of the foot and grip one end in each hand.",
+  "fps": 24,
+  "duration_s": 5.5,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "id": "calf_support",
+      "kind": "yoga_block",
+      "position_m": [
+        -0.12,
+        -0.747,
+        0
+      ],
+      "size_m": [
+        0.19,
+        0.11,
+        0.088
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "forefoot_to_hands_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "resistance_band",
+    "floor",
+    "yoga_block"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "calf",
+    "ankle-extension",
+    "right-foot-detail"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_R"
+    ],
+    "secondary": [
+      "forearm_flexors_R",
+      "forearm_flexors_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press",
+      "cue": "Hold both hands still and press the ball of the right foot away.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 99,
+        "hip_abduction_R": 0,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": 5,
+        "hip_external_rotation_R": 0,
+        "ankle_inversion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": -6,
+        "hip_external_rotation_L": 0,
+        "ankle_inversion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 69,
+        "elbow_flexion_R": 69,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -8,
+        "neck_flexion": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R",
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Hold",
+      "cue": "Keep the knee quiet and the toes long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 99,
+        "hip_abduction_R": 0,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": -34,
+        "hip_external_rotation_R": 0,
+        "ankle_inversion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": -6,
+        "hip_external_rotation_L": 0,
+        "ankle_inversion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 69,
+        "elbow_flexion_R": 69,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -8,
+        "neck_flexion": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R",
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Return",
+      "cue": "Resist the band as the foot comes back toward you.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 99,
+        "hip_abduction_R": 0,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": -34,
+        "hip_external_rotation_R": 0,
+        "ankle_inversion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": -6,
+        "hip_external_rotation_L": 0,
+        "ankle_inversion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 69,
+        "elbow_flexion_R": 69,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -8,
+        "neck_flexion": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R",
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Keep the calf supported and both tails taut.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 99,
+        "hip_abduction_R": 0,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": 5,
+        "hip_external_rotation_R": 0,
+        "ankle_inversion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": -6,
+        "hip_external_rotation_L": 0,
+        "ankle_inversion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 69,
+        "elbow_flexion_R": 69,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -8,
+        "neck_flexion": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R",
+          "forearm_flexors_L"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Press",
+      "cue": "Hold both hands still and press the ball of the right foot away.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 99,
+        "hip_abduction_R": 0,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_R": 5,
+        "hip_external_rotation_R": 0,
+        "ankle_inversion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": -6,
+        "hip_external_rotation_L": 0,
+        "ankle_inversion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 69,
+        "elbow_flexion_R": 69,
+        "hand_grip_L": 82,
+        "hand_grip_R": 82,
+        "shoulder_external_rotation_L": -22,
+        "shoulder_external_rotation_R": -8,
+        "neck_flexion": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R",
+          "forearm_flexors_L"
+        ]
+      }
+    }
+  ]
+}

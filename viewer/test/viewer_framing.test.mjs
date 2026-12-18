@@ -237,6 +237,112 @@ test("training props track the correct limbs, and switching motions resets the s
   assert.equal(viewer.trxStrapL.visible, true);
 });
 
+async function loadEquipmentMotion(id) {
+  const { motions } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const entry = motions.find(m => m.id === id);
+  const bytes = fs.readFileSync(new URL(entry.glb, assets));
+  const viewer = makeViewer(entry, await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer, ""));
+  await viewer.loadMotion(id);
+  return viewer;
+}
+
+test("forefoot bands lengthen against the movement and return with the foot", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  for (const [id, sides, tails] of [
+    ["banded-seated-knee-extension", ["R"], 1],
+    ["banded-ankle-plantarflexion", ["R"], 2],
+    ["seated-banded-ankle-eversion", ["L", "R"], 1],
+  ]) {
+    const viewer = await loadEquipmentMotion(id);
+    const { fps, duration_s, phases } = viewer.currentMotion;
+    const { objs } = viewer.accessoryBindings[0];
+    const bands = objs.slice(sides.length);
+    assert.equal(bands.length, tails);
+    const lengths = bands.map(b => b.scale.y);
+    let previous = lengths;
+    for (let frame = 0; frame <= fps * duration_s; frame++) {
+      const t = frame / fps;
+      viewer.seek(t);
+      sides.forEach((side, i) => {
+        const foot = viewer.currentRoot.getObjectByName("forefoot_" + side);
+        assert.ok(objs[i].position.distanceTo(foot.getWorldPosition(new THREE.Vector3())) < 1e-5, id);
+        assert.ok(objs[i].quaternion.angleTo(foot.getWorldQuaternion(new THREE.Quaternion())) < 1e-4, id);
+      });
+      bands.forEach((band, i) => {
+        const start = band.localToWorld(new THREE.Vector3(0, -0.5, 0));
+        const end = band.localToWorld(new THREE.Vector3(0, 0.5, 0));
+        if (tails === 2) {
+          assert.ok(end.distanceTo(viewer.getHandBasis(i ? "R" : "L").palmCenter) < 1e-5);
+        } else if (sides.length === 2) {
+          assert.ok(start.x > 0 && end.x < 0 && Math.abs(start.y - end.y) < 0.001);
+        } else {
+          assert.ok(end.z < 0 && end.y < 0.22 && start.z > end.z + 0.5);
+        }
+        const length = start.distanceTo(end);
+        if (t <= phases[1].t) assert.ok(length >= previous[i] - 1e-5, id);
+        if (t === phases[1].t) assert.ok(length > lengths[i] + 0.05, id);
+        if (t >= phases[2].t) assert.ok(length <= previous[i] + 1e-5, id);
+        if (t === duration_s) assert.ok(Math.abs(length - lengths[i]) < 1e-5, id);
+      });
+      previous = bands.map(b => b.scale.y);
+    }
+  }
+});
+
+test("Spanish squat straps pass behind both upper shins and stay tied in front", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("spanish-squat");
+  const { fps, duration_s } = viewer.currentMotion;
+  for (let frame = 0; frame <= fps * duration_s; frame++) {
+    viewer.seek(frame / fps);
+    for (const [i, side] of ["L", "R"].entries()) {
+      const strap = viewer.accessoryBindings[0].objs[i];
+      const knee = viewer.currentRoot.getObjectByName("shin_" + side).getWorldPosition(new THREE.Vector3());
+      const points = strap.geometry.attributes.position;
+      const at = j => strap.localToWorld(new THREE.Vector3().fromBufferAttribute(points, j));
+      const back = at(Math.floor(points.count / 4));
+      assert.ok(back.z < knee.z - 0.1 && Math.abs(back.x - knee.x) < 0.03);
+      assert.ok(back.y < knee.y - 0.05 && back.y > knee.y - 0.115);
+      for (const j of [0, points.count / 2 - 1]) {
+        assert.ok(at(j).distanceTo(new THREE.Vector3(0, 0.367, 0.86)) < 0.001);
+      }
+    }
+  }
+});
+
+test("each heel stays on its slider through lift, outward slide, lowering and reset", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("eccentric-slider-hamstring-curl");
+  const { fps, duration_s } = viewer.currentMotion;
+  const mesh = viewer.currentRoot.getObjectByProperty("isSkinnedMesh", true);
+  const { skinIndex } = mesh.geometry.attributes;
+  const heels = ["L", "R"].map(side => Array.from({ length: skinIndex.count }, (_, i) => i)
+    .filter(i => mesh.skeleton.bones[skinIndex.getX(i)].name === "hindfoot_" + side));
+  const discs = viewer.accessoryBindings[0].objs;
+  const start = discs.map(d => d.position.z);
+  const point = new THREE.Vector3();
+  for (let frame = 0; frame <= fps * duration_s; frame++) {
+    viewer.seek(frame / fps);
+    viewer.currentRoot.updateMatrixWorld(true);
+    heels.forEach((indices, i) => {
+      const disc = discs[i];
+      let gap = Infinity;
+      for (const j of indices) {
+        mesh.getVertexPosition(j, point).applyMatrix4(mesh.matrixWorld);
+        const height = point.y - (disc.position.y + disc.geometry.parameters.height / 2);
+        if (height < gap) gap = height;
+        if (height < 0.001) assert.ok(Math.hypot(point.x - disc.position.x, point.z - disc.position.z) < 0.04);
+      }
+      assert.ok(Math.abs(gap) < 0.001, `heel ${i}, frame ${frame}: ${gap} m`);
+      if (frame <= 2 * fps || frame === duration_s * fps) assert.ok(Math.abs(disc.position.z - start[i]) < 0.001);
+      if (frame === 6 * fps) assert.ok(disc.position.z > start[i] + 0.2);
+    });
+  }
+});
+
 test("hand and foot close-ups stay on the working side and leave the next view wide", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

@@ -5,7 +5,7 @@ This review covers the 468-motion library at `ab79836`. The measurements come fr
 | Area | Next step |
 | --- | --- |
 | Nerve glides | Confirm the self-supported common fibular glide first. Confirm the clinical label for the existing active wrist pump. |
-| Resistance and sliding | Add forefoot loops, a strap behind the knees with a forward anchor and a heel slider before animating the five loaded variations. |
+| Resistance and sliding | Implemented in [#70](https://github.com/dixmcmillan/anatomy-rig/issues/70). See the [attachment guide](authoring-motions.md#keyframe-authoring-rules). |
 | Flight | Test one small two-foot jump with existing offsets and explicit contact timing before deciding whether the solver needs changes. |
 
 ## Nerve glides ([#48](https://github.com/dixmcmillan/anatomy-rig/issues/48))
@@ -44,7 +44,9 @@ The setup resembles one experimental position. The study does not validate the c
 
 ## Bands and sliders ([#49](https://github.com/dixmcmillan/anatomy-rig/issues/49))
 
-**Defer all five loaded variants until the contact is visible.** The [prop renderer](../viewer/src/training-props.ts) joins points with a straight band. It follows an accessory's attachments and supplies no resistance or support to the solver. A single hand connects to the top of the first pole, a toe connects to the same-side hand, and `between_toes` joins the two big toes. The [thigh band](../viewer/src/viewer.ts) wraps the thighs 70% of the way from hip to knee and has no fixed anchor.
+**Follow-up to the assessment.** All five variations now use dedicated [band and slider attachments](authoring-motions.md#keyframe-authoring-rules). The requirements and measurements below describe the original review.
+
+At the time of review the [prop renderer](../viewer/src/training-props.ts) joined points with a straight band. It follows an accessory's attachments and supplies no resistance or support to the solver. A single hand connects to the top of the first pole, a toe connects to the same-side hand, and `between_toes` joins the two big toes. The [thigh band](../viewer/src/viewer.ts) wraps the thighs 70% of the way from hip to knee and has no fixed anchor.
 
 | Candidate | Required contact and verification |
 | --- | --- |
