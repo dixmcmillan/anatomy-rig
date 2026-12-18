@@ -71,6 +71,7 @@ progress("bilateral-shoulder-cars", "shoulder-car", "Remove the seat and circle 
 progress("wall-shoulder-cars", "shoulder-car", "Move away from the wall during the circle.", "Use one hand against the wall for support.");
 progress("seated-hip-ir-er", "seated-hip-ir-liftoff", "Actively lift the foot at the end of rotation.", "Practice seated rotation without the lift-off.");
 progress("supine-chin-nod", "chin-tuck-with-head-lift", "Add a small head lift to the nod.", "Keep the head supported.");
+progress("forearm-wall-slide", "wall-slide-with-lift-off", "Lift the forearms away from the wall at the top.", "Keep the forearms against the wall throughout the slide.");
 progress("active-wrist-flexion-and-extension", "eccentric-dumbbell-wrist-extension", "Add a weight and control the lowering from wrist extension.", "Remove the weight and move through flexion and extension.");
 progress("wrist-side-to-side-deviation", "eccentric-dumbbell-radial-deviation", "Add a weight and slow the return from radial deviation.", "Move the wrist side to side without a weight.");
 progress("seated-forearm-turn", "club-eccentric-pronation", "Control a club as the forearm turns.", "Practice turning the forearm without a club.");
@@ -126,6 +127,7 @@ pair("half-kneeling-ankle-rock", "bodyweight-squat", "Explore forward ankle move
 pair("bodyweight-squat", "glute-bridge", "Pair a knee-dominant pattern with hip extension on the floor.");
 pair("bridge-march", "banded-glute-bridge", "Compare pelvic control with outward band tension.");
 pair("side-lying-external-rotation", "standing-band-internal-rotation", "Explore external and internal shoulder rotation.");
+pair("band-shoulder-external-rotation-at-shoulder-height", "shoulder-internal-rotation-at-90-abduction", "Explore both directions of rotation with the elbow at shoulder height.");
 pair("side-lying-clamshell", "side-lying-hip-internal-rotation", "Compare outward and inward hip rotation in side lying.");
 pair("90-90-hip-pails-rails", "90-90-rear-hip-ir-pails-rails", "Explore rotation of both hips in the 90/90 position.");
 pair("90-90-front-hip-er-lift-off", "90-90-rear-hip-ir-lift-off", "Compare the front and rear hip lift-offs.");
@@ -206,11 +208,11 @@ alternatives("Trunk flexion with rotation", "knees-up-cross-crunch", "thoracic-t
 alternatives("Side bends", "bench-braced-side-bend", "half-kneeling-side-bend", "incline-roman-chair-side-bend", "single-leg-side-bend-and-reach");
 alternatives("Spinal articulation", "bench-braced-cat-cow", "cat-cow", "kneeling-downdog-roll-up", "lumbar-cat-stretch", "lumbar-locked-thoracic-segmentation", "segmental-spinal-roll-down", "thoracic-spine-mobility");
 alternatives("Thoracic rotation", "bench-thoracic-rotation-pails-rails", "half-kneeling-ball-twist-press", "half-kneeling-dowel-paddle", "kneeling-ball-thoracic-cars", "standing-thoracic-cars", "supine-cross-body-reach");
-alternatives("Overhead mobility", "bench-prayer-stretch", "bench-shoulder-flexion-pails-rails", "dowel-shoulder-passthrough", "kneeling-overhead-lift-off", "quadruped-bench-shoulder-stretch", "standing-assisted-dowel-flexion", "standing-stick-thoracic-opener", "wall-angels", "wall-slide");
+alternatives("Overhead mobility", "bench-prayer-stretch", "bench-shoulder-flexion-pails-rails", "dowel-shoulder-passthrough", "kneeling-overhead-lift-off", "quadruped-bench-shoulder-stretch", "standing-assisted-dowel-flexion", "standing-stick-thoracic-opener", "wall-angels", "wall-slide", "forearm-wall-slide");
 alternatives("Shoulder circles", "bent-arm-shoulder-car", "bilateral-shoulder-cars", "prone-ball-shoulder-car", "shoulder-car", "wall-shoulder-cars");
 alternatives("Shoulder axial rotation", "overhead-shoulder-axial-rotation", "seated-upright-shoulder-rotation", "shoulder-axial-rotation-in-extension");
 alternatives("Shoulder external rotation", "band-shoulder-external-rotation-at-shoulder-height", "banded-external-rotation-hold", "bench-external-rotation-eccentric", "bench-passive-external-rotation", "club-external-rotation-lift", "seated-external-rotation-curl", "side-lying-external-rotation", "standing-band-external-rotation", "supported-shoulder-er-pails-rails", "zero-curl-external-rotation");
-alternatives("Shoulder internal rotation", "behind-back-shoulder-ir-lift-off", "prone-shoulder-er-lift-off", "sleeper-shoulder-ir-pails-rails", "standing-band-internal-rotation");
+alternatives("Shoulder internal rotation", "behind-back-shoulder-ir-lift-off", "prone-shoulder-er-lift-off", "shoulder-internal-rotation-at-90-abduction", "sleeper-shoulder-ir-pails-rails", "standing-band-internal-rotation");
 alternatives("Shoulder extension", "band-shoulder-extension", "quadruped-dumbbell-shoulder-extension", "seated-dowel-extension", "seated-shoulder-extension-pails-rails");
 alternatives("Shoulder abduction", "banded-horizontal-abduction-rails", "dumbbell-lateral-raise", "dumbbell-scaption-hold", "prone-abduction-hover", "prone-shoulder-abduction-pails", "standing-half-angel-lift");
 alternatives("Shoulder stretches", "bench-fly-stretch-rotations", "cross-body-shoulder-adduction-pails-rails", "half-kneeling-pole-shoulder-opener", "standing-banded-shoulder-distraction", "suspension-lunge-shoulder-stretch");
@@ -234,11 +236,11 @@ alternatives("Wrist deviation", "eccentric-dumbbell-radial-deviation", "wrist-de
 alternatives("Wrist flexion and extension", "active-wrist-flexion-and-extension", "eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "quadruped-wrist-extension-pails-rails", "wrist-extension-passive-range-hold", "wrist-flexion-pails-rails", "wrist-tenodesis-motion");
 alternatives("Finger coordination", "finger-knuckle-extension", "finger-spread-and-close", "finger-tendon-gliding-sequence", "hand-grip-articulation", "index-finger-middle-joint-curl", "index-finger-side-glide", "index-finger-tip-curl", "sequential-finger-curls");
 alternatives("Thumb control", "thumb-abduction", "thumb-and-index-pinch-release", "thumb-knuckle-flexion", "thumb-sweep-across-palm", "thumb-tip-flexion");
-alternatives("Cervical rotation", "cervical-car", "seated-cervical-rotation-pails-rails", "seated-cervical-rotation");
+alternatives("Cervical rotation", "cervical-car", "neutral-cervical-rotation-isometric", "seated-cervical-rotation-pails-rails", "seated-cervical-rotation");
 alternatives("Cervical extension", "cervical-retraction-into-extension", "prone-neck-extension-to-neutral", "seated-cervical-extension-isometric", "seated-neck-extension");
 alternatives("Cervical flexion", "chin-tuck-with-head-lift", "seated-cervical-flexion-isometric", "seated-neck-flexion", "supine-chin-nod");
-alternatives("Cervical retraction", "quadruped-cervical-retraction", "seated-chin-tuck");
-alternatives("Neck side bending", "levator-scapulae-stretch", "seated-cervical-lateral-flexion-pails-rails", "seated-cervical-side-bend-isometric", "upper-trapezius-stretch");
+alternatives("Cervical retraction", "quadruped-cervical-retraction", "seated-chin-tuck", "standing-wall-chin-tuck");
+alternatives("Neck side bending", "levator-scapulae-stretch", "scalene-stretch", "seated-cervical-lateral-flexion-pails-rails", "seated-cervical-side-bend-isometric", "upper-trapezius-stretch");
 alternatives("Median nerve glide", "median-nerve-elbow-and-wrist-slider", "median-nerve-slider-with-head-tilt");
 alternatives("Ulnar nerve glide", "seated-ulnar-nerve-wrist-pump", "ulnar-nerve-elbow-and-wrist-slider", "ulnar-nerve-glide-with-head-tilt");
 alternatives("Radial nerve glide", "radial-nerve-behind-the-hip-glide", "radial-nerve-rotation-slider");

@@ -1,0 +1,576 @@
+{
+  "id": "wall-slide-with-lift-off",
+  "name": "Wall Slide with Lift-Off",
+  "description": "Slide the forearms up a wall, lift both arms clear at the top and replace the forearms before sliding down.",
+  "fps": 24,
+  "duration_s": 8.5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        -0.316,
+        0
+      ],
+      "size_m": [
+        1.2,
+        0.05,
+        2.2
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "wall"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "wall",
+    "forearms",
+    "serratus",
+    "scapula",
+    "lift-off"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "serratus_L",
+      "serratus_R",
+      "deltoid_L",
+      "deltoid_R"
+    ],
+    "secondary": [
+      "trapezius_upper_L",
+      "trapezius_upper_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Slide",
+      "cue": "Slide both forearms up the wall, shoulder-width apart.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 5.82,
+        "clavicle_protraction_R": 5.82,
+        "scapula_protraction_L": 5.82,
+        "scapula_protraction_R": 5.82,
+        "shoulder_flexion_L": 62,
+        "shoulder_flexion_R": 62,
+        "shoulder_abduction_L": -8.21,
+        "shoulder_abduction_R": -8.21,
+        "shoulder_external_rotation_L": -13.08,
+        "shoulder_external_rotation_R": -13.08,
+        "elbow_flexion_L": 116.73,
+        "elbow_flexion_R": 116.73,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Slide",
+      "cue": "Slide both forearms up the wall, shoulder-width apart.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 0.52,
+        "clavicle_protraction_R": 0.52,
+        "scapula_protraction_L": 0.52,
+        "scapula_protraction_R": 0.52,
+        "shoulder_flexion_L": 76,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_L": -6.94,
+        "shoulder_abduction_R": -6.94,
+        "shoulder_external_rotation_L": -9.8,
+        "shoulder_external_rotation_R": -9.8,
+        "elbow_flexion_L": 102.85,
+        "elbow_flexion_R": 102.85,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "Slide",
+      "cue": "Slide both forearms up the wall, shoulder-width apart.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": -1.46,
+        "clavicle_protraction_R": -1.46,
+        "scapula_protraction_L": -1.46,
+        "scapula_protraction_R": -1.46,
+        "shoulder_flexion_L": 90,
+        "shoulder_flexion_R": 90,
+        "shoulder_abduction_L": -6.49,
+        "shoulder_abduction_R": -6.49,
+        "shoulder_external_rotation_L": -7.91,
+        "shoulder_external_rotation_R": -7.91,
+        "elbow_flexion_L": 88.84,
+        "elbow_flexion_R": 88.84,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Slide",
+      "cue": "Slide both forearms up the wall, shoulder-width apart.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 0.11,
+        "clavicle_protraction_R": 0.11,
+        "scapula_protraction_L": 0.11,
+        "scapula_protraction_R": 0.11,
+        "shoulder_flexion_L": 104,
+        "shoulder_flexion_R": 104,
+        "shoulder_abduction_L": -7.21,
+        "shoulder_abduction_R": -7.21,
+        "shoulder_external_rotation_L": -6.37,
+        "shoulder_external_rotation_R": -6.37,
+        "elbow_flexion_L": 74.73,
+        "elbow_flexion_R": 74.73,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Slide",
+      "cue": "Slide both forearms up the wall, shoulder-width apart.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 5.16,
+        "clavicle_protraction_R": 5.16,
+        "scapula_protraction_L": 5.16,
+        "scapula_protraction_R": 5.16,
+        "shoulder_flexion_L": 118,
+        "shoulder_flexion_R": 118,
+        "shoulder_abduction_L": -8.48,
+        "shoulder_abduction_R": -8.48,
+        "shoulder_external_rotation_L": -4.49,
+        "shoulder_external_rotation_R": -4.49,
+        "elbow_flexion_L": 60.79,
+        "elbow_flexion_R": 60.79,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Lift off",
+      "cue": "Lift both forearms clear of the wall without leaning back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 13.29,
+        "clavicle_protraction_R": 13.29,
+        "scapula_protraction_L": 13.29,
+        "scapula_protraction_R": 13.29,
+        "shoulder_flexion_L": 132,
+        "shoulder_flexion_R": 132,
+        "shoulder_abduction_L": -8.83,
+        "shoulder_abduction_R": -8.83,
+        "shoulder_external_rotation_L": -2.77,
+        "shoulder_external_rotation_R": -2.77,
+        "elbow_flexion_L": 46.85,
+        "elbow_flexion_R": 46.85,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R",
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Hold",
+      "cue": "Hold the gap between the wall and both forearms.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 5.83,
+        "clavicle_protraction_R": 5.83,
+        "scapula_protraction_L": 5.83,
+        "scapula_protraction_R": 5.83,
+        "shoulder_flexion_L": 148,
+        "shoulder_flexion_R": 148,
+        "shoulder_abduction_L": -8.46,
+        "shoulder_abduction_R": -8.46,
+        "shoulder_external_rotation_L": -1.58,
+        "shoulder_external_rotation_R": -1.58,
+        "elbow_flexion_L": 30.75,
+        "elbow_flexion_R": 30.75,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "trapezius_upper_L",
+          "trapezius_upper_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Replace",
+      "cue": "Return both forearms gently to the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 5.83,
+        "clavicle_protraction_R": 5.83,
+        "scapula_protraction_L": 5.83,
+        "scapula_protraction_R": 5.83,
+        "shoulder_flexion_L": 148,
+        "shoulder_flexion_R": 148,
+        "shoulder_abduction_L": -8.46,
+        "shoulder_abduction_R": -8.46,
+        "shoulder_external_rotation_L": -1.58,
+        "shoulder_external_rotation_R": -1.58,
+        "elbow_flexion_L": 30.75,
+        "elbow_flexion_R": 30.75,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R",
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Replace",
+      "cue": "Return both forearms gently to the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 13.29,
+        "clavicle_protraction_R": 13.29,
+        "scapula_protraction_L": 13.29,
+        "scapula_protraction_R": 13.29,
+        "shoulder_flexion_L": 132,
+        "shoulder_flexion_R": 132,
+        "shoulder_abduction_L": -8.83,
+        "shoulder_abduction_R": -8.83,
+        "shoulder_external_rotation_L": -2.77,
+        "shoulder_external_rotation_R": -2.77,
+        "elbow_flexion_L": 46.85,
+        "elbow_flexion_R": 46.85,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Lower",
+      "cue": "Slide the forearms down together with the chest still.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 13.29,
+        "clavicle_protraction_R": 13.29,
+        "scapula_protraction_L": 13.29,
+        "scapula_protraction_R": 13.29,
+        "shoulder_flexion_L": 132,
+        "shoulder_flexion_R": 132,
+        "shoulder_abduction_L": -8.83,
+        "shoulder_abduction_R": -8.83,
+        "shoulder_external_rotation_L": -2.77,
+        "shoulder_external_rotation_R": -2.77,
+        "elbow_flexion_L": 46.85,
+        "elbow_flexion_R": 46.85,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Lower",
+      "cue": "Slide the forearms down together with the chest still.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 5.16,
+        "clavicle_protraction_R": 5.16,
+        "scapula_protraction_L": 5.16,
+        "scapula_protraction_R": 5.16,
+        "shoulder_flexion_L": 118,
+        "shoulder_flexion_R": 118,
+        "shoulder_abduction_L": -8.48,
+        "shoulder_abduction_R": -8.48,
+        "shoulder_external_rotation_L": -4.49,
+        "shoulder_external_rotation_R": -4.49,
+        "elbow_flexion_L": 60.79,
+        "elbow_flexion_R": 60.79,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 7.0,
+      "label": "Lower",
+      "cue": "Slide the forearms down together with the chest still.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 0.11,
+        "clavicle_protraction_R": 0.11,
+        "scapula_protraction_L": 0.11,
+        "scapula_protraction_R": 0.11,
+        "shoulder_flexion_L": 104,
+        "shoulder_flexion_R": 104,
+        "shoulder_abduction_L": -7.21,
+        "shoulder_abduction_R": -7.21,
+        "shoulder_external_rotation_L": -6.37,
+        "shoulder_external_rotation_R": -6.37,
+        "elbow_flexion_L": 74.73,
+        "elbow_flexion_R": 74.73,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Lower",
+      "cue": "Slide the forearms down together with the chest still.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": -1.46,
+        "clavicle_protraction_R": -1.46,
+        "scapula_protraction_L": -1.46,
+        "scapula_protraction_R": -1.46,
+        "shoulder_flexion_L": 90,
+        "shoulder_flexion_R": 90,
+        "shoulder_abduction_L": -6.49,
+        "shoulder_abduction_R": -6.49,
+        "shoulder_external_rotation_L": -7.91,
+        "shoulder_external_rotation_R": -7.91,
+        "elbow_flexion_L": 88.84,
+        "elbow_flexion_R": 88.84,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 8.0,
+      "label": "Lower",
+      "cue": "Slide the forearms down together with the chest still.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 0.52,
+        "clavicle_protraction_R": 0.52,
+        "scapula_protraction_L": 0.52,
+        "scapula_protraction_R": 0.52,
+        "shoulder_flexion_L": 76,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_L": -6.94,
+        "shoulder_abduction_R": -6.94,
+        "shoulder_external_rotation_L": -9.8,
+        "shoulder_external_rotation_R": -9.8,
+        "elbow_flexion_L": 102.85,
+        "elbow_flexion_R": 102.85,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 8.5,
+      "label": "Reset",
+      "cue": "Rest both forearms against the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "clavicle_protraction_L": 5.82,
+        "clavicle_protraction_R": 5.82,
+        "scapula_protraction_L": 5.82,
+        "scapula_protraction_R": 5.82,
+        "shoulder_flexion_L": 62,
+        "shoulder_flexion_R": 62,
+        "shoulder_abduction_L": -8.21,
+        "shoulder_abduction_R": -8.21,
+        "shoulder_external_rotation_L": -13.08,
+        "shoulder_external_rotation_R": -13.08,
+        "elbow_flexion_L": 116.73,
+        "elbow_flexion_R": 116.73,
+        "wrist_radial_deviation_L": 11,
+        "wrist_radial_deviation_R": 11
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "serratus_L",
+          "serratus_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}
