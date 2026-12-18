@@ -1,0 +1,277 @@
+{
+  "id": "club-concentric-pronation",
+  "name": "Indian Club Concentric Pronation",
+  "description": "Start with the club tipped out to the right and the forearm supported. Turn the palm inward to raise the club to vertical, then guide it back out.",
+  "fps": 24,
+  "duration_s": 4.75,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.46,
+        0.33,
+        0.5
+      ]
+    },
+    {
+      "id": "armrest",
+      "kind": "bench",
+      "position_m": [
+        -0.35,
+        -0.055,
+        0
+      ],
+      "size_m": [
+        0.21,
+        0.3,
+        0.869
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        -0.005
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "indian_club",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bench",
+    "indian_club"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "forearm",
+    "resisted",
+    "concentric",
+    "pronation",
+    "seated"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_R"
+    ],
+    "secondary": [
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift the club",
+      "cue": "Turn the right forearm to bring the weighted end upright.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_R": -88,
+        "hand_grip_R": 69,
+        "neck_flexion": 12,
+        "neck_rotation_left": -14,
+        "palm_pinky_cup_R": 0,
+        "index_pip_flexion_R": 55,
+        "middle_pip_flexion_R": 72,
+        "ring_pip_flexion_R": 65.5,
+        "pinky_pip_flexion_R": 52.5,
+        "pinky_abduction_R": -3,
+        "ring_abduction_R": -3,
+        "thumb_cmc_flexion_R": 2,
+        "thumb_cmc_abduction_R": 19,
+        "thumb_cmc_opposition_R": 32,
+        "thumb_mcp_flexion_R": 27,
+        "thumb_ip_flexion_R": 28,
+        "wrist_radial_deviation_R": 16,
+        "shoulder_external_rotation_R": -5
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Balance",
+      "cue": "Pause with the thumb up and the forearm on the pad.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 84.9,
+        "forearm_pronation_R": -18.6,
+        "hand_grip_R": 69,
+        "neck_flexion": 12,
+        "neck_rotation_left": -14,
+        "palm_pinky_cup_R": 0,
+        "index_pip_flexion_R": 55,
+        "middle_pip_flexion_R": 72,
+        "ring_pip_flexion_R": 65.5,
+        "pinky_pip_flexion_R": 52.5,
+        "pinky_abduction_R": -3,
+        "ring_abduction_R": -3,
+        "thumb_cmc_flexion_R": 2,
+        "thumb_cmc_abduction_R": 19,
+        "thumb_cmc_opposition_R": 32,
+        "thumb_mcp_flexion_R": 27,
+        "thumb_ip_flexion_R": 28,
+        "wrist_radial_deviation_R": 16,
+        "shoulder_external_rotation_R": -5
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Return",
+      "cue": "Let the palm turn up as the club tips out to the right.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 84.9,
+        "forearm_pronation_R": -18.6,
+        "hand_grip_R": 69,
+        "neck_flexion": 12,
+        "neck_rotation_left": -14,
+        "palm_pinky_cup_R": 0,
+        "index_pip_flexion_R": 55,
+        "middle_pip_flexion_R": 72,
+        "ring_pip_flexion_R": 65.5,
+        "pinky_pip_flexion_R": 52.5,
+        "pinky_abduction_R": -3,
+        "ring_abduction_R": -3,
+        "thumb_cmc_flexion_R": 2,
+        "thumb_cmc_abduction_R": 19,
+        "thumb_cmc_opposition_R": 32,
+        "thumb_mcp_flexion_R": 27,
+        "thumb_ip_flexion_R": 28,
+        "wrist_radial_deviation_R": 16,
+        "shoulder_external_rotation_R": -5
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Reset",
+      "cue": "Start with the palm turned up and the club angled out.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 92,
+        "forearm_pronation_R": -88,
+        "hand_grip_R": 69,
+        "neck_flexion": 12,
+        "neck_rotation_left": -14,
+        "palm_pinky_cup_R": 0,
+        "index_pip_flexion_R": 55,
+        "middle_pip_flexion_R": 72,
+        "ring_pip_flexion_R": 65.5,
+        "pinky_pip_flexion_R": 52.5,
+        "pinky_abduction_R": -3,
+        "ring_abduction_R": -3,
+        "thumb_cmc_flexion_R": 2,
+        "thumb_cmc_abduction_R": 19,
+        "thumb_cmc_opposition_R": 32,
+        "thumb_mcp_flexion_R": 27,
+        "thumb_ip_flexion_R": 28,
+        "wrist_radial_deviation_R": 16,
+        "shoulder_external_rotation_R": -5
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

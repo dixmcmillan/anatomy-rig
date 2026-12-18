@@ -1,0 +1,212 @@
+{
+  "id": "slow-eccentric-squat",
+  "name": "Slow Eccentric Squat",
+  "description": "Lower into a bilateral bodyweight squat over four seconds. Rise in one and a half seconds, then pause briefly at the top.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "squat",
+    "bilateral",
+    "eccentric",
+    "slow-lowering"
+  ],
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R",
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "erector_spinae",
+      "calves_L",
+      "calves_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Slow descent",
+      "cue": "Bend both knees over four seconds and reach forward as the hips lower.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_external_rotation_L": 4,
+        "hip_external_rotation_R": 4,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "shoulder_flexion_L": 50,
+        "shoulder_flexion_R": 50,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "erector_spinae",
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Rise",
+      "cue": "Stand up in one and a half seconds with both heels down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 36,
+        "neck_flexion": -24,
+        "hip_flexion_L": 110,
+        "hip_flexion_R": 110,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "hip_external_rotation_L": 11,
+        "hip_external_rotation_R": 11,
+        "knee_flexion_L": 106,
+        "knee_flexion_R": 106,
+        "ankle_dorsiflexion_L": 32,
+        "ankle_dorsiflexion_R": 32,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "shoulder_flexion_L": 119,
+        "shoulder_flexion_R": 119,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "erector_spinae",
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Stand",
+      "cue": "Pause tall with both arms reaching forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_external_rotation_L": 4,
+        "hip_external_rotation_R": 4,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "shoulder_flexion_L": 50,
+        "shoulder_flexion_R": 50,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Keep both feet flat and the arms forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_external_rotation_L": 4,
+        "hip_external_rotation_R": 4,
+        "knee_flexion_L": 8,
+        "knee_flexion_R": 8,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "shoulder_flexion_L": 50,
+        "shoulder_flexion_R": 50,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hand_grip_L": 12,
+        "hand_grip_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "erector_spinae",
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    }
+  ]
+}

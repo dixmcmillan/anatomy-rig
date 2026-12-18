@@ -153,6 +153,7 @@ prepare("standing-assisted-dowel-flexion", "overhead-press", "Explore reaching o
 
 pair("half-kneeling-ankle-rock", "bodyweight-squat", "Explore forward ankle movement alongside squat depth.");
 pair("wall-squat", "bodyweight-squat", "Compare a squat with the back supported against a wall and a free-standing squat.");
+pair("bodyweight-squat", "slow-eccentric-squat", "Compare a regular squat with a four-second descent and a quicker rise.");
 pair("bodyweight-squat", "glute-bridge", "Pair a knee-dominant pattern with hip extension on the floor.");
 pair("bridge-march", "banded-glute-bridge", "Compare pelvic control with outward band tension.");
 pair("side-lying-external-rotation", "standing-band-internal-rotation", "Explore external and internal shoulder rotation.");
@@ -160,9 +161,11 @@ pair("band-shoulder-external-rotation-at-shoulder-height", "shoulder-internal-ro
 pair("side-lying-clamshell", "side-lying-hip-internal-rotation", "Compare outward and inward hip rotation in side lying.");
 pair("90-90-hip-pails-rails", "90-90-rear-hip-ir-pails-rails", "Explore rotation of both hips in the 90/90 position.");
 pair("90-90-front-hip-er-lift-off", "90-90-rear-hip-ir-lift-off", "Compare the front and rear hip lift-offs.");
+pair("club-concentric-pronation", "club-eccentric-pronation", "Compare lifting the club upright with slowing its outward fall.");
 pair("forearm-pronation-pails-rails", "forearm-supination-pails-rails", "Work with both directions of forearm rotation.");
 pair("tibial-external-rotation-pails-rails", "tibial-internal-rotation-pails-rails", "Compare both directions of shin rotation.");
 pair("resisted-wrist-extension-isometric", "eccentric-dumbbell-wrist-extension", "Compare holding the dumbbell still in wrist extension with lowering it slowly.");
+pair("even-tempo-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-extension", "Compare equal lifting and lowering times with a longer lowering phase.");
 pair("eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "Pair wrist extension and flexion under load.");
 pair("half-kneeling-ball-twist-press", "half-kneeling-band-press-hold", "Explore rotation and resistance to rotation from half kneeling.");
 pair("push-up", "trx-suspension-row", "Pair a horizontal push with a horizontal pull.");
@@ -180,6 +183,7 @@ pair("seated-cervical-extension-isometric", "seated-cervical-flexion-isometric",
 pair("double-yoga-block-pike-fold", "segmental-spinal-roll-down", "Compare a hip fold with segmental spinal flexion.");
 pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as part of a floor transition.");
 pair("prone-chest-lift", "bent-knee-curl-up", "Pair trunk extension with trunk flexion.");
+pair("bent-knee-curl-up", "modified-curl-up", "Compare reaching past the hips with keeping both hands under the low back.");
 pair("prone-chest-lift", "prone-press-up", "Compare lifting the chest with the back muscles and pressing up through the hands.");
 pair("kneeling-forearm-plank", "kneeling-side-bridge", "Support the trunk on both forearms facing down and on one forearm facing sideways.");
 pair("assisted-double-knee-to-chest", "single-knee-to-chest", "Compare drawing in both knees with holding one knee while the other foot stays down.");
@@ -221,7 +225,7 @@ alternatives("Bridges with a band", "balance-platform-band-bridge", "banded-glut
 alternatives("Bridges with a march", "bench-bridge-march", "bridge-march", "elevated-bridge-march", "hip-flexion-twist-bridge");
 alternatives("Hip extension", "banded-single-leg-carry-hip-thrust", "glute-bridge", "single-hip-step-bridge", "sumo-wall-sit-hip-thrust", "wall-bridge");
 alternatives("Heel-supported bridges", "hamstring-bridge-walkout", "long-lever-heel-bridge", "single-leg-heel-dig-bridge");
-alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-box-squat", "kettlebell-goblet-squat", "mid-range-squat-isometric", "mini-squat", "offset-dumbbell-front-squat", "padded-bar-box-squat", "slant-board-squat", "stability-ball-hover-squat", "suspension-horse-squat", "suspension-hover-squat", "wall-squat");
+alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-box-squat", "kettlebell-goblet-squat", "mid-range-squat-isometric", "mini-squat", "offset-dumbbell-front-squat", "padded-bar-box-squat", "slant-board-squat", "slow-eccentric-squat", "stability-ball-hover-squat", "suspension-horse-squat", "suspension-hover-squat", "wall-squat");
 alternatives("Lateral squat", "adductor-twist-squat", "banded-twist-squat", "cossack-squat-flow", "lateral-kickstand-squat", "side-step-squat");
 alternatives("Single-leg knee control", "balancing-hip-dip", "forward-step-down", "loaded-eccentric-step-down", "single-leg-mini-squat");
 alternatives("Lunge with a slider", "braced-slider-lunge-head-turn", "wall-slider-hamstring-lunge");
@@ -248,7 +252,7 @@ alternatives("Big toe control", "hallux-extension-pails-rails", "isometric-hallu
 alternatives("Pelvic control", "bent-knee-fallout", "mini-wipers", "supine-lumbar-rolls", "supine-pelvic-tilt", "lower-trunk-rotations");
 alternatives("Lumbar extension", "prone-press-up", "standing-lumbar-extension");
 alternatives("Supine trunk stability", "alternating-leg-lifts", "bent-knee-hollow-hold", "dead-bug-arm-lowering", "dead-bug", "double-knee-fold", "hollow-ankle-taps", "offset-dead-bug-leg-reach", "stability-ball-dead-bug", "supine-march", "supine-single-leg-stretch", "tabletop-heel-tap");
-alternatives("Trunk flexion", "balance-dome-myotatic-crunch", "bent-knee-curl-up", "lumbar-roll-up", "pelvic-roll-up-fly", "reverse-crunch");
+alternatives("Trunk flexion", "balance-dome-myotatic-crunch", "bent-knee-curl-up", "lumbar-roll-up", "modified-curl-up", "pelvic-roll-up-fly", "reverse-crunch");
 alternatives("Trunk flexion with rotation", "knees-up-cross-crunch", "thoracic-twist-crunch");
 alternatives("Side bends", "bench-braced-side-bend", "half-kneeling-side-bend", "incline-roman-chair-side-bend", "single-leg-side-bend-and-reach");
 alternatives("Spinal articulation", "bench-braced-cat-cow", "cat-cow", "kneeling-downdog-roll-up", "lumbar-cat-stretch", "lumbar-locked-thoracic-segmentation", "segmental-spinal-roll-down", "thoracic-spine-mobility");
@@ -276,9 +280,9 @@ alternatives("Plank stability", "balance-platform-plank-tilt", "balance-platform
 alternatives("Quadruped stability", "bird-dog", "crawl-in-place", "loaded-bird-dog", "quadruped-arm-reach", "quadruped-hip-sweep", "quadruped-knee-to-elbow", "quadruped-leg-extension");
 alternatives("Elbow flexion", "band-resisted-elbow-flexion", "dumbbell-hammer-curl", "eccentric-dumbbell-curl", "hammer-curl-midpoint-hold", "seated-elbow-bend-and-straighten");
 alternatives("Elbow extension", "kneeling-suspension-triceps-extension", "prone-triceps-pulse-extension", "seated-dumbbell-triceps-extension", "slow-dumbbell-triceps-kickback");
-alternatives("Forearm rotation", "club-eccentric-pronation", "elbow-cars", "forearm-pronation-pails-rails", "forearm-supination-pails-rails", "seated-forearm-turn");
+alternatives("Forearm rotation", "club-concentric-pronation", "club-eccentric-pronation", "elbow-cars", "forearm-pronation-pails-rails", "forearm-supination-pails-rails", "seated-forearm-turn");
 alternatives("Wrist deviation", "eccentric-dumbbell-radial-deviation", "wrist-deviation-lift-offs", "wrist-side-to-side-deviation");
-alternatives("Wrist flexion and extension", "active-wrist-flexion-and-extension", "eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "quadruped-wrist-extension-pails-rails", "resisted-wrist-extension-isometric", "wrist-extension-passive-range-hold", "wrist-flexion-pails-rails", "wrist-tenodesis-motion");
+alternatives("Wrist flexion and extension", "active-wrist-flexion-and-extension", "eccentric-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-flexion", "even-tempo-dumbbell-wrist-extension", "quadruped-wrist-extension-pails-rails", "resisted-wrist-extension-isometric", "wrist-extension-passive-range-hold", "wrist-flexion-pails-rails", "wrist-tenodesis-motion");
 alternatives("Finger coordination", "finger-knuckle-extension", "finger-spread-and-close", "finger-tendon-gliding-sequence", "hand-grip-articulation", "index-finger-middle-joint-curl", "index-finger-side-glide", "index-finger-tip-curl", "sequential-finger-curls");
 alternatives("Thumb control", "thumb-abduction", "thumb-and-index-pinch-release", "thumb-knuckle-flexion", "thumb-sweep-across-palm", "thumb-tip-flexion");
 alternatives("Cervical rotation", "cervical-car", "neutral-cervical-rotation-isometric", "seated-cervical-rotation-pails-rails", "seated-cervical-rotation");

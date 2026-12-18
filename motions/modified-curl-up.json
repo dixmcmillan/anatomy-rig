@@ -1,0 +1,229 @@
+{
+  "id": "modified-curl-up",
+  "name": "Modified Curl-Up with Lumbar Support",
+  "description": "Rest both hands under the lower back with the right knee bent and the left leg long. Lift the head and shoulders together and hold the low back still.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "lumbar-support",
+    "hand-supported",
+    "trunk-stability"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "top",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Keep both hands under the low back as the head and shoulders rise.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -87,
+        "lumbar_flexion": -6,
+        "thoracic_lower_flexion": 1,
+        "neck_flexion": -7.25,
+        "hip_flexion_R": 46.47,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": -32.6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 4.88,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -15,
+        "hip_abduction_L": 5,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "thumb_cmc_flexion_L": -8.9,
+        "thumb_cmc_flexion_R": -8.9,
+        "shoulder_flexion_L": -41.56,
+        "shoulder_flexion_R": -41.56,
+        "shoulder_abduction_L": 46.5,
+        "shoulder_abduction_R": 46.5,
+        "shoulder_external_rotation_L": -75.39,
+        "shoulder_external_rotation_R": -75.39,
+        "elbow_flexion_L": 96.17,
+        "elbow_flexion_R": 96.17,
+        "forearm_pronation_L": 29.93,
+        "forearm_pronation_R": 29.93,
+        "wrist_flexion_L": -10.45,
+        "wrist_flexion_R": -10.45,
+        "wrist_radial_deviation_L": 20.43,
+        "wrist_radial_deviation_R": 20.43
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Hold",
+      "cue": "Hold the small lift with the neck still and the left leg long.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -87,
+        "lumbar_flexion": -6,
+        "thoracic_lower_flexion": 9,
+        "neck_flexion": -7.25,
+        "hip_flexion_R": 46.47,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": -32.6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 4.88,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -15,
+        "hip_abduction_L": 5,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "thumb_cmc_flexion_L": -8.9,
+        "thumb_cmc_flexion_R": -8.9,
+        "shoulder_flexion_L": -44.37,
+        "shoulder_flexion_R": -44.37,
+        "shoulder_abduction_L": 42.56,
+        "shoulder_abduction_R": 42.56,
+        "shoulder_external_rotation_L": -67.89,
+        "shoulder_external_rotation_R": -67.89,
+        "elbow_flexion_L": 92.48,
+        "elbow_flexion_R": 92.48,
+        "forearm_pronation_L": 38.45,
+        "forearm_pronation_R": 38.45,
+        "wrist_flexion_L": -11.52,
+        "wrist_flexion_R": -11.52,
+        "wrist_radial_deviation_L": 22.71,
+        "wrist_radial_deviation_R": 22.71
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Lower",
+      "cue": "Lower the head and shoulders together onto the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -87,
+        "lumbar_flexion": -6,
+        "thoracic_lower_flexion": 9,
+        "neck_flexion": -7.25,
+        "hip_flexion_R": 46.47,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": -32.6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 4.88,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -15,
+        "hip_abduction_L": 5,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "thumb_cmc_flexion_L": -8.9,
+        "thumb_cmc_flexion_R": -8.9,
+        "shoulder_flexion_L": -44.37,
+        "shoulder_flexion_R": -44.37,
+        "shoulder_abduction_L": 42.56,
+        "shoulder_abduction_R": 42.56,
+        "shoulder_external_rotation_L": -67.89,
+        "shoulder_external_rotation_R": -67.89,
+        "elbow_flexion_L": 92.48,
+        "elbow_flexion_R": 92.48,
+        "forearm_pronation_L": 38.45,
+        "forearm_pronation_R": 38.45,
+        "wrist_flexion_L": -11.52,
+        "wrist_flexion_R": -11.52,
+        "wrist_radial_deviation_L": 22.71,
+        "wrist_radial_deviation_R": 22.71
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Keep the right foot flat and both hands under the lower back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -87,
+        "lumbar_flexion": -6,
+        "thoracic_lower_flexion": 1,
+        "neck_flexion": -7.25,
+        "hip_flexion_R": 46.47,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_R": -32.6,
+        "hip_abduction_R": 6,
+        "hip_flexion_L": 4.88,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": -15,
+        "hip_abduction_L": 5,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "thumb_cmc_flexion_L": -8.9,
+        "thumb_cmc_flexion_R": -8.9,
+        "shoulder_flexion_L": -41.56,
+        "shoulder_flexion_R": -41.56,
+        "shoulder_abduction_L": 46.5,
+        "shoulder_abduction_R": 46.5,
+        "shoulder_external_rotation_L": -75.39,
+        "shoulder_external_rotation_R": -75.39,
+        "elbow_flexion_L": 96.17,
+        "elbow_flexion_R": 96.17,
+        "forearm_pronation_L": 29.93,
+        "forearm_pronation_R": 29.93,
+        "wrist_flexion_L": -10.45,
+        "wrist_flexion_R": -10.45,
+        "wrist_radial_deviation_L": 20.43,
+        "wrist_radial_deviation_R": 20.43
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}
