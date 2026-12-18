@@ -1,0 +1,255 @@
+{
+  "id": "single-leg-short-foot-with-knee-drive",
+  "name": "Single-Leg Short Foot with Knee Drive",
+  "description": "Balance on the right foot. Draw the ball of the foot toward the heel and hold the arch as the left knee rises.",
+  "fps": 24,
+  "duration_s": 7.5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "short-foot",
+    "balance",
+    "foot-control",
+    "right-foot-detail"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_left",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "foot_intrinsics_R",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "calves_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Short foot",
+      "cue": "Draw the ball of the right foot toward the heel. Keep the toes long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 7,
+        "hip_abduction_R": -7.5,
+        "shoulder_abduction_L": 26,
+        "shoulder_abduction_R": 26,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 11.23,
+        "ankle_dorsiflexion_R": 7.12,
+        "hip_flexion_L": 28,
+        "knee_flexion_L": 80,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "foot_arch_dome_R": 3,
+        "ankle_inversion_R": -6.29,
+        "midfoot_supination_R": 0.38,
+        "forefoot_dorsiflexion_R": 0.19,
+        "forefoot_inversion_R": 3.19
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Knee drive",
+      "cue": "Raise the left knee while keeping the arch lifted.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 7,
+        "hip_abduction_R": -7.5,
+        "shoulder_abduction_L": 26,
+        "shoulder_abduction_R": 26,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 12.2,
+        "ankle_dorsiflexion_R": 13.63,
+        "hip_flexion_L": 28,
+        "knee_flexion_L": 80,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "foot_arch_dome_R": 15,
+        "ankle_inversion_R": -6.26,
+        "midfoot_supination_R": 1.82,
+        "forefoot_dorsiflexion_R": 0.27,
+        "forefoot_inversion_R": 4.94
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "calves_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Balance",
+      "cue": "Keep the hips level and the right heel heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 7,
+        "hip_abduction_R": -7.5,
+        "shoulder_abduction_L": 26,
+        "shoulder_abduction_R": 26,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 12.2,
+        "ankle_dorsiflexion_R": 13.63,
+        "hip_flexion_L": 82,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 6,
+        "hip_flexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "foot_arch_dome_R": 15,
+        "ankle_inversion_R": -6.26,
+        "midfoot_supination_R": 1.82,
+        "forefoot_dorsiflexion_R": 0.27,
+        "forefoot_inversion_R": 4.94
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "calves_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Lower",
+      "cue": "Lower the knee. Keep the left foot off the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 7,
+        "hip_abduction_R": -7.5,
+        "shoulder_abduction_L": 26,
+        "shoulder_abduction_R": 26,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 12.2,
+        "ankle_dorsiflexion_R": 13.63,
+        "hip_flexion_L": 82,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 6,
+        "hip_flexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "foot_arch_dome_R": 15,
+        "ankle_inversion_R": -6.26,
+        "midfoot_supination_R": 1.82,
+        "forefoot_dorsiflexion_R": 0.27,
+        "forefoot_inversion_R": 4.94
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "calves_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Release",
+      "cue": "Soften the arch while staying on the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 7,
+        "hip_abduction_R": -7.5,
+        "shoulder_abduction_L": 26,
+        "shoulder_abduction_R": 26,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 12.2,
+        "ankle_dorsiflexion_R": 13.63,
+        "hip_flexion_L": 28,
+        "knee_flexion_L": 80,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "foot_arch_dome_R": 15,
+        "ankle_inversion_R": -6.26,
+        "midfoot_supination_R": 1.82,
+        "forefoot_dorsiflexion_R": 0.27,
+        "forefoot_inversion_R": 4.94
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Short foot",
+      "cue": "Draw the ball of the right foot toward the heel. Keep the toes long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 7,
+        "hip_abduction_R": -7.5,
+        "shoulder_abduction_L": 26,
+        "shoulder_abduction_R": 26,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 11.23,
+        "ankle_dorsiflexion_R": 7.12,
+        "hip_flexion_L": 28,
+        "knee_flexion_L": 80,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "foot_arch_dome_R": 3,
+        "ankle_inversion_R": -6.29,
+        "midfoot_supination_R": 0.38,
+        "forefoot_dorsiflexion_R": 0.19,
+        "forefoot_inversion_R": 3.19
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "calves_R"
+        ]
+      }
+    }
+  ]
+}

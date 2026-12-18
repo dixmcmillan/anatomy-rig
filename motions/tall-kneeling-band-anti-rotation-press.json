@@ -1,0 +1,260 @@
+{
+  "id": "tall-kneeling-band-anti-rotation-press",
+  "name": "Tall-Kneeling Band Anti-Rotation Press",
+  "description": "Kneel tall with the band anchored to the right at chest height. Press the right hand forward while keeping the chest and pelvis square.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "pole",
+    "resistance_band"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-rotation",
+    "trunk-control",
+    "tall-kneeling"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "abdominals"
+    ],
+    "secondary": [
+      "triceps_R",
+      "deltoid_R",
+      "gluteus_maximus_R",
+      "gluteus_maximus_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press",
+      "cue": "Press the right hand forward. Keep the ribs over the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 3.3,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 118.3,
+        "shoulder_flexion_R": 4.2,
+        "shoulder_external_rotation_R": -24.0,
+        "forearm_pronation_R": 17.7,
+        "wrist_flexion_R": -2.8,
+        "wrist_radial_deviation_R": 4.9,
+        "hand_grip_R": 86
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_R",
+          "deltoid_R",
+          "gluteus_maximus_R",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Resist the pull to the right without leaning away.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": -10.7,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 11.0,
+        "shoulder_flexion_R": 74.9,
+        "shoulder_external_rotation_R": -5.0,
+        "forearm_pronation_R": 11.2,
+        "wrist_flexion_R": -2.5,
+        "wrist_radial_deviation_R": 3.2,
+        "hand_grip_R": 86
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_R",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Return",
+      "cue": "Bend the elbow and bring the hand back toward the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": -10.7,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 11.0,
+        "shoulder_flexion_R": 74.9,
+        "shoulder_external_rotation_R": -5.0,
+        "forearm_pronation_R": 11.2,
+        "wrist_flexion_R": -2.5,
+        "wrist_radial_deviation_R": 3.2,
+        "hand_grip_R": 86
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_R",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Stay tall on both knees with the shoulders facing forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 3.3,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 118.3,
+        "shoulder_flexion_R": 4.2,
+        "shoulder_external_rotation_R": -24.0,
+        "forearm_pronation_R": 17.7,
+        "wrist_flexion_R": -2.8,
+        "wrist_radial_deviation_R": 4.9,
+        "hand_grip_R": 86
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "gluteus_maximus_R",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Press",
+      "cue": "Press the right hand forward. Keep the ribs over the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 3.3,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 118.3,
+        "shoulder_flexion_R": 4.2,
+        "shoulder_external_rotation_R": -24.0,
+        "forearm_pronation_R": 17.7,
+        "wrist_flexion_R": -2.8,
+        "wrist_radial_deviation_R": 4.9,
+        "hand_grip_R": 86
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "triceps_R",
+          "deltoid_R",
+          "gluteus_maximus_R",
+          "gluteus_maximus_L"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -1.22,
+        -0.25,
+        0
+      ],
+      "size_m": [
+        0.03,
+        0.03,
+        0.89
+      ]
+    }
+  ]
+}

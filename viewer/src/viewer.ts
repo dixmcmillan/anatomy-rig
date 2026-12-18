@@ -269,7 +269,7 @@ export class MovementViewer {
   private manualSecondary = new Set<string>();
 
   private activePreset: CameraPreset | null = null;
-  private framingPoints: Float32Array | null = null;
+  private framingPoints: { full: Float32Array; detail?: Float32Array } | null = null;
   private targetCamPos: THREE.Vector3 | null = null;
   private targetLookAt: THREE.Vector3 | null = null;
   private frameListeners = new Set<(state: FrameState) => void>();
@@ -1949,6 +1949,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
+    if (preset === "front" && this.currentMotion?.recommended_views[0] === preset &&
+      this.currentMotion.tags?.includes("right-hand-detail")) {
+      // Look slightly down onto the support to separate the resting fingertips.
+      return fitPreset({ pos: [-0.25, 0.55, 1], target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     const toePress = this.currentMotion?.tags?.includes("standing-hallux-press");
     if (toePress && preset === "front") {
       return fitPreset({ pos: [0, 0.8, 1], target: [0, 0, 0] }, camera, this.getFramingPoints("side_right"), this.controls.minDistance);
@@ -1991,12 +1996,21 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       }
       if (points.length) return new Float32Array(points);
     }
-    if (this.framingPoints) return this.framingPoints;
     if (!this.currentMotion || !this.currentRoot) return new Float32Array();
+    this.framingPoints ??= this.sampleFramingPoints(this.currentMotion, this.currentRoot);
+    return preset === this.currentMotion.recommended_views[0] && this.framingPoints.detail
+      ? this.framingPoints.detail : this.framingPoints.full;
+  }
 
+  private sampleFramingPoints(motion: MotionEntry, root: THREE.Object3D) {
     // Include authored extremes and positions between them. Reuse the same
     // world-space samples across presets, viewport changes and snapshots.
-    const { phases, duration_s } = this.currentMotion;
+    const { phases, duration_s, tags } = motion;
+    // Sample the moving digits alongside the full pose. Exclude supports and
+    // the other limb from the close-up, even when the feet change height.
+    const bones = tags?.includes("right-hand-detail") ? /^(hand|palm|thumb|index|middle|ring|pinky).*_R$/ :
+      tags?.includes("right-foot-detail") ? /^(hindfoot|midfoot|forefoot|toe).*_R$/ : null;
+    const detail = bones ? { bones, points: [] as number[] } : undefined;
     const times = new Set<number>();
     const phaseStride = Math.max(1, Math.ceil(phases.length / MAX_FRAMING_INTERVALS));
     for (let i = 0; i < phases.length; i += phaseStride) times.add(phases[i].t);
@@ -2009,16 +2023,18 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     try {
       for (const time of times) {
         this.applyPoseSilent(time, false);
-        collectPosePoints(this.currentRoot, points);
+        collectPosePoints(root, points, detail);
         if (this.showProps) collectPosePoints(this.propGroup, points);
       }
     } finally {
       this.applyPoseSilent(previousTime, false);
-      this.currentRoot.updateMatrixWorld(true);
+      root.updateMatrixWorld(true);
       this.propGroup.updateMatrixWorld(true);
     }
-    this.framingPoints = new Float32Array(points);
-    return this.framingPoints;
+    return {
+      full: new Float32Array(points),
+      detail: detail?.points.length ? new Float32Array(detail.points) : undefined,
+    };
   }
 
   /** Capture the selected preset or the exact orbit, pan and zoom for later replay. */
@@ -2056,7 +2072,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public setCameraPreset(preset: CameraPreset, immediate = false): void {
     if (!CAMERA_PRESETS[preset]) return;
     const tags = this.currentMotion?.tags;
-    this.controls.minDistance = tags?.includes("right-knee-detail") || tags?.includes("standing-hallux-press") ? 0.28 : DEFAULT_MIN_DISTANCE;
+    const allowCloseUp = tags?.some(tag =>
+      ["right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail"].includes(tag)
+    );
+    this.controls.minDistance = allowCloseUp ? 0.28 : DEFAULT_MIN_DISTANCE;
     const { position, target } = this.fitCameraPreset(preset, this.camera);
     if (!this.activePreset) this.flushOrbitDamping();
     this.activePreset = preset;

@@ -237,6 +237,42 @@ test("training props track the correct limbs, and switching motions resets the s
   assert.equal(viewer.trxStrapL.visible, true);
 });
 
+test("hand and foot close-ups stay on the working side and leave the next view wide", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const { motions } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  for (const [id, joints] of [
+    ["thumb-to-each-finger-opposition", ["hand_R", "thumb_03_R", "middle_03_R", "pinky_03_R"]],
+    ["individual-finger-lifts", ["hand_R", "index_03_R", "ring_03_R", "pinky_03_R"]],
+    ["single-leg-short-foot-with-knee-drive", ["hindfoot_R", "toe_1_02_R", "toe_5_02_R"]],
+    ["seated-ankle-figure-eights", ["hindfoot_R", "toe_1_02_R", "toe_5_02_R"]],
+  ]) {
+    const entry = motions.find(m => m.id === id);
+    const bytes = fs.readFileSync(new URL(entry.glb, assets));
+    const viewer = makeViewer(entry, await new GLTFLoader().parseAsync(Uint8Array.from(bytes).buffer, ""));
+    await viewer.loadMotion(id);
+    const [detail, wide] = entry.recommended_views;
+    for (const width of [192, 480]) {
+      viewer.container.clientWidth = width;
+      viewer.handleResize();
+      viewer.setCameraPreset(detail, true);
+      viewer.camera.updateMatrixWorld();
+      const close = viewer.controls.getDistance();
+      const before = cameraState(viewer);
+      for (const { t } of entry.phases) {
+        viewer.seek(t);
+        assert.deepEqual(cameraState(viewer), before);
+        for (const joint of joints) {
+          const p = viewer.currentRoot.getObjectByName(joint).getWorldPosition(new THREE.Vector3()).project(viewer.camera);
+          assert.ok(Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)) < 1, id + " " + joint);
+        }
+      }
+      viewer.setCameraPreset(wide, true);
+      assert.ok(viewer.controls.getDistance() > 2 * close, id);
+    }
+  }
+});
+
 test("seated tibial rotations frame the braced knee and turn the shin marker with the foot", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {
