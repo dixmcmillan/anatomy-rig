@@ -1,0 +1,245 @@
+{
+  "id": "standing-hip-hitch",
+  "name": "Standing Hip Hitch",
+  "description": "Stand on the right foot at the side of a step. Drop and lift the left side of the pelvis while the right knee holds the same small bend.",
+  "fps": 24,
+  "duration_s": 6.75,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "step",
+      "kind": "box",
+      "size_m": [
+        0.2,
+        0.41,
+        0.12
+      ],
+      "position_m": [
+        -0.06,
+        -0.05,
+        0
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "foot_R",
+      "surface": "step",
+      "contact": "sole",
+      "offset_m": [
+        0,
+        0.05,
+        0
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "box"
+  ],
+  "focus": [
+    "hip",
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pelvic-control",
+    "single-leg",
+    "hip-hike",
+    "balance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "obliques_L",
+      "quadriceps_R",
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Dip",
+      "cue": "Let the left hip drop without bending the right knee farther.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 4,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 3,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_inversion_L": 6,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "quadriceps_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hitch",
+      "cue": "Lift the left side of the pelvis past level. Keep the right knee still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": -9,
+        "hip_flexion_R": 4,
+        "hip_abduction_R": -17,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 3,
+        "hip_abduction_L": 15,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_inversion_L": 6,
+        "tibial_external_rotation_L": 0,
+        "lumbar_lateral_flexion_left": -13.5,
+        "thoracic_lateral_flexion_left": 4.5,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "quadriceps_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Hold",
+      "cue": "Hold the left hip high with the shoulders level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 9,
+        "hip_flexion_R": 4,
+        "hip_abduction_R": 1,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 3,
+        "hip_abduction_L": -3,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_inversion_L": 6,
+        "tibial_external_rotation_L": 0,
+        "lumbar_lateral_flexion_left": 13.5,
+        "thoracic_lateral_flexion_left": -4.5,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "quadriceps_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Level",
+      "cue": "Lower the left side of the pelvis back to level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 9,
+        "hip_flexion_R": 4,
+        "hip_abduction_R": 1,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 3,
+        "hip_abduction_L": -3,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_inversion_L": 6,
+        "tibial_external_rotation_L": 0,
+        "lumbar_lateral_flexion_left": 13.5,
+        "thoracic_lateral_flexion_left": -4.5,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "quadriceps_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 6.75,
+      "label": "Balance",
+      "cue": "Keep the left foot clear of the step.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 4,
+        "hip_abduction_R": -8,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": 5,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 3,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_inversion_L": 6,
+        "tibial_external_rotation_L": 0,
+        "shoulder_abduction_L": 28,
+        "shoulder_abduction_R": 28,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "quadriceps_R",
+          "foot_intrinsics_R"
+        ]
+      }
+    }
+  ]
+}

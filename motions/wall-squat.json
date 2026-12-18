@@ -1,0 +1,467 @@
+{
+  "id": "wall-squat",
+  "name": "Wall Squat",
+  "description": "Set the feet in front of the wall. Slide the back down as both knees bend, pause near a right angle, then slide back up.",
+  "fps": 24,
+  "duration_s": 7.375,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        0.4385,
+        0
+      ],
+      "size_m": [
+        1.24,
+        0.06,
+        1.94
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "wall"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "squat",
+    "wall-supported",
+    "bilateral"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R",
+      "quadriceps_L"
+    ],
+    "secondary": [
+      "gluteus_maximus_R",
+      "gluteus_maximus_L",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Slide",
+      "cue": "Slide the back down the wall with both heels on the floor.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 32.805,
+        "hip_flexion_R": 32.805,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": -9.805,
+        "ankle_dorsiflexion_R": -9.805,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 0.875,
+      "label": "Slide",
+      "cue": "Slide the back down the wall with both heels on the floor.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 39.729,
+        "hip_flexion_R": 39.729,
+        "knee_flexion_L": 37,
+        "knee_flexion_R": 37,
+        "ankle_dorsiflexion_L": -3.729,
+        "ankle_dorsiflexion_R": -3.729,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.375,
+      "label": "Slide",
+      "cue": "Slide the back down the wall with both heels on the floor.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 46.996,
+        "hip_flexion_R": 46.996,
+        "knee_flexion_L": 50,
+        "knee_flexion_R": 50,
+        "ankle_dorsiflexion_L": 2.004,
+        "ankle_dorsiflexion_R": 2.004,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.875,
+      "label": "Slide",
+      "cue": "Slide the back down the wall with both heels on the floor.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 54.718,
+        "hip_flexion_R": 54.718,
+        "knee_flexion_L": 63,
+        "knee_flexion_R": 63,
+        "ankle_dorsiflexion_L": 7.282,
+        "ankle_dorsiflexion_R": 7.282,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2.375,
+      "label": "Slide",
+      "cue": "Slide the back down the wall with both heels on the floor.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 62.945,
+        "hip_flexion_R": 62.945,
+        "knee_flexion_L": 76,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": 12.055,
+        "ankle_dorsiflexion_R": 12.055,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Hold",
+      "cue": "Pause with the knees bent and the back against the wall.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 71.851,
+        "hip_flexion_R": 71.851,
+        "knee_flexion_L": 89,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_L": 16.149,
+        "ankle_dorsiflexion_R": 16.149,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Rise",
+      "cue": "Press through both feet and slide up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 71.851,
+        "hip_flexion_R": 71.851,
+        "knee_flexion_L": 89,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_L": 16.149,
+        "ankle_dorsiflexion_R": 16.149,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Rise",
+      "cue": "Press through both feet and slide up the wall.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 62.945,
+        "hip_flexion_R": 62.945,
+        "knee_flexion_L": 76,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": 12.055,
+        "ankle_dorsiflexion_R": 12.055,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.875,
+      "label": "Rise",
+      "cue": "Press through both feet and slide up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 54.718,
+        "hip_flexion_R": 54.718,
+        "knee_flexion_L": 63,
+        "knee_flexion_R": 63,
+        "ankle_dorsiflexion_L": 7.282,
+        "ankle_dorsiflexion_R": 7.282,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6.25,
+      "label": "Rise",
+      "cue": "Press through both feet and slide up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 46.996,
+        "hip_flexion_R": 46.996,
+        "knee_flexion_L": 50,
+        "knee_flexion_R": 50,
+        "ankle_dorsiflexion_L": 2.004,
+        "ankle_dorsiflexion_R": 2.004,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6.625,
+      "label": "Rise",
+      "cue": "Press through both feet and slide up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 39.729,
+        "hip_flexion_R": 39.729,
+        "knee_flexion_L": 37,
+        "knee_flexion_R": 37,
+        "ankle_dorsiflexion_L": -3.729,
+        "ankle_dorsiflexion_R": -3.729,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7.375,
+      "label": "Reset",
+      "cue": "Keep a slight bend in both knees.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -1,
+        "hip_flexion_L": 32.805,
+        "hip_flexion_R": 32.805,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 24,
+        "ankle_dorsiflexion_L": -9.805,
+        "ankle_dorsiflexion_R": -9.805,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52,
+        "shoulder_flexion_R": 52,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "quadriceps_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_R",
+          "gluteus_maximus_L",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

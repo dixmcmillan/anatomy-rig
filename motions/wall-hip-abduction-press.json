@@ -1,0 +1,219 @@
+{
+  "id": "wall-hip-abduction-press",
+  "name": "Wall Hip Abduction Press",
+  "description": "Stand on the right leg with the left side toward the wall. Press the outside of the raised left knee into the wall, then release.",
+  "fps": 24,
+  "duration_s": 7,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0.2553,
+        -0.22,
+        0
+      ],
+      "size_m": [
+        1.12,
+        0.06,
+        1.85
+      ],
+      "yaw_deg": 90
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "wall"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "hip-abduction",
+    "gluteal",
+    "isometric",
+    "single-leg"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "obliques_R",
+      "quadriceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Move the raised left knee sideways toward the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "hip_flexion_R": 10,
+        "hip_abduction_R": -5,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 8,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 71,
+        "hip_abduction_L": 7,
+        "knee_flexion_L": 88,
+        "ankle_dorsiflexion_L": 4,
+        "hip_external_rotation_L": 15,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 81,
+        "elbow_flexion_R": 81,
+        "shoulder_external_rotation_L": -27,
+        "shoulder_external_rotation_R": -27,
+        "hand_grip_L": 19,
+        "hand_grip_R": 19
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "quadriceps_R",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Press",
+      "cue": "Press the outside of the knee into the wall. Keep the hips level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "hip_flexion_R": 10,
+        "hip_abduction_R": -5,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 8,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 71,
+        "hip_abduction_L": 20,
+        "knee_flexion_L": 88,
+        "ankle_dorsiflexion_L": 4,
+        "hip_external_rotation_L": 15,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 81,
+        "elbow_flexion_R": 81,
+        "shoulder_external_rotation_L": -27,
+        "shoulder_external_rotation_R": -27,
+        "hand_grip_L": 19,
+        "hand_grip_R": 19
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Release",
+      "cue": "Ease the knee away while staying over the right foot.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "hip_flexion_R": 10,
+        "hip_abduction_R": -5,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 8,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 71,
+        "hip_abduction_L": 20,
+        "knee_flexion_L": 88,
+        "ankle_dorsiflexion_L": 4,
+        "hip_external_rotation_L": 15,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 81,
+        "elbow_flexion_R": 81,
+        "shoulder_external_rotation_L": -27,
+        "shoulder_external_rotation_R": -27,
+        "hand_grip_L": 19,
+        "hand_grip_R": 19
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "quadriceps_R",
+          "gluteus_medius_L"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Balance",
+      "cue": "Finish with the left knee still raised.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "hip_flexion_R": 10,
+        "hip_abduction_R": -5,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_R": 8,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 71,
+        "hip_abduction_L": 7,
+        "knee_flexion_L": 88,
+        "ankle_dorsiflexion_L": 4,
+        "hip_external_rotation_L": 15,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 81,
+        "elbow_flexion_R": 81,
+        "shoulder_external_rotation_L": -27,
+        "shoulder_external_rotation_R": -27,
+        "hand_grip_L": 19,
+        "hand_grip_R": 19
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "quadriceps_R",
+          "gluteus_medius_L"
+        ]
+      }
+    }
+  ]
+}
