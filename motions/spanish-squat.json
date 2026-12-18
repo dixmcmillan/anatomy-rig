@@ -1,0 +1,240 @@
+{
+  "id": "spanish-squat",
+  "name": "Spanish Squat",
+  "description": "Face a fixed post. Set the strap behind both upper shins just below the knees and step back until it is taut. Keep the trunk tall.",
+  "fps": 24,
+  "duration_s": 7,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        0,
+        -0.86,
+        0
+      ],
+      "size_m": [
+        0.09,
+        0.09,
+        0.414
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "behind_shins"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "resistance_band",
+    "pole"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "squat",
+    "quadriceps",
+    "anchored-strap"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Sit back",
+      "cue": "Lean into the strap and sit back with both heels down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 7,
+        "hip_flexion_R": 7,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 16,
+        "hand_grip_R": 16,
+        "pelvis_anterior_tilt": -3,
+        "neck_flexion": 3
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Hold",
+      "cue": "Keep the shins upright and the chest tall.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 85,
+        "hip_flexion_R": 85,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 16,
+        "hand_grip_R": 16,
+        "pelvis_anterior_tilt": -3,
+        "neck_flexion": 3
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Stand",
+      "cue": "Press through both feet and rise against the strap.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 85,
+        "hip_flexion_R": 85,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 16,
+        "hand_grip_R": 16,
+        "pelvis_anterior_tilt": -3,
+        "neck_flexion": 3
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Reset",
+      "cue": "Stay back against the strap with the knees soft.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 7,
+        "hip_flexion_R": 7,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 16,
+        "hand_grip_R": 16,
+        "pelvis_anterior_tilt": -3,
+        "neck_flexion": 3
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Sit back",
+      "cue": "Lean into the strap and sit back with both heels down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 7,
+        "hip_flexion_R": 7,
+        "knee_flexion_L": 10,
+        "knee_flexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 74,
+        "shoulder_flexion_R": 74,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 16,
+        "hand_grip_R": 16,
+        "pelvis_anterior_tilt": -3,
+        "neck_flexion": 3
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

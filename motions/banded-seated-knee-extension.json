@@ -1,0 +1,262 @@
+{
+  "id": "banded-seated-knee-extension",
+  "name": "Banded Seated Knee Extension",
+  "description": "Sit tall on the bench with the left foot planted. Loop the band around the right forefoot and secure it low behind the foot.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.49,
+        0.33,
+        0.435
+      ]
+    },
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        -0.269,
+        0.058,
+        0
+      ],
+      "size_m": [
+        0.047,
+        0.047,
+        0.22
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "floor_pins": [
+    "foot_L"
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "forefoot_to_pole_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "resistance_band",
+    "bench",
+    "pole"
+  ],
+  "focus": [
+    "knee"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "quadriceps",
+    "long-arc",
+    "knee-extension"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "tibialis_anterior_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Extend",
+      "cue": "Keep the thigh down as you straighten the right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Pause with the toes drawing back toward the shin.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 5,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Bend the knee slowly against the pull of the band.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 5,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reset",
+      "cue": "Let the foot hang below the knee. Keep the band taut.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Extend",
+      "cue": "Keep the thigh down as you straighten the right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { ACCESSORY_VALID_ATTACHES } from "./registry.js";
+import { ACCESSORY_VALID_ATTACHES, requiresBandPole } from "./registry.js";
 import { bindTabs } from "./tabs";
 import {
   type AccessoryAttach,
@@ -431,6 +431,15 @@ const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
   between_toes: "Between Big Toes",
   toe_R: "Right Big Toe to Right Hand",
   toe_L: "Left Big Toe to Left Hand",
+  heel_R: "Right Heel",
+  heel_L: "Left Heel",
+  both_heels: "Both Heels",
+  forefoot_to_pole_R: "Right Forefoot to Pole",
+  forefoot_to_pole_L: "Left Forefoot to Pole",
+  forefoot_to_hands_R: "Right Forefoot to Both Hands",
+  forefoot_to_hands_L: "Left Forefoot to Both Hands",
+  between_forefeet: "Between Forefeet",
+  behind_shins: "Behind Both Shins to Pole",
   pelvis: "Across Pelvis",
 };
 
@@ -1669,6 +1678,9 @@ export function validateImportedMotion(
       if (typeof attach !== "string" || !validAttaches.includes(attach as AccessoryAttach)) {
         errors.push(`${accCtx}: invalid attach '${String(attach)}' for kind '${kind}'`);
         return;
+      }
+      if (requiresBandPole(attach) && !docApparatus?.some(a => a.kind === "pole")) {
+        errors.push(`${accCtx}: ${attach} requires a pole apparatus`);
       }
       const pairKey = `${kind}:${attach}`;
       if (seen.has(pairKey)) {
@@ -4437,7 +4449,8 @@ export class MotionStudio {
       const existing = doc.accessories ?? [];
       const validAttaches = ACCESSORY_VALID_ATTACHES[kind];
       const nextAttach = validAttaches.find(
-        (att) => !existing.some((item) => item.kind === kind && item.attach === att)
+        (att) => (!requiresBandPole(att) || doc.apparatus?.some(a => a.kind === "pole")) &&
+          !existing.some((item) => item.kind === kind && item.attach === att)
       );
       if (!nextAttach) {
         this.callbacks.onToast(`All ${ACCESSORY_KIND_LABELS[kind]} attachments are already added`, "warn");
@@ -5091,6 +5104,12 @@ export class MotionStudio {
         }
       });
 
+      const inUseByBand = (doc: MotionDocument) => {
+        if (doc.apparatus?.[index].kind !== "pole" || doc.apparatus.some((a, j) => j !== index && a.kind === "pole") ||
+            !doc.accessories?.some(a => requiresBandPole(a.attach))) return false;
+        this.callbacks.onToast("Change or remove the anchored band before removing its pole.", "warn");
+        return true;
+      };
       const kindSel = document.createElement("select");
       kindSel.setAttribute("aria-label", `Apparatus type for ${app.id}`);
       kindSel.className = "studio-select compact apparatus-kind-inp";
@@ -5107,6 +5126,10 @@ export class MotionStudio {
         if (!curDoc || !item) return;
         const nextKind = kindSel.value as ApparatusKind;
         if (nextKind === item.kind) return;
+        if (inUseByBand(curDoc)) {
+          kindSel.value = item.kind;
+          return;
+        }
         this.pushUndoSnapshot();
         const defs = APPARATUS_NEW_DEFAULTS[nextKind];
         item.kind = nextKind;
@@ -5128,7 +5151,7 @@ export class MotionStudio {
       rmBtn.addEventListener("click", () => {
         const curDoc = this.activeDraft;
         const item = curDoc?.apparatus?.[index];
-        if (!curDoc || !item) return;
+        if (!curDoc || !item || inUseByBand(curDoc)) return;
         this.pushUndoSnapshot();
         const removedId = item.id;
         const remaining = (curDoc.apparatus ?? []).filter((_, j) => j !== index);
@@ -5351,6 +5374,11 @@ export class MotionStudio {
         if (!curDoc || !item) return;
         const nextAttach = attSel.value as AccessoryAttach;
         if (nextAttach === item.attach) return;
+        if (requiresBandPole(nextAttach) && !curDoc.apparatus?.some(a => a.kind === "pole")) {
+          attSel.value = item.attach;
+          this.callbacks.onToast("Add a pole under Apparatus for the band anchor first.", "warn");
+          return;
+        }
         if ((curDoc.accessories ?? []).some((other, j) => j !== index && other.kind === item.kind && other.attach === nextAttach)) {
           attSel.value = item.attach;
           this.callbacks.onToast(`${ACCESSORY_KIND_LABELS[item.kind]} (${nextAttach}) is already added`, "warn");
@@ -5381,7 +5409,23 @@ export class MotionStudio {
         });
       });
 
-      row.append(lbl, attSel, rmBtn);
+      row.append(lbl, attSel);
+      // Accessories span the whole motion. Mirror them independently of Flip Pose.
+      const mirrored = mirrorSideSuffix(acc.attach);
+      if (mirrored !== acc.attach) {
+        const flip = document.createElement("button");
+        flip.type = "button";
+        flip.className = "dof-reset";
+        flip.textContent = "↔";
+        flip.title = `Mirror ${lbl.textContent} attachment for the whole motion`;
+        flip.setAttribute("aria-label", flip.title);
+        flip.addEventListener("click", () => {
+          attSel.value = mirrored;
+          attSel.dispatchEvent(new Event("change"));
+        });
+        row.appendChild(flip);
+      }
+      row.appendChild(rmBtn);
       host.appendChild(row);
     });
   }

@@ -33,6 +33,9 @@ function alternatives(reason: string, ...family: string[]) {
   }
 }
 
+progress("long-arc-knee-extension", "banded-seated-knee-extension", "Add a low rear anchor to resist knee extension.", "Straighten the knee without the band.");
+progress("ankle-pump", "banded-ankle-plantarflexion", "Press the forefoot into a hand-held band.", "Practice pointing the foot without resistance.");
+progress("long-lever-heel-bridge", "eccentric-slider-hamstring-curl", "Lengthen the legs slowly on sliders while bridging.", "Keep the heels still during the bridge.");
 progress("glute-bridge", "bridge-march", "Lift one foot while keeping the pelvis level.", "Keep both feet planted throughout the bridge.");
 progress("glute-bridge", "banded-glute-bridge", "Press outward against a thigh band as you lift.", "Remove the thigh band.");
 progress("banded-glute-bridge", "balance-platform-band-bridge", "Move the feet to a tilting platform.", "Return both feet to the floor.");
@@ -179,6 +182,8 @@ prepare("cervical-retraction-into-extension", "prone-neck-extension-to-neutral",
 prepare("standing-assisted-dowel-flexion", "overhead-press", "Explore reaching overhead before pressing a weight.");
 
 pair("half-kneeling-ankle-rock", "bodyweight-squat", "Explore forward ankle movement alongside squat depth.");
+pair("wall-squat", "spanish-squat", "Compare back support at the wall with forward pull at the shins.");
+pair("standing-ankle-inversion-eversion", "seated-banded-ankle-eversion", "Compare free ankle turns with both feet turning out against a band.");
 pair("wall-squat", "bodyweight-squat", "Compare a squat with the back supported against a wall and a free-standing squat.");
 pair("bodyweight-squat", "slow-eccentric-squat", "Compare a regular squat with a four-second descent and a quicker rise.");
 pair("bodyweight-squat", "glute-bridge", "Pair a knee-dominant pattern with hip extension on the floor.");
@@ -272,7 +277,7 @@ alternatives("Bridges with a band", "balance-platform-band-bridge", "banded-glut
 alternatives("Bridges with a march", "bench-bridge-march", "bridge-march", "elevated-bridge-march", "hip-flexion-twist-bridge");
 alternatives("Hip extension", "banded-single-leg-carry-hip-thrust", "glute-bridge", "single-hip-step-bridge", "sumo-wall-sit-hip-thrust", "wall-bridge");
 alternatives("Heel-supported bridges", "hamstring-bridge-walkout", "long-lever-heel-bridge", "single-leg-heel-dig-bridge");
-alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-box-squat", "kettlebell-goblet-squat", "mid-range-squat-isometric", "mini-squat", "offset-dumbbell-front-squat", "padded-bar-box-squat", "slant-board-squat", "slow-eccentric-squat", "stability-ball-hover-squat", "suspension-horse-squat", "suspension-hover-squat", "wall-squat");
+alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-box-squat", "kettlebell-goblet-squat", "mid-range-squat-isometric", "mini-squat", "offset-dumbbell-front-squat", "padded-bar-box-squat", "slant-board-squat", "slow-eccentric-squat", "spanish-squat", "stability-ball-hover-squat", "suspension-horse-squat", "suspension-hover-squat", "wall-squat");
 alternatives("Lateral squat", "adductor-twist-squat", "banded-twist-squat", "cossack-squat-flow", "lateral-kickstand-squat", "side-step-squat");
 alternatives("Single-leg knee control", "balancing-hip-dip", "forward-step-down", "loaded-eccentric-step-down", "single-leg-mini-squat");
 alternatives("Lunge with a slider", "braced-slider-lunge-head-turn", "wall-slider-hamstring-lunge");
@@ -284,16 +289,16 @@ alternatives("Single-leg reaches", "single-leg-cross-body-reach", "single-leg-fo
 alternatives("Narrow or staggered balance", "narrow-stance-head-turns", "semi-tandem-stance", "staggered-stance-arm-raise", "staggered-stance-trunk-turns", "tandem-stance-head-nod");
 alternatives("Marching", "dumbbell-suitcase-march", "soft-knee-march", "walk-in-place-long-step", "walk-in-place", "wall-dorsiflexion-steps");
 alternatives("Weighted carries", "banded-farmer-side-steps", "dumbbell-suitcase-march", "suitcase-carry", "suitcase-step-and-balance");
-alternatives("Knee extension", "long-arc-knee-extension", "seated-knee-extension-pails-rails", "seated-mid-range-knee-extension-hold", "short-arc-knee-extension", "standing-terminal-knee-extension", "supine-quad-set");
+alternatives("Knee extension", "banded-seated-knee-extension", "long-arc-knee-extension", "seated-knee-extension-pails-rails", "seated-mid-range-knee-extension-hold", "short-arc-knee-extension", "standing-terminal-knee-extension", "supine-quad-set");
 alternatives("Knee flexion", "kneeling-knee-flexion-pails-rails", "seated-knee-flexion-slide", "supine-heel-slide");
-alternatives("Hamstring curl", "half-kneeling-hamstring-curl", "supported-standing-hamstring-curl");
+alternatives("Hamstring curl", "eccentric-slider-hamstring-curl", "half-kneeling-hamstring-curl", "supported-standing-hamstring-curl");
 alternatives("Heel pressure", "heel-dig-with-block", "seated-heel-drag-hold", "standing-bent-knee-hamstring-hold", "supine-hamstring-activation", "wall-hamstring-activation");
 alternatives("Shin rotation", "floor-seated-tibial-rotation", "knee-tibial-rotation", "seated-knee-cars", "seated-tibial-rotation", "tibial-external-rotation-pails-rails", "tibial-internal-rotation-pails-rails");
 alternatives("Calf raises while standing", "bent-knee-heel-drop-off-a-step", "bent-knee-single-leg-heel-lowering", "bent-knee-soleus-raise", "dumbbell-calf-raise", "single-leg-calf-isometric", "standing-calf-raise", "straight-knee-heel-drop-off-a-step", "supported-kettlebell-calf-raise");
 alternatives("Calf raises while seated", "alternating-loaded-seated-calf-raise", "seated-banded-calf-raise", "seated-block-calf-raise");
 alternatives("Ankle control", "ankle-pump", "seated-ankle-cars", "seated-heel-and-toe-rock", "standing-ankle-inversion-eversion");
 alternatives("Ankle dorsiflexion", "ankle-dorsiflexion-lift-off", "half-kneeling-ankle-dorsiflexion-pails-rails", "half-kneeling-ankle-rock", "seated-tibialis-raise", "standing-tibialis-raise", "straight-knee-ankle-dorsiflexion-pails-rails");
-alternatives("Ankle plantarflexion", "kneeling-ankle-plantarflexion-pails-rails", "rear-foot-plantarflexion-press");
+alternatives("Ankle plantarflexion", "banded-ankle-plantarflexion", "kneeling-ankle-plantarflexion-pails-rails", "rear-foot-plantarflexion-press");
 alternatives("Toe coordination", "active-toe-curl-and-release", "big-toe-side-glide", "footwork-toe-articulation", "seated-short-foot", "seated-toe-fan", "seated-toe-yoga");
 alternatives("Big toe control", "hallux-extension-pails-rails", "isometric-hallux-press", "seated-hallux-adduction", "standing-hallux-press");
 alternatives("Pelvic control", "bent-knee-fallout", "mini-wipers", "supine-lumbar-rolls", "supine-pelvic-tilt", "lower-trunk-rotations");

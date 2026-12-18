@@ -101,7 +101,20 @@ export type AccessoryAttach =
   | "both_feet"
   | "between_toes"
   | "toe_R"
-  | "toe_L";
+  | "toe_L"
+  | "heel_R"
+  | "heel_L"
+  | "both_heels"
+  | "forefoot_to_pole_R"
+  | "forefoot_to_pole_L"
+  | "forefoot_to_hands_R"
+  | "forefoot_to_hands_L"
+  | "between_forefeet"
+  | "behind_shins";
+
+export function requiresBandPole(attach: string): boolean {
+  return attach === "behind_shins" || attach.startsWith("forefoot_to_pole_");
+}
 
 export interface AccessorySpec {
   kind: AccessoryKind;
@@ -309,8 +322,12 @@ export const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> 
   thigh_band: ["thighs"],
   dowel: ["both_hands", "hand_L", "hand_R"],
   stability_ball: ["between_hands", "between_knees"],
-  slider: ["foot_R", "foot_L", "both_feet"],
-  resistance_band: ["hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L"],
+  slider: ["foot_R", "foot_L", "both_feet", "heel_R", "heel_L", "both_heels"],
+  resistance_band: [
+    "hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L",
+    "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L",
+    "between_forefeet", "behind_shins",
+  ],
   sandbag: ["hip_L", "hip_R", "pelvis"],
 };
 
@@ -538,6 +555,9 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
               !ACCESSORY_VALID_ATTACHES[acc.kind as AccessoryKind].includes(acc.attach as AccessoryAttach)
             ) {
               errors.push(`${ctx}.accessories[${accIdx}]: invalid accessory entry`);
+            } else if (requiresBandPole(acc.attach) &&
+              !(Array.isArray(motion.apparatus) && motion.apparatus.some(a => isPlainObject(a) && a.kind === "pole"))) {
+              errors.push(`${ctx}.accessories[${accIdx}]: ${acc.attach} requires a pole apparatus`);
             }
           });
         }
