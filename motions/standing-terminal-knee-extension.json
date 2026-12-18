@@ -1,0 +1,159 @@
+{
+  "id": "standing-terminal-knee-extension",
+  "name": "Standing Terminal Knee Extension",
+  "description": "Stand with both knees slightly bent and heels down. Tighten the thighs and straighten the knees without leaning back.",
+  "fps": 24,
+  "duration_s": 7,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "knee"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "standing",
+    "quadriceps"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Straighten",
+      "cue": "Tighten the thighs and straighten the knees without leaning back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 16,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_L": 1,
+        "hip_flexion_R": 1,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Release",
+      "cue": "Let both knees soften.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_L": 1,
+        "hip_flexion_R": 1,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reset",
+      "cue": "Stand with both knees slightly bent and heels down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_L": 6,
+        "hip_flexion_R": 6,
+        "knee_flexion_L": 16,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "single-leg-overhead-ball-lift",
+  "name": "Single Leg Overhead Ball Lift",
+  "description": "Balance on the right foot holding the ball in front. Carry the ball overhead without leaning back.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "stability_ball"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "calves_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Carry the ball overhead without leaning back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 44,
+        "elbow_flexion_R": 44,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 54
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Bring it down to chest height.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": -5,
+        "shoulder_abduction_R": -5,
+        "elbow_flexion_L": 18,
+        "elbow_flexion_R": 18,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Balance on the right foot holding the ball in front.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 44,
+        "elbow_flexion_R": 44,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_flexion_L": 54,
+        "shoulder_flexion_R": 54
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "stability_ball",
+      "attach": "between_hands"
+    }
+  ]
+}

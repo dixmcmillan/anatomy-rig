@@ -1,0 +1,120 @@
+{
+  "id": "radial-nerve-rotation-slider",
+  "name": "Radial Nerve Rotation Slider",
+  "description": "Let the right arm hang slightly away from the body with the head tilted left. Roll the arm inward while tipping the head right. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "radial",
+    "standing",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "trapezius_upper_R",
+      "trapezius_upper_L"
+    ],
+    "secondary": [
+      "forearm_flexors_R",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Roll the arm inward while tipping the head right.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 12,
+        "wrist_flexion_R": 22,
+        "shoulder_external_rotation_R": 22,
+        "forearm_pronation_R": -15,
+        "neck_lateral_flexion_left": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Roll the arm outward as the head tips left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 12,
+        "wrist_flexion_R": 22,
+        "shoulder_external_rotation_R": -38,
+        "forearm_pronation_R": 52,
+        "neck_lateral_flexion_left": -14
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_L"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Let the right arm hang slightly away from the body with the head tilted left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 12,
+        "wrist_flexion_R": 22,
+        "shoulder_external_rotation_R": 22,
+        "forearm_pronation_R": -15,
+        "neck_lateral_flexion_left": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "trapezius_upper_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    }
+  ]
+}

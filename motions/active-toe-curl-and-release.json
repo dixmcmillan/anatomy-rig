@@ -1,0 +1,191 @@
+{
+  "id": "active-toe-curl-and-release",
+  "name": "Active Toe Curl and Release",
+  "description": "Lift the right foot clear of the floor. Curl the toes under while keeping the ankle still.",
+  "fps": 24,
+  "duration_s": 4.0,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "seated",
+    "foot-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "foot_intrinsics_R"
+    ],
+    "secondary": [
+      "tibialis_anterior_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Curl",
+      "cue": "Curl the toes under while keeping the ankle still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "toe_curl_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Release",
+      "cue": "Lengthen the toes and release the curl.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20,
+        "toe_curl_R": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Reset",
+      "cue": "Lift the right foot clear of the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "tibialis_anterior_R"
+        ]
+      }
+    }
+  ]
+}

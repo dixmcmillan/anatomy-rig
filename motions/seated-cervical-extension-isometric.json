@@ -1,0 +1,221 @@
+{
+  "id": "seated-cervical-extension-isometric",
+  "name": "Seated Cervical Extension Isometric",
+  "description": "With the hand behind the head, press gently backward into the hand. Keep the head still.",
+  "fps": 24,
+  "duration_s": 7,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "thoracic_spine"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "seated",
+    "cervical",
+    "neck",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": [
+      "trapezius_upper_L",
+      "trapezius_upper_R",
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Contact",
+      "cue": "Rest the right hand behind the head.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 32,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 27,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 105,
+        "shoulder_external_rotation_R": -15
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Resist",
+      "cue": "Press gently backward into the hand. Keep the head still and breathe freely.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "occiput",
+          "mode": "touch",
+          "offset_m": [
+            -0.03,
+            0.003,
+            0.012
+          ]
+        }
+      ],
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 70,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 64,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_R": 53
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "erector_spinae",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Release",
+      "cue": "Ease off the pressure and lower the hand.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "occiput",
+          "mode": "touch",
+          "offset_m": [
+            -0.03,
+            0.003,
+            0.012
+          ]
+        }
+      ],
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 70,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 64,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 130,
+        "shoulder_external_rotation_R": 53
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reset",
+      "cue": "Sit tall and keep the gaze level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 32,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 27,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 105,
+        "shoulder_external_rotation_R": -15
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

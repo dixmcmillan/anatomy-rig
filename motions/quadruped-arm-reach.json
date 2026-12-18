@@ -1,0 +1,198 @@
+{
+  "id": "quadruped-arm-reach",
+  "name": "Quadruped Arm Reach",
+  "description": "Set both knees down and hover the right hand. Float the right arm forward without turning the chest.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_R",
+    "hand_L",
+    "shin_L"
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "quadruped",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals",
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "serratus_L",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Float the right arm forward without turning the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 106,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 26,
+        "wrist_flexion_R": -71,
+        "forearm_pronation_R": 73
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 166,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 5,
+        "wrist_flexion_R": 0,
+        "forearm_pronation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Return",
+      "cue": "Lower the hand beneath the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 166,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 5,
+        "wrist_flexion_R": 0,
+        "forearm_pronation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Set both knees down and hover the right hand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 106,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 26,
+        "wrist_flexion_R": -71,
+        "forearm_pronation_R": 73
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "shoulder-pendulum-swing",
+  "name": "Shoulder Pendulum Swing",
+  "description": "Hinge forward and let the right arm hang loose. Let the hand swing forward in a small arc.",
+  "fps": 24,
+  "duration_s": 2.5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "pendulum",
+    "mobility"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "erector_spinae"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Swing forward",
+      "cue": "Let the hand swing forward in a small arc.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 60,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 68,
+        "hip_flexion_L": 80,
+        "hip_flexion_R": 80,
+        "knee_flexion_L": 19,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "neck_flexion": -25,
+        "shoulder_flexion_L": 44,
+        "shoulder_flexion_R": 56
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Swing back",
+      "cue": "Allow the arm to drift back under its own weight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 60,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 68,
+        "hip_flexion_L": 80,
+        "hip_flexion_R": 80,
+        "knee_flexion_L": 19,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "neck_flexion": -25,
+        "shoulder_flexion_L": 44,
+        "shoulder_flexion_R": 80
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Reset",
+      "cue": "Hinge forward and let the right arm hang loose.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 60,
+        "elbow_flexion_R": 6,
+        "pelvis_anterior_tilt": 68,
+        "hip_flexion_L": 80,
+        "hip_flexion_R": 80,
+        "knee_flexion_L": 19,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "neck_flexion": -25,
+        "shoulder_flexion_L": 44,
+        "shoulder_flexion_R": 56
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ]
+}

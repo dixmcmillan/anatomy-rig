@@ -1,0 +1,173 @@
+{
+  "id": "staggered-stance-arm-raise",
+  "name": "Staggered Stance Arm Raise",
+  "description": "Set the right foot a small step ahead of the left. Raise both arms without shifting the feet.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ],
+    "secondary": [
+      "calves_L",
+      "calves_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Raise both arms without shifting the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 11,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -5,
+        "hip_flexion_L": -7,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 11,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -5,
+        "hip_flexion_L": -7,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 145,
+        "shoulder_flexion_R": 145
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Lower the arms with the weight shared between both feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 11,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -5,
+        "hip_flexion_L": -7,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 145,
+        "shoulder_flexion_R": 145
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Set the right foot a small step ahead of the left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_R": 11,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": -5,
+        "hip_flexion_L": -7,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 12,
+        "shoulder_flexion_L": 10,
+        "shoulder_flexion_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "suitcase-hip-hinge",
+  "name": "Suitcase Hip Hinge",
+  "description": "Hold a dumbbell beside the right thigh. Reach the hips back and let the weight hang beneath the shoulder.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "dumbbell"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-lateral-flexion",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "hamstrings_L",
+      "hamstrings_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R",
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hinge",
+      "cue": "Reach the hips back and let the weight hang beneath the shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 23,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 76,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 23,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 55,
+        "hip_flexion_L": 69,
+        "hip_flexion_R": 69,
+        "knee_flexion_L": 19,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 57,
+        "shoulder_flexion_R": 57,
+        "neck_flexion": -25
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Stand",
+      "cue": "Drive the hips forward with the shoulders level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 23,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 76,
+        "pelvis_anterior_tilt": 55,
+        "hip_flexion_L": 69,
+        "hip_flexion_R": 69,
+        "knee_flexion_L": 19,
+        "knee_flexion_R": 19,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "shoulder_flexion_L": 57,
+        "shoulder_flexion_R": 57,
+        "neck_flexion": -25
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Hold a dumbbell beside the right thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 23,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 76,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "hamstrings_L",
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "erector_spinae"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ]
+}

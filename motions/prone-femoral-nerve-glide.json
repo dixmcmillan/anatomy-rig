@@ -1,0 +1,135 @@
+{
+  "id": "prone-femoral-nerve-glide",
+  "name": "Prone Femoral Nerve Glide",
+  "description": "Lie face down with the pelvis level. Bring the right heel up without lifting the thigh. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "knee"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "prone",
+    "femoral",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "hamstrings_R",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Bend knee",
+      "cue": "Bring the right heel up without lifting the thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 3,
+        "shoulder_flexion_R": 3,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "neck_flexion": 10,
+        "neck_rotation_left": 54
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower shin",
+      "cue": "Lower the shin smoothly and let the foot settle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 84,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -18,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 3,
+        "shoulder_flexion_R": 3,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "neck_flexion": 10,
+        "neck_rotation_left": 54
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Lie face down with the pelvis level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 3,
+        "shoulder_flexion_R": 3,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "neck_flexion": 10,
+        "neck_rotation_left": 54
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

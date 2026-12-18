@@ -1,0 +1,153 @@
+{
+  "id": "side-lying-clamshell",
+  "name": "Side Lying Clamshell",
+  "description": "Lie on the right side with both knees bent. Rotate the left thigh outward, keeping the heels together.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "gluteal",
+    "external-rotation"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "top",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "obliques_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Open",
+      "cue": "Rotate the left thigh outward, keeping the heels together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -9,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23,
+        "hip_external_rotation_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Close",
+      "cue": "Close the knees without rolling the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 42,
+        "knee_flexion_L": 86,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": 8,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23,
+        "hip_external_rotation_L": 29
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Lie on the right side with both knees bent.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "hip_flexion_R": 48,
+        "hip_abduction_R": -2,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": -10,
+        "hip_flexion_L": 48,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": -10,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_R": 4,
+        "shoulder_external_rotation_R": -90,
+        "elbow_flexion_R": 110,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": -26,
+        "elbow_flexion_L": 78,
+        "forearm_pronation_L": 65,
+        "hip_abduction_L": -9,
+        "lumbar_lateral_flexion_left": 22,
+        "thoracic_lateral_flexion_left": -24,
+        "neck_lateral_flexion_left": -23,
+        "hip_external_rotation_L": 11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "obliques_L"
+        ]
+      }
+    }
+  ]
+}

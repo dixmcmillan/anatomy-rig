@@ -1,0 +1,214 @@
+{
+  "id": "banded-hip-abduction-bridge",
+  "name": "Banded Hip Abduction Bridge",
+  "description": "Set a loop above the knees and lie with both feet flat. Raise the hips and separate the knees against the band.",
+  "fps": 24,
+  "duration_s": 7,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "thigh_band"
+  ],
+  "focus": [
+    "posterior_chain",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "gluteal",
+    "resistance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R",
+      "gluteus_medius_L",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "hamstrings_L",
+      "hamstrings_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Raise the hips and separate the knees against the band.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Maintain outward pressure without rolling onto the outside edges of the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "hip_flexion_L": 18,
+        "hip_flexion_R": 18,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -18,
+        "ankle_dorsiflexion_R": -18,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 30,
+        "lumbar_flexion": -24,
+        "thoracic_flexion": 6,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Lower",
+      "cue": "Ease the knees in as the pelvis lowers.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -95,
+        "hip_flexion_L": 18,
+        "hip_flexion_R": 18,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -18,
+        "ankle_dorsiflexion_R": -18,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 30,
+        "lumbar_flexion": -24,
+        "thoracic_flexion": 6,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reset",
+      "cue": "Set a loop above the knees and lie with both feet flat.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "thigh_band",
+      "attach": "thighs"
+    }
+  ]
+}

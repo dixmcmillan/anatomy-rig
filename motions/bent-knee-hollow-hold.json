@@ -1,0 +1,197 @@
+{
+  "id": "bent-knee-hollow-hold",
+  "name": "Bent Knee Hollow Hold",
+  "description": "Hold both knees over the hips and reach toward the feet. Curl the shoulder blades up as the knees move a little away.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "bracing"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R",
+      "quadriceps_L",
+      "quadriceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Curl",
+      "cue": "Curl the shoulder blades up as the knees move a little away.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the lower back steady and the arms parallel to the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 62,
+        "hip_flexion_R": 62,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 76,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 4,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 16
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Release",
+      "cue": "Bring the knees back as the head settles.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 62,
+        "hip_flexion_R": 62,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 76,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 4,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 16
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Hold both knees over the hips and reach toward the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 17,
+        "shoulder_abduction_R": 17,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "supine-cross-body-reach",
+  "name": "Supine Cross Body Reach",
+  "description": "Reach toward the ceiling with both knees bent. Reach the right hand past the left shoulder as the rib cage turns left.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "side_right",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Reach the right hand past the left shoulder as the rib cage turns left.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 30,
+        "shoulder_abduction_R": -16,
+        "shoulder_flexion_L": 67,
+        "shoulder_flexion_R": 65,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 2,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 10,
+        "thoracic_rotation_left": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Return",
+      "cue": "Unwind to bring both shoulders back down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 30,
+        "shoulder_abduction_R": -16,
+        "shoulder_flexion_L": 67,
+        "shoulder_flexion_R": 65,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 2,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 10,
+        "thoracic_rotation_left": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Reach toward the ceiling with both knees bent.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

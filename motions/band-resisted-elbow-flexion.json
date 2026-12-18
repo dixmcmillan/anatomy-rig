@@ -1,0 +1,134 @@
+{
+  "id": "band-resisted-elbow-flexion",
+  "name": "Band Resisted Elbow Flexion",
+  "description": "Hold a low band in the right hand with the palm forward. Curl the hand toward the shoulder with the elbow near the ribs.",
+  "fps": 24,
+  "duration_s": 7,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -0.36,
+        -0.25,
+        0
+      ],
+      "size_m": [
+        0.03,
+        0.03,
+        0.16
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "pole",
+    "resistance_band"
+  ],
+  "focus": [
+    "upper_pull",
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "biceps",
+    "slow-resistance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "biceps_R"
+    ],
+    "secondary": [
+      "forearm_flexors_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Curl",
+      "cue": "Curl the hand toward the shoulder with the elbow near the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 16,
+        "forearm_pronation_R": -73,
+        "hand_grip_R": 71
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Resist the downward pull as the elbow opens.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 115,
+        "forearm_pronation_R": -73,
+        "hand_grip_R": 71
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reset",
+      "cue": "Hold a low band in the right hand with the palm forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 16,
+        "forearm_pronation_R": -73,
+        "hand_grip_R": 71
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ]
+}

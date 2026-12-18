@@ -1,0 +1,133 @@
+{
+  "id": "standing-band-external-rotation",
+  "name": "Standing Band External Rotation",
+  "description": "Stand side on to the band with the right elbow bent at the side. Rotate the forearm outward away from the waist without moving the elbow.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        1,
+        -0.32,
+        0
+      ],
+      "size_m": [
+        0.035,
+        0.035,
+        1.1
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "pole",
+    "resistance_band"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "rotator-cuff",
+    "resistance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R"
+    ],
+    "secondary": [
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Rotate",
+      "cue": "Rotate the forearm outward away from the waist without moving the elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 72,
+        "shoulder_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Return",
+      "cue": "Control the pull back to neutral.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 72,
+        "shoulder_external_rotation_R": 44
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Stand side on to the band with the right elbow bent at the side.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 72,
+        "shoulder_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "median-nerve-slider-with-head-tilt",
+  "name": "Median Nerve Slider with Head Tilt",
+  "description": "Raise the right arm to the side with the palm up and the head tipped left. Tip the right ear toward the shoulder as the elbow opens. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "median",
+    "standing",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_R",
+      "biceps_R"
+    ],
+    "secondary": [
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Tip the right ear toward the shoulder as the elbow opens.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 70,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 85,
+        "shoulder_external_rotation_R": 65,
+        "forearm_pronation_R": -62,
+        "wrist_flexion_R": -20,
+        "neck_lateral_flexion_left": 13
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Bend the elbow as the head tilts left. Keep the shoulder down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 70,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 23,
+        "shoulder_external_rotation_R": 65,
+        "forearm_pronation_R": -62,
+        "wrist_flexion_R": -20,
+        "neck_lateral_flexion_left": -14
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Raise the right arm to the side with the palm up and the head tipped left.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 70,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 85,
+        "shoulder_external_rotation_R": 65,
+        "forearm_pronation_R": -62,
+        "wrist_flexion_R": -20,
+        "neck_lateral_flexion_left": 13
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

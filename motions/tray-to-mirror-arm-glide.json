@@ -1,0 +1,118 @@
+{
+  "id": "tray-to-mirror-arm-glide",
+  "name": "Tray to Mirror Arm Glide",
+  "description": "Balance an imaginary tray on the right palm. Open the elbow and turn toward the rising hand as the wrist curls in. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "standing",
+    "coordination",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_R",
+      "biceps_R"
+    ],
+    "secondary": [
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Open the elbow and turn toward the rising hand as the wrist curls in.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 38,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 92,
+        "shoulder_external_rotation_R": 47,
+        "forearm_pronation_R": -75,
+        "wrist_flexion_R": -29
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Return the gaze forward and bring the palm back to the tray position.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 38,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 32,
+        "shoulder_external_rotation_R": 47,
+        "shoulder_flexion_R": 31,
+        "forearm_pronation_R": -20,
+        "wrist_flexion_R": 25,
+        "neck_rotation_left": -36
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Balance an imaginary tray on the right palm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 38,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 92,
+        "shoulder_external_rotation_R": 47,
+        "forearm_pronation_R": -75,
+        "wrist_flexion_R": -29
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

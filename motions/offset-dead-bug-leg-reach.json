@@ -1,0 +1,208 @@
+{
+  "id": "offset-dead-bug-leg-reach",
+  "name": "Offset Dead Bug Leg Reach",
+  "description": "Hold one dumbbell above the right shoulder with both knees up. Lengthen the left leg without lifting the ribs.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "dumbbell"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-extension",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_left",
+    "three_quarter",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals",
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "deltoid_R",
+      "quadriceps_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Lengthen the left leg without lifting the ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the trunk steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 24,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Draw the knee back over the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 24,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Hold one dumbbell above the right shoulder with both knees up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 0,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "quadriceps_L"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ]
+}

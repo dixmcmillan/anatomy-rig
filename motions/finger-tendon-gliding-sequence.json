@@ -1,0 +1,318 @@
+{
+  "id": "finger-tendon-gliding-sequence",
+  "name": "Finger Tendon Gliding Sequence",
+  "description": "Move from an open hand through hook, full fist, tabletop and straight fist positions before reopening.",
+  "fps": 24,
+  "duration_s": 7.5,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "seated",
+    "tendon-glide",
+    "fingers"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_R"
+    ],
+    "secondary": [
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hook",
+      "cue": "Curl the two outer joints and keep the knuckles straight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "index_mcp_flexion_R": 0,
+        "index_pip_flexion_R": 0,
+        "index_dip_flexion_R": 0,
+        "middle_mcp_flexion_R": 0,
+        "middle_pip_flexion_R": 0,
+        "middle_dip_flexion_R": 0,
+        "ring_mcp_flexion_R": 0,
+        "ring_pip_flexion_R": 0,
+        "ring_dip_flexion_R": 0,
+        "pinky_mcp_flexion_R": 0,
+        "pinky_pip_flexion_R": 0,
+        "pinky_dip_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Full fist",
+      "cue": "Fold at the knuckles to bring the fingertips toward the palm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "index_mcp_flexion_R": 0,
+        "index_pip_flexion_R": 78,
+        "index_dip_flexion_R": 48,
+        "middle_mcp_flexion_R": 0,
+        "middle_pip_flexion_R": 78,
+        "middle_dip_flexion_R": 48,
+        "ring_mcp_flexion_R": 0,
+        "ring_pip_flexion_R": 78,
+        "ring_dip_flexion_R": 48,
+        "pinky_mcp_flexion_R": 0,
+        "pinky_pip_flexion_R": 78,
+        "pinky_dip_flexion_R": 48
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Tabletop",
+      "cue": "Straighten both finger joints while keeping the knuckles bent.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "hand_fist_R": 82
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Straight fist",
+      "cue": "Bend the middle joints while leaving the fingertips long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "index_mcp_flexion_R": 77,
+        "index_pip_flexion_R": 0,
+        "index_dip_flexion_R": 0,
+        "middle_mcp_flexion_R": 77,
+        "middle_pip_flexion_R": 0,
+        "middle_dip_flexion_R": 0,
+        "ring_mcp_flexion_R": 77,
+        "ring_pip_flexion_R": 0,
+        "ring_dip_flexion_R": 0,
+        "pinky_mcp_flexion_R": 77,
+        "pinky_pip_flexion_R": 0,
+        "pinky_dip_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Open",
+      "cue": "Unfold the fingers without bending the wrist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "index_mcp_flexion_R": 70,
+        "index_pip_flexion_R": 79,
+        "index_dip_flexion_R": 0,
+        "middle_mcp_flexion_R": 70,
+        "middle_pip_flexion_R": 79,
+        "middle_dip_flexion_R": 0,
+        "ring_mcp_flexion_R": 70,
+        "ring_pip_flexion_R": 79,
+        "ring_dip_flexion_R": 0,
+        "pinky_mcp_flexion_R": 70,
+        "pinky_pip_flexion_R": 79,
+        "pinky_dip_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Reset",
+      "cue": "Hold the fingers long with the wrist straight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "index_mcp_flexion_R": 0,
+        "index_pip_flexion_R": 0,
+        "index_dip_flexion_R": 0,
+        "middle_mcp_flexion_R": 0,
+        "middle_pip_flexion_R": 0,
+        "middle_dip_flexion_R": 0,
+        "ring_mcp_flexion_R": 0,
+        "ring_pip_flexion_R": 0,
+        "ring_dip_flexion_R": 0,
+        "pinky_mcp_flexion_R": 0,
+        "pinky_pip_flexion_R": 0,
+        "pinky_dip_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

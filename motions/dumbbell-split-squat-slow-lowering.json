@@ -1,0 +1,147 @@
+{
+  "id": "dumbbell-split-squat-slow-lowering",
+  "name": "Dumbbell Split Squat Slow Lowering",
+  "description": "Step the right foot forward with weights at the sides. Lower slowly with the front heel planted and back heel raised.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "dumbbell"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "patellar",
+    "eccentric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "calves_L",
+      "gluteus_medius_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lower",
+      "cue": "Lower slowly with the front heel planted and back heel raised.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74,
+        "hip_flexion_R": 19,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_R": -9,
+        "hip_flexion_L": -18,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 12,
+        "foot_roll_L": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Rise",
+      "cue": "Drive through the front foot and return to the split stance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74,
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_R": 76,
+        "knee_flexion_R": 86,
+        "ankle_dorsiflexion_R": 18,
+        "hip_flexion_L": -9,
+        "knee_flexion_L": 78,
+        "ankle_dorsiflexion_L": 30,
+        "foot_roll_L": 36
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Step the right foot forward with weights at the sides.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 74,
+        "hand_grip_R": 74,
+        "hip_flexion_R": 19,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_R": -9,
+        "hip_flexion_L": -18,
+        "knee_flexion_L": 8,
+        "ankle_dorsiflexion_L": 12,
+        "foot_roll_L": 14
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "calves_L",
+          "gluteus_medius_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ]
+}

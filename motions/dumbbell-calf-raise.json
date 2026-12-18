@@ -1,0 +1,150 @@
+{
+  "id": "dumbbell-calf-raise",
+  "name": "Dumbbell Calf Raise",
+  "description": "Stand tall with a weight in each hand. Press through both forefeet with the knees long.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "dumbbell"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "achilles",
+    "slow-resistance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_L",
+      "calves_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_L",
+      "foot_intrinsics_R",
+      "forearm_flexors_L",
+      "forearm_flexors_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Press through both forefeet with the knees long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "foot_roll_L": 0,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Keep the weights quiet and lower both heels together.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "foot_roll_L": 31,
+        "foot_roll_R": 31
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Stand tall with a weight in each hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "foot_roll_L": 0,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "forearm_flexors_L",
+          "forearm_flexors_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ]
+}

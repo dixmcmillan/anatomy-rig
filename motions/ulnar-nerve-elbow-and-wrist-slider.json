@@ -1,0 +1,119 @@
+{
+  "id": "ulnar-nerve-elbow-and-wrist-slider",
+  "name": "Ulnar Nerve Elbow and Wrist Slider",
+  "description": "Hold the right arm out with the elbow soft and the wrist extended. Bend the elbow as the wrist curls toward the palm. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "ulnar",
+    "standing",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "biceps_R",
+      "forearm_flexors_R",
+      "triceps_R"
+    ],
+    "secondary": [
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Bend the elbow as the wrist curls toward the palm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 55,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 27,
+        "shoulder_external_rotation_R": 66,
+        "forearm_pronation_R": 50,
+        "wrist_flexion_R": -25
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Ease the elbow open as the wrist bends back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 55,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 99,
+        "shoulder_external_rotation_R": 66,
+        "forearm_pronation_R": 50,
+        "wrist_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Hold the right arm out with the elbow soft and the wrist extended.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 55,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 27,
+        "shoulder_external_rotation_R": 66,
+        "forearm_pronation_R": 50,
+        "wrist_flexion_R": -25
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

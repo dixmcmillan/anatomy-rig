@@ -1,0 +1,194 @@
+{
+  "id": "mid-range-squat-isometric",
+  "name": "Mid Range Squat Isometric",
+  "description": "Set the feet just outside hip width. Sit into a partial squat as the arms reach forward.",
+  "fps": 24,
+  "duration_s": 9,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "patellar",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R",
+      "calves_L",
+      "calves_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Descend",
+      "cue": "Sit into a partial squat as the arms reach forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_external_rotation_L": 6,
+        "hip_external_rotation_R": 6,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the heels down and hold the knee angle steady.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_external_rotation_L": 6,
+        "hip_external_rotation_R": 6,
+        "pelvis_anterior_tilt": 9,
+        "hip_flexion_L": 44,
+        "hip_flexion_R": 44,
+        "knee_flexion_L": 52,
+        "knee_flexion_R": 52,
+        "ankle_dorsiflexion_L": 17,
+        "ankle_dorsiflexion_R": 17,
+        "shoulder_flexion_L": 48,
+        "shoulder_flexion_R": 48,
+        "neck_flexion": -5.3999999999999995
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Rise",
+      "cue": "Push evenly through both feet to stand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_external_rotation_L": 6,
+        "hip_external_rotation_R": 6,
+        "pelvis_anterior_tilt": 9,
+        "hip_flexion_L": 44,
+        "hip_flexion_R": 44,
+        "knee_flexion_L": 52,
+        "knee_flexion_R": 52,
+        "ankle_dorsiflexion_L": 17,
+        "ankle_dorsiflexion_R": 17,
+        "shoulder_flexion_L": 48,
+        "shoulder_flexion_R": 48,
+        "neck_flexion": -5.3999999999999995
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 9,
+      "label": "Reset",
+      "cue": "Set the feet just outside hip width.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_external_rotation_L": 6,
+        "hip_external_rotation_R": 6,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "thumb-and-index-pinch-release",
+  "name": "Thumb and Index Pinch Release",
+  "description": "Keep the palm open and the wrist steady. Bring the thumb and index pads toward each other.",
+  "fps": 24,
+  "duration_s": 3.0,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.57,
+        0.33,
+        0.5
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    }
+  ],
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "bench"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "hand-therapy",
+    "seated"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "forearm_flexors_R"
+    ],
+    "secondary": [
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Pinch",
+      "cue": "Bring the thumb and index pads toward each other.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "hand_pinch_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Release",
+      "cue": "Release the pinch without closing the other fingers.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "hand_pinch_R": 83
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Reset",
+      "cue": "Keep the palm open and the wrist steady.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 27,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 102,
+        "forearm_pronation_R": -18,
+        "hand_pinch_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}

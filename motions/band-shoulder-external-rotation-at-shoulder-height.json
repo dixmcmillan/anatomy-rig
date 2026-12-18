@@ -1,0 +1,133 @@
+{
+  "id": "band-shoulder-external-rotation-at-shoulder-height",
+  "name": "Band Shoulder External Rotation at Shoulder Height",
+  "description": "Face the anchor with the right elbow lifted and bent. Turn the forearm upward while keeping the elbow at shoulder level.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -0.48,
+        -1.27,
+        0
+      ],
+      "size_m": [
+        0.03,
+        0.03,
+        1.25
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "pole",
+    "resistance_band"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "rotator-cuff",
+    "abduction"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R"
+    ],
+    "secondary": [
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Rotate up",
+      "cue": "Turn the forearm upward while keeping the elbow at shoulder level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 80,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 73,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower",
+      "cue": "Let the forearm rotate forward slowly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 80,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 73,
+        "shoulder_external_rotation_R": 74
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Face the anchor with the right elbow lifted and bent.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 80,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "hand_grip_R": 73,
+        "shoulder_external_rotation_R": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R"
+        ],
+        "secondary": [
+          "biceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ]
+}

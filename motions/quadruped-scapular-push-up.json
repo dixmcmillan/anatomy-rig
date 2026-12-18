@@ -1,0 +1,168 @@
+{
+  "id": "quadruped-scapular-push-up",
+  "name": "Quadruped Scapular Push Up",
+  "description": "Set up on all fours with the elbows long. Press through both palms to spread the shoulder blades.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "shin_L",
+    "shin_R",
+    "hand_L",
+    "hand_R"
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "serratus",
+    "protraction"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "serratus_L",
+      "serratus_R"
+    ],
+    "secondary": [
+      "triceps_L",
+      "triceps_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press",
+      "cue": "Press through both palms to spread the shoulder blades.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "clavicle_protraction_L": -6,
+        "clavicle_protraction_R": -6,
+        "scapula_protraction_L": -11,
+        "scapula_protraction_R": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower",
+      "cue": "Allow the chest to sink a little between the shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 16,
+        "neck_flexion": -3,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "clavicle_protraction_L": 8,
+        "clavicle_protraction_R": 8,
+        "scapula_protraction_L": 16,
+        "scapula_protraction_R": 16,
+        "lumbar_flexion": -16
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Set up on all fours with the elbows long.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 94,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 3,
+        "hip_abduction_R": 3,
+        "knee_flexion_L": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "clavicle_protraction_L": -6,
+        "clavicle_protraction_R": -6,
+        "scapula_protraction_L": -11,
+        "scapula_protraction_R": -11
+      },
+      "active_muscles": {
+        "primary": [
+          "serratus_L",
+          "serratus_R"
+        ],
+        "secondary": [
+          "triceps_L",
+          "triceps_R",
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

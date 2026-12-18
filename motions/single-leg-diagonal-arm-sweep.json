@@ -1,0 +1,169 @@
+{
+  "id": "single-leg-diagonal-arm-sweep",
+  "name": "Single Leg Diagonal Arm Sweep",
+  "description": "Stand on the right foot and bring the left hand across the waist. Sweep the hand up and out along a diagonal without rotating the pelvis.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "calves_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Sweep",
+      "cue": "Sweep the hand up and out along a diagonal without rotating the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": -15,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 58,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_flexion_L": 24,
+        "shoulder_external_rotation_L": -30
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 49,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_flexion_L": 121,
+        "shoulder_external_rotation_L": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Return",
+      "cue": "Follow the same path back to the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 49,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_flexion_L": 121,
+        "shoulder_external_rotation_L": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Stand on the right foot and bring the left hand across the waist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": -15,
+        "shoulder_abduction_R": 42,
+        "elbow_flexion_L": 58,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 18,
+        "knee_flexion_L": 45,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_flexion_L": 24,
+        "shoulder_external_rotation_L": -30
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

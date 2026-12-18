@@ -1,0 +1,138 @@
+{
+  "id": "single-leg-mini-squat",
+  "name": "Single Leg Mini Squat",
+  "description": "Balance on the right foot with the left knee bent. Bend the right knee a little as the hips move back.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "unilateral",
+    "balance"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "gluteus_medius_R",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Bend",
+      "cue": "Bend the right knee a little as the hips move back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 24,
+        "knee_flexion_L": 76,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_R": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Rise",
+      "cue": "Drive through the whole foot and regain height.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 25,
+        "knee_flexion_L": 83,
+        "ankle_dorsiflexion_L": 11,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "pelvis_anterior_tilt": 12,
+        "hip_flexion_R": 33,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_R": 11,
+        "shoulder_flexion_L": 58,
+        "shoulder_flexion_R": 58,
+        "neck_flexion": -7.199999999999999
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Balance on the right foot with the left knee bent.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_R": -4,
+        "hip_abduction_L": 6,
+        "hip_flexion_L": 24,
+        "knee_flexion_L": 76,
+        "ankle_dorsiflexion_L": 8,
+        "shoulder_abduction_L": 36,
+        "shoulder_abduction_R": 36,
+        "elbow_flexion_L": 13,
+        "elbow_flexion_R": 13,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_R": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ]
+}

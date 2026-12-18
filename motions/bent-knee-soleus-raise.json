@@ -1,0 +1,185 @@
+{
+  "id": "bent-knee-soleus-raise",
+  "name": "Bent Knee Soleus Raise",
+  "description": "Soften both knees and keep the heels heavy. Lift both heels while keeping the knees bent.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "achilles",
+    "bent-knee"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_L",
+      "calves_R"
+    ],
+    "secondary": [
+      "quadriceps_L",
+      "quadriceps_R",
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Lift both heels while keeping the knees bent.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_L": 27,
+        "knee_flexion_R": 27,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 36,
+        "shoulder_flexion_R": 36,
+        "foot_roll_L": 0,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_L": 27,
+        "knee_flexion_R": 27,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 36,
+        "shoulder_flexion_R": 36,
+        "foot_roll_L": 24,
+        "foot_roll_R": 24
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Lower smoothly without sitting back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_L": 27,
+        "knee_flexion_R": 27,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 36,
+        "shoulder_flexion_R": 36,
+        "foot_roll_L": 24,
+        "foot_roll_R": 24
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Soften both knees and keep the heels heavy.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_L": 27,
+        "knee_flexion_R": 27,
+        "hip_flexion_L": 17,
+        "hip_flexion_R": 17,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 36,
+        "shoulder_flexion_R": 36,
+        "foot_roll_L": 0,
+        "foot_roll_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "foot_intrinsics_L",
+          "foot_intrinsics_R"
+        ]
+      }
+    }
+  ]
+}

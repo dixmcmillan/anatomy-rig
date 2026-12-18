@@ -1,0 +1,142 @@
+{
+  "id": "mini-squat",
+  "name": "Mini Squat",
+  "description": "Stand with both feet flat. Bend the knees a short distance with a small hip hinge.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "standing",
+    "bilateral"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Bend",
+      "cue": "Bend the knees a short distance with a small hip hinge.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 2,
+        "knee_flexion_R": 2,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Rise",
+      "cue": "Straighten the legs without snapping the knees back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 5,
+        "hip_flexion_L": 27,
+        "hip_flexion_R": 27,
+        "knee_flexion_L": 32,
+        "knee_flexion_R": 32,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "shoulder_flexion_L": 35,
+        "shoulder_flexion_R": 35,
+        "neck_flexion": -3.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Stand with both feet flat.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 2,
+        "hip_flexion_R": 2,
+        "knee_flexion_L": 2,
+        "knee_flexion_R": 2,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "neck_flexion": 0.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ]
+}

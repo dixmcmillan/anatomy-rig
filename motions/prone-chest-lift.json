@@ -1,0 +1,172 @@
+{
+  "id": "prone-chest-lift",
+  "name": "Prone Chest Lift",
+  "description": "Lie face down with arms beside the body. Lift the breastbone slightly with the gaze down.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "posterior_chain"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "prone",
+    "extension"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "erector_spinae"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Lift the breastbone slightly with the gaze down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 3,
+        "shoulder_flexion_R": 3,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "neck_flexion": -6,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": -16,
+        "shoulder_flexion_R": -16,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "thoracic_flexion": -14,
+        "lumbar_flexion": -6
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lower",
+      "cue": "Lower the ribs and let the shoulders settle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": -16,
+        "shoulder_flexion_R": -16,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "neck_flexion": 0,
+        "neck_rotation_left": 0,
+        "thoracic_flexion": -14,
+        "lumbar_flexion": -6
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Lie face down with arms beside the body.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "knee_flexion_L": 1,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_L": -43,
+        "ankle_dorsiflexion_R": -43,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "shoulder_flexion_L": 3,
+        "shoulder_flexion_R": 3,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "neck_flexion": -6,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "standing-hip-abduction-hold",
+  "name": "Standing Hip Abduction Hold",
+  "description": "Balance over the right foot with the left toes clear. Move the left leg out without hiking the hip.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "gluteal",
+    "isometric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Move the left leg out without hiking the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -5,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_flexion_L": 10,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 22
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the toes forward and belt line level.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 29,
+        "hip_abduction_R": -5,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_flexion_L": 10,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 22
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Lower",
+      "cue": "Bring the leg back without leaning.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 29,
+        "hip_abduction_R": -5,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_flexion_L": 10,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 22
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Balance over the right foot with the left toes clear.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -5,
+        "shoulder_abduction_L": 33,
+        "shoulder_abduction_R": 33,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_flexion_L": 10,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 22
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

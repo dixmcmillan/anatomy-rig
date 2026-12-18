@@ -1,0 +1,203 @@
+{
+  "id": "offset-dumbbell-front-squat",
+  "name": "Offset Dumbbell Front Squat",
+  "description": "Hold one dumbbell at the right shoulder. Squat with the chest centered over the feet.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "dumbbell"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-lateral-flexion",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Squat",
+      "cue": "Squat with the chest centered over the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 29,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 112,
+        "shoulder_flexion_R": 38,
+        "shoulder_external_rotation_R": 16,
+        "hand_grip_R": 79,
+        "forearm_pronation_R": 32,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 29,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 112,
+        "shoulder_flexion_R": 54,
+        "shoulder_external_rotation_R": 16,
+        "hand_grip_R": 79,
+        "forearm_pronation_R": 32,
+        "pelvis_anterior_tilt": 14,
+        "hip_flexion_L": 58,
+        "hip_flexion_R": 58,
+        "knee_flexion_L": 63,
+        "knee_flexion_R": 63,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_flexion_L": 60,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Stand",
+      "cue": "Stand without shifting away from the weight.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 29,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 112,
+        "shoulder_flexion_R": 54,
+        "shoulder_external_rotation_R": 16,
+        "hand_grip_R": 79,
+        "forearm_pronation_R": 32,
+        "pelvis_anterior_tilt": 14,
+        "hip_flexion_L": 58,
+        "hip_flexion_R": 58,
+        "knee_flexion_L": 63,
+        "knee_flexion_R": 63,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "shoulder_flexion_L": 60,
+        "neck_flexion": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Hold one dumbbell at the right shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 29,
+        "shoulder_abduction_R": 20,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 112,
+        "shoulder_flexion_R": 38,
+        "shoulder_external_rotation_R": 16,
+        "hand_grip_R": 79,
+        "forearm_pronation_R": 32,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "hip_flexion_L": 3,
+        "hip_flexion_R": 3,
+        "ankle_dorsiflexion_L": 2,
+        "ankle_dorsiflexion_R": 2
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ]
+}

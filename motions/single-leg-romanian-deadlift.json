@@ -1,0 +1,132 @@
+{
+  "id": "single-leg-romanian-deadlift",
+  "name": "Single Leg Romanian Deadlift",
+  "description": "Stand on the right leg with the left foot hovering. Hinge as the left leg reaches back and the arms hang down.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "posterior_chain",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "hamstrings",
+    "eccentric"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "hamstrings_R",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "gluteus_medius_R",
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hinge",
+      "cue": "Hinge as the left leg reaches back and the arms hang down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 32,
+        "shoulder_abduction_R": 32,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_L": 12,
+        "knee_flexion_L": 36,
+        "ankle_dorsiflexion_L": 10,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Stand",
+      "cue": "Drive the right hip forward and return to balance.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 32,
+        "shoulder_abduction_R": 32,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 62,
+        "neck_flexion": -14,
+        "hip_flexion_R": 73,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": 7,
+        "hip_flexion_L": -12,
+        "knee_flexion_L": 12,
+        "ankle_dorsiflexion_L": -8,
+        "shoulder_flexion_L": 63,
+        "shoulder_flexion_R": 63
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Stand on the right leg with the left foot hovering.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": -4,
+        "shoulder_abduction_L": 32,
+        "shoulder_abduction_R": 32,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hip_flexion_L": 12,
+        "knee_flexion_L": 36,
+        "ankle_dorsiflexion_L": 10,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "hamstrings_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    }
+  ]
+}

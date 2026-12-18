@@ -1,0 +1,212 @@
+{
+  "id": "single-arm-floor-press",
+  "name": "Single Arm Floor Press",
+  "description": "Lie with both feet planted and the weight over the right elbow. Press the weight up without rolling onto the left side.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "dumbbell"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "anti-rotation",
+    "trunk-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "pectoralis_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "triceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press",
+      "cue": "Press the weight up without rolling onto the left side.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 39,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -7,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 98,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 42,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": -8
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the trunk steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 7,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": 86,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 42,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Lower",
+      "cue": "Lower until the upper arm is near the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 7,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": 86,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 7,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 42,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Lie with both feet planted and the weight over the right elbow.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.7,
+        "hip_flexion_R": 42.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 101,
+        "knee_flexion_R": 101,
+        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_R": -32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 39,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -7,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 98,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 42,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "hand_grip_R": 80,
+        "shoulder_external_rotation_R": -8
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "pectoralis_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "triceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ]
+}

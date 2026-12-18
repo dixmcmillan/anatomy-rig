@@ -1,0 +1,142 @@
+{
+  "id": "standing-low-scapular-set",
+  "name": "Standing Low Scapular Set",
+  "description": "Let the arms hang at the sides. Draw the shoulder blades slightly down and toward each other.",
+  "fps": 24,
+  "duration_s": 7,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "articulation",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "scapular-control",
+    "standing"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "back",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "latissimus_L",
+      "latissimus_R"
+    ],
+    "secondary": [
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set blades",
+      "cue": "Draw the shoulder blades slightly down and toward each other.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_elevation_L": -4,
+        "clavicle_elevation_R": -4,
+        "scapula_protraction_L": -9,
+        "scapula_protraction_R": -9,
+        "clavicle_protraction_L": -5,
+        "clavicle_protraction_R": -5
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Release",
+      "cue": "Relax the shoulders without rounding forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "clavicle_elevation_L": -4,
+        "clavicle_elevation_R": -4,
+        "scapula_protraction_L": -9,
+        "scapula_protraction_R": -9,
+        "clavicle_protraction_L": -5,
+        "clavicle_protraction_R": -5
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reset",
+      "cue": "Let the arms hang at the sides.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    }
+  ]
+}

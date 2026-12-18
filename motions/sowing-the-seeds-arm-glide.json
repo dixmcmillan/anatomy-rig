@@ -1,0 +1,116 @@
+{
+  "id": "sowing-the-seeds-arm-glide",
+  "name": "Sowing the Seeds Arm Glide",
+  "description": "Rest the right forearm across the front of the body. Sweep the arm down and out, turning the palm upward. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "standing",
+    "diagonal",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_R",
+      "biceps_R"
+    ],
+    "secondary": [
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Sweep the arm down and out, turning the palm upward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 103,
+        "shoulder_flexion_R": 24,
+        "shoulder_external_rotation_R": -44,
+        "forearm_pronation_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Fold the forearm back across the body without turning the trunk.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 48,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 18,
+        "shoulder_flexion_R": 13,
+        "shoulder_external_rotation_R": 36,
+        "forearm_pronation_R": -61
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Rest the right forearm across the front of the body.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 103,
+        "shoulder_flexion_R": 24,
+        "shoulder_external_rotation_R": -44,
+        "forearm_pronation_R": 15
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}

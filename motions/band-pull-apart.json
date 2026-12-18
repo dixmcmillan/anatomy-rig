@@ -1,0 +1,132 @@
+{
+  "id": "band-pull-apart",
+  "name": "Band Pull Apart",
+  "description": "Hold a band in front at shoulder height. Spread the hands apart with the elbows soft.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "resistance_band"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "horizontal-abduction",
+    "standing"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L",
+      "deltoid_R"
+    ],
+    "secondary": [
+      "serratus_L",
+      "serratus_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Open",
+      "cue": "Spread the hands apart with the elbows soft.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Return",
+      "cue": "Let the hands come together slowly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 76,
+        "shoulder_abduction_R": 76,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "scapula_protraction_L": -9,
+        "scapula_protraction_R": -9
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Hold a band in front at shoulder height.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "shoulder_flexion_L": 85,
+        "shoulder_flexion_R": 85
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "between_hands"
+    }
+  ]
+}

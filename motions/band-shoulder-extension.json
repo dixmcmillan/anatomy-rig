@@ -1,0 +1,138 @@
+{
+  "id": "band-shoulder-extension",
+  "name": "Band Shoulder Extension",
+  "description": "Face the anchor with the band in the right hand. Draw the arm down past the hip without leaning forward.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -0.24,
+        -1.2,
+        0
+      ],
+      "size_m": [
+        0.035,
+        0.035,
+        1.42
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "pole",
+    "resistance_band"
+  ],
+  "focus": [
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "scapular-control",
+    "extension"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "latissimus_R"
+    ],
+    "secondary": [
+      "deltoid_R",
+      "triceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Pull down",
+      "cue": "Draw the arm down past the hip without leaning forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 9,
+        "hand_grip_R": 75,
+        "shoulder_flexion_R": 58
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Return",
+      "cue": "Guide the arm forward with the elbow long.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 9,
+        "hand_grip_R": 75,
+        "shoulder_flexion_R": -12,
+        "scapula_protraction_R": -6
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Face the anchor with the band in the right hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 9,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 9,
+        "hand_grip_R": 75,
+        "shoulder_flexion_R": 58
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "triceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ]
+}

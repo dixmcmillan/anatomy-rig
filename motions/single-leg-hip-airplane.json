@@ -1,0 +1,169 @@
+{
+  "id": "single-leg-hip-airplane",
+  "name": "Single Leg Hip Airplane",
+  "description": "Hold a hinge over the right leg with the left leg trailing. Open the pelvis slightly while keeping the right knee over the foot.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "right_foot",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "balance",
+    "proprioception"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "foot_intrinsics_R",
+      "calves_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Open",
+      "cue": "Open the pelvis slightly while keeping the right knee over the foot.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 79,
+        "shoulder_abduction_R": 79,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 6,
+        "pelvis_anterior_tilt": 53,
+        "hip_flexion_R": 63,
+        "hip_flexion_L": -13,
+        "knee_flexion_L": 16,
+        "pelvis_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep the position steady and breathe freely.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 79,
+        "shoulder_abduction_R": 79,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 6,
+        "pelvis_anterior_tilt": 53,
+        "hip_flexion_R": 63,
+        "hip_flexion_L": -13,
+        "knee_flexion_L": 16,
+        "pelvis_lateral_tilt": 16
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Square",
+      "cue": "Turn the hips back to face the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 79,
+        "shoulder_abduction_R": 79,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 6,
+        "pelvis_anterior_tilt": 53,
+        "hip_flexion_R": 63,
+        "hip_flexion_L": -13,
+        "knee_flexion_L": 16,
+        "pelvis_lateral_tilt": 16
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reset",
+      "cue": "Hold a hinge over the right leg with the left leg trailing.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 9,
+        "hip_abduction_R": -6,
+        "shoulder_abduction_L": 79,
+        "shoulder_abduction_R": 79,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "knee_flexion_R": 16,
+        "ankle_dorsiflexion_R": 6,
+        "pelvis_anterior_tilt": 53,
+        "hip_flexion_R": 63,
+        "hip_flexion_L": -13,
+        "knee_flexion_L": 16,
+        "pelvis_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_R",
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

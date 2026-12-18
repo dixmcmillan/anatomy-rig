@@ -1,0 +1,122 @@
+{
+  "id": "median-nerve-elbow-and-wrist-slider",
+  "name": "Median Nerve Elbow and Wrist Slider",
+  "description": "Turn the right palm up with the elbow bent and wrist extended. Open the elbow as the palm curls toward the forearm. Keep the motion gentle and stop if symptoms increase.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hand_wrist",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "median",
+    "standing",
+    "nerve-glide",
+    "neurodynamic"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_R",
+      "forearm_flexors_R",
+      "biceps_R"
+    ],
+    "secondary": [
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Glide",
+      "cue": "Open the elbow as the palm curls toward the forearm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 34,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "shoulder_flexion_R": 25,
+        "shoulder_external_rotation_R": 38,
+        "forearm_pronation_R": -72,
+        "wrist_flexion_R": -31
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reverse",
+      "cue": "Bend the elbow and let the wrist extend again.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 34,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 18,
+        "shoulder_flexion_R": 25,
+        "shoulder_external_rotation_R": 38,
+        "forearm_pronation_R": -72,
+        "wrist_flexion_R": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Turn the right palm up with the elbow bent and wrist extended.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 34,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 90,
+        "shoulder_flexion_R": 25,
+        "shoulder_external_rotation_R": 38,
+        "forearm_pronation_R": -72,
+        "wrist_flexion_R": -31
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "forearm_flexors_R"
+        ],
+        "secondary": [
+          "deltoid_R"
+        ]
+      }
+    }
+  ]
+}
