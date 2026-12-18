@@ -1,0 +1,227 @@
+{
+  "id": "even-tempo-dumbbell-wrist-extension",
+  "name": "Even-Tempo Dumbbell Wrist Extension",
+  "description": "Rest the right forearm palm down on the pad. Lift and lower the dumbbell in a continuous rhythm, taking two seconds in each direction.",
+  "fps": 24,
+  "duration_s": 4,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.13,
+        0
+      ],
+      "size_m": [
+        0.46,
+        0.33,
+        0.5
+      ]
+    },
+    {
+      "id": "armrest",
+      "kind": "bench",
+      "position_m": [
+        -0.35,
+        -0.065,
+        0
+      ],
+      "size_m": [
+        0.21,
+        0.32,
+        0.869
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        -0.005
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bench",
+    "dumbbell"
+  ],
+  "focus": [
+    "hand_wrist"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "forearm",
+    "wrist-extension",
+    "resisted",
+    "even-tempo",
+    "seated"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": [
+      "forearm_flexors_R",
+      "biceps_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Extend",
+      "cue": "Lift the knuckles over two seconds with the forearm on the pad.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 79,
+        "forearm_pronation_R": 72,
+        "hand_grip_R": 69,
+        "wrist_flexion_R": 24,
+        "neck_flexion": 12,
+        "neck_rotation_left": -14,
+        "palm_pinky_cup_R": 0,
+        "index_pip_flexion_R": 55,
+        "middle_pip_flexion_R": 72,
+        "ring_pip_flexion_R": 65.5,
+        "pinky_pip_flexion_R": 52.5,
+        "pinky_abduction_R": -3,
+        "ring_abduction_R": -3,
+        "thumb_cmc_flexion_R": 2,
+        "thumb_cmc_abduction_R": 19,
+        "thumb_cmc_opposition_R": 32,
+        "thumb_mcp_flexion_R": 27,
+        "thumb_ip_flexion_R": 28,
+        "wrist_radial_deviation_R": 17
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower",
+      "cue": "Lower the dumbbell over two seconds, keeping the elbow still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 79,
+        "forearm_pronation_R": 72,
+        "hand_grip_R": 69,
+        "wrist_flexion_R": -30,
+        "neck_flexion": 12,
+        "neck_rotation_left": -14,
+        "palm_pinky_cup_R": 0,
+        "index_pip_flexion_R": 55,
+        "middle_pip_flexion_R": 72,
+        "ring_pip_flexion_R": 65.5,
+        "pinky_pip_flexion_R": 52.5,
+        "pinky_abduction_R": -3,
+        "ring_abduction_R": -3,
+        "thumb_cmc_flexion_R": 2,
+        "thumb_cmc_abduction_R": 19,
+        "thumb_cmc_opposition_R": 32,
+        "thumb_mcp_flexion_R": 27,
+        "thumb_ip_flexion_R": 28,
+        "wrist_radial_deviation_R": 17
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Reset",
+      "cue": "Keep the hand free of the pad and the palm facing down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 4,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 19,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 79,
+        "forearm_pronation_R": 72,
+        "hand_grip_R": 69,
+        "wrist_flexion_R": 24,
+        "neck_flexion": 12,
+        "neck_rotation_left": -14,
+        "palm_pinky_cup_R": 0,
+        "index_pip_flexion_R": 55,
+        "middle_pip_flexion_R": 72,
+        "ring_pip_flexion_R": 65.5,
+        "pinky_pip_flexion_R": 52.5,
+        "pinky_abduction_R": -3,
+        "ring_abduction_R": -3,
+        "thumb_cmc_flexion_R": 2,
+        "thumb_cmc_abduction_R": 19,
+        "thumb_cmc_opposition_R": 32,
+        "thumb_mcp_flexion_R": 27,
+        "thumb_ip_flexion_R": 28,
+        "wrist_radial_deviation_R": 17
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "forearm_flexors_R",
+          "biceps_R"
+        ]
+      }
+    }
+  ]
+}
