@@ -807,6 +807,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         label: kf.label ?? "",
         cue: kf.cue ?? "",
         ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
+        ...(kf.heading_deg !== undefined ? { heading_deg: kf.heading_deg } : {}),
         ...(kf.pelvis_offset_m !== undefined ? { pelvis_offset_m: kf.pelvis_offset_m } : {}),
         ...(kf.floor_pins !== undefined ? { floor_pins: kf.floor_pins } : {}),
         ...(kf.self_pins !== undefined ? { self_pins: kf.self_pins } : {}),

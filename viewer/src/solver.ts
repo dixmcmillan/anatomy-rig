@@ -129,6 +129,7 @@ export interface MotionKeyframe {
   label?: string;
   cue?: string;
   easing?: EasingMode;
+  heading_deg?: number;
   pelvis_offset_m?: [number, number, number];
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
@@ -165,6 +166,7 @@ export interface SampledPose {
   microVals: Record<string, number>;
   ikVals: Record<string, number>;
   explicitMicroUnion: Set<string>;
+  headingDeg: number;
   pelvisOffset: THREE.Vector3;
   clampedDofs: string[];
   spanAIndex?: number;
@@ -852,6 +854,7 @@ export class RigSolver {
         microVals: {},
         ikVals: {},
         explicitMicroUnion: new Set<string>(),
+        headingDeg: 0,
         pelvisOffset: new THREE.Vector3(),
         clampedDofs: [],
         spanAIndex: 0,
@@ -930,6 +933,7 @@ export class RigSolver {
       microVals,
       ikVals,
       explicitMicroUnion,
+      headingDeg: (a.heading_deg ?? 0) * (1 - w) + (b.heading_deg ?? 0) * w,
       pelvisOffset,
       clampedDofs,
       spanAIndex: aIdx,
@@ -1545,7 +1549,7 @@ export class RigSolver {
     }
   }
 
-  private applyClinicalFkDofs(microVals: Record<string, number>): Map<string, THREE.Matrix3> {
+  private applyClinicalFkDofs(microVals: Record<string, number>, headingDeg: number): Map<string, THREE.Matrix3> {
     const dofsSpec = this.schema.dofs;
     const byBone = new Map<string, Array<{ order: number; axis: "X" | "Y" | "Z"; rad: number }>>();
     for (const [dofName, deg] of Object.entries(microVals)) {
@@ -1595,6 +1599,12 @@ export class RigSolver {
         const rHt = boneRWorld.get(ua) ?? IDENTITY_MAT3;
         boneRWorld.set(ua, rGirdle.transpose().multiply(rHt));
       }
+    }
+
+    // Match Blender's world yaw about the pelvis, leaving offsets and IK targets in world space.
+    if (headingDeg) {
+      const yaw = rotAxisMat3("Z", THREE.MathUtils.degToRad(headingDeg % 360));
+      boneRWorld.set("pelvis", yaw.multiply(boneRWorld.get("pelvis") ?? IDENTITY_MAT3));
     }
 
     for (const [boneName, rWorld] of boneRWorld.entries()) {
@@ -1864,7 +1874,7 @@ export class RigSolver {
           openTibRad[side] = THREE.MathUtils.degToRad(microVals[tibName] ?? 0);
         }
       }
-      const boneRWorld = this.applyClinicalFkDofs(microVals);
+      const boneRWorld = this.applyClinicalFkDofs(microVals, kf.heading_deg ?? 0);
       const pelvisWorldRot = boneRWorld.get("pelvis") ?? IDENTITY_MAT3;
 
       const poRaw = kf.pelvis_offset_m ?? [0, 0, 0];
@@ -2992,17 +3002,13 @@ export class RigSolver {
 
     const s0 = this.sampleMotionAt(motion, 0);
 
-    if (groundContact === "both_feet" || groundContact === "left_foot" || groundContact === "right_foot") {
-      this.applyPose(
-        s0.microVals,
-        s0.pelvisOffset,
-        groundContact,
-        null,
-        s0.ikVals,
-        s0.explicitMicroUnion,
-        null
-      );
+    const stance = groundContact === "both_feet" || groundContact === "left_foot" || groundContact === "right_foot";
+    if (stance || groundContact === "hands_and_feet") {
+      this.applySampledPose(s0, stance ? groundContact : "none");
       this.root.updateMatrixWorld(true);
+    }
+
+    if (stance) {
       const captureSide = (side: "L" | "R"): StanceLockSide => {
         const hfHead = this.getBoneHeadBl(`hindfoot_${side}`);
         const ffTail = this.getBoneTailBl(`forefoot_${side}`);
@@ -3024,16 +3030,6 @@ export class RigSolver {
     }
 
     if (groundContact === "hands_and_feet") {
-      this.applyPose(
-        s0.microVals,
-        s0.pelvisOffset,
-        "none",
-        null,
-        s0.ikVals,
-        s0.explicitMicroUnion,
-        null
-      );
-      this.root.updateMatrixWorld(true);
       const pelvisInfo = this.boneInfos.get("pelvis")!;
       const ffMid0 = this.getBoneHeadBl("forefoot_L").add(this.getBoneHeadBl("forefoot_R")).multiplyScalar(0.5);
       const hdMid0 = this.getBoneHeadBl("hand_L").add(this.getBoneHeadBl("hand_R")).multiplyScalar(0.5);
@@ -3098,21 +3094,32 @@ export class RigSolver {
     const bIdx = sampled.spanBIndex ?? 0;
     const selfPinsA = anchors.selfPinKfs?.[aIdx] ?? this.resolveKfSelfPins(motion, aIdx);
     const selfPinsB = anchors.selfPinKfs?.[bIdx] ?? this.resolveKfSelfPins(motion, bIdx);
+    return this.applySampledPose(sampled, motion.ground_contact ?? anchors.groundContact, anchors, selfPinsA, selfPinsB);
+  }
+
+  private applySampledPose(
+    sampled: SampledPose,
+    groundContact: GroundContactMode,
+    anchors?: MotionAnchors,
+    selfPinsA?: Record<string, ResolvedSelfPin>,
+    selfPinsB?: Record<string, ResolvedSelfPin>
+  ): PoseDiagnostics {
     return this.applyPose(
       sampled.microVals,
       sampled.pelvisOffset,
-      motion.ground_contact ?? anchors.groundContact,
-      anchors.stanceLock,
+      groundContact,
+      anchors?.stanceLock,
       sampled.ikVals,
       sampled.explicitMicroUnion,
-      anchors.quadLock,
+      anchors?.quadLock,
       sampled.clampedDofs,
-      anchors.pinAnchors ?? null,
-      aIdx,
-      bIdx,
+      anchors?.pinAnchors,
+      sampled.spanAIndex,
+      sampled.spanBIndex,
       sampled.spanW ?? 0,
       selfPinsA,
-      selfPinsB
+      selfPinsB,
+      sampled.headingDeg
     );
   }
 
@@ -3130,7 +3137,8 @@ export class RigSolver {
     spanBIndex = 0,
     spanW = 0,
     selfPinsA: Record<string, ResolvedSelfPin> = {},
-    selfPinsB: Record<string, ResolvedSelfPin> = {}
+    selfPinsB: Record<string, ResolvedSelfPin> = {},
+    headingDeg = 0
   ): PoseDiagnostics {
     const dofsSpec = this.schema.dofs;
     const microVals: Record<string, number> = { ...dofValues };
@@ -3188,7 +3196,7 @@ export class RigSolver {
       }
     }
 
-    const boneRWorld = this.applyClinicalFkDofs(microVals);
+    const boneRWorld = this.applyClinicalFkDofs(microVals, headingDeg);
     const pelvisInfo = this.boneInfos.get("pelvis")!;
     const pelvisWorldRot = boneRWorld.get("pelvis") ?? IDENTITY_MAT3;
 

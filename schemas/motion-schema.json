@@ -223,6 +223,11 @@
           "label": { "type": "string" },
           "cue": { "type": "string" },
           "easing": { "type": "string", "enum": ["smooth", "linear", "ease_in", "ease_out"], "default": "smooth" },
+          "heading_deg": {
+            "type": "number",
+            "default": 0,
+            "description": "Continuous world heading about +Z at the pelvis, positive left. Interpolate signed degrees without wrapping."
+          },
           "pelvis_offset_m": {
             "type": "array",
             "items": { "type": "number" },

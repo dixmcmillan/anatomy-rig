@@ -64,6 +64,7 @@ export interface MotionKeyframe {
   label?: string;
   cue?: string;
   easing?: "smooth" | "linear" | "ease_in" | "ease_out";
+  heading_deg?: number; // continuous world yaw, positive left, defaults to zero
   pelvis_offset_m?: [number, number, number];
   dofs: Record<string, number>;
   active_muscles?: MuscleActivation;
@@ -132,7 +133,7 @@ Designed specifically around how a trainer refines client demonstrations (e.g., 
    - **L/R Symmetry Lock** toggle (ON by default): adjusting any `*_L` slider automatically mirrors `*_R` cleanly; uncheck for unilateral exercises (`hip-car`, `split-squat`, `shoulder-car`).
    - Live status pills from `PoseDiagnostics`: e.g., `Floor Z: 0.0 mm`, `Hand Lock: 0.1 mm`, `L/R Forearm Tilt: 8°`, `Stretch OK` (turns amber if IK nears 0.995 stretch clamp).
 2. **Macro-First Joint Controls (Grouped into 5 Anatomical Accordions):**
-   - **Pelvis & Stance/Ground:** `ground_contact`, `pelvis_offset_m` `[X, Y, Z]`, `pelvis_anterior_tilt`, `pelvis_lateral_tilt`, `pelvis_rotation_left`, `foot_roll_L/R`.
+   - **Pelvis & Stance/Ground:** `ground_contact`, `heading_deg` (signed numeric input), `pelvis_offset_m` `[X, Y, Z]`, `pelvis_anterior_tilt`, `pelvis_lateral_tilt`, `pelvis_rotation_left`, `foot_roll_L/R`.
    - **Spine & Neck:** macro `spine_*`, `lumbar_*`, `thoracic_*`, `neck_*` (`+ Expand Micro Segments` reveals individual vertebral segments `thoracic_lower/mid/upper`, `head_*`).
    - **Shoulders & Arms:** `clavicle_*`, `scapula_*`, `shoulder_flexion/abduction/external_rotation`, `elbow_flexion`, `forearm_pronation`, `wrist_*`, plus macro hand shaping (`hand_grip`, `hand_fist`, `hand_pinch`, `hand_spread`, `+ Expand Fingers`).
    - **Hips & Knees:** `hip_flexion/abduction/external_rotation`, `knee_flexion`, `tibial_external_rotation`.

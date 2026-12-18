@@ -107,6 +107,10 @@ test("validates slim runtime manifest and legacy manifest with dofs", () => {
   const legacy = makeSampleManifest();
   legacy.motions[0].phases[0].dofs = { hip_flexion_L: 15, knee_flexion_L: 30 };
   assert.equal(validateMotionManifest(legacy).ok, true);
+  legacy.motions[0].phases[0].heading_deg = -540;
+  assert.equal(validateMotionManifest(legacy).ok, true);
+  legacy.motions[0].phases[0].heading_deg = "90";
+  assert.equal(validateMotionManifest(legacy).ok, false);
 });
 
 test("rejects invalid manifests (duplicate id, bad slug, unknown muscle, out-of-order phases, path traversal)", () => {

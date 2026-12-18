@@ -79,6 +79,10 @@ async function main() {
       0.5 * dur,
       0.75 * dur,
     ];
+    // Matching endpoints alone can hide a reversed or missing revolution.
+    if (motion.keyframes.some((k) => k.heading_deg !== undefined)) {
+      for (let i = 0; i <= totalFrames; i++) rawTimes.push((i / totalFrames) * dur);
+    }
     const seenFrames = new Set();
     const sampleTimes = [];
     for (const rawT of rawTimes) {
