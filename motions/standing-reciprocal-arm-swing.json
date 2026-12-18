@@ -1,0 +1,158 @@
+{
+  "id": "standing-reciprocal-arm-swing",
+  "name": "Reciprocal Arm Swing",
+  "description": "Swing the arms in opposite directions from a standing position. The shoulders turn slightly while the feet stay planted.",
+  "fps": 24,
+  "duration_s": 2,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "locomotion",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "shoulder",
+    "thoracic_spine"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "gait",
+    "arm-swing",
+    "coordination",
+    "standing"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L",
+      "deltoid_R",
+      "latissimus_L",
+      "latissimus_R"
+    ],
+    "secondary": [
+      "biceps_L",
+      "biceps_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Left arm forward",
+      "cue": "Swing the left arm forward and the right arm back with both feet still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 9,
+        "hip_flexion_R": 9,
+        "knee_flexion_L": 20,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "spine_rotation_left": 5.667,
+        "neck_rotation_left": -5.667,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "shoulder_flexion_L": -28.58,
+        "elbow_flexion_L": 24.74,
+        "shoulder_flexion_R": 39.42,
+        "elbow_flexion_R": 45.82
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Right arm forward",
+      "cue": "Swing the right arm forward and the left arm back with both feet still.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 9,
+        "hip_flexion_R": 9,
+        "knee_flexion_L": 20,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "spine_rotation_left": -5.667,
+        "neck_rotation_left": 5.667,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "shoulder_flexion_L": 39.42,
+        "elbow_flexion_L": 45.82,
+        "shoulder_flexion_R": -28.58,
+        "elbow_flexion_R": 24.74
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_R",
+          "latissimus_L"
+        ],
+        "secondary": [
+          "biceps_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reset",
+      "cue": "Return to the right arm forward and the left arm back.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 9,
+        "hip_flexion_R": 9,
+        "knee_flexion_L": 20,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "spine_rotation_left": 5.667,
+        "neck_rotation_left": -5.667,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "shoulder_flexion_L": -28.58,
+        "elbow_flexion_L": 24.74,
+        "shoulder_flexion_R": 39.42,
+        "elbow_flexion_R": 45.82
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "latissimus_L",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}
