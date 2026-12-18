@@ -1,12 +1,12 @@
-# anatomy-rig — Agent & Orchestrator Contract
+# anatomy-rig: Agent & Orchestrator Contract
 
 Standalone biomechanical 3D rig, semantic movement compiler, and embeddable viewer (glTF 2.0 `.glb` outputs consumable by Three.js/Fable and Godot).
 
 ## Single Sources of Truth
 
-- `schemas/rig-schema.json` — canonical bones, anatomical DOFs, axis sign conventions, physiological ROM limits, coupled rhythms (e.g., scapulohumeral), and muscle-zone IDs.
-- `schemas/motion-schema.json` — contract for every `motions/*.json` file.
-- `Makefile` — reproducible build & validation entrypoints (`make validate`, `make build`, `make viewer-build`).
+- `schemas/rig-schema.json`: canonical bones, anatomical DOFs, axis sign conventions, physiological ROM limits, coupled rhythms (e.g., scapulohumeral), and muscle-zone IDs.
+- `schemas/motion-schema.json`: contract for every `motions/*.json` file.
+- `Makefile`: reproducible build & validation entrypoints (`make validate`, `make build`, `make viewer-build`).
 
 Treat these three files as the interface boundary across workstreams. Any change to bone names, DOF names, or muscle-zone IDs starts in `schemas/rig-schema.json` and must leave `make build` green.
 
@@ -25,10 +25,10 @@ When asked to work on review comments, run `python3 scripts/reviews.py list` in 
 ## Parallel Workstreams (Orchestrator Guidance)
 
 Once `schemas/rig-schema.json` is fixed for a milestone, these tracks are independent and safe to delegate in parallel worktrees:
-1. **Motion Authoring** (`motions/*.json`) — author anatomical keyframes + muscle activation cues; verified by `make validate` and `make compile-motions`.
-2. **Rig / Mesh Upgrade** (`scripts/build_rig.py`, `rig/`) — refine geometry, skinning, corrective shape keys, or MPFB2/Z-Anatomy import while preserving bone names and muscle-zone material slots from `schemas/rig-schema.json`.
-3. **Mocap Retargeting** (`scripts/retarget_*.py`) — convert BVH/OpenCap/LiDAR captures into `motions/*.json` or baked `.glb` clips matching the canonical skeleton.
-4. **Viewer & Host Integration** (`viewer/`) — camera presets, scrubbing UI, shader highlights, and Fable/WebView bindings against `dist/motions/manifest.json`.
+1. **Motion Authoring** (`motions/*.json`): author anatomical keyframes + muscle activation cues; verified by `make validate` and `make compile-motions`.
+2. **Rig / Mesh Upgrade** (`scripts/build_rig.py`, `rig/`): refine geometry, skinning, corrective shape keys, or MPFB2/Z-Anatomy import while preserving bone names and muscle-zone material slots from `schemas/rig-schema.json`.
+3. **Mocap Retargeting** (`scripts/retarget_*.py`): convert BVH/OpenCap/LiDAR captures into `motions/*.json` or baked `.glb` clips matching the canonical skeleton.
+4. **Viewer & Host Integration** (`viewer/`): camera presets, scrubbing UI, shader highlights, and Fable/WebView bindings against `dist/motions/manifest.json`.
 
 ## Completion Criteria
 
@@ -48,6 +48,6 @@ This repository is public OSS. Treat every motion file (`motions/*.json`), descr
 See [`docs/publishing.md`](docs/publishing.md) for full release steps. `anatomy-rig` exposes two versioned artifacts consumed by downstream apps (such as Coach OS):
 
 1. **R2 Static Asset Bundle (`dist/` -> `/v<version>/`)**: `base-figure.glb`, `muscle-mask.png`, `motions/*.glb`, and slim runtime `motions/manifest.json` published via `R2_BUCKET=anatomy-rig-assets make publish-assets`.
-   - **Motion-only additions** (new or updated `motions/*.json` using existing schema DOFs, props, and viewer features) only need a bumped `viewer/package.json` version, `make build && make test && make test-parity`, an R2 asset upload, and an asset-base-URL bump downstream — no npm release or downstream viewer code change is required.
+   - **Motion-only additions** (new or updated `motions/*.json` using existing schema DOFs, props, and viewer features) only need a bumped `viewer/package.json` version, `make build && make test && make test-parity`, an R2 asset upload, and an asset-base-URL bump downstream: no npm release or downstream viewer code change is required.
 2. **npm Package (`anatomy-rig-viewer`)**: embeddable Three.js viewer + Three-free `anatomy-rig-viewer/registry` subpath (`viewer/dist-lib/`).
    - **Engine/schema/prop additions** (changes to `viewer/`, `anatomy-rig-viewer/registry`, shaders, camera presets, or new accessory/apparatus types) also require publishing a new `anatomy-rig-viewer` version to npm (`cd viewer && npm ci && npm run build:lib && npm test && npm publish --access public`) and bumping the dependency downstream.
