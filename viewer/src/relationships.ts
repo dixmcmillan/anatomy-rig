@@ -107,6 +107,11 @@ prepare("glute-bridge", "bridge-march", "Practice lifting the hips with both fee
 prepare("kneeling-forearm-plank", "push-up", "Practice holding the trunk steady during hand support.");
 prepare("quadruped-knee-hover", "crawl-in-place", "Hold both knees just off the floor before lifting opposite limbs.");
 prepare("kickstand-hip-hinge", "barbell-romanian-deadlift", "Learn the hinge with a staggered stance before adding a barbell.");
+prepare("exaggerated-heel-strike", "controlled-foot-rollover", "Practice landing on the heel before rolling onto the forefoot.");
+prepare("controlled-foot-rollover", "walk-in-place", "Follow the change in foot contact through a full step.");
+prepare("terminal-stance-heel-rise", "toe-off-drill", "Lift the heel with the forefoot down before releasing the toes.");
+prepare("toe-off-drill", "swing-phase-knee-drive", "Practice lifting the toes clear before swinging the leg forward.");
+prepare("pelvis-and-trunk-counter-rotation", "walk-in-place", "Practice turning the hips and shoulders separately before adding steps.");
 prepare("diagonal-weight-shift", "unloaded-step-and-hold", "Practice moving onto the front foot before lifting the rear foot.");
 prepare("single-leg-balance", "single-leg-hand-reaches-around-a-clock", "Steady the stance leg before reaching to each clock position.");
 prepare("three-direction-toe-reach", "y-pattern-toe-reaches", "Practice returning to center before adding the rear diagonals.");
@@ -144,6 +149,9 @@ pair("half-kneeling-ball-twist-press", "half-kneeling-band-press-hold", "Explore
 pair("push-up", "trx-suspension-row", "Pair a horizontal push with a horizontal pull.");
 pair("pull-up", "overhead-press", "Pair an overhead pull with an overhead press.");
 pair("suspension-lat-pull", "quadruped-overhead-band-row", "Compare upright and quadruped pulling positions.");
+pair("controlled-foot-rollover", "terminal-stance-heel-rise", "Isolate the heel rise at the end of the rollover.");
+pair("wall-dorsiflexion-steps", "swing-phase-knee-drive", "Compare foot clearance with wall support and during a free swing.");
+pair("staggered-stance-trunk-turns", "pelvis-and-trunk-counter-rotation", "Compare turning the ribs alone with turning the hips and ribs in opposite directions.");
 pair("standing-calf-raise", "standing-tibialis-raise", "Alternate lifting the heels and the forefeet.");
 pair("seated-cervical-extension-isometric", "seated-cervical-flexion-isometric", "Explore opposite directions of neck effort.");
 pair("double-yoga-block-pike-fold", "segmental-spinal-roll-down", "Compare a hip fold with segmental spinal flexion.");

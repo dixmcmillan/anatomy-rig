@@ -1,0 +1,402 @@
+{
+  "id": "pelvis-and-trunk-counter-rotation",
+  "name": "Pelvis and Trunk Counter-Rotation",
+  "description": "Turn the pelvis while the chest faces forward, then turn the rib cage the other way. Repeat to the other side with both feet planted.",
+  "fps": 24,
+  "duration_s": 11,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "locomotion",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "hip",
+    "core",
+    "thoracic_spine"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "gait",
+    "pelvic-dissociation",
+    "trunk-rotation",
+    "coordination"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "gluteus_medius_L",
+      "gluteus_medius_R",
+      "erector_spinae"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Right hip",
+      "cue": "Bring the right hip forward while the chest faces ahead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": 0,
+        "spine_rotation_left": 0,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Left shoulder",
+      "cue": "Keep the pelvis turned and bring the left shoulder forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": 13,
+        "spine_rotation_left": -13,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Hold",
+      "cue": "Keep the right hip and left shoulder forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": 13,
+        "spine_rotation_left": -25,
+        "neck_rotation_left": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Center",
+      "cue": "Bring the hips and shoulders back to face forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": 13,
+        "spine_rotation_left": -25,
+        "neck_rotation_left": 12
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Left hip",
+      "cue": "Bring the left hip forward while the chest faces ahead.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": 0,
+        "spine_rotation_left": 0,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Right shoulder",
+      "cue": "Keep the pelvis turned and bring the right shoulder forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": -13,
+        "spine_rotation_left": 13,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 8.5,
+      "label": "Hold",
+      "cue": "Keep the left hip and right shoulder forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": -13,
+        "spine_rotation_left": 25,
+        "neck_rotation_left": -12
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 9.5,
+      "label": "Center",
+      "cue": "Bring the hips and shoulders back to face forward.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": -13,
+        "spine_rotation_left": 25,
+        "neck_rotation_left": -12
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 11,
+      "label": "Reset",
+      "cue": "Face forward with both feet planted.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 10,
+        "hip_flexion_R": 10,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 21,
+        "knee_flexion_R": 21,
+        "ankle_dorsiflexion_L": 11,
+        "ankle_dorsiflexion_R": 11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_abduction_L": 14,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 56,
+        "elbow_flexion_R": 56,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18,
+        "pelvis_rotation_left": 0,
+        "spine_rotation_left": 0,
+        "neck_rotation_left": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "erector_spinae"
+        ]
+      }
+    }
+  ]
+}
