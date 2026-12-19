@@ -446,6 +446,8 @@ const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
   forefoot_to_hands_L: "Left Forefoot to Both Hands",
   between_forefeet: "Between Forefeet",
   behind_shins: "Behind Both Shins to Pole",
+  proximal_thigh_to_pole_R: "Right Upper Thigh to Pole",
+  proximal_thigh_to_pole_L: "Left Upper Thigh to Pole",
   pelvis: "Across Pelvis",
 };
 

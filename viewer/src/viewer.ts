@@ -120,6 +120,11 @@ interface AccessoryBinding {
   bandMesh?: THREE.Mesh;
 }
 
+function thighCuffSide(motion: MotionEntry) {
+  if (!motion.tags?.includes("lateral-hip-distraction")) return;
+  return motion.accessories?.find(a => a.attach.startsWith("proximal_thigh_to_pole_"))?.attach.slice(-1);
+}
+
 function createRoundedBlockGeometry(w: number, d: number, h: number): THREE.BufferGeometry {
   const b = Math.max(0.002, Math.min(0.009, w * 0.12, d * 0.12, h * 0.15));
   const hw = Math.max(0.002, 0.5 * w - b);
@@ -1954,6 +1959,20 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
+    const motion = this.currentMotion;
+    const cuff = motion && thighCuffSide(motion);
+    if (motion && cuff) {
+      // Look past the front knee or heels to see the cuff and its line of pull.
+      const side = cuff === "R" ? -1 : 1;
+      if (preset === motion.recommended_views[1]) {
+        const pos: [number, number, number] = preset === "back" ? [side * 0.16, 0.52, -1] : [side * 0.45, 0.38, 1];
+        return fitPreset({ pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
+      }
+      if (preset === "three_quarter" && motion.tags?.includes("internal-rotation")) {
+        return fitPreset({ pos: [side, 0.65, -1], target: [0, 0, 0] },
+          camera, this.getFramingPoints(preset), this.controls.minDistance);
+      }
+    }
     if (preset === "front" && this.currentMotion?.recommended_views[0] === preset &&
       this.currentMotion.tags?.includes("right-hand-detail")) {
       // Look slightly down onto the support to separate the resting fingertips.
@@ -2009,7 +2028,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
     if (!this.currentMotion || !this.currentRoot) return new Float32Array();
     this.framingPoints ??= this.sampleFramingPoints(this.currentMotion, this.currentRoot);
-    const closeUp = this.currentMotion.tags?.includes("ankle-detail") ? "side_right" : this.currentMotion.recommended_views[0];
+    const motion = this.currentMotion;
+    const closeUp = motion.tags?.includes("ankle-detail") ? "side_right" :
+      motion.recommended_views[thighCuffSide(motion) ? 1 : 0];
     return preset === closeUp && this.framingPoints.detail
       ? this.framingPoints.detail : this.framingPoints.full;
   }
@@ -2020,7 +2041,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const { phases, duration_s, tags } = motion;
     // Sample detail bounds alongside the full pose so the camera stays still during playback.
     const ankles = tags?.includes("ankle-detail");
+    // Rear cuff views include the working foot to show hip rotation.
+    const cuff = thighCuffSide(motion);
+    const region = cuff && motion.recommended_views[1] === "back" ? "(thigh|shin|hindfoot|toe)" : "thigh";
     const bones = ankles ? /^(shin|hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
+      cuff ? new RegExp(`^${region}.*_${cuff}$`) :
       tags?.includes("right-hand-detail") ? /^(hand|palm|thumb|index|middle|ring|pinky).*_R$/ :
       tags?.includes("right-foot-detail") ? /^(hindfoot|midfoot|forefoot|toe).*_R$/ : null;
     const detail = bones ? { bones, points: [] as number[] } : undefined;
@@ -2046,7 +2071,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         collectPosePoints(root, points, detail);
         if (this.showProps) {
           collectPosePoints(this.propGroup, points);
-          if (ankles && detail) collectPosePoints(this.accessoryGroup, detail.points);
+          if ((ankles || cuff) && detail) collectPosePoints(this.accessoryGroup, detail.points);
         }
       }
     } finally {

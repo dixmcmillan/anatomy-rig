@@ -115,10 +115,14 @@ export type AccessoryAttach =
   | "forefoot_to_hands_R"
   | "forefoot_to_hands_L"
   | "between_forefeet"
-  | "behind_shins";
+  | "behind_shins"
+  | "proximal_thigh_to_pole_R"
+  | "proximal_thigh_to_pole_L";
 
 export function requiresBandPole(attach: string): boolean {
-  return attach.startsWith("ankle_to_pole_") || attach === "behind_shins" || attach.startsWith("forefoot_to_pole_");
+  return attach === "behind_shins" || attach.startsWith("ankle_to_pole_") ||
+    attach.startsWith("forefoot_to_pole_") ||
+    attach.startsWith("proximal_thigh_to_pole_");
 }
 
 export interface AccessorySpec {
@@ -335,6 +339,7 @@ export const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> 
     "ankle_to_pole_R", "ankle_to_pole_L",
     "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L",
     "between_forefeet", "behind_shins",
+    "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",
   ],
   sandbag: ["hip_L", "hip_R", "pelvis"],
 };
