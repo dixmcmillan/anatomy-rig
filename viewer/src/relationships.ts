@@ -155,6 +155,18 @@ prepare("lateral-weight-shift", "supported-weight-shift-lateral-hip-distraction"
 pair("supported-weight-shift-lateral-hip-distraction", "squat-lateral-hip-distraction", "Compare a supported sideways shift with bending both knees under the same outward pull.");
 pair("squat-lateral-hip-distraction", "lunge-lateral-hip-distraction", "Compare parallel and split stances with the band high on the left thigh.");
 pair("lunge-lateral-hip-distraction", "elevated-foot-lateral-hip-distraction", "Compare a split stance on the floor with a raised front foot.");
+
+prepare("single-knee-to-chest", "supine-knee-to-chest-inferior-pull", "Try the knee lift without the band before adding a pull toward the feet.");
+pair("supine-knee-to-chest-inferior-pull", "posterior-hip-capsule-stretch-lateral-pull", "Compare lifting the knee toward the chest with moving it across the body against an outward pull.");
+prepare("quadruped-rock-back", "quadruped-rock-back-inferior-posterior-pull", "Keep the same hand and knee contacts when adding a diagonal pull.");
+pair("quadruped-rock-back-lateral-hip-distraction", "quadruped-rock-back-inferior-posterior-pull", "Compare a side anchor with a raised anchor behind the feet during the rock-back.");
+pair("elevated-foot-lateral-hip-distraction", "elevated-foot-hip-flexion-posterior-pull", "Compare outward and backward pulls with the same foot on the box.");
+pair("standing-elevated-hip-flexion-lift-off", "elevated-foot-hip-flexion-posterior-pull", "Compare lifting the foot with folding at the hip while the foot stays on the box.");
+pair("half-kneeling-lateral-hip-distraction", "half-kneeling-hip-flexor-anterior-pull", "Compare an outward pull on the front thigh with a forward pull on the trailing thigh.");
+pair("half-kneeling-hip-extension-pails-rails", "half-kneeling-hip-flexor-anterior-pull", "Explore rear hip extension in half kneeling with or without the band.");
+pair("half-kneeling-hip-flexor-anterior-pull", "standing-hip-extension-anterior-pull", "Keep the forward pull and compare a grounded knee with a free leg.");
+pair("quadruped-leg-extension", "standing-hip-extension-anterior-pull", "Practice extending the hip with a steady trunk on all fours or in supported standing.");
+pair("supine-hip-capsular-car", "posterior-hip-capsule-stretch-lateral-pull", "Compare turning the thigh in place with moving the bent knee across the body.");
 prepare("half-kneeling-ankle-rock", "half-kneeling-ankle-dorsiflexion-pails-rails", "Explore the knee-forward ankle motion before adding isometric efforts.");
 prepare("shin-box-switch", "90-90-rear-hip-ir-lift-off", "Explore the seated hip positions before adding a lift-off.");
 prepare("quadruped-scapular-push-up", "double-push-up", "Practice pressing the floor away with the shoulder blades.");

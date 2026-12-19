@@ -1,0 +1,267 @@
+{
+  "id": "supine-knee-to-chest-inferior-pull",
+  "name": "Supine Banded Knee to Chest with Inferior Pull",
+  "description": "Lie on your back with the left foot flat. Fit the cuff high on the right thigh below the crease. Anchor low beyond the feet for an inferior pull. Lift the bent knee toward the chest.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        -0.19,
+        -0.93,
+        0
+      ],
+      "size_m": [
+        0.06,
+        0.06,
+        0.185
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "proximal_thigh_to_pole_R"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "resistance_band",
+    "pole",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "banded",
+    "directional-hip-mobilization",
+    "supine",
+    "knee-to-chest",
+    "hip-flexion",
+    "inferior-glide"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "top"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set the band",
+      "cue": "Rest the arms down. Bring the bent right knee over the hip to take up slack.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 82,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Draw in",
+      "cue": "Lift the knee toward the chest as the band pulls toward the feet.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 93,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 99,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Pause",
+      "cue": "Keep the pelvis heavy. Stop if the front of the hip pinches.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 116,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 117,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Return",
+      "cue": "Lower the thigh slowly until the knee is over the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 116,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 117,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Release",
+      "cue": "Let the knee drift toward the anchor to ease the pull. Keep the left foot down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 93,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 99,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      }
+    },
+    {
+      "t": 8,
+      "label": "Set the band",
+      "cue": "Rest the arms down. Bring the bent right knee over the hip to take up slack.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 82,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      }
+    }
+  ]
+}

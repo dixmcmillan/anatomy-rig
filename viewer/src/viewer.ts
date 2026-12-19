@@ -121,7 +121,7 @@ interface AccessoryBinding {
 }
 
 function thighCuffSide(motion: MotionEntry) {
-  if (!motion.tags?.includes("lateral-hip-distraction")) return;
+  if (!motion.tags?.includes("lateral-hip-distraction") && !motion.tags?.includes("directional-hip-mobilization")) return;
   return motion.accessories?.find(a => a.attach.startsWith("proximal_thigh_to_pole_"))?.attach.slice(-1);
 }
 
@@ -1964,7 +1964,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (motion && cuff) {
       // Look past the front knee or heels to see the cuff and its line of pull.
       const side = cuff === "R" ? -1 : 1;
-      if (preset === motion.recommended_views[1]) {
+      if (preset === "three_quarter" && motion.tags?.includes("directional-hip-mobilization")) {
+        // Stay on the cuff side so the opposite leg can't hide a fore-aft pull.
+        const pos: [number, number, number] = motion.tags.includes("cross-body") ? [side * 0.32, 1, -0.52] :
+          motion.tags.includes("supine") ? [side, 0.82, 0.87] :
+          motion.tags.includes("supported") ? [side, 0.35, -0.6] : [side, 0.45, 0.55];
+        return fitPreset({ pos, target: [0, 0, 0] },
+          camera, this.getFramingPoints(preset), this.controls.minDistance);
+      }
+      if (preset === motion.recommended_views[1] && preset.startsWith("side_")) {
+        return fitPreset({ pos: [side, 0.24, 0.28], target: [0, 0, 0] },
+          camera, this.getFramingPoints(preset), this.controls.minDistance);
+      }
+      if (preset === motion.recommended_views[1] && (preset === "front" || preset === "back")) {
         const pos: [number, number, number] = preset === "back" ? [side * 0.16, 0.52, -1] : [side * 0.45, 0.38, 1];
         return fitPreset({ pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
       }
