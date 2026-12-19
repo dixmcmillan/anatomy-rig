@@ -108,6 +108,10 @@ export type AccessoryAttach =
   | "both_heels"
   | "ankle_R"
   | "ankle_L"
+  | "wrist_to_pole_R"
+  | "wrist_to_pole_L"
+  | "foot_over_shoulder_R"
+  | "foot_over_shoulder_L"
   | "ankle_to_pole_R"
   | "ankle_to_pole_L"
   | "forefoot_to_pole_R"
@@ -121,7 +125,7 @@ export type AccessoryAttach =
 
 export function requiresBandPole(attach: string): boolean {
   return attach === "behind_shins" || attach.startsWith("ankle_to_pole_") ||
-    attach.startsWith("forefoot_to_pole_") ||
+    attach.startsWith("wrist_to_pole_") || attach.startsWith("forefoot_to_pole_") ||
     attach.startsWith("proximal_thigh_to_pole_");
 }
 
@@ -337,6 +341,7 @@ export const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> 
   resistance_band: [
     "hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L",
     "ankle_to_pole_R", "ankle_to_pole_L",
+    "wrist_to_pole_R", "wrist_to_pole_L", "foot_over_shoulder_R", "foot_over_shoulder_L",
     "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L",
     "between_forefeet", "behind_shins",
     "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",

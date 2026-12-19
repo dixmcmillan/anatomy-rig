@@ -85,6 +85,19 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 - **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump.
 - **Muscle highlights**: list `primary` (high intensity) and `secondary` (moderate intensity) muscle-zone IDs on the movement (`muscles`) and per keyframe (`active_muscles`) so the viewer highlights prime movers dynamically.
 
+### Shoulder and wrist traction
+
+Search **Shoulder distraction** in Mobility to compare three directions. The existing [horizontal distraction](../motions/standing-banded-shoulder-distraction.json) uses a hand grip (`hand_L`). Keep that route for a band held in the palm. For the two setups below, choose a `resistance_band` and tag the motion `shoulder-traction`. Use the first recommended view for the whole setup and the second for the contact.
+
+- [Overhead distraction](../motions/overhead-banded-shoulder-distraction.json) follows the [Rehab Hero setup](https://www.rehabhero.ca/exercise/banded-shoulder-distraction). Use `wrist_to_pole_L` or `wrist_to_pole_R` and include a pole. The cuff sits 29 mm up the forearm from the wrist. Set the first pole high and slightly outside the open hand so the band clears the fingers. The tie sits 24 mm below the cap. Sit the hips back, then shift forward to release. The `wrist-cuff` tag angles the right side view past the head for this left-arm setup.
+- [Inferior shoulder self-mobilization](../motions/inferior-shoulder-self-mobilization.json) follows [Physical Therapy First](https://www.youtube.com/watch?v=vKLyZ9CtA_A). Use `foot_over_shoulder_L` or `foot_over_shoulder_R` for an upright, forward-facing seat with flat feet. The suffix selects both the foot and the shoulder. The strap runs under that forefoot, outside the knee and over the shoulder to the opposite hand. Support the working forearm on the side bench as the free hand guides the strap down and back up. The shoulder contour is fitted to this seated posture.
+
+In Studio, ↔ mirrors the attachment for the entire motion. Mirror the poses and reposition the pole or arm support separately. Inspect the whole band from another angle after moving either end.
+
+Search **Wrist traction** for [manual wrist self-distraction](../motions/manual-wrist-self-distraction.json). Following [Peak Physio](https://www.peak-physio.com.au/exercise/wrist-distraction/), the left fingers cup a loose right fist. The pad ends just before the right wrist. The right forearm and wrist stay still while the left hand settles and releases. The `wrist-traction` tag frames both hands in the second view. Its arrow follows the right forearm from the third keyframe until the penultimate keyframe. Preserve that timing when editing the grasp.
+
+The three new holds leave muscle highlights empty. The arrows indicate direction only. The contacts are fitted to the skinned figure, with no force calculation, joint separation or change to bone lengths. The viewer draws the equipment and arrows at runtime. A standalone GLB contains the figure animation.
+
 ### Long-axis hip traction
 
 Search **Hip traction** in Mobility. Separate clips keep each setup searchable and let each leg position have its own anchor and camera framing. The first recommended view shows the full setup. The `ankle-detail` tag makes `side_right` frame both lower legs, the cuff and the low anchor or step across the loop.
