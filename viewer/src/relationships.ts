@@ -270,6 +270,11 @@ pair("seated-rotation-with-shrug", "seated-scapular-depression", "Compare liftin
 pair("shoulder-pendulum-swing", "shoulder-car", "Compare a relaxed arm swing with a controlled circle.");
 pair("skater-lunge", "cossack-squat-flow", "Explore lateral weight shifts in two stances.");
 pair("tall-kneeling-dumbbell-overhead-raise", "half-kneeling-single-arm-dumbbell-press", "Compare overhead movements in two kneeling positions.");
+pair("manual-wrist-self-distraction", "active-wrist-flexion-and-extension", "Compare gentle traction on a straight wrist with actively bending it.");
+pair("manual-wrist-self-distraction", "wrist-extension-passive-range-hold", "Compare a pull along the forearm with a supported hold in extension.");
+pair("overhead-banded-shoulder-distraction", "standing-banded-shoulder-distraction", "Compare a high anchor at the wrist with a horizontal pull through the hand.");
+pair("inferior-shoulder-self-mobilization", "standing-banded-shoulder-distraction", "Compare a downward pull over the shoulder with a horizontal pull through the hand.");
+pair("inferior-shoulder-self-mobilization", "overhead-banded-shoulder-distraction", "Change the band from a downward pull over the shoulder to an upward pull at the wrist.");
 pair("wrist-cars", "wrist-side-to-side-deviation", "Isolate side-to-side wrist movement from the full circle.");
 pair("reverse-crunch", "prone-chest-lift", "Compare trunk flexion with a prone lift.");
 pair("cat-cow", "bird-dog", "Compare moving the spine with keeping it steady on all fours.");

@@ -144,6 +144,7 @@ VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "resistance_band": {
         "hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L",
         "ankle_to_pole_R", "ankle_to_pole_L",
+        "wrist_to_pole_R", "wrist_to_pole_L", "foot_over_shoulder_R", "foot_over_shoulder_L",
         "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L",
         "between_forefeet", "behind_shins",
         "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",
@@ -487,7 +488,7 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                 )
                 continue
             if attach in {
-                "ankle_to_pole_L", "ankle_to_pole_R",
+                "ankle_to_pole_L", "ankle_to_pole_R", "wrist_to_pole_L", "wrist_to_pole_R",
                 "forefoot_to_pole_L", "forefoot_to_pole_R", "behind_shins",
                 "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",
             }:

@@ -1,0 +1,192 @@
+{
+  "id": "inferior-shoulder-self-mobilization",
+  "name": "Inferior Shoulder Self-Mobilization",
+  "description": "Sit with the left forearm supported. Run the band from under the left foot over the left shoulder. The right hand guides the free end down and back up.",
+  "fps": 30,
+  "duration_s": 6,
+  "loop": true,
+  "category": "mobility",
+  "difficulty": "foundational",
+  "equipment": ["resistance_band", "bench"],
+  "focus": ["shoulder"],
+  "tags": ["shoulder-traction", "inferior-shoulder-distraction", "strap", "downward-glide"],
+  "recommended_views": ["three_quarter", "front", "side_left"],
+  "muscles": { "primary": [], "secondary": [] },
+  "ground_contact": "none",
+  "floor_pins": ["foot_L", "foot_R"],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "seat",
+      "contact": "sit",
+      "offset_m": [0, -0.02, 0]
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "seat",
+      "kind": "bench",
+      "position_m": [0, 0.05, 0],
+      "size_m": [0.4, 0.33, 0.46]
+    },
+    {
+      "id": "armrest",
+      "kind": "bench",
+      "position_m": [0.353, -0.153, 0],
+      "size_m": [0.17, 0.266, 0.848]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "foot_over_shoulder_L"
+    }
+  ],
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Foot anchor",
+      "cue": "Anchor the band under the left foot and over the left shoulder.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 90,
+        "hip_flexion_L": 90,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "shoulder_flexion_L": 12.26,
+        "shoulder_abduction_L": 25.12,
+        "shoulder_external_rotation_L": -4,
+        "elbow_flexion_L": 67.76,
+        "forearm_pronation_L": 63.37,
+        "wrist_flexion_L": 1.48,
+        "shoulder_flexion_R": 24.38,
+        "shoulder_abduction_R": -15.5,
+        "shoulder_external_rotation_R": -77.8,
+        "elbow_flexion_R": 84.17,
+        "forearm_pronation_R": -26.99,
+        "wrist_flexion_R": 16.82,
+        "wrist_radial_deviation_R": -18.15,
+        "hand_grip_R": 77
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    },
+    {
+      "t": 1.5,
+      "label": "Draw down",
+      "cue": "Rest the left forearm. Guide the band down with the right hand.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 90,
+        "hip_flexion_L": 90,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "shoulder_flexion_L": 12.26,
+        "shoulder_abduction_L": 25.12,
+        "shoulder_external_rotation_L": -4,
+        "elbow_flexion_L": 67.76,
+        "forearm_pronation_L": 63.37,
+        "wrist_flexion_L": 1.48,
+        "shoulder_flexion_R": 24.38,
+        "shoulder_abduction_R": -15.5,
+        "shoulder_external_rotation_R": -77.8,
+        "elbow_flexion_R": 84.17,
+        "forearm_pronation_R": -26.99,
+        "wrist_flexion_R": 16.82,
+        "wrist_radial_deviation_R": -18.15,
+        "hand_grip_R": 77
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    },
+    {
+      "t": 3,
+      "label": "Pause",
+      "cue": "Keep the shoulder relaxed and the torso upright.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 90,
+        "hip_flexion_L": 90,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "shoulder_flexion_L": 12.26,
+        "shoulder_abduction_L": 25.12,
+        "shoulder_external_rotation_L": -4,
+        "elbow_flexion_L": 67.76,
+        "forearm_pronation_L": 63.37,
+        "wrist_flexion_L": 1.48,
+        "shoulder_flexion_R": 19.94,
+        "shoulder_abduction_R": -14.62,
+        "shoulder_external_rotation_R": -79.22,
+        "elbow_flexion_R": 71.93,
+        "forearm_pronation_R": -18.77,
+        "wrist_flexion_R": 21.24,
+        "wrist_radial_deviation_R": -4.94,
+        "hand_grip_R": 77
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    },
+    {
+      "t": 4,
+      "label": "Release",
+      "cue": "Ease the right hand up to release the downward pull.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 90,
+        "hip_flexion_L": 90,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "shoulder_flexion_L": 12.26,
+        "shoulder_abduction_L": 25.12,
+        "shoulder_external_rotation_L": -4,
+        "elbow_flexion_L": 67.76,
+        "forearm_pronation_L": 63.37,
+        "wrist_flexion_L": 1.48,
+        "shoulder_flexion_R": 19.94,
+        "shoulder_abduction_R": -14.62,
+        "shoulder_external_rotation_R": -79.22,
+        "elbow_flexion_R": 71.93,
+        "forearm_pronation_R": -18.77,
+        "wrist_flexion_R": 21.24,
+        "wrist_radial_deviation_R": -4.94,
+        "hand_grip_R": 77
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Let the forearm rest on the support.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 90,
+        "hip_flexion_L": 90,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 90,
+        "knee_flexion_L": 90,
+        "shoulder_flexion_L": 12.26,
+        "shoulder_abduction_L": 25.12,
+        "shoulder_external_rotation_L": -4,
+        "elbow_flexion_L": 67.76,
+        "forearm_pronation_L": 63.37,
+        "wrist_flexion_L": 1.48,
+        "shoulder_flexion_R": 24.38,
+        "shoulder_abduction_R": -15.5,
+        "shoulder_external_rotation_R": -77.8,
+        "elbow_flexion_R": 84.17,
+        "forearm_pronation_R": -26.99,
+        "wrist_flexion_R": 16.82,
+        "wrist_radial_deviation_R": -18.15,
+        "hand_grip_R": 77
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    }
+  ]
+}

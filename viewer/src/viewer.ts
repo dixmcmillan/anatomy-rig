@@ -1,3 +1,4 @@
+import { tractionArrow, updateWristArrow } from "./traction-props.js";
 import { addBallSupport, createToePressArrow, createTrainingProp, updateToePressArrow, updateTrainingProp } from "./training-props.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -118,6 +119,26 @@ interface AccessoryBinding {
   capL?: THREE.Mesh;
   capR?: THREE.Mesh;
   bandMesh?: THREE.Mesh;
+}
+
+function tractionDetail(motion: MotionEntry): { bones: RegExp; pos: [number, number, number]; includeProps: boolean } | undefined {
+  if (motion.tags?.includes("wrist-traction")) {
+    return { bones: /^(hand|palm|thumb|index|middle|ring|pinky|forearm_twist|forearm_R)/, pos: [-0.41, 0.73, 1], includeProps: true };
+  }
+  if (!motion.tags?.includes("shoulder-traction")) return;
+  const route = motion.accessories?.find(a => /^(wrist_to_pole|foot_over_shoulder)_/.test(a.attach))?.attach;
+  if (!route) return;
+  const side = route.slice(-1);
+  const sign = side === "L" ? 1 : -1;
+  if (route.startsWith("wrist_to_pole_")) {
+    return { bones: new RegExp(`^(forearm|hand).*_${side}$`), pos: [sign, 0.4, -1], includeProps: true };
+  }
+  // Include all the resting fingers, which fan out beyond the pad on narrow screens.
+  return {
+    bones: new RegExp(`^((upper_arm|forearm).*_${side}|neck_lower|(hand|thumb|index|middle|ring|pinky).*_[LR])$`),
+    pos: [sign * 0.18, 0.18, 1],
+    includeProps: false,
+  };
 }
 
 function thighCuffSide(motion: MotionEntry) {
@@ -241,6 +262,7 @@ export class MovementViewer {
   private propGroup = new THREE.Group();
   private apparatusGroup = new THREE.Group();
   private apparatusKey = "";
+  private wristArrow: THREE.Mesh | null = null;
   private toePressArrow: THREE.Mesh | null = null;
   private accessoryGroup = new THREE.Group();
   private accessoryKey = "";
@@ -1507,11 +1529,14 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private syncAccessories(): void {
     const list = this.currentMotion?.accessories ?? [];
     const padded = this.currentMotion?.tags?.includes("padded-bar");
-    const key = list.length > 0 ? JSON.stringify([list, padded]) : "";
+    const wrist = this.currentMotion?.tags?.includes("wrist-traction");
+    const key = list.length > 0 || wrist ? JSON.stringify([list, padded, wrist]) : "";
     if (key !== this.accessoryKey) {
       this.accessoryKey = key;
       this.disposeObjectSubtree(this.accessoryGroup);
       this.accessoryGroup.clear();
+      this.wristArrow = wrist ? tractionArrow() : null;
+      if (this.wristArrow) this.accessoryGroup.add(this.wristArrow);
       this.accessoryBindings = [];
 
       for (const spec of list) {
@@ -1556,7 +1581,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       }
     }
     this.accessoryGroup.visible =
-      this.showProps && this.accessoryBindings.length > 0 && Boolean(this.currentRoot);
+      this.showProps && this.accessoryGroup.children.length > 0 && Boolean(this.currentRoot);
   }
 
   private getHandBasis(side: "L" | "R"): HandBasis | null {
@@ -1853,6 +1878,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       }
     }
     this.syncAccessories();
+    if (this.wristArrow && this.handBoneR && this.forearmBoneR && this.currentMotion) {
+      updateWristArrow(this.wristArrow, this.handBoneR, this.forearmBoneR, this.currentMotion.phases, this.getCurrentPlaybackTime());
+    }
     this.updateAccessories();
     const propKind: MotionProp = this.currentMotion?.prop ?? "none";
     const visible = this.showProps && propKind !== "none" && !!this.currentRoot && !!this.handBoneL && !!this.handBoneR;
@@ -1960,6 +1988,15 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
     const motion = this.currentMotion;
+    const traction = motion && tractionDetail(motion);
+    if (traction && preset === "side_right" && motion?.tags?.includes("wrist-cuff")) {
+      // Look past the head so the arm and pole stay separated.
+      return fitPreset({ pos: [-1, 0.1, 0.38], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
+    if (traction && preset === motion?.recommended_views[1]) {
+      return fitPreset({ pos: traction.pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     const cuff = motion && thighCuffSide(motion);
     if (motion && cuff) {
       // Look past the front knee or heels to see the cuff and its line of pull.
@@ -2042,7 +2079,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.framingPoints ??= this.sampleFramingPoints(this.currentMotion, this.currentRoot);
     const motion = this.currentMotion;
     const closeUp = motion.tags?.includes("ankle-detail") ? "side_right" :
-      motion.recommended_views[thighCuffSide(motion) ? 1 : 0];
+      motion.recommended_views[thighCuffSide(motion) || tractionDetail(motion) ? 1 : 0];
     return preset === closeUp && this.framingPoints.detail
       ? this.framingPoints.detail : this.framingPoints.full;
   }
@@ -2056,7 +2093,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     // Rear cuff views include the working foot to show hip rotation.
     const cuff = thighCuffSide(motion);
     const region = cuff && motion.recommended_views[1] === "back" ? "(thigh|shin|hindfoot|toe)" : "thigh";
-    const bones = ankles ? /^(shin|hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
+    const traction = tractionDetail(motion);
+    const bones = traction ? traction.bones : ankles ? /^(shin|hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
       cuff ? new RegExp(`^${region}.*_${cuff}$`) :
       tags?.includes("right-hand-detail") ? /^(hand|palm|thumb|index|middle|ring|pinky).*_R$/ :
       tags?.includes("right-foot-detail") ? /^(hindfoot|midfoot|forefoot|toe).*_R$/ : null;
@@ -2083,7 +2121,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         collectPosePoints(root, points, detail);
         if (this.showProps) {
           collectPosePoints(this.propGroup, points);
-          if ((ankles || cuff) && detail) collectPosePoints(this.accessoryGroup, detail.points);
+          if ((ankles || cuff || traction?.includeProps) && detail) collectPosePoints(this.accessoryGroup, detail.points);
         }
       }
     } finally {
@@ -2133,7 +2171,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (!CAMERA_PRESETS[preset]) return;
     const tags = this.currentMotion?.tags;
     const allowCloseUp = tags?.some(tag =>
-      ["right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail", "ankle-detail"].includes(tag)
+      ["wrist-traction", "shoulder-traction", "right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail", "ankle-detail"].includes(tag)
     );
     this.controls.minDistance = allowCloseUp ? 0.28 : DEFAULT_MIN_DISTANCE;
     const { position, target } = this.fitCameraPreset(preset, this.camera);
@@ -2662,7 +2700,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     this.controls.update();
-    const clampedTargetY = THREE.MathUtils.clamp(this.controls.target.y, 0.05, 1.75);
+    // A fitted wrist-to-anchor view can be centred above standing height.
+    const overhead = this.currentMotion?.tags?.includes("wrist-cuff");
+    const clampedTargetY = THREE.MathUtils.clamp(this.controls.target.y, 0.05, overhead ? 2.5 : 1.75);
     if (clampedTargetY !== this.controls.target.y) {
       this.camera.position.y += clampedTargetY - this.controls.target.y;
       this.controls.target.y = clampedTargetY;

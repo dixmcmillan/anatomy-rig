@@ -1,0 +1,162 @@
+{
+  "id": "overhead-banded-shoulder-distraction",
+  "name": "Overhead Banded Shoulder Distraction",
+  "description": "A high anchor supports the left wrist as the hips sit back. Keep the hand loose and let the band draw the arm up and forward.",
+  "fps": 30,
+  "duration_s": 6,
+  "loop": true,
+  "category": "mobility",
+  "difficulty": "foundational",
+  "equipment": ["resistance_band"],
+  "focus": ["shoulder"],
+  "tags": ["shoulder-traction", "overhead", "wrist-cuff", "distraction"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": { "primary": [], "secondary": [] },
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "high-anchor",
+      "kind": "pole",
+      "position_m": [0.525, -1.024, 0],
+      "size_m": [0.045, 0.045, 2.22]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "wrist_to_pole_L"
+    }
+  ],
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Wrist loop",
+      "cue": "Loop the high band around the left wrist. Relax the hand.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_flexion_L": 146,
+        "shoulder_abduction_L": 1,
+        "shoulder_external_rotation_L": 4,
+        "elbow_flexion_L": 5,
+        "forearm_pronation_L": 8,
+        "hand_grip_L": 13,
+        "shoulder_flexion_R": 18,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 15,
+        "pelvis_anterior_tilt": 18,
+        "neck_flexion": -7,
+        "hip_flexion_L": 30,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": 30,
+        "knee_flexion_R": 17,
+        "ankle_dorsiflexion_R": 5
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    },
+    {
+      "t": 1.2,
+      "label": "Sit back",
+      "cue": "Bend the knees and send the hips back to take up slack.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_flexion_L": 146,
+        "shoulder_abduction_L": 1,
+        "shoulder_external_rotation_L": 4,
+        "elbow_flexion_L": 5,
+        "forearm_pronation_L": 8,
+        "hand_grip_L": 13,
+        "shoulder_flexion_R": 18,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 15,
+        "pelvis_anterior_tilt": 18,
+        "neck_flexion": -7,
+        "hip_flexion_L": 30,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": 30,
+        "knee_flexion_R": 17,
+        "ankle_dorsiflexion_R": 5
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    },
+    {
+      "t": 3,
+      "label": "Pause",
+      "cue": "Let the band draw the arm up. Keep the elbow soft.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_flexion_L": 156,
+        "shoulder_abduction_L": 1,
+        "shoulder_external_rotation_L": 4,
+        "elbow_flexion_L": 5,
+        "forearm_pronation_L": 8,
+        "hand_grip_L": 13,
+        "shoulder_flexion_R": 28,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 15,
+        "pelvis_anterior_tilt": 28,
+        "neck_flexion": -7,
+        "hip_flexion_L": 61,
+        "knee_flexion_L": 42,
+        "ankle_dorsiflexion_L": 9,
+        "hip_flexion_R": 61,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_R": 9
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    },
+    {
+      "t": 4,
+      "label": "Release",
+      "cue": "Bring the hips forward to ease the pull.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_flexion_L": 156,
+        "shoulder_abduction_L": 1,
+        "shoulder_external_rotation_L": 4,
+        "elbow_flexion_L": 5,
+        "forearm_pronation_L": 8,
+        "hand_grip_L": 13,
+        "shoulder_flexion_R": 28,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 15,
+        "pelvis_anterior_tilt": 28,
+        "neck_flexion": -7,
+        "hip_flexion_L": 61,
+        "knee_flexion_L": 42,
+        "ankle_dorsiflexion_L": 9,
+        "hip_flexion_R": 61,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_R": 9
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Keep both feet planted and the hand loose.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_flexion_L": 146,
+        "shoulder_abduction_L": 1,
+        "shoulder_external_rotation_L": 4,
+        "elbow_flexion_L": 5,
+        "forearm_pronation_L": 8,
+        "hand_grip_L": 13,
+        "shoulder_flexion_R": 18,
+        "elbow_flexion_R": 8,
+        "hand_grip_R": 15,
+        "pelvis_anterior_tilt": 18,
+        "neck_flexion": -7,
+        "hip_flexion_L": 30,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": 30,
+        "knee_flexion_R": 17,
+        "ankle_dorsiflexion_R": 5
+      },
+      "active_muscles": { "primary": [], "secondary": [] }
+    }
+  ]
+}
