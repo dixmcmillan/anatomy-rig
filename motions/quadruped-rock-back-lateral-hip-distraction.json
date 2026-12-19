@@ -1,0 +1,253 @@
+{
+  "id": "quadruped-rock-back-lateral-hip-distraction",
+  "name": "Quadruped Rock-Back with Lateral Hip Distraction",
+  "description": "On hands and knees, place the cuff high on the left thigh below the crease. Anchor it to the left at cuff height. Rock back only as far as the front of the hip stays comfortable.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "hand_L",
+    "hand_R"
+  ],
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        0.94,
+        0.07,
+        0
+      ],
+      "size_m": [
+        0.072,
+        0.072,
+        0.35
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "proximal_thigh_to_pole_L"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "resistance_band",
+    "pole",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "banded",
+    "lateral-hip-distraction",
+    "hip-mobilization",
+    "quadruped"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "back",
+    "side_left"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Take up slack",
+      "cue": "Shift a little to the right until the band pulls gently to the left.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "thoracic_flexion": 2,
+        "neck_flexion": -12,
+        "hip_flexion_L": 95.46,
+        "hip_flexion_R": 95.46,
+        "knee_flexion_L": 105.58,
+        "knee_flexion_R": 105.58,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 82.32,
+        "shoulder_flexion_R": 82.32,
+        "shoulder_abduction_L": 3.72,
+        "shoulder_abduction_R": 3.72,
+        "elbow_flexion_L": 29.03,
+        "elbow_flexion_R": 29.03,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85,
+        "wrist_flexion_L": -75,
+        "wrist_flexion_R": -75,
+        "hip_abduction_L": 5.44,
+        "hip_abduction_R": 5.44,
+        "hip_external_rotation_L": -1.52,
+        "hip_external_rotation_R": -1.52
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Rock back",
+      "cue": "Keep both palms still and send the hips toward the heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "thoracic_flexion": 2,
+        "neck_flexion": -12,
+        "hip_flexion_L": 99.59,
+        "hip_flexion_R": 99.35,
+        "knee_flexion_L": 109.34,
+        "knee_flexion_R": 109.54,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 86.99,
+        "shoulder_flexion_R": 85.61,
+        "shoulder_abduction_L": 11.37,
+        "shoulder_abduction_R": -3.98,
+        "elbow_flexion_L": 26.74,
+        "elbow_flexion_R": 30.37,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85,
+        "wrist_flexion_L": -75,
+        "wrist_flexion_R": -75,
+        "hip_abduction_L": 12.84,
+        "hip_abduction_R": -1.89,
+        "pelvis_rotation_left": -1.99,
+        "hip_external_rotation_L": -4.2,
+        "hip_external_rotation_R": 0.3
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Pause",
+      "cue": "Keep the spine long. Ease forward if the groin pinches.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "thoracic_flexion": 2,
+        "neck_flexion": -12,
+        "hip_flexion_L": 116.81,
+        "hip_flexion_R": 116.11,
+        "knee_flexion_L": 126.03,
+        "knee_flexion_R": 126.28,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 103.9,
+        "shoulder_flexion_R": 101.87,
+        "shoulder_abduction_L": 11.23,
+        "shoulder_abduction_R": -4.09,
+        "elbow_flexion_L": 26.5,
+        "elbow_flexion_R": 29.86,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85,
+        "wrist_flexion_L": -75,
+        "wrist_flexion_R": -75,
+        "hip_abduction_L": 12.83,
+        "hip_abduction_R": -1.89,
+        "pelvis_rotation_left": -2.19,
+        "hip_external_rotation_L": -9.04,
+        "hip_external_rotation_R": 0.91
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Return",
+      "cue": "Glide forward over the knees with the band still pulling outward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "thoracic_flexion": 2,
+        "neck_flexion": -12,
+        "hip_flexion_L": 116.81,
+        "hip_flexion_R": 116.11,
+        "knee_flexion_L": 126.03,
+        "knee_flexion_R": 126.28,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 103.9,
+        "shoulder_flexion_R": 101.87,
+        "shoulder_abduction_L": 11.23,
+        "shoulder_abduction_R": -4.09,
+        "elbow_flexion_L": 26.5,
+        "elbow_flexion_R": 29.86,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85,
+        "wrist_flexion_L": -75,
+        "wrist_flexion_R": -75,
+        "hip_abduction_L": 12.83,
+        "hip_abduction_R": -1.89,
+        "pelvis_rotation_left": -2.19,
+        "hip_external_rotation_L": -9.04,
+        "hip_external_rotation_R": 0.91
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Release",
+      "cue": "Ease left toward the anchor until the pull softens.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "thoracic_flexion": 2,
+        "neck_flexion": -12,
+        "hip_flexion_L": 99.59,
+        "hip_flexion_R": 99.35,
+        "knee_flexion_L": 109.34,
+        "knee_flexion_R": 109.54,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 86.99,
+        "shoulder_flexion_R": 85.61,
+        "shoulder_abduction_L": 11.37,
+        "shoulder_abduction_R": -3.98,
+        "elbow_flexion_L": 26.74,
+        "elbow_flexion_R": 30.37,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85,
+        "wrist_flexion_L": -75,
+        "wrist_flexion_R": -75,
+        "hip_abduction_L": 12.84,
+        "hip_abduction_R": -1.89,
+        "pelvis_rotation_left": -1.99,
+        "hip_external_rotation_L": -4.2,
+        "hip_external_rotation_R": 0.3
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Check that the cuff sits below the left hip crease.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "thoracic_flexion": 2,
+        "neck_flexion": -12,
+        "hip_flexion_L": 95.46,
+        "hip_flexion_R": 95.46,
+        "knee_flexion_L": 105.58,
+        "knee_flexion_R": 105.58,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 82.32,
+        "shoulder_flexion_R": 82.32,
+        "shoulder_abduction_L": 3.72,
+        "shoulder_abduction_R": 3.72,
+        "elbow_flexion_L": 29.03,
+        "elbow_flexion_R": 29.03,
+        "forearm_pronation_L": 85,
+        "forearm_pronation_R": 85,
+        "wrist_flexion_L": -75,
+        "wrist_flexion_R": -75,
+        "hip_abduction_L": 5.44,
+        "hip_abduction_R": 5.44,
+        "hip_external_rotation_L": -1.52,
+        "hip_external_rotation_R": -1.52
+      }
+    }
+  ]
+}

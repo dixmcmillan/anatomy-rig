@@ -1,0 +1,295 @@
+{
+  "id": "squat-lateral-hip-distraction",
+  "name": "Squat with Lateral Hip Distraction",
+  "description": "Stand with feet apart. Set the cuff below the left hip crease with the anchor to the left. Keep the knees tracking over the feet as both hips bend.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        0.94,
+        0.025,
+        0
+      ],
+      "size_m": [
+        0.072,
+        0.072,
+        0.74
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "proximal_thigh_to_pole_L"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "resistance_band",
+    "pole"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "banded",
+    "lateral-hip-distraction",
+    "hip-mobilization",
+    "squat"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_left"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "gluteus_maximus_L",
+      "quadriceps_R",
+      "gluteus_maximus_R"
+    ],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Take up slack",
+      "cue": "Shift a little to the right until the band pulls gently to the left.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        0,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.2,
+        "hip_flexion_L": 9,
+        "hip_flexion_R": 9,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 50,
+        "shoulder_flexion_R": 50,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 23,
+        "hand_grip_R": 23
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Squat",
+      "cue": "Bend both knees and sit back with the heels down.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        -0.042,
+        0,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 3,
+        "neck_flexion": -1.8,
+        "hip_flexion_L": 14,
+        "hip_flexion_R": 14,
+        "knee_flexion_L": 18,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 51,
+        "shoulder_flexion_R": 51,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 23,
+        "hand_grip_R": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L",
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Pause",
+      "cue": "Pause at a comfortable depth, before any groin pinch.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        -0.042,
+        0,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "neck_flexion": -13.8,
+        "hip_flexion_L": 80,
+        "hip_flexion_R": 80,
+        "knee_flexion_L": 76,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 71,
+        "shoulder_flexion_R": 71,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 23,
+        "hand_grip_R": 23
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Return",
+      "cue": "Press through both feet and straighten the legs together.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        -0.042,
+        0,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "neck_flexion": -13.8,
+        "hip_flexion_L": 80,
+        "hip_flexion_R": 80,
+        "knee_flexion_L": 76,
+        "knee_flexion_R": 76,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 71,
+        "shoulder_flexion_R": 71,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 23,
+        "hand_grip_R": 23
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_maximus_L",
+          "quadriceps_R",
+          "gluteus_maximus_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Release",
+      "cue": "Ease left toward the anchor until the pull softens.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        -0.042,
+        0,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 3,
+        "neck_flexion": -1.8,
+        "hip_flexion_L": 14,
+        "hip_flexion_R": 14,
+        "knee_flexion_L": 18,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_L": 7,
+        "ankle_dorsiflexion_R": 7,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 51,
+        "shoulder_flexion_R": 51,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 23,
+        "hand_grip_R": 23
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Check that the cuff sits below the left hip crease.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        0,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.2,
+        "hip_flexion_L": 9,
+        "hip_flexion_R": 9,
+        "knee_flexion_L": 12,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "hip_abduction_L": 8,
+        "hip_abduction_R": 8,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 50,
+        "shoulder_flexion_R": 50,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "hand_grip_L": 23,
+        "hand_grip_R": 23
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}

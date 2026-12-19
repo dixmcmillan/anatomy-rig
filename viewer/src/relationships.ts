@@ -146,6 +146,15 @@ prepare("diagonal-weight-shift", "unloaded-step-and-hold", "Practice moving onto
 prepare("single-leg-balance", "single-leg-hand-reaches-around-a-clock", "Steady the stance leg before reaching to each clock position.");
 prepare("three-direction-toe-reach", "y-pattern-toe-reaches", "Practice returning to center before adding the rear diagonals.");
 prepare("single-leg-balance", "single-leg-hip-airplane", "Practice steady single-leg support before adding hip rotation.");
+prepare("quadruped-rock-back", "quadruped-rock-back-lateral-hip-distraction", "Learn the rock-back before adding an outward pull at one hip.");
+pair("quadruped-rock-back-lateral-hip-distraction", "quadruped-internal-rotation-bias-lateral-hip-distraction", "Compare a straight shin with the foot set wider than the knee.");
+pair("quadruped-internal-rotation-bias-lateral-hip-distraction", "kneeling-active-rotation-lateral-hip-distraction", "Compare holding the foot wide with actively swinging it out from the hip.");
+pair("half-kneeling-lateral-hip-distraction", "quadruped-rock-back-lateral-hip-distraction", "Change from two grounded knees to a planted front foot.");
+pair("half-kneeling-lateral-hip-distraction", "elevated-foot-lateral-hip-distraction", "Explore the forward shift with the back knee down or the front foot raised.");
+prepare("lateral-weight-shift", "supported-weight-shift-lateral-hip-distraction", "Practice shifting across two planted feet before adding the band.");
+pair("supported-weight-shift-lateral-hip-distraction", "squat-lateral-hip-distraction", "Compare a supported sideways shift with bending both knees under the same outward pull.");
+pair("squat-lateral-hip-distraction", "lunge-lateral-hip-distraction", "Compare parallel and split stances with the band high on the left thigh.");
+pair("lunge-lateral-hip-distraction", "elevated-foot-lateral-hip-distraction", "Compare a split stance on the floor with a raised front foot.");
 prepare("half-kneeling-ankle-rock", "half-kneeling-ankle-dorsiflexion-pails-rails", "Explore the knee-forward ankle motion before adding isometric efforts.");
 prepare("shin-box-switch", "90-90-rear-hip-ir-lift-off", "Explore the seated hip positions before adding a lift-off.");
 prepare("quadruped-scapular-push-up", "double-push-up", "Practice pressing the floor away with the shoulder blades.");

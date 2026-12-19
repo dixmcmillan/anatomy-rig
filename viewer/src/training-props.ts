@@ -144,6 +144,44 @@ function wrapShin(obj: THREE.Object3D, shin: THREE.Object3D, anchor: THREE.Vecto
   geometry.computeBoundingSphere();
 }
 
+// Cross-section of the upper thigh 135 mm along its local Y axis. The
+// femoral head is lateral to the center of the soft tissue on this rig.
+const cuffX = 0.0915, cuffZ = 0.096;
+
+function thighCuff(): THREE.Mesh[] {
+  const shape = new THREE.Shape();
+  shape.absellipse(0, 0, cuffX, cuffZ, 0, Math.PI * 2, false, 0);
+  const inner = new THREE.Path();
+  inner.absellipse(0, 0, cuffX - 0.006, cuffZ - 0.006, 0, Math.PI * 2, true, 0);
+  shape.holes.push(inner);
+  const geometry = new THREE.ExtrudeGeometry(shape, { depth: 0.052, bevelEnabled: false, curveSegments: 24 });
+  geometry.translate(0, 0, -0.026).rotateX(Math.PI / 2);
+  const cuff = new THREE.Mesh(geometry, rubber());
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 1, 16), rubber());
+  const cue = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.055, 24),
+    new THREE.MeshStandardMaterial({ color: 0x21b4bd }));
+  return [cuff, band, cue];
+}
+
+function placeThighCuff(
+  [cuff, band, cue]: THREE.Object3D[], thigh: THREE.Object3D, side: "L" | "R", tie: THREE.Vector3
+): void {
+  cuff.position.set(side === "L" ? 0.023 : -0.023, 0.135, 0.005);
+  thigh.localToWorld(cuff.position);
+  thigh.getWorldQuaternion(cuff.quaternion);
+  // Project the tie into the cuff plane. The band exits the ellipse on
+  // the anchor side even when the thigh flexes or the pole moves.
+  const edge = cuff.worldToLocal(tie.clone());
+  edge.y = 0;
+  const radius = Math.hypot(edge.x / cuffX, edge.z / cuffZ);
+  if (radius > 1e-6) edge.divideScalar(radius);
+  else edge.set(side === "L" ? -cuffX : cuffX, 0, 0);
+  cuff.localToWorld(edge);
+  span(band, edge, tie);
+  cue.position.lerpVectors(edge, tie, 0.42);
+  cue.quaternion.copy(band.quaternion);
+}
+
 export function createTrainingProp(spec: AccessorySpec): THREE.Object3D[] {
   if (spec.kind === "stability_ball") return [ballShell()];
   if (spec.kind === "slider") {
@@ -158,6 +196,7 @@ export function createTrainingProp(spec: AccessorySpec): THREE.Object3D[] {
     return createAnkleProp(spec.kind === "ankle_weight");
   }
   if (spec.attach === "behind_shins") return [shinStrap(), shinStrap()];
+  if (spec.attach.startsWith("proximal_thigh_to_pole_")) return thighCuff();
   const tail = () => new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 1, 12), rubber());
   if (spec.attach === "between_forefeet") return [forefootLoop("L"), forefootLoop("R"), tail()];
   if (spec.attach.startsWith("forefoot_")) {
@@ -215,6 +254,9 @@ export function updateTrainingProp(
         const shin = root.getObjectByName("shin_" + leg);
         if (shin) wrapShin(objs[i], shin, tie, leg);
       }
+    } else if (spec.attach.startsWith("proximal_thigh_to_pole_")) {
+      const thigh = root.getObjectByName("thigh_" + side);
+      if (thigh) placeThighCuff(objs, thigh, side, tie);
     } else {
       placeLoop(obj, root, side);
       span(objs[1], loopEdge(obj, side), tie);

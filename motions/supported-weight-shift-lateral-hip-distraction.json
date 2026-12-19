@@ -1,0 +1,239 @@
+{
+  "id": "supported-weight-shift-lateral-hip-distraction",
+  "name": "Supported Standing Weight Shift with Lateral Hip Distraction",
+  "description": "Rest the right palm on a stable support. Anchor the cuff just below the left hip crease to the left. Shift across both feet while the upper body stays tall.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_R",
+      "surface": "support",
+      "contact": "palm",
+      "offset_m": [
+        0.03,
+        0.07,
+        0
+      ]
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        0.94,
+        -0.03,
+        0
+      ],
+      "size_m": [
+        0.072,
+        0.072,
+        0.78
+      ]
+    },
+    {
+      "id": "support",
+      "kind": "box",
+      "position_m": [
+        -0.49,
+        -0.32,
+        0
+      ],
+      "size_m": [
+        0.26,
+        0.42,
+        1.13
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "proximal_thigh_to_pole_L"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "resistance_band",
+    "pole",
+    "box"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "banded",
+    "lateral-hip-distraction",
+    "hip-mobilization",
+    "standing"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_left"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Take up slack",
+      "cue": "Shift a little to the right until the band pulls gently to the left.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_external_rotation_L": -22,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "hip_flexion_L": 13,
+        "hip_flexion_R": 13,
+        "knee_flexion_L": 23,
+        "knee_flexion_R": 23,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Shift right",
+      "cue": "Move the pelvis toward the right foot. Keep both heels down.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_external_rotation_L": -22,
+        "hip_abduction_L": 12.15,
+        "hip_abduction_R": 5.85,
+        "hip_flexion_L": 13,
+        "hip_flexion_R": 13,
+        "knee_flexion_L": 23,
+        "knee_flexion_R": 23,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Pause",
+      "cue": "Feel the outward pull without leaning into the support.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_external_rotation_L": -22,
+        "hip_abduction_L": 20.06,
+        "hip_abduction_R": -2.06,
+        "hip_flexion_L": 13,
+        "hip_flexion_R": 13,
+        "knee_flexion_L": 23,
+        "knee_flexion_R": 23,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Return",
+      "cue": "Bring the pelvis back toward center with a soft bend in both knees.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_external_rotation_L": -22,
+        "hip_abduction_L": 20.06,
+        "hip_abduction_R": -2.06,
+        "hip_flexion_L": 13,
+        "hip_flexion_R": 13,
+        "knee_flexion_L": 23,
+        "knee_flexion_R": 23,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Release",
+      "cue": "Ease left toward the anchor until the pull softens.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_external_rotation_L": -22,
+        "hip_abduction_L": 12.15,
+        "hip_abduction_R": 5.85,
+        "hip_flexion_L": 13,
+        "hip_flexion_R": 13,
+        "knee_flexion_L": 23,
+        "knee_flexion_R": 23,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Check that the cuff sits below the left hip crease.",
+      "easing": "smooth",
+      "dofs": {
+        "shoulder_external_rotation_L": -22,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "hip_flexion_L": 13,
+        "hip_flexion_R": 13,
+        "knee_flexion_L": 23,
+        "knee_flexion_R": 23,
+        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 25,
+        "shoulder_flexion_R": 25,
+        "elbow_flexion_L": 45,
+        "elbow_flexion_R": 45,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10
+      }
+    }
+  ]
+}
