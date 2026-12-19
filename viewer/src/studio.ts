@@ -402,6 +402,7 @@ const ACCESSORY_KINDS: AccessoryKind[] = [
   "thigh_band",
   "dowel",
   "sandbag",
+  "ankle_weight",
   "stability_ball", "slider", "resistance_band",
 ];
 const ACCESSORY_KIND_LABELS: Record<AccessoryKind, string> = {
@@ -413,6 +414,7 @@ const ACCESSORY_KIND_LABELS: Record<AccessoryKind, string> = {
   dowel: "Dowel",
   stability_ball: "Stability Ball",
   slider: "Slider",
+  ankle_weight: "Ankle Weight",
   resistance_band: "Resistance Band",
   sandbag: "Sandbag",
 };
@@ -434,6 +436,10 @@ const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
   heel_R: "Right Heel",
   heel_L: "Left Heel",
   both_heels: "Both Heels",
+  ankle_R: "Right Ankle",
+  ankle_L: "Left Ankle",
+  ankle_to_pole_R: "Right Ankle Cuff to Pole",
+  ankle_to_pole_L: "Left Ankle Cuff to Pole",
   forefoot_to_pole_R: "Right Forefoot to Pole",
   forefoot_to_pole_L: "Left Forefoot to Pole",
   forefoot_to_hands_R: "Right Forefoot to Both Hands",
@@ -3859,7 +3865,7 @@ export class MotionStudio {
         acc.id === "pelvis" &&
         (!this.authoredOnly || hasPelvisExtraAuthored) &&
         (!hasQuery || "world heading_deg".includes(query) ||
-          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole accessories dumbbell kettlebell indian club thigh band dowel sandbag resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
+          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole accessories dumbbell kettlebell indian club thigh band dowel sandbag ankle weight ankle cuff resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
       if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
         continue;

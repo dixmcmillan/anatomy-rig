@@ -291,6 +291,10 @@ alternatives("Single-leg reaches", "single-leg-cross-body-reach", "single-leg-fo
 alternatives("Narrow or staggered balance", "narrow-stance-head-turns", "semi-tandem-stance", "staggered-stance-arm-raise", "staggered-stance-trunk-turns", "tandem-stance-head-nod");
 alternatives("Marching", "dumbbell-suitcase-march", "soft-knee-march", "walk-in-place-long-step", "walk-in-place", "wall-dorsiflexion-steps");
 alternatives("Weighted carries", "banded-farmer-side-steps", "dumbbell-suitcase-march", "suitcase-carry", "suitcase-step-and-balance");
+alternatives("Compare long-axis hip traction positions and the direction of pull.",
+  "supine-banded-long-axis-hip-distraction", "supine-hip-distraction-slight-abduction",
+  "supine-hip-distraction-internal-rotation", "supine-hip-distraction-external-rotation",
+  "supported-supine-hip-distraction", "supported-standing-hip-traction");
 alternatives("Knee extension", "banded-seated-knee-extension", "long-arc-knee-extension", "seated-knee-extension-pails-rails", "seated-mid-range-knee-extension-hold", "short-arc-knee-extension", "standing-terminal-knee-extension", "supine-quad-set");
 alternatives("Knee flexion", "kneeling-knee-flexion-pails-rails", "seated-knee-flexion-slide", "supine-heel-slide");
 alternatives("Hamstring curl", "eccentric-slider-hamstring-curl", "half-kneeling-hamstring-curl", "supported-standing-hamstring-curl");

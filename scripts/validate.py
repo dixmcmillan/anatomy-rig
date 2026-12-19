@@ -140,8 +140,10 @@ VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "dowel": {"both_hands", "hand_L", "hand_R"},
     "stability_ball": {"between_hands", "between_knees"},
     "slider": {"foot_R", "foot_L", "both_feet", "heel_R", "heel_L", "both_heels"},
+    "ankle_weight": {"ankle_R", "ankle_L"},
     "resistance_band": {
         "hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L",
+        "ankle_to_pole_R", "ankle_to_pole_L",
         "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L",
         "between_forefeet", "behind_shins",
     },
@@ -483,7 +485,7 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                     f"(expected one of {sorted(valid_attaches)})"
                 )
                 continue
-            if attach in {"forefoot_to_pole_L", "forefoot_to_pole_R", "behind_shins"}:
+            if attach in {"ankle_to_pole_L", "ankle_to_pole_R", "forefoot_to_pole_L", "forefoot_to_pole_R", "behind_shins"}:
                 apparatus = motion.get("apparatus")
                 if not isinstance(apparatus, list) or not any(
                     isinstance(a, dict) and a.get("kind") == "pole" for a in apparatus
