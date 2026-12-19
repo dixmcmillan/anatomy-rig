@@ -97,6 +97,25 @@ The arrows show direction only. Leave muscle highlights empty for these passive 
 
 The positions follow [Reiman and Matheson, Figure 15](https://pmc.ncbi.nlm.nih.gov/articles/PMC3811738/), the [PhysioPrint band setup](https://www.physioprint.org/en/exercise/supine-hip-self-traction-with-band) and [Physitrack standing setup](https://us.physitrack.com/home-exercise-video/hip-traction-in-standing).
 
+### Directional hip mobilizations
+
+Search **Directional hip mobilization** in Mobility. Each title names the movement and the intended pull separately. The arrow runs from the upper thigh cuff to the first pole. Use a secure anchor and place the cuff below the hip crease. Keep the movement comfortable and stop for pinching or worsening symptoms.
+
+| Movement | Intended pull | What to check |
+| --- | --- | --- |
+| [Supine knee to chest](../motions/supine-knee-to-chest-inferior-pull.json) | Inferior, toward the feet | Anchor low beyond the feet. Lift the bent right knee while the left sole stays down. |
+| [Quadruped rock-back](../motions/quadruped-rock-back-inferior-posterior-pull.json) | Inferior and posterior, toward the feet and up toward the back | Raise the tie behind the feet. Rock the pelvis back between fixed palms and knees without rounding the spine. |
+| [Elevated-foot hip flexion](../motions/elevated-foot-hip-flexion-posterior-pull.json) | Posterior, toward the rear anchor | Keep the left foot flat on the box while folding forward. Offset the anchor slightly to the left to clear the seat. |
+| [Half-kneeling hip flexor mobilization](../motions/half-kneeling-hip-flexor-anterior-pull.json) | Anterior, toward the front anchor | Cuff the trailing right thigh. Keep the back knee and front heel down as the pelvis advances. |
+| [Supported standing hip extension](../motions/standing-hip-extension-anterior-pull.json) | Anterior, between the hand supports | Put the anchor first in the apparatus list. Reach the free thigh back with the trunk upright and toes off the floor. |
+| [Posterior hip capsule stretch](../motions/posterior-hip-capsule-stretch-lateral-pull.json) | Lateral, toward the right side | Lie supine with the left leg long. Start with the bent right knee slightly open. Move it toward the opposite shoulder, then open it back toward the tie. |
+
+The capsule stretch combines the outward pull and adduction in [Reiman and Matheson, Figure 13](https://pmc.ncbi.nlm.nih.gov/articles/PMC3811738/#F13) with a supported supine position. The floor makes pelvic rolling easy to spot. Leaving the foot free allows a small inward thigh turn without levering against a planted foot or pressing on the knee. This is an active adaptation. The name describes the stretch position and does not imply selective tissue loading.
+
+The [supine setup](https://theprehabguys.com/vimeo-video/supine-inferior-hip-mobilization-band/) uses an active lift here so both arms can rest on the floor. The other setups draw on [banded hip mobilizations](https://thebarbellphysio.com/best-banded-hip-mobilizations/) and [Reiman and Matheson, Figures 1–4 and 14](https://pmc.ncbi.nlm.nih.gov/articles/PMC3811738/). The standing version uses a supported free leg to make extension visible. Only that clip highlights active hip extension and stance support. The rig has no separate hip flexor, adductor or capsule zones.
+
+For `directional-hip-mobilization`, use `three_quarter` first and the cuff-side view second. For the cross-body stretch use `back` second to see the knee and foot together. To show release, shorten the span toward the tie. The viewer keeps the band straight throughout and shows direction only.
+
 ## Clinical Sign Reference
 
 | Movement | Positive (+) | Negative (-) |

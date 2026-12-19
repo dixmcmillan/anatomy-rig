@@ -1,0 +1,231 @@
+{
+  "id": "half-kneeling-hip-flexor-anterior-pull",
+  "name": "Half-Kneeling Hip Flexor Mobilization with Anterior Pull",
+  "description": "Kneel on the right knee with the left foot forward. Secure the cuff high on the trailing right thigh below the crease. Anchor in front at cuff height. Shift forward to extend the right hip.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        -0.24,
+        -0.84,
+        0
+      ],
+      "size_m": [
+        0.06,
+        0.06,
+        0.34
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "proximal_thigh_to_pole_R"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "resistance_band",
+    "pole",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "banded",
+    "directional-hip-mobilization",
+    "half-kneeling",
+    "hip-extension",
+    "hip-flexor",
+    "anterior-glide"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Take up slack",
+      "cue": "Move the hips back a little until the band pulls forward on the rear thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 92.64,
+        "knee_flexion_L": 97.62,
+        "ankle_dorsiflexion_L": 4.98,
+        "hip_flexion_R": -6.01,
+        "knee_flexion_R": 89.82,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6.61,
+        "hip_abduction_R": 6.49,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 109,
+        "elbow_flexion_R": 109,
+        "shoulder_external_rotation_L": -36,
+        "shoulder_external_rotation_R": -36,
+        "hand_grip_L": 39,
+        "hand_grip_R": 39,
+        "hip_external_rotation_R": 0.02
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Shift forward",
+      "cue": "Keep the right knee down and glide the pelvis forward. Keep ribs over hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 92.44,
+        "knee_flexion_L": 88.71,
+        "ankle_dorsiflexion_L": -3.73,
+        "hip_flexion_R": 2,
+        "knee_flexion_R": 97.78,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 5.7,
+        "hip_abduction_R": 6.49,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 109,
+        "elbow_flexion_R": 109,
+        "shoulder_external_rotation_L": -36,
+        "shoulder_external_rotation_R": -36,
+        "hand_grip_L": 39,
+        "hand_grip_R": 39,
+        "hip_external_rotation_R": -0.89
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Pause",
+      "cue": "Stay tall without arching the back. Stop for pinching or discomfort.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 92.77,
+        "knee_flexion_L": 109.68,
+        "ankle_dorsiflexion_L": 16.91,
+        "hip_flexion_R": -17,
+        "knee_flexion_R": 78.9,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 8.38,
+        "hip_abduction_R": 6.49,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 109,
+        "elbow_flexion_R": 109,
+        "shoulder_external_rotation_L": -36,
+        "shoulder_external_rotation_R": -36,
+        "hand_grip_L": 39,
+        "hand_grip_R": 39,
+        "hip_external_rotation_R": 1.28
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Return",
+      "cue": "Ease the hips back over the right knee with the front heel down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 92.77,
+        "knee_flexion_L": 109.68,
+        "ankle_dorsiflexion_L": 16.91,
+        "hip_flexion_R": -17,
+        "knee_flexion_R": 78.9,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 8.38,
+        "hip_abduction_R": 6.49,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 109,
+        "elbow_flexion_R": 109,
+        "shoulder_external_rotation_L": -36,
+        "shoulder_external_rotation_R": -36,
+        "hand_grip_L": 39,
+        "hand_grip_R": 39,
+        "hip_external_rotation_R": 1.28
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Release",
+      "cue": "Move slightly toward the anchor to ease the pull.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 92.44,
+        "knee_flexion_L": 88.71,
+        "ankle_dorsiflexion_L": -3.73,
+        "hip_flexion_R": 2,
+        "knee_flexion_R": 97.78,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 5.7,
+        "hip_abduction_R": 6.49,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 109,
+        "elbow_flexion_R": 109,
+        "shoulder_external_rotation_L": -36,
+        "shoulder_external_rotation_R": -36,
+        "hand_grip_L": 39,
+        "hand_grip_R": 39,
+        "hip_external_rotation_R": -0.89
+      }
+    },
+    {
+      "t": 8,
+      "label": "Take up slack",
+      "cue": "Move the hips back a little until the band pulls forward on the rear thigh.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 92.64,
+        "knee_flexion_L": 97.62,
+        "ankle_dorsiflexion_L": 4.98,
+        "hip_flexion_R": -6.01,
+        "knee_flexion_R": 89.82,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6.61,
+        "hip_abduction_R": 6.49,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 109,
+        "elbow_flexion_R": 109,
+        "shoulder_external_rotation_L": -36,
+        "shoulder_external_rotation_R": -36,
+        "hand_grip_L": 39,
+        "hand_grip_R": 39,
+        "hip_external_rotation_R": 0.02
+      }
+    }
+  ]
+}
