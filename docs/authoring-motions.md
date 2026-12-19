@@ -61,12 +61,14 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
     - `"stability_ball"` (`"between_hands"` or `"between_knees"`) follows the midpoint of both grips or knees. Use a fixed `stability_ball` apparatus when one limb leaves the ball. Position its base at `position_m` and give the diameter on each axis of `size_m`.
     - `"slider"` (`"foot_L"`, `"foot_R"` or `"both_feet"`) tracks each forefoot along the floor. Use `"heel_L"`, `"heel_R"` or `"both_heels"` to center the discs under the heel pads instead. Author the slide explicitly. In the [eccentric curl](../motions/eccentric-slider-hamstring-curl.json) the heels stay 12 mm above the floor (disc thickness) while the knees open, then the hips lower before the heels slide back. A fixed heel pin would prevent travel.
     - `"resistance_band"` spans `"between_hands"`, `"between_toes"`, or a toe and the same-side hand (`"toe_R"` or `"toe_L"`). A single hand attachment (`"hand_L"` or `"hand_R"`) runs to the top of the first pole apparatus.
+    - `"resistance_band"` with `"ankle_to_pole_R"` or `"ankle_to_pole_L"` requires a pole. The cuff follows the shin about 80 mm above the ankle. Place the first pole low beyond the foot, slightly outside the heel so the band clears it. The arrow points from the cuff toward the tie.
+    - `"ankle_weight"` attaches to `"ankle_R"` or `"ankle_L"`. Add one entry per ankle. The padded sleeve follows the shin while its arrow points down in world space.
     - The following `"resistance_band"` attachments follow the forefoot or upper shin. Each forefoot loop wraps the ball of the foot and moves independently of the toes.
       - `"forefoot_to_pole_R"` or `"forefoot_to_pole_L"` connects the outside of the loop to the first pole. Place the pole low, behind and slightly outside the working foot for [seated knee extension](../motions/banded-seated-knee-extension.json).
       - `"forefoot_to_hands_R"` or `"forefoot_to_hands_L"` runs one tail from each edge of the loop to the corresponding hand. In [plantarflexion](../motions/banded-ankle-plantarflexion.json) support the calf and keep both hands steady as the foot presses away.
       - `"between_forefeet"` joins the inner edges of two loops. Lift the forefeet clear of the floor and keep the heels down for [bilateral eversion](../motions/seated-banded-ankle-eversion.json). The calf highlights cover a broad region because the rig has no separate fibularis zones.
       - `"behind_shins"` wraps behind each shin 80 mm below the knee. For a [Spanish squat](../motions/spanish-squat.json) place the first pole in front at strap height and keep the shins upright.
-    - The two pole routes above require a `"pole"` apparatus. The tie is 24 mm below its top. In Studio, use ↔ beside a sided attachment to switch sides for the entire motion. Move a lateral anchor separately. Flip Pose affects the selected keyframe only.
+    - The ankle, forefoot and shin routes to a pole require a `"pole"` apparatus. The tie is 24 mm below its top. In Studio, use ↔ beside a sided attachment to switch sides for the entire motion. Move a lateral anchor separately. Flip Pose affects the selected keyframe only.
     - Accessories show contact and pull direction. They apply no forces or constraints. Scrub the full repetition from the side and an oblique angle. Check for clear band paths, increasing span during resisted movement, and continuous heel contact with the slider tops.
     - `"thigh_band"` (`"thighs"` — dynamic fabric loop stretched around the distal thighs)
     - `"dowel"` (`"both_hands"`, `"hand_L"`, `"hand_R"`)
@@ -80,6 +82,18 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - Tag each motion with `"category"` (`strength`, `cars`, `pails_rails`, `mobility`, `locomotion`, `articulation`), `"equipment"` (`bodyweight`, `barbell`, `trx`, `floor`, etc.), `"focus"` (`hip`, `shoulder`, `thoracic_spine`, `knee`, `ankle_foot`, `hand_wrist`, `core`, `posterior_chain`, `upper_push`, `upper_pull`, `full_body`), `"difficulty"` (`foundational`, `intermediate`, `advanced`), `"tags"`, and optional `"prop"` (`"none"`, `"barbell"`, `"trx"`).
 - **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump.
 - **Muscle highlights**: list `primary` (high intensity) and `secondary` (moderate intensity) muscle-zone IDs on the movement (`muscles`) and per keyframe (`active_muscles`) so the viewer highlights prime movers dynamically.
+
+### Long-axis hip traction
+
+Search **Hip traction** in Mobility. Separate clips keep each setup searchable and let each leg position have its own anchor and camera framing. The first recommended view shows the full setup. The `ankle-detail` tag makes `side_right` frame both lower legs, the cuff and the low anchor or step across the loop.
+
+- In [neutral](../motions/supine-banded-long-axis-hip-distraction.json), slide the body toward the head to lengthen the band, pause, then slide back. For [slight abduction](../motions/supine-hip-distraction-slight-abduction.json), line up the anchor with the angled leg.
+- For [internal](../motions/supine-hip-distraction-internal-rotation.json) and [external rotation](../motions/supine-hip-distraction-external-rotation.json), turn the thigh before taking up slack. Keep the knee and toes turning together and return to neutral after releasing the pull.
+- In the [bent-knee setup](../motions/supported-supine-hip-distraction.json), pin the opposite foot and open that knee to move the pelvis. In [standing](../motions/supported-standing-hip-traction.json), pin the stance foot to the step and both hands to the supports. Check the hanging foot clears the step edge and floor.
+
+The arrows show direction only. Leave muscle highlights empty for these passive holds. Keep bone lengths and joint spacing unchanged.
+
+The positions follow [Reiman and Matheson, Figure 15](https://pmc.ncbi.nlm.nih.gov/articles/PMC3811738/), the [PhysioPrint band setup](https://www.physioprint.org/en/exercise/supine-hip-self-traction-with-band) and [Physitrack standing setup](https://us.physitrack.com/home-exercise-video/hip-traction-in-standing).
 
 ## Clinical Sign Reference
 

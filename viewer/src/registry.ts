@@ -83,6 +83,7 @@ export type AccessoryKind =
   | "dowel"
   | "sandbag"
   | "stability_ball"
+  | "ankle_weight"
   | "slider"
   | "resistance_band";
 
@@ -105,6 +106,10 @@ export type AccessoryAttach =
   | "heel_R"
   | "heel_L"
   | "both_heels"
+  | "ankle_R"
+  | "ankle_L"
+  | "ankle_to_pole_R"
+  | "ankle_to_pole_L"
   | "forefoot_to_pole_R"
   | "forefoot_to_pole_L"
   | "forefoot_to_hands_R"
@@ -113,7 +118,7 @@ export type AccessoryAttach =
   | "behind_shins";
 
 export function requiresBandPole(attach: string): boolean {
-  return attach === "behind_shins" || attach.startsWith("forefoot_to_pole_");
+  return attach.startsWith("ankle_to_pole_") || attach === "behind_shins" || attach.startsWith("forefoot_to_pole_");
 }
 
 export interface AccessorySpec {
@@ -324,8 +329,10 @@ export const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> 
   dowel: ["both_hands", "hand_L", "hand_R"],
   stability_ball: ["between_hands", "between_knees"],
   slider: ["foot_R", "foot_L", "both_feet", "heel_R", "heel_L", "both_heels"],
+  ankle_weight: ["ankle_R", "ankle_L"],
   resistance_band: [
     "hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L",
+    "ankle_to_pole_R", "ankle_to_pole_L",
     "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L",
     "between_forefeet", "behind_shins",
   ],

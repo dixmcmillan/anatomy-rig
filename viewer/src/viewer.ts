@@ -107,6 +107,10 @@ interface HandBasis {
   armDir: THREE.Vector3;
 }
 
+function isTrainingProp({ kind }: AccessorySpec): boolean {
+  return kind === "stability_ball" || kind === "slider" || kind === "ankle_weight" || kind === "resistance_band";
+}
+
 interface AccessoryBinding {
   spec: AccessorySpec;
   objs: THREE.Object3D[];
@@ -1262,7 +1266,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           const isDowel = h <= 1.3;
           const woodMat = new THREE.MeshStandardMaterial({ color: 0xd2b48c, roughness: 0.72, metalness: 0.02 });
           const shaftMat = isDowel ? woodMat : steelDarkMat;
-          const shaftLen = Math.max(0.2, h - 0.02);
+          const shaftLen = Math.max(0.001, h - 0.02);
           const shaft = new THREE.Mesh(new THREE.CylinderGeometry(poleR, poleR * (isDowel ? 1.0 : 0.86), shaftLen, 18), shaftMat);
           shaft.position.set(0, 0.5 * shaftLen + 0.01, 0);
           shaft.castShadow = true;
@@ -1507,7 +1511,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
       for (const spec of list) {
         let binding: AccessoryBinding;
-        if (spec.kind === "stability_ball" || spec.kind === "slider" || spec.kind === "resistance_band") {
+        if (isTrainingProp(spec)) {
           binding = { spec, objs: createTrainingProp(spec) };
         } else if (spec.kind === "dumbbell") {
           const objs =
@@ -1656,7 +1660,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
     for (const b of this.accessoryBindings) {
       const { spec, objs } = b;
-      if (spec.kind === "stability_ball" || spec.kind === "slider" || spec.kind === "resistance_band") {
+      if (isTrainingProp(spec)) {
         if (basisL && basisR) {
           updateTrainingProp(spec, objs, this.currentRoot, basisL.palmCenter, basisR.palmCenter, this.currentMotion?.apparatus);
         }
@@ -1955,6 +1959,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       // Look slightly down onto the support to separate the resting fingertips.
       return fitPreset({ pos: [-0.25, 0.55, 1], target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
     }
+    if (preset === "side_right" && this.currentMotion?.tags?.includes("ankle-detail")) {
+      const weighted = this.currentMotion.accessories?.some(a => a.kind === "ankle_weight");
+      // See the gap beside the step or look over the cuff along the band.
+      return fitPreset({ pos: weighted ? [-0.15, 0.18, 1] : [-1, 0.72, 0.34], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     const toePress = this.currentMotion?.tags?.includes("standing-hallux-press");
     if (toePress && preset === "front") {
       return fitPreset({ pos: [0, 0.8, 1], target: [0, 0, 0] }, camera, this.getFramingPoints("side_right"), this.controls.minDistance);
@@ -1999,7 +2009,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
     if (!this.currentMotion || !this.currentRoot) return new Float32Array();
     this.framingPoints ??= this.sampleFramingPoints(this.currentMotion, this.currentRoot);
-    return preset === this.currentMotion.recommended_views[0] && this.framingPoints.detail
+    const closeUp = this.currentMotion.tags?.includes("ankle-detail") ? "side_right" : this.currentMotion.recommended_views[0];
+    return preset === closeUp && this.framingPoints.detail
       ? this.framingPoints.detail : this.framingPoints.full;
   }
 
@@ -2007,11 +2018,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     // Include authored extremes and positions between them. Reuse the same
     // world-space samples across presets, viewport changes and snapshots.
     const { phases, duration_s, tags } = motion;
-    // Sample the moving digits alongside the full pose. Exclude supports and
-    // the other limb from the close-up, even when the feet change height.
-    const bones = tags?.includes("right-hand-detail") ? /^(hand|palm|thumb|index|middle|ring|pinky).*_R$/ :
+    // Sample detail bounds alongside the full pose so the camera stays still during playback.
+    const ankles = tags?.includes("ankle-detail");
+    const bones = ankles ? /^(shin|hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
+      tags?.includes("right-hand-detail") ? /^(hand|palm|thumb|index|middle|ring|pinky).*_R$/ :
       tags?.includes("right-foot-detail") ? /^(hindfoot|midfoot|forefoot|toe).*_R$/ : null;
     const detail = bones ? { bones, points: [] as number[] } : undefined;
+    if (ankles && detail && this.showProps) {
+      // Include the low anchor or step, leaving tall hand supports in the wide view.
+      this.apparatusGroup.children.forEach((group, i) => {
+        const item = motion.apparatus?.[i];
+        if (item && (item.size_m?.[2] ?? 1) < 0.5) collectPosePoints(group, detail.points);
+      });
+    }
     const times = new Set<number>();
     const phaseStride = Math.max(1, Math.ceil(phases.length / MAX_FRAMING_INTERVALS));
     for (let i = 0; i < phases.length; i += phaseStride) times.add(phases[i].t);
@@ -2025,7 +2044,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       for (const time of times) {
         this.applyPoseSilent(time, false);
         collectPosePoints(root, points, detail);
-        if (this.showProps) collectPosePoints(this.propGroup, points);
+        if (this.showProps) {
+          collectPosePoints(this.propGroup, points);
+          if (ankles && detail) collectPosePoints(this.accessoryGroup, detail.points);
+        }
       }
     } finally {
       this.applyPoseSilent(previousTime, false);
@@ -2074,7 +2096,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (!CAMERA_PRESETS[preset]) return;
     const tags = this.currentMotion?.tags;
     const allowCloseUp = tags?.some(tag =>
-      ["right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail"].includes(tag)
+      ["right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail", "ankle-detail"].includes(tag)
     );
     this.controls.minDistance = allowCloseUp ? 0.28 : DEFAULT_MIN_DISTANCE;
     const { position, target } = this.fitCameraPreset(preset, this.camera);

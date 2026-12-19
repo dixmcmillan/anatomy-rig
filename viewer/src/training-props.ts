@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createAnkleProp, updateAnkleProp } from "./ankle-props.js";
 import { requiresBandPole, type AccessorySpec, type ApparatusSpec, type MotionPhase } from "./registry.js";
 
 const up = new THREE.Vector3(0, 1, 0);
@@ -153,6 +154,9 @@ export function createTrainingProp(spec: AccessorySpec): THREE.Object3D[] {
       return disc;
     });
   }
+  if (spec.kind === "ankle_weight" || spec.attach.startsWith("ankle_to_pole_")) {
+    return createAnkleProp(spec.kind === "ankle_weight");
+  }
   if (spec.attach === "behind_shins") return [shinStrap(), shinStrap()];
   const tail = () => new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 1, 12), rubber());
   if (spec.attach === "between_forefeet") return [forefootLoop("L"), forefootLoop("R"), tail()];
@@ -187,6 +191,8 @@ export function updateTrainingProp(
     if (!start || !end) return;
     obj.position.lerpVectors(start, end, 0.5);
     obj.scale.setScalar(THREE.MathUtils.clamp(start.distanceTo(end) / 2 - (knees ? 0.065 : 0.02), 0.13, 0.4));
+  } else if (spec.kind === "ankle_weight") {
+    updateAnkleProp(objs, root, side);
   } else if (spec.attach === "between_forefeet") {
     placeLoop(obj, root, "L");
     placeLoop(objs[1], root, "R");
@@ -202,7 +208,9 @@ export function updateTrainingProp(
     // Tie just below the cap of the first pole, including the default Studio pole.
     const [x, y, z] = anchor.position_m ?? [0, -0.35, 0];
     const tie = new THREE.Vector3(x, z + (anchor.size_m?.[2] ?? 1.5) - 0.024, -y);
-    if (spec.attach === "behind_shins") {
+    if (spec.attach.startsWith("ankle_to_pole_")) {
+      updateAnkleProp(objs, root, side, tie);
+    } else if (spec.attach === "behind_shins") {
       for (const [i, leg] of (["L", "R"] as const).entries()) {
         const shin = root.getObjectByName("shin_" + leg);
         if (shin) wrapShin(objs[i], shin, tie, leg);

@@ -1,0 +1,259 @@
+{
+  "id": "supine-banded-long-axis-hip-distraction",
+  "name": "Supine Banded Long-Axis Hip Distraction",
+  "description": "Lie on your back. Secure the band low beyond the right foot and fasten the cuff just above the ankle. Stop for worsening discomfort, numbness or tingling.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        -0.177,
+        -1.38,
+        0
+      ],
+      "size_m": [
+        0.054,
+        0.054,
+        0.094
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "ankle_to_pole_R"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "resistance_band",
+    "pole",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "hip-traction",
+    "long-axis",
+    "hip-distraction",
+    "ankle-cuff",
+    "ankle-detail"
+  ],
+  "recommended_views": [
+    "top",
+    "side_right",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Keep the right kneecap and toes facing up. Rest both heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -6,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Take up slack",
+      "cue": "Slide a little toward your head until the band draws gently toward the anchor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -6,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Rest",
+      "cue": "Let the right leg rest as the band pulls lengthwise. Stop for worsening discomfort, numbness or tingling.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        0.08,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -6,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Release",
+      "cue": "Slide slowly back toward the anchor until the pull eases.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        0.08,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -6,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reset",
+      "cue": "Keep the right kneecap and toes facing up. Rest both heels.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": -6,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}
