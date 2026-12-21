@@ -1,6 +1,7 @@
 import type { MotionCategory, MotionEntry } from "./registry";
 import type { MotionDocument } from "./solver";
 import { catalog } from "./catalog";
+import { methodsFor, trainingMethods } from "./methods";
 import { relationships, type Relation } from "./relationships";
 
 export const CATEGORY_LABELS: Record<MotionCategory, string> = {
@@ -99,14 +100,17 @@ export function indexMovement<T extends Movement>(motion: T) {
   if (category === "mobility" || category === "cars" || category === "pails_rails") goals.add("Mobility");
   if (tags.includes("balance")) goals.add("Balance");
   if (tags.includes("motor-control")) goals.add("Motor control");
-  const methods = ["frc", "frs", "pnf", "dns", "pilates"].filter(m => tags.includes(m));
+  const { methods, adaptations } = methodsFor(id, tags);
+  if (!methods.has("frs") && (category === "cars" || category === "pails_rails")) {
+    methods.set("frs", "Related technique · " + CATEGORY_LABELS[category]);
+  }
   const title = normalize(name);
   return {
     motion, title, slug: normalize(id), category, equipment, areas, goals, position, pattern, technique, methods,
     primary: new Set(motion.muscles?.primary.map(muscleKey)),
     secondary: new Set(motion.muscles?.secondary.map(muscleKey)),
     keywords: normalize([id, ...areas, position, pattern, technique, ...goals, category,
-      CATEGORY_LABELS[category], ...tags, ...focus, ...equipment, ...equipment.map(formatEquipment), motion.difficulty].join(" ")),
+      CATEGORY_LABELS[category], ...tags, ...adaptations, ...focus, ...equipment, ...equipment.map(formatEquipment), motion.difficulty].join(" ")),
     description: normalize(motion.description ?? ""),
   };
 }
@@ -157,7 +161,7 @@ const refinements: Record<string, Choice[]> = {
 function simplify(text: string) {
   return text
     .replace(/\b(hips|knees|ankles|wrists|shoulders|squats|bridges|hands|elbows|legs)\b/g, word => word.slice(0, -1))
-    .replace(/\b(dumbbells|kettlebells|bands|rows|push ups|pull ups|lunges|deadlifts|planks|stretches)\b/g, word => word === "stretches" ? "stretch" : word.slice(0, -1))
+    .replace(/\b(dumbbells|kettlebells|bands|blocks|rows|push ups|pull ups|step ups|press ups|raises|lunges|deadlifts|planks|stretches)\b/g, word => word === "stretches" ? "stretch" : word.slice(0, -1))
     .replace(/\b(push|pull)ups?\b/g, "$1 up")
     .replace(/\b(lower back|low back|lumbar)\b/g, "lower back")
     .replace(/\b(t spine|upper spine)\b/g, "thoracic")
@@ -172,7 +176,7 @@ function simplify(text: string) {
     .replace(/\b(flexible|flexibility|stiff|stiffness|tight|tightness|range of motion|more mobile)\b/g, "mobility")
     .replace(/\b(beginner|easy)\b/g, "foundational")
     .replace(/\bsitting\b/g, "seated")
-    .replace(/\b(toes to shin|knee over toes|knees over toes)\b/g, "dorsiflexion")
+    .replace(/\btoes to shin\b/g, "dorsiflexion")
     .replace(/\b(lying on (?:my |the )?back)\b/g, "supine")
     .replace(/\b(on all fours)\b/g, "quadruped")
     .replace(/\brdl\b/g, "romanian deadlift");
@@ -221,14 +225,14 @@ function interpret(query: string, entries: Entry[], related?: Related) {
     text = "";
   }
 
-  const method = text.match(/\b(frs|frc|pnf|dns|pilates|functional range (?:systems?|conditioning)|dynamic neuromuscular stabilization|proprioceptive neuromuscular facilitation)\b/)?.[0];
-  if (method) text = text.replace(method, "");
-  const methodKey = method?.includes(" ") ? method.split(" ").map(w => w[0]).join("") : method;
+  // A method in the anchor's name ("prepare for Pilates Hundred") doesn't constrain its links.
+  const method = exact ? undefined : Object.keys(trainingMethods).find(key => trainingMethods[key].query.test(text));
+  if (method) text = text.replace(trainingMethods[method].query, "");
   const alias = !exact && aliases.find(key => (" " + text + " ").includes(" " + key + " "));
   if (alias) text = text.replace(new RegExp("\\b" + alias + "\\b"), "");
 
   const tokens = text.split(/\s+/).filter(Boolean);
-  const words = tokens.filter(w => exact || !filler.has(w));
+  const words = tokens.filter(w => exact || !filler.has(w) || (method && (w === "walk" || w === "walking")));
   if (!words.length && !bodyweight && !alias && !method && !related) words.push(...tokens);
   const phrase = words.join(" ");
   if (!related && !method && !alias && Object.hasOwn(refinements, phrase)) {
@@ -238,21 +242,12 @@ function interpret(query: string, entries: Entry[], related?: Related) {
     words.splice(0, words.length, "squat");
     guide = { message: "Compare shallow, full and box squats.", choices: [["Shallow", "mini squat"], ["Full", "bodyweight squat"], ["Box", "box squat"]] };
   }
-  return { blocked: false, raw, exact, words, guide, related, method: methodKey, bodyweight,
+  return { blocked: false, raw, exact, words, guide, related, method, bodyweight,
     muscle: alias ? muscleAliases[alias] : undefined } as const;
 }
 
 function hasMuscle(ids: Set<string>, key: string) {
   return key === "glutes" ? ids.has("gluteus_maximus") || ids.has("gluteus_medius") : ids.has(key);
-}
-
-function methodReason(entry: Entry, key: string) {
-  if (entry.methods.includes(key)) return "Tagged " + key.toUpperCase();
-  if (key === "frs" && entry.methods.includes("frc")) return "Tagged FRC";
-  if (key === "frs" && (entry.category === "cars" || entry.category === "pails_rails")) {
-    return "Related technique · " + CATEGORY_LABELS[entry.category];
-  }
-  return "";
 }
 
 function needsNoEquipment(entry: Entry) {
@@ -261,6 +256,7 @@ function needsNoEquipment(entry: Entry) {
 
 function matches(entry: Entry, f: Filters) {
   return (!f.category || f.category === entry.category)
+    && (!f.method || entry.methods.has(f.method))
     && (!f.equipment || (f.equipment === "none" ? needsNoEquipment(entry) : entry.equipment.includes(f.equipment)))
     && (!f.difficulty || f.difficulty === entry.motion.difficulty)
     && (!f.goal || entry.goals.has(f.goal))
@@ -328,9 +324,11 @@ export function search<T extends Entry>(
       else if (link.kind !== "Alternative") score += 20;
     }
     if (method) {
-      const reason = methodReason(entry, method);
-      if (!reason || (filters.method && !methodReason(entry, filters.method))) continue;
+      const reason = entry.methods.get(method);
+      if (!reason) continue;
       reasons.push(reason);
+      const filterReason = filters.method && entry.methods.get(filters.method);
+      if (filterReason && filterReason !== reason) reasons.push(filterReason);
       if (reason.startsWith("Tagged")) score += 20;
     }
     if (muscle) {
@@ -353,8 +351,8 @@ export function search<T extends Entry>(
     results.push({ entry, reason: reasons.join(" · "), score });
   }
   let guide = plan.guide;
-  if (!results.length && method && !entries.some(e => methodReason(e, method))) {
-    guide = { message: "No exercises are explicitly tagged " + method.toUpperCase() + " in this library." };
+  if (!results.length && method && !entries.some(e => e.methods.has(method))) {
+    guide = { message: "No exercises in this collection yet." };
   }
   if (!results.length && plan.related?.kind && !links?.some(l => l.kind === plan.related?.kind)) {
     guide = { message: "No curated link of this type yet. Try all related movements." };

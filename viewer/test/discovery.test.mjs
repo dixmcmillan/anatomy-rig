@@ -9,6 +9,7 @@ const vite = await createServer({
 });
 const { indexMovement, search, muscleKey, muscleLabels } = await vite.ssrLoadModule("/src/discovery.ts");
 const { catalog } = await vite.ssrLoadModule("/src/catalog.ts");
+const { trainingMethods } = await vite.ssrLoadModule("/src/methods.ts");
 const { relationships } = await vite.ssrLoadModule("/src/relationships.ts");
 await vite.close();
 
@@ -22,6 +23,9 @@ test("catalog covers the library and every related exercise exists with a return
   const known = new Set(entries.map(e => e.motion.id));
   assert.deepEqual(new Set(Object.keys(catalog)), known);
   assert.deepEqual(new Set(relationships.keys()), known);
+  for (const { related = [], adaptations = {} } of Object.values(trainingMethods)) {
+    for (const id of [...related, ...Object.keys(adaptations)]) assert.ok(known.has(id), id);
+  }
   const inverse = { Progression: "Regression", Regression: "Progression", Alternative: "Alternative",
     "Build toward": "Prepare with", "Prepare with": "Build toward", Complement: "Complement" };
   for (const [id, connections] of relationships) {
@@ -78,6 +82,69 @@ test("compound filters and method provenance", () => {
   assert.equal(ids(find("Resistance Band", { equipment: "resistance_band" })).length, entries.filter(e => e.equipment.includes("resistance_band")).length);
 });
 
+test("method aliases find curated movements and identify adaptations", () => {
+  const mcgill = find("McGill Big 3");
+  assert.deepEqual(ids(mcgill).sort(), ["bird-dog", "kneeling-side-bridge", "modified-curl-up"]);
+  assert.deepEqual(ids(mcgill), ids(find("", { method: "mcgill", area: "Core" })));
+  assert.match(mcgill.results.find(r => r.entry.motion.id === "kneeling-side-bridge").reason, /adaptation/i);
+  assert.ok(mcgill.results.every(r => /McGill/.test(r.reason) && !/Tagged/.test(r.reason)));
+  assert.deepEqual(ids(find("McGill", { area: "Hip" })), ["kneeling-side-bridge"]);
+  assert.deepEqual(ids(find("McGill", { method: "dns" })), []);
+
+  const walks = ids(find("Otago walking"));
+  for (const id of ["tandem-walking", "walking-backward", "figure-eight-walking", "toe-walking", "heel-walking"]) {
+    assert.ok(walks.includes(id), id);
+  }
+  assert.ok(!walks.includes("bench-sit-to-stand"));
+  assert.deepEqual(ids(find("Otago chair rise")), ["bench-sit-to-stand", "seated-pick-up-to-stand"]);
+  assert.ok(!ids(find("Otago")).includes("suitcase-carry"));
+
+  assert.deepEqual(ids(find("ATG")), ids(find("knees-over-toes")));
+  assert.deepEqual(ids(find("ATG", { area: "Ankle" })).sort(), ["seated-tibialis-raise", "standing-tibialis-raise"]);
+  assert.deepEqual(ids(find("deep split squat", { method: "atg" })), ["front-foot-elevated-deep-split-squat"]);
+  assert.deepEqual(ids(find("knees over toes reverse step-ups")), ["reverse-step-up"]);
+  assert.match(find("ATG split squat").results[0].reason, /^Tagged knee-over-toes$/);
+  assert.match(find("ATG reverse step up").results[0].reason, /^Related/);
+  assert.ok(!ids(find("ATG")).includes("ankle-dorsiflexion-lift-off"));
+
+  assert.deepEqual(ids(find("McKenzie")), ids(find("MDT")));
+  assert.deepEqual(ids(find("repeated spinal movements")), ids(find("MDT")));
+  assert.deepEqual(ids(find("MDT", { area: "Lower back" })).sort(), ["prone-press-up", "standing-lumbar-extension"]);
+  const neck = ids(find("McKenzie neck"));
+  assert.ok(neck.includes("cervical-retraction-into-extension") && !neck.includes("seated-cervical-extension-isometric"));
+  assert.equal(find("McKenzie for back pain").guide.safety, true);
+});
+
+test("tagged practices stay separate from equipment and other exercise names", () => {
+  for (const method of ["yoga", "feldenkrais", "pilates"]) {
+    const tagged = entries.filter(e => e.motion.tags?.includes(method)).map(e => e.motion.id);
+    assert.ok(tagged.length);
+    assert.deepEqual(ids(find(method)), tagged);
+    assert.deepEqual(ids(find("", { method })), tagged);
+    assert.ok(find(method).results.every(r => r.reason.startsWith("Tagged")));
+  }
+  const blocks = ids(find("", { equipment: "yoga_block" }));
+  assert.ok(blocks.includes("yoga-block-lunge-reach"));
+  assert.deepEqual(ids(find("yoga block")).sort(), blocks.sort());
+  assert.deepEqual(ids(find("yoga blocks", { method: "calisthenics" })), ["tuck-l-sit"]);
+  assert.deepEqual(ids(find("Yoga", { equipment: "yoga_block" })), []);
+  assert.equal(ids(find("toe yoga"))[0], "seated-toe-yoga");
+});
+
+test("calisthenics and ground movement are distinct and intersect with other filters", () => {
+  const strength = ids(find("calisthenics"));
+  const ground = ids(find("ground movement"));
+  for (const id of ["push-up", "pull-up", "pike-push-up", "tuck-l-sit"]) {
+    assert.ok(strength.includes(id) && !ground.includes(id), id);
+  }
+  for (const id of ["crab-reach", "bear-sit-through", "beast-to-loaded-beast", "crawl-in-place"]) {
+    assert.ok(ground.includes(id) && !strength.includes(id), id);
+  }
+  assert.deepEqual(ids(find("calisthenics", { equipment: "pullup_bar" })).sort(), ["pull-up", "scapular-pull-up"]);
+  assert.deepEqual(ids(find("ground movement", { method: "dns" })), ["oblique-sit-with-reach", "tripod-weight-transfer"]);
+  assert.deepEqual(ids(find("calisthenics", { method: "dns" })), []);
+});
+
 test("goal, equipment and movement queries stay grounded", () => {
   assert.equal(ids(find("I want to improve my ankle mobility"))[0], "half-kneeling-ankle-rock");
   assert.ok(find("my hips feel tight").results.every(r => r.entry.areas.has("Hip") && r.entry.goals.has("Mobility")));
@@ -99,6 +166,7 @@ test("progressions name a specific change and never fall back to generic difficu
     ["single-leg-romanian-deadlift", "two-pole-single-leg-hip-opener"]);
   assert.deepEqual(ids(find("regression of bridge march")), ["glute-bridge"]);
   assert.deepEqual(ids(find("harder than a glute bridge without equipment")), ["bridge-march"]);
+  assert.deepEqual(ids(find("prepare for Pilates Hundred")), ["bent-knee-hollow-hold"]);
   assert.equal(find("progression of wrist CARs").results.length, 0);
   assert.ok(find("progression of unknown").guide);
 });

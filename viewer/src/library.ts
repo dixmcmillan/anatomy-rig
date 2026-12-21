@@ -1,5 +1,6 @@
 import { CATEGORY_LABELS, formatEquipment, indexMovement, muscleKey, muscleLabels, search, type Filters, type Guide, type Related } from "./discovery";
 import { relationships } from "./relationships";
+import { trainingMethods } from "./methods";
 import type { MotionEntry, MuscleZoneSpec } from "./registry";
 import type { MotionDocument } from "./solver";
 
@@ -50,7 +51,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
   facet("muscle", "Primary muscle", Object.keys(muscleLabels), k => muscleLabels[k]);
   facet("goal", "Training goal", index.flatMap(e => [...e.goals]));
   facet("pattern", "Movement pattern", index.map(e => e.pattern));
-  facet("method", "Training method", ["frs", ...index.flatMap(e => e.methods)], value => value === "frs" ? "FRS techniques" : value.toUpperCase() + " (tagged)");
+  facet("method", "Training method", index.flatMap(e => [...e.methods.keys()]), key => trainingMethods[key].label);
   facet("technique", "Technique", index.map(e => e.technique));
   facet("position", "Starting position", index.map(e => e.position));
   facet("difficulty", "Difficulty", index.map(e => e.motion.difficulty), v => v[0].toUpperCase() + v.slice(1));
@@ -91,7 +92,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     refresh();
   };
   el("search-examples").onclick = () => showExamples(examples.hidden);
-  for (const prompt of ["Glute med", "FRS hips", "Improve my squat", "I want to improve my ankle mobility",
+  for (const prompt of ["Glute med", "FRS hips", "McGill Big Three", "Otago walking", "Improve my squat", "I want to improve my ankle mobility",
     "Easier than a hip airplane", "What comes after a glute bridge?", "Glutes without equipment", "My knee hurts"]) {
     examples.append(action(prompt, () => { clear(); ask(prompt); }));
   }
