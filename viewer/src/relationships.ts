@@ -76,7 +76,12 @@ progress("quadruped-arm-reach", "bird-dog", "Extend the opposite leg with the re
 progress("quadruped-leg-extension", "bird-dog", "Add the opposite arm reach to the leg extension.", "Keep both hands grounded.");
 progress("bird-dog", "loaded-bird-dog", "Add a dumbbell to the reaching hand.", "Remove the dumbbell.");
 progress("quadruped-scapular-push-up", "one-arm-kneeling-scapular-push-up", "Shift to one supporting hand on a block.", "Share support across both hands.");
+progress("wall-push-up", "incline-push-up", "Lower the hands to a bench and balance on the toes.", "Move the hands up to a wall and keep both heels down.");
+progress("incline-push-up", "push-up", "Lower the hands from the bench to the floor.", "Raise the hands onto a stable bench.");
 progress("push-up", "double-push-up", "Add a second pressing effort.", "Use a single pressing effort.");
+progress("kneeling-forearm-plank", "forearm-plank", "Lift the knees and support the legs on the toes.", "Rest both knees on the floor to shorten the lever.");
+progress("kneeling-side-bridge", "side-plank", "Straighten the legs and lift from the outer edge of the foot.", "Bend the knees and support the lower leg on the floor.");
+pair("forearm-plank", "side-plank", "Compare bracing on both forearms with supporting the trunk on one side.");
 progress("suspension-lat-pull", "suspension-single-arm-lat-pull", "Pull with one arm on the strap.", "Distribute the pull across both arms.");
 progress("standing-band-external-rotation", "band-shoulder-external-rotation-at-shoulder-height", "Raise the elbow to shoulder height during the rotation.", "Keep the upper arm beside the torso.");
 progress("bilateral-shoulder-cars", "shoulder-car", "Remove the seat and circle one arm standing.", "Use a seat and move both arms together.");
