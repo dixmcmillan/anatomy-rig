@@ -8,7 +8,7 @@ import { MovementViewer } from "../dist-lib/index.js";
 const motion = JSON.parse(readFileSync(new URL("../../motions/90-90-hip-pails-rails.json", import.meta.url), "utf8"));
 const entry = { ...motion, glb: `motions/${motion.id}.glb`, phases: motion.keyframes };
 
-async function loadPausedViewer() {
+async function loadPausedViewer(loop = entry.loop) {
   // The authored start and end have identical poses. Use a distinct pose at
   // each end so a mixer reset is detectable even without Blender or WebGL.
   const scene = new THREE.Group();
@@ -16,7 +16,7 @@ async function loadPausedViewer() {
     new THREE.NumberKeyframeTrack(".position[x]", [0, entry.duration_s], [0, 1]),
   ]);
   const viewer = Object.assign(Object.create(MovementViewer.prototype), {
-    manifest: { motions: [entry] },
+    manifest: { motions: [{ ...entry, loop }] },
     assetBaseUrl: "/assets",
     motionVersion: new Map(),
     motionLoadSeq: 0,
@@ -65,6 +65,17 @@ test("paused GLB seek holds Return Upright at 7s until seeking back to zero", as
   assert.equal(viewer.currentRoot.position.x, 0);
   assertPhase(viewer, entry.phases[0]);
   assert.deepEqual([...viewer.muscleStateArray], [0, 1, 1]);
+});
+
+test("a one-way GLB stops in the final pose and replays only on request", async () => {
+  const viewer = await loadPausedViewer(false);
+  viewer.play();
+  viewer.mixer.update(entry.duration_s + 0.1);
+  assert.equal(viewer.isPlaying(), false);
+  assert.equal(viewer.currentRoot.position.x, 1);
+  viewer.play();
+  viewer.mixer.update(0.1);
+  assert.ok(Math.abs(viewer.action.time - 0.1) < 1e-6);
 });
 
 test("resuming a looping GLB at its endpoint advances into the first phase", async () => {

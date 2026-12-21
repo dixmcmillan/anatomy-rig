@@ -100,6 +100,30 @@ const BAND_VERT_COUNT = BAND_RADIAL_SEGS * 4;
 const MAX_FRAMING_INTERVALS = 64;
 const DEFAULT_MIN_DISTANCE = 0.65;
 
+// Both transfers use a horizontal bench constraint. Keep its exact top plane
+// and footprint while showing the furniture that supplies the support.
+function addTransferSupport(group: THREE.Group, bed: boolean, w: number, d: number, h: number) {
+  const upholstery = new THREE.MeshStandardMaterial({ color: bed ? 0x7393a8 : 0x347886, roughness: 0.87 });
+  const frame = new THREE.MeshStandardMaterial({ color: 0x344354, roughness: 0.62 });
+  function part(material: THREE.Material, size: [number, number, number], x: number, y: number, z: number) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+  const pad = h * (bed ? 0.38 : 0.1);
+  const leg = Math.min(w, d) * 0.08;
+  part(upholstery, [w, pad, d], 0, h - pad / 2, 0);
+  part(frame, [w * 0.98, pad / 2, d * 0.98], 0, h - 1.25 * pad, 0);
+  for (const side of [-1, 1]) {
+    for (const end of [-1, 1]) {
+      part(frame, [leg, h - pad, leg], side * (w / 2 - leg), (h - pad) / 2, end * (d / 2 - leg));
+    }
+    if (!bed) part(frame, [leg, h * 0.8, leg], side * (w / 2 - leg), h * 1.4, leg - d / 2);
+  }
+  if (!bed) part(upholstery, [w - leg, h * 0.46, leg], 0, h * 1.57, leg - d / 2);
+}
+
 interface HandBasis {
   palmCenter: THREE.Vector3;
   fingerDir: THREE.Vector3;
@@ -899,6 +923,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.action = this.mixer.clipAction(gltf.animations[0]);
       this.action.setLoop(entry.loop ? THREE.LoopRepeat : THREE.LoopOnce, Infinity);
       this.action.clampWhenFinished = !entry.loop;
+      this.mixer.addEventListener("finished", () => {
+        if (!this.loopRange) this.playing = false;
+      });
       this.action.play();
       this.action.paused = !this.playing;
     }
@@ -1169,6 +1196,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           roller.position.y = h / 2;
           roller.castShadow = roller.receiveShadow = true;
           grp.add(roller);
+        } else if (item.kind === "bench" && (item.id === "bed" || item.id === "chair_seat")) {
+          addTransferSupport(grp, item.id === "bed", w, d, h);
         } else if (item.kind === "bench") {
           const padH = Math.min(0.065, h * 0.4);
           const pad = new THREE.Mesh(new THREE.BoxGeometry(w, padH, d), padMat);
@@ -2297,6 +2326,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   public play(): void {
+    const motion = this.currentMotion;
+    if (motion && !motion.loop && !this.loopRange && this.getCurrentPlaybackTime() >= motion.duration_s - 1e-5) {
+      this.seek(0);
+    }
     this.playing = true;
     if (this.action) this.action.paused = false;
   }

@@ -149,6 +149,9 @@ prepare("standing-calf-raise", "toe-walking", "Practice holding the heels up bef
 prepare("forward-and-backward-weight-shift", "walking-backward", "Practice shifting onto the rear foot before stepping backward.");
 prepare("diagonal-weight-shift", "figure-eight-walking", "Practice transferring weight diagonally before linking the two turns.");
 pair("tandem-walking", "figure-eight-walking", "Compare heel-to-toe steps on a line with shorter inside steps on a curve.");
+prepare("diagonal-weight-shift", "90-degree-step-turn", "Shift onto one foot before stepping into the turn.");
+prepare("90-degree-step-turn", "walk-180-turn-and-walk-back", "Practice a quarter turn before adding a half turn between walks.");
+pair("walk-180-turn-and-walk-back", "figure-eight-walking", "Compare a single change of direction with linked left and right turns.");
 prepare("lateral-weight-shift", "unloaded-lateral-walking", "Practice moving onto one foot before stepping sideways.");
 prepare("diagonal-weight-shift", "unloaded-step-and-hold", "Practice moving onto the front foot before lifting the rear foot.");
 prepare("single-leg-balance", "single-leg-hand-reaches-around-a-clock", "Steady the stance leg before reaching to each clock position.");
@@ -200,6 +203,10 @@ prepare("single-leg-balance", "single-leg-short-foot-with-knee-drive", "Steady t
 prepare("push-up", "high-plank-shoulder-taps", "Establish the high plank on both hands before lifting one hand.");
 prepare("bench-sit-to-stand", "floor-get-up", "Practice rising to standing from a bench.");
 prepare("half-kneel-to-stand", "floor-get-up", "Practice the rise from one knee before adding the roll and sit-through.");
+pair("chair-assisted-floor-rise", "half-kneel-to-stand", "Compare rising from one knee with and without hand support.");
+pair("chair-assisted-floor-rise", "floor-get-up", "Compare starting on one knee beside a chair with getting up from the back.");
+pair("side-lying-to-sitting-at-bed-edge", "floor-get-up", "Compare pushing up from the side on a bed and on the floor.");
+prepare("side-lying-to-sitting-at-bed-edge", "bench-sit-to-stand", "Bring the trunk upright and place both feet on the floor before standing.");
 prepare("seated-good-morning", "seated-pick-up-to-stand", "Practice the seated hinge before adding weights and standing up.");
 prepare("supine-pelvic-tilt", "dead-bug", "Practice pelvic control before reaching with opposite limbs.");
 prepare("supine-pelvic-tilt", "supine-pelvic-clock", "Find the two ends of the tilt before connecting them through each hip.");
