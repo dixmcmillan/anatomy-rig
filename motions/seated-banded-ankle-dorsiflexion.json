@@ -1,0 +1,278 @@
+{
+  "id": "seated-banded-ankle-dorsiflexion",
+  "name": "Seated Banded Ankle Dorsiflexion",
+  "description": "Sit with both legs out and the heels down. Fit a loop around the right forefoot and anchor the band low beyond the foot. The band pulls forward as you lift.",
+  "fps": 24,
+  "duration_s": 5.25,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "sit_bones"
+  ],
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        -0.1155,
+        -1.29,
+        0
+      ],
+      "size_m": [
+        0.046,
+        0.046,
+        0.119
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "forefoot_to_pole_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "resistance_band",
+    "floor",
+    "pole"
+  ],
+  "tags": [
+    "dorsiflexion",
+    "band",
+    "banded",
+    "resisted",
+    "forefoot-resistance",
+    "right-foot-detail"
+  ],
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_R"
+    ],
+    "secondary": []
+  },
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Draw back",
+      "cue": "Draw the ball of the right foot toward the shin against the band.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 94.6,
+        "knee_flexion_R": 11.49,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": -16,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 9,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 30.5,
+        "elbow_flexion_R": 33.2,
+        "shoulder_external_rotation_L": -32,
+        "shoulder_external_rotation_R": -44,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "wrist_flexion_L": -29,
+        "wrist_flexion_R": -29,
+        "hand_grip_L": 6,
+        "hand_grip_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Pause",
+      "cue": "Keep the heel down and the toes relaxed.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 94.6,
+        "knee_flexion_R": 13.97,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 16,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 9,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 30.5,
+        "elbow_flexion_R": 33.2,
+        "shoulder_external_rotation_L": -32,
+        "shoulder_external_rotation_R": -44,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "wrist_flexion_L": -29,
+        "wrist_flexion_R": -29,
+        "hand_grip_L": 6,
+        "hand_grip_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Return",
+      "cue": "Let the band draw the forefoot forward slowly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 94.6,
+        "knee_flexion_R": 13.97,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 16,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 9,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 30.5,
+        "elbow_flexion_R": 33.2,
+        "shoulder_external_rotation_L": -32,
+        "shoulder_external_rotation_R": -44,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "wrist_flexion_L": -29,
+        "wrist_flexion_R": -29,
+        "hand_grip_L": 6,
+        "hand_grip_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Reset",
+      "cue": "Keep the heel down as the foot settles into the starting angle.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 94.6,
+        "knee_flexion_R": 11.49,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": -16,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 9,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 30.5,
+        "elbow_flexion_R": 33.2,
+        "shoulder_external_rotation_L": -32,
+        "shoulder_external_rotation_R": -44,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "wrist_flexion_L": -29,
+        "wrist_flexion_R": -29,
+        "hand_grip_L": 6,
+        "hand_grip_R": 6
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Draw back",
+      "cue": "Draw the ball of the right foot toward the shin against the band.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_R": 94.6,
+        "knee_flexion_R": 11.49,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": -16,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.62,
+        "hip_abduction_L": 9,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 14,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 30.5,
+        "elbow_flexion_R": 33.2,
+        "shoulder_external_rotation_L": -32,
+        "shoulder_external_rotation_R": -44,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_L": -10,
+        "thumb_cmc_opposition_R": -10,
+        "forearm_pronation_L": 77,
+        "forearm_pronation_R": 77,
+        "wrist_flexion_L": -29,
+        "wrist_flexion_R": -29,
+        "hand_grip_L": 6,
+        "hand_grip_R": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    }
+  ]
+}
