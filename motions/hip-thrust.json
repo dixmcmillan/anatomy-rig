@@ -1,0 +1,346 @@
+{
+  "id": "hip-thrust",
+  "name": "Hip Thrust",
+  "description": "Rest your upper back across the edge of a bench. With both feet flat, lift your hips until your shoulders, hips and knees line up, then lower.",
+  "fps": 30,
+  "duration_s": 3.9,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.985,
+        0
+      ],
+      "size_m": [
+        0.32,
+        1.18,
+        0.372
+      ],
+      "yaw_deg": 90
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "bench",
+    "bodyweight"
+  ],
+  "focus": [
+    "hip",
+    "posterior_chain"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "bilateral",
+    "bench-hip-thrust",
+    "bodyweight-hip-thrust",
+    "glute-bridge"
+  ],
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "hamstrings_L",
+      "hamstrings_R",
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Start with both feet flat and your upper back against the bench edge.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -55,
+        "hip_flexion_L": 68.18,
+        "hip_flexion_R": 68.18,
+        "knee_flexion_L": 110.91,
+        "knee_flexion_R": 110.91,
+        "ankle_dorsiflexion_L": -12.27,
+        "ankle_dorsiflexion_R": -12.27,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      }
+    },
+    {
+      "t": 0.4,
+      "label": "Lift",
+      "cue": "Press through both feet and raise your hips together.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -60,
+        "hip_flexion_L": 58.75,
+        "hip_flexion_R": 58.75,
+        "knee_flexion_L": 110.67,
+        "knee_flexion_R": 110.67,
+        "ankle_dorsiflexion_L": -8.08,
+        "ankle_dorsiflexion_R": -8.08,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      }
+    },
+    {
+      "t": 0.8,
+      "label": "Lift",
+      "cue": "Press through both feet and raise your hips together.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -70,
+        "hip_flexion_L": 39.19,
+        "hip_flexion_R": 39.19,
+        "knee_flexion_L": 107.3,
+        "knee_flexion_R": 107.3,
+        "ankle_dorsiflexion_L": -1.89,
+        "ankle_dorsiflexion_R": -1.89,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Extend",
+      "cue": "Keep your chin tucked as the thighs and torso come into line.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -80,
+        "hip_flexion_L": 19.52,
+        "hip_flexion_R": 19.52,
+        "knee_flexion_L": 100.38,
+        "knee_flexion_R": 100.38,
+        "ankle_dorsiflexion_L": 0.86,
+        "ankle_dorsiflexion_R": 0.86,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      }
+    },
+    {
+      "t": 1.8,
+      "label": "Top",
+      "cue": "Finish with your shins upright and your ribs down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Lower",
+      "cue": "Let your upper back pivot on the pad as you bend at the hips.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -80,
+        "hip_flexion_L": 19.52,
+        "hip_flexion_R": 19.52,
+        "knee_flexion_L": 100.38,
+        "knee_flexion_R": 100.38,
+        "ankle_dorsiflexion_L": 0.86,
+        "ankle_dorsiflexion_R": 0.86,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      }
+    },
+    {
+      "t": 2.9,
+      "label": "Lower",
+      "cue": "Let your upper back pivot on the pad as you bend at the hips.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -70,
+        "hip_flexion_L": 39.19,
+        "hip_flexion_R": 39.19,
+        "knee_flexion_L": 107.3,
+        "knee_flexion_R": 107.3,
+        "ankle_dorsiflexion_L": -1.89,
+        "ankle_dorsiflexion_R": -1.89,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Return",
+      "cue": "Keep both heels down as your hips return to the low position.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -60,
+        "hip_flexion_L": 58.75,
+        "hip_flexion_R": 58.75,
+        "knee_flexion_L": 110.67,
+        "knee_flexion_R": 110.67,
+        "ankle_dorsiflexion_L": -8.08,
+        "ankle_dorsiflexion_R": -8.08,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      }
+    },
+    {
+      "t": 3.9,
+      "label": "Return",
+      "cue": "Keep both heels down as your hips return to the low position.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -55,
+        "hip_flexion_L": 68.18,
+        "hip_flexion_R": 68.18,
+        "knee_flexion_L": 110.91,
+        "knee_flexion_R": 110.91,
+        "ankle_dorsiflexion_L": -12.27,
+        "ankle_dorsiflexion_R": -12.27,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 20,
+        "head_flexion": 6,
+        "shoulder_flexion_L": 5,
+        "shoulder_flexion_R": 5,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 107,
+        "elbow_flexion_R": 107,
+        "shoulder_external_rotation_L": -34,
+        "shoulder_external_rotation_R": -34,
+        "hand_fist_L": 74,
+        "hand_fist_R": 74
+      }
+    }
+  ]
+}
