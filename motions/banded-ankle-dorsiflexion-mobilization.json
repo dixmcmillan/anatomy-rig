@@ -1,0 +1,222 @@
+{
+  "id": "banded-ankle-dorsiflexion-mobilization",
+  "name": "Banded Ankle Dorsiflexion Mobilization",
+  "description": "Half kneel with the right foot flat in front and the left knee down. Anchor the band low behind you. Fit it across the front of the ankle just below the ankle bones. The band pulls back as the shin travels forward. After the rock, move closer to the anchor to slacken the band before stepping out.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "category": "mobility",
+  "difficulty": "foundational",
+  "equipment": [
+    "resistance_band",
+    "pole",
+    "floor"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "tags": [
+    "ankle-mobilization",
+    "dorsiflexion",
+    "posterior-glide",
+    "half-kneeling",
+    "ankle-detail"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": []
+  },
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_R"
+  ],
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        -0.16,
+        0.386,
+        0
+      ],
+      "size_m": [
+        0.048,
+        0.048,
+        0.076
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "ankle_glide_to_pole_R"
+    }
+  ],
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Rest the left knee down. Set the band low across the right ankle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_R": 92.64,
+        "knee_flexion_R": 97.62,
+        "ankle_dorsiflexion_R": 4.98,
+        "hip_flexion_L": -6.01,
+        "knee_flexion_L": 89.82,
+        "ankle_dorsiflexion_L": -48,
+        "hip_abduction_R": 6.61,
+        "hip_abduction_L": 6.49,
+        "shoulder_flexion_R": 5,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_R": 7,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_R": 109,
+        "elbow_flexion_L": 109,
+        "shoulder_external_rotation_R": -36,
+        "shoulder_external_rotation_L": -36,
+        "hand_grip_R": 39,
+        "hand_grip_L": 39,
+        "hip_external_rotation_L": 0.02
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1,
+      "label": "Rock forward",
+      "cue": "Shift forward over the right foot. Keep the knee in line with the toes.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_R": 92.64,
+        "knee_flexion_R": 97.62,
+        "ankle_dorsiflexion_R": 4.98,
+        "hip_flexion_L": -6.01,
+        "knee_flexion_L": 89.82,
+        "ankle_dorsiflexion_L": -48,
+        "hip_abduction_R": 6.61,
+        "hip_abduction_L": 6.49,
+        "shoulder_flexion_R": 5,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_R": 7,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_R": 109,
+        "elbow_flexion_L": 109,
+        "shoulder_external_rotation_R": -36,
+        "shoulder_external_rotation_L": -36,
+        "hand_grip_R": 39,
+        "hand_grip_L": 39,
+        "hip_external_rotation_L": 0.02
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Pause",
+      "cue": "Keep the heel down as the band draws the ankle back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_R": 92.77,
+        "knee_flexion_R": 109.68,
+        "ankle_dorsiflexion_R": 16.91,
+        "hip_flexion_L": -17,
+        "knee_flexion_L": 78.9,
+        "ankle_dorsiflexion_L": -48,
+        "hip_abduction_R": 8.38,
+        "hip_abduction_L": 6.49,
+        "shoulder_flexion_R": 5,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_R": 7,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_R": 109,
+        "elbow_flexion_L": 109,
+        "shoulder_external_rotation_R": -36,
+        "shoulder_external_rotation_L": -36,
+        "hand_grip_R": 39,
+        "hand_grip_L": 39,
+        "hip_external_rotation_L": 1.28
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Rock back",
+      "cue": "Ease the knee back over the heel without lifting the toes.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_R": 92.77,
+        "knee_flexion_R": 109.68,
+        "ankle_dorsiflexion_R": 16.91,
+        "hip_flexion_L": -17,
+        "knee_flexion_L": 78.9,
+        "ankle_dorsiflexion_L": -48,
+        "hip_abduction_R": 8.38,
+        "hip_abduction_L": 6.49,
+        "shoulder_flexion_R": 5,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_R": 7,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_R": 109,
+        "elbow_flexion_L": 109,
+        "shoulder_external_rotation_R": -36,
+        "shoulder_external_rotation_L": -36,
+        "hand_grip_R": 39,
+        "hand_grip_L": 39,
+        "hip_external_rotation_L": 1.28
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Shift toward the anchor to slacken the band before stepping out.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_R": 92.64,
+        "knee_flexion_R": 97.62,
+        "ankle_dorsiflexion_R": 4.98,
+        "hip_flexion_L": -6.01,
+        "knee_flexion_L": 89.82,
+        "ankle_dorsiflexion_L": -48,
+        "hip_abduction_R": 6.61,
+        "hip_abduction_L": 6.49,
+        "shoulder_flexion_R": 5,
+        "shoulder_flexion_L": 5,
+        "shoulder_abduction_R": 7,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_R": 109,
+        "elbow_flexion_L": 109,
+        "shoulder_external_rotation_R": -36,
+        "shoulder_external_rotation_L": -36,
+        "hand_grip_R": 39,
+        "hand_grip_L": 39,
+        "hip_external_rotation_L": 0.02
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}
