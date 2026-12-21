@@ -189,8 +189,17 @@ const filler = new Set(("i im id whats what best like want need looking for to f
 
 function anchorFor(text: string, entries: Entry[]) {
   const words = " " + text + " ";
-  const exact = entries.filter(e => words.includes(" " + e.title + " ") || words.includes(" " + e.slug + " "));
-  const match = exact.sort((a, b) => b.title.length - a.title.length)[0];
+  // Rank only the words that matched. A long display title can have a short slug like "push up".
+  let match: Entry | undefined;
+  let longest = 0;
+  for (const entry of entries) {
+    for (const name of [entry.title, entry.slug]) {
+      if (name.length > longest && words.includes(" " + name + " ")) {
+        match = entry;
+        longest = name.length;
+      }
+    }
+  }
   if (match) return match;
   const common: Record<string, string> = {
     squat: "bodyweight-squat", bridge: "glute-bridge", "hip airplane": "single-leg-hip-airplane",
@@ -276,7 +285,8 @@ function relevance(entry: Entry, words: string[], exact: string) {
   let score = entry.title.includes(phrase) ? 20 : 0;
   if (entry.title === phrase || entry.slug === phrase) score += 50;
   for (const word of words) {
-    const area = areas.get(word);
+    // In "forearm plank", forearm describes the support rather than a training target.
+    const area = word === "forearm" && words.includes("plank") ? undefined : areas.get(word);
     const goal = goals.get(word);
     if (area && !entry.areas.has(area) && (words.length > 1 || !entry.title.includes(word))) return -1;
     if (goal && !entry.goals.has(goal) && (words.length > 1 || !entry.title.includes(word))) return -1;
