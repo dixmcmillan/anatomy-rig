@@ -266,6 +266,9 @@ pair("wall-supported-side-to-side-leg-swing", "suspension-leg-swing", "Compare a
 pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as part of a floor transition.");
 pair("oblique-sit-with-reach", "tripod-weight-transfer", "Compare a free-arm reach from a supported sit with one from a kneeling lunge.");
 pair("side-lying-shoulder-clock", "standing-scapular-cars", "Circle the upper shoulder on your side, then both shoulders in standing.");
+pair("side-lying-shoulder-clock", "side-lying-open-book", "Compare circling the shoulder blade with turning the rib cage over stacked knees.");
+pair("side-lying-open-book", "lower-trunk-rotations", "Compare turning the ribs over still knees with rolling the knees under still shoulders.");
+pair("quadruped-arm-reach", "quadruped-thread-the-needle", "Reach forward with a level chest, then turn the chest to reach under the other arm.");
 pair("prone-chest-lift", "bent-knee-curl-up", "Pair trunk extension with trunk flexion.");
 pair("bent-knee-curl-up", "modified-curl-up", "Compare reaching past the hips with keeping both hands under the low back.");
 pair("prone-chest-lift", "prone-press-up", "Compare lifting the chest with the back muscles and pressing up through the hands.");
@@ -274,6 +277,8 @@ pair("kneeling-forearm-plank", "kneeling-side-bridge", "Support the trunk on bot
 pair("assisted-double-knee-to-chest", "single-knee-to-chest", "Compare drawing in both knees with holding one knee while the other foot stays down.");
 pair("assisted-double-knee-to-chest", "double-knee-fold", "Compare guiding the knees with the hands and lifting both legs with the arms on the floor.");
 pair("single-knee-to-chest", "supine-heel-slide", "Compare bending the knee with the heel supported and drawing the thigh toward the chest.");
+pair("single-knee-to-chest", "supine-figure-four-stretch", "Compare drawing in one knee with lifting both legs while the ankle rests across the opposite thigh.");
+pair("bent-knee-fallout", "supine-figure-four-stretch", "Compare opening the knee with the foot on the floor and with the ankle across the other thigh.");
 pair("prone-femoral-nerve-glide", "supine-sciatic-knee-glide", "Compare front and back leg glide patterns.");
 pair("seated-dowel-front-raise", "seated-dowel-extension", "Move the dowel in front of and behind the body.");
 pair("seated-rotation-with-shrug", "seated-scapular-depression", "Compare lifting and lowering the shoulder girdle.");
@@ -290,6 +295,8 @@ pair("reverse-crunch", "prone-chest-lift", "Compare trunk flexion with a prone l
 pair("cat-cow", "bird-dog", "Compare moving the spine with keeping it steady on all fours.");
 pair("shoulder-car", "standing-scapular-cars", "Explore shoulder and shoulder blade circles separately.");
 pair("half-kneeling-adductor-stretch", "bear-sit-hip-abduction-pails-rails", "Pair an inner thigh stretch with active hip abduction.");
+pair("half-kneeling-adductor-stretch", "straight-leg-adductor-rock-back", "Compare shifting toward a bent knee with rocking back beside a straight leg.");
+prepare("quadruped-rock-back", "straight-leg-adductor-rock-back", "Practice rocking over both knees before extending one leg to the side.");
 pair("eccentric-dumbbell-curl", "slow-dumbbell-triceps-kickback", "Pair bending and straightening the elbow with slow lowering.");
 pair("standing-hip-abduction-hold", "wall-hip-abduction-press", "Compare holding the leg out in space with pressing the raised knee into a wall.");
 pair("standing-hip-hitch", "balancing-hip-dip", "Compare tilting the pelvis over a steady knee with bending the stance knee.");
@@ -350,7 +357,7 @@ alternatives("Trunk flexion", "balance-dome-myotatic-crunch", "bent-knee-curl-up
 alternatives("Trunk flexion with rotation", "knees-up-cross-crunch", "thoracic-twist-crunch");
 alternatives("Side bends", "bench-braced-side-bend", "half-kneeling-side-bend", "incline-roman-chair-side-bend", "single-leg-side-bend-and-reach");
 alternatives("Spinal articulation", "bench-braced-cat-cow", "cat-cow", "kneeling-downdog-roll-up", "lumbar-cat-stretch", "lumbar-locked-thoracic-segmentation", "segmental-spinal-roll-down", "thoracic-spine-mobility");
-alternatives("Thoracic rotation", "bench-thoracic-rotation-pails-rails", "half-kneeling-ball-twist-press", "half-kneeling-dowel-paddle", "kneeling-ball-thoracic-cars", "standing-thoracic-cars", "supine-cross-body-reach");
+alternatives("Thoracic rotation", "bench-thoracic-rotation-pails-rails", "half-kneeling-ball-twist-press", "half-kneeling-dowel-paddle", "kneeling-ball-thoracic-cars", "quadruped-thread-the-needle", "side-lying-open-book", "standing-thoracic-cars", "supine-cross-body-reach");
 alternatives("Overhead mobility", "bench-prayer-stretch", "bench-shoulder-flexion-pails-rails", "dowel-shoulder-passthrough", "kneeling-overhead-lift-off", "quadruped-bench-shoulder-stretch", "standing-assisted-dowel-flexion", "standing-stick-thoracic-opener", "wall-angels", "wall-slide", "forearm-wall-slide");
 alternatives("Shoulder circles", "bent-arm-shoulder-car", "bilateral-shoulder-cars", "prone-ball-shoulder-car", "shoulder-car", "wall-shoulder-cars");
 alternatives("Shoulder axial rotation", "overhead-shoulder-axial-rotation", "seated-upright-shoulder-rotation", "shoulder-axial-rotation-in-extension");
