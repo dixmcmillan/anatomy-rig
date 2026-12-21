@@ -41,6 +41,8 @@ progress("glute-bridge", "banded-glute-bridge", "Press outward against a thigh b
 progress("banded-glute-bridge", "balance-platform-band-bridge", "Move the feet to a tilting platform.", "Return both feet to the floor.");
 progress("long-lever-heel-bridge", "hamstring-bridge-walkout", "Walk the heels out and back while holding the bridge.", "Keep both heels in place during the bridge.");
 progress("bridge-march", "bench-bridge-march", "Support the upper back on a bench during the march.", "Return the upper back to the floor.");
+progress("glute-bridge", "hip-thrust", "Support your upper back on a bench for a longer hip lift.", "Rest your back on the floor for a shorter lift.");
+progress("hip-thrust", "bench-bridge-march", "Hold the hips up and lift one foot.", "Keep both feet planted as you lift and lower the hips.");
 progress("hand-supported-mini-squat", "mini-squat", "Keep the shallow knee bend and free both hands.", "Hold a pole with one hand for balance.");
 progress("mini-squat", "bodyweight-squat", "Move through a deeper two-leg squat.", "Shorten the squat while keeping both feet down.");
 progress("mini-squat", "single-leg-mini-squat", "Keep the shallow range and balance on one leg.", "Use two legs for the shallow squat.");
@@ -49,6 +51,7 @@ progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on
 progress("adductor-twist-squat", "banded-twist-squat", "Add outward band tension during the turn.", "Take off the band.");
 progress("split-squat", "bulgarian-split-squat", "Elevate the back foot on a bench.", "Return the back foot to the floor.");
 progress("split-squat", "dumbbell-split-squat-slow-lowering", "Add dumbbells and control a slow descent.", "Use an unloaded split stance.");
+progress("split-squat", "reverse-lunge", "Step back and return to standing between lunges.", "Keep both feet in a fixed split stance.");
 progress("two-pole-single-leg-hip-opener", "single-leg-hip-airplane", "Remove pole support during the hinged rotation.", "Use two poles for balance.");
 progress("kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "Add a kettlebell to the staggered hinge.", "Remove the kettlebell.");
 progress("semi-tandem-stance", "quiet-tandem-stance", "Step into a full heel-to-toe stance.", "Place the rear toes beside the front instep.");
@@ -371,11 +374,11 @@ alternatives("Scapular circles", "head-tilt-shoulder-roll", "quadruped-scapular-
 alternatives("Shoulder blade retraction", "band-pull-apart", "scapular-retraction-pails-rails", "standing-low-scapular-set");
 alternatives("Scapular protraction", "one-arm-kneeling-scapular-push-up", "quadruped-scapular-push-up", "scapular-protraction-pails-rails", "supine-serratus-punch");
 alternatives("Pulling from overhead", "pull-up", "suspension-lat-pull", "suspension-single-arm-lat-pull");
-alternatives("Horizontal row", "bench-supported-kettlebell-row", "half-kneeling-anti-rotation-row", "single-arm-dumbbell-row", "split-stance-horizontal-band-row", "split-stance-lateral-band-row", "split-stance-row-to-high-abduction", "trx-suspension-row");
+alternatives("Horizontal row", "bench-supported-kettlebell-row", "dumbbell-bent-over-row", "half-kneeling-anti-rotation-row", "single-arm-dumbbell-row", "split-stance-horizontal-band-row", "split-stance-lateral-band-row", "split-stance-row-to-high-abduction", "trx-suspension-row");
 alternatives("Fly variations", "floor-half-angel-fly", "single-arm-floor-fly", "suspension-iron-angels", "suspension-lunge-fly");
 alternatives("Overhead pressing", "half-kneeling-single-arm-dumbbell-press", "overhead-press");
 alternatives("Pullover", "heel-supported-dumbbell-pullover", "single-arm-pullover-hold");
-alternatives("Horizontal pressing", "double-push-up", "floor-press-hover-abduction", "floor-press-hover", "push-up", "single-arm-floor-press", "suspension-overhead-push-up", "wide-to-supinated-floor-press");
+alternatives("Horizontal pressing", "double-push-up", "dumbbell-bench-press", "floor-press-hover-abduction", "floor-press-hover", "push-up", "single-arm-floor-press", "suspension-overhead-push-up", "wide-to-supinated-floor-press");
 alternatives("Anti-rotation", "half-kneeling-anti-rotation-row", "half-kneeling-band-press-hold", "standing-single-arm-anti-rotation-press");
 alternatives("Plank stability", "balance-platform-plank-tilt", "balance-platform-push-up-hold", "kneeling-forearm-plank", "slider-mountain-climbers");
 alternatives("Quadruped stability", "bird-dog", "crawl-in-place", "loaded-bird-dog", "quadruped-arm-reach", "quadruped-hip-sweep", "quadruped-knee-to-elbow", "quadruped-leg-extension");

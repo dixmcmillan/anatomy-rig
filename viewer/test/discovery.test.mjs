@@ -49,6 +49,21 @@ test("exact names rank first, including both floor and bench entries that share 
   }
 });
 
+test("strength searches distinguish the step, bench and two-dumbbell variations", () => {
+  for (const [query, id] of [
+    ["reverse lunge", "reverse-lunge"],
+    ["step-back lunge", "reverse-lunge"],
+    ["hip thrust", "hip-thrust"],
+    ["bilateral hip thrust", "hip-thrust"],
+    ["dumbbell bench press", "dumbbell-bench-press"],
+    ["flat bench press", "dumbbell-bench-press"],
+    ["bent-over row", "dumbbell-bent-over-row"],
+    ["two dumbbell row", "dumbbell-bent-over-row"],
+  ]) assert.equal(ids(find(query))[0], id, query);
+  assert.ok(!ids(find("hip thrust", { equipment: "none" })).includes("hip-thrust"));
+  assert.ok(!ids(find("row", { equipment: "bench" })).includes("dumbbell-bent-over-row"));
+});
+
 test("muscle search groups both sides once and makes secondary matches opt-in", () => {
   const primary = ids(find("glute med"));
   const all = ids(find("gluteus medius", {}, true));
@@ -180,7 +195,7 @@ test("calisthenics includes supported push-ups and both full plank variations", 
 
 test("progressions name a specific change and never fall back to generic difficulty", () => {
   const choices = find("What's a natural progression of a glute bridge?");
-  assert.deepEqual(ids(choices).sort(), ["banded-glute-bridge", "bridge-march"]);
+  assert.deepEqual(ids(choices).sort(), ["banded-glute-bridge", "bridge-march", "hip-thrust"]);
   assert.ok(choices.results.every(r => r.reason.startsWith("Progression")));
   assert.deepEqual(ids(find("what's easier than a hip airplane?")).sort(),
     ["single-leg-romanian-deadlift", "two-pole-single-leg-hip-opener"]);
