@@ -1,0 +1,269 @@
+{
+  "id": "foam-roller-banded-hip-traction",
+  "name": "Foam Roller Banded Hip Traction",
+  "description": "Lie on your back with the left foot planted. Rest the back of the right thigh on a foam roller. Loop the band around the right ankle. The raised anchor beyond the foot draws the leg away from the hip.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "category": "mobility",
+  "difficulty": "foundational",
+  "equipment": [
+    "resistance_band",
+    "foam_roller",
+    "pole",
+    "floor"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "tags": [
+    "hip-traction",
+    "long-axis",
+    "hip-distraction",
+    "ankle-cuff",
+    "bent-knee",
+    "heel-raised",
+    "ankle-detail"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "top"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": []
+  },
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L"
+  ],
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        -0.185,
+        -1.43,
+        0
+      ],
+      "size_m": [
+        0.048,
+        0.048,
+        0.414
+      ]
+    },
+    {
+      "id": "roller",
+      "kind": "foam_roller",
+      "position_m": [
+        -0.214,
+        -0.315,
+        0
+      ],
+      "size_m": [
+        0.45,
+        0.12,
+        0.12
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "ankle_to_pole_R"
+    }
+  ],
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Support the right thigh above the knee. Keep the heel off the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 17.43,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1,
+      "label": "Take up slack",
+      "cue": "Press through the left foot and slide slightly toward your head.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 17.43,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Rest",
+      "cue": "Relax the right leg as the band pulls lengthwise away from the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 38.6,
+        "hip_flexion_R": 13.28,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 91.55,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": -37.06,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Release",
+      "cue": "Slide back toward the anchor to ease the pull.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 38.6,
+        "hip_flexion_R": 13.28,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 91.55,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": -37.06,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Keep the thigh on the roller as the band slackens.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 42.44,
+        "hip_flexion_R": 17.43,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": 0,
+        "knee_flexion_L": 100.95,
+        "knee_flexion_R": 12,
+        "ankle_dorsiflexion_L": -31.49,
+        "ankle_dorsiflexion_R": -6,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -18,
+        "shoulder_flexion_R": -18,
+        "elbow_flexion_L": 2,
+        "elbow_flexion_R": 2,
+        "forearm_pronation_L": 76,
+        "forearm_pronation_R": 76,
+        "neck_flexion": -11,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "wrist_flexion_L": -8,
+        "wrist_flexion_R": -8,
+        "thumb_cmc_flexion_L": -17,
+        "thumb_cmc_flexion_R": -17,
+        "tibial_external_rotation_R": 0,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "id": "seated-knee-traction",
+  "name": "Seated Knee Traction with Ankle Weight",
+  "description": "Sit on a high bench with the right thigh supported and the knee just past the edge. A cuff above the right ankle hangs straight down as the lower leg relaxes. Rest the left foot on a step.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "category": "mobility",
+  "difficulty": "foundational",
+  "equipment": [
+    "ankle_weight",
+    "bench",
+    "step"
+  ],
+  "focus": [
+    "knee"
+  ],
+  "tags": [
+    "knee-traction",
+    "ankle-cuff",
+    "passive",
+    "supported",
+    "ankle-detail"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [],
+    "secondary": []
+  },
+  "ground_contact": "none",
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bench",
+      "contact": "sit",
+      "offset_m": [
+        0,
+        -0.02,
+        0
+      ]
+    },
+    {
+      "effector": "foot_L",
+      "surface": "step",
+      "contact": "sole",
+      "offset_m": [
+        0,
+        0.065,
+        0
+      ]
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "bench",
+      "kind": "bench",
+      "position_m": [
+        0,
+        -0.052,
+        0
+      ],
+      "size_m": [
+        0.53,
+        0.54,
+        0.58
+      ]
+    },
+    {
+      "id": "step",
+      "kind": "box",
+      "position_m": [
+        0.132,
+        -0.514,
+        0
+      ],
+      "size_m": [
+        0.2,
+        0.34,
+        0.16
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "ankle_weight",
+      "attach": "ankle_R"
+    }
+  ],
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Sit tall with the cuff above the right ankle and the foot clear.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 83,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 83,
+        "knee_flexion_R": 66,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": -17,
+        "ankle_dorsiflexion_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1,
+      "label": "Let go",
+      "cue": "Let the shin settle under the knee without swinging.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 83,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 83,
+        "knee_flexion_R": 66,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": -17,
+        "ankle_dorsiflexion_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Hang",
+      "cue": "Rest the thigh on the bench. Let the weight hang straight down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 83,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 83,
+        "knee_flexion_R": 83,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": -9,
+        "ankle_dorsiflexion_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Release",
+      "cue": "Ease the foot forward. Support the leg before removing the cuff.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 83,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 83,
+        "knee_flexion_R": 83,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": -9,
+        "ankle_dorsiflexion_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reset",
+      "cue": "Keep the thigh supported.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 83,
+        "hip_flexion_R": 83,
+        "hip_abduction_L": 2,
+        "hip_abduction_R": 2,
+        "knee_flexion_L": 83,
+        "knee_flexion_R": 66,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13,
+        "shoulder_flexion_R": 13,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 19,
+        "elbow_flexion_R": 19,
+        "hand_grip_L": 15,
+        "hand_grip_R": 15,
+        "ankle_dorsiflexion_R": -17,
+        "ankle_dorsiflexion_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}

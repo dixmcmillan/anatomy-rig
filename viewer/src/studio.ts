@@ -325,7 +325,7 @@ const SAME_ARM_FORBIDDEN_TARGETS: Record<"L" | "R", Set<SelfPinTarget>> = {
 };
 
 const APPARATUS_ID_RE = /^[a-z0-9_-]+$/;
-const VALID_APPARATUS_KINDS = new Set<ApparatusKind>(["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform"]);
+const VALID_APPARATUS_KINDS = new Set<ApparatusKind>(["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"]);
 const VALID_SURFACE_PIN_EFFECTORS = new Set<SurfacePinEffector>([
   "sit_bones",
   "foot_L",
@@ -350,7 +350,7 @@ const VALID_SURFACE_PIN_CONTACTS = new Set<SurfacePinContact>([
   "sit",
 ]);
 
-const APPARATUS_KINDS: ApparatusKind[] = ["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform"];
+const APPARATUS_KINDS: ApparatusKind[] = ["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"];
 const APPARATUS_KIND_LABELS: Record<ApparatusKind, string> = {
   bench: "Bench",
   box: "Box",
@@ -360,6 +360,7 @@ const APPARATUS_KIND_LABELS: Record<ApparatusKind, string> = {
   yoga_block: "Yoga Block",
   stability_ball: "Stability Ball",
   balance_dome: "Balance Dome",
+  foam_roller: "Foam Roller",
   balance_platform: "Balance Dome (Flat Side Up)",
   pole: "Pole / Dowel",
 };
@@ -375,6 +376,7 @@ const APPARATUS_SOLVER_DEFAULTS: Record<
   yoga_block: { size_m: [0.23, 0.15, 0.09], position_m: [0, 0, 0] },
   stability_ball: { size_m: [0.6, 0.6, 0.6], position_m: [0, 0, 0] },
   balance_dome: { size_m: [0.62, 0.62, 0.23], position_m: [0, 0, 0] },
+  foam_roller: { size_m: [0.45, 0.12, 0.12], position_m: [0, 0, 0] },
   balance_platform: { size_m: [0.62, 0.62, 0.23], position_m: [0, 0, 0] },
   pole: { size_m: [0.028, 0.028, 1.5], position_m: [0, -0.35, 0] },
 };
@@ -390,6 +392,7 @@ const APPARATUS_NEW_DEFAULTS: Record<
   yoga_block: { size_m: [0.23, 0.15, 0.09], position_m: [0, -0.35, 0] },
   stability_ball: { size_m: [0.6, 0.6, 0.6], position_m: [0, 0, 0] },
   balance_dome: { size_m: [0.62, 0.62, 0.23], position_m: [0, 0, 0] },
+  foam_roller: { size_m: [0.45, 0.12, 0.12], position_m: [0, 0, 0] },
   balance_platform: { size_m: [0.62, 0.62, 0.23], position_m: [0, 0, 0] },
   pole: { size_m: [0.028, 0.028, 1.5], position_m: [0, -0.45, 0] },
 };
@@ -442,6 +445,8 @@ const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
   wrist_to_pole_L: "Left Wrist Cuff to Pole",
   foot_over_shoulder_R: "Right Foot over Right Shoulder to Left Hand",
   foot_over_shoulder_L: "Left Foot over Left Shoulder to Right Hand",
+  ankle_glide_to_pole_R: "Right Ankle Glide to Rear Pole",
+  ankle_glide_to_pole_L: "Left Ankle Glide to Rear Pole",
   ankle_to_pole_R: "Right Ankle Cuff to Pole",
   ankle_to_pole_L: "Left Ankle Cuff to Pole",
   forefoot_to_pole_R: "Right Forefoot to Pole",

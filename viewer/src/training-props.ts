@@ -1,6 +1,6 @@
 import { fitShoulderBand, fitWristBand, shoulderBand, wristBand } from "./traction-props.js";
 import * as THREE from "three";
-import { createAnkleProp, updateAnkleProp } from "./ankle-props.js";
+import { ankleGlideBand, createAnkleProp, fitAnkleGlideBand, updateAnkleProp } from "./ankle-props.js";
 import { requiresBandPole, type AccessorySpec, type ApparatusSpec, type MotionPhase } from "./registry.js";
 
 const up = new THREE.Vector3(0, 1, 0);
@@ -196,6 +196,7 @@ export function createTrainingProp(spec: AccessorySpec): THREE.Object3D[] {
   if (spec.kind === "ankle_weight" || spec.attach.startsWith("ankle_to_pole_")) {
     return createAnkleProp(spec.kind === "ankle_weight");
   }
+  if (spec.attach.startsWith("ankle_glide_to_pole_")) return ankleGlideBand();
   if (spec.attach.startsWith("wrist_to_pole_")) return wristBand();
   if (spec.attach.startsWith("foot_over_shoulder_")) return shoulderBand();
   if (spec.attach === "behind_shins") return [shinStrap(), shinStrap()];
@@ -254,6 +255,8 @@ export function updateTrainingProp(
     const tie = new THREE.Vector3(x, z + (anchor.size_m?.[2] ?? 1.5) - 0.024, -y);
     if (spec.attach.startsWith("ankle_to_pole_")) {
       updateAnkleProp(objs, root, side, tie);
+    } else if (spec.attach.startsWith("ankle_glide_to_pole_")) {
+      fitAnkleGlideBand(objs, root, side, tie);
     } else if (spec.attach.startsWith("wrist_to_pole_")) {
       fitWristBand(objs, root, side, tie);
     } else if (spec.attach === "behind_shins") {

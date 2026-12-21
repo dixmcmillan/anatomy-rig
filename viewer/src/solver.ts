@@ -1640,6 +1640,7 @@ export class RigSolver {
     yoga_block: { size: [0.23, 0.15, 0.09], pos: [0, 0, 0] },
     stability_ball: { size: [0.6, 0.6, 0.6], pos: [0, 0, 0] },
     balance_dome: { size: [0.62, 0.62, 0.23], pos: [0, 0, 0] },
+    foam_roller: { size: [0.45, 0.12, 0.12], pos: [0, 0, 0] },
     balance_platform: { size: [0.62, 0.62, 0.23], pos: [0, 0, 0] },
     pole: { size: [0.028, 0.028, 1.5], pos: [0, -0.35, 0] },
   };

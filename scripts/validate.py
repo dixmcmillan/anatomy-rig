@@ -128,7 +128,7 @@ def validate_rig_schema(rig: dict) -> list[str]:
 VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor", "hands_and_feet"}
 VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
 APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
-VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform"}
+VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"}
 VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg"}
 VALID_ACCESSORY_KEYS = {"kind", "attach"}
 VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
@@ -143,7 +143,7 @@ VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "ankle_weight": {"ankle_R", "ankle_L"},
     "resistance_band": {
         "hand_R", "hand_L", "between_hands", "between_toes", "toe_R", "toe_L",
-        "ankle_to_pole_R", "ankle_to_pole_L",
+        "ankle_to_pole_R", "ankle_to_pole_L", "ankle_glide_to_pole_R", "ankle_glide_to_pole_L",
         "wrist_to_pole_R", "wrist_to_pole_L", "foot_over_shoulder_R", "foot_over_shoulder_L",
         "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L",
         "between_forefeet", "behind_shins",
@@ -488,7 +488,7 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                 )
                 continue
             if attach in {
-                "ankle_to_pole_L", "ankle_to_pole_R", "wrist_to_pole_L", "wrist_to_pole_R",
+                "ankle_to_pole_L", "ankle_to_pole_R", "ankle_glide_to_pole_L", "ankle_glide_to_pole_R", "wrist_to_pole_L", "wrist_to_pole_R",
                 "forefoot_to_pole_L", "forefoot_to_pole_R", "behind_shins",
                 "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",
             }:

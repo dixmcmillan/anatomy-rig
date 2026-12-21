@@ -69,3 +69,58 @@ export function updateAnkleProp(
   cue.position.lerpVectors(start, tie, 0.62);
   cue.quaternion.copy(band.quaternion);
 }
+
+// Upper and lower edges of a flat loop over the instep, in millimetres
+// from the ankle. The two tails pass either side of the heel to a low tie.
+const instep = [
+  // medial/forward at +5 mm, medial/forward at -12 mm
+  [-38, -75, -40, -75], [-33, -8, -34, 7], [-28, 10, -26, 36],
+  [-19, 24, -14, 56], [-7, 36, -7, 62], [4, 41, 4, 69],
+  [11, 42, 11, 69], [14, 41, 16, 68], [20, 35, 22, 64],
+  [26, 25, 27, 56], [34, -5, 36, 25], [39, -75, 42, -75],
+];
+
+export function ankleGlideBand(): THREE.Mesh[] {
+  const strap = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1, 1, instep.length + 1),
+    new THREE.MeshStandardMaterial({ color: 0x117f99, side: THREE.DoubleSide, roughness: 0.65 })
+  );
+  return [strap, directionCue()];
+}
+
+export function fitAnkleGlideBand(
+  [strap, cue]: THREE.Object3D[], root: THREE.Object3D, side: "L" | "R", tie: THREE.Vector3
+): void {
+  const heel = root.getObjectByName("hindfoot_" + side);
+  const ball = root.getObjectByName("forefoot_" + side);
+  if (!heel || !ball) return;
+  // The loop follows the planted foot while the tibia rocks forward over it.
+  const origin = heel.getWorldPosition(new THREE.Vector3());
+  const forward = ball.getWorldPosition(new THREE.Vector3()).sub(origin);
+  forward.y = 0;
+  forward.normalize();
+  const across = up.clone().cross(forward).multiplyScalar(side === "R" ? 1 : -1);
+  const geometry = (strap as THREE.Mesh).geometry;
+  const vertices = geometry.attributes.position;
+  const point = new THREE.Vector3();
+  let index = 0;
+  function edge(x: number, y: number, z: number) {
+    point.copy(origin).addScaledVector(across, x / 1000).addScaledVector(forward, z / 1000);
+    vertices.setXYZ(index++, point.x, point.y + y / 1000, point.z);
+  }
+  function anchor() {
+    vertices.setXYZ(index++, tie.x, tie.y + 0.01, tie.z);
+    vertices.setXYZ(index++, tie.x, tie.y - 0.01, tie.z);
+  }
+  anchor();
+  for (const [x1, z1, x2, z2] of instep) {
+    edge(x1, 5, z1);
+    edge(x2, -12, z2);
+  }
+  anchor();
+  vertices.needsUpdate = true;
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+  cue.position.lerpVectors(origin, tie, 0.5).addScaledVector(up, 0.062);
+  cue.quaternion.setFromUnitVectors(up, tie.clone().sub(origin).normalize());
+}

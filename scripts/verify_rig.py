@@ -1834,7 +1834,7 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
         src = json.loads((motions_dir / f"{mid}.json").read_text(encoding="utf-8"))
         apps = src.get("apparatus", [])
         accs = src.get("accessories", [])
-        check_apps = [a for a in apps if a.get("kind") in ("box", "bench", "yoga_block", "pole")]
+        check_apps = [a for a in apps if a.get("kind") in ("box", "bench", "yoga_block", "pole", "foam_roller")]
         check_accs = [
             a
             for a in accs
@@ -1855,7 +1855,8 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
         for app in check_apps:
             kind = app["kind"]
             px, py, pz = app.get("position_m", [0.0, 0.0, 0.0])
-            sx, sy, sz = app.get("size_m", [0.4, 0.4, 0.4])
+            default_size = [0.45, 0.12, 0.12] if kind == "foam_roller" else [0.4, 0.4, 0.4]
+            sx, sy, sz = app.get("size_m", default_size)
             yaw = math.radians(float(app.get("yaw_deg", 0.0)))
             x_ax = Vector((math.cos(yaw), math.sin(yaw), 0.0))
             y_ax = Vector((-math.sin(yaw), math.cos(yaw), 0.0))
@@ -1888,6 +1889,12 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
                     pc = Vector((px, py, pz + 0.5 * frame_h)) + y_ax * (sgn * sy * 0.34)
                     post_bvh = _bvh_box(pc, x_ax, y_ax, z_ax, 0.044, 0.044, max(0.01, frame_h - 0.008))
                     app_bvhs.append((f"{app['id']}(bench_post)", post_bvh, False))
+            elif kind == "foam_roller":
+                center = Vector((px, py, pz + sz / 2))
+                end = x_ax * max(0.001, sx / 2 - 0.004)
+                radius = max(0.001, min(sy, sz) / 2 - 0.004)
+                bvh = _bvh_cylinder(center - end, center + end, radius, segments=48)
+                app_bvhs.append((f"{app['id']}(foam_roller)", bvh, False))
             elif kind == "pole":
                 rad = max(0.008, max(sx, sy) * 0.5 - 0.002)
                 bvh = _bvh_cylinder(Vector((px, py, pz)), Vector((px, py, pz + sz)), rad)

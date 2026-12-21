@@ -1123,6 +1123,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         yoga_block: { size: [0.23, 0.15, 0.09], pos: [0, 0, 0] },
         stability_ball: { size: [0.6, 0.6, 0.6], pos: [0, 0, 0] },
         balance_dome: { size: [0.62, 0.62, 0.23], pos: [0, 0, 0] },
+        foam_roller: { size: [0.45, 0.12, 0.12], pos: [0, 0, 0] },
         balance_platform: { size: [0.62, 0.62, 0.23], pos: [0, 0, 0] },
         pole: { size: [0.028, 0.028, 1.5], pos: [0, -0.35, 0] },
       };
@@ -1156,6 +1157,18 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
         if (item.kind === "stability_ball" || item.kind === "balance_dome" || item.kind === "balance_platform") {
           addBallSupport(grp, item.kind, w, d, h);
+        } else if (item.kind === "foam_roller") {
+          // A hollow core and bevelled ends distinguish the roller from a bar.
+          const section = [[0.54, -0.5], [0.94, -0.5], [1, -0.487], [1, 0.487],
+            [0.94, 0.5], [0.54, 0.5], [0.54, -0.5]];
+          const roller = new THREE.Mesh(
+            new THREE.LatheGeometry(section.map(([r, y]) => new THREE.Vector2(r, y)), 64), boxMat
+          );
+          roller.rotation.z = Math.PI / 2;
+          roller.scale.set(h / 2, w, d / 2);
+          roller.position.y = h / 2;
+          roller.castShadow = roller.receiveShadow = true;
+          grp.add(roller);
         } else if (item.kind === "bench") {
           const padH = Math.min(0.065, h * 0.4);
           const pad = new THREE.Mesh(new THREE.BoxGeometry(w, padH, d), padMat);
@@ -1997,6 +2010,24 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (traction && preset === motion?.recommended_views[1]) {
       return fitPreset({ pos: traction.pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
     }
+    if (motion?.tags?.includes("ankle-detail") && (preset === "three_quarter" || preset === "side_right")) {
+      const detail = preset === "side_right";
+      let pos: [number, number, number] | undefined;
+      if (motion.apparatus?.some(a => a.kind === "foam_roller")) {
+        // Look past the bent knee to show the supported thigh and floating heel.
+        pos = detail ? [-1, 0.46, -0.28] : [-1, 0.78, -0.36];
+      } else if (motion.tags.includes("knee-traction")) {
+        pos = detail ? [-0.35, 0.16, 1] : [-0.55, 0.26, 1];
+      } else if (motion.tags.includes("posterior-glide")) {
+        // Look from behind on the step so the far foot stays clear of the band.
+        pos = motion.tags.includes("elevated-foot")
+          ? [-1, 0.44, -0.52] : [-1, 0.4, 0.55];
+      } else if (detail) {
+        const weighted = motion.accessories?.some(a => a.kind === "ankle_weight");
+        pos = weighted ? [-0.15, 0.18, 1] : [-1, 0.72, 0.34];
+      }
+      if (pos) return fitPreset({ pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     const cuff = motion && thighCuffSide(motion);
     if (motion && cuff) {
       // Look past the front knee or heels to see the cuff and its line of pull.
@@ -2026,12 +2057,6 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.currentMotion.tags?.includes("right-hand-detail")) {
       // Look slightly down onto the support to separate the resting fingertips.
       return fitPreset({ pos: [-0.25, 0.55, 1], target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
-    }
-    if (preset === "side_right" && this.currentMotion?.tags?.includes("ankle-detail")) {
-      const weighted = this.currentMotion.accessories?.some(a => a.kind === "ankle_weight");
-      // See the gap beside the step or look over the cuff along the band.
-      return fitPreset({ pos: weighted ? [-0.15, 0.18, 1] : [-1, 0.72, 0.34], target: [0, 0, 0] },
-        camera, this.getFramingPoints(preset), this.controls.minDistance);
     }
     const toePress = this.currentMotion?.tags?.includes("standing-hallux-press");
     if (toePress && preset === "front") {
