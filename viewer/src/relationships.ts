@@ -35,6 +35,7 @@ function alternatives(reason: string, ...family: string[]) {
 
 progress("long-arc-knee-extension", "banded-seated-knee-extension", "Add a low rear anchor to resist knee extension.", "Straighten the knee without the band.");
 progress("ankle-pump", "banded-ankle-plantarflexion", "Press the forefoot into a hand-held band.", "Practice pointing the foot without resistance.");
+progress("seated-tibialis-raise", "seated-banded-ankle-dorsiflexion", "Lift one forefoot against a low forward anchor.", "Practice lifting both forefeet without a band.");
 progress("long-lever-heel-bridge", "eccentric-slider-hamstring-curl", "Lengthen the legs slowly on sliders while bridging.", "Keep the heels still during the bridge.");
 progress("glute-bridge", "bridge-march", "Lift one foot while keeping the pelvis level.", "Keep both feet planted throughout the bridge.");
 progress("glute-bridge", "banded-glute-bridge", "Press outward against a thigh band as you lift.", "Remove the thigh band.");
@@ -183,6 +184,13 @@ pair("seated-knee-traction", "supported-standing-hip-traction", "Compare a suppo
 prepare("half-kneeling-ankle-rock", "banded-ankle-dorsiflexion-mobilization", "Practice the knee-forward rock with the heel planted before adding the low rear band.");
 prepare("half-kneeling-ankle-rock", "elevated-foot-banded-ankle-rock", "Practice tracking the knee over the toes on the floor before moving the lead foot to a step.");
 pair("banded-ankle-dorsiflexion-mobilization", "elevated-foot-banded-ankle-rock", "Compare the backward pull on the floor with a downward and backward pull on the step.");
+pair("seated-banded-ankle-dorsiflexion", "banded-ankle-dorsiflexion-mobilization", "Compare a forward pull on the moving forefoot with a rear pull at the planted ankle.");
+pair("seated-banded-ankle-dorsiflexion", "banded-ankle-plantarflexion", "Draw the foot toward the shin against a fixed band or press away against a hand-held band.");
+pair("seated-banded-ankle-inversion", "seated-banded-ankle-eversion", "Compare turning one sole inward against a side anchor with turning both soles outward against a loop.");
+prepare("standing-ankle-inversion-eversion", "seated-banded-ankle-inversion", "Practice turning the sole inward before adding resistance.");
+pair("half-kneeling-ankle-rock", "knee-to-wall-ankle-rock", "Compare the free rock with a wall target for the lead knee.");
+pair("knee-to-wall-ankle-rock", "bent-knee-wall-calf-stretch", "Move the front knee toward the wall or bend the back knee with its heel down.");
+pair("bent-knee-wall-calf-stretch", "bent-knee-soleus-raise", "Compare a heel-down stretch with raising the heels on bent knees.");
 prepare("half-kneeling-ankle-rock", "half-kneeling-ankle-dorsiflexion-pails-rails", "Explore the knee-forward ankle motion before adding isometric efforts.");
 prepare("shin-box-switch", "90-90-rear-hip-ir-lift-off", "Explore the seated hip positions before adding a lift-off.");
 prepare("quadruped-scapular-push-up", "double-push-up", "Practice pressing the floor away with the shoulder blades.");

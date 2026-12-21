@@ -1,0 +1,258 @@
+{
+  "id": "knee-to-wall-ankle-rock",
+  "name": "Knee-to-Wall Ankle Rock",
+  "description": "Half kneel with the left knee down and the right toes a little way from the wall. Rest both hands on the wall. Rock the shin forward over the flat foot and back.",
+  "fps": 24,
+  "duration_s": 4.75,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        -0.632,
+        0
+      ],
+      "size_m": [
+        1.02,
+        0.08,
+        1.36
+      ],
+      "yaw_deg": 180
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        -0.225,
+        0.958,
+        0.0038
+      ]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        0.225,
+        0.958,
+        0.0038
+      ]
+    }
+  ],
+  "floor_pins": [
+    "foot_R"
+  ],
+  "category": "mobility",
+  "equipment": [
+    "wall",
+    "floor"
+  ],
+  "tags": [
+    "knee-to-wall",
+    "dorsiflexion",
+    "half-kneeling",
+    "wall-lunge",
+    "stretch"
+  ],
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "back"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_R"
+    ],
+    "secondary": [
+      "calves_R"
+    ]
+  },
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Rock forward",
+      "cue": "Guide the right knee over the middle toes toward the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": -7,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_R": 60,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "spine_flexion": 18,
+        "hip_flexion_R": 92.25,
+        "knee_flexion_R": 101.35,
+        "ankle_dorsiflexion_R": 9.1,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": -10,
+        "knee_flexion_L": 85.82,
+        "ankle_dorsiflexion_L": -48
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Pause",
+      "cue": "Pause just shy of the wall with the right heel on the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": -7,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_R": 44,
+        "shoulder_flexion_L": 44,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "spine_flexion": 18,
+        "hip_flexion_R": 92.25,
+        "knee_flexion_R": 120.13,
+        "ankle_dorsiflexion_R": 27.88,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": -27,
+        "knee_flexion_L": 68.82,
+        "ankle_dorsiflexion_L": -48
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Return",
+      "cue": "Shift the hips back as the right shin comes upright.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": -7,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_R": 44,
+        "shoulder_flexion_L": 44,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "spine_flexion": 18,
+        "hip_flexion_R": 92.25,
+        "knee_flexion_R": 120.13,
+        "ankle_dorsiflexion_R": 27.88,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": -27,
+        "knee_flexion_L": 68.82,
+        "ankle_dorsiflexion_L": -48
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Reset",
+      "cue": "Keep the left knee down and both palms on the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": -7,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_R": 60,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "spine_flexion": 18,
+        "hip_flexion_R": 92.25,
+        "knee_flexion_R": 101.35,
+        "ankle_dorsiflexion_R": 9.1,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": -10,
+        "knee_flexion_L": 85.82,
+        "ankle_dorsiflexion_L": -48
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Rock forward",
+      "cue": "Guide the right knee over the middle toes toward the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": -7,
+        "scapula_protraction_L": 14,
+        "scapula_protraction_R": 14,
+        "shoulder_flexion_R": 60,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "spine_flexion": 18,
+        "hip_flexion_R": 92.25,
+        "knee_flexion_R": 101.35,
+        "ankle_dorsiflexion_R": 9.1,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": -10,
+        "knee_flexion_L": 85.82,
+        "ankle_dorsiflexion_L": -48
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": [
+          "calves_R"
+        ]
+      }
+    }
+  ]
+}

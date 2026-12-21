@@ -173,6 +173,19 @@ test("goal, equipment and movement queries stay grounded", () => {
   assert.equal(find("unobtainium").results.length, 0);
 });
 
+test("ankle searches distinguish resisted turns and lifts from rocks and stretches", () => {
+  for (const [id, queries] of Object.entries({
+    "seated-banded-ankle-dorsiflexion": ["banded ankle dorsiflexion", "ankle dorsiflexion with band", "resisted dorsiflexion", "seated band resisted dorsiflexion"],
+    "seated-banded-ankle-inversion": ["resisted inversion", "banded ankle inversion"],
+    "knee-to-wall-ankle-rock": ["knee to wall", "knee-to-wall rock", "wall ankle rocks", "knee to wall stretch"],
+    "bent-knee-wall-calf-stretch": ["soleus stretch", "bent knee calf stretch", "wall calf stretch"],
+    "banded-ankle-dorsiflexion-mobilization": ["banded ankle mobilization"],
+  })) {
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+  }
+  assert.ok(!ids(find("knee mobility")).includes("knee-to-wall-ankle-rock"));
+});
+
 test("push-up progressions use the most specific name or slug in the question", () => {
   assert.deepEqual(ids(find("progression of wall push-up")), ["incline-push-up"]);
   assert.deepEqual(ids(find("progression of incline push-up")), ["push-up"]);

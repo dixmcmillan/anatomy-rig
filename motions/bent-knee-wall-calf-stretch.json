@@ -1,0 +1,238 @@
+{
+  "id": "bent-knee-wall-calf-stretch",
+  "name": "Bent-Knee Wall Calf Stretch",
+  "description": "Face the wall with both hands on it. Step the right foot back and point both feet forward. Bend the rear knee with the heel down for a soleus stretch.",
+  "fps": 24,
+  "duration_s": 6.75,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        -0.566,
+        0
+      ],
+      "size_m": [
+        1.02,
+        0.08,
+        1.91
+      ],
+      "yaw_deg": 180
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        -0.225,
+        1.32,
+        0.0038
+      ]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        0.225,
+        1.32,
+        0.0038
+      ]
+    }
+  ],
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "category": "mobility",
+  "equipment": [
+    "wall"
+  ],
+  "tags": [
+    "soleus",
+    "bent-knee",
+    "standing"
+  ],
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "back"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_R"
+    ],
+    "secondary": []
+  },
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Bend",
+      "cue": "Bend both knees and let the hips lower as you lean toward the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "neck_flexion": -3,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10,
+        "shoulder_flexion_R": 60,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "hip_flexion_R": 6.9,
+        "knee_flexion_R": 16.76,
+        "ankle_dorsiflexion_R": 18.86,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 27.05,
+        "knee_flexion_L": 17.08,
+        "ankle_dorsiflexion_L": -0.96,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Hold",
+      "cue": "Keep the right knee bent and the back heel on the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 13,
+        "neck_flexion": -3,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10,
+        "shoulder_flexion_R": 44,
+        "shoulder_flexion_L": 44,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "hip_flexion_R": 16.43,
+        "knee_flexion_R": 34.42,
+        "ankle_dorsiflexion_R": 30.99,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 39.86,
+        "knee_flexion_L": 39.87,
+        "ankle_dorsiflexion_L": 13.01,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Return",
+      "cue": "Rise slowly and ease the bend in the back knee.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 13,
+        "neck_flexion": -3,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10,
+        "shoulder_flexion_R": 44,
+        "shoulder_flexion_L": 44,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "hip_flexion_R": 16.43,
+        "knee_flexion_R": 34.42,
+        "ankle_dorsiflexion_R": 30.99,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 39.86,
+        "knee_flexion_L": 39.87,
+        "ankle_dorsiflexion_L": 13.01,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 6.25,
+      "label": "Reset",
+      "cue": "Keep both feet flat in the staggered stance.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "neck_flexion": -3,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10,
+        "shoulder_flexion_R": 60,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "hip_flexion_R": 6.9,
+        "knee_flexion_R": 16.76,
+        "ankle_dorsiflexion_R": 18.86,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 27.05,
+        "knee_flexion_L": 17.08,
+        "ankle_dorsiflexion_L": -0.96,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 6.75,
+      "label": "Bend",
+      "cue": "Bend both knees and let the hips lower as you lean toward the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "neck_flexion": -3,
+        "scapula_protraction_L": 10,
+        "scapula_protraction_R": 10,
+        "shoulder_flexion_R": 60,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6,
+        "hip_flexion_R": 6.9,
+        "knee_flexion_R": 16.76,
+        "ankle_dorsiflexion_R": 18.86,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 27.05,
+        "knee_flexion_L": 17.08,
+        "ankle_dorsiflexion_L": -0.96,
+        "tibial_external_rotation_L": 0
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}

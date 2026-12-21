@@ -161,7 +161,7 @@ const refinements: Record<string, Choice[]> = {
 function simplify(text: string) {
   return text
     .replace(/\b(hips|knees|ankles|wrists|shoulders|squats|bridges|hands|elbows|legs)\b/g, word => word.slice(0, -1))
-    .replace(/\b(dumbbells|kettlebells|bands|blocks|rows|push ups|pull ups|step ups|press ups|raises|lunges|deadlifts|planks|stretches)\b/g, word => word === "stretches" ? "stretch" : word.slice(0, -1))
+    .replace(/\b(dumbbells|kettlebells|bands|blocks|rows|push ups|pull ups|step ups|press ups|raises|lunges|deadlifts|planks|rocks|stretches)\b/g, word => word === "stretches" ? "stretch" : word.slice(0, -1))
     .replace(/\b(push|pull)ups?\b/g, "$1 up")
     .replace(/\b(lower back|low back|lumbar)\b/g, "lower back")
     .replace(/\b(t spine|upper spine)\b/g, "thoracic")
@@ -287,8 +287,11 @@ function relevance(entry: Entry, words: string[], exact: string) {
   let score = entry.title.includes(phrase) ? 20 : 0;
   if (entry.title === phrase || entry.slug === phrase) score += 50;
   for (const word of words) {
-    // In "forearm plank", forearm describes the support rather than a training target.
-    const area = word === "forearm" && words.includes("plank") ? undefined : areas.get(word);
+    // A body part can name a support or position within an exercise title.
+    const describesPose = (word === "forearm" && words.includes("plank")) ||
+      (word === "knee" && ((phrase.includes("knee wall") && entry.title.includes("knee to wall")) ||
+        (phrase.includes("bent knee") && entry.title.includes("bent knee"))));
+    const area = describesPose ? undefined : areas.get(word);
     const goal = goals.get(word);
     if (area && !entry.areas.has(area) && (words.length > 1 || !entry.title.includes(word))) return -1;
     if (goal && !entry.goals.has(goal) && (words.length > 1 || !entry.title.includes(word))) return -1;

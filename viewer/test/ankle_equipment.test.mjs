@@ -182,3 +182,106 @@ test("roller traction pulls along the lifted leg and seated traction leaves the 
     }
   }
 });
+
+test("a forward pull leaves the sole, while inversion and knee extension use the outer edge", () => {
+  const root = new THREE.Group();
+  const foot = new THREE.Bone();
+  foot.name = "forefoot_R";
+  foot.rotation.set(0.4, -0.3, 0.1);
+  root.add(foot);
+  for (const [id, sole, resisted] of [
+    ["seated-banded-ankle-dorsiflexion", true, true],
+    ["seated-banded-ankle-inversion", false, true],
+    ["banded-seated-knee-extension", false, false],
+  ]) {
+    const motion = read("motions/" + id + ".json");
+    const spec = motion.accessories[0];
+    const parts = createTrainingProp(spec, motion.tags.includes("forefoot-resistance"));
+    updateTrainingProp(spec, parts, root, null, null, motion.apparatus, motion.tags);
+    const [, band, arrow] = parts;
+    const start = foot.worldToLocal(band.localToWorld(new THREE.Vector3(0, -0.5, 0)));
+    assert.ok(sole ? start.z < -0.02 && Math.abs(start.x) < 0.001 : start.x > 0.045, id);
+    assert.equal(parts.length, resisted ? 3 : 2);
+    if (resisted) assert.ok(arrow.quaternion.angleTo(band.quaternion) < 1e-6);
+  }
+});
+
+async function ankleRig() {
+  const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+  const mesh = scene.getObjectByProperty("isSkinnedMesh", true);
+  const { skinIndex } = mesh.geometry.attributes;
+  const group = re => Array.from({ length: skinIndex.count }, (_, i) => i)
+    .filter(i => re.test(mesh.skeleton.bones[skinIndex.getX(i)].name));
+  const heels = ["R", "L"].map(side => Int32Array.from(group(new RegExp("^hindfoot_" + side))));
+  return { scene, mesh, group, heels, solver: new RigSolver(schema, scene) };
+}
+
+function sampleTimes(motion) {
+  const times = new Set(motion.keyframes.map(k => k.t));
+  for (let t = 0; t < motion.duration_s; t += 0.125) times.add(t);
+  return [...times].sort((a, b) => a - b);
+}
+
+test("the anchor opposes forefoot travel and the band shortens on return", {
+  skip: !existsSync(base) && "run make build-rig for the skinned figure",
+}, async () => {
+  const { scene, solver, heels } = await ankleRig();
+  for (const action of ["dorsiflexion", "inversion"]) {
+    const motion = read("motions/seated-banded-ankle-" + action + ".json");
+    const anchors = solver.captureAnchors(motion);
+    const spec = motion.accessories[0];
+    const parts = createTrainingProp(spec, motion.tags.includes("forefoot-resistance"));
+    let previous, rest;
+    for (const t of sampleTimes(motion)) {
+      solver.applyMotionAt(motion, anchors, t);
+      updateTrainingProp(spec, parts, scene, null, null, motion.apparatus, motion.tags);
+      const [, band] = parts;
+      const start = band.localToWorld(new THREE.Vector3(0, -0.5, 0));
+      const pull = new THREE.Vector3(0, 1, 0).applyQuaternion(band.quaternion);
+      const where = action + " at " + t;
+      assert.ok(action === "inversion" ? pull.x < -0.95 : pull.z > 0.95 && pull.y < 0, where);
+      for (const heel of heels) assert.ok(Math.abs(solver.computeMinZ(heel)) < 0.002, where);
+      rest ??= band.scale.y;
+      if (previous && t <= motion.keyframes[1].t) {
+        assert.ok(start.clone().sub(previous).dot(pull) < 0, where);
+      }
+      if (t === motion.keyframes[1].t) assert.ok(band.scale.y > rest + 0.025, where);
+      if (t === motion.duration_s) assert.ok(Math.abs(band.scale.y - rest) < 0.001, where);
+      previous = start;
+    }
+  }
+});
+
+test("heels stay grounded as the lead knee approaches the wall or the rear knee bends", {
+  skip: !existsSync(base) && "run make build-rig for the skinned figure",
+}, async () => {
+  const { mesh, solver, group, heels } = await ankleRig();
+  const hands = ["R", "L"].map(side => group(new RegExp("^(hand|thumb|palm|index|middle|ring|pinky).*_" + side)));
+  const knee = group(/^(thigh_twist|patella|shin)_R/);
+  const point = new THREE.Vector3();
+  for (const id of ["knee-to-wall-ankle-rock", "bent-knee-wall-calf-stretch"]) {
+    const rock = id === "knee-to-wall-ankle-rock";
+    const motion = read("motions/" + id + ".json");
+    const wall = motion.apparatus[0];
+    const face = -wall.position_m[1] - wall.size_m[1] / 2;
+    const gap = indices => face - Math.max(...indices.map(i => mesh.getVertexPosition(i, point).applyMatrix4(mesh.matrixWorld).z));
+    const anchors = solver.captureAnchors(motion);
+    for (const t of sampleTimes(motion)) {
+      const { legStretch, armStretch } = solver.applyMotionAt(motion, anchors, t);
+      const where = id + " at " + t;
+      // Studio flags limbs at 99.4% reach as clamped.
+      assert.ok(Math.max(legStretch.R, legStretch.L, armStretch.R, armStretch.L) < 0.994, where);
+      for (const hand of hands) assert.ok(Math.abs(gap(hand)) < 0.002, where);
+      for (const heel of rock ? [heels[0]] : heels) assert.ok(Math.abs(solver.computeMinZ(heel)) < 0.003, where);
+      assert.ok(gap(knee) >= 0, where);
+      if (t !== motion.keyframes[1].t) continue;
+      if (rock) assert.ok(gap(knee) < 0.006, where);
+      else {
+        const ankle = solver.getBoneHeadBl("hindfoot_R");
+        const shin = solver.getBoneHeadBl("shin_R");
+        assert.ok(ankle.y > solver.getBoneHeadBl("hindfoot_L").y, where);
+        assert.ok(shin.clone().sub(ankle).angleTo(solver.getBoneHeadBl("thigh_R").sub(shin)) > Math.PI / 6, where);
+      }
+    }
+  }
+});

@@ -1,4 +1,4 @@
-import { fitShoulderBand, fitWristBand, shoulderBand, wristBand } from "./traction-props.js";
+import { fitShoulderBand, fitWristBand, shoulderBand, tractionArrow, wristBand } from "./traction-props.js";
 import * as THREE from "three";
 import { ankleGlideBand, createAnkleProp, fitAnkleGlideBand, updateAnkleProp } from "./ankle-props.js";
 import { requiresBandPole, type AccessorySpec, type ApparatusSpec, type MotionPhase } from "./registry.js";
@@ -183,7 +183,7 @@ function placeThighCuff(
   cue.quaternion.copy(band.quaternion);
 }
 
-export function createTrainingProp(spec: AccessorySpec): THREE.Object3D[] {
+export function createTrainingProp(spec: AccessorySpec, forefootResistance = false): THREE.Object3D[] {
   if (spec.kind === "stability_ball") return [ballShell()];
   if (spec.kind === "slider") {
     const both = spec.attach === "both_feet" || spec.attach === "both_heels";
@@ -205,7 +205,11 @@ export function createTrainingProp(spec: AccessorySpec): THREE.Object3D[] {
   if (spec.attach === "between_forefeet") return [forefootLoop("L"), forefootLoop("R"), tail()];
   if (spec.attach.startsWith("forefoot_")) {
     const loop = forefootLoop(spec.attach.endsWith("_R") ? "R" : "L");
-    return spec.attach.startsWith("forefoot_to_hands_") ? [loop, tail(), tail()] : [loop, tail()];
+    if (spec.attach.startsWith("forefoot_to_hands_")) return [loop, tail(), tail()];
+    if (!forefootResistance) return [loop, tail()];
+    // Take up the clearance around the metatarsals in these toes-relaxed poses.
+    loop.scale.set(0.97, 1, 0.94);
+    return [loop, tail(), tractionArrow()];
   }
   const radius = spec.attach.includes("toe") ? 0.005 : 0.012;
   return [new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 12), rubber())];
@@ -213,7 +217,7 @@ export function createTrainingProp(spec: AccessorySpec): THREE.Object3D[] {
 
 export function updateTrainingProp(
   spec: AccessorySpec, objs: THREE.Object3D[], root: THREE.Object3D, left: THREE.Vector3,
-  right: THREE.Vector3, apparatus: ApparatusSpec[] = []
+  right: THREE.Vector3, apparatus: ApparatusSpec[] = [], tags: readonly string[] = []
 ): void {
   const point = (bone: string) => root.getObjectByName(bone)?.getWorldPosition(new THREE.Vector3());
   const obj = objs[0];
@@ -269,7 +273,17 @@ export function updateTrainingProp(
       if (thigh) placeThighCuff(objs, thigh, side, tie);
     } else {
       placeLoop(obj, root, side);
-      span(objs[1], loopEdge(obj, side), tie);
+      const [, band, cue] = objs;
+      // Pull through the centre of the sole for a forward anchor. Keep the
+      // outside exit for inversion and the existing knee-extension route.
+      const start = cue && tags.includes("dorsiflexion")
+        ? obj.localToWorld(new THREE.Vector3(0, -0.012, -0.026))
+        : loopEdge(obj, side);
+      span(band, start, tie);
+      if (cue) {
+        cue.position.lerpVectors(start, tie, 0.6);
+        cue.quaternion.copy(band.quaternion);
+      }
     }
   } else {
     const anchor = apparatus.find(a => a.kind === "pole");

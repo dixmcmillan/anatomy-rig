@@ -1572,7 +1572,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const list = this.currentMotion?.accessories ?? [];
     const padded = this.currentMotion?.tags?.includes("padded-bar");
     const wrist = this.currentMotion?.tags?.includes("wrist-traction");
-    const key = list.length > 0 || wrist ? JSON.stringify([list, padded, wrist]) : "";
+    const forefootResistance = this.currentMotion?.tags?.includes("forefoot-resistance");
+    const key = list.length > 0 || wrist ? JSON.stringify([list, padded, wrist, forefootResistance]) : "";
     if (key !== this.accessoryKey) {
       this.accessoryKey = key;
       this.disposeObjectSubtree(this.accessoryGroup);
@@ -1584,7 +1585,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       for (const spec of list) {
         let binding: AccessoryBinding;
         if (isTrainingProp(spec)) {
-          binding = { spec, objs: createTrainingProp(spec) };
+          binding = { spec, objs: createTrainingProp(spec, forefootResistance) };
         } else if (spec.kind === "dumbbell") {
           const objs =
             spec.attach === "both_hands"
@@ -1734,7 +1735,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       const { spec, objs } = b;
       if (isTrainingProp(spec)) {
         if (basisL && basisR) {
-          updateTrainingProp(spec, objs, this.currentRoot, basisL.palmCenter, basisR.palmCenter, this.currentMotion?.apparatus);
+          updateTrainingProp(spec, objs, this.currentRoot, basisL.palmCenter, basisR.palmCenter,
+            this.currentMotion?.apparatus, this.currentMotion?.tags);
         }
       } else if (spec.kind === "dumbbell") {
         const sides: Array<HandBasis | null> =
@@ -2039,6 +2041,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (traction && preset === motion?.recommended_views[1]) {
       return fitPreset({ pos: traction.pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
     }
+    if (motion?.tags?.includes("forefoot-resistance") && preset === motion.recommended_views[0]) {
+      // Look across the pull so the moving foot and tie stay separated.
+      const pos: [number, number, number] = preset === "front" ? [0.21, 0.57, 1] : [-1, 0.39, -0.64];
+      return fitPreset({ pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     if (motion?.tags?.includes("ankle-detail") && (preset === "three_quarter" || preset === "side_right")) {
       const detail = preset === "side_right";
       let pos: [number, number, number] | undefined;
@@ -2144,6 +2151,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const { phases, duration_s, tags } = motion;
     // Sample detail bounds alongside the full pose so the camera stays still during playback.
     const ankles = tags?.includes("ankle-detail");
+    const includeAnchor = ankles || tags?.includes("forefoot-resistance");
     // Rear cuff views include the working foot to show hip rotation.
     const cuff = thighCuffSide(motion);
     const region = cuff && motion.recommended_views[1] === "back" ? "(thigh|shin|hindfoot|toe)" : "thigh";
@@ -2153,7 +2161,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       tags?.includes("right-hand-detail") ? /^(hand|palm|thumb|index|middle|ring|pinky).*_R$/ :
       tags?.includes("right-foot-detail") ? /^(hindfoot|midfoot|forefoot|toe).*_R$/ : null;
     const detail = bones ? { bones, points: [] as number[] } : undefined;
-    if (ankles && detail && this.showProps) {
+    if (includeAnchor && detail && this.showProps) {
       // Include the low anchor or step, leaving tall hand supports in the wide view.
       this.apparatusGroup.children.forEach((group, i) => {
         const item = motion.apparatus?.[i];
@@ -2175,7 +2183,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         collectPosePoints(root, points, detail);
         if (this.showProps) {
           collectPosePoints(this.propGroup, points);
-          if ((ankles || cuff || traction?.includeProps) && detail) collectPosePoints(this.accessoryGroup, detail.points);
+          if ((includeAnchor || cuff || traction?.includeProps) && detail) collectPosePoints(this.accessoryGroup, detail.points);
         }
       }
     } finally {
