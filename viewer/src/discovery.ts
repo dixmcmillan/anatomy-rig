@@ -172,6 +172,8 @@ function simplify(text: string) {
     .replace(/\b(upstairs|up (?:the )?stairs|climbing stairs)\b/g, "step up")
     .replace(/\b(overhead reach|reach(?:ing)? overhead|lift (?:my )?arms? overhead)\b/g, "overhead")
     .replace(/\b(get(?:ting)? (?:up |out )?(?:of |from )(?:a )?chair|chair rise)\b/g, "sit to stand")
+    .replace(/\bget(?:ting)? up (?:off|from) (?:the )?floor\b/g, "floor get up")
+    .replace(/\bu turn\b|^walk(?:ing)? (?:and )?turn$/, "180 turn")
     .replace(/\b(stronger|strengthen(?:ing)?|build strength)\b/g, "strength")
     .replace(/\b(flexible|flexibility|stiff|stiffness|tight|tightness|range of motion|more mobile)\b/g, "mobility")
     .replace(/\b(beginner|easy)\b/g, "foundational")

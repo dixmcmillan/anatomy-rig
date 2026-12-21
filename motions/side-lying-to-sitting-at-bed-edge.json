@@ -1,0 +1,670 @@
+{
+  "id": "side-lying-to-sitting-at-bed-edge",
+  "name": "Side-Lying to Sitting at the Bed Edge",
+  "description": "Start on your right side near the edge of the bed. Bring both lower legs over the edge while pressing up with the right hand, then sit with both feet on the floor.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": false,
+  "ground_contact": "none",
+  "category": "locomotion",
+  "equipment": [
+    "bed"
+  ],
+  "focus": [
+    "full_body",
+    "core",
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "bed-mobility",
+    "bed-transfer",
+    "side-lying-to-sit",
+    "sidelying",
+    "sit-up",
+    "edge-of-bed",
+    "getting-out-of-bed",
+    "seated"
+  ],
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "triceps_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "serratus_R"
+    ]
+  },
+  "apparatus": [
+    {
+      "id": "bed",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.16,
+        0
+      ],
+      "size_m": [
+        2,
+        0.92,
+        0.372
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "sit_bones",
+      "surface": "bed",
+      "contact": "sit"
+    }
+  ],
+  "keyframes": [
+    {
+      "t": 0,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "spine_lateral_flexion_left": 16,
+        "neck_lateral_flexion_left": -10,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 40,
+        "shoulder_flexion_L": 8,
+        "shoulder_abduction_L": -1,
+        "elbow_flexion_L": 19,
+        "hip_flexion_L": 30,
+        "knee_flexion_L": 57,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -4.5,
+        "hip_flexion_R": 30,
+        "knee_flexion_R": 57,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -5.0,
+        "index_mcp_flexion_R": -11,
+        "middle_mcp_flexion_R": -11,
+        "ring_mcp_flexion_R": -11,
+        "pinky_mcp_flexion_R": -11,
+        "hip_external_rotation_R": -11,
+        "hip_external_rotation_L": 11
+      },
+      "surface_pins": [
+        {
+          "effector": "sit_bones",
+          "surface": "bed",
+          "contact": "sit"
+        },
+        {
+          "effector": "hand_R",
+          "surface": "bed",
+          "contact": "palm",
+          "offset_m": [
+            -0.39,
+            -0.22,
+            -0.0032
+          ]
+        }
+      ],
+      "label": "Side lying",
+      "cue": "Face the edge with the knees bent and the right palm beside the ribs.",
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 90,
+        "spine_lateral_flexion_left": 18,
+        "neck_lateral_flexion_left": -4,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 40,
+        "shoulder_flexion_L": 12,
+        "shoulder_abduction_L": -1,
+        "elbow_flexion_L": 21,
+        "hip_flexion_L": 40,
+        "knee_flexion_L": 64,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -4.5,
+        "hip_flexion_R": 40,
+        "knee_flexion_R": 64,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -5.0,
+        "index_mcp_flexion_R": -11,
+        "middle_mcp_flexion_R": -11,
+        "ring_mcp_flexion_R": -11,
+        "pinky_mcp_flexion_R": -11,
+        "hip_external_rotation_R": -9,
+        "hip_external_rotation_L": 9
+      },
+      "surface_pins": [
+        {
+          "effector": "sit_bones",
+          "surface": "bed",
+          "contact": "sit"
+        },
+        {
+          "effector": "hand_R",
+          "surface": "bed",
+          "contact": "palm",
+          "offset_m": [
+            -0.39,
+            -0.22,
+            -0.0032
+          ]
+        }
+      ],
+      "label": "Bring the legs forward",
+      "cue": "Draw the knees forward and move the feet past the edge.",
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 88,
+        "spine_lateral_flexion_left": 18,
+        "neck_lateral_flexion_left": 6,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 40,
+        "shoulder_flexion_L": 20,
+        "shoulder_abduction_L": -1,
+        "elbow_flexion_L": 25,
+        "hip_flexion_L": 58,
+        "knee_flexion_L": 72,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -4.4,
+        "hip_flexion_R": 58,
+        "knee_flexion_R": 72,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -4.89,
+        "index_mcp_flexion_R": -11,
+        "middle_mcp_flexion_R": -11,
+        "ring_mcp_flexion_R": -11,
+        "pinky_mcp_flexion_R": -11,
+        "hip_external_rotation_R": -3,
+        "hip_external_rotation_L": 3
+      },
+      "surface_pins": [
+        {
+          "effector": "sit_bones",
+          "surface": "bed",
+          "contact": "sit"
+        },
+        {
+          "effector": "hand_R",
+          "surface": "bed",
+          "contact": "palm",
+          "offset_m": [
+            -0.39,
+            -0.22,
+            -0.0032
+          ]
+        }
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "serratus_R"
+        ]
+      },
+      "label": "Bring the legs forward",
+      "cue": "Draw the knees forward and move the feet past the edge."
+    },
+    {
+      "t": 1.5,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 84,
+        "spine_lateral_flexion_left": 21,
+        "neck_lateral_flexion_left": 12,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 40,
+        "shoulder_flexion_L": 26,
+        "shoulder_abduction_L": 0,
+        "elbow_flexion_L": 29,
+        "hip_flexion_L": 74,
+        "knee_flexion_L": 80,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -4.2,
+        "hip_flexion_R": 74,
+        "knee_flexion_R": 80,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -4.67,
+        "index_mcp_flexion_R": -11,
+        "middle_mcp_flexion_R": -11,
+        "ring_mcp_flexion_R": -11,
+        "pinky_mcp_flexion_R": -11
+      },
+      "surface_pins": [
+        {
+          "effector": "sit_bones",
+          "surface": "bed",
+          "contact": "sit"
+        },
+        {
+          "effector": "hand_R",
+          "surface": "bed",
+          "contact": "palm",
+          "offset_m": [
+            -0.39,
+            -0.22,
+            -0.0032
+          ]
+        }
+      ],
+      "label": "Press up",
+      "cue": "Press the right hand into the bed as the lower legs swing down.",
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 72,
+        "spine_lateral_flexion_left": 18,
+        "neck_lateral_flexion_left": 17,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 40,
+        "shoulder_flexion_L": 30,
+        "shoulder_abduction_L": 0,
+        "elbow_flexion_L": 33,
+        "hip_flexion_L": 83,
+        "knee_flexion_L": 85,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -3.6,
+        "hip_flexion_R": 83,
+        "knee_flexion_R": 85,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -4.0,
+        "index_mcp_flexion_R": -11,
+        "middle_mcp_flexion_R": -11,
+        "ring_mcp_flexion_R": -11,
+        "pinky_mcp_flexion_R": -11
+      },
+      "surface_pins": [
+        {
+          "effector": "sit_bones",
+          "surface": "bed",
+          "contact": "sit"
+        },
+        {
+          "effector": "hand_R",
+          "surface": "bed",
+          "contact": "palm",
+          "offset_m": [
+            -0.39,
+            -0.22,
+            -0.0032
+          ]
+        }
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "serratus_R"
+        ]
+      },
+      "label": "Press up",
+      "cue": "Press the right hand into the bed as the lower legs swing down."
+    },
+    {
+      "t": 2.5,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 58,
+        "spine_lateral_flexion_left": 14,
+        "neck_lateral_flexion_left": 19,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_R": 40,
+        "shoulder_flexion_L": 29,
+        "shoulder_abduction_L": 3,
+        "elbow_flexion_L": 36,
+        "hip_flexion_L": 89,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -2.9,
+        "hip_flexion_R": 89,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -3.22,
+        "index_mcp_flexion_R": -11,
+        "middle_mcp_flexion_R": -11,
+        "ring_mcp_flexion_R": -11,
+        "pinky_mcp_flexion_R": -11
+      },
+      "surface_pins": [
+        {
+          "effector": "sit_bones",
+          "surface": "bed",
+          "contact": "sit"
+        },
+        {
+          "effector": "hand_R",
+          "surface": "bed",
+          "contact": "palm",
+          "offset_m": [
+            -0.39,
+            -0.22,
+            -0.0032
+          ]
+        }
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "serratus_R"
+        ]
+      },
+      "label": "Press up",
+      "cue": "Press the right hand into the bed as the lower legs swing down."
+    },
+    {
+      "t": 3,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 42,
+        "spine_lateral_flexion_left": 9,
+        "neck_lateral_flexion_left": 18,
+        "shoulder_flexion_R": -12,
+        "shoulder_abduction_R": 17,
+        "elbow_flexion_R": 22,
+        "shoulder_flexion_L": 25,
+        "shoulder_abduction_L": 5,
+        "elbow_flexion_L": 38,
+        "hip_flexion_L": 91,
+        "knee_flexion_L": 91,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -2.1,
+        "hip_flexion_R": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -2.33,
+        "index_mcp_flexion_R": -11,
+        "middle_mcp_flexion_R": -11,
+        "ring_mcp_flexion_R": -11,
+        "pinky_mcp_flexion_R": -11,
+        "thumb_cmc_flexion_R": -16,
+        "thumb_cmc_abduction_R": -21,
+        "forearm_pronation_R": 85,
+        "wrist_flexion_R": -80
+      },
+      "surface_pins": [
+        {
+          "effector": "sit_bones",
+          "surface": "bed",
+          "contact": "sit"
+        },
+        {
+          "effector": "hand_R",
+          "surface": "bed",
+          "contact": "palm",
+          "offset_m": [
+            -0.39,
+            -0.22,
+            -0.0032
+          ]
+        }
+      ],
+      "label": "Shift onto the seat",
+      "cue": "Lift the right hand as the trunk comes upright.",
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 3.5,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 24,
+        "spine_lateral_flexion_left": 4,
+        "neck_lateral_flexion_left": 11,
+        "shoulder_flexion_R": 6,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_R": 35,
+        "shoulder_flexion_L": 21,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 35,
+        "hip_flexion_L": 92,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -1.2,
+        "hip_flexion_R": 92,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -1.33,
+        "index_mcp_flexion_R": -11,
+        "middle_mcp_flexion_R": -11,
+        "ring_mcp_flexion_R": -11,
+        "pinky_mcp_flexion_R": -11,
+        "thumb_cmc_flexion_R": -16,
+        "thumb_cmc_abduction_R": -21,
+        "forearm_pronation_R": 84,
+        "wrist_flexion_R": -60,
+        "forearm_pronation_L": 30,
+        "wrist_flexion_L": -6,
+        "shoulder_external_rotation_L": -6,
+        "shoulder_external_rotation_R": -6
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "erector_spinae"
+        ]
+      },
+      "label": "Shift onto the seat",
+      "cue": "Lift the right hand as the trunk comes upright."
+    },
+    {
+      "t": 4,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 10,
+        "spine_lateral_flexion_left": 0,
+        "neck_lateral_flexion_left": 5,
+        "shoulder_flexion_R": 14,
+        "shoulder_abduction_R": 1,
+        "elbow_flexion_R": 43,
+        "shoulder_flexion_L": 14,
+        "shoulder_abduction_L": 1,
+        "elbow_flexion_L": 43,
+        "hip_flexion_L": 91,
+        "knee_flexion_L": 91,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -0.5,
+        "hip_flexion_R": 91,
+        "knee_flexion_R": 91,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": -0.56,
+        "index_mcp_flexion_R": 0,
+        "middle_mcp_flexion_R": 0,
+        "ring_mcp_flexion_R": 0,
+        "pinky_mcp_flexion_R": 0,
+        "forearm_pronation_R": 66,
+        "wrist_flexion_R": -18,
+        "forearm_pronation_L": 66,
+        "wrist_flexion_L": -18,
+        "shoulder_external_rotation_L": -14,
+        "shoulder_external_rotation_R": -14
+      },
+      "label": "Settle the feet",
+      "cue": "Lower both feet to the floor and sit tall.",
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 0,
+        "spine_lateral_flexion_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "shoulder_flexion_R": 9.2,
+        "shoulder_abduction_R": -4,
+        "elbow_flexion_R": 36,
+        "shoulder_flexion_L": 9.2,
+        "shoulder_abduction_L": -4,
+        "elbow_flexion_L": 36,
+        "hip_flexion_L": 89,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -0.0,
+        "hip_flexion_R": 89,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": 0.0,
+        "index_mcp_flexion_R": 0,
+        "middle_mcp_flexion_R": 0,
+        "ring_mcp_flexion_R": 0,
+        "pinky_mcp_flexion_R": 0,
+        "forearm_pronation_R": 72,
+        "wrist_flexion_R": -22,
+        "forearm_pronation_L": 72,
+        "wrist_flexion_L": -22,
+        "shoulder_external_rotation_L": -18,
+        "shoulder_external_rotation_R": -18
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "erector_spinae"
+        ]
+      },
+      "cue": "Sit tall with both feet on the floor and let the fingertips settle near the knees.",
+      "label": "Settle the feet"
+    },
+    {
+      "t": 5,
+      "easing": "linear",
+      "dofs": {
+        "pelvis_lateral_tilt": 0,
+        "spine_lateral_flexion_left": 0,
+        "neck_lateral_flexion_left": 0,
+        "shoulder_flexion_R": 9.2,
+        "shoulder_abduction_R": -4,
+        "elbow_flexion_R": 36,
+        "shoulder_flexion_L": 9.2,
+        "shoulder_abduction_L": -4,
+        "elbow_flexion_L": 36,
+        "hip_flexion_L": 89,
+        "knee_flexion_L": 89,
+        "ankle_dorsiflexion_L": 0,
+        "tibial_external_rotation_L": 0,
+        "hip_abduction_L": -0.0,
+        "hip_flexion_R": 89,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_R": 0,
+        "tibial_external_rotation_R": 0,
+        "hip_abduction_R": 0.0,
+        "index_mcp_flexion_R": 0,
+        "middle_mcp_flexion_R": 0,
+        "ring_mcp_flexion_R": 0,
+        "pinky_mcp_flexion_R": 0,
+        "forearm_pronation_R": 72,
+        "wrist_flexion_R": -22,
+        "forearm_pronation_L": 72,
+        "wrist_flexion_L": -22,
+        "shoulder_external_rotation_L": -18,
+        "shoulder_external_rotation_R": -18
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "abdominals",
+          "erector_spinae"
+        ]
+      },
+      "cue": "Sit tall with both feet on the floor and let the fingertips settle near the knees.",
+      "label": "Settle the feet"
+    }
+  ]
+}

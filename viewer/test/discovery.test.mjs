@@ -219,3 +219,16 @@ test("pain and warning signs never directly produce exercise recommendations", (
   }
   assert.equal(ids(find("going downstairs"))[0], "forward-step-down");
 });
+
+test("step turns and transfers are discoverable by angle, task and support", () => {
+  for (const [id, queries] of Object.entries({
+    "90-degree-step-turn": ["90° step turn", "quarter turn", "90 degree turn"],
+    "walk-180-turn-and-walk-back": ["180 degree turn", "walk turn walk back", "turn around", "U turn"],
+    "side-lying-to-sitting-at-bed-edge": ["bed mobility", "sidelying to sit", "edge of bed", "getting out of bed"],
+    "chair-assisted-floor-rise": ["chair assisted floor rise", "floor to stand with chair", "get up off the floor with a chair"],
+  })) {
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+  }
+  assert.deepEqual(ids(find("", { equipment: "bed" })), ["side-lying-to-sitting-at-bed-edge"]);
+  assert.ok(ids(find("", { equipment: "chair" })).includes("chair-assisted-floor-rise"));
+});
