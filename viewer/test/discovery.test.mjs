@@ -158,6 +158,26 @@ test("goal, equipment and movement queries stay grounded", () => {
   assert.equal(find("unobtainium").results.length, 0);
 });
 
+test("push-up progressions use the most specific name or slug in the question", () => {
+  assert.deepEqual(ids(find("progression of wall push-up")), ["incline-push-up"]);
+  assert.deepEqual(ids(find("progression of incline push-up")), ["push-up"]);
+  assert.deepEqual(ids(find("regression of incline push-up")), ["wall-push-up"]);
+  assert.deepEqual(ids(find("regression of push-up")), ["incline-push-up"]);
+});
+
+test("forearm plank searches describe the support, while the area filter stays explicit", () => {
+  assert.equal(ids(find("forearm side plank"))[0], "side-plank");
+  assert.equal(ids(find("full forearm plank on toes"))[0], "forearm-plank");
+  assert.deepEqual(ids(find("forearm side plank", { area: "Forearm" })), []);
+});
+
+test("calisthenics includes supported push-ups and both full plank variations", () => {
+  const results = ids(find("", { method: "calisthenics" }));
+  for (const id of ["wall-push-up", "incline-push-up", "forearm-plank", "side-plank"]) {
+    assert.ok(results.includes(id), id);
+  }
+});
+
 test("progressions name a specific change and never fall back to generic difficulty", () => {
   const choices = find("What's a natural progression of a glute bridge?");
   assert.deepEqual(ids(choices).sort(), ["banded-glute-bridge", "bridge-march"]);

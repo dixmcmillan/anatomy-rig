@@ -1,0 +1,243 @@
+{
+  "id": "side-plank",
+  "name": "Straight-Leg Forearm Side Plank",
+  "description": "Support the right side on the forearm and stacked feet. Lift the hips into line, hold with the left arm reaching up, then lower onto the right side.",
+  "fps": 30,
+  "duration_s": 5.9,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": ["bodyweight", "floor"],
+  "focus": ["core", "hip", "shoulder"],
+  "difficulty": "intermediate",
+  "tags": ["side-plank", "side-bridge", "straight-leg", "forearm", "isometric"],
+  "recommended_views": ["front", "three_quarter", "top"],
+  "muscles": {
+    "primary": ["obliques_R", "gluteus_medius_R"],
+    "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Press the right forearm and outer edge of the right foot down to lift the waist.",
+      "easing": "smooth",
+      "pelvis_offset_m": [-0.02935, 0, 0],
+      "dofs": {
+        "pelvis_lateral_tilt": 84.567,
+        "hip_abduction_R": -6,
+        "hip_abduction_L": -2.135,
+        "lumbar_lateral_flexion_left": 27.993,
+        "thoracic_lateral_flexion_left": 4.557,
+        "shoulder_abduction_R": 35.508,
+        "shoulder_external_rotation_R": -3.42,
+        "forearm_pronation_R": 85,
+        "elbow_flexion_R": 82.39,
+        "wrist_flexion_R": 1.081,
+        "shoulder_abduction_L": 118.473,
+        "hand_grip_R": -6,
+        "ankle_inversion_R": -20,
+        "hip_external_rotation_L": -10,
+        "ankle_inversion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+      }
+    },
+    {
+      "t": 0.55,
+      "label": "Lift",
+      "cue": "Press the right forearm and outer edge of the right foot down to lift the waist.",
+      "easing": "ease_in",
+      "pelvis_offset_m": [-0.0228, 0, 0],
+      "dofs": {
+        "pelvis_lateral_tilt": 81.844,
+        "hip_abduction_R": -5.34,
+        "hip_abduction_L": -2.505,
+        "lumbar_lateral_flexion_left": 18.755,
+        "thoracic_lateral_flexion_left": 3.053,
+        "shoulder_abduction_R": 43.308,
+        "shoulder_external_rotation_R": -3.413,
+        "forearm_pronation_R": 85,
+        "elbow_flexion_R": 82.392,
+        "wrist_flexion_R": 1.038,
+        "shoulder_abduction_L": 110.454,
+        "hand_grip_R": -6,
+        "ankle_inversion_R": -15.38,
+        "hip_external_rotation_L": -10,
+        "ankle_inversion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+      }
+    },
+    {
+      "t": 0.95,
+      "label": "Rise",
+      "cue": "Keep your chest facing forward as you lift.",
+      "easing": "linear",
+      "pelvis_offset_m": [-0.0128, 0, 0],
+      "dofs": {
+        "pelvis_lateral_tilt": 78.992,
+        "hip_abduction_R": -4.66,
+        "hip_abduction_L": -2.898,
+        "lumbar_lateral_flexion_left": 9.238,
+        "thoracic_lateral_flexion_left": 1.504,
+        "shoulder_abduction_R": 53.423,
+        "shoulder_external_rotation_R": -3.475,
+        "forearm_pronation_R": 85,
+        "elbow_flexion_R": 82.374,
+        "wrist_flexion_R": 1.409,
+        "shoulder_abduction_L": 102.239,
+        "hand_grip_R": -6,
+        "ankle_inversion_R": -10.62,
+        "hip_external_rotation_L": -10,
+        "ankle_inversion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Hold",
+      "cue": "Stack your shoulders over the right elbow and reach up through the left hand.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_lateral_tilt": 76.21,
+        "hip_abduction_R": -4,
+        "hip_abduction_L": -3.291,
+        "lumbar_lateral_flexion_left": 0,
+        "thoracic_lateral_flexion_left": 0,
+        "shoulder_abduction_R": 65.235,
+        "shoulder_external_rotation_R": -3.602,
+        "forearm_pronation_R": 85,
+        "elbow_flexion_R": 82.345,
+        "wrist_flexion_R": 1.814,
+        "shoulder_abduction_L": 94.28,
+        "hand_grip_R": -6,
+        "ankle_inversion_R": -6,
+        "hip_external_rotation_L": -10,
+        "ankle_inversion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+      }
+    },
+    {
+      "t": 4.3,
+      "label": "Lower",
+      "cue": "Lower your right hip toward the floor with your legs straight.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 76.21,
+        "hip_abduction_R": -4,
+        "hip_abduction_L": -3.291,
+        "lumbar_lateral_flexion_left": 0,
+        "thoracic_lateral_flexion_left": 0,
+        "shoulder_abduction_R": 65.235,
+        "shoulder_external_rotation_R": -3.602,
+        "forearm_pronation_R": 85,
+        "elbow_flexion_R": 82.345,
+        "wrist_flexion_R": 1.814,
+        "shoulder_abduction_L": 94.28,
+        "hand_grip_R": -6,
+        "ankle_inversion_R": -6,
+        "hip_external_rotation_L": -10,
+        "ankle_inversion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Lower",
+      "cue": "Lower your right hip toward the floor with your legs straight.",
+      "easing": "ease_in",
+      "pelvis_offset_m": [-0.0128, 0, 0],
+      "dofs": {
+        "pelvis_lateral_tilt": 78.992,
+        "hip_abduction_R": -4.66,
+        "hip_abduction_L": -2.898,
+        "lumbar_lateral_flexion_left": 9.238,
+        "thoracic_lateral_flexion_left": 1.504,
+        "shoulder_abduction_R": 53.423,
+        "shoulder_external_rotation_R": -3.475,
+        "forearm_pronation_R": 85,
+        "elbow_flexion_R": 82.374,
+        "wrist_flexion_R": 1.409,
+        "shoulder_abduction_L": 102.239,
+        "hand_grip_R": -6,
+        "ankle_inversion_R": -10.62,
+        "hip_external_rotation_L": -10,
+        "ankle_inversion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+      }
+    },
+    {
+      "t": 5.1,
+      "label": "Return",
+      "cue": "Keep your feet stacked and right forearm planted.",
+      "easing": "linear",
+      "pelvis_offset_m": [-0.0228, 0, 0],
+      "dofs": {
+        "pelvis_lateral_tilt": 81.844,
+        "hip_abduction_R": -5.34,
+        "hip_abduction_L": -2.505,
+        "lumbar_lateral_flexion_left": 18.755,
+        "thoracic_lateral_flexion_left": 3.053,
+        "shoulder_abduction_R": 43.308,
+        "shoulder_external_rotation_R": -3.413,
+        "forearm_pronation_R": 85,
+        "elbow_flexion_R": 82.392,
+        "wrist_flexion_R": 1.038,
+        "shoulder_abduction_L": 110.454,
+        "hand_grip_R": -6,
+        "ankle_inversion_R": -15.38,
+        "hip_external_rotation_L": -10,
+        "ankle_inversion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+      }
+    },
+    {
+      "t": 5.9,
+      "label": "Reset",
+      "cue": "Settle onto the outside of your right thigh.",
+      "easing": "ease_out",
+      "pelvis_offset_m": [-0.02935, 0, 0],
+      "dofs": {
+        "pelvis_lateral_tilt": 84.567,
+        "hip_abduction_R": -6,
+        "hip_abduction_L": -2.135,
+        "lumbar_lateral_flexion_left": 27.993,
+        "thoracic_lateral_flexion_left": 4.557,
+        "shoulder_abduction_R": 35.508,
+        "shoulder_external_rotation_R": -3.42,
+        "forearm_pronation_R": 85,
+        "elbow_flexion_R": 82.39,
+        "wrist_flexion_R": 1.081,
+        "shoulder_abduction_L": 118.473,
+        "hand_grip_R": -6,
+        "ankle_inversion_R": -20,
+        "hip_external_rotation_L": -10,
+        "ankle_inversion_L": 12
+      },
+      "active_muscles": {
+        "primary": ["obliques_R", "gluteus_medius_R"],
+        "secondary": ["abdominals", "serratus_R", "deltoid_R"]
+      }
+    }
+  ]
+}

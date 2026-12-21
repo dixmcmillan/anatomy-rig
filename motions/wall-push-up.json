@@ -1,0 +1,149 @@
+{
+  "id": "wall-push-up",
+  "name": "Wall Push-Up",
+  "description": "Bend the elbows to bring the chest toward the wall, then press away with both feet flat.",
+  "fps": 30,
+  "duration_s": 4.2,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [0, -0.656, 0],
+      "size_m": [1.02, 0.08, 1.91],
+      "yaw_deg": 180
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [-0.225, 1.35, 0.0038]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [0.225, 1.35, 0.0038]
+    }
+  ],
+  "floor_pins": ["foot_L", "foot_R"],
+  "category": "strength",
+  "equipment": ["bodyweight", "wall"],
+  "focus": ["upper_push", "shoulder", "core"],
+  "difficulty": "foundational",
+  "tags": ["push-up", "standing", "wall"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+    "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lower",
+      "cue": "Bend your elbows and lean toward the wall from your ankles.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 12,
+        "neck_flexion": -2,
+        "ankle_dorsiflexion_L": 12,
+        "ankle_dorsiflexion_R": 12,
+        "scapula_protraction_L": 12,
+        "scapula_protraction_R": 12,
+        "shoulder_flexion_L": 65,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.9,
+      "label": "Pause",
+      "cue": "Keep your head in line with your trunk and both heels down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "neck_flexion": -2,
+        "ankle_dorsiflexion_L": 23,
+        "ankle_dorsiflexion_R": 23,
+        "scapula_protraction_L": -6,
+        "scapula_protraction_R": -6,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Press",
+      "cue": "Push through both palms so your chest and hips move back together.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "neck_flexion": -2,
+        "ankle_dorsiflexion_L": 23,
+        "ankle_dorsiflexion_R": 23,
+        "scapula_protraction_L": -6,
+        "scapula_protraction_R": -6,
+        "shoulder_flexion_L": 32,
+        "shoulder_flexion_R": 32,
+        "shoulder_abduction_L": 13,
+        "shoulder_abduction_R": 13,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.2,
+      "label": "Reset",
+      "cue": "Finish with long arms and your palms against the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 12,
+        "neck_flexion": -2,
+        "ankle_dorsiflexion_L": 12,
+        "ankle_dorsiflexion_R": 12,
+        "scapula_protraction_L": 12,
+        "scapula_protraction_R": 12,
+        "shoulder_flexion_L": 65,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_L": 3,
+        "shoulder_abduction_R": 3,
+        "hand_spread_L": 8,
+        "hand_spread_R": 8,
+        "hand_grip_L": -6,
+        "hand_grip_R": -6
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
+      }
+    }
+  ]
+}
