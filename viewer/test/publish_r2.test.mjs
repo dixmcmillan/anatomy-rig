@@ -554,3 +554,83 @@ test("rejects bloated manifest with dofs and missing referenced GLB", () => {
     fs.rmSync(missingGlbDir, { recursive: true, force: true });
   }
 });
+
+function fixtureGlb(data, bufferViews) {
+  const json = Buffer.from(JSON.stringify({
+    asset: { version: "2.0" }, buffers: [{ byteLength: data.length }], bufferViews,
+  }));
+  const padded = Buffer.alloc(Math.ceil(json.length / 4) * 4, 0x20);
+  json.copy(padded);
+  const words = (values) => {
+    const buffer = Buffer.alloc(values.length * 4);
+    values.forEach((n, i) => buffer.writeUInt32LE(n, i * 4));
+    return buffer;
+  };
+  return Buffer.concat([
+    words([0x46546c67, 2, 28 + padded.length + data.length, padded.length, 0x4e4f534a]),
+    padded, words([data.length, 0x004e4942]), Buffer.from(data),
+  ]);
+}
+
+test("shared geometry publishes before clips, preserves buffer views and survives alias promotion", async (t) => {
+  const dir = createSyntheticDistFixture();
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const body = { buffer: 0, byteLength: 4 };
+  const clip = fixtureGlb("bodyanim", [body, { ...body, byteOffset: 4 }]);
+  const glb = "motions/bodyweight-squat.glb";
+  fs.writeFileSync(path.join(dir, "base-figure.glb"), fixtureGlb("body", [body]));
+  fs.writeFileSync(path.join(dir, glb), clip);
+
+  const objects = new Map();
+  const deps = {
+    log: () => {},
+    execWrangler: async (_, args) => {
+      const file = args[args.indexOf("--file") + 1];
+      const key = args[3].slice("bucket/".length);
+      if (args[2] === "put") {
+        if (key.endsWith(".bin")) assert.equal(args[args.indexOf("--content-type") + 1], "application/octet-stream");
+        objects.set(key, fs.readFileSync(file));
+      }
+      if (args[2] === "get") fs.writeFileSync(file, objects.get(key));
+      return { stdout: "{}", stderr: "" };
+    },
+  };
+  const options = ["--dist-dir", dir, "--bucket", "bucket", "--version", "1.0.0", "--skip-cors"];
+  await publishR2Assets(parseArgs([...options, "--shared-geometry", "--no-latest", "--force"]), deps);
+  assert.deepEqual(fs.readFileSync(path.join(dir, glb)), clip);
+  const { shared_geometry } = JSON.parse(objects.get("v1.0.0/motions/manifest.json"));
+  assert.match(shared_geometry, /^motions\/geometry-[a-f0-9]{64}\.bin$/);
+  const packed = objects.get("v1.0.0/" + glb);
+  const end = 20 + packed.readUInt32LE(12);
+  assert.equal(packed.readUInt32LE(8), packed.length);
+  const json = JSON.parse(packed.toString("utf8", 20, end));
+  assert.deepEqual(json.buffers, [{ byteLength: 4 }, { byteLength: 4, uri: path.basename(shared_geometry) }]);
+  const buffers = [packed.subarray(end + 8), objects.get("v1.0.0/" + shared_geometry)];
+  assert.deepEqual(json.bufferViews.map(({ buffer, byteOffset = 0, byteLength }) =>
+    buffers[buffer].toString("utf8", byteOffset, byteOffset + byteLength)), ["body", "anim"]);
+
+  const promote = parseArgs([...options, "--alias-only"]);
+  await publishR2Assets(promote, deps);
+  for (const prefix of ["v1.0.0/", "latest/"]) {
+    const keys = [...objects.keys()].filter(key => key.startsWith(prefix));
+    assert.equal(keys[0], prefix + shared_geometry);
+    assert.equal(keys.at(-1), prefix + "motions/manifest.json");
+    assert.deepEqual(objects.get(prefix + shared_geometry), Buffer.from("body"));
+  }
+  objects.set("v1.0.0/" + shared_geometry, Buffer.from("oops"));
+  await assert.rejects(publishR2Assets(promote, deps), /digest mismatch/);
+});
+
+test("shared geometry refuses mismatched or overlapping data before any remote operation", async (t) => {
+  const dir = createSyntheticDistFixture();
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const options = parseArgs(["--shared-geometry", "--dist-dir", dir, "--bucket", "bucket"]);
+  const body = { buffer: 0, byteLength: 4 };
+  fs.writeFileSync(path.join(dir, "base-figure.glb"), fixtureGlb("body", [body]));
+  const glb = path.join(dir, "motions", "bodyweight-squat.glb");
+  const deps = { execWrangler: () => assert.fail("must validate before upload") };
+  fs.writeFileSync(glb, fixtureGlb("diffanim", [body]));
+  await assert.rejects(publishR2Assets(options, deps), /Cannot share base geometry/);
+  fs.writeFileSync(glb, fixtureGlb("bodyanim", [{ ...body, byteLength: 8 }]));
+  await assert.rejects(publishR2Assets(options, deps), /Cannot split buffer view/);
+});

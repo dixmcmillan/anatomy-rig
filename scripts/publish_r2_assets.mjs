@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { packWebAssets } from "./pack_web_assets.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_DIST_DIR = path.join(REPO_ROOT, "dist");
@@ -23,6 +25,7 @@ const FORBIDDEN_ENTRY_KEYS = new Set(["floor_pins", "self_pins", "surface_pins"]
 const CONTENT_TYPES = {
   ".json": "application/json; charset=utf-8",
   ".glb": "model/gltf-binary",
+  ".bin": "application/octet-stream",
   ".png": "image/png",
 };
 
@@ -92,7 +95,11 @@ async function applyCorsAndUploadPlan(plan, opts, execWrangler, log) {
 
   for (const prefixPlan of plan.prefixes) {
     log(`Uploading ${prefixPlan.nonManifestUploads.length} assets to ${prefixPlan.prefix}/...`);
-    await runPool(prefixPlan.nonManifestUploads, opts.concurrency, uploadObject);
+    // Existing alias readers can request a motion before the new manifest lands.
+    const uploads = prefixPlan.nonManifestUploads;
+    const shared = uploads[0].relativePath.endsWith(".bin");
+    if (shared) await uploadObject(uploads[0]);
+    await runPool(shared ? uploads.slice(1) : uploads, opts.concurrency, uploadObject);
     log(`Publishing manifest last -> ${prefixPlan.manifestUpload.key}...`);
     await uploadObject(prefixPlan.manifestUpload);
   }
@@ -124,6 +131,7 @@ export function parseArgs(argv, env = process.env) {
     latestPrefix: env.R2_LATEST_PREFIX ?? "latest",
     noLatest: false,
     aliasOnly: false,
+    sharedGeometry: false,
     corsFile: DEFAULT_CORS_FILE,
     skipCors: false,
     concurrency: 4,
@@ -161,6 +169,9 @@ export function parseArgs(argv, env = process.env) {
         break;
       case "--alias-only":
         opts.aliasOnly = true;
+        break;
+      case "--shared-geometry":
+        opts.sharedGeometry = true;
         break;
       case "--cors-file":
         opts.corsFile = path.resolve(nextValue());
@@ -203,6 +214,9 @@ export function parseArgs(argv, env = process.env) {
 
   if (opts.aliasOnly && opts.noLatest) {
     throw new Error("--alias-only cannot be combined with --no-latest");
+  }
+  if (opts.aliasOnly && opts.sharedGeometry) {
+    throw new Error("--alias-only preserves published bytes and cannot be combined with --shared-geometry");
   }
 
   if (!opts.noLatest) {
@@ -287,6 +301,10 @@ function validateSlimRuntimeManifest(manifest) {
     if (!isSafeRelativeAssetPath(manifest.muscle_mask) || !manifest.muscle_mask.endsWith(".png")) {
       throw new Error(`Invalid manifest.muscle_mask '${manifest.muscle_mask}'`);
     }
+  }
+  if (manifest.shared_geometry !== undefined &&
+      (typeof manifest.shared_geometry !== "string" || !/^motions\/geometry-[a-f0-9]{64}\.bin$/.test(manifest.shared_geometry))) {
+    throw new Error("Invalid manifest.shared_geometry");
   }
   if (!Array.isArray(manifest.motions) || manifest.motions.length === 0) {
     throw new Error("manifest.motions must be a non-empty array");
@@ -389,6 +407,7 @@ export function collectPublishBundle(distDir) {
     manifest.muscle_mask ?? "muscle-mask.png",
     manifestRel,
   ]);
+  if (manifest.shared_geometry) relPaths.add(manifest.shared_geometry);
   for (const entry of manifest.motions) {
     relPaths.add(entry.glb);
   }
@@ -412,6 +431,10 @@ export function collectPublishBundle(distDir) {
       throw new Error(`Asset escapes distDir: ${localPath}`);
     }
     const size = validateFileBytes(localPath, ext);
+    if (ext === ".bin") {
+      const digest = createHash("sha256").update(fs.readFileSync(localPath)).digest("hex");
+      if (relPath !== `motions/geometry-${digest}.bin`) throw new Error("Shared geometry digest mismatch");
+    }
     totalBytes += size;
     assets.push({
       relativePath: relPath,
@@ -448,7 +471,8 @@ export function buildUploadPlan(bundle, opts) {
 
   const nonManifestAssets = bundle.assets
     .filter((a) => !a.isManifest)
-    .sort((a, b) => a.relativePath.localeCompare(b.relativePath));
+    .sort((a, b) => Number(b.relativePath === bundle.manifest.shared_geometry)
+      - Number(a.relativePath === bundle.manifest.shared_geometry) || a.relativePath.localeCompare(b.relativePath));
   const manifestAsset = bundle.assets.find((a) => a.isManifest);
   if (!manifestAsset) {
     throw new Error("Publish bundle missing motions/manifest.json");
@@ -639,6 +663,7 @@ export async function publishR2Assets(opts, deps = {}) {
         remoteManifest.base_figure,
         remoteManifest.muscle_mask ?? "muscle-mask.png",
       ]);
+      if (remoteManifest.shared_geometry) assetRels.add(remoteManifest.shared_geometry);
       for (const entry of remoteManifest.motions) {
         assetRels.add(entry.glb);
       }
@@ -677,6 +702,18 @@ export async function publishR2Assets(opts, deps = {}) {
   }
 
   const bundle = collectPublishBundle(opts.distDir);
+  if (!opts.sharedGeometry) return publishBundle(bundle, opts, execWrangler, log);
+
+  const stageDir = fs.mkdtempSync(path.join(os.tmpdir(), "anatomy-rig-web-"));
+  try {
+    packWebAssets(bundle, stageDir);
+    return await publishBundle(collectPublishBundle(stageDir), opts, execWrangler, log);
+  } finally {
+    fs.rmSync(stageDir, { recursive: true, force: true });
+  }
+}
+
+async function publishBundle(bundle, opts, execWrangler, log) {
   const plan = buildUploadPlan(bundle, opts);
 
   const mb = (plan.totalBytes / (1024 * 1024)).toFixed(2);
@@ -751,6 +788,7 @@ function printHelp() {
 
 Options:
   --dist-dir <dir>         Compiled dist directory (default: dist)
+  --shared-geometry        Stage web clips with one cacheable body buffer (keeps dist/ standalone)
   --version <semver>       Release semver version (default: viewer/package.json version)
   --bucket <name>          Cloudflare R2 bucket name (or env R2_BUCKET)
   --latest-prefix <name>   Alias prefix alongside v<version> (default: latest; or R2_LATEST_PREFIX)
