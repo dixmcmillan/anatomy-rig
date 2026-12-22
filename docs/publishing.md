@@ -154,6 +154,7 @@ R2_BUCKET=anatomy-rig-assets make publish-assets
 Available flags on [`scripts/publish_r2_assets.mjs`](../scripts/publish_r2_assets.mjs):
 
 - `--version <semver>` — override version prefix (defaults to `viewer/package.json` `version`).
+- `--shared-geometry` stages smaller web clips in a temporary directory. Try `node scripts/publish_r2_assets.mjs --shared-geometry --dry-run` before publishing a new version. The original Blender files stay standalone.
 - `--bucket <name>` — target R2 bucket (or `R2_BUCKET` env var).
 - `--latest-prefix <name>` — alias prefix alongside `v<version>` (defaults to `latest` or `R2_LATEST_PREFIX`).
 - `--no-latest` — upload only `/v<version>/...`.
@@ -163,7 +164,19 @@ Available flags on [`scripts/publish_r2_assets.mjs`](../scripts/publish_r2_asset
 - `--force` — allow overwriting an existing immutable `/v<version>/` release in R2 (normally blocked to protect 1-year `immutable` caches).
 - `--dry-run` — validate everything and print the plan without uploading.
 
-Each prefix uploads binary `.glb`/`.png` assets first and uploads `motions/manifest.json` last so readers never observe a manifest pointing to an un-uploaded clip. Binary `.blend` and authoring `rig-schema.json` files are excluded from the upload bundle.
+With shared geometry, every motion GLB references the same adjacent
+`geometry-<sha256>.bin` file using a standard glTF external buffer. Keep that
+file alongside the clips when mirroring them. The manifest's optional
+`shared_geometry` path lets players request the body alongside the first
+motion. Subsequent clips reuse the cached body. Packaging stops before upload
+if the clips do not share the exact base bytes or a buffer view crosses the
+split. An `--alias-only` retry copies the already published files and verifies
+the geometry digest automatically. Omit `--shared-geometry` on retries.
+
+Each prefix uploads the shared buffer first when present, then the GLBs and
+PNG, and finally `motions/manifest.json`. This keeps the buffer available
+even for readers that still have an older alias manifest. The bundle excludes
+`.blend` and authoring `rig-schema.json` files.
 
 > **Sequential publishing note**: Because `wrangler r2 object put` does not expose S3 `If-None-Match` conditional writes, run releases sequentially (or serialize automated release jobs under a single GitHub Actions `concurrency:` group). The pre-upload `motions/manifest.json` check guards against accidental re-publishes of an existing release rather than concurrent multi-writer races.
 
