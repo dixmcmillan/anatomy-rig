@@ -79,6 +79,29 @@ test("carry searches distinguish the loads and keep the original side steps acce
   assert.ok(relationships.get("single-arm-overhead-walk").some(link => link.id === "single-arm-overhead-balance"));
 });
 
+test("PNF separates bilateral diagonals and hold-relax from limb patterns and PAILs / RAILs", () => {
+  const pnf = ids(find("", { method: "pnf" }));
+  assert.equal(pnf.length, 8);
+  for (const [id, query, equipment, related] of [
+    ["half-kneeling-diagonal-chop", "PNF chop", "floor", "half-kneeling-diagonal-lift"],
+    ["half-kneeling-diagonal-lift", "PNF lift", "floor", "half-kneeling-diagonal-chop"],
+    ["self-resisted-hamstring-hold-relax", "hamstring hold relax", "floor", "supine-straight-knee-hip-flexion-pails-rails"],
+    ["calf-hold-relax-at-a-wall", "wall calf PNF", "wall", "bent-knee-wall-calf-stretch"],
+  ]) {
+    assert.equal(ids(find(query))[0], id, query);
+    assert.ok(ids(find("", { method: "pnf", equipment })).includes(id));
+    assert.ok(relationships.get(id).some(link => link.id === related));
+  }
+  assert.deepEqual(ids(find("hold relax", { equipment: "none" })), ["self-resisted-hamstring-hold-relax"]);
+  for (const pattern of ["d1", "d2"]) {
+    assert.deepEqual(ids(find("PNF " + pattern)).sort(), [`pnf-arm-${pattern}`, `pnf-leg-${pattern}`]);
+  }
+  const pails = ids(find("PAILs RAILs"));
+  assert.ok(pails.includes("straight-knee-ankle-dorsiflexion-pails-rails"));
+  assert.ok(pails.includes("supine-straight-knee-hip-flexion-pails-rails"));
+  assert.ok(pails.every(id => !pnf.includes(id)));
+});
+
 test("muscle search groups both sides once and makes secondary matches opt-in", () => {
   const primary = ids(find("glute med"));
   const all = ids(find("gluteus medius", {}, true));

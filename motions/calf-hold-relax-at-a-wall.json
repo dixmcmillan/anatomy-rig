@@ -1,0 +1,320 @@
+{
+  "id": "calf-hold-relax-at-a-wall",
+  "name": "Calf Hold-Relax at a Wall",
+  "description": "Stand with the right foot back and both hands on the wall. Press the right forefoot against the floor without raising the heel. Release the pressure before leaning farther forward.",
+  "fps": 24,
+  "duration_s": 10,
+  "loop": true,
+  "ground_contact": "none",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        -0.577,
+        0
+      ],
+      "size_m": [
+        1.02,
+        0.08,
+        1.91
+      ],
+      "yaw_deg": 180
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        -0.225,
+        1.32,
+        0.0038
+      ]
+    },
+    {
+      "effector": "hand_R",
+      "surface": "wall",
+      "contact": "palm",
+      "offset_m": [
+        0.225,
+        1.32,
+        0.0038
+      ]
+    }
+  ],
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "category": "mobility",
+  "equipment": [
+    "wall"
+  ],
+  "focus": [
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pnf",
+    "calf",
+    "gastrocnemius",
+    "standing",
+    "straight-knee",
+    "hold-relax",
+    "self-resisted",
+    "isometric",
+    "stretch"
+  ],
+  "recommended_views": [
+    "side_right",
+    "back",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_R"
+    ],
+    "secondary": [
+      "quadriceps_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lean in",
+      "cue": "Bend the left knee toward the wall. Keep the right leg long and the heel down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 12.24,
+        "neck_flexion": -6,
+        "hip_flexion_R": -4.76,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 18,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 35.44,
+        "knee_flexion_L": 30.42,
+        "ankle_dorsiflexion_L": 7.23,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 48,
+        "hand_grip_L": -6,
+        "hand_spread_L": 8,
+        "shoulder_flexion_R": 48,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 48,
+        "hand_grip_R": -6,
+        "hand_spread_R": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Hold",
+      "cue": "Press the ball of the right foot into the floor. Keep the heel down and the body still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14.96,
+        "neck_flexion": -6,
+        "hip_flexion_R": -6.04,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 22,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 39.81,
+        "knee_flexion_L": 41.9,
+        "ankle_dorsiflexion_L": 17.05,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 44,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 48,
+        "hand_grip_L": -6,
+        "hand_spread_L": 8,
+        "shoulder_flexion_R": 44,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 48,
+        "hand_grip_R": -6,
+        "hand_spread_R": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Release",
+      "cue": "Let the calf relax. Stay in place with both hands on the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14.96,
+        "neck_flexion": -6,
+        "hip_flexion_R": -6.04,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 22,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 39.81,
+        "knee_flexion_L": 41.9,
+        "ankle_dorsiflexion_L": 17.05,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 44,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 48,
+        "hand_grip_L": -6,
+        "hand_spread_L": 8,
+        "shoulder_flexion_R": 44,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 48,
+        "hand_grip_R": -6,
+        "hand_spread_R": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Reposition",
+      "cue": "Bend the left knee a little more to move closer to the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14.96,
+        "neck_flexion": -6,
+        "hip_flexion_R": -6.04,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 22,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 39.81,
+        "knee_flexion_L": 41.9,
+        "ankle_dorsiflexion_L": 17.05,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 44,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 48,
+        "hand_grip_L": -6,
+        "hand_spread_L": 8,
+        "shoulder_flexion_R": 44,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 48,
+        "hand_grip_R": -6,
+        "hand_spread_R": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Pause",
+      "cue": "Keep both heels down and the right knee long.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 17.68,
+        "neck_flexion": -6,
+        "hip_flexion_R": -7.32,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 26,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 42.91,
+        "knee_flexion_L": 50.98,
+        "ankle_dorsiflexion_L": 25.76,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 40,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 48,
+        "hand_grip_L": -6,
+        "hand_spread_L": 8,
+        "shoulder_flexion_R": 40,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 48,
+        "hand_grip_R": -6,
+        "hand_spread_R": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 8,
+      "label": "Return",
+      "cue": "Ease back by straightening the left knee. Keep both feet planted.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 17.68,
+        "neck_flexion": -6,
+        "hip_flexion_R": -7.32,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 26,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 42.91,
+        "knee_flexion_L": 50.98,
+        "ankle_dorsiflexion_L": 25.76,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 40,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 48,
+        "hand_grip_L": -6,
+        "hand_spread_L": 8,
+        "shoulder_flexion_R": 40,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 48,
+        "hand_grip_R": -6,
+        "hand_spread_R": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 10,
+      "label": "Lean in",
+      "cue": "Bend the left knee toward the wall. Keep the right leg long and the heel down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 12.24,
+        "neck_flexion": -6,
+        "hip_flexion_R": -4.76,
+        "knee_flexion_R": 1,
+        "ankle_dorsiflexion_R": 18,
+        "tibial_external_rotation_R": 0,
+        "hip_flexion_L": 35.44,
+        "knee_flexion_L": 30.42,
+        "ankle_dorsiflexion_L": 7.23,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 48,
+        "shoulder_abduction_L": 12,
+        "elbow_flexion_L": 48,
+        "hand_grip_L": -6,
+        "hand_spread_L": 8,
+        "shoulder_flexion_R": 48,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_R": 48,
+        "hand_grip_R": -6,
+        "hand_spread_R": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "quadriceps_L"
+        ]
+      }
+    }
+  ]
+}

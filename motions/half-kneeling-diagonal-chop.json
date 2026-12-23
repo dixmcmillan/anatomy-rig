@@ -1,0 +1,498 @@
+{
+  "id": "half-kneeling-diagonal-chop",
+  "name": "Half-Kneeling Diagonal Chop",
+  "description": "Kneel on the right knee with the left foot forward. Draw both hands from high on the left past the chest and down toward the right hip. Reverse the path. Keep the trunk facing forward throughout this unloaded pattern.",
+  "fps": 24,
+  "duration_s": 6.5,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L"
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "shoulder"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pnf",
+    "half-kneeling",
+    "bilateral",
+    "diagonal",
+    "motor-control",
+    "high-to-low",
+    "woodchop",
+    "wood-chop"
+  ],
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L",
+      "deltoid_R",
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "biceps_L",
+      "biceps_R",
+      "triceps_L",
+      "triceps_R",
+      "serratus_L",
+      "serratus_R",
+      "latissimus_R",
+      "pectoralis_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Start high",
+      "cue": "Plant the left foot forward. Reach high to the left with palms down.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 104.38,
+        "shoulder_abduction_L": 32.62,
+        "shoulder_external_rotation_L": -71.33,
+        "elbow_flexion_L": 44.9,
+        "forearm_pronation_L": 13.75,
+        "wrist_flexion_L": 6.0,
+        "wrist_radial_deviation_L": -4.4,
+        "shoulder_flexion_R": 89.8,
+        "shoulder_abduction_R": -31.66,
+        "shoulder_external_rotation_R": -59.3,
+        "elbow_flexion_R": 23.7,
+        "forearm_pronation_R": 40.08,
+        "wrist_flexion_R": 4.07,
+        "wrist_radial_deviation_R": -4.62,
+        "clavicle_protraction_L": 5,
+        "clavicle_protraction_R": 14,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Draw down",
+      "cue": "Lead with the right elbow and bring both hands toward the chest.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 104.38,
+        "shoulder_abduction_L": 32.62,
+        "shoulder_external_rotation_L": -71.33,
+        "elbow_flexion_L": 44.9,
+        "forearm_pronation_L": 13.75,
+        "wrist_flexion_L": 6.0,
+        "wrist_radial_deviation_L": -4.4,
+        "shoulder_flexion_R": 89.8,
+        "shoulder_abduction_R": -31.66,
+        "shoulder_external_rotation_R": -59.3,
+        "elbow_flexion_R": 23.7,
+        "forearm_pronation_R": 40.08,
+        "wrist_flexion_R": 4.07,
+        "wrist_radial_deviation_R": -4.62,
+        "clavicle_protraction_L": 5,
+        "clavicle_protraction_R": 14,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R",
+          "biceps_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Draw down",
+      "cue": "Lead with the right elbow and bring both hands toward the chest.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 83.92,
+        "shoulder_abduction_L": 42.82,
+        "shoulder_external_rotation_L": -68.54,
+        "elbow_flexion_L": 87.5,
+        "forearm_pronation_L": 10.39,
+        "wrist_flexion_L": 6.13,
+        "wrist_radial_deviation_L": -4.81,
+        "shoulder_flexion_R": 70.0,
+        "shoulder_abduction_R": 0.64,
+        "shoulder_external_rotation_R": -77.77,
+        "elbow_flexion_R": 75.53,
+        "forearm_pronation_R": 28.13,
+        "wrist_flexion_R": 4.48,
+        "wrist_radial_deviation_R": -4.95,
+        "clavicle_protraction_L": 5,
+        "clavicle_protraction_R": 9,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R",
+          "biceps_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Chop",
+      "cue": "Reach down and right with both hands. Keep the trunk tall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 61.93,
+        "shoulder_abduction_L": 27.8,
+        "shoulder_external_rotation_L": -72.53,
+        "elbow_flexion_L": 102.73,
+        "forearm_pronation_L": 18.75,
+        "wrist_flexion_L": 5.69,
+        "wrist_radial_deviation_L": -5.07,
+        "shoulder_flexion_R": 37.31,
+        "shoulder_abduction_R": 22.57,
+        "shoulder_external_rotation_R": -63.88,
+        "elbow_flexion_R": 94.89,
+        "forearm_pronation_R": 41.84,
+        "wrist_flexion_R": 4.82,
+        "wrist_radial_deviation_R": -4.95,
+        "clavicle_protraction_L": 6,
+        "clavicle_protraction_R": 6,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "pectoralis_L"
+        ],
+        "secondary": [
+          "triceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Chop",
+      "cue": "Reach down and right with both hands. Keep the trunk tall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 40.72,
+        "shoulder_abduction_L": 1.34,
+        "shoulder_external_rotation_L": -74.83,
+        "elbow_flexion_L": 79.22,
+        "forearm_pronation_L": 33.67,
+        "wrist_flexion_L": 4.92,
+        "wrist_radial_deviation_L": -4.99,
+        "shoulder_flexion_R": 12.28,
+        "shoulder_abduction_R": 20.37,
+        "shoulder_external_rotation_R": -34.6,
+        "elbow_flexion_R": 74.59,
+        "forearm_pronation_R": 56.15,
+        "wrist_flexion_R": 3.79,
+        "wrist_radial_deviation_R": -4.53,
+        "clavicle_protraction_L": 9,
+        "clavicle_protraction_R": 5,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "pectoralis_L"
+        ],
+        "secondary": [
+          "triceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Low reach",
+      "cue": "Pause beside the right hip with the left foot flat.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 34.0,
+        "shoulder_abduction_L": -14.0,
+        "shoulder_external_rotation_L": -78.0,
+        "elbow_flexion_L": 42.0,
+        "forearm_pronation_L": 29.0,
+        "wrist_radial_deviation_L": -5.0,
+        "shoulder_flexion_R": 16.0,
+        "shoulder_abduction_R": -1.0,
+        "shoulder_external_rotation_R": -7.0,
+        "elbow_flexion_R": 31.0,
+        "forearm_pronation_R": 76.0,
+        "wrist_radial_deviation_R": -4.0,
+        "clavicle_protraction_L": 17,
+        "clavicle_protraction_R": 5,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Draw both hands back toward the chest without turning the hips.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 34.0,
+        "shoulder_abduction_L": -14.0,
+        "shoulder_external_rotation_L": -78.0,
+        "elbow_flexion_L": 42.0,
+        "forearm_pronation_L": 29.0,
+        "wrist_radial_deviation_L": -5.0,
+        "shoulder_flexion_R": 16.0,
+        "shoulder_abduction_R": -1.0,
+        "shoulder_external_rotation_R": -7.0,
+        "elbow_flexion_R": 31.0,
+        "forearm_pronation_R": 76.0,
+        "wrist_radial_deviation_R": -4.0,
+        "clavicle_protraction_L": 17,
+        "clavicle_protraction_R": 5,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Return",
+      "cue": "Draw both hands back toward the chest without turning the hips.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 40.72,
+        "shoulder_abduction_L": 1.34,
+        "shoulder_external_rotation_L": -74.83,
+        "elbow_flexion_L": 79.22,
+        "forearm_pronation_L": 33.67,
+        "wrist_flexion_L": 4.92,
+        "wrist_radial_deviation_L": -4.99,
+        "shoulder_flexion_R": 12.28,
+        "shoulder_abduction_R": 20.37,
+        "shoulder_external_rotation_R": -34.6,
+        "elbow_flexion_R": 74.59,
+        "forearm_pronation_R": 56.15,
+        "wrist_flexion_R": 3.79,
+        "wrist_radial_deviation_R": -4.53,
+        "clavicle_protraction_L": 9,
+        "clavicle_protraction_R": 5,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Reach high",
+      "cue": "Extend both arms up to the left with palms down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 61.93,
+        "shoulder_abduction_L": 27.8,
+        "shoulder_external_rotation_L": -72.53,
+        "elbow_flexion_L": 102.73,
+        "forearm_pronation_L": 18.75,
+        "wrist_flexion_L": 5.69,
+        "wrist_radial_deviation_L": -5.07,
+        "shoulder_flexion_R": 37.31,
+        "shoulder_abduction_R": 22.57,
+        "shoulder_external_rotation_R": -63.88,
+        "elbow_flexion_R": 94.89,
+        "forearm_pronation_R": 41.84,
+        "wrist_flexion_R": 4.82,
+        "wrist_radial_deviation_R": -4.95,
+        "clavicle_protraction_L": 6,
+        "clavicle_protraction_R": 6,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "triceps_L",
+          "serratus_R",
+          "serratus_L",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5.75,
+      "label": "Reach high",
+      "cue": "Extend both arms up to the left with palms down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 83.92,
+        "shoulder_abduction_L": 42.82,
+        "shoulder_external_rotation_L": -68.54,
+        "elbow_flexion_L": 87.5,
+        "forearm_pronation_L": 10.39,
+        "wrist_flexion_L": 6.13,
+        "wrist_radial_deviation_L": -4.81,
+        "shoulder_flexion_R": 70.0,
+        "shoulder_abduction_R": 0.64,
+        "shoulder_external_rotation_R": -77.77,
+        "elbow_flexion_R": 75.53,
+        "forearm_pronation_R": 28.13,
+        "wrist_flexion_R": 4.48,
+        "wrist_radial_deviation_R": -4.95,
+        "clavicle_protraction_L": 5,
+        "clavicle_protraction_R": 9,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "triceps_R",
+          "triceps_L",
+          "serratus_R",
+          "serratus_L",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Start high",
+      "cue": "Plant the left foot forward. Reach high to the left with palms down.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_flexion_L": 92.19,
+        "knee_flexion_L": 92.19,
+        "knee_flexion_R": 95.75,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 104.38,
+        "shoulder_abduction_L": 32.62,
+        "shoulder_external_rotation_L": -71.33,
+        "elbow_flexion_L": 44.9,
+        "forearm_pronation_L": 13.75,
+        "wrist_flexion_L": 6.0,
+        "wrist_radial_deviation_L": -4.4,
+        "shoulder_flexion_R": 89.8,
+        "shoulder_abduction_R": -31.66,
+        "shoulder_external_rotation_R": -59.3,
+        "elbow_flexion_R": 23.7,
+        "forearm_pronation_R": 40.08,
+        "wrist_flexion_R": 4.07,
+        "wrist_radial_deviation_R": -4.62,
+        "clavicle_protraction_L": 5,
+        "clavicle_protraction_R": 14,
+        "hand_grip_L": 10,
+        "hand_grip_R": 10
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

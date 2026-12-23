@@ -264,6 +264,12 @@ pair("club-concentric-pronation", "club-eccentric-pronation", "Compare lifting t
 pair("forearm-pronation-pails-rails", "forearm-supination-pails-rails", "Work with both directions of forearm rotation.");
 pair("pnf-arm-d1", "pnf-arm-d2", "Compare closing the hand on the way up and across with opening it on the way up and out.");
 pair("pnf-leg-d1", "pnf-leg-d2", "Compare how the sole tips inward as the knee crosses the body and outward as the knee opens to the side.");
+pair("half-kneeling-diagonal-chop", "half-kneeling-diagonal-lift", "Keep the left foot forward. Chop toward the down knee or lift toward the raised knee.");
+pair("half-kneeling-diagonal-chop", "half-kneeling-dowel-paddle", "Compare moving both hands down together with drawing just one end of the dowel down.");
+pair("half-kneeling-diagonal-lift", "pnf-arm-d2", "Compare the two-hand lift with a single arm reaching up and out in standing.");
+pair("self-resisted-hamstring-hold-relax", "supine-straight-knee-hip-flexion-pails-rails", "Compare releasing the thigh press before moving the knee with reversing the effort at the hip.");
+pair("calf-hold-relax-at-a-wall", "straight-knee-ankle-dorsiflexion-pails-rails", "Compare relaxing the calf before leaning in with actively drawing the forefoot up.");
+pair("calf-hold-relax-at-a-wall", "bent-knee-wall-calf-stretch", "Compare the long back leg and forefoot press with a bent-knee stretch at the same wall.");
 pair("tibial-external-rotation-pails-rails", "tibial-internal-rotation-pails-rails", "Compare both directions of shin rotation.");
 pair("resisted-wrist-extension-isometric", "eccentric-dumbbell-wrist-extension", "Compare holding the dumbbell still in wrist extension with lowering it slowly.");
 pair("even-tempo-dumbbell-wrist-extension", "eccentric-dumbbell-wrist-extension", "Compare equal lifting and lowering times with a longer lowering phase.");
