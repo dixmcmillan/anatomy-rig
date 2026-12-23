@@ -1,0 +1,782 @@
+{
+  "id": "pilates-single-straight-leg-stretch",
+  "name": "Pilates Single Straight-Leg Stretch",
+  "description": "Hold a chest curl and cradle the raised calf between both hands. Release and switch straight legs in the air, reaching for the other calf.",
+  "fps": 24,
+  "duration_s": 4.5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pilates",
+    "supine",
+    "scissors",
+    "alternating",
+    "straight-leg",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "quadriceps_L",
+      "quadriceps_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Right leg up",
+      "cue": "Cup the right calf with both hands and reach the left toes away.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 22,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 68.34,
+        "shoulder_flexion_R": 74.32,
+        "forearm_pronation_L": -11.9,
+        "forearm_pronation_R": -1.63,
+        "elbow_flexion_L": 7.36,
+        "elbow_flexion_R": 9.77,
+        "hand_grip_L": -1.74,
+        "hand_grip_R": 3.17,
+        "shoulder_abduction_R": -12.35,
+        "shoulder_abduction_L": -34.93,
+        "shoulder_external_rotation_L": -1.25,
+        "wrist_flexion_L": -26.74,
+        "wrist_radial_deviation_L": -3.15,
+        "shoulder_external_rotation_R": -6.25,
+        "wrist_flexion_R": -8.85,
+        "wrist_radial_deviation_R": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.25,
+      "label": "Release",
+      "cue": "Open the hands as the right leg starts to lower.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 22,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 68.34,
+        "shoulder_flexion_R": 74.32,
+        "forearm_pronation_L": -11.9,
+        "forearm_pronation_R": -1.63,
+        "elbow_flexion_L": 7.36,
+        "elbow_flexion_R": 9.77,
+        "hand_grip_L": -1.74,
+        "hand_grip_R": 3.17,
+        "shoulder_abduction_R": -12.35,
+        "shoulder_abduction_L": -34.93,
+        "shoulder_external_rotation_L": -1.25,
+        "wrist_flexion_L": -26.74,
+        "wrist_radial_deviation_L": -3.15,
+        "shoulder_external_rotation_R": -6.25,
+        "wrist_flexion_R": -8.85,
+        "wrist_radial_deviation_R": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Scissor",
+      "cue": "Keep both knees long and the chest lifted as the left leg rises.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 25,
+        "hip_flexion_R": 105,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 70,
+        "shoulder_flexion_R": 78,
+        "forearm_pronation_L": -11.9,
+        "forearm_pronation_R": -1.63,
+        "elbow_flexion_L": 7.36,
+        "elbow_flexion_R": 9.77,
+        "hand_grip_L": -1.74,
+        "hand_grip_R": 3.17,
+        "shoulder_abduction_R": -7.5,
+        "shoulder_abduction_L": -28,
+        "shoulder_external_rotation_L": -1.25,
+        "wrist_flexion_L": -17,
+        "wrist_radial_deviation_L": -3.15,
+        "shoulder_external_rotation_R": -6.25,
+        "wrist_flexion_R": -5,
+        "wrist_radial_deviation_R": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Scissor",
+      "cue": "Keep both knees long and the chest lifted as the left leg rises.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 73,
+        "shoulder_flexion_R": 76,
+        "forearm_pronation_L": -11.9,
+        "forearm_pronation_R": -1.63,
+        "elbow_flexion_L": 7.36,
+        "elbow_flexion_R": 9.77,
+        "hand_grip_L": -1.74,
+        "hand_grip_R": 3.17,
+        "shoulder_abduction_R": -9,
+        "shoulder_abduction_L": -23,
+        "shoulder_external_rotation_L": -1.25,
+        "wrist_flexion_L": -9,
+        "wrist_radial_deviation_L": -3.15,
+        "shoulder_external_rotation_R": -6.25,
+        "wrist_flexion_R": -2,
+        "wrist_radial_deviation_R": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.125,
+      "label": "Scissor",
+      "cue": "Keep both knees long and the chest lifted as the left leg rises.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 65,
+        "hip_flexion_R": 65,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "forearm_pronation_L": 2,
+        "forearm_pronation_R": 2,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "hand_grip_L": 4,
+        "hand_grip_R": 4,
+        "shoulder_abduction_R": -15,
+        "shoulder_abduction_L": -15,
+        "shoulder_external_rotation_L": -4,
+        "wrist_flexion_L": -4,
+        "wrist_radial_deviation_L": -2,
+        "shoulder_external_rotation_R": -4,
+        "wrist_flexion_R": -4,
+        "wrist_radial_deviation_R": -2
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Gather",
+      "cue": "Bring both hands to the sides of the left calf.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_R": 40,
+        "hip_flexion_L": 90,
+        "hip_abduction_R": -2.8,
+        "hip_abduction_L": -2.8,
+        "ankle_dorsiflexion_R": -37,
+        "ankle_dorsiflexion_L": -37,
+        "shoulder_flexion_R": 73,
+        "shoulder_flexion_L": 76,
+        "forearm_pronation_R": -11.9,
+        "forearm_pronation_L": -1.63,
+        "elbow_flexion_R": 7.36,
+        "elbow_flexion_L": 9.77,
+        "hand_grip_R": -1.74,
+        "hand_grip_L": 3.17,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -23,
+        "shoulder_external_rotation_R": -1.25,
+        "wrist_flexion_R": -9,
+        "wrist_radial_deviation_R": -3.15,
+        "shoulder_external_rotation_L": -6.25,
+        "wrist_flexion_L": -2,
+        "wrist_radial_deviation_L": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Gather",
+      "cue": "Bring both hands to the sides of the left calf.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_R": 25,
+        "hip_flexion_L": 105,
+        "hip_abduction_R": -2.8,
+        "hip_abduction_L": -2.8,
+        "ankle_dorsiflexion_R": -37,
+        "ankle_dorsiflexion_L": -37,
+        "shoulder_flexion_R": 70,
+        "shoulder_flexion_L": 78,
+        "forearm_pronation_R": -11.9,
+        "forearm_pronation_L": -1.63,
+        "elbow_flexion_R": 7.36,
+        "elbow_flexion_L": 9.77,
+        "hand_grip_R": -1.74,
+        "hand_grip_L": 3.17,
+        "shoulder_abduction_L": -7.5,
+        "shoulder_abduction_R": -28,
+        "shoulder_external_rotation_R": -1.25,
+        "wrist_flexion_R": -17,
+        "wrist_radial_deviation_R": -3.15,
+        "shoulder_external_rotation_L": -6.25,
+        "wrist_flexion_L": -5,
+        "wrist_radial_deviation_L": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Left leg up",
+      "cue": "Cup the left calf with both hands and reach the right toes away.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_R": 22,
+        "hip_flexion_L": 108,
+        "hip_abduction_R": -2.8,
+        "hip_abduction_L": -2.8,
+        "ankle_dorsiflexion_R": -37,
+        "ankle_dorsiflexion_L": -37,
+        "shoulder_flexion_R": 68.34,
+        "shoulder_flexion_L": 74.32,
+        "forearm_pronation_R": -11.9,
+        "forearm_pronation_L": -1.63,
+        "elbow_flexion_R": 7.36,
+        "elbow_flexion_L": 9.77,
+        "hand_grip_R": -1.74,
+        "hand_grip_L": 3.17,
+        "shoulder_abduction_L": -11.82,
+        "shoulder_abduction_R": -34.93,
+        "shoulder_external_rotation_R": -1.25,
+        "wrist_flexion_R": -26.74,
+        "wrist_radial_deviation_R": -3.15,
+        "shoulder_external_rotation_L": -6.25,
+        "wrist_flexion_L": -8.85,
+        "wrist_radial_deviation_L": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Release",
+      "cue": "Open the hands as the left leg starts to lower.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_R": 22,
+        "hip_flexion_L": 108,
+        "hip_abduction_R": -2.8,
+        "hip_abduction_L": -2.8,
+        "ankle_dorsiflexion_R": -37,
+        "ankle_dorsiflexion_L": -37,
+        "shoulder_flexion_R": 68.34,
+        "shoulder_flexion_L": 74.32,
+        "forearm_pronation_R": -11.9,
+        "forearm_pronation_L": -1.63,
+        "elbow_flexion_R": 7.36,
+        "elbow_flexion_L": 9.77,
+        "hand_grip_R": -1.74,
+        "hand_grip_L": 3.17,
+        "shoulder_abduction_L": -11.82,
+        "shoulder_abduction_R": -34.93,
+        "shoulder_external_rotation_R": -1.25,
+        "wrist_flexion_R": -26.74,
+        "wrist_radial_deviation_R": -3.15,
+        "shoulder_external_rotation_L": -6.25,
+        "wrist_flexion_L": -8.85,
+        "wrist_radial_deviation_L": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Scissor",
+      "cue": "Keep both knees long and the chest lifted as the right leg rises.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_R": 25,
+        "hip_flexion_L": 105,
+        "hip_abduction_R": -2.8,
+        "hip_abduction_L": -2.8,
+        "ankle_dorsiflexion_R": -37,
+        "ankle_dorsiflexion_L": -37,
+        "shoulder_flexion_R": 70,
+        "shoulder_flexion_L": 78,
+        "forearm_pronation_R": -11.9,
+        "forearm_pronation_L": -1.63,
+        "elbow_flexion_R": 7.36,
+        "elbow_flexion_L": 9.77,
+        "hand_grip_R": -1.74,
+        "hand_grip_L": 3.17,
+        "shoulder_abduction_L": -7.5,
+        "shoulder_abduction_R": -28,
+        "shoulder_external_rotation_R": -1.25,
+        "wrist_flexion_R": -17,
+        "wrist_radial_deviation_R": -3.15,
+        "shoulder_external_rotation_L": -6.25,
+        "wrist_flexion_L": -5,
+        "wrist_radial_deviation_L": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.0,
+      "label": "Scissor",
+      "cue": "Keep both knees long and the chest lifted as the right leg rises.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_R": 40,
+        "hip_flexion_L": 90,
+        "hip_abduction_R": -2.8,
+        "hip_abduction_L": -2.8,
+        "ankle_dorsiflexion_R": -37,
+        "ankle_dorsiflexion_L": -37,
+        "shoulder_flexion_R": 73,
+        "shoulder_flexion_L": 76,
+        "forearm_pronation_R": -11.9,
+        "forearm_pronation_L": -1.63,
+        "elbow_flexion_R": 7.36,
+        "elbow_flexion_L": 9.77,
+        "hand_grip_R": -1.74,
+        "hand_grip_L": 3.17,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -23,
+        "shoulder_external_rotation_R": -1.25,
+        "wrist_flexion_R": -9,
+        "wrist_radial_deviation_R": -3.15,
+        "shoulder_external_rotation_L": -6.25,
+        "wrist_flexion_L": -2,
+        "wrist_radial_deviation_L": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.375,
+      "label": "Scissor",
+      "cue": "Keep both knees long and the chest lifted as the right leg rises.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 65,
+        "hip_flexion_R": 65,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "forearm_pronation_L": 2,
+        "forearm_pronation_R": 2,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "hand_grip_L": 4,
+        "hand_grip_R": 4,
+        "shoulder_abduction_R": -15,
+        "shoulder_abduction_L": -15,
+        "shoulder_external_rotation_L": -4,
+        "wrist_flexion_L": -4,
+        "wrist_radial_deviation_L": -2,
+        "shoulder_external_rotation_R": -4,
+        "wrist_flexion_R": -4,
+        "wrist_radial_deviation_R": -2
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.75,
+      "label": "Gather",
+      "cue": "Bring both hands to the sides of the right calf.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 40,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 73,
+        "shoulder_flexion_R": 76,
+        "forearm_pronation_L": -11.9,
+        "forearm_pronation_R": -1.63,
+        "elbow_flexion_L": 7.36,
+        "elbow_flexion_R": 9.77,
+        "hand_grip_L": -1.74,
+        "hand_grip_R": 3.17,
+        "shoulder_abduction_R": -9,
+        "shoulder_abduction_L": -23,
+        "shoulder_external_rotation_L": -1.25,
+        "wrist_flexion_L": -9,
+        "wrist_radial_deviation_L": -3.15,
+        "shoulder_external_rotation_R": -6.25,
+        "wrist_flexion_R": -2,
+        "wrist_radial_deviation_R": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Gather",
+      "cue": "Bring both hands to the sides of the right calf.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 25,
+        "hip_flexion_R": 105,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 70,
+        "shoulder_flexion_R": 78,
+        "forearm_pronation_L": -11.9,
+        "forearm_pronation_R": -1.63,
+        "elbow_flexion_L": 7.36,
+        "elbow_flexion_R": 9.77,
+        "hand_grip_L": -1.74,
+        "hand_grip_R": 3.17,
+        "shoulder_abduction_R": -7.5,
+        "shoulder_abduction_L": -28,
+        "shoulder_external_rotation_L": -1.25,
+        "wrist_flexion_L": -17,
+        "wrist_radial_deviation_L": -3.15,
+        "shoulder_external_rotation_R": -6.25,
+        "wrist_flexion_R": -5,
+        "wrist_radial_deviation_R": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Right leg up",
+      "cue": "Cup the right calf with both hands and reach the left toes away.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 22,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 68.34,
+        "shoulder_flexion_R": 74.32,
+        "forearm_pronation_L": -11.9,
+        "forearm_pronation_R": -1.63,
+        "elbow_flexion_L": 7.36,
+        "elbow_flexion_R": 9.77,
+        "hand_grip_L": -1.74,
+        "hand_grip_R": 3.17,
+        "shoulder_abduction_R": -12.35,
+        "shoulder_abduction_L": -34.93,
+        "shoulder_external_rotation_L": -1.25,
+        "wrist_flexion_L": -26.74,
+        "wrist_radial_deviation_L": -3.15,
+        "shoulder_external_rotation_R": -6.25,
+        "wrist_flexion_R": -8.85,
+        "wrist_radial_deviation_R": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Right leg up",
+      "cue": "Cup the right calf with both hands and reach the left toes away.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 5,
+        "thoracic_flexion": 21,
+        "neck_flexion": 15,
+        "head_flexion": 6,
+        "hip_flexion_L": 22,
+        "hip_flexion_R": 108,
+        "hip_abduction_L": -2.8,
+        "hip_abduction_R": -2.8,
+        "ankle_dorsiflexion_L": -37,
+        "ankle_dorsiflexion_R": -37,
+        "shoulder_flexion_L": 68.34,
+        "shoulder_flexion_R": 74.32,
+        "forearm_pronation_L": -11.9,
+        "forearm_pronation_R": -1.63,
+        "elbow_flexion_L": 7.36,
+        "elbow_flexion_R": 9.77,
+        "hand_grip_L": -1.74,
+        "hand_grip_R": 3.17,
+        "shoulder_abduction_R": -12.35,
+        "shoulder_abduction_L": -34.93,
+        "shoulder_external_rotation_L": -1.25,
+        "wrist_flexion_L": -26.74,
+        "wrist_radial_deviation_L": -3.15,
+        "shoulder_external_rotation_R": -6.25,
+        "wrist_flexion_R": -8.85,
+        "wrist_radial_deviation_R": -4.25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "id": "pilates-side-kick-front-and-back",
+  "name": "Pilates Side Kick Front and Back",
+  "description": "Lie on the right side with the head on the lower arm and the left fingertips on the mat. Kick forward with a small second reach, then sweep back without turning the hips.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "hip",
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pilates",
+    "side-lying",
+    "side-kicks",
+    "side-kick-series",
+    "hip-extension",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "front",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L",
+      "gluteus_maximus_L"
+    ],
+    "secondary": [
+      "hamstrings_L",
+      "quadriceps_L",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Kick forward",
+      "cue": "Sweep the left heel forward with the hips stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 87.82,
+        "lumbar_lateral_flexion_left": 18.07,
+        "thoracic_lateral_flexion_left": -20.91,
+        "neck_lateral_flexion_left": -30.39,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": -1.45,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_R": 179.9,
+        "shoulder_abduction_R": -4.75,
+        "shoulder_flexion_L": 57.47,
+        "shoulder_abduction_L": -45.0,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": 5.91,
+        "ankle_inversion_R": -2.33,
+        "head_lateral_flexion_left": -1.33,
+        "shoulder_external_rotation_R": 15.88,
+        "wrist_radial_deviation_R": 7.95,
+        "shoulder_external_rotation_L": -72.87,
+        "elbow_flexion_L": 41.29,
+        "forearm_pronation_L": -28.71,
+        "wrist_flexion_L": -54.72,
+        "wrist_radial_deviation_L": 4.33,
+        "clavicle_protraction_L": -1.1,
+        "scapula_protraction_L": -4.02,
+        "clavicle_elevation_L": -0.21,
+        "hip_abduction_L": -2.5,
+        "hip_flexion_L": 16,
+        "ankle_dorsiflexion_L": -18
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Small return",
+      "cue": "Let the leg drift back slightly without rolling the pelvis.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 87.82,
+        "lumbar_lateral_flexion_left": 18.07,
+        "thoracic_lateral_flexion_left": -20.91,
+        "neck_lateral_flexion_left": -30.39,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": -1.45,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_R": 179.9,
+        "shoulder_abduction_R": -4.75,
+        "shoulder_flexion_L": 57.47,
+        "shoulder_abduction_L": -45.0,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": 5.91,
+        "ankle_inversion_R": -2.33,
+        "head_lateral_flexion_left": -1.33,
+        "shoulder_external_rotation_R": 15.88,
+        "wrist_radial_deviation_R": 7.95,
+        "shoulder_external_rotation_L": -72.87,
+        "elbow_flexion_L": 41.29,
+        "forearm_pronation_L": -28.71,
+        "wrist_flexion_L": -54.72,
+        "wrist_radial_deviation_L": 4.33,
+        "clavicle_protraction_L": -1.1,
+        "scapula_protraction_L": -4.02,
+        "clavicle_elevation_L": -0.21,
+        "hip_abduction_L": -2.5,
+        "hip_flexion_L": 71,
+        "ankle_dorsiflexion_L": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 1.625,
+      "label": "Reach again",
+      "cue": "Reach the flexed foot forward again at hip height.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 87.82,
+        "lumbar_lateral_flexion_left": 18.07,
+        "thoracic_lateral_flexion_left": -20.91,
+        "neck_lateral_flexion_left": -30.39,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": -1.45,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_R": 179.9,
+        "shoulder_abduction_R": -4.75,
+        "shoulder_flexion_L": 57.47,
+        "shoulder_abduction_L": -45.0,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": 5.91,
+        "ankle_inversion_R": -2.33,
+        "head_lateral_flexion_left": -1.33,
+        "shoulder_external_rotation_R": 15.88,
+        "wrist_radial_deviation_R": 7.95,
+        "shoulder_external_rotation_L": -72.87,
+        "elbow_flexion_L": 41.29,
+        "forearm_pronation_L": -28.71,
+        "wrist_flexion_L": -54.72,
+        "wrist_radial_deviation_L": 4.33,
+        "clavicle_protraction_L": -1.1,
+        "scapula_protraction_L": -4.02,
+        "clavicle_elevation_L": -0.21,
+        "hip_abduction_L": -2.5,
+        "hip_flexion_L": 65,
+        "ankle_dorsiflexion_L": 6
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Sweep back",
+      "cue": "Point the toes and sweep the leg behind you with the waist still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 87.82,
+        "lumbar_lateral_flexion_left": 18.07,
+        "thoracic_lateral_flexion_left": -20.91,
+        "neck_lateral_flexion_left": -30.39,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": -1.45,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_R": 179.9,
+        "shoulder_abduction_R": -4.75,
+        "shoulder_flexion_L": 57.47,
+        "shoulder_abduction_L": -45.0,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": 5.91,
+        "ankle_inversion_R": -2.33,
+        "head_lateral_flexion_left": -1.33,
+        "shoulder_external_rotation_R": 15.88,
+        "wrist_radial_deviation_R": 7.95,
+        "shoulder_external_rotation_L": -72.87,
+        "elbow_flexion_L": 41.29,
+        "forearm_pronation_L": -28.71,
+        "wrist_flexion_L": -54.72,
+        "wrist_radial_deviation_L": 4.33,
+        "clavicle_protraction_L": -1.1,
+        "scapula_protraction_L": -4.02,
+        "clavicle_elevation_L": -0.21,
+        "hip_abduction_L": -2.5,
+        "hip_flexion_L": 75,
+        "ankle_dorsiflexion_L": 7
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "hamstrings_L"
+        ],
+        "secondary": [
+          "gluteus_medius_L",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.875,
+      "label": "Return",
+      "cue": "Bring the left leg above the right leg and steady it there.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 87.82,
+        "lumbar_lateral_flexion_left": 18.07,
+        "thoracic_lateral_flexion_left": -20.91,
+        "neck_lateral_flexion_left": -30.39,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": -1.45,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_R": 179.9,
+        "shoulder_abduction_R": -4.75,
+        "shoulder_flexion_L": 57.47,
+        "shoulder_abduction_L": -45.0,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": 5.91,
+        "ankle_inversion_R": -2.33,
+        "head_lateral_flexion_left": -1.33,
+        "shoulder_external_rotation_R": 15.88,
+        "wrist_radial_deviation_R": 7.95,
+        "shoulder_external_rotation_L": -72.87,
+        "elbow_flexion_L": 41.29,
+        "forearm_pronation_L": -28.71,
+        "wrist_flexion_L": -54.72,
+        "wrist_radial_deviation_L": 4.33,
+        "clavicle_protraction_L": -1.1,
+        "scapula_protraction_L": -4.02,
+        "clavicle_elevation_L": -0.21,
+        "hip_abduction_L": -2.5,
+        "hip_flexion_L": -16,
+        "ankle_dorsiflexion_L": -35
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Kick forward",
+      "cue": "Sweep the left heel forward with the hips stacked.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_lateral_tilt": 87.82,
+        "lumbar_lateral_flexion_left": 18.07,
+        "thoracic_lateral_flexion_left": -20.91,
+        "neck_lateral_flexion_left": -30.39,
+        "hip_flexion_R": 16,
+        "hip_abduction_R": -1.45,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_R": -28,
+        "shoulder_flexion_R": 179.9,
+        "shoulder_abduction_R": -4.75,
+        "shoulder_flexion_L": 57.47,
+        "shoulder_abduction_L": -45.0,
+        "elbow_flexion_R": 4,
+        "hip_external_rotation_R": 5.91,
+        "ankle_inversion_R": -2.33,
+        "head_lateral_flexion_left": -1.33,
+        "shoulder_external_rotation_R": 15.88,
+        "wrist_radial_deviation_R": 7.95,
+        "shoulder_external_rotation_L": -72.87,
+        "elbow_flexion_L": 41.29,
+        "forearm_pronation_L": -28.71,
+        "wrist_flexion_L": -54.72,
+        "wrist_radial_deviation_L": 4.33,
+        "clavicle_protraction_L": -1.1,
+        "scapula_protraction_L": -4.02,
+        "clavicle_elevation_L": -0.21,
+        "hip_abduction_L": -2.5,
+        "hip_flexion_L": 16,
+        "ankle_dorsiflexion_L": -18
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "quadriceps_L"
+        ]
+      }
+    }
+  ]
+}

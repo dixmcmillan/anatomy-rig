@@ -1,0 +1,1296 @@
+{
+  "id": "pilates-roll-up",
+  "name": "Pilates Roll-Up",
+  "description": "Lie long with arms overhead and knees soft. Roll all the way to sitting, reach over the legs, then roll back until the head rests on the mat.",
+  "fps": 24,
+  "duration_s": 7.75,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "articulation",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "thoracic_spine"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pilates",
+    "supine",
+    "seated",
+    "full-roll-up",
+    "rollup",
+    "segmentation",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R",
+      "deltoid_L",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift the arms",
+      "cue": "Bring both arms toward the ceiling with the heels heavy.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00051,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -8.3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 168,
+        "shoulder_flexion_R": 168,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.7,
+        "hip_flexion_R": 1.7
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 0.25,
+      "label": "Lift the arms",
+      "cue": "Bring both arms toward the ceiling with the heels heavy.",
+      "easing": "ease_in",
+      "pelvis_offset_m": [
+        0,
+        -0.00051,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -8.3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 155,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.7,
+        "hip_flexion_R": 1.7
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Nod",
+      "cue": "Nod the chin as the hands pass above the shoulders.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00051,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -8.3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 102,
+        "shoulder_flexion_R": 102,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.7,
+        "hip_flexion_R": 1.7
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Curl",
+      "cue": "Peel the head and shoulders off the mat and reach toward the feet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00051,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -1,
+        "thoracic_flexion": 5,
+        "neck_flexion": 2,
+        "head_flexion": 4,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 82,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.69,
+        "hip_flexion_R": 1.69
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Curl",
+      "cue": "Peel the head and shoulders off the mat and reach toward the feet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00052,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 1,
+        "thoracic_flexion": 16,
+        "neck_flexion": 16,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.67,
+        "hip_flexion_R": 1.67
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Curl",
+      "cue": "Peel the head and shoulders off the mat and reach toward the feet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00063,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -88,
+        "lumbar_flexion": 7,
+        "thoracic_flexion": 25,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 63,
+        "shoulder_flexion_R": 63,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 3.64,
+        "hip_flexion_R": 3.64
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Roll to sitting",
+      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00108,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -82,
+        "lumbar_flexion": 18,
+        "thoracic_flexion": 29,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 65,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 9.69,
+        "hip_flexion_R": 9.69
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Roll to sitting",
+      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00257,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -71,
+        "lumbar_flexion": 29,
+        "thoracic_flexion": 30,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 76,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 20.84,
+        "hip_flexion_R": 20.84
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Roll to sitting",
+      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00589,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -56,
+        "lumbar_flexion": 35,
+        "thoracic_flexion": 30,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 91,
+        "shoulder_flexion_R": 91,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 36.26,
+        "hip_flexion_R": 36.26
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Roll to sitting",
+      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.01134,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -39,
+        "lumbar_flexion": 37,
+        "thoracic_flexion": 30,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 106,
+        "shoulder_flexion_R": 106,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 53.56,
+        "hip_flexion_R": 53.56
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Roll to sitting",
+      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.01818,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -22,
+        "lumbar_flexion": 36,
+        "thoracic_flexion": 29,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 120,
+        "shoulder_flexion_R": 120,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 70.15,
+        "hip_flexion_R": 70.15
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Reach",
+      "cue": "Reach past the shins with the back rounded and both heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.02481,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -7,
+        "lumbar_flexion": 34,
+        "thoracic_flexion": 28,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 131,
+        "shoulder_flexion_R": 131,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 84.76,
+        "hip_flexion_R": 84.76
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Reach",
+      "cue": "Reach past the shins with the back rounded and both heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.02964,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "lumbar_flexion": 32,
+        "thoracic_flexion": 27,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 138,
+        "shoulder_flexion_R": 138,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 95.73,
+        "hip_flexion_R": 95.73
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 3.625,
+      "label": "Reach",
+      "cue": "Reach past the shins with the back rounded and both heels down.",
+      "easing": "ease_out",
+      "pelvis_offset_m": [
+        0,
+        -0.03258,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 11,
+        "lumbar_flexion": 31,
+        "thoracic_flexion": 26,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 102.88,
+        "hip_flexion_R": 102.88
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4.125,
+      "label": "Roll back",
+      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.03258,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 11,
+        "lumbar_flexion": 31,
+        "thoracic_flexion": 26,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 142,
+        "shoulder_flexion_R": 142,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 102.88,
+        "hip_flexion_R": 102.88
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Roll back",
+      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "easing": "ease_in",
+      "pelvis_offset_m": [
+        0,
+        -0.02964,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 4,
+        "lumbar_flexion": 32,
+        "thoracic_flexion": 27,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 138,
+        "shoulder_flexion_R": 138,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 95.73,
+        "hip_flexion_R": 95.73
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Roll back",
+      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.02481,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -7,
+        "lumbar_flexion": 34,
+        "thoracic_flexion": 28,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 131,
+        "shoulder_flexion_R": 131,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 84.76,
+        "hip_flexion_R": 84.76
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Roll back",
+      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.01818,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -22,
+        "lumbar_flexion": 36,
+        "thoracic_flexion": 29,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 120,
+        "shoulder_flexion_R": 120,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 70.15,
+        "hip_flexion_R": 70.15
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Roll back",
+      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.01134,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -39,
+        "lumbar_flexion": 37,
+        "thoracic_flexion": 30,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 106,
+        "shoulder_flexion_R": 106,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 53.56,
+        "hip_flexion_R": 53.56
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Lower the ribs",
+      "cue": "Keep reaching forward as the ribs settle onto the mat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00589,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -56,
+        "lumbar_flexion": 35,
+        "thoracic_flexion": 30,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 91,
+        "shoulder_flexion_R": 91,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 36.26,
+        "hip_flexion_R": 36.26
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 5.75,
+      "label": "Lower the ribs",
+      "cue": "Keep reaching forward as the ribs settle onto the mat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00257,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -71,
+        "lumbar_flexion": 29,
+        "thoracic_flexion": 30,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 76,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 20.84,
+        "hip_flexion_R": 20.84
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Lower the ribs",
+      "cue": "Keep reaching forward as the ribs settle onto the mat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00108,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -82,
+        "lumbar_flexion": 18,
+        "thoracic_flexion": 29,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 65,
+        "shoulder_flexion_R": 65,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 9.69,
+        "hip_flexion_R": 9.69
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6.25,
+      "label": "Lower the ribs",
+      "cue": "Keep reaching forward as the ribs settle onto the mat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00063,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -88,
+        "lumbar_flexion": 7,
+        "thoracic_flexion": 25,
+        "neck_flexion": 21,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 63,
+        "shoulder_flexion_R": 63,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 3.64,
+        "hip_flexion_R": 3.64
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6.5,
+      "label": "Lower the head",
+      "cue": "Let the head settle as the hands return above the shoulders.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00052,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": 1,
+        "thoracic_flexion": 16,
+        "neck_flexion": 16,
+        "head_flexion": 7,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 69,
+        "shoulder_flexion_R": 69,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.67,
+        "hip_flexion_R": 1.67
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 6.75,
+      "label": "Lower the head",
+      "cue": "Let the head settle as the hands return above the shoulders.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00051,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -1,
+        "thoracic_flexion": 5,
+        "neck_flexion": 2,
+        "head_flexion": 4,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 82,
+        "shoulder_flexion_R": 82,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.69,
+        "hip_flexion_R": 1.69
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 7.0,
+      "label": "Return overhead",
+      "cue": "Take the arms overhead with the ribs resting on the mat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00051,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -8.3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 102,
+        "shoulder_flexion_R": 102,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.7,
+        "hip_flexion_R": 1.7
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 7.5,
+      "label": "Return overhead",
+      "cue": "Take the arms overhead with the ribs resting on the mat.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00051,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -8.3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 155,
+        "shoulder_flexion_R": 155,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.7,
+        "hip_flexion_R": 1.7
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 7.75,
+      "label": "Lift the arms",
+      "cue": "Bring both arms toward the ceiling with the heels heavy.",
+      "easing": "ease_out",
+      "pelvis_offset_m": [
+        0,
+        -0.00051,
+        0
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": 1,
+        "neck_flexion": -8.3,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_flexion_L": 168,
+        "shoulder_flexion_R": 168,
+        "shoulder_abduction_L": -6,
+        "shoulder_abduction_R": -6,
+        "elbow_flexion_L": 3,
+        "elbow_flexion_R": 3,
+        "forearm_pronation_L": 73,
+        "forearm_pronation_R": 73,
+        "hip_flexion_L": 1.7,
+        "hip_flexion_R": 1.7
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    }
+  ]
+}
