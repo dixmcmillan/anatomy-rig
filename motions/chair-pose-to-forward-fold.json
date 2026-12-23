@@ -1,0 +1,849 @@
+{
+  "id": "chair-pose-to-forward-fold",
+  "name": "Chair Pose to Forward Fold",
+  "description": "From Chair Pose, lift the hips and sweep the arms down into a standing forward bend. Keep both heels down, with the knees soft and the fingertips just above the floor. Bend the knees to return to Chair.",
+  "fps": 24,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "mobility",
+  "equipment": ["bodyweight"],
+  "focus": ["hip", "posterior_chain", "knee"],
+  "difficulty": "intermediate",
+  "tags": ["yoga", "transition", "utkatasana", "uttanasana", "standing-forward-bend", "hinge", "squat"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Chair pose",
+      "cue": "Sit back with both heels down and reach the arms up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "thoracic_flexion": -4,
+        "neck_flexion": -12,
+        "knee_flexion_L": 72,
+        "knee_flexion_R": 72,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 24,
+        "hip_flexion_L": 82,
+        "hip_flexion_R": 82,
+        "shoulder_flexion_L": 160,
+        "shoulder_flexion_R": 160,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 0.66667,
+      "label": "Hinge",
+      "cue": "Lift the hips and sweep the arms forward and down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "thoracic_flexion": -4,
+        "neck_flexion": -12,
+        "knee_flexion_L": 72,
+        "knee_flexion_R": 72,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 24,
+        "hip_flexion_L": 82,
+        "hip_flexion_R": 82,
+        "shoulder_flexion_L": 160,
+        "shoulder_flexion_R": 160,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Hinge",
+      "cue": "Lift the hips and sweep the arms forward and down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 38.194,
+        "lumbar_flexion": 0.135,
+        "thoracic_flexion": -2.799,
+        "neck_flexion": -11.497,
+        "knee_flexion_L": 70.091,
+        "knee_flexion_R": 70.091,
+        "ankle_dorsiflexion_L": 22.959,
+        "ankle_dorsiflexion_R": 22.959,
+        "hip_flexion_L": 85.326,
+        "hip_flexion_R": 85.326,
+        "shoulder_flexion_L": 154.273,
+        "shoulder_flexion_R": 154.273,
+        "shoulder_abduction_L": -0.798,
+        "shoulder_abduction_R": -0.798,
+        "elbow_flexion_L": 6.595,
+        "elbow_flexion_R": 6.595,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1.375,
+      "label": "Hinge",
+      "cue": "Lift the hips and sweep the arms forward and down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 48,
+        "lumbar_flexion": 1,
+        "neck_flexion": -10,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "ankle_dorsiflexion_L": 20,
+        "ankle_dorsiflexion_R": 20,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "shoulder_flexion_L": 139,
+        "shoulder_flexion_R": 139,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1.625,
+      "label": "Hinge",
+      "cue": "Lift the hips and sweep the arms forward and down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 54.25,
+        "lumbar_flexion": 2.222,
+        "thoracic_flexion": 1.678,
+        "neck_flexion": -8.573,
+        "knee_flexion_L": 60.921,
+        "knee_flexion_R": 60.921,
+        "ankle_dorsiflexion_L": 17.465,
+        "ankle_dorsiflexion_R": 17.465,
+        "hip_flexion_L": 97.706,
+        "hip_flexion_R": 97.706,
+        "shoulder_flexion_L": 126.857,
+        "shoulder_flexion_R": 126.857,
+        "shoulder_abduction_L": 6.462,
+        "shoulder_abduction_R": 6.462,
+        "elbow_flexion_L": 8.907,
+        "elbow_flexion_R": 8.907,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 1.91667,
+      "label": "Hinge",
+      "cue": "Lift the hips and sweep the arms forward and down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 62,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 3,
+        "neck_flexion": -6,
+        "knee_flexion_L": 55,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "hip_flexion_L": 103,
+        "hip_flexion_R": 103,
+        "shoulder_flexion_L": 110,
+        "shoulder_flexion_R": 110,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.125,
+      "label": "Hinge",
+      "cue": "Lift the hips and sweep the arms forward and down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 68.504,
+        "lumbar_flexion": 5.456,
+        "thoracic_flexion": 3.743,
+        "neck_flexion": -3.28,
+        "knee_flexion_L": 49.404,
+        "knee_flexion_R": 49.404,
+        "ankle_dorsiflexion_L": 11.15,
+        "ankle_dorsiflexion_R": 11.15,
+        "hip_flexion_L": 106.759,
+        "hip_flexion_R": 106.759,
+        "shoulder_flexion_L": 96.311,
+        "shoulder_flexion_R": 96.311,
+        "shoulder_abduction_L": 8.243,
+        "shoulder_abduction_R": 8.243,
+        "elbow_flexion_L": 10.927,
+        "elbow_flexion_R": 10.927,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.33333,
+      "label": "Fold",
+      "cue": "Let the head lower as the legs straighten.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 74,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": 6,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "shoulder_flexion_L": 87,
+        "shoulder_flexion_R": 87,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Fold",
+      "cue": "Let the head lower as the legs straighten.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 76.604,
+        "lumbar_flexion": 11.314,
+        "thoracic_flexion": 9.765,
+        "neck_flexion": 2.874,
+        "knee_flexion_L": 34.739,
+        "knee_flexion_R": 34.739,
+        "ankle_dorsiflexion_L": 5.356,
+        "ankle_dorsiflexion_R": 5.356,
+        "hip_flexion_L": 105.987,
+        "hip_flexion_R": 105.987,
+        "shoulder_flexion_L": 86.298,
+        "shoulder_flexion_R": 86.298,
+        "shoulder_abduction_L": 7.602,
+        "shoulder_abduction_R": 7.602,
+        "elbow_flexion_L": 12.96,
+        "elbow_flexion_R": 12.96,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.66667,
+      "label": "Fold",
+      "cue": "Let the head lower as the legs straighten.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 79,
+        "lumbar_flexion": 15,
+        "thoracic_flexion": 14,
+        "neck_flexion": 6,
+        "knee_flexion_L": 28,
+        "knee_flexion_R": 28,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "hip_flexion_L": 104,
+        "hip_flexion_R": 104,
+        "shoulder_flexion_L": 90,
+        "shoulder_flexion_R": 90,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 2.83333,
+      "label": "Fold",
+      "cue": "Let the head lower as the legs straighten.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 82.519,
+        "lumbar_flexion": 18.219,
+        "thoracic_flexion": 17.336,
+        "neck_flexion": 9.29,
+        "knee_flexion_L": 23.322,
+        "knee_flexion_R": 23.322,
+        "ankle_dorsiflexion_L": 1.268,
+        "ankle_dorsiflexion_R": 1.268,
+        "hip_flexion_L": 104.573,
+        "hip_flexion_R": 104.573,
+        "shoulder_flexion_L": 95.612,
+        "shoulder_flexion_R": 95.612,
+        "shoulder_abduction_L": 6.139,
+        "shoulder_abduction_R": 6.139,
+        "elbow_flexion_L": 15.075,
+        "elbow_flexion_R": 15.075,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Fold",
+      "cue": "Let the head lower as the legs straighten.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "lumbar_flexion": 21,
+        "thoracic_flexion": 20,
+        "neck_flexion": 12,
+        "knee_flexion_L": 20,
+        "knee_flexion_R": 20,
+        "hip_flexion_L": 106,
+        "hip_flexion_R": 106,
+        "shoulder_flexion_L": 102,
+        "shoulder_flexion_R": 102,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 16,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Fold",
+      "cue": "Let the head lower as the legs straighten.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 88.575,
+        "lumbar_flexion": 24.491,
+        "thoracic_flexion": 23.451,
+        "neck_flexion": 13.794,
+        "knee_flexion_L": 15.85,
+        "knee_flexion_R": 15.85,
+        "ankle_dorsiflexion_L": -1.425,
+        "ankle_dorsiflexion_R": -1.425,
+        "hip_flexion_L": 105.85,
+        "hip_flexion_R": 105.85,
+        "shoulder_flexion_L": 110.942,
+        "shoulder_flexion_R": 110.942,
+        "shoulder_abduction_L": 3.019,
+        "shoulder_abduction_R": 3.019,
+        "elbow_flexion_L": 16.791,
+        "elbow_flexion_R": 16.791,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Forward fold",
+      "cue": "Keep a little bend in both knees and let the hands hang.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 89,
+        "lumbar_flexion": 26,
+        "thoracic_flexion": 25,
+        "neck_flexion": 14,
+        "knee_flexion_L": 14,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_L": -2,
+        "ankle_dorsiflexion_R": -2,
+        "hip_flexion_L": 105,
+        "hip_flexion_R": 105,
+        "shoulder_flexion_L": 115,
+        "shoulder_flexion_R": 115,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "calves_L", "calves_R"]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Bend the knees",
+      "cue": "Shift the hips back as the chest starts to rise.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 89,
+        "lumbar_flexion": 26,
+        "thoracic_flexion": 25,
+        "neck_flexion": 14,
+        "knee_flexion_L": 14,
+        "knee_flexion_R": 14,
+        "ankle_dorsiflexion_L": -2,
+        "ankle_dorsiflexion_R": -2,
+        "hip_flexion_L": 105,
+        "hip_flexion_R": 105,
+        "shoulder_flexion_L": 115,
+        "shoulder_flexion_R": 115,
+        "shoulder_abduction_L": 2,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_L": 17,
+        "elbow_flexion_R": 17,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Bend the knees",
+      "cue": "Shift the hips back as the chest starts to rise.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 88.575,
+        "lumbar_flexion": 24.491,
+        "thoracic_flexion": 23.451,
+        "neck_flexion": 13.794,
+        "knee_flexion_L": 15.85,
+        "knee_flexion_R": 15.85,
+        "ankle_dorsiflexion_L": -1.425,
+        "ankle_dorsiflexion_R": -1.425,
+        "hip_flexion_L": 105.85,
+        "hip_flexion_R": 105.85,
+        "shoulder_flexion_L": 110.942,
+        "shoulder_flexion_R": 110.942,
+        "shoulder_abduction_L": 3.019,
+        "shoulder_abduction_R": 3.019,
+        "elbow_flexion_L": 16.791,
+        "elbow_flexion_R": 16.791,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Bend the knees",
+      "cue": "Shift the hips back as the chest starts to rise.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "lumbar_flexion": 21,
+        "thoracic_flexion": 20,
+        "neck_flexion": 12,
+        "knee_flexion_L": 20,
+        "knee_flexion_R": 20,
+        "hip_flexion_L": 106,
+        "hip_flexion_R": 106,
+        "shoulder_flexion_L": 102,
+        "shoulder_flexion_R": 102,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 16,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 5.16667,
+      "label": "Bend the knees",
+      "cue": "Shift the hips back as the chest starts to rise.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 82.519,
+        "lumbar_flexion": 18.219,
+        "thoracic_flexion": 17.336,
+        "neck_flexion": 9.29,
+        "knee_flexion_L": 23.322,
+        "knee_flexion_R": 23.322,
+        "ankle_dorsiflexion_L": 1.268,
+        "ankle_dorsiflexion_R": 1.268,
+        "hip_flexion_L": 104.573,
+        "hip_flexion_R": 104.573,
+        "shoulder_flexion_L": 95.612,
+        "shoulder_flexion_R": 95.612,
+        "shoulder_abduction_L": 6.139,
+        "shoulder_abduction_R": 6.139,
+        "elbow_flexion_L": 15.075,
+        "elbow_flexion_R": 15.075,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 5.33333,
+      "label": "Bend the knees",
+      "cue": "Shift the hips back as the chest starts to rise.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 79,
+        "lumbar_flexion": 15,
+        "thoracic_flexion": 14,
+        "neck_flexion": 6,
+        "knee_flexion_L": 28,
+        "knee_flexion_R": 28,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 3,
+        "hip_flexion_L": 104,
+        "hip_flexion_R": 104,
+        "shoulder_flexion_L": 90,
+        "shoulder_flexion_R": 90,
+        "shoulder_abduction_L": 7,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_L": 14,
+        "elbow_flexion_R": 14,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Bend the knees",
+      "cue": "Shift the hips back as the chest starts to rise.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 76.604,
+        "lumbar_flexion": 11.314,
+        "thoracic_flexion": 9.765,
+        "neck_flexion": 2.874,
+        "knee_flexion_L": 34.739,
+        "knee_flexion_R": 34.739,
+        "ankle_dorsiflexion_L": 5.356,
+        "ankle_dorsiflexion_R": 5.356,
+        "hip_flexion_L": 105.987,
+        "hip_flexion_R": 105.987,
+        "shoulder_flexion_L": 86.298,
+        "shoulder_flexion_R": 86.298,
+        "shoulder_abduction_L": 7.602,
+        "shoulder_abduction_R": 7.602,
+        "elbow_flexion_L": 12.96,
+        "elbow_flexion_R": 12.96,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R"]
+      }
+    },
+    {
+      "t": 5.66667,
+      "label": "Reach up",
+      "cue": "Sweep both arms up as you settle into Chair.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 74,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": 6,
+        "knee_flexion_L": 42,
+        "knee_flexion_R": 42,
+        "ankle_dorsiflexion_L": 8,
+        "ankle_dorsiflexion_R": 8,
+        "hip_flexion_L": 108,
+        "hip_flexion_R": 108,
+        "shoulder_flexion_L": 87,
+        "shoulder_flexion_R": 87,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 5.875,
+      "label": "Reach up",
+      "cue": "Sweep both arms up as you settle into Chair.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 68.504,
+        "lumbar_flexion": 5.456,
+        "thoracic_flexion": 3.743,
+        "neck_flexion": -3.28,
+        "knee_flexion_L": 49.404,
+        "knee_flexion_R": 49.404,
+        "ankle_dorsiflexion_L": 11.15,
+        "ankle_dorsiflexion_R": 11.15,
+        "hip_flexion_L": 106.759,
+        "hip_flexion_R": 106.759,
+        "shoulder_flexion_L": 96.311,
+        "shoulder_flexion_R": 96.311,
+        "shoulder_abduction_L": 8.243,
+        "shoulder_abduction_R": 8.243,
+        "elbow_flexion_L": 10.927,
+        "elbow_flexion_R": 10.927,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 6.08333,
+      "label": "Reach up",
+      "cue": "Sweep both arms up as you settle into Chair.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 62,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 3,
+        "neck_flexion": -6,
+        "knee_flexion_L": 55,
+        "knee_flexion_R": 55,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "hip_flexion_L": 103,
+        "hip_flexion_R": 103,
+        "shoulder_flexion_L": 110,
+        "shoulder_flexion_R": 110,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 10,
+        "elbow_flexion_R": 10,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 6.375,
+      "label": "Reach up",
+      "cue": "Sweep both arms up as you settle into Chair.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 54.25,
+        "lumbar_flexion": 2.222,
+        "thoracic_flexion": 1.678,
+        "neck_flexion": -8.573,
+        "knee_flexion_L": 60.921,
+        "knee_flexion_R": 60.921,
+        "ankle_dorsiflexion_L": 17.465,
+        "ankle_dorsiflexion_R": 17.465,
+        "hip_flexion_L": 97.706,
+        "hip_flexion_R": 97.706,
+        "shoulder_flexion_L": 126.857,
+        "shoulder_flexion_R": 126.857,
+        "shoulder_abduction_L": 6.462,
+        "shoulder_abduction_R": 6.462,
+        "elbow_flexion_L": 8.907,
+        "elbow_flexion_R": 8.907,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 6.625,
+      "label": "Reach up",
+      "cue": "Sweep both arms up as you settle into Chair.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 48,
+        "lumbar_flexion": 1,
+        "neck_flexion": -10,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "ankle_dorsiflexion_L": 20,
+        "ankle_dorsiflexion_R": 20,
+        "hip_flexion_L": 93,
+        "hip_flexion_R": 93,
+        "shoulder_flexion_L": 139,
+        "shoulder_flexion_R": 139,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Reach up",
+      "cue": "Sweep both arms up as you settle into Chair.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 38.194,
+        "lumbar_flexion": 0.135,
+        "thoracic_flexion": -2.799,
+        "neck_flexion": -11.497,
+        "knee_flexion_L": 70.091,
+        "knee_flexion_R": 70.091,
+        "ankle_dorsiflexion_L": 22.959,
+        "ankle_dorsiflexion_R": 22.959,
+        "hip_flexion_L": 85.326,
+        "hip_flexion_R": 85.326,
+        "shoulder_flexion_L": 154.273,
+        "shoulder_flexion_R": 154.273,
+        "shoulder_abduction_L": -0.798,
+        "shoulder_abduction_R": -0.798,
+        "elbow_flexion_L": 6.595,
+        "elbow_flexion_R": 6.595,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 7.33333,
+      "label": "Chair pose",
+      "cue": "Sit back with both heels down and reach the arms up.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "thoracic_flexion": -4,
+        "neck_flexion": -12,
+        "knee_flexion_L": 72,
+        "knee_flexion_R": 72,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 24,
+        "hip_flexion_L": 82,
+        "hip_flexion_R": 82,
+        "shoulder_flexion_L": 160,
+        "shoulder_flexion_R": 160,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Chair pose",
+      "cue": "Sit back with both heels down and reach the arms up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "thoracic_flexion": -4,
+        "neck_flexion": -12,
+        "knee_flexion_L": 72,
+        "knee_flexion_R": 72,
+        "ankle_dorsiflexion_L": 24,
+        "ankle_dorsiflexion_R": 24,
+        "hip_flexion_L": 82,
+        "hip_flexion_R": 82,
+        "shoulder_flexion_L": 160,
+        "shoulder_flexion_R": 160,
+        "shoulder_abduction_L": -3,
+        "shoulder_abduction_R": -3,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
+      }
+    }
+  ]
+}

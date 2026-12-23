@@ -290,6 +290,13 @@ pair("staggered-stance-trunk-turns", "pelvis-and-trunk-counter-rotation", "Compa
 pair("standing-calf-raise", "standing-tibialis-raise", "Alternate lifting the heels and the forefeet.");
 pair("seated-cervical-extension-isometric", "seated-cervical-flexion-isometric", "Explore opposite directions of neck effort.");
 pair("double-yoga-block-pike-fold", "segmental-spinal-roll-down", "Compare a hip fold with segmental spinal flexion.");
+pair("chair-pose-to-forward-fold", "double-yoga-block-pike-fold", "Compare letting the arms hang in the fold with resting the hands on blocks.");
+pair("childs-pose-to-cobra", "prone-press-up", "Practice the chest lift from the floor before adding the shift from kneeling.");
+pair("childs-pose-to-cobra", "downward-dog-to-plank", "Compare shifting forward on the knees with shifting forward on the toes.");
+pair("low-lunge-to-twist", "low-lunge-to-half-split", "From a low lunge, turn toward the front leg or shift back over the rear knee.");
+pair("low-lunge-to-twist", "worlds-greatest-stretch", "Compare turning upright with the back knee down and turning with one hand on the floor.");
+pair("warrior-i-to-warrior-iii", "single-leg-romanian-deadlift", "Compare reaching forward in the single-leg hinge with letting the arms hang.");
+pair("warrior-i-to-warrior-iii", "warrior-ii-to-reverse-warrior", "Compare lifting the back foot in Warrior III with keeping both feet down in Reverse Warrior.");
 pair("downward-dog-to-plank", "kneeling-downdog-roll-up", "Compare a forward shift over planted hands with a roll up to tall kneeling.");
 pair("low-lunge-to-half-split", "standing-hamstring-sweep", "Hinge over the front heel from half kneeling or standing with the toes raised.");
 pair("warrior-ii-to-reverse-warrior", "triangle-pose", "Keep the wide stance. Reach back with the front knee bent in Reverse Warrior, then reach forward with both legs long in Triangle.");

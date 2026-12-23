@@ -161,6 +161,28 @@ test("tagged practices stay separate from equipment and other exercise names", (
   assert.equal(ids(find("toe yoga"))[0], "seated-toe-yoga");
 });
 
+test("yoga transitions are searchable by pose, numeral and setup", () => {
+  const yoga = ids(find("", { method: "yoga" }));
+  assert.equal(yoga.length, 8);
+  for (const [id, equipment, related, queries] of [
+    ["childs-pose-to-cobra", "floor", "prone-press-up", ["child’s pose", "child pose to cobra", "balasana", "bhujangasana"]],
+    ["chair-pose-to-forward-fold", "bodyweight", "double-yoga-block-pike-fold", ["chair to forward fold", "utkatasana", "uttanasana"]],
+    ["warrior-i-to-warrior-iii", "bodyweight", "single-leg-romanian-deadlift", ["warrior 1 to 3", "Warrior III", "warrior one to warrior three", "virabhadrasana 3"]],
+    ["low-lunge-to-twist", "floor", "low-lunge-to-half-split", ["low lunge to a twist", "revolved low lunge", "parivrtta anjaneyasana"]],
+  ]) {
+    assert.ok(ids(find("", { method: "yoga", equipment })).includes(id));
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+    assert.ok(relationships.get(id).some(link => link.id === related));
+  }
+  for (const query of ["warrior I", "warrior III", "warrior 1", "warrior 3"]) {
+    assert.deepEqual(ids(find(query)), ["warrior-i-to-warrior-iii"], query);
+  }
+  for (const query of ["warrior II", "warrior 2", "warrior two"]) {
+    assert.deepEqual(ids(find(query)), ["warrior-ii-to-reverse-warrior"], query);
+  }
+  assert.ok(ids(find("toe yoga")).every(id => !yoga.includes(id)));
+});
+
 test("Pilates mat names find ten demos and distinguish similar exercises", () => {
   const mat = ids(find("", { method: "pilates", equipment: "floor" }));
   assert.equal(mat.length, 10);
