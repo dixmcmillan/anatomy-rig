@@ -64,6 +64,21 @@ test("strength searches distinguish the step, bench and two-dumbbell variations"
   assert.ok(!ids(find("row", { equipment: "bench" })).includes("dumbbell-bent-over-row"));
 });
 
+test("carry searches distinguish the loads and keep the original side steps accessible", () => {
+  for (const [id, queries] of [
+    ["farmers-walk", ["farmer carry", "farmer's carry", "bilateral farmer walk", "dumbbell farmer carries"]],
+    ["dumbbell-front-rack-carry", ["front rack carry", "double dumbbell rack walk"]],
+    ["single-arm-overhead-walk", ["single arm overhead carry", "overhead walk", "waiter's walk"]],
+    ["mixed-overhead-and-suitcase-carry", ["mixed carry", "high low carry", "offset carry"]],
+  ]) {
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+    assert.ok(ids(find("loaded carries", { equipment: "dumbbell", pattern: "Walk & carry" })).includes(id));
+    assert.ok(relationships.get(id).some(link => link.id === "suitcase-carry"));
+  }
+  assert.equal(ids(find("banded farmer carry"))[0], "banded-farmer-side-steps");
+  assert.ok(relationships.get("single-arm-overhead-walk").some(link => link.id === "single-arm-overhead-balance"));
+});
+
 test("muscle search groups both sides once and makes secondary matches opt-in", () => {
   const primary = ids(find("glute med"));
   const all = ids(find("gluteus medius", {}, true));
