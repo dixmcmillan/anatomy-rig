@@ -232,6 +232,14 @@ prepare("supine-straight-leg-raise", "pilates-single-leg-circle", "Practice lift
 prepare("supine-single-leg-stretch", "pilates-double-leg-stretch", "Control one leg reach before lengthening both legs together.");
 prepare("pilates-spine-stretch-forward", "pilates-saw", "Practice rounding forward in sitting before adding a turn and a cross-body reach.");
 prepare("prone-chest-lift", "pilates-swimming", "Hold a small chest lift before alternating opposite arms and legs.");
+prepare("pilates-spine-stretch-forward", "pilates-roll-up", "Practice rounding over the legs from sitting before rolling up from the mat.");
+pair("lumbar-roll-up", "pilates-roll-up", "Compare drawing bent knees inward with rolling to sitting over long legs.");
+prepare("supine-single-leg-stretch", "pilates-single-straight-leg-stretch", "Practice the exchange with one knee bent before keeping both legs long.");
+pair("pilates-double-leg-stretch", "pilates-single-straight-leg-stretch", "Compare reaching both legs away together with alternating straight legs.");
+pair("side-lying-lateral-leg-raise", "pilates-side-kick-front-and-back", "Compare lifting the top leg with sweeping it forward and back.");
+pair("pilates-single-leg-circle", "pilates-side-kick-front-and-back", "Keep the pelvis still through a supine circle or a side-lying kick.");
+pair("half-kneeling-side-bend", "pilates-mermaid-side-bend", "Compare a loaded half-kneeling bend with a seated overhead reach.");
+pair("pilates-saw", "pilates-mermaid-side-bend", "Compare turning and reaching across a leg with bending sideways from a folded seat.");
 prepare("quadruped-arm-reach", "quadruped-overhead-band-row", "Establish a steady three-point base before the band row.");
 prepare("supine-heel-slide", "kneeling-knee-flexion-pails-rails", "Practice active knee bending with the heel supported.");
 prepare("cervical-retraction-into-extension", "prone-neck-extension-to-neutral", "Practice the head movement seated before working face down.");

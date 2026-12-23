@@ -161,6 +161,24 @@ test("tagged practices stay separate from equipment and other exercise names", (
   assert.equal(ids(find("toe yoga"))[0], "seated-toe-yoga");
 });
 
+test("Pilates mat names find ten demos and distinguish similar exercises", () => {
+  const mat = ids(find("", { method: "pilates", equipment: "floor" }));
+  assert.equal(mat.length, 10);
+  assert.deepEqual(ids(find("Pilates")), mat);
+  for (const [id, related, queries] of [
+    ["pilates-roll-up", "lumbar-roll-up", ["full roll up", "Pilates rollup"]],
+    ["pilates-single-straight-leg-stretch", "supine-single-leg-stretch", ["single straight leg stretch", "Pilates scissors"]],
+    ["pilates-side-kick-front-and-back", "side-lying-lateral-leg-raise", ["side kick front and back", "Pilates side kicks"]],
+    ["pilates-mermaid-side-bend", "half-kneeling-side-bend", ["mermaid stretch", "seated mermaid"]],
+  ]) {
+    assert.ok(mat.includes(id));
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+    assert.ok(relationships.get(id).some(link => link.id === related));
+  }
+  assert.equal(ids(find("single leg stretch"))[0], "supine-single-leg-stretch");
+  assert.equal(ids(find("lumbar roll up"))[0], "lumbar-roll-up");
+});
+
 test("calisthenics and ground movement are distinct and intersect with other filters", () => {
   const strength = ids(find("calisthenics"));
   const ground = ids(find("ground movement"));
