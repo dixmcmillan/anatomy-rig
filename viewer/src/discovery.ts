@@ -160,6 +160,10 @@ const refinements: Record<string, Choice[]> = {
 
 function simplify(text: string) {
   return text
+    // Match the numbered tags before dropping "I" as filler or matching "II" inside "III".
+    .replace(/\bwarrior (i|one)\b/g, "warrior 1")
+    .replace(/\bwarrior (ii|two)\b/g, "warrior 2")
+    .replace(/\bwarrior (iii|three)\b/g, "warrior 3")
     .replace(/\b(hips|knees|ankles|wrists|shoulders|squats|bridges|hands|elbows|legs)\b/g, word => word.slice(0, -1))
     .replace(/\b(dumbbells|kettlebells|bands|blocks|rows|push ups|pull ups|step ups|press ups|raises|lunges|deadlifts|planks|rocks|stretches)\b/g, word => word === "stretches" ? "stretch" : word.slice(0, -1))
     .replace(/\b(push|pull)ups?\b/g, "$1 up")
