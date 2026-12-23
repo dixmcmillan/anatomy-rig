@@ -150,6 +150,11 @@ prepare("standing-calf-raise", "toe-walking", "Practice holding the heels up bef
 prepare("forward-and-backward-weight-shift", "walking-backward", "Practice shifting onto the rear foot before stepping backward.");
 prepare("diagonal-weight-shift", "figure-eight-walking", "Practice transferring weight diagonally before linking the two turns.");
 pair("tandem-walking", "figure-eight-walking", "Compare heel-to-toe steps on a line with shorter inside steps on a curve.");
+pair("suitcase-carry", "farmers-walk", "Compare a single weight at the side with a weight in each hand.");
+pair("farmers-walk", "dumbbell-front-rack-carry", "Compare the same walk with both dumbbells at thigh or shoulder height.");
+prepare("single-arm-overhead-balance", "single-arm-overhead-walk", "Hold one weight overhead on a single leg before adding forward steps.");
+prepare("single-arm-overhead-balance", "mixed-overhead-and-suitcase-carry", "Practice the overhead hold before carrying a second weight at the side.");
+progress("single-arm-overhead-walk", "mixed-overhead-and-suitcase-carry", "Add a low dumbbell in the free hand.", "Free the lower hand to swing with the opposite leg.");
 prepare("diagonal-weight-shift", "90-degree-step-turn", "Shift onto one foot before stepping into the turn.");
 prepare("90-degree-step-turn", "walk-180-turn-and-walk-back", "Practice a quarter turn before adding a half turn between walks.");
 pair("walk-180-turn-and-walk-back", "figure-eight-walking", "Compare a single change of direction with linked left and right turns.");
@@ -351,7 +356,8 @@ alternatives("Standing weight shifts", "diagonal-weight-shift", "forward-and-bac
 alternatives("Single-leg reaches", "single-leg-cross-body-reach", "single-leg-forward-reach", "single-leg-hand-reaches-around-a-clock", "single-leg-side-bend-and-reach", "three-direction-toe-reach");
 alternatives("Narrow or staggered balance", "narrow-stance-head-turns", "semi-tandem-stance", "staggered-stance-arm-raise", "staggered-stance-trunk-turns", "tandem-stance-head-nod");
 alternatives("Marching", "dumbbell-suitcase-march", "soft-knee-march", "walk-in-place-long-step", "walk-in-place", "wall-dorsiflexion-steps");
-alternatives("Weighted carries", "banded-farmer-side-steps", "dumbbell-suitcase-march", "suitcase-carry", "suitcase-step-and-balance");
+alternatives("Weighted carries", "banded-farmer-side-steps", "dumbbell-suitcase-march", "suitcase-carry", "suitcase-step-and-balance",
+  "farmers-walk", "dumbbell-front-rack-carry", "single-arm-overhead-walk", "mixed-overhead-and-suitcase-carry");
 alternatives("Compare long-axis hip traction positions and the direction of pull.",
   "supine-banded-long-axis-hip-distraction", "supine-hip-distraction-slight-abduction",
   "supine-hip-distraction-internal-rotation", "supine-hip-distraction-external-rotation",
