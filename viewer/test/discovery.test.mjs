@@ -79,6 +79,19 @@ test("carry searches distinguish the loads and keep the original side steps acce
   assert.ok(relationships.get("single-arm-overhead-walk").some(link => link.id === "single-arm-overhead-balance"));
 });
 
+test("kettlebell searches distinguish the partial rise, full get-up and single-hand swing", () => {
+  for (const [id, related, queries] of [
+    ["kettlebell-get-up-to-elbow", "turkish-get-up", ["get-up to elbow", "roll to elbow", "partial Turkish get-up"]],
+    ["turkish-get-up", "floor-get-up", ["TGU", "Turkish getup", "kettlebell get-up"]],
+    ["kettlebell-windmill", "turkish-get-up", ["KB windmill", "high windmill"]],
+    ["one-arm-kettlebell-swing", "kettlebell-swing", ["one-arm swing", "single arm kettlebell swing", "one hand swing"]],
+  ]) {
+    for (const query of queries) assert.equal(ids(find(query, { equipment: "kettlebell" }))[0], id, query);
+    assert.ok(relationships.get(id).some(link => link.id === related));
+  }
+  assert.equal(ids(find("kettlebell swing"))[0], "kettlebell-swing");
+});
+
 test("PNF separates bilateral diagonals and hold-relax from limb patterns and PAILs / RAILs", () => {
   const pnf = ids(find("", { method: "pnf" }));
   assert.equal(pnf.length, 8);
