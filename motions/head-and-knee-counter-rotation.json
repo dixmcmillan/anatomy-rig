@@ -1,0 +1,1291 @@
+{
+  "id": "head-and-knee-counter-rotation",
+  "name": "Head and Knee Counter-Rotation",
+  "description": "Lie on your back with both feet down. Roll both knees right as the head turns left. Return through center and change sides, keeping the upper back on the floor.",
+  "fps": 24,
+  "duration_s": 9.0,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "head-turn",
+    "knee-rolls",
+    "opposite-directions",
+    "supine",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "top",
+    "back",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Knees right, head left",
+      "cue": "Let the knees travel right while the head rolls left.",
+      "easing": "smooth",
+      "dofs": {
+        "ankle_dorsiflexion_L": -32.44,
+        "ankle_dorsiflexion_R": -32.46,
+        "ankle_inversion_L": 0.28,
+        "ankle_inversion_R": 0.25,
+        "elbow_flexion_L": 8.1,
+        "elbow_flexion_R": 8.1,
+        "forearm_pronation_L": 61.6,
+        "forearm_pronation_R": 61.6,
+        "head_flexion": 3.12,
+        "hip_abduction_L": 1.01,
+        "hip_abduction_R": 0.97,
+        "hip_external_rotation_L": -0.17,
+        "hip_external_rotation_R": -0.22,
+        "hip_flexion_L": 43.42,
+        "hip_flexion_R": 43.37,
+        "knee_flexion_L": 100.09,
+        "knee_flexion_R": 99.97,
+        "lumbar_flexion": -1.01,
+        "neck_flexion": -11.33,
+        "pelvis_anterior_tilt": -90,
+        "shoulder_abduction_L": 42.63,
+        "shoulder_abduction_R": 42.63,
+        "shoulder_external_rotation_L": 5.86,
+        "shoulder_external_rotation_R": 5.86,
+        "shoulder_flexion_L": -26.1,
+        "shoulder_flexion_R": -26.1,
+        "thoracic_flexion": 0.61,
+        "tibial_external_rotation_L": -7.81,
+        "tibial_external_rotation_R": -7.83,
+        "wrist_flexion_L": -7.08,
+        "wrist_flexion_R": -7.08,
+        "wrist_radial_deviation_L": 1.87,
+        "wrist_radial_deviation_R": 1.87
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 0.58333,
+      "label": "Knees right, head left",
+      "cue": "Let the knees travel right while the head rolls left.",
+      "easing": "ease_in",
+      "dofs": {
+        "ankle_dorsiflexion_L": -30.96,
+        "ankle_dorsiflexion_R": -33.59,
+        "ankle_inversion_L": 4.94,
+        "ankle_inversion_R": -4.24,
+        "elbow_flexion_L": 8.33,
+        "elbow_flexion_R": 8.22,
+        "forearm_pronation_L": 61.36,
+        "forearm_pronation_R": 61.61,
+        "head_flexion": 3.18,
+        "head_lateral_flexion_left": -1.4,
+        "head_rotation_left": 2.4,
+        "hip_abduction_L": -0.22,
+        "hip_abduction_R": 2.01,
+        "hip_external_rotation_L": -1.09,
+        "hip_external_rotation_R": 0.59,
+        "hip_flexion_L": 42.37,
+        "hip_flexion_R": 44.04,
+        "knee_flexion_L": 100.05,
+        "knee_flexion_R": 100.08,
+        "lumbar_flexion": -1.05,
+        "neck_flexion": -11.62,
+        "neck_lateral_flexion_left": 3.74,
+        "neck_rotation_left": 9.4,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -3.6,
+        "shoulder_abduction_L": 42.63,
+        "shoulder_abduction_R": 42.5,
+        "shoulder_external_rotation_L": 6.17,
+        "shoulder_external_rotation_R": 6.29,
+        "shoulder_flexion_L": -26.83,
+        "shoulder_flexion_R": -26.67,
+        "spine_rotation_left": 3.6,
+        "thoracic_flexion": 0.46,
+        "tibial_external_rotation_L": -7.28,
+        "tibial_external_rotation_R": -8.13,
+        "wrist_flexion_L": -7.64,
+        "wrist_flexion_R": -7.68,
+        "wrist_radial_deviation_L": 2.09,
+        "wrist_radial_deviation_R": 2.1
+      },
+      "pelvis_offset_m": [
+        -0.0008,
+        -0.00043,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 0.91667,
+      "label": "Knees right, head left",
+      "cue": "Let the knees travel right while the head rolls left.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -29.36,
+        "ankle_dorsiflexion_R": -34.5,
+        "ankle_inversion_L": 9.3,
+        "ankle_inversion_R": -9.07,
+        "elbow_flexion_L": 8.83,
+        "elbow_flexion_R": 8.68,
+        "forearm_pronation_L": 61.27,
+        "forearm_pronation_R": 61.58,
+        "head_flexion": 2.58,
+        "head_lateral_flexion_left": -2.8,
+        "head_rotation_left": 4.8,
+        "hip_abduction_L": -1.52,
+        "hip_abduction_R": 3.19,
+        "hip_external_rotation_L": -1.99,
+        "hip_external_rotation_R": 1.58,
+        "hip_flexion_L": 41.26,
+        "hip_flexion_R": 44.65,
+        "knee_flexion_L": 100.05,
+        "knee_flexion_R": 100.28,
+        "lumbar_flexion": -1.45,
+        "neck_flexion": -12.03,
+        "neck_lateral_flexion_left": 7.57,
+        "neck_rotation_left": 18.8,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -7.2,
+        "shoulder_abduction_L": 42.73,
+        "shoulder_abduction_R": 42.43,
+        "shoulder_external_rotation_L": 6.48,
+        "shoulder_external_rotation_R": 6.57,
+        "shoulder_flexion_L": -27.43,
+        "shoulder_flexion_R": -27.14,
+        "spine_rotation_left": 7.2,
+        "thoracic_flexion": 0.9,
+        "tibial_external_rotation_L": -6.7,
+        "tibial_external_rotation_R": -8.31,
+        "wrist_flexion_L": -7.52,
+        "wrist_flexion_R": -7.6,
+        "wrist_radial_deviation_L": 2.14,
+        "wrist_radial_deviation_R": 2.11
+      },
+      "pelvis_offset_m": [
+        -0.00188,
+        -0.0013,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Knees right, head left",
+      "cue": "Let the knees travel right while the head rolls left.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -27.86,
+        "ankle_dorsiflexion_R": -35.44,
+        "ankle_inversion_L": 13.26,
+        "ankle_inversion_R": -13.97,
+        "elbow_flexion_L": 9.01,
+        "elbow_flexion_R": 8.69,
+        "forearm_pronation_L": 61.03,
+        "forearm_pronation_R": 61.65,
+        "head_flexion": 2.81,
+        "head_lateral_flexion_left": -4.2,
+        "head_rotation_left": 7.2,
+        "hip_abduction_L": -2.57,
+        "hip_abduction_R": 4.14,
+        "hip_external_rotation_L": -2.6,
+        "hip_external_rotation_R": 2.44,
+        "hip_flexion_L": 40.02,
+        "hip_flexion_R": 45.12,
+        "knee_flexion_L": 99.89,
+        "knee_flexion_R": 100.35,
+        "lumbar_flexion": -1.85,
+        "neck_flexion": -11.68,
+        "neck_lateral_flexion_left": 11.33,
+        "neck_rotation_left": 28.2,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -10.8,
+        "shoulder_abduction_L": 42.9,
+        "shoulder_abduction_R": 42.24,
+        "shoulder_external_rotation_L": 6.54,
+        "shoulder_external_rotation_R": 6.7,
+        "shoulder_flexion_L": -28.23,
+        "shoulder_flexion_R": -27.6,
+        "spine_rotation_left": 10.8,
+        "thoracic_flexion": 0.8,
+        "tibial_external_rotation_L": -5.96,
+        "tibial_external_rotation_R": -8.45,
+        "wrist_flexion_L": -7.5,
+        "wrist_flexion_R": -7.67,
+        "wrist_radial_deviation_L": 2.2,
+        "wrist_radial_deviation_R": 2.12
+      },
+      "pelvis_offset_m": [
+        -0.00343,
+        -0.0015,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.625,
+      "label": "Knees right, head left",
+      "cue": "Let the knees travel right while the head rolls left.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -26.39,
+        "ankle_dorsiflexion_R": -36.53,
+        "ankle_inversion_L": 18.07,
+        "ankle_inversion_R": -19.67,
+        "elbow_flexion_L": 9.2,
+        "elbow_flexion_R": 8.62,
+        "forearm_pronation_L": 60.48,
+        "forearm_pronation_R": 61.9,
+        "head_flexion": 2.91,
+        "head_lateral_flexion_left": -5.6,
+        "head_rotation_left": 9.6,
+        "hip_abduction_L": -4.34,
+        "hip_abduction_R": 5.78,
+        "hip_external_rotation_L": -3.84,
+        "hip_external_rotation_R": 4,
+        "hip_flexion_L": 38.82,
+        "hip_flexion_R": 45.58,
+        "knee_flexion_L": 99.72,
+        "knee_flexion_R": 100.42,
+        "lumbar_flexion": -2.1,
+        "neck_flexion": -11.36,
+        "neck_lateral_flexion_left": 15.19,
+        "neck_rotation_left": 37.6,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -14.4,
+        "shoulder_abduction_L": 43.12,
+        "shoulder_abduction_R": 42.03,
+        "shoulder_external_rotation_L": 6.36,
+        "shoulder_external_rotation_R": 6.81,
+        "shoulder_flexion_L": -29.07,
+        "shoulder_flexion_R": -27.95,
+        "spine_rotation_left": 14.4,
+        "thoracic_flexion": 0.62,
+        "tibial_external_rotation_L": -5,
+        "tibial_external_rotation_R": -8.38,
+        "wrist_flexion_L": -7.58,
+        "wrist_flexion_R": -7.84,
+        "wrist_radial_deviation_L": 2.27,
+        "wrist_radial_deviation_R": 2.14
+      },
+      "pelvis_offset_m": [
+        -0.00514,
+        -0.00175,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Return together",
+      "cue": "Bring the knees upright as the face turns toward the ceiling.",
+      "easing": "ease_out",
+      "dofs": {
+        "ankle_dorsiflexion_L": -25.18,
+        "ankle_dorsiflexion_R": -37.46,
+        "ankle_inversion_L": 23.18,
+        "ankle_inversion_R": -23.6,
+        "elbow_flexion_L": 9.36,
+        "elbow_flexion_R": 8.6,
+        "forearm_pronation_L": 59.96,
+        "forearm_pronation_R": 62.49,
+        "head_flexion": 3.03,
+        "head_lateral_flexion_left": -7,
+        "head_rotation_left": 12,
+        "hip_abduction_L": -6.06,
+        "hip_abduction_R": 6.23,
+        "hip_external_rotation_L": -4.96,
+        "hip_external_rotation_R": 4.49,
+        "hip_flexion_L": 37.6,
+        "hip_flexion_R": 46.1,
+        "knee_flexion_L": 99.5,
+        "knee_flexion_R": 100.46,
+        "lumbar_flexion": -2.35,
+        "neck_flexion": -10.81,
+        "neck_lateral_flexion_left": 19.21,
+        "neck_rotation_left": 47,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -18,
+        "shoulder_abduction_L": 43.35,
+        "shoulder_abduction_R": 41.75,
+        "shoulder_external_rotation_L": 6.3,
+        "shoulder_external_rotation_R": 7.25,
+        "shoulder_flexion_L": -29.85,
+        "shoulder_flexion_R": -28.19,
+        "spine_rotation_left": 18,
+        "thoracic_flexion": 0.5,
+        "tibial_external_rotation_L": -3.67,
+        "tibial_external_rotation_R": -8.04,
+        "wrist_flexion_L": -7.72,
+        "wrist_flexion_R": -7.88,
+        "wrist_radial_deviation_L": 2.4,
+        "wrist_radial_deviation_R": 2.1
+      },
+      "pelvis_offset_m": [
+        -0.00708,
+        -0.00197,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2.875,
+      "label": "Return together",
+      "cue": "Bring the knees upright as the face turns toward the ceiling.",
+      "easing": "ease_in",
+      "dofs": {
+        "ankle_dorsiflexion_L": -26.39,
+        "ankle_dorsiflexion_R": -36.53,
+        "ankle_inversion_L": 18.07,
+        "ankle_inversion_R": -19.67,
+        "elbow_flexion_L": 9.2,
+        "elbow_flexion_R": 8.62,
+        "forearm_pronation_L": 60.48,
+        "forearm_pronation_R": 61.9,
+        "head_flexion": 2.91,
+        "head_lateral_flexion_left": -5.6,
+        "head_rotation_left": 9.6,
+        "hip_abduction_L": -4.34,
+        "hip_abduction_R": 5.78,
+        "hip_external_rotation_L": -3.84,
+        "hip_external_rotation_R": 4,
+        "hip_flexion_L": 38.82,
+        "hip_flexion_R": 45.58,
+        "knee_flexion_L": 99.72,
+        "knee_flexion_R": 100.42,
+        "lumbar_flexion": -2.1,
+        "neck_flexion": -11.36,
+        "neck_lateral_flexion_left": 15.19,
+        "neck_rotation_left": 37.6,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -14.4,
+        "shoulder_abduction_L": 43.12,
+        "shoulder_abduction_R": 42.03,
+        "shoulder_external_rotation_L": 6.36,
+        "shoulder_external_rotation_R": 6.81,
+        "shoulder_flexion_L": -29.07,
+        "shoulder_flexion_R": -27.95,
+        "spine_rotation_left": 14.4,
+        "thoracic_flexion": 0.62,
+        "tibial_external_rotation_L": -5,
+        "tibial_external_rotation_R": -8.38,
+        "wrist_flexion_L": -7.58,
+        "wrist_flexion_R": -7.84,
+        "wrist_radial_deviation_L": 2.27,
+        "wrist_radial_deviation_R": 2.14
+      },
+      "pelvis_offset_m": [
+        -0.00514,
+        -0.00175,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3.20833,
+      "label": "Return together",
+      "cue": "Bring the knees upright as the face turns toward the ceiling.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -27.86,
+        "ankle_dorsiflexion_R": -35.44,
+        "ankle_inversion_L": 13.26,
+        "ankle_inversion_R": -13.97,
+        "elbow_flexion_L": 9.01,
+        "elbow_flexion_R": 8.69,
+        "forearm_pronation_L": 61.03,
+        "forearm_pronation_R": 61.65,
+        "head_flexion": 2.81,
+        "head_lateral_flexion_left": -4.2,
+        "head_rotation_left": 7.2,
+        "hip_abduction_L": -2.57,
+        "hip_abduction_R": 4.14,
+        "hip_external_rotation_L": -2.6,
+        "hip_external_rotation_R": 2.44,
+        "hip_flexion_L": 40.02,
+        "hip_flexion_R": 45.12,
+        "knee_flexion_L": 99.89,
+        "knee_flexion_R": 100.35,
+        "lumbar_flexion": -1.85,
+        "neck_flexion": -11.68,
+        "neck_lateral_flexion_left": 11.33,
+        "neck_rotation_left": 28.2,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -10.8,
+        "shoulder_abduction_L": 42.9,
+        "shoulder_abduction_R": 42.24,
+        "shoulder_external_rotation_L": 6.54,
+        "shoulder_external_rotation_R": 6.7,
+        "shoulder_flexion_L": -28.23,
+        "shoulder_flexion_R": -27.6,
+        "spine_rotation_left": 10.8,
+        "thoracic_flexion": 0.8,
+        "tibial_external_rotation_L": -5.96,
+        "tibial_external_rotation_R": -8.45,
+        "wrist_flexion_L": -7.5,
+        "wrist_flexion_R": -7.67,
+        "wrist_radial_deviation_L": 2.2,
+        "wrist_radial_deviation_R": 2.12
+      },
+      "pelvis_offset_m": [
+        -0.00343,
+        -0.0015,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3.54167,
+      "label": "Return together",
+      "cue": "Bring the knees upright as the face turns toward the ceiling.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -29.36,
+        "ankle_dorsiflexion_R": -34.5,
+        "ankle_inversion_L": 9.3,
+        "ankle_inversion_R": -9.07,
+        "elbow_flexion_L": 8.83,
+        "elbow_flexion_R": 8.68,
+        "forearm_pronation_L": 61.27,
+        "forearm_pronation_R": 61.58,
+        "head_flexion": 2.58,
+        "head_lateral_flexion_left": -2.8,
+        "head_rotation_left": 4.8,
+        "hip_abduction_L": -1.52,
+        "hip_abduction_R": 3.19,
+        "hip_external_rotation_L": -1.99,
+        "hip_external_rotation_R": 1.58,
+        "hip_flexion_L": 41.26,
+        "hip_flexion_R": 44.65,
+        "knee_flexion_L": 100.05,
+        "knee_flexion_R": 100.28,
+        "lumbar_flexion": -1.45,
+        "neck_flexion": -12.03,
+        "neck_lateral_flexion_left": 7.57,
+        "neck_rotation_left": 18.8,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -7.2,
+        "shoulder_abduction_L": 42.73,
+        "shoulder_abduction_R": 42.43,
+        "shoulder_external_rotation_L": 6.48,
+        "shoulder_external_rotation_R": 6.57,
+        "shoulder_flexion_L": -27.43,
+        "shoulder_flexion_R": -27.14,
+        "spine_rotation_left": 7.2,
+        "thoracic_flexion": 0.9,
+        "tibial_external_rotation_L": -6.7,
+        "tibial_external_rotation_R": -8.31,
+        "wrist_flexion_L": -7.52,
+        "wrist_flexion_R": -7.6,
+        "wrist_radial_deviation_L": 2.14,
+        "wrist_radial_deviation_R": 2.11
+      },
+      "pelvis_offset_m": [
+        -0.00188,
+        -0.0013,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3.875,
+      "label": "Return together",
+      "cue": "Bring the knees upright as the face turns toward the ceiling.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -30.96,
+        "ankle_dorsiflexion_R": -33.59,
+        "ankle_inversion_L": 4.94,
+        "ankle_inversion_R": -4.24,
+        "elbow_flexion_L": 8.33,
+        "elbow_flexion_R": 8.22,
+        "forearm_pronation_L": 61.36,
+        "forearm_pronation_R": 61.61,
+        "head_flexion": 3.18,
+        "head_lateral_flexion_left": -1.4,
+        "head_rotation_left": 2.4,
+        "hip_abduction_L": -0.22,
+        "hip_abduction_R": 2.01,
+        "hip_external_rotation_L": -1.09,
+        "hip_external_rotation_R": 0.59,
+        "hip_flexion_L": 42.37,
+        "hip_flexion_R": 44.04,
+        "knee_flexion_L": 100.05,
+        "knee_flexion_R": 100.08,
+        "lumbar_flexion": -1.05,
+        "neck_flexion": -11.62,
+        "neck_lateral_flexion_left": 3.74,
+        "neck_rotation_left": 9.4,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": -3.6,
+        "shoulder_abduction_L": 42.63,
+        "shoulder_abduction_R": 42.5,
+        "shoulder_external_rotation_L": 6.17,
+        "shoulder_external_rotation_R": 6.29,
+        "shoulder_flexion_L": -26.83,
+        "shoulder_flexion_R": -26.67,
+        "spine_rotation_left": 3.6,
+        "thoracic_flexion": 0.46,
+        "tibial_external_rotation_L": -7.28,
+        "tibial_external_rotation_R": -8.13,
+        "wrist_flexion_L": -7.64,
+        "wrist_flexion_R": -7.68,
+        "wrist_radial_deviation_L": 2.09,
+        "wrist_radial_deviation_R": 2.1
+      },
+      "pelvis_offset_m": [
+        -0.0008,
+        -0.00043,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Knees left, head right",
+      "cue": "Let the knees travel left while the head rolls right.",
+      "easing": "ease_out",
+      "dofs": {
+        "ankle_dorsiflexion_L": -32.44,
+        "ankle_dorsiflexion_R": -32.46,
+        "ankle_inversion_L": 0.28,
+        "ankle_inversion_R": 0.25,
+        "elbow_flexion_L": 8.1,
+        "elbow_flexion_R": 8.1,
+        "forearm_pronation_L": 61.6,
+        "forearm_pronation_R": 61.6,
+        "head_flexion": 3.12,
+        "hip_abduction_L": 1.01,
+        "hip_abduction_R": 0.97,
+        "hip_external_rotation_L": -0.17,
+        "hip_external_rotation_R": -0.22,
+        "hip_flexion_L": 43.42,
+        "hip_flexion_R": 43.37,
+        "knee_flexion_L": 100.09,
+        "knee_flexion_R": 99.97,
+        "lumbar_flexion": -1.01,
+        "neck_flexion": -11.33,
+        "pelvis_anterior_tilt": -90,
+        "shoulder_abduction_L": 42.63,
+        "shoulder_abduction_R": 42.63,
+        "shoulder_external_rotation_L": 5.86,
+        "shoulder_external_rotation_R": 5.86,
+        "shoulder_flexion_L": -26.1,
+        "shoulder_flexion_R": -26.1,
+        "thoracic_flexion": 0.61,
+        "tibial_external_rotation_L": -7.81,
+        "tibial_external_rotation_R": -7.83,
+        "wrist_flexion_L": -7.08,
+        "wrist_flexion_R": -7.08,
+        "wrist_radial_deviation_L": 1.87,
+        "wrist_radial_deviation_R": 1.87
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.125,
+      "label": "Knees left, head right",
+      "cue": "Let the knees travel left while the head rolls right.",
+      "easing": "ease_in",
+      "dofs": {
+        "ankle_dorsiflexion_L": -33.45,
+        "ankle_dorsiflexion_R": -30.96,
+        "ankle_inversion_L": -4.22,
+        "ankle_inversion_R": 4.92,
+        "elbow_flexion_L": 8.47,
+        "elbow_flexion_R": 8.54,
+        "forearm_pronation_L": 61.35,
+        "forearm_pronation_R": 61.2,
+        "head_flexion": 2.87,
+        "head_lateral_flexion_left": 1.4,
+        "head_rotation_left": -2.4,
+        "hip_abduction_L": 2.02,
+        "hip_abduction_R": -0.3,
+        "hip_external_rotation_L": 0.61,
+        "hip_external_rotation_R": -1.18,
+        "hip_flexion_L": 44.13,
+        "hip_flexion_R": 42.37,
+        "knee_flexion_L": 100.28,
+        "knee_flexion_R": 100.01,
+        "lumbar_flexion": -1.07,
+        "neck_flexion": -11.74,
+        "neck_lateral_flexion_left": -3.73,
+        "neck_rotation_left": -9.4,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 3.6,
+        "shoulder_abduction_L": 42.54,
+        "shoulder_abduction_R": 42.66,
+        "shoulder_external_rotation_L": 6.19,
+        "shoulder_external_rotation_R": 6.14,
+        "shoulder_flexion_L": -26.8,
+        "shoulder_flexion_R": -26.93,
+        "spine_rotation_left": -3.6,
+        "thoracic_flexion": 0.59,
+        "tibial_external_rotation_L": -8.1,
+        "tibial_external_rotation_R": -7.31,
+        "wrist_flexion_L": -7.57,
+        "wrist_flexion_R": -7.53,
+        "wrist_radial_deviation_L": 2.09,
+        "wrist_radial_deviation_R": 2.1
+      },
+      "pelvis_offset_m": [
+        0.0008,
+        -0.00083,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.45833,
+      "label": "Knees left, head right",
+      "cue": "Let the knees travel left while the head rolls right.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -34.55,
+        "ankle_dorsiflexion_R": -29.48,
+        "ankle_inversion_L": -9.17,
+        "ankle_inversion_R": 9.79,
+        "elbow_flexion_L": 8.5,
+        "elbow_flexion_R": 8.66,
+        "forearm_pronation_L": 61.71,
+        "forearm_pronation_R": 61.4,
+        "head_flexion": 3.12,
+        "head_lateral_flexion_left": 2.8,
+        "head_rotation_left": -4.8,
+        "hip_abduction_L": 3.29,
+        "hip_abduction_R": -1.81,
+        "hip_external_rotation_L": 1.68,
+        "hip_external_rotation_R": -2.29,
+        "hip_flexion_L": 44.71,
+        "hip_flexion_R": 41.22,
+        "knee_flexion_L": 100.34,
+        "knee_flexion_R": 99.88,
+        "lumbar_flexion": -1.29,
+        "neck_flexion": -11.86,
+        "neck_lateral_flexion_left": -7.58,
+        "neck_rotation_left": -18.8,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 7.2,
+        "shoulder_abduction_L": 42.4,
+        "shoulder_abduction_R": 42.71,
+        "shoulder_external_rotation_L": 6.59,
+        "shoulder_external_rotation_R": 6.52,
+        "shoulder_flexion_L": -27.12,
+        "shoulder_flexion_R": -27.42,
+        "spine_rotation_left": -7.2,
+        "thoracic_flexion": 0.55,
+        "tibial_external_rotation_L": -8.31,
+        "tibial_external_rotation_R": -6.57,
+        "wrist_flexion_L": -7.66,
+        "wrist_flexion_R": -7.54,
+        "wrist_radial_deviation_L": 2.09,
+        "wrist_radial_deviation_R": 2.11
+      },
+      "pelvis_offset_m": [
+        0.00182,
+        -0.00099,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.79167,
+      "label": "Knees left, head right",
+      "cue": "Let the knees travel left while the head rolls right.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -35.56,
+        "ankle_dorsiflexion_R": -28,
+        "ankle_inversion_L": -14.55,
+        "ankle_inversion_R": 13.32,
+        "elbow_flexion_L": 8.63,
+        "elbow_flexion_R": 8.95,
+        "forearm_pronation_L": 62.02,
+        "forearm_pronation_R": 61.13,
+        "head_flexion": 2.72,
+        "head_lateral_flexion_left": 4.2,
+        "head_rotation_left": -7.2,
+        "hip_abduction_L": 4.61,
+        "hip_abduction_R": -2.59,
+        "hip_external_rotation_L": 2.89,
+        "hip_external_rotation_R": -2.64,
+        "hip_flexion_L": 45.22,
+        "hip_flexion_R": 40.06,
+        "knee_flexion_L": 100.45,
+        "knee_flexion_R": 99.78,
+        "lumbar_flexion": -1.68,
+        "neck_flexion": -11.73,
+        "neck_lateral_flexion_left": -11.38,
+        "neck_rotation_left": -28.2,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 10.8,
+        "shoulder_abduction_L": 42.25,
+        "shoulder_abduction_R": 42.86,
+        "shoulder_external_rotation_L": 6.92,
+        "shoulder_external_rotation_R": 6.58,
+        "shoulder_flexion_L": -27.49,
+        "shoulder_flexion_R": -28.12,
+        "spine_rotation_left": -10.8,
+        "thoracic_flexion": 0.67,
+        "tibial_external_rotation_L": -8.45,
+        "tibial_external_rotation_R": -5.94,
+        "wrist_flexion_L": -7.65,
+        "wrist_flexion_R": -7.53,
+        "wrist_radial_deviation_L": 2.1,
+        "wrist_radial_deviation_R": 2.19
+      },
+      "pelvis_offset_m": [
+        0.00323,
+        -0.00144,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6.125,
+      "label": "Knees left, head right",
+      "cue": "Let the knees travel left while the head rolls right.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -36.61,
+        "ankle_dorsiflexion_R": -26.57,
+        "ankle_inversion_L": -19.91,
+        "ankle_inversion_R": 17.67,
+        "elbow_flexion_L": 8.56,
+        "elbow_flexion_R": 9.11,
+        "forearm_pronation_L": 62.21,
+        "forearm_pronation_R": 60.42,
+        "head_flexion": 3,
+        "head_lateral_flexion_left": 5.6,
+        "head_rotation_left": -9.6,
+        "hip_abduction_L": 5.91,
+        "hip_abduction_R": -4.05,
+        "hip_external_rotation_L": 4.13,
+        "hip_external_rotation_R": -3.57,
+        "hip_flexion_L": 45.7,
+        "hip_flexion_R": 38.88,
+        "knee_flexion_L": 100.53,
+        "knee_flexion_R": 99.61,
+        "lumbar_flexion": -1.91,
+        "neck_flexion": -11.3,
+        "neck_lateral_flexion_left": -15.22,
+        "neck_rotation_left": -37.6,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 14.4,
+        "shoulder_abduction_L": 42.03,
+        "shoulder_abduction_R": 43.09,
+        "shoulder_external_rotation_L": 7,
+        "shoulder_external_rotation_R": 6.3,
+        "shoulder_flexion_L": -27.93,
+        "shoulder_flexion_R": -29.05,
+        "spine_rotation_left": -14.4,
+        "thoracic_flexion": 0.38,
+        "tibial_external_rotation_L": -8.38,
+        "tibial_external_rotation_R": -5.06,
+        "wrist_flexion_L": -7.81,
+        "wrist_flexion_R": -7.66,
+        "wrist_radial_deviation_L": 2.1,
+        "wrist_radial_deviation_R": 2.3
+      },
+      "pelvis_offset_m": [
+        0.0049,
+        -0.00169,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_L"
+        ],
+        "secondary": [
+          "obliques_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6.75,
+      "label": "Return together",
+      "cue": "Bring the face and knees back to center together.",
+      "easing": "ease_out",
+      "dofs": {
+        "ankle_dorsiflexion_L": -37.47,
+        "ankle_dorsiflexion_R": -25.31,
+        "ankle_inversion_L": -23.88,
+        "ankle_inversion_R": 23.48,
+        "elbow_flexion_L": 8.66,
+        "elbow_flexion_R": 9.43,
+        "forearm_pronation_L": 62.31,
+        "forearm_pronation_R": 60.27,
+        "head_flexion": 2.94,
+        "head_lateral_flexion_left": 7,
+        "head_rotation_left": -12,
+        "hip_abduction_L": 6.41,
+        "hip_abduction_R": -6.21,
+        "hip_external_rotation_L": 4.65,
+        "hip_external_rotation_R": -5.11,
+        "hip_flexion_L": 46.22,
+        "hip_flexion_R": 37.63,
+        "knee_flexion_L": 100.61,
+        "knee_flexion_R": 99.44,
+        "lumbar_flexion": -2.28,
+        "neck_flexion": -11.31,
+        "neck_lateral_flexion_left": -18.84,
+        "neck_rotation_left": -47,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 18,
+        "shoulder_abduction_L": 41.82,
+        "shoulder_abduction_R": 43.28,
+        "shoulder_external_rotation_L": 7.2,
+        "shoulder_external_rotation_R": 6.59,
+        "shoulder_flexion_L": -28.12,
+        "shoulder_flexion_R": -29.64,
+        "spine_rotation_left": -18,
+        "thoracic_flexion": 0.67,
+        "tibial_external_rotation_L": -8.09,
+        "tibial_external_rotation_R": -3.49,
+        "wrist_flexion_L": -7.95,
+        "wrist_flexion_R": -7.64,
+        "wrist_radial_deviation_L": 2.16,
+        "wrist_radial_deviation_R": 2.38
+      },
+      "pelvis_offset_m": [
+        0.00677,
+        -0.00213,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7.375,
+      "label": "Return together",
+      "cue": "Bring the face and knees back to center together.",
+      "easing": "ease_in",
+      "dofs": {
+        "ankle_dorsiflexion_L": -36.61,
+        "ankle_dorsiflexion_R": -26.57,
+        "ankle_inversion_L": -19.91,
+        "ankle_inversion_R": 17.67,
+        "elbow_flexion_L": 8.56,
+        "elbow_flexion_R": 9.11,
+        "forearm_pronation_L": 62.21,
+        "forearm_pronation_R": 60.42,
+        "head_flexion": 3,
+        "head_lateral_flexion_left": 5.6,
+        "head_rotation_left": -9.6,
+        "hip_abduction_L": 5.91,
+        "hip_abduction_R": -4.05,
+        "hip_external_rotation_L": 4.13,
+        "hip_external_rotation_R": -3.57,
+        "hip_flexion_L": 45.7,
+        "hip_flexion_R": 38.88,
+        "knee_flexion_L": 100.53,
+        "knee_flexion_R": 99.61,
+        "lumbar_flexion": -1.91,
+        "neck_flexion": -11.3,
+        "neck_lateral_flexion_left": -15.22,
+        "neck_rotation_left": -37.6,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 14.4,
+        "shoulder_abduction_L": 42.03,
+        "shoulder_abduction_R": 43.09,
+        "shoulder_external_rotation_L": 7,
+        "shoulder_external_rotation_R": 6.3,
+        "shoulder_flexion_L": -27.93,
+        "shoulder_flexion_R": -29.05,
+        "spine_rotation_left": -14.4,
+        "thoracic_flexion": 0.38,
+        "tibial_external_rotation_L": -8.38,
+        "tibial_external_rotation_R": -5.06,
+        "wrist_flexion_L": -7.81,
+        "wrist_flexion_R": -7.66,
+        "wrist_radial_deviation_L": 2.1,
+        "wrist_radial_deviation_R": 2.3
+      },
+      "pelvis_offset_m": [
+        0.0049,
+        -0.00169,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7.70833,
+      "label": "Return together",
+      "cue": "Bring the face and knees back to center together.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -35.56,
+        "ankle_dorsiflexion_R": -28,
+        "ankle_inversion_L": -14.55,
+        "ankle_inversion_R": 13.32,
+        "elbow_flexion_L": 8.63,
+        "elbow_flexion_R": 8.95,
+        "forearm_pronation_L": 62.02,
+        "forearm_pronation_R": 61.13,
+        "head_flexion": 2.72,
+        "head_lateral_flexion_left": 4.2,
+        "head_rotation_left": -7.2,
+        "hip_abduction_L": 4.61,
+        "hip_abduction_R": -2.59,
+        "hip_external_rotation_L": 2.89,
+        "hip_external_rotation_R": -2.64,
+        "hip_flexion_L": 45.22,
+        "hip_flexion_R": 40.06,
+        "knee_flexion_L": 100.45,
+        "knee_flexion_R": 99.78,
+        "lumbar_flexion": -1.68,
+        "neck_flexion": -11.73,
+        "neck_lateral_flexion_left": -11.38,
+        "neck_rotation_left": -28.2,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 10.8,
+        "shoulder_abduction_L": 42.25,
+        "shoulder_abduction_R": 42.86,
+        "shoulder_external_rotation_L": 6.92,
+        "shoulder_external_rotation_R": 6.58,
+        "shoulder_flexion_L": -27.49,
+        "shoulder_flexion_R": -28.12,
+        "spine_rotation_left": -10.8,
+        "thoracic_flexion": 0.67,
+        "tibial_external_rotation_L": -8.45,
+        "tibial_external_rotation_R": -5.94,
+        "wrist_flexion_L": -7.65,
+        "wrist_flexion_R": -7.53,
+        "wrist_radial_deviation_L": 2.1,
+        "wrist_radial_deviation_R": 2.19
+      },
+      "pelvis_offset_m": [
+        0.00323,
+        -0.00144,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8.04167,
+      "label": "Return together",
+      "cue": "Bring the face and knees back to center together.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -34.55,
+        "ankle_dorsiflexion_R": -29.48,
+        "ankle_inversion_L": -9.17,
+        "ankle_inversion_R": 9.79,
+        "elbow_flexion_L": 8.5,
+        "elbow_flexion_R": 8.66,
+        "forearm_pronation_L": 61.71,
+        "forearm_pronation_R": 61.4,
+        "head_flexion": 3.12,
+        "head_lateral_flexion_left": 2.8,
+        "head_rotation_left": -4.8,
+        "hip_abduction_L": 3.29,
+        "hip_abduction_R": -1.81,
+        "hip_external_rotation_L": 1.68,
+        "hip_external_rotation_R": -2.29,
+        "hip_flexion_L": 44.71,
+        "hip_flexion_R": 41.22,
+        "knee_flexion_L": 100.34,
+        "knee_flexion_R": 99.88,
+        "lumbar_flexion": -1.29,
+        "neck_flexion": -11.86,
+        "neck_lateral_flexion_left": -7.58,
+        "neck_rotation_left": -18.8,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 7.2,
+        "shoulder_abduction_L": 42.4,
+        "shoulder_abduction_R": 42.71,
+        "shoulder_external_rotation_L": 6.59,
+        "shoulder_external_rotation_R": 6.52,
+        "shoulder_flexion_L": -27.12,
+        "shoulder_flexion_R": -27.42,
+        "spine_rotation_left": -7.2,
+        "thoracic_flexion": 0.55,
+        "tibial_external_rotation_L": -8.31,
+        "tibial_external_rotation_R": -6.57,
+        "wrist_flexion_L": -7.66,
+        "wrist_flexion_R": -7.54,
+        "wrist_radial_deviation_L": 2.09,
+        "wrist_radial_deviation_R": 2.11
+      },
+      "pelvis_offset_m": [
+        0.00182,
+        -0.00099,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 8.375,
+      "label": "Return together",
+      "cue": "Bring the face and knees back to center together.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -33.45,
+        "ankle_dorsiflexion_R": -30.96,
+        "ankle_inversion_L": -4.22,
+        "ankle_inversion_R": 4.92,
+        "elbow_flexion_L": 8.47,
+        "elbow_flexion_R": 8.54,
+        "forearm_pronation_L": 61.35,
+        "forearm_pronation_R": 61.2,
+        "head_flexion": 2.87,
+        "head_lateral_flexion_left": 1.4,
+        "head_rotation_left": -2.4,
+        "hip_abduction_L": 2.02,
+        "hip_abduction_R": -0.3,
+        "hip_external_rotation_L": 0.61,
+        "hip_external_rotation_R": -1.18,
+        "hip_flexion_L": 44.13,
+        "hip_flexion_R": 42.37,
+        "knee_flexion_L": 100.28,
+        "knee_flexion_R": 100.01,
+        "lumbar_flexion": -1.07,
+        "neck_flexion": -11.74,
+        "neck_lateral_flexion_left": -3.73,
+        "neck_rotation_left": -9.4,
+        "pelvis_anterior_tilt": -90,
+        "pelvis_rotation_left": 3.6,
+        "shoulder_abduction_L": 42.54,
+        "shoulder_abduction_R": 42.66,
+        "shoulder_external_rotation_L": 6.19,
+        "shoulder_external_rotation_R": 6.14,
+        "shoulder_flexion_L": -26.8,
+        "shoulder_flexion_R": -26.93,
+        "spine_rotation_left": -3.6,
+        "thoracic_flexion": 0.59,
+        "tibial_external_rotation_L": -8.1,
+        "tibial_external_rotation_R": -7.31,
+        "wrist_flexion_L": -7.57,
+        "wrist_flexion_R": -7.53,
+        "wrist_radial_deviation_L": 2.09,
+        "wrist_radial_deviation_R": 2.1
+      },
+      "pelvis_offset_m": [
+        0.0008,
+        -0.00083,
+        0
+      ],
+      "active_muscles": {
+        "primary": [
+          "obliques_R"
+        ],
+        "secondary": [
+          "obliques_L",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 9.0,
+      "label": "Center",
+      "cue": "Rest with the upper back and both feet down.",
+      "easing": "ease_out",
+      "dofs": {
+        "ankle_dorsiflexion_L": -32.44,
+        "ankle_dorsiflexion_R": -32.46,
+        "ankle_inversion_L": 0.28,
+        "ankle_inversion_R": 0.25,
+        "elbow_flexion_L": 8.1,
+        "elbow_flexion_R": 8.1,
+        "forearm_pronation_L": 61.6,
+        "forearm_pronation_R": 61.6,
+        "head_flexion": 3.12,
+        "hip_abduction_L": 1.01,
+        "hip_abduction_R": 0.97,
+        "hip_external_rotation_L": -0.17,
+        "hip_external_rotation_R": -0.22,
+        "hip_flexion_L": 43.42,
+        "hip_flexion_R": 43.37,
+        "knee_flexion_L": 100.09,
+        "knee_flexion_R": 99.97,
+        "lumbar_flexion": -1.01,
+        "neck_flexion": -11.33,
+        "pelvis_anterior_tilt": -90,
+        "shoulder_abduction_L": 42.63,
+        "shoulder_abduction_R": 42.63,
+        "shoulder_external_rotation_L": 5.86,
+        "shoulder_external_rotation_R": 5.86,
+        "shoulder_flexion_L": -26.1,
+        "shoulder_flexion_R": -26.1,
+        "thoracic_flexion": 0.61,
+        "tibial_external_rotation_L": -7.81,
+        "tibial_external_rotation_R": -7.83,
+        "wrist_flexion_L": -7.08,
+        "wrist_flexion_R": -7.08,
+        "wrist_radial_deviation_L": 1.87,
+        "wrist_radial_deviation_R": 1.87
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ]
+}

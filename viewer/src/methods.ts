@@ -16,10 +16,16 @@ export const trainingMethods: Record<string, Method> = {
   frs: { label: "FRS techniques", query: /\b(frs|functional range systems?)\b/, tags: ["FRS", "FRC"] },
   frc: tagged("FRC", /\b(frc|functional range conditioning)\b/),
   pnf: tagged("PNF", /\b(pnf|proprioceptive neuromuscular facilitation)\b/),
-  dns: tagged("DNS", /\b(dns|dynamic neuromuscular stabilization)\b/),
+  dns: {
+    label: "DNS", query: /\b(dns|dynamic neuromuscular stabilization)\b/, tags: ["DNS"],
+    adaptations: { "low-to-high-oblique-sit": "Forearm to hand in oblique sitting" },
+  },
   pilates: tagged("Pilates", /\bpilates\b/),
   yoga: tagged("Yoga", /(?<!toe )\byoga\b(?! blocks?\b)/),
-  feldenkrais: tagged("Feldenkrais", /\bfeldenkrais\b/),
+  feldenkrais: {
+    label: "Feldenkrais", query: /\bfeldenkrais\b/, tags: ["Feldenkrais"],
+    adaptations: { "head-and-knee-counter-rotation": "Opposing head and knee turns" },
+  },
   mcgill: {
     label: "McGill-style trunk work",
     query: /\bmcgill(?: style)?(?: big (?:3|three)| trunk work)?\b/,
@@ -67,7 +73,8 @@ export const trainingMethods: Record<string, Method> = {
     query: /\bground (?:movements?|flow)\b/,
     related: ["forward-bear-crawl", "backward-crab-walk", "lateral-ape-step", "tripod-get-up",
       "bear-sit-through", "beast-to-loaded-beast", "crab-reach", "crawl-in-place", "quadruped-knee-hover",
-      "shin-box-switch", "floor-get-up", "half-kneel-to-stand", "oblique-sit-with-reach", "tripod-weight-transfer"],
+      "shin-box-switch", "floor-get-up", "half-kneel-to-stand", "oblique-sit-with-reach", "tripod-weight-transfer",
+      "low-to-high-oblique-sit", "side-sit-to-all-fours", "leg-led-segmental-roll"],
   },
 };
 
