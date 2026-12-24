@@ -64,6 +64,21 @@ test("strength searches distinguish the step, bench and two-dumbbell variations"
   assert.ok(!ids(find("row", { equipment: "bench" })).includes("dumbbell-bent-over-row"));
 });
 
+test("barbell searches distinguish the floor pull, rack positions and flat press", () => {
+  for (const [id, related, aliases] of [
+    ["conventional-barbell-deadlift", "barbell-romanian-deadlift", ["conventional deadlift", "floor pull", "barbell deadlift"]],
+    ["barbell-back-squat", "padded-bar-box-squat", ["high bar squat", "back squat"]],
+    ["barbell-front-squat", "offset-dumbbell-front-squat", ["front rack squat", "front squat"]],
+    ["barbell-bench-press", "dumbbell-bench-press", ["flat barbell bench press", "bench press"]],
+  ]) {
+    for (const query of aliases) assert.equal(ids(find(query, { equipment: "barbell" }))[0], id, query);
+    assert.ok(relationships.get(id).some(link => link.id === related));
+  }
+  assert.equal(ids(find("floor pull"))[0], "conventional-barbell-deadlift");
+  assert.equal(ids(find("RDL", { equipment: "barbell" }))[0], "barbell-romanian-deadlift");
+  assert.equal(ids(find("bench press", { equipment: "dumbbell" }))[0], "dumbbell-bench-press");
+});
+
 test("carry searches distinguish the loads and keep the original side steps accessible", () => {
   for (const [id, queries] of [
     ["farmers-walk", ["farmer carry", "farmer's carry", "bilateral farmer walk", "dumbbell farmer carries"]],

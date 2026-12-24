@@ -143,6 +143,12 @@ The [supine setup](https://theprehabguys.com/vimeo-video/supine-inferior-hip-mob
 
 For `directional-hip-mobilization`, use `three_quarter` first and the cuff-side view second. For the cross-body stretch use `back` second to see the knee and foot together. To show release, shorten the span toward the tie. The viewer keeps the band straight throughout and shows direction only.
 
+### Barbell grips and plates
+
+For `"prop": "barbell"`, the viewer draws a 28 mm shaft between the two grip points. Use the `barbell-grip` tag for the closed grip in the [bench press](../motions/barbell-bench-press.json) and [high-bar squat](../motions/barbell-back-squat.json). Add `front-rack` for the [front squat](../motions/barbell-front-squat.json) to move the shaft toward the fingers of the open hand. The tags apply for the whole motion. Keep the grip width steady and check both shoulders through the turn at the bottom.
+
+The default plates are 390 mm across. The [conventional deadlift](../motions/conventional-barbell-deadlift.json) uses `full-size-plates` for 450 mm plates. At rest the grip line must be level and 225 mm above the floor. Check the return as well as the initial pull. The viewer follows the hands without solving collisions or animating a rack or handoff.
+
 ## Clinical Sign Reference
 
 | Movement | Positive (+) | Negative (-) |
