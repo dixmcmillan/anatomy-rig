@@ -314,6 +314,10 @@ pair("warrior-i-to-warrior-iii", "warrior-ii-to-reverse-warrior", "Compare lifti
 pair("downward-dog-to-plank", "kneeling-downdog-roll-up", "Compare a forward shift over planted hands with a roll up to tall kneeling.");
 pair("low-lunge-to-half-split", "standing-hamstring-sweep", "Hinge over the front heel from half kneeling or standing with the toes raised.");
 pair("warrior-ii-to-reverse-warrior", "triangle-pose", "Keep the wide stance. Reach back with the front knee bent in Reverse Warrior, then reach forward with both legs long in Triangle.");
+pair("lift-the-sky", "separate-heaven-and-earth", "Reach overhead with both palms together or send one palm down beside the hip.");
+pair("draw-the-bow", "separate-heaven-and-earth", "Compare opening the arms across the chest with reaching up and down.");
+pair("draw-the-bow", "wise-owl-looks-back", "Follow the outstretched hand with the head or turn with both hands low.");
+pair("wise-owl-looks-back", "narrow-stance-head-turns", "Compare a head turn with the arms opening to a turn with the arms resting at the sides.");
 pair("wall-supported-side-to-side-leg-swing", "suspension-leg-swing", "Compare a side-to-side swing at the wall with a forward and backward swing using straps.");
 pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as part of a floor transition.");
 pair("oblique-sit-with-reach", "tripod-weight-transfer", "Compare a free-arm reach from a supported sit with one from a kneeling lunge.");

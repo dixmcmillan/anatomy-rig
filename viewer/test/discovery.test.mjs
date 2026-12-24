@@ -206,6 +206,25 @@ test("tagged practices stay separate from equipment and other exercise names", (
   assert.equal(ids(find("toe yoga"))[0], "seated-toe-yoga");
 });
 
+test("Eight Brocades names and aliases find the same standing qigong collection", () => {
+  const forms = [
+    ["draw-the-bow", "drawing the bow to shoot the eagle"],
+    ["lift-the-sky", "both hands holding up the heavens"],
+    ["separate-heaven-and-earth", "separating heaven and earth"],
+    ["wise-owl-looks-back", "wise owl gazing backwards"],
+  ];
+  const expected = forms.map(([id]) => id);
+  for (const query of ["qigong", "qi gong", "Baduanjin", "Ba Duan Jin", "Eight Brocades"]) {
+    assert.deepEqual(ids(find(query)), expected, query);
+  }
+  assert.deepEqual(ids(find("", { method: "qigong", equipment: "bodyweight", position: "Standing" })), expected);
+  for (const [id, alias] of forms) assert.equal(ids(find(alias))[0], id, alias);
+  assert.equal(ids(find("two hands hold up the sky"))[0], "lift-the-sky");
+  assert.equal(ids(find("single hand lift"))[0], "separate-heaven-and-earth");
+  assert.deepEqual(ids(find("qi gong bow")), ["draw-the-bow"]);
+  assert.ok(ids(find("tai chi")).every(id => !expected.includes(id)));
+});
+
 test("yoga transitions are searchable by pose, numeral and setup", () => {
   const yoga = ids(find("", { method: "yoga" }));
   assert.equal(yoga.length, 8);
