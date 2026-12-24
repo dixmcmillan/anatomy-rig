@@ -26,6 +26,7 @@ export const trainingMethods: Record<string, Method> = {
     label: "Feldenkrais", query: /\bfeldenkrais\b/, tags: ["Feldenkrais"],
     adaptations: { "head-and-knee-counter-rotation": "Opposing head and knee turns" },
   },
+  qigong: tagged("Qigong", /\b(qi ?gong|ba ?duan ?jin|eight brocades)\b/),
   mcgill: {
     label: "McGill-style trunk work",
     query: /\bmcgill(?: style)?(?: big (?:3|three)| trunk work)?\b/,
