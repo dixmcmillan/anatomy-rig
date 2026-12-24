@@ -56,6 +56,8 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - Add top-level `"accessories"` entries (`{ "kind": ..., "attach": ... }`) for procedural props that track the animated figure live without needing separate Blender geometry:
     - `"dumbbell"` (`"hand_L"`, `"hand_R"`, `"both_hands"` for single or double hex dumbbells)
     - `"kettlebell"` (`"hand_L"`, `"hand_R"`, `"both_hands"`)
+      - For a continuous one-hand lockout, add the `kettlebell-overhead` tag. The handle opening is 44 mm longer so the hand can pass through it. The handle sits diagonally in the palm and the bell rests behind the wrist. The [get-up to elbow](../motions/kettlebell-get-up-to-elbow.json) uses 70° grip, 25° forearm pronation and 2° wrist flexion. Check the forearm from both sides if you change the grip.
+      - For a [one-arm swing](../motions/one-arm-kettlebell-swing.json), tag the motion `swing` to keep the bell following the forearm through the float. Check that the handle and iron both pass between the legs. These tags select the grip for the whole clip. A change of grip within a lift would need a separate transition. Two-hand attachments ignore both tags.
     - `"yoga_block"` (`"hand_L"`, `"hand_R"`, `"both_hands"`, `"between_hands"`, `"between_knees"`) — for weight-bearing palm/foot support on blocks, author `"apparatus"` with `"kind": "yoga_block"` + `"surface_pins"`
     - `"indian_club"` (`"hand_L"`, `"hand_R"`, `"both_hands"` for single or double weighted clubs)
     - `"stability_ball"` (`"between_hands"` or `"between_knees"`) follows the midpoint of both grips or knees. Use a fixed `stability_ball` apparatus when one limb leaves the ball. Position its base at `position_m` and give the diameter on each axis of `size_m`.

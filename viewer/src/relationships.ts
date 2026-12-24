@@ -281,6 +281,12 @@ pair("bodyweight-squat", "slow-eccentric-squat", "Compare a regular squat with a
 pair("bodyweight-squat", "glute-bridge", "Pair a knee-dominant pattern with hip extension on the floor.");
 pair("split-squat", "front-foot-elevated-deep-split-squat", "Compare a vertical descent with a deeper forward shift onto a step.");
 pair("kickstand-kettlebell-deadlift", "two-handed-floor-to-waist-kettlebell-lift", "Compare a staggered one-hand lift with a two-hand lift from an even stance.");
+pair("dumbbell-arm-bar-roll", "kettlebell-get-up-to-elbow", "Compare rolling under a dumbbell with rising to the elbow under a kettlebell.");
+progress("kettlebell-get-up-to-elbow", "turkish-get-up", "Continue through the palm and knee to standing.", "Practice the roll to the elbow and back.");
+prepare("floor-get-up", "turkish-get-up", "Rehearse the floor rise and return without a load.");
+pair("turkish-get-up", "kettlebell-windmill", "Compare turning under the bell from half kneeling and from standing.");
+pair("kickstand-kettlebell-deadlift", "kettlebell-windmill", "Compare hinging with a hanging load and with a bell overhead.");
+progress("kettlebell-swing", "one-arm-kettlebell-swing", "Swing with one hand while keeping the shoulders square.", "Practice the hip drive with both hands on the handle.");
 pair("standing-assisted-dowel-flexion", "standing-overhead-shelf-reach", "Compare a dowel-assisted raise with reaching over a shelf unaided.");
 pair("bridge-march", "banded-glute-bridge", "Compare pelvic control with outward band tension.");
 pair("side-lying-external-rotation", "standing-band-internal-rotation", "Explore external and internal shoulder rotation.");

@@ -179,6 +179,8 @@ function simplify(text: string) {
     .replace(/\b(get(?:ting)? (?:up |out )?(?:of |from )(?:a )?chair|chair rise)\b/g, "sit to stand")
     .replace(/\bget(?:ting)? up (?:off|from) (?:the )?floor\b/g, "floor get up")
     .replace(/\bu turn\b|^walk(?:ing)? (?:and )?turn$/, "180 turn")
+    .replace(/^(kb|kettlebell) get ?up$/, "turkish get up")
+    .replace(/\b(one|single) hand(ed)? (kettlebell )?swing\b/, "one arm $3swing")
     .replace(/\bcarries\b/g, "carry")
     .replace(/^(dumbbell |bilateral )?farmers? (?:walks?|carry)$/, "$1farmers walk")
     .replace(/^(dumbbell )?overhead walks?$/, "$1single arm overhead carry")
@@ -304,6 +306,8 @@ function relevance(entry: Entry, words: string[], exact: string) {
     const describesPose = (word === "forearm" && words.includes("plank")) ||
       (entry.methods.has("boxing") && ((word === "hand" && /\b(lead|rear) hand\b/.test(phrase)) ||
         (word === "foot" && words.includes("pivot")))) ||
+      (entry.motion.id === "kettlebell-get-up-to-elbow" && word === "elbow" &&
+        words.some(w => w === "up" || w === "getup" || w === "roll" || w === "tgu")) ||
       (word === "hand" && entry.methods.has("qigong") && (words.includes("sky") ||
         words.includes("heavens") || phrase.includes("single hand lift"))) ||
       (entry.motion.id === "low-to-high-oblique-sit" && (word === "forearm" || word === "hand") &&

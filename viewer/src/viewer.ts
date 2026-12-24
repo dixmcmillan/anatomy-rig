@@ -1400,7 +1400,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return grp;
   }
 
-  private createKettlebellMesh(): THREE.Group {
+  private createKettlebellMesh(extraHandle = 0): THREE.Group {
     const grp = new THREE.Group();
     const ironMat = new THREE.MeshStandardMaterial({ color: 0x212730, roughness: 0.68, metalness: 0.34 });
     const handleMat = new THREE.MeshStandardMaterial({ color: 0x5c6676, roughness: 0.42, metalness: 0.56 });
@@ -1419,18 +1419,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     ];
     const bellGeo = new THREE.LatheGeometry(profile, 24);
     const bell = new THREE.Mesh(bellGeo, ironMat);
+    bell.position.y = -extraHandle;
     bell.castShadow = true;
     bell.receiveShadow = true;
     grp.add(bell);
 
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.074, -0.070, 0),
+      new THREE.Vector3(-0.074, -0.070 - extraHandle, 0),
       new THREE.Vector3(-0.082, -0.026, 0),
       new THREE.Vector3(-0.068, 0.0, 0),
       new THREE.Vector3(0.0, 0.0, 0),
       new THREE.Vector3(0.068, 0.0, 0),
       new THREE.Vector3(0.082, -0.026, 0),
-      new THREE.Vector3(0.074, -0.070, 0),
+      new THREE.Vector3(0.074, -0.070 - extraHandle, 0),
     ]);
     const handleGeo = new THREE.TubeGeometry(curve, 28, 0.0145, 14, false);
     const handle = new THREE.Mesh(handleGeo, handleMat);
@@ -1441,7 +1442,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     ringGeo.rotateX(Math.PI / 2);
     for (const sign of [-1, 1]) {
       const ring = new THREE.Mesh(ringGeo, accentMat);
-      ring.position.set(sign * 0.075, -0.058, 0);
+      ring.position.set(sign * 0.075, -0.058 - extraHandle, 0);
       grp.add(ring);
     }
     return grp;
@@ -1573,7 +1574,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const padded = this.currentMotion?.tags?.includes("padded-bar");
     const wrist = this.currentMotion?.tags?.includes("wrist-traction");
     const forefootResistance = this.currentMotion?.tags?.includes("forefoot-resistance");
-    const key = list.length > 0 || wrist ? JSON.stringify([list, padded, wrist, forefootResistance]) : "";
+    const overhead = this.currentMotion?.tags?.includes("kettlebell-overhead");
+    const key = list.length > 0 || wrist ? JSON.stringify([list, padded, wrist, forefootResistance, overhead]) : "";
     if (key !== this.accessoryKey) {
       this.accessoryKey = key;
       this.disposeObjectSubtree(this.accessoryGroup);
@@ -1593,7 +1595,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
               : [this.createDumbbellMesh()];
           binding = { spec, objs };
         } else if (spec.kind === "kettlebell") {
-          const objs = [this.createKettlebellMesh()];
+          // Leave a hand-sized window between the grip and the iron at lockout.
+          const objs = [this.createKettlebellMesh(overhead && spec.attach !== "both_hands" ? 0.044 : 0)];
           binding = { spec, objs };
         } else if (spec.kind === "indian_club") {
           const objs =
@@ -1775,6 +1778,21 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         } else {
           const hb = spec.attach === "hand_L" ? basisL : basisR;
           if (!hb) continue;
+          if (this.currentMotion?.tags?.includes("kettlebell-overhead")) {
+            // Diagonal grip through the palm, with the bell against the back of the forearm.
+            const handle = hb.radialDir.clone().addScaledVector(hb.fingerDir, 0.16).addScaledVector(hb.palmNormal, -0.04);
+            const up = hb.palmNormal.clone().addScaledVector(hb.fingerDir, 0.7);
+            obj.position.copy(hb.palmCenter).addScaledVector(hb.palmNormal, 0.005).addScaledVector(hb.fingerDir, 0.005);
+            obj.quaternion.copy(makeBasisQuatXFirst(handle, up));
+            continue;
+          }
+          if (this.currentMotion?.tags?.includes("swing")) {
+            // Follow the forearm through the float, even when it rises above horizontal.
+            const up = hb.armDir.clone().negate().addScaledVector(WORLD_DOWN, -0.18);
+            obj.position.copy(hb.palmCenter);
+            obj.quaternion.copy(makeBasisQuatXFirst(hb.radialDir, up));
+            continue;
+          }
           const bellDir =
             hb.armDir.y < 0.1
               ? hb.armDir.clone().multiplyScalar(0.55).addScaledVector(WORLD_DOWN, 0.65).normalize()
