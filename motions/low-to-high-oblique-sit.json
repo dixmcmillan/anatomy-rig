@@ -1,0 +1,1100 @@
+{
+  "id": "low-to-high-oblique-sit",
+  "name": "Low to High Oblique Sit",
+  "description": "From the right forearm, press into the same palm and lift the elbow. Keep the right hip, folded leg and left foot down as you rise and lower.",
+  "fps": 24,
+  "duration_s": 6.0,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "locomotion",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core",
+    "shoulder",
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "oblique-sitting",
+    "forearm-to-hand",
+    "side-sit",
+    "weight-shift",
+    "developmental",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "front",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_R",
+      "serratus_R"
+    ],
+    "secondary": [
+      "obliques_R",
+      "obliques_L"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0.0,
+      "label": "Low support",
+      "cue": "Rest on the right forearm with the fingers pointing forward.",
+      "easing": "smooth",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 1.08,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 79.33,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 73.95,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -6.73,
+        "lumbar_lateral_flexion_left": -15.9,
+        "neck_lateral_flexion_left": 20,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 0.83,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 62.92,
+        "shoulder_external_rotation_R": -1.06,
+        "shoulder_flexion_L": 47,
+        "shoulder_flexion_R": -12.31,
+        "thoracic_flexion": -0.23,
+        "thoracic_lateral_flexion_left": -9.42,
+        "thoracic_rotation_left": -4.3,
+        "thumb_cmc_abduction_R": 25,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -15.91,
+        "wrist_radial_deviation_R": -6.54
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 0.45833,
+      "label": "Lift the elbow",
+      "cue": "Press through the palm as the right elbow leaves the floor.",
+      "easing": "ease_in",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 0.95,
+        "elbow_flexion_L": 20.89,
+        "elbow_flexion_R": 72.33,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 74.07,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -6.89,
+        "lumbar_lateral_flexion_left": -13.67,
+        "neck_lateral_flexion_left": 18.67,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 0.75,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 58.58,
+        "shoulder_external_rotation_R": -3.66,
+        "shoulder_flexion_L": 49.11,
+        "shoulder_flexion_R": -8.41,
+        "thoracic_flexion": -0.51,
+        "thoracic_lateral_flexion_left": -8.05,
+        "thoracic_rotation_left": -4.03,
+        "thumb_cmc_abduction_R": 25.5,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -20.44,
+        "wrist_radial_deviation_R": -3.8
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 0.70833,
+      "label": "Lift the elbow",
+      "cue": "Press through the palm as the right elbow leaves the floor.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 0.05,
+        "elbow_flexion_L": 19.78,
+        "elbow_flexion_R": 65.89,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 74.27,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -6.22,
+        "lumbar_lateral_flexion_left": -11.59,
+        "neck_lateral_flexion_left": 17.33,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 0.87,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 53.65,
+        "shoulder_external_rotation_R": -4.65,
+        "shoulder_flexion_L": 51.22,
+        "shoulder_flexion_R": -4.36,
+        "thoracic_flexion": -0.16,
+        "thoracic_lateral_flexion_left": -6.1,
+        "thoracic_rotation_left": -4.14,
+        "thumb_cmc_abduction_R": 26.2,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -25.03,
+        "wrist_radial_deviation_R": -0.42
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 0.95833,
+      "label": "Lift the elbow",
+      "cue": "Press through the palm as the right elbow leaves the floor.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 1.03,
+        "elbow_flexion_L": 18.67,
+        "elbow_flexion_R": 58.41,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 74.31,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -5.94,
+        "lumbar_lateral_flexion_left": -9.55,
+        "neck_lateral_flexion_left": 16,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 0.58,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 49.4,
+        "shoulder_external_rotation_R": -5.2,
+        "shoulder_flexion_L": 53.33,
+        "shoulder_flexion_R": -0.97,
+        "thoracic_flexion": 0.08,
+        "thoracic_lateral_flexion_left": -4.8,
+        "thoracic_rotation_left": -3.79,
+        "thumb_cmc_abduction_R": 26.49,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -29.84,
+        "wrist_radial_deviation_R": 2.58
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 1.20833,
+      "label": "Lift the elbow",
+      "cue": "Press through the palm as the right elbow leaves the floor.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 0.67,
+        "elbow_flexion_L": 17.56,
+        "elbow_flexion_R": 51.24,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 73.53,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -5.62,
+        "lumbar_lateral_flexion_left": -7.49,
+        "neck_lateral_flexion_left": 14.67,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 1.29,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 45.99,
+        "shoulder_external_rotation_R": -6.19,
+        "shoulder_flexion_L": 55.44,
+        "shoulder_flexion_R": 2.64,
+        "thoracic_flexion": 0.26,
+        "thoracic_lateral_flexion_left": -3.64,
+        "thoracic_rotation_left": -3.8,
+        "thumb_cmc_abduction_R": 26.68,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -34.27,
+        "wrist_radial_deviation_R": 5.54
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 1.45833,
+      "label": "Rise over the hand",
+      "cue": "Lengthen the right arm and bring the ribs higher.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 0.67,
+        "elbow_flexion_L": 16.44,
+        "elbow_flexion_R": 44.04,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 73.15,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -5.08,
+        "lumbar_lateral_flexion_left": -5.79,
+        "neck_lateral_flexion_left": 13.33,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 1.3,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 42.54,
+        "shoulder_external_rotation_R": -6.27,
+        "shoulder_flexion_L": 57.56,
+        "shoulder_flexion_R": 6.51,
+        "thoracic_flexion": 0.63,
+        "thoracic_lateral_flexion_left": -2.42,
+        "thoracic_rotation_left": -3.84,
+        "thumb_cmc_abduction_R": 27.49,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -38.51,
+        "wrist_radial_deviation_R": 8.76
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 1.70833,
+      "label": "Rise over the hand",
+      "cue": "Lengthen the right arm and bring the ribs higher.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": -0.19,
+        "elbow_flexion_L": 15.33,
+        "elbow_flexion_R": 35.58,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 72.17,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -4.24,
+        "lumbar_lateral_flexion_left": -3.41,
+        "neck_lateral_flexion_left": 12,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 2.48,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 39.16,
+        "shoulder_external_rotation_R": -5.38,
+        "shoulder_flexion_L": 59.67,
+        "shoulder_flexion_R": 10.55,
+        "thoracic_flexion": 0.84,
+        "thoracic_lateral_flexion_left": -1.51,
+        "thoracic_rotation_left": -3.74,
+        "thumb_cmc_abduction_R": 27.99,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -43.47,
+        "wrist_radial_deviation_R": 13.15
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 1.95833,
+      "label": "Rise over the hand",
+      "cue": "Lengthen the right arm and bring the ribs higher.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": -0.21,
+        "elbow_flexion_L": 14.22,
+        "elbow_flexion_R": 27.76,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 71.54,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -3.89,
+        "lumbar_lateral_flexion_left": -2.31,
+        "neck_lateral_flexion_left": 10.67,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 3.1,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 36.34,
+        "shoulder_external_rotation_R": -5.1,
+        "shoulder_flexion_L": 61.78,
+        "shoulder_flexion_R": 14.52,
+        "thoracic_flexion": 1.02,
+        "thoracic_lateral_flexion_left": -0.13,
+        "thoracic_rotation_left": -3.71,
+        "thumb_cmc_abduction_R": 28.49,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -47.58,
+        "wrist_radial_deviation_R": 16.53
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 2.20833,
+      "label": "Rise over the hand",
+      "cue": "Lengthen the right arm and bring the ribs higher.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": -0.02,
+        "elbow_flexion_L": 13.11,
+        "elbow_flexion_R": 20.02,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 70.99,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -3.19,
+        "lumbar_lateral_flexion_left": -1.2,
+        "neck_lateral_flexion_left": 9.33,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 3.73,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 34.06,
+        "shoulder_external_rotation_R": -4.15,
+        "shoulder_flexion_L": 63.89,
+        "shoulder_flexion_R": 18.85,
+        "thoracic_flexion": 1.37,
+        "thoracic_lateral_flexion_left": 0.76,
+        "thoracic_rotation_left": -3.82,
+        "thumb_cmc_abduction_R": 28.98,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -51.69,
+        "wrist_radial_deviation_R": 20.33
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 2.66667,
+      "label": "High support",
+      "cue": "Stay over the right hand with the left arm reaching forward.",
+      "easing": "ease_out",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": -1.25,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 11.93,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 69.67,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -2.33,
+        "lumbar_lateral_flexion_left": 0.24,
+        "neck_lateral_flexion_left": 8,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 5.17,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 32.26,
+        "shoulder_external_rotation_R": -2.77,
+        "shoulder_flexion_L": 66,
+        "shoulder_flexion_R": 23.32,
+        "thoracic_flexion": 1.66,
+        "thoracic_lateral_flexion_left": 1.51,
+        "thoracic_rotation_left": -3.88,
+        "thumb_cmc_abduction_R": 29.48,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -55.83,
+        "wrist_radial_deviation_R": 24.93
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 3.33333,
+      "label": "Bend the elbow",
+      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "easing": "smooth",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": -1.25,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 11.93,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 69.67,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -2.33,
+        "lumbar_lateral_flexion_left": 0.24,
+        "neck_lateral_flexion_left": 8,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 5.17,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 32.26,
+        "shoulder_external_rotation_R": -2.77,
+        "shoulder_flexion_L": 66,
+        "shoulder_flexion_R": 23.32,
+        "thoracic_flexion": 1.66,
+        "thoracic_lateral_flexion_left": 1.51,
+        "thoracic_rotation_left": -3.88,
+        "thumb_cmc_abduction_R": 29.48,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -55.83,
+        "wrist_radial_deviation_R": 24.93
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 3.79167,
+      "label": "Bend the elbow",
+      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "easing": "ease_in",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": -0.02,
+        "elbow_flexion_L": 13.11,
+        "elbow_flexion_R": 20.02,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 70.99,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -3.19,
+        "lumbar_lateral_flexion_left": -1.2,
+        "neck_lateral_flexion_left": 9.33,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 3.73,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 34.06,
+        "shoulder_external_rotation_R": -4.15,
+        "shoulder_flexion_L": 63.89,
+        "shoulder_flexion_R": 18.85,
+        "thoracic_flexion": 1.37,
+        "thoracic_lateral_flexion_left": 0.76,
+        "thoracic_rotation_left": -3.82,
+        "thumb_cmc_abduction_R": 28.98,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -51.69,
+        "wrist_radial_deviation_R": 20.33
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 4.04167,
+      "label": "Bend the elbow",
+      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": -0.21,
+        "elbow_flexion_L": 14.22,
+        "elbow_flexion_R": 27.76,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 71.54,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -3.89,
+        "lumbar_lateral_flexion_left": -2.31,
+        "neck_lateral_flexion_left": 10.67,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 3.1,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 36.34,
+        "shoulder_external_rotation_R": -5.1,
+        "shoulder_flexion_L": 61.78,
+        "shoulder_flexion_R": 14.52,
+        "thoracic_flexion": 1.02,
+        "thoracic_lateral_flexion_left": -0.13,
+        "thoracic_rotation_left": -3.71,
+        "thumb_cmc_abduction_R": 28.49,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -47.58,
+        "wrist_radial_deviation_R": 16.53
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 4.29167,
+      "label": "Bend the elbow",
+      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": -0.19,
+        "elbow_flexion_L": 15.33,
+        "elbow_flexion_R": 35.58,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 72.17,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -4.24,
+        "lumbar_lateral_flexion_left": -3.41,
+        "neck_lateral_flexion_left": 12,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 2.48,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 39.16,
+        "shoulder_external_rotation_R": -5.38,
+        "shoulder_flexion_L": 59.67,
+        "shoulder_flexion_R": 10.55,
+        "thoracic_flexion": 0.84,
+        "thoracic_lateral_flexion_left": -1.51,
+        "thoracic_rotation_left": -3.74,
+        "thumb_cmc_abduction_R": 27.99,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -43.47,
+        "wrist_radial_deviation_R": 13.15
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 4.54167,
+      "label": "Bend the elbow",
+      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 0.67,
+        "elbow_flexion_L": 16.44,
+        "elbow_flexion_R": 44.04,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 73.15,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -5.08,
+        "lumbar_lateral_flexion_left": -5.79,
+        "neck_lateral_flexion_left": 13.33,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 1.3,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 42.54,
+        "shoulder_external_rotation_R": -6.27,
+        "shoulder_flexion_L": 57.56,
+        "shoulder_flexion_R": 6.51,
+        "thoracic_flexion": 0.63,
+        "thoracic_lateral_flexion_left": -2.42,
+        "thoracic_rotation_left": -3.84,
+        "thumb_cmc_abduction_R": 27.49,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -38.51,
+        "wrist_radial_deviation_R": 8.76
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 4.79167,
+      "label": "Bend the elbow",
+      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 0.67,
+        "elbow_flexion_L": 17.56,
+        "elbow_flexion_R": 51.24,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 73.53,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -5.62,
+        "lumbar_lateral_flexion_left": -7.49,
+        "neck_lateral_flexion_left": 14.67,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 1.29,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 45.99,
+        "shoulder_external_rotation_R": -6.19,
+        "shoulder_flexion_L": 55.44,
+        "shoulder_flexion_R": 2.64,
+        "thoracic_flexion": 0.26,
+        "thoracic_lateral_flexion_left": -3.64,
+        "thoracic_rotation_left": -3.8,
+        "thumb_cmc_abduction_R": 26.68,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -34.27,
+        "wrist_radial_deviation_R": 5.54
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "obliques_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 5.04167,
+      "label": "Settle the forearm",
+      "cue": "Keep the palm in place as the forearm meets the floor.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 1.03,
+        "elbow_flexion_L": 18.67,
+        "elbow_flexion_R": 58.41,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 74.31,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -5.94,
+        "lumbar_lateral_flexion_left": -9.55,
+        "neck_lateral_flexion_left": 16,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 0.58,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 49.4,
+        "shoulder_external_rotation_R": -5.2,
+        "shoulder_flexion_L": 53.33,
+        "shoulder_flexion_R": -0.97,
+        "thoracic_flexion": 0.08,
+        "thoracic_lateral_flexion_left": -4.8,
+        "thoracic_rotation_left": -3.79,
+        "thumb_cmc_abduction_R": 26.49,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -29.84,
+        "wrist_radial_deviation_R": 2.58
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 5.29167,
+      "label": "Settle the forearm",
+      "cue": "Keep the palm in place as the forearm meets the floor.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 0.05,
+        "elbow_flexion_L": 19.78,
+        "elbow_flexion_R": 65.89,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 74.27,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -6.22,
+        "lumbar_lateral_flexion_left": -11.59,
+        "neck_lateral_flexion_left": 17.33,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 0.87,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 53.65,
+        "shoulder_external_rotation_R": -4.65,
+        "shoulder_flexion_L": 51.22,
+        "shoulder_flexion_R": -4.36,
+        "thoracic_flexion": -0.16,
+        "thoracic_lateral_flexion_left": -6.1,
+        "thoracic_rotation_left": -4.14,
+        "thumb_cmc_abduction_R": 26.2,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -25.03,
+        "wrist_radial_deviation_R": -0.42
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 5.54167,
+      "label": "Settle the forearm",
+      "cue": "Keep the palm in place as the forearm meets the floor.",
+      "easing": "linear",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 0.95,
+        "elbow_flexion_L": 20.89,
+        "elbow_flexion_R": 72.33,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 74.07,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -6.89,
+        "lumbar_lateral_flexion_left": -13.67,
+        "neck_lateral_flexion_left": 18.67,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 0.75,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 58.58,
+        "shoulder_external_rotation_R": -3.66,
+        "shoulder_flexion_L": 49.11,
+        "shoulder_flexion_R": -8.41,
+        "thoracic_flexion": -0.51,
+        "thoracic_lateral_flexion_left": -8.05,
+        "thoracic_rotation_left": -4.03,
+        "thumb_cmc_abduction_R": 25.5,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -20.44,
+        "wrist_radial_deviation_R": -3.8
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    },
+    {
+      "t": 6.0,
+      "label": "Low support",
+      "cue": "Rest on the right forearm with the fingers pointing forward.",
+      "easing": "ease_out",
+      "dofs": {
+        "ankle_dorsiflexion_L": -13.64,
+        "ankle_dorsiflexion_R": -24.29,
+        "ankle_inversion_L": -0.21,
+        "ankle_inversion_R": 1.49,
+        "clavicle_elevation_R": 1.08,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 79.33,
+        "forearm_pronation_L": 36,
+        "forearm_pronation_R": 73.95,
+        "hip_abduction_L": 19.96,
+        "hip_abduction_R": -4.83,
+        "hip_external_rotation_L": -8.85,
+        "hip_external_rotation_R": 53.43,
+        "hip_flexion_L": 106.64,
+        "hip_flexion_R": 85.76,
+        "knee_flexion_L": 101.2,
+        "knee_flexion_R": 123.54,
+        "lumbar_flexion": -6.73,
+        "lumbar_lateral_flexion_left": -15.9,
+        "neck_lateral_flexion_left": 20,
+        "pelvis_lateral_tilt": 36,
+        "scapula_protraction_R": 0.83,
+        "shoulder_abduction_L": 15,
+        "shoulder_abduction_R": 62.92,
+        "shoulder_external_rotation_R": -1.06,
+        "shoulder_flexion_L": 47,
+        "shoulder_flexion_R": -12.31,
+        "thoracic_flexion": -0.23,
+        "thoracic_lateral_flexion_left": -9.42,
+        "thoracic_rotation_left": -4.3,
+        "thumb_cmc_abduction_R": 25,
+        "tibial_external_rotation_L": -3.03,
+        "tibial_external_rotation_R": 6.49,
+        "wrist_flexion_R": -15.91,
+        "wrist_radial_deviation_R": -6.54
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_R",
+          "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L"
+        ]
+      }
+    }
+  ]
+}

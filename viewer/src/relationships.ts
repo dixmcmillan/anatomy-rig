@@ -317,6 +317,12 @@ pair("warrior-ii-to-reverse-warrior", "triangle-pose", "Keep the wide stance. Re
 pair("wall-supported-side-to-side-leg-swing", "suspension-leg-swing", "Compare a side-to-side swing at the wall with a forward and backward swing using straps.");
 pair("dumbbell-arm-bar-roll", "floor-get-up", "Explore rolling to one side as part of a floor transition.");
 pair("oblique-sit-with-reach", "tripod-weight-transfer", "Compare a free-arm reach from a supported sit with one from a kneeling lunge.");
+pair("low-to-high-oblique-sit", "oblique-sit-with-reach", "Compare rising from forearm to palm with staying on the palm while the other arm reaches.");
+prepare("low-to-high-oblique-sit", "side-sit-to-all-fours", "Practice taking weight on one hand before shifting onto both hands and knees.");
+pair("side-sit-to-all-fours", "quadruped-rock-back", "Explore the hands-and-knees position before turning into or out of it.");
+pair("leg-led-segmental-roll", "supine-to-prone-segmental-roll", "Compare starting the roll with a bent leg and starting it with an arm reach.");
+prepare("lower-trunk-rotations", "head-and-knee-counter-rotation", "Roll both knees together before adding the opposite head turn.");
+pair("supine-pelvic-clock", "head-and-knee-counter-rotation", "Compare a small pelvic circle with the path of the pelvis as the knees roll sideways.");
 pair("side-lying-shoulder-clock", "standing-scapular-cars", "Circle the upper shoulder on your side, then both shoulders in standing.");
 pair("side-lying-shoulder-clock", "side-lying-open-book", "Compare circling the shoulder blade with turning the rib cage over stacked knees.");
 pair("side-lying-open-book", "lower-trunk-rotations", "Compare turning the ribs over still knees with rolling the knees under still shoulders.");

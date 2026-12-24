@@ -135,6 +135,28 @@ test("compound filters and method provenance", () => {
   assert.equal(ids(find("Resistance Band", { equipment: "resistance_band" })).length, entries.filter(e => e.equipment.includes("resistance_band")).length);
 });
 
+test("floor transitions and rolling distinguish the support, lead and method", () => {
+  for (const [query, id, related] of [
+    ["forearm to hand", "low-to-high-oblique-sit", "oblique-sit-with-reach"],
+    ["side sitting to quadruped", "side-sit-to-all-fours", "low-to-high-oblique-sit"],
+    ["lower body led roll", "leg-led-segmental-roll", "supine-to-prone-segmental-roll"],
+    ["head and knees opposite directions", "head-and-knee-counter-rotation", "lower-trunk-rotations"],
+  ]) {
+    assert.equal(ids(find(query, { equipment: "floor" }))[0], id, query);
+    assert.ok(relationships.get(id).some(link => link.id === related));
+  }
+  const dns = find("DNS").results;
+  assert.match(dns.find(r => r.entry.motion.id === "low-to-high-oblique-sit").reason, /^Adaptation/);
+  assert.match(dns.find(r => r.entry.motion.id === "side-sit-to-all-fours").reason, /^Tagged DNS/);
+  assert.ok(!ids(find("DNS")).includes("leg-led-segmental-roll"));
+  const clocks = entries.filter(e => e.motion.tags?.includes("feldenkrais")).map(e => e.motion.id);
+  const feldenkrais = find("Feldenkrais");
+  assert.deepEqual(ids(feldenkrais), [...clocks, "head-and-knee-counter-rotation"]);
+  assert.deepEqual(ids(feldenkrais), ids(find("", { method: "feldenkrais" })));
+  assert.ok(feldenkrais.results.slice(0, -1).every(r => r.reason.startsWith("Tagged")));
+  assert.match(feldenkrais.results.at(-1).reason, /^Adaptation/);
+});
+
 test("method aliases find curated movements and identify adaptations", () => {
   const mcgill = find("McGill Big 3");
   assert.deepEqual(ids(mcgill).sort(), ["bird-dog", "kneeling-side-bridge", "modified-curl-up"]);
@@ -169,7 +191,7 @@ test("method aliases find curated movements and identify adaptations", () => {
 });
 
 test("tagged practices stay separate from equipment and other exercise names", () => {
-  for (const method of ["yoga", "feldenkrais", "pilates"]) {
+  for (const method of ["yoga", "pilates"]) {
     const tagged = entries.filter(e => e.motion.tags?.includes(method)).map(e => e.motion.id);
     assert.ok(tagged.length);
     assert.deepEqual(ids(find(method)), tagged);
@@ -234,7 +256,8 @@ test("calisthenics and ground movement are distinct and intersect with other fil
     assert.ok(ground.includes(id) && !strength.includes(id), id);
   }
   assert.deepEqual(ids(find("calisthenics", { equipment: "pullup_bar" })).sort(), ["pull-up", "scapular-pull-up"]);
-  assert.deepEqual(ids(find("ground movement", { method: "dns" })), ["oblique-sit-with-reach", "tripod-weight-transfer"]);
+  assert.deepEqual(ids(find("ground movement", { method: "dns" })).sort(),
+    ["low-to-high-oblique-sit", "oblique-sit-with-reach", "side-sit-to-all-fours", "tripod-weight-transfer"]);
   assert.deepEqual(ids(find("calisthenics", { method: "dns" })), []);
 });
 
