@@ -90,6 +90,7 @@ const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; targ
 const REST_MUSCLE_COLOR = new THREE.Color(0xb5aba6);
 const BLACK = new THREE.Color(0x000000);
 const X_AXIS = new THREE.Vector3(1, 0, 0);
+const BARBELL_PLATE_RADIUS = 0.195;
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const TRX_ANCHOR_L = new THREE.Vector3(0.16, 2.40, 1.35);
@@ -292,6 +293,7 @@ export class MovementViewer {
   private accessoryKey = "";
   private accessoryBindings: AccessoryBinding[] = [];
   private barbellGroup: THREE.Group | null = null;
+  private barbellPlates!: THREE.Group;
   private trxAnchorBeam: THREE.Mesh | null = null;
   private trxGroup: THREE.Group | null = null;
   private trxStrapL: THREE.Mesh | null = null;
@@ -1079,7 +1081,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
     const collarGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.036, 20);
     collarGeo.rotateZ(Math.PI / 2);
-    const plateGeo = new THREE.CylinderGeometry(0.195, 0.195, 0.034, 32);
+    this.barbellPlates = new THREE.Group();
+    const plateGeo = new THREE.CylinderGeometry(BARBELL_PLATE_RADIUS, BARBELL_PLATE_RADIUS, 0.034, 32);
     plateGeo.rotateZ(Math.PI / 2);
     for (const sign of [-1, 1]) {
       const collar = new THREE.Mesh(collarGeo, collarMat);
@@ -1091,8 +1094,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       plate.position.x = sign * 0.65;
       plate.castShadow = true;
       plate.receiveShadow = true;
-      barGroup.add(plate);
+      this.barbellPlates.add(plate);
     }
+    barGroup.add(this.barbellPlates);
     barGroup.visible = false;
     this.barbellGroup = barGroup;
     this.propGroup.add(barGroup);
@@ -1911,8 +1915,21 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
   }
 
-  private getPalmGripCenter(handBone: THREE.Object3D, midBone: THREE.Object3D | null, out: THREE.Vector3): THREE.Vector3 {
-    handBone.getWorldPosition(out);
+  private getPalmGripCenter(side: "L" | "R"): THREE.Vector3 {
+    const tags = this.currentMotion?.tags;
+    if (this.currentMotion?.prop === "barbell" && tags?.includes("barbell-grip")) {
+      const hand = this.getHandBasis(side);
+      if (hand) {
+        // Center the shaft inside the curled fingers. An open front rack supports it farther up the fingers.
+        const rack = tags.includes("front-rack");
+        return hand.palmCenter
+          .addScaledVector(hand.palmNormal, rack ? 0.019 : 0.008)
+          .addScaledVector(hand.fingerDir, rack ? 0.031 : 0.006);
+      }
+    }
+    const handBone = side === "L" ? this.handBoneL! : this.handBoneR!;
+    const midBone = side === "L" ? this.middleBoneL : this.middleBoneR;
+    const out = handBone.getWorldPosition(new THREE.Vector3());
     if (midBone) {
       const midPos = new THREE.Vector3();
       midBone.getWorldPosition(midPos);
@@ -1953,11 +1970,13 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     this.currentRoot!.updateWorldMatrix(true, true);
-    const gripL = this.getPalmGripCenter(this.handBoneL!, this.middleBoneL, new THREE.Vector3());
-    const gripR = this.getPalmGripCenter(this.handBoneR!, this.middleBoneR, new THREE.Vector3());
+    const gripL = this.getPalmGripCenter("L");
+    const gripR = this.getPalmGripCenter("R");
 
     if (propKind === "barbell" && this.barbellGroup) {
       if (this.trxGroup) this.trxGroup.visible = false;
+      const scale = this.currentMotion?.tags?.includes("full-size-plates") ? 0.225 / BARBELL_PLATE_RADIUS : 1;
+      this.barbellPlates.scale.set(1, scale, scale);
       const axis = gripL.clone().sub(gripR);
       if (axis.lengthSq() > 1e-6) {
         axis.normalize();
