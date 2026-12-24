@@ -421,6 +421,25 @@ test("pain and warning signs never directly produce exercise recommendations", (
   assert.equal(ids(find("going downstairs"))[0], "forward-step-down");
 });
 
+test("boxing searches find orthodox footwork and straight punches by method and alias", () => {
+  const drills = {
+    "boxing-jab": ["jab", "lead hand jab", "straight left"],
+    "boxing-rear-cross": ["rear cross", "right cross", "straight right", "rear hand straight"],
+    "boxing-step-and-drag": ["step and drag", "step and slide", "forward shuffle"],
+    "boxing-lead-foot-pivot": ["lead-foot pivot", "front foot pivot", "boxing pivot"],
+  };
+  for (const [id, aliases] of Object.entries(drills)) {
+    for (const query of aliases) assert.equal(ids(find(query))[0], id, query);
+  }
+  for (const query of ["boxing", "shadowboxing", "shadow boxing"]) {
+    assert.deepEqual(ids(find(query)).sort(), Object.keys(drills).sort());
+  }
+  assert.deepEqual(ids(find("footwork", { method: "boxing", equipment: "bodyweight" })).sort(),
+    ["boxing-lead-foot-pivot", "boxing-step-and-drag"]);
+  assert.deepEqual(ids(find("shadowboxing", { pattern: "Punch" })).sort(), ["boxing-jab", "boxing-rear-cross"]);
+  assert.deepEqual(ids(find("boxing", { equipment: "dumbbell" })), []);
+});
+
 test("step turns and transfers are discoverable by angle, task and support", () => {
   for (const [id, queries] of Object.entries({
     "90-degree-step-turn": ["90° step turn", "quarter turn", "90 degree turn"],

@@ -302,6 +302,8 @@ function relevance(entry: Entry, words: string[], exact: string) {
   for (const word of words) {
     // A body part can name a support or position within an exercise title.
     const describesPose = (word === "forearm" && words.includes("plank")) ||
+      (entry.methods.has("boxing") && ((word === "hand" && /\b(lead|rear) hand\b/.test(phrase)) ||
+        (word === "foot" && words.includes("pivot")))) ||
       (word === "hand" && entry.methods.has("qigong") && (words.includes("sky") ||
         words.includes("heavens") || phrase.includes("single hand lift"))) ||
       (entry.motion.id === "low-to-high-oblique-sit" && (word === "forearm" || word === "hand") &&
