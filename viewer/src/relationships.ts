@@ -126,6 +126,14 @@ prepare("kneeling-forearm-plank", "push-up", "Practice holding the trunk steady 
 prepare("quadruped-knee-hover", "crawl-in-place", "Hold both knees just off the floor before lifting opposite limbs.");
 prepare("quadruped-knee-hover", "beast-to-loaded-beast", "Practice hovering on hands and toes before shifting the hips back.");
 prepare("beast-to-loaded-beast", "bear-sit-through", "Practice shifting weight in a hover before lifting the opposite hand and foot.");
+progress("crawl-in-place", "forward-bear-crawl", "Hover the knees and advance one hand with the opposite foot.", "Practice the diagonal lifts in place with knee support.");
+prepare("quadruped-knee-hover", "forward-bear-crawl", "Find the low hover before moving forward.");
+prepare("crab-reach", "backward-crab-walk", "Practice supporting the hips on one palm and both feet before stepping back.");
+prepare("beast-to-loaded-beast", "lateral-ape-step", "Practice shifting between the hands and feet before moving sideways.");
+prepare("bodyweight-squat", "lateral-ape-step", "Find the squat position before adding the sideways reach.");
+progress("tripod-weight-transfer", "tripod-get-up", "Start seated and continue through the weight shift to stand.", "Keep the back knee down and practice shifting toward the front foot.");
+pair("floor-get-up", "tripod-get-up", "Compare a roll from the back with rising from a seat using one palm.");
+prepare("half-kneel-to-stand", "tripod-get-up", "Practice standing over the front foot and stepping in with the other foot.");
 prepare("glute-bridge", "crab-reach", "Practice lifting the hips through both feet before adding a reach and a turn.");
 prepare("scapular-pull-up", "pull-up", "Practice starting the pull from the shoulder blades with straight elbows.");
 prepare("seated-scapular-depression", "tuck-l-sit", "Practice drawing the shoulder blade down before supporting the body on both hands.");

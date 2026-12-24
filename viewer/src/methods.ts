@@ -65,7 +65,8 @@ export const trainingMethods: Record<string, Method> = {
   ground: {
     label: "Ground movement",
     query: /\bground (?:movements?|flow)\b/,
-    related: ["bear-sit-through", "beast-to-loaded-beast", "crab-reach", "crawl-in-place", "quadruped-knee-hover",
+    related: ["forward-bear-crawl", "backward-crab-walk", "lateral-ape-step", "tripod-get-up",
+      "bear-sit-through", "beast-to-loaded-beast", "crab-reach", "crawl-in-place", "quadruped-knee-hover",
       "shin-box-switch", "floor-get-up", "half-kneel-to-stand", "oblique-sit-with-reach", "tripod-weight-transfer"],
   },
 };

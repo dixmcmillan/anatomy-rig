@@ -251,7 +251,9 @@ function interpret(query: string, entries: Entry[], related?: Related) {
   if (alias) text = text.replace(new RegExp("\\b" + alias + "\\b"), "");
 
   const tokens = text.split(/\s+/).filter(Boolean);
-  const words = tokens.filter(w => exact || !filler.has(w) || (method && (w === "walk" || w === "walking")));
+  // In "crab walk" the second word distinguishes travel from a stationary reach.
+  const keepWalk = method || /\b(bear|crab|ape|monkey) walk\b/.test(text);
+  const words = tokens.filter(w => exact || !filler.has(w) || (keepWalk && (w === "walk" || w === "walking")));
   if (!words.length && !bodyweight && !alias && !method && !related) words.push(...tokens);
   const phrase = words.join(" ");
   if (!related && !method && !alias && Object.hasOwn(refinements, phrase)) {

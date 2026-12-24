@@ -238,6 +238,20 @@ test("calisthenics and ground movement are distinct and intersect with other fil
   assert.deepEqual(ids(find("calisthenics", { method: "dns" })), []);
 });
 
+test("traveling ground movements and the seated rise link back to stationary practice", () => {
+  const ground = ids(find("ground movement", { pattern: "Ground movement", equipment: "none" }));
+  for (const [id, setup, queries] of [
+    ["forward-bear-crawl", "crawl-in-place", ["bear crawl", "bear walk", "traveling bear crawl"]],
+    ["backward-crab-walk", "crab-reach", ["crab walk", "reverse crab walk", "backwards crab walk"]],
+    ["lateral-ape-step", "beast-to-loaded-beast", ["ape walk", "side ape step", "lateral monkey walk"]],
+    ["tripod-get-up", "tripod-weight-transfer", ["tripod getup", "tripod stand up", "tripod rise"]],
+  ]) {
+    assert.ok(ground.includes(id), id);
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+    assert.ok(relationships.get(id).some(link => link.id === setup), id);
+  }
+});
+
 test("goal, equipment and movement queries stay grounded", () => {
   assert.equal(ids(find("I want to improve my ankle mobility"))[0], "half-kneeling-ankle-rock");
   assert.ok(find("my hips feel tight").results.every(r => r.entry.areas.has("Hip") && r.entry.goals.has("Mobility")));
