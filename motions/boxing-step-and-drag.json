@@ -1,0 +1,790 @@
+{
+  "id": "boxing-step-and-drag",
+  "name": "Boxing Step and Drag",
+  "description": "Advance from a left-lead guard. The left foot steps first and the right foot follows low to restore the original spacing. Hold guard in the new position.",
+  "fps": 25,
+  "duration_s": 2.04,
+  "loop": false,
+  "ground_contact": "none",
+  "category": "locomotion",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "full_body",
+    "hip",
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "boxing",
+    "shadowboxing",
+    "orthodox",
+    "left-lead",
+    "guard",
+    "footwork",
+    "step-drag",
+    "step-and-slide",
+    "forward-shuffle",
+    "advance",
+    "weight-shift"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_left",
+    "front",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_R",
+      "quadriceps_L",
+      "gluteus_medius_L"
+    ],
+    "secondary": [
+      "gluteus_medius_R",
+      "tibialis_anterior_L",
+      "deltoid_L",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Left lead",
+      "cue": "Left foot forward, left fist ahead, right fist by the cheek.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0151,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.172,
+        "hip_abduction_L": 8.142,
+        "hip_external_rotation_L": 10.294,
+        "knee_flexion_L": 36.721,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 9.553,
+        "ankle_inversion_L": 2.51,
+        "hip_flexion_R": 11.996,
+        "hip_abduction_R": 9.725,
+        "hip_external_rotation_R": 12.472,
+        "knee_flexion_R": 42.854,
+        "tibial_external_rotation_R": -2.169,
+        "ankle_dorsiflexion_R": 23.127,
+        "ankle_inversion_R": 5.662,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.36,
+      "label": "Shift",
+      "cue": "Move slightly onto the right foot with both fists up.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0151,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.172,
+        "hip_abduction_L": 8.142,
+        "hip_external_rotation_L": 10.294,
+        "knee_flexion_L": 36.721,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 9.553,
+        "ankle_inversion_L": 2.51,
+        "hip_flexion_R": 11.996,
+        "hip_abduction_R": 9.725,
+        "hip_external_rotation_R": 12.472,
+        "knee_flexion_R": 42.854,
+        "tibial_external_rotation_R": -2.169,
+        "ankle_dorsiflexion_R": 23.127,
+        "ankle_inversion_R": 5.662,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.56,
+      "label": "Step",
+      "cue": "Push from the right forefoot and step straight ahead with the left.",
+      "pelvis_offset_m": [
+        -0.035,
+        0.0331,
+        -0.062
+      ],
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 27.151,
+        "hip_abduction_L": 11.01,
+        "hip_external_rotation_L": 9.683,
+        "knee_flexion_L": 37.502,
+        "tibial_external_rotation_L": -1.696,
+        "ankle_dorsiflexion_L": 8.939,
+        "ankle_inversion_L": 4.943,
+        "hip_flexion_R": 13.94,
+        "hip_abduction_R": 7.124,
+        "hip_external_rotation_R": 12.403,
+        "knee_flexion_R": 46.464,
+        "tibial_external_rotation_R": -1.29,
+        "ankle_dorsiflexion_R": 25.35,
+        "ankle_inversion_R": 3.118,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "tibialis_anterior_L"
+        ]
+      }
+    },
+    {
+      "t": 0.68,
+      "label": "Step",
+      "cue": "Push from the right forefoot and step straight ahead with the left.",
+      "pelvis_offset_m": [
+        -0.036,
+        0.0131,
+        -0.06
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 29.879,
+        "hip_abduction_L": 11.757,
+        "hip_external_rotation_L": 9.205,
+        "knee_flexion_L": 40.335,
+        "tibial_external_rotation_L": -1.9,
+        "ankle_dorsiflexion_L": 9.018,
+        "ankle_inversion_L": 5.137,
+        "hip_flexion_R": 13.459,
+        "hip_abduction_R": 7.751,
+        "hip_external_rotation_R": 12.177,
+        "knee_flexion_R": 47.801,
+        "tibial_external_rotation_R": -1.585,
+        "ankle_dorsiflexion_R": 23.044,
+        "ankle_inversion_R": 3.729,
+        "forefoot_dorsiflexion_R": 10,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "tibialis_anterior_L"
+        ]
+      }
+    },
+    {
+      "t": 0.8,
+      "label": "Step",
+      "cue": "Push from the right forefoot and step straight ahead with the left.",
+      "pelvis_offset_m": [
+        -0.015,
+        -0.0259,
+        -0.056
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 32.339,
+        "hip_abduction_L": 10.915,
+        "hip_external_rotation_L": 9.033,
+        "knee_flexion_L": 39.361,
+        "tibial_external_rotation_L": -1.496,
+        "ankle_dorsiflexion_L": 5.763,
+        "ankle_inversion_L": 4.093,
+        "hip_flexion_R": 11.734,
+        "hip_abduction_R": 10.274,
+        "hip_external_rotation_R": 11.634,
+        "knee_flexion_R": 47.667,
+        "tibial_external_rotation_R": -2.639,
+        "ankle_dorsiflexion_R": 19.166,
+        "ankle_inversion_R": 6.199,
+        "forefoot_dorsiflexion_R": 15,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R",
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "quadriceps_R",
+          "tibialis_anterior_L"
+        ]
+      }
+    },
+    {
+      "t": 0.92,
+      "label": "Drag",
+      "cue": "Set the left foot down and skim the right foot forward on its own line.",
+      "pelvis_offset_m": [
+        0.014,
+        -0.0669,
+        -0.059
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 28.87,
+        "hip_abduction_L": 8.226,
+        "hip_external_rotation_L": 9.923,
+        "knee_flexion_L": 30.522,
+        "tibial_external_rotation_L": -0.657,
+        "ankle_dorsiflexion_L": 0.707,
+        "ankle_inversion_L": 2.296,
+        "hip_flexion_R": 9.331,
+        "hip_abduction_R": 13.284,
+        "hip_external_rotation_R": 11.234,
+        "knee_flexion_R": 46.493,
+        "tibial_external_rotation_R": -3.832,
+        "ankle_dorsiflexion_R": 17.887,
+        "ankle_inversion_R": 9.212,
+        "forefoot_dorsiflexion_R": 17,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.04,
+      "label": "Drag",
+      "cue": "Set the left foot down and skim the right foot forward on its own line.",
+      "pelvis_offset_m": [
+        0.042,
+        -0.1039,
+        -0.063
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 29.889,
+        "hip_abduction_L": 6.157,
+        "hip_external_rotation_L": 10.361,
+        "knee_flexion_L": 36.582,
+        "tibial_external_rotation_L": -0.035,
+        "ankle_dorsiflexion_L": 6.123,
+        "ankle_inversion_L": 0.103,
+        "hip_flexion_R": 7.027,
+        "hip_abduction_R": 16.027,
+        "hip_external_rotation_R": 10.824,
+        "knee_flexion_R": 44.933,
+        "tibial_external_rotation_R": -4.876,
+        "ankle_dorsiflexion_R": 16.243,
+        "ankle_inversion_R": 12.102,
+        "forefoot_dorsiflexion_R": 19,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.16,
+      "label": "Drag",
+      "cue": "Set the left foot down and skim the right foot forward on its own line.",
+      "pelvis_offset_m": [
+        0.054,
+        -0.1349,
+        -0.06
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 28.623,
+        "hip_abduction_L": 4.786,
+        "hip_external_rotation_L": 10.713,
+        "knee_flexion_L": 37.894,
+        "tibial_external_rotation_L": 0.322,
+        "ankle_dorsiflexion_L": 8.928,
+        "ankle_inversion_L": -0.928,
+        "hip_flexion_R": 9.824,
+        "hip_abduction_R": 16.53,
+        "hip_external_rotation_R": 10.83,
+        "knee_flexion_R": 46.982,
+        "tibial_external_rotation_R": -4.929,
+        "ankle_dorsiflexion_R": 18.449,
+        "ankle_inversion_R": 11.756,
+        "forefoot_dorsiflexion_R": 16,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.28,
+      "label": "Drag",
+      "cue": "Set the left foot down and skim the right foot forward on its own line.",
+      "pelvis_offset_m": [
+        0.034,
+        -0.1529,
+        -0.056
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.871,
+        "hip_abduction_L": 5.745,
+        "hip_external_rotation_L": 10.645,
+        "knee_flexion_L": 37.806,
+        "tibial_external_rotation_L": -0.079,
+        "ankle_dorsiflexion_L": 10.374,
+        "ankle_inversion_L": 0.23,
+        "hip_flexion_R": 12.24,
+        "hip_abduction_R": 13.703,
+        "hip_external_rotation_R": 11.583,
+        "knee_flexion_R": 46.611,
+        "tibial_external_rotation_R": -3.668,
+        "ankle_dorsiflexion_R": 21.025,
+        "ankle_inversion_R": 8.836,
+        "forefoot_dorsiflexion_R": 11,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Guard",
+      "cue": "Restore the original spacing and hold guard in the new position.",
+      "pelvis_offset_m": [
+        0.013,
+        -0.1529,
+        -0.056
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.428,
+        "hip_abduction_L": 7.189,
+        "hip_external_rotation_L": 10.439,
+        "knee_flexion_L": 37.828,
+        "tibial_external_rotation_L": -0.549,
+        "ankle_dorsiflexion_L": 10.572,
+        "ankle_inversion_L": 1.593,
+        "hip_flexion_R": 12.088,
+        "hip_abduction_R": 10.93,
+        "hip_external_rotation_R": 12.303,
+        "knee_flexion_R": 43.348,
+        "tibial_external_rotation_R": -2.57,
+        "ankle_dorsiflexion_R": 22.319,
+        "ankle_inversion_R": 6.639,
+        "forefoot_dorsiflexion_R": 7,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Guard",
+      "cue": "Restore the original spacing and hold guard in the new position.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.1449,
+        -0.055
+      ],
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.172,
+        "hip_abduction_L": 8.142,
+        "hip_external_rotation_L": 10.294,
+        "knee_flexion_L": 36.721,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 9.553,
+        "ankle_inversion_L": 2.51,
+        "hip_flexion_R": 11.996,
+        "hip_abduction_R": 9.725,
+        "hip_external_rotation_R": 12.472,
+        "knee_flexion_R": 42.854,
+        "tibial_external_rotation_R": -2.169,
+        "ankle_dorsiflexion_R": 23.127,
+        "ankle_inversion_R": 5.662,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 2.04,
+      "label": "Guard",
+      "cue": "Restore the original spacing and hold guard in the new position.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.1449,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.172,
+        "hip_abduction_L": 8.142,
+        "hip_external_rotation_L": 10.294,
+        "knee_flexion_L": 36.721,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 9.553,
+        "ankle_inversion_L": 2.51,
+        "hip_flexion_R": 11.996,
+        "hip_abduction_R": 9.725,
+        "hip_external_rotation_R": 12.472,
+        "knee_flexion_R": 42.854,
+        "tibial_external_rotation_R": -2.169,
+        "ankle_dorsiflexion_R": 23.127,
+        "ankle_inversion_R": 5.662,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    }
+  ]
+}

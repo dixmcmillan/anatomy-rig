@@ -64,6 +64,7 @@ export const trainingMethods: Record<string, Method> = {
     related: ["prone-press-up", "standing-lumbar-extension", "cervical-retraction-into-extension",
       "seated-chin-tuck", "seated-neck-extension"],
   },
+  boxing: tagged("Boxing", /\b(?:shadow ?)?boxing\b/),
   calisthenics: {
     label: "Calisthenics",
     query: /\bcalisthenics?\b/,

@@ -1,0 +1,1109 @@
+{
+  "id": "boxing-jab",
+  "name": "Boxing Jab",
+  "description": "Send the left fist straight ahead from an orthodox left-lead guard. Keep the right fist by the cheek and draw the left back along the same line.",
+  "fps": 50,
+  "duration_s": 1.64,
+  "loop": true,
+  "ground_contact": "none",
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "full_body",
+    "core",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "boxing",
+    "shadowboxing",
+    "orthodox",
+    "left-lead",
+    "guard",
+    "left-jab",
+    "lead-hand",
+    "straight-left",
+    "lead-straight",
+    "straight",
+    "punch"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_left",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "triceps_L",
+      "deltoid_L",
+      "serratus_L"
+    ],
+    "secondary": [
+      "pectoralis_L",
+      "obliques_R",
+      "deltoid_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Left lead",
+      "cue": "Left foot forward, left fist ahead, right fist by the cheek.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0151,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.172,
+        "hip_abduction_L": 8.142,
+        "hip_external_rotation_L": 10.294,
+        "knee_flexion_L": 36.721,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 9.553,
+        "ankle_inversion_L": 2.51,
+        "hip_flexion_R": 11.996,
+        "hip_abduction_R": 9.725,
+        "hip_external_rotation_R": 12.472,
+        "knee_flexion_R": 42.854,
+        "tibial_external_rotation_R": -2.169,
+        "ankle_dorsiflexion_R": 23.127,
+        "ankle_inversion_R": 5.662,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.32,
+      "label": "Jab",
+      "cue": "Turn slightly to the right and send the left fist straight ahead.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0151,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.172,
+        "hip_abduction_L": 8.142,
+        "hip_external_rotation_L": 10.294,
+        "knee_flexion_L": 36.721,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 9.553,
+        "ankle_inversion_L": 2.51,
+        "hip_flexion_R": 11.996,
+        "hip_abduction_R": 9.725,
+        "hip_external_rotation_R": 12.472,
+        "knee_flexion_R": 42.854,
+        "tibial_external_rotation_R": -2.169,
+        "ankle_dorsiflexion_R": 23.127,
+        "ankle_inversion_R": 5.662,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.44,
+      "label": "Jab",
+      "cue": "Turn slightly to the right and send the left fist straight ahead.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0091,
+        -0.055
+      ],
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_rotation_left": -22,
+        "spine_rotation_left": -5,
+        "spine_flexion": 7,
+        "neck_rotation_left": 27,
+        "head_flexion": 6,
+        "hip_flexion_L": 25.291,
+        "hip_abduction_L": 9.405,
+        "hip_external_rotation_L": 13.095,
+        "knee_flexion_L": 37.535,
+        "tibial_external_rotation_L": -0.867,
+        "ankle_dorsiflexion_L": 10.826,
+        "ankle_inversion_L": 2.537,
+        "hip_flexion_R": 12.498,
+        "hip_abduction_R": 9.252,
+        "hip_external_rotation_R": 9.491,
+        "knee_flexion_R": 42.8,
+        "tibial_external_rotation_R": -2.218,
+        "ankle_dorsiflexion_R": 23.036,
+        "ankle_inversion_R": 5.798,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13.275,
+        "clavicle_protraction_L": 11.605,
+        "scapula_protraction_L": 8.55,
+        "shoulder_flexion_L": 32.083,
+        "shoulder_abduction_L": 14.804,
+        "shoulder_external_rotation_L": -6.973,
+        "elbow_flexion_L": 143.525,
+        "forearm_pronation_L": 24.294,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.019,
+        "shoulder_abduction_R": -25.309,
+        "shoulder_external_rotation_R": -51.992,
+        "elbow_flexion_R": 127.62,
+        "forearm_pronation_R": 26.667,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "deltoid_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "obliques_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.52,
+      "label": "Jab",
+      "cue": "Turn slightly to the right and send the left fist straight ahead.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0011,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -24,
+        "spine_rotation_left": -8,
+        "spine_flexion": 7,
+        "neck_rotation_left": 32,
+        "head_flexion": 6,
+        "hip_flexion_L": 24.483,
+        "hip_abduction_L": 10.143,
+        "hip_external_rotation_L": 15.021,
+        "knee_flexion_L": 38.27,
+        "tibial_external_rotation_L": -0.879,
+        "ankle_dorsiflexion_L": 12.058,
+        "ankle_inversion_L": 2.532,
+        "hip_flexion_R": 12.442,
+        "hip_abduction_R": 9.051,
+        "hip_external_rotation_R": 7.546,
+        "knee_flexion_R": 42.515,
+        "tibial_external_rotation_R": -2.296,
+        "ankle_dorsiflexion_R": 23.087,
+        "ankle_inversion_R": 6.039,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 14.3,
+        "clavicle_protraction_L": 13.86,
+        "scapula_protraction_L": 10.6,
+        "shoulder_flexion_L": 36.078,
+        "shoulder_abduction_L": 27.279,
+        "shoulder_external_rotation_L": 2.555,
+        "elbow_flexion_L": 128.436,
+        "forearm_pronation_L": 9.805,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.124,
+        "shoulder_abduction_R": -27.905,
+        "shoulder_external_rotation_R": -53.457,
+        "elbow_flexion_R": 125.941,
+        "forearm_pronation_R": 23.78,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "deltoid_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "obliques_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.56,
+      "label": "Jab",
+      "cue": "Turn slightly to the right and send the left fist straight ahead.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0029,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -24.5,
+        "spine_rotation_left": -9.5,
+        "spine_flexion": 7,
+        "neck_rotation_left": 34,
+        "head_flexion": 6,
+        "hip_flexion_L": 24.189,
+        "hip_abduction_L": 10.283,
+        "hip_external_rotation_L": 15.524,
+        "knee_flexion_L": 38.555,
+        "tibial_external_rotation_L": -0.879,
+        "ankle_dorsiflexion_L": 12.563,
+        "ankle_inversion_L": 2.515,
+        "hip_flexion_R": 12.236,
+        "hip_abduction_R": 9.063,
+        "hip_external_rotation_R": 7.08,
+        "knee_flexion_R": 42.315,
+        "tibial_external_rotation_R": -2.335,
+        "ankle_dorsiflexion_R": 23.155,
+        "ankle_inversion_R": 6.172,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 15.085,
+        "clavicle_protraction_L": 15.587,
+        "scapula_protraction_L": 12.17,
+        "shoulder_flexion_L": 41.53,
+        "shoulder_abduction_L": 35.355,
+        "shoulder_external_rotation_L": 2.153,
+        "elbow_flexion_L": 114.37,
+        "forearm_pronation_L": 3.371,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.273,
+        "shoulder_abduction_R": -28.992,
+        "shoulder_external_rotation_R": -53.987,
+        "elbow_flexion_R": 125.752,
+        "forearm_pronation_R": 22.713,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "deltoid_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "obliques_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.6,
+      "label": "Jab",
+      "cue": "Turn slightly to the right and send the left fist straight ahead.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0069,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -25,
+        "spine_rotation_left": -11,
+        "spine_flexion": 7,
+        "neck_rotation_left": 36,
+        "head_flexion": 6,
+        "hip_flexion_L": 23.887,
+        "hip_abduction_L": 10.416,
+        "hip_external_rotation_L": 16.029,
+        "knee_flexion_L": 38.827,
+        "tibial_external_rotation_L": -0.878,
+        "ankle_dorsiflexion_L": 13.06,
+        "ankle_inversion_L": 2.498,
+        "hip_flexion_R": 12.029,
+        "hip_abduction_R": 9.079,
+        "hip_external_rotation_R": 6.614,
+        "knee_flexion_R": 42.11,
+        "tibial_external_rotation_R": -2.375,
+        "ankle_dorsiflexion_R": 23.22,
+        "ankle_inversion_R": 6.305,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 15.9,
+        "clavicle_protraction_L": 17.38,
+        "scapula_protraction_L": 13.8,
+        "shoulder_flexion_L": 49.461,
+        "shoulder_abduction_L": 45.026,
+        "shoulder_external_rotation_L": -4.08,
+        "elbow_flexion_L": 97.834,
+        "forearm_pronation_L": 0.328,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.413,
+        "shoulder_abduction_R": -30.089,
+        "shoulder_external_rotation_R": -54.469,
+        "elbow_flexion_R": 125.608,
+        "forearm_pronation_R": 21.623,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "deltoid_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "obliques_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.64,
+      "label": "Jab",
+      "cue": "Turn slightly to the right and send the left fist straight ahead.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0089,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -25,
+        "spine_rotation_left": -12,
+        "spine_flexion": 7,
+        "neck_rotation_left": 37,
+        "head_flexion": 6,
+        "hip_flexion_L": 23.802,
+        "hip_abduction_L": 10.376,
+        "hip_external_rotation_L": 16.047,
+        "knee_flexion_L": 38.935,
+        "tibial_external_rotation_L": -0.874,
+        "ankle_dorsiflexion_L": 13.259,
+        "ankle_inversion_L": 2.481,
+        "hip_flexion_R": 11.837,
+        "hip_abduction_R": 9.139,
+        "hip_external_rotation_R": 6.635,
+        "knee_flexion_R": 41.979,
+        "tibial_external_rotation_R": -2.394,
+        "ankle_dorsiflexion_R": 23.273,
+        "ankle_inversion_R": 6.375,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 16.605,
+        "clavicle_protraction_L": 18.931,
+        "scapula_protraction_L": 15.21,
+        "shoulder_flexion_L": 62.53,
+        "shoulder_abduction_L": 52.098,
+        "shoulder_external_rotation_L": -18.682,
+        "elbow_flexion_L": 80.446,
+        "forearm_pronation_L": 3.539,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.609,
+        "shoulder_abduction_R": -30.7,
+        "shoulder_external_rotation_R": -54.643,
+        "elbow_flexion_R": 125.894,
+        "forearm_pronation_R": 21.136,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "deltoid_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "obliques_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.68,
+      "label": "Reach",
+      "cue": "Turn the left palm down and keep the right fist by the cheek.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0099,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -25,
+        "spine_rotation_left": -13,
+        "spine_flexion": 7,
+        "neck_rotation_left": 38,
+        "head_flexion": 6,
+        "hip_flexion_L": 23.759,
+        "hip_abduction_L": 10.356,
+        "hip_external_rotation_L": 16.056,
+        "knee_flexion_L": 38.988,
+        "tibial_external_rotation_L": -0.872,
+        "ankle_dorsiflexion_L": 13.359,
+        "ankle_inversion_L": 2.473,
+        "hip_flexion_R": 11.74,
+        "hip_abduction_R": 9.169,
+        "hip_external_rotation_R": 6.645,
+        "knee_flexion_R": 41.913,
+        "tibial_external_rotation_R": -2.404,
+        "ankle_dorsiflexion_R": 23.3,
+        "ankle_inversion_R": 6.411,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 17.19,
+        "clavicle_protraction_L": 20.218,
+        "scapula_protraction_L": 16.38,
+        "shoulder_flexion_L": 79.722,
+        "shoulder_abduction_L": 49.958,
+        "shoulder_external_rotation_L": -33.037,
+        "elbow_flexion_L": 58.552,
+        "forearm_pronation_L": 22.635,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.748,
+        "shoulder_abduction_R": -31.294,
+        "shoulder_external_rotation_R": -54.814,
+        "elbow_flexion_R": 126.033,
+        "forearm_pronation_R": 20.605,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "deltoid_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "obliques_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.72,
+      "label": "Reach",
+      "cue": "Turn the left palm down and keep the right fist by the cheek.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0109,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -25,
+        "spine_rotation_left": -13.5,
+        "spine_flexion": 7,
+        "neck_rotation_left": 38.5,
+        "head_flexion": 6,
+        "hip_flexion_L": 23.716,
+        "hip_abduction_L": 10.335,
+        "hip_external_rotation_L": 16.065,
+        "knee_flexion_L": 39.041,
+        "tibial_external_rotation_L": -0.87,
+        "ankle_dorsiflexion_L": 13.458,
+        "ankle_inversion_L": 2.464,
+        "hip_flexion_R": 11.644,
+        "hip_abduction_R": 9.199,
+        "hip_external_rotation_R": 6.656,
+        "knee_flexion_R": 41.846,
+        "tibial_external_rotation_R": -2.414,
+        "ankle_dorsiflexion_R": 23.325,
+        "ankle_inversion_R": 6.446,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 17.55,
+        "clavicle_protraction_L": 21.01,
+        "scapula_protraction_L": 17.1,
+        "shoulder_flexion_L": 100.337,
+        "shoulder_abduction_L": 34.047,
+        "shoulder_external_rotation_L": -29.89,
+        "elbow_flexion_L": 22.48,
+        "forearm_pronation_L": 59.542,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.852,
+        "shoulder_abduction_R": -31.611,
+        "shoulder_external_rotation_R": -54.876,
+        "elbow_flexion_R": 126.18,
+        "forearm_pronation_R": 20.348,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "deltoid_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "obliques_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.76,
+      "label": "Reach",
+      "cue": "Turn the left palm down and keep the right fist by the cheek.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0109,
+        -0.055
+      ],
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_rotation_left": -25,
+        "spine_rotation_left": -14,
+        "spine_flexion": 7,
+        "neck_rotation_left": 39,
+        "head_flexion": 6,
+        "hip_flexion_L": 23.716,
+        "hip_abduction_L": 10.335,
+        "hip_external_rotation_L": 16.065,
+        "knee_flexion_L": 39.041,
+        "tibial_external_rotation_L": -0.87,
+        "ankle_dorsiflexion_L": 13.458,
+        "ankle_inversion_L": 2.464,
+        "hip_flexion_R": 11.644,
+        "hip_abduction_R": 9.199,
+        "hip_external_rotation_R": 6.656,
+        "knee_flexion_R": 41.846,
+        "tibial_external_rotation_R": -2.414,
+        "ankle_dorsiflexion_R": 23.325,
+        "ankle_inversion_R": 6.446,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 18,
+        "clavicle_protraction_L": 22,
+        "scapula_protraction_L": 18,
+        "shoulder_flexion_L": 107.484,
+        "shoulder_abduction_L": 30.299,
+        "shoulder_external_rotation_L": -27.127,
+        "elbow_flexion_L": 9.307,
+        "forearm_pronation_L": 72.281,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 36.006,
+        "shoulder_abduction_R": -31.955,
+        "shoulder_external_rotation_R": -54.907,
+        "elbow_flexion_R": 126.428,
+        "forearm_pronation_R": 20.104,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "triceps_L",
+          "deltoid_L",
+          "serratus_L"
+        ],
+        "secondary": [
+          "pectoralis_L",
+          "obliques_R",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 0.88,
+      "label": "Retract",
+      "cue": "Fold the elbow and return the fist along the same line.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0089,
+        -0.055
+      ],
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_rotation_left": -24,
+        "spine_rotation_left": -13,
+        "spine_flexion": 7,
+        "neck_rotation_left": 37,
+        "head_flexion": 6,
+        "hip_flexion_L": 24.072,
+        "hip_abduction_L": 9.954,
+        "hip_external_rotation_L": 15.106,
+        "knee_flexion_L": 38.846,
+        "tibial_external_rotation_L": -0.86,
+        "ankle_dorsiflexion_L": 13.073,
+        "ankle_inversion_L": 2.446,
+        "hip_flexion_R": 11.479,
+        "hip_abduction_R": 9.335,
+        "hip_external_rotation_R": 7.652,
+        "knee_flexion_R": 41.872,
+        "tibial_external_rotation_R": -2.395,
+        "ankle_dorsiflexion_R": 23.362,
+        "ankle_inversion_R": 6.391,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 17.2,
+        "clavicle_protraction_L": 20.24,
+        "scapula_protraction_L": 16.4,
+        "shoulder_flexion_L": 80.733,
+        "shoulder_abduction_L": 47.532,
+        "shoulder_external_rotation_L": -33.02,
+        "elbow_flexion_L": 57.176,
+        "forearm_pronation_L": 24.509,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.881,
+        "shoulder_abduction_R": -30.825,
+        "shoulder_external_rotation_R": -54.542,
+        "elbow_flexion_R": 126.6,
+        "forearm_pronation_R": 21.269,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 0.92,
+      "label": "Retract",
+      "cue": "Fold the elbow and return the fist along the same line.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0059,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -23,
+        "spine_rotation_left": -12,
+        "spine_flexion": 7,
+        "neck_rotation_left": 35,
+        "head_flexion": 6,
+        "hip_flexion_L": 24.458,
+        "hip_abduction_L": 9.584,
+        "hip_external_rotation_L": 14.144,
+        "knee_flexion_L": 38.583,
+        "tibial_external_rotation_L": -0.852,
+        "ankle_dorsiflexion_L": 12.582,
+        "ankle_inversion_L": 2.438,
+        "hip_flexion_R": 11.411,
+        "hip_abduction_R": 9.445,
+        "hip_external_rotation_R": 8.637,
+        "knee_flexion_R": 41.963,
+        "tibial_external_rotation_R": -2.367,
+        "ankle_dorsiflexion_R": 23.371,
+        "ankle_inversion_R": 6.304,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 16.59,
+        "clavicle_protraction_L": 18.898,
+        "scapula_protraction_L": 15.18,
+        "shoulder_flexion_L": 64.742,
+        "shoulder_abduction_L": 47.756,
+        "shoulder_external_rotation_L": -19.784,
+        "elbow_flexion_L": 79.493,
+        "forearm_pronation_L": 5.704,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.829,
+        "shoulder_abduction_R": -29.745,
+        "shoulder_external_rotation_R": -54.103,
+        "elbow_flexion_R": 126.999,
+        "forearm_pronation_R": 22.453,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 0.96,
+      "label": "Retract",
+      "cue": "Fold the elbow and return the fist along the same line.",
+      "pelvis_offset_m": [
+        0.0,
+        -0.0029,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -22,
+        "spine_rotation_left": -11,
+        "spine_flexion": 7,
+        "neck_rotation_left": 33,
+        "head_flexion": 6,
+        "hip_flexion_L": 24.83,
+        "hip_abduction_L": 9.205,
+        "hip_external_rotation_L": 13.188,
+        "knee_flexion_L": 38.305,
+        "tibial_external_rotation_L": -0.845,
+        "ankle_dorsiflexion_L": 12.082,
+        "ankle_inversion_L": 2.432,
+        "hip_flexion_R": 11.341,
+        "hip_abduction_R": 9.557,
+        "hip_external_rotation_R": 9.622,
+        "knee_flexion_R": 42.051,
+        "tibial_external_rotation_R": -2.34,
+        "ankle_dorsiflexion_R": 23.378,
+        "ankle_inversion_R": 6.219,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 15.85,
+        "clavicle_protraction_L": 17.27,
+        "scapula_protraction_L": 13.7,
+        "shoulder_flexion_L": 53.203,
+        "shoulder_abduction_L": 39.375,
+        "shoulder_external_rotation_L": -7.373,
+        "elbow_flexion_L": 96.99,
+        "forearm_pronation_L": 3.107,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.686,
+        "shoulder_abduction_R": -28.636,
+        "shoulder_external_rotation_R": -53.65,
+        "elbow_flexion_R": 127.254,
+        "forearm_pronation_R": 23.581,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "Retract",
+      "cue": "Fold the elbow and return the fist along the same line.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0011,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -21,
+        "spine_rotation_left": -10,
+        "spine_flexion": 7,
+        "neck_rotation_left": 31,
+        "head_flexion": 6,
+        "hip_flexion_L": 25.227,
+        "hip_abduction_L": 8.833,
+        "hip_external_rotation_L": 12.23,
+        "knee_flexion_L": 37.947,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 11.469,
+        "ankle_inversion_L": 2.438,
+        "hip_flexion_R": 11.367,
+        "hip_abduction_R": 9.648,
+        "hip_external_rotation_R": 10.596,
+        "knee_flexion_R": 42.202,
+        "tibial_external_rotation_R": -2.303,
+        "ankle_dorsiflexion_R": 23.356,
+        "ankle_inversion_R": 6.101,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 15.075,
+        "clavicle_protraction_L": 15.565,
+        "scapula_protraction_L": 12.15,
+        "shoulder_flexion_L": 45.491,
+        "shoulder_abduction_L": 30.99,
+        "shoulder_external_rotation_L": -2.262,
+        "elbow_flexion_L": 112.522,
+        "forearm_pronation_L": 5.792,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.5,
+        "shoulder_abduction_R": -27.523,
+        "shoulder_external_rotation_R": -53.16,
+        "elbow_flexion_R": 127.477,
+        "forearm_pronation_R": 24.67,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 1.04,
+      "label": "Retract",
+      "cue": "Fold the elbow and return the fist along the same line.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0051,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -20,
+        "spine_rotation_left": -9,
+        "spine_flexion": 7,
+        "neck_rotation_left": 29,
+        "head_flexion": 6,
+        "hip_flexion_L": 25.606,
+        "hip_abduction_L": 8.451,
+        "hip_external_rotation_L": 11.279,
+        "knee_flexion_L": 37.566,
+        "tibial_external_rotation_L": -0.836,
+        "ankle_dorsiflexion_L": 10.845,
+        "ankle_inversion_L": 2.446,
+        "hip_flexion_R": 11.391,
+        "hip_abduction_R": 9.746,
+        "hip_external_rotation_R": 11.569,
+        "knee_flexion_R": 42.348,
+        "tibial_external_rotation_R": -2.267,
+        "ankle_dorsiflexion_R": 23.332,
+        "ankle_inversion_R": 5.985,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 14.35,
+        "clavicle_protraction_L": 13.97,
+        "scapula_protraction_L": 10.7,
+        "shoulder_flexion_L": 40.088,
+        "shoulder_abduction_L": 23.869,
+        "shoulder_external_rotation_L": -2.035,
+        "elbow_flexion_L": 125.37,
+        "forearm_pronation_L": 11.478,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 35.313,
+        "shoulder_abduction_R": -26.423,
+        "shoulder_external_rotation_R": -52.624,
+        "elbow_flexion_R": 127.768,
+        "forearm_pronation_R": 25.744,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "biceps_L",
+          "deltoid_L"
+        ],
+        "secondary": [
+          "deltoid_R",
+          "obliques_L"
+        ]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Guard",
+      "cue": "Settle with the left fist slightly ahead.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0151,
+        -0.055
+      ],
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.172,
+        "hip_abduction_L": 8.142,
+        "hip_external_rotation_L": 10.294,
+        "knee_flexion_L": 36.721,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 9.553,
+        "ankle_inversion_L": 2.51,
+        "hip_flexion_R": 11.996,
+        "hip_abduction_R": 9.725,
+        "hip_external_rotation_R": 12.472,
+        "knee_flexion_R": 42.854,
+        "tibial_external_rotation_R": -2.169,
+        "ankle_dorsiflexion_R": 23.127,
+        "ankle_inversion_R": 5.662,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 1.64,
+      "label": "Guard",
+      "cue": "Settle with the left fist slightly ahead.",
+      "pelvis_offset_m": [
+        0.0,
+        0.0151,
+        -0.055
+      ],
+      "easing": "linear",
+      "dofs": {
+        "pelvis_rotation_left": -19,
+        "spine_rotation_left": -7,
+        "spine_flexion": 7,
+        "neck_rotation_left": 26,
+        "head_flexion": 6,
+        "hip_flexion_L": 26.172,
+        "hip_abduction_L": 8.142,
+        "hip_external_rotation_L": 10.294,
+        "knee_flexion_L": 36.721,
+        "tibial_external_rotation_L": -0.841,
+        "ankle_dorsiflexion_L": 9.553,
+        "ankle_inversion_L": 2.51,
+        "hip_flexion_R": 11.996,
+        "hip_abduction_R": 9.725,
+        "hip_external_rotation_R": 12.472,
+        "knee_flexion_R": 42.854,
+        "tibial_external_rotation_R": -2.169,
+        "ankle_dorsiflexion_R": 23.127,
+        "ankle_inversion_R": 5.662,
+        "forefoot_dorsiflexion_R": 6,
+        "clavicle_elevation_L": 13,
+        "clavicle_protraction_L": 11,
+        "scapula_protraction_L": 8,
+        "shoulder_flexion_L": 33.622,
+        "shoulder_abduction_L": 11.049,
+        "shoulder_external_rotation_L": -10.299,
+        "elbow_flexion_L": 145,
+        "forearm_pronation_L": 35.193,
+        "hand_fist_L": 100,
+        "clavicle_elevation_R": 13,
+        "clavicle_protraction_R": 11,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_R": 34.879,
+        "shoulder_abduction_R": -24.746,
+        "shoulder_external_rotation_R": -51.722,
+        "elbow_flexion_R": 127.901,
+        "forearm_pronation_R": 27.197,
+        "hand_fist_R": 100
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_R"
+        ]
+      }
+    }
+  ]
+}

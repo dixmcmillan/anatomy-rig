@@ -179,6 +179,12 @@ prepare("single-arm-overhead-balance", "mixed-overhead-and-suitcase-carry", "Pra
 progress("single-arm-overhead-walk", "mixed-overhead-and-suitcase-carry", "Add a low dumbbell in the free hand.", "Free the lower hand to swing with the opposite leg.");
 prepare("diagonal-weight-shift", "90-degree-step-turn", "Shift onto one foot before stepping into the turn.");
 prepare("90-degree-step-turn", "walk-180-turn-and-walk-back", "Practice a quarter turn before adding a half turn between walks.");
+prepare("forward-and-backward-weight-shift", "boxing-step-and-drag", "Shift between the feet before advancing in guard.");
+pair("boxing-step-and-drag", "boxing-lead-foot-pivot", "Compare moving straight ahead with changing direction from the same guard.");
+pair("90-degree-step-turn", "boxing-lead-foot-pivot", "Compare stepping around a turn with turning on one forefoot.");
+pair("boxing-step-and-drag", "boxing-jab", "Keep the left side leading while moving the feet or extending the left fist.");
+pair("boxing-jab", "boxing-rear-cross", "Compare the short lead punch with the larger hip and shoulder turn of the rear punch.");
+prepare("staggered-stance-trunk-turns", "boxing-rear-cross", "Practice turning the ribs before adding the rear heel lift and straight punch.");
 pair("walk-180-turn-and-walk-back", "figure-eight-walking", "Compare a single change of direction with linked left and right turns.");
 prepare("lateral-weight-shift", "unloaded-lateral-walking", "Practice moving onto one foot before stepping sideways.");
 prepare("diagonal-weight-shift", "unloaded-step-and-hold", "Practice moving onto the front foot before lifting the rear foot.");
