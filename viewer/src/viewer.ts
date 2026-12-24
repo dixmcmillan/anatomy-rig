@@ -2032,6 +2032,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
     const motion = this.currentMotion;
+    if (preset === "three_quarter" && motion?.tags?.includes("ground-locomotion")) {
+      // Look down across the path so the near limbs don't hide the far contacts.
+      const depth = motion.tags.includes("crab-walk") ? -0.55 : 0.4;
+      return fitPreset({ pos: [1, 0.68, depth], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     const traction = motion && tractionDetail(motion);
     if (traction && preset === "side_right" && motion?.tags?.includes("wrist-cuff")) {
       // Look past the head so the arm and pole stay separated.
