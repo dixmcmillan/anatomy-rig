@@ -136,7 +136,14 @@ pair("floor-get-up", "tripod-get-up", "Compare a roll from the back with rising 
 prepare("half-kneel-to-stand", "tripod-get-up", "Practice standing over the front foot and stepping in with the other foot.");
 prepare("glute-bridge", "crab-reach", "Practice lifting the hips through both feet before adding a reach and a turn.");
 prepare("scapular-pull-up", "pull-up", "Practice starting the pull from the shoulder blades with straight elbows.");
+prepare("scapular-pull-up", "hanging-knee-raise", "Find a steady active hang before lifting the knees.");
+pair("pull-up", "hanging-knee-raise", "Compare pulling the body toward the bar with lifting the knees from a steady hang.");
 prepare("seated-scapular-depression", "tuck-l-sit", "Practice drawing the shoulder blade down before supporting the body on both hands.");
+progress("tuck-l-sit", "straight-leg-l-sit", "Extend both legs at hip height on the same two supports.", "Bend the knees to shorten the lever.");
+progress("bent-knee-hollow-hold", "hollow-rock", "Extend the legs, reach overhead and rock along the back.", "Hold still with the knees bent and arms reaching forward.");
+pair("hollow-rock", "prone-arch-hold", "Compare the hollow curve on the back with a face-down arch.");
+progress("prone-chest-lift", "prone-arch-hold", "Reach overhead and lift both legs with the chest.", "Keep the legs down and arms by the sides.");
+pair("prone-arch-hold", "pilates-swimming", "Compare holding both arms and legs up with alternating opposite limbs.");
 prepare("kickstand-hip-hinge", "barbell-romanian-deadlift", "Learn the hinge with a staggered stance before adding a barbell.");
 prepare("exaggerated-heel-strike", "controlled-foot-rollover", "Practice landing on the heel before rolling onto the forefoot.");
 prepare("controlled-foot-rollover", "walk-in-place", "Follow the change in foot contact through a full step.");

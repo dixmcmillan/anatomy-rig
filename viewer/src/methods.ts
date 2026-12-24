@@ -67,7 +67,8 @@ export const trainingMethods: Record<string, Method> = {
     label: "Calisthenics",
     query: /\bcalisthenics?\b/,
     related: ["wall-push-up", "incline-push-up", "push-up", "double-push-up", "pike-push-up", "pull-up",
-      "scapular-pull-up", "tuck-l-sit", "bent-knee-hollow-hold", "high-plank-shoulder-taps",
+      "scapular-pull-up", "hanging-knee-raise", "tuck-l-sit", "straight-leg-l-sit",
+      "bent-knee-hollow-hold", "hollow-rock", "prone-arch-hold", "high-plank-shoulder-taps",
       "kneeling-forearm-plank", "forearm-plank", "side-plank", "bodyweight-squat"],
   },
   ground: {
