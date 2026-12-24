@@ -113,6 +113,26 @@ test("muscle search groups both sides once and makes secondary matches opt-in", 
   assert.ok(!ids(find("quads")).includes("side-lying-clamshell"));
 });
 
+test("Tai chi forms match English and pinyin names and link back to the footwork", () => {
+  const forms = [
+    ["brush-knee", "brush knee and twist step", "lou xi ao bu", "diagonal-weight-shift"],
+    ["cloud-hands", "wave hands like clouds", "yun shou", "lateral-weight-shift"],
+    ["part-the-wild-horses-mane", "parting the wild horse's mane", "ye ma fen zong", "diagonal-weight-shift"],
+    ["repulse-monkey", "step back and repulse the monkey", "dao juan gong", "walking-backward"],
+  ];
+  const expected = forms.map(([id]) => id);
+  for (const query of ["tai chi", "taiji", "tai chi no equipment"]) {
+    assert.deepEqual(ids(find(query)).sort(), expected, query);
+  }
+  assert.deepEqual(ids(find("", { method: "tai-chi", position: "Standing", pattern: "Step" })).sort(), expected);
+  for (const [id, alias, pinyin, drill] of forms) {
+    for (const query of [alias, pinyin, "taiji " + alias, "tai chi " + id]) {
+      assert.equal(ids(find(query))[0], id, query);
+    }
+    assert.ok(relationships.get(id).some(link => link.id === drill && link.kind === "Prepare with"));
+  }
+});
+
 test("compound filters and method provenance", () => {
   const r = find("FRS hips");
   assert.ok(r.results[0].reason.includes("Tagged FRC"));

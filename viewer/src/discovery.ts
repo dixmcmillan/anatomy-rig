@@ -303,6 +303,7 @@ function relevance(entry: Entry, words: string[], exact: string) {
         words.includes("heavens") || phrase.includes("single hand lift"))) ||
       (entry.motion.id === "low-to-high-oblique-sit" && (word === "forearm" || word === "hand") &&
         (words.includes("oblique") || phrase.includes("forearm hand"))) ||
+      (entry.motion.id === "cloud-hands" && word === "hand" && words.some(w => w === "cloud" || w === "clouds")) ||
       (entry.motion.id === "head-and-knee-counter-rotation" && word === "knee" && words.includes("head")) ||
       (word === "knee" && ((phrase.includes("knee wall") && entry.title.includes("knee to wall")) ||
         (phrase.includes("bent knee") && entry.title.includes("bent knee"))));

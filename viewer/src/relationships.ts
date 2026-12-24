@@ -149,6 +149,13 @@ prepare("pelvis-and-trunk-counter-rotation", "walk-in-place", "Practice turning 
 prepare("standing-reciprocal-arm-swing", "march-with-opposite-arm-swing", "Practice alternating the arms with both feet planted before adding the march.");
 prepare("diagonal-weight-shift", "crossover-step", "Practice shifting diagonally before crossing one foot in front of the other.");
 prepare("high-knee-march", "forward-obstacle-step-over", "Practice lifting each foot clear of the floor before stepping over the block.");
+prepare("lateral-weight-shift", "cloud-hands", "Shift across the feet before adding the side step and arm circles.");
+prepare("diagonal-weight-shift", "brush-knee", "Practice the diagonal transfer before adding the brush and opposite palm press.");
+prepare("diagonal-weight-shift", "part-the-wild-horses-mane", "Follow the weight into the lead foot before adding the rising forearm.");
+prepare("walking-backward", "repulse-monkey", "Practice placing the rear foot before adding the forward palm press.");
+pair("brush-knee", "part-the-wild-horses-mane", "Compare the opposite palm press with the rising forearm on the stepping side.");
+alternatives("Tai chi steps and arm paths", "cloud-hands", "brush-knee", "part-the-wild-horses-mane", "repulse-monkey");
+
 prepare("lateral-weight-shift", "lateral-obstacle-step-over", "Practice shifting from side to side before adding the block.");
 prepare("semi-tandem-stance", "tandem-walking", "Practice a narrow base of support before placing one foot in front of the other.");
 prepare("forward-step-up", "stair-ascent", "Practice rising onto one step before alternating feet on the stairs.");

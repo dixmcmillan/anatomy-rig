@@ -16,6 +16,7 @@ export const trainingMethods: Record<string, Method> = {
   frs: { label: "FRS techniques", query: /\b(frs|functional range systems?)\b/, tags: ["FRS", "FRC"] },
   frc: tagged("FRC", /\b(frc|functional range conditioning)\b/),
   pnf: tagged("PNF", /\b(pnf|proprioceptive neuromuscular facilitation)\b/),
+  "tai-chi": tagged("Tai chi", /\b(tai ?chi|tai ?ji(?:quan)?)\b/),
   dns: {
     label: "DNS", query: /\b(dns|dynamic neuromuscular stabilization)\b/, tags: ["DNS"],
     adaptations: { "low-to-high-oblique-sit": "Forearm to hand in oblique sitting" },
