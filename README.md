@@ -51,6 +51,8 @@ On small screens, the library and inspector open over the viewer. Choose an exer
 
 ### Maintaining discovery data
 
+Before adapting an exercise, check the [motion feasibility reviews](docs/motion-feasibility.md) for tested contacts, equipment limits and procedures that need a distinct setup.
+
 When adding a library movement, use its ID in [the catalog](viewer/src/catalog.ts) and add a meaningful connection in [the relationships file](viewer/src/relationships.ts). Use `alternatives` for a shared focus, `progress` for a change with a reason in both directions, `prepare` for a component skill or `pair` for complementary work. Keep the authored muscle roles, equipment, difficulty and method tags in the motion itself. Studio drafts can be searched before classification.
 
 Run `npm --prefix viewer test` after building the viewer library. The discovery tests check coverage against the source motions, every connection and its reverse, exact names, filter combinations and everyday queries.

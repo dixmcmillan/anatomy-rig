@@ -1,6 +1,23 @@
 # Motion feasibility review
 
-This review covers the 468-motion library at `ab79836`. The measurements come from existing clips and temporary tests outside the library.
+The six follow-up reviews use the [612-motion library at `02b3a22`](https://github.com/dixmcmillan/anatomy-rig/tree/02b3a22bf186bf891f28e158f29cf3eb48c96225/motions). Experimental clips stay outside the library.
+
+**Start with a low two-foot jump to a steady landing.** It passed the contact and playback checks with the current rig. Recheck the feet between baked frames whenever the timing changes.
+
+| Review | Finding | Next step |
+| --- | --- | --- |
+| [R1. Moving foam roller](research/r1-foam-roller.md) | Moving the cylinder 60 mm under a 120 mm hip shift reduced peak contact error from 12.9 to 1.3 mm or less. | Add timed roller travel and visible spin. Keep the supporting foot planted for the first calf roll. |
+| [R2. Two-foot flight](research/r2-flight.md) | The toes cleared the floor by 76.6 mm. Holding whole-foot pins through push-off disrupted flight. | Release the pins before heel rise. Author the toe pivot and landing explicitly. Test rebounds separately. |
+| [R3. Functional assessments](research/r3-assessments.md) | The 17-inch chair fits a revised starting pose. Existing walking and stance clips miss the prescribed route or foot contacts. | Prototype the 30-Second Chair Stand with crossed wrists, examiner cues and a fixed cutoff. |
+| [R4. Nerve glides](research/r4-nerve-glides.md) | Both hands stayed within 1.3 mm of the thigh during paired knee and ankle motion. The assisting index finger still slid 7.2 mm in the thumb test. | Verify the supine common fibular glide with the moving ankle first. Keep existing labels pending review. |
+| [R5. Breathing and gaze](research/r5-breathing-and-gaze.md) | Two temporary shape keys moved the ribs and abdomen independently. In a full-body phone view, the pupils moved less than one pixel during tracking. | Start with abdominal movement in profile. Use a close view for eye tracking and test a still head first. |
+| [R6. Equipment](research/r6-equipment.md) | Both heels stayed within 0.6 mm of a low bar during a shallow Nordic curl. A cane following the hand slid 353 mm during one plant. | Prototype the partial Nordic with the current bar. Add separate controls for a traveling sled, a pivoting bar and a planted cane tip. |
+
+Two changes could serve several demos. A timed position track would let the roller and sled move across the floor. Checking the distance from a hand to a fixed point would catch errors in both a landmine press and a cane plant.
+
+## Original reviews
+
+These findings describe the 468-motion library at `ab79836`. For current decisions on nerve glides and flight, use R4 and R2 above.
 
 | Area | Next step |
 | --- | --- |
