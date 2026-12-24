@@ -22,6 +22,7 @@ export const trainingMethods: Record<string, Method> = {
     adaptations: { "low-to-high-oblique-sit": "Forearm to hand in oblique sitting" },
   },
   pilates: tagged("Pilates", /\bpilates\b/),
+  ballet: { label: "Ballet / barre", query: /\b(ballet(?: (?:and )?barre)?|barre)\b/, tags: ["Ballet"] },
   yoga: tagged("Yoga", /(?<!toe )\byoga\b(?! blocks?\b)/),
   feldenkrais: {
     label: "Feldenkrais", query: /\bfeldenkrais\b/, tags: ["Feldenkrais"],

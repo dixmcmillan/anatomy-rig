@@ -57,7 +57,8 @@ export type Filters = Partial<Record<
 >>;
 
 export function normalize(value: string) {
-  return value.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 }
 
 export const muscleLabels: Record<string, string> = {
