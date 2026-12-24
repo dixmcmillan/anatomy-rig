@@ -267,6 +267,23 @@ test("yoga transitions are searchable by pose, numeral and setup", () => {
   assert.ok(ids(find("toe yoga")).every(id => !yoga.includes(id)));
 });
 
+test("ballet and barre find the freestanding series with or without French accents", () => {
+  const steps = [
+    ["battement-tendu", "footwork-toe-articulation", ["tendu à la seconde", "side tendu"]],
+    ["demi-plie", "mini-squat", ["demi plie", "plié", "barre demi-plié"]],
+    ["releve", "standing-calf-raise", ["releve", "RELEVÉ", "ballet releve\u0301", "demi-pointe"]],
+    ["rond-de-jambe-a-terre", "three-direction-toe-reach", ["rond de jambe a terre", "à terre", "rond de jambe en dehors"]],
+  ];
+  const expected = steps.map(([id]) => id);
+  assert.deepEqual(ids(find("", { method: "ballet", equipment: "none", position: "Standing" })), expected);
+  for (const query of ["ballet", "barre", "ballet / barre"]) assert.deepEqual(ids(find(query)), expected);
+  assert.deepEqual(ids(find("barre", { equipment: "wall" })), []);
+  for (const [id, related, queries] of steps) {
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+    assert.ok(relationships.get(id).some(link => link.id === related));
+  }
+});
+
 test("Pilates mat names find ten demos and distinguish similar exercises", () => {
   const mat = ids(find("", { method: "pilates", equipment: "floor" }));
   assert.equal(mat.length, 10);

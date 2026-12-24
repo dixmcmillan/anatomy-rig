@@ -316,6 +316,12 @@ pair("unloaded-step-and-hold", "lateral-step-to-single-leg-stick", "Compare stan
 pair("two-leg-snap-down-to-stick", "lateral-step-to-single-leg-stick", "Compare stopping on both feet with braking on one leg after a sideways step.");
 pair("staggered-stance-trunk-turns", "pelvis-and-trunk-counter-rotation", "Compare turning the ribs alone with turning the hips and ribs in opposite directions.");
 pair("standing-calf-raise", "standing-tibialis-raise", "Alternate lifting the heels and the forefeet.");
+pair("mini-squat", "demi-plie", "Compare a shallow squat with an upright knee bend in first position.");
+prepare("demi-plie", "releve", "Keep the heels down through the knee bend before adding the rise.");
+pair("standing-calf-raise", "releve", "Compare a wall-supported heel rise with a freestanding rise in turnout.");
+prepare("footwork-toe-articulation", "battement-tendu", "Practice moving the toes and arch before brushing the foot out to the side.");
+prepare("battement-tendu", "rond-de-jambe-a-terre", "Practice a straight brush before carrying the pointed foot along a curve.");
+pair("three-direction-toe-reach", "rond-de-jambe-a-terre", "Compare separate toe reaches with one continuous floor arc.");
 pair("seated-cervical-extension-isometric", "seated-cervical-flexion-isometric", "Explore opposite directions of neck effort.");
 pair("double-yoga-block-pike-fold", "segmental-spinal-roll-down", "Compare a hip fold with segmental spinal flexion.");
 pair("chair-pose-to-forward-fold", "double-yoga-block-pike-fold", "Compare letting the arms hang in the fold with resting the hands on blocks.");

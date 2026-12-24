@@ -2055,7 +2055,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (motion?.tags?.includes("ankle-detail") && (preset === "three_quarter" || preset === "side_right")) {
       const detail = preset === "side_right";
       let pos: [number, number, number] | undefined;
-      if (motion.apparatus?.some(a => a.kind === "foam_roller")) {
+      if (motion.tags.includes("en-dehors")) {
+        // Look across the working leg to keep the back of the arc visible.
+        pos = detail ? [-1, 0.72, 0.34] : [-1, 0.56, 0.74];
+      } else if (detail && motion.tags.includes("ballet")) {
+        pos = [-0.42, 0.32, -1];
+      } else if (motion.apparatus?.some(a => a.kind === "foam_roller")) {
         // Look past the bent knee to show the supported thigh and floating heel.
         pos = detail ? [-1, 0.46, -0.28] : [-1, 0.78, -0.36];
       } else if (motion.tags.includes("knee-traction")) {
