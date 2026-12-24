@@ -221,7 +221,7 @@ test("tagged practices stay separate from equipment and other exercise names", (
   const blocks = ids(find("", { equipment: "yoga_block" }));
   assert.ok(blocks.includes("yoga-block-lunge-reach"));
   assert.deepEqual(ids(find("yoga block")).sort(), blocks.sort());
-  assert.deepEqual(ids(find("yoga blocks", { method: "calisthenics" })), ["tuck-l-sit"]);
+  assert.deepEqual(ids(find("yoga blocks", { method: "calisthenics" })).sort(), ["straight-leg-l-sit", "tuck-l-sit"]);
   assert.deepEqual(ids(find("Yoga", { equipment: "yoga_block" })), []);
   assert.equal(ids(find("toe yoga"))[0], "seated-toe-yoga");
 });
@@ -294,10 +294,27 @@ test("calisthenics and ground movement are distinct and intersect with other fil
   for (const id of ["crab-reach", "bear-sit-through", "beast-to-loaded-beast", "crawl-in-place"]) {
     assert.ok(ground.includes(id) && !strength.includes(id), id);
   }
-  assert.deepEqual(ids(find("calisthenics", { equipment: "pullup_bar" })).sort(), ["pull-up", "scapular-pull-up"]);
+  assert.deepEqual(ids(find("calisthenics", { equipment: "pullup_bar" })).sort(),
+    ["hanging-knee-raise", "pull-up", "scapular-pull-up"]);
   assert.deepEqual(ids(find("ground movement", { method: "dns" })).sort(),
     ["low-to-high-oblique-sit", "oblique-sit-with-reach", "side-sit-to-all-fours", "tripod-weight-transfer"]);
   assert.deepEqual(ids(find("calisthenics", { method: "dns" })), []);
+});
+
+test("calisthenics searches distinguish the four gymnastics shapes and their setups", () => {
+  for (const [id, equipment, queries, related] of [
+    ["hanging-knee-raise", "pullup_bar", ["hanging knee raises", "hanging knee tuck", "strict knee raise"], "scapular-pull-up"],
+    ["straight-leg-l-sit", "yoga_block", ["full L-sit", "L-sit hold"], "tuck-l-sit"],
+    ["hollow-rock", "floor", ["hollow body rocks"], "bent-knee-hollow-hold"],
+    ["prone-arch-hold", "floor", ["arch body hold", "superman hold"], "prone-chest-lift"],
+  ]) {
+    assert.ok(ids(find("calisthenics", { equipment })).includes(id));
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+    assert.ok(relationships.get(id).some(link => link.id === related));
+  }
+  assert.deepEqual(ids(find("L-sit")).sort(), ["straight-leg-l-sit", "tuck-l-sit"]);
+  assert.equal(ids(find("tuck L-sit"))[0], "tuck-l-sit");
+  assert.equal(ids(find("bent knee hollow hold"))[0], "bent-knee-hollow-hold");
 });
 
 test("traveling ground movements and the seated rise link back to stationary practice", () => {

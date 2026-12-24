@@ -294,6 +294,8 @@ function relevance(entry: Entry, words: string[], exact: string) {
   if (exact && (entry.title === exact || entry.slug === exact)) return 200;
   const phrase = words.join(" ");
   if (!phrase) return 0;
+  // Match the letter in L-sit as a word, so "wall sit" doesn't qualify.
+  if (/\bl sit\b/.test(phrase) && !/\bl sit\b/.test(entry.title)) return -1;
   let score = entry.title.includes(phrase) ? 20 : 0;
   if (entry.title === phrase || entry.slug === phrase) score += 50;
   for (const word of words) {
@@ -305,6 +307,7 @@ function relevance(entry: Entry, words: string[], exact: string) {
         (words.includes("oblique") || phrase.includes("forearm hand"))) ||
       (entry.motion.id === "cloud-hands" && word === "hand" && words.some(w => w === "cloud" || w === "clouds")) ||
       (entry.motion.id === "head-and-knee-counter-rotation" && word === "knee" && words.includes("head")) ||
+      (entry.motion.id === "hanging-knee-raise" && word === "knee" && (words.includes("hanging") || words.includes("raise"))) ||
       (word === "knee" && ((phrase.includes("knee wall") && entry.title.includes("knee to wall")) ||
         (phrase.includes("bent knee") && entry.title.includes("bent knee"))));
     const area = describesPose ? undefined : areas.get(word);
