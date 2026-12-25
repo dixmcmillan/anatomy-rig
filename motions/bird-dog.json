@@ -1,7 +1,7 @@
 {
   "id": "bird-dog",
   "name": "Bird Dog",
-  "description": "From all fours, float the right hand and left knee. Reach the right hand forward and the left heel back together.",
+  "description": "Start on your hands and knees. Reach your right arm forward and your left leg back, hold, then bring them in.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -41,11 +41,33 @@
       "gluteus_maximus_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on your hands and knees, with your hands under your shoulders and your knees under your hips. Shift your weight onto your left hand and right knee. Lift your right hand and left knee just off the floor.",
+    "watch_for": [
+      "Your back stays still, like a table.",
+      "Both sides of your hips stay the same height.",
+      "Your right arm, body and left leg make one long line."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your lower back sags as your leg lifts.",
+        "fix": "Keep your leg lower and reach your heel straight back."
+      },
+      {
+        "mistake": "Your hips roll to one side.",
+        "fix": "Slow down and keep the front of your hips facing the floor."
+      }
+    ],
+    "other_side": "Do the same movement with your left arm and right leg.",
+    "support": "Keep both hands down and move only your leg, with your toes sliding along the floor. Place a folded towel under your knees for comfort."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Reach the right hand forward and the left heel back together.",
+      "cue": "Reach right arm forward and left leg back.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -84,7 +106,8 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep your hips level.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -123,7 +146,8 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Draw the hand and knee back under the body.",
+      "cue": "Bring right hand and left knee under you.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -161,8 +185,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "From all fours, float the right hand and left knee.",
+      "label": "Reach",
+      "cue": "Reach right arm forward and left leg back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

@@ -1,7 +1,7 @@
 {
   "id": "single-leg-balance",
   "name": "Single Leg Balance",
-  "description": "Stand on the right leg with the left foot clear. Lift the left knee toward waist height and steady the pelvis.",
+  "description": "Balance on your right leg and lift your left knee. Hold it there, then lower your left foot without touching the floor.",
   "fps": 24,
   "duration_s": 8,
   "loop": true,
@@ -36,11 +36,32 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand beside a wall or kitchen counter. Shift your weight onto your right foot and bend that knee slightly. Lift your left foot just off the floor and hold your arms out to your sides.",
+    "watch_for": [
+      "Both sides of your hips stay the same height.",
+      "You feel your heel, big toe and little toe pressing into the floor.",
+      "Your right ankle makes small wobbles to keep you balanced."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your body leans to one side.",
+        "fix": "Lift your left knee a little less and stand tall."
+      },
+      {
+        "mistake": "You look down at your feet.",
+        "fix": "Look at one spot straight ahead."
+      }
+    ],
+    "other_side": "Stand on your left leg and lift your right knee.",
+    "support": "Keep one or both hands on the wall or counter. You can also rest your left toes lightly on the floor."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Raise knee",
-      "cue": "Lift the left knee toward waist height and steady the pelvis.",
+      "label": "Lift",
+      "cue": "Lift your left knee toward hip height.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -70,7 +91,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep both hips level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -99,8 +120,8 @@
     },
     {
       "t": 6,
-      "label": "Lower knee",
-      "cue": "Let the knee lower without touching down.",
+      "label": "Lower",
+      "cue": "Lower your left foot without touching down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -129,8 +150,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Stand on the right leg with the left foot clear.",
+      "label": "Lift",
+      "cue": "Lift your left knee toward hip height.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

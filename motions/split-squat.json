@@ -1,7 +1,7 @@
 {
   "id": "split-squat",
   "name": "Split Squat (Left Lead)",
-  "description": "Unilateral split-stance squat lowering vertically into 90/90 knee flexion with left tripod foot rooted and rear right forefoot planted via foot-roll IK.",
+  "description": "Stand with your left foot forward and your right foot back. Bend both knees to lower straight down, pause, then push back up. Your feet stay in the same place.",
   "fps": 30,
   "duration_s": 4.2,
   "loop": true,
@@ -16,11 +16,33 @@
     "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
     "secondary": ["quadriceps_R", "hamstrings_L", "calves_R", "abdominals", "foot_intrinsics_L"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Take a long step forward with your left foot and keep that foot flat. Lift your right heel so you rest on the ball of your right foot. Keep your feet hip-width apart, as if each foot is on its own train track.",
+    "watch_for": [
+      "Your back knee stops just above the floor.",
+      "Your front heel stays down.",
+      "Your front knee points the same way as your toes."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your feet are in one line, so you wobble.",
+        "fix": "Move your right foot out to the side until you feel steady."
+      },
+      {
+        "mistake": "Your body tips forward over your front leg.",
+        "fix": "Lower your back knee straight down toward the floor."
+      }
+    ],
+    "other_side": "Switch your feet so your right foot is in front. Then do the same movement.",
+    "support": "Rest one hand on a wall or kitchen counter. You can also lower only part of the way."
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Split Stance Setup",
-      "cue": "Long railroad-track stance: left foot flat ahead, right heel lifted cleanly on forefoot.",
+      "label": "Lower",
+      "cue": "Bend both knees to sink straight down.",
+      "best_view": "side_left",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 24,
@@ -41,14 +63,14 @@
         "hand_grip_R": 24
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "abdominals"],
-        "secondary": ["quadriceps_L", "foot_intrinsics_L", "calves_R"]
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "hamstrings_L", "calves_R", "abdominals"]
       }
     },
     {
       "t": 1.5,
-      "label": "Eccentric Lowering",
-      "cue": "Drop straight down like an elevator as left knee tracks forward over toes and rear knee bends toward the floor.",
+      "label": "Lower",
+      "cue": "Bend both knees to sink straight down.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.02, -0.03],
       "dofs": {
@@ -77,8 +99,9 @@
     },
     {
       "t": 1.95,
-      "label": "Bottom 90/90 Hover",
-      "cue": "Rear knee hovers just clear of the floor; torso stacked upright with left heel heavy.",
+      "label": "Bottom hold",
+      "cue": "Pause.",
+      "best_view": "side_left",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.02, -0.04],
       "dofs": {
@@ -108,8 +131,9 @@
     },
     {
       "t": 2.4,
-      "label": "Bottom Pause",
-      "cue": "Own the bottom without resting the rear knee; stabilize left hip against inward collapse.",
+      "label": "Rise",
+      "cue": "Push through your front foot to rise.",
+      "best_view": "side_left",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.02, -0.04],
       "dofs": {
@@ -139,8 +163,8 @@
     },
     {
       "t": 4.2,
-      "label": "Concentric Drive to Top",
-      "cue": "Push the floor away through the whole front foot back to tall split stance.",
+      "label": "Lower",
+      "cue": "Bend both knees to sink straight down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 24,
@@ -161,8 +185,8 @@
         "hand_grip_R": 24
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "gluteus_maximus_L"],
-        "secondary": ["gluteus_medius_L", "calves_R", "abdominals"]
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "hamstrings_L", "calves_R", "abdominals"]
       }
     }
   ]

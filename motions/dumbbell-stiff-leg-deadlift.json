@@ -1,7 +1,7 @@
 {
   "id": "dumbbell-stiff-leg-deadlift",
   "name": "Dumbbell Stiff-Leg Deadlift",
-  "description": "Stand with soft knees and a dumbbell at each thigh. Push the hips back and follow the legs with the weights while keeping the knees nearly straight.",
+  "description": "Hold a dumbbell in each hand. Push your hips back to tip your body forward, then bring your hips forward to stand. Your knees stay slightly bent.",
   "fps": 30,
   "loop": true,
   "ground_contact": "both_feet",
@@ -22,11 +22,34 @@
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet hip-width apart and a dumbbell beside each thigh, palms facing in. Bend your knees slightly. Keep that small bend the whole time.",
+    "watch_for": [
+      "Your hips move back as your chest tips forward.",
+      "Your back keeps the same shape all the way down and up.",
+      "Your arms stay long as the weights lower."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your back rounds as you lower.",
+        "fix": "Stop higher, while your back can still keep its shape."
+      },
+      {
+        "mistake": "Your knees keep bending, so it turns into a squat.",
+        "fix": "Reach your hips toward the wall behind you and keep your knees almost still."
+      }
+    ],
+    "support": "Practice without weights first. Stand a short step in front of a wall and reach your hips back until they touch it.",
+    "substitutes": [
+      "Two full water bottles of the same size"
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Stand with soft knees and a dumbbell at each thigh.",
+      "label": "Lower",
+      "cue": "Push your hips back and lean forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -51,8 +74,8 @@
     },
     {
       "t": 2.3,
-      "label": "Hinge",
-      "cue": "Push the hips back and follow the legs with the weights while keeping the knees nearly straight.",
+      "label": "Stand",
+      "cue": "Bring your hips forward to stand.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -81,8 +104,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Extend the hips and finish tall.",
+      "label": "Lower",
+      "cue": "Push your hips back and lean forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

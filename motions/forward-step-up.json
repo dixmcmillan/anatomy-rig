@@ -1,7 +1,7 @@
 {
   "id": "forward-step-up",
   "name": "Forward Step Up",
-  "description": "Start with the left foot on the step and right toes behind. Stand up over the left foot and bring the right knee forward.",
+  "description": "With your left foot on a low step, stand up on your left leg and bring your right knee forward. Then lower your right foot back to the floor.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -58,11 +58,36 @@
       "gluteus_medius_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Place your whole left foot on a low, steady step. Keep your right toes on the floor behind you. Lean forward slightly so your weight is over your left foot.",
+    "watch_for": [
+      "Your left leg does most of the lifting.",
+      "Your left knee points the same way as your toes.",
+      "Your right toes touch the floor softly."
+    ],
+    "mistakes": [
+      {
+        "mistake": "You push off hard with your right foot.",
+        "fix": "Lean over your left foot first, then stand up through that leg."
+      },
+      {
+        "mistake": "You drop back down to the floor.",
+        "fix": "Bend your left knee slowly until your right toes touch."
+      }
+    ],
+    "other_side": "Place your right foot on the step. Stand up on that leg and lift your left knee. Then lower your left foot back to the floor.",
+    "support": "Use a step beside a handrail and hold on lightly. If the step is wide enough, place your right foot on it instead of lifting your knee.",
+    "substitutes": [
+      "The bottom step of a staircase with a handrail"
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Step up",
-      "cue": "Stand up over the left foot and bring the right knee forward.",
+      "cue": "Stand up and lift your right knee.",
+      "best_view": "side_left",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -5,
@@ -95,7 +120,8 @@
     {
       "t": 2,
       "label": "Lower",
-      "cue": "Lower the right toes back to the floor.",
+      "cue": "Slowly lower your right foot to the floor.",
+      "best_view": "side_left",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -5,
@@ -123,8 +149,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Start with the left foot on the step and right toes behind.",
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -5,

@@ -1,7 +1,7 @@
 {
   "id": "bodyweight-squat",
   "name": "Bodyweight Squat",
-  "description": "Full bilateral squat demonstrating hip-knee-ankle coordination, neutral lumbar bracing, and anterior counterbalance.",
+  "description": "Bend your knees and hips to lower into a squat, pause, then stand up tall. Both feet stay flat on the floor.",
   "fps": 30,
   "duration_s": 4.0,
   "loop": true,
@@ -16,11 +16,32 @@
     "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
     "secondary": ["hamstrings_L", "hamstrings_R", "abdominals", "erector_spinae", "calves_L", "calves_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet about shoulder-width apart and your toes turned out slightly. Let your arms hang by your sides. They will rise in front of you as you lower, which helps you balance.",
+    "watch_for": [
+      "Your feet stay flat, with your heels on the floor.",
+      "Your knees point the same way as your toes.",
+      "Your hips and chest rise together as you stand."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your heels lift off the floor.",
+        "fix": "Lower only as far as you can with your heels down."
+      },
+      {
+        "mistake": "Your knees fall in toward each other.",
+        "fix": "Guide your knees out so they follow your toes."
+      }
+    ],
+    "support": "Rest both hands on a kitchen counter for balance. You can also lower only part of the way."
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Setup / Standing",
-      "cue": "Feet shoulder-width, slight toe-out, ribs stacked over pelvis.",
+      "label": "Lower",
+      "cue": "Bend your knees and hips.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 7,
@@ -33,14 +54,14 @@
         "hand_grip_R": 18
       },
       "active_muscles": {
-        "primary": ["abdominals"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"]
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals", "erector_spinae"]
       }
     },
     {
       "t": 1.1,
-      "label": "Eccentric Descent",
-      "cue": "Hips sit back as knees track over mid-foot; arms rise to counterbalance.",
+      "label": "Lower",
+      "cue": "Bend your knees and hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -73,8 +94,9 @@
     },
     {
       "t": 1.85,
-      "label": "Bottom Position (Parallel)",
-      "cue": "Crease of hip reaches knee level; spine stays neutral and heels remain planted.",
+      "label": "Bottom hold",
+      "cue": "Pause.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 24,
@@ -107,8 +129,9 @@
     },
     {
       "t": 2.3,
-      "label": "Bottom Hold",
-      "cue": "Control the bottom without relaxing trunk tension.",
+      "label": "Stand",
+      "cue": "Push through both feet to stand.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 24,
@@ -141,8 +164,8 @@
     },
     {
       "t": 3.5,
-      "label": "Concentric Drive",
-      "cue": "Drive evenly through whole foot; hips and chest rise together.",
+      "label": "Stand",
+      "cue": "Push through both feet to stand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -172,8 +195,8 @@
     },
     {
       "t": 4.0,
-      "label": "Lockout / Reset",
-      "cue": "Finish tall with glutes engaged and ribs stacked.",
+      "label": "Lower",
+      "cue": "Bend your knees and hips.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 7,
@@ -186,8 +209,8 @@
         "hand_grip_R": 18
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["abdominals", "quadriceps_L", "quadriceps_R"]
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals", "erector_spinae"]
       }
     }
   ]

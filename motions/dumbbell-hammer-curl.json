@@ -1,7 +1,7 @@
 {
   "id": "dumbbell-hammer-curl",
   "name": "Dumbbell Hammer Curl",
-  "description": "Stand with the palms facing each other. Bend both elbows and keep the thumbs on top.",
+  "description": "Hold a dumbbell in each hand with your palms facing each other. Bend both elbows to lift the weights, pause, then lower them slowly.",
   "fps": 30,
   "loop": true,
   "ground_contact": "both_feet",
@@ -22,11 +22,34 @@
     "secondary": ["deltoid_L", "deltoid_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet hip-width apart and your knees slightly bent. Hold a dumbbell in each hand beside your thighs, with your palms facing in.",
+    "watch_for": [
+      "Your elbows stay beside your ribs.",
+      "Your palms keep facing each other.",
+      "Your wrists stay straight."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your body swings to lift the weights.",
+        "fix": "Use lighter weights and stand still."
+      },
+      {
+        "mistake": "The weights drop quickly on the way down.",
+        "fix": "Lower them slowly until your arms are almost straight."
+      }
+    ],
+    "support": "Sit on a sturdy chair, or lift one arm at a time.",
+    "substitutes": [
+      "Two full water bottles of the same size"
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Stand with the palms facing each other.",
+      "label": "Curl",
+      "cue": "Bend both elbows.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -51,8 +74,8 @@
     },
     {
       "t": 1.4,
-      "label": "Curl",
-      "cue": "Bend both elbows and keep the thumbs on top.",
+      "label": "Top hold",
+      "cue": "Pause.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -79,8 +102,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep both elbows beside the ribs.",
+      "label": "Lower",
+      "cue": "Lower the weights slowly.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -107,8 +130,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower the weights beside the thighs.",
+      "label": "Curl",
+      "cue": "Bend both elbows.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

@@ -1,7 +1,7 @@
 {
   "id": "seated-chin-tuck",
   "name": "Seated Chin Tuck",
-  "description": "Sit upright with the gaze level. Glide the head back while keeping the eyes on the horizon.",
+  "description": "Sit tall and slide your head straight back, as if making a double chin. Hold gently, then ease your head forward again.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
@@ -66,11 +66,34 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on a sturdy bench or chair, with both feet flat. Look straight ahead and relax your arms.",
+    "watch_for": [
+      "Your head slides straight back, like a drawer closing.",
+      "Your eyes stay level.",
+      "Your shoulders stay relaxed."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your chin drops toward your chest.",
+        "fix": "Look at a spot at eye level as your head slides back."
+      },
+      {
+        "mistake": "You push your head back as hard as you can.",
+        "fix": "Use a small, gentle movement that feels comfortable."
+      }
+    ],
+    "support": "Rest one fingertip on your chin. Keep your finger still and slide your chin away from it.",
+    "substitutes": [
+      "A sturdy chair without wheels"
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Draw back",
-      "cue": "Glide the head back while keeping the eyes on the horizon.",
+      "label": "Slide back",
+      "cue": "Slide your head straight back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -103,7 +126,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep your eyes level.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -136,7 +159,7 @@
     {
       "t": 4,
       "label": "Return",
-      "cue": "Ease the head forward without rounding the chest.",
+      "cue": "Ease your head forward again.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -168,8 +191,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Sit upright with the gaze level.",
+      "label": "Slide back",
+      "cue": "Slide your head straight back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

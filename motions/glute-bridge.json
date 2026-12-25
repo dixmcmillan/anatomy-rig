@@ -1,7 +1,7 @@
 {
   "id": "glute-bridge",
   "name": "Glute Bridge",
-  "description": "Lie with the feet flat and reach both hands upward. Press down through the feet and raise the pelvis.",
+  "description": "Lie on your back with your knees bent and your feet flat. Push through your feet to lift your hips, hold, then lower them slowly.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
@@ -36,11 +36,31 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your knees bent and your feet flat, about hip-width apart. Reach both arms up toward the ceiling.",
+    "watch_for": [
+      "Both sides of your hips lift evenly while your upper back stays on the floor.",
+      "Your knees stay as far apart as your feet.",
+      "You feel your buttocks working."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your lower back arches to lift higher.",
+        "fix": "Lift a little less and stop before your lower back starts to arch."
+      },
+      {
+        "mistake": "You mostly feel the backs of your thighs working.",
+        "fix": "Move your feet a little closer to your hips."
+      }
+    ],
+    "support": "Rest your arms on the floor beside you. You can also lift your hips only part of the way."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Press down through the feet and raise the pelvis.",
+      "cue": "Push through your feet to lift your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -78,8 +98,8 @@
     },
     {
       "t": 2,
-      "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "label": "Top hold",
+      "cue": "Keep breathing at the top.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -118,7 +138,7 @@
     {
       "t": 4,
       "label": "Lower",
-      "cue": "Lower the hips without letting the knees drift.",
+      "cue": "Lower your hips slowly to the floor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -156,8 +176,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Lie with the feet flat and reach both hands upward.",
+      "label": "Lift",
+      "cue": "Push through your feet to lift your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

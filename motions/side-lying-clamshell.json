@@ -1,7 +1,7 @@
 {
   "id": "side-lying-clamshell",
   "name": "Side Lying Clamshell",
-  "description": "Lie on the right side with both knees bent. Rotate the left thigh outward, keeping the heels together.",
+  "description": "Lie on your right side with your knees bent. Lift your left knee while your heels stay together, then lower it slowly.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -34,11 +34,32 @@
       "obliques_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your right side with your knees bent and your left leg resting on your right. Rest your head on your right arm. Bring your left arm in front of you.",
+    "watch_for": [
+      "Your heels stay together.",
+      "Your left hip stays above your right hip.",
+      "You feel the side of your left hip working."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your body rolls backward as your knee lifts.",
+        "fix": "Lift your knee less and keep your hips stacked."
+      },
+      {
+        "mistake": "Your knee drops back down.",
+        "fix": "Take your time and lower it with control."
+      }
+    ],
+    "other_side": "Lie on your left side and lift your right knee.",
+    "support": "Lie with your back against a wall to help keep your hips still. Place a pillow under your head for comfort."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Open",
-      "cue": "Rotate the left thigh outward, keeping the heels together.",
+      "cue": "Lift your left knee with your heels together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -76,7 +97,7 @@
     {
       "t": 2,
       "label": "Close",
-      "cue": "Close the knees without rolling the pelvis.",
+      "cue": "Lower your left knee slowly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -113,8 +134,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Lie on the right side with both knees bent.",
+      "label": "Open",
+      "cue": "Lift your left knee with your heels together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,

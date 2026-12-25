@@ -1,7 +1,7 @@
 {
   "id": "push-up",
   "name": "Push-Up (Tucked Elbows & Hollow Plank)",
-  "description": "Strict closed-chain floor push-up with hands and balls of feet anchored flush on the ground, thighs and feet squeezed together with a slight posterior pelvic tuck, elbows tucked close to the sides, shoulders reaching forward over vertical forearms, and a neutral-to-slightly flexed neck.",
+  "description": "Start with straight arms and a straight body. Bend your elbows to lower yourself, pause just above the floor, then push back up.",
   "fps": 30,
   "duration_s": 4.0,
   "loop": true,
@@ -16,11 +16,31 @@
     "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R", "deltoid_L", "deltoid_R"],
     "secondary": ["serratus_L", "serratus_R", "abdominals", "quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Place your hands on the floor under your shoulders. Straighten your legs behind you, with your feet together and your weight on the balls of your feet. Tighten your belly and buttocks to hold your body in one long line.",
+    "watch_for": [
+      "Your head, hips and heels stay in one long line.",
+      "Your elbows stay close to your ribs.",
+      "Your chest and hips move together."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your hips sag toward the floor.",
+        "fix": "Tighten your belly and buttocks before you bend your elbows."
+      },
+      {
+        "mistake": "Your elbows spread out wide.",
+        "fix": "Point your elbows back toward your feet."
+      }
+    ],
+    "support": "Place your hands on a wall or a fixed kitchen counter. The higher your hands are, the easier it feels."
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "High Plank Setup (Protracted & Tucked)",
-      "cue": "Hands and feet anchored flat to the floor; squeeze thighs and feet together, tuck pelvis softly under, keep head/neck neutral, and reach shoulder blades forward.",
+      "label": "Lower",
+      "cue": "Bend your elbows to lower yourself.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 66.9,
@@ -45,14 +65,14 @@
         "hand_spread_R": 12
       },
       "active_muscles": {
-        "primary": ["serratus_L", "serratus_R", "abdominals", "triceps_L", "triceps_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"]
+        "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R", "serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
       }
     },
     {
       "t": 0.40,
-      "label": "Initial Forward Unhinge",
-      "cue": "Initiate descent by shifting shoulders forward over the anchored hands so forearms stay stacked vertically from the very first inch.",
+      "label": "Lower",
+      "cue": "Bend your elbows to lower yourself.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 70.2,
@@ -83,8 +103,8 @@
     },
     {
       "t": 0.85,
-      "label": "Mid-Descent (Tucked & Vertical)",
-      "cue": "Keep elbows brushed close to your sides with thighs squeezed together and zero extension at the neck.",
+      "label": "Lower",
+      "cue": "Bend your elbows to lower yourself.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 74.5,
@@ -113,8 +133,8 @@
     },
     {
       "t": 1.65,
-      "label": "Bottom Position (Vertical Forearms)",
-      "cue": "Reach shoulders forward so forearms stay stacked vertically over rooted palms; elbows stay close to sides with thighs squeezed and pelvis tucked.",
+      "label": "Bottom hold",
+      "cue": "Pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 79.3,
@@ -143,8 +163,8 @@
     },
     {
       "t": 2.15,
-      "label": "Bottom Hover Brace",
-      "cue": "Pause just off the floor maintaining vertical forearms, adduction through the legs, posterior pelvic tuck, and neutral-to-slightly flexed neck.",
+      "label": "Push up",
+      "cue": "Push the floor away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 79.3,
@@ -173,8 +193,8 @@
     },
     {
       "t": 3.05,
-      "label": "Concentric Drive (Forearms Vertical)",
-      "cue": "Drive palms straight into the ground without shifting hands or feet; keep elbows hugged tight as the hollow-body plank rises together.",
+      "label": "Push up",
+      "cue": "Push the floor away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 74.5,
@@ -203,8 +223,8 @@
     },
     {
       "t": 3.55,
-      "label": "Upper Lockout Transition",
-      "cue": "Press shoulders upward into protraction while arms extend smoothly under the shoulders.",
+      "label": "Push up",
+      "cue": "Push the floor away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 70.2,
@@ -235,8 +255,8 @@
     },
     {
       "t": 4.0,
-      "label": "Press & Protract Lockout",
-      "cue": "Finish pushing shoulders forward into full serratus protraction while keeping thighs squeezed, pelvis tucked, and neck neutral.",
+      "label": "Lower",
+      "cue": "Bend your elbows to lower yourself.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 66.9,
