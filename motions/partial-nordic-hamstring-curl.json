@@ -1,0 +1,97 @@
+{
+  "id": "partial-nordic-hamstring-curl",
+  "name": "Partial Nordic Hamstring Curl",
+  "description": "Kneel tall with both heels under the sleeves of a fixed low bar. Lean forward 17° from the knees, then curl back up without catching yourself on your hands.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "id": "heel_restraint",
+      "kind": "bar",
+      "position_m": [0, 0.3655, 0.2015],
+      "size_m": [0.48, 0.08, 0.08]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bar", "floor"],
+  "focus": ["knee", "posterior_chain"],
+  "difficulty": "advanced",
+  "tags": ["nordic-curl", "hamstrings", "eccentric", "heel-restraint"],
+  "recommended_views": ["side_right", "three_quarter", "back"],
+  "muscles": {
+    "primary": ["hamstrings_L", "hamstrings_R"],
+    "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lean forward",
+      "cue": "Keep both knees down and heels under the bar. Tip the trunk and thighs forward together over four seconds.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 76,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Curl back up",
+      "cue": "Bend the knees to return to tall kneeling over two seconds. Keep the hips in line with the shoulders and knees.",
+      "easing": "smooth",
+      "pelvis_offset_m": [0, -0.1359, 0],
+      "dofs": {
+        "pelvis_anterior_tilt": 17,
+        "knee_flexion_L": 79,
+        "knee_flexion_R": 79,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 76,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Tall kneeling",
+      "cue": "Finish with the hips over the knees and both arms reaching forward.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_L": 96,
+        "knee_flexion_R": 96,
+        "ankle_dorsiflexion_L": -48,
+        "ankle_dorsiflexion_R": -48,
+        "shoulder_flexion_L": 76,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 12,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 15
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+      }
+    }
+  ]
+}

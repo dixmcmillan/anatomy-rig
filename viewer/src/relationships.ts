@@ -234,6 +234,7 @@ prepare("quadruped-scapular-push-up", "downward-dog-to-plank", "Practice pushing
 prepare("mini-squat", "forward-step-down", "Rehearse a small knee bend before stepping down.");
 prepare("standing-calf-raise", "single-leg-calf-isometric", "Practice rising onto both forefeet before a one-leg hold.");
 prepare("short-arc-knee-extension", "tall-kneeling-reverse-nordic", "Explore knee extension in a supported position before the kneeling lean.");
+pair("partial-nordic-hamstring-curl", "tall-kneeling-reverse-nordic", "Compare the forward lean with restrained heels to the backward lean of the reverse Nordic.");
 prepare("standing-low-scapular-set", "pull-up", "Practice setting the shoulder blades before pulling from a hang.");
 prepare("seated-forearm-turn", "forearm-pronation-pails-rails", "Practice turning the forearm before adding resistance.");
 prepare("seated-forearm-turn", "pnf-arm-d1", "Practice turning the palm up before combining it with a reach across the body.");
@@ -445,7 +446,7 @@ alternatives("Compare long-axis hip traction positions and the direction of pull
   "supported-supine-hip-distraction", "foam-roller-banded-hip-traction", "supported-standing-hip-traction");
 alternatives("Knee extension", "banded-seated-knee-extension", "long-arc-knee-extension", "seated-knee-extension-pails-rails", "seated-mid-range-knee-extension-hold", "short-arc-knee-extension", "standing-terminal-knee-extension", "supine-quad-set");
 alternatives("Knee flexion", "kneeling-knee-flexion-pails-rails", "seated-knee-flexion-slide", "supine-heel-slide");
-alternatives("Hamstring curl", "eccentric-slider-hamstring-curl", "half-kneeling-hamstring-curl", "supported-standing-hamstring-curl");
+alternatives("Hamstring curl", "eccentric-slider-hamstring-curl", "half-kneeling-hamstring-curl", "supported-standing-hamstring-curl", "partial-nordic-hamstring-curl");
 alternatives("Heel pressure", "heel-dig-with-block", "seated-heel-drag-hold", "standing-bent-knee-hamstring-hold", "supine-hamstring-activation", "wall-hamstring-activation");
 alternatives("Shin rotation", "floor-seated-tibial-rotation", "knee-tibial-rotation", "seated-knee-cars", "seated-tibial-rotation", "tibial-external-rotation-pails-rails", "tibial-internal-rotation-pails-rails");
 alternatives("Calf raises while standing", "bent-knee-heel-drop-off-a-step", "bent-knee-single-leg-heel-lowering", "bent-knee-soleus-raise", "dumbbell-calf-raise", "single-leg-calf-isometric", "standing-calf-raise", "straight-knee-heel-drop-off-a-step", "supported-kettlebell-calf-raise");
