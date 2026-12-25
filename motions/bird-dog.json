@@ -146,7 +146,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Bring your right hand and left knee in.",
+      "cue": "Bring right hand and left knee under you.",
       "best_view": "side_right",
       "easing": "smooth",
       "dofs": {

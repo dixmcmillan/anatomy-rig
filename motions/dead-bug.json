@@ -139,7 +139,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Bring your right arm and left knee back.",
+      "cue": "Right arm up, left knee over your hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
