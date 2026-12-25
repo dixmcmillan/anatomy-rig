@@ -319,6 +319,15 @@
             "default": 0,
             "description": "Continuous world heading about +Z at the pelvis, positive left. Interpolate signed degrees without wrapping."
           },
+          "shape_weights": {
+            "type": "object",
+            "description": "Independent surface weights. Each omitted weight is zero at this keyframe.",
+            "additionalProperties": false,
+            "properties": {
+              "abdominal_excursion": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+              "lateral_rib_expansion": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 }
+            }
+          },
           "pelvis_offset_m": {
             "type": "array",
             "items": { "type": "number" },

@@ -37,6 +37,7 @@ export {
   type MotionRegistry,
   type MotionTeaching,
   type RollerTravelKey,
+  type ShapeWeights,
   type TeachingMistake,
 } from "./registry.js";
 

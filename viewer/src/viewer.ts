@@ -893,6 +893,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         ...(kf.best_view !== undefined ? { best_view: kf.best_view } : {}),
         ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
         ...(kf.heading_deg !== undefined ? { heading_deg: kf.heading_deg } : {}),
+        ...(kf.shape_weights ? { shape_weights: { ...kf.shape_weights } } : {}),
         ...(kf.pelvis_offset_m !== undefined ? { pelvis_offset_m: kf.pelvis_offset_m } : {}),
         ...(kf.floor_pins !== undefined ? { floor_pins: kf.floor_pins } : {}),
         ...(kf.self_pins !== undefined ? { self_pins: kf.self_pins } : {}),
@@ -2188,6 +2189,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       return fitPreset({ pos: [0.82, 1, 0.22], target: [0, 0, 0] },
         camera, this.getFramingPoints(preset), this.controls.minDistance);
     }
+    if (motion?.tags?.includes("torso-detail") && motion.recommended_views[0] === preset &&
+      (preset === "front" || preset === "side_right")) {
+      // Look slightly forward of a pure side view so the abdominal peak clears the near flank.
+      const pos: [number, number, number] = preset === "front" ? [0, 0.05, 1] : [-1, 0.05, 0.12];
+      return fitPreset({ pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), DEFAULT_MIN_DISTANCE);
+    }
     if (this.examiner?.walk && preset === "side_right") {
       return fitPreset({ pos: [-1, 0.52, 1.04], target: [0, 0, 0] },
         camera, this.getFramingPoints(preset), this.controls.minDistance);
@@ -2346,6 +2353,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const bones = this.examiner?.balance ? /^(hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
       traction ? traction.bones : ankles ? /^(shin|hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
       cuff ? new RegExp(`^${region}.*_${cuff}$`) :
+      tags?.includes("torso-detail") ? /^spine_(lumbar_upper|thoracic_lower)$/ :
       tags?.includes("right-hand-detail") ? /^(hand|palm|thumb|index|middle|ring|pinky).*_R$/ :
       tags?.includes("right-foot-detail") ? /^(hindfoot|midfoot|forefoot|toe).*_R$/ : null;
     const detail = bones ? { bones, points: [] as number[] } : undefined;
@@ -2423,7 +2431,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (!CAMERA_PRESETS[preset]) return;
     const tags = this.currentMotion?.tags;
     const allowCloseUp = tags?.some(tag =>
-      ["wrist-traction", "shoulder-traction", "right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail", "ankle-detail"].includes(tag)
+      ["wrist-traction", "shoulder-traction", "right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail", "ankle-detail", "torso-detail"].includes(tag)
     );
     this.controls.minDistance = allowCloseUp ? 0.28 : DEFAULT_MIN_DISTANCE;
     const { position, target } = this.fitCameraPreset(preset, this.camera);

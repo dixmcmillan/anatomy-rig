@@ -13,6 +13,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 ## Keyframe Authoring Rules
 
 - **Omitted DOFs default to `0`°** (neutral standing pose: arms at sides, feet hip-width apart, facing forward). Repeat baseline stance or hand DOFs (such as `hip_abduction_*` or `hand_grip_*`) across intermediate keyframes when you want them held constant across phases.
+- **Torso surface motion** uses optional [shape weights](#torso-surface-motion) alongside `dofs`. Each omitted weight is zero on that keyframe.
 - **World heading** (`heading_deg` on a keyframe, outside `dofs`) turns the whole body around the vertical axis through the pelvis. Zero faces forward (Blender `-Y`, glTF `+Z`). Positive angles turn left about Blender `+Z`, negative angles turn right. An omitted heading is zero, so repeat it at each keyframe to hold a direction.
   - Enter signed degrees in **Pelvis & Stance / Ground → World heading (°)**. The destination keyframe's easing interpolates the numbers directly. Going from `170` to `370` turns left 200°, while `170` to `10` turns right 160°. Use `-720` from zero for two right turns. **Flip L↔R** negates the heading.
   - Use `pelvis_rotation_left` for local pelvic motion within ±90°. The solver applies world heading outside the pelvic rotations. `pelvis_offset_m`, the floor and apparatus stay in world coordinates. For walking, pin the support foot across consecutive keys, release the other foot during swing and pin it again at landing. See [Figure-Eight Walking](../motions/figure-eight-walking.json).
@@ -89,6 +90,18 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - Tag each motion with `"category"` (`strength`, `cars`, `pails_rails`, `mobility`, `locomotion`, `articulation`), `"equipment"` (`bodyweight`, `barbell`, `trx`, `floor`, etc.), `"focus"` (`hip`, `shoulder`, `thoracic_spine`, `knee`, `ankle_foot`, `hand_wrist`, `core`, `posterior_chain`, `upper_push`, `upper_pull`, `full_body`), `"difficulty"` (`foundational`, `intermediate`, `advanced`), `"tags"`, and optional `"prop"` (`"none"`, `"barbell"`, `"trx"`, `"landmine"`).
 - **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump. Repeat the first keyframe's label and cue there too (see [Cue timing](#cue-timing)).
 - **Muscle highlights**: list `primary` (high intensity) and `secondary` (moderate intensity) muscle-zone IDs on the movement (`muscles`) and per keyframe (`active_muscles`) so the viewer highlights prime movers dynamically.
+
+## Torso surface motion
+
+Search **Torso surface motion** in Articulation. In [Abdominal Excursion](../motions/abdominal-excursion.json), **Right Side** shows the front outline moving forward and back. In [Lateral Rib Expansion](../motions/lateral-rib-expansion.json), **Front** shows both sides widening and returning. The `torso-detail` tag keeps the first recommended view close. Choose **3/4 View** for the full stance.
+
+In Studio, open **Spine & Neck** or filter joints by **torso**. The two sliders change the surface independently from 0 to 1. A value of 1 gives the [R5 illustration](research/r5-breathing-and-gaze.md#breathing-changes) its full excursion of 10 mm forward at the abdomen or 8 mm outward on each side at the lower ribs. These distances are for visibility. Both examples keep posture fixed and leave muscle highlights empty.
+
+```json
+{ "t": 2, "dofs": { "shoulder_flexion_L": 90, "shoulder_flexion_R": 90 }, "shape_weights": { "abdominal_excursion": 1 } }
+```
+
+Use `lateral_rib_expansion` for the second slider. Each weight follows the destination key's easing. Repeat the value at both ends of a pause. Clear the slider to return to zero. Rebuild the base rig before baking a clip with these controls. The base carries both shapes, and each GLB clip keeps only the shapes used in that motion, alongside all eight automatic joint correctives.
 
 ## Cue timing
 

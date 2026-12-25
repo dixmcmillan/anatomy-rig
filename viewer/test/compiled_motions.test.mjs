@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { parseMotionManifest } from "../dist-lib/registry.js";
+import { parseMotionManifest, SHAPE_NAMES } from "../dist-lib/registry.js";
 
 const assets = new URL("../../dist/", import.meta.url);
 const manifest = new URL("motions/manifest.json", assets);
@@ -20,6 +20,9 @@ test("each compiled demo moves and looped clips return to the first pose", {
     assert.ok(Math.abs(clip.duration - entry.duration_s) <= 1 / entry.fps, entry.id);
     const bones = [];
     scene.traverse(node => { if (node.isBone) bones.push(node); });
+    // Surface demonstrations deliberately keep every joint still.
+    const skin = scene.getObjectByName("AnatomyFigure");
+    const hasSurfaceMotion = SHAPE_NAMES.some(name => skin.morphTargetDictionary[name] !== undefined);
     const mixer = new THREE.AnimationMixer(scene);
     const action = mixer.clipAction(clip);
     // Sample the actual last frame before the player wraps back to zero.
@@ -30,7 +33,13 @@ test("each compiled demo moves and looped clips return to the first pose", {
       action.paused = false;
       mixer.setTime(time);
       scene.updateMatrixWorld(true);
-      return bones.map(bone => new THREE.Vector3().setFromMatrixPosition(bone.matrixWorld));
+      const points = bones.map(bone => new THREE.Vector3().setFromMatrixPosition(bone.matrixWorld));
+      if (hasSurfaceMotion) {
+        for (let i = 0; i < skin.geometry.attributes.position.count; i++) {
+          points.push(skin.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(skin.matrixWorld));
+        }
+      }
+      return points;
     };
     const initial = sample(0);
     const times = new Set([...entry.phases.map(phase => phase.t), clip.duration / 2, clip.duration]);

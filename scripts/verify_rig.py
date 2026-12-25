@@ -14,6 +14,7 @@ import json
 import math
 import struct
 import sys
+import tempfile
 import zlib
 from pathlib import Path
 
@@ -27,7 +28,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.compile_motion import ease_t  # noqa: E402
+from scripts.compile_motion import compile_single_motion, ease_t  # noqa: E402
 from scripts.manifest_utils import validate_slim_manifest  # noqa: E402
 
 
@@ -173,10 +174,13 @@ def _verify_base_rig(dist_dir: Path, rig_schema: dict) -> None:
 
     mats = [m.name for m in fig.data.materials]
     assert mats == ["mat_body_shell"], f"Expected ['mat_body_shell'], got {mats}"
-    assert fig.data.shape_keys is not None and len(fig.data.shape_keys.key_blocks) == 9, (
-        f"Expected Basis + 8 PSD shape keys, got "
-        f"{[k.name for k in fig.data.shape_keys.key_blocks] if fig.data.shape_keys else None}"
-    )
+    correctives = {
+        f"psd_{joint}_{side}" for side in ("L", "R")
+        for joint in ("shoulder_flex", "shoulder_abd", "hip_flex", "knee_flex")
+    }
+    keys = fig.data.shape_keys.key_blocks
+    assert set(keys.keys()) == {"Basis", *correctives, *rig_schema["shape_weights"]}, keys.keys()
+    assert all(key.value == 0 for key in keys), "Expected neutral shape weights"
 
     counts = [len(v.groups) for v in fig.data.vertices]
     assert min(counts) >= 1 and max(counts) <= 4, f"Vertex weight count range invalid: {min(counts)}..{max(counts)}"
@@ -186,7 +190,7 @@ def _verify_base_rig(dist_dir: Path, rig_schema: dict) -> None:
     _import_glb(glb_path, fps=30)
     print(
         f"[PASS] base-figure: 90 bones, {n_verts} verts, {n_faces} faces, "
-        "watertight, 1 mat_body_shell, 8 PSD keys, max 4 weights/vert"
+        "watertight, 1 mat_body_shell, 8 PSD keys, 2 torso shapes, max 4 weights/vert"
     )
 
 
@@ -635,6 +639,40 @@ def _verify_push_up(dist_dir: Path, entry: dict) -> None:
         f"fa_tilt={max_forearm_tilt:.1f}deg, drop={pu_drop:.3f}m, chest_z={min_chest_z:.3f}m, "
         f"elbow_lat={elbow_lat:.3f}m, sh_fwd={sh_fwd:.3f}m"
     )
+
+
+def _verify_torso_support(dist_dir: Path, rig_schema: dict) -> None:
+    # This prone pose puts the abdomen on the floor. Applying shapes only after
+    # grounding would leave the mesh below the support at peak excursion.
+    abdomen, ribs = "abdominal_excursion", "lateral_rib_expansion"
+    dofs = {
+        "pelvis_anterior_tilt": 86, "neck_flexion": -35,
+        "hip_flexion_L": -10, "hip_flexion_R": -10, "knee_flexion_L": 30, "knee_flexion_R": 30,
+        "shoulder_abduction_L": 90, "shoulder_abduction_R": 90,
+    }
+    motion = {
+        "id": "torso-support", "name": "Torso support", "fps": 24, "duration_s": 2, "ground_contact": "floor",
+        "keyframes": [
+            {"t": 0, "dofs": dofs},
+            {"t": 1, "dofs": dofs, "shape_weights": {abdomen: 1, ribs: 0.5}, "easing": "linear"},
+            {"t": 2, "dofs": dofs},
+        ],
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "torso-support.json"
+        path.write_text(json.dumps(motion))
+        compile_single_motion((dist_dir / "base-figure.blend").resolve(), rig_schema, path, path.parent)
+        arm, fig = _import_glb(path.with_suffix(".glb"), fps=24)
+        heights = []
+        for t, expected in [(0, 0), (0.25, 0.25), (1, 1), (1.25, 0.84375), (2, 0)]:
+            _eval_at(24, t)
+            keys = fig.data.shape_keys.key_blocks
+            assert abs(keys[abdomen].value - expected) < 1e-5, (t, abdomen)
+            assert abs(keys[ribs].value - expected / 2) < 1e-5, (t, ribs)
+            assert abs(_deformed_min_z(fig)) < 0.0001, f"Torso missed floor at {t}s"
+            heights.append(_bone_head_world(arm, "pelvis").z)
+        assert heights[2] - heights[0] > 0.007 and abs(heights[-1] - heights[0]) < 1e-5, heights
+    print("[PASS] combined torso weights and floor contact")
 
 
 def _verify_floor_motions(dist_dir: Path, by_id: dict[str, dict]) -> None:
@@ -2015,6 +2053,7 @@ def main() -> int:
     _verify_overhead_press(dist_dir, by_id["overhead-press"], bone_heads)
     _verify_hand_grip(dist_dir, by_id["hand-grip-articulation"])
     _verify_push_up(dist_dir, by_id["push-up"])
+    _verify_torso_support(dist_dir, rig_schema)
     _verify_floor_motions(dist_dir, by_id)
     _verify_phase3b_standing_motions(dist_dir, by_id, bone_heads)
     _verify_self_pin_motions(dist_dir, by_id, bone_heads)
