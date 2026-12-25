@@ -1,0 +1,2733 @@
+{
+  "id": "30-second-chair-stand",
+  "name": "30-Second Chair Stand",
+  "description": "The examiner stands alongside a participant seated on a straight-backed, armless 17-inch chair. On “Go,” the participant stands fully and sits back down repeatedly for 30 seconds. The illustrated stopwatch stops even during a partial rise.",
+  "fps": 40,
+  "duration_s": 40,
+  "loop": false,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "chair_seat",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.403,
+        0
+      ],
+      "size_m": [
+        0.52,
+        0.347,
+        0.4318
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "chair",
+    "stopwatch"
+  ],
+  "focus": [
+    "knee",
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "steadi",
+    "30s-chair-stand",
+    "30-sec-chair-stand",
+    "sit-to-stand",
+    "chair-rise",
+    "30s-cst",
+    "examiner",
+    "procedure-demonstration"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R",
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Setup",
+      "cue": "Sit tall in the middle. Feet flat, wrists crossed, hands on opposite shoulders.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4,
+      "label": "Examiner",
+      "cue": "Stop if the arms are needed to stand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 7.0,
+      "label": "Go",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 7.6,
+      "label": "Go",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 8.0,
+      "label": "Go",
+      "cue": "Stand all the way up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 8.8,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": 4.6,
+        "hip_abduction_R": 4.6,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 9.625,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 10.025,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 10.625,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 11.225,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 11.625,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 12.425,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": 4.6,
+        "hip_abduction_R": 4.6,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 13.25,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 13.65,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 14.25,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 14.85,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 15.25,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 16.05,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": 4.6,
+        "hip_abduction_R": 4.6,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 16.875,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 17.275,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 17.875,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 18.475,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 18.875,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 19.675,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": 4.6,
+        "hip_abduction_R": 4.6,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 20.5,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 20.9,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 21.5,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 22.1,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 22.5,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 23.3,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": 4.6,
+        "hip_abduction_R": 4.6,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 24.125,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 24.525,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 25.125,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 25.725,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 26.125,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 26.925,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": 4.6,
+        "hip_abduction_R": 4.6,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 27.75,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 28.15,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 28.75,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 29.35,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 29.75,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 30.55,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": 4.6,
+        "hip_abduction_R": 4.6,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 31.375,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 31.775,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 32.375,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 32.975,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 33.375,
+      "label": "Rise",
+      "cue": "Stand all the way up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 34.175,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "hip_abduction_L": 4.6,
+        "hip_abduction_R": 4.6,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 35.0,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 35.4,
+      "label": "Return",
+      "cue": "Sit back down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 36.0,
+      "label": "Rise",
+      "cue": "Start to stand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 36.6,
+      "label": "Rise",
+      "cue": "Start to stand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 37,
+      "label": "Stop",
+      "cue": "Time ends mid-rise.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 38,
+      "label": "Untimed",
+      "cue": "Return to the chair.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -19.2,
+        "hip_flexion_L": 78,
+        "hip_flexion_R": 78,
+        "knee_flexion_L": 65,
+        "knee_flexion_R": 65,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 19,
+        "ankle_dorsiflexion_R": 19,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 39,
+      "label": "Settle",
+      "cue": "Sit upright.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 35,
+        "neck_flexion": -21.0,
+        "hip_flexion_L": 114.5,
+        "hip_flexion_R": 114.5,
+        "knee_flexion_L": 94.5,
+        "knee_flexion_R": 94.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 15.0,
+        "ankle_dorsiflexion_R": 15.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [
+          "erector_spinae"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 40,
+      "label": "Finish",
+      "cue": "The demonstration is complete.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "neck_flexion": 0.0,
+        "hip_flexion_L": 81.33,
+        "hip_flexion_R": 81.33,
+        "knee_flexion_L": 83.33,
+        "knee_flexion_R": 83.33,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": 2.0,
+        "ankle_dorsiflexion_R": 2.0,
+        "clavicle_protraction_L": 12.38,
+        "scapula_protraction_L": 10.28,
+        "shoulder_flexion_L": 21.85,
+        "shoulder_abduction_L": -11.28,
+        "shoulder_external_rotation_L": -85.7,
+        "elbow_flexion_L": 114.5,
+        "forearm_pronation_L": -15.28,
+        "wrist_flexion_L": 0.21,
+        "wrist_radial_deviation_L": -11.32,
+        "hand_grip_L": 5.13,
+        "clavicle_protraction_R": 18.62,
+        "scapula_protraction_R": 16.22,
+        "shoulder_flexion_R": 15.89,
+        "shoulder_abduction_R": -14.3,
+        "shoulder_external_rotation_R": -75.66,
+        "elbow_flexion_R": 106.37,
+        "forearm_pronation_R": -25.5,
+        "wrist_flexion_R": 41.0,
+        "wrist_radial_deviation_R": -9.57,
+        "hand_grip_R": -0.97
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { Sled, sledTravel } from "./sled.js";
+import { Examiner, examinerAt } from "./examiner.js";
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
 import { createLandmine } from "./landmine.js";
 import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, updateFoamRoller, updateToePressArrow, updateTrainingProp } from "./training-props.js";
@@ -59,6 +60,7 @@ export interface CaptureSnapshotOptions {
 }
 
 export interface FrameState {
+  examiner?: NonNullable<ReturnType<typeof examinerAt>>;
   time: number;
   duration: number;
   playing: boolean;
@@ -292,6 +294,7 @@ export class MovementViewer {
   private gridHelper: THREE.GridHelper | null = null;
   private gridVisible = true;
   private propGroup = new THREE.Group();
+  private examiner: Examiner | null = null;
   private apparatusGroup = new THREE.Group();
   private apparatusKey = "";
   private wristArrow: THREE.Mesh | null = null;
@@ -1968,6 +1971,18 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateProps(): void {
+    if (this.currentMotion?.tags?.includes("examiner") && this.currentRoot) {
+      if (!this.examiner) {
+        this.examiner = new Examiner(this.currentRoot);
+        this.propGroup.add(this.examiner);
+      }
+      this.examiner.visible = this.showProps;
+      this.examiner.setTime(examinerAt(this.currentMotion.phases, this.getCurrentPlaybackTime())?.elapsed ?? 0);
+    } else if (this.examiner) {
+      this.propGroup.remove(this.examiner);
+      this.disposeObjectSubtree(this.examiner);
+      this.examiner = null;
+    }
     this.syncApparatusProps();
     this.currentMotion?.apparatus?.forEach((app, i) => {
       if (app.kind === "foam_roller" && app.travel) {
@@ -2115,6 +2130,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
     const motion = this.currentMotion;
+    if (this.examiner?.visible && (preset === "side_left" || preset === "side_right")) {
+      // Look slightly past the side so the examiner and participant don't coincide.
+      const side = preset === "side_left" ? 1 : -1;
+      return fitPreset({ pos: [side, 0.14, 0.72 * side], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     if (preset === "three_quarter" && motion?.accessories?.some(a => a.kind === "sled")) {
       // Look over the sled to see the hitch behind the swinging arms.
       return fitPreset({ pos: [0.72, 0.47, -1], target: [0, 0, 0] },
@@ -2576,7 +2597,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (!this.currentMotion || this.currentMotion.phases.length === 0) return null;
     let active = this.currentMotion.phases[0];
     for (const p of this.currentMotion.phases) {
-      if (t >= p.t - 1e-4) active = p;
+      if (t >= p.t - (this.examiner ? 0 : 1e-4)) active = p;
     }
     return active;
   }
@@ -2794,7 +2815,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
     this.applyMuscleHighlights(primary, secondary);
 
+    const examiner = this.examiner && examinerAt(this.currentMotion.phases, t);
     const state: FrameState = {
+      ...(examiner && { examiner }),
       time: t,
       duration: this.currentMotion.duration_s,
       playing: this.playing,

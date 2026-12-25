@@ -565,6 +565,30 @@ body {
   background: #f5f6f8;
 }
 
+.examiner:not([hidden]) {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  gap: 6px;
+  background: var(--panel);
+  border-top: 1px solid var(--panel-border);
+}
+
+.examiner strong {
+  margin-left: 5px;
+  color: var(--accent);
+}
+
+.demo-watch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Reserve a stable caption area so a longer cue never reframes the model. */
 .cue-card {
   flex: none;
