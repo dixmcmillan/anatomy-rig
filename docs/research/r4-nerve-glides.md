@@ -18,7 +18,7 @@
 
 **Defer the solo version.** [Ashoori et al., figure 1a–c](https://pmc.ncbi.nlm.nih.gov/articles/PMC12642109/) describe two techniques from the same start, treated side down, spine supported, hip flexed and knee extended. The therapist pairs ankle dorsiflexion, eversion and toe extension with the participant's neck extension. In the other technique, plantarflexion, inversion and toe flexion accompany neck flexion.
 
-[A separate study](https://pubmed.ncbi.nlm.nih.gov/42972206/) includes active and passive side-lying mobilization in a slump posture. Its abstract leaves the exact head and foot pairing unspecified. Confirm active foot control, head and lower leg support and whether the two techniques belong in one solo loop.
+[A separate study](https://pubmed.ncbi.nlm.nih.gov/42972206/) includes active and passive side-lying mobilization in a slump posture. The [M37 evidence review](m37-side-lying-tibial-slider.md) found a demonstration of active ankle and neck movement with the working side down. It does not confirm active foot turns, toe movements or a return linking the two assisted techniques.
 
 ### Supported straight-leg sciatic ankle pump
 
