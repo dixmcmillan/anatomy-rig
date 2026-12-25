@@ -82,6 +82,7 @@ export type AccessoryKind =
   | "thigh_band"
   | "dowel"
   | "sandbag"
+  | "sled"
   | "stability_ball"
   | "ankle_weight"
   | "slider"
@@ -136,12 +137,15 @@ export interface AccessorySpec {
   attach: AccessoryAttach;
 }
 
-export interface RollerTravelKey {
+export interface TravelKey {
   t: number;
-  /** Signed displacement from the footprint along local -Y, in metres. */
+  /** Position along the direction of travel, in metres. */
   distance_m: number;
   easing?: EasingMode;
 }
+
+/** Roller distances are relative to the footprint along local -Y. */
+export type RollerTravelKey = TravelKey;
 
 export interface ApparatusSpec {
   id: string;
@@ -376,6 +380,7 @@ export const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> 
     "between_forefeet", "behind_shins",
     "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",
   ],
+  sled: ["pelvis"],
   sandbag: ["hip_L", "hip_R", "pelvis"],
 };
 

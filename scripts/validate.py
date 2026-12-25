@@ -150,6 +150,7 @@ VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
         "between_forefeet", "behind_shins",
         "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",
     },
+    "sled": {"pelvis"},
     "sandbag": {"hip_L", "hip_R", "pelvis"},
 }
 VALID_SURFACE_PIN_EFFECTORS = {

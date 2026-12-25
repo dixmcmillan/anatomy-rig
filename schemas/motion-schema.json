@@ -147,7 +147,7 @@
       "properties": {
         "kind": {
           "type": "string",
-          "enum": ["dumbbell", "kettlebell", "yoga_block", "indian_club", "thigh_band", "dowel", "sandbag", "stability_ball", "slider", "ankle_weight", "resistance_band"]
+          "enum": ["dumbbell", "kettlebell", "yoga_block", "indian_club", "thigh_band", "dowel", "sandbag", "sled", "stability_ball", "slider", "ankle_weight", "resistance_band"]
         },
         "attach": {
           "type": "string",
@@ -159,6 +159,10 @@
         }
       },
       "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "sled" } } },
+          "then": { "properties": { "attach": { "const": "pelvis" } } }
+        },
         {
           "if": { "properties": { "attach": { "enum": ["heel_R", "heel_L", "both_heels"] } } },
           "then": { "properties": { "kind": { "const": "slider" } } }

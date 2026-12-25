@@ -1,3 +1,4 @@
+import { Sled, sledTravel } from "./sled.js";
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
 import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, updateFoamRoller, updateToePressArrow, updateTrainingProp } from "./training-props.js";
 import * as THREE from "three";
@@ -296,6 +297,7 @@ export class MovementViewer {
   private toePressArrow: THREE.Mesh | null = null;
   private accessoryGroup = new THREE.Group();
   private accessoryKey = "";
+  private sledTrack: ReturnType<typeof sledTravel> = [];
   private accessoryBindings: AccessoryBinding[] = [];
   private barbellGroup: THREE.Group | null = null;
   private barbellPlates!: THREE.Group;
@@ -940,6 +942,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     this.currentMotion = entry;
+    this.prepareSledTrack();
     if (this.mixer) {
       this.mixer.update(0);
     }
@@ -982,6 +985,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.loopRange = null;
     this.draftAnchors = this.solver.captureAnchors(motion);
     this.currentMotion = this.toDraftEntry(motion);
+    this.prepareSledTrack();
     this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors, this.draftTime);
 
     this.updateProps();
@@ -1026,6 +1030,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (needAnchors) {
       this.draftAnchors = this.solver.captureAnchors(motion);
     }
+    this.prepareSledTrack();
     this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors!, this.draftTime);
     this.updateProps();
     this.emitFrameState();
@@ -1570,6 +1575,24 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return { spec, objs: [mesh], bandMesh: mesh };
   }
 
+  // Sample the solved pelvis before restoring the requested pose. Rebuild when a
+  // draft changes, even when the accessory list and its meshes stay the same.
+  private prepareSledTrack(): void {
+    const pelvis = this.pelvisBone;
+    this.sledTrack = [];
+    if (!pelvis || !this.currentMotion?.accessories?.some(a => a.kind === "sled")) return;
+    this.sledTrack = sledTravel(this.currentMotion, time => {
+      if (this.solver && this.draftMotion && this.draftAnchors) {
+        this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, time);
+      } else if (this.action && this.mixer) {
+        this.action.time = time;
+        this.mixer.update(0);
+      }
+      return pelvis.getWorldPosition(new THREE.Vector3());
+    });
+    if (this.action) this.action.time = 0;
+  }
+
   private syncAccessories(): void {
     const list = this.currentMotion?.accessories ?? [];
     const padded = this.currentMotion?.tags?.includes("padded-bar");
@@ -1615,6 +1638,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           }
         } else if (spec.kind === "thigh_band") {
           binding = this.createThighBandBinding(spec);
+        } else if (spec.kind === "sled") {
+          binding = { spec, objs: [new Sled()] };
         } else if (spec.kind === "sandbag") {
           binding = { spec, objs: [this.createSandbagMesh()] };
         } else {
@@ -1838,6 +1863,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         }
       } else if (spec.kind === "thigh_band" && b.bandMesh) {
         this.updateThighBandGeometry(b.bandMesh);
+      } else if (objs[0] instanceof Sled && this.pelvisBone) {
+        objs[0].place(this.pelvisBone.getWorldPosition(new THREE.Vector3()), this.sledTrack, this.getCurrentPlaybackTime());
       } else if (spec.kind === "sandbag" && b.objs[0]) {
         const obj = b.objs[0];
         if (!this.thighBoneL || !this.thighBoneR || !this.pelvisBone || !this.spineLumbarBone) continue;
@@ -2071,6 +2098,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
     const motion = this.currentMotion;
+    if (preset === "three_quarter" && motion?.accessories?.some(a => a.kind === "sled")) {
+      // Look over the sled to see the hitch behind the swinging arms.
+      return fitPreset({ pos: [0.72, 0.47, -1], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     if (preset === "three_quarter" && motion?.tags?.includes("ground-locomotion")) {
       // Look down across the path so the near limbs don't hide the far contacts.
       const depth = motion.tags.includes("crab-walk") ? -0.55 : 0.4;

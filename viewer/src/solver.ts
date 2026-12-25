@@ -14,7 +14,6 @@ import type {
   MotionProp,
   MotionTeaching,
   MuscleActivation,
-  RollerTravelKey,
   SelfPinEffector,
   SelfPinMode,
   SelfPinSpec,
@@ -22,6 +21,7 @@ import type {
   SurfacePinContact,
   SurfacePinEffector,
   SurfacePinSpec,
+  TravelKey,
 } from "./registry.js";
 
 export type {
@@ -386,10 +386,11 @@ export function easeT(u: number, mode: string = "smooth"): number {
   return c * c * (3 - 2 * c);
 }
 
-export function sampleRollerTravel(track: RollerTravelKey[], time: number): number {
+export function sampleTravel(track: TravelKey[], time: number): number {
   for (let i = 1; i < track.length; i++) {
     const a = track[i - 1], b = track[i];
     if (time > b.t) continue;
+    if (a.distance_m === b.distance_m) return a.distance_m;
     const w = easeT((time - a.t) / (b.t - a.t), b.easing);
     return THREE.MathUtils.lerp(a.distance_m, b.distance_m, w);
   }
