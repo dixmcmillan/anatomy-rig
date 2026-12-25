@@ -346,6 +346,10 @@ async function init(): Promise<void> {
 
   const resetView = document.getElementById("btn-reset-view")!;
   const cameraSelect = document.getElementById("camera-select") as HTMLSelectElement;
+  function pickView(preset: CameraPreset) {
+    learn.viewPicked = true;
+    viewer.setCameraPreset(preset);
+  }
   const presetButtons = PRESETS.map((p, idx) => {
     cameraSelect.add(new Option(p.label, p.id));
     const btn = document.createElement("button");
@@ -354,12 +358,13 @@ async function init(): Promise<void> {
     btn.textContent = p.label;
     btn.title = `${p.label} (${idx + 1})`;
     btn.dataset.preset = p.id;
-    btn.addEventListener("click", () => viewer.setCameraPreset(p.id));
+    btn.addEventListener("click", () => pickView(p.id));
     cameraPresetsEl.insertBefore(btn, resetView);
     return btn;
   });
 
   resetView.addEventListener("click", () => {
+    learn.viewPicked = false;
     viewer.setCameraPreset(viewer.getCurrentMotion()?.recommended_views[0] ?? "three_quarter");
   });
   cameraSelect.add(new Option("Reset view", "reset"));
@@ -1225,6 +1230,7 @@ async function init(): Promise<void> {
         });
         renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
         movementOptions.hidden = false;
+        learn.viewPicked = false;
         if (moment) {
           viewer.pause();
           viewer.seek(moment.time);
@@ -1388,7 +1394,7 @@ async function init(): Promise<void> {
     }
     if (/^[1-6]$/.test(ev.key) && !ev.shiftKey) {
       ev.preventDefault();
-      viewer.setCameraPreset(PRESETS[Number(ev.key) - 1].id);
+      pickView(PRESETS[Number(ev.key) - 1].id);
       return;
     }
     if (isStudioMode && studio && (ev.key === "[" || ev.key === "]")) {

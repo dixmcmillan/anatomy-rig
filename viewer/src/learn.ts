@@ -11,10 +11,11 @@ export function learnSteps({ phases, duration_s, loop }: Pick<MotionEntry, "phas
   const steps: LearnStep[] = [];
   phases.forEach(({ t, label, cue, best_view }, index) => {
     const end = phases[index + 1]?.t ?? duration_s;
-    const earlier = phases.slice(0, index);
     // A loop never shows its final keyframe, which normally repeats the first one's text.
-    if (loop && index && end - t < 1e-6 && index === phases.length - 1 &&
-      (!label || earlier.some(p => p.label === label)) && (!cue || earlier.some(p => p.cue === cue))) return;
+    if (loop && index && index === phases.length - 1 && end - t < 1e-6) {
+      const earlier = phases.slice(0, index);
+      if ((!label || earlier.some(p => p.label === label)) && (!cue || earlier.some(p => p.cue === cue))) return;
+    }
     const previous = steps.at(-1);
     if (label && previous?.label === label) {
       previous.end = end;
@@ -65,7 +66,7 @@ export function mountLearn(viewer: MovementViewer) {
   let stopAt: number | null = null;
   let lastTime = 0;
   let wasPlaying = false;
-  let ownView: CameraPreset | null = null;
+  let viewPicked = false;
   let unsubscribe = () => {};
 
   const recommendedView = () => motion!.recommended_views[0] ?? "three_quarter";
@@ -73,9 +74,15 @@ export function mountLearn(viewer: MovementViewer) {
   // Leave a camera the learner has moved or picked alone until they press Reset view.
   function moveCamera(view: CameraPreset) {
     const { preset } = viewer.getCameraView();
-    if (!preset || (preset !== ownView && preset !== recommendedView())) return;
-    ownView = view;
-    if (preset !== view) viewer.setCameraPreset(view);
+    if (preset && !viewPicked && preset !== view) viewer.setCameraPreset(view);
+  }
+
+  /** Whether the focused control has scrolled away or sits behind another one. */
+  function focusHidden() {
+    const focused = document.activeElement;
+    if (!focused || !panel.contains(focused)) return false;
+    const { left, top, width, height } = focused.getBoundingClientRect();
+    return !focused.contains(document.elementFromPoint(left + width / 2, top + height / 2));
   }
 
   function playStep() {
@@ -141,10 +148,8 @@ export function mountLearn(viewer: MovementViewer) {
       const title = `Step ${page + 1} of ${steps.length}${step.label ? `: ${step.label}` : ""}`;
       heading.textContent = title;
       body.append(...step.cues.map(cue => element("p", cue)));
-      status.textContent = `${title}. ${step.cues.join(" ")}`;
     } else {
       heading.textContent = page < 0 ? "Setup" : "Finish";
-      status.textContent = "";
       if (page < 0) renderSetup();
       else renderFinish();
     }
@@ -161,6 +166,14 @@ export function mountLearn(viewer: MovementViewer) {
     });
     panel.scrollTop = panel.parentElement!.scrollTop = 0;
 
+    // Announce a step once: through the heading when focus has to move there, or else the status.
+    const moveFocus = !step || focusHidden();
+    status.textContent = step && !moveFocus ? `${heading.textContent}. ${step.cues.join(" ")}` : "";
+    if (step && moveFocus) heading.setAttribute("aria-describedby", body.id);
+    else heading.removeAttribute("aria-describedby");
+    // The button just used may be gone or out of sight.
+    if (moveFocus) heading.focus();
+
     if (step) {
       moveCamera(step.view ?? recommendedView());
       playStep();
@@ -172,8 +185,6 @@ export function mountLearn(viewer: MovementViewer) {
       viewer.seek(steps[0].start);
       moveCamera(recommendedView());
     }
-    // The button just used may be gone. The heading names the new page.
-    heading.focus();
   }
 
   function open() {
@@ -182,7 +193,6 @@ export function mountLearn(viewer: MovementViewer) {
     motion = current;
     steps = learnSteps(motion);
     wasPlaying = viewer.isPlaying();
-    ownView = viewer.getCameraView().preset;
     viewer.setLoopRange(null);
     strip.replaceChildren(...steps.map(({ label }, index) => {
       const button = element("button", label ? `${index + 1}. ${label}` : `${index + 1}`) as HTMLButtonElement;
@@ -230,5 +240,10 @@ export function mountLearn(viewer: MovementViewer) {
   next.onclick = () => show(page + 1);
   replay.onclick = togglePlay;
 
-  return { close, togglePlay, get isOpen() { return !!motion; } };
+  return {
+    close, togglePlay,
+    get isOpen() { return !!motion; },
+    /** Set when the learner picks a view, cleared by Reset view or a new movement. */
+    set viewPicked(picked: boolean) { viewPicked = picked; },
+  };
 }
