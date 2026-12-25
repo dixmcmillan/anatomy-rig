@@ -255,7 +255,7 @@ function findExclusions(query: string, entries: Entry[]) {
   // "Or using bands" continues the list, but "and use dumbbells" is a new request.
   const next = "(?:(?:a|an|any|the|my) )*";
   // A comma continues the list only when another separator or the end follows: "no bench, dumbbell row" wants the row.
-  const list = `${extra}${item}(?:(?: ,)?(?:(?: and)? (?:or|nor) ${extra}| and ${next})${item}| , ${next}${item}(?= ,| (?:or|and|nor) |$))*(?: (?:needed|required|necessary)\\b)?`;
+  const list = `${extra}${item}(?:(?: ,)?(?:(?: and)? (?:or|nor)(?: and)? ${extra}| and ${next})${item}| , ${next}${item}(?= ,| (?:or|and|nor) |$))*(?: (?:needed|required|necessary)\\b)?`;
   const negative = "no|neither|without|avoid|avoiding|exclude|excluding|except|except for|minus|not|not using|not with|not on"
     + "|(?:dont|do not|doesnt|does not|cant|cannot) (?:have|need|use|want|own|require|involve)";
   const phrases = new RegExp(`\\b(?:${negative}) ${list}|\\b${item} free\\b(?! weight)|\\b(?:bodyweight only|only bodyweight)\\b`, "g");

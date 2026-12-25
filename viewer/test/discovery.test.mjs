@@ -507,7 +507,7 @@ test("exclusions keep the rest of the request", () => {
   assert.ok(!ids(find("no bench")).includes("wrist-tenodesis-motion"));
   assert.deepEqual(ids(find("row without a bench")).sort(), without("row", "bench"));
   for (const query of ["glutes no bench or bands", "glutes, no bench, bands", "glutes without a bench and no bands",
-    "glutes, avoid using a bench or using bands", "glutes without access to a bench or to bands", "glutes no bench and/or bands"]) {
+    "glutes, avoid using a bench or using bands", "glutes without access to a bench or to bands", "glutes no bench and/or bands", "glutes no bench or/and bands"]) {
     assert.deepEqual(ids(find(query)).sort(), without("glutes", "bench", "resistance_band", "thigh_band", "toe_band"), query);
   }
   // The comma starts a new request here.
