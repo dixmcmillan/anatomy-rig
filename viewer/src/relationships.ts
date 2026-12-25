@@ -47,6 +47,7 @@ progress("hip-thrust", "bench-bridge-march", "Hold the hips up and lift one foot
 progress("hand-supported-mini-squat", "mini-squat", "Keep the shallow knee bend and free both hands.", "Hold a pole with one hand for balance.");
 progress("mini-squat", "bodyweight-squat", "Move through a deeper two-leg squat.", "Shorten the squat while keeping both feet down.");
 progress("low-two-foot-jump-to-stick", "squat-jump-to-stick", "Pause in a deeper squat before takeoff and land in a deeper bend.", "Use a shallow dip and land in a smaller bend.");
+progress("low-two-foot-jump-to-stick", "low-pogo-hops", "Rebound on both forefeet after each low hop.", "Land once and hold the bent-knee position.");
 progress("mini-squat", "single-leg-mini-squat", "Keep the shallow range and balance on one leg.", "Use two legs for the shallow squat.");
 progress("bodyweight-squat", "goblet-box-squat", "Add a weight at the chest and a box for depth.", "Remove the load and the box.");
 progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on one side of the chest.", "Remove the offset load.");
@@ -172,6 +173,7 @@ prepare("forward-step-up", "stair-ascent", "Practice rising onto one step before
 prepare("forward-step-down", "stair-descent", "Practice lowering from one step before descending with alternating feet.");
 prepare("standing-tibialis-raise", "heel-walking", "Practice lifting the forefeet before taking steps on the heels.");
 prepare("standing-calf-raise", "toe-walking", "Practice holding the heels up before stepping on the forefeet.");
+prepare("standing-calf-raise", "low-pogo-hops", "Practice lifting both heels together before adding flight.");
 prepare("forward-and-backward-weight-shift", "walking-backward", "Practice shifting onto the rear foot before stepping backward.");
 prepare("diagonal-weight-shift", "figure-eight-walking", "Practice transferring weight diagonally before linking the two turns.");
 pair("tandem-walking", "figure-eight-walking", "Compare heel-to-toe steps on a line with shorter inside steps on a curve.");

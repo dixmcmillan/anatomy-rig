@@ -241,6 +241,7 @@ export const catalog: Record<string, Classification> = {
   "long-sitting-hip-rotations": ["Hip", "Seated", "Hip rotation", "Mobility", "Rotation"],
   "low-lunge-to-half-split": ["Hip", "Half kneeling", "Lunge", "Mobility", "Yoga"],
   "low-lunge-to-twist": ["Thoracic spine", "Half kneeling", "Trunk rotation", "Mobility", "Yoga"],
+  "low-pogo-hops": ["Ankle", "Standing", "Jump", "Motor control"],
   "low-to-high-oblique-sit": ["Core", "Seated", "Ground movement", "Coordination"],
   "low-two-foot-jump-to-stick": ["Full body", "Standing", "Jump", "Motor control"],
   "lower-trunk-rotations": ["Lower back", "Supine", "Trunk rotation", "Mobility", "Rotation"],
