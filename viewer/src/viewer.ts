@@ -2257,7 +2257,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   /** Refit a named view to the current viewport, or restore a manually framed shot. */
-  public restoreCameraView(view: ReturnType<MovementViewer["getCameraView"]>): void {
+  public restoreCameraView(view: ReturnType<MovementViewer["getCameraView"]>, extendZoom = false): void {
     if (view.preset) {
       this.setCameraPreset(view.preset, true);
       return;
@@ -2269,7 +2269,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.camera.position.fromArray(view.position);
     this.controls.target.fromArray(view.target);
     // A view saved on a phone can sit farther back than this screen's preset allows.
-    this.controls.maxDistance = Math.max(this.controls.maxDistance, this.controls.getDistance());
+    if (extendZoom) this.controls.maxDistance = Math.max(this.controls.maxDistance, this.controls.getDistance());
     this.controls.update();
   }
 

@@ -500,17 +500,22 @@ test("exclusions cover every equipment name and alias", () => {
 });
 
 test("exclusions keep the rest of the request", () => {
-  const without = (query, ...gear) => entries.filter(e => !gear.some(id => e.gear.has(id)) && ids(find(query)).includes(e.motion.id));
+  const without = (query, ...gear) => find(query).results
+    .filter(({ entry }) => !gear.some(id => entry.gear.has(id))).map(({ entry }) => entry.motion.id).sort();
   assert.equal(ids(find("no bench")).length, entries.filter(e => !e.gear.has("bench")).length);
   // This bench setup used to match because "no" is inside "tenodesis".
   assert.ok(!ids(find("no bench")).includes("wrist-tenodesis-motion"));
-  assert.deepEqual(ids(find("row without a bench")).sort(), without("row", "bench").map(e => e.motion.id).sort());
+  assert.deepEqual(ids(find("row without a bench")).sort(), without("row", "bench"));
   for (const query of ["glutes no bench or bands", "glutes, no bench, bands", "glutes without a bench and no bands"]) {
-    assert.deepEqual(ids(find(query)).sort(), without("glutes", "bench", "resistance_band", "thigh_band", "toe_band").map(e => e.motion.id).sort(), query);
+    assert.deepEqual(ids(find(query)).sort(), without("glutes", "bench", "resistance_band", "thigh_band", "toe_band"), query);
   }
   // The comma starts a new request here.
   const rows = find("no bench, dumbbell row").results;
   assert.ok(rows.length && rows.every(r => r.entry.gear.has("dumbbell") && !r.entry.gear.has("bench")));
+  assert.deepEqual(ids(find("no bench and use dumbbells")).sort(), without("dumbbells", "bench"));
+  assert.deepEqual(ids(find("squat, no bench required")), ids(find("squat no bench")));
+  assert.deepEqual(ids(find("squat no equipment needed")), ids(find("squat no equipment")));
+  assert.equal(ids(find("calf foam roll no bench"))[0], ids(find("calf foam roll"))[0]);
   // These name a movement or action that search can't leave out.
   for (const query of ["no jumping", "squat no step ups"]) {
     assert.deepEqual(ids(find(query)), [], query);
@@ -549,7 +554,7 @@ test("queries without searchable English return a helpful empty result", () => {
 
 test("the timing note covers holds, and share links carry only the moment", () => {
   const held = entries.filter(e => isHeldEffort(e.motion)).map(e => e.motion.id);
-  for (const id of ["90-90-hip-pails-rails", "forearm-plank", "calf-hold-relax-at-a-wall", "bent-knee-hollow-hold"]) assert.ok(held.includes(id), id);
+  for (const id of ["90-90-hip-pails-rails", "forearm-plank", "calf-hold-relax-at-a-wall", "bent-knee-hollow-hold", "supine-quad-set"]) assert.ok(held.includes(id), id);
   for (const id of ["lift-the-sky", "bodyweight-squat"]) assert.ok(!held.includes(id), id);
 
   const custom = { preset: null, position: [1.25, 1, -2], target: [0, 0.9, 0] };

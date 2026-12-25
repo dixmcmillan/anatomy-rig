@@ -4,7 +4,7 @@ import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
 import { mountDiscovery } from "./library";
 import { Spherical, Vector3 } from "three";
 import { resolveViewerThemePalette } from "./registry";
-import { relationships, type Relation } from "./relationships";
+import type { Relation } from "./relationships";
 import { mountReviews } from "./reviews";
 import { readShare, shareUrl, type SharedMoment } from "./share";
 import { type MotionDocument } from "./solver";
@@ -88,6 +88,7 @@ async function init(): Promise<void> {
   const selectMode = bindTabs(modeViewBtn, modeStudioBtn);
   const activeMotionTitle = document.getElementById("active-motion-title")!;
   const activeMotionDifficulty = document.getElementById("active-motion-difficulty")!;
+  const movementOptions = document.getElementById("movement-options")!;
   const timingNote = document.getElementById("timing-note")!;
   const btnCopyLink = document.getElementById("btn-copy-link") as HTMLButtonElement;
   const activeMotionBadges = document.getElementById("active-motion-badges")!;
@@ -799,11 +800,7 @@ async function init(): Promise<void> {
   function renderMovementOptions(motion: MotionEntry): void {
     const focused = document.activeElement;
     for (const { label, kind, button } of relatedButtons) {
-      const links = (relationships.get(motion.id) ?? []).filter(link => link.kind === kind)
-        .flatMap(link => {
-          const entry = manifest.motions.find(m => m.id === link.id);
-          return entry ? [{ entry, reason: link.reason }] : [];
-        });
+      const links = discovery.related(motion.id, kind);
       button.hidden = !links.length;
       if (!links.length) continue;
       // Open a single match directly. List several so the learner can compare them.
@@ -1111,6 +1108,8 @@ async function init(): Promise<void> {
     const drafts = isStudioMode && studio ? studio.getCustomDrafts() : [];
     const result = discovery.find(drafts, activeMotionId, Boolean(reviewLabel));
     clearFilters.hidden = !(result.active || reviewLabel);
+    const current = viewer.getCurrentMotion();
+    if (current && !movementOptions.hidden) renderMovementOptions(current);
     const matches = isStudioMode || !reviews ? result.matches : reviews.library(result.matches);
     const customMatches = result.custom;
     const count = matches.length + customMatches.length;
@@ -1166,6 +1165,8 @@ async function init(): Promise<void> {
   function showWorkspace(studioMode: boolean): void {
     if (isStudioMode === studioMode) return;
     isStudioMode = studioMode;
+    // A Studio draft stays loaded until its baked clip replaces it.
+    movementOptions.hidden = studioMode || viewer.isDraftMode();
     studio?.setActive(studioMode);
     if (studioMode) {
       reviews?.setMotion(null);
@@ -1217,11 +1218,11 @@ async function init(): Promise<void> {
           accessoriesCount: loaded.accessories?.length,
         });
         renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
-        renderMovementOptions(loaded);
+        movementOptions.hidden = false;
         if (moment) {
           viewer.pause();
           viewer.seek(moment.time);
-          if (moment.view) viewer.restoreCameraView(moment.view);
+          if (moment.view) viewer.restoreCameraView(moment.view, true);
         }
         if (reviews) reviews.setMotion(loaded);
         else renderLibrary();

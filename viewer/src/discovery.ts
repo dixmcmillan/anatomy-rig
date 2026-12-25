@@ -144,8 +144,9 @@ export function indexMovement<T extends Movement>(motion: T) {
 }
 
 /** Holds are shortened in the clips, so their length isn't a dose to copy. */
-export function isHeldEffort({ name, category, tags = [] }: Movement) {
-  return category === "pails_rails" || tags.includes("isometric") || tags.includes("hold-relax")
+export function isHeldEffort({ id, name, category, tags = [] }: Movement) {
+  const technique = Object.hasOwn(catalog, id) ? catalog[id][4] : undefined;
+  return category === "pails_rails" || technique === "Isometric" || technique === "Hold-relax" || tags.includes("isometric")
     || /\b(hold|isometric)\b/i.test(name);
 }
 
@@ -231,7 +232,7 @@ function simplify(text: string) {
 const filler = new Set(("i im id whats what best like want need looking for to find me help show give some good a an the of my on " +
   "with using do can how could would should improve improving increase work target targeting exercises exercise train training " +
   "drills drill moves movements movement better more get getting build going walk walking downwards feel feels really very " +
-  "something please struggle struggling have having and or but just only that is are when while").split(" "));
+  "something please struggle struggling have having and or but just only use that is are when while").split(" "));
 
 // Find phrases such as "no bench or bands". Names match as whole words, so "tenodesis" is safe.
 function findExclusions(query: string, entries: Entry[]) {
@@ -251,8 +252,10 @@ function findExclusions(query: string, entries: Entry[]) {
   // "No step ups" and "no weight bearing" describe movements.
   const item = `(?:${names})(?:e?s)?\\b(?! (?:ups?|downs?|back|bearing|shifts?|transfers?)\\b)`;
   const extra = "(?:(?:a|an|any|the|my|access|to|use|using|of|need|needing|for) )*";
+  // "And use dumbbells" is a new request, so a list only continues past plain articles.
+  const next = "(?:(?:a|an|any|the|my) )*";
   // A comma continues the list only when another separator or the end follows: "no bench, dumbbell row" wants the row.
-  const list = `${extra}${item}(?:(?: ,)?(?: (?:or|and|nor))+ ${extra}${item}| , ${extra}${item}(?= ,| (?:or|and|nor) |$))*`;
+  const list = `${extra}${item}(?:(?: ,)?(?: (?:or|and|nor))+ ${next}${item}| , ${next}${item}(?= ,| (?:or|and|nor) |$))*(?: (?:needed|required|necessary)\\b)?`;
   const negative = "no|without|avoid|avoiding|exclude|excluding|except|except for|minus|not|not using|not with|not on"
     + "|(?:dont|do not|doesnt|does not|cant|cannot) (?:have|need|use|want|own|require|involve)";
   const phrases = new RegExp(`\\b(?:${negative}) ${list}|\\b${item} free\\b(?! weight)|\\b(?:bodyweight only|only bodyweight)\\b`, "g");
@@ -317,10 +320,11 @@ function interpret(query: string, entries: Entry[], related?: Related) {
   if (safety) return { blocked: true, guide: safety, kept: "" } as const;
 
   // Resolve names before expanding terms such as "stiff" or "calf".
-  const exact = !!typed && entries.some(e => e.title === typed || e.slug === typed);
-  const { rest, excluded, bodyweight, kept } = exact
+  const named = (text: string) => !!text && entries.some(e => e.title === text || e.slug === text);
+  const { rest, excluded, bodyweight, kept } = named(typed)
     ? { rest: typed, excluded: new Set<string>(), bodyweight: false, kept: "" } : findExclusions(query, entries);
   const raw = nameCalfRoll(rest);
+  const exact = named(raw);
   let text = exact ? raw : simplify(raw);
   let guide: Guide | undefined;
   const requested = relations.filter(([re]) => re.test(text)).map(([, kind]) => kind);

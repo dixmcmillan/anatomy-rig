@@ -610,7 +610,7 @@ body {
   color: var(--text);
 }
 
-#app.studio-mode .movement-options,
+.movement-options[hidden],
 .badge[hidden],
 .timing-note[hidden] {
   display: none;

@@ -132,6 +132,12 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     focusResults();
   }
 
+  /** Curated links of one type that respect the equipment left out of the search. */
+  function related(id: string, link: Relation) {
+    return search(index, kept, {}, false, { id, kind: link }).results
+      .map(({ entry, reason }) => ({ entry: entry.motion, reason }));
+  }
+
   function showRelated(id: string, link: Relation) {
     relate(id, link);
     openLibrary();
@@ -209,5 +215,5 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     index[at < 0 ? index.length : at] = indexMovement(entry);
   }
 
-  return { find, clear, showMuscle, showRelated, upsert };
+  return { find, clear, showMuscle, related, showRelated, upsert };
 }
