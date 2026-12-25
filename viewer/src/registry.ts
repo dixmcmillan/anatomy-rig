@@ -136,6 +136,13 @@ export interface AccessorySpec {
   attach: AccessoryAttach;
 }
 
+/** World-space target in Blender metres (+X left, -Y forward, +Z up). */
+export interface GazeKey {
+  t: number;
+  position_m: [number, number, number];
+  easing?: EasingMode;
+}
+
 export interface TravelKey {
   t: number;
   /** Position along the direction of travel, in metres. */
@@ -287,6 +294,7 @@ export interface MotionEntry {
   ground_contact?: GroundContactMode | string;
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
+  gaze_target?: GazeKey[];
   apparatus?: ApparatusSpec[];
   surface_pins?: SurfacePinSpec[];
   accessories?: AccessorySpec[];
@@ -413,16 +421,30 @@ export function readRollerTravel(
   if (Array.isArray(app.size_m) && app.size_m[1] !== app.size_m[2]) {
     errors.push(`${ctx}.travel: roller depth and height must be the same diameter`);
   }
-  if (!Array.isArray(app.travel) || app.travel.length < 2) {
-    errors.push(`${ctx}.travel: expected at least two keys`);
+  return readTrack(app.travel, "distance_m", duration, `${ctx}.travel`, errors) as RollerTravelKey[] | undefined;
+}
+
+export function readGazeTarget(
+  track: unknown, duration: unknown, ctx: string, errors: string[]
+): GazeKey[] | undefined {
+  if (track === undefined) return;
+  return readTrack(track, "position_m", duration, ctx, errors) as GazeKey[] | undefined;
+}
+
+function readTrack(
+  track: unknown, field: "position_m" | "distance_m", duration: unknown, ctx: string, errors: string[]
+): unknown[] | undefined {
+  const gaze = field === "position_m";
+  if (!Array.isArray(track) || track.length < (gaze ? 1 : 2)) {
+    errors.push(`${ctx}: expected at least ${gaze ? "one key" : "two keys"}`);
     return;
   }
   let prev = -1;
-  for (const [i, key] of app.travel.entries()) {
-    const where = `${ctx}.travel[${i}]`;
-    if (!isPlainObject(key) || Object.keys(key).some(k => !["t", "distance_m", "easing"].includes(k)) ||
-        !isFiniteNumber(key.distance_m)) {
-      errors.push(`${where}: expected t, finite distance_m and optional easing`);
+  for (const [i, key] of track.entries()) {
+    const where = `${ctx}[${i}]`;
+    if (!isPlainObject(key) || Object.keys(key).some(k => !["t", field, "easing"].includes(k)) ||
+        !(gaze ? isFiniteVector3(key.position_m) : isFiniteNumber(key.distance_m))) {
+      errors.push(`${where}: expected t, finite ${field} and optional easing`);
       return;
     }
     if (!isFiniteNumber(key.t) || (i === 0 && key.t !== 0) || key.t <= prev ||
@@ -436,7 +458,7 @@ export function readRollerTravel(
     }
     prev = key.t;
   }
-  return app.travel as RollerTravelKey[];
+  return track;
 }
 
 export function isMotionSlug(value: unknown): value is string {
@@ -679,6 +701,7 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
           }
         }
       }
+      readGazeTarget(motion.gaze_target, motion.duration_s, `${ctx}.gaze_target`, errors);
       const moving = new Set<string>();
       const checkMovingPins = (pins: unknown, where: string) => {
         if (Array.isArray(pins) && pins.some(p => isPlainObject(p) && typeof p.surface === "string" && moving.has(p.surface))) {

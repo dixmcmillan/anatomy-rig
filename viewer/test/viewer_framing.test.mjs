@@ -250,6 +250,63 @@ async function loadEquipmentMotion(id) {
   return viewer;
 }
 
+test("both gaze views keep the marker clear and the pupils readable after a workspace resize", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  for (const id of ["follow-a-moving-target", "keep-looking-at-a-fixed-target"]) {
+    const viewer = await loadEquipmentMotion(id);
+    const doc = JSON.parse(fs.readFileSync(new URL(`../../motions/${id}.json`, import.meta.url)));
+    const moving = doc.gaze_target.length > 1;
+    const { camera, gaze } = viewer;
+    const resize = height => {
+      Object.assign(viewer.container, { clientWidth: 390, clientHeight: height });
+      viewer.handleResize();
+      camera.updateMatrixWorld();
+    };
+    resize(459);
+    for (const mode of ["View", "Studio"]) {
+      if (mode === "Studio") {
+        viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+        const base = fs.readFileSync(new URL("base-figure.glb", assets));
+        viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+        await viewer.loadMotionDraft(doc, { preserveCamera: true });
+        assert.equal(viewer.getCameraView().preset, "three_quarter");
+        resize(306);
+      }
+      for (const preset of ["front", "three_quarter"]) {
+        viewer.setCameraPreset(preset, true);
+        camera.updateMatrixWorld();
+        const before = cameraState(viewer);
+        const project = obj => obj.getWorldPosition(new THREE.Vector3()).project(camera);
+        const sample = t => {
+          viewer.seek(t);
+          assert.deepEqual(cameraState(viewer), before);
+          const dot = project(gaze.marker);
+          assert.ok(Math.max(Math.abs(dot.x), Math.abs(dot.y), Math.abs(dot.z)) < 0.95);
+          const angle = THREE.MathUtils.radToDeg(gaze.face.quaternion.angleTo(new THREE.Quaternion()));
+          if (moving) assert.ok(angle < 0.1);
+          else {
+            assert.ok(gaze.marker.position.distanceTo(new THREE.Vector3(0, 1.6416, 0.4898)) < 1e-7);
+            if (t === 2) assert.ok(Math.abs(angle - 12) < 0.1);
+          }
+          return gaze.eyes.map(({ eye, pupil }) => {
+            const center = project(eye);
+            assert.ok(Math.hypot(center.x - dot.x, center.y - dot.y) > 0.2);
+            return (project(pupil).x - center.x) * viewer.container.clientWidth / 2;
+          });
+        };
+        const start = sample(0);
+        const peak = sample(2);
+        peak.forEach((x, i) => assert.ok((x - start[i]) * (moving ? 1 : -1) >= 3, id + " " + mode + " " + preset));
+        sample(4).forEach((x, i) => assert.ok(Math.abs(x - start[i]) < 0.01));
+        assert.deepEqual(sample(2), peak);
+      }
+    }
+    viewer.updateMotionDraft({ ...doc, gaze_target: undefined });
+    assert.equal(gaze.visible, false);
+  }
+});
+
 test("the sled follows five planted steps, parks on release and repeats on a backward seek", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

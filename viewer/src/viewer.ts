@@ -1,4 +1,5 @@
 import { Sled, sledTravel } from "./sled.js";
+import { GazeOverlay } from "./gaze.js";
 import { Examiner, examinerAt } from "./examiner.js";
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
 import { createLandmine } from "./landmine.js";
@@ -308,6 +309,8 @@ export class MovementViewer {
   private gridHelper: THREE.GridHelper | null = null;
   private gridVisible = true;
   private propGroup = new THREE.Group();
+  private head: { bone: THREE.Object3D; inverseRest: THREE.Quaternion } | null = null;
+  private gaze: GazeOverlay | null = null;
   private examiner: Examiner | null = null;
   private apparatusGroup = new THREE.Group();
   private apparatusKey = "";
@@ -787,6 +790,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private clearCurrentFigure(): void {
+    this.head = null;
     if (this.currentRoot) {
       this.scene.remove(this.currentRoot);
       this.disposeObjectSubtree(this.currentRoot);
@@ -821,6 +825,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private attachLoadedFigure(root: THREE.Object3D): void {
     this.currentRoot = root;
     this.scene.add(this.currentRoot);
+    const head = root.getObjectByName("head");
+    if (head) {
+      // Cancel the head bone's bind tilt before applying the illustrated face offsets.
+      this.head = { bone: head, inverseRest: head.getWorldQuaternion(new THREE.Quaternion()).normalize().invert() };
+    }
     this.pelvisBone = this.currentRoot.getObjectByName("pelvis") ?? null;
     this.spineLumbarBone = this.currentRoot.getObjectByName("spine_lumbar_lower") ?? null;
     this.forearmBoneL = this.currentRoot.getObjectByName("forearm_L") ?? null;
@@ -874,6 +883,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       ground_contact: motion.ground_contact ?? "both_feet",
       ...(motion.floor_pins !== undefined ? { floor_pins: motion.floor_pins } : {}),
       ...(motion.self_pins !== undefined ? { self_pins: motion.self_pins } : {}),
+      ...(motion.gaze_target && { gaze_target: motion.gaze_target }),
       ...(motion.apparatus !== undefined ? { apparatus: motion.apparatus } : {}),
       ...(motion.surface_pins !== undefined ? { surface_pins: motion.surface_pins } : {}),
       ...(motion.accessories !== undefined ? { accessories: motion.accessories } : {}),
@@ -2028,6 +2038,17 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateProps(): void {
+    const track = this.currentMotion?.gaze_target;
+    if (track?.length && this.head) {
+      if (!this.gaze) {
+        this.gaze = new GazeOverlay();
+        this.propGroup.add(this.gaze);
+      }
+      this.gaze.visible = true;
+      this.gaze.update(this.head.bone, this.head.inverseRest, track, this.getCurrentPlaybackTime());
+    } else if (this.gaze) {
+      this.gaze.visible = false;
+    }
     if (this.examiner && this.currentMotion) {
       this.examiner.visible = this.showProps;
       const time = this.getCurrentPlaybackTime();
@@ -2143,6 +2164,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.framingPoints = null;
     this.updateKneeDetail();
     if (preserveCamera) {
+      // Studio and View have different canvas sizes. Keep a named gaze view
+      // fitted through both switches, while leaving manual orbits untouched.
+      if (this.currentMotion?.gaze_target && (this.activePreset === "front" || this.activePreset === "three_quarter")) {
+        this.setCameraPreset(this.activePreset, true);
+        return;
+      }
       this.activePreset = null;
       this.targetCamPos = null;
       this.targetLookAt = null;
@@ -2180,6 +2207,14 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
     const motion = this.currentMotion;
+    const gaze = motion?.gaze_target;
+    if (gaze && (preset === "front" || preset === "three_quarter")) {
+      // Look over the marker from the front. From an angle, give the
+      // moving dot room to travel away from the face.
+      const side = gaze.some(key => key.position_m[0] > gaze[0].position_m[0]) ? -0.32 : 0.4;
+      const pos: [number, number, number] = preset === "front" ? [0, 0.23, 1] : [side, 0.15, 1];
+      return fitPreset({ pos, target: [0, 0, 0] }, camera, this.getFramingPoints(preset), 0.28);
+    }
     if (this.examiner?.balance && preset === "front") {
       return fitPreset({ pos: [0.31, 0.46, 1], target: [0, 0, 0] },
         camera, this.getFramingPoints(preset), this.controls.minDistance);
@@ -2335,7 +2370,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const motion = this.currentMotion;
     const closeUp = this.examiner?.balance ? "top" : motion.tags?.includes("ankle-detail") ? "side_right" :
       motion.recommended_views[thighCuffSide(motion) || tractionDetail(motion) ? 1 : 0];
-    return preset === closeUp && this.framingPoints.detail
+    const detailView = motion.gaze_target ? preset === "front" || preset === "three_quarter" : preset === closeUp;
+    return detailView && this.framingPoints.detail
       ? this.framingPoints.detail : this.framingPoints.full;
   }
 
@@ -2350,7 +2386,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const cuff = thighCuffSide(motion);
     const region = cuff && motion.recommended_views[1] === "back" ? "(thigh|shin|hindfoot|toe)" : "thigh";
     const traction = tractionDetail(motion);
-    const bones = this.examiner?.balance ? /^(hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
+    const bones = motion.gaze_target ? /^head$/ :
+      this.examiner?.balance ? /^(hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
       traction ? traction.bones : ankles ? /^(shin|hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
       cuff ? new RegExp(`^${region}.*_${cuff}$`) :
       tags?.includes("torso-detail") ? /^spine_(lumbar_upper|thoracic_lower)$/ :
@@ -2373,10 +2410,17 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     for (let i = 0; i <= intervals; i++) times.add(duration_s * i / intervals);
     const previousTime = this.action?.time ?? this.draftTime;
     const points: number[] = [];
+    // The target can reverse independently between two pose samples. Include
+    // its extremes without solving the entire body for every target key.
+    for (const { position_m: [x, y, z] } of motion.gaze_target ?? []) {
+      points.push(x, z, -y);
+      detail?.points.push(x, z, -y);
+    }
     try {
       for (const time of times) {
         this.applyPoseSilent(time, false);
         collectPosePoints(root, points, detail);
+        if (detail && this.gaze?.visible) collectPosePoints(this.gaze, detail.points);
         if (this.showProps) {
           collectPosePoints(this.propGroup, points);
           if ((includeAnchor || cuff || traction?.includeProps) && detail) collectPosePoints(this.accessoryGroup, detail.points);
@@ -2430,7 +2474,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public setCameraPreset(preset: CameraPreset, immediate = prefersReducedMotion()): void {
     if (!CAMERA_PRESETS[preset]) return;
     const tags = this.currentMotion?.tags;
-    const allowCloseUp = tags?.some(tag =>
+    const allowCloseUp = this.currentMotion?.gaze_target || tags?.some(tag =>
       ["wrist-traction", "shoulder-traction", "right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail", "ankle-detail", "torso-detail"].includes(tag)
     );
     this.controls.minDistance = allowCloseUp ? 0.28 : DEFAULT_MIN_DISTANCE;

@@ -359,6 +359,7 @@ pair("march-with-opposite-arm-swing", "straight-leg-march", "Keep the opposite a
 pair("straight-leg-march", "a-skip", "Compare a straight leg swing with a high knee drive and a forward hop.");
 pair("unloaded-step-and-hold", "lateral-step-to-single-leg-stick", "Compare standing tall after a forward step with staying low after a sideways step.");
 pair("two-leg-snap-down-to-stick", "lateral-step-to-single-leg-stick", "Compare stopping on both feet with braking on one leg after a sideways step.");
+pair("follow-a-moving-target", "keep-looking-at-a-fixed-target", "Compare the eyes following a moving dot with the head turning while the dot stays still.");
 pair("abdominal-excursion", "lateral-rib-expansion", "Compare the abdomen moving forward in profile with the lower ribs widening from the front.");
 pair("staggered-stance-trunk-turns", "pelvis-and-trunk-counter-rotation", "Compare turning the ribs alone with turning the hips and ribs in opposite directions.");
 pair("standing-calf-raise", "standing-tibialis-raise", "Alternate lifting the heels and the forefeet.");

@@ -3,6 +3,16 @@
   "title": "Anatomy Rig Semantic Movement",
   "type": "object",
   "$defs": {
+    "gazeKey": {
+      "type": "object",
+      "required": ["t", "position_m"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "number", "minimum": 0 },
+        "position_m": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "easing": { "enum": ["smooth", "linear", "ease_in", "ease_out"], "default": "smooth" }
+      }
+    },
     "apparatus": {
       "type": "object",
       "required": ["id", "kind"],
@@ -215,6 +225,13 @@
     "self_pins": {
       "type": "array",
       "items": { "$ref": "#/$defs/selfPin" }
+    },
+    "gaze_target": {
+      "description": "World positions in Blender metres (+X left, -Y forward, +Z up). Start at zero and increase time through at most duration_s. A single point stays fixed.",
+      "type": "array",
+      "minItems": 1,
+      "prefixItems": [{ "properties": { "t": { "const": 0 } }, "$ref": "#/$defs/gazeKey" }],
+      "items": { "$ref": "#/$defs/gazeKey" }
     },
     "apparatus": {
       "type": "array",

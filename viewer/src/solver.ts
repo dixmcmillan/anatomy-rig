@@ -9,6 +9,7 @@ import type {
   CameraPreset,
   EasingMode,
   FloorPinId,
+  GazeKey,
   GroundContactMode,
   MotionCategory,
   MotionDifficulty,
@@ -154,6 +155,7 @@ export interface MotionDocument {
   ground_contact?: GroundContactMode;
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
+  gaze_target?: GazeKey[];
   apparatus?: ApparatusSpec[];
   surface_pins?: SurfacePinSpec[];
   accessories?: AccessorySpec[];
