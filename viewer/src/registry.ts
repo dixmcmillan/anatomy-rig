@@ -40,9 +40,8 @@ export const MOTION_DIFFICULTIES: readonly MotionDifficulty[] = [
   "advanced",
 ] as const;
 
-export type MotionProp = "none" | "barbell" | "trx";
-
-export const MOTION_PROPS: readonly MotionProp[] = ["none", "barbell", "trx"] as const;
+export const MOTION_PROPS = ["none", "barbell", "trx", "landmine"] as const;
+export type MotionProp = typeof MOTION_PROPS[number];
 
 export type GroundContactMode =
   | "none"

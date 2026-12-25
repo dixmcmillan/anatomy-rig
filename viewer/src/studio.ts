@@ -1,4 +1,4 @@
-import { ACCESSORY_VALID_ATTACHES, isCameraPreset, readRollerTravel, requiresBandPole, teachingHash, validateTeaching } from "./registry.js";
+import { ACCESSORY_VALID_ATTACHES, MOTION_PROPS, isCameraPreset, readRollerTravel, requiresBandPole, teachingHash, validateTeaching } from "./registry.js";
 import { bindTabs } from "./tabs";
 import {
   easeT,
@@ -709,6 +709,10 @@ function uniqueApparatusId(kind: ApparatusKind, existing: ApparatusSpec[]): stri
   return `${kind}_${idx}`;
 }
 
+function isKneePad(item: ApparatusSpec): boolean {
+  return item.kind === "box" && item.id === "knee_pad";
+}
+
 export function normalizeApparatusList(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
   if (list === undefined) return undefined;
   return list.map((item) => {
@@ -724,10 +728,13 @@ export function normalizeApparatusList(list?: ApparatusSpec[]): ApparatusSpec[] 
       ];
     }
     if (item.size_m) {
+      // Preserve the 18.85 mm support through a Studio round trip.
+      const pad = isKneePad(item);
+      const min = pad ? 0.001 : 0.02;
       out.size_m = [
-        roundNum(Math.max(0.02, item.size_m[0]), 4),
-        roundNum(Math.max(0.02, item.size_m[1]), 4),
-        roundNum(Math.max(0.02, item.size_m[2]), 4),
+        roundNum(Math.max(min, item.size_m[0]), 4),
+        roundNum(Math.max(min, item.size_m[1]), 4),
+        roundNum(Math.max(min, item.size_m[2]), pad ? 5 : 4),
       ];
     }
     if (item.yaw_deg !== undefined) {
@@ -913,7 +920,7 @@ const VALID_CATEGORIES = new Set<MotionCategory>([
 ]);
 
 const VALID_DIFFICULTIES = new Set<MotionDifficulty>(["foundational", "intermediate", "advanced"]);
-const VALID_PROPS = new Set<MotionProp>(["none", "barbell", "trx"]);
+const VALID_PROPS = new Set<MotionProp>(MOTION_PROPS);
 const VALID_EASINGS = new Set<EasingMode>(["smooth", "linear", "ease_in", "ease_out"]);
 const VALID_VIEWS = new Set<CameraPreset>([
   "three_quarter",
@@ -5385,7 +5392,8 @@ export class MotionStudio {
         return [row, inputs as [HTMLInputElement, HTMLInputElement, HTMLInputElement]];
       };
 
-      const [posRow, posInputs] = mkTripletRow("Pos", ["X", "Y", "Z"], -4, 4, "0.01", (axIdx, val) => {
+      const pad = isKneePad(app);
+      const [posRow, posInputs] = mkTripletRow("Pos", ["X", "Y", "Z"], -4, 4, pad ? "0.0001" : "0.01", (axIdx, val) => {
         const curDoc = this.activeDraft;
         const item = curDoc?.apparatus?.[index];
         if (!curDoc || !item) return;
@@ -5397,14 +5405,14 @@ export class MotionStudio {
         this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
       });
 
-      const [sizeRow, sizeInputs] = mkTripletRow("Size", ["W", "D", "H"], 0.02, 5, "0.01", (axIdx, val) => {
+      const [sizeRow, sizeInputs] = mkTripletRow("Size", ["W", "D", "H"], pad ? 0.001 : 0.02, 5, pad ? "0.00001" : "0.01", (axIdx, val) => {
         const curDoc = this.activeDraft;
         const item = curDoc?.apparatus?.[index];
         if (!curDoc || !item) return;
         const defs = APPARATUS_SOLVER_DEFAULTS[item.kind];
         const baseSz = item.size_m ?? defs.size_m;
         const nextSz: [number, number, number] = [baseSz[0], baseSz[1], baseSz[2]];
-        nextSz[axIdx] = roundNum(val, 4);
+        nextSz[axIdx] = roundNum(val, pad && axIdx === 2 ? 5 : 4);
         if (item.travel && axIdx !== 0) nextSz[1] = nextSz[2] = nextSz[axIdx];
         item.size_m = nextSz;
         this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
@@ -5494,14 +5502,15 @@ export class MotionStudio {
       const defs = APPARATUS_SOLVER_DEFAULTS[app.kind];
       const pos = app.position_m ?? defs.position_m;
       const sz = app.size_m ?? defs.size_m;
+      const pad = isKneePad(app);
       if (document.activeElement !== ref.idInput) ref.idInput.value = app.id;
       if (document.activeElement !== ref.kindSelect) ref.kindSelect.value = app.kind;
       for (let i = 0; i < 3; i++) {
         if (document.activeElement !== ref.posInputs[i]) {
-          ref.posInputs[i].value = roundNum(pos[i], 3).toFixed(2);
+          ref.posInputs[i].value = pad ? String(pos[i]) : roundNum(pos[i], 3).toFixed(2);
         }
         if (document.activeElement !== ref.sizeInputs[i]) {
-          ref.sizeInputs[i].value = roundNum(sz[i], 3).toFixed(2);
+          ref.sizeInputs[i].value = pad ? String(sz[i]) : roundNum(sz[i], 3).toFixed(2);
         }
       }
       if (document.activeElement !== ref.yawInput) {

@@ -246,7 +246,7 @@ def _verify_manifest_and_glbs(dist_dir: Path, motions_dir: Path, rig_schema: dic
         assert entry.get("difficulty") in {"foundational", "intermediate", "advanced"}, (
             f"{slug}: invalid difficulty {entry.get('difficulty')!r}"
         )
-        assert entry.get("prop") in {None, "none", "barbell", "trx"}, (
+        assert entry.get("prop") in {None, "none", "barbell", "trx", "landmine"}, (
             f"{slug}: invalid prop {entry.get('prop')!r}"
         )
         glb_json = _read_glb_json(glb_path)

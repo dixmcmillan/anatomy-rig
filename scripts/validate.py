@@ -183,7 +183,7 @@ SAME_ARM_FORBIDDEN_TARGETS = {
 }
 VALID_CATEGORIES = {"strength", "cars", "pails_rails", "mobility", "locomotion", "articulation"}
 VALID_DIFFICULTIES = {"foundational", "intermediate", "advanced"}
-VALID_PROPS = {"none", "barbell", "trx"}
+VALID_PROPS = {"none", "barbell", "trx", "landmine"}
 VALID_EASINGS = {"smooth", "linear", "ease_in", "ease_out"}
 VALID_VIEWS = ("three_quarter", "front", "side_right", "side_left", "back", "top")
 VALID_TEACHING_KEYS = {

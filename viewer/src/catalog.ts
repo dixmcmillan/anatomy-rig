@@ -178,6 +178,7 @@ export const catalog: Record<string, Classification> = {
   "half-kneeling-hamstring-curl": ["Knee", "Half kneeling", "Knee bend & extend", "Strength"],
   "half-kneeling-hip-extension-pails-rails": ["Hip", "Half kneeling", "Hip flexion & extension", "Mobility", "PAILs / RAILs"],
   "half-kneeling-hip-flexor-anterior-pull": ["Hip", "Half kneeling", "Hip flexion & extension", "Mobility", "Directional hip mobilization"],
+  "half-kneeling-landmine-press": ["Shoulder", "Half kneeling", "Push", "Strength"],
   "half-kneeling-lateral-hip-distraction": ["Hip", "Half kneeling", "Hip flexion & extension", "Mobility", "Lateral hip distraction"],
   "half-kneeling-pole-shoulder-opener": ["Shoulder", "Half kneeling", "Reach overhead", "Mobility", "Stretch"],
   "half-kneeling-side-bend": ["Core", "Half kneeling", "Side bend", "Strength"],

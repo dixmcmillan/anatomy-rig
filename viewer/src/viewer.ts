@@ -1,5 +1,6 @@
 import { Sled, sledTravel } from "./sled.js";
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
+import { createLandmine } from "./landmine.js";
 import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, updateFoamRoller, updateToePressArrow, updateTrainingProp } from "./training-props.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -300,6 +301,7 @@ export class MovementViewer {
   private sledTrack: ReturnType<typeof sledTravel> = [];
   private accessoryBindings: AccessoryBinding[] = [];
   private barbellGroup: THREE.Group | null = null;
+  private landmine?: ReturnType<typeof createLandmine>;
   private barbellPlates!: THREE.Group;
   private trxAnchorBeam: THREE.Mesh | null = null;
   private trxGroup: THREE.Group | null = null;
@@ -1236,10 +1238,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           box.castShadow = true;
           box.receiveShadow = true;
           grp.add(box);
-          for (const xSign of [-1, 1]) {
-            const trim = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.026, d * 0.32), steelDarkMat);
-            trim.position.set(xSign * (w * 0.5 + 0.002), h * 0.78, 0);
-            grp.add(trim);
+          if (item.id !== "knee_pad") {
+            for (const xSign of [-1, 1]) {
+              const trim = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.026, d * 0.32), steelDarkMat);
+              trim.position.set(xSign * (w * 0.5 + 0.002), h * 0.78, 0);
+              grp.add(trim);
+            }
           }
         } else if (item.kind === "wall") {
           const panelGeo = new THREE.BoxGeometry(w, h, d);
@@ -1941,11 +1945,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private getPalmGripCenter(side: "L" | "R"): THREE.Vector3 {
     const tags = this.currentMotion?.tags;
-    if (this.currentMotion?.prop === "barbell" && tags?.includes("barbell-grip")) {
+    const prop = this.currentMotion?.prop;
+    if (prop === "landmine" || (prop === "barbell" && tags?.includes("barbell-grip"))) {
       const hand = this.getHandBasis(side);
       if (hand) {
         // Center the shaft inside the curled fingers. An open front rack supports it farther up the fingers.
-        const rack = tags.includes("front-rack");
+        const rack = prop === "barbell" && tags?.includes("front-rack");
         return hand.palmCenter
           .addScaledVector(hand.palmNormal, rack ? 0.019 : 0.008)
           .addScaledVector(hand.fingerDir, rack ? 0.031 : 0.006);
@@ -1991,7 +1996,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
     this.updateAccessories();
     const propKind: MotionProp = this.currentMotion?.prop ?? "none";
-    const visible = this.showProps && propKind !== "none" && !!this.currentRoot && !!this.handBoneL && !!this.handBoneR;
+    if (this.landmine) this.landmine.station.visible = false;
+    if (propKind === "landmine" && this.showProps && this.currentRoot && this.handBoneR) {
+      if (!this.landmine) {
+        this.landmine = createLandmine();
+        this.propGroup.add(this.landmine.station);
+      }
+      const { station, arm } = this.landmine;
+      const axis = this.getPalmGripCenter("R").sub(station.position);
+      arm.quaternion.setFromUnitVectors(Y_AXIS, axis.normalize());
+      station.visible = true;
+    }
+    const visible = this.showProps && (propKind === "barbell" || propKind === "trx") &&
+      !!this.currentRoot && !!this.handBoneL && !!this.handBoneR;
     if (!visible) {
       if (this.barbellGroup) this.barbellGroup.visible = false;
       if (this.trxGroup) this.trxGroup.visible = false;
@@ -2101,6 +2118,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (preset === "three_quarter" && motion?.accessories?.some(a => a.kind === "sled")) {
       // Look over the sled to see the hitch behind the swinging arms.
       return fitPreset({ pos: [0.72, 0.47, -1], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
+    if (motion?.prop === "landmine" && preset === "side_right") {
+      // Look slightly forward from behind the shoulder to separate the grip from the face.
+      return fitPreset({ pos: [-1, 0.22, -0.32], target: [0, 0, 0] },
         camera, this.getFramingPoints(preset), this.controls.minDistance);
     }
     if (preset === "three_quarter" && motion?.tags?.includes("ground-locomotion")) {

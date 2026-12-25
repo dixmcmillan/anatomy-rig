@@ -86,7 +86,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - Use `right-hand-detail` or `right-foot-detail` to frame the moving right hand or foot across the full clip, including raised positions. The first recommended angle shows the close-up. Include a second angle for the full setup.
   - In **Studio** mode, configure accessories under **Accessories (Motion)** inside *Pelvis & Stance / Ground* and toggle scene props with the topbar **Props** button (`P`).
 - **Library taxonomy & optional props**:
-  - Tag each motion with `"category"` (`strength`, `cars`, `pails_rails`, `mobility`, `locomotion`, `articulation`), `"equipment"` (`bodyweight`, `barbell`, `trx`, `floor`, etc.), `"focus"` (`hip`, `shoulder`, `thoracic_spine`, `knee`, `ankle_foot`, `hand_wrist`, `core`, `posterior_chain`, `upper_push`, `upper_pull`, `full_body`), `"difficulty"` (`foundational`, `intermediate`, `advanced`), `"tags"`, and optional `"prop"` (`"none"`, `"barbell"`, `"trx"`).
+  - Tag each motion with `"category"` (`strength`, `cars`, `pails_rails`, `mobility`, `locomotion`, `articulation`), `"equipment"` (`bodyweight`, `barbell`, `trx`, `floor`, etc.), `"focus"` (`hip`, `shoulder`, `thoracic_spine`, `knee`, `ankle_foot`, `hand_wrist`, `core`, `posterior_chain`, `upper_push`, `upper_pull`, `full_body`), `"difficulty"` (`foundational`, `intermediate`, `advanced`), `"tags"`, and optional `"prop"` (`"none"`, `"barbell"`, `"trx"`, `"landmine"`).
 - **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump. Repeat the first keyframe's label and cue there too (see [Cue timing](#cue-timing)).
 - **Muscle highlights**: list `primary` (high intensity) and `secondary` (moderate intensity) muscle-zone IDs on the movement (`muscles`) and per keyframe (`active_muscles`) so the viewer highlights prime movers dynamically.
 
@@ -256,6 +256,14 @@ For `directional-hip-mobilization`, use `three_quarter` first and the cuff-side 
 For `"prop": "barbell"`, the viewer draws a 28 mm shaft between the two grip points. Use the `barbell-grip` tag for the closed grip in the [bench press](../motions/barbell-bench-press.json) and [high-bar squat](../motions/barbell-back-squat.json). Add `front-rack` for the [front squat](../motions/barbell-front-squat.json) to move the shaft toward the fingers of the open hand. The tags apply for the whole motion. Keep the grip width steady and check both shoulders through the turn at the bottom.
 
 The default plates are 390 mm across. The [conventional deadlift](../motions/conventional-barbell-deadlift.json) uses `full-size-plates` for 450 mm plates. At rest the grip line must be level and 225 mm above the floor. Check the return as well as the initial pull. The viewer follows the hands without solving collisions or animating a rack or handoff.
+
+### Half-kneeling landmine press
+
+Choose **landmine** under **Motion Metadata → Prop** in Studio. The viewer aims a rigid arm from a fixed pivot at `[-0.377147, -1.975065, 0.1]` m in Blender coordinates toward the closed right hand. The 28 mm handle is centered 2 m from the pivot. A 390 × 34 mm plate sits 350 mm closer to the pivot. The manifest selects the prop in View. The GLB alone contains the figure animation.
+
+In the [press](../motions/half-kneeling-landmine-press.json), `left_foot` grounds the stance. Keep the right knee over the 18.85 mm support, a `box` named `knee_pad`. Keep the [bench press](../motions/barbell-bench-press.json) finger angles and fit shoulder flexion, pronation and wrist deviation at 12 Hz with linear interpolation. Hold from 2 to 4 seconds and reverse the keys. The arm never stretches to reach an edited pose.
+
+Use **Right Side** for the arc and **3/4 View** for the hand and plate. After `make build viewer-lib`, run `cd viewer && node --test test/landmine.test.mjs` to check the [R6 fit](research/r6-equipment.md#half-kneeling-landmine-press) at 48 Hz on both paths.
 
 ## Clinical Sign Reference
 
