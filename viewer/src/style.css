@@ -648,8 +648,8 @@ body {
   flex-direction: column;
   gap: 8px;
   overflow: auto;
-  /* Keep a focused step button clear of the sticky controls. */
-  scroll-padding-bottom: 5rem;
+  /* Keep a focused step button clear of the controls while they are sticky. */
+  scroll-padding-bottom: clamp(0px, (100% - 10rem) * 9, 5rem);
   padding: 10px 16px 0;
   background: var(--panel);
   border-top: 1px solid var(--panel-border);
@@ -702,7 +702,8 @@ body {
 
 .learn-controls {
   position: sticky;
-  bottom: 0;
+  /* Large text can make these as tall as the panel. Below 10rem of panel, let them scroll with the rest. */
+  bottom: min(0px, (100% - 10rem) * 9);
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
