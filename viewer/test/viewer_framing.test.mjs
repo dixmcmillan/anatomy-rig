@@ -166,6 +166,7 @@ test("public seated, prone, standing and overhead poses fit phone and wide views
   const { motions } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   for (const [id, secondView] of [
     ["30-second-chair-stand", "side_right"],
+    ["timed-up-and-go", "three_quarter"],
     ["90-90-hip-pails-rails", "front"],
     ["push-up", "three_quarter"],
     ["bodyweight-squat", "side_right"],
