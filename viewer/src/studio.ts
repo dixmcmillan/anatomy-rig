@@ -996,7 +996,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
     primary: [...(entry.muscles?.primary ?? [])],
     secondary: [...(entry.muscles?.secondary ?? [])],
   };
-  return {
+  const doc: MotionDocument = {
     id: entry.id,
     name: entry.name,
     description: entry.description ?? "",
@@ -1041,6 +1041,8 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
           },
     })),
   };
+  reopenStaleReview(doc);
+  return doc;
 }
 
 /** A held pose. Both ends share their text because a loop never shows the final keyframe. */

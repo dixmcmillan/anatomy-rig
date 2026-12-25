@@ -206,6 +206,10 @@ TIMING_WARNING_TYPES = {
 def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> list[str]:
     if not isinstance(motion, dict):
         return [f"{label}: root JSON value must be an object"]
+    try:
+        json.dumps(motion, ensure_ascii=False).encode("utf-8")
+    except UnicodeEncodeError:
+        return [f"{label}: text contains half of a surrogate pair, which is not valid Unicode"]
 
     errors: list[str] = []
     dofs_spec = rig.get("dofs", {})
@@ -686,7 +690,7 @@ def reviewed_text_hash(motion: dict) -> str:
     steps = [[kf.get("label", ""), kf.get("cue", "")] for kf in motion["keyframes"]]
     covered = [motion.get("description", ""), steps, teaching]
     text = json.dumps(covered, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-    return f"{zlib.crc32(text.encode('utf-8', 'surrogatepass')):08x}"
+    return f"{zlib.crc32(text.encode('utf-8')):08x}"
 
 
 def check_teaching(teaching: object, label: str) -> list[str]:
@@ -697,7 +701,8 @@ def check_teaching(teaching: object, label: str) -> list[str]:
     errors: list[str] = []
 
     def is_text(val: object) -> bool:
-        return isinstance(val, str) and bool(val.strip())
+        # The viewer also counts a byte order mark as blank.
+        return isinstance(val, str) and bool(val.replace("\ufeff", "").strip())
 
     extra_keys = set(teaching) - VALID_TEACHING_KEYS
     if extra_keys:
@@ -778,8 +783,9 @@ def mark_reviewed(path: Path, rig: dict) -> int:
     if not path.is_file():
         print(f"No such motion: {path.stem}")
         return 1
+    source = path.read_text(encoding="utf-8")
     try:
-        motion = json.loads(path.read_text(encoding="utf-8"))
+        motion = json.loads(source)
     except json.JSONDecodeError as exc:
         print(f"{path.name}: invalid JSON ({exc})")
         return 1
@@ -800,6 +806,9 @@ def mark_reviewed(path: Path, rig: dict) -> int:
     print(f"\n{json.dumps(content, indent=2, ensure_ascii=False)}\n")
     if input("Mark this text as reviewed? [y/N] ").strip().lower() != "y":
         print("Left unchanged.")
+        return 1
+    if path.read_text(encoding="utf-8") != source:
+        print(f"{path.name} changed while you were reading. Run the review again.")
         return 1
     motion["teaching"] = {"status": "reviewed", "reviewed_hash": reviewed_text_hash(motion), **content}
     path.write_text(json.dumps(motion, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

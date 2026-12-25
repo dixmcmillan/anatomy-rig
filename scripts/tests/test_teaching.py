@@ -85,7 +85,7 @@ class TeachingTests(unittest.TestCase):
 
     def test_bad_teaching_and_views_are_rejected(self) -> None:
         for change in (
-            {"status": "done"}, {"status": None}, {"setup": " "}, {"watch_for": "Elbows"}, {"mistakes": [{"mistake": "Swinging"}]},
+            {"status": "done"}, {"status": None}, {"setup": " "}, {"setup": "\ufeff"}, {"setup": "\ud800"}, {"watch_for": "Elbows"}, {"mistakes": [{"mistake": "Swinging"}]},
             {"tips": "Go slow"}, {"reviewed_hash": "0" * 8}, {"status": "reviewed"},
         ):
             with self.subTest(change):
@@ -103,6 +103,20 @@ class TeachingTests(unittest.TestCase):
             for text in ("{", "[]"):
                 path.write_text(text, encoding="utf-8")
                 self.assertEqual(validate.mark_reviewed(path, RIG), 1)
+
+    def test_mark_reviewed_keeps_a_save_made_during_review(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
+            path = Path(tmp) / "test-curl.json"
+            path.write_text(json.dumps(self.doc), encoding="utf-8")
+            saved = json.dumps({**self.doc, "fps": 24})
+
+            def save_then_confirm(_prompt: str) -> str:
+                path.write_text(saved, encoding="utf-8")
+                return "y"
+
+            with mock.patch("builtins.input", side_effect=save_then_confirm):
+                self.assertEqual(validate.mark_reviewed(path, RIG), 1)
+            self.assertEqual(path.read_text(encoding="utf-8"), saved)
 
     def test_mark_reviewed_covers_the_text_only(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

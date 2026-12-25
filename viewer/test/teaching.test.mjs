@@ -58,6 +58,7 @@ test("Studio keeps teaching and best_view, and the review still holds after expo
   const stale = studio.validateImportedMotion(JSON.parse(studio.serializeMotionDocument(draft)), rig);
   assert.equal(stale.motion.teaching.status, "draft");
   assert.equal(stale.warnings.length, 1);
+  assert.equal(studio.entryToMotionDocument({ ...draft, phases: draft.keyframes }).teaching.status, "draft");
   assert.equal(studio.reopenStaleReview(draft), true);
   assert.equal(check(draft).ok, true);
   assert.equal(imported.motion.teaching.status, "reviewed");
