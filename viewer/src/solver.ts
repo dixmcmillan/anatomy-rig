@@ -12,6 +12,7 @@ import type {
   MotionCategory,
   MotionDifficulty,
   MotionProp,
+  MotionTeaching,
   MuscleActivation,
   RollerTravelKey,
   SelfPinEffector,
@@ -129,6 +130,7 @@ export interface MotionKeyframe {
   t: number;
   label?: string;
   cue?: string;
+  best_view?: CameraPreset;
   easing?: EasingMode;
   heading_deg?: number;
   pelvis_offset_m?: [number, number, number];
@@ -160,6 +162,7 @@ export interface MotionDocument {
   prop?: MotionProp;
   recommended_views?: CameraPreset[];
   muscles?: MuscleActivation;
+  teaching?: MotionTeaching;
   keyframes: MotionKeyframe[];
 }
 

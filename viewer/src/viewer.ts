@@ -859,10 +859,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       prop: motion.prop ?? "none",
       recommended_views: motion.recommended_views ?? ["three_quarter", "side_right", "front"],
       muscles: defaultMuscles,
+      ...(motion.teaching !== undefined ? { teaching: motion.teaching } : {}),
       phases: motion.keyframes.map((kf) => ({
         t: kf.t,
         label: kf.label ?? "",
         cue: kf.cue ?? "",
+        ...(kf.best_view !== undefined ? { best_view: kf.best_view } : {}),
         ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
         ...(kf.heading_deg !== undefined ? { heading_deg: kf.heading_deg } : {}),
         ...(kf.pelvis_offset_m !== undefined ? { pelvis_offset_m: kf.pelvis_offset_m } : {}),

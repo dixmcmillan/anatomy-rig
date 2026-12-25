@@ -231,10 +231,29 @@ export interface MuscleActivation {
   secondary: string[];
 }
 
+export interface TeachingMistake {
+  mistake: string;
+  fix: string;
+}
+
+/** Optional teaching text. `reviewed_hash` is written by `scripts/validate.py --mark-reviewed`. */
+export interface MotionTeaching {
+  status: "draft" | "reviewed";
+  reviewed_hash?: string;
+  setup?: string;
+  watch_for?: string[];
+  mistakes?: TeachingMistake[];
+  other_side?: string;
+  support?: string;
+  substitutes?: string[];
+}
+
 export interface MotionPhase {
   t: number;
   label: string;
   cue: string;
+  /** Best camera view for the step that starts here. */
+  best_view?: CameraPreset;
   easing?: EasingMode;
   heading_deg?: number;
   pelvis_offset_m?: [number, number, number];
@@ -267,6 +286,7 @@ export interface MotionEntry {
   prop?: MotionProp;
   recommended_views: CameraPreset[];
   muscles: MuscleActivation;
+  teaching?: MotionTeaching;
   phases: MotionPhase[];
 }
 
@@ -464,6 +484,72 @@ function validateMuscleActivation(
   }
 }
 
+/**
+ * Short hash of the text a teaching review covers. It must match reviewed_text_hash in scripts/validate.py:
+ * CRC-32 over compact JSON with sorted keys.
+ */
+export function teachingHash(
+  teaching: MotionTeaching, description: string, steps: ReadonlyArray<{ label?: string; cue?: string }>
+): string {
+  const { mistakes, other_side, setup, substitutes, support, watch_for } = teaching;
+  const text = JSON.stringify([
+    description,
+    steps.map((step) => [step.label ?? "", step.cue ?? ""]),
+    { mistakes: mistakes?.map(({ fix, mistake }) => ({ fix, mistake })), other_side, setup, substitutes, support, watch_for },
+  ]);
+  let crc = 0xffffffff;
+  for (const byte of new TextEncoder().encode(text)) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  return ((crc ^ 0xffffffff) >>> 0).toString(16).padStart(8, "0");
+}
+
+const TEACHING_KEYS = ["status", "reviewed_hash", "setup", "watch_for", "mistakes", "other_side", "support", "substitutes"];
+
+/** `strict` rejects unknown keys while authoring. Published viewers ignore them so later fields stay compatible. */
+export function validateTeaching(raw: unknown, ctx: string, errors: string[], strict = false): raw is MotionTeaching {
+  if (!isPlainObject(raw)) {
+    errors.push(`${ctx}: must be an object`);
+    return false;
+  }
+  const before = errors.length;
+  if (raw.status !== "draft" && raw.status !== "reviewed") {
+    errors.push(`${ctx}.status: must be 'draft' or 'reviewed'`);
+  }
+  if (raw.status === "reviewed" && !(typeof raw.reviewed_hash === "string" && /^[0-9a-f]{8}$/.test(raw.reviewed_hash))) {
+    errors.push(`${ctx}.reviewed_hash: must be 8 hex characters when reviewed`);
+  }
+  if (raw.status === "draft" && raw.reviewed_hash !== undefined) {
+    errors.push(`${ctx}.reviewed_hash: must be absent from a draft`);
+  }
+  for (const key of ["setup", "other_side", "support"] as const) {
+    if (raw[key] !== undefined && !isNonEmptyString(raw[key])) {
+      errors.push(`${ctx}.${key}: must be a non-empty string`);
+    }
+  }
+  for (const key of ["watch_for", "substitutes"] as const) {
+    const list = raw[key];
+    if (list !== undefined && !(Array.isArray(list) && list.every(isNonEmptyString))) {
+      errors.push(`${ctx}.${key}: must be an array of non-empty strings`);
+    }
+  }
+  const mistakes = raw.mistakes;
+  if (mistakes !== undefined && !(Array.isArray(mistakes) &&
+    mistakes.every((m) => isPlainObject(m) && isNonEmptyString(m.mistake) && isNonEmptyString(m.fix)))) {
+    errors.push(`${ctx}.mistakes: must be an array of { mistake, fix } strings`);
+  }
+  if (strict) {
+    const unknown = Object.keys(raw).filter((key) => !TEACHING_KEYS.includes(key));
+    if (Array.isArray(mistakes)) {
+      unknown.push(...mistakes.flatMap((m) => (isPlainObject(m) ? Object.keys(m) : []))
+        .filter((key) => key !== "mistake" && key !== "fix").map((key) => `mistakes.${key}`));
+    }
+    if (unknown.length > 0) errors.push(`${ctx}: unknown property ${unknown.join(", ")}`);
+  }
+  return errors.length === before;
+}
+
 export type ManifestValidationResult =
   | { ok: true; manifest: MotionManifest }
   | { ok: false; errors: string[] };
@@ -640,6 +726,10 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
 
       validateMuscleActivation(motion.muscles, `${ctx}.muscles`, validMuscleIds, errors);
 
+      if (motion.teaching !== undefined) {
+        validateTeaching(motion.teaching, `${ctx}.teaching`, errors);
+      }
+
       if (!Array.isArray(motion.phases) || motion.phases.length === 0) {
         errors.push(`${ctx}.phases: must be a non-empty array`);
       } else {
@@ -663,6 +753,9 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
           }
           if (typeof phase.cue !== "string") {
             errors.push(`${pCtx}.cue: must be a string`);
+          }
+          if (phase.best_view !== undefined && !isCameraPreset(phase.best_view)) {
+            errors.push(`${pCtx}.best_view: must be a valid camera preset`);
           }
           validateMuscleActivation(phase.active_muscles, `${pCtx}.active_muscles`, validMuscleIds, errors);
           if (phase.heading_deg !== undefined && !isFiniteNumber(phase.heading_deg)) {

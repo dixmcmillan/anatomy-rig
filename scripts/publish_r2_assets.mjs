@@ -20,6 +20,7 @@ const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const GLB_MAGIC = Buffer.from("glTF", "ascii");
 
 const RUNTIME_PHASE_KEYS = new Set(["t", "label", "cue", "active_muscles"]);
+const OPTIONAL_PHASE_KEYS = new Set(["best_view"]);
 const FORBIDDEN_ENTRY_KEYS = new Set(["floor_pins", "self_pins", "surface_pins"]);
 
 const CONTENT_TYPES = {
@@ -345,7 +346,7 @@ function validateSlimRuntimeManifest(manifest) {
       }
       const keys = Object.keys(phase);
       for (const k of keys) {
-        if (!RUNTIME_PHASE_KEYS.has(k)) {
+        if (!RUNTIME_PHASE_KEYS.has(k) && !OPTIONAL_PHASE_KEYS.has(k)) {
           throw new Error(`Manifest entry '${entry.id}'.phases[${pIdx}] contains unexpected key '${k}'`);
         }
       }

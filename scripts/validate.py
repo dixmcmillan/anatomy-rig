@@ -8,6 +8,7 @@ import json
 import math
 import re
 import sys
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -183,12 +184,32 @@ VALID_CATEGORIES = {"strength", "cars", "pails_rails", "mobility", "locomotion",
 VALID_DIFFICULTIES = {"foundational", "intermediate", "advanced"}
 VALID_PROPS = {"none", "barbell", "trx"}
 VALID_EASINGS = {"smooth", "linear", "ease_in", "ease_out"}
+VALID_VIEWS = ("three_quarter", "front", "side_right", "side_left", "back", "top")
+VALID_TEACHING_KEYS = {
+    "status", "reviewed_hash", "setup", "watch_for", "mistakes", "other_side", "support", "substitutes",
+}
 SLUG_RE = re.compile(r"^[a-z0-9-]+$")
+
+# Timing warnings are a screening aid. In this library a labelled hold either stays under 10° or really moves.
+MOVING_DEG = 10
+READING_WORDS_PER_S = 4  # About 240 words a minute, an average silent reading speed.
+HOLD_LABEL_RE = re.compile(r"\b(hold|holds|holding|pause)\b", re.I)
+SETUP_LABEL_RE = re.compile(r"\bset[ -]?up\b|^set\b(?! down)|^(stand|sit) tall\b|\bneutral\b|\bstart$", re.I)
+TIMING_WARNING_TYPES = {
+    "moving_hold": "Hold or Pause label while joints move",
+    "moving_setup": "setup label while joints move",
+    "lost_final_text": "text only on a final keyframe that a loop never shows",
+    "long_cue": f"cue needs more than {READING_WORDS_PER_S} words a second",
+}
 
 
 def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> list[str]:
     if not isinstance(motion, dict):
         return [f"{label}: root JSON value must be an object"]
+    try:
+        json.dumps(motion, ensure_ascii=False).encode("utf-8")
+    except UnicodeEncodeError:
+        return [f"{label}: text contains half of a surrogate pair, which is not valid Unicode"]
 
     errors: list[str] = []
     dofs_spec = rig.get("dofs", {})
@@ -209,8 +230,11 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
     if name_val is not None and (not isinstance(name_val, str) or not name_val.strip()):
         errors.append(f"{label}: 'name' must be a non-empty string")
 
+    if not isinstance(motion.get("description", ""), str):
+        errors.append(f"{label}: 'description' must be a string")
+
     fps = motion.get("fps")
-    if fps is not None and (not isinstance(fps, int) or isinstance(fps, bool) or fps < 12 or fps > 120):
+    if "fps" in motion and (not isinstance(fps, int) or isinstance(fps, bool) or fps < 12 or fps > 120):
         errors.append(f"{label}: 'fps' must be an integer between 12 and 120 (got {fps!r})")
 
     gc = motion.get("ground_contact")
@@ -567,6 +591,12 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             errors.append(f"{label} keyframe[{idx}]: t={t} must strictly increase (prev={prev_t})")
         prev_t = t if _is_number(t) else prev_t
 
+        for text_field in ("label", "cue"):
+            if not isinstance(kf.get(text_field, ""), str):
+                errors.append(f"{label} keyframe[{idx}]: '{text_field}' must be a string")
+        if "best_view" in kf and kf["best_view"] not in VALID_VIEWS:
+            errors.append(f"{label} keyframe[{idx}]: invalid best_view {kf['best_view']!r}")
+
         easing = kf.get("easing")
         if easing is not None and easing not in VALID_EASINGS:
             errors.append(f"{label} keyframe[{idx}]: invalid easing '{easing}'")
@@ -639,7 +669,151 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
 
         check_muscles(kf.get("active_muscles"), f"keyframe[{idx}].active_muscles")
 
+    if "teaching" in motion:
+        errors.extend(check_teaching(motion["teaching"], label))
+        if not errors and motion["teaching"]["status"] == "reviewed":
+            if motion["teaching"].get("reviewed_hash") != reviewed_text_hash(motion):
+                errors.append(
+                    f"{label} (teaching): the text changed after its review. Set status to 'draft' and remove "
+                    f"reviewed_hash, or have a person run 'python3 scripts/validate.py --mark-reviewed {mid}'"
+                )
+
     return errors
+
+
+def reviewed_text_hash(motion: dict) -> str:
+    """Short hash of the text a reviewer signs off: teaching, labels, cues and description.
+
+    It catches edits, not tampering. teachingHash in viewer/src/registry.ts must match it.
+    """
+    teaching = {k: v for k, v in motion["teaching"].items() if k not in ("status", "reviewed_hash")}
+    steps = [[kf.get("label", ""), kf.get("cue", "")] for kf in motion["keyframes"]]
+    covered = [motion.get("description", ""), steps, teaching]
+    text = json.dumps(covered, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return f"{zlib.crc32(text.encode('utf-8')):08x}"
+
+
+def check_teaching(teaching: object, label: str) -> list[str]:
+    """Check the shape of the optional teaching object. The review hash is checked separately."""
+    ctx = f"{label} (teaching)"
+    if not isinstance(teaching, dict):
+        return [f"{ctx}: must be an object"]
+    errors: list[str] = []
+
+    def is_text(val: object) -> bool:
+        # The viewer also counts a byte order mark as blank.
+        return isinstance(val, str) and bool(val.replace("\ufeff", "").strip())
+
+    extra_keys = set(teaching) - VALID_TEACHING_KEYS
+    if extra_keys:
+        errors.append(f"{ctx}: unknown property {sorted(extra_keys)}")
+    status = teaching.get("status")
+    if status not in ("draft", "reviewed"):
+        errors.append(f"{ctx}: status must be 'draft' or 'reviewed' (got {status!r})")
+    if status == "draft" and "reviewed_hash" in teaching:
+        errors.append(f"{ctx}: a draft must not have a reviewed_hash")
+    for key in ("setup", "other_side", "support"):
+        if key in teaching and not is_text(teaching[key]):
+            errors.append(f"{ctx}: '{key}' must be a non-empty string")
+    for key in ("watch_for", "substitutes"):
+        val = teaching.get(key, [])
+        if not isinstance(val, list) or not all(is_text(x) for x in val):
+            errors.append(f"{ctx}: '{key}' must be a list of non-empty strings")
+    mistakes = teaching.get("mistakes", [])
+    if not isinstance(mistakes, list) or not all(
+        isinstance(m, dict) and set(m) == {"mistake", "fix"} and all(is_text(v) for v in m.values()) for m in mistakes
+    ):
+        errors.append(f"{ctx}: 'mistakes' must be a list of objects with a 'mistake' and a 'fix'")
+    return errors
+
+
+def timing_warnings(motion: dict) -> list[tuple[str, str]]:
+    """Screen a valid motion for text that seems out of step with its movement.
+
+    The viewer shows a keyframe's text until the next keyframe. Consecutive keyframes
+    with the same label and cue read as one step. Returns (warning type, detail) pairs.
+    """
+    kfs = motion["keyframes"]
+    duration = motion["duration_s"]
+    loops = motion.get("loop", True)
+    texts = [(kf.get("label", ""), kf.get("cue", "")) for kf in kfs]
+    warnings: list[tuple[str, str]] = []
+
+    final_hidden = loops and duration - kfs[-1]["t"] <= 1e-6
+    if final_hidden:
+        lost = [val for i, val in enumerate(texts[-1]) if val and val not in {t[i] for t in texts[:-1]}]
+        if lost:
+            warnings.append(("lost_final_text", f"never shown on the final keyframe: {lost}"))
+
+    steps: list[dict] = []
+    for i, kf in enumerate(kfs):
+        last = i == len(kfs) - 1
+        if last and final_hidden:
+            break
+        frames = [kf] if last else [kf, kfs[i + 1]]
+        # Without a loop the final text stays on screen, so it has no reading limit.
+        end = kfs[i + 1]["t"] if not last else duration if loops else math.inf
+        if steps and texts[i] == texts[i - 1]:
+            steps[-1]["frames"] += frames
+            steps[-1]["end"] = end
+        else:
+            steps.append({"label": texts[i][0], "cue": texts[i][1], "start": kf["t"], "end": end, "frames": frames})
+
+    for step in steps:
+        poses = [{**kf.get("dofs", {}), "heading_deg": kf.get("heading_deg", 0)} for kf in step["frames"]]
+        travel = {
+            dof: max(p.get(dof, 0) for p in poses) - min(p.get(dof, 0) for p in poses)
+            for dof in sorted(set().union(*poses))
+        }
+        dof, degrees = max(travel.items(), key=lambda item: item[1])
+        when = f"'{step['label']}' at {step['start']:g}s"
+        if degrees >= MOVING_DEG:
+            for kind, pattern in (("moving_hold", HOLD_LABEL_RE), ("moving_setup", SETUP_LABEL_RE)):
+                if pattern.search(step["label"]):
+                    warnings.append((kind, f"{when} shows while {dof} moves {degrees:g}°"))
+        words = len(step["cue"].split())
+        seconds = step["end"] - step["start"]
+        if words > seconds * READING_WORDS_PER_S:
+            warnings.append(("long_cue", f"{when} has a {words}-word cue on screen for {seconds:.3g}s"))
+    return warnings
+
+
+def mark_reviewed(path: Path, rig: dict) -> int:
+    """Show the covered text, ask a person to confirm it, then store its hash."""
+    if not path.is_file():
+        print(f"No such motion: {path.stem}")
+        return 1
+    source = path.read_text(encoding="utf-8")
+    try:
+        motion = json.loads(source)
+    except json.JSONDecodeError as exc:
+        print(f"{path.name}: invalid JSON ({exc})")
+        return 1
+    if not isinstance(motion, dict) or not isinstance(motion.get("teaching"), dict):
+        print(f"{path.name}: add a 'teaching' object before review")
+        return 1
+    motion["teaching"].pop("reviewed_hash", None)
+    motion["teaching"]["status"] = "draft"
+    errors = validate_motion_data(motion, rig, path.name)
+    if errors:
+        print("\n".join(errors))
+        return 1
+
+    print(f"{motion['name']}\n{motion.get('description', '')}\n")
+    for kf in motion["keyframes"]:
+        print(f"  {kf['t']:g}s  {kf.get('label', '')}: {kf.get('cue', '')}")
+    content = {k: v for k, v in motion["teaching"].items() if k != "status"}
+    print(f"\n{json.dumps(content, indent=2, ensure_ascii=False)}\n")
+    if input("Mark this text as reviewed? [y/N] ").strip().lower() != "y":
+        print("Left unchanged.")
+        return 1
+    if path.read_text(encoding="utf-8") != source:
+        print(f"{path.name} changed while you were reading. Run the review again.")
+        return 1
+    motion["teaching"] = {"status": "reviewed", "reviewed_hash": reviewed_text_hash(motion), **content}
+    path.write_text(json.dumps(motion, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Marked {path.name} as reviewed.")
+    return 0
 
 
 def validate_motion(path: Path, rig: dict) -> list[str]:
@@ -663,9 +837,20 @@ def main() -> int:
         default="<stdin>",
         help="Optional label used in --stdin error messages.",
     )
+    parser.add_argument("--warnings", action="store_true", help="List every timing warning, not just the counts.")
+    parser.add_argument(
+        "--mark-reviewed",
+        metavar="SLUG",
+        help="For a person, not an agent: read a motion's text and mark its teaching reviewed.",
+    )
     args = parser.parse_args()
 
     rig = json.loads(RIG_SCHEMA_PATH.read_text(encoding="utf-8"))
+
+    if args.mark_reviewed:
+        if not SLUG_RE.fullmatch(args.mark_reviewed):
+            parser.error("--mark-reviewed needs a motion slug")
+        return mark_reviewed(MOTIONS_DIR / f"{args.mark_reviewed}.json", rig)
 
     if args.stdin:
         raw = sys.stdin.read()
@@ -675,7 +860,8 @@ def main() -> int:
             print(json.dumps({"ok": False, "errors": [f"{args.label}: invalid JSON ({exc})"]}))
             return 1
         errors = validate_motion_data(motion, rig, args.label)
-        print(json.dumps({"ok": len(errors) == 0, "errors": errors}))
+        warnings = [] if errors else [f"{kind}: {detail}" for kind, detail in timing_warnings(motion)]
+        print(json.dumps({"ok": len(errors) == 0, "errors": errors, "warnings": warnings}))
         return 1 if errors else 0
 
     errors = validate_rig_schema(rig)
@@ -695,6 +881,24 @@ def main() -> int:
         f"{len(rig.get('macro_dofs', {}))} macro DOFs, {len(rig.get('ik_dofs', {}))} IK DOFs, "
         f"{len(rig['muscle_zones'])} muscle zones) + {len(motion_files)} motion file(s) valid."
     )
+
+    found = [
+        (kind, mf.stem, detail)
+        for mf in motion_files
+        for kind, detail in timing_warnings(json.loads(mf.read_text(encoding="utf-8")))
+    ]
+    print(
+        "Timing warnings. These are a screening aid: they miss some late text and flag some that is fine, "
+        "so check the movement itself."
+    )
+    for kind, meaning in TIMING_WARNING_TYPES.items():
+        slugs = [slug for k, slug, _ in found if k == kind]
+        print(f"  {kind}: {len(slugs)} in {len(set(slugs))} motion(s) ({meaning})")
+    if args.warnings:
+        for kind, slug, detail in found:
+            print(f"  - {slug}: {kind}: {detail}")
+    elif found:
+        print("  Run 'python3 scripts/validate.py --warnings' to list them.")
     return 0
 
 

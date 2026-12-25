@@ -260,6 +260,40 @@
         "secondary": { "type": "array", "items": { "type": "string" } }
       }
     },
+    "teaching": {
+      "type": "object",
+      "description": "Optional teaching text for learners. Agents may only write status draft.",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["draft", "reviewed"] },
+        "reviewed_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}$",
+          "description": "Written by scripts/validate.py --mark-reviewed. Covers this object, the description and every label and cue."
+        },
+        "setup": { "type": "string", "pattern": "\\S", "description": "How to get into the starting position." },
+        "watch_for": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "What a learner can see or feel when it goes well." },
+        "mistakes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["mistake", "fix"],
+            "additionalProperties": false,
+            "properties": {
+              "mistake": { "type": "string", "pattern": "\\S" },
+              "fix": { "type": "string", "pattern": "\\S" }
+            }
+          }
+        },
+        "other_side": { "type": "string", "pattern": "\\S", "description": "How to repeat on the other side. Omit when both sides already work." },
+        "support": { "type": "string", "pattern": "\\S", "description": "A way to add support or steady the balance." },
+        "substitutes": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "Household items that can replace the equipment." }
+      },
+      "if": { "properties": { "status": { "const": "reviewed" } } },
+      "then": { "required": ["reviewed_hash"] },
+      "else": { "not": { "required": ["reviewed_hash"] } }
+    },
     "keyframes": {
       "type": "array",
       "minItems": 2,
@@ -270,6 +304,11 @@
           "t": { "type": "number", "minimum": 0 },
           "label": { "type": "string" },
           "cue": { "type": "string" },
+          "best_view": {
+            "type": "string",
+            "enum": ["front", "side_right", "side_left", "three_quarter", "back", "top"],
+            "description": "Optional best camera view for the step that starts here."
+          },
           "easing": { "type": "string", "enum": ["smooth", "linear", "ease_in", "ease_out"], "default": "smooth" },
           "heading_deg": {
             "type": "number",

@@ -8,6 +8,7 @@ muscles, recommended views, props/apparatus/accessories, and slim phases.
 from __future__ import annotations
 
 RUNTIME_PHASE_KEYS = ("t", "label", "cue", "active_muscles")
+OPTIONAL_PHASE_KEYS = ("best_view",)
 FORBIDDEN_ENTRY_KEYS = ("floor_pins", "self_pins", "surface_pins")
 
 
@@ -17,6 +18,7 @@ def _slim_phase(phase: dict, default_muscles: dict) -> dict:
         "label": phase.get("label", ""),
         "cue": phase.get("cue", ""),
         "active_muscles": phase.get("active_muscles", default_muscles),
+        **{key: phase[key] for key in OPTIONAL_PHASE_KEYS if key in phase},
     }
 
 
@@ -44,6 +46,7 @@ def build_runtime_manifest_entry(motion: dict) -> dict:
         "prop": motion.get("prop", "none"),
         "recommended_views": motion.get("recommended_views", ["three_quarter", "side_right", "front"]),
         "muscles": default_muscles,
+        **({"teaching": motion["teaching"]} if "teaching" in motion else {}),
         "phases": [_slim_phase(ph, default_muscles) for ph in phases_src],
     }
 
@@ -100,7 +103,7 @@ def validate_slim_manifest(manifest: object) -> list[str]:
                 continue
             keys = set(phase.keys())
             missing = sorted(expected_phase_keys - keys)
-            extra = sorted(keys - expected_phase_keys)
+            extra = sorted(keys - expected_phase_keys - set(OPTIONAL_PHASE_KEYS))
             if missing:
                 errors.append(f"{eid}.phases[{p_idx}]: missing keys {missing}")
             if extra:

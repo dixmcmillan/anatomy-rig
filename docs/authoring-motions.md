@@ -86,8 +86,79 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - In **Studio** mode, configure accessories under **Accessories (Motion)** inside *Pelvis & Stance / Ground* and toggle scene props with the topbar **Props** button (`P`).
 - **Library taxonomy & optional props**:
   - Tag each motion with `"category"` (`strength`, `cars`, `pails_rails`, `mobility`, `locomotion`, `articulation`), `"equipment"` (`bodyweight`, `barbell`, `trx`, `floor`, etc.), `"focus"` (`hip`, `shoulder`, `thoracic_spine`, `knee`, `ankle_foot`, `hand_wrist`, `core`, `posterior_chain`, `upper_push`, `upper_pull`, `full_body`), `"difficulty"` (`foundational`, `intermediate`, `advanced`), `"tags"`, and optional `"prop"` (`"none"`, `"barbell"`, `"trx"`).
-- **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump.
+- **Loop cleanly**: when `"loop": true`, set the final keyframe's `dofs` identical to `t = 0` so playback has no jump. Repeat the first keyframe's label and cue there too (see [Cue timing](#cue-timing)).
 - **Muscle highlights**: list `primary` (high intensity) and `secondary` (moderate intensity) muscle-zone IDs on the movement (`muscles`) and per keyframe (`active_muscles`) so the viewer highlights prime movers dynamically.
+
+## Cue timing
+
+A keyframe's `label`, `cue` and `active_muscles` describe the movement that **starts** at that keyframe. The viewer shows them from that keyframe until the next one. Do not describe the pose the keyframe has just reached.
+
+A looping clip's final keyframe at `duration_s` gets no display time, so it must not hold text that appears nowhere else. Repeat the first keyframe's text there. With `"loop": false` the final text stays on screen when the clip ends, so it can describe the finish.
+
+Take a curl with the arms down at 0 s, bent at 1.4 s, still bent at 2 s and down again at 3.8 s.
+
+| Keyframe | Before: names the pose reached | What the viewer shows it over | After: names what starts here |
+| --- | --- | --- | --- |
+| 0 s | Setup | The arms bending | Curl: "Bend both elbows." |
+| 1.4 s | Curl | The arms staying still | Hold: "Pause." |
+| 2 s | Hold | The arms lowering | Lower: "Lower the weights slowly." |
+| 3.8 s | Reset | Nothing, the loop has restarted | Curl: "Bend both elbows." |
+
+To show setup text on a clip, keep the pose still from the setup keyframe to the next one, or put the setup in [`teaching`](#teaching-fields). Consecutive keyframes with the same label and cue read as one step.
+
+`make validate` counts four kinds of timing warning. Warnings never fail validation. Run `python3 scripts/validate.py --warnings` to list them. `--stdin` returns them in `warnings`.
+
+| Warning | Meaning |
+| --- | --- |
+| `moving_hold` | A Hold or Pause label shows while a joint or the heading moves 10° or more |
+| `moving_setup` | A setup label shows while a joint or the heading moves 10° or more |
+| `lost_final_text` | A loop's final keyframe at `duration_s` has a label or cue that appears nowhere else |
+| `long_cue` | The cue needs more than 4 words a second, about 240 words a minute |
+
+The warnings are a screening aid. They read labels and joint angles, so they cannot tell that "Rotate out" shows while the arm rotates in, and they flag some text that is fine. Compare each label with the joint angles on both sides of its interval before changing it. Some motions are late for only part of the clip, so do not shift text in bulk.
+
+## Teaching fields
+
+Every field here is optional, and older motions stay valid without them. Teaching text is public. Use everyday words, and leave out medical claims and set or rep prescriptions.
+
+A keyframe can name the best camera view for the step that starts there. It takes the same values as `recommended_views`.
+
+```json
+{ "t": 0, "label": "Curl", "cue": "Bend both elbows.", "best_view": "side_right", "dofs": {} }
+```
+
+A motion can have one top-level `teaching` object. A draft needs only `status` inside it.
+
+```json
+"teaching": {
+  "status": "draft",
+  "setup": "Stand tall with a weight in your right hand and the palm facing in.",
+  "watch_for": ["Your elbow stays beside your ribs."],
+  "mistakes": [{ "mistake": "Your body swings to lift the weight.", "fix": "Use a lighter weight and stand still." }],
+  "other_side": "Repeat with the left arm.",
+  "support": "Sit on a chair if standing is tiring.",
+  "substitutes": ["A full water bottle"]
+}
+```
+
+| Field | Content |
+| --- | --- |
+| `status` | `draft` or `reviewed` |
+| `reviewed_hash` | Written by the review command. Required when `reviewed`, not allowed on a `draft` |
+| `setup` | How to get into the starting position |
+| `watch_for` | List of things a learner can see or feel when it goes well |
+| `mistakes` | List of common mistakes, each with its `fix` |
+| `other_side` | How to repeat on the other side. Leave it out when the clip already works both sides |
+| `support` | A way to add support or steady the balance |
+| `substitutes` | List of household items that can replace the equipment |
+
+**Agents may only write `"status": "draft"`.** They must not run the review command or write `reviewed_hash`. A person reviews a motion that already has a `teaching` object with:
+
+```bash
+python3 scripts/validate.py --mark-reviewed <slug>
+```
+
+It prints the text, asks for confirmation, then sets `reviewed` and stores a short hash. The hash covers the `teaching` content, the `description`, and every keyframe's `label` and `cue`. Changing any of these makes validation fail until the motion is reviewed again or set back to `draft` with `reviewed_hash` removed. Poses, times, highlights and `best_view` are not covered. Studio sets the motion back to `draft` when you edit covered text, import a file whose text no longer matches its hash, or duplicate the motion. Published viewers check the format of the hash and rely on `make validate` for the match.
 
 ### Shoulder and wrist traction
 

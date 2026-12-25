@@ -39,6 +39,7 @@ function createSyntheticDistFixture({ withDofs = false, omitGlb = false } = {}) 
     t: 0,
     label: "Start",
     cue: "Stand tall.",
+    best_view: "side_right",
     active_muscles: { primary: ["quadriceps_L"], secondary: [] },
   };
   if (withDofs) {

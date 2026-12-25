@@ -68,6 +68,17 @@ class ManifestUtilsTests(unittest.TestCase):
             errs_pins = validate_slim_manifest(with_pins)
             self.assertTrue(any(key in e for e in errs_pins), errs_pins)
 
+    def test_teaching_and_best_view_reach_the_manifest(self) -> None:
+        motion = copy.deepcopy(self.motions[0])
+        motion["teaching"] = {"status": "draft", "setup": "Stand tall."}
+        motion["keyframes"][0]["best_view"] = "side_right"
+        manifest = build_runtime_manifest(self.rig_schema, [motion])
+        self.assertEqual(validate_slim_manifest(manifest), [])
+        for entry in (manifest["motions"][0], slim_existing_manifest_entry(manifest["motions"][0])):
+            self.assertEqual(entry["teaching"], motion["teaching"])
+            self.assertEqual(entry["phases"][0]["best_view"], "side_right")
+            self.assertNotIn("best_view", entry["phases"][1])
+
     def test_slim_existing_manifest_entry_strips_legacy_keys(self) -> None:
         legacy_entry = {
             "id": "bodyweight-squat",
