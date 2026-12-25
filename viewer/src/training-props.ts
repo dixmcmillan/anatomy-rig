@@ -1,11 +1,45 @@
 import { fitShoulderBand, fitWristBand, shoulderBand, tractionArrow, wristBand } from "./traction-props.js";
 import * as THREE from "three";
 import { ankleGlideBand, createAnkleProp, fitAnkleGlideBand, updateAnkleProp } from "./ankle-props.js";
-import { requiresBandPole, type AccessorySpec, type ApparatusSpec, type MotionPhase } from "./registry.js";
+import { requiresBandPole, type AccessorySpec, type ApparatusSpec, type MotionPhase, type RollerTravelKey } from "./registry.js";
+import { sampleRollerTravel } from "./solver.js";
 
 const up = new THREE.Vector3(0, 1, 0);
 const rubber = () => new THREE.MeshStandardMaterial({ color: 0x117f99, roughness: 0.58 });
 const tread = () => new THREE.MeshStandardMaterial({ color: 0x273744, roughness: 0.9 });
+
+export function createFoamRoller(width: number, depth: number, height: number, marked: boolean): THREE.Mesh {
+  const section = [[0.54, -0.5], [0.94, -0.5], [1, -0.487], [1, 0.487],
+    [0.94, 0.5], [0.54, 0.5], [0.54, -0.5]];
+  const geometry = new THREE.LatheGeometry(section.map(([r, y]) => new THREE.Vector2(r, y)), 64);
+  const charcoal = new THREE.Color(0x2d3542);
+  if (marked) {
+    // Paint one stripe across the barrel and both rims without changing the radius.
+    const pos = geometry.getAttribute("position");
+    const colors = new THREE.BufferAttribute(new Float32Array(pos.count * 3), 3);
+    const stripe = new THREE.Color(0xffb348);
+    for (let i = 0; i < pos.count; i++) {
+      const color = Math.abs(Math.atan2(pos.getZ(i), pos.getX(i))) < 0.16 ? stripe : charcoal;
+      colors.setXYZ(i, color.r, color.g, color.b);
+    }
+    geometry.setAttribute("color", colors);
+  }
+  const roller = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
+    color: marked ? 0xffffff : charcoal, vertexColors: marked, roughness: 0.84, metalness: 0.06,
+  }));
+  roller.rotation.z = Math.PI / 2;
+  roller.scale.set(height / 2, width, depth / 2);
+  roller.position.y = height / 2;
+  roller.castShadow = roller.receiveShadow = true;
+  return roller;
+}
+
+export function updateFoamRoller(roller: THREE.Object3D, track: RollerTravelKey[], time: number): void {
+  const distance = sampleRollerTravel(track, time);
+  // The parent carries the footprint and yaw. Local Blender -Y is glTF +Z.
+  roller.position.z = distance;
+  roller.rotation.x = distance / roller.scale.x;
+}
 
 /** A downward cue over the supported pad. The arrow moves, the toe stays still. */
 export function createToePressArrow(height: number, depth: number): THREE.Mesh {

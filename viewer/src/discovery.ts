@@ -225,7 +225,10 @@ function anchorFor(text: string, entries: Entry[]) {
 export type Related = { id: string; kind?: Relation };
 
 function interpret(query: string, entries: Entry[], related?: Related) {
-  const raw = normalize(query);
+  // Resolve passive calf rolling before "calf" becomes an active muscle filter.
+  const raw = normalize(query).replace(
+    /^(?:calf|calves) (?:foam )?roll(?:er|ing)?$|^(?:foam )?roll(?:er|ing)? (?:the )?(?:calf|calves)$/, "calf foam roll"
+  );
   const safety = safetyGuide(raw);
   if (safety) return { blocked: true, guide: safety } as const;
 

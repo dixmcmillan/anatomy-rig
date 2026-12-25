@@ -7,6 +7,8 @@
       "type": "object",
       "required": ["id", "kind"],
       "additionalProperties": false,
+      "if": { "required": ["travel"] },
+      "then": { "properties": { "kind": { "const": "foam_roller" } } },
       "properties": {
         "id": {
           "type": "string",
@@ -16,6 +18,21 @@
         "kind": {
           "type": "string",
           "enum": ["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"]
+        },
+        "travel": {
+          "description": "Absolute displacement along local -Y in metres. Start at t=0, then increase time through at most duration_s. Use equal depth and height.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["t", "distance_m"],
+            "additionalProperties": false,
+            "properties": {
+              "t": { "type": "number", "minimum": 0 },
+              "distance_m": { "type": "number" },
+              "easing": { "enum": ["smooth", "linear", "ease_in", "ease_out"], "default": "smooth" }
+            }
+          }
         },
         "position_m": {
           "type": "array",

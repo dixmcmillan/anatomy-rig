@@ -129,7 +129,7 @@ VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor"
 VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
 APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"}
-VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg"}
+VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg", "travel"}
 VALID_ACCESSORY_KEYS = {"kind", "attach"}
 VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "dumbbell": {"hand_L", "hand_R", "both_hands"},
@@ -276,6 +276,30 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                     f"(choose at most one of foot_{side}/heel_{side}/shin_{side})"
                 )
 
+    moving_surfaces: set[str] = set()
+
+    def check_travel(track: object, ctx: str) -> None:
+        if not isinstance(track, list) or len(track) < 2:
+            errors.append(f"{ctx}: travel must have at least two keys")
+            return
+        prev = -1
+        for idx, key in enumerate(track):
+            where = f"{ctx}.travel[{idx}]"
+            if not isinstance(key, dict) or key.keys() - {"t", "distance_m", "easing"}:
+                errors.append(f"{where}: expected a key with t, distance_m and optional easing")
+                continue
+            t = key.get("t")
+            if (not _is_number(t) or (idx == 0 and t != 0) or t <= prev
+                    or (_is_number(duration) and t > duration)):
+                errors.append(f"{where}: t must start at zero and increase through at most duration_s")
+            else:
+                prev = t
+            if not _is_number(key.get("distance_m")):
+                errors.append(f"{where}: distance_m must be a finite number")
+            easing = key.get("easing", "smooth")
+            if not isinstance(easing, str) or easing not in VALID_EASINGS:
+                errors.append(f"{where}: invalid easing")
+
     def check_apparatus(val: object) -> set[str]:
         ids: set[str] = set()
         if val is None:
@@ -313,6 +337,14 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                 not isinstance(sz, list) or len(sz) != 3 or not all(_is_number(x) and float(x) > 0.0 for x in sz)
             ):
                 errors.append(f"{a_ctx}: size_m must be a list of 3 positive numbers")
+            if "travel" in item:
+                if isinstance(aid, str):
+                    moving_surfaces.add(aid)
+                if kind != "foam_roller":
+                    errors.append(f"{a_ctx}: only foam_roller supports travel")
+                if isinstance(sz, list) and len(sz) == 3 and sz[1] != sz[2]:
+                    errors.append(f"{a_ctx}: travel requires equal depth and height diameters")
+                check_travel(item["travel"], a_ctx)
             yaw = item.get("yaw_deg")
             if yaw is not None and (not _is_number(yaw) or float(yaw) < -180.0 or float(yaw) > 180.0):
                 errors.append(f"{a_ctx}: yaw_deg {yaw!r} must be within [-180, 180]")
@@ -352,6 +384,8 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             if not isinstance(surf, str) or surf not in apparatus_ids:
                 errors.append(f"{p_ctx}: unknown surface pin apparatus '{surf}'")
                 continue
+            if surf in moving_surfaces:
+                errors.append(f"{p_ctx}: cannot pin to moving roller '{surf}'")
             contact = pin.get("contact")
             if contact is not None and (not isinstance(contact, str) or contact not in VALID_SURFACE_PIN_CONTACTS):
                 errors.append(f"{p_ctx}: invalid surface pin contact '{contact}'")

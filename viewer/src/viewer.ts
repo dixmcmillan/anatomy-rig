@@ -1,5 +1,5 @@
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
-import { addBallSupport, createToePressArrow, createTrainingProp, updateToePressArrow, updateTrainingProp } from "./training-props.js";
+import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, updateFoamRoller, updateToePressArrow, updateTrainingProp } from "./training-props.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -1189,17 +1189,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         if (item.kind === "stability_ball" || item.kind === "balance_dome" || item.kind === "balance_platform") {
           addBallSupport(grp, item.kind, w, d, h);
         } else if (item.kind === "foam_roller") {
-          // A hollow core and bevelled ends distinguish the roller from a bar.
-          const section = [[0.54, -0.5], [0.94, -0.5], [1, -0.487], [1, 0.487],
-            [0.94, 0.5], [0.54, 0.5], [0.54, -0.5]];
-          const roller = new THREE.Mesh(
-            new THREE.LatheGeometry(section.map(([r, y]) => new THREE.Vector2(r, y)), 64), boxMat
-          );
-          roller.rotation.z = Math.PI / 2;
-          roller.scale.set(h / 2, w, d / 2);
-          roller.position.y = h / 2;
-          roller.castShadow = roller.receiveShadow = true;
-          grp.add(roller);
+          grp.add(createFoamRoller(w, d, h, !!item.travel));
         } else if (item.kind === "bench" && (item.id === "bed" || item.id === "chair_seat")) {
           addTransferSupport(grp, item.id === "bed", w, d, h);
         } else if (item.kind === "bench") {
@@ -1940,6 +1930,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private updateProps(): void {
     this.syncApparatusProps();
+    this.currentMotion?.apparatus?.forEach((app, i) => {
+      if (app.kind === "foam_roller" && app.travel) {
+        updateFoamRoller(this.apparatusGroup.children[i].children[0], app.travel, this.getCurrentPlaybackTime());
+      }
+    });
     if (this.toePressArrow && this.currentMotion) {
       updateToePressArrow(this.toePressArrow, this.currentMotion.phases, this.getCurrentPlaybackTime());
     }

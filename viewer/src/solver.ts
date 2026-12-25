@@ -13,6 +13,7 @@ import type {
   MotionDifficulty,
   MotionProp,
   MuscleActivation,
+  RollerTravelKey,
   SelfPinEffector,
   SelfPinMode,
   SelfPinSpec,
@@ -374,12 +375,22 @@ function swingBetweenMat3(u: THREE.Vector3, v: THREE.Vector3): THREE.Matrix3 {
   return rotVecMat3(axis, Math.acos(dot));
 }
 
-function easeT(u: number, mode: string = "smooth"): number {
+export function easeT(u: number, mode: string = "smooth"): number {
   const c = Math.max(0, Math.min(1, u));
   if (mode === "linear") return c;
   if (mode === "ease_in") return c * c * (2 - c);
   if (mode === "ease_out") return 1 - (1 - c) * (1 - c);
   return c * c * (3 - 2 * c);
+}
+
+export function sampleRollerTravel(track: RollerTravelKey[], time: number): number {
+  for (let i = 1; i < track.length; i++) {
+    const a = track[i - 1], b = track[i];
+    if (time > b.t) continue;
+    const w = easeT((time - a.t) / (b.t - a.t), b.easing);
+    return THREE.MathUtils.lerp(a.distance_m, b.distance_m, w);
+  }
+  return track[track.length - 1].distance_m;
 }
 
 function smoothstep(x: number): number {
