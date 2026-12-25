@@ -76,6 +76,9 @@
               <div class="shortcut-row"><kbd class="shortcut-key">Shift + arrows</kbd><span>Pan</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">+ / −</kbd><span>Zoom</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">Home</kbd><span>Reset view</span></div>
+              <div class="shortcuts-title">In Learn</div>
+              <div class="shortcut-row"><kbd class="shortcut-key">Space</kbd><span>Play / Pause the step</span></div>
+              <div class="shortcut-row"><kbd class="shortcut-key">Esc</kbd><span>Close Learn</span></div>
               <div class="shortcuts-title">Other shortcuts</div>
               <div class="shortcut-row review-only"><kbd class="shortcut-key">C</kbd><span>Pause and comment here</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">L</kbd><span>Loop current phase</span></div>
@@ -172,6 +175,22 @@
             </div>
           </div>
 
+          <section id="learn-panel" class="learn-panel" aria-labelledby="learn-heading" hidden>
+            <div class="learn-head">
+              <h2 id="learn-heading" tabindex="-1"></h2>
+              <button id="learn-close" class="btn" type="button" aria-label="Close Learn">Close</button>
+            </div>
+            <p id="learn-draft" class="learn-draft">Draft: not yet reviewed by a coach</p>
+            <div id="learn-body" class="learn-body"></div>
+            <ol id="learn-steps" class="learn-steps" aria-label="Steps"></ol>
+            <div class="learn-controls">
+              <button id="learn-back" class="btn" type="button">Back</button>
+              <button id="learn-replay" class="btn" type="button">Replay</button>
+              <button id="learn-next" class="btn primary" type="button">Next</button>
+            </div>
+          </section>
+          <p id="learn-status" class="sr-only" role="status"></p>
+
           <div class="cue-card" id="cue-card">
             <div>
               <div class="cue-phase" id="cue-phase">Loading…</div>
@@ -181,6 +200,7 @@
           </div>
 
           <div id="movement-options" class="movement-options" role="group" aria-label="Movement options">
+            <button id="btn-learn" class="btn primary" type="button" title="Go through this movement one step at a time" hidden>Learn</button>
             <button id="btn-easier" class="btn" type="button" hidden>Easier</button>
             <button id="btn-harder" class="btn" type="button" hidden>Harder</button>
             <button id="btn-swap" class="btn" type="button" hidden>Swap</button>

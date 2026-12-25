@@ -119,6 +119,8 @@ The warnings are a screening aid. They read labels and joint angles, so they can
 
 ## Teaching fields
 
+A motion with a `teaching` object gets a **Learn** button in the viewer. Learn shows the setup, plays each step once and stops, then shows what to check. Neighboring keyframes with the same label become one step that lists each different cue.
+
 Every field here is optional, and older motions stay valid without them. Teaching text is public. Use everyday words, and leave out medical claims and set or rep prescriptions.
 
 A keyframe can name the best camera view for the step that starts there. It takes the same values as `recommended_views`.

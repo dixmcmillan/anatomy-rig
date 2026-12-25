@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import "./style.css";
 import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
+import { mountLearn } from "./learn";
 import { mountDiscovery } from "./library";
 import { Spherical, Vector3 } from "three";
 import { resolveViewerThemePalette } from "./registry";
@@ -90,6 +91,7 @@ async function init(): Promise<void> {
   const activeMotionDifficulty = document.getElementById("active-motion-difficulty")!;
   const movementOptions = document.getElementById("movement-options")!;
   const timingNote = document.getElementById("timing-note")!;
+  const btnLearn = document.getElementById("btn-learn") as HTMLButtonElement;
   const btnCopyLink = document.getElementById("btn-copy-link") as HTMLButtonElement;
   const activeMotionBadges = document.getElementById("active-motion-badges")!;
   const libraryCountEl = document.getElementById("library-count")!;
@@ -799,6 +801,7 @@ async function init(): Promise<void> {
 
   function renderMovementOptions(motion: MotionEntry): void {
     const focused = document.activeElement;
+    btnLearn.hidden = !motion.teaching;
     for (const { label, kind, button } of relatedButtons) {
       const links = discovery.related(motion.id, kind);
       button.hidden = !links.length;
@@ -814,6 +817,8 @@ async function init(): Promise<void> {
     if (focused instanceof HTMLButtonElement && focused.hidden) btnPlay.focus({ preventScroll: true });
     timingNote.hidden = !isHeldEffort(motion);
   }
+
+  const learn = mountLearn(viewer);
 
   btnCopyLink.addEventListener("click", async () => {
     const motion = viewer.getCurrentMotion();
@@ -1190,6 +1195,7 @@ async function init(): Promise<void> {
   async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment }: {
     studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment;
   } = {}): Promise<void> {
+    learn.close(!studioMode);
     closeLibraryDrawer();
     const seq = ++selectMotionSeq;
     const stale = () => seq !== selectMotionSeq;
@@ -1241,6 +1247,7 @@ async function init(): Promise<void> {
   }
 
   async function runStudioAction(action: (s: MotionStudio) => Promise<void>): Promise<void> {
+    learn.close();
     closeLibraryDrawer();
     showLoadStatus();
     const seq = ++selectMotionSeq;
@@ -1335,11 +1342,19 @@ async function init(): Promise<void> {
       btnShortcuts.focus();
       return;
     }
+    if (ev.key === "Escape" && learn.isOpen && ev.target instanceof HTMLElement && !ev.target.closest("input, select, textarea, dialog")) {
+      ev.preventDefault();
+      learn.close();
+      return;
+    }
     if (mod || !singleKeyShortcuts.checked || !(ev.target instanceof HTMLElement)) return;
     if (ev.target.isContentEditable || ev.target.closest("input, textarea, select, dialog")) return;
     if (!viewer.getCurrentMotion() && ev.key !== "?") return;
+    // These would play or step past the end of the current step.
+    if (learn.isOpen && ["ArrowLeft", "ArrowRight", ",", ".", "l", "L"].includes(ev.key)) return;
     if (ev.key === " " && !ev.target.closest("button, a, [role='button']")) {
       ev.preventDefault();
+      if (learn.isOpen) return learn.togglePlay();
       const playing = viewer.togglePlay();
       btnPlay.textContent = playing ? "Pause" : "Play";
       return;
@@ -1387,7 +1402,10 @@ async function init(): Promise<void> {
     ? ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
     : import.meta.env.VITE_SHARED_REVIEWS === "1";
   const reviews = reviewsEnabled
-    ? mountReviews(viewer, renderLibrary, selectMotion, () => openDrawer(detailsPanel))
+    ? mountReviews(viewer, renderLibrary, selectMotion, () => {
+      learn.close();
+      openDrawer(detailsPanel);
+    })
     : null;
   renderLibrary();
 

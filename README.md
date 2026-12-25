@@ -38,6 +38,7 @@ Open **Library** and try **Examples** or enter a goal like “improve my squat�
 - Tap a muscle on the model or choose **Find** beside a muscle in the inspector. “Glute med” finds gluteus medius on either side. Use **Include secondary matches** to add supporting roles. Search uses whole-exercise targets, independent of the phase playing.
 - **Related** shows variations of the current exercise. Try “easier than a hip airplane” or “what comes after a glute bridge?”. Each progression explains what changes. If a direction has no curated link, choose **All connections** to see other options.
 - Leave equipment out with phrases such as “no bench”, “row without a bench” or “glutes, no bands or dumbbells”. **Related** keeps the exclusion. “No equipment” shows bodyweight and floor exercises.
+- **Learn** appears for movements with teaching text. It shows the setup, plays one step at a time and ends with common mistakes and fixes. Text that no coach has reviewed is labeled as a draft.
 - **Easier**, **Harder** and **Swap** beside the player follow the curated links. A number means there are several to compare. A control is hidden when the movement has no link of that type.
 - **Copy link** saves the movement, time and camera view, and nothing else. Opening the link shows that moment paused.
 - “FRS hips” includes related CARs and PAILs/RAILs techniques. “FRC”, “PNF”, “DNS”, “Pilates”, “Yoga” and “Feldenkrais” select explicitly tagged exercises. Search “yoga block” for the equipment.

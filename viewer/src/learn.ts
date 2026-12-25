@@ -1,0 +1,234 @@
+import { formatEquipment } from "./discovery";
+import type { CameraPreset, FrameState, MotionEntry, MovementViewer } from "./viewer";
+
+export type LearnStep = { label: string; cues: string[]; start: number; end: number; view?: CameraPreset };
+
+/** Stop just inside the step, so its muscles and arrows stay on instead of the next step's. */
+const STOP_GAP = 0.001;
+
+/** Turn keyframes into steps. Neighbors with the same label become one step that keeps every cue. */
+export function learnSteps({ phases, duration_s, loop }: Pick<MotionEntry, "phases" | "duration_s" | "loop">): LearnStep[] {
+  const steps: LearnStep[] = [];
+  phases.forEach(({ t, label, cue, best_view }, index) => {
+    const end = phases[index + 1]?.t ?? duration_s;
+    const earlier = phases.slice(0, index);
+    // A loop never shows its final keyframe, which normally repeats the first one's text.
+    if (loop && index && end - t < 1e-6 && index === phases.length - 1 &&
+      (!label || earlier.some(p => p.label === label)) && (!cue || earlier.some(p => p.cue === cue))) return;
+    const previous = steps.at(-1);
+    if (label && previous?.label === label) {
+      previous.end = end;
+      if (cue && !previous.cues.includes(cue)) previous.cues.push(cue);
+      previous.view ??= best_view;
+      return;
+    }
+    steps.push({ label, cues: cue ? [cue] : [], start: t, end, view: best_view });
+  });
+  return steps;
+}
+
+function element(tag: string, text: string) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+
+function list(items: Array<string | HTMLElement[]>) {
+  const ul = document.createElement("ul");
+  ul.append(...items.map(item => {
+    const li = document.createElement("li");
+    li.append(...(typeof item === "string" ? [item] : item));
+    return li;
+  }));
+  return ul;
+}
+
+/** Step-by-step view: setup, one step at a time, then what to check. */
+export function mountLearn(viewer: MovementViewer) {
+  const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const app = el("app");
+  const opener = el<HTMLButtonElement>("btn-learn");
+  const skipLink = document.querySelector<HTMLAnchorElement>(".skip-playback")!;
+  const panel = el("learn-panel");
+  const heading = el("learn-heading");
+  const draft = el("learn-draft");
+  const body = el("learn-body");
+  const strip = el("learn-steps");
+  const back = el<HTMLButtonElement>("learn-back");
+  const replay = el<HTMLButtonElement>("learn-replay");
+  const next = el<HTMLButtonElement>("learn-next");
+  const status = el("learn-status");
+
+  let motion: MotionEntry | null = null;
+  let steps: LearnStep[] = [];
+  let page = -1; // -1 is the setup and steps.length is the finish.
+  let stopAt: number | null = null;
+  let lastTime = 0;
+  let wasPlaying = false;
+  let ownView: CameraPreset | null = null;
+  let unsubscribe = () => {};
+
+  const recommendedView = () => motion!.recommended_views[0] ?? "three_quarter";
+
+  // Leave a camera the learner has moved or picked alone until they press Reset view.
+  function moveCamera(view: CameraPreset) {
+    const { preset } = viewer.getCameraView();
+    if (!preset || (preset !== ownView && preset !== recommendedView())) return;
+    ownView = view;
+    if (preset !== view) viewer.setCameraPreset(view);
+  }
+
+  function playStep() {
+    const { start, end } = steps[page];
+    stopAt = null;
+    viewer.pause();
+    viewer.seek(start);
+    if (end - start <= STOP_GAP) return;
+    lastTime = start;
+    stopAt = end - STOP_GAP;
+    viewer.play();
+  }
+
+  function onFrame(state: FrameState) {
+    if (viewer.getCurrentMotion() !== motion) return close();
+    // On the last step of a loop, time wraps to the start before it reaches the end.
+    if (stopAt !== null && (state.time >= stopAt || state.time < lastTime - 1e-6)) {
+      const end = stopAt;
+      stopAt = null;
+      viewer.pause();
+      viewer.seek(end);
+      return;
+    }
+    lastTime = state.time;
+    const action = state.playing ? "Pause" : stopAt === null ? "Replay" : "Play";
+    if (replay.textContent !== action) replay.textContent = action;
+  }
+
+  function section(title: string, content?: string | HTMLElement) {
+    if (content) body.append(element("h3", title), typeof content === "string" ? element("p", content) : content);
+  }
+
+  function renderSetup() {
+    const { teaching = { status: "draft" }, description, equipment = [] } = motion!;
+    const items = equipment.filter(item => item !== "bodyweight").map(formatEquipment);
+    body.append(element("p", teaching.setup || description));
+    section("Equipment", items.join(", ") || "None");
+    if (teaching.substitutes?.length) section("Substitutes", list(teaching.substitutes));
+    section("Extra support", teaching.support);
+    const timing = el("timing-note");
+    if (!timing.hidden) section("Timing", timing.textContent!);
+  }
+
+  function renderFinish() {
+    const { watch_for, mistakes, other_side } = motion!.teaching ?? {};
+    if (watch_for?.length) section("Watch for", list(watch_for));
+    if (mistakes?.length) {
+      section("Common mistakes", list(mistakes.map(({ mistake, fix }) => [
+        element("div", mistake), element("div", `Fix: ${fix}`),
+      ])));
+    }
+    section("Other side", other_side);
+    if (!body.childElementCount) body.append(element("p", "You have seen every step."));
+  }
+
+  function show(target: number) {
+    page = target;
+    const step = steps[page];
+    const last = page === steps.length - 1;
+    app.dataset.learn = step ? "step" : "text";
+    body.replaceChildren();
+    if (step) {
+      const title = `Step ${page + 1} of ${steps.length}${step.label ? `: ${step.label}` : ""}`;
+      heading.textContent = title;
+      body.append(...step.cues.map(cue => element("p", cue)));
+      status.textContent = `${title}. ${step.cues.join(" ")}`;
+    } else {
+      heading.textContent = page < 0 ? "Setup" : "Finish";
+      status.textContent = "";
+      if (page < 0) renderSetup();
+      else renderFinish();
+    }
+    back.hidden = page < 0;
+    replay.hidden = !step || step.end - step.start <= STOP_GAP;
+    next.hidden = page === steps.length;
+    next.textContent = page < 0 ? "Start" : last ? "Finish" : "Next";
+    strip.querySelectorAll("button").forEach((button, index) => {
+      const current = index === page;
+      button.classList.toggle("active", current);
+      if (!current) return button.removeAttribute("aria-current");
+      button.setAttribute("aria-current", "step");
+      strip.scrollLeft = button.offsetLeft - (strip.clientWidth - button.offsetWidth) / 2;
+    });
+    panel.scrollTop = panel.parentElement!.scrollTop = 0;
+
+    if (step) {
+      moveCamera(step.view ?? recommendedView());
+      playStep();
+      return;
+    }
+    stopAt = null;
+    viewer.pause();
+    if (page < 0) {
+      viewer.seek(steps[0].start);
+      moveCamera(recommendedView());
+    }
+    // The button just used may be gone. The heading names the new page.
+    heading.focus();
+  }
+
+  function open() {
+    const current = viewer.getCurrentMotion();
+    if (motion || !current?.teaching) return;
+    motion = current;
+    steps = learnSteps(motion);
+    wasPlaying = viewer.isPlaying();
+    ownView = viewer.getCameraView().preset;
+    viewer.setLoopRange(null);
+    strip.replaceChildren(...steps.map(({ label }, index) => {
+      const button = element("button", label ? `${index + 1}. ${label}` : `${index + 1}`) as HTMLButtonElement;
+      button.type = "button";
+      button.className = "btn";
+      button.onclick = () => index === page ? playStep() : show(index);
+      const item = document.createElement("li");
+      item.append(button);
+      return item;
+    }));
+    draft.hidden = motion.teaching!.status !== "draft";
+    panel.hidden = false;
+    skipLink.hash = "learn-heading";
+    show(-1);
+    // Listen last, so other listeners never keep the frame that ran past the end.
+    unsubscribe = viewer.onFrame(onFrame);
+  }
+
+  /** Playback stays paused unless `resume` hands it to the next movement. */
+  function close(resume = false) {
+    if (!motion) return;
+    unsubscribe();
+    motion = stopAt = null;
+    viewer.pause();
+    if (resume && wasPlaying) viewer.play();
+    const focused = panel.contains(document.activeElement);
+    panel.hidden = true;
+    skipLink.hash = "btn-play";
+    delete app.dataset.learn;
+    status.textContent = "";
+    if (focused) opener.focus();
+  }
+
+  /** Pause or continue the current step, or repeat it once it has ended. */
+  function togglePlay() {
+    if (!steps[page]) return;
+    if (viewer.isPlaying()) viewer.pause();
+    else if (stopAt !== null) viewer.play();
+    else playStep();
+  }
+
+  opener.onclick = open;
+  el("learn-close").onclick = () => close();
+  back.onclick = () => show(page - 1);
+  next.onclick = () => show(page + 1);
+  replay.onclick = togglePlay;
+
+  return { close, togglePlay, get isOpen() { return !!motion; } };
+}

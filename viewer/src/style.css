@@ -12,6 +12,7 @@
   box-sizing: border-box;
 }
 
+/* Leave the root size to the browser, so rem text follows the reader's text size. */
 html,
 body {
   margin: 0;
@@ -19,6 +20,9 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+}
+
+body {
   font-size: 14px;
 }
 
@@ -614,6 +618,119 @@ body {
 .badge[hidden],
 .timing-note[hidden] {
   display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Learn takes the space of the captions and playback bar. The model keeps one size on every page. */
+#app[data-learn] :is(.cue-card, .movement-options),
+#app[data-learn="text"] .playback-bar,
+#app[data-learn="step"] .playback-bar > :not(.speed-group) {
+  display: none;
+}
+
+#app[data-learn] .canvas-host {
+  flex: 0 0 45%;
+  min-height: 180px;
+}
+
+.learn-panel:not([hidden]) {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+  padding: 10px 16px 0;
+  background: var(--panel);
+  border-top: 1px solid var(--panel-border);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.learn-panel > * { flex: none; }
+.learn-panel :is(h2, h3, p, ul, ol) { margin: 0; }
+.learn-panel :is(h2, h3) { font-size: inherit; color: #fff; }
+
+.learn-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.learn-panel .btn,
+#app[data-learn] .speed-group .btn {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.125rem;
+  overflow-wrap: normal;
+}
+
+#app[data-learn] .speed-group .btn { flex-basis: auto; }
+#learn-close { flex: none; }
+
+.learn-draft { color: #ffd493; }
+
+#learn-panel .learn-body { flex: 1 0 auto; }
+.learn-body h3 { margin-top: 10px; }
+.learn-body ul { padding-left: 1.2em; }
+.learn-body p + p,
+.learn-body li + li { margin-top: 6px; }
+
+.learn-steps {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.learn-steps .btn { white-space: nowrap; }
+
+.learn-controls {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 4px 10px;
+  background: var(--panel);
+}
+
+.learn-controls .btn { flex: 1 1 5rem; }
+
+@media (min-width: 961px) {
+  #app[data-learn] .canvas-host { flex-basis: 50%; }
+}
+
+/* With large text or a short window, scroll everything under a pinned model. */
+@media (max-height: 40rem) {
+  #app[data-learn] .stage-wrap { scroll-padding-top: max(45%, 180px); }
+
+  #app[data-learn] .canvas-host {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    flex-basis: 45%;
+  }
+
+  .learn-panel:not([hidden]) {
+    flex: none;
+    overflow: visible;
+  }
+
+  .learn-controls { position: static; }
 }
 
 .cue-phase {
@@ -2342,6 +2459,12 @@ body.resizing-sidebar {
 
   .topbar .seg-btn {
     min-height: 30px;
+  }
+
+  .movement-options .btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 8px;
   }
 
   .active-motion-summary {
