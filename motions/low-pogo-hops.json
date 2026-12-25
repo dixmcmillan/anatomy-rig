@@ -1,0 +1,1973 @@
+{
+  "id": "low-pogo-hops",
+  "name": "Low Pogo Hops",
+  "description": "Link three small vertical hops in place. Land on both forefeet and lift the heels again with only a slight bend in the knees.",
+  "fps": 50,
+  "duration_s": 1.08,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [],
+  "surface_pins": [],
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "ankle_foot",
+    "full_body"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "pogo-jumps",
+    "ankle-hops",
+    "plyometrics",
+    "rebound",
+    "two-leg"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "calves_L",
+      "calves_R"
+    ],
+    "secondary": [
+      "quadriceps_L",
+      "quadriceps_R",
+      "foot_intrinsics_L",
+      "foot_intrinsics_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00075,
+        0.0045589
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 16,
+        "hip_flexion_R": 10.14033,
+        "ankle_dorsiflexion_R": 1.49147,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 6.3682,
+        "shoulder_flexion_R": -8.25,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 16,
+        "hip_flexion_L": 10.14033,
+        "ankle_dorsiflexion_L": 1.49147,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 6.3682,
+        "shoulder_flexion_L": -8.25,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.02,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.0007,
+        0.0191598
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 12,
+        "hip_flexion_R": 8.71872,
+        "ankle_dorsiflexion_R": -6.46772,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 11.749,
+        "shoulder_flexion_R": -7,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 12,
+        "hip_flexion_L": 8.71872,
+        "ankle_dorsiflexion_L": -6.46772,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 11.749,
+        "shoulder_flexion_L": -7,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.04,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0368179
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.06,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0544759
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.08,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0682099
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.1,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0780199
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.12,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0839059
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.14,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0858679
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.16,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0839059
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.18,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0780199
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.2,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0682099
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.22,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0544759
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.24,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0368179
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.26,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.0007,
+        0.0191598
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 12,
+        "hip_flexion_R": 8.71872,
+        "ankle_dorsiflexion_R": -6.46772,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 11.749,
+        "shoulder_flexion_R": -7,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 12,
+        "hip_flexion_L": 8.71872,
+        "ankle_dorsiflexion_L": -6.46772,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 11.749,
+        "shoulder_flexion_L": -7,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.28,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00075,
+        0.0045589
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 16,
+        "hip_flexion_R": 10.14033,
+        "ankle_dorsiflexion_R": 1.49147,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 6.3682,
+        "shoulder_flexion_R": -8.25,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 16,
+        "hip_flexion_L": 10.14033,
+        "ankle_dorsiflexion_L": 1.49147,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 6.3682,
+        "shoulder_flexion_L": -8.25,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.3,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00018,
+        -0.0100423
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 19,
+        "hip_flexion_R": 11.15651,
+        "ankle_dorsiflexion_R": 8.84349,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 1,
+        "shoulder_flexion_R": -9.5,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 19,
+        "hip_flexion_L": 11.15651,
+        "ankle_dorsiflexion_L": 8.84349,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 1,
+        "shoulder_flexion_L": -9.5,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.32,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.0128065
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 20,
+        "hip_flexion_R": 11.56318,
+        "ankle_dorsiflexion_R": 10.43682,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 0,
+        "shoulder_flexion_R": -10,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 20,
+        "hip_flexion_L": 11.56318,
+        "ankle_dorsiflexion_L": 10.43682,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 0,
+        "shoulder_flexion_L": -10,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.34,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00018,
+        -0.0100423
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 19,
+        "hip_flexion_R": 11.15651,
+        "ankle_dorsiflexion_R": 8.84349,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 1,
+        "shoulder_flexion_R": -9.5,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 19,
+        "hip_flexion_L": 11.15651,
+        "ankle_dorsiflexion_L": 8.84349,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 1,
+        "shoulder_flexion_L": -9.5,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.36,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00075,
+        0.0045589
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 16,
+        "hip_flexion_R": 10.14033,
+        "ankle_dorsiflexion_R": 1.49147,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 6.3682,
+        "shoulder_flexion_R": -8.25,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 16,
+        "hip_flexion_L": 10.14033,
+        "ankle_dorsiflexion_L": 1.49147,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 6.3682,
+        "shoulder_flexion_L": -8.25,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.38,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.0007,
+        0.0191598
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 12,
+        "hip_flexion_R": 8.71872,
+        "ankle_dorsiflexion_R": -6.46772,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 11.749,
+        "shoulder_flexion_R": -7,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 12,
+        "hip_flexion_L": 8.71872,
+        "ankle_dorsiflexion_L": -6.46772,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 11.749,
+        "shoulder_flexion_L": -7,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.4,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0368179
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.42,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0544759
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.44,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0682099
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.46,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0780199
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.48,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0839059
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0858679
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.52,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0839059
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.54,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0780199
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.56,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0682099
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.58,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0544759
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.6,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0368179
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.62,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.0007,
+        0.0191598
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 12,
+        "hip_flexion_R": 8.71872,
+        "ankle_dorsiflexion_R": -6.46772,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 11.749,
+        "shoulder_flexion_R": -7,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 12,
+        "hip_flexion_L": 8.71872,
+        "ankle_dorsiflexion_L": -6.46772,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 11.749,
+        "shoulder_flexion_L": -7,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.64,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00075,
+        0.0045589
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 16,
+        "hip_flexion_R": 10.14033,
+        "ankle_dorsiflexion_R": 1.49147,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 6.3682,
+        "shoulder_flexion_R": -8.25,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 16,
+        "hip_flexion_L": 10.14033,
+        "ankle_dorsiflexion_L": 1.49147,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 6.3682,
+        "shoulder_flexion_L": -8.25,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.66,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00018,
+        -0.0100423
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 19,
+        "hip_flexion_R": 11.15651,
+        "ankle_dorsiflexion_R": 8.84349,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 1,
+        "shoulder_flexion_R": -9.5,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 19,
+        "hip_flexion_L": 11.15651,
+        "ankle_dorsiflexion_L": 8.84349,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 1,
+        "shoulder_flexion_L": -9.5,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.68,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.0128065
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 20,
+        "hip_flexion_R": 11.56318,
+        "ankle_dorsiflexion_R": 10.43682,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 0,
+        "shoulder_flexion_R": -10,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 20,
+        "hip_flexion_L": 11.56318,
+        "ankle_dorsiflexion_L": 10.43682,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 0,
+        "shoulder_flexion_L": -10,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.7,
+      "label": "Rebound",
+      "cue": "Spring up again with soft knees.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00018,
+        -0.0100423
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 19,
+        "hip_flexion_R": 11.15651,
+        "ankle_dorsiflexion_R": 8.84349,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 1,
+        "shoulder_flexion_R": -9.5,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 19,
+        "hip_flexion_L": 11.15651,
+        "ankle_dorsiflexion_L": 8.84349,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 1,
+        "shoulder_flexion_L": -9.5,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.72,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00075,
+        0.0045589
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 16,
+        "hip_flexion_R": 10.14033,
+        "ankle_dorsiflexion_R": 1.49147,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 6.3682,
+        "shoulder_flexion_R": -8.25,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 16,
+        "hip_flexion_L": 10.14033,
+        "ankle_dorsiflexion_L": 1.49147,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 6.3682,
+        "shoulder_flexion_L": -8.25,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.74,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.0007,
+        0.0191598
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 12,
+        "hip_flexion_R": 8.71872,
+        "ankle_dorsiflexion_R": -6.46772,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 11.749,
+        "shoulder_flexion_R": -7,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 12,
+        "hip_flexion_L": 8.71872,
+        "ankle_dorsiflexion_L": -6.46772,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 11.749,
+        "shoulder_flexion_L": -7,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.76,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0368179
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.78,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0544759
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.8,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0682099
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.82,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0780199
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.84,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0839059
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.86,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0858679
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.88,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0839059
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.9,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0780199
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.92,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0682099
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.94,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0544759
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "calves_L",
+          "calves_R"
+        ]
+      }
+    },
+    {
+      "t": 0.96,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00055,
+        0.0368179
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 8,
+        "hip_flexion_R": 7.68115,
+        "ankle_dorsiflexion_R": -17.68115,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 20,
+        "shoulder_flexion_R": -6,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 8,
+        "hip_flexion_L": 7.68115,
+        "ankle_dorsiflexion_L": -17.68115,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 20,
+        "shoulder_flexion_L": -6,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 0.98,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.0007,
+        0.0191598
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 12,
+        "hip_flexion_R": 8.71872,
+        "ankle_dorsiflexion_R": -6.46772,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 11.749,
+        "shoulder_flexion_R": -7,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 12,
+        "hip_flexion_L": 8.71872,
+        "ankle_dorsiflexion_L": -6.46772,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 11.749,
+        "shoulder_flexion_L": -7,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 1,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00075,
+        0.0045589
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 16,
+        "hip_flexion_R": 10.14033,
+        "ankle_dorsiflexion_R": 1.49147,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 6.3682,
+        "shoulder_flexion_R": -8.25,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 16,
+        "hip_flexion_L": 10.14033,
+        "ankle_dorsiflexion_L": 1.49147,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 6.3682,
+        "shoulder_flexion_L": -8.25,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 1.02,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00018,
+        -0.0100423
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 19,
+        "hip_flexion_R": 11.15651,
+        "ankle_dorsiflexion_R": 8.84349,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 1,
+        "shoulder_flexion_R": -9.5,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 19,
+        "hip_flexion_L": 11.15651,
+        "ankle_dorsiflexion_L": 8.84349,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 1,
+        "shoulder_flexion_L": -9.5,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 1.04,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.0128065
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 20,
+        "hip_flexion_R": 11.56318,
+        "ankle_dorsiflexion_R": 10.43682,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 0,
+        "shoulder_flexion_R": -10,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 20,
+        "hip_flexion_L": 11.56318,
+        "ankle_dorsiflexion_L": 10.43682,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 0,
+        "shoulder_flexion_L": -10,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 1.06,
+      "label": "Repeat",
+      "cue": "Keep the contacts short and even.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00018,
+        -0.0100423
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 19,
+        "hip_flexion_R": 11.15651,
+        "ankle_dorsiflexion_R": 8.84349,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 1,
+        "shoulder_flexion_R": -9.5,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 19,
+        "hip_flexion_L": 11.15651,
+        "ankle_dorsiflexion_L": 8.84349,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 1,
+        "shoulder_flexion_L": -9.5,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    },
+    {
+      "t": 1.08,
+      "label": "Hop",
+      "cue": "Push off and land on both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        -0.00075,
+        0.0045589
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 16,
+        "hip_flexion_R": 10.14033,
+        "ankle_dorsiflexion_R": 1.49147,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 6.3682,
+        "shoulder_flexion_R": -8.25,
+        "elbow_flexion_R": 46,
+        "shoulder_abduction_R": 5,
+        "knee_flexion_L": 16,
+        "hip_flexion_L": 10.14033,
+        "ankle_dorsiflexion_L": 1.49147,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 6.3682,
+        "shoulder_flexion_L": -8.25,
+        "elbow_flexion_L": 46,
+        "shoulder_abduction_L": 5
+      }
+    }
+  ]
+}
