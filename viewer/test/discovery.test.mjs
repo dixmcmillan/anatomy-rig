@@ -61,6 +61,17 @@ test("chair stand aliases and links distinguish the procedure from other chair r
   assert.ok(related.includes("chair-assisted-floor-rise"));
 });
 
+test("TUG aliases and links distinguish the route from the chair stand and standing turn", () => {
+  const id = "timed-up-and-go";
+  for (const query of ["TUG", "TUG test", "Timed Up & Go", "Timed Up and Go test", "STEADI TUG"]) {
+    assert.equal(ids(find(query))[0], id, query);
+  }
+  assert.ok(ids(find("STEADI")).includes(id));
+  const related = ids(find("", {}, false, { id }));
+  assert.ok(related.includes("30-second-chair-stand"));
+  assert.ok(related.includes("walk-180-turn-and-walk-back"));
+});
+
 test("foam roll searches find the contact area without requiring an active muscle", () => {
   for (const [id, queries] of [
     ["quadriceps-foam-roll", ["quad roll", "foam rolling the quads", "quadriceps foam roller", "quad roll no bench"]],

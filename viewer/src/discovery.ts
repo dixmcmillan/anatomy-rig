@@ -211,6 +211,7 @@ function simplify(text: string) {
     .replace(/\b(upstairs|up (?:the )?stairs|climbing stairs)\b/g, "step up")
     .replace(/\b(overhead reach|reach(?:ing)? overhead|lift (?:my )?arms? overhead)\b/g, "overhead")
     .replace(/\b30s? ?(?:cst|sts)\b/g, "30 second chair stand")
+    .replace(/\b(?:tug|timed up (?:and )?go)(?: test)?\b/g, "timed up and go")
     .replace(/\bchair stand test\b/g, "chair stand")
     .replace(/\b(get(?:ting)? (?:up |out )?(?:of |from )(?:a )?chair|chair rise)\b/g, "sit to stand")
     .replace(/\bget(?:ting)? up (?:off|from) (?:the )?floor\b/g, "floor get up")

@@ -171,6 +171,14 @@ Use **Front** to see the wrists cross and **3/4 View** to see the seat and both 
 
 For this non-looping example, the `examiner` tag adds the standing figure and illustrated stopwatch. The first **Go** key starts timing at 7 s. The first **Stop** key freezes the watch at 37 s during a partial rise. Keep the same label across intermediate poses within each cue. The participant returns to sitting after the cutoff. Both Studio and View use the playhead, so pause, seeking and speed changes affect the illustration. The demo provides no live timing or result. A standalone GLB contains only the participant.
 
+### Timed Up and Go
+
+Search **TUG** for [Timed Up and Go](../motions/timed-up-and-go.json). The [CDC STEADI procedure](https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-TUG-508.pdf) starts seated back in a standard armchair with regular footwear. A walking aid is optional. This example shows the unaided walk at the participant’s usual pace, with the examiner alongside.
+
+The sheet leaves the chair reference point open. Here the orange stripe runs across the path **3 m from the front seat edge to the centre of the stripe**. The `armchair` bench draws the seat, back, armrests and line together. Use **Right Side** for the entire trip and **Top** to check foot placements and both left turns. The right shoe reaches the stripe before the first turn. The second turn ends at 360° with both feet back in front of the seat.
+
+Keep the `examiner` and `tug` tags and the first **Go**, **Walk out**, **Sit** and **Stop** keys. Go starts the watch at 5 s, before the rise. Between Walk out and Sit the examiner follows the solved steps in a parallel lane. Match the upright poses at those boundaries. Stop freezes the watch at 20 s, with the participant seated again. These times belong to the illustration. The viewer draws the equipment, footwear, examiner and watch in both modes. The standalone GLB contains the participant animation.
+
 ### Shoulder and wrist traction
 
 Search **Shoulder distraction** in Mobility to compare three directions. The existing [horizontal distraction](../motions/standing-banded-shoulder-distraction.json) uses a hand grip (`hand_L`). Keep that route for a band held in the palm. For the two setups below, choose a `resistance_band` and tag the motion `shoulder-traction`. Use the first recommended view for the whole setup and the second for the contact.

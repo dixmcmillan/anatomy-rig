@@ -110,9 +110,10 @@ const BAND_VERT_COUNT = BAND_RADIAL_SEGS * 4;
 const MAX_FRAMING_INTERVALS = 64;
 const DEFAULT_MIN_DISTANCE = 0.65;
 
-// Both transfers use a horizontal bench constraint. Keep its exact top plane
+// These transfers use a horizontal bench constraint. Keep its exact top plane
 // and footprint while showing the furniture that supplies the support.
-function addTransferSupport(group: THREE.Group, bed: boolean, w: number, d: number, h: number) {
+function addTransferSupport(group: THREE.Group, id: string, w: number, d: number, h: number) {
+  const bed = id === "bed";
   const upholstery = new THREE.MeshStandardMaterial({ color: bed ? 0x7393a8 : 0x347886, roughness: 0.87 });
   const frame = new THREE.MeshStandardMaterial({ color: 0x344354, roughness: 0.62 });
   function part(material: THREE.Material, size: [number, number, number], x: number, y: number, z: number) {
@@ -129,9 +130,22 @@ function addTransferSupport(group: THREE.Group, bed: boolean, w: number, d: numb
     for (const end of [-1, 1]) {
       part(frame, [leg, h - pad, leg], side * (w / 2 - leg), (h - pad) / 2, end * (d / 2 - leg));
     }
+    if (id === "armchair") {
+      const x = side * (w / 2 - leg);
+      part(frame, [leg, 0.21, leg], x, h + 0.105, d / 2 - leg * 1.5);
+      part(upholstery, [0.055, 0.04, d - leg], x, h + 0.23, 0);
+    }
     if (!bed) part(frame, [leg, h * 0.8, leg], side * (w / 2 - leg), h * 1.4, leg - d / 2);
   }
   if (!bed) part(upholstery, [w - leg, h * 0.46, leg], 0, h * 1.57, leg - d / 2);
+  if (id === "armchair") {
+    // Measure to the centre of the stripe from the front edge of the seat.
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.002, 0.075),
+      new THREE.MeshBasicMaterial({ color: 0xff9b32, toneMapped: false }));
+    stripe.name = "3 m line";
+    stripe.position.set(0.22, 0.002, d / 2 + 3);
+    group.add(stripe);
+  }
 }
 
 interface HandBasis {
@@ -947,6 +961,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     this.currentMotion = entry;
+    this.prepareExaminer();
     this.prepareSledTrack();
     if (this.mixer) {
       this.mixer.update(0);
@@ -990,6 +1005,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.loopRange = null;
     this.draftAnchors = this.solver.captureAnchors(motion);
     this.currentMotion = this.toDraftEntry(motion);
+    this.prepareExaminer();
     this.prepareSledTrack();
     this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors, this.draftTime);
 
@@ -1035,6 +1051,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (needAnchors) {
       this.draftAnchors = this.solver.captureAnchors(motion);
     }
+    this.prepareExaminer();
     this.prepareSledTrack();
     this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors!, this.draftTime);
     this.updateProps();
@@ -1207,8 +1224,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           addBallSupport(grp, item.kind, w, d, h);
         } else if (item.kind === "foam_roller") {
           grp.add(createFoamRoller(w, d, h, !!item.travel));
-        } else if (item.kind === "bench" && (item.id === "bed" || item.id === "chair_seat")) {
-          addTransferSupport(grp, item.id === "bed", w, d, h);
+        } else if (item.kind === "bench" && ["bed", "chair_seat", "armchair"].includes(item.id)) {
+          addTransferSupport(grp, item.id, w, d, h);
         } else if (item.kind === "bench") {
           const padH = Math.min(0.065, h * 0.4);
           const pad = new THREE.Mesh(new THREE.BoxGeometry(w, padH, d), padMat);
@@ -1970,18 +1987,49 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return out;
   }
 
-  private updateProps(): void {
-    if (this.currentMotion?.tags?.includes("examiner") && this.currentRoot) {
-      if (!this.examiner) {
-        this.examiner = new Examiner(this.currentRoot);
-        this.propGroup.add(this.examiner);
+  private prepareExaminer(): void {
+    const motion = this.currentMotion;
+    const start = motion?.phases.find(p => p.label === "Walk out");
+    const end = motion?.phases.find(p => p.label === "Sit");
+    const walk = start && end && start.t < end.t ? { start: start.t, end: end.t } : undefined;
+    const enabled = motion?.tags?.includes("examiner") && this.currentRoot;
+    if (this.examiner && !this.examiner.walk && enabled && !walk) return;
+    if (this.examiner?.walk || (enabled && walk)) {
+      // Keep both pools of shadows on the floor through the far turn.
+      for (const light of [this.keyLight, this.contactLight]) {
+        if (!light) continue;
+        light.shadow.camera.zoom = enabled && walk ? 0.4 : 1;
+        light.shadow.camera.updateProjectionMatrix();
       }
-      this.examiner.visible = this.showProps;
-      this.examiner.setTime(examinerAt(this.currentMotion.phases, this.getCurrentPlaybackTime())?.elapsed ?? 0);
-    } else if (this.examiner) {
+    }
+    if (this.examiner) {
       this.propGroup.remove(this.examiner);
+      this.examiner.dispose();
       this.disposeObjectSubtree(this.examiner);
       this.examiner = null;
+    }
+    if (!enabled || !this.currentRoot) return;
+
+    // Sample the upright stance once for the examiner to hold during both
+    // transfers. The caller restores the requested pose before rendering.
+    if (walk) {
+      if (this.solver && this.draftMotion && this.draftAnchors) {
+        this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, walk.start);
+      } else if (this.action && this.mixer) {
+        this.action.time = walk.start;
+        this.mixer.update(0);
+        this.action.time = 0;
+      }
+    }
+    this.examiner = new Examiner(this.currentRoot, walk);
+    this.propGroup.add(this.examiner);
+  }
+
+  private updateProps(): void {
+    if (this.examiner && this.currentMotion) {
+      this.examiner.visible = this.showProps;
+      const time = this.getCurrentPlaybackTime();
+      this.examiner.setTime(examinerAt(this.currentMotion.phases, time)?.elapsed ?? 0, time);
     }
     this.syncApparatusProps();
     this.currentMotion?.apparatus?.forEach((app, i) => {
@@ -2130,6 +2178,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
     const motion = this.currentMotion;
+    if (this.examiner?.walk && preset === "side_right") {
+      return fitPreset({ pos: [-1, 0.52, 1.04], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     if (this.examiner?.visible && (preset === "side_left" || preset === "side_right")) {
       // Look slightly past the side so the examiner and participant don't coincide.
       const side = preset === "side_left" ? 1 : -1;
@@ -2930,6 +2982,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (this.currentRoot) {
       this.disposeObjectSubtree(this.currentRoot);
     }
+    this.examiner?.dispose();
     this.disposeObjectSubtree(this.propGroup);
     if (this.floorMesh) {
       this.floorMesh.geometry.dispose();

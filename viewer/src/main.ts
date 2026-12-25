@@ -1430,7 +1430,9 @@ async function init(): Promise<void> {
       const { elapsed, duration, cue } = state.examiner;
       // Truncate so the last tenth cannot display the cutoff early.
       const seconds = Math.floor(elapsed * 10 + 1e-9) / 10;
-      const display = `${seconds.toFixed(1)} / ${duration} s`;
+      // The walk ends on sitting. Only the chair stand has a time limit.
+      const display = viewer.getCurrentMotion()?.tags?.includes("tug")
+        ? `${seconds.toFixed(1)} s` : `${seconds.toFixed(1)} / ${duration} s`;
       if (watchTime.textContent !== display) {
         watchTime.textContent = display;
         watchHand.setAttribute("transform", `rotate(${seconds * 6} 12 14)`);

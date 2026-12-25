@@ -578,6 +578,7 @@ export const catalog: Record<string, Classification> = {
   "thumb-to-each-finger-opposition": ["Hand", "Seated", "Hand & grip", "Motor control"],
   "tibial-external-rotation-pails-rails": ["Knee", "Seated", "Knee rotation", "Mobility", "PAILs / RAILs"],
   "tibial-internal-rotation-pails-rails": ["Knee", "Seated", "Knee rotation", "Mobility", "PAILs / RAILs"],
+  "timed-up-and-go": ["Full body", "Seated", "Walk & carry", "Gait", "Assessment demonstration"],
   "toe-off-drill": ["Ankle", "Standing", "Step", "Gait"],
   "toe-walking": ["Ankle", "Standing", "Walk & carry", "Gait"],
   "tray-to-mirror-arm-glide": ["Forearm", "Standing", "Nerve glide", "Mobility", "Nerve glide"],

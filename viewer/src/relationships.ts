@@ -101,6 +101,8 @@ progress("active-wrist-flexion-and-extension", "eccentric-dumbbell-wrist-extensi
 progress("wrist-side-to-side-deviation", "eccentric-dumbbell-radial-deviation", "Add a weight and slow the return from radial deviation.", "Move the wrist side to side without a weight.");
 progress("seated-forearm-turn", "club-eccentric-pronation", "Control a club as the forearm turns.", "Practice turning the forearm without a club.");
 progress("bench-sit-to-stand", "seated-pick-up-to-stand", "Pick up two weights as part of the chair rise.", "Practice the chair rise with empty hands.");
+pair("timed-up-and-go", "30-second-chair-stand", "Compare the timed walk from an armchair with repeated stands from an armless chair.");
+pair("timed-up-and-go", "walk-180-turn-and-walk-back", "Compare the chair transfers and marked route with a turn between two walks.");
 pair("30-second-chair-stand", "bench-sit-to-stand", "Compare a timed chair stand with arms crossed to a bench rise with arms forward.");
 pair("30-second-chair-stand", "chair-assisted-floor-rise", "Compare standing from the chair with using it for support during a floor rise.");
 progress("standing-assisted-dowel-flexion", "tall-kneeling-dumbbell-overhead-raise", "Raise dumbbells overhead from tall kneeling.", "Use a dowel to assist the overhead reach in standing.");
