@@ -49,7 +49,7 @@ The paired test kept the head 0.88 mm above the floor. Check both hands and the 
 | Fixed | 0–2.50 | 1.55–8.04 | 15.11 | 21 of 49 |
 | [Interpolated](../../viewer/src/solver.ts#L2815-L2828) | 0.16–1.71 | 1.08–2.17 | 7.18 | 0 of 49 |
 
-With moving offsets the hands closed from 21.34 to 1.13 mm apart before the right thumb moved. They separated by 23.50 mm before reset. No crossings appeared across 193 samples per path. Close playback still showed the index sliding toward the thumb tip. Try explicit finger keys after grip review. If drift persists, test a distal thumb landmark.
+With moving offsets the hands closed from 21.34 to 1.13 mm apart before the right thumb moved. They separated by 23.50 mm before reset. No hand-to-hand crossings appeared across 193 samples per path. Close playback still showed the index sliding toward the thumb tip. The [M35 contact and release tests](m35-assisted-thumb.md) reduced slip with explicit digit keys and an experimental distal thumb landmark. Arm and torso crossings remain, and the grip still needs clinical review.
 
 <details>
 <summary>Repeat the geometry tests</summary>
