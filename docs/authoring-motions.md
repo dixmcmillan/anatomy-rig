@@ -78,6 +78,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
     - Accessories show contact and pull direction. They apply no forces or constraints. Scrub the full repetition from the side and an oblique angle. Check for clear band paths, increasing span during resisted movement, and continuous heel contact with the slider tops.
     - `"thigh_band"` (`"thighs"` — dynamic fabric loop stretched around the distal thighs)
     - `"dowel"` (`"both_hands"`, `"hand_L"`, `"hand_R"`)
+    - `"sled"` (`"pelvis"`) tows a load from a waist belt on a [straight forward pass](#forward-sled-drag).
     - `"sandbag"` (`"hip_L"`, `"hip_R"`, `"pelvis"` — draped across the hip crease or anterior pelvis)
   - Fixed `balance_dome` supports have the curved side up. Use `balance_platform` for the flat side up. The optional `tilting-platform` tag rolls the platform with the hands. Author contact with the actual rounded surface in mind. The surface solver uses a planar approximation.
   - For `standing-hallux-press`, the `side_right` preset shows the inside of the right foot, `front` frames both feet and `three_quarter` shows the full stance. Use a fixed `yoga_block` named `toe_support` under the pad. The arrow moves down during the first phase with `foot_intrinsics_R` as primary, stays down during the hold and recedes when the muscle becomes secondary. Keep the toe and arch still.
@@ -215,6 +216,14 @@ In Studio, open **Pelvis & Stance / Ground → Apparatus**, choose **Foam Roller
 - Use at least two keys. Start at zero seconds and increase time up to `duration_s`. The destination key sets the easing (`smooth` by default, `linear`, `ease_in` or `ease_out`). The last value holds until the clip ends. Match the first and last distances for a loop.
 - Each distance is relative to the original footprint. Positive travel follows local −Y after yaw. Spin around local +X equals distance divided by radius in radians. Use the same diameter for depth and height.
 - Fit the leg to the roller through the full stroke. Both solvers use fixed planes for surface pins, so remove all pins targeting the roller before enabling travel. Check the [full-radius gap and sliding](research/r1-foam-roller.md#repeat-the-comparison) after editing the pose, timing or supports. The viewer reads travel from the manifest. The standalone GLB contains only the figure.
+
+### Forward sled drag
+
+Search **Sled pull** or open [Forward Sled Drag](../motions/forward-sled-drag.json). In Studio choose **Sled with Waist Belt** under **Accessories**. Use **Right Side** for the five steps and stop, then **3/4 View** to see the rear hitch. At 4.68 s both feet stay planted as the hips ease back and the line sags.
+
+For a straight pass along Blender −Y, add `"accessories": [{ "kind": "sled", "attach": "pelvis" }]` and set `"loop": false`. Keep the pelvis near X = 0. The [R6 hitch](research/r6-equipment.md#forward-sled-drag) sits 102 mm behind and 60 mm above the pelvis. The two-metre line runs to the eye at X = 0 and Z = 100 mm. Allow another 600 mm behind the eye for the runners. This example moves the [farmer’s walk](../motions/farmers-walk.json) route 400 mm forward to keep the rear corners on the floor.
+
+The viewer computes the furthest pull from the solved poses in Studio or the baked clip in View. The sled slides without rolling and stays parked when the belt moves back. Edit the walk to change its travel. Check both ends of the line and the runner corners after edits. The standalone GLB contains only the figure. The viewer draws the equipment from the manifest.
 
 ### Seated knee traction and ankle mobilization
 

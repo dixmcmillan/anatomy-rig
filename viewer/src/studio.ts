@@ -2,7 +2,7 @@ import { ACCESSORY_VALID_ATTACHES, isCameraPreset, readRollerTravel, requiresBan
 import { bindTabs } from "./tabs";
 import {
   easeT,
-  sampleRollerTravel,
+  sampleTravel,
   type AccessoryAttach,
   type AccessoryKind,
   type AccessorySpec,
@@ -407,6 +407,7 @@ const ACCESSORY_KINDS: AccessoryKind[] = [
   "thigh_band",
   "dowel",
   "sandbag",
+  "sled",
   "ankle_weight",
   "stability_ball", "slider", "resistance_band",
 ];
@@ -422,6 +423,7 @@ const ACCESSORY_KIND_LABELS: Record<AccessoryKind, string> = {
   ankle_weight: "Ankle Weight",
   resistance_band: "Resistance Band",
   sandbag: "Sandbag",
+  sled: "Sled with Waist Belt",
 };
 const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
   both_hands: "Both Hands (Double / Grip)",
@@ -3875,7 +3877,7 @@ export class MotionStudio {
         acc.id === "pelvis" &&
         (!this.authoredOnly || hasPelvisExtraAuthored) &&
         (!hasQuery || "world heading_deg".includes(query) ||
-          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole foam roller travel accessories dumbbell kettlebell indian club thigh band dowel sandbag ankle weight ankle cuff resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
+          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole foam roller travel accessories dumbbell kettlebell indian club thigh band dowel sandbag sled waist belt tow line ankle weight ankle cuff resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
       if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
         continue;
@@ -5168,7 +5170,7 @@ export class MotionStudio {
         this.callbacks.onToast("A roller key already exists here. Scrub to another time.", "info");
         return;
       }
-      const key = { t, distance_m: roundNum(sampleRollerTravel(track, t), 4) };
+      const key = { t, distance_m: roundNum(sampleTravel(track, t), 4) };
       commit([...track, key].sort((a, b) => a.t - b.t));
     });
     row.append(add);

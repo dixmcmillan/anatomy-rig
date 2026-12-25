@@ -169,6 +169,7 @@ test("public seated, prone, standing and overhead poses fit phone and wide views
     ["push-up", "three_quarter"],
     ["bodyweight-squat", "side_right"],
     ["overhead-press", "three_quarter"],
+    ["forward-sled-drag", "three_quarter"],
     ["modified-90-90-liftoff-rollover", "side_right"],
   ]) {
     const entry = motions.find((m) => m.id === id);
@@ -245,6 +246,68 @@ async function loadEquipmentMotion(id) {
   await viewer.loadMotion(id);
   return viewer;
 }
+
+test("the sled follows five planted steps, parks on release and repeats on a backward seek", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("forward-sled-drag");
+  const doc = JSON.parse(fs.readFileSync(new URL("../../motions/forward-sled-drag.json", import.meta.url)));
+  const { fps, duration_s } = doc;
+  const count = Math.round(fps * duration_s);
+  for (const mode of ["View", "Studio"]) {
+    if (mode === "Studio") {
+      viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+      const base = fs.readFileSync(new URL("base-figure.glb", assets));
+      viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+      await viewer.loadMotionDraft(doc);
+    }
+    const [{ load, belt }] = viewer.accessoryGroup.children;
+    const path = [];
+    const anchors = new Map();
+    const landings = [];
+    for (let i = 0; i <= count; i++) {
+      const t = i / fps;
+      viewer.seek(t);
+      const where = mode + " at " + t;
+      const pelvis = viewer.pelvisBone.getWorldPosition(new THREE.Vector3());
+      assert.ok(belt.position.distanceTo(pelvis) < 1e-6, where);
+      const hitch = pelvis.add(new THREE.Vector3(0, 0.06, -0.102));
+      const eye = load.position.clone();
+      eye.y += 0.1;
+      if (i > 0) assert.ok(eye.z >= path[i - 1] - 1e-7, where);
+      path.push(eye.z);
+      if (t <= 4.68) assert.ok(Math.abs(eye.distanceTo(hitch) - 2) < 0.001, where);
+      if (t >= 5.48) assert.ok(eye.distanceTo(hitch) < 1.98, where);
+      assert.ok(Math.hypot(0.25, 0.6 - eye.z) < 2.8, where);
+
+      const a = doc.keyframes.findLast(k => k.t <= t), b = doc.keyframes.find(k => k.t >= t);
+      for (const side of ["L", "R"]) {
+        if (![a, b].every(k => k.floor_pins.includes("foot_" + side))) {
+          anchors.delete(side);
+          continue;
+        }
+        const ankle = viewer.currentRoot.getObjectByName("hindfoot_" + side).getWorldPosition(new THREE.Vector3());
+        if (!anchors.has(side)) {
+          if (i > 0) landings.push(side);
+          anchors.set(side, ankle);
+        }
+        assert.ok(ankle.distanceTo(anchors.get(side)) < 0.001, where);
+      }
+    }
+    assert.deepEqual(landings, ["L", "R", "L", "R", "L"]);
+    assert.ok(Math.abs(path.at(-1) - path[0] - 1.24) < 0.001);
+    assert.ok(Math.abs(path.at(-1) - path[Math.round(4.68 * fps)]) < 1e-6);
+    for (let i = count; i >= 0; i--) {
+      viewer.seek(i / fps);
+      assert.equal(load.position.z, path[i]);
+    }
+    if (mode === "Studio") {
+      for (const k of doc.keyframes) k.pelvis_offset_m[1] -= 0.15;
+      viewer.updateMotionDraft(doc);
+      assert.ok(Math.abs(load.position.z - path[0] - 0.15) < 1e-6, "edited belt path");
+    }
+  }
+});
 
 test("forefoot bands lengthen against the movement and return with the foot", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",

@@ -182,6 +182,7 @@ prepare("forward-and-backward-weight-shift", "walking-backward", "Practice shift
 prepare("diagonal-weight-shift", "figure-eight-walking", "Practice transferring weight diagonally before linking the two turns.");
 pair("tandem-walking", "figure-eight-walking", "Compare heel-to-toe steps on a line with shorter inside steps on a curve.");
 pair("suitcase-carry", "farmers-walk", "Compare a single weight at the side with a weight in each hand.");
+pair("farmers-walk", "forward-sled-drag", "Compare carrying weights at your sides with towing a sled from your waist.");
 pair("farmers-walk", "dumbbell-front-rack-carry", "Compare the same walk with both dumbbells at thigh or shoulder height.");
 prepare("single-arm-overhead-balance", "single-arm-overhead-walk", "Hold one weight overhead on a single leg before adding forward steps.");
 prepare("single-arm-overhead-balance", "mixed-overhead-and-suitcase-carry", "Practice the overhead hold before carrying a second weight at the side.");

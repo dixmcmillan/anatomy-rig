@@ -2,7 +2,7 @@ import { fitShoulderBand, fitWristBand, shoulderBand, tractionArrow, wristBand }
 import * as THREE from "three";
 import { ankleGlideBand, createAnkleProp, fitAnkleGlideBand, updateAnkleProp } from "./ankle-props.js";
 import { requiresBandPole, type AccessorySpec, type ApparatusSpec, type MotionPhase, type RollerTravelKey } from "./registry.js";
-import { sampleRollerTravel } from "./solver.js";
+import { sampleTravel } from "./solver.js";
 
 const up = new THREE.Vector3(0, 1, 0);
 const rubber = () => new THREE.MeshStandardMaterial({ color: 0x117f99, roughness: 0.58 });
@@ -35,7 +35,7 @@ export function createFoamRoller(width: number, depth: number, height: number, m
 }
 
 export function updateFoamRoller(roller: THREE.Object3D, track: RollerTravelKey[], time: number): void {
-  const distance = sampleRollerTravel(track, time);
+  const distance = sampleTravel(track, time);
   // The parent carries the footprint and yaw. Local Blender -Y is glTF +Z.
   roller.position.z = distance;
   roller.rotation.x = distance / roller.scale.x;
