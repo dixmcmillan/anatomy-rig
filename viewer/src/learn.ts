@@ -64,17 +64,22 @@ export function mountLearn(viewer: MovementViewer) {
   let steps: LearnStep[] = [];
   let page = -1; // -1 is the setup and steps.length is the finish.
   let stopAt: number | null = null;
+  let paused = false;
   let lastTime = 0;
   let wasPlaying = false;
   let viewPicked = false;
+  let loadedView = viewer.getCameraView();
   let unsubscribe = () => {};
 
   const recommendedView = () => motion!.recommended_views[0] ?? "three_quarter";
 
   // Leave a camera the learner has moved or picked alone until they press Reset view.
   function moveCamera(view: CameraPreset) {
-    const { preset } = viewer.getCameraView();
-    if (preset && !viewPicked && preset !== view) viewer.setCameraPreset(view);
+    const { preset, position, target } = viewer.getCameraView();
+    // A shared link or a return from Studio also has no preset, but the learner has not moved it yet.
+    const loaded = [...loadedView.position, ...loadedView.target];
+    const moved = !preset && [...position, ...target].some((value, i) => Math.abs(value - loaded[i]) > 1e-3);
+    if (!viewPicked && !moved && preset !== view) viewer.setCameraPreset(view);
   }
 
   /** Whether the focused control has scrolled away or sits behind another one. */
@@ -88,6 +93,7 @@ export function mountLearn(viewer: MovementViewer) {
   function playStep() {
     const { start, end } = steps[page];
     stopAt = null;
+    paused = false;
     viewer.pause();
     viewer.seek(start);
     if (end - start <= STOP_GAP) return;
@@ -98,8 +104,8 @@ export function mountLearn(viewer: MovementViewer) {
 
   function onFrame(state: FrameState) {
     if (viewer.getCurrentMotion() !== motion) return close();
-    // On the last step of a loop, time wraps to the start before it reaches the end.
-    if (stopAt !== null && (state.time >= stopAt || state.time < lastTime - 1e-6)) {
+    // On the last step a loop wraps to the start, and a clip baked slightly short stops by itself.
+    if (stopAt !== null && (state.time >= stopAt || state.time < lastTime - 1e-6 || (!state.playing && !paused))) {
       const end = stopAt;
       stopAt = null;
       viewer.pause();
@@ -229,7 +235,8 @@ export function mountLearn(viewer: MovementViewer) {
   /** Pause or continue the current step, or repeat it once it has ended. */
   function togglePlay() {
     if (!steps[page]) return;
-    if (viewer.isPlaying()) viewer.pause();
+    paused = viewer.isPlaying();
+    if (paused) viewer.pause();
     else if (stopAt !== null) viewer.play();
     else playStep();
   }
@@ -245,5 +252,10 @@ export function mountLearn(viewer: MovementViewer) {
     get isOpen() { return !!motion; },
     /** Set when the learner picks a view, cleared by Reset view or a new movement. */
     set viewPicked(picked: boolean) { viewPicked = picked; },
+    /** Remember the camera a movement or shared link starts with, to tell when the learner moves it. */
+    motionLoaded() {
+      viewPicked = false;
+      loadedView = viewer.getCameraView();
+    },
   };
 }

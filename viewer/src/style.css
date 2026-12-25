@@ -629,7 +629,7 @@ body {
   clip-path: inset(50%);
 }
 
-/* Learn takes the space of the captions and playback bar. The model keeps one size on every page. */
+/* Learn takes the space of the captions and playback bar. The model keeps one size across the steps. */
 #app[data-learn] :is(.cue-card, .movement-options),
 #app[data-learn="text"] .playback-bar,
 #app[data-learn="step"] .playback-bar > :not(.speed-group) {
@@ -706,6 +706,8 @@ body {
   gap: 8px;
   padding-block: 4px 10px;
   background: var(--panel);
+  /* Fade text that continues below, so it is clear there is more to scroll. */
+  box-shadow: 0 -10px 10px var(--panel);
 }
 
 .learn-controls .btn { flex: 1 1 5rem; }
@@ -732,6 +734,9 @@ body {
 
   .learn-controls { position: static; }
 }
+
+/* Setup and finish hold more text than a step. */
+#app[data-learn="text"] .canvas-host { flex-basis: 35%; }
 
 .cue-phase {
   display: block;

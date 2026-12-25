@@ -1230,12 +1230,12 @@ async function init(): Promise<void> {
         });
         renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
         movementOptions.hidden = false;
-        learn.viewPicked = false;
         if (moment) {
           viewer.pause();
           viewer.seek(moment.time);
           if (moment.view) viewer.restoreCameraView(moment.view, true);
         }
+        learn.motionLoaded();
         if (reviews) reviews.setMotion(loaded);
         else renderLibrary();
       }
@@ -1348,7 +1348,7 @@ async function init(): Promise<void> {
       btnShortcuts.focus();
       return;
     }
-    if (ev.key === "Escape" && learn.isOpen && ev.target instanceof HTMLElement && !ev.target.closest("input, select, textarea, dialog")) {
+    if (ev.key === "Escape" && learn.isOpen && ev.target instanceof HTMLElement && !ev.target.closest("input:not([type=checkbox]), textarea, dialog")) {
       ev.preventDefault();
       learn.close();
       return;
