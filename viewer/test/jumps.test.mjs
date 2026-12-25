@@ -12,6 +12,7 @@ const read = path => JSON.parse(readFileSync(new URL(path, root)));
 const low = read("motions/low-two-foot-jump-to-stick.json");
 const squat = read("motions/squat-jump-to-stick.json");
 const pogo = read("motions/low-pogo-hops.json");
+const skip = read("motions/a-skip.json");
 const phase = (motion, label) => motion.keyframes.find(k => k.label === label);
 const rise = (t, launch, land) => 9.81 / 2 * (t - launch) * (land - t);
 
@@ -27,17 +28,21 @@ function checkFlight({ keyframes, fps }, launch, land) {
   }
 }
 
-test("jump names and aliases distinguish held landings from rebounds", async () => {
+test("jump searches distinguish held landings, rebounds and traveling skips", async () => {
   const vite = await createServer({
     root: fileURLToPath(new URL("../", import.meta.url)),
     configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
   });
   try {
     const { indexMovement, search } = await vite.ssrLoadModule("/src/discovery.ts");
-    const entries = [low, squat, pogo, read("motions/two-leg-snap-down-to-stick.json")].map(indexMovement);
+    const entries = [
+      low, squat, pogo, skip, read("motions/two-leg-snap-down-to-stick.json"),
+      read("motions/high-knee-march.json"), read("motions/straight-leg-march.json"),
+    ].map(indexMovement);
     for (const [query, motion] of [
       ["low two-foot jump", low], ["two foot jump", low], ["jump squat", squat],
       ["pogo hops", pogo], ["pogo jumps", pogo], ["ankle hops", pogo],
+      ["a skip", skip], ["a-skips", skip], ["skipping", skip], ["high knee skip", skip],
     ]) {
       assert.equal(search(entries, query).results[0]?.entry.motion.id, motion.id, query);
     }
@@ -133,7 +138,92 @@ testContacts(pogo, {
   assert.ok(incoming > 0.5 && Math.abs(outgoing - incoming) < 0.01, "loop velocity");
 });
 
+// The swing foot steps down only after the hopping foot has landed again.
+// Frames are zero-based. A short double support separates the two swings.
+const skips = [
+  { hop: "L", swing: "R", lift: 6, launch: 22, land: 32, step: 42 },
+  { hop: "R", swing: "L", lift: 44, launch: 58, land: 68, step: 78 },
+];
+
+test("A-skip drives the opposite knee and arm, travels through both arcs and stops", () => {
+  const { keyframes, fps } = skip;
+  assert.equal(skip.loop, false);
+  assert.equal(skip.ground_contact, "none");
+  for (const { hop, swing, launch, land } of skips) {
+    const apex = keyframes[(launch + land) / 2].dofs;
+    assert.ok(apex["hip_flexion_" + swing] > 75 && apex["knee_flexion_" + swing] > 75);
+    assert.ok(apex["shoulder_flexion_" + hop] > 30 && apex["shoulder_flexion_" + swing] < -30);
+    const start = keyframes[launch].pelvis_offset_m;
+    for (let i = launch; i <= land; i++) {
+      const k = keyframes[i];
+      assert.equal(k.t, i / fps);
+      assert.deepEqual(k.floor_pins ?? skip.floor_pins, []);
+      assert.deepEqual(k.surface_pins ?? skip.surface_pins, []);
+      const height = start[2] + rise(k.t, launch / fps, land / fps);
+      assert.ok(Math.abs(k.pelvis_offset_m[2] - height) < 1e-6);
+    }
+    assert.ok(start[1] - keyframes[land].pelvis_offset_m[1] > 0.08);
+  }
+  assert.deepEqual(keyframes.at(-1).dofs, keyframes.at(-2).dofs);
+  assert.deepEqual(keyframes.at(-1).pelvis_offset_m, keyframes.at(-2).pelvis_offset_m);
+});
+
+testFeet(skip, 1 / 16, ({ frame, foot, floor, heel, bone, where }) => {
+  const { side, skin } = foot;
+  const { launch, land } = skips.find(s => s.hop === side);
+  const { lift, step } = skips.find(s => s.swing === side);
+  if (frame === launch || frame === land) {
+    assert.ok(heel > 0.04, "forefoot contact " + where);
+    const z = bone("forefoot_" + side).z;
+    if (frame === launch) foot.takeoff = z;
+    else assert.ok(z - foot.takeoff > 0.15, "same-foot hop " + where);
+  }
+  if ((frame > launch && frame < land) || (frame > lift && frame < step)) {
+    assert.ok(floor > 0, "clearance " + where);
+    if (frame === (launch + land) / 2) assert.ok(floor > 0.035, "hop height " + where);
+    return;
+  }
+  assert.ok(Math.abs(floor) < 0.002, "support " + where);
+  // Reset at each new plant. The heel may enter the patch after the toes.
+  for (const v of skin) {
+    if (frame === land || frame === step) v.anchor = null;
+    if (v.p.y > floor + 0.002) continue;
+    v.anchor ??= v.p.clone();
+    assert.ok(Math.hypot(v.p.x - v.anchor.x, v.p.z - v.anchor.z) < 0.002, "slip " + where);
+  }
+}, samples => {
+  for (let i = 1; i < samples.length; i++) {
+    assert.ok(samples[i].pelvis.z >= samples[i - 1].pelvis.z - 1e-6, "backward step at " + samples[i].t);
+  }
+  assert.ok(samples.at(-1).pelvis.z - samples[0].pelvis.z > 0.7);
+});
+
 function testContacts(motion, { launch, land, flat, periodFrames }, checkPelvis) {
+  testFeet(motion, periodFrames ? 1 / 16 : 1 / 4, ({ frame, t, foot, floor, heel, where }) => {
+    const { fps } = motion;
+    const { skin } = foot;
+    const local = periodFrames ? (frame % periodFrames) / fps : t;
+    if (local > launch && local < land) {
+      // Maximum error of a straight chord through the ballistic arc is g * dt² / 8.
+      const tolerance = Number.isInteger(frame) ? 1e-5 : 9.81 / (8 * fps ** 2) + 1e-6;
+      assert.ok(floor > 0 && Math.abs(floor - rise(local, launch, land)) < tolerance, "flight " + where);
+      return;
+    }
+    assert.ok(floor > -0.002 && floor < 1e-5, "support " + where);
+    if (frame === 0) foot.startFloor = floor;
+    if (local === launch || local === land) assert.ok(heel > 0.05, "toe pivot " + where);
+    if (flat(local)) assert.ok(heel < 0.002, "heel down " + where);
+    // The active patch moves from sole to forefoot. Compare each vertex with its own start.
+    for (const { p, start } of skin) {
+      if (motion.loop && t === motion.duration_s) {
+        assert.equal(p.y <= floor + 0.002, start.y <= foot.startFloor + 0.002, "loop support " + where);
+      }
+      if (p.y <= floor + 0.002) assert.ok(Math.hypot(p.x - start.x, p.z - start.z) < 0.002, "slip " + where);
+    }
+  }, checkPelvis);
+}
+
+function testFeet(motion, step, checkFoot, checkPelvis) {
   const { id, duration_s: duration, fps } = motion;
   for (const baked of [false, true]) {
     const file = new URL(baked ? "dist/motions/" + id + ".glb" : "dist/base-figure.glb", root);
@@ -163,10 +253,8 @@ function testContacts(motion, { launch, land, flat, periodFrames }, checkPelvis)
       const solver = baked ? null : new RigSolver(read("schemas/rig-schema.json"), scene);
       const anchors = solver?.captureAnchors(motion);
       const samples = [];
-      const step = periodFrames ? 1 / 16 : 1 / 4;
       for (let frame = 0; frame <= duration * fps; frame += step) {
         const t = frame / fps;
-        const local = periodFrames ? (frame % periodFrames) / fps : t;
         if (solver) solver.applyMotionAt(motion, anchors, t);
         else mixer.setTime(t);
         scene.updateMatrixWorld(true);
@@ -181,23 +269,7 @@ function testContacts(motion, { launch, land, flat, periodFrames }, checkPelvis)
             floor = Math.min(floor, v.p.y);
             if (v.heel) heel = Math.min(heel, v.p.y);
           }
-          if (local > launch && local < land) {
-            // Maximum error of a straight chord through the ballistic arc is g * dt² / 8.
-            const tolerance = Number.isInteger(frame) ? 1e-5 : 9.81 / (8 * fps ** 2) + 1e-6;
-            assert.ok(floor > 0 && Math.abs(floor - rise(local, launch, land)) < tolerance, "flight " + where);
-            continue;
-          }
-          assert.ok(floor > -0.002 && floor < 1e-5, "support " + where);
-          if (frame === 0) foot.startFloor = floor;
-          if (local === launch || local === land) assert.ok(heel > 0.05, "toe pivot " + where);
-          if (flat(local)) assert.ok(heel < 0.002, "heel down " + where);
-          // The active patch moves from sole to forefoot. Compare each vertex with its own start.
-          for (const { p, start } of skin) {
-            if (motion.loop && t === duration) {
-              assert.equal(p.y <= floor + 0.002, start.y <= foot.startFloor + 0.002, "loop support " + where);
-            }
-            if (p.y <= floor + 0.002) assert.ok(Math.hypot(p.x - start.x, p.z - start.z) < 0.002, "slip " + where);
-          }
+          checkFoot({ frame, t, foot, floor, heel, bone, where });
         }
       }
       checkPelvis(samples);
