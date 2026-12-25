@@ -269,6 +269,7 @@ export const catalog: Record<string, Classification> = {
   "overhead-shoulder-axial-rotation": ["Shoulder", "Standing", "Shoulder rotation", "Mobility", "CARs"],
   "padded-bar-box-squat": ["Knee", "Standing", "Squat", "Strength"],
   "part-the-wild-horses-mane": ["Full body", "Standing", "Step", "Coordination"],
+  "partial-nordic-hamstring-curl": ["Knee", "Kneeling", "Knee bend & extend", "Strength", "Eccentric"],
   "pelvic-roll-up-fly": ["Core", "Supine", "Spinal flexion & extension", "Strength"],
   "pelvis-and-trunk-counter-rotation": ["Core", "Standing", "Trunk rotation", "Gait"],
   "pike-push-up": ["Shoulder", "Plank", "Push", "Strength"],
