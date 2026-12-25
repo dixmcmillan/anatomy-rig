@@ -1,9 +1,11 @@
 import * as THREE from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { balanceExaminer, balanceWatch, type BalanceSetup } from "./balance.js";
 import type { MotionPhase } from "./registry.js";
 
 /** A repeated label can span several poses. Time the first frame of each cue. */
 export function examinerAt(phases: Pick<MotionPhase, "t" | "label">[], time: number) {
+  if (phases.some(p => p.label === "Ready, begin")) return balanceWatch(phases, time);
   const start = phases.find(p => p.label === "Go");
   const stop = phases.find(p => p.label === "Stop");
   if (!start || !stop || stop.t <= start.t) return null;
@@ -22,7 +24,7 @@ export function examinerAt(phases: Pick<MotionPhase, "t" | "label">[], time: num
 
 // Pose a separate copy of the neutral figure once. Both the baked clip and a
 // draft can already be seated when loaded, so restore the bind pose first.
-function poseExaminer(root: THREE.Object3D, walking: boolean) {
+function poseExaminer(root: THREE.Object3D, walking: boolean, balance: boolean) {
   const copy = clone(root);
   const skin = copy.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh;
   skin.skeleton.pose();
@@ -33,11 +35,12 @@ function poseExaminer(root: THREE.Object3D, walking: boolean) {
     const rotation = new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, "YXZ"));
     bone.quaternion.premultiply(parent.clone().invert().multiply(rotation).multiply(parent));
   }
-  turn("neck_lower", 0.16, walking ? 0 : -0.28, 0);
+  turn("neck_lower", 0.16, balance ? 0.82 : walking ? 0 : -0.28, 0);
   turn("upper_arm_R", -0.26, 0, 0.14);
   turn("forearm_R", -1.6, 0.78, 0);
-  turn("upper_arm_L", -0.12, 0, -0.1);
+  if (!balance) turn("upper_arm_L", -0.12, 0, -0.1);
   for (const side of ["L", "R"]) {
+    if (balance && side === "L") continue;
     for (const finger of ["index", "middle", "ring", "pinky"]) {
       for (const joint of ["01", "02", "03"]) {
         copy.getObjectByName(`${finger}_${joint}_${side}`)!.rotateZ(side === "R" ? 0.52 : -0.21);
@@ -66,24 +69,28 @@ function freezePose(skin: THREE.SkinnedMesh) {
 
 export class Examiner extends THREE.Group {
   private needle = new THREE.Group();
-  private walker?: THREE.Skeleton;
+  private skeleton?: THREE.Skeleton;
   private follow?: (walking: boolean) => void;
 
-  constructor(root: THREE.Object3D, readonly walk?: { start: number; end: number }) {
+  readonly balance?: (time: number) => void;
+
+  constructor(root: THREE.Object3D, readonly walk?: { start: number; end: number }, balance?: BalanceSetup) {
     super();
-    const { copy, skin } = poseExaminer(root, !!walk);
+    const { copy, skin } = poseExaminer(root, !!walk, !!balance);
     const wrist = copy.getObjectByName("hand_R")!.getWorldPosition(new THREE.Vector3());
     const forearm = copy.getObjectByName("forearm_R")!;
     const elbow = forearm.getWorldPosition(new THREE.Vector3());
     const blue = new THREE.MeshStandardMaterial({ color: 0x579ab4, roughness: 0.8 });
-    if (walk) {
-      // Parallel footprints. Follow the solved legs, trunk and free arm so
-      // neither the feet nor the watch depend on the previous playback frame.
-      this.walker = skin.skeleton;
+    if (walk || balance) {
+      this.skeleton = skin.skeleton;
       skin.geometry = skin.geometry.clone();
       skin.material = blue;
       skin.frustumCulled = false;
       this.add(copy);
+    }
+    if (walk) {
+      // Parallel footprints. Follow the solved legs, trunk and free arm so
+      // neither the feet nor the watch depend on the previous playback frame.
       const joints = skin.skeleton.bones
         .filter(b => /^(pelvis|spine_|thigh|shin|patella|hindfoot|midfoot|forefoot|toe_|upper_arm_L|forearm_L)/.test(b.name))
         .map(bone => {
@@ -109,7 +116,7 @@ export class Examiner extends THREE.Group {
         neck.quaternion.setFromAxisAngle(up, -0.66 * headingCos).multiply(upright);
         for (const shoe of shoes) shoe.update();
       };
-    } else {
+    } else if (!balance) {
       const body = new THREE.Mesh(freezePose(skin), blue);
       body.castShadow = body.receiveShadow = true;
       this.add(body);
@@ -136,18 +143,20 @@ export class Examiner extends THREE.Group {
     casing.rotation.x = Math.PI / 2;
     watch.add(casing, face, this.needle);
     this.add(watch);
-    if (walk) {
+    if (walk || balance) {
       forearm.attach(band);
       forearm.attach(watch);
-      copy.position.x += 0.86;
+      if (balance) this.balance = balanceExaminer(root, copy, skin, balance);
+      else copy.position.x += 0.86;
     }
   }
 
   dispose() {
-    this.walker?.dispose();
+    this.skeleton?.dispose();
   }
 
   setTime(seconds: number, time: number) {
+    this.balance?.(time);
     if (this.walk) this.follow!(time >= this.walk.start && time < this.walk.end);
     this.needle.rotation.z = -seconds * Math.PI / 30;
   }

@@ -1993,7 +1993,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const end = motion?.phases.find(p => p.label === "Sit");
     const walk = start && end && start.t < end.t ? { start: start.t, end: end.t } : undefined;
     const enabled = motion?.tags?.includes("examiner") && this.currentRoot;
-    if (this.examiner && !this.examiner.walk && enabled && !walk) return;
+    const balance = motion?.tags?.includes("four-stage-balance");
+    if (this.examiner && !this.examiner.walk && !this.examiner.balance && enabled && !walk && !balance) return;
     if (this.examiner?.walk || (enabled && walk)) {
       // Keep both pools of shadows on the floor through the far turn.
       for (const light of [this.keyLight, this.contactLight]) {
@@ -2008,20 +2009,20 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.disposeObjectSubtree(this.examiner);
       this.examiner = null;
     }
-    if (!enabled || !this.currentRoot) return;
+    if (!enabled || !motion || !this.currentRoot) return;
 
-    // Sample the upright stance once for the examiner to hold during both
-    // transfers. The caller restores the requested pose before rendering.
-    if (walk) {
+    // Sample before rendering. The caller restores the requested pose.
+    const sample = (time: number) => {
       if (this.solver && this.draftMotion && this.draftAnchors) {
-        this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, walk.start);
+        this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, time);
       } else if (this.action && this.mixer) {
-        this.action.time = walk.start;
+        this.action.time = time;
         this.mixer.update(0);
         this.action.time = 0;
       }
-    }
-    this.examiner = new Examiner(this.currentRoot, walk);
+    };
+    if (walk) sample(walk.start);
+    this.examiner = new Examiner(this.currentRoot, walk, balance ? { phases: motion.phases, sample } : undefined);
     this.propGroup.add(this.examiner);
   }
 
@@ -2178,6 +2179,15 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private fitCameraPreset(preset: CameraPreset, camera: THREE.PerspectiveCamera) {
     const motion = this.currentMotion;
+    if (this.examiner?.balance && preset === "front") {
+      return fitPreset({ pos: [0.31, 0.46, 1], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
+    if (this.examiner?.balance && preset === "top") {
+      // Look down past the knees at both footprints and the lifted foot.
+      return fitPreset({ pos: [0.82, 1, 0.22], target: [0, 0, 0] },
+        camera, this.getFramingPoints(preset), this.controls.minDistance);
+    }
     if (this.examiner?.walk && preset === "side_right") {
       return fitPreset({ pos: [-1, 0.52, 1.04], target: [0, 0, 0] },
         camera, this.getFramingPoints(preset), this.controls.minDistance);
@@ -2316,7 +2326,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (!this.currentMotion || !this.currentRoot) return new Float32Array();
     this.framingPoints ??= this.sampleFramingPoints(this.currentMotion, this.currentRoot);
     const motion = this.currentMotion;
-    const closeUp = motion.tags?.includes("ankle-detail") ? "side_right" :
+    const closeUp = this.examiner?.balance ? "top" : motion.tags?.includes("ankle-detail") ? "side_right" :
       motion.recommended_views[thighCuffSide(motion) || tractionDetail(motion) ? 1 : 0];
     return preset === closeUp && this.framingPoints.detail
       ? this.framingPoints.detail : this.framingPoints.full;
@@ -2333,7 +2343,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const cuff = thighCuffSide(motion);
     const region = cuff && motion.recommended_views[1] === "back" ? "(thigh|shin|hindfoot|toe)" : "thigh";
     const traction = tractionDetail(motion);
-    const bones = traction ? traction.bones : ankles ? /^(shin|hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
+    const bones = this.examiner?.balance ? /^(hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
+      traction ? traction.bones : ankles ? /^(shin|hindfoot|midfoot|forefoot|toe).*_[LR]$/ :
       cuff ? new RegExp(`^${region}.*_${cuff}$`) :
       tags?.includes("right-hand-detail") ? /^(hand|palm|thumb|index|middle|ring|pinky).*_R$/ :
       tags?.includes("right-foot-detail") ? /^(hindfoot|midfoot|forefoot|toe).*_R$/ : null;

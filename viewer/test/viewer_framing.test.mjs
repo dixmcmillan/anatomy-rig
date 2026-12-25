@@ -167,6 +167,7 @@ test("public seated, prone, standing and overhead poses fit phone and wide views
   for (const [id, secondView] of [
     ["30-second-chair-stand", "side_right"],
     ["timed-up-and-go", "three_quarter"],
+    ["four-stage-balance-test", "three_quarter"],
     ["90-90-hip-pails-rails", "front"],
     ["push-up", "three_quarter"],
     ["bodyweight-squat", "side_right"],

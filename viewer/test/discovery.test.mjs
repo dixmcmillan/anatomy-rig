@@ -72,6 +72,18 @@ test("TUG aliases and links distinguish the route from the chair stand and stand
   assert.ok(related.includes("walk-180-turn-and-walk-back"));
 });
 
+test("four-stage aliases lead to the demonstration and link to individual stances", () => {
+  const id = "four-stage-balance-test";
+  for (const query of ["4-stage balance test", "Four stage balance", "4SBT", "STEADI 4 stage balance"]) {
+    assert.equal(ids(find(query))[0], id, query);
+  }
+  assert.ok(ids(find("STEADI")).includes(id));
+  const related = ids(find("", {}, false, { id }));
+  for (const clip of ["semi-tandem-stance", "quiet-tandem-stance", "single-leg-balance"]) {
+    assert.ok(related.includes(clip), clip);
+  }
+});
+
 test("foam roll searches find the contact area without requiring an active muscle", () => {
   for (const [id, queries] of [
     ["quadriceps-foam-roll", ["quad roll", "foam rolling the quads", "quadriceps foam roller", "quad roll no bench"]],
