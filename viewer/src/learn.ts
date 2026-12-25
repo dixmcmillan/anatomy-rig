@@ -55,6 +55,7 @@ export function mountLearn(viewer: MovementViewer) {
   const draft = el("learn-draft");
   const body = el("learn-body");
   const strip = el("learn-steps");
+  const controls = panel.querySelector<HTMLElement>(".learn-controls")!;
   const back = el<HTMLButtonElement>("learn-back");
   const replay = el<HTMLButtonElement>("learn-replay");
   const next = el<HTMLButtonElement>("learn-next");
@@ -80,6 +81,15 @@ export function mountLearn(viewer: MovementViewer) {
     const loaded = [...loadedView.position, ...loadedView.target];
     const moved = !preset && [...position, ...target].some((value, i) => Math.abs(value - loaded[i]) > 1e-3);
     if (!viewPicked && !moved && preset !== view) viewer.setCameraPreset(view);
+  }
+
+  /** Pin the buttons only while they leave most of the panel free. Large text can wrap them to its full height. */
+  function pinControls() {
+    const height = controls.offsetHeight;
+    const pinned = height * 2.5 < panel.clientHeight;
+    controls.style.position = pinned ? "" : "static";
+    // Keep a focused step button clear of the pinned buttons and the fade above them.
+    panel.style.scrollPaddingBottom = pinned ? `${height + 12}px` : "0";
   }
 
   /** Whether the focused control has scrolled away or sits behind another one. */
@@ -170,6 +180,7 @@ export function mountLearn(viewer: MovementViewer) {
       button.setAttribute("aria-current", "step");
       strip.scrollLeft = button.offsetLeft - (strip.clientWidth - button.offsetWidth) / 2;
     });
+    pinControls();
     panel.scrollTop = panel.parentElement!.scrollTop = 0;
 
     // Announce a step once: through the heading when focus has to move there, or else the status.
@@ -241,6 +252,9 @@ export function mountLearn(viewer: MovementViewer) {
     else playStep();
   }
 
+  const resized = new ResizeObserver(pinControls);
+  resized.observe(panel);
+  resized.observe(controls);
   opener.onclick = open;
   el("learn-close").onclick = () => close();
   back.onclick = () => show(page - 1);
