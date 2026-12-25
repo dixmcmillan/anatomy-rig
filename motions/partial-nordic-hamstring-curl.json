@@ -1,7 +1,7 @@
 {
   "id": "partial-nordic-hamstring-curl",
   "name": "Partial Nordic Hamstring Curl",
-  "description": "Kneel tall with both heels under the sleeves of a fixed low bar. Lean forward 17° from the knees, then curl back up without catching yourself on your hands.",
+  "description": "Kneel tall with both heels under the sleeves of a fixed low bar. Lean forward 17° over four seconds, then curl back up over two seconds without a hand catch.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
@@ -28,7 +28,7 @@
     {
       "t": 0,
       "label": "Lean forward",
-      "cue": "Keep both knees down and heels under the bar. Tip the trunk and thighs forward together over four seconds.",
+      "cue": "Reach forward. Tip your trunk and thighs together from the knees.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 96,
@@ -50,7 +50,7 @@
     {
       "t": 4,
       "label": "Curl back up",
-      "cue": "Bend the knees to return to tall kneeling over two seconds. Keep the hips in line with the shoulders and knees.",
+      "cue": "Bring your hips over your knees.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.1359, 0],
       "dofs": {
@@ -73,8 +73,8 @@
     },
     {
       "t": 6,
-      "label": "Tall kneeling",
-      "cue": "Finish with the hips over the knees and both arms reaching forward.",
+      "label": "Lean forward",
+      "cue": "Reach forward. Tip your trunk and thighs together from the knees.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 96,
