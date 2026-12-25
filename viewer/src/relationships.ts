@@ -62,6 +62,7 @@ progress("semi-tandem-stance", "quiet-tandem-stance", "Step into a full heel-to-
 progress("quiet-tandem-stance", "tandem-stance-head-nod", "Add a head nod while holding the heel-to-toe stance.", "Keep the gaze level throughout the hold.");
 progress("semi-tandem-stance", "tandem-stance-head-nod", "Line up the feet heel to toe and add a head nod.", "Place the rear toes beside the front instep and look ahead.");
 progress("unloaded-step-and-hold", "suitcase-step-and-balance", "Carry a weight on one side during the step.", "Practice the step and balance without a weight.");
+progress("lateral-step-to-single-leg-stick", "lateral-bound-to-single-leg-stick", "Spring sideways and land on the opposite foot.", "Step sideways with one foot always on the floor.");
 progress("y-pattern-toe-reaches", "eight-direction-star-excursion", "Add the side, front diagonal and straight back reaches.", "Use just the forward and two back diagonal reaches.");
 progress("single-leg-balance", "single-leg-balance-with-arm-sweep", "Sweep both arms without losing balance.", "Keep the arms quiet.");
 progress("single-leg-balance", "single-leg-balance-with-head-turns", "Turn the head while balancing on one foot.", "Keep the head facing forward.");
@@ -155,6 +156,7 @@ prepare("terminal-stance-heel-rise", "ankling-drill", "Practice rolling onto the
 prepare("wall-dorsiflexion-steps", "alternating-wall-march", "Practice the knee drive on one side before changing legs on every step.");
 prepare("mini-squat", "two-leg-snap-down-to-stick", "Find the bent-knee position slowly before dropping into it from a heel rise.");
 prepare("two-leg-snap-down-to-stick", "low-two-foot-jump-to-stick", "Practice holding the landing with both forefeet on the floor before adding a jump.");
+prepare("low-two-foot-jump-to-stick", "lateral-bound-to-single-leg-stick", "Practice landing on both feet before balancing on one after a sideways jump.");
 prepare("bodyweight-squat", "squat-jump-to-stick", "Practice the deeper squat with both heels down before adding the push-off.");
 prepare("toe-off-drill", "swing-phase-knee-drive", "Practice lifting the toes clear before swinging the leg forward.");
 prepare("pelvis-and-trunk-counter-rotation", "walk-in-place", "Practice turning the hips and shoulders separately before adding steps.");

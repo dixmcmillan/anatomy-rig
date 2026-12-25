@@ -13,6 +13,7 @@ const low = read("motions/low-two-foot-jump-to-stick.json");
 const squat = read("motions/squat-jump-to-stick.json");
 const pogo = read("motions/low-pogo-hops.json");
 const skip = read("motions/a-skip.json");
+const bound = read("motions/lateral-bound-to-single-leg-stick.json");
 const phase = (motion, label) => motion.keyframes.find(k => k.label === label);
 const rise = (t, launch, land) => 9.81 / 2 * (t - launch) * (land - t);
 
@@ -36,12 +37,14 @@ test("jump searches distinguish held landings, rebounds and traveling skips", as
   try {
     const { indexMovement, search } = await vite.ssrLoadModule("/src/discovery.ts");
     const entries = [
-      low, squat, pogo, skip, read("motions/two-leg-snap-down-to-stick.json"),
+      low, squat, pogo, skip, bound, read("motions/two-leg-snap-down-to-stick.json"),
+      read("motions/lateral-step-to-single-leg-stick.json"), read("motions/skater-lunge.json"),
       read("motions/high-knee-march.json"), read("motions/straight-leg-march.json"),
     ].map(indexMovement);
     for (const [query, motion] of [
       ["low two-foot jump", low], ["two foot jump", low], ["jump squat", squat],
       ["pogo hops", pogo], ["pogo jumps", pogo], ["ankle hops", pogo],
+      ["lateral bound", bound], ["skater bound", bound], ["skater jump", bound],
       ["a skip", skip], ["a-skips", skip], ["skipping", skip], ["high knee skip", skip],
     ]) {
       assert.equal(search(entries, query).results[0]?.entry.motion.id, motion.id, query);
@@ -183,20 +186,87 @@ testFeet(skip, 1 / 16, ({ frame, foot, floor, heel, bone, where }) => {
     if (frame === (launch + land) / 2) assert.ok(floor > 0.035, "hop height " + where);
     return;
   }
-  assert.ok(Math.abs(floor) < 0.002, "support " + where);
-  // Reset at each new plant. The heel may enter the patch after the toes.
-  for (const v of skin) {
-    if (frame === land || frame === step) v.anchor = null;
-    if (v.p.y > floor + 0.002) continue;
-    v.anchor ??= v.p.clone();
-    assert.ok(Math.hypot(v.p.x - v.anchor.x, v.p.z - v.anchor.z) < 0.002, "slip " + where);
-  }
+  checkPatch(skin, floor, where, frame === land || frame === step);
 }, samples => {
   for (let i = 1; i < samples.length; i++) {
     assert.ok(samples[i].pelvis.z >= samples[i - 1].pelvis.z - 1e-6, "backward step at " + samples[i].t);
   }
   assert.ok(samples.at(-1).pelvis.z - samples[0].pelvis.z > 0.7);
 });
+
+const boundLaunch = 1.56, boundLand = phase(bound, "Land left").t, boundHold = phase(bound, "Hold").t;
+
+test("the lateral bound loads the right leg, travels left and holds a bent landing", () => {
+  const { keyframes, fps } = bound;
+  const push = phase(bound, "Bound");
+  const flight = keyframes.filter(k => k.t >= boundLaunch && k.t <= boundLand);
+  const launch = flight[0], land = flight.at(-1), hold = phase(bound, "Hold");
+  assert.equal(bound.loop, false);
+  assert.equal(bound.ground_contact, "none");
+  assert.ok(push.dofs.knee_flexion_R > keyframes[0].dofs.knee_flexion_R + 30);
+  assert.ok(launch.dofs.knee_flexion_R < push.dofs.knee_flexion_R - 30);
+  assert.ok(hold.dofs.knee_flexion_L > land.dofs.knee_flexion_L + 30);
+  assert.ok(bound.duration_s - hold.t >= 2);
+  for (const k of keyframes) {
+    // Release before heel rise. Re-pin only once the opposite heel settles.
+    const pins = k.t <= 1.42 ? ["foot_R"] : k.t >= 2.02 ? ["foot_L"] : [];
+    assert.deepEqual(k.floor_pins ?? bound.floor_pins, pins);
+    assert.deepEqual(k.surface_pins ?? bound.surface_pins, []);
+    if (k.t >= hold.t) {
+      assert.deepEqual(k.dofs, hold.dofs);
+      assert.deepEqual(k.pelvis_offset_m, hold.pelvis_offset_m);
+    }
+  }
+  const travel = land.pelvis_offset_m[0] - launch.pelvis_offset_m[0];
+  assert.ok(travel > 0.35 && boundLand - boundLaunch > 0.3);
+  assert.equal(flight.length, Math.round((boundLand - boundLaunch) * fps) + 1);
+  for (const [i, k] of flight.entries()) {
+    const dx = k.pelvis_offset_m[0] - launch.pelvis_offset_m[0];
+    const dz = k.pelvis_offset_m[2] - launch.pelvis_offset_m[2];
+    assert.ok(Math.abs(k.t - boundLaunch - i / fps) < 1e-6);
+    assert.ok(Math.abs(dx - travel * i / (flight.length - 1)) < 1e-6);
+    assert.ok(Math.abs(dz - rise(k.t, boundLaunch, boundLand)) < 1e-6);
+  }
+});
+
+testFeet(bound, 1 / 8, ({ t, foot, floor, heel, bone, where }) => {
+  const { side, skin } = foot;
+  foot.startX ??= bone("hindfoot_" + side).x;
+  const support = t <= boundLaunch ? "R" : t >= boundLand ? "L" : null;
+  if (!support) {
+    assert.ok(floor > 0, "flight " + where);
+    if (Math.abs(t - (boundLaunch + boundLand) / 2) < 0.05) assert.ok(floor > 0.10, "clearance " + where);
+    return;
+  }
+  if (side !== support) {
+    assert.ok(floor > 0.03, "free foot " + where);
+    return;
+  }
+  if (t === boundLaunch || t === boundLand) assert.ok(heel > 0.05, "forefoot contact " + where);
+  if (t >= boundHold) {
+    assert.ok(heel < 0.002, "heel down " + where);
+    assert.ok(bone("hindfoot_L").x - foot.startX > 0.6, "new landing anchor " + where);
+  }
+  checkPatch(skin, floor, where);
+}, samples => {
+  const finish = samples.at(-1).pelvis;
+  assert.ok(finish.x - samples[0].pelvis.x > 0.8);
+  for (const [i, { t, pelvis }] of samples.entries()) {
+    if (i) assert.ok(pelvis.x >= samples[i - 1].pelvis.x - 1e-6, "backward glide at " + t);
+    if (t >= boundHold) assert.ok(pelvis.distanceTo(finish) < 1e-5, "hold at " + t);
+  }
+});
+
+function checkPatch(skin, floor, where, reset = false) {
+  assert.ok(Math.abs(floor) < 0.002, "support " + where);
+  // Reset at each new plant. The heel may enter the patch after the toes.
+  for (const v of skin) {
+    if (reset) v.anchor = null;
+    if (v.p.y > floor + 0.002) continue;
+    v.anchor ??= v.p.clone();
+    assert.ok(Math.hypot(v.p.x - v.anchor.x, v.p.z - v.anchor.z) < 0.002, "slip " + where);
+  }
+}
 
 function testContacts(motion, { launch, land, flat, periodFrames }, checkPelvis) {
   testFeet(motion, periodFrames ? 1 / 16 : 1 / 4, ({ frame, t, foot, floor, heel, where }) => {
