@@ -114,6 +114,10 @@ async function init(): Promise<void> {
   const cueSizing = document.getElementById("cue-sizing")!;
   const cuePhase = document.getElementById("cue-phase")!;
   const cueText = document.getElementById("cue-text")!;
+  const examiner = document.getElementById("examiner")!;
+  const examinerCue = document.getElementById("examiner-cue")!;
+  const watchTime = document.getElementById("watch-time")!;
+  const watchHand = document.getElementById("watch-hand")!;
   const loadStatus = document.getElementById("motion-load-status")!;
   const loadMessage = document.getElementById("motion-load-message")!;
   const retryMotion = document.getElementById("btn-retry-motion")!;
@@ -440,6 +444,15 @@ async function init(): Promise<void> {
     } catch { /* The setting still applies for this page. */ }
   });
 
+  function setPlaybackSpeed(rate: number): void {
+    viewer.setSpeed(rate);
+    speedGroup.querySelectorAll("button").forEach((option, index) => {
+      const active = SPEEDS[index] === rate;
+      option.classList.toggle("active", active);
+      option.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   // Render speed buttons
   for (const s of SPEEDS) {
     const btn = document.createElement("button");
@@ -447,13 +460,7 @@ async function init(): Promise<void> {
     btn.type = "button";
     btn.textContent = `${s}×`;
     btn.setAttribute("aria-pressed", String(s === 1));
-    btn.addEventListener("click", () => {
-      viewer.setSpeed(s);
-      for (const option of speedGroup.querySelectorAll(".btn")) {
-        option.classList.toggle("active", option === btn);
-        option.setAttribute("aria-pressed", String(option === btn));
-      }
-    });
+    btn.addEventListener("click", () => setPlaybackSpeed(s));
     speedGroup.appendChild(btn);
   }
 
@@ -1239,6 +1246,7 @@ async function init(): Promise<void> {
         if (reviews) reviews.setMotion(loaded);
         else renderLibrary();
       }
+      if (viewer.getCurrentMotion()?.tags?.includes("examiner")) setPlaybackSpeed(1);
       if (!toggleAuto.checked) setAutoMuscles(true);
       showLoadStatus();
     } catch {
@@ -1417,6 +1425,20 @@ async function init(): Promise<void> {
 
   // Live HUD updates
   viewer.onFrame((state) => {
+    if (state.examiner) {
+      if (examiner.hidden) examiner.hidden = false;
+      const { elapsed, duration, cue } = state.examiner;
+      // Truncate so the last tenth cannot display the cutoff early.
+      const seconds = Math.floor(elapsed * 10 + 1e-9) / 10;
+      const display = `${seconds.toFixed(1)} / ${duration} s`;
+      if (watchTime.textContent !== display) {
+        watchTime.textContent = display;
+        watchHand.setAttribute("transform", `rotate(${seconds * 6} 12 14)`);
+      }
+      if (examinerCue.textContent !== cue) examinerCue.textContent = cue;
+    } else if (!examiner.hidden) {
+      examiner.hidden = true;
+    }
     if (!scrubbing) {
       scrubber.value = state.time.toFixed(3);
     }

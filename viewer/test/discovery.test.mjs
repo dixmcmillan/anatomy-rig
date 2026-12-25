@@ -50,6 +50,17 @@ test("exact names rank first, including both floor and bench entries that share 
   }
 });
 
+test("chair stand aliases and links distinguish the procedure from other chair rises", () => {
+  const id = "30-second-chair-stand";
+  for (const query of ["STEADI", "chair stand test", "30s CST", "30CST", "30 second sit to stand"]) {
+    assert.equal(ids(find(query))[0], id, query);
+  }
+  assert.deepEqual(ids(find("sit to stand")).slice(0, 2), ["bench-sit-to-stand", id]);
+  const related = ids(find("", {}, false, { id }));
+  assert.ok(related.includes("bench-sit-to-stand"));
+  assert.ok(related.includes("chair-assisted-floor-rise"));
+});
+
 test("foam roll searches find the contact area without requiring an active muscle", () => {
   for (const [id, queries] of [
     ["quadriceps-foam-roll", ["quad roll", "foam rolling the quads", "quadriceps foam roller", "quad roll no bench"]],

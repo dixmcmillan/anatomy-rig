@@ -163,6 +163,14 @@ python3 scripts/validate.py --mark-reviewed <slug>
 
 It prints the text, asks for confirmation, then sets `reviewed` and stores a short hash. The hash covers the `teaching` content, the `description`, and every keyframe's `label` and `cue`. Changing any of these makes validation fail until the motion is reviewed again or set back to `draft` with `reviewed_hash` removed. Poses, times, highlights and `best_view` are not covered. Studio sets the motion back to `draft` when you edit covered text, import a file whose text no longer matches its hash, or duplicate the motion. Published viewers check the format of the hash and rely on `make validate` for the match.
 
+### 30-Second Chair Stand
+
+Search **STEADI** for the [30-Second Chair Stand](../motions/30-second-chair-stand.json). The [CDC procedure](https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-30Sec-508.pdf) uses a straight-backed chair without arms and a 17-inch seat. The examiner stands alongside. The participant sits upright in the middle, feet flat and wrists crossed, with each hand on the opposite shoulder. Stop if standing requires arm assistance.
+
+Use **Front** to see the wrists cross and **3/4 View** to see the seat and both people. Keep the [R3 fit](research/r3-assessments.md#30-second-chair-stand) for the `chair_seat` bench. Check both heels and toes, opposite shoulder contacts, seat and backrest between keys as well as at each return. Simply raising the bench in [Bench Sit to Stand](../motions/bench-sit-to-stand.json) puts the figure through the seat.
+
+For this non-looping example, the `examiner` tag adds the standing figure and illustrated stopwatch. The first **Go** key starts timing at 7 s. The first **Stop** key freezes the watch at 37 s during a partial rise. Keep the same label across intermediate poses within each cue. The participant returns to sitting after the cutoff. Both Studio and View use the playhead, so pause, seeking and speed changes affect the illustration. The demo provides no live timing or result. A standalone GLB contains only the participant.
+
 ### Shoulder and wrist traction
 
 Search **Shoulder distraction** in Mobility to compare three directions. The existing [horizontal distraction](../motions/standing-banded-shoulder-distraction.json) uses a hand grip (`hand_L`). Keep that route for a band held in the palm. For the two setups below, choose a `resistance_band` and tag the motion `shoulder-traction`. Use the first recommended view for the whole setup and the second for the contact.

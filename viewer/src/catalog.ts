@@ -3,6 +3,7 @@
 type Classification = [area: string, position: string, pattern: string, goal: string, technique?: string];
 
 export const catalog: Record<string, Classification> = {
+  "30-second-chair-stand": ["Knee", "Seated", "Squat", "Strength", "Assessment demonstration"],
   "90-90-front-hip-er-lift-off": ["Hip", "Seated", "Hip rotation", "Motor control", "Lift-off"],
   "90-90-hip-pails-rails": ["Hip", "Seated", "Hip rotation", "Mobility", "PAILs / RAILs"],
   "90-90-rear-hip-ir-lift-off": ["Hip", "Seated", "Hip rotation", "Motor control", "Lift-off"],
