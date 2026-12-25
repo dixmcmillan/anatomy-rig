@@ -126,8 +126,8 @@ export function mountLearn(viewer: MovementViewer) {
     const items = equipment.filter(item => item !== "bodyweight").map(formatEquipment);
     body.append(element("p", teaching.setup || description));
     section("Equipment", items.join(", ") || "None");
-    if (teaching.substitutes?.length) section("Substitutes", list(teaching.substitutes));
     section("Extra support", teaching.support);
+    if (teaching.substitutes?.length) section("Substitutes", list(teaching.substitutes));
     const timing = el("timing-note");
     if (!timing.hidden) section("Timing", timing.textContent!);
   }
@@ -246,6 +246,10 @@ export function mountLearn(viewer: MovementViewer) {
   back.onclick = () => show(page - 1);
   next.onclick = () => show(page + 1);
   replay.onclick = togglePlay;
+  // Show a partly hidden step in full on keyboard focus. Moving it during a tap would miss the tap.
+  strip.addEventListener("focusin", ({ target }) => {
+    if (target instanceof HTMLElement && target.matches(":focus-visible")) target.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
 
   return {
     close, togglePlay,
