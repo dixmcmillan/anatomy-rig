@@ -192,7 +192,15 @@ The positions follow [Reiman and Matheson, Figure 15](https://pmc.ncbi.nlm.nih.g
 
 Search **Calf Foam Roll** in Mobility. In the [planted roll](../motions/calf-foam-roll.json), both palms and the left sole stay on the floor as the hips move 120 mm toward the feet and back. Use **Right Side** to check the lifted heel and reversal, then **3/4 View** to see the stripe turn and the left foot stay planted. The [hip traction setup](../motions/foam-roller-banded-hip-traction.json) omits `travel` and keeps its roller fixed.
 
-In Studio, open **Pelvis & Stance / Ground → Apparatus**, choose **Foam Roller** and enable **Roller travel**. Scrub to the turn, choose **+ Key at playhead** and enter signed travel in metres. The example adds this array to the roller at `position_m: [-0.214, -0.67, 0]` with default dimensions.
+Fit each support pattern separately. These three rolls reverse at 1.5 s and return to the opening pose at 3 s.
+
+| Roll | Travel to the turn | What to check when editing |
+| --- | ---: | --- |
+| [Quadriceps](../motions/quadriceps-foam-roll.json) | +38 mm | Both forearms and the left big toe are posed against the floor. Check them between keys. Use the top view to see where the roller stops on the right thigh. |
+| [Gluteal](../motions/gluteal-foam-roll.json) | +42 mm | Keep the right hand and left foot pinned. Check the right hip stays inside the straight barrel and measure sliding along the axle. |
+| [Upper back](../motions/upper-back-foam-roll.json) | −58 mm | Keep both feet pinned and the hips raised. Check both sides of the ribcage against the roller and keep the head clear through the turn. |
+
+In Studio, open **Pelvis & Stance / Ground → Apparatus**, choose **Foam Roller** and enable **Roller travel**. Scrub to the turn, choose **+ Key at playhead** and enter signed travel in metres. The calf example adds this array to the roller at `position_m: [-0.214, -0.67, 0]` with default dimensions.
 
 ```json
 "travel": [

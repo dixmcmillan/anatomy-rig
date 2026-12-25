@@ -306,15 +306,20 @@ const negations = new Set(["no", "not", "without", "avoid", "except"]);
 
 export type Related = { id: string; kind?: Relation };
 
-// Resolve passive calf rolling before "calf" becomes an active muscle filter.
-function nameCalfRoll(text: string) {
-  return text.replace(
-    /^(?:calf|calves) (?:foam )?roll(?:er|ing)?$|^(?:foam )?roll(?:er|ing)? (?:the )?(?:calf|calves)$/, "calf foam roll"
-  );
+// The area being rolled can be passive. Resolve it before applying muscle filters.
+function foamRollName(query: string) {
+  const match = query.match(/^(.+?) (?:foam )?roll(?:er|ing)?$|^(?:foam )?roll(?:er|ing)? (?:the )?(.+)$/);
+  if (!match) return query;
+  const area = match[1] ?? match[2];
+  if (/^(calf|calves)$/.test(area)) return "calf foam roll";
+  if (/^(quads?|quadriceps|front of the thigh)$/.test(area)) return "quadriceps foam roll";
+  if (/^(glutes?|gluteals?)$/.test(area)) return "gluteal foam roll";
+  if (/^(upper back|thoracic(?: spine)?|t spine)$/.test(area)) return "upper back foam roll";
+  return query;
 }
 
 function interpret(query: string, entries: Entry[], related?: Related) {
-  const typed = nameCalfRoll(normalize(query));
+  const typed = foamRollName(normalize(query));
   if (!typed && query.trim()) return { blocked: true, guide: unreadable, kept: "" } as const;
   const safety = safetyGuide(typed);
   if (safety) return { blocked: true, guide: safety, kept: "" } as const;
@@ -323,7 +328,7 @@ function interpret(query: string, entries: Entry[], related?: Related) {
   const named = (text: string) => !!text && entries.some(e => e.title === text || e.slug === text);
   const { rest, excluded, bodyweight, kept } = named(typed)
     ? { rest: typed, excluded: new Set<string>(), bodyweight: false, kept: "" } : findExclusions(query, entries);
-  const raw = nameCalfRoll(rest);
+  const raw = foamRollName(rest);
   const exact = named(raw);
   let text = exact ? raw : simplify(raw);
   let guide: Guide | undefined;

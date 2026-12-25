@@ -92,23 +92,41 @@ test("calf rolling searches find the planted roll and link to the fixed setup", 
 });
 
 const base = new URL("../../dist/base-figure.glb", import.meta.url);
-test("the planted calf stays within 2 mm of the full barrel through reversal", {
-  skip: !existsSync(base) && "run make build-rig for the skinned figure",
-}, async () => {
-  const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
-  const solver = new RigSolver(schema, scene);
-  const anchors = solver.captureAnchors(calf);
-  const [app] = calf.apparatus;
-  const roller = createFoamRoller(...(app.size_m ?? [0.45, 0.12, 0.12]), true);
-  const mesh = scene.getObjectByProperty("isSkinnedMesh", true);
-  const { skinIndex, skinWeight } = mesh.geometry.attributes;
-  const shin = mesh.skeleton.bones.findIndex(b => b.name === "shin_R");
+// In the glTF rest mesh +X is left and +Z is anterior. Test both sides of the ribs separately.
+const footL = /^(.*foot|toe_.*)_L$/, footR = /^(.*foot|toe_.*)_R$/;
+const handL = /^(hand|thumb|middle|index|pinky|ring|palm).*_L$/;
+const handR = /^(hand|thumb|middle|index|pinky|ring|palm).*_R$/;
+const thoracic = (name, z) => name === "spine_thoracic_mid" && z < 0;
+const rolls = [
+  [calf, [name => name === "shin_R"], [footL, handL, handR]],
+  [read("motions/quadriceps-foam-roll.json"), [
+    (name, x, z) => name === "thigh_twist_R" && z > 0,
+  ], [/^forearm.*_L$/, /^forearm.*_R$/, /^toe_1_.*_L$/]],
+  [read("motions/gluteal-foam-roll.json"), [
+    (name, x, z) => (name === "pelvis" || name === "thigh_R") && x < 0 && z < 0,
+  ], [handR, footL]],
+  [read("motions/upper-back-foam-roll.json"), [
+    (name, x, z) => thoracic(name, z) && x < 0,
+    (name, x, z) => thoracic(name, z) && x > 0,
+  ], [footL, footR]],
+];
+
+function skinVertices(mesh, include) {
+  const { skinIndex, skinWeight, position } = mesh.geometry.attributes;
   const vertices = new Map();
   for (let i = 0; i < skinIndex.count; i++) {
     for (let j = 0; j < 4; j++) {
-      if (skinIndex.getComponent(i, j) === shin && skinWeight.getComponent(i, j) > 0.5) vertices.set(i, new THREE.Vector3());
+      if (skinWeight.getComponent(i, j) <= 0.5) continue;
+      const name = mesh.skeleton.bones[skinIndex.getComponent(i, j)].name;
+      if (include(name, position.getX(i), position.getZ(i))) vertices.set(i, new THREE.Vector3());
     }
   }
+  assert.ok(vertices.size > 0);
+  return vertices;
+}
+
+function contactPatch(mesh, include) {
+  const vertices = skinVertices(mesh, include);
   // Project skinned edges, since the nearest point often falls between mesh vertices.
   const edges = [];
   const indices = mesh.geometry.index.array;
@@ -118,24 +136,57 @@ test("the planted calf stays within 2 mm of the full barrel through reversal", {
       if (a && b) edges.push(new THREE.Line3(a, b));
     }
   }
-  const point = new THREE.Vector3();
-  for (let i = 0; i <= calf.duration_s * calf.fps * 2; i++) {
-    const t = i / (2 * calf.fps);
-    solver.applyMotionAt(calf, anchors, t);
-    scene.updateMatrixWorld(true);
-    updateFoamRoller(roller, app.travel, t);
-    const center = roller.position.clone();
-    center.z -= app.position_m[1];
-    for (const [index, v] of vertices) {
-      mesh.getVertexPosition(index, v).applyMatrix4(mesh.matrixWorld);
-      assert.ok(Math.abs(v.x - app.position_m[0]) < 0.487 * roller.scale.y);
-      v.x = 0;
+  return { vertices, edges };
+}
+
+for (const [motion, contacts, supports] of rolls) {
+  test(motion.id + " stays within 2 mm of the barrel and keeps its floor supports through reversal", {
+    skip: !existsSync(base) && "run make build-rig for the skinned figure",
+  }, async () => {
+    const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+    const solver = new RigSolver(schema, scene);
+    const anchors = solver.captureAnchors(motion);
+    const [app] = motion.apparatus;
+    const roller = createFoamRoller(...(app.size_m ?? [0.45, 0.12, 0.12]), true);
+    const mesh = scene.getObjectByProperty("isSkinnedMesh", true);
+    const patches = contacts.map(include => contactPatch(mesh, include));
+    const floor = supports.map(bones => ({ bones, vertices: skinVertices(mesh, name => bones.test(name)) }));
+    const point = new THREE.Vector3();
+    for (let i = 0; i <= motion.duration_s * motion.fps * 2; i++) {
+      const t = i / (2 * motion.fps);
+      solver.applyMotionAt(motion, anchors, t);
+      scene.updateMatrixWorld(true);
+      updateFoamRoller(roller, app.travel, t);
+      const center = roller.position.clone();
+      center.z -= app.position_m[1];
+      for (const { vertices, edges } of patches) {
+        for (const [index, v] of vertices) {
+          mesh.getVertexPosition(index, v).applyMatrix4(mesh.matrixWorld);
+          assert.ok(Math.abs(v.x - app.position_m[0]) < 0.487 * roller.scale.y, "outside barrel at " + t);
+          v.x = 0;
+        }
+        let gap = Infinity;
+        for (const edge of edges) {
+          edge.closestPointToPoint(center, true, point);
+          gap = Math.min(gap, point.distanceTo(center) - roller.scale.x);
+        }
+        assert.ok(Math.abs(gap) < 0.002, `${motion.id} gap ${gap} m at ${t} s`);
+      }
+      for (const part of floor) {
+        let low;
+        for (const [index, v] of part.vertices) {
+          mesh.getVertexPosition(index, v).applyMatrix4(mesh.matrixWorld);
+          if (!low || v.y < low.y) low = v;
+        }
+        assert.ok(Math.abs(low.y) < 0.002, `${part.bones} height ${low.y} m at ${t} s`);
+        // Follow the original contact vertex even if a neighbor becomes the lowest point.
+        if (i === 0) {
+          part.anchor = low;
+          part.start = low.clone();
+        }
+        const drift = Math.hypot(part.anchor.x - part.start.x, part.anchor.z - part.start.z);
+        assert.ok(drift < 0.002, `${part.bones} drift ${drift} m at ${t} s`);
+      }
     }
-    let gap = Infinity;
-    for (const edge of edges) {
-      edge.closestPointToPoint(center, true, point);
-      gap = Math.min(gap, point.distanceTo(center) - roller.scale.x);
-    }
-    assert.ok(Math.abs(gap) < 0.002, `calf gap ${gap} m at ${t} s`);
-  }
-});
+  });
+}
