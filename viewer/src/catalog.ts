@@ -160,6 +160,7 @@ export const catalog: Record<string, Classification> = {
   "forward-sled-drag": ["Full body", "Standing", "Walk & carry", "Gait"],
   "forward-step-down": ["Knee", "Standing", "Step", "Gait", "Eccentric"],
   "forward-step-up": ["Knee", "Standing", "Step", "Gait"],
+  "four-stage-balance-test": ["Full body", "Standing", "Balance", "Balance", "Assessment demonstration"],
   "frog-hip-ir-pails-rails": ["Hip", "Kneeling", "Hip rotation", "Mobility", "PAILs / RAILs"],
   "front-foot-elevated-deep-split-squat": ["Knee", "Standing", "Lunge", "Strength"],
   "glute-bridge": ["Hip", "Supine", "Bridge", "Strength"],

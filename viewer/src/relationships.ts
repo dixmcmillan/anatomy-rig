@@ -101,6 +101,11 @@ progress("active-wrist-flexion-and-extension", "eccentric-dumbbell-wrist-extensi
 progress("wrist-side-to-side-deviation", "eccentric-dumbbell-radial-deviation", "Add a weight and slow the return from radial deviation.", "Move the wrist side to side without a weight.");
 progress("seated-forearm-turn", "club-eccentric-pronation", "Control a club as the forearm turns.", "Practice turning the forearm without a club.");
 progress("bench-sit-to-stand", "seated-pick-up-to-stand", "Pick up two weights as part of the chair rise.", "Practice the chair rise with empty hands.");
+pair("four-stage-balance-test", "semi-tandem-stance", "Compare the assisted placement in stage two with a separate staggered stance.");
+pair("four-stage-balance-test", "quiet-tandem-stance", "See the heel-to-toe step from stage three on its own.");
+pair("four-stage-balance-test", "single-leg-balance", "Compare the last stage with a separate balance on one foot.");
+pair("four-stage-balance-test", "timed-up-and-go", "Compare four timed stances with the timed walk and chair transfers.");
+pair("four-stage-balance-test", "30-second-chair-stand", "Compare four ten-second holds with the thirty-second chair stand.");
 pair("timed-up-and-go", "30-second-chair-stand", "Compare the timed walk from an armchair with repeated stands from an armless chair.");
 pair("timed-up-and-go", "walk-180-turn-and-walk-back", "Compare the chair transfers and marked route with a turn between two walks.");
 pair("30-second-chair-stand", "bench-sit-to-stand", "Compare a timed chair stand with arms crossed to a bench rise with arms forward.");

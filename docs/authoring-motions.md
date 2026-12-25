@@ -179,6 +179,14 @@ The sheet leaves the chair reference point open. Here the orange stripe runs acr
 
 Keep the `examiner` and `tug` tags and the first **Go**, **Walk out**, **Sit** and **Stop** keys. Go starts the watch at 5 s, before the rise. Between Walk out and Sit the examiner follows the solved steps in a parallel lane. Match the upright poses at those boundaries. Stop freezes the watch at 20 s, with the participant seated again. These times belong to the illustration. The viewer draws the equipment, footwear, examiner and watch in both modes. The standalone GLB contains the participant animation.
 
+### Four-Stage Balance Test
+
+Search **4-stage balance** or **4SBT** for the [Four-Stage Balance Test](../motions/four-stage-balance-test.json). The [CDC STEADI sheet and footprints](https://www.cdc.gov/steadi/media/pdfs/STEADI-Assessment-4Stage-508.pdf#page=2) show the four stances in order. Eyes stay open, with no assistive device. The participant can move the arms and trunk. Foot movement or a need for support during a hold ends the test.
+
+Use **Front** for the examiner’s demonstration, grasp and release. **Top** looks down across the feet. In this example the left foot stays planted. The right foot steps alongside, places the instep against the left big toe, lines the heel up against the left toes, then lifts. Each stage returns to a wider stance with assistance. Keep the right elbow bent at 86° and shoulder abducted 14° for the fitted grasp. After edits, check both the assisted step and the return between keys using the [R3 surface checks](research/r3-assessments.md#playback-and-measurement).
+
+Keep the `examiner` and `four-stage-balance` tags. Each numbered explanation previews that stage’s **Place** to **Steady** leg motion on the examiner. **Reach** closes the hand before **Place**. **Release** opens it before **Ready, begin**. **Hold** starts the illustrated watch at 14.5, 40.5, 66.5 and 92.5 s. **Stop** freezes it ten seconds later through **Assist**, **Return** and **Let go**. Each new numbered stage resets it. Both modes follow the playhead. The standalone GLB contains only the participant.
+
 ### Shoulder and wrist traction
 
 Search **Shoulder distraction** in Mobility to compare three directions. The existing [horizontal distraction](../motions/standing-banded-shoulder-distraction.json) uses a hand grip (`hand_L`). Keep that route for a band held in the palm. For the two setups below, choose a `resistance_band` and tag the motion `shoulder-traction`. Use the first recommended view for the whole setup and the second for the contact.
