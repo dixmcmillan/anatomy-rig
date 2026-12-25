@@ -231,10 +231,29 @@ export interface MuscleActivation {
   secondary: string[];
 }
 
+export interface TeachingMistake {
+  mistake: string;
+  fix: string;
+}
+
+/** Optional teaching text. `reviewed_hash` is written by `scripts/validate.py --mark-reviewed`. */
+export interface MotionTeaching {
+  status: "draft" | "reviewed";
+  reviewed_hash?: string;
+  setup?: string;
+  watch_for?: string[];
+  mistakes?: TeachingMistake[];
+  other_side?: string;
+  support?: string;
+  substitutes?: string[];
+}
+
 export interface MotionPhase {
   t: number;
   label: string;
   cue: string;
+  /** Best camera view for the step that starts here. */
+  best_view?: CameraPreset;
   easing?: EasingMode;
   heading_deg?: number;
   pelvis_offset_m?: [number, number, number];
@@ -267,6 +286,7 @@ export interface MotionEntry {
   prop?: MotionProp;
   recommended_views: CameraPreset[];
   muscles: MuscleActivation;
+  teaching?: MotionTeaching;
   phases: MotionPhase[];
 }
 
@@ -464,6 +484,40 @@ function validateMuscleActivation(
   }
 }
 
+export function validateTeaching(raw: unknown, ctx: string, errors: string[]): raw is MotionTeaching {
+  if (!isPlainObject(raw)) {
+    errors.push(`${ctx}: must be an object`);
+    return false;
+  }
+  const before = errors.length;
+  if (raw.status !== "draft" && raw.status !== "reviewed") {
+    errors.push(`${ctx}.status: must be 'draft' or 'reviewed'`);
+  }
+  if (raw.status === "reviewed" && !(typeof raw.reviewed_hash === "string" && /^[0-9a-f]{12}$/.test(raw.reviewed_hash))) {
+    errors.push(`${ctx}.reviewed_hash: must be 12 hex characters when reviewed`);
+  }
+  if (raw.status === "draft" && raw.reviewed_hash !== undefined) {
+    errors.push(`${ctx}.reviewed_hash: must be absent from a draft`);
+  }
+  for (const key of ["setup", "other_side", "support"] as const) {
+    if (raw[key] !== undefined && !isNonEmptyString(raw[key])) {
+      errors.push(`${ctx}.${key}: must be a non-empty string`);
+    }
+  }
+  for (const key of ["watch_for", "substitutes"] as const) {
+    const list = raw[key];
+    if (list !== undefined && !(Array.isArray(list) && list.every(isNonEmptyString))) {
+      errors.push(`${ctx}.${key}: must be an array of non-empty strings`);
+    }
+  }
+  const mistakes = raw.mistakes;
+  if (mistakes !== undefined && !(Array.isArray(mistakes) &&
+    mistakes.every((m) => isPlainObject(m) && isNonEmptyString(m.mistake) && isNonEmptyString(m.fix)))) {
+    errors.push(`${ctx}.mistakes: must be an array of { mistake, fix } strings`);
+  }
+  return errors.length === before;
+}
+
 export type ManifestValidationResult =
   | { ok: true; manifest: MotionManifest }
   | { ok: false; errors: string[] };
@@ -640,6 +694,10 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
 
       validateMuscleActivation(motion.muscles, `${ctx}.muscles`, validMuscleIds, errors);
 
+      if (motion.teaching !== undefined) {
+        validateTeaching(motion.teaching, `${ctx}.teaching`, errors);
+      }
+
       if (!Array.isArray(motion.phases) || motion.phases.length === 0) {
         errors.push(`${ctx}.phases: must be a non-empty array`);
       } else {
@@ -663,6 +721,9 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
           }
           if (typeof phase.cue !== "string") {
             errors.push(`${pCtx}.cue: must be a string`);
+          }
+          if (phase.best_view !== undefined && !isCameraPreset(phase.best_view)) {
+            errors.push(`${pCtx}.best_view: must be a valid camera preset`);
           }
           validateMuscleActivation(phase.active_muscles, `${pCtx}.active_muscles`, validMuscleIds, errors);
           if (phase.heading_deg !== undefined && !isFiniteNumber(phase.heading_deg)) {

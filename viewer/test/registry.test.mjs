@@ -113,6 +113,24 @@ test("validates slim runtime manifest and legacy manifest with dofs", () => {
   assert.equal(validateMotionManifest(legacy).ok, false);
 });
 
+test("accepts optional teaching and best_view and rejects malformed ones", () => {
+  const doc = makeSampleManifest();
+  const [motion] = doc.motions;
+  motion.teaching = { status: "reviewed", reviewed_hash: "0123456789ab", mistakes: [{ mistake: "Heels lift.", fix: "Sit back." }] };
+  motion.phases[1].best_view = "side_right";
+  const entry = parseMotionRegistry(doc).getMotion("bodyweight-squat");
+  assert.equal(entry.teaching.mistakes[0].fix, "Sit back.");
+  assert.equal(entry.phases[1].best_view, "side_right");
+
+  for (const teaching of [null, {}, { status: "reviewed" }, { status: "draft", watch_for: "Heels" }, { status: "draft", mistakes: [{ mistake: "Heels lift." }] }]) {
+    motion.teaching = teaching;
+    assert.equal(validateMotionManifest(doc).ok, false, JSON.stringify(teaching));
+  }
+  delete motion.teaching;
+  motion.phases[1].best_view = "under";
+  assert.equal(validateMotionManifest(doc).ok, false);
+});
+
 test("rejects invalid manifests (duplicate id, bad slug, unknown muscle, out-of-order phases, path traversal)", () => {
   const base = makeSampleManifest();
 

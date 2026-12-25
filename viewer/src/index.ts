@@ -35,7 +35,9 @@ export {
   validateMotionManifest,
   type ManifestValidationResult,
   type MotionRegistry,
+  type MotionTeaching,
   type RollerTravelKey,
+  type TeachingMistake,
 } from "./registry.js";
 
 export {

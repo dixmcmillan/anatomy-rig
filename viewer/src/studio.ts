@@ -1,4 +1,4 @@
-import { ACCESSORY_VALID_ATTACHES, readRollerTravel, requiresBandPole } from "./registry.js";
+import { ACCESSORY_VALID_ATTACHES, isCameraPreset, readRollerTravel, requiresBandPole, validateTeaching } from "./registry.js";
 import { bindTabs } from "./tabs";
 import {
   easeT,
@@ -694,6 +694,9 @@ export function mirrorKeyframePose(kf: MotionKeyframe, _doc: MotionDocument, sch
       secondary: mirList(kf.active_muscles.secondary),
     };
   }
+
+  if (kf.best_view === "side_left") kf.best_view = "side_right";
+  else if (kf.best_view === "side_right") kf.best_view = "side_left";
 }
 
 function uniqueApparatusId(kind: ApparatusKind, existing: ApparatusSpec[]): string {
@@ -963,10 +966,12 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
           },
         }
       : {}),
+    ...(doc.teaching ? { teaching: structuredClone(doc.teaching) } : {}),
     keyframes: doc.keyframes.map((kf) => ({
       t: kf.t,
       ...(kf.label !== undefined ? { label: kf.label } : {}),
       ...(kf.cue !== undefined ? { cue: kf.cue } : {}),
+      ...(kf.best_view !== undefined ? { best_view: kf.best_view } : {}),
       ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
       ...(kf.heading_deg !== undefined ? { heading_deg: kf.heading_deg } : {}),
       ...(kf.pelvis_offset_m ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] } : {}),
@@ -1012,10 +1017,12 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
     prop: entry.prop ?? "none",
     recommended_views: entry.recommended_views?.length ? [...entry.recommended_views] : ["three_quarter", "side_right", "front"],
     muscles: defaultMuscles,
+    ...(entry.teaching ? { teaching: structuredClone(entry.teaching) } : {}),
     keyframes: entry.phases.map((ph) => ({
       t: ph.t,
       label: ph.label ?? "",
       cue: ph.cue ?? "",
+      ...(ph.best_view !== undefined ? { best_view: ph.best_view } : {}),
       easing: ph.easing ?? "smooth",
       ...(ph.heading_deg !== undefined ? { heading_deg: ph.heading_deg } : {}),
       ...(ph.pelvis_offset_m ? { pelvis_offset_m: [...ph.pelvis_offset_m] as [number, number, number] } : {}),
@@ -1034,6 +1041,24 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
           },
     })),
   };
+}
+
+/** A held pose. Both ends share their text because a loop never shows the final keyframe. */
+function staticKeyframes(
+  duration: number,
+  label: string,
+  cue: string,
+  dofs: Record<string, number>,
+  muscles: MuscleActivation
+): MotionKeyframe[] {
+  return [0, duration].map((t) => ({
+    t,
+    label,
+    cue,
+    easing: "smooth",
+    dofs: { ...dofs },
+    active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
+  }));
 }
 
 export function createPresetMotion(preset: StudioPresetKind, existingIds: Set<string>): MotionDocument {
@@ -1080,24 +1105,7 @@ export function createPresetMotion(preset: StudioPresetKind, existingIds: Set<st
       prop: "none",
       recommended_views: ["side_right", "three_quarter", "front"],
       muscles,
-      keyframes: [
-        {
-          t: 0.0,
-          label: "Plank Start",
-          cue: "Hands and balls of feet anchored flush; thighs squeezed and pelvis softly tucked.",
-          easing: "smooth",
-          dofs: { ...baseDofs },
-          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
-        },
-        {
-          t: 4.0,
-          label: "Plank End",
-          cue: "Return smoothly to full protracted plank lockout.",
-          easing: "smooth",
-          dofs: { ...baseDofs },
-          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
-        },
-      ],
+      keyframes: staticKeyframes(4.0, "Plank Hold", "Keep the hands and balls of the feet down, thighs squeezed and pelvis softly tucked.", baseDofs, muscles),
     };
   }
 
@@ -1143,24 +1151,7 @@ export function createPresetMotion(preset: StudioPresetKind, existingIds: Set<st
       prop: "none",
       recommended_views: ["three_quarter", "front", "side_left"],
       muscles,
-      keyframes: [
-        {
-          t: 0.0,
-          label: "90/90 Upright",
-          cue: "Front shin square across body, trail leg bent 90 degrees to side.",
-          easing: "smooth",
-          dofs: { ...baseDofs },
-          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
-        },
-        {
-          t: 4.0,
-          label: "Return Upright",
-          cue: "Reset to balanced upright 90/90 posture.",
-          easing: "smooth",
-          dofs: { ...baseDofs },
-          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
-        },
-      ],
+      keyframes: staticKeyframes(4.0, "90/90 Upright", "Keep the front shin square across the body and the trail leg bent to the side.", baseDofs, muscles),
     };
   }
 
@@ -1221,24 +1212,7 @@ export function createPresetMotion(preset: StudioPresetKind, existingIds: Set<st
       prop: "none",
       recommended_views: ["three_quarter", "front", "side_right"],
       muscles,
-      keyframes: [
-        {
-          t: 0.0,
-          label: "Active Hang",
-          cue: "Wrap both hands outside shoulder width; ribs stacked under the bar.",
-          easing: "smooth",
-          dofs: { ...baseDofs },
-          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
-        },
-        {
-          t: 4.0,
-          label: "Return Hang",
-          cue: "Return smoothly to full-arm overhead hang.",
-          easing: "smooth",
-          dofs: { ...baseDofs },
-          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
-        },
-      ],
+      keyframes: staticKeyframes(4.0, "Active Hang", "Hold the bar outside shoulder width with the ribs stacked under it.", baseDofs, muscles),
     };
   }
 
@@ -1297,24 +1271,7 @@ export function createPresetMotion(preset: StudioPresetKind, existingIds: Set<st
       prop: "none",
       recommended_views: ["three_quarter", "side_left", "front"],
       muscles,
-      keyframes: [
-        {
-          t: 0.0,
-          label: "Split Stance Setup",
-          cue: "Plant lead foot flat with trail instep rested lightly on rear bench.",
-          easing: "smooth",
-          dofs: { ...baseDofs },
-          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
-        },
-        {
-          t: 4.0,
-          label: "Return Split Stance",
-          cue: "Drive smoothly up to balanced tall split stance.",
-          easing: "smooth",
-          dofs: { ...baseDofs },
-          active_muscles: { primary: [...muscles.primary], secondary: [...muscles.secondary] },
-        },
-      ],
+      keyframes: staticKeyframes(4.0, "Split Stance", "Keep the lead foot flat and the trail instep resting lightly on the rear bench.", baseDofs, muscles),
     };
   }
 
@@ -1334,24 +1291,7 @@ export function createPresetMotion(preset: StudioPresetKind, existingIds: Set<st
     prop: "none",
     recommended_views: ["three_quarter", "front", "side_right"],
     muscles: { primary: [], secondary: [] },
-    keyframes: [
-      {
-        t: 0.0,
-        label: "Neutral Stance",
-        cue: "Tall posture, ribs stacked over pelvis, feet rooted to the floor.",
-        easing: "smooth",
-        dofs: {},
-        active_muscles: { primary: [], secondary: [] },
-      },
-      {
-        t: 3.0,
-        label: "Return Standing",
-        cue: "Finish smoothly back in balanced stance.",
-        easing: "smooth",
-        dofs: {},
-        active_muscles: { primary: [], secondary: [] },
-      },
-    ],
+    keyframes: staticKeyframes(3.0, "Neutral Stance", "Stand tall with both feet rooted to the floor.", {}, { primary: [], secondary: [] }),
   };
 }
 
@@ -1439,6 +1379,7 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
     t: clampedT,
     label: `Phase @ ${clampedT.toFixed(2)}s`,
     cue: a.cue ?? "",
+    ...(a.best_view !== undefined ? { best_view: a.best_view } : {}),
     easing: b.easing ?? "smooth",
     ...(a.heading_deg !== undefined || b.heading_deg !== undefined
       ? { heading_deg: (a.heading_deg ?? 0) * (1 - w) + (b.heading_deg ?? 0) * w }
@@ -1453,6 +1394,66 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
       secondary: [...srcMuscles.secondary],
     },
   };
+}
+
+/** Text that a teaching review covers and Studio can edit. */
+function coveredText(doc: MotionDocument): string {
+  return JSON.stringify([doc.description ?? "", doc.keyframes.map((kf) => [kf.label ?? "", kf.cue ?? ""])]);
+}
+
+/** Turn reviewed teaching back into a draft. Returns whether anything changed. */
+export function reopenReview(doc: MotionDocument): boolean {
+  if (doc.teaching?.status !== "reviewed") return false;
+  doc.teaching.status = "draft";
+  delete doc.teaching.reviewed_hash;
+  return true;
+}
+
+/** Make the final keyframe repeat the first so a loop closes without a jump. */
+export function matchLoopEnd(doc: MotionDocument): void {
+  const kfs = doc.keyframes;
+  const first = kfs[0];
+  const last = kfs[kfs.length - 1];
+  last.t = roundNum(doc.duration_s, 3);
+  last.dofs = { ...(first.dofs ?? {}) };
+  // Match the start orientation without unwinding whole turns already authored at the end.
+  const start = first.heading_deg ?? 0;
+  const turns = Math.round(((last.heading_deg ?? start) - start) / 360);
+  if (turns || first.heading_deg !== undefined) last.heading_deg = start + 360 * turns;
+  else delete last.heading_deg;
+  if (first.pelvis_offset_m) {
+    last.pelvis_offset_m = [...first.pelvis_offset_m] as [number, number, number];
+  } else {
+    delete last.pelvis_offset_m;
+  }
+  if (first.floor_pins !== undefined) {
+    last.floor_pins = [...first.floor_pins];
+  } else {
+    delete last.floor_pins;
+  }
+  if (first.self_pins !== undefined) {
+    last.self_pins = cloneSelfPins(first.self_pins);
+  } else {
+    delete last.self_pins;
+  }
+  if (first.surface_pins !== undefined) {
+    last.surface_pins = cloneSurfacePins(first.surface_pins);
+  } else {
+    delete last.surface_pins;
+  }
+  if (first.active_muscles) {
+    last.active_muscles = {
+      primary: [...first.active_muscles.primary],
+      secondary: [...first.active_muscles.secondary],
+    };
+  }
+  // A looping final keyframe gets no display time, so it repeats the first keyframe's text.
+  if (doc.loop ?? true) {
+    last.label = first.label;
+    last.cue = first.cue;
+    if (first.best_view !== undefined) last.best_view = first.best_view;
+    else delete last.best_view;
+  }
 }
 
 export function serializeMotionDocument(doc: MotionDocument): string {
@@ -1478,6 +1479,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
       t,
       label: kf.label ?? "",
       cue: kf.cue ?? "",
+      ...(kf.best_view !== undefined ? { best_view: kf.best_view } : {}),
       easing: kf.easing ?? "smooth",
     };
     if (kf.heading_deg !== undefined) outKf.heading_deg = kf.heading_deg;
@@ -1536,6 +1538,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
           },
         }
       : {}),
+    ...(doc.teaching ? { teaching: doc.teaching } : {}),
     keyframes: cleanKfs,
   };
 
@@ -1963,6 +1966,9 @@ export function validateImportedMotion(
     ...(schema.ik_dofs ?? {}),
   };
 
+  const teaching =
+    obj.teaching !== undefined && validateTeaching(obj.teaching, "teaching", errors) ? obj.teaching : undefined;
+
   if (!Array.isArray(obj.keyframes) || obj.keyframes.length < 2) {
     errors.push("'keyframes' must be an array with at least 2 keyframes");
   }
@@ -2059,11 +2065,15 @@ export function validateImportedMotion(
       ) {
         checkSelfPins(obj.self_pins, `keyframe[${idx}].self_pins`, effFloorPins, effSurfacePins);
       }
+      if (kf.best_view !== undefined && !isCameraPreset(kf.best_view)) {
+        errors.push(`keyframe[${idx}]: invalid best_view '${String(kf.best_view)}'`);
+      }
       const activeMuscles = checkMuscles(kf.active_muscles, `keyframe[${idx}].active_muscles`);
       parsedKfs.push({
         t: Math.max(0, Math.min(durationNum || 0, Number.isFinite(tVal) ? tVal : 0)),
         label: typeof kf.label === "string" ? kf.label : "",
         cue: typeof kf.cue === "string" ? kf.cue : "",
+        ...(isCameraPreset(kf.best_view) ? { best_view: kf.best_view } : {}),
         easing,
         ...(typeof heading === "number" ? { heading_deg: heading } : {}),
         ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
@@ -2120,6 +2130,7 @@ export function validateImportedMotion(
       prop,
       recommended_views: viewsRaw?.length ? viewsRaw : ["three_quarter", "side_right", "front"],
       muscles: docMuscles,
+      ...(teaching ? { teaching } : {}),
       keyframes: parsedKfs,
     },
   };
@@ -2516,6 +2527,7 @@ export class MotionStudio {
     const cloned = cloneMotionDocument(baseDoc);
     cloned.id = uniqueId(`${entry.id}-custom`, this.getAllExistingIds());
     cloned.name = `${baseDoc.name} (Custom)`;
+    reopenReview(cloned);
     const activated = await this.activateDraft(
       cloned,
       cloneMotionDocument(cloned),
@@ -2697,6 +2709,9 @@ export class MotionStudio {
     seekToSelectedKf?: boolean;
   }): void {
     if (!this.activeDraft) return;
+    if (this.baselineDraft && coveredText(this.activeDraft) !== coveredText(this.baselineDraft) && reopenReview(this.activeDraft)) {
+      this.callbacks.onToast("Text changed, so its teaching notes are a draft again", "info");
+    }
     if (options.seekToSelectedKf) {
       const kf = this.activeDraft.keyframes[this.selectedKfIndex];
       if (kf) {
@@ -3163,7 +3178,7 @@ export class MotionStudio {
     this.inputKfCue = document.createElement("input");
     this.inputKfCue.type = "text";
     this.inputKfCue.className = "studio-input kf-cue-input";
-    this.inputKfCue.placeholder = "Coaching cue displayed to client in this phase…";
+    this.inputKfCue.placeholder = "Cue for the movement that starts at this keyframe…";
     this.inputKfCue.setAttribute("aria-label", "Coaching cue");
     this.inputKfCue.addEventListener("focus", () => this.beginDragEdit());
     this.inputKfCue.addEventListener("input", () => {
@@ -3318,6 +3333,7 @@ export class MotionStudio {
       t: dupT,
       label: src.label ? `${src.label} (Copy)` : "Duplicate Phase",
       cue: src.cue ?? "",
+      ...(src.best_view !== undefined ? { best_view: src.best_view } : {}),
       easing: src.easing ?? "smooth",
       ...(src.heading_deg !== undefined ? { heading_deg: src.heading_deg } : {}),
       ...(src.pelvis_offset_m ? { pelvis_offset_m: [...src.pelvis_offset_m] as [number, number, number] } : {}),
@@ -3458,49 +3474,14 @@ export class MotionStudio {
   private matchEndToStart(): void {
     if (!this.activeDraft || this.activeDraft.keyframes.length < 2) return;
     this.pushUndoSnapshot();
-    const kfs = this.activeDraft.keyframes;
-    const first = kfs[0];
-    const last = kfs[kfs.length - 1];
-    last.t = roundNum(this.activeDraft.duration_s, 3);
-    last.dofs = { ...(first.dofs ?? {}) };
-    // Match the start orientation without unwinding whole turns already authored at the end.
-    const start = first.heading_deg ?? 0;
-    const turns = Math.round(((last.heading_deg ?? start) - start) / 360);
-    if (turns || first.heading_deg !== undefined) last.heading_deg = start + 360 * turns;
-    else delete last.heading_deg;
-    if (first.pelvis_offset_m) {
-      last.pelvis_offset_m = [...first.pelvis_offset_m] as [number, number, number];
-    } else {
-      delete last.pelvis_offset_m;
-    }
-    if (first.floor_pins !== undefined) {
-      last.floor_pins = [...first.floor_pins];
-    } else {
-      delete last.floor_pins;
-    }
-    if (first.self_pins !== undefined) {
-      last.self_pins = cloneSelfPins(first.self_pins);
-    } else {
-      delete last.self_pins;
-    }
-    if (first.surface_pins !== undefined) {
-      last.surface_pins = cloneSurfacePins(first.surface_pins);
-    } else {
-      delete last.surface_pins;
-    }
-    if (first.active_muscles) {
-      last.active_muscles = {
-        primary: [...first.active_muscles.primary],
-        secondary: [...first.active_muscles.secondary],
-      };
-    }
-    this.selectedKfIndex = kfs.length - 1;
+    matchLoopEnd(this.activeDraft);
+    this.selectedKfIndex = this.activeDraft.keyframes.length - 1;
     this.commitDraftUpdate({
       recomputeAnchors: this.draftUsesFloorPins(),
       rebuildJoints: true,
       seekToSelectedKf: true,
     });
-    this.callbacks.onToast("Matched final keyframe pose & muscles to t=0", "info");
+    this.callbacks.onToast("Matched final keyframe to t=0. A loop also repeats its text.", "info");
   }
 
   private handleDurationChange(): void {
