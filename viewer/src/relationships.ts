@@ -230,6 +230,9 @@ pair("half-kneeling-ankle-rock", "knee-to-wall-ankle-rock", "Compare the free ro
 pair("knee-to-wall-ankle-rock", "bent-knee-wall-calf-stretch", "Move the front knee toward the wall or bend the back knee with its heel down.");
 pair("calf-foam-roll", "foam-roller-banded-hip-traction", "Compare the roller traveling under the calf with a fixed roller supporting the thigh.");
 pair("calf-foam-roll", "bent-knee-wall-calf-stretch", "Compare rolling along the calf while seated with a standing stretch that keeps the heel down.");
+pair("calf-foam-roll", "quadriceps-foam-roll", "Compare a seated calf roll with a face-down thigh roll supported on the forearms.");
+pair("calf-foam-roll", "gluteal-foam-roll", "Compare two seated rolls, with both hands down for the calf and one hand down for the hip.");
+pair("calf-foam-roll", "upper-back-foam-roll", "Compare the seated roll with a roll across the upper back driven by both feet.");
 pair("bent-knee-wall-calf-stretch", "bent-knee-soleus-raise", "Compare a heel-down stretch with raising the heels on bent knees.");
 prepare("half-kneeling-ankle-rock", "half-kneeling-ankle-dorsiflexion-pails-rails", "Explore the knee-forward ankle motion before adding isometric efforts.");
 prepare("shin-box-switch", "90-90-rear-hip-ir-lift-off", "Explore the seated hip positions before adding a lift-off.");

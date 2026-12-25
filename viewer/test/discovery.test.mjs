@@ -50,6 +50,18 @@ test("exact names rank first, including both floor and bench entries that share 
   }
 });
 
+test("foam roll searches find the contact area without requiring an active muscle", () => {
+  for (const [id, queries] of [
+    ["quadriceps-foam-roll", ["quad roll", "foam rolling the quads", "quadriceps foam roller", "quad roll no bench"]],
+    ["gluteal-foam-roll", ["glute roll", "foam roll glutes", "gluteal foam rolling"]],
+    ["upper-back-foam-roll", ["upper back roller", "thoracic foam roll", "foam rolling the upper back"]],
+  ]) {
+    for (const query of queries) assert.equal(ids(find(query))[0], id, query);
+    assert.ok(ids(find("", {}, false, { id })).includes("calf-foam-roll"), id);
+    assert.ok(!ids(find(queries[0] + " without a foam roller")).includes(id));
+  }
+});
+
 test("strength searches distinguish the step, bench and two-dumbbell variations", () => {
   for (const [query, id] of [
     ["reverse lunge", "reverse-lunge"],
