@@ -46,6 +46,7 @@ progress("glute-bridge", "hip-thrust", "Support your upper back on a bench for a
 progress("hip-thrust", "bench-bridge-march", "Hold the hips up and lift one foot.", "Keep both feet planted as you lift and lower the hips.");
 progress("hand-supported-mini-squat", "mini-squat", "Keep the shallow knee bend and free both hands.", "Hold a pole with one hand for balance.");
 progress("mini-squat", "bodyweight-squat", "Move through a deeper two-leg squat.", "Shorten the squat while keeping both feet down.");
+progress("low-two-foot-jump-to-stick", "squat-jump-to-stick", "Pause in a deeper squat before takeoff and land in a deeper bend.", "Use a shallow dip and land in a smaller bend.");
 progress("mini-squat", "single-leg-mini-squat", "Keep the shallow range and balance on one leg.", "Use two legs for the shallow squat.");
 progress("bodyweight-squat", "goblet-box-squat", "Add a weight at the chest and a box for depth.", "Remove the load and the box.");
 progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on one side of the chest.", "Remove the offset load.");
@@ -151,6 +152,8 @@ prepare("terminal-stance-heel-rise", "toe-off-drill", "Lift the heel with the fo
 prepare("terminal-stance-heel-rise", "ankling-drill", "Practice rolling onto the ball of one foot before alternating quick heel lifts.");
 prepare("wall-dorsiflexion-steps", "alternating-wall-march", "Practice the knee drive on one side before changing legs on every step.");
 prepare("mini-squat", "two-leg-snap-down-to-stick", "Find the bent-knee position slowly before dropping into it from a heel rise.");
+prepare("two-leg-snap-down-to-stick", "low-two-foot-jump-to-stick", "Practice holding the landing with both forefeet on the floor before adding a jump.");
+prepare("bodyweight-squat", "squat-jump-to-stick", "Practice the deeper squat with both heels down before adding the push-off.");
 prepare("toe-off-drill", "swing-phase-knee-drive", "Practice lifting the toes clear before swinging the leg forward.");
 prepare("pelvis-and-trunk-counter-rotation", "walk-in-place", "Practice turning the hips and shoulders separately before adding steps.");
 prepare("standing-reciprocal-arm-swing", "march-with-opposite-arm-swing", "Practice alternating the arms with both feet planted before adding the march.");

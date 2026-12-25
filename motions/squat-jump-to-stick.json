@@ -1,0 +1,1680 @@
+{
+  "id": "squat-jump-to-stick",
+  "name": "Squat Jump to Stick",
+  "description": "Pause in a squat before jumping straight up. Land on both feet and hold a bent-knee stance for two seconds with the arms forward.",
+  "fps": 24,
+  "duration_s": 4.625,
+  "loop": false,
+  "ground_contact": "none",
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ],
+  "surface_pins": [],
+  "category": "strength",
+  "equipment": [
+    "bodyweight"
+  ],
+  "focus": [
+    "full_body",
+    "knee",
+    "hip",
+    "ankle_foot"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "vertical-jump",
+    "jump-squat",
+    "two-leg",
+    "landing",
+    "deceleration"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R",
+      "quadriceps_L",
+      "quadriceps_R"
+    ],
+    "secondary": [
+      "calves_L",
+      "calves_R",
+      "hamstrings_L",
+      "hamstrings_R"
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0.0034425,
+        -0.0046899
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 2,
+        "neck_flexion": -1.36,
+        "knee_flexion_R": 12,
+        "hip_flexion_R": 8,
+        "ankle_dorsiflexion_R": 6,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 5,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 12,
+        "hip_flexion_L": 8,
+        "ankle_dorsiflexion_L": 6,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 5,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.041666667,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 2.1369,
+        "neck_flexion": -1.4531,
+        "knee_flexion_R": 12.308,
+        "hip_flexion_R": 8.3294,
+        "ankle_dorsiflexion_R": 6.1155,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 4.9273,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 12.308,
+        "hip_flexion_L": 8.3294,
+        "ankle_dorsiflexion_L": 6.1155,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 4.9273,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.083333333,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 2.5452,
+        "neck_flexion": -1.7307,
+        "knee_flexion_R": 13.2267,
+        "hip_flexion_R": 9.3119,
+        "ankle_dorsiflexion_R": 6.46,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 4.7104,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 13.2267,
+        "hip_flexion_L": 9.3119,
+        "ankle_dorsiflexion_L": 6.46,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 4.7104,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.125,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 3.2179,
+        "neck_flexion": -2.1882,
+        "knee_flexion_R": 14.7403,
+        "hip_flexion_R": 10.9306,
+        "ankle_dorsiflexion_R": 7.0276,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 4.353,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 14.7403,
+        "hip_flexion_L": 10.9306,
+        "ankle_dorsiflexion_L": 7.0276,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 4.353,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.166666667,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 4.1436,
+        "neck_flexion": -2.8176,
+        "knee_flexion_R": 16.8231,
+        "hip_flexion_R": 13.158,
+        "ankle_dorsiflexion_R": 7.8087,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 3.8612,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 16.8231,
+        "hip_flexion_L": 13.158,
+        "ankle_dorsiflexion_L": 7.8087,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 3.8612,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.208333333,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 5.3063,
+        "neck_flexion": -3.6083,
+        "knee_flexion_R": 19.4393,
+        "hip_flexion_R": 15.9559,
+        "ankle_dorsiflexion_R": 8.7897,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 3.2435,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 19.4393,
+        "hip_flexion_L": 15.9559,
+        "ankle_dorsiflexion_L": 8.7897,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 3.2435,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.25,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 6.6863,
+        "neck_flexion": -4.5467,
+        "knee_flexion_R": 22.5442,
+        "hip_flexion_R": 19.2764,
+        "ankle_dorsiflexion_R": 9.9541,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 2.5104,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 22.5442,
+        "hip_flexion_L": 19.2764,
+        "ankle_dorsiflexion_L": 9.9541,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 2.5104,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.291666667,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 8.2598,
+        "neck_flexion": -5.6167,
+        "knee_flexion_R": 26.0846,
+        "hip_flexion_R": 23.0627,
+        "ankle_dorsiflexion_R": 11.2817,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 1.6745,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 26.0846,
+        "hip_flexion_L": 23.0627,
+        "ankle_dorsiflexion_L": 11.2817,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 1.6745,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.333333333,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 10,
+        "neck_flexion": -6.8,
+        "knee_flexion_R": 30,
+        "hip_flexion_R": 27.25,
+        "ankle_dorsiflexion_R": 12.75,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 0.75,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 30,
+        "hip_flexion_L": 27.25,
+        "ankle_dorsiflexion_L": 12.75,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 0.75,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.375,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 11.8771,
+        "neck_flexion": -8.0764,
+        "knee_flexion_R": 34.2234,
+        "hip_flexion_R": 31.7667,
+        "ankle_dorsiflexion_R": 14.3338,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -0.2472,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 34.2234,
+        "hip_flexion_L": 31.7667,
+        "ankle_dorsiflexion_L": 14.3338,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -0.2472,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.416666667,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 13.8589,
+        "neck_flexion": -9.424,
+        "knee_flexion_R": 38.6825,
+        "hip_flexion_R": 36.5355,
+        "ankle_dorsiflexion_R": 16.0059,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -1.3,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 38.6825,
+        "hip_flexion_L": 36.5355,
+        "ankle_dorsiflexion_L": 16.0059,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -1.3,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.458333333,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 15.9116,
+        "neck_flexion": -10.8199,
+        "knee_flexion_R": 43.3011,
+        "hip_flexion_R": 41.4747,
+        "ankle_dorsiflexion_R": 17.7379,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -2.3905,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 43.3011,
+        "hip_flexion_L": 41.4747,
+        "ankle_dorsiflexion_L": 17.7379,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -2.3905,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "neck_flexion": -12.24,
+        "knee_flexion_R": 48,
+        "hip_flexion_R": 46.5,
+        "ankle_dorsiflexion_R": 19.5,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -3.5,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 48,
+        "hip_flexion_L": 46.5,
+        "ankle_dorsiflexion_L": 19.5,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -3.5,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.541666667,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 20.0884,
+        "neck_flexion": -13.6601,
+        "knee_flexion_R": 52.6989,
+        "hip_flexion_R": 51.5253,
+        "ankle_dorsiflexion_R": 21.2621,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -4.6095,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 52.6989,
+        "hip_flexion_L": 51.5253,
+        "ankle_dorsiflexion_L": 21.2621,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -4.6095,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.583333333,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 22.1411,
+        "neck_flexion": -15.056,
+        "knee_flexion_R": 57.3175,
+        "hip_flexion_R": 56.4645,
+        "ankle_dorsiflexion_R": 22.9941,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -5.7,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 57.3175,
+        "hip_flexion_L": 56.4645,
+        "ankle_dorsiflexion_L": 22.9941,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -5.7,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.625,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 24.1229,
+        "neck_flexion": -16.4036,
+        "knee_flexion_R": 61.7766,
+        "hip_flexion_R": 61.2333,
+        "ankle_dorsiflexion_R": 24.6662,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -6.7528,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 61.7766,
+        "hip_flexion_L": 61.2333,
+        "ankle_dorsiflexion_L": 24.6662,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -6.7528,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.666666667,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 26,
+        "neck_flexion": -17.68,
+        "knee_flexion_R": 66,
+        "hip_flexion_R": 65.75,
+        "ankle_dorsiflexion_R": 26.25,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -7.75,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 66,
+        "hip_flexion_L": 65.75,
+        "ankle_dorsiflexion_L": 26.25,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -7.75,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.708333333,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 27.7402,
+        "neck_flexion": -18.8633,
+        "knee_flexion_R": 69.9154,
+        "hip_flexion_R": 69.9373,
+        "ankle_dorsiflexion_R": 27.7183,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -8.6745,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 69.9154,
+        "hip_flexion_L": 69.9373,
+        "ankle_dorsiflexion_L": 27.7183,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -8.6745,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 29.3137,
+        "neck_flexion": -19.9333,
+        "knee_flexion_R": 73.4558,
+        "hip_flexion_R": 73.7236,
+        "ankle_dorsiflexion_R": 29.0459,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -9.5104,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 73.4558,
+        "hip_flexion_L": 73.7236,
+        "ankle_dorsiflexion_L": 29.0459,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -9.5104,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.791666667,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 30.6937,
+        "neck_flexion": -20.8717,
+        "knee_flexion_R": 76.5607,
+        "hip_flexion_R": 77.0441,
+        "ankle_dorsiflexion_R": 30.2103,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -10.2435,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 76.5607,
+        "hip_flexion_L": 77.0441,
+        "ankle_dorsiflexion_L": 30.2103,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -10.2435,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.833333333,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 31.8564,
+        "neck_flexion": -21.6624,
+        "knee_flexion_R": 79.1769,
+        "hip_flexion_R": 79.842,
+        "ankle_dorsiflexion_R": 31.1913,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -10.8612,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 79.1769,
+        "hip_flexion_L": 79.842,
+        "ankle_dorsiflexion_L": 31.1913,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -10.8612,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.875,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32.7821,
+        "neck_flexion": -22.2918,
+        "knee_flexion_R": 81.2597,
+        "hip_flexion_R": 82.0694,
+        "ankle_dorsiflexion_R": 31.9724,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -11.353,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 81.2597,
+        "hip_flexion_L": 82.0694,
+        "ankle_dorsiflexion_L": 31.9724,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -11.353,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.916666667,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 33.4548,
+        "neck_flexion": -22.7493,
+        "knee_flexion_R": 82.7733,
+        "hip_flexion_R": 83.6881,
+        "ankle_dorsiflexion_R": 32.54,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -11.7104,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 82.7733,
+        "hip_flexion_L": 83.6881,
+        "ankle_dorsiflexion_L": 32.54,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -11.7104,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 0.958333333,
+      "label": "Squat",
+      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 33.8631,
+        "neck_flexion": -23.0269,
+        "knee_flexion_R": 83.692,
+        "hip_flexion_R": 84.6706,
+        "ankle_dorsiflexion_R": 32.8845,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -11.9273,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 83.692,
+        "hip_flexion_L": 84.6706,
+        "ankle_dorsiflexion_L": 32.8845,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -11.9273,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 1,
+      "label": "Pause",
+      "cue": "Stay still at the bottom with both arms back.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "neck_flexion": -23.12,
+        "knee_flexion_R": 84,
+        "hip_flexion_R": 85,
+        "ankle_dorsiflexion_R": 33,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -12,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 84,
+        "hip_flexion_L": 85,
+        "ankle_dorsiflexion_L": 33,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -12,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "neck_flexion": -23.12,
+        "knee_flexion_R": 84,
+        "hip_flexion_R": 85,
+        "ankle_dorsiflexion_R": 33,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -12,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 84,
+        "hip_flexion_L": 85,
+        "ankle_dorsiflexion_L": 33,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -12,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.541666667,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 34,
+        "neck_flexion": -23.12,
+        "knee_flexion_R": 83.5,
+        "hip_flexion_R": 84.5,
+        "ankle_dorsiflexion_R": 33,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -11,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 83.5,
+        "hip_flexion_L": 84.5,
+        "ankle_dorsiflexion_L": 33,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -11,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.583333333,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 33,
+        "neck_flexion": -22.44,
+        "knee_flexion_R": 82,
+        "hip_flexion_R": 82,
+        "ankle_dorsiflexion_R": 33,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -8,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 82,
+        "hip_flexion_L": 82,
+        "ankle_dorsiflexion_L": 33,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -8,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.625,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 32,
+        "neck_flexion": -21.76,
+        "knee_flexion_R": 79,
+        "hip_flexion_R": 79,
+        "ankle_dorsiflexion_R": 32,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": -3,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 79,
+        "hip_flexion_L": 79,
+        "ankle_dorsiflexion_L": 32,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": -3,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.666666667,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 30,
+        "neck_flexion": -20.4,
+        "knee_flexion_R": 74,
+        "hip_flexion_R": 73,
+        "ankle_dorsiflexion_R": 31,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 5,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 74,
+        "hip_flexion_L": 73,
+        "ankle_dorsiflexion_L": 31,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 5,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.708333333,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 27,
+        "neck_flexion": -18.36,
+        "knee_flexion_R": 68,
+        "hip_flexion_R": 65,
+        "ankle_dorsiflexion_R": 30,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 16,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 68,
+        "hip_flexion_L": 65,
+        "ankle_dorsiflexion_L": 30,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 16,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 23,
+        "neck_flexion": -15.64,
+        "knee_flexion_R": 62,
+        "hip_flexion_R": 57,
+        "ankle_dorsiflexion_R": 28,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 30,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 62,
+        "hip_flexion_L": 57,
+        "ankle_dorsiflexion_L": 28,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 30,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.791666667,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "neck_flexion": -12.24,
+        "knee_flexion_R": 55,
+        "hip_flexion_R": 48,
+        "ankle_dorsiflexion_R": 25,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 42,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 55,
+        "hip_flexion_L": 48,
+        "ankle_dorsiflexion_L": 25,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 42,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.833333333,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 13,
+        "neck_flexion": -8.84,
+        "knee_flexion_R": 47,
+        "hip_flexion_R": 38,
+        "ankle_dorsiflexion_R": 22,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 54,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 47,
+        "hip_flexion_L": 38,
+        "ankle_dorsiflexion_L": 22,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 54,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.875,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0.0095479,
+        -0.0463623
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "neck_flexion": -6.12,
+        "knee_flexion_R": 38,
+        "hip_flexion_R": 28,
+        "ankle_dorsiflexion_R": 19,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 66,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 38,
+        "hip_flexion_L": 28,
+        "ankle_dorsiflexion_L": 19,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 66,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.916666667,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0067725,
+        -0.0269613
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "neck_flexion": -3.4,
+        "knee_flexion_R": 30,
+        "hip_flexion_R": 19,
+        "ankle_dorsiflexion_R": 15,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 1,
+        "shoulder_flexion_R": 78,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 30,
+        "hip_flexion_L": 19,
+        "ankle_dorsiflexion_L": 15,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 1,
+        "shoulder_flexion_L": 78,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.958333333,
+      "label": "Push off",
+      "cue": "Swing the arms forward and push through both forefeet.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0280115,
+        0.0061901
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 3,
+        "neck_flexion": -2.04,
+        "knee_flexion_R": 21,
+        "hip_flexion_R": 12,
+        "ankle_dorsiflexion_R": 2,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 10,
+        "shoulder_flexion_R": 90,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 21,
+        "hip_flexion_L": 12,
+        "ankle_dorsiflexion_L": 2,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 10,
+        "shoulder_flexion_L": 90,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R",
+          "calves_L",
+          "calves_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Flight",
+      "cue": "Keep both legs long as the feet clear the floor.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0448692,
+        0.0428898
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": -0.68,
+        "knee_flexion_R": 10,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_R": -18,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 24,
+        "shoulder_flexion_R": 99,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 10,
+        "hip_flexion_L": 5,
+        "ankle_dorsiflexion_L": -18,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 24,
+        "shoulder_flexion_L": 99,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.041666667,
+      "label": "Flight",
+      "cue": "Keep both legs long as the feet clear the floor.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0448692,
+        0.085467925
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": -0.68,
+        "knee_flexion_R": 10,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_R": -18,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 24,
+        "shoulder_flexion_R": 99,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 10,
+        "hip_flexion_L": 5,
+        "ankle_dorsiflexion_L": -18,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 24,
+        "shoulder_flexion_L": 99,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.083333333,
+      "label": "Flight",
+      "cue": "Keep both legs long as the feet clear the floor.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0448692,
+        0.1110148
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": -0.68,
+        "knee_flexion_R": 10,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_R": -18,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 24,
+        "shoulder_flexion_R": 99,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 10,
+        "hip_flexion_L": 5,
+        "ankle_dorsiflexion_L": -18,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 24,
+        "shoulder_flexion_L": 99,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.125,
+      "label": "Flight",
+      "cue": "Keep both legs long as the feet clear the floor.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0448692,
+        0.119530425
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": -0.68,
+        "knee_flexion_R": 10,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_R": -18,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 24,
+        "shoulder_flexion_R": 99,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 10,
+        "hip_flexion_L": 5,
+        "ankle_dorsiflexion_L": -18,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 24,
+        "shoulder_flexion_L": 99,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.166666667,
+      "label": "Flight",
+      "cue": "Keep both legs long as the feet clear the floor.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0448692,
+        0.1110148
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": -0.68,
+        "knee_flexion_R": 10,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_R": -18,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 24,
+        "shoulder_flexion_R": 99,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 10,
+        "hip_flexion_L": 5,
+        "ankle_dorsiflexion_L": -18,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 24,
+        "shoulder_flexion_L": 99,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.208333333,
+      "label": "Flight",
+      "cue": "Keep both legs long as the feet clear the floor.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0448692,
+        0.085467925
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": -0.68,
+        "knee_flexion_R": 10,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_R": -18,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 24,
+        "shoulder_flexion_R": 99,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 10,
+        "hip_flexion_L": 5,
+        "ankle_dorsiflexion_L": -18,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 24,
+        "shoulder_flexion_L": 99,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "abdominals",
+          "deltoid_L",
+          "deltoid_R"
+        ]
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0448692,
+        0.0428898
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": -0.68,
+        "knee_flexion_R": 10,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_R": -18,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 24,
+        "shoulder_flexion_R": 99,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 10,
+        "hip_flexion_L": 5,
+        "ankle_dorsiflexion_L": -18,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 24,
+        "shoulder_flexion_L": 99,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.291666667,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0280115,
+        0.0061901
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 3,
+        "neck_flexion": -2.04,
+        "knee_flexion_R": 21,
+        "hip_flexion_R": 12,
+        "ankle_dorsiflexion_R": 2,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 10,
+        "shoulder_flexion_R": 99,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 21,
+        "hip_flexion_L": 12,
+        "ankle_dorsiflexion_L": 2,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 10,
+        "shoulder_flexion_L": 99,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.333333333,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "floor_pins": [],
+      "pelvis_offset_m": [
+        0,
+        -0.0067725,
+        -0.0269613
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 5,
+        "neck_flexion": -3.4,
+        "knee_flexion_R": 30,
+        "hip_flexion_R": 19,
+        "ankle_dorsiflexion_R": 15,
+        "tibial_external_rotation_R": 0,
+        "forefoot_dorsiflexion_R": 1,
+        "shoulder_flexion_R": 98,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 30,
+        "hip_flexion_L": 19,
+        "ankle_dorsiflexion_L": 15,
+        "tibial_external_rotation_L": 0,
+        "forefoot_dorsiflexion_L": 1,
+        "shoulder_flexion_L": 98,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.375,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0.0095479,
+        -0.0463623
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "neck_flexion": -6.12,
+        "knee_flexion_R": 38,
+        "hip_flexion_R": 28,
+        "ankle_dorsiflexion_R": 19,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 96,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 38,
+        "hip_flexion_L": 28,
+        "ankle_dorsiflexion_L": 19,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 96,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.416666667,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -9.52,
+        "knee_flexion_R": 46,
+        "hip_flexion_R": 38,
+        "ankle_dorsiflexion_R": 22,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 93,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 46,
+        "hip_flexion_L": 38,
+        "ankle_dorsiflexion_L": 22,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 93,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.458333333,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 18,
+        "neck_flexion": -12.24,
+        "knee_flexion_R": 53,
+        "hip_flexion_R": 47,
+        "ankle_dorsiflexion_R": 24,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 89,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 53,
+        "hip_flexion_L": 47,
+        "ankle_dorsiflexion_L": 24,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 89,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 21,
+        "neck_flexion": -14.28,
+        "knee_flexion_R": 59,
+        "hip_flexion_R": 54,
+        "ankle_dorsiflexion_R": 26,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 84,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 59,
+        "hip_flexion_L": 54,
+        "ankle_dorsiflexion_L": 26,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 84,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.541666667,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 24,
+        "neck_flexion": -16.32,
+        "knee_flexion_R": 64,
+        "hip_flexion_R": 61,
+        "ankle_dorsiflexion_R": 27,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 80,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 64,
+        "hip_flexion_L": 61,
+        "ankle_dorsiflexion_L": 27,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 80,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.583333333,
+      "label": "Land",
+      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 26,
+        "neck_flexion": -17.68,
+        "knee_flexion_R": 67,
+        "hip_flexion_R": 65,
+        "ankle_dorsiflexion_R": 28,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 77,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 67,
+        "hip_flexion_L": 65,
+        "ankle_dorsiflexion_L": 28,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 77,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 2.625,
+      "label": "Stick",
+      "cue": "Hold the squat with both heels down and the arms forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 27,
+        "neck_flexion": -18.36,
+        "knee_flexion_R": 68,
+        "hip_flexion_R": 67,
+        "ankle_dorsiflexion_R": 28,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 76,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 68,
+        "hip_flexion_L": 67,
+        "ankle_dorsiflexion_L": 28,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 76,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    },
+    {
+      "t": 4.625,
+      "label": "Stick",
+      "cue": "Hold the squat with both heels down and the arms forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 27,
+        "neck_flexion": -18.36,
+        "knee_flexion_R": 68,
+        "hip_flexion_R": 67,
+        "ankle_dorsiflexion_R": 28,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_R": 76,
+        "elbow_flexion_R": 12,
+        "shoulder_abduction_R": 8,
+        "knee_flexion_L": 68,
+        "hip_flexion_L": 67,
+        "ankle_dorsiflexion_L": 28,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 76,
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 8
+      }
+    }
+  ]
+}
