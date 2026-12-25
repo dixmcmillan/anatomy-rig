@@ -250,7 +250,7 @@
     },
     "prop": {
       "type": "string",
-      "enum": ["none", "barbell", "trx"],
+      "enum": ["none", "barbell", "trx", "landmine"],
       "default": "none"
     },
     "recommended_views": {

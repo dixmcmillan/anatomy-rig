@@ -82,6 +82,7 @@ test("barbell searches distinguish the floor pull, rack positions and flat press
     ["conventional-barbell-deadlift", "barbell-romanian-deadlift", ["conventional deadlift", "floor pull", "barbell deadlift"]],
     ["barbell-back-squat", "padded-bar-box-squat", ["high bar squat", "back squat"]],
     ["barbell-front-squat", "offset-dumbbell-front-squat", ["front rack squat", "front squat"]],
+    ["half-kneeling-landmine-press", "half-kneeling-single-arm-dumbbell-press", ["landmine press", "single arm landmine press", "land mine press", "angled barbell press"]],
     ["barbell-bench-press", "dumbbell-bench-press", ["flat barbell bench press", "bench press"]],
   ]) {
     for (const query of aliases) assert.equal(ids(find(query, { equipment: "barbell" }))[0], id, query);

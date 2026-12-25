@@ -1,0 +1,1015 @@
+{
+  "id": "half-kneeling-landmine-press",
+  "name": "Half-Kneeling Landmine Press",
+  "description": "Kneel on the right knee with the left foot flat. Press the handle up and forward with the right hand, pause, then follow the same arc back.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "left_foot",
+  "category": "strength",
+  "equipment": [
+    "landmine",
+    "barbell",
+    "knee_pad",
+    "floor"
+  ],
+  "focus": [
+    "upper_push",
+    "shoulder",
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "single-arm",
+    "one-arm",
+    "angled-barbell-press",
+    "land-mine-press",
+    "half-kneeling",
+    "unilateral"
+  ],
+  "prop": "landmine",
+  "recommended_views": [
+    "side_right",
+    "three_quarter"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_R",
+      "triceps_R"
+    ],
+    "secondary": [
+      "pectoralis_R",
+      "serratus_R",
+      "abdominals",
+      "forearm_flexors_R"
+    ]
+  },
+  "apparatus": [
+    {
+      "id": "knee_pad",
+      "kind": "box",
+      "size_m": [
+        0.28,
+        0.24,
+        0.01885
+      ],
+      "position_m": [
+        -0.25,
+        0.0724,
+        0
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "t": 0, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 34.69, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 20, "elbow_flexion_L": 8, "elbow_flexion_R": 112,
+        "shoulder_external_rotation_R": 16, "forearm_pronation_R": -24.27, "wrist_radial_deviation_R": 13.39,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.083, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 35.69, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 19.95, "elbow_flexion_L": 8, "elbow_flexion_R": 111.47,
+        "shoulder_external_rotation_R": 15.95, "forearm_pronation_R": -24.11, "wrist_radial_deviation_R": 12.82,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.167, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 38.47, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 19.8, "elbow_flexion_L": 8, "elbow_flexion_R": 109.93,
+        "shoulder_external_rotation_R": 15.8, "forearm_pronation_R": -23.63, "wrist_radial_deviation_R": 11.27,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.25, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 42.54, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 19.57, "elbow_flexion_L": 8, "elbow_flexion_R": 107.49,
+        "shoulder_external_rotation_R": 15.57, "forearm_pronation_R": -22.82, "wrist_radial_deviation_R": 9.2,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.333, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 47.51, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 19.26, "elbow_flexion_L": 8, "elbow_flexion_R": 104.22,
+        "shoulder_external_rotation_R": 15.26, "forearm_pronation_R": -21.68, "wrist_radial_deviation_R": 6.98,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.417, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 52.98, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 18.88, "elbow_flexion_L": 8, "elbow_flexion_R": 100.23,
+        "shoulder_external_rotation_R": 14.88, "forearm_pronation_R": -20.22, "wrist_radial_deviation_R": 4.95,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.5, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 58.72, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 18.44, "elbow_flexion_L": 8, "elbow_flexion_R": 95.59,
+        "shoulder_external_rotation_R": 14.44, "forearm_pronation_R": -18.46, "wrist_radial_deviation_R": 3.32,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.583, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 64.54, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 17.94, "elbow_flexion_L": 8, "elbow_flexion_R": 90.41,
+        "shoulder_external_rotation_R": 13.94, "forearm_pronation_R": -16.48, "wrist_radial_deviation_R": 2.2,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.667, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 70.3, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 17.41, "elbow_flexion_L": 8, "elbow_flexion_R": 84.78,
+        "shoulder_external_rotation_R": 13.41, "forearm_pronation_R": -14.36, "wrist_radial_deviation_R": 1.68,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.75, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 75.93, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 16.84, "elbow_flexion_L": 8, "elbow_flexion_R": 78.78,
+        "shoulder_external_rotation_R": 12.84, "forearm_pronation_R": -12.19, "wrist_radial_deviation_R": 1.72,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.833, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 81.38, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 16.24, "elbow_flexion_L": 8, "elbow_flexion_R": 72.5,
+        "shoulder_external_rotation_R": 12.24, "forearm_pronation_R": -10.04, "wrist_radial_deviation_R": 2.3,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 0.917, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 86.6, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 15.62, "elbow_flexion_L": 8, "elbow_flexion_R": 66.05,
+        "shoulder_external_rotation_R": 11.62, "forearm_pronation_R": -7.98, "wrist_radial_deviation_R": 3.36,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 91.55, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 15, "elbow_flexion_L": 8, "elbow_flexion_R": 59.5,
+        "shoulder_external_rotation_R": 11, "forearm_pronation_R": -6.08, "wrist_radial_deviation_R": 4.82,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.083, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 96.23, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 14.38, "elbow_flexion_L": 8, "elbow_flexion_R": 52.95,
+        "shoulder_external_rotation_R": 10.38, "forearm_pronation_R": -4.36, "wrist_radial_deviation_R": 6.59,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.167, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 100.6, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 13.76, "elbow_flexion_L": 8, "elbow_flexion_R": 46.5,
+        "shoulder_external_rotation_R": 9.76, "forearm_pronation_R": -2.84, "wrist_radial_deviation_R": 8.59,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.25, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 104.66, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 13.16, "elbow_flexion_L": 8, "elbow_flexion_R": 40.22,
+        "shoulder_external_rotation_R": 9.16, "forearm_pronation_R": -1.53, "wrist_radial_deviation_R": 10.74,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.333, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 108.38, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 12.59, "elbow_flexion_L": 8, "elbow_flexion_R": 34.22,
+        "shoulder_external_rotation_R": 8.59, "forearm_pronation_R": -0.41, "wrist_radial_deviation_R": 12.96,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.417, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 111.75, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 12.06, "elbow_flexion_L": 8, "elbow_flexion_R": 28.59,
+        "shoulder_external_rotation_R": 8.06, "forearm_pronation_R": 0.53, "wrist_radial_deviation_R": 15.17,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.5, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 114.76, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 11.56, "elbow_flexion_L": 8, "elbow_flexion_R": 23.41,
+        "shoulder_external_rotation_R": 7.56, "forearm_pronation_R": 1.29, "wrist_radial_deviation_R": 17.3,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.583, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 117.38, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 11.12, "elbow_flexion_L": 8, "elbow_flexion_R": 18.77,
+        "shoulder_external_rotation_R": 7.12, "forearm_pronation_R": 1.91, "wrist_radial_deviation_R": 19.28,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.667, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 119.59, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10.74, "elbow_flexion_L": 8, "elbow_flexion_R": 14.78,
+        "shoulder_external_rotation_R": 6.74, "forearm_pronation_R": 2.39, "wrist_radial_deviation_R": 21.04,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.75, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 121.36, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10.43, "elbow_flexion_L": 8, "elbow_flexion_R": 11.51,
+        "shoulder_external_rotation_R": 6.43, "forearm_pronation_R": 2.75, "wrist_radial_deviation_R": 22.51,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.833, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 122.67, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10.2, "elbow_flexion_L": 8, "elbow_flexion_R": 9.07,
+        "shoulder_external_rotation_R": 6.2, "forearm_pronation_R": 3.0, "wrist_radial_deviation_R": 23.63,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 1.917, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 123.49, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10.05, "elbow_flexion_L": 8, "elbow_flexion_R": 7.53,
+        "shoulder_external_rotation_R": 6.05, "forearm_pronation_R": 3.15, "wrist_radial_deviation_R": 24.34,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 2, "label": "Hold", "cue": "Hold the handle still. Stay tall.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 123.77, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10, "elbow_flexion_L": 8, "elbow_flexion_R": 7,
+        "shoulder_external_rotation_R": 6, "forearm_pronation_R": 3.2, "wrist_radial_deviation_R": 24.59,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["triceps_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 123.77, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10, "elbow_flexion_L": 8, "elbow_flexion_R": 7,
+        "shoulder_external_rotation_R": 6, "forearm_pronation_R": 3.2, "wrist_radial_deviation_R": 24.59,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.083, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 123.49, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10.05, "elbow_flexion_L": 8, "elbow_flexion_R": 7.53,
+        "shoulder_external_rotation_R": 6.05, "forearm_pronation_R": 3.15, "wrist_radial_deviation_R": 24.34,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.167, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 122.67, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10.2, "elbow_flexion_L": 8, "elbow_flexion_R": 9.07,
+        "shoulder_external_rotation_R": 6.2, "forearm_pronation_R": 3.0, "wrist_radial_deviation_R": 23.63,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.25, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 121.36, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10.43, "elbow_flexion_L": 8, "elbow_flexion_R": 11.51,
+        "shoulder_external_rotation_R": 6.43, "forearm_pronation_R": 2.75, "wrist_radial_deviation_R": 22.51,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.333, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 119.59, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 10.74, "elbow_flexion_L": 8, "elbow_flexion_R": 14.78,
+        "shoulder_external_rotation_R": 6.74, "forearm_pronation_R": 2.39, "wrist_radial_deviation_R": 21.04,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.417, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 117.38, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 11.12, "elbow_flexion_L": 8, "elbow_flexion_R": 18.77,
+        "shoulder_external_rotation_R": 7.12, "forearm_pronation_R": 1.91, "wrist_radial_deviation_R": 19.28,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.5, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 114.76, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 11.56, "elbow_flexion_L": 8, "elbow_flexion_R": 23.41,
+        "shoulder_external_rotation_R": 7.56, "forearm_pronation_R": 1.29, "wrist_radial_deviation_R": 17.3,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.583, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 111.75, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 12.06, "elbow_flexion_L": 8, "elbow_flexion_R": 28.59,
+        "shoulder_external_rotation_R": 8.06, "forearm_pronation_R": 0.53, "wrist_radial_deviation_R": 15.17,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.667, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 108.38, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 12.59, "elbow_flexion_L": 8, "elbow_flexion_R": 34.22,
+        "shoulder_external_rotation_R": 8.59, "forearm_pronation_R": -0.41, "wrist_radial_deviation_R": 12.96,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.75, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 104.66, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 13.16, "elbow_flexion_L": 8, "elbow_flexion_R": 40.22,
+        "shoulder_external_rotation_R": 9.16, "forearm_pronation_R": -1.53, "wrist_radial_deviation_R": 10.74,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.833, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 100.6, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 13.76, "elbow_flexion_L": 8, "elbow_flexion_R": 46.5,
+        "shoulder_external_rotation_R": 9.76, "forearm_pronation_R": -2.84, "wrist_radial_deviation_R": 8.59,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 4.917, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 96.23, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 14.38, "elbow_flexion_L": 8, "elbow_flexion_R": 52.95,
+        "shoulder_external_rotation_R": 10.38, "forearm_pronation_R": -4.36, "wrist_radial_deviation_R": 6.59,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 91.55, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 15, "elbow_flexion_L": 8, "elbow_flexion_R": 59.5,
+        "shoulder_external_rotation_R": 11, "forearm_pronation_R": -6.08, "wrist_radial_deviation_R": 4.82,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.083, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 86.6, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 15.62, "elbow_flexion_L": 8, "elbow_flexion_R": 66.05,
+        "shoulder_external_rotation_R": 11.62, "forearm_pronation_R": -7.98, "wrist_radial_deviation_R": 3.36,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.167, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 81.38, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 16.24, "elbow_flexion_L": 8, "elbow_flexion_R": 72.5,
+        "shoulder_external_rotation_R": 12.24, "forearm_pronation_R": -10.04, "wrist_radial_deviation_R": 2.3,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.25, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 75.93, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 16.84, "elbow_flexion_L": 8, "elbow_flexion_R": 78.78,
+        "shoulder_external_rotation_R": 12.84, "forearm_pronation_R": -12.19, "wrist_radial_deviation_R": 1.72,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.333, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 70.3, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 17.41, "elbow_flexion_L": 8, "elbow_flexion_R": 84.78,
+        "shoulder_external_rotation_R": 13.41, "forearm_pronation_R": -14.36, "wrist_radial_deviation_R": 1.68,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.417, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 64.54, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 17.94, "elbow_flexion_L": 8, "elbow_flexion_R": 90.41,
+        "shoulder_external_rotation_R": 13.94, "forearm_pronation_R": -16.48, "wrist_radial_deviation_R": 2.2,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.5, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 58.72, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 18.44, "elbow_flexion_L": 8, "elbow_flexion_R": 95.59,
+        "shoulder_external_rotation_R": 14.44, "forearm_pronation_R": -18.46, "wrist_radial_deviation_R": 3.32,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.583, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 52.98, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 18.88, "elbow_flexion_L": 8, "elbow_flexion_R": 100.23,
+        "shoulder_external_rotation_R": 14.88, "forearm_pronation_R": -20.22, "wrist_radial_deviation_R": 4.95,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.667, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 47.51, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 19.26, "elbow_flexion_L": 8, "elbow_flexion_R": 104.22,
+        "shoulder_external_rotation_R": 15.26, "forearm_pronation_R": -21.68, "wrist_radial_deviation_R": 6.98,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.75, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 42.54, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 19.57, "elbow_flexion_L": 8, "elbow_flexion_R": 107.49,
+        "shoulder_external_rotation_R": 15.57, "forearm_pronation_R": -22.82, "wrist_radial_deviation_R": 9.2,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.833, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 38.47, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 19.8, "elbow_flexion_L": 8, "elbow_flexion_R": 109.93,
+        "shoulder_external_rotation_R": 15.8, "forearm_pronation_R": -23.63, "wrist_radial_deviation_R": 11.27,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 5.917, "label": "Lower", "cue": "Lower the handle along the same arc.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 35.69, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 19.95, "elbow_flexion_L": 8, "elbow_flexion_R": 111.47,
+        "shoulder_external_rotation_R": 15.95, "forearm_pronation_R": -24.11, "wrist_radial_deviation_R": 12.82,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    },
+    {
+      "t": 6, "label": "Press", "cue": "Press the handle up and forward.", "easing": "linear",
+      "pelvis_offset_m": [0.0113, -0.3781, -0.0346],
+      "dofs": {
+        "hip_flexion_L": 87, "knee_flexion_L": 92, "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42, "knee_flexion_R": 85.64, "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6, "hip_abduction_R": 12.16,
+        "shoulder_flexion_L": 8, "shoulder_flexion_R": 34.69, "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 20, "elbow_flexion_L": 8, "elbow_flexion_R": 112,
+        "shoulder_external_rotation_R": 16, "forearm_pronation_R": -24.27, "wrist_radial_deviation_R": 13.39,
+        "hand_grip_R": 66, "thumb_cmc_abduction_R": 16, "index_mcp_flexion_R": 33,
+        "pinky_mcp_flexion_R": 36, "middle_mcp_flexion_R": 55, "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 8, "ring_mcp_flexion_R": 50
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["pectoralis_R", "serratus_R", "abdominals", "forearm_flexors_R"]
+      }
+    }
+  ]
+}

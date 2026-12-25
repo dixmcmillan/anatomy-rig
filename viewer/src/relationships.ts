@@ -402,6 +402,7 @@ pair("seated-dowel-front-raise", "seated-dowel-extension", "Move the dowel in fr
 pair("seated-rotation-with-shrug", "seated-scapular-depression", "Compare lifting and lowering the shoulder girdle.");
 pair("shoulder-pendulum-swing", "shoulder-car", "Compare a relaxed arm swing with a controlled circle.");
 pair("skater-lunge", "cossack-squat-flow", "Explore lateral weight shifts in two stances.");
+pair("half-kneeling-landmine-press", "half-kneeling-single-arm-dumbbell-press", "Compare the forward arc of the landmine with a vertical dumbbell press from the same stance.");
 pair("tall-kneeling-dumbbell-overhead-raise", "half-kneeling-single-arm-dumbbell-press", "Compare overhead movements in two kneeling positions.");
 pair("manual-wrist-self-distraction", "active-wrist-flexion-and-extension", "Compare gentle traction on a straight wrist with actively bending it.");
 pair("manual-wrist-self-distraction", "wrist-extension-passive-range-hold", "Compare a pull along the forearm with a supported hold in extension.");
