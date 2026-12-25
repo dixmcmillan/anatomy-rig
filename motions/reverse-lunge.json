@@ -51,11 +51,11 @@
         "fix": "Step farther back and keep your left heel down."
       },
       {
-        "mistake": "Your right foot lands behind your left foot, so you wobble.",
+        "mistake": "Your right foot lands directly in line behind your left foot, so you wobble.",
         "fix": "Step straight back so your feet stay hip-width apart."
       }
     ],
-    "other_side": "Do the same movement, stepping back with your left foot.",
+    "other_side": "Step back with your left foot. Then push through your right foot to rise.",
     "support": "Rest one hand on a wall or kitchen counter. You can also lower only part of the way."
   },
   "keyframes": [
@@ -442,7 +442,7 @@
     {
       "t": 2.4,
       "label": "Rise",
-      "cue": "Push the floor away.",
+      "cue": "Push through left foot.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 17,
@@ -474,7 +474,7 @@
     {
       "t": 2.7,
       "label": "Rise",
-      "cue": "Push the floor away.",
+      "cue": "Push through left foot.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -506,7 +506,7 @@
     {
       "t": 2.9,
       "label": "Rise",
-      "cue": "Push the floor away.",
+      "cue": "Push through left foot.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 15,
@@ -538,7 +538,7 @@
     {
       "t": 3.1,
       "label": "Rise",
-      "cue": "Push the floor away.",
+      "cue": "Push through left foot.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -570,7 +570,7 @@
     {
       "t": 3.25,
       "label": "Rise",
-      "cue": "Push the floor away.",
+      "cue": "Push through left foot.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13.5,

@@ -1,7 +1,7 @@
 {
   "id": "dead-bug",
   "name": "Dead Bug",
-  "description": "Lie on your back with your arms up and your knees over your hips. Reach your right arm and left leg away, hold, then bring them back.",
+  "description": "Lie on your back with your arms up and your knees over your hips. Reach your right arm overhead and straighten your left leg, hold, then bring them back.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -41,7 +41,7 @@
     "setup": "Lie on your back and point both arms at the ceiling. Bring your knees over your hips and bend them, so your shins are level with the floor. Gently tighten your belly.",
     "watch_for": [
       "Your lower back stays in the same place as you reach.",
-      "Your left foot stays just above the floor.",
+      "Your left foot stays well off the floor.",
       "Your left arm and right leg stay still."
     ],
     "mistakes": [
@@ -61,7 +61,7 @@
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Reach your right arm and left leg away.",
+      "cue": "Reach right arm overhead and straighten left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -139,7 +139,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Bring your arm and knee back up.",
+      "cue": "Bring your right arm and left knee back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -178,7 +178,7 @@
     {
       "t": 5,
       "label": "Reach",
-      "cue": "Reach your right arm and left leg away.",
+      "cue": "Reach right arm overhead and straighten left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

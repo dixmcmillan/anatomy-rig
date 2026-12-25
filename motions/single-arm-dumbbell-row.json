@@ -1,7 +1,7 @@
 {
   "id": "single-arm-dumbbell-row",
   "name": "Single-Arm Dumbbell Row (Bench Supported)",
-  "description": "Lean on a bench with your left hand and hold a dumbbell in your right hand. Pull your right elbow back, pause, then lower the weight until your arm is straight.",
+  "description": "Lean on a bench with your left hand and hold a dumbbell in your right hand. Pull your right elbow back, pause, then lower the weight until your arm hangs down.",
   "fps": 30,
   "duration_s": 4.0,
   "loop": true,
@@ -58,11 +58,11 @@
         "fix": "Relax your neck and pull your elbow toward your hip."
       }
     ],
-    "other_side": "Place your right hand on the bench and hold the weight in your left hand. Then do the same movement.",
+    "other_side": "Place your right hand on the bench and hold the weight in your left hand. Then pull your left elbow back.",
     "support": "Practice without a weight first. Place your feet a little wider if you feel unsteady.",
     "substitutes": [
       "A full water bottle for the dumbbell",
-      "The seat of a sturdy chair for the bench, with the chair's back against a wall"
+      "A fixed kitchen counter at about hip height for the bench"
     ]
   },
   "keyframes": [
@@ -142,7 +142,7 @@
     {
       "t": 2.0,
       "label": "Lower",
-      "cue": "Lower the weight until your arm is straight.",
+      "cue": "Lower the weight until your arm hangs down.",
       "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
