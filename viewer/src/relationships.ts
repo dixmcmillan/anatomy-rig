@@ -48,6 +48,7 @@ progress("hand-supported-mini-squat", "mini-squat", "Keep the shallow knee bend 
 progress("mini-squat", "bodyweight-squat", "Move through a deeper two-leg squat.", "Shorten the squat while keeping both feet down.");
 progress("low-two-foot-jump-to-stick", "squat-jump-to-stick", "Pause in a deeper squat before takeoff and land in a deeper bend.", "Use a shallow dip and land in a smaller bend.");
 progress("low-two-foot-jump-to-stick", "low-pogo-hops", "Rebound on both forefeet after each low hop.", "Land once and hold the bent-knee position.");
+progress("high-knee-march", "a-skip", "Add a forward hop and swing the opposite arm as each knee rises.", "Keep one foot down and pause at the top of each knee lift.");
 progress("mini-squat", "single-leg-mini-squat", "Keep the shallow range and balance on one leg.", "Use two legs for the shallow squat.");
 progress("bodyweight-squat", "goblet-box-squat", "Add a weight at the chest and a box for depth.", "Remove the load and the box.");
 progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on one side of the chest.", "Remove the offset load.");
@@ -174,6 +175,7 @@ prepare("forward-step-down", "stair-descent", "Practice lowering from one step b
 prepare("standing-tibialis-raise", "heel-walking", "Practice lifting the forefeet before taking steps on the heels.");
 prepare("standing-calf-raise", "toe-walking", "Practice holding the heels up before stepping on the forefeet.");
 prepare("standing-calf-raise", "low-pogo-hops", "Practice lifting both heels together before adding flight.");
+prepare("low-pogo-hops", "a-skip", "Practice short forefoot contacts on two feet before hopping on one.");
 prepare("forward-and-backward-weight-shift", "walking-backward", "Practice shifting onto the rear foot before stepping backward.");
 prepare("diagonal-weight-shift", "figure-eight-walking", "Practice transferring weight diagonally before linking the two turns.");
 pair("tandem-walking", "figure-eight-walking", "Compare heel-to-toe steps on a line with shorter inside steps on a curve.");
@@ -342,6 +344,7 @@ pair("heel-walking", "toe-walking", "Compare walking on the heels with walking o
 pair("stair-ascent", "stair-descent", "Compare lifting the body onto a higher step with lowering it to the next step.");
 pair("wall-dorsiflexion-steps", "swing-phase-knee-drive", "Compare foot clearance with wall support and during a free swing.");
 pair("march-with-opposite-arm-swing", "straight-leg-march", "Keep the opposite arm swing and compare a bent-knee lift with a long forward leg swing.");
+pair("straight-leg-march", "a-skip", "Compare a straight leg swing with a high knee drive and a forward hop.");
 pair("unloaded-step-and-hold", "lateral-step-to-single-leg-stick", "Compare standing tall after a forward step with staying low after a sideways step.");
 pair("two-leg-snap-down-to-stick", "lateral-step-to-single-leg-stick", "Compare stopping on both feet with braking on one leg after a sideways step.");
 pair("staggered-stance-trunk-turns", "pelvis-and-trunk-counter-rotation", "Compare turning the ribs alone with turning the hips and ribs in opposite directions.");

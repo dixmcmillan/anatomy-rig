@@ -8,6 +8,7 @@ export const catalog: Record<string, Classification> = {
   "90-90-rear-hip-ir-lift-off": ["Hip", "Seated", "Hip rotation", "Motor control", "Lift-off"],
   "90-90-rear-hip-ir-pails-rails": ["Hip", "Seated", "Hip rotation", "Mobility", "PAILs / RAILs"],
   "90-degree-step-turn": ["Full body", "Standing", "Step", "Gait"],
+  "a-skip": ["Full body", "Standing", "Jump", "Gait"],
   "active-toe-curl-and-release": ["Foot", "Seated", "Foot & toe control", "Motor control"],
   "active-wrist-flexion-and-extension": ["Wrist", "Seated", "Wrist control", "Motor control"],
   "adductor-twist-squat": ["Hip", "Standing", "Squat", "Strength"],
