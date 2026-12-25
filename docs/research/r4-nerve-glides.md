@@ -26,7 +26,7 @@
 
 ### Existing seated ulnar nerve wrist pump
 
-**Leave the label under review.** The [active loop](../../motions/seated-ulnar-nerve-wrist-pump.json) fixes elbow flexion at 88° and supination at 70° while the wrist cycles from 25° flexion to 23° extension and back. H1 cited a [passive cadaver study](https://pubmed.ncbi.nlm.nih.gov/40275806/). The [clinical series](https://pmc.ncbi.nlm.nih.gov/articles/PMC12145072/) averaged 88.5° elbow flexion, but a therapist moved the wrist with patients supine and chose elbow position individually. An [active NHS sequence, A–C](https://royalwolverhampton.nhs.uk/wp-content/uploads/2025/06/Nerve-Gliding-Exercises.pdf#page=3) moves the wrist with the elbow straight, then bends the elbow. Seek confirmation for the seated, wrist-only action before changing the nerve-glide tag or angles.
+**Leave the label under review.** The [active loop](../../motions/seated-ulnar-nerve-wrist-pump.json) fixes elbow flexion at 88° and supination at 70° while the wrist cycles from 25° flexion to 23° extension and back. H1 cited a [passive cadaver study](https://pubmed.ncbi.nlm.nih.gov/40275806/). The [clinical series](https://pmc.ncbi.nlm.nih.gov/articles/PMC12145072/) averaged 88.5° elbow flexion, but a therapist moved the wrist with patients supine and chose elbow position individually. An [active NHS sequence, A–C](https://royalwolverhampton.nhs.uk/wp-content/uploads/2025/06/Nerve-Gliding-Exercises.pdf#page=3) moves the wrist with the elbow straight, then bends the elbow. The [M38 evidence review](m38-seated-ulnar-wrist-pump.md) found a seated active glide that also moves the neck. The wrist-only label and angles still need clinical review.
 
 ## Hand contact checks
 
