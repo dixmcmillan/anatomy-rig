@@ -1,6 +1,6 @@
 # R6. Equipment and changing supports
 
-**Try a short Nordic curl first.** Both heels stayed within 0.6 mm of an existing fixed bar through a 17° forward lean. A straight sled drag needs a moving prop. A landmine press needs a pivot and a different grip. Defer cane walking until the tip can plant and lift independently of the hand.
+**Try a short Nordic curl first.** Both heels stayed within 0.6 mm of an existing fixed bar through a 17° forward lean. A straight sled drag needs a moving prop. A landmine press needs a pivot and a different grip. The [cane prototype](#cane-prototype) now plants and lifts the tip independently of the hand. Clinical review of the timing is still open.
 
 The [#107 trials](https://github.com/dixmcmillan/anatomy-rig/issues/107) on [`02b3a22`](https://github.com/dixmcmillan/anatomy-rig/tree/02b3a22bf186bf891f28e158f29cf3eb48c96225) measure geometry. Load paths describe what the animation should show. The rig computes no forces.
 
@@ -45,6 +45,30 @@ Set tip X to −320 mm and Y to the left hindfoot origin’s Y at setup and each
 
 - A vertical shaft following the hand slid 353 mm during the 1.08–1.88 s plant. A [fixed pole](../../viewer/src/solver.ts#L2196-L2221) misses the next plant by 620 mm.
 - With the tip path prescribed, the unmodified arm missed the handle by up to 9.74 mm on that plant and 37.8 mm during swing. A flat cap of radius 22 mm tilted 5.1 mm into the floor. Fit the arm to the moving handle and plant the lowest point of a rounded tip. Check swing clearance, tip drift, handle contact and both feet through each transfer.
+
+### Cane prototype
+
+**Timing awaits clinical review before cataloguing.** The [MedlinePlus example](https://medlineplus.gov/ency/patientinstructions/000343.htm) describes the order of events. The times below belong to one local animation.
+
+The trial kept the [farmer’s walk](../../motions/farmers-walk.json) foot contacts and removed the weights. The right tip advanced with the left foot over the three intervals above. The [travel sampler](../../viewer/src/solver.ts) interpolated forward position in world space. The lowest point of a spherical cap rose 40 mm in each swing. The shaft rotated about the stationary cap center during each plant.
+
+The cap center and grip center stayed 850 mm apart, with the grip 75 mm behind the bend along the handle. Authored arm angles aligned the hand with the handle. Extra keys eased the free leg through pin changes while preserving the original lower-body poses at 25 Hz. Both solvers used the same 50 Hz keys.
+
+| Measured over 4.48 s, in mm | Studio | Baked View |
+| --- | ---: | ---: |
+| Maximum grip center error | 0.321 | 0.303 |
+| Minimum gap from equipment to either leg | 85.60 | 85.60 |
+| Maximum planted tip drift | 0.00 | 0.00 |
+| Maximum floor penetration of either planted sole | <0.001 | 0.141 |
+| Maximum drift of planted sole vertices, left / right | 0.229 / 0.229 | 0.293 / 0.293 |
+
+Each path had 4,481 samples, one per millisecond including both endpoints. All 17 out-of-order seeks matched the forward pass. The [finite grip check](../../viewer/test/rigid-grip.mjs) measured a 0.231–0.683 mm gap to hand triangles. A flat disk centered on the floor penetrated 5.11 mm in the original trial and 6.51 mm with the new shaft angle.
+
+The tip and left sole shared lift and landing keys. Their clearance curves differed slightly. Across all three swings in both modes, the tip rose past 1 mm of clearance 6–8 ms after the sole and dropped below it 6–8 ms earlier.
+
+At 1× on desktop and an emulated phone, both modes showed the same phase changes through replay. Studio flagged near-full leg extension at some transfers in both the prototype and the source walk. Support and unloading are animation labels. The rig measures no force.
+
+**For clinical review**, does simultaneous tip and left-foot contact at 1.08 and 2.36 s read correctly, with 0.16 s before the right step, 0.48 s of step-through and 0.16 s of unloading before lift? Should any of these events shift, including the final plant at 3.64 s?
 
 ## Reusable work and verification
 
