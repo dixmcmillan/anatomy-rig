@@ -226,6 +226,8 @@ pair("seated-banded-ankle-inversion", "seated-banded-ankle-eversion", "Compare t
 prepare("standing-ankle-inversion-eversion", "seated-banded-ankle-inversion", "Practice turning the sole inward before adding resistance.");
 pair("half-kneeling-ankle-rock", "knee-to-wall-ankle-rock", "Compare the free rock with a wall target for the lead knee.");
 pair("knee-to-wall-ankle-rock", "bent-knee-wall-calf-stretch", "Move the front knee toward the wall or bend the back knee with its heel down.");
+pair("calf-foam-roll", "foam-roller-banded-hip-traction", "Compare the roller traveling under the calf with a fixed roller supporting the thigh.");
+pair("calf-foam-roll", "bent-knee-wall-calf-stretch", "Compare rolling along the calf while seated with a standing stretch that keeps the heel down.");
 pair("bent-knee-wall-calf-stretch", "bent-knee-soleus-raise", "Compare a heel-down stretch with raising the heels on bent knees.");
 prepare("half-kneeling-ankle-rock", "half-kneeling-ankle-dorsiflexion-pails-rails", "Explore the knee-forward ankle motion before adding isometric efforts.");
 prepare("shin-box-switch", "90-90-rear-hip-ir-lift-off", "Explore the seated hip positions before adding a lift-off.");

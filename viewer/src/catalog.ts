@@ -82,6 +82,7 @@ export const catalog: Record<string, Classification> = {
   "bridge-march": ["Hip", "Supine", "Bridge", "Stability"],
   "brush-knee": ["Full body", "Standing", "Step", "Coordination"],
   "bulgarian-split-squat": ["Knee", "Standing", "Lunge", "Strength"],
+  "calf-foam-roll": ["Ankle", "Seated", "Foam rolling", "Mobility"],
   "calf-hold-relax-at-a-wall": ["Ankle", "Standing", "Ankle motion", "Mobility", "Hold-relax"],
   "cat-cow": ["Thoracic spine", "Quadruped", "Spinal flexion & extension", "Mobility", "Segmentation"],
   "cervical-car": ["Neck", "Standing", "Neck control", "Mobility", "CARs"],

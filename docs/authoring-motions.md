@@ -117,6 +117,24 @@ The arrows show direction only. Leave muscle highlights empty for these passive 
 
 The positions follow [Reiman and Matheson, Figure 15](https://pmc.ncbi.nlm.nih.gov/articles/PMC3811738/), the [PhysioPrint band setup](https://www.physioprint.org/en/exercise/supine-hip-self-traction-with-band) and [Physitrack standing setup](https://us.physitrack.com/home-exercise-video/hip-traction-in-standing).
 
+### Traveling foam roller
+
+Search **Calf Foam Roll** in Mobility. In the [planted roll](../motions/calf-foam-roll.json), both palms and the left sole stay on the floor as the hips move 120 mm toward the feet and back. Use **Right Side** to check the lifted heel and reversal, then **3/4 View** to see the stripe turn and the left foot stay planted. The [hip traction setup](../motions/foam-roller-banded-hip-traction.json) omits `travel` and keeps its roller fixed.
+
+In Studio, open **Pelvis & Stance / Ground → Apparatus**, choose **Foam Roller** and enable **Roller travel**. Scrub to the turn, choose **+ Key at playhead** and enter signed travel in metres. The example adds this array to the roller at `position_m: [-0.214, -0.67, 0]` with default dimensions.
+
+```json
+"travel": [
+  { "t": 0,   "distance_m": 0 },
+  { "t": 1.5, "distance_m": 0.06, "easing": "smooth" },
+  { "t": 3,   "distance_m": 0,    "easing": "smooth" }
+]
+```
+
+- Use at least two keys. Start at zero seconds and increase time up to `duration_s`. The destination key sets the easing (`smooth` by default, `linear`, `ease_in` or `ease_out`). The last value holds until the clip ends. Match the first and last distances for a loop.
+- Each distance is relative to the original footprint. Positive travel follows local −Y after yaw. Spin around local +X equals distance divided by radius in radians. Use the same diameter for depth and height.
+- Fit the leg to the roller through the full stroke. Both solvers use fixed planes for surface pins, so remove all pins targeting the roller before enabling travel. Check the [full-radius gap and sliding](research/r1-foam-roller.md#repeat-the-comparison) after editing the pose, timing or supports. The viewer reads travel from the manifest. The standalone GLB contains only the figure.
+
 ### Seated knee traction and ankle mobilization
 
 - [Seated knee traction](../motions/seated-knee-traction.json) uses the same right ankle weight as standing hip traction. The high bench supports the thigh just short of the knee. The left foot rests on a step. The right lower leg settles vertically with the foot clear of both the step and floor. The arrow points down even as the shin moves. See the [seated demonstration](https://library.theprehabguys.com/knee-surgery-prehab-exercises/).

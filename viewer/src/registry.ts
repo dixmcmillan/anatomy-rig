@@ -136,6 +136,13 @@ export interface AccessorySpec {
   attach: AccessoryAttach;
 }
 
+export interface RollerTravelKey {
+  t: number;
+  /** Signed displacement from the footprint along local -Y, in metres. */
+  distance_m: number;
+  easing?: EasingMode;
+}
+
 export interface ApparatusSpec {
   id: string;
   kind: ApparatusKind;
@@ -143,6 +150,7 @@ export interface ApparatusSpec {
   size_m?: [number, number, number];
   yaw_deg?: number;
   slope_deg?: number;
+  travel?: RollerTravelKey[];
 }
 
 export type SurfacePinEffector =
@@ -363,6 +371,41 @@ function isFiniteNumber(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
 
+/** Shared by Studio imports and the Three-free manifest reader. */
+export function readRollerTravel(
+  app: Record<string, unknown>, duration: unknown, ctx: string, errors: string[]
+): RollerTravelKey[] | undefined {
+  if (app.travel === undefined) return;
+  if (app.kind !== "foam_roller") errors.push(`${ctx}.travel: requires a foam_roller`);
+  if (Array.isArray(app.size_m) && app.size_m[1] !== app.size_m[2]) {
+    errors.push(`${ctx}.travel: roller depth and height must be the same diameter`);
+  }
+  if (!Array.isArray(app.travel) || app.travel.length < 2) {
+    errors.push(`${ctx}.travel: expected at least two keys`);
+    return;
+  }
+  let prev = -1;
+  for (const [i, key] of app.travel.entries()) {
+    const where = `${ctx}.travel[${i}]`;
+    if (!isPlainObject(key) || Object.keys(key).some(k => !["t", "distance_m", "easing"].includes(k)) ||
+        !isFiniteNumber(key.distance_m)) {
+      errors.push(`${where}: expected t, finite distance_m and optional easing`);
+      return;
+    }
+    if (!isFiniteNumber(key.t) || (i === 0 && key.t !== 0) || key.t <= prev ||
+        (isFiniteNumber(duration) && key.t > duration)) {
+      errors.push(`${where}: times must start at zero, strictly increase and stay within duration_s`);
+      return;
+    }
+    if (key.easing !== undefined && !["smooth", "linear", "ease_in", "ease_out"].includes(key.easing as string)) {
+      errors.push(`${where}: invalid easing`);
+      return;
+    }
+    prev = key.t;
+  }
+  return app.travel as RollerTravelKey[];
+}
+
 export function isMotionSlug(value: unknown): value is string {
   return typeof value === "string" && MOTION_SLUG_PATTERN.test(value);
 }
@@ -537,6 +580,12 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
           }
         }
       }
+      const moving = new Set<string>();
+      const checkMovingPins = (pins: unknown, where: string) => {
+        if (Array.isArray(pins) && pins.some(p => isPlainObject(p) && typeof p.surface === "string" && moving.has(p.surface))) {
+          errors.push(`${where}.surface_pins: cannot pin to a moving roller`);
+        }
+      };
       if (motion.apparatus !== undefined) {
         if (!Array.isArray(motion.apparatus)) {
           errors.push(`${ctx}.apparatus: must be an array`);
@@ -547,6 +596,7 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
               errors.push(`${aCtx}: invalid apparatus entry`);
               return;
             }
+            if (readRollerTravel(app, motion.duration_s, aCtx, errors)) moving.add(app.id);
             if (app.position_m !== undefined && !isFiniteVector3(app.position_m)) {
               errors.push(`${aCtx}.position_m: must be a 3-number tuple`);
             }
@@ -562,6 +612,7 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
           });
         }
       }
+      checkMovingPins(motion.surface_pins, ctx);
       if (motion.accessories !== undefined) {
         if (!Array.isArray(motion.accessories)) {
           errors.push(`${ctx}.accessories: must be an array`);
@@ -599,6 +650,7 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
             errors.push(`${pCtx}: must be an object`);
             return;
           }
+          checkMovingPins(phase.surface_pins, pCtx);
           if (!isFiniteNumber(phase.t) || phase.t < 0 || (durationValid && phase.t > (motion.duration_s as number) + 1e-6)) {
             errors.push(`${pCtx}.t: must be within [0, duration_s]`);
           } else if (phase.t <= prevT) {

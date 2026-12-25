@@ -1,6 +1,8 @@
-import { ACCESSORY_VALID_ATTACHES, requiresBandPole } from "./registry.js";
+import { ACCESSORY_VALID_ATTACHES, readRollerTravel, requiresBandPole } from "./registry.js";
 import { bindTabs } from "./tabs";
 import {
+  easeT,
+  sampleRollerTravel,
   type AccessoryAttach,
   type AccessoryKind,
   type AccessorySpec,
@@ -519,6 +521,7 @@ function cloneApparatus(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
     ...(item.size_m ? { size_m: [...item.size_m] as [number, number, number] } : {}),
     ...(item.yaw_deg !== undefined ? { yaw_deg: item.yaw_deg } : {}),
     ...(item.slope_deg !== undefined ? { slope_deg: item.slope_deg } : {}),
+    ...(item.travel ? { travel: item.travel.map(key => ({ ...key })) } : {}),
   }));
 }
 
@@ -728,6 +731,7 @@ export function normalizeApparatusList(list?: ApparatusSpec[]): ApparatusSpec[] 
     if (item.kind === "slant_board" && item.slope_deg !== undefined) {
       out.slope_deg = roundNum(Math.max(5, Math.min(45, item.slope_deg)), 1);
     }
+    if (item.travel) out.travel = item.travel.map(key => ({ ...key }));
     return out;
   });
 }
@@ -920,14 +924,6 @@ function roundNum(val: number, decimals = 2): number {
   const factor = Math.pow(10, decimals);
   const rounded = Math.round(val * factor) / factor;
   return Object.is(rounded, -0) ? 0 : rounded;
-}
-
-function easeBlend(u: number, mode: string = "smooth"): number {
-  const c = Math.max(0, Math.min(1, u));
-  if (mode === "linear") return c;
-  if (mode === "ease_in") return c * c * (2 - c);
-  if (mode === "ease_out") return 1 - (1 - c) * (1 - c);
-  return c * c * (3 - 2 * c);
 }
 
 function uniqueId(base: string, existingIds: Set<string>): string {
@@ -1391,7 +1387,7 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
         a = kfs[i];
         b = kfs[i + 1];
         const dt = b.t - a.t;
-        w = dt > 1e-6 ? easeBlend((clampedT - a.t) / dt, b.easing ?? "smooth") : 0;
+        w = dt > 1e-6 ? easeT((clampedT - a.t) / dt, b.easing ?? "smooth") : 0;
         break;
       }
     }
@@ -1647,6 +1643,8 @@ export function validateImportedMotion(
         return;
       }
       const spec: ApparatusSpec = { id: item.id, kind: item.kind as ApparatusKind };
+      const travel = readRollerTravel(item, durationNum, aCtx, errors);
+      if (travel) spec.travel = travel.map(key => ({ ...key }));
       if (item.position_m !== undefined) {
         if (!Array.isArray(item.position_m) || item.position_m.length !== 3 || !item.position_m.every((x) => Number.isFinite(Number(x)))) {
           errors.push(`${aCtx}: position_m must be 3 finite numbers`);
@@ -1746,6 +1744,10 @@ export function validateImportedMotion(
       }
       if (typeof p.surface !== "string" || !apparatusIds.has(p.surface)) {
         errors.push(`${pCtx}: unknown surface apparatus '${String(p.surface)}'`);
+        return;
+      }
+      if (docApparatus?.some(app => app.id === p.surface && app.travel)) {
+        errors.push(`${pCtx}: cannot pin to a moving roller`);
         return;
       }
       const eff = p.effector as SurfacePinEffector;
@@ -3420,7 +3422,7 @@ export class MotionStudio {
       delete kf.self_pins;
     }
 
-    const validApps = new Set((doc.apparatus ?? []).map((a) => a.id));
+    const validApps = new Set((doc.apparatus ?? []).filter(a => !a.travel).map(a => a.id));
     const keptSf = clip.surface_pins.filter((sp) => validApps.has(sp.surface));
     const droppedSf = clip.surface_pins.length - keptSf.length;
     if (doc.surface_pins !== undefined || keptSf.length > 0) {
@@ -3508,7 +3510,17 @@ export class MotionStudio {
     this.inputDuration.value = String(newDur);
     if (Math.abs(newDur - oldDur) < 1e-4) return;
 
+    const rollers = (this.activeDraft.apparatus ?? []).flatMap(a => a.travel ? [a.travel] : []);
+    if (rollers.some(keys => keys[keys.length - 2].t >= newDur)) {
+      this.inputDuration.value = String(oldDur);
+      this.callbacks.onToast("Move earlier roller keys inside the new duration first", "warn");
+      return;
+    }
     this.pushUndoSnapshot();
+    for (const keys of rollers) {
+      const end = keys[keys.length - 1];
+      if (end.t === oldDur || end.t > newDur) end.t = newDur;
+    }
     const kfs = this.activeDraft.keyframes;
     const last = kfs[kfs.length - 1];
     const lastWasAtEnd = Math.abs(last.t - oldDur) < 0.025;
@@ -3876,7 +3888,7 @@ export class MotionStudio {
         acc.id === "pelvis" &&
         (!this.authoredOnly || hasPelvisExtraAuthored) &&
         (!hasQuery || "world heading_deg".includes(query) ||
-          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole accessories dumbbell kettlebell indian club thigh band dowel sandbag ankle weight ankle cuff resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
+          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole foam roller travel accessories dumbbell kettlebell indian club thigh band dowel sandbag ankle weight ankle cuff resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
       if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
         continue;
@@ -5125,6 +5137,107 @@ export class MotionStudio {
     this.syncAsymmetryHint();
   }
 
+  private renderRollerTravel(card: HTMLElement, doc: MotionDocument, app: ApparatusSpec): void {
+    const track = app.travel;
+    const commit = (next: ApparatusSpec["travel"]) => {
+      this.pushUndoSnapshot();
+      if (next) app.travel = next;
+      else delete app.travel;
+      this.commitDraftUpdate({ recomputeAnchors: false });
+    };
+    const row = document.createElement("div");
+    row.className = "surface-pin-offset-toggle";
+    const label = document.createElement("label");
+    label.className = "surface-pin-offset-label";
+    const toggle = document.createElement("input");
+    toggle.type = "checkbox";
+    toggle.checked = !!track;
+    toggle.addEventListener("change", () => {
+      if (!toggle.checked) return commit(undefined);
+      if ([doc, ...doc.keyframes].some(k => k.surface_pins?.some(p => p.surface === app.id))) {
+        toggle.checked = false;
+        this.callbacks.onToast("Remove this roller’s surface pins before adding travel", "warn");
+        return;
+      }
+      if (app.size_m && app.size_m[1] !== app.size_m[2]) {
+        toggle.checked = false;
+        this.callbacks.onToast("Set equal roller depth and height before adding travel", "warn");
+        return;
+      }
+      commit([{ t: 0, distance_m: 0 }, { t: doc.duration_s, distance_m: 0 }]);
+    });
+    label.append(toggle, "Roller travel");
+    row.append(label);
+    card.append(row);
+    if (!track) return;
+
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "btn-apply-pins";
+    add.textContent = "+ Key at playhead";
+    add.addEventListener("click", () => {
+      const t = roundNum(this.viewer.getFrameState()?.time ?? 0, 3);
+      if (track.some(k => k.t === t)) {
+        this.callbacks.onToast("A roller key already exists here. Scrub to another time.", "info");
+        return;
+      }
+      const key = { t, distance_m: roundNum(sampleRollerTravel(track, t), 4) };
+      commit([...track, key].sort((a, b) => a.t - b.t));
+    });
+    row.append(add);
+    const grid = document.createElement("div");
+    grid.className = "roller-keys";
+    for (const title of ["Time (s)", "Travel (m)", "Easing", ""]) {
+      const heading = document.createElement("span");
+      heading.textContent = title;
+      grid.append(heading);
+    }
+    track.forEach((key, i) => {
+      for (const field of ["t", "distance_m"] as const) {
+        const input = document.createElement("input");
+        input.className = "studio-input compact";
+        input.type = "number";
+        input.step = "0.001";
+        input.disabled = field === "t" && i === 0;
+        input.value = String(key[field]);
+        input.setAttribute("aria-label", `Roller key ${i + 1} ${field === "t" ? "time (s)" : "travel (m)"}`);
+        input.addEventListener("change", () => {
+          const value = input.valueAsNumber;
+          if (!Number.isFinite(value) || (field === "t" &&
+            (value <= track[i - 1].t || value > doc.duration_s || value >= (track[i + 1]?.t ?? Infinity)))) {
+            input.value = String(key[field]);
+            this.callbacks.onToast("Use a number and keep times in order within the motion", "warn");
+            return;
+          }
+          this.pushUndoSnapshot();
+          key[field] = value;
+          this.commitDraftUpdate({ recomputeAnchors: false });
+        });
+        grid.append(input);
+      }
+      const easing = document.createElement("select");
+      easing.className = "studio-select compact";
+      easing.setAttribute("aria-label", `Roller key ${i + 1} easing`);
+      for (const mode of VALID_EASINGS) easing.add(new Option(mode.replace("_", " "), mode));
+      easing.value = key.easing ?? "smooth";
+      easing.disabled = i === 0;
+      easing.addEventListener("change", () => {
+        this.pushUndoSnapshot();
+        key.easing = easing.value as EasingMode;
+        this.commitDraftUpdate({ recomputeAnchors: false });
+      });
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "dof-reset";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", `Remove roller key ${i + 1}`);
+      remove.disabled = !i || track.length <= 2;
+      remove.addEventListener("click", () => commit(track.filter(k => k !== key)));
+      grid.append(easing, remove);
+    });
+    card.append(grid);
+  }
+
   private renderApparatusCards(): void {
     const doc = this.activeDraft;
     const host = this.apparatusListHostEl;
@@ -5206,6 +5319,7 @@ export class MotionStudio {
         this.pushUndoSnapshot();
         const defs = APPARATUS_NEW_DEFAULTS[nextKind];
         item.kind = nextKind;
+        delete item.travel;
         item.size_m = [...defs.size_m] as [number, number, number];
         if (nextKind === "slant_board") {
           item.slope_deg = item.slope_deg ?? defs.slope_deg ?? 20;
@@ -5302,6 +5416,7 @@ export class MotionStudio {
         const baseSz = item.size_m ?? defs.size_m;
         const nextSz: [number, number, number] = [baseSz[0], baseSz[1], baseSz[2]];
         nextSz[axIdx] = roundNum(val, 4);
+        if (item.travel && axIdx !== 0) nextSz[1] = nextSz[2] = nextSz[axIdx];
         item.size_m = nextSz;
         this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
       });
@@ -5361,6 +5476,7 @@ export class MotionStudio {
       }
 
       card.append(top, posRow, sizeRow, anglesRow);
+      if (app.kind === "foam_roller") this.renderRollerTravel(card, doc, app);
       host.appendChild(card);
       this.apparatusCardRefs.push({
         index,
@@ -5378,7 +5494,7 @@ export class MotionStudio {
     const doc = this.activeDraft;
     if (!doc || !this.apparatusListHostEl) return;
     const list = doc.apparatus ?? [];
-    const sig = list.length === 0 ? "none" : list.map((a) => `${a.id}:${a.kind}`).join("|");
+    const sig = JSON.stringify(list.map(a => [a.id, a.kind, a.travel?.length, a.travel && doc.duration_s]));
     if (sig !== this.apparatusSignature) {
       this.apparatusSignature = sig;
       this.renderApparatusCards();
@@ -5603,11 +5719,11 @@ export class MotionStudio {
     host.innerHTML = "";
     this.surfacePinRowRefs = [];
 
-    const apparatuses = doc.apparatus ?? [];
+    const apparatuses = (doc.apparatus ?? []).filter(a => !a.travel);
     if (apparatuses.length === 0) {
       const hint = document.createElement("div");
       hint.className = "pin-empty-hint";
-      hint.textContent = "Add an apparatus above to pin limbs to props.";
+      hint.textContent = "Add fixed equipment above to pin limbs to props.";
       host.appendChild(hint);
       return;
     }
@@ -5818,7 +5934,7 @@ export class MotionStudio {
   private syncSurfacePinsSection(): void {
     const doc = this.activeDraft;
     if (!doc || !this.surfacePinsListHostEl) return;
-    const appIds = (doc.apparatus ?? []).map((a) => a.id).join(",");
+    const appIds = (doc.apparatus ?? []).filter(a => !a.travel).map(a => a.id).join(",");
     const activePins = normalizeSurfacePins(resolveKeyframeSurfacePins(doc, this.selectedKfIndex));
     const sig = `${appIds}::${activePins.map((p) => p.effector).join(",")}`;
     if (sig !== this.surfacePinsSignature) {

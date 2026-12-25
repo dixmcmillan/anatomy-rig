@@ -1970,6 +1970,20 @@ body.resizing-sidebar {
   min-width: 0;
 }
 
+.roller-keys {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr auto;
+  gap: 4px;
+  align-items: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.roller-keys :is(input, select) {
+  min-width: 0;
+  width: 100%;
+}
+
 .surface-pin-offset-toggle {
   display: flex;
   align-items: center;

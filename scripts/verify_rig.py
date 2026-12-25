@@ -27,6 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.compile_motion import ease_t  # noqa: E402
 from scripts.manifest_utils import validate_slim_manifest  # noqa: E402
 
 
@@ -1790,8 +1791,16 @@ def _poly_dominant_bones(eval_fig: bpy.types.Object, poly_indices: set[int]) -> 
     return sorted(counts.items(), key=lambda kv: -kv[1])[:4]
 
 
+def _roller_distance(track: list[dict], t: float) -> float:
+    for a, b in zip(track, track[1:]):
+        if t <= b["t"]:
+            w = ease_t((t - a["t"]) / (b["t"] - a["t"]), b.get("easing", "smooth"))
+            return a["distance_m"] + (b["distance_m"] - a["distance_m"]) * w
+    return track[-1]["distance_m"]
+
+
 def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir: Path) -> None:
-    """Verify at 6 Hz that no deformed body face interpenetrates any apparatus or accessory prop."""
+    """Check props at 6 Hz, sampling traveling rollers at frames and half-frames."""
     hand_prefixes = ("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_", "palm_")
 
     def _b2t(v: Vector) -> Vector:
@@ -1848,10 +1857,10 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
         checked_clips += 1
         arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
         dur = float(src["duration_s"])
-        n_steps = int(round(dur * 6)) + 1
 
         # Prebuild static apparatus BVHs with a 4mm inward surface-contact tolerance.
         app_bvhs: list[tuple[str, BVHTree | None, bool]] = []
+        moving_rollers = []
         for app in check_apps:
             kind = app["kind"]
             px, py, pz = app.get("position_m", [0.0, 0.0, 0.0])
@@ -1893,6 +1902,9 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
                 center = Vector((px, py, pz + sz / 2))
                 end = x_ax * max(0.001, sx / 2 - 0.004)
                 radius = max(0.001, min(sy, sz) / 2 - 0.004)
+                if "travel" in app:
+                    moving_rollers.append((app, center, y_ax, end, radius))
+                    continue
                 bvh = _bvh_cylinder(center - end, center + end, radius, segments=48)
                 app_bvhs.append((f"{app['id']}(foam_roller)", bvh, False))
             elif kind == "pole":
@@ -1900,9 +1912,15 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
                 bvh = _bvh_cylinder(Vector((px, py, pz)), Vector((px, py, pz + sz)), rad)
                 app_bvhs.append((f"{app['id']}(pole)", bvh, True))
 
-        for k in range(n_steps):
-            t_s = (k / max(1, n_steps - 1)) * dur
-            _eval_at(m["fps"], t_s)
+        steps = math.ceil(dur * 2 * m["fps"]) if moving_rollers else round(dur * 6)
+        for k in range(steps + 1):
+            if moving_rollers:
+                t_s = min(k / (2 * m["fps"]), dur)
+                frame = t_s * m["fps"]
+                bpy.context.scene.frame_set(int(frame), subframe=frame % 1)
+            else:
+                t_s = (k / max(1, steps)) * dur
+                _eval_at(m["fps"], t_s)
             deps = bpy.context.evaluated_depsgraph_get()
             eval_fig = fig_obj.evaluated_get(deps)
             mw = eval_fig.matrix_world
@@ -1912,6 +1930,10 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
 
             for prop_name, prop_bvh, ignore_hands in app_bvhs:
                 _check_bvh(mid, t_s, prop_name, fig_bvh, eval_fig, prop_bvh, ignore_hands)
+            for app, origin, y_ax, end, radius in moving_rollers:
+                center = origin - y_ax * _roller_distance(app["travel"], t_s)
+                bvh = _bvh_cylinder(center - end, center + end, radius, segments=48)
+                _check_bvh(mid, t_s, f"{app['id']}(foam_roller)", fig_bvh, eval_fig, bvh)
 
             if not check_accs:
                 continue
@@ -1967,7 +1989,7 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
                     bvh = _bvh_cylinder(_t2b(mid_p - ax * 0.5 * length), _t2b(mid_p + ax * 0.5 * length), 0.012)
                     _check_bvh(mid, t_s, "ACC:dowel(both_hands)", fig_bvh, eval_fig, bvh, ignore_hands=True)
 
-    print(f"[PASS] prop clearances ({checked_clips} clips, 6Hz BVH): zero body-prop interpenetrations")
+    print(f"[PASS] prop clearances ({checked_clips} clips, 6Hz BVH, 2x fps for traveling rollers): zero body-prop interpenetrations")
 
 
 def main() -> int:
