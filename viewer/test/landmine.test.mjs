@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { AnimationMixer, Box3, Group, Line3, LoopOnce, Scene, Triangle, Vector3 } from "three";
+import { AnimationMixer, Box3, Group, Line3, LoopOnce, Scene, Vector3 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { createServer } from "vite";
 import { MovementViewer, RigSolver } from "../dist-lib/index.js";
 import { parseMotionManifest } from "../dist-lib/registry.js";
-import { checkGripDistance } from "./rigid-grip.mjs";
+import { capsuleGap, checkGripDistance } from "./rigid-grip.mjs";
 
 const root = new URL("../../", import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path, root)));
@@ -66,20 +66,6 @@ test("the landmine pivots from the right grip only and gives way to the two-hand
   assert.ok(viewer.barbellGroup.position.distanceTo(new Vector3(0, 1, 0.2)) < 1e-6);
 });
 
-// Project the hand triangles perpendicular to the shaft. The minimum over
-// the full faces also catches crossings through the interior of a triangle.
-function handGap(triangles, center, axis, radius) {
-  const projected = new Triangle(), origin = new Vector3(), nearest = new Vector3();
-  let min = Infinity;
-  for (const [a, b, c] of triangles) {
-    projected.a.subVectors(a, center).projectOnPlane(axis);
-    projected.b.subVectors(b, center).projectOnPlane(axis);
-    projected.c.subVectors(c, center).projectOnPlane(axis);
-    min = Math.min(min, projected.closestPointToPoint(origin, nearest).lengthSq());
-  }
-  return Math.sqrt(min) - radius;
-}
-
 for (const baked of [false, true]) {
   const file = new URL(baked ? "dist/motions/" + motion.id + ".glb" : "dist/base-figure.glb", root);
   test((baked ? "baked" : "live") + " landmine holds the arc, grip and supports between frames", {
@@ -133,9 +119,10 @@ for (const baked of [false, true]) {
       const basis = viewer.getHandBasis("R");
       const palm = checkGripDistance(basis, pivot, 2, 0.00026, where);
       assert.ok(palm.distanceTo(center) < 0.00026 && basis.radialDir.angleTo(axis) < 0.0005, where + " alignment");
-      const gap = handGap(hand, center, axis, radius);
+      const half = grip.geometry.parameters.height / 2;
+      const cap = center.clone().addScaledVector(axis, half);
+      const gap = capsuleGap(hand, center.clone().addScaledVector(axis, -half), cap, radius);
       assert.ok(gap > 0 && gap < 0.0006, where + " hand gap " + gap);
-      const cap = center.clone().addScaledVector(axis, grip.geometry.parameters.height / 2);
       const bar = new Line3(pivot, cap), near = new Vector3();
       const clear = (group, margin) => group.every(p =>
         bar.closestPointToPoint(p, true, near).distanceTo(p) > radius + margin);
