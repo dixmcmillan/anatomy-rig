@@ -31,6 +31,7 @@
           </button>
           <div class="active-motion-summary">
             <span id="active-motion-title" class="active-motion-title">Loading…</span>
+            <span id="active-motion-difficulty" class="badge difficulty" hidden></span>
             <div id="active-motion-badges" class="active-motion-badges"></div>
           </div>
         </div>
@@ -179,6 +180,14 @@
             <div class="cue-sizing" id="cue-sizing" aria-hidden="true"></div>
           </div>
 
+          <div id="movement-options" class="movement-options" role="group" aria-label="Movement options">
+            <button id="btn-easier" class="btn" type="button" hidden>Easier</button>
+            <button id="btn-harder" class="btn" type="button" hidden>Harder</button>
+            <button id="btn-swap" class="btn" type="button" hidden>Swap</button>
+            <button id="btn-copy-link" class="btn" type="button" title="Copy a link to this movement, time and camera view">Copy link</button>
+            <span id="timing-note" class="timing-note" hidden>Clip timing is illustrative. Actual holds may last longer.</span>
+          </div>
+
           <div id="studio-toast" class="studio-toast" hidden role="status" aria-live="polite"></div>
 
           <div class="playback-bar">
@@ -273,7 +282,7 @@
             <div class="muscle-toolbar">
               <div class="segmented" role="tablist" aria-label="Muscle filter">
                 <button id="filter-active" class="seg-btn active" type="button" role="tab" aria-selected="true" aria-controls="muscle-list">
-                  <span id="muscle-filter-label">Active</span> <span id="active-muscle-count" class="count-pill">0</span>
+                  <span id="muscle-filter-label">Highlighted</span> <span id="active-muscle-count" class="count-pill">0</span>
                 </button>
                 <button id="filter-all" class="seg-btn" type="button" role="tab" aria-selected="false" aria-controls="muscle-list">
                   All

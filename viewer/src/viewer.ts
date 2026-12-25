@@ -75,7 +75,12 @@ export interface MovementViewerOptions {
   backgroundColor?: string | number | null;
   theme?: ViewerThemePreset;
   initialPreset?: CameraPreset;
+  /** Defaults to true, or false when the visitor prefers reduced motion. */
   autoPlay?: boolean;
+}
+
+function prefersReducedMotion(): boolean {
+  return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
 const CAMERA_PRESETS: Record<CameraPreset, { pos: [number, number, number]; target: [number, number, number] }> = {
@@ -339,7 +344,7 @@ export class MovementViewer {
 
   constructor(container: HTMLElement, options: MovementViewerOptions = {}) {
     this.container = container;
-    this.playing = options.autoPlay ?? true;
+    this.playing = options.autoPlay ?? !prefersReducedMotion();
     this.explicitBackgroundColor = options.backgroundColor;
     this.themePalette = resolveViewerThemePalette(options.theme);
     this.loader.setCrossOrigin("anonymous");
@@ -2263,6 +2268,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.flushOrbitDamping();
     this.camera.position.fromArray(view.position);
     this.controls.target.fromArray(view.target);
+    // A view saved on a phone can sit farther back than this screen's preset allows.
+    this.controls.maxDistance = Math.max(this.controls.maxDistance, this.controls.getDistance());
     this.controls.update();
   }
 
@@ -2274,7 +2281,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
   }
 
-  public setCameraPreset(preset: CameraPreset, immediate = false): void {
+  public setCameraPreset(preset: CameraPreset, immediate = prefersReducedMotion()): void {
     if (!CAMERA_PRESETS[preset]) return;
     const tags = this.currentMotion?.tags;
     const allowCloseUp = tags?.some(tag =>

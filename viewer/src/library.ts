@@ -1,5 +1,5 @@
 import { CATEGORY_LABELS, formatEquipment, indexMovement, muscleKey, muscleLabels, search, type Filters, type Guide, type Related } from "./discovery";
-import { relationships } from "./relationships";
+import { relationships, type Relation } from "./relationships";
 import { trainingMethods } from "./methods";
 import type { MotionEntry, MuscleZoneSpec } from "./registry";
 import type { MotionDocument } from "./solver";
@@ -27,6 +27,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
   let anchor: Related | undefined;
   let currentId = "";
   let shown: Related | undefined;
+  let kept = "";
 
   function facet(key: keyof Filters, label: string, values: (string | undefined)[], format = (v: string) => v) {
     const field = document.createElement("label");
@@ -103,23 +104,36 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     refresh();
   };
   support.onchange = refresh;
-  relatedButton.onclick = () => {
-    const previous = shown;
+  // Leaving equipment out still applies when the results change to related movements.
+  function relate(id: string, link?: Relation) {
     clear();
-    if (!previous || previous.id !== currentId) anchor = { id: currentId };
+    input.value = kept;
+    anchor = { id, kind: link };
+  }
+
+  relatedButton.onclick = () => {
+    if (shown?.id === currentId) clear();
+    else relate(currentId);
     refresh();
   };
   kind.onchange = () => {
     if (!shown) return;
     const selected = relationships.get(shown.id)?.find(link => link.kind === kind.value);
     anchor = { id: shown.id, kind: selected?.kind };
-    input.value = "";
+    input.value = kept;
     refresh();
   };
 
   function showMuscle(zone: MuscleZoneSpec) {
     clear();
     facets.get("muscle")!.value = muscleKey(zone.id);
+    openLibrary();
+    refresh();
+    focusResults();
+  }
+
+  function showRelated(id: string, link: Relation) {
+    relate(id, link);
     openLibrary();
     refresh();
     focusResults();
@@ -162,6 +176,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     const entries = [...index, ...drafts.map(draft => indexMovement(draft))];
     const result = search(entries, input.value, filters, support.checked, anchor);
     shown = result.related;
+    kept = result.kept;
     const active = Boolean(input.value || shown || chips.length);
     el("related-controls").hidden = !shown;
     relatedButton.disabled = !relationships.has(currentId);
@@ -194,5 +209,5 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     index[at < 0 ? index.length : at] = indexMovement(entry);
   }
 
-  return { find, clear, showMuscle, upsert };
+  return { find, clear, showMuscle, showRelated, upsert };
 }

@@ -50,6 +50,30 @@ export function formatEquipment(eq: string): string {
   );
 }
 
+// Other names people use when leaving equipment out. IDs, labels and the last word
+// of an ID ("band", "ball") are added automatically.
+const equipmentAliases: Record<string, string[]> = {
+  barbell: ["bar"],
+  trx: ["suspension", "suspension trainer", "suspension strap", "strap"],
+  pullup_bar: ["chin up bar", "chinup bar"],
+  bench: ["weight bench"],
+  box: ["plyo box"],
+  step: ["stair"],
+  dumbbell: ["db", "dumb bell"],
+  kettlebell: ["kb", "kettle bell"],
+  slant_board: ["wedge"],
+  yoga_block: ["yoga brick", "brick"],
+  thigh_band: ["hip band", "mini band", "loop band", "booty band"],
+  resistance_band: ["exercise band", "loop band", "tubing"],
+  dowel: ["stick", "broomstick"],
+  pole: ["dowel", "stick"],
+  stability_ball: ["swiss ball", "exercise ball", "gym ball"],
+  balance_dome: ["bosu", "bosu ball"],
+  balance_platform: ["bosu", "bosu ball", "balance dome", "dome"],
+  slider: ["glider", "sliding disc"],
+  sandbag: ["sand bag"],
+};
+
 type Movement = MotionEntry | MotionDocument;
 export type Filters = Partial<Record<
   "area" | "muscle" | "method" | "technique" | "pattern" | "position" |
@@ -58,7 +82,7 @@ export type Filters = Partial<Record<
 
 export function normalize(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
-    .replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    .replace(/[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
 export const muscleLabels: Record<string, string> = {
@@ -107,13 +131,22 @@ export function indexMovement<T extends Movement>(motion: T) {
   }
   const title = normalize(name);
   return {
-    motion, title, slug: normalize(id), category, equipment, areas, goals, position, pattern, technique, methods,
+    motion, title, slug: normalize(id), category, equipment, areas,
+    // Some ball and band setups draw a wall or anchor pole without listing it as equipment.
+    gear: new Set([...equipment, ...(motion.apparatus ?? []).map(a => a.kind).filter(k => k === "wall" || k === "pole")]),
+    goals, position, pattern, technique, methods,
     primary: new Set(motion.muscles?.primary.map(muscleKey)),
     secondary: new Set(motion.muscles?.secondary.map(muscleKey)),
     keywords: normalize([id, ...areas, position, pattern, technique, ...goals, category,
       CATEGORY_LABELS[category], ...tags, ...adaptations, ...focus, ...equipment, ...equipment.map(formatEquipment), motion.difficulty].join(" ")),
     description: normalize(motion.description ?? ""),
   };
+}
+
+/** Holds are shortened in the clips, so their length isn't a dose to copy. */
+export function isHeldEffort({ name, category, tags = [] }: Movement) {
+  return category === "pails_rails" || tags.includes("isometric") || tags.includes("hold-relax")
+    || /\b(hold|isometric)\b/i.test(name);
 }
 
 type Entry = ReturnType<typeof indexMovement>;
@@ -198,7 +231,47 @@ function simplify(text: string) {
 const filler = new Set(("i im id whats what best like want need looking for to find me help show give some good a an the of my on " +
   "with using do can how could would should improve improving increase work target targeting exercises exercise train training " +
   "drills drill moves movements movement better more get getting build going walk walking downwards feel feels really very " +
-  "something please struggle struggling have having and that is are when while").split(" "));
+  "something please struggle struggling have having and or but just only that is are when while").split(" "));
+
+// Find phrases such as "no bench or bands". Names match as whole words, so "tenodesis" is safe.
+function findExclusions(query: string, entries: Entry[]) {
+  const ids = new Set([...Object.keys(EQUIPMENT_LABELS), ...entries.flatMap(e => [...e.gear])]);
+  ids.delete("none");
+  const terms = new Map<string, string[]>();
+  for (const id of ids) {
+    const name = normalize(id);
+    for (const term of new Set([name, name.split(" ").at(-1)!, normalize(formatEquipment(id)), ...(equipmentAliases[id] ?? [])])) {
+      if (term) terms.set(term, [...(terms.get(term) ?? []), id]);
+    }
+  }
+  // These ask for the No equipment filter.
+  for (const term of ["equipment", "gear", "weight"]) terms.set(term, []);
+
+  const names = [...terms.keys()].sort((a, b) => b.length - a.length).join("|");
+  // "No step ups" and "no weight bearing" describe movements.
+  const item = `(?:${names})(?:e?s)?\\b(?! (?:ups?|downs?|back|bearing|shifts?|transfers?)\\b)`;
+  const extra = "(?:(?:a|an|any|the|my|access|to|use|using|of|need|needing|for) )*";
+  // A comma continues the list only when another separator or the end follows: "no bench, dumbbell row" wants the row.
+  const list = `${extra}${item}(?:(?: ,)?(?: (?:or|and|nor))+ ${extra}${item}| , ${extra}${item}(?= ,| (?:or|and|nor) |$))*`;
+  const negative = "no|without|avoid|avoiding|exclude|excluding|except|except for|minus|not|not using|not with|not on"
+    + "|(?:dont|do not|doesnt|does not|cant|cannot) (?:have|need|use|want|own|require|involve)";
+  const phrases = new RegExp(`\\b(?:${negative}) ${list}|\\b${item} free\\b(?! weight)|\\b(?:bodyweight only|only bodyweight)\\b`, "g");
+
+  const excluded = new Set<string>();
+  const kept: string[] = [];
+  let bodyweight = false;
+  const rest = query.split(",").map(normalize).join(" , ").replace(phrases, phrase => {
+    kept.push(phrase.replace(/ ,/g, ","));
+    if (/^(bodyweight only|only bodyweight)$/.test(phrase)) bodyweight = true;
+    else for (const [name] of phrase.matchAll(new RegExp(`\\b${item}`, "g"))) {
+      const found = (terms.get(name) ?? terms.get(name.replace(/s$/, "")) ?? terms.get(name.replace(/es$/, "")))!;
+      if (!found.length) bodyweight = true;
+      for (const id of found) excluded.add(id);
+    }
+    return " ";
+  });
+  return { rest: normalize(rest), excluded, bodyweight, kept: kept.join(" ") };
+}
 
 function anchorFor(text: string, entries: Entry[]) {
   const words = " " + text + " ";
@@ -222,28 +295,39 @@ function anchorFor(text: string, entries: Entry[]) {
   return entries.find(e => e.motion.id === id);
 }
 
+const unreadable: Guide = {
+  message: "No matches. Search uses English names. Try a movement, muscle or goal.",
+  choices: [["Squat", "squat"], ["Glutes", "glutes"], ["Hip mobility", "hip mobility"]],
+};
+const negations = new Set(["no", "not", "without", "avoid", "except"]);
+
 export type Related = { id: string; kind?: Relation };
 
-function interpret(query: string, entries: Entry[], related?: Related) {
-  // Resolve passive calf rolling before "calf" becomes an active muscle filter.
-  const raw = normalize(query).replace(
+// Resolve passive calf rolling before "calf" becomes an active muscle filter.
+function nameCalfRoll(text: string) {
+  return text.replace(
     /^(?:calf|calves) (?:foam )?roll(?:er|ing)?$|^(?:foam )?roll(?:er|ing)? (?:the )?(?:calf|calves)$/, "calf foam roll"
   );
-  const safety = safetyGuide(raw);
-  if (safety) return { blocked: true, guide: safety } as const;
+}
+
+function interpret(query: string, entries: Entry[], related?: Related) {
+  const typed = nameCalfRoll(normalize(query));
+  if (!typed && query.trim()) return { blocked: true, guide: unreadable, kept: "" } as const;
+  const safety = safetyGuide(typed);
+  if (safety) return { blocked: true, guide: safety, kept: "" } as const;
 
   // Resolve names before expanding terms such as "stiff" or "calf".
-  const exact = !!raw && entries.some(e => e.title === raw || e.slug === raw);
+  const exact = !!typed && entries.some(e => e.title === typed || e.slug === typed);
+  const { rest, excluded, bodyweight, kept } = exact
+    ? { rest: typed, excluded: new Set<string>(), bodyweight: false, kept: "" } : findExclusions(query, entries);
+  const raw = nameCalfRoll(rest);
   let text = exact ? raw : simplify(raw);
   let guide: Guide | undefined;
-  const noGear = /\b(no equipment|no gear|without (?:any )?(?:gear|equipment|weights)|bodyweight only|only bodyweight)\b/;
-  const bodyweight = noGear.test(text);
-  text = text.replace(noGear, "");
   const requested = relations.filter(([re]) => re.test(text)).map(([, kind]) => kind);
   if (!exact && requested.length && !related) {
     const anchor = anchorFor(raw, entries) ?? anchorFor(text, entries);
     if (!anchor) return {
-      blocked: true,
+      blocked: true, kept,
       guide: { message: "Which exercise do you mean? Search for it by name, open it and choose Related." },
     } as const;
     related = { id: anchor.motion.id, kind: requested.length === 1 ? requested[0] : undefined };
@@ -260,7 +344,7 @@ function interpret(query: string, entries: Entry[], related?: Related) {
   // In "crab walk" the second word distinguishes travel from a stationary reach.
   const keepWalk = method || /\b(bear|crab|ape|monkey) walk\b/.test(text);
   const words = tokens.filter(w => exact || !filler.has(w) || (keepWalk && (w === "walk" || w === "walking")));
-  if (!words.length && !bodyweight && !alias && !method && !related) words.push(...tokens);
+  if (!words.length && !kept && !alias && !method && !related) words.push(...tokens);
   const phrase = words.join(" ");
   if (!related && !method && !alias && Object.hasOwn(refinements, phrase)) {
     guide = { message: "What would you like to work on?", choices: refinements[phrase] };
@@ -269,7 +353,9 @@ function interpret(query: string, entries: Entry[], related?: Related) {
     words.splice(0, words.length, "squat");
     guide = { message: "Compare shallow, full and box squats.", choices: [["Shallow", "mini squat"], ["Full", "bodyweight squat"], ["Box", "box squat"]] };
   }
-  return { blocked: false, raw, exact, words, guide, related, method, bodyweight,
+  // Choosing a refinement replaces the query, so carry the exclusion with it.
+  if (kept && guide?.choices) guide.choices = guide.choices.map(([label, next]) => [label, next + " " + kept]);
+  return { blocked: false, raw, exact, words, guide, related, method, bodyweight, excluded, kept,
     muscle: alias ? muscleAliases[alias] : undefined } as const;
 }
 
@@ -305,6 +391,8 @@ function relevance(entry: Entry, words: string[], exact: string) {
   let score = entry.title.includes(phrase) ? 20 : 0;
   if (entry.title === phrase || entry.slug === phrase) score += 50;
   for (const word of words) {
+    // "No" for anything other than equipment must not match inside another word or a description.
+    if (negations.has(word) && !(" " + entry.title + " ").includes(" " + word + " ")) return -1;
     // A body part can name a support or position within an exercise title.
     const describesPose = (word === "forearm" && words.includes("plank")) ||
       (word === "foot" && phrase.includes("two foot") && entry.title.includes("two foot")) ||
@@ -340,24 +428,27 @@ type SearchResult<T> = {
   guide?: Guide;
   related?: Related;
   supporting: number;
+  /** The equipment exclusion, for carrying into a related search. */
+  kept: string;
 };
 
 export function search<T extends Entry>(
   entries: T[], query: string, filters: Filters = {}, includeSupporting = false, related?: Related,
 ): SearchResult<T> {
   const plan = interpret(query, entries, related);
-  if (plan.blocked) return { results: [], guide: plan.guide, supporting: 0 };
+  if (plan.blocked) return { results: [], guide: plan.guide, supporting: 0, kept: plan.kept };
 
   const muscle = plan.muscle || filters.muscle;
   const method = plan.method || filters.method;
   const links = plan.related && relationships.get(plan.related.id);
   const results: SearchResult<T>["results"] = [];
-  const filtered = plan.words.length > 0 || Object.values(filters).some(Boolean);
+  const filtered = plan.words.length > 0 || plan.excluded.size > 0 || Object.values(filters).some(Boolean);
   let supporting = 0;
 
   for (const entry of entries) {
     if (!matches(entry, filters)) continue;
     if (plan.bodyweight && !needsNoEquipment(entry)) continue;
+    if ([...entry.gear].some(id => plan.excluded.has(id))) continue;
     const link = links?.find(l => l.id === entry.motion.id && (!plan.related?.kind || l.kind === plan.related.kind));
     if (plan.related && !link) continue;
     let score = relevance(entry, plan.words, plan.exact ? plan.raw : "");
@@ -402,6 +493,11 @@ export function search<T extends Entry>(
   if (!results.length && plan.related?.kind && !links?.some(l => l.kind === plan.related?.kind)) {
     guide = { message: "No curated link of this type yet. Try all related movements." };
   }
+  if (!results.length && plan.words.some(word => negations.has(word))) {
+    guide = { message: "Search can leave out equipment, such as “no bench” or “without bands”. Remove other exclusions." };
+  } else if (!results.length && /[^\x00-\x7f]/.test(plan.raw)) {
+    guide = unreadable;
+  }
   results.sort((a, b) => b.score - a.score);
-  return { results, guide, related: plan.related, supporting };
+  return { results, guide, related: plan.related, supporting, kept: plan.kept };
 }
