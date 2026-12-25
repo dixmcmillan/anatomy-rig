@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { isShapeWeights, SHAPE_NAMES, type ShapeWeights } from "./registry.js";
 import type {
   AccessoryAttach,
   AccessoryKind,
@@ -115,6 +116,7 @@ export interface RigSchema {
   dofs: Record<string, RigDofSpec>;
   macro_dofs?: Record<string, RigMacroDofSpec>;
   ik_dofs?: Record<string, RigIkDofSpec>;
+  shape_weights?: Record<string, { label: string; min: number; max: number; default: number }>;
   coupled_rhythms?: RigCoupledRhythmSpec[];
   biomechanics?: RigBiomechanicsSpec;
   muscle_zones: Array<{
@@ -133,6 +135,7 @@ export interface MotionKeyframe {
   best_view?: CameraPreset;
   easing?: EasingMode;
   heading_deg?: number;
+  shape_weights?: ShapeWeights;
   pelvis_offset_m?: [number, number, number];
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
@@ -171,6 +174,7 @@ export interface SampledPose {
   ikVals: Record<string, number>;
   explicitMicroUnion: Set<string>;
   headingDeg: number;
+  shapeWeights: ShapeWeights;
   pelvisOffset: THREE.Vector3;
   clampedDofs: string[];
   spanAIndex?: number;
@@ -395,6 +399,21 @@ export function sampleTravel(track: TravelKey[], time: number): number {
     return THREE.MathUtils.lerp(a.distance_m, b.distance_m, w);
   }
   return track[track.length - 1].distance_m;
+}
+
+export function interpolateShapeWeights(a: MotionKeyframe, b: MotionKeyframe, w: number): ShapeWeights {
+  const result: ShapeWeights = {};
+  if (a.shape_weights === undefined && b.shape_weights === undefined) return result;
+  for (const key of [a, b]) {
+    if (key.shape_weights !== undefined && !isShapeWeights(key.shape_weights)) {
+      throw new RangeError("Invalid shape_weights, expected named torso weights in [0, 1]");
+    }
+  }
+  for (const name of SHAPE_NAMES) {
+    const start = a.shape_weights?.[name], end = b.shape_weights?.[name];
+    if (start !== undefined || end !== undefined) result[name] = (start ?? 0) * (1 - w) + (end ?? 0) * w;
+  }
+  return result;
 }
 
 function smoothstep(x: number): number {
@@ -870,6 +889,7 @@ export class RigSolver {
         ikVals: {},
         explicitMicroUnion: new Set<string>(),
         headingDeg: 0,
+        shapeWeights: {},
         pelvisOffset: new THREE.Vector3(),
         clampedDofs: [],
         spanAIndex: 0,
@@ -949,6 +969,7 @@ export class RigSolver {
       ikVals,
       explicitMicroUnion,
       headingDeg: (a.heading_deg ?? 0) * (1 - w) + (b.heading_deg ?? 0) * w,
+      shapeWeights: interpolateShapeWeights(a, b, w),
       pelvisOffset,
       clampedDofs,
       spanAIndex: aIdx,
@@ -1891,6 +1912,7 @@ export class RigSolver {
         }
       }
       const boneRWorld = this.applyClinicalFkDofs(microVals, kf.heading_deg ?? 0);
+      this.applyShapeWeights(kf.shape_weights);
       const pelvisWorldRot = boneRWorld.get("pelvis") ?? IDENTITY_MAT3;
 
       const poRaw = kf.pelvis_offset_m ?? [0, 0, 0];
@@ -2967,6 +2989,19 @@ export class RigSolver {
     return { selfPinErrorM, selfPinActive };
   }
 
+  // FK resets all morphs. Restore authored weights before any CPU support probes.
+  private applyShapeWeights(weights?: ShapeWeights): void {
+    if (weights === undefined) return;
+    if (!isShapeWeights(weights)) throw new RangeError("Invalid shape_weights");
+    const mesh = this.skinnedMesh;
+    for (const [name, weight] of Object.entries(weights)) {
+      if (!weight) continue;
+      const index = mesh?.morphTargetDictionary?.[name];
+      if (!mesh?.morphTargetInfluences || index === undefined) throw new Error(`Missing torso shape ${name}`);
+      mesh.morphTargetInfluences[index] = weight;
+    }
+  }
+
   private applyPoseSpaceCorrectives(microVals: Record<string, number>, boneRWorld: Map<string, THREE.Matrix3>): void {
     const sk = this.skinnedMesh;
     if (!sk || !sk.morphTargetDictionary || !sk.morphTargetInfluences) return;
@@ -3135,7 +3170,8 @@ export class RigSolver {
       sampled.spanW ?? 0,
       selfPinsA,
       selfPinsB,
-      sampled.headingDeg
+      sampled.headingDeg,
+      sampled.shapeWeights
     );
   }
 
@@ -3154,7 +3190,8 @@ export class RigSolver {
     spanW = 0,
     selfPinsA: Record<string, ResolvedSelfPin> = {},
     selfPinsB: Record<string, ResolvedSelfPin> = {},
-    headingDeg = 0
+    headingDeg = 0,
+    shapeWeights?: ShapeWeights
   ): PoseDiagnostics {
     const dofsSpec = this.schema.dofs;
     const microVals: Record<string, number> = { ...dofValues };
@@ -3213,6 +3250,7 @@ export class RigSolver {
     }
 
     const boneRWorld = this.applyClinicalFkDofs(microVals, headingDeg);
+    this.applyShapeWeights(shapeWeights);
     const pelvisInfo = this.boneInfos.get("pelvis")!;
     const pelvisWorldRot = boneRWorld.get("pelvis") ?? IDENTITY_MAT3;
 

@@ -372,6 +372,29 @@ def bake_pose_space_correctives(
     return created_keys
 
 
+def add_torso_shapes(fig_obj: bpy.types.Object, rig_schema: dict) -> None:
+    """R5 landmarks in Blender metres. Nearby arm and pelvis skin must stay still."""
+    fields = {
+        "abdominal_excursion": [(Vector((0.018615, -0.133228, 1.075292)), Vector((0, -0.010, 0)))],
+        "lateral_rib_expansion": [
+            (Vector((side * 0.145841, -0.027241, 1.222023)), Vector((side * 0.008, 0, 0)))
+            for side in (-1, 1)
+        ],
+    }
+    radius = 0.095
+    for name, spec in rig_schema["shape_weights"].items():
+        shape = fig_obj.shape_key_add(name=name, from_mix=False)
+        shape.slider_min, shape.slider_max, shape.value = spec["min"], spec["max"], spec["default"]
+        for v in fig_obj.data.vertices:
+            dominant = max(v.groups, key=lambda group: group.weight)
+            if not fig_obj.vertex_groups[dominant.group].name.startswith("spine_"):
+                continue
+            for center, delta in fields[name]:
+                distance = (v.co - center).length
+                if distance < radius:
+                    shape.data[v.index].co += delta * (0.5 + 0.5 * math.cos(math.pi * distance / radius))
+
+
 def main() -> None:
     args = parse_args()
     schema_path = Path(args.schema).resolve()
@@ -386,6 +409,7 @@ def main() -> None:
     arm_obj = build_armature(rig_schema)
     fig_obj, zone_counts = build_figure_mesh(rig_schema, rig_source, arm_obj, out_dir)
     psd_keys = bake_pose_space_correctives(arm_obj, fig_obj, rig_schema)
+    add_torso_shapes(fig_obj, rig_schema)
 
     n_bones = len(arm_obj.data.bones)
     n_verts = len(fig_obj.data.vertices)

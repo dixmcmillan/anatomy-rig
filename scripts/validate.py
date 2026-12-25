@@ -40,6 +40,17 @@ def validate_rig_schema(rig: dict) -> list[str]:
     macro_dofs = rig.get("macro_dofs", {})
     ik_dofs = rig.get("ik_dofs", {})
 
+    shapes = rig.get("shape_weights", {})
+    if not isinstance(shapes, dict) or set(shapes) != {"abdominal_excursion", "lateral_rib_expansion"}:
+        errors.append("Expected abdominal_excursion and lateral_rib_expansion in shape_weights")
+    else:
+        for name, spec in shapes.items():
+            if not isinstance(spec, dict) or any(
+                not _is_number(spec.get(key)) or spec[key] != value
+                for key, value in (("min", 0), ("max", 1), ("default", 0))
+            ):
+                errors.append(f"shape_weights.{name} must range from 0 to 1 and default to 0")
+
     for dof_name, spec in dofs.items():
         if spec.get("bone") not in bone_names:
             errors.append(f"DOF '{dof_name}' references unknown bone '{spec.get('bone')}'")
@@ -202,6 +213,18 @@ TIMING_WARNING_TYPES = {
     "lost_final_text": "text only on a final keyframe that a loop never shows",
     "long_cue": f"cue needs more than {READING_WORDS_PER_S} words a second",
 }
+
+
+def validate_shape_weights(weights: object, rig: dict, label: str) -> list[str]:
+    if not isinstance(weights, dict):
+        return [f"{label}: shape_weights must be an object"]
+    errors = []
+    for name, value in weights.items():
+        if name not in rig.get("shape_weights", {}):
+            errors.append(f"{label}: unknown shape_weights.{name}")
+        elif not _is_number(value) or not 0 <= value <= 1:
+            errors.append(f"{label}: shape_weights.{name} must be a number in [0, 1]")
+    return errors
 
 
 def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> list[str]:
@@ -604,6 +627,7 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
 
         if not _is_number(kf.get("heading_deg", 0)):
             errors.append(f"{label} keyframe[{idx}]: heading_deg must be a finite number")
+        errors.extend(validate_shape_weights(kf.get("shape_weights", {}), rig, f"{label} keyframe[{idx}]"))
 
         poff = kf.get("pelvis_offset_m")
         if poff is not None and (

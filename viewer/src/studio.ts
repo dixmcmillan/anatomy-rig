@@ -1,7 +1,11 @@
-import { ACCESSORY_VALID_ATTACHES, MOTION_PROPS, isCameraPreset, readRollerTravel, requiresBandPole, teachingHash, validateTeaching } from "./registry.js";
+import {
+  ACCESSORY_VALID_ATTACHES, MOTION_PROPS, SHAPE_NAMES, isCameraPreset, isShapeWeights,
+  readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights,
+} from "./registry.js";
 import { bindTabs } from "./tabs";
 import {
   easeT,
+  interpolateShapeWeights,
   sampleTravel,
   type AccessoryAttach,
   type AccessoryKind,
@@ -45,6 +49,7 @@ export interface DofControlItem {
   bilateral: boolean;
   isMacro?: boolean;
   isIk?: boolean;
+  shape?: keyof ShapeWeights;
   micro?: boolean;
 }
 
@@ -983,6 +988,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
       ...(kf.best_view !== undefined ? { best_view: kf.best_view } : {}),
       ...(kf.easing !== undefined ? { easing: kf.easing } : {}),
       ...(kf.heading_deg !== undefined ? { heading_deg: kf.heading_deg } : {}),
+      ...(kf.shape_weights ? { shape_weights: { ...kf.shape_weights } } : {}),
       ...(kf.pelvis_offset_m ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] } : {}),
       ...(kf.floor_pins !== undefined ? { floor_pins: [...kf.floor_pins] } : {}),
       ...(kf.self_pins !== undefined ? { self_pins: cloneSelfPins(kf.self_pins) } : {}),
@@ -1034,6 +1040,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
       ...(ph.best_view !== undefined ? { best_view: ph.best_view } : {}),
       easing: ph.easing ?? "smooth",
       ...(ph.heading_deg !== undefined ? { heading_deg: ph.heading_deg } : {}),
+      ...(ph.shape_weights ? { shape_weights: { ...ph.shape_weights } } : {}),
       ...(ph.pelvis_offset_m ? { pelvis_offset_m: [...ph.pelvis_offset_m] as [number, number, number] } : {}),
       ...(ph.floor_pins !== undefined ? { floor_pins: [...ph.floor_pins] } : {}),
       ...(ph.self_pins !== undefined ? { self_pins: cloneSelfPins(ph.self_pins) } : {}),
@@ -1392,6 +1399,7 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
     cue: a.cue ?? "",
     ...(a.best_view !== undefined ? { best_view: a.best_view } : {}),
     easing: b.easing ?? "smooth",
+    ...(a.shape_weights || b.shape_weights ? { shape_weights: interpolateShapeWeights(a, b, w) } : {}),
     ...(a.heading_deg !== undefined || b.heading_deg !== undefined
       ? { heading_deg: (a.heading_deg ?? 0) * (1 - w) + (b.heading_deg ?? 0) * w }
       : {}),
@@ -1429,6 +1437,8 @@ export function matchLoopEnd(doc: MotionDocument): void {
   const last = kfs[kfs.length - 1];
   last.t = roundNum(doc.duration_s, 3);
   last.dofs = { ...(first.dofs ?? {}) };
+  if (first.shape_weights) last.shape_weights = { ...first.shape_weights };
+  else delete last.shape_weights;
   // Match the start orientation without unwinding whole turns already authored at the end.
   const start = first.heading_deg ?? 0;
   const turns = Math.round(((last.heading_deg ?? start) - start) / 360);
@@ -1498,6 +1508,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
       easing: kf.easing ?? "smooth",
     };
     if (kf.heading_deg !== undefined) outKf.heading_deg = kf.heading_deg;
+    if (kf.shape_weights) outKf.shape_weights = kf.shape_weights;
     if (hasPoff && poff) {
       outKf.pelvis_offset_m = [roundNum(poff[0], 4), roundNum(poff[1], 4), roundNum(poff[2], 4)];
     }
@@ -2010,6 +2021,11 @@ export function validateImportedMotion(
         }
       }
 
+      const shapes = kf.shape_weights;
+      const validShapes = isShapeWeights(shapes) && Object.keys(shapes).every(name => schema.shape_weights?.[name]);
+      if (shapes !== undefined && !validShapes) {
+        errors.push(`keyframe[${idx}]: expected named shape_weights in [0, 1]`);
+      }
       const heading = kf.heading_deg;
       if (heading !== undefined && !Number.isFinite(heading)) {
         errors.push(`keyframe[${idx}]: heading_deg must be a finite number`);
@@ -2090,6 +2106,7 @@ export function validateImportedMotion(
         cue: typeof kf.cue === "string" ? kf.cue : "",
         ...(isCameraPreset(kf.best_view) ? { best_view: kf.best_view } : {}),
         easing,
+        ...(validShapes ? { shape_weights: { ...shapes } } : {}),
         ...(typeof heading === "number" ? { heading_deg: heading } : {}),
         ...(pelvisOffset ? { pelvis_offset_m: pelvisOffset } : {}),
         ...(kfFloorPins !== undefined ? { floor_pins: kfFloorPins } : {}),
@@ -2172,6 +2189,7 @@ interface DraftCacheEntry {
 interface PoseClipboard {
   dofs: Record<string, number>;
   heading_deg?: number;
+  shape_weights?: ShapeWeights;
   pelvis_offset_m?: [number, number, number];
   floor_pins: FloorPinId[];
   self_pins: SelfPinSpec[];
@@ -3351,6 +3369,7 @@ export class MotionStudio {
       ...(src.best_view !== undefined ? { best_view: src.best_view } : {}),
       easing: src.easing ?? "smooth",
       ...(src.heading_deg !== undefined ? { heading_deg: src.heading_deg } : {}),
+      ...(src.shape_weights ? { shape_weights: { ...src.shape_weights } } : {}),
       ...(src.pelvis_offset_m ? { pelvis_offset_m: [...src.pelvis_offset_m] as [number, number, number] } : {}),
       ...(src.floor_pins !== undefined ? { floor_pins: [...src.floor_pins] } : {}),
       ...(src.self_pins !== undefined ? { self_pins: cloneSelfPins(src.self_pins) } : {}),
@@ -3398,6 +3417,7 @@ export class MotionStudio {
     this.poseClipboard = {
       dofs: { ...(kf.dofs ?? {}) },
       ...(kf.heading_deg !== undefined ? { heading_deg: kf.heading_deg } : {}),
+      ...(kf.shape_weights ? { shape_weights: { ...kf.shape_weights } } : {}),
       ...(kf.pelvis_offset_m
         ? { pelvis_offset_m: [...kf.pelvis_offset_m] as [number, number, number] }
         : {}),
@@ -3425,6 +3445,8 @@ export class MotionStudio {
 
     this.pushUndoSnapshot();
     kf.dofs = { ...clip.dofs };
+    if (clip.shape_weights) kf.shape_weights = { ...clip.shape_weights };
+    else delete kf.shape_weights;
     if (clip.heading_deg !== undefined) kf.heading_deg = clip.heading_deg;
     else delete kf.heading_deg;
     if (clip.pelvis_offset_m) {
@@ -3764,6 +3786,8 @@ export class MotionStudio {
   }
 
   private getDofBounds(key: string): [number, number] | null {
+    const shape = this.schema.shape_weights?.[key];
+    if (shape) return [shape.min, shape.max];
     const spec =
       this.schema.dofs[key] ??
       this.schema.macro_dofs?.[key] ??
@@ -3814,6 +3838,15 @@ export class MotionStudio {
         label: string;
       }> = [];
 
+      if (acc.id === "spine") {
+        for (const shape of SHAPE_NAMES) {
+          const spec = this.schema.shape_weights?.[shape];
+          if (!spec || (this.authoredOnly && kf?.shape_weights?.[shape] === undefined)) continue;
+          if (hasQuery && !`torso shape ${spec.label} ${shape}`.toLowerCase().includes(query)) continue;
+          const item = { key: shape, label: spec.label, shape, bilateral: false };
+          visibleEntries.push({ item, sideMode: "single", primaryKey: shape, secondaryKey: null, label: spec.label });
+        }
+      }
       let hiddenMicroCount = 0;
 
       for (const item of acc.items) {
@@ -4889,9 +4922,11 @@ export class MotionStudio {
       secondaryKey: string | null;
       label: string;
     },
-    minDeg: number,
-    maxDeg: number
+    min: number,
+    max: number
   ): DofRowRefs {
+    const shape = entry.item.shape;
+    const unit = shape ? "" : "°";
     const rowEl = document.createElement("div");
     rowEl.className = "dof-row";
 
@@ -4904,7 +4939,7 @@ export class MotionStudio {
     const nameEl = document.createElement("span");
     nameEl.className = "dof-label";
     nameEl.textContent = entry.label;
-    nameEl.title = `${entry.primaryKey} [${minDeg}°, ${maxDeg}°]`;
+    nameEl.title = `${entry.primaryKey} [${min}${unit}, ${max}${unit}]`;
     left.appendChild(nameEl);
 
     if (entry.item.isMacro) {
@@ -4936,13 +4971,13 @@ export class MotionStudio {
 
     const valueEl = document.createElement("span");
     valueEl.className = "dof-val";
-    valueEl.textContent = "0.0°";
+    valueEl.textContent = shape ? "0.00" : "0.0°";
 
     const resetBtn = document.createElement("button");
     resetBtn.type = "button";
     resetBtn.className = "dof-reset";
     resetBtn.textContent = "×";
-    resetBtn.title = "Clear authored DOF on this keyframe";
+    resetBtn.title = "Clear authored value on this keyframe";
     resetBtn.setAttribute("aria-label", `Reset ${entry.label}`);
 
     right.append(coupledEl, valueEl, resetBtn);
@@ -4950,20 +4985,22 @@ export class MotionStudio {
 
     const sliderEl = document.createElement("input");
     sliderEl.type = "range";
-    sliderEl.setAttribute("aria-label", `${entry.label} in degrees`);
+    sliderEl.setAttribute("aria-label", shape ? entry.label : `${entry.label} in degrees`);
     sliderEl.className = "dof-slider";
-    sliderEl.min = String(minDeg);
-    sliderEl.max = String(maxDeg);
-    sliderEl.step = "0.5";
+    sliderEl.min = String(min);
+    sliderEl.max = String(max);
+    sliderEl.step = shape ? "0.01" : "0.5";
     sliderEl.value = "0";
 
-    const applyValue = (deg: number) => {
+    const applyValue = (value: number) => {
       const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
       if (!kf) return;
-      const v = roundNum(deg, 2);
-      kf.dofs[entry.primaryKey] = v;
-      if (entry.secondaryKey) {
-        kf.dofs[entry.secondaryKey] = v;
+      const v = roundNum(value, 2);
+      if (shape) {
+        (kf.shape_weights ??= {})[shape] = v;
+      } else {
+        kf.dofs[entry.primaryKey] = v;
+        if (entry.secondaryKey) kf.dofs[entry.secondaryKey] = v;
       }
       this.commitDraftUpdate({
         recomputeAnchors: this.selectedKfIndex === 0 || this.draftUsesFloorPins(),
@@ -4974,12 +5011,17 @@ export class MotionStudio {
     const clearAuthored = () => {
       const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
       if (!kf) return;
-      if (!(entry.primaryKey in kf.dofs) && !(entry.secondaryKey && entry.secondaryKey in kf.dofs)) {
-        return;
+      if (shape) {
+        if (kf.shape_weights?.[shape] === undefined) return;
+        this.pushUndoSnapshot();
+        delete kf.shape_weights[shape];
+        if (!Object.keys(kf.shape_weights).length) delete kf.shape_weights;
+      } else {
+        if (!(entry.primaryKey in kf.dofs) && !(entry.secondaryKey && entry.secondaryKey in kf.dofs)) return;
+        this.pushUndoSnapshot();
+        delete kf.dofs[entry.primaryKey];
+        if (entry.secondaryKey) delete kf.dofs[entry.secondaryKey];
       }
-      this.pushUndoSnapshot();
-      delete kf.dofs[entry.primaryKey];
-      if (entry.secondaryKey) delete kf.dofs[entry.secondaryKey];
       this.commitDraftUpdate({
         recomputeAnchors: this.selectedKfIndex === 0 || this.draftUsesFloorPins(),
         rebuildJoints: this.authoredOnly,
@@ -5091,6 +5133,14 @@ export class MotionStudio {
 
     const sampled = this.viewer.sampleDraftAt(kf.t);
     for (const ref of this.dofRowRefs) {
+      if (ref.item.shape) {
+        const weight = kf.shape_weights?.[ref.item.shape];
+        ref.sliderEl.value = String(weight ?? 0);
+        ref.valueEl.textContent = (weight ?? 0).toFixed(2);
+        ref.rowEl.classList.toggle("authored", weight !== undefined);
+        ref.resetBtn.hidden = weight === undefined;
+        continue;
+      }
       const hasPrimary = ref.primaryKey in kf.dofs;
       const hasSecondary = ref.secondaryKey ? ref.secondaryKey in kf.dofs : false;
       const authored = hasPrimary || hasSecondary;

@@ -29,6 +29,7 @@ from scripts.manifest_utils import (  # noqa: E402
     build_runtime_manifest_entry,
     slim_existing_manifest_entry,
 )
+from scripts.validate import validate_shape_weights  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -949,6 +950,14 @@ def apply_patellar_glide(
         patella_pb.rotation_quaternion = (r_pat_rest.inverted() @ Matrix.Rotation(pitch, 3, "X") @ r_pat_rest).to_quaternion()
 
 
+def reset_shapes(fig_obj: bpy.types.Object, weights: dict[str, float]) -> None:
+    """Clear stale correctives and set the authored surface before measuring supports."""
+    if fig_obj is not None and fig_obj.data.shape_keys:
+        for key in fig_obj.data.shape_keys.key_blocks:
+            if key.name != "Basis":
+                key.value = weights.get(key.name, 0.0)
+
+
 def apply_pose_space_correctives(
     arm_obj: bpy.types.Object,
     fig_obj: bpy.types.Object,
@@ -1619,10 +1628,7 @@ def capture_pin_keyframes(
         return None, None
 
     for k_idx, kf in enumerate(kfs):
-        if fig_obj is not None and fig_obj.data.shape_keys:
-            for kb in fig_obj.data.shape_keys.key_blocks:
-                if kb.name != "Basis":
-                    kb.value = 0.0
+        reset_shapes(fig_obj, kf.get("shape_weights", {}))
         pins = pin_sets[k_idx]
         surfs = surf_sets[k_idx]
         micro_vals, _ik_vals, exp_union = expand_keyframe_dofs(kf.get("dofs", {}), rig_schema)
@@ -2873,6 +2879,22 @@ def compile_single_motion(
     arm_obj.animation_data.action = action
 
     fig_obj = bpy.data.objects.get("AnatomyFigure")
+    kfs = motion["keyframes"]
+    used_shapes = set()
+    for index, kf in enumerate(kfs):
+        weights = kf.get("shape_weights", {})
+        errors = validate_shape_weights(weights, rig_schema, f"{motion_id} keyframe[{index}]")
+        if errors:
+            raise ValueError("; ".join(errors))
+        used_shapes.update(name for name, value in weights.items() if value > 0)
+    # Each clip opens a fresh base file. Prune only its unused authored targets.
+    keys = fig_obj.data.shape_keys.key_blocks
+    for name in rig_schema.get("shape_weights", {}):
+        if name in used_shapes and name not in keys:
+            raise ValueError(f"Missing shape {name}, rebuild the base rig")
+        if name not in used_shapes and name in keys:
+            fig_obj.shape_key_remove(keys[name])
+    reset_shapes(fig_obj, kfs[0].get("shape_weights", {}))
     if fig_obj and fig_obj.data.shape_keys:
         fig_obj.data.shape_keys.animation_data_create()
         fig_obj.data.shape_keys.animation_data.action = bpy.data.actions.new(name=f"{motion_id}_morph")
@@ -2976,11 +2998,13 @@ def compile_single_motion(
     for frame in range(total_frames + 1):
         t = (frame / total_frames) * duration_s
         scene.frame_set(frame)
-        if fig_obj and fig_obj.data.shape_keys:
-            for kb in fig_obj.data.shape_keys.key_blocks:
-                if kb.name != "Basis":
-                    kb.value = 0.0
         dof_vals, ik_vals, exp_union, pelvis_off, heading, a_idx, b_idx, span_w = sample_motion_at(motion, rig_schema, t)
+        a = kfs[a_idx].get("shape_weights", {})
+        b = kfs[b_idx].get("shape_weights", {})
+        reset_shapes(fig_obj, {
+            name: a.get(name, 0.0) * (1.0 - span_w) + b.get(name, 0.0) * span_w
+            for name in used_shapes
+        })
         apply_pose(
             arm_obj,
             rig_schema,

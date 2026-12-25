@@ -251,6 +251,14 @@ export interface MotionTeaching {
   substitutes?: string[];
 }
 
+export const SHAPE_NAMES = ["abdominal_excursion", "lateral_rib_expansion"] as const;
+export type ShapeWeights = Partial<Record<typeof SHAPE_NAMES[number], number>>;
+
+export function isShapeWeights(value: unknown): value is ShapeWeights {
+  return isPlainObject(value) && Object.entries(value).every(([name, weight]) =>
+    SHAPE_NAMES.some(key => key === name) && isFiniteNumber(weight) && weight >= 0 && weight <= 1);
+}
+
 export interface MotionPhase {
   t: number;
   label: string;
@@ -259,6 +267,7 @@ export interface MotionPhase {
   best_view?: CameraPreset;
   easing?: EasingMode;
   heading_deg?: number;
+  shape_weights?: ShapeWeights;
   pelvis_offset_m?: [number, number, number];
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
@@ -764,6 +773,9 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
           validateMuscleActivation(phase.active_muscles, `${pCtx}.active_muscles`, validMuscleIds, errors);
           if (phase.heading_deg !== undefined && !isFiniteNumber(phase.heading_deg)) {
             errors.push(`${pCtx}.heading_deg: must be a finite number when present`);
+          }
+          if (phase.shape_weights !== undefined && !isShapeWeights(phase.shape_weights)) {
+            errors.push(`${pCtx}.shape_weights: expected named torso weights in [0, 1]`);
           }
           if (phase.dofs !== undefined) {
             if (!isPlainObject(phase.dofs) || !Object.values(phase.dofs).every((v) => isFiniteNumber(v))) {

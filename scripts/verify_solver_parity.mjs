@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
+import assert from "node:assert/strict";
 import path from "node:path";
 import * as THREE from "../viewer/node_modules/three/build/three.module.js";
 import { GLTFLoader } from "../viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js";
@@ -39,6 +40,9 @@ async function main() {
   const baseGltf = await loadGlb(path.join(DIST_DIR, "base-figure.glb"));
   const { bones: tsBones, skinned: tsSkinned } = collectRigNodes(baseGltf.scene);
   const solver = new RigSolver(rigSchema, baseGltf.scene);
+  const shapes = Object.keys(rigSchema.shape_weights);
+  const liveTargets = tsSkinned.morphTargetDictionary;
+  for (const name of shapes) assert.ok(Object.hasOwn(liveTargets, name), `Base rig missing ${name}`);
 
   const motionFiles = fs
     .readdirSync(MOTIONS_DIR)
@@ -60,6 +64,10 @@ async function main() {
     const glbPath = path.join(DIST_DIR, "motions", `${motion.id}.glb`);
     const bakedGltf = await loadGlb(glbPath);
     const { bones: bakedBones, skinned: bakedSkinned } = collectRigNodes(bakedGltf.scene);
+    const bakedTargets = bakedSkinned.morphTargetDictionary;
+    const used = shapes.filter(name => motion.keyframes.some(k => k.shape_weights?.[name] > 0));
+    const expected = Object.keys(liveTargets).filter(name => !shapes.includes(name) || used.includes(name));
+    assert.deepEqual(Object.keys(bakedTargets).sort(), expected.sort(), `${motion.id} morph target names`);
 
     const mixer = new THREE.AnimationMixer(bakedGltf.scene);
     const clip = bakedGltf.animations[0];
@@ -80,7 +88,7 @@ async function main() {
       0.75 * dur,
     ];
     // Matching endpoints alone can hide a reversed or missing revolution.
-    if (motion.keyframes.some((k) => k.heading_deg !== undefined)) {
+    if (used.length || motion.keyframes.some((k) => k.heading_deg !== undefined)) {
       for (let i = 0; i <= totalFrames; i++) rawTimes.push((i / totalFrames) * dur);
     }
     const seenFrames = new Set();
@@ -139,12 +147,11 @@ async function main() {
         }
       }
 
-      const tsInf = tsSkinned?.morphTargetInfluences ?? [];
-      const bkInf = bakedSkinned?.morphTargetInfluences ?? [];
-      const dict = bakedSkinned?.morphTargetDictionary ?? {};
-      for (const [mName, idx] of Object.entries(dict)) {
-        const tsIdx = tsSkinned?.morphTargetDictionary?.[mName] ?? idx;
-        const diff = Math.abs((tsInf[tsIdx] ?? 0) - (bkInf[idx] ?? 0));
+      for (const [mName, idx] of Object.entries(liveTargets)) {
+        const live = tsSkinned.morphTargetInfluences[idx];
+        const baked = Object.hasOwn(bakedTargets, mName) ? bakedSkinned.morphTargetInfluences[bakedTargets[mName]] : 0;
+        const diff = Math.abs(live - baked);
+        assert.ok(Number.isFinite(diff), `${motion.id} invalid ${mName} at ${t}`);
         if (diff > maxPsd) {
           maxPsd = diff;
           maxPsdInfo = `${mName}@t=${t.toFixed(2)}`;

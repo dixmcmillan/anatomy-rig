@@ -3833,6 +3833,10 @@
       "max_deg": 65
     }
   },
+  "shape_weights": {
+    "abdominal_excursion": { "label": "Abdominal excursion", "min": 0, "max": 1, "default": 0 },
+    "lateral_rib_expansion": { "label": "Lateral rib expansion", "min": 0, "max": 1, "default": 0 }
+  },
   "coupled_rhythms": [
     {
       "name": "scapulohumeral_flexion_L",
