@@ -8,7 +8,7 @@
 
 **Prototype the paired motion.** Both knees start bent. The working foot points down and in, then moves into dorsiflexion and eversion as the knee straightens. [NOI, pages 4–5](https://www.noigroup.com/wp-content/uploads/2019/07/noi_neurodynamics_handbook_peroneal_nerve.pdf#page=4) shows this pairing with a therapist. Its self-supported example holds plantarflexion and inversion throughout knee motion. Neck extension is optional there.
 
-[Prehab calls the held-foot version a tensioner](https://library.theprehabguys.com/vimeo-video/supine-peroneal-biased-nerve-tensioner-2/). Leave its clinical label open. The paired test kept the head still and reversed the ankle and knee together on return. Confirm the return and the visible inward and outward foot turn before authoring. The [existing supine glide](../../motions/supine-sciatic-knee-glide.json) lacks thigh support and inversion.
+[Prehab calls the held-foot version a tensioner](https://library.theprehabguys.com/vimeo-video/supine-peroneal-biased-nerve-tensioner-2/). The [M34 playback and contact checks](m34-supine-knee-and-ankle.md) verify the sole turn on the rig and identify mesh crossings outside the grip. The active setup, return, foot motion and name still need clinical review. The [existing supine glide](../../motions/supine-sciatic-knee-glide.json) lacks thigh support and inversion.
 
 ### Six-position median glide
 
