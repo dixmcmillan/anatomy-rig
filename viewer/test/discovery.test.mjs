@@ -506,7 +506,8 @@ test("exclusions keep the rest of the request", () => {
   // This bench setup used to match because "no" is inside "tenodesis".
   assert.ok(!ids(find("no bench")).includes("wrist-tenodesis-motion"));
   assert.deepEqual(ids(find("row without a bench")).sort(), without("row", "bench"));
-  for (const query of ["glutes no bench or bands", "glutes, no bench, bands", "glutes without a bench and no bands"]) {
+  for (const query of ["glutes no bench or bands", "glutes, no bench, bands", "glutes without a bench and no bands",
+    "glutes, avoid using a bench or using bands", "glutes without access to a bench or to bands", "glutes no bench and/or bands"]) {
     assert.deepEqual(ids(find(query)).sort(), without("glutes", "bench", "resistance_band", "thigh_band", "toe_band"), query);
   }
   // The comma starts a new request here.
@@ -555,6 +556,7 @@ test("queries without searchable English return a helpful empty result", () => {
 test("the timing note covers holds, and share links carry only the moment", () => {
   const held = entries.filter(e => isHeldEffort(e.motion)).map(e => e.motion.id);
   for (const id of ["90-90-hip-pails-rails", "forearm-plank", "calf-hold-relax-at-a-wall", "bent-knee-hollow-hold", "supine-quad-set"]) assert.ok(held.includes(id), id);
+  assert.ok(isHeldEffort({ id: "custom", name: "Seated Calf Stretch", tags: ["hold-relax"] }));
   for (const id of ["lift-the-sky", "bodyweight-squat"]) assert.ok(!held.includes(id), id);
 
   const custom = { preset: null, position: [1.25, 1, -2], target: [0, 0.9, 0] };
