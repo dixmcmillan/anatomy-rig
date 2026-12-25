@@ -226,6 +226,7 @@ export const catalog: Record<string, Classification> = {
   "kneeling-suspension-triceps-extension": ["Elbow", "Kneeling", "Elbow bend & extend", "Strength"],
   "knees-up-cross-crunch": ["Core", "Supine", "Trunk rotation", "Strength"],
   "lateral-ape-step": ["Full body", "Squatting", "Ground movement", "Coordination"],
+  "lateral-bound-to-single-leg-stick": ["Full body", "Standing", "Jump", "Balance"],
   "lateral-kickstand-squat": ["Knee", "Standing", "Squat", "Strength"],
   "lateral-obstacle-step-over": ["Full body", "Standing", "Step", "Gait"],
   "lateral-step-down": ["Knee", "Standing", "Step", "Gait", "Eccentric"],
