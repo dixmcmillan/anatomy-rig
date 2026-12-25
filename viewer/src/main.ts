@@ -1,10 +1,12 @@
 /// <reference types="vite/client" />
 import "./style.css";
-import { CATEGORY_LABELS, formatEquipment } from "./discovery";
+import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
 import { mountDiscovery } from "./library";
 import { Spherical, Vector3 } from "three";
 import { resolveViewerThemePalette } from "./registry";
+import type { Relation } from "./relationships";
 import { mountReviews } from "./reviews";
+import { readShare, shareUrl, type SharedMoment } from "./share";
 import { type MotionDocument } from "./solver";
 import { MotionStudio, type StudioPresetKind } from "./studio";
 import { bindTabs } from "./tabs";
@@ -85,6 +87,10 @@ async function init(): Promise<void> {
   const modeStudioBtn = document.getElementById("mode-studio") as HTMLButtonElement;
   const selectMode = bindTabs(modeViewBtn, modeStudioBtn);
   const activeMotionTitle = document.getElementById("active-motion-title")!;
+  const activeMotionDifficulty = document.getElementById("active-motion-difficulty")!;
+  const movementOptions = document.getElementById("movement-options")!;
+  const timingNote = document.getElementById("timing-note")!;
+  const btnCopyLink = document.getElementById("btn-copy-link") as HTMLButtonElement;
   const activeMotionBadges = document.getElementById("active-motion-badges")!;
   const libraryCountEl = document.getElementById("library-count")!;
   const librarySearch = document.getElementById("library-search") as HTMLInputElement;
@@ -574,7 +580,9 @@ async function init(): Promise<void> {
 
   function renderMuscleList(primaryMuscles: string[], secondaryMuscles: string[], force = false): void {
     const isAuto = toggleAuto.checked;
-    const renderSig = `${primaryMuscles.join(",")}|${secondaryMuscles.join(",")}|${filterMode}|${isAuto ? 1 : 0}`;
+    const phases = viewer.getCurrentMotion()?.phases ?? [];
+    const hasHighlights = phases.some(p => p.active_muscles.primary.length || p.active_muscles.secondary.length);
+    const renderSig = `${primaryMuscles.join(",")}|${secondaryMuscles.join(",")}|${filterMode}|${isAuto ? 1 : 0}|${hasHighlights ? 1 : 0}`;
     if (!force && renderSig === lastRenderSig) {
       return;
     }
@@ -603,7 +611,7 @@ async function init(): Promise<void> {
 
     phaseLegend.hidden = !isAuto;
     manualLegend.hidden = isAuto;
-    muscleFilterLabel.textContent = isAuto ? "Active" : "Selected";
+    muscleFilterLabel.textContent = isAuto ? "Highlighted" : "Selected";
     selectMuscleFilter(filterMode === "active" ? filterActiveBtn : filterAllBtn);
     activeCountEl.textContent = String(activeCount);
     btnClearMuscles.hidden = isAuto || activeCount === 0;
@@ -676,7 +684,8 @@ async function init(): Promise<void> {
         const emptyEl = document.createElement("div");
         emptyEl.className = "muscle-empty-hint";
         emptyEl.textContent = isAuto
-          ? "No active muscles in this phase."
+          ? (hasHighlights ? "No muscles are highlighted in this phase." : "This movement has no muscle highlights.")
+            + " Muscles can still be working."
           : "No muscles selected. Switch to All to select zones.";
         frag.appendChild(emptyEl);
       }
@@ -754,6 +763,7 @@ async function init(): Promise<void> {
     name: string;
     category?: MotionCategory;
     equipment?: string[];
+    difficulty?: string;
     prop?: string;
     apparatusCount?: number;
     accessoriesCount?: number;
@@ -762,6 +772,9 @@ async function init(): Promise<void> {
     appEl.classList.add("has-motion");
     activeMotionTitle.textContent = opts.dirty ? `${opts.name} *` : opts.name;
     document.getElementById("drawer-motion")!.textContent = activeMotionTitle.textContent;
+    activeMotionDifficulty.hidden = !opts.difficulty;
+    activeMotionDifficulty.textContent = opts.difficulty
+      ? opts.difficulty[0].toUpperCase() + opts.difficulty.slice(1) : "";
     const cat = opts.category ?? "mobility";
     const badges: HTMLSpanElement[] = [makeBadge(CATEGORY_LABELS[cat] ?? cat, `cat-${cat}`)];
     for (const eq of opts.equipment ?? ["bodyweight"]) {
@@ -775,6 +788,48 @@ async function init(): Promise<void> {
     btnToggleProps.textContent =
       opts.prop === "trx" ? "TRX Straps" : opts.prop === "barbell" ? "Barbell" : "Props";
   }
+
+  const relatedButtons = ([
+    ["btn-easier", "Easier", "Regression"],
+    ["btn-harder", "Harder", "Progression"],
+    ["btn-swap", "Swap", "Alternative"],
+  ] as [string, string, Relation][]).map(([id, label, kind]) => ({
+    label, kind, button: document.getElementById(id) as HTMLButtonElement,
+  }));
+
+  function renderMovementOptions(motion: MotionEntry): void {
+    const focused = document.activeElement;
+    for (const { label, kind, button } of relatedButtons) {
+      const links = discovery.related(motion.id, kind);
+      button.hidden = !links.length;
+      if (!links.length) continue;
+      // Open a single match directly. List several so the learner can compare them.
+      const [{ entry, reason }] = links;
+      const single = links.length === 1;
+      button.textContent = single ? label : `${label} (${links.length})`;
+      button.title = single ? `${entry.name}. ${reason}` : `Compare ${links.length} movements`;
+      button.setAttribute("aria-label", single ? `${label}: ${entry.name}` : `${label} (${links.length}): compare movements`);
+      button.onclick = () => single ? void selectMotion(entry) : discovery.showRelated(motion.id, kind);
+    }
+    if (focused instanceof HTMLButtonElement && focused.hidden) btnPlay.focus({ preventScroll: true });
+    timingNote.hidden = !isHeldEffort(motion);
+  }
+
+  btnCopyLink.addEventListener("click", async () => {
+    const motion = viewer.getCurrentMotion();
+    if (!motion) return;
+    const url = shareUrl(location.href, {
+      id: motion.id, time: viewer.getFrameState()?.time ?? 0, view: viewer.getCameraView(),
+    });
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Link copied");
+    } catch {
+      // Clipboard access needs HTTPS and permission.
+      history.replaceState(null, "", url);
+      showToast("Copy the link from the address bar", "warn");
+    }
+  });
 
   interface RenderedPhaseSpan {
     index: number;
@@ -916,6 +971,7 @@ async function init(): Promise<void> {
                 name: draft.name,
                 category: draft.category,
                 equipment: draft.equipment,
+                difficulty: draft.difficulty,
                 prop: draft.prop,
                 apparatusCount: draft.apparatus?.length ?? 0,
                 accessoriesCount: draft.accessories?.length ?? 0,
@@ -1052,6 +1108,8 @@ async function init(): Promise<void> {
     const drafts = isStudioMode && studio ? studio.getCustomDrafts() : [];
     const result = discovery.find(drafts, activeMotionId, Boolean(reviewLabel));
     clearFilters.hidden = !(result.active || reviewLabel);
+    const current = viewer.getCurrentMotion();
+    if (current && !movementOptions.hidden) renderMovementOptions(current);
     const matches = isStudioMode || !reviews ? result.matches : reviews.library(result.matches);
     const customMatches = result.custom;
     const count = matches.length + customMatches.length;
@@ -1107,6 +1165,8 @@ async function init(): Promise<void> {
   function showWorkspace(studioMode: boolean): void {
     if (isStudioMode === studioMode) return;
     isStudioMode = studioMode;
+    // A Studio draft stays loaded until its baked clip replaces it.
+    movementOptions.hidden = studioMode || viewer.isDraftMode();
     studio?.setActive(studioMode);
     if (studioMode) {
       reviews?.setMotion(null);
@@ -1127,7 +1187,9 @@ async function init(): Promise<void> {
   }
 
   // Keep the previous model, title and review draft together until its replacement is ready.
-  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false } = {}): Promise<void> {
+  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment }: {
+    studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment;
+  } = {}): Promise<void> {
     closeLibraryDrawer();
     const seq = ++selectMotionSeq;
     const stale = () => seq !== selectMotionSeq;
@@ -1156,6 +1218,12 @@ async function init(): Promise<void> {
           accessoriesCount: loaded.accessories?.length,
         });
         renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
+        movementOptions.hidden = false;
+        if (moment) {
+          viewer.pause();
+          viewer.seek(moment.time);
+          if (moment.view) viewer.restoreCameraView(moment.view, true);
+        }
         if (reviews) reviews.setMotion(loaded);
         else renderLibrary();
       }
@@ -1168,7 +1236,7 @@ async function init(): Promise<void> {
         activeMotionTitle.textContent = "No exercise loaded";
         cuePhase.textContent = "";
       }
-      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera }));
+      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera, moment }));
     }
   }
 
@@ -1378,7 +1446,10 @@ async function init(): Promise<void> {
   });
 
   if (manifest.motions.length > 0) {
-    await selectMotion(manifest.motions[0]);
+    const moment = readShare(location.search);
+    const shared = moment && manifest.motions.find(m => m.id === moment.id);
+    if (moment && !shared) showToast("That movement is not in this library", "warn");
+    await selectMotion(shared || manifest.motions[0], { moment: shared && moment ? moment : undefined });
   }
   // Quietly prefetch rig-schema.json so Studio toggle is instant
   void viewer.loadRigSchema().catch(() => undefined);

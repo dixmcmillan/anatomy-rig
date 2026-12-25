@@ -7,7 +7,8 @@ import { createServer } from "vite";
 const vite = await createServer({
   configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
 });
-const { indexMovement, search, muscleKey, muscleLabels } = await vite.ssrLoadModule("/src/discovery.ts");
+const { indexMovement, isHeldEffort, search, muscleKey, muscleLabels } = await vite.ssrLoadModule("/src/discovery.ts");
+const { readShare, shareUrl } = await vite.ssrLoadModule("/src/share.ts");
 const { catalog } = await vite.ssrLoadModule("/src/catalog.ts");
 const { trainingMethods } = await vite.ssrLoadModule("/src/methods.ts");
 const { relationships } = await vite.ssrLoadModule("/src/relationships.ts");
@@ -479,4 +480,92 @@ test("step turns and transfers are discoverable by angle, task and support", () 
   }
   assert.deepEqual(ids(find("", { equipment: "bed" })), ["side-lying-to-sitting-at-bed-edge"]);
   assert.ok(ids(find("", { equipment: "chair" })).includes("chair-assisted-floor-rise"));
+});
+
+test("exclusions cover every equipment name and alias", () => {
+  const everything = new Set(entries.flatMap(e => [...e.gear]));
+  const names = [...everything].map(id => [id, id.replaceAll("_", " ")]);
+  for (const [id, name] of [...names,
+    ["resistance_band", "bands"], ["thigh_band", "bands"], ["thigh_band", "mini band"], ["dumbbell", "DBs"],
+    ["kettlebell", "KB"], ["yoga_block", "blocks"], ["stability_ball", "Swiss ball"], ["pullup_bar", "pull-up bar"],
+    ["barbell", "bar"], ["trx", "suspension straps"], ["pole", "dowel"], ["box", "boxes"], ["bench", "benches"],
+    ["balance_dome", "BOSU"], ["indian_club", "clubs"], ["slant_board", "wedge"], ["step", "stairs"],
+  ]) {
+    for (const query of [`no ${name}`, `without a ${name}`, `strength without any ${name}`, `I don't have a ${name}`, `${name}-free`]) {
+      const { results } = find(query);
+      assert.ok(results.length, query);
+      assert.ok(results.every(r => !r.entry.gear.has(id)), query);
+    }
+  }
+});
+
+test("exclusions keep the rest of the request", () => {
+  const without = (query, ...gear) => find(query).results
+    .filter(({ entry }) => !gear.some(id => entry.gear.has(id))).map(({ entry }) => entry.motion.id).sort();
+  assert.equal(ids(find("no bench")).length, entries.filter(e => !e.gear.has("bench")).length);
+  // This bench setup used to match because "no" is inside "tenodesis".
+  assert.ok(!ids(find("no bench")).includes("wrist-tenodesis-motion"));
+  assert.deepEqual(ids(find("row without a bench")).sort(), without("row", "bench"));
+  for (const query of ["glutes no bench or bands", "glutes, no bench, bands", "glutes without a bench and no bands",
+    "glutes, avoid using a bench or using bands", "glutes without access to a bench or to bands", "glutes no bench and/or bands", "glutes no bench or/and bands"]) {
+    assert.deepEqual(ids(find(query)).sort(), without("glutes", "bench", "resistance_band", "thigh_band", "toe_band"), query);
+  }
+  // The comma starts a new request here.
+  const rows = find("no bench, dumbbell row").results;
+  assert.ok(rows.length && rows.every(r => r.entry.gear.has("dumbbell") && !r.entry.gear.has("bench")));
+  assert.deepEqual(ids(find("no bench and use dumbbells")).sort(), without("dumbbells", "bench"));
+  assert.deepEqual(ids(find("squat, no bench required")), ids(find("squat no bench")));
+  assert.deepEqual(ids(find("squat no equipment needed")), ids(find("squat no equipment")));
+  assert.equal(ids(find("calf foam roll no bench"))[0], ids(find("calf foam roll"))[0]);
+  // These name a movement or action that search can't leave out.
+  for (const query of ["no jumping", "squat no step ups"]) {
+    assert.deepEqual(ids(find(query)), [], query);
+    assert.match(find(query).guide.message, /leave out equipment/);
+  }
+  assert.ok(find("hip no bench").guide.choices.every(([, query]) => query.endsWith(" no bench")));
+});
+
+test("exclusions carry into related movements", () => {
+  const all = ids(find("harder than a glute bridge"));
+  assert.ok(all.includes("hip-thrust"));
+  const result = find("harder than a glute bridge without a bench");
+  assert.deepEqual(ids(result), all.filter(id => id !== "hip-thrust"));
+  assert.equal(result.kept, "without a bench");
+  assert.deepEqual(ids(find(result.kept, {}, false, { id: "glute-bridge", kind: "Progression" })), ids(result));
+});
+
+test("no equipment still means bodyweight and floor work", () => {
+  const free = ids(find("", { equipment: "none" })).sort();
+  for (const query of ["no equipment", "no gear", "without any equipment", "without weights", "bodyweight only"]) {
+    assert.deepEqual(ids(find(query)).sort(), free, query);
+    assert.ok(find(query).results.every(r => r.reason === "No equipment"), query);
+  }
+});
+
+test("queries without searchable English return a helpful empty result", () => {
+  for (const query of ["深蹲", "приседания", "🏋️", "!!!", "squat 深蹲"]) {
+    const { results, guide } = find(query);
+    assert.deepEqual(results, [], query);
+    assert.match(guide.message, /English names/, query);
+  }
+  assert.equal(ids(find("   ")).length, entries.length);
+  const draft = indexMovement({ id: "draft", name: "深蹲", equipment: ["bodyweight"] });
+  assert.deepEqual(ids(search([...entries, draft], "深蹲")), ["draft"]);
+});
+
+test("the timing note covers holds, and share links carry only the moment", () => {
+  const held = entries.filter(e => isHeldEffort(e.motion)).map(e => e.motion.id);
+  for (const id of ["90-90-hip-pails-rails", "forearm-plank", "calf-hold-relax-at-a-wall", "bent-knee-hollow-hold", "supine-quad-set"]) assert.ok(held.includes(id), id);
+  assert.ok(isHeldEffort({ id: "custom", name: "Seated Calf Stretch", tags: ["hold-relax"] }));
+  for (const id of ["lift-the-sky", "bodyweight-squat"]) assert.ok(!held.includes(id), id);
+
+  const custom = { preset: null, position: [1.25, 1, -2], target: [0, 0.9, 0] };
+  const url = shareUrl("https://example.com/rig/?theme=light&token=x#y", { id: "push-up", time: 1.23456, view: custom });
+  assert.deepEqual([...new URL(url).searchParams.keys()], ["motion", "t", "view"]);
+  assert.equal(new URL(url).hash, "");
+  assert.deepEqual(readShare(new URL(url).search), { id: "push-up", time: 1.235, view: custom });
+  assert.equal(readShare("?motion=push-up&t=1&view=back").view.preset, "back");
+  assert.deepEqual(readShare("?motion=push-up&t=x&view=1_2_3"), { id: "push-up", time: 0, view: null });
+  assert.equal(readShare("?motion=push-up&view=0_1_0_0_1_0").view, null);
+  assert.equal(readShare("?theme=light"), null);
 });

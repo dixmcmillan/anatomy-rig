@@ -37,10 +37,15 @@ Open **Library** and try **Examples** or enter a goal like “improve my squat�
 - Use **Filters** to combine body area, primary muscle, training goal, movement pattern, method, technique, starting position, difficulty, equipment and category. Remove individual filters or choose **Clear all**.
 - Tap a muscle on the model or choose **Find** beside a muscle in the inspector. “Glute med” finds gluteus medius on either side. Use **Include secondary matches** to add supporting roles. Search uses whole-exercise targets, independent of the phase playing.
 - **Related** shows variations of the current exercise. Try “easier than a hip airplane” or “what comes after a glute bridge?”. Each progression explains what changes. If a direction has no curated link, choose **All connections** to see other options.
+- Leave equipment out with phrases such as “no bench”, “row without a bench” or “glutes, no bands or dumbbells”. **Related** keeps the exclusion. “No equipment” shows bodyweight and floor exercises.
+- **Easier**, **Harder** and **Swap** beside the player follow the curated links. A number means there are several to compare. A control is hidden when the movement has no link of that type.
+- **Copy link** saves the movement, time and camera view, and nothing else. Opening the link shows that moment paused.
 - “FRS hips” includes related CARs and PAILs/RAILs techniques. “FRC”, “PNF”, “DNS”, “Pilates”, “Yoga” and “Feldenkrais” select explicitly tagged exercises. Search “yoga block” for the equipment.
 - Try “McGill Big Three”, “Otago walking”, “ATG” for knees over toes, or “McKenzie” and “MDT” for repeated spinal movements. The [method collections](viewer/src/methods.ts) distinguish tagged exercises, related movements and adaptations. These individual demos imply no clinical assessment, complete program or endorsement.
 
 Recognized symptom phrases open guidance before exercise results. This is a library of demonstrations. Its keyword checks cannot assess symptoms, rule out urgent problems or determine which movements are safe for you. See the NHS guidance on [joint pain](https://www.nhs.uk/symptoms/joint-pain/), [back pain](https://www.nhs.uk/conditions/back-pain/) and [chest pain](https://www.nhs.uk/symptoms/chest-pain/).
+
+The model starts paused and camera presets change at once when your system asks for reduced motion. Embedding hosts can override the start with `autoPlay`.
 
 On small screens, the library and inspector open over the viewer. Choose an exercise or close the panel to return to the model.
 
