@@ -12,6 +12,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.manifest_utils import (  # noqa: E402
     FORBIDDEN_ENTRY_KEYS,
+    OPTIONAL_PHASE_KEYS,
     RUNTIME_PHASE_KEYS,
     build_runtime_manifest,
     slim_existing_manifest_entry,
@@ -52,7 +53,7 @@ class ManifestUtilsTests(unittest.TestCase):
             self.assertEqual(entry["muscles"], src.get("muscles", {"primary": [], "secondary": []}))
             self.assertEqual(len(entry["phases"]), len(src["keyframes"]))
             for phase in entry["phases"]:
-                self.assertEqual(set(phase.keys()), set(RUNTIME_PHASE_KEYS))
+                self.assertEqual(set(phase) - set(OPTIONAL_PHASE_KEYS), set(RUNTIME_PHASE_KEYS))
 
     def test_validate_slim_manifest_rejects_dofs_and_authoring_pins(self) -> None:
         manifest = build_runtime_manifest(self.rig_schema, self.motions[:2])

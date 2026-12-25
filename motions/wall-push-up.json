@@ -1,7 +1,7 @@
 {
   "id": "wall-push-up",
   "name": "Wall Push-Up",
-  "description": "Bend the elbows to bring the chest toward the wall, then press away with both feet flat.",
+  "description": "Face a wall with your palms on it. Bend your elbows to lean in, pause, then push the wall away. Both feet stay flat on the floor.",
   "fps": 30,
   "duration_s": 4.2,
   "loop": true,
@@ -40,11 +40,31 @@
     "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
     "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand facing a wall, about an arm's length away. Place your palms on the wall at shoulder height, with your arms straight. Keep your feet flat and lean slightly toward the wall.",
+    "watch_for": [
+      "Your head, hips and heels stay in one long line.",
+      "Your heels stay on the floor.",
+      "Your chest and hips move together."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your hips stay behind, so you bend in the middle.",
+        "fix": "Lean from your ankles and bring your hips with you."
+      },
+      {
+        "mistake": "Your head pokes forward toward the wall.",
+        "fix": "Look straight ahead and lead with your chest."
+      }
+    ],
+    "support": "Stand a little closer to the wall to make it easier."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Lower",
-      "cue": "Bend your elbows and lean toward the wall from your ankles.",
+      "label": "Lean in",
+      "cue": "Bend your elbows to lean in.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -69,8 +89,8 @@
     },
     {
       "t": 1.9,
-      "label": "Pause",
-      "cue": "Keep your head in line with your trunk and both heels down.",
+      "label": "Hold",
+      "cue": "Pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -95,8 +115,8 @@
     },
     {
       "t": 2.3,
-      "label": "Press",
-      "cue": "Push through both palms so your chest and hips move back together.",
+      "label": "Push away",
+      "cue": "Push the wall away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -121,8 +141,8 @@
     },
     {
       "t": 4.2,
-      "label": "Reset",
-      "cue": "Finish with long arms and your palms against the wall.",
+      "label": "Lean in",
+      "cue": "Bend your elbows to lean in.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12,

@@ -1,7 +1,7 @@
 {
   "id": "reverse-lunge",
   "name": "Reverse Lunge",
-  "description": "Step the right foot back and lower the right knee toward the floor. Push through the left foot and bring the right foot forward to stand.",
+  "description": "Step your right foot back and bend both knees to lower. Then push up and bring your right foot forward beside your left.",
   "fps": 30,
   "duration_s": 4.7,
   "loop": true,
@@ -37,11 +37,32 @@
       "calves_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand tall with your feet hip-width apart. Shift your weight onto your left foot so your right foot is free to step.",
+    "watch_for": [
+      "You land on the ball of your right foot, with that heel lifted.",
+      "Your left foot stays flat and does most of the pushing.",
+      "Your back knee stops just above the floor."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your step is short, so your front heel lifts.",
+        "fix": "Step farther back and keep your left heel down."
+      },
+      {
+        "mistake": "Your right foot lands behind your left foot, so you wobble.",
+        "fix": "Step straight back so your feet stay hip-width apart."
+      }
+    ],
+    "other_side": "Do the same movement, stepping back with your left foot.",
+    "support": "Rest one hand on a wall or kitchen counter. You can also lower only part of the way."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Shift",
-      "cue": "Stand tall and shift your weight onto the left foot.",
+      "label": "Step back",
+      "cue": "Step your right foot back.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 1.5,
@@ -74,7 +95,7 @@
     {
       "t": 0.3,
       "label": "Step back",
-      "cue": "Lift the right foot and reach it behind you.",
+      "cue": "Step your right foot back.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 2,
@@ -115,7 +136,7 @@
     {
       "t": 0.5,
       "label": "Step back",
-      "cue": "Lift the right foot and reach it behind you.",
+      "cue": "Step your right foot back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 5,
@@ -156,7 +177,7 @@
     {
       "t": 0.7,
       "label": "Step back",
-      "cue": "Lift the right foot and reach it behind you.",
+      "cue": "Step your right foot back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -196,8 +217,8 @@
     },
     {
       "t": 0.9,
-      "label": "Land",
-      "cue": "Set the right toes down with the heel lifted.",
+      "label": "Step back",
+      "cue": "Step your right foot back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 10,
@@ -228,8 +249,8 @@
     },
     {
       "t": 1.1,
-      "label": "Land",
-      "cue": "Set the right toes down with the heel lifted.",
+      "label": "Step back",
+      "cue": "Step your right foot back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -261,7 +282,7 @@
     {
       "t": 1.3,
       "label": "Lower",
-      "cue": "Bend both knees and keep the left heel down.",
+      "cue": "Bend both knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -293,7 +314,7 @@
     {
       "t": 1.45,
       "label": "Lower",
-      "cue": "Bend both knees and keep the left heel down.",
+      "cue": "Bend both knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13.5,
@@ -325,7 +346,7 @@
     {
       "t": 1.6,
       "label": "Lower",
-      "cue": "Bend both knees and keep the left heel down.",
+      "cue": "Bend both knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -356,8 +377,8 @@
     },
     {
       "t": 1.8,
-      "label": "Hover",
-      "cue": "Lower the right knee until it hovers above the floor.",
+      "label": "Lower",
+      "cue": "Bend both knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 15,
@@ -388,8 +409,8 @@
     },
     {
       "t": 2,
-      "label": "Hover",
-      "cue": "Lower the right knee until it hovers above the floor.",
+      "label": "Lower",
+      "cue": "Bend both knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -421,7 +442,7 @@
     {
       "t": 2.4,
       "label": "Rise",
-      "cue": "Press through the left foot and straighten the front leg.",
+      "cue": "Push the floor away.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 17,
@@ -453,7 +474,7 @@
     {
       "t": 2.7,
       "label": "Rise",
-      "cue": "Press through the left foot and straighten the front leg.",
+      "cue": "Push the floor away.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -485,7 +506,7 @@
     {
       "t": 2.9,
       "label": "Rise",
-      "cue": "Press through the left foot and straighten the front leg.",
+      "cue": "Push the floor away.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 15,
@@ -517,7 +538,7 @@
     {
       "t": 3.1,
       "label": "Rise",
-      "cue": "Press through the left foot and straighten the front leg.",
+      "cue": "Push the floor away.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -548,8 +569,8 @@
     },
     {
       "t": 3.25,
-      "label": "Push off",
-      "cue": "Lift the right toes as you shift back over the left foot.",
+      "label": "Rise",
+      "cue": "Push the floor away.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13.5,
@@ -580,8 +601,8 @@
     },
     {
       "t": 3.4,
-      "label": "Push off",
-      "cue": "Lift the right toes as you shift back over the left foot.",
+      "label": "Step in",
+      "cue": "Bring your right foot forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -613,7 +634,7 @@
     {
       "t": 3.6,
       "label": "Step in",
-      "cue": "Bring the right foot forward beside the left.",
+      "cue": "Bring your right foot forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -654,7 +675,7 @@
     {
       "t": 3.8,
       "label": "Step in",
-      "cue": "Bring the right foot forward beside the left.",
+      "cue": "Bring your right foot forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 10,
@@ -695,7 +716,7 @@
     {
       "t": 4,
       "label": "Step in",
-      "cue": "Bring the right foot forward beside the left.",
+      "cue": "Bring your right foot forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -736,7 +757,7 @@
     {
       "t": 4.2,
       "label": "Step in",
-      "cue": "Bring the right foot forward beside the left.",
+      "cue": "Bring your right foot forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 5,
@@ -776,8 +797,8 @@
     },
     {
       "t": 4.4,
-      "label": "Stand",
-      "cue": "Settle onto both feet and stand tall.",
+      "label": "Step in",
+      "cue": "Bring your right foot forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 2,
@@ -817,8 +838,8 @@
     },
     {
       "t": 4.7,
-      "label": "Stand",
-      "cue": "Settle onto both feet and stand tall.",
+      "label": "Step back",
+      "cue": "Step your right foot back.",
       "easing": "ease_out",
       "dofs": {
         "hip_flexion_L": 1.5,

@@ -1,7 +1,7 @@
 {
   "id": "dead-bug",
   "name": "Dead Bug",
-  "description": "Start with both arms up and shins parallel to the floor. Lengthen the left leg as the right arm reaches overhead.",
+  "description": "Lie on your back with your arms up and your knees over your hips. Reach your right arm and left leg away, hold, then bring them back.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -36,11 +36,32 @@
       "quadriceps_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back and point both arms at the ceiling. Bring your knees over your hips and bend them, so your shins are level with the floor. Gently tighten your belly.",
+    "watch_for": [
+      "Your lower back stays in the same place as you reach.",
+      "Your left foot stays just above the floor.",
+      "Your left arm and right leg stay still."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your lower back lifts as your leg moves away.",
+        "fix": "Make the reach shorter and keep your foot higher."
+      },
+      {
+        "mistake": "You hold your breath.",
+        "fix": "Breathe out slowly as you reach."
+      }
+    ],
+    "other_side": "Do the same movement with your left arm and right leg.",
+    "support": "Move only your arm at first, then only your leg. Put them together when each one feels steady."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Lengthen the left leg as the right arm reaches overhead.",
+      "cue": "Reach your right arm and left leg away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -79,7 +100,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep your back still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -118,7 +139,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Return the hand and knee together.",
+      "cue": "Bring your arm and knee back up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -156,8 +177,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Start with both arms up and shins parallel to the floor.",
+      "label": "Reach",
+      "cue": "Reach your right arm and left leg away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

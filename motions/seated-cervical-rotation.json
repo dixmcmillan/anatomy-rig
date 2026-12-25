@@ -1,7 +1,7 @@
 {
   "id": "seated-cervical-rotation",
   "name": "Seated Cervical Rotation",
-  "description": "Sit evenly and face ahead. Turn the nose toward the right shoulder without turning the chest.",
+  "description": "Sit tall and turn your head slowly to the right. Hold, then turn back to the middle. Your chest keeps facing forward.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -66,11 +66,35 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on a sturdy bench or chair, with both feet flat. Look straight ahead and relax your arms.",
+    "watch_for": [
+      "Your nose turns toward your right shoulder.",
+      "Your chest keeps facing forward.",
+      "Your chin stays level."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your shoulders turn with your head.",
+        "fix": "Turn less and keep your chest facing forward."
+      },
+      {
+        "mistake": "You force your head to turn farther.",
+        "fix": "Stop where the turn still feels easy."
+      }
+    ],
+    "other_side": "Do the same movement, turning your head to the left.",
+    "support": "Sit in a chair with a back and rest against it.",
+    "substitutes": [
+      "A sturdy chair without wheels"
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Turn right",
-      "cue": "Turn the nose toward the right shoulder without turning the chest.",
+      "cue": "Slowly turn your head to the right.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -100,7 +124,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -131,7 +155,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Turn slowly back to center.",
+      "cue": "Turn slowly back to the middle.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -161,8 +185,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Sit evenly and face ahead.",
+      "label": "Turn right",
+      "cue": "Slowly turn your head to the right.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

@@ -1,7 +1,7 @@
 {
   "id": "wall-slide",
   "name": "Wall Slide",
-  "description": "Face the wall with both hands resting against it. Slide the hands upward.",
+  "description": "Stand facing a wall with both palms on it. Slide your hands up until your arms are almost straight, then slide them back down.",
   "fps": 24,
   "duration_s": 6.0,
   "loop": true,
@@ -51,11 +51,31 @@
       "deltoid_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand facing a wall, about a forearm's length away, with your feet hip-width apart. Bend your elbows and rest both palms on the wall in front of your shoulders.",
+    "watch_for": [
+      "Both palms stay in light contact with the wall.",
+      "Your elbows straighten as your hands go up.",
+      "Your body stays upright and still."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your lower back arches as you reach up.",
+        "fix": "Stop lower, while your ribs stay over your hips."
+      },
+      {
+        "mistake": "Your neck and shoulders feel tense.",
+        "fix": "Press more lightly into the wall and relax your neck."
+      }
+    ],
+    "support": "Slide your hands only to eye level at first. You can also slide one arm at a time."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Slide",
-      "cue": "Slide the hands upward.",
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -88,8 +108,8 @@
     },
     {
       "t": 0.75,
-      "label": "Reach",
-      "cue": "Allow the shoulder blades to turn upward.",
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -122,8 +142,8 @@
     },
     {
       "t": 1.5,
-      "label": "Lengthen",
-      "cue": "Let the elbows open.",
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -156,8 +176,8 @@
     },
     {
       "t": 2.25,
-      "label": "High reach",
-      "cue": "Keep the ribs over the pelvis.",
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -190,8 +210,8 @@
     },
     {
       "t": 3.0,
-      "label": "Lower",
-      "cue": "Trace the same path back down.",
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -224,8 +244,8 @@
     },
     {
       "t": 3.75,
-      "label": "Bend",
-      "cue": "Allow the elbows to bend.",
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -258,8 +278,8 @@
     },
     {
       "t": 4.5,
-      "label": "Glide down",
-      "cue": "Keep light contact with the wall.",
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -292,8 +312,8 @@
     },
     {
       "t": 5.25,
-      "label": "Settle",
-      "cue": "Return both hands to the start.",
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -326,8 +346,8 @@
     },
     {
       "t": 6.0,
-      "label": "Reset",
-      "cue": "Face the wall with both hands resting against it.",
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

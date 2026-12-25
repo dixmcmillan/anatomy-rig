@@ -1,7 +1,7 @@
 {
   "id": "band-pull-apart",
   "name": "Band Pull Apart",
-  "description": "Hold a band in front at shoulder height. Spread the hands apart with the elbows soft.",
+  "description": "Hold a band in front of you at shoulder height. Pull your hands apart, then let them come back together slowly.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -35,11 +35,31 @@
       "serratus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Check the band for cracks or tears. Stand tall and hold it in front of you at shoulder height, with your hands slightly wider than your shoulders and your thumbs up. Bend your elbows slightly.",
+    "watch_for": [
+      "Both hands move out evenly and stay near shoulder height.",
+      "You feel your shoulder blades move toward each other.",
+      "Your body stays still as your arms move."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your shoulders creep up toward your ears.",
+        "fix": "Relax your neck and let your shoulders drop before you pull."
+      },
+      {
+        "mistake": "The band snaps your hands back in.",
+        "fix": "Move slowly on the way in and keep light tension on the band."
+      }
+    ],
+    "support": "Use a lighter band, or practice the arm movement without one."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Open",
-      "cue": "Spread the hands apart with the elbows soft.",
+      "label": "Pull apart",
+      "cue": "Pull your hands apart at shoulder height.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -67,7 +87,7 @@
     {
       "t": 2,
       "label": "Return",
-      "cue": "Let the hands come together slowly.",
+      "cue": "Let your hands come together slowly.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -96,8 +116,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Hold a band in front at shoulder height.",
+      "label": "Pull apart",
+      "cue": "Pull your hands apart at shoulder height.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

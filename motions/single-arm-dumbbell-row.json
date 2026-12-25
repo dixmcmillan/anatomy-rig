@@ -1,7 +1,7 @@
 {
   "id": "single-arm-dumbbell-row",
   "name": "Single-Arm Dumbbell Row (Bench Supported)",
-  "description": "Three-point hinge row anchoring both feet to the floor and the left palm onto a support bench while pulling a single right dumbbell back toward the hip through scapular retraction and shoulder extension.",
+  "description": "Lean on a bench with your left hand and hold a dumbbell in your right hand. Pull your right elbow back, pause, then lower the weight until your arm is straight.",
   "fps": 30,
   "duration_s": 4.0,
   "loop": true,
@@ -40,11 +40,37 @@
     "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
     "secondary": ["forearm_flexors_R", "erector_spinae", "obliques_L", "obliques_R", "triceps_L"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Place your left hand on a sturdy bench. Tip forward from your hips, with both feet flat and your knees slightly bent. Let the dumbbell hang under your right shoulder.",
+    "watch_for": [
+      "The weight moves up and back toward your hip.",
+      "Your elbow passes close to your ribs.",
+      "Your back stays still as your arm moves."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your body twists to lift the weight.",
+        "fix": "Use a lighter weight and keep your chest facing the floor."
+      },
+      {
+        "mistake": "Your shoulder lifts toward your ear.",
+        "fix": "Relax your neck and pull your elbow toward your hip."
+      }
+    ],
+    "other_side": "Place your right hand on the bench and hold the weight in your left hand. Then do the same movement.",
+    "support": "Practice without a weight first. Place your feet a little wider if you feel unsteady.",
+    "substitutes": [
+      "A full water bottle for the dumbbell",
+      "The seat of a sturdy chair for the bench, with the chair's back against a wall"
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Long Hang Setup",
-      "cue": "Plant both feet, press left palm firmly into the bench, and let the right dumbbell hang straight down under the shoulder.",
+      "label": "Pull",
+      "cue": "Pull your right elbow back.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -72,14 +98,15 @@
         "hand_grip_R": 82
       },
       "active_muscles": {
-        "primary": ["latissimus_R", "erector_spinae"],
-        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "triceps_L"]
+        "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae"]
       }
     },
     {
       "t": 1.35,
-      "label": "Elbow Drive to Hip",
-      "cue": "Pull the elbow back toward your right hip pocket while packing the shoulder blade cleanly toward spine.",
+      "label": "Top hold",
+      "cue": "Pause.",
+      "best_view": "side_right",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -114,8 +141,9 @@
     },
     {
       "t": 2.0,
-      "label": "Peak Back Squeeze",
-      "cue": "Pause cleanly with forearm vertical and zero trunk heave.",
+      "label": "Lower",
+      "cue": "Lower the weight until your arm is straight.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -150,8 +178,8 @@
     },
     {
       "t": 4.0,
-      "label": "Controlled Eccentric Lower",
-      "cue": "Lower under full lat stretch back into the neutral bottom hang.",
+      "label": "Pull",
+      "cue": "Pull your right elbow back.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -179,8 +207,8 @@
         "hand_grip_R": 82
       },
       "active_muscles": {
-        "primary": ["latissimus_R", "erector_spinae"],
-        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R"]
+        "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae"]
       }
     }
   ]

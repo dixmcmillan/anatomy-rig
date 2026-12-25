@@ -1,7 +1,7 @@
 {
   "id": "standing-calf-raise",
   "name": "Standing Calf Raise",
-  "description": "Face a wall and use light hand support. Steady the hips before rising on both forefeet. Take three counts to rise, hold for two, then lower for three. Stop at the height where you can keep both sides of each forefoot grounded.",
+  "description": "Stand facing a wall with your hands resting on it. Rise slowly onto the balls of your feet, hold, then lower both heels slowly.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -24,11 +24,31 @@
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R", "foot_intrinsics_L", "foot_intrinsics_R"]
   },
   "duration_s": 15,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand facing a wall with your feet hip-width apart. Rest both palms on the wall at shoulder height, with your elbows bent. Keep your legs straight and your toes relaxed.",
+    "watch_for": [
+      "Both heels rise and lower together.",
+      "Your weight stays spread between your big toes and little toes.",
+      "Your body moves straight up and down."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your ankles roll outward at the top.",
+        "fix": "Press down through the base of each big toe."
+      },
+      {
+        "mistake": "You lean into the wall.",
+        "fix": "Keep your hips over your feet and your hands light."
+      }
+    ],
+    "support": "Hold a kitchen counter with both hands. You can also lift your heels only part of the way."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Stance",
-      "cue": "Stand hip-width with your hands light on the wall. Let your toes spread and stay soft.",
+      "label": "Stand ready",
+      "cue": "Rest your hands lightly on the wall.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.0483, 0],
       "dofs": {
@@ -74,8 +94,8 @@
     },
     {
       "t": 3,
-      "label": "Steady hips",
-      "cue": "Gently engage your glutes and hamstrings. Keep your ribs over your hips and your knees long.",
+      "label": "Steady your hips",
+      "cue": "Gently squeeze your buttocks.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.0483, 0],
       "dofs": {
@@ -122,7 +142,7 @@
     {
       "t": 6,
       "label": "Rise",
-      "cue": "Rise tall for three counts. Feel the floor under the base of each big toe and little toe.",
+      "cue": "Rise slowly onto the balls of your feet.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.0483, 0],
       "dofs": {
@@ -169,7 +189,7 @@
     {
       "t": 6.55,
       "label": "Rise",
-      "cue": "Rise tall for three counts. Feel the floor under the base of each big toe and little toe.",
+      "cue": "Rise slowly onto the balls of your feet.",
       "easing": "ease_in",
       "pelvis_offset_m": [0, -0.054767, 0],
       "dofs": {
@@ -228,7 +248,7 @@
     {
       "t": 7.1,
       "label": "Rise",
-      "cue": "Rise tall for three counts. Feel the floor under the base of each big toe and little toe.",
+      "cue": "Rise slowly onto the balls of your feet.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.065432, 0],
       "dofs": {
@@ -287,7 +307,7 @@
     {
       "t": 7.65,
       "label": "Rise",
-      "cue": "Rise tall for three counts. Feel the floor under the base of each big toe and little toe.",
+      "cue": "Rise slowly onto the balls of your feet.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.07824, 0],
       "dofs": {
@@ -346,7 +366,7 @@
     {
       "t": 8.2,
       "label": "Rise",
-      "cue": "Rise tall for three counts. Feel the floor under the base of each big toe and little toe.",
+      "cue": "Rise slowly onto the balls of your feet.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.092942, 0],
       "dofs": {
@@ -404,8 +424,9 @@
     },
     {
       "t": 9,
-      "label": "Hold",
-      "cue": "Stay tall for two counts. Keep your hips level and your weight even across each forefoot.",
+      "label": "Top hold",
+      "cue": "Stay tall with your heels up.",
+      "best_view": "back",
       "easing": "ease_out",
       "pelvis_offset_m": [0, -0.105039, 0],
       "dofs": {
@@ -464,7 +485,7 @@
     {
       "t": 11,
       "label": "Lower",
-      "cue": "Lower your hips and heels together for three counts. Keep your knees from drifting forward.",
+      "cue": "Lower both heels slowly.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.105039, 0],
       "dofs": {
@@ -523,7 +544,7 @@
     {
       "t": 11.55,
       "label": "Lower",
-      "cue": "Lower your hips and heels together for three counts. Keep your knees from drifting forward.",
+      "cue": "Lower both heels slowly.",
       "easing": "ease_in",
       "pelvis_offset_m": [0, -0.092942, 0],
       "dofs": {
@@ -582,7 +603,7 @@
     {
       "t": 12.1,
       "label": "Lower",
-      "cue": "Lower your hips and heels together for three counts. Keep your knees from drifting forward.",
+      "cue": "Lower both heels slowly.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.07824, 0],
       "dofs": {
@@ -641,7 +662,7 @@
     {
       "t": 12.65,
       "label": "Lower",
-      "cue": "Lower your hips and heels together for three counts. Keep your knees from drifting forward.",
+      "cue": "Lower both heels slowly.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.065432, 0],
       "dofs": {
@@ -700,7 +721,7 @@
     {
       "t": 13.2,
       "label": "Lower",
-      "cue": "Lower your hips and heels together for three counts. Keep your knees from drifting forward.",
+      "cue": "Lower both heels slowly.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.054767, 0],
       "dofs": {
@@ -758,8 +779,8 @@
     },
     {
       "t": 14,
-      "label": "Reset",
-      "cue": "Let both heels settle. Relax your hips and let your toes spread.",
+      "label": "Rest",
+      "cue": "Let your heels rest.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, -0.0483, 0],
       "dofs": {
@@ -805,8 +826,8 @@
     },
     {
       "t": 15,
-      "label": "Stance",
-      "cue": "Stand hip-width with your hands light on the wall. Let your toes spread and stay soft.",
+      "label": "Stand ready",
+      "cue": "Rest your hands lightly on the wall.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.0483, 0],
       "dofs": {
