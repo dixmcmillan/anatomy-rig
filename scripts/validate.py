@@ -4,11 +4,11 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import re
 import sys
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -230,7 +230,7 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
         errors.append(f"{label}: 'description' must be a string")
 
     fps = motion.get("fps")
-    if fps is not None and (not isinstance(fps, int) or isinstance(fps, bool) or fps < 12 or fps > 120):
+    if "fps" in motion and (not isinstance(fps, int) or isinstance(fps, bool) or fps < 12 or fps > 120):
         errors.append(f"{label}: 'fps' must be an integer between 12 and 120 (got {fps!r})")
 
     gc = motion.get("ground_contact")
@@ -678,11 +678,15 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
 
 
 def reviewed_text_hash(motion: dict) -> str:
-    """Short hash of the text a reviewer signs off: teaching, labels, cues and description."""
+    """Short hash of the text a reviewer signs off: teaching, labels, cues and description.
+
+    It catches edits, not tampering. teachingHash in viewer/src/registry.ts must match it.
+    """
     teaching = {k: v for k, v in motion["teaching"].items() if k not in ("status", "reviewed_hash")}
     steps = [[kf.get("label", ""), kf.get("cue", "")] for kf in motion["keyframes"]]
-    text = json.dumps([motion.get("description", ""), steps, teaching], sort_keys=True)
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+    covered = [motion.get("description", ""), steps, teaching]
+    text = json.dumps(covered, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return f"{zlib.crc32(text.encode('utf-8', 'surrogatepass')):08x}"
 
 
 def check_teaching(teaching: object, label: str) -> list[str]:
@@ -730,7 +734,7 @@ def timing_warnings(motion: dict) -> list[tuple[str, str]]:
     texts = [(kf.get("label", ""), kf.get("cue", "")) for kf in kfs]
     warnings: list[tuple[str, str]] = []
 
-    final_hidden = loops and duration - kfs[-1]["t"] < 1 / motion["fps"]
+    final_hidden = loops and duration - kfs[-1]["t"] <= 1e-6
     if final_hidden:
         lost = [val for i, val in enumerate(texts[-1]) if val and val not in {t[i] for t in texts[:-1]}]
         if lost:
@@ -774,8 +778,12 @@ def mark_reviewed(path: Path, rig: dict) -> int:
     if not path.is_file():
         print(f"No such motion: {path.stem}")
         return 1
-    motion = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(motion.get("teaching"), dict):
+    try:
+        motion = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"{path.name}: invalid JSON ({exc})")
+        return 1
+    if not isinstance(motion, dict) or not isinstance(motion.get("teaching"), dict):
         print(f"{path.name}: add a 'teaching' object before review")
         return 1
     motion["teaching"].pop("reviewed_hash", None)

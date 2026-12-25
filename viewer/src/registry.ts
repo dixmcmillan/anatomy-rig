@@ -484,7 +484,31 @@ function validateMuscleActivation(
   }
 }
 
-export function validateTeaching(raw: unknown, ctx: string, errors: string[]): raw is MotionTeaching {
+/**
+ * Short hash of the text a teaching review covers. It must match reviewed_text_hash in scripts/validate.py:
+ * CRC-32 over compact JSON with sorted keys.
+ */
+export function teachingHash(
+  teaching: MotionTeaching, description: string, steps: ReadonlyArray<{ label?: string; cue?: string }>
+): string {
+  const { mistakes, other_side, setup, substitutes, support, watch_for } = teaching;
+  const text = JSON.stringify([
+    description,
+    steps.map((step) => [step.label ?? "", step.cue ?? ""]),
+    { mistakes: mistakes?.map(({ fix, mistake }) => ({ fix, mistake })), other_side, setup, substitutes, support, watch_for },
+  ]);
+  let crc = 0xffffffff;
+  for (const byte of new TextEncoder().encode(text)) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  return ((crc ^ 0xffffffff) >>> 0).toString(16).padStart(8, "0");
+}
+
+const TEACHING_KEYS = ["status", "reviewed_hash", "setup", "watch_for", "mistakes", "other_side", "support", "substitutes"];
+
+/** `strict` rejects unknown keys while authoring. Published viewers ignore them so later fields stay compatible. */
+export function validateTeaching(raw: unknown, ctx: string, errors: string[], strict = false): raw is MotionTeaching {
   if (!isPlainObject(raw)) {
     errors.push(`${ctx}: must be an object`);
     return false;
@@ -493,8 +517,8 @@ export function validateTeaching(raw: unknown, ctx: string, errors: string[]): r
   if (raw.status !== "draft" && raw.status !== "reviewed") {
     errors.push(`${ctx}.status: must be 'draft' or 'reviewed'`);
   }
-  if (raw.status === "reviewed" && !(typeof raw.reviewed_hash === "string" && /^[0-9a-f]{12}$/.test(raw.reviewed_hash))) {
-    errors.push(`${ctx}.reviewed_hash: must be 12 hex characters when reviewed`);
+  if (raw.status === "reviewed" && !(typeof raw.reviewed_hash === "string" && /^[0-9a-f]{8}$/.test(raw.reviewed_hash))) {
+    errors.push(`${ctx}.reviewed_hash: must be 8 hex characters when reviewed`);
   }
   if (raw.status === "draft" && raw.reviewed_hash !== undefined) {
     errors.push(`${ctx}.reviewed_hash: must be absent from a draft`);
@@ -514,6 +538,14 @@ export function validateTeaching(raw: unknown, ctx: string, errors: string[]): r
   if (mistakes !== undefined && !(Array.isArray(mistakes) &&
     mistakes.every((m) => isPlainObject(m) && isNonEmptyString(m.mistake) && isNonEmptyString(m.fix)))) {
     errors.push(`${ctx}.mistakes: must be an array of { mistake, fix } strings`);
+  }
+  if (strict) {
+    const unknown = Object.keys(raw).filter((key) => !TEACHING_KEYS.includes(key));
+    if (Array.isArray(mistakes)) {
+      unknown.push(...mistakes.flatMap((m) => (isPlainObject(m) ? Object.keys(m) : []))
+        .filter((key) => key !== "mistake" && key !== "fix").map((key) => `mistakes.${key}`));
+    }
+    if (unknown.length > 0) errors.push(`${ctx}: unknown property ${unknown.join(", ")}`);
   }
   return errors.length === before;
 }

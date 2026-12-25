@@ -93,7 +93,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
 
 A keyframe's `label`, `cue` and `active_muscles` describe the movement that **starts** at that keyframe. The viewer shows them from that keyframe until the next one. Do not describe the pose the keyframe has just reached.
 
-A looping clip's final keyframe gets no display time, so it must not hold text that appears nowhere else. Repeat the first keyframe's text there. With `"loop": false` the final text stays on screen when the clip ends, so it can describe the finish.
+A looping clip's final keyframe at `duration_s` gets no display time, so it must not hold text that appears nowhere else. Repeat the first keyframe's text there. With `"loop": false` the final text stays on screen when the clip ends, so it can describe the finish.
 
 Take a curl with the arms down at 0 s, bent at 1.4 s, still bent at 2 s and down again at 3.8 s.
 
@@ -112,7 +112,7 @@ To show setup text on a clip, keep the pose still from the setup keyframe to the
 | --- | --- |
 | `moving_hold` | A Hold or Pause label shows while a joint or the heading moves 10° or more |
 | `moving_setup` | A setup label shows while a joint or the heading moves 10° or more |
-| `lost_final_text` | A loop's final keyframe has a label or cue that appears nowhere else |
+| `lost_final_text` | A loop's final keyframe at `duration_s` has a label or cue that appears nowhere else |
 | `long_cue` | The cue needs more than 4 words a second, about 240 words a minute |
 
 The warnings are a screening aid. They read labels and joint angles, so they cannot tell that "Rotate out" shows while the arm rotates in, and they flag some text that is fine. Compare each label with the joint angles on both sides of its interval before changing it. Some motions are late for only part of the clip, so do not shift text in bulk.
@@ -127,17 +127,17 @@ A keyframe can name the best camera view for the step that starts there. It take
 { "t": 0, "label": "Curl", "cue": "Bend both elbows.", "best_view": "side_right", "dofs": {} }
 ```
 
-A motion can have one top-level `teaching` object. Only `status` is required inside it.
+A motion can have one top-level `teaching` object. A draft needs only `status` inside it.
 
 ```json
 "teaching": {
   "status": "draft",
-  "setup": "Stand tall with a weight in each hand and your palms facing in.",
-  "watch_for": ["Your elbows stay beside your ribs."],
+  "setup": "Stand tall with a weight in your right hand and the palm facing in.",
+  "watch_for": ["Your elbow stays beside your ribs."],
   "mistakes": [{ "mistake": "Your body swings to lift the weight.", "fix": "Use a lighter weight and stand still." }],
   "other_side": "Repeat with the left arm.",
   "support": "Sit on a chair if standing is tiring.",
-  "substitutes": ["Two full water bottles"]
+  "substitutes": ["A full water bottle"]
 }
 ```
 
@@ -152,13 +152,13 @@ A motion can have one top-level `teaching` object. Only `status` is required ins
 | `support` | A way to add support or steady the balance |
 | `substitutes` | List of household items that can replace the equipment |
 
-**Agents may only write `"status": "draft"`.** They must not run the review command or write `reviewed_hash`. A person reviews a motion with:
+**Agents may only write `"status": "draft"`.** They must not run the review command or write `reviewed_hash`. A person reviews a motion that already has a `teaching` object with:
 
 ```bash
-python3 scripts/validate.py --mark-reviewed dumbbell-hammer-curl
+python3 scripts/validate.py --mark-reviewed <slug>
 ```
 
-It prints the text, asks for confirmation, then sets `reviewed` and stores a short hash. The hash covers the `teaching` content, the `description`, and every keyframe's `label` and `cue`. Changing any of these makes validation fail until the motion is reviewed again or set back to `draft` with `reviewed_hash` removed. Poses, times, highlights and `best_view` are not covered. Editing covered text in Studio sets the motion back to `draft` for you, and so does duplicating it.
+It prints the text, asks for confirmation, then sets `reviewed` and stores a short hash. The hash covers the `teaching` content, the `description`, and every keyframe's `label` and `cue`. Changing any of these makes validation fail until the motion is reviewed again or set back to `draft` with `reviewed_hash` removed. Poses, times, highlights and `best_view` are not covered. Studio sets the motion back to `draft` when you edit covered text, import a file whose text no longer matches its hash, or duplicate the motion. Published viewers check the format of the hash and rely on `make validate` for the match.
 
 ### Shoulder and wrist traction
 

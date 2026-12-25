@@ -61,6 +61,11 @@ class TimingWarningTests(unittest.TestCase):
         self.assertEqual(kinds(motion(*steps, loop=False)), [])
         self.assertEqual(kinds(motion(*steps)), ["lost_final_text"])
 
+    def test_a_final_keyframe_before_the_end_is_shown(self) -> None:
+        doc = motion((0, "Curl", "Bend.", 0), (3.98, "Finish", "Rest.", 90))
+        doc["duration_s"] = 4
+        self.assertEqual(kinds(doc), ["long_cue"])
+
 
 class TeachingTests(unittest.TestCase):
     def setUp(self) -> None:
@@ -81,7 +86,7 @@ class TeachingTests(unittest.TestCase):
     def test_bad_teaching_and_views_are_rejected(self) -> None:
         for change in (
             {"status": "done"}, {"status": None}, {"setup": " "}, {"watch_for": "Elbows"}, {"mistakes": [{"mistake": "Swinging"}]},
-            {"tips": "Go slow"}, {"reviewed_hash": "0" * 12}, {"status": "reviewed"},
+            {"tips": "Go slow"}, {"reviewed_hash": "0" * 8}, {"status": "reviewed"},
         ):
             with self.subTest(change):
                 self.assertTrue(self.errors({**self.doc, "teaching": {**TEACHING, **change}}))
@@ -89,6 +94,15 @@ class TeachingTests(unittest.TestCase):
         self.assertEqual(self.errors(self.doc), [])
         self.doc["keyframes"][0]["best_view"] = "under"
         self.assertTrue(self.errors(self.doc))
+
+    def test_malformed_input_is_reported(self) -> None:
+        self.assertTrue(self.errors({**self.doc, "fps": None}))
+        self.assertTrue(self.errors([]))
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
+            path = Path(tmp) / "bad.json"
+            for text in ("{", "[]"):
+                path.write_text(text, encoding="utf-8")
+                self.assertEqual(validate.mark_reviewed(path, RIG), 1)
 
     def test_mark_reviewed_covers_the_text_only(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

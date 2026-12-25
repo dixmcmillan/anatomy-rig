@@ -1,4 +1,4 @@
-import { ACCESSORY_VALID_ATTACHES, isCameraPreset, readRollerTravel, requiresBandPole, validateTeaching } from "./registry.js";
+import { ACCESSORY_VALID_ATTACHES, isCameraPreset, readRollerTravel, requiresBandPole, teachingHash, validateTeaching } from "./registry.js";
 import { bindTabs } from "./tabs";
 import {
   easeT,
@@ -1396,17 +1396,19 @@ export function sampleAuthoredKeyframeAt(doc: MotionDocument, t: number): Motion
   };
 }
 
-/** Text that a teaching review covers and Studio can edit. */
-function coveredText(doc: MotionDocument): string {
-  return JSON.stringify([doc.description ?? "", doc.keyframes.map((kf) => [kf.label ?? "", kf.cue ?? ""])]);
-}
-
 /** Turn reviewed teaching back into a draft. Returns whether anything changed. */
 export function reopenReview(doc: MotionDocument): boolean {
   if (doc.teaching?.status !== "reviewed") return false;
   doc.teaching.status = "draft";
   delete doc.teaching.reviewed_hash;
   return true;
+}
+
+/** Reopen a review whose text no longer matches its hash. */
+export function reopenStaleReview(doc: MotionDocument): boolean {
+  const teaching = doc.teaching;
+  if (!teaching || teaching.reviewed_hash === teachingHash(teaching, doc.description ?? "", doc.keyframes)) return false;
+  return reopenReview(doc);
 }
 
 /** Make the final keyframe repeat the first so a loop closes without a jump. */
@@ -1441,14 +1443,16 @@ export function matchLoopEnd(doc: MotionDocument): void {
   } else {
     delete last.surface_pins;
   }
-  if (first.active_muscles) {
-    last.active_muscles = {
-      primary: [...first.active_muscles.primary],
-      secondary: [...first.active_muscles.secondary],
-    };
-  }
-  // A looping final keyframe gets no display time, so it repeats the first keyframe's text.
+  // A looping final keyframe gets no display time, so it repeats the first keyframe's text and highlights.
   if (doc.loop ?? true) {
+    if (first.active_muscles) {
+      last.active_muscles = {
+        primary: [...first.active_muscles.primary],
+        secondary: [...first.active_muscles.secondary],
+      };
+    } else {
+      delete last.active_muscles;
+    }
     last.label = first.label;
     last.cue = first.cue;
     if (first.best_view !== undefined) last.best_view = first.best_view;
@@ -1967,7 +1971,7 @@ export function validateImportedMotion(
   };
 
   const teaching =
-    obj.teaching !== undefined && validateTeaching(obj.teaching, "teaching", errors) ? obj.teaching : undefined;
+    obj.teaching !== undefined && validateTeaching(obj.teaching, "teaching", errors, true) ? structuredClone(obj.teaching) : undefined;
 
   if (!Array.isArray(obj.keyframes) || obj.keyframes.length < 2) {
     errors.push("'keyframes' must be an array with at least 2 keyframes");
@@ -2106,34 +2110,34 @@ export function validateImportedMotion(
     ? obj.recommended_views.filter((v): v is CameraPreset => typeof v === "string" && VALID_VIEWS.has(v as CameraPreset))
     : undefined;
 
-  return {
-    ok: true,
-    warnings,
-    motion: {
-      id: obj.id as string,
-      name: (obj.name as string).trim(),
-      description: typeof obj.description === "string" ? obj.description : "",
-      fps: Math.round(fpsNum),
-      duration_s: durationNum,
-      loop: typeof obj.loop === "boolean" ? obj.loop : true,
-      ground_contact: groundContact,
-      ...(docFloorPins !== undefined ? { floor_pins: docFloorPins } : {}),
-      ...(docSelfPins !== undefined ? { self_pins: docSelfPins } : {}),
-      ...(docApparatus !== undefined ? { apparatus: docApparatus } : {}),
-      ...(docSurfacePins !== undefined ? { surface_pins: docSurfacePins } : {}),
-      ...(docAccessories !== undefined ? { accessories: docAccessories } : {}),
-      category,
-      equipment: parseStrList(obj.equipment) ?? ["bodyweight"],
-      focus: parseStrList(obj.focus) ?? [],
-      difficulty,
-      tags: parseStrList(obj.tags) ?? [],
-      prop,
-      recommended_views: viewsRaw?.length ? viewsRaw : ["three_quarter", "side_right", "front"],
-      muscles: docMuscles,
-      ...(teaching ? { teaching } : {}),
-      keyframes: parsedKfs,
-    },
+  const motion: MotionDocument = {
+    id: obj.id as string,
+    name: (obj.name as string).trim(),
+    description: typeof obj.description === "string" ? obj.description : "",
+    fps: Math.round(fpsNum),
+    duration_s: durationNum,
+    loop: typeof obj.loop === "boolean" ? obj.loop : true,
+    ground_contact: groundContact,
+    ...(docFloorPins !== undefined ? { floor_pins: docFloorPins } : {}),
+    ...(docSelfPins !== undefined ? { self_pins: docSelfPins } : {}),
+    ...(docApparatus !== undefined ? { apparatus: docApparatus } : {}),
+    ...(docSurfacePins !== undefined ? { surface_pins: docSurfacePins } : {}),
+    ...(docAccessories !== undefined ? { accessories: docAccessories } : {}),
+    category,
+    equipment: parseStrList(obj.equipment) ?? ["bodyweight"],
+    focus: parseStrList(obj.focus) ?? [],
+    difficulty,
+    tags: parseStrList(obj.tags) ?? [],
+    prop,
+    recommended_views: viewsRaw?.length ? viewsRaw : ["three_quarter", "side_right", "front"],
+    muscles: docMuscles,
+    ...(teaching ? { teaching } : {}),
+    keyframes: parsedKfs,
   };
+  if (reopenStaleReview(motion)) {
+    warnings.push("The text changed after its review, so its teaching notes are a draft again");
+  }
+  return { ok: true, warnings, motion };
 }
 
 export interface StudioElements {
@@ -2583,7 +2587,7 @@ export class MotionStudio {
     );
     if (!activated) return null;
     if (result.warnings.length > 0) {
-      this.callbacks.onToast(`Imported "${doc.name}" (${result.warnings.length} ROM clamp warning(s))`, "warn");
+      this.callbacks.onToast(`Imported "${doc.name}" with ${result.warnings.length} warning(s): ${result.warnings[0]}`, "warn");
     } else {
       this.callbacks.onToast(`Imported "${doc.name}" into Studio`, "info");
     }
@@ -2709,7 +2713,7 @@ export class MotionStudio {
     seekToSelectedKf?: boolean;
   }): void {
     if (!this.activeDraft) return;
-    if (this.baselineDraft && coveredText(this.activeDraft) !== coveredText(this.baselineDraft) && reopenReview(this.activeDraft)) {
+    if (reopenStaleReview(this.activeDraft)) {
       this.callbacks.onToast("Text changed, so its teaching notes are a draft again", "info");
     }
     if (options.seekToSelectedKf) {
@@ -3481,7 +3485,7 @@ export class MotionStudio {
       rebuildJoints: true,
       seekToSelectedKf: true,
     });
-    this.callbacks.onToast("Matched final keyframe to t=0. A loop also repeats its text.", "info");
+    this.callbacks.onToast("Matched final keyframe to t=0. A loop also repeats its text and muscles.", "info");
   }
 
   private handleDurationChange(): void {

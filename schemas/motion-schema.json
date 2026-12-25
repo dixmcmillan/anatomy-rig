@@ -269,7 +269,7 @@
         "status": { "type": "string", "enum": ["draft", "reviewed"] },
         "reviewed_hash": {
           "type": "string",
-          "pattern": "^[0-9a-f]{12}$",
+          "pattern": "^[0-9a-f]{8}$",
           "description": "Written by scripts/validate.py --mark-reviewed. Covers this object, the description and every label and cue."
         },
         "setup": { "type": "string", "pattern": "\\S", "description": "How to get into the starting position." },
