@@ -1,7 +1,8 @@
 import {
   ACCESSORY_VALID_ATTACHES, MOTION_PROPS, SHAPE_NAMES, isCameraPreset, isShapeWeights,
-  readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights,
+  readGazeTarget, readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights,
 } from "./registry.js";
+import { sampleGazeTarget } from "./gaze.js";
 import { bindTabs } from "./tabs";
 import {
   easeT,
@@ -962,6 +963,7 @@ export function cloneMotionDocument(doc: MotionDocument): MotionDocument {
     ...(doc.ground_contact !== undefined ? { ground_contact: doc.ground_contact } : {}),
     ...(doc.floor_pins !== undefined ? { floor_pins: [...doc.floor_pins] } : {}),
     ...(doc.self_pins !== undefined ? { self_pins: cloneSelfPins(doc.self_pins) } : {}),
+    ...(doc.gaze_target && { gaze_target: structuredClone(doc.gaze_target) }),
     ...(doc.apparatus !== undefined ? { apparatus: cloneApparatus(doc.apparatus) } : {}),
     ...(doc.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(doc.surface_pins) } : {}),
     ...(doc.accessories !== undefined ? { accessories: cloneAccessories(doc.accessories) } : {}),
@@ -1021,6 +1023,7 @@ export function entryToMotionDocument(entry: MotionEntry): MotionDocument {
     ground_contact: (entry.ground_contact as GroundContactMode) ?? "both_feet",
     ...(entry.floor_pins !== undefined ? { floor_pins: [...entry.floor_pins] } : {}),
     ...(entry.self_pins !== undefined ? { self_pins: cloneSelfPins(entry.self_pins) } : {}),
+    ...(entry.gaze_target && { gaze_target: structuredClone(entry.gaze_target) }),
     ...(entry.apparatus !== undefined ? { apparatus: cloneApparatus(entry.apparatus) } : {}),
     ...(entry.surface_pins !== undefined ? { surface_pins: cloneSurfacePins(entry.surface_pins) } : {}),
     ...(entry.accessories !== undefined ? { accessories: cloneAccessories(entry.accessories) } : {}),
@@ -1437,6 +1440,13 @@ export function matchLoopEnd(doc: MotionDocument): void {
   const last = kfs[kfs.length - 1];
   last.t = roundNum(doc.duration_s, 3);
   last.dofs = { ...(first.dofs ?? {}) };
+  const gaze = doc.gaze_target;
+  if (gaze && gaze.length > 1) {
+    const end = gaze[gaze.length - 1];
+    const position_m: [number, number, number] = [...gaze[0].position_m];
+    if (end.t === last.t) end.position_m = position_m;
+    else gaze.push({ t: last.t, position_m });
+  }
   if (first.shape_weights) last.shape_weights = { ...first.shape_weights };
   else delete last.shape_weights;
   // Match the start orientation without unwinding whole turns already authored at the end.
@@ -1546,6 +1556,7 @@ export function serializeMotionDocument(doc: MotionDocument): string {
     ground_contact: doc.ground_contact ?? "both_feet",
     ...(doc.floor_pins?.length ? { floor_pins: orderFloorPins(doc.floor_pins) } : {}),
     ...(doc.self_pins?.length ? { self_pins: normalizeSelfPins(doc.self_pins) } : {}),
+    ...(doc.gaze_target && { gaze_target: doc.gaze_target }),
     ...(doc.apparatus?.length ? { apparatus: normalizeApparatusList(doc.apparatus) } : {}),
     ...(doc.surface_pins?.length ? { surface_pins: normalizeSurfacePins(doc.surface_pins) } : {}),
     ...(doc.accessories?.length ? { accessories: normalizeAccessories(doc.accessories) } : {}),
@@ -1702,6 +1713,7 @@ export function validateImportedMotion(
     });
     return { list, ids };
   };
+  const gaze = readGazeTarget(obj.gaze_target, durationNum, "gaze_target", errors);
   const { list: docApparatus, ids: apparatusIds } = checkApparatus(obj.apparatus);
 
   const checkAccessories = (val: unknown): AccessorySpec[] | undefined => {
@@ -2148,6 +2160,7 @@ export function validateImportedMotion(
     ground_contact: groundContact,
     ...(docFloorPins !== undefined ? { floor_pins: docFloorPins } : {}),
     ...(docSelfPins !== undefined ? { self_pins: docSelfPins } : {}),
+    ...(gaze && { gaze_target: structuredClone(gaze) }),
     ...(docApparatus !== undefined ? { apparatus: docApparatus } : {}),
     ...(docSurfacePins !== undefined ? { surface_pins: docSurfacePins } : {}),
     ...(docAccessories !== undefined ? { accessories: docAccessories } : {}),
@@ -3528,6 +3541,12 @@ export class MotionStudio {
     this.inputDuration.value = String(newDur);
     if (Math.abs(newDur - oldDur) < 1e-4) return;
 
+    const gaze = this.activeDraft.gaze_target;
+    if (gaze && gaze.length > 1 && gaze[gaze.length - 2].t >= newDur) {
+      this.inputDuration.value = String(oldDur);
+      this.callbacks.onToast("Move earlier gaze keys inside the new duration first", "warn");
+      return;
+    }
     const rollers = (this.activeDraft.apparatus ?? []).flatMap(a => a.travel ? [a.travel] : []);
     if (rollers.some(keys => keys[keys.length - 2].t >= newDur)) {
       this.inputDuration.value = String(oldDur);
@@ -3535,7 +3554,7 @@ export class MotionStudio {
       return;
     }
     this.pushUndoSnapshot();
-    for (const keys of rollers) {
+    for (const keys of gaze ? [...rollers, gaze] : rollers) {
       const end = keys[keys.length - 1];
       if (end.t === oldDur || end.t > newDur) end.t = newDur;
     }
@@ -3551,7 +3570,7 @@ export class MotionStudio {
         kfs[i].t = roundNum(Math.min(newDur, Math.max(kfs[i - 1].t + 0.01, kfs[i].t)), 3);
       }
     }
-    this.commitDraftUpdate({ recomputeAnchors: false, seekToSelectedKf: true });
+    this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: !!gaze, seekToSelectedKf: true });
   }
 
   private handleSelectedKfTimeChange(): void {
@@ -3919,7 +3938,9 @@ export class MotionStudio {
         (!hasQuery || "world heading_deg".includes(query) ||
           "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole foam roller travel accessories dumbbell kettlebell indian club thigh band dowel sandbag sled waist belt tow line ankle weight ankle cuff resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
-      if (visibleEntries.length === 0 && !showPelvisExtras && hiddenMicroCount === 0) {
+      const showGaze = acc.id === "spine" && (!this.authoredOnly || doc?.gaze_target) &&
+        (!hasQuery || "gaze target eyes tracking".includes(query));
+      if (visibleEntries.length === 0 && !showPelvisExtras && !showGaze && hiddenMicroCount === 0) {
         continue;
       }
 
@@ -3931,7 +3952,7 @@ export class MotionStudio {
       headBtn.type = "button";
       headBtn.className = "dof-acc-header";
       headBtn.setAttribute("aria-expanded", String(isOpen));
-      headBtn.innerHTML = `<span class="dof-acc-left"><span class="group-chevron">▾</span><span>${acc.title}</span></span><span class="group-count">${visibleEntries.length}</span>`;
+      headBtn.innerHTML = `<span class="dof-acc-left"><span class="group-chevron">▾</span><span>${acc.title}</span></span><span class="group-count">${visibleEntries.length + (showGaze ? 1 : 0)}</span>`;
       headBtn.addEventListener("click", () => {
         const nextOpen = !secEl.classList.contains("open");
         secEl.classList.toggle("open", nextOpen);
@@ -3946,6 +3967,8 @@ export class MotionStudio {
       if (acc.id === "pelvis" && showPelvisExtras) {
         this.appendPelvisControls(bodyEl);
       }
+
+      if (showGaze && doc) this.appendGazeControls(bodyEl, doc);
 
       for (const entry of visibleEntries) {
         const bounds = this.getDofBounds(entry.primaryKey);
@@ -3983,6 +4006,98 @@ export class MotionStudio {
     }
 
     this.syncJointRowValues();
+  }
+
+  private appendGazeControls(body: HTMLElement, doc: MotionDocument): void {
+    const track = doc.gaze_target;
+    const changeTrack = (next: MotionDocument["gaze_target"]) => {
+      this.pushUndoSnapshot();
+      if (next) doc.gaze_target = next;
+      else delete doc.gaze_target;
+      this.commitDraftUpdate({ recomputeAnchors: false, rebuildJoints: true });
+    };
+    const row = document.createElement("div");
+    row.className = "surface-pin-offset-toggle";
+    const label = document.createElement("label");
+    label.className = "surface-pin-offset-label";
+    const toggle = document.createElement("input");
+    toggle.type = "checkbox";
+    toggle.checked = !!track;
+    toggle.onchange = () => changeTrack(toggle.checked ? [{ t: 0, position_m: [0, -0.4898, 1.6416] }] : undefined);
+    label.append(toggle, "Gaze target (world)");
+    row.append(label);
+    body.append(row);
+    if (!track) return;
+
+    const add = document.createElement("button");
+    add.type = "button";
+    add.className = "btn-apply-pins";
+    add.textContent = "+ Key at playhead";
+    add.onclick = () => {
+      const t = roundNum(this.viewer.getFrameState()?.time ?? 0, 3);
+      if (track.some(key => key.t === t)) {
+        this.callbacks.onToast("A gaze key already exists here. Scrub to another time.", "info");
+        return;
+      }
+      const key = { t, position_m: sampleGazeTarget(track, t) };
+      changeTrack([...track, key].sort((a, b) => a.t - b.t));
+    };
+    row.append(add);
+    const hint = document.createElement("span");
+    hint.className = "pin-empty-hint";
+    hint.textContent = "Metres · +X left, −Y forward, +Z up";
+    body.append(hint);
+    track.forEach((key, i) => {
+      const card = document.createElement("div");
+      card.className = "gaze-key";
+      const name = `Gaze key ${i + 1}`;
+      const field = (title: string, axis: number) => {
+        const time = axis < 0;
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.className = "studio-input";
+        input.type = "number";
+        input.step = time ? "0.001" : "0.0001";
+        input.disabled = time && i === 0;
+        input.value = String(time ? key.t : key.position_m[axis]);
+        input.setAttribute("aria-label", `${name} ${title}`);
+        input.onchange = () => {
+          const value = input.valueAsNumber;
+          if (!Number.isFinite(value) || (time &&
+            (value <= track[i - 1].t || value > doc.duration_s || value >= (track[i + 1]?.t ?? Infinity)))) {
+            input.value = String(time ? key.t : key.position_m[axis]);
+            this.callbacks.onToast("Use a number and keep times in order within the motion", "warn");
+            return;
+          }
+          this.pushUndoSnapshot();
+          if (time) key.t = value;
+          else key.position_m[axis] = value;
+          this.commitDraftUpdate({ recomputeAnchors: false });
+        };
+        label.append(title, input);
+        return label;
+      };
+      const easing = document.createElement("select");
+      easing.className = "studio-select compact";
+      easing.setAttribute("aria-label", `${name} easing`);
+      for (const mode of VALID_EASINGS) easing.add(new Option(mode.replace("_", " "), mode));
+      easing.value = key.easing ?? "smooth";
+      easing.disabled = i === 0;
+      easing.onchange = () => {
+        this.pushUndoSnapshot();
+        key.easing = easing.value as EasingMode;
+        this.commitDraftUpdate({ recomputeAnchors: false });
+      };
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "dof-reset";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", `Remove gaze key ${i + 1}`);
+      remove.disabled = i === 0;
+      remove.onclick = () => changeTrack(track.filter(k => k !== key));
+      card.append(field("Time (s)", -1), easing, remove, field("X", 0), field("Y", 1), field("Z", 2));
+      body.append(card);
+    });
   }
 
   private appendPelvisControls(bodyEl: HTMLElement): void {

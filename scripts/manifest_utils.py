@@ -37,6 +37,7 @@ def build_runtime_manifest_entry(motion: dict) -> dict:
         "loop": motion.get("loop", True),
         "ground_contact": motion.get("ground_contact", "both_feet"),
         **({"apparatus": motion["apparatus"]} if "apparatus" in motion else {}),
+        **({"gaze_target": motion["gaze_target"]} if "gaze_target" in motion else {}),
         **({"accessories": motion["accessories"]} if "accessories" in motion else {}),
         "category": motion.get("category", "mobility"),
         "equipment": motion.get("equipment", ["bodyweight"]),

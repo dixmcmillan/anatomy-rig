@@ -2148,6 +2148,30 @@ body.resizing-sidebar {
   min-width: 0;
 }
 
+.gaze-key {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  align-items: end;
+  color: var(--muted);
+  font-size: 11px;
+  border-top: 1px solid var(--panel-border);
+  padding-top: 5px;
+}
+
+.gaze-key input {
+  padding: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gaze-key button {
+  justify-self: end;
+}
+
+.gaze-key :disabled {
+  opacity: 0.6;
+}
+
 .roller-keys {
   display: grid;
   grid-template-columns: 1fr 1fr 1.3fr auto;

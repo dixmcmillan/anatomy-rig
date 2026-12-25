@@ -103,6 +103,20 @@ In Studio, open **Spine & Neck** or filter joints by **torso**. The two sliders 
 
 Use `lateral_rib_expansion` for the second slider. Each weight follows the destination key's easing. Repeat the value at both ends of a pause. Clear the slider to return to zero. Rebuild the base rig before baking a clip with these controls. The base carries both shapes, and each GLB clip keeps only the shapes used in that motion, alongside all eight automatic joint correctives.
 
+## Gaze targets
+
+Search **Gaze** in Articulation. Start with [Follow a Moving Target](../motions/follow-a-moving-target.json). The head stays still as the dot travels 70 mm to the figure’s left and returns. In [Keep Looking at a Fixed Target](../motions/keep-looking-at-a-fixed-target.json), the head turns 12° left and back while both eyes stay on the same point. Use **Front** to compare the pupils with their outlines and **3/4 View** to see the dot in front of the face. From the front it projects onto the chest.
+
+In Studio, filter joints by **gaze** or open **Spine & Neck**. Enable **Gaze target (world)** for a fixed dot 350 mm in front of the standing figure’s eyes. The motion’s top-level track uses seconds and Blender world metres (+X left, −Y forward, +Z up).
+
+```json
+"gaze_target": [{ "t": 0, "position_m": [0, -0.4898, 1.6416] }]
+```
+
+To move the dot, scrub to a new time, select **+ Key at playhead** and edit X, Y or Z. Start at zero and keep times increasing within `duration_s`. Each destination key sets the easing (`smooth` by default, `linear`, `ease_in` or `ease_out`). Repeat a position across a pause. The last point holds through the end. **Loop End = Start** also returns a moving target to its first position.
+
+Both playback modes sample the target at the current playhead and aim each eye from its own position. Keep the dot in front of the face and check both close views after edits. At extreme angles the illustrated pupils stop inside the outlines. Omitting `gaze_target` hides the eyes and dot. The viewer reads them from the draft or manifest. A standalone GLB contains only the figure, so the tracking clip appears still and the second clip shows only the head turn.
+
 ## Cue timing
 
 A keyframe's `label`, `cue` and `active_muscles` describe the movement that **starts** at that keyframe. The viewer shows them from that keyframe until the next one. Do not describe the pose the keyframe has just reached.

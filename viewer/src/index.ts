@@ -33,6 +33,7 @@ export {
   resolveAssetUrl,
   resolveViewerThemePalette,
   validateMotionManifest,
+  type GazeKey,
   type ManifestValidationResult,
   type MotionRegistry,
   type MotionTeaching,

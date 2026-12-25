@@ -326,15 +326,15 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
 
     moving_surfaces: set[str] = set()
 
-    def check_travel(track: object, ctx: str) -> None:
-        if not isinstance(track, list) or len(track) < 2:
-            errors.append(f"{ctx}: travel must have at least two keys")
+    def check_track(track: object, ctx: str, field: str, minimum: int) -> None:
+        if not isinstance(track, list) or len(track) < minimum:
+            errors.append(f"{ctx}: expected at least {minimum} key(s)")
             return
         prev = -1
         for idx, key in enumerate(track):
-            where = f"{ctx}.travel[{idx}]"
-            if not isinstance(key, dict) or key.keys() - {"t", "distance_m", "easing"}:
-                errors.append(f"{where}: expected a key with t, distance_m and optional easing")
+            where = f"{ctx}[{idx}]"
+            if not isinstance(key, dict) or key.keys() - {"t", field, "easing"}:
+                errors.append(f"{where}: expected a key with t, {field} and optional easing")
                 continue
             t = key.get("t")
             if (not _is_number(t) or (idx == 0 and t != 0) or t <= prev
@@ -342,11 +342,18 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                 errors.append(f"{where}: t must start at zero and increase through at most duration_s")
             else:
                 prev = t
-            if not _is_number(key.get("distance_m")):
+            if field == "position_m":
+                pos = key.get(field)
+                if not isinstance(pos, list) or len(pos) != 3 or not all(_is_number(x) for x in pos):
+                    errors.append(f"{where}: position_m must contain three finite numbers")
+            elif not _is_number(key.get(field)):
                 errors.append(f"{where}: distance_m must be a finite number")
             easing = key.get("easing", "smooth")
             if not isinstance(easing, str) or easing not in VALID_EASINGS:
                 errors.append(f"{where}: invalid easing")
+
+    if "gaze_target" in motion:
+        check_track(motion["gaze_target"], f"{label}.gaze_target", "position_m", 1)
 
     def check_apparatus(val: object) -> set[str]:
         ids: set[str] = set()
@@ -392,7 +399,7 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                     errors.append(f"{a_ctx}: only foam_roller supports travel")
                 if isinstance(sz, list) and len(sz) == 3 and sz[1] != sz[2]:
                     errors.append(f"{a_ctx}: travel requires equal depth and height diameters")
-                check_travel(item["travel"], a_ctx)
+                check_track(item["travel"], f"{a_ctx}.travel", "distance_m", 2)
             yaw = item.get("yaw_deg")
             if yaw is not None and (not _is_number(yaw) or float(yaw) < -180.0 or float(yaw) > 180.0):
                 errors.append(f"{a_ctx}: yaw_deg {yaw!r} must be within [-180, 180]")
