@@ -78,11 +78,35 @@ Pushing a branch or merging a PR leaves the hosted viewer alone.
 
 ## Review movements
 
-On a [private viewer with shared reviews enabled](docs/publishing.md#shared-reviews),
-open **View** and select **Comments**. On small screens, open **Muscles & notes** first. Your devices and agents use
-one queue. Open **Comments** or tap **Refresh** to see the latest changes.
+Open **View** on a [private viewer with shared reviews enabled](docs/publishing.md#shared-reviews).
+Your devices and agents use one queue. For a local viewer, run `make viewer-dev` and open
+the localhost URL. With assets already built, `npm --prefix viewer run dev` skips the rebuild.
 
-For a local viewer, run `make viewer-dev` and open the localhost URL in **View**. With assets already built, `npm --prefix viewer run dev` skips the rebuild.
+### Work through a batch
+
+Select **Review** in the top bar. Choose a batch or use **Continue reviewing** to pick up where
+you left off. The viewer groups the loaded demos into batches of 5 to 10 by movement pattern
+and, where possible, difficulty. The library shows the whole batch, including demos you
+already checked.
+
+| Key | In a review batch |
+| --- | --- |
+| **R** | Mark the demo reviewed and advance. |
+| **C** | Pause and pin a comment to this time and camera angle. |
+| **⌘/Ctrl + Enter** | Save the comment and advance. |
+| **N** | Skip without marking. The viewer returns to skipped demos before the batch is complete. |
+| **B** | Go back to the previous demo without changing its status. |
+
+The counters show first-pass progress. Saving a comment counts the demo once, even while the
+comment is open or awaiting verification. The viewer stops at the end of each batch.
+Use **End review** to stop earlier or select the batch name to switch. This browser remembers
+the last demo you opened in Review. The review queue stores the decisions.
+
+### Review individual demos and verify fixes
+
+Select **Comments** in View. On small screens, open **Muscles & Notes** or **Notes** first.
+Open **Comments** or tap **Refresh** to see the latest changes. Outside a batch, saving a
+comment or marking a demo reviewed keeps the current demo on screen.
 
 - Tap **Pin current time** or press **C** to pause and pin a comment to the current time, phase and camera angle. Select **Whole demo** for a general change or a new variation. Choose a priority and save.
 - Click a numbered timeline marker or a timestamp in **Comments** to replay that view. Use **Re-pin here** to move an unsaved note. Drafts stay with their demo until you leave the page.

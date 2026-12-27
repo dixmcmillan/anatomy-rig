@@ -25,8 +25,9 @@
               Studio
             </button>
           </div>
+          <button id="review-mode" class="btn review-only" type="button" aria-haspopup="dialog">Review</button>
           <button id="btn-details" class="btn" type="button" aria-controls="details-panel" aria-haspopup="dialog">
-            <span class="view-details">Muscles<span class="review-only"> &amp; notes</span></span>
+            <span class="view-details"><span class="details-muscles">Muscles</span><span class="review-only"><span class="details-muscles"> &amp; </span>Notes</span></span>
             <span class="studio-only">Inspector</span>
           </button>
           <div class="active-motion-summary">
@@ -79,6 +80,11 @@
               <div class="shortcuts-title">In Learn</div>
               <div class="shortcut-row"><kbd class="shortcut-key">Space</kbd><span>Play / Pause the step</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">Esc</kbd><span>Close Learn</span></div>
+              <div class="shortcuts-title review-only">Review batches</div>
+              <div class="shortcut-row review-only"><kbd class="shortcut-key">R</kbd><span>Mark reviewed and advance</span></div>
+              <div class="shortcut-row review-only"><kbd class="shortcut-key">N</kbd><span>Skip demo</span></div>
+              <div class="shortcut-row review-only"><kbd class="shortcut-key">B</kbd><span>Previous demo</span></div>
+              <div class="shortcut-row review-only"><kbd class="shortcut-key">⌘/Ctrl+Enter</kbd><span>Save and advance</span></div>
               <div class="shortcuts-title">Other shortcuts</div>
               <div class="shortcut-row review-only"><kbd class="shortcut-key">C</kbd><span>Pause and comment here</span></div>
               <div class="shortcut-row"><kbd class="shortcut-key">L</kbd><span>Loop current phase</span></div>
@@ -91,7 +97,21 @@
         </div>
       </header>
 
-      <dialog id="discovery-filters" aria-labelledby="filters-title" closedby="any">
+      <dialog id="review-picker" class="picker-dialog" aria-labelledby="review-title" closedby="any">
+        <form method="dialog">
+          <header>
+            <h2 id="review-title">Review demos</h2>
+            <button class="btn" type="submit" value="close">Close</button>
+          </header>
+          <p id="review-overall" role="status"></p>
+          <label for="review-batch">Choose a batch</label>
+          <select id="review-batch"></select>
+          <p>Mark a demo reviewed or save a comment to count it toward your first pass. Skipped demos stay in the batch.</p>
+          <button class="btn primary" id="review-start" type="button" disabled>Start batch</button>
+        </form>
+      </dialog>
+
+      <dialog id="discovery-filters" class="picker-dialog" aria-labelledby="filters-title" closedby="any">
         <form method="dialog">
           <header>
             <h2 id="filters-title">Filter exercises</h2>
@@ -112,7 +132,7 @@
       <main id="workspace" class="workspace">
         <aside id="library-panel" class="library-panel" aria-label="Movement Library">
           <div class="panel-header">
-            <h2>Exercise Library</h2>
+            <h2 id="library-heading">Exercise Library</h2>
             <span id="library-count" class="count-pill" role="status">0</span>
             <button type="button" id="clear-filters" class="btn btn-sm" hidden>Clear all</button>
           </div>
@@ -242,6 +262,21 @@
             <div class="speed-group" id="speed-group" role="group" aria-label="Playback speed"></div>
           </div>
 
+          <section id="review-session" aria-label="Review batch" hidden>
+            <div class="review-row">
+              <button class="btn" id="review-switch" aria-haspopup="dialog"></button>
+              <span id="review-progress" role="status"></span>
+            </div>
+            <span id="review-error" role="alert"></span>
+            <progress id="review-meter" aria-label="First pass through this batch"></progress>
+            <div class="review-row">
+              <button class="btn" id="review-back">Back <kbd>B</kbd></button>
+              <button class="btn" id="review-skip">Skip <kbd>N</kbd></button>
+              <button class="btn" id="review-comment">Comment <kbd>C</kbd></button>
+              <button class="btn primary" id="review-approve">Mark reviewed <kbd>R</kbd></button>
+              <button class="btn primary" id="review-continue" hidden>Next batch →</button>
+            </div>
+          </section>
           <div id="review-toolbar" class="review-only review-row" hidden>
             <select id="review-filter" aria-label="Filter library by review status">
               <option value="all">All demos</option>
@@ -294,6 +329,7 @@
                 </select>
                 <button type="submit" class="review-save">Save comment</button>
               </div>
+              <span id="review-save-hint">⌘ / Ctrl + Enter to save and advance</span>
             </form>
             <div id="review-message" role="status"></div>
             <div class="review-row">
