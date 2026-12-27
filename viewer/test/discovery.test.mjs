@@ -10,6 +10,7 @@ const vite = await createServer({
 const { indexMovement, isHeldEffort, search, muscleKey, muscleLabels } = await vite.ssrLoadModule("/src/discovery.ts");
 const { readShare, shareUrl } = await vite.ssrLoadModule("/src/share.ts");
 const { catalog } = await vite.ssrLoadModule("/src/catalog.ts");
+const { reviewBatches, nextPending } = await vite.ssrLoadModule("/src/review-batches.ts");
 const { trainingMethods } = await vite.ssrLoadModule("/src/methods.ts");
 const { relationships } = await vite.ssrLoadModule("/src/relationships.ts");
 await vite.close();
@@ -19,6 +20,36 @@ const entries = readdirSync(dir).filter(file => file.endsWith(".json")).sort()
   .map(file => indexMovement(JSON.parse(readFileSync(new URL(file, dir)))));
 const find = (...args) => search(entries, ...args);
 const ids = result => result.results.map(row => row.entry.motion.id);
+
+test("review batches cover the loaded library exactly once, including uncatalogued demos", () => {
+  const motions = entries.map(entry => entry.motion);
+  for (const library of [motions, [...motions.slice(0, 70), { id: "new-demo" }]]) {
+    const batches = reviewBatches(library);
+    assert.deepEqual(batches.flatMap(b => b.entries.map(m => m.id)).sort(), library.map(m => m.id).sort());
+    assert.ok(batches.every(b => b.entries.length >= 5 && b.entries.length <= 10));
+    assert.equal(new Set(batches.map(b => b.title)).size, batches.length);
+  }
+  const lunges = motions.filter(m => catalog[m.id][2] === "Lunge");
+  const basic = lunges.filter(m => m.difficulty === "foundational").slice(0, 8);
+  const intermediate = lunges.filter(m => m.difficulty === "intermediate").slice(0, 6);
+  const [first, second] = reviewBatches([...intermediate, ...basic]);
+  assert.deepEqual(first.entries, basic);
+  assert.deepEqual(second.entries, intermediate);
+});
+
+test("resume stays on the bookmark, advance skips checked demos and wraps back to skips", () => {
+  const batch = ["a", "b", "c", "d"].map(id => ({ id }));
+  const checked = new Set(["b", "d"]);
+  const seen = id => checked.has(id);
+  assert.equal(nextPending(batch, seen, "missing").id, "a");
+  assert.equal(nextPending(batch, seen, "c").id, "c");
+  assert.equal(nextPending(batch, seen, "a", true).id, "c");
+  assert.equal(nextPending(batch, seen, "c", true).id, "a");
+  checked.add("c");
+  assert.equal(nextPending(batch, seen, "c").id, "a");
+  checked.add("a");
+  assert.equal(nextPending(batch, seen, "c", true), undefined);
+});
 
 test("catalog covers the library and every related exercise exists with a return link", () => {
   const known = new Set(entries.map(e => e.motion.id));

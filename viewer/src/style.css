@@ -193,6 +193,8 @@ body {
 
 .shortcuts-popover {
   position: absolute;
+  max-height: calc(100dvh - 72px);
+  overflow: auto;
   top: calc(100% + 6px);
   right: 0;
   z-index: 40;
@@ -341,7 +343,7 @@ body {
   min-height: 30px;
 }
 
-#discovery-filters {
+.picker-dialog {
   width: min(480px, calc(100% - 20px));
   max-height: calc(100dvh - 24px);
   background: var(--panel);
@@ -350,20 +352,20 @@ body {
   border-radius: 14px;
   padding: 0;
 }
-#discovery-filters::backdrop { background: #060910a8; }
-#discovery-filters form {
+.picker-dialog::backdrop { background: #060910a8; }
+.picker-dialog form {
   display: flex;
   flex-direction: column;
   max-height: calc(100dvh - 28px);
   padding: 16px;
 }
-#discovery-filters header {
+.picker-dialog header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-#discovery-filters h2 { font-size: 16px; margin: 0; }
+.picker-dialog h2 { font-size: 16px; margin: 0; }
 .facet-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -379,7 +381,7 @@ body {
   color: #bac9de;
 }
 
-.facet-grid select {
+.picker-dialog select {
   width: 100%;
   background: var(--bg);
   color: var(--text);
@@ -391,10 +393,10 @@ body {
   padding-inline: 6px;
 }
 .facet-grid select:has(option:checked:not([value=""])) { border-color: var(--accent); }
-#show-matches { width: 100%; min-height: 40px; font-size: 14px; }
+.picker-dialog .primary { width: 100%; min-height: 40px; font-size: 14px; }
 @media (max-width: 445px) {
   .facet-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .facet-grid select { font-size: 16px; }
+  .picker-dialog select { font-size: 16px; }
 }
 #related-controls select { margin-top: 4px; }
 #support-options:not([hidden]) { display: flex; align-items: center; gap: 5px; min-height: 28px; }
@@ -2812,4 +2814,119 @@ body.resizing-sidebar {
 #view-sidebar-content[hidden],
 #review-panel [hidden] {
   display: none;
+}
+
+/* During a batch the library shows its fixed roster, including completed demos. */
+#app.reviewing :is(.library-filters, .find-muscle, #btn-easier, #btn-harder, #btn-swap, #btn-learn),
+#app:not(.reviewing) #review-save-hint,
+#app:has(#single-key-shortcuts:not(:checked)) #review-session kbd {
+  display: none;
+}
+
+#review-mode {
+  flex: none;
+}
+
+#app.reviewing #review-mode {
+  border-color: var(--accent);
+}
+
+#review-save-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--review-muted);
+  font-size: 11px;
+}
+
+#review-error {
+  color: #ffc270;
+}
+
+@media (max-width: 1370px) {
+  .reviews-enabled .brand { display: none; }
+}
+
+@media (max-width: 1260px) {
+  .reviews-enabled #camera-presets { display: none; }
+  .reviews-enabled #camera-select { display: block; min-width: 0; }
+}
+
+@media (max-width: 1660px) {
+  .reviews-enabled .active-motion-badges { display: none; }
+}
+
+@media (max-height: 730px) {
+  #app.reviewing .movement-options { display: none; }
+  #app.reviewing .canvas-host { flex-basis: 140px; }
+}
+
+#review-picker p {
+  line-height: 1.5;
+  color: #bdc8d9;
+}
+
+#review-session {
+  flex: none;
+  padding: 10px 14px 12px;
+  font-size: 12px;
+  background: #0d1118;
+  border-top: 1px solid var(--panel-border);
+}
+
+#review-session .review-row {
+  justify-content: space-between;
+}
+
+#review-switch {
+  flex: 1;
+  min-width: min(160px, 100%);
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  font-weight: 600;
+  color: #a8d0ff;
+}
+
+#review-progress {
+  font-variant-numeric: tabular-nums;
+  color: #bdc8d9;
+}
+
+#review-meter {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 9px 0 11px;
+  accent-color: var(--accent);
+}
+
+#review-session .review-row:last-child {
+  justify-content: flex-start;
+}
+
+#review-session .review-row:last-child button {
+  min-height: 34px;
+}
+
+#review-session kbd {
+  margin-left: 4px;
+  opacity: 0.8;
+  font: 11px ui-monospace, monospace;
+}
+
+#review-session .primary {
+  margin-left: auto;
+}
+
+@container (max-width: 460px) {
+  #review-session kbd { display: none; }
+  #review-session .review-row { gap: 5px; }
+  #review-session .review-row:last-child button { padding-inline: 7px; min-height: 40px; }
+}
+
+@media (max-width: 465px) {
+  #app.reviews-enabled .details-muscles { display: none; }
+  #app.reviews-enabled .mode-switch .seg-btn { padding-inline: 6px; }
+  #app.reviews-enabled .mode-switch { margin-left: 0; }
 }

@@ -495,7 +495,7 @@ async function init(): Promise<void> {
   });
   // Opening on pointerup lets the same click dismiss the mobile dialog.
   canvas.addEventListener("click", event => {
-    if (moved(event)) return;
+    if (moved(event) || reviews?.batch) return;
     tap = null;
     const muscle = viewer.pickMuscle(event.clientX, event.clientY);
     if (muscle) discovery.showMuscle(muscle);
@@ -1123,15 +1123,18 @@ async function init(): Promise<void> {
     reviewFilterLabel.hidden = !reviewLabel;
     reviewFilterLabel.textContent = reviewLabel;
     const drafts = isStudioMode && studio ? studio.getCustomDrafts() : [];
-    const result = discovery.find(drafts, activeMotionId, Boolean(reviewLabel));
+    const batch = reviews?.batch;
+    const result = batch
+      ? { matches: batch.entries, custom: [], reasons: new Map<string, string>(), active: false, guide: undefined }
+      : discovery.find(drafts, activeMotionId, Boolean(reviewLabel));
     clearFilters.hidden = !(result.active || reviewLabel);
     const current = viewer.getCurrentMotion();
     if (current && !movementOptions.hidden) renderMovementOptions(current);
-    const matches = isStudioMode || !reviews ? result.matches : reviews.library(result.matches);
+    const matches = isStudioMode || !reviews || batch ? result.matches : reviews.library(result.matches);
     const customMatches = result.custom;
     const count = matches.length + customMatches.length;
     const total = manifest.motions.length + drafts.length;
-    libraryCountEl.textContent = count === total ? String(total) : `${count}/${total}`;
+    libraryCountEl.textContent = batch || count === total ? String(count) : `${count}/${total}`;
 
     document.getElementById("show-matches")!.textContent = count === 1 ? "Show 1 exercise" : `Show ${count} exercises`;
     const focus = document.activeElement;
@@ -1186,6 +1189,7 @@ async function init(): Promise<void> {
     movementOptions.hidden = studioMode || viewer.isDraftMode();
     studio?.setActive(studioMode);
     if (studioMode) {
+      reviews?.endBatch();
       reviews?.setMotion(null);
       viewer.pause();
     }
@@ -1204,14 +1208,15 @@ async function init(): Promise<void> {
   }
 
   // Keep the previous model, title and review draft together until its replacement is ready.
-  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment }: {
-    studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment;
+  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment, onLoaded }: {
+    studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment; onLoaded?: () => void;
   } = {}): Promise<void> {
     learn.close(!studioMode);
     closeLibraryDrawer();
     const seq = ++selectMotionSeq;
     const stale = () => seq !== selectMotionSeq;
     showWorkspace(studioMode);
+    reviews?.setLoading(true);
     showLoadStatus(`Loading ${entry.name}…`);
     try {
       if (studioMode) {
@@ -1243,6 +1248,7 @@ async function init(): Promise<void> {
           if (moment.view) viewer.restoreCameraView(moment.view, true);
         }
         learn.motionLoaded();
+        onLoaded?.();
         if (reviews) reviews.setMotion(loaded);
         else renderLibrary();
       }
@@ -1256,7 +1262,9 @@ async function init(): Promise<void> {
         activeMotionTitle.textContent = "No exercise loaded";
         cuePhase.textContent = "";
       }
-      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera, moment }));
+      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera, moment, onLoaded }));
+    } finally {
+      if (!stale()) reviews?.setLoading(false);
     }
   }
 
@@ -1266,6 +1274,7 @@ async function init(): Promise<void> {
     showLoadStatus();
     const seq = ++selectMotionSeq;
     showWorkspace(true);
+    reviews?.setLoading(false);
     try {
       const s = await ensureStudio();
       if (seq !== selectMotionSeq) return;
@@ -1285,7 +1294,10 @@ async function init(): Promise<void> {
     if (entry) void selectMotion(entry, { studioMode, preserveCamera: true });
   }
 
-  modeViewBtn.addEventListener("click", () => setWorkspaceMode(false));
+  modeViewBtn.addEventListener("click", () => {
+    reviews?.endBatch();
+    setWorkspaceMode(false);
+  });
   modeStudioBtn.addEventListener("click", () => setWorkspaceMode(true));
 
   // Preset dropdown & JSON Import
@@ -1377,6 +1389,11 @@ async function init(): Promise<void> {
       ev.preventDefault();
       toggleShortcutsPopover(false);
       reviews.begin();
+      return;
+    }
+    if (!ev.repeat && !ev.shiftKey && reviews?.batch && reviews.shortcut(ev.key.toLowerCase())) {
+      ev.preventDefault();
+      toggleShortcutsPopover(false);
       return;
     }
     if (ev.key === "?") {
