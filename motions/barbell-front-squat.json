@@ -17,11 +17,26 @@
     "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
     "secondary": ["erector_spinae", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Lift more weight while staying upright over your feet.",
+    "why": "The bar sits in front of you, so if your chest drops, the bar goes with it. You have to sit down between your feet and stay tall. That only works if your hips still bend well, which is why this comes last.",
+    "setup": "Use a rack. Set the bar on the front of your shoulders, close to your neck. Curl your fingers loosely under it and lift your elbows. Stand with your feet about shoulder-width apart.",
+    "watch_for": [
+      "Your elbows stay up and the bar stays on your shoulders.",
+      "The bar travels straight up and down over the middle of your foot.",
+      "Your whole foot stays down."
+    ],
+    "off_goal": "If you want your hips to do most of the lifting, a back squat or a deadlift is a better choice. This one asks more of the front of your thighs and your upper back.",
+    "next_step": "From here, let your goal decide. Stay with this to build your thighs and upper back, or move to a back squat or deadlift to load your hips more.",
+    "deeper": "This squat needs a lot of bend at your ankles. If your heels lift or your elbows drop, check your ankles and upper back before you blame your legs. Raising your heels on small plates is a fair way to keep training while you work on it.",
+    "support": "Practice with your arms crossed and your hands on your shoulders before you add a bar."
+  },
   "keyframes": [
     {
       "t": 0.0,
       "label": "Front rack",
-      "cue": "Rest the bar on the front of the shoulders. Let the fingers curl loosely under it.",
+      "cue": "Elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -78,8 +93,8 @@
     },
     {
       "t": 0.5,
-      "label": "Descend",
-      "cue": "Keep the elbows forward and the heels down as both knees bend.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -136,8 +151,8 @@
     },
     {
       "t": 0.633333,
-      "label": "Descend",
-      "cue": "Keep the elbows forward and the heels down as both knees bend.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -194,8 +209,8 @@
     },
     {
       "t": 0.766667,
-      "label": "Descend",
-      "cue": "Keep the elbows forward and the heels down as both knees bend.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -252,8 +267,8 @@
     },
     {
       "t": 0.9,
-      "label": "Descend",
-      "cue": "Keep the elbows forward and the heels down as both knees bend.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -310,8 +325,8 @@
     },
     {
       "t": 1.033333,
-      "label": "Descend",
-      "cue": "Keep the elbows forward and the heels down as both knees bend.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -368,8 +383,8 @@
     },
     {
       "t": 1.166667,
-      "label": "Descend",
-      "cue": "Keep the elbows forward and the heels down as both knees bend.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -426,8 +441,8 @@
     },
     {
       "t": 1.3,
-      "label": "Lower the hips",
-      "cue": "Let the knees track over the toes as the hips settle between the feet.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -484,8 +499,8 @@
     },
     {
       "t": 1.433333,
-      "label": "Lower the hips",
-      "cue": "Let the knees track over the toes as the hips settle between the feet.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -542,8 +557,8 @@
     },
     {
       "t": 1.566667,
-      "label": "Lower the hips",
-      "cue": "Let the knees track over the toes as the hips settle between the feet.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -600,8 +615,8 @@
     },
     {
       "t": 1.7,
-      "label": "Lower the hips",
-      "cue": "Let the knees track over the toes as the hips settle between the feet.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -658,8 +673,8 @@
     },
     {
       "t": 1.833333,
-      "label": "Lower the hips",
-      "cue": "Let the knees track over the toes as the hips settle between the feet.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -716,8 +731,8 @@
     },
     {
       "t": 1.966667,
-      "label": "Lower the hips",
-      "cue": "Let the knees track over the toes as the hips settle between the feet.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -774,8 +789,8 @@
     },
     {
       "t": 2.1,
-      "label": "Bottom",
-      "cue": "Stay tall through the chest with the bar supported on both shoulders.",
+      "label": "Bottom hold",
+      "cue": "Pause.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -832,8 +847,8 @@
     },
     {
       "t": 2.433333,
-      "label": "Rise",
-      "cue": "Drive through both feet and keep the elbows pointing forward.",
+      "label": "Stand",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -890,8 +905,8 @@
     },
     {
       "t": 2.566667,
-      "label": "Rise",
-      "cue": "Drive through both feet and keep the elbows pointing forward.",
+      "label": "Stand",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -948,8 +963,8 @@
     },
     {
       "t": 2.7,
-      "label": "Rise",
-      "cue": "Drive through both feet and keep the elbows pointing forward.",
+      "label": "Stand",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1006,8 +1021,8 @@
     },
     {
       "t": 2.833333,
-      "label": "Rise",
-      "cue": "Drive through both feet and keep the elbows pointing forward.",
+      "label": "Stand",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1064,8 +1079,8 @@
     },
     {
       "t": 2.966667,
-      "label": "Rise",
-      "cue": "Drive through both feet and keep the elbows pointing forward.",
+      "label": "Stand",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1122,8 +1137,8 @@
     },
     {
       "t": 3.1,
-      "label": "Rise",
-      "cue": "Drive through both feet and keep the elbows pointing forward.",
+      "label": "Stand",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1180,8 +1195,8 @@
     },
     {
       "t": 3.233333,
-      "label": "Rise",
-      "cue": "Drive through both feet and keep the elbows pointing forward.",
+      "label": "Stand",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1238,8 +1253,8 @@
     },
     {
       "t": 3.366667,
-      "label": "Rise",
-      "cue": "Drive through both feet and keep the elbows pointing forward.",
+      "label": "Stand",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1297,7 +1312,7 @@
     {
       "t": 3.5,
       "label": "Stand",
-      "cue": "Extend the knees and hips with the bar level.",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1355,7 +1370,7 @@
     {
       "t": 3.633333,
       "label": "Stand",
-      "cue": "Extend the knees and hips with the bar level.",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1413,7 +1428,7 @@
     {
       "t": 3.766667,
       "label": "Stand",
-      "cue": "Extend the knees and hips with the bar level.",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1471,7 +1486,7 @@
     {
       "t": 3.9,
       "label": "Stand",
-      "cue": "Extend the knees and hips with the bar level.",
+      "cue": "Keep your elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1528,8 +1543,8 @@
     },
     {
       "t": 4.033333,
-      "label": "Reset",
-      "cue": "Finish upright with the bar still in the front rack.",
+      "label": "Front rack",
+      "cue": "Elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,
@@ -1586,8 +1601,8 @@
     },
     {
       "t": 4.533333,
-      "label": "Reset",
-      "cue": "Finish upright with the bar still in the front rack.",
+      "label": "Front rack",
+      "cue": "Elbows up.",
       "easing": "linear",
       "dofs": {
         "scapula_protraction_L": 23,

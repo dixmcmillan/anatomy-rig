@@ -250,10 +250,19 @@ export interface TeachingMistake {
 export interface MotionTeaching {
   status: "draft" | "reviewed";
   reviewed_hash?: string;
+  /** What the exercise is for. */
+  goal?: string;
+  /** Why the movement is done this way to reach the goal. */
+  why?: string;
   setup?: string;
+  /** Signs that the movement serves its goal. */
   watch_for?: string[];
+  /** A sound way to move that trains something else. */
+  off_goal?: string;
   mistakes?: TeachingMistake[];
   other_side?: string;
+  next_step?: string;
+  deeper?: string;
   support?: string;
   substitutes?: string[];
 }
@@ -526,11 +535,14 @@ function validateMuscleActivation(
 export function teachingHash(
   teaching: MotionTeaching, description: string, steps: ReadonlyArray<{ label?: string; cue?: string }>
 ): string {
-  const { mistakes, other_side, setup, substitutes, support, watch_for } = teaching;
+  const { deeper, goal, mistakes, next_step, off_goal, other_side, setup, substitutes, support, watch_for, why } = teaching;
   const text = JSON.stringify([
     description,
     steps.map((step) => [step.label ?? "", step.cue ?? ""]),
-    { mistakes: mistakes?.map(({ fix, mistake }) => ({ fix, mistake })), other_side, setup, substitutes, support, watch_for },
+    {
+      deeper, goal, mistakes: mistakes?.map(({ fix, mistake }) => ({ fix, mistake })), next_step, off_goal, other_side,
+      setup, substitutes, support, watch_for, why,
+    },
   ]);
   let crc = 0xffffffff;
   for (const byte of new TextEncoder().encode(text)) {
@@ -540,7 +552,8 @@ export function teachingHash(
   return ((crc ^ 0xffffffff) >>> 0).toString(16).padStart(8, "0");
 }
 
-const TEACHING_KEYS = ["status", "reviewed_hash", "setup", "watch_for", "mistakes", "other_side", "support", "substitutes"];
+const TEACHING_TEXT_KEYS = ["goal", "why", "setup", "off_goal", "other_side", "next_step", "deeper", "support"] as const;
+const TEACHING_KEYS: string[] = ["status", "reviewed_hash", ...TEACHING_TEXT_KEYS, "watch_for", "mistakes", "substitutes"];
 
 /** `strict` rejects unknown keys while authoring. Published viewers ignore them so later fields stay compatible. */
 export function validateTeaching(raw: unknown, ctx: string, errors: string[], strict = false): raw is MotionTeaching {
@@ -558,7 +571,7 @@ export function validateTeaching(raw: unknown, ctx: string, errors: string[], st
   if (raw.status === "draft" && raw.reviewed_hash !== undefined) {
     errors.push(`${ctx}.reviewed_hash: must be absent from a draft`);
   }
-  for (const key of ["setup", "other_side", "support"] as const) {
+  for (const key of TEACHING_TEXT_KEYS) {
     if (raw[key] !== undefined && !isNonEmptyString(raw[key])) {
       errors.push(`${ctx}.${key}: must be a non-empty string`);
     }

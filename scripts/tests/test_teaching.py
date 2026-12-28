@@ -15,10 +15,15 @@ RIG = json.loads(validate.RIG_SCHEMA_PATH.read_text(encoding="utf-8"))
 SCHEMA = json.loads((validate.ROOT / "schemas" / "motion-schema.json").read_text(encoding="utf-8"))
 TEACHING = {
     "status": "draft",
+    "goal": "Learn to bend the elbow alone.",
+    "why": "The arm works when the body stays still.",
     "setup": "Stand with a weight in each hand.",
     "watch_for": ["The elbows stay beside the ribs."],
     "mistakes": [{"mistake": "The body swings.", "fix": "Use a lighter weight."}],
+    "off_goal": "Swinging trains a different lift.",
     "other_side": "Repeat with the left arm.",
+    "next_step": "Use more weight.",
+    "deeper": "The biceps also turns the palm up.",
     "support": "Sit on a chair.",
     "substitutes": ["Two full water bottles"],
 }

@@ -1,0 +1,186 @@
+{
+  "id": "wall-reach-hip-hinge",
+  "name": "Wall-Reach Hip Hinge",
+  "description": "Stand facing away from a wall. Send your hips back until they tap it, then stand up tall.",
+  "fps": 30,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "hip_L",
+      "mode": "palm",
+      "offset_m": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "effector": "hand_R",
+      "target": "hip_R",
+      "mode": "palm",
+      "offset_m": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        0,
+        0.2768,
+        0
+      ],
+      "size_m": [
+        1.24,
+        0.06,
+        1.94
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bodyweight", "wall"],
+  "focus": ["hip", "posterior_chain"],
+  "difficulty": "foundational",
+  "tags": ["hip-hinge", "squat-foundation", "bilateral", "self-pins"],
+  "prop": "none",
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L", "hamstrings_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+    "secondary": ["erector_spinae", "abdominals"]
+  },
+  "teaching": {
+    "status": "draft",
+    "goal": "Learn to send your hips back while your shins stay upright.",
+    "why": "It's hard to know where your hips are when you can't see them. The wall gives them something to find. If your hips reach it, they went back. If your knees slide forward instead, they won't get there.",
+    "setup": "Face away from a wall with your heels about a hand's length from it. Set your feet hip-width apart, soften your knees and rest your hands on your hips.",
+    "watch_for": [
+      "Your hips tap the wall lightly.",
+      "You feel your hamstrings load on the way back.",
+      "Your weight stays over the middle of your foot, so you'd still be standing if the wall weren't there."
+    ],
+    "off_goal": "If you bend your knees a lot and slide down, you're doing more of a wall squat. That's useful for the front of your thighs. It just won't teach you to reach back.",
+    "next_step": "Step a little farther from the wall and find it again. Then try the same reach to a bench.",
+    "deeper": "Your hamstrings run from the bottom of your pelvis to just below your knees. A small bend in your knees gives them some slack, so your pelvis is free to tip forward. When they run out of length, your low back starts to round to get you farther. That's a good place to stop and come back up.",
+    "support": "Hold the back of a sturdy chair in front of you."
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach back",
+      "cue": "Send your hips back to find the wall.",
+      "best_view": "side_right",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_external_rotation_L": 5,
+        "hip_external_rotation_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 64,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Tap",
+      "cue": "Tap it. Don't lean.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 56,
+        "hip_flexion_L": 77,
+        "hip_flexion_R": 77,
+        "knee_flexion_L": 22,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_external_rotation_L": 5,
+        "hip_external_rotation_R": 5,
+        "neck_flexion": -20,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 64,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Stand",
+      "cue": "Push your feet down and bring your hips forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 56,
+        "hip_flexion_L": 77,
+        "hip_flexion_R": 77,
+        "knee_flexion_L": 22,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_L": 1,
+        "ankle_dorsiflexion_R": 1,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_external_rotation_L": 5,
+        "hip_external_rotation_R": 5,
+        "neck_flexion": -20,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 64,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Reach back",
+      "cue": "Send your hips back to find the wall.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 4,
+        "knee_flexion_R": 4,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_external_rotation_L": 5,
+        "hip_external_rotation_R": 5,
+        "shoulder_abduction_L": 24,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_L": 64,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "hamstrings_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["erector_spinae", "abdominals"]
+      }
+    }
+  ]
+}

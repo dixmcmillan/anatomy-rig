@@ -37,11 +37,26 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Feel what it means to move from your hips.",
+    "why": "Kneeling takes your feet and ankles out of it, so there's less to think about. Your hips go back, your chest tips forward, and that's the whole movement. It's a good first step if hinging on your feet feels confusing.",
+    "setup": "Kneel on something soft with your knees about hip-width apart. Come up tall, with your hips over your knees.",
+    "watch_for": [
+      "Your hips travel back toward your heels as your chest tips forward.",
+      "Your low back keeps the same shape the whole way.",
+      "You feel your glutes bring you back up."
+    ],
+    "off_goal": "If you round forward and your hips stay where they are, your spine is doing the moving. That's a fine movement for your back. It just isn't a hinge.",
+    "next_step": "Once this feels natural, stand up and reach your hips back to a wall.",
+    "deeper": "Your hips are where your thighs meet your pelvis. When you hinge, your pelvis tips forward over your thighs and your spine goes along for the ride. A lot of people have only ever bent from the low back, so moving the pelvis on its own can feel strange at first.",
+    "support": "Rest your hands on the seat of a sturdy chair in front of you."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Hinge",
-      "cue": "Fold at the hips and send the pelvis toward the heels.",
+      "label": "Hips back",
+      "cue": "Send your hips back toward your heels.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -67,12 +82,13 @@
           "hamstrings_R",
           "abdominals"
         ]
-      }
+      },
+      "best_view": "side_right"
     },
     {
       "t": 3,
-      "label": "Extend",
-      "cue": "Press the shins down and extend the hips.",
+      "label": "Come up",
+      "cue": "Squeeze your glutes to come back up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -111,8 +127,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Start tall on both knees.",
+      "label": "Hips back",
+      "cue": "Send your hips back toward your heels.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

@@ -293,8 +293,11 @@
           "pattern": "^[0-9a-f]{8}$",
           "description": "Written by scripts/validate.py --mark-reviewed. Covers this object, the description and every label and cue."
         },
+        "goal": { "type": "string", "pattern": "\\S", "description": "What the exercise is for, in one sentence." },
+        "why": { "type": "string", "pattern": "\\S", "description": "Why the movement is done this way to reach the goal." },
         "setup": { "type": "string", "pattern": "\\S", "description": "How to get into the starting position." },
-        "watch_for": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "What a learner can see or feel when it goes well." },
+        "watch_for": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "What a learner can see or feel when the movement serves its goal." },
+        "off_goal": { "type": "string", "pattern": "\\S", "description": "A sound way to move that trains something other than the goal." },
         "mistakes": {
           "type": "array",
           "items": {
@@ -308,6 +311,8 @@
           }
         },
         "other_side": { "type": "string", "pattern": "\\S", "description": "How to repeat on the other side. Omit when both sides already work." },
+        "next_step": { "type": "string", "pattern": "\\S", "description": "What to try once the goal is met." },
+        "deeper": { "type": "string", "pattern": "\\S", "description": "Optional background for learners who want more." },
         "support": { "type": "string", "pattern": "\\S", "description": "A way to add support or steady the balance." },
         "substitutes": { "type": "array", "items": { "type": "string", "pattern": "\\S" }, "description": "Household items that can replace the equipment." }
       },

@@ -198,7 +198,8 @@ VALID_PROPS = {"none", "barbell", "trx", "landmine"}
 VALID_EASINGS = {"smooth", "linear", "ease_in", "ease_out"}
 VALID_VIEWS = ("three_quarter", "front", "side_right", "side_left", "back", "top")
 VALID_TEACHING_KEYS = {
-    "status", "reviewed_hash", "setup", "watch_for", "mistakes", "other_side", "support", "substitutes",
+    "status", "reviewed_hash", "goal", "why", "setup", "watch_for", "off_goal", "mistakes", "other_side", "next_step",
+    "deeper", "support", "substitutes",
 }
 SLUG_RE = re.compile(r"^[a-z0-9-]+$")
 
@@ -744,7 +745,7 @@ def check_teaching(teaching: object, label: str) -> list[str]:
         errors.append(f"{ctx}: status must be 'draft' or 'reviewed' (got {status!r})")
     if status == "draft" and "reviewed_hash" in teaching:
         errors.append(f"{ctx}: a draft must not have a reviewed_hash")
-    for key in ("setup", "other_side", "support"):
+    for key in ("goal", "why", "setup", "off_goal", "other_side", "next_step", "deeper", "support"):
         if key in teaching and not is_text(teaching[key]):
             errors.append(f"{ctx}: '{key}' must be a non-empty string")
     for key in ("watch_for", "substitutes"):

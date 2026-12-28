@@ -50,6 +50,12 @@ progress("low-two-foot-jump-to-stick", "squat-jump-to-stick", "Pause in a deeper
 progress("low-two-foot-jump-to-stick", "low-pogo-hops", "Rebound on both forefeet after each low hop.", "Land once and hold the bent-knee position.");
 progress("high-knee-march", "a-skip", "Add a forward hop and swing the opposite arm as each knee rises.", "Keep one foot down and pause at the top of each knee lift.");
 progress("mini-squat", "single-leg-mini-squat", "Keep the shallow range and balance on one leg.", "Use two legs for the shallow squat.");
+progress("tall-kneeling-hip-hinge", "wall-reach-hip-hinge", "Stand up and reach your hips back to a wall.", "Kneel so only your hips have to move.");
+progress("wall-reach-hip-hinge", "bench-sit-to-stand", "Reach back and down to a seat.", "Practice reaching back without lowering.");
+progress("bench-sit-to-stand", "hip-led-squat", "Take the seat away and keep reaching back.", "Give your hips a seat to reach for.");
+progress("hip-led-squat", "bodyweight-squat", "Let your chest come up and your knees travel forward.", "Tip your chest forward and keep your shins closer to upright.");
+progress("bodyweight-squat", "kettlebell-goblet-squat", "Hold a kettlebell at your chest and press out into a band.", "Put down the weight and take off the band.");
+progress("kettlebell-goblet-squat", "barbell-front-squat", "Move the weight to a barbell on the front of your shoulders.", "Hold a lighter weight at your chest.");
 progress("bodyweight-squat", "goblet-box-squat", "Add a weight at the chest and a box for depth.", "Remove the load and the box.");
 progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on one side of the chest.", "Remove the offset load.");
 progress("adductor-twist-squat", "banded-twist-squat", "Add outward band tension during the turn.", "Take off the band.");
@@ -453,7 +459,7 @@ alternatives("Bridges with a band", "balance-platform-band-bridge", "banded-glut
 alternatives("Bridges with a march", "bench-bridge-march", "bridge-march", "elevated-bridge-march", "hip-flexion-twist-bridge");
 alternatives("Hip extension", "banded-single-leg-carry-hip-thrust", "glute-bridge", "single-hip-step-bridge", "sumo-wall-sit-hip-thrust", "wall-bridge");
 alternatives("Heel-supported bridges", "hamstring-bridge-walkout", "long-lever-heel-bridge", "single-leg-heel-dig-bridge");
-alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-box-squat", "kettlebell-goblet-squat", "mid-range-squat-isometric", "mini-squat", "offset-dumbbell-front-squat", "padded-bar-box-squat", "slant-board-squat", "slow-eccentric-squat", "spanish-squat", "stability-ball-hover-squat", "suspension-horse-squat", "suspension-hover-squat", "wall-squat");
+alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-box-squat", "hip-led-squat", "kettlebell-goblet-squat", "mid-range-squat-isometric", "mini-squat", "offset-dumbbell-front-squat", "padded-bar-box-squat", "slant-board-squat", "slow-eccentric-squat", "spanish-squat", "stability-ball-hover-squat", "suspension-horse-squat", "suspension-hover-squat", "wall-squat");
 alternatives("Lateral squat", "adductor-twist-squat", "banded-twist-squat", "cossack-squat-flow", "lateral-kickstand-squat", "side-step-squat");
 alternatives("Single-leg knee control", "balancing-hip-dip", "forward-step-down", "loaded-eccentric-step-down", "single-leg-mini-squat");
 alternatives("Lunge with a slider", "braced-slider-lunge-head-turn", "wall-slider-hamstring-lunge");

@@ -132,6 +132,8 @@ test("strength searches distinguish the step, bench and two-dumbbell variations"
     ["reverse lunge", "reverse-lunge"],
     ["step-back lunge", "reverse-lunge"],
     ["hip hinge reverse lunge", "hip-hinge-reverse-lunge"],
+    ["hip-led squat", "hip-led-squat"],
+    ["wall hip hinge", "wall-reach-hip-hinge"],
     ["hip thrust", "hip-thrust"],
     ["bilateral hip thrust", "hip-thrust"],
     ["dumbbell bench press", "dumbbell-bench-press"],

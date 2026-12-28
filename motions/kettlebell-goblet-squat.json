@@ -1,7 +1,7 @@
 {
   "id": "kettlebell-goblet-squat",
   "name": "Kettlebell Goblet Squat (Banded)",
-  "description": "Upright anterior-loaded squat holding a kettlebell by the horns at the chest while driving both knees outward against a distal thigh band.",
+  "description": "Hold a kettlebell at your chest with a band around your thighs. Sit down between your feet, then stand up tall.",
   "fps": 30,
   "duration_s": 4.2,
   "loop": true,
@@ -26,11 +26,30 @@
     "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
     "secondary": ["abdominals", "erector_spinae", "biceps_L", "biceps_R", "calves_L", "calves_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Keep your hips working while you carry some weight.",
+    "why": "A weight in front of you balances your hips as they go back, so it's easier to sit deeper and stay tall. It also shows whether your hips still do their part once there's something to lift.",
+    "setup": "Place the band just above your knees. Hold the kettlebell by the sides of its handle, close to your chest. Set your feet a little wider than your hips.",
+    "watch_for": [
+      "The weight stays close to your chest.",
+      "Your knees press gently out into the band and follow your toes.",
+      "Your whole foot stays down."
+    ],
+    "off_goal": "If your arms and upper back tire before your legs do, the weight is training how well you can hold it. That's worth training too, but go lighter if the squat is the point today.",
+    "next_step": "When the weight gets too heavy to hold before it gets too heavy to squat, move it to a barbell on the front of your shoulders.",
+    "deeper": "The band gives your knees something to push against, which asks more of the muscles on the outside of your hips. Think of it as a reminder. Once your knees follow your toes without it, you can take it off.",
+    "support": "Take off the band, or start without the weight.",
+    "substitutes": [
+      "A dumbbell held upright at your chest",
+      "A full water jug held close to your chest"
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Goblet Rack Stance",
-      "cue": "Pin elbows tightly below the kettlebell horns with slight outward tension against the band.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,
@@ -57,72 +76,28 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"],
-        "secondary": ["biceps_L", "biceps_R", "erector_spinae"]
-      }
-    },
-    {
-      "t": 1.65,
-      "label": "Deep Banded Bottom",
-      "cue": "Pull hips between your heels while pushing knees out into the band and keeping chest upright behind the bell.",
-      "easing": "ease_in",
-      "dofs": {
-        "pelvis_anterior_tilt": 18,
-        "lumbar_flexion": 4,
-        "thoracic_flexion": 2,
-        "neck_flexion": -14,
-        "hip_flexion_L": 114,
-        "hip_flexion_R": 114,
-        "hip_abduction_L": 16,
-        "hip_abduction_R": 16,
-        "hip_external_rotation_L": 14,
-        "hip_external_rotation_R": 14,
-        "knee_flexion_L": 116,
-        "knee_flexion_R": 116,
-        "ankle_dorsiflexion_L": 28,
-        "ankle_dorsiflexion_R": 28,
-        "clavicle_protraction_L": 6,
-        "clavicle_protraction_R": 6,
-        "scapula_protraction_L": 8,
-        "scapula_protraction_R": 8,
-        "shoulder_flexion_L": 38,
-        "shoulder_flexion_R": 38,
-        "shoulder_abduction_L": -10,
-        "shoulder_abduction_R": -10,
-        "shoulder_external_rotation_L": -30,
-        "shoulder_external_rotation_R": -30,
-        "elbow_flexion_L": 108,
-        "elbow_flexion_R": 108,
-        "forearm_pronation_L": 8,
-        "forearm_pronation_R": 8,
-        "hand_grip_L": 78,
-        "hand_grip_R": 78
-      },
-      "active_muscles": {
         "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
         "secondary": ["abdominals", "erector_spinae", "biceps_L", "biceps_R", "calves_L", "calves_R"]
       }
     },
     {
-      "t": 2.3,
-      "label": "Bottom Pause",
-      "cue": "Own the bottom position against the thigh band with flat feet and packed lats.",
-      "easing": "smooth",
+      "t": 1.65,
+      "label": "Bottom hold",
+      "cue": "Stay tall.",
+      "easing": "ease_in",
       "dofs": {
-        "pelvis_anterior_tilt": 18,
-        "lumbar_flexion": 4,
-        "thoracic_flexion": 2,
+        "pelvis_anterior_tilt": 26,
         "neck_flexion": -14,
-        "hip_flexion_L": 114,
-        "hip_flexion_R": 114,
+        "hip_flexion_L": 104,
+        "hip_flexion_R": 104,
         "hip_abduction_L": 16,
         "hip_abduction_R": 16,
         "hip_external_rotation_L": 14,
         "hip_external_rotation_R": 14,
-        "knee_flexion_L": 116,
-        "knee_flexion_R": 116,
-        "ankle_dorsiflexion_L": 28,
-        "ankle_dorsiflexion_R": 28,
+        "knee_flexion_L": 114,
+        "knee_flexion_R": 114,
+        "ankle_dorsiflexion_L": 36,
+        "ankle_dorsiflexion_R": 36,
         "clavicle_protraction_L": 6,
         "clavicle_protraction_R": 6,
         "scapula_protraction_L": 8,
@@ -146,9 +121,49 @@
       }
     },
     {
+      "t": 2.3,
+      "label": "Stand",
+      "cue": "Push through your whole foot.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 26,
+        "neck_flexion": -14,
+        "hip_flexion_L": 104,
+        "hip_flexion_R": 104,
+        "hip_abduction_L": 16,
+        "hip_abduction_R": 16,
+        "hip_external_rotation_L": 14,
+        "hip_external_rotation_R": 14,
+        "knee_flexion_L": 114,
+        "knee_flexion_R": 114,
+        "ankle_dorsiflexion_L": 36,
+        "ankle_dorsiflexion_R": 36,
+        "clavicle_protraction_L": 6,
+        "clavicle_protraction_R": 6,
+        "scapula_protraction_L": 8,
+        "scapula_protraction_R": 8,
+        "shoulder_flexion_L": 38,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_L": -10,
+        "shoulder_abduction_R": -10,
+        "shoulder_external_rotation_L": -30,
+        "shoulder_external_rotation_R": -30,
+        "elbow_flexion_L": 108,
+        "elbow_flexion_R": 108,
+        "forearm_pronation_L": 8,
+        "forearm_pronation_R": 8,
+        "hand_grip_L": 78,
+        "hand_grip_R": 78
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["abdominals", "erector_spinae", "biceps_L", "biceps_R", "calves_L", "calves_R"]
+      }
+    },
+    {
       "t": 4.2,
-      "label": "Full Lockout",
-      "cue": "Drive evenly through both feet to stand tall with glutes and abs engaged.",
+      "label": "Lower",
+      "cue": "Sit down between your feet.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 10,
@@ -175,8 +190,8 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["abdominals", "erector_spinae", "biceps_L", "biceps_R", "calves_L", "calves_R"]
       }
     }
   ]
