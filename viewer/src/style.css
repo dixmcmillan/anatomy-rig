@@ -655,16 +655,26 @@ body {
   clip-path: inset(50%);
 }
 
-/* Learn takes the space of the captions and playback bar. The model keeps one size across the steps. */
-#app[data-learn] :is(.cue-card, .movement-options),
-#app[data-learn="text"] .playback-bar,
-#app[data-learn="step"] .playback-bar > :not(.speed-group) {
+/* Learn puts the lesson beside the model, or below it when there is no room for two columns. */
+#app[data-learn] :is(.cue-card, .movement-options, .sidebar),
+#app[data-learn]:not([data-learn="step"]) .playback-bar,
+#app[data-learn] .playback-bar > :not(.speed-group, #learn-replay),
+#app:not([data-learn]) #learn-close-top {
   display: none;
 }
 
+#app[data-learn] .workspace { grid-template-columns: minmax(0, 1fr); }
+#app[data-learn] .workspace:not(.library-collapsed) { grid-template-columns: 272px minmax(0, 1fr); }
+
+/* The model keeps nearly one size across the pages. */
 #app[data-learn] .canvas-host {
-  flex: 0 0 45%;
+  flex: 0 0 37%;
   min-height: 180px;
+}
+
+#app[data-learn] .playback-bar {
+  justify-content: center;
+  padding: 8px 12px;
 }
 
 .learn-panel:not([hidden]) {
@@ -672,59 +682,106 @@ body {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
   overflow: auto;
-  padding: 10px 16px 0;
+  padding: 0 16px;
   background: var(--panel);
   border-top: 1px solid var(--panel-border);
-  font-size: 1.125rem;
-  line-height: 1.45;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .learn-panel > * { flex: none; }
 .learn-panel :is(h2, h3, p, ul, ol) { margin: 0; }
-.learn-panel :is(h2, h3) { font-size: inherit; color: #fff; }
-
-.learn-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
 
 .learn-panel .btn,
+#learn-replay,
+#learn-close-top,
 #app[data-learn] .speed-group .btn {
   min-width: 44px;
   min-height: 44px;
-  font-size: 1.125rem;
+  font-size: 1rem;
   overflow-wrap: normal;
 }
 
-#app[data-learn] .speed-group .btn { flex-basis: auto; }
-#learn-close { flex: none; }
+#app[data-learn] .speed-group {
+  justify-content: center;
+  width: auto;
+  margin: 0;
+}
 
-.learn-draft { color: #ffd493; }
+#app[data-learn] .speed-group .btn { flex: 0 1 auto; }
 
-#learn-panel .learn-body { flex: 1 0 auto; }
-.learn-body h3 { margin-top: 10px; }
-.learn-body details { margin-top: 10px; }
-.learn-body summary {
-  min-height: 44px;
-  align-content: center;
-  font-weight: 700;
+/* Keep blue fill for the one button that moves the lesson on. */
+#app[data-learn] .speed-group .btn.active,
+.learn-steps [aria-current] {
+  background: #2b3d58;
+  border-color: var(--accent);
   color: #fff;
+}
+
+.learn-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 12px 4px;
+}
+
+.learn-head strong {
+  color: #fff;
+  line-height: 1.3;
+}
+
+.learn-head strong:has(+ [hidden]) { grid-row: 1 / 3; }
+
+.learn-draft {
+  grid-column: 1;
+  color: #f0c98f;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+#learn-close {
+  grid-area: 1 / 2 / 3;
+}
+
+.learn-parts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -16px;
+  padding-inline: 8px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.learn-parts button {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: #a9b5c9;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
-.learn-body ul { padding-left: 1.2em; }
-.learn-body p + p,
-.learn-body li + li { margin-top: 6px; }
 
-.learn-steps {
+.learn-parts button[hidden] { display: none; }
+.learn-parts button:hover { color: #fff; }
+.learn-parts button:focus-visible { outline-offset: -4px; }
+
+.learn-parts [aria-current] {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.learn-steps:not([hidden]) {
   position: relative;
   display: flex;
-  gap: 6px;
-  padding: 3px;
+  gap: 8px;
+  margin-inline: -3px;
+  padding: 12px 3px 3px;
   overflow-x: auto;
   scrollbar-width: thin;
   list-style: none;
@@ -732,33 +789,226 @@ body {
 
 .learn-steps .btn { white-space: nowrap; }
 
+/* The heading names the page. On Goal and Finish the text below it carries the weight. */
+#learn-heading {
+  margin-top: 14px;
+  color: #fff;
+  font-size: 1.6875rem;
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+}
+
+#app:is([data-learn="goal"], [data-learn="finish"]) #learn-heading,
+.learn-count {
+  display: block;
+  color: #8fbefa;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+#learn-heading:focus-visible { outline-offset: 4px; }
+
+.learn-panel h3 {
+  color: #a9b5c9;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.learn-panel .learn-body { flex: 1 0 auto; }
+.learn-body > * + * { margin-top: 16px; }
+.learn-body > .learn-lead + .learn-lead { margin-top: 8px; }
+
+.learn-lead {
+  color: #fff;
+  font-size: 1.125rem;
+}
+
+#learn-heading + .learn-body > .learn-lead:first-child { margin-top: 8px; }
+[data-learn="step"] .learn-lead { font-size: 1.3125rem; line-height: 1.35; }
+
+[data-learn="goal"] .learn-lead,
+.learn-track h3 {
+  color: #fff;
+  font-size: 1.6875rem;
+  font-weight: 700;
+  line-height: 1.17;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+[data-learn="goal"] #learn-heading + .learn-body > .learn-lead:first-child { margin-top: 2px; }
+
+[data-learn="setup"] .learn-lead + div {
+  padding-top: 16px;
+  border-top: 1px solid var(--panel-border);
+}
+
+.learn-body details { border-block: 1px solid var(--panel-border); }
+.learn-body details p { padding-bottom: 14px; }
+
+.learn-body summary {
+  min-height: 48px;
+  align-content: center;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.learn-body summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.learn-body ul { padding-left: 1.2em; }
+.learn-body li + li { margin-top: 10px; }
+.learn-fix { color: #c3cddb; }
+
+.learn-track h3 {
+  margin-bottom: 10px;
+  font-size: 1.4375rem;
+}
+
+.learn-track ul {
+  padding-left: 1.5em;
+  color: #fff;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.learn-track li { padding-left: 0.3em; }
+.learn-track li::marker {
+  content: "✓";
+  color: #8fbefa;
+  font-weight: 800;
+}
+
+.learn-ahead {
+  padding: 12px 16px 14px;
+  border-radius: 10px;
+  background: #1d2a3d;
+}
+
+.learn-ahead h3 { color: #8fbefa; }
+
+.learn-goal:not([hidden]) {
+  margin-top: 18px;
+  padding-block: 12px 16px;
+  border-top: 1px solid var(--panel-border);
+  color: #c3cddb;
+}
+
 .learn-controls {
   position: sticky;
   bottom: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  padding-block: 4px 10px;
+  gap: 10px;
+  padding-block: 12px;
   background: var(--panel);
   /* Fade text that continues below, so it is clear there is more to scroll. */
   box-shadow: 0 -10px 10px var(--panel);
 }
 
-.learn-controls .btn { flex: 1 1 5rem; }
+.learn-panel .learn-controls .btn {
+  min-height: 52px;
+  padding-inline: 20px;
+  font-size: 1.0625rem;
+}
+
+#learn-next { flex: 1 1 60%; }
+
+@media (min-width: 45rem) {
+  #app[data-learn] {
+    min-height: 0;
+  }
+
+  #app[data-learn] .stage-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(22rem, 34%, 32rem);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  #app[data-learn] .stage-wrap > * { grid-column: 1; }
+  #app[data-learn] .canvas-host { min-height: 0; }
+
+  #app[data-learn] .learn-panel {
+    grid-area: 1 / 2 / span 4;
+    padding-inline: 28px;
+    border-top: 0;
+    border-left: 1px solid var(--panel-border);
+    font-size: 1.125rem;
+  }
+
+  .learn-parts {
+    margin-inline: -28px;
+    padding-inline: 14px;
+  }
+
+  #learn-heading { margin-top: 26px; font-size: 2.25rem; }
+  .learn-steps:not([hidden]) { padding-top: 18px; }
+  .learn-lead { font-size: 1.25rem; }
+  [data-learn="step"] .learn-lead { font-size: 1.5rem; }
+  [data-learn="goal"] .learn-lead { font-size: 2.25rem; }
+  .learn-track h3 { font-size: 1.625rem; }
+  .learn-track ul { font-size: 1.25rem; }
+  .learn-body > * + * { margin-top: 22px; }
+
+  /* Beside the model, keep the buttons right under the text and the goal below them. */
+  .learn-panel .learn-body { flex-grow: 0; }
+  .learn-controls { margin-top: 14px; }
+  .learn-goal:not([hidden]) { order: 1; margin-top: 12px; }
+}
+
+@media (max-width: 960px) {
+  /* Only the movement, camera, props and Close, so the model and the lesson get the space. */
+  #app[data-learn] .topbar :is(#btn-toggle-library, .mode-switch, #review-mode, #btn-details, #active-motion-difficulty, .theme-switch, #btn-shortcuts),
+  .learn-head strong,
+  #learn-close {
+    display: none;
+  }
+
+  .learn-head { padding-block: 8px 0; }
+
+  #app[data-learn] .topbar {
+    padding: 6px 8px 6px 16px;
+  }
+
+  #app[data-learn] .topbar-left {
+    flex: 1 1 7rem;
+    width: auto;
+  }
+
+  #app[data-learn] .topbar-right {
+    flex: 0 1 auto;
+    width: auto;
+    padding: 0;
+    gap: 6px;
+  }
+
+  #app[data-learn] .active-motion-summary {
+    justify-content: start;
+    text-align: left;
+  }
+
+  #app[data-learn] .active-motion-title { font-size: 1rem; line-height: 1.2; }
+  #app[data-learn] .topbar .btn { min-height: 44px; }
+}
 
 @media (min-width: 961px) {
-  #app[data-learn] .canvas-host { flex-basis: 50%; }
+  #learn-close-top { display: none; }
 }
 
 /* With large text or a short window, scroll everything under a pinned model. */
-@media (max-height: 40rem) {
-  #app[data-learn] .stage-wrap { scroll-padding-top: max(45%, 180px); }
+@media (max-width: 44.99rem) and (max-height: 40rem) {
+  #app[data-learn] .stage-wrap { scroll-padding-top: max(37%, 180px); }
 
   #app[data-learn] .canvas-host {
     position: sticky;
     top: 0;
     z-index: 1;
-    flex-basis: 45%;
   }
 
   .learn-panel:not([hidden]) {
@@ -768,9 +1018,6 @@ body {
 
   .learn-controls { position: static; }
 }
-
-/* Setup and finish hold more text than a step. */
-#app[data-learn="text"] .canvas-host { flex-basis: 35%; }
 
 .cue-phase {
   display: block;
