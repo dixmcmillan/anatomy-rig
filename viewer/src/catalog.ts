@@ -220,6 +220,7 @@ export const catalog: Record<string, Classification> = {
   "kettlebell-goblet-squat": ["Knee", "Standing", "Squat", "Strength"],
   "kettlebell-swing": ["Hip", "Standing", "Hinge", "Strength"],
   "kettlebell-windmill": ["Hip", "Standing", "Hinge", "Stability", "Rotation"],
+  "kickstand-dumbbell-hinge": ["Hip", "Standing", "Hinge", "Strength"],
   "kickstand-hip-hinge": ["Hip", "Standing", "Hinge", "Balance"],
   "kickstand-kettlebell-deadlift": ["Hip", "Standing", "Hinge", "Strength"],
   "knee-tibial-rotation": ["Knee", "Standing", "Knee rotation", "Motor control"],

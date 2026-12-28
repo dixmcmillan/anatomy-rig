@@ -1,7 +1,7 @@
 {
   "id": "quadruped-hip-sweep",
   "name": "Quadruped Hip Adduction and Abduction",
-  "description": "A straight leg sweeps in and out from the hip behind a stable tabletop position.",
+  "description": "Start on both hands and one knee with the other leg long and its toes down. Lift the long leg to hip height, sweep it in across the midline, then out to the side. Keep it lifted between sweeps and hold the trunk still.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -11,191 +11,374 @@
   "focus": ["hip", "core"],
   "difficulty": "foundational",
   "tags": ["quadruped-hip-sweep"],
-  "recommended_views": ["back", "three_quarter", "side_right", "front"],
+  "recommended_views": ["side_right", "back", "three_quarter", "top"],
   "muscles": {
-    "primary": ["gluteus_medius_R"],
-    "secondary": ["gluteus_maximus_L", "abdominals"]
+    "primary": ["gluteus_medius_R", "gluteus_maximus_R"],
+    "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
   },
-  "duration_s": 6.4,
+  "duration_s": 16,
   "keyframes": [
     {
       "t": 0,
-      "label": "Tabletop",
-      "cue": "Set the hands under the shoulders and center the knees.",
+      "label": "Kickstand",
+      "cue": "One leg long behind.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
-        "neck_flexion": -24,
+        "neck_flexion": -10,
         "hip_flexion_L": 96,
-        "hip_flexion_R": 96,
         "knee_flexion_L": 96,
-        "knee_flexion_R": 107,
         "ankle_dorsiflexion_L": -35,
-        "ankle_dorsiflexion_R": -45,
         "hip_abduction_L": 6,
-        "hip_abduction_R": 6,
         "shoulder_flexion_L": 84,
         "shoulder_flexion_R": 84,
         "shoulder_abduction_L": 4,
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
-        "elbow_flexion_R": 12
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 24,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 14,
+        "toe_extension_R": 50
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R"],
-        "secondary": ["gluteus_maximus_L", "abdominals"]
+        "primary": [],
+        "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
       }
     },
     {
-      "t": 1.3,
-      "label": "Extend",
-      "cue": "Reach the right heel back to hip height.",
+      "t": 1.2,
+      "label": "Lift",
+      "cue": "Lift to hip height.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
-        "neck_flexion": -24,
+        "neck_flexion": -10,
         "hip_flexion_L": 96,
-        "hip_flexion_R": -6,
         "knee_flexion_L": 96,
-        "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -35,
-        "ankle_dorsiflexion_R": 3,
         "hip_abduction_L": 6,
-        "hip_abduction_R": 6,
         "shoulder_flexion_L": 84,
         "shoulder_flexion_R": 84,
         "shoulder_abduction_L": 4,
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
-        "elbow_flexion_R": 12
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 24,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 14,
+        "toe_extension_R": 50
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R"],
-        "secondary": ["gluteus_maximus_L", "abdominals"]
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
       }
     },
     {
-      "t": 2.5,
-      "label": "Abduct",
-      "cue": "Sweep the straight leg out to the right.",
+      "t": 2.6,
+      "label": "Sweep in",
+      "cue": "Sweep in past midline.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
-        "neck_flexion": -24,
+        "neck_flexion": -10,
         "hip_flexion_L": 96,
-        "hip_flexion_R": -6,
         "knee_flexion_L": 96,
-        "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -35,
-        "ankle_dorsiflexion_R": 3,
         "hip_abduction_L": 6,
-        "hip_abduction_R": 30,
         "shoulder_flexion_L": 84,
         "shoulder_flexion_R": 84,
         "shoulder_abduction_L": 4,
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
-        "elbow_flexion_R": 12
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R"],
-        "secondary": ["gluteus_maximus_L", "abdominals"]
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
       }
     },
     {
       "t": 4.2,
-      "label": "Adduct",
-      "cue": "Bring the heel just across the center line.",
+      "label": "Pause",
+      "cue": "Hold.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
-        "neck_flexion": -24,
+        "neck_flexion": -10,
         "hip_flexion_L": 96,
-        "hip_flexion_R": -6,
         "knee_flexion_L": 96,
-        "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -35,
-        "ankle_dorsiflexion_R": 3,
         "hip_abduction_L": 6,
-        "hip_abduction_R": -11,
         "shoulder_flexion_L": 84,
         "shoulder_flexion_R": 84,
         "shoulder_abduction_L": 4,
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
-        "elbow_flexion_R": 12
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": -14,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R"],
-        "secondary": ["gluteus_maximus_L", "abdominals"]
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
       }
     },
     {
-      "t": 5.2,
-      "label": "Center",
-      "cue": "Return the leg directly behind the hip.",
+      "t": 4.8,
+      "label": "Sweep out",
+      "cue": "Sweep out. Keep hips level.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
-        "neck_flexion": -24,
+        "neck_flexion": -10,
         "hip_flexion_L": 96,
-        "hip_flexion_R": -6,
         "knee_flexion_L": 96,
-        "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -35,
-        "ankle_dorsiflexion_R": 3,
         "hip_abduction_L": 6,
-        "hip_abduction_R": 6,
         "shoulder_flexion_L": 84,
         "shoulder_flexion_R": 84,
         "shoulder_abduction_L": 4,
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
-        "elbow_flexion_R": 12
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": -14,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R"],
-        "secondary": ["gluteus_maximus_L", "abdominals"]
+        "primary": ["gluteus_medius_R", "gluteus_maximus_R"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
       }
     },
     {
-      "t": 6.4,
-      "label": "Reset",
-      "cue": "Bring the knee under the hip again.",
+      "t": 7.2,
+      "label": "Pause",
+      "cue": "Hold.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
-        "neck_flexion": -24,
+        "neck_flexion": -10,
         "hip_flexion_L": 96,
-        "hip_flexion_R": 96,
         "knee_flexion_L": 96,
-        "knee_flexion_R": 107,
         "ankle_dorsiflexion_L": -35,
-        "ankle_dorsiflexion_R": -45,
         "hip_abduction_L": 6,
-        "hip_abduction_R": 6,
         "shoulder_flexion_L": 84,
         "shoulder_flexion_R": 84,
         "shoulder_abduction_L": 4,
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
-        "elbow_flexion_R": 12
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": 26,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R"],
-        "secondary": ["gluteus_maximus_L", "abdominals"]
+        "primary": ["gluteus_medius_R", "gluteus_maximus_R"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 7.8,
+      "label": "Sweep in",
+      "cue": "Sweep in past midline.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -10,
+        "hip_flexion_L": 96,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_abduction_L": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": 26,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 10.2,
+      "label": "Pause",
+      "cue": "Hold.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -10,
+        "hip_flexion_L": 96,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_abduction_L": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": -14,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R", "abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 10.8,
+      "label": "Sweep out",
+      "cue": "Sweep out. Keep hips level.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -10,
+        "hip_flexion_L": 96,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_abduction_L": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": -14,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "gluteus_maximus_R"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 13.2,
+      "label": "Lower",
+      "cue": "Back to center, then down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -10,
+        "hip_flexion_L": 96,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_abduction_L": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": 26,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "gluteus_maximus_R"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 14.6,
+      "label": "Lower",
+      "cue": "Back to center, then down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -10,
+        "hip_flexion_L": 96,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_abduction_L": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 1,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 4
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
+      }
+    },
+    {
+      "t": 16,
+      "label": "Kickstand",
+      "cue": "One leg long behind.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "lumbar_flexion": 4,
+        "thoracic_flexion": 4,
+        "neck_flexion": -10,
+        "hip_flexion_L": 96,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": -35,
+        "hip_abduction_L": 6,
+        "shoulder_flexion_L": 84,
+        "shoulder_flexion_R": 84,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "hip_flexion_R": 24,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 3,
+        "ankle_dorsiflexion_R": 14,
+        "toe_extension_R": 50
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]
       }
     }
   ]
