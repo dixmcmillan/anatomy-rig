@@ -72,7 +72,10 @@ export function mountLearn(viewer: MovementViewer) {
   let loadedView = viewer.getCameraView();
   let unsubscribe = () => {};
 
-  const firstPage = () => motion!.teaching!.goal || motion!.teaching!.why ? -2 : -1;
+  const firstPage = () => {
+    const { goal, why, deeper } = motion!.teaching!;
+    return goal || why || deeper ? -2 : -1;
+  };
   const recommendedView = () => motion!.recommended_views[0] ?? "three_quarter";
 
   // Leave a camera the learner has moved or picked alone until they press Reset view.

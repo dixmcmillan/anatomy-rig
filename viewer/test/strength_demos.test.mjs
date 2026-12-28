@@ -175,6 +175,14 @@ test("strength demos preserve foot and bench contacts and clear both dumbbells",
     });
   }
 
+  // "Sit back" ends when the hips reach the seat.
+  sample("bench-sit-to-stand", (t, motion, where) => {
+    if (![0, 1.5, 5.5].includes(t)) return;
+    const { position_m: [, y], size_m: [, depth, height] } = motion.apparatus[0];
+    const gap = min(seat, p => Math.abs(p.z + y) < depth / 2 ? p.y - height : Infinity);
+    assert.ok(Math.abs(gap) < 0.004, where + " hips on the seat");
+  });
+
   const heights = [];
   sample("hip-thrust", () => heights.push(at("pelvis").y));
   assert.ok(Math.max(...heights) - heights[0] > 0.2, "hip extension");
