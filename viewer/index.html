@@ -54,6 +54,7 @@
           <select id="camera-select" class="btn" aria-label="Camera view">
             <option value="" disabled>Custom view</option>
           </select>
+          <button id="learn-close-top" class="btn" type="button" aria-label="Close Learn">Close</button>
           <div class="shortcuts-wrap">
             <button
               id="btn-shortcuts"
@@ -195,20 +196,6 @@
             </div>
           </div>
 
-          <section id="learn-panel" class="learn-panel" aria-labelledby="learn-heading" hidden>
-            <div class="learn-head">
-              <h2 id="learn-heading" tabindex="-1"></h2>
-              <button id="learn-close" class="btn" type="button" aria-label="Close Learn">Close</button>
-            </div>
-            <p id="learn-draft" class="learn-draft">Draft: not yet reviewed by a coach</p>
-            <div id="learn-body" class="learn-body"></div>
-            <ol id="learn-steps" class="learn-steps" aria-label="Steps"></ol>
-            <div class="learn-controls">
-              <button id="learn-back" class="btn" type="button">Back</button>
-              <button id="learn-replay" class="btn" type="button">Replay</button>
-              <button id="learn-next" class="btn primary" type="button">Next</button>
-            </div>
-          </section>
           <p id="learn-status" class="sr-only" role="status"></p>
 
           <div class="examiner" id="examiner" hidden>
@@ -259,8 +246,31 @@
               </div>
             </div>
             <span id="time-readout" class="time-readout">0.00s / 0.00s</span>
+            <button id="learn-replay" class="btn" type="button" hidden>Replay</button>
             <div class="speed-group" id="speed-group" role="group" aria-label="Playback speed"></div>
           </div>
+
+          <section id="learn-panel" class="learn-panel" aria-labelledby="learn-heading" hidden>
+            <div class="learn-head">
+              <strong>Learn</strong>
+              <p id="learn-draft" class="learn-draft">Draft: not yet reviewed by a coach</p>
+              <button id="learn-close" class="btn" type="button" aria-label="Close Learn">Close</button>
+            </div>
+            <nav id="learn-parts" class="learn-parts" aria-label="Parts of this lesson">
+              <button type="button" data-part="Goal">Goal</button>
+              <button type="button" data-part="Setup">Setup</button>
+              <button type="button" data-part="Step">Steps</button>
+              <button type="button" data-part="Finish">Finish</button>
+            </nav>
+            <ol id="learn-steps" class="learn-steps" aria-label="Steps"></ol>
+            <h2 id="learn-heading" tabindex="-1"></h2>
+            <div id="learn-body" class="learn-body"></div>
+            <div id="learn-goal" class="learn-goal" hidden><h3>Goal</h3><p></p></div>
+            <div class="learn-controls">
+              <button id="learn-back" class="btn" type="button">Back</button>
+              <button id="learn-next" class="btn primary" type="button">Next</button>
+            </div>
+          </section>
 
           <section id="review-session" aria-label="Review batch" hidden>
             <div class="review-row">

@@ -830,7 +830,15 @@ async function init(): Promise<void> {
     timingNote.hidden = !isHeldEffort(motion);
   }
 
-  const learn = mountLearn(viewer);
+  // Give the lesson the library's space, then put the library back.
+  let libraryWasOpen = false;
+  const learn = mountLearn(viewer, open => {
+    if (open) libraryWasOpen = !workspaceEl.classList.contains("library-collapsed");
+    if (!libraryWasOpen) return;
+    workspaceEl.classList.toggle("library-collapsed", open);
+    if (!open) revealSelection();
+    syncLibraryToggle();
+  });
 
   btnCopyLink.addEventListener("click", async () => {
     const motion = viewer.getCurrentMotion();
@@ -1388,6 +1396,8 @@ async function init(): Promise<void> {
     if (reviews && !isStudioMode && ev.key.toLowerCase() === "c" && !ev.repeat) {
       ev.preventDefault();
       toggleShortcutsPopover(false);
+      // Learn hides the comments beside the model. The drawer still opens over it on a narrow screen.
+      if (!narrow.matches) learn.close();
       reviews.begin();
       return;
     }

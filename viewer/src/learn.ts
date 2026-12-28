@@ -34,6 +34,12 @@ function element(tag: string, text: string) {
   return el;
 }
 
+function styled(tag: string, text: string, className: string) {
+  const el = element(tag, text);
+  el.className = className;
+  return el;
+}
+
 function list(items: Array<string | HTMLElement[]>) {
   const ul = document.createElement("ul");
   ul.append(...items.map(item => {
@@ -45,7 +51,7 @@ function list(items: Array<string | HTMLElement[]>) {
 }
 
 /** Step-by-step view: the goal, setup, one step at a time, then what to check. */
-export function mountLearn(viewer: MovementViewer) {
+export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => void) {
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const app = el("app");
   const opener = el<HTMLButtonElement>("btn-learn");
@@ -53,12 +59,16 @@ export function mountLearn(viewer: MovementViewer) {
   const panel = el("learn-panel");
   const heading = el("learn-heading");
   const draft = el("learn-draft");
+  const parts = el("learn-parts");
   const body = el("learn-body");
+  const goalNote = el("learn-goal");
   const strip = el("learn-steps");
   const controls = panel.querySelector<HTMLElement>(".learn-controls")!;
   const back = el<HTMLButtonElement>("learn-back");
   const replay = el<HTMLButtonElement>("learn-replay");
   const next = el<HTMLButtonElement>("learn-next");
+  // The narrow header has its own Close, because Learn's header is hidden there.
+  const closers = [el("learn-close"), el("learn-close-top")];
   const status = el("learn-status");
 
   let motion: MotionEntry | null = null;
@@ -76,6 +86,8 @@ export function mountLearn(viewer: MovementViewer) {
     const { goal, why, deeper } = motion!.teaching!;
     return goal || why || deeper ? -2 : -1;
   };
+  const pageName = (target: number) => target === -2 ? "Goal" : target === -1 ? "Setup" : target < steps.length ? "Step" : "Finish";
+  const nextName = () => page + 1 < 0 || page + 1 === steps.length ? pageName(page + 1) : steps[page + 1].label || `Step ${page + 2}`;
   const recommendedView = () => motion!.recommended_views[0] ?? "three_quarter";
 
   // Leave a camera the learner has moved or picked alone until they press Reset view.
@@ -131,13 +143,16 @@ export function mountLearn(viewer: MovementViewer) {
     if (replay.textContent !== action) replay.textContent = action;
   }
 
-  function section(title: string, content?: string | HTMLElement) {
-    if (content) body.append(element("h3", title), typeof content === "string" ? element("p", content) : content);
+  function section(title: string, content?: string | HTMLElement, className = "") {
+    if (!content) return;
+    const group = styled("div", "", className);
+    group.append(element("h3", title), typeof content === "string" ? element("p", content) : content);
+    body.append(group);
   }
 
   function renderGoal() {
     const { goal, why, deeper } = motion!.teaching!;
-    if (goal) body.append(element("p", goal));
+    if (goal) body.append(styled("p", goal, "learn-lead"));
     section("Why", why);
     if (deeper) {
       const details = document.createElement("details");
@@ -149,7 +164,7 @@ export function mountLearn(viewer: MovementViewer) {
   function renderSetup() {
     const { teaching = { status: "draft" }, description, equipment = [] } = motion!;
     const items = equipment.filter(item => item !== "bodyweight").map(formatEquipment);
-    body.append(element("p", teaching.setup || description));
+    body.append(styled("p", teaching.setup || description, "learn-lead"));
     section("Equipment", items.join(", ") || "None");
     section("Extra support", teaching.support);
     if (teaching.substitutes?.length) section("Substitutes", list(teaching.substitutes));
@@ -159,41 +174,49 @@ export function mountLearn(viewer: MovementViewer) {
 
   function renderFinish() {
     const { watch_for, off_goal, mistakes, other_side, next_step } = motion!.teaching ?? {};
-    if (watch_for?.length) section("You're on track when", list(watch_for));
+    if (watch_for?.length) section("You're on track when", list(watch_for), "learn-track");
     section("Different goal", off_goal);
     if (mistakes?.length) {
       section("Common mistakes", list(mistakes.map(({ mistake, fix }) => [
-        element("div", mistake), element("div", `Fix: ${fix}`),
+        element("div", mistake), styled("div", `Fix: ${fix}`, "learn-fix"),
       ])));
     }
     section("Other side", other_side);
-    section("What's next", next_step);
+    section("What's next", next_step, "learn-ahead");
     if (!body.childElementCount) body.append(element("p", "You have seen every step."));
   }
 
   function show(target: number) {
     page = target;
     const step = steps[page];
-    const last = page === steps.length - 1;
-    app.dataset.learn = step ? "step" : "text";
+    const name = pageName(page);
+    app.dataset.learn = name.toLowerCase();
     body.replaceChildren();
     if (step) {
-      const title = `Step ${page + 1} of ${steps.length}${step.label ? `: ${step.label}` : ""}`;
-      heading.textContent = title;
-      body.append(...step.cues.map(cue => element("p", cue)));
+      const count = `Step ${page + 1} of ${steps.length}`;
+      heading.replaceChildren(...(step.label
+        ? [styled("span", count, "learn-count"), styled("span", ": ", "sr-only"), element("span", step.label)]
+        : [count]));
+      body.append(...step.cues.map(cue => styled("p", cue, "learn-lead")));
     } else {
-      heading.textContent = page === -2 ? "Goal" : page < 0 ? "Setup" : "Finish";
+      heading.textContent = name;
       if (page === -2) renderGoal();
       else if (page < 0) renderSetup();
       else renderFinish();
     }
+    const { goal } = motion!.teaching!;
+    goalNote.hidden = !goal || page < 0;
+    goalNote.lastElementChild!.textContent = goal ?? "";
     back.hidden = page === firstPage();
     replay.hidden = !step || step.end - step.start <= STOP_GAP;
-    next.hidden = page === steps.length;
-    next.textContent = page === -2 ? "Set up" : page < 0 ? "Start" : last ? "Finish" : "Next";
+    next.textContent = page === steps.length ? "Done" : `Next: ${nextName()}`;
+    parts.querySelectorAll("button").forEach(button => {
+      if (button.dataset.part === name) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+    strip.hidden = !step;
     strip.querySelectorAll("button").forEach((button, index) => {
       const current = index === page;
-      button.classList.toggle("active", current);
       if (!current) return button.removeAttribute("aria-current");
       button.setAttribute("aria-current", "step");
       strip.scrollLeft = button.offsetLeft - (strip.clientWidth - button.offsetWidth) / 2;
@@ -238,8 +261,10 @@ export function mountLearn(viewer: MovementViewer) {
       item.append(button);
       return item;
     }));
+    parts.querySelector<HTMLElement>("[data-part=Goal]")!.hidden = firstPage() !== -2;
     draft.hidden = motion.teaching!.status !== "draft";
     panel.hidden = false;
+    onToggle(true);
     skipLink.hash = "learn-heading";
     show(firstPage());
     // Listen last, so other listeners never keep the frame that ran past the end.
@@ -253,11 +278,12 @@ export function mountLearn(viewer: MovementViewer) {
     motion = stopAt = null;
     viewer.pause();
     if (resume && wasPlaying) viewer.play();
-    const focused = panel.contains(document.activeElement);
-    panel.hidden = true;
+    const focused = [panel, replay, ...closers].some(node => node.contains(document.activeElement));
+    panel.hidden = replay.hidden = true;
     skipLink.hash = "btn-play";
     delete app.dataset.learn;
     status.textContent = "";
+    onToggle(false);
     if (focused) opener.focus();
   }
 
@@ -274,9 +300,13 @@ export function mountLearn(viewer: MovementViewer) {
   resized.observe(panel);
   resized.observe(controls);
   opener.onclick = open;
-  el("learn-close").onclick = () => close();
+  closers.forEach(button => button.onclick = () => close());
+  parts.querySelectorAll("button").forEach(button => {
+    const { part } = button.dataset;
+    button.onclick = () => show(part === "Goal" ? -2 : part === "Setup" ? -1 : part === "Step" ? 0 : steps.length);
+  });
   back.onclick = () => show(page - 1);
-  next.onclick = () => show(page + 1);
+  next.onclick = () => page === steps.length ? close() : show(page + 1);
   replay.onclick = togglePlay;
   // Show a partly hidden step in full on keyboard focus. Moving it during a tap would miss the tap.
   strip.addEventListener("focusin", ({ target }) => {
