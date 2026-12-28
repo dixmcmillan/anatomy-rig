@@ -43,7 +43,7 @@ test("strength demos preserve foot and bench contacts and clear both dumbbells",
   const at = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
   const bounds = obj => new Box3().setFromObject(obj, true);
 
-  function sample(id, check) {
+  function sample(id, check, fixed = "LR") {
     const motion = read("motions/" + id + ".json");
     viewer.currentMotion = motion;
     viewer.syncApparatusProps();
@@ -56,14 +56,16 @@ test("strength demos preserve foot and bench contacts and clear both dumbbells",
     const anchors = solver.captureAnchors(motion);
     const times = new Set(motion.keyframes.map(k => k.t));
     for (let frame = 0; frame <= motion.duration_s * motion.fps; frame += 3) times.add(frame / motion.fps);
-    const fixed = id === "reverse-lunge" ? ["L"] : ["L", "R"];
+    for (const fraction of [0.25, 0.5, 0.75]) times.add(fraction * motion.duration_s);
     const start = {};
     for (const t of [...times].sort((a, b) => a - b)) {
       solver.applyMotionAt(motion, anchors, t);
       const where = id + " at " + t;
-      for (const [i, side] of fixed.entries()) {
+      const planted = id === "skater-lunge" ? (t < motion.duration_s / 2 ? "R" : "L") : fixed;
+      for (const [i, side] of ["L", "R"].entries()) {
         const ankle = at("hindfoot_" + side);
         start[side] ??= ankle;
+        if (!planted.includes(side)) continue;
         assert.ok(ankle.distanceTo(start[side]) < 0.003, where + " foot drift " + side);
         assert.ok(Math.abs(min(feet[i], p => p.y)) < 0.003, where + " sole " + side);
       }
@@ -110,7 +112,53 @@ test("strength demos preserve foot and bench contacts and clear both dumbbells",
       rearToe ??= toe;
       assert.ok(toe.z < -0.5 && toe.distanceTo(rearToe) < 0.005 && height < 0.004, where + " rear support");
     }
+  }, "L");
+
+  sample("hip-hinge-reverse-lunge", (t, motion, where) => {
+    assert.ok(min(feet[1], p => p.y) >= -0.001, where + " rear foot underground");
+    if (t !== motion.duration_s / 2) return;
+    assert.ok(at("head").z - at("pelvis").z > 0.35, where + " hip hinge");
+    assert.ok(at("thigh_R").distanceTo(at("hindfoot_R")) > 0.83, where + " long back leg");
+    assert.ok(min(feet[1], p => p.y) < 0.003, where + " toe tap");
+  }, "L");
+
+  sample("skater-lunge", (t, motion, where) => {
+    if (t !== motion.duration_s * 0.25 && t !== motion.duration_s * 0.75) return;
+    const [stance, reach] = t < motion.duration_s / 2 ? ["R", "L"] : ["L", "R"];
+    const step = at("hindfoot_" + reach).sub(at("hindfoot_" + stance));
+    assert.ok(Math.abs(step.x) > 0.6 && Math.abs(step.z) < 0.05, where + " lateral step");
+    assert.ok(at("hand_" + reach).z > at("hand_" + stance).z + 0.3, where + " opposite arm forward");
   });
+
+  const hands = ["L", "R"].map(side => group(new RegExp("^(hand|thumb|index|middle|ring|pinky|palm).*_" + side + "$")));
+  for (const id of ["braced-slider-lunge-head-turn", "wall-slider-hamstring-lunge"]) {
+    sample(id, (t, motion, where) => {
+      if (id === "braced-slider-lunge-head-turn" && t === motion.duration_s * 0.75) {
+        const gaze = scene.getObjectByName("head").getWorldDirection(new Vector3());
+        assert.ok(gaze.x > 0.5, where + " face the left leg on the way up");
+      }
+      const panel = bounds(viewer.apparatusGroup.children[0].children[0]);
+      for (const hand of id === "wall-slider-hamstring-lunge" ? hands : [hands[0]]) {
+        const gap = min(hand, p => panel.min.z - p.z);
+        assert.ok(Math.abs(gap) < 0.003, where + " wall contact");
+      }
+      assert.ok(Math.abs(min(feet[1], p => p.y) - 0.012) < 0.003, where + " slider contact");
+    }, "L");
+  }
+
+  for (const id of ["suspension-lunge-fly", "suspension-lunge-shoulder-stretch", "split-squat"]) {
+    let holdHand;
+    sample(id, (_t, _motion, where) => {
+      assert.ok(at("hindfoot_R").y > 0.12, where + " rear heel lifted");
+      if (id === "suspension-lunge-shoulder-stretch") {
+        holdHand ??= at("hand_L");
+        assert.ok(at("hand_L").distanceTo(holdHand) < 0.001, where + " hold the stretch");
+      }
+      if (id === "split-squat") {
+        assert.ok(Math.abs(at("shin_L").z - at("hindfoot_L").z) < 0.045, where + " vertical shin");
+      }
+    });
+  }
 
   const heights = [];
   sample("hip-thrust", () => heights.push(at("pelvis").y));

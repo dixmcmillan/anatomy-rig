@@ -230,10 +230,19 @@ test("training props track the correct limbs, and switching motions resets the s
   const tilt = platform.rotation.z;
   viewer.seek(viewer.currentMotion.phases[3].t);
   assert.ok(tilt * platform.rotation.z < 0);
-  await load("suspension-lunge-fly");
-  assert.ok(viewer.trxAnchorBeam.position.z < 0);
+  for (const id of ["suspension-lunge-fly", "suspension-lunge-shoulder-stretch"]) {
+    await load(id);
+    const beam = viewer.trxAnchorBeam.position;
+    assert.ok(beam.z < 0);
+    assert.equal(beam.y, 1.75);
+    for (const strap of [viewer.trxStrapL, viewer.trxStrapR]) {
+      const top = strap.localToWorld(new THREE.Vector3(0, 0.5, 0));
+      assert.ok(Math.hypot(top.y - beam.y, top.z - beam.z) < 1e-6);
+    }
+  }
   await load("suspension-single-arm-lat-pull");
   assert.ok(viewer.trxAnchorBeam.position.z > 0);
+  assert.equal(viewer.trxAnchorBeam.position.y, 2.4);
   assert.equal(viewer.trxHandleL.visible, false);
   assert.equal(viewer.trxStrapL.visible, false);
   await load("trx-suspension-row");

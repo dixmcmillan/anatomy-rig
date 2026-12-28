@@ -55,6 +55,7 @@ progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on
 progress("adductor-twist-squat", "banded-twist-squat", "Add outward band tension during the turn.", "Take off the band.");
 progress("split-squat", "bulgarian-split-squat", "Elevate the back foot on a bench.", "Return the back foot to the floor.");
 progress("split-squat", "dumbbell-split-squat-slow-lowering", "Add dumbbells and control a slow descent.", "Use an unloaded split stance.");
+progress("hip-hinge-reverse-lunge", "reverse-lunge", "Bend both knees and lower the back knee toward the floor.", "Tip forward and reach the back leg long for a light toe tap.");
 progress("split-squat", "reverse-lunge", "Step back and return to standing between lunges.", "Keep both feet in a fixed split stance.");
 progress("two-pole-single-leg-hip-opener", "single-leg-hip-airplane", "Remove pole support during the hinged rotation.", "Use two poles for balance.");
 progress("kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "Add a kettlebell to the staggered hinge.", "Remove the kettlebell.");
@@ -304,7 +305,7 @@ pair("standing-ankle-inversion-eversion", "seated-banded-ankle-eversion", "Compa
 pair("wall-squat", "bodyweight-squat", "Compare a squat with the back supported against a wall and a free-standing squat.");
 pair("bodyweight-squat", "slow-eccentric-squat", "Compare a regular squat with a four-second descent and a quicker rise.");
 pair("bodyweight-squat", "glute-bridge", "Pair a knee-dominant pattern with hip extension on the floor.");
-pair("split-squat", "front-foot-elevated-deep-split-squat", "Compare a vertical descent with a deeper forward shift onto a step.");
+pair("split-squat", "front-foot-elevated-deep-split-squat", "Compare a hip hinge on the floor with a deeper forward shift onto a step.");
 pair("conventional-barbell-deadlift", "barbell-romanian-deadlift", "Compare the pull from the floor with a hinge starting at the thighs.");
 pair("conventional-barbell-deadlift", "dumbbell-stiff-leg-deadlift", "Compare knee travel with a single bar and with a dumbbell in each hand.");
 pair("padded-bar-box-squat", "barbell-back-squat", "Compare sitting to a box with a free squat under a high bar.");
