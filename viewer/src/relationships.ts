@@ -54,7 +54,6 @@ progress("tall-kneeling-hip-hinge", "wall-reach-hip-hinge", "Stand up and reach 
 progress("wall-reach-hip-hinge", "bench-sit-to-stand", "Reach back and down to a seat.", "Practice reaching back without lowering.");
 progress("bench-sit-to-stand", "hip-led-squat", "Take the seat away and keep reaching back.", "Give your hips a seat to reach for.");
 progress("hip-led-squat", "bodyweight-squat", "Let your chest come up and your knees travel forward.", "Tip your chest forward and keep your shins closer to upright.");
-progress("bodyweight-squat", "kettlebell-goblet-squat", "Hold a kettlebell at your chest and press out into a band.", "Put down the weight and take off the band.");
 progress("kettlebell-goblet-squat", "barbell-front-squat", "Move the weight to a barbell on the front of your shoulders.", "Hold a lighter weight at your chest.");
 progress("bodyweight-squat", "goblet-box-squat", "Add a weight at the chest and a box for depth.", "Remove the load and the box.");
 progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on one side of the chest.", "Remove the offset load.");
