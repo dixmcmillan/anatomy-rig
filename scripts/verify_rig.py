@@ -1363,13 +1363,19 @@ def _verify_phase7_library_motions(dist_dir: Path, by_id: dict, bone_heads: dict
     m = by_id["kettlebell-swing"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
     hy = []
-    for t_s in (0.0, 0.9, 1.3, 2.4):
+    for t_s in (0.0, 0.9, 1.3, m["duration_s"]):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         hy.append(_bone_head_world(arm_obj, "hand_L").y)
         swing_span = (_palm_center(arm_obj, "L") - _palm_center(arm_obj, "R")).length
         assert 0.07 <= swing_span <= 0.13, f"kettlebell swing t={t_s}: palm bar grip span={swing_span:.3f}m"
     assert max(hy) - min(hy) >= 0.30, f"kettlebell swing Y arc too small: {max(hy) - min(hy):.3f}m"
+
+    # The hands must keep moving through the middle of the downswing.
+    _eval_at(m["fps"], 1.3)
+    drop_start = _bone_head_world(arm_obj, "hand_L")
+    _eval_at(m["fps"], 1.4)
+    assert drop_start.z - _bone_head_world(arm_obj, "hand_L").z > 0.08, "kettlebell stalls on the drop"
 
     # 6. Indian club shoulder circles (double)
     m = by_id["indian-club-shoulder-circles"]
@@ -1421,7 +1427,8 @@ def _verify_phase7_library_motions(dist_dir: Path, by_id: dict, bone_heads: dict
         hr = _bone_head_world(arm_obj, "hand_R")
         ua_r = _bone_head_world(arm_obj, "upper_arm_R")
         stretch_r = (hr - ua_r).length / arm_len_r
-        assert stretch_r < 0.995, f"yoga-block-lunge-reach t={t_s}: right arm saturated stretch={stretch_r:.4f}"
+        assert 0.97 < stretch_r < 0.995, f"yoga-block-lunge-reach t={t_s}: support arm stretch={stretch_r:.4f}"
+        assert _chain_bend_deg(arm_obj, "thigh_R", "shin_R", "hindfoot_R") < 12, "back knee collapsed"
         block_r_err = max(block_r_err, abs(hr.z - 0.265))
         hl_z.append(_bone_head_world(arm_obj, "hand_L").z)
     assert block_r_err < 0.020, f"yoga-block-lunge-reach hand_R block z err too high: {block_r_err:.4f}m"

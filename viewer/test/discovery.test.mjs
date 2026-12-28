@@ -131,6 +131,7 @@ test("strength searches distinguish the step, bench and two-dumbbell variations"
   for (const [query, id] of [
     ["reverse lunge", "reverse-lunge"],
     ["step-back lunge", "reverse-lunge"],
+    ["hip hinge reverse lunge", "hip-hinge-reverse-lunge"],
     ["hip thrust", "hip-thrust"],
     ["bilateral hip thrust", "hip-thrust"],
     ["dumbbell bench press", "dumbbell-bench-press"],

@@ -463,18 +463,7 @@ export class MovementViewer {
 
     const contactLight = new THREE.DirectionalLight(0xffffff, 0.35);
     contactLight.position.set(0.0, 4.0, 0.15);
-    contactLight.castShadow = true;
-    contactLight.shadow.mapSize.set(1024, 1024);
-    contactLight.shadow.camera.left = -1.1;
-    contactLight.shadow.camera.right = 1.1;
-    contactLight.shadow.camera.top = 1.1;
-    contactLight.shadow.camera.bottom = -1.1;
-    contactLight.shadow.camera.near = 0.5;
-    contactLight.shadow.camera.far = 8.0;
-    contactLight.shadow.camera.updateProjectionMatrix();
-    contactLight.shadow.bias = -0.0003;
-    contactLight.shadow.normalBias = 0.015;
-    contactLight.shadow.radius = 5.0;
+    // Only the key light casts a shadow. A second silhouette hides which foot is planted.
     this.scene.add(contactLight);
     this.contactLight = contactLight;
 
@@ -2006,13 +1995,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const enabled = motion?.tags?.includes("examiner") && this.currentRoot;
     const balance = motion?.tags?.includes("four-stage-balance");
     if (this.examiner && !this.examiner.walk && !this.examiner.balance && enabled && !walk && !balance) return;
-    if (this.examiner?.walk || (enabled && walk)) {
-      // Keep both pools of shadows on the floor through the far turn.
-      for (const light of [this.keyLight, this.contactLight]) {
-        if (!light) continue;
-        light.shadow.camera.zoom = enabled && walk ? 0.4 : 1;
-        light.shadow.camera.updateProjectionMatrix();
-      }
+    if (this.keyLight && (this.examiner?.walk || (enabled && walk))) {
+      // Keep the shadow on the floor through the far turn.
+      this.keyLight.shadow.camera.zoom = enabled && walk ? 0.4 : 1;
+      this.keyLight.shadow.camera.updateProjectionMatrix();
     }
     if (this.examiner) {
       this.propGroup.remove(this.examiner);
@@ -2131,7 +2117,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         anchorL.z *= -1;
         anchorR.z *= -1;
       }
-      if (this.trxAnchorBeam) this.trxAnchorBeam.position.z = anchorL.z;
+      if (tags.includes("head-height-anchor")) {
+        anchorL.y = anchorR.y = 1.75;
+      }
+      this.trxAnchorBeam?.position.set(0, anchorL.y, anchorL.z);
       this.trxHandleL.visible = this.trxStrapL.visible = !tags.includes("right-strap-only");
 
       const updateStrap = (

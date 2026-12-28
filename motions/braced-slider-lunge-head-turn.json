@@ -1,7 +1,7 @@
 {
   "id": "braced-slider-lunge-head-turn",
   "name": "Braced Slider Lunge with Head Turn",
-  "description": "A rear foot slides back from a supported stance while the front hip and knee bend.",
+  "description": "Slide the right foot back with the left palm braced on the wall. Turn toward the left leg and keep looking left as you start to rise.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -10,15 +10,17 @@
     {
       "kind": "wall",
       "id": "wall",
-      "position_m": [0, -0.507, 0],
-      "size_m": [1.5, 0.06, 2.1]
+      "position_m": [0.245, -0.54, 0],
+      "size_m": [0.39, 0.06, 1.68],
+      "yaw_deg": 180
     }
   ],
   "surface_pins": [
     {
       "effector": "hand_L",
       "surface": "wall",
-      "contact": "palm"
+      "contact": "palm",
+      "offset_m": [0, 1.345, 0.014]
     }
   ],
   "accessories": [
@@ -32,18 +34,18 @@
   "focus": ["posterior_chain", "hip"],
   "difficulty": "foundational",
   "tags": ["braced-slider-lunge-head-turn"],
-  "recommended_views": ["side_right", "three_quarter", "front"],
+  "recommended_views": ["side_left", "side_right", "front"],
   "muscles": {
     "primary": ["hamstrings_L"],
     "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
   },
-  "duration_s": 5.0,
+  "duration_s": 5,
   "keyframes": [
     {
       "t": 0,
-      "label": "Brace",
-      "cue": "Rest the left hand on the support and place the right foot on the slider.",
-      "easing": "smooth",
+      "label": "Slide back",
+      "cue": "Slide right foot back. Bend left knee.",
+      "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 11,
         "hip_flexion_L": 24,
@@ -51,83 +53,228 @@
         "ankle_dorsiflexion_L": 9,
         "hip_flexion_R": 4,
         "knee_flexion_R": 18,
-        "ankle_dorsiflexion_R": 29,
-        "shoulder_flexion_L": 90,
-        "shoulder_flexion_R": 14,
+        "ankle_dorsiflexion_R": 20.94,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
         "elbow_flexion_L": 32,
-        "elbow_flexion_R": 32,
-        "shoulder_abduction_L": 8,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 8,
         "hip_abduction_L": 5,
-        "hip_abduction_R": 5
-      },
-      "active_muscles": {
-        "primary": ["hamstrings_L"],
-        "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
+        "hip_abduction_R": 5,
+        "neck_flexion": 0,
+        "tibial_external_rotation_R": 0
+      }
+    },
+    {
+      "t": 0.45,
+      "label": "Slide back",
+      "cue": "Slide right foot back. Bend left knee.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 14.438,
+        "hip_flexion_L": 33.531,
+        "knee_flexion_L": 30.75,
+        "ankle_dorsiflexion_L": 11.344,
+        "hip_flexion_R": 2.969,
+        "knee_flexion_R": 18.625,
+        "ankle_dorsiflexion_R": 23.86,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -2.813,
+        "tibial_external_rotation_R": 0
+      }
+    },
+    {
+      "t": 0.9,
+      "label": "Slide back",
+      "cue": "Slide right foot back. Bend left knee.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 22,
+        "hip_flexion_L": 54.5,
+        "knee_flexion_L": 50,
+        "ankle_dorsiflexion_L": 16.5,
+        "hip_flexion_R": 0.7,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 30.45,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -9,
+        "tibial_external_rotation_R": 0
+      }
+    },
+    {
+      "t": 1.35,
+      "label": "Slide back",
+      "cue": "Slide right foot back. Bend left knee.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 29.563,
+        "hip_flexion_L": 75.469,
+        "knee_flexion_L": 69.25,
+        "ankle_dorsiflexion_L": 21.656,
+        "hip_flexion_R": -1.569,
+        "knee_flexion_R": 21.375,
+        "ankle_dorsiflexion_R": 37.01,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -15.188,
+        "tibial_external_rotation_R": 0
       }
     },
     {
       "t": 1.8,
-      "label": "Slide back",
-      "cue": "Push the slider back and lower onto the left leg.",
-      "easing": "smooth",
+      "label": "Look left",
+      "cue": "Turn toward your left leg.",
+      "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 33,
         "hip_flexion_L": 85,
         "knee_flexion_L": 78,
         "ankle_dorsiflexion_L": 24,
-        "hip_flexion_R": -2,
+        "hip_flexion_R": -2.6,
         "knee_flexion_R": 22,
-        "ankle_dorsiflexion_R": 40,
-        "shoulder_flexion_L": 90,
+        "ankle_dorsiflexion_R": 39.94,
+        "shoulder_flexion_L": 68,
         "shoulder_flexion_R": 4,
         "elbow_flexion_L": 32,
-        "elbow_flexion_R": 32,
-        "shoulder_abduction_L": 8,
-        "shoulder_abduction_R": 8,
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "neck_flexion": -18
-      },
-      "active_muscles": {
-        "primary": ["hamstrings_L"],
-        "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
-      }
-    },
-    {
-      "t": 3.1,
-      "label": "Turn",
-      "cue": "Turn the head right and keep the shoulders square.",
-      "easing": "smooth",
-      "dofs": {
-        "pelvis_anterior_tilt": 33,
-        "hip_flexion_L": 85,
-        "knee_flexion_L": 78,
-        "ankle_dorsiflexion_L": 24,
-        "hip_flexion_R": -2,
-        "knee_flexion_R": 22,
-        "ankle_dorsiflexion_R": 40,
-        "shoulder_flexion_L": 90,
-        "shoulder_flexion_R": 4,
-        "elbow_flexion_L": 32,
-        "elbow_flexion_R": 32,
-        "shoulder_abduction_L": 8,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 8,
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
         "neck_flexion": -18,
-        "neck_rotation_left": -45
-      },
-      "active_muscles": {
-        "primary": ["hamstrings_L"],
-        "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
+        "tibial_external_rotation_R": 0
       }
     },
     {
-      "t": 5.0,
-      "label": "Reset",
-      "cue": "Draw the slider back under the hip and stand.",
+      "t": 3.1,
+      "label": "Rise",
+      "cue": "Start up looking left, then face forward.",
       "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 33,
+        "hip_flexion_L": 85,
+        "knee_flexion_L": 78,
+        "ankle_dorsiflexion_L": 24,
+        "hip_flexion_R": -2.6,
+        "knee_flexion_R": 22,
+        "ankle_dorsiflexion_R": 39.94,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -18,
+        "tibial_external_rotation_R": 0,
+        "neck_rotation_left": 43
+      }
+    },
+    {
+      "t": 3.575,
+      "label": "Rise",
+      "cue": "Start up looking left, then face forward.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 29.563,
+        "hip_flexion_L": 75.469,
+        "knee_flexion_L": 69.25,
+        "ankle_dorsiflexion_L": 21.656,
+        "hip_flexion_R": -1.569,
+        "knee_flexion_R": 21.375,
+        "ankle_dorsiflexion_R": 37.01,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -15.188,
+        "tibial_external_rotation_R": 0,
+        "neck_rotation_left": 42
+      }
+    },
+    {
+      "t": 4.05,
+      "label": "Rise",
+      "cue": "Start up looking left, then face forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 22,
+        "hip_flexion_L": 54.5,
+        "knee_flexion_L": 50,
+        "ankle_dorsiflexion_L": 16.5,
+        "hip_flexion_R": 0.7,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 30.45,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -9,
+        "tibial_external_rotation_R": 0,
+        "neck_rotation_left": 30
+      }
+    },
+    {
+      "t": 4.525,
+      "label": "Rise",
+      "cue": "Start up looking left, then face forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 14.438,
+        "hip_flexion_L": 33.531,
+        "knee_flexion_L": 30.75,
+        "ankle_dorsiflexion_L": 11.344,
+        "hip_flexion_R": 2.969,
+        "knee_flexion_R": 18.625,
+        "ankle_dorsiflexion_R": 23.86,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
+        "elbow_flexion_L": 32,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
+        "shoulder_abduction_R": 8,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "neck_flexion": -2.813,
+        "tibial_external_rotation_R": 0,
+        "neck_rotation_left": 10
+      }
+    },
+    {
+      "t": 5,
+      "label": "Rise",
+      "cue": "Start up looking left, then face forward.",
+      "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 11,
         "hip_flexion_L": 24,
@@ -135,19 +282,17 @@
         "ankle_dorsiflexion_L": 9,
         "hip_flexion_R": 4,
         "knee_flexion_R": 18,
-        "ankle_dorsiflexion_R": 29,
-        "shoulder_flexion_L": 90,
-        "shoulder_flexion_R": 14,
+        "ankle_dorsiflexion_R": 20.94,
+        "shoulder_flexion_L": 68,
+        "shoulder_flexion_R": 4,
         "elbow_flexion_L": 32,
-        "elbow_flexion_R": 32,
-        "shoulder_abduction_L": 8,
+        "elbow_flexion_R": 15,
+        "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 8,
         "hip_abduction_L": 5,
-        "hip_abduction_R": 5
-      },
-      "active_muscles": {
-        "primary": ["hamstrings_L"],
-        "secondary": ["gluteus_maximus_L", "quadriceps_L", "abdominals"]
+        "hip_abduction_R": 5,
+        "neck_flexion": 0,
+        "tibial_external_rotation_R": 0
       }
     }
   ]
