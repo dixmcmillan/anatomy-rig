@@ -54,6 +54,7 @@ progress("split-squat", "bulgarian-split-squat", "Elevate the back foot on a ben
 progress("split-squat", "dumbbell-split-squat-slow-lowering", "Add dumbbells and control a slow descent.", "Use an unloaded split stance.");
 progress("split-squat", "reverse-lunge", "Step back and return to standing between lunges.", "Keep both feet in a fixed split stance.");
 progress("two-pole-single-leg-hip-opener", "single-leg-hip-airplane", "Remove pole support during the hinged rotation.", "Use two poles for balance.");
+progress("kickstand-hip-hinge", "kickstand-dumbbell-hinge", "Hold a dumbbell on the standing-leg side.", "Put the dumbbell down and place both hands on your hips.");
 progress("kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "Add a kettlebell to the staggered hinge.", "Remove the kettlebell.");
 progress("semi-tandem-stance", "quiet-tandem-stance", "Step into a full heel-to-toe stance.", "Place the rear toes beside the front instep.");
 progress("quiet-tandem-stance", "tandem-stance-head-nod", "Add a head nod while holding the heel-to-toe stance.", "Keep the gaze level throughout the hold.");
@@ -335,7 +336,7 @@ alternatives("Active hip flexion", "long-sitting-block-hover", "seated-loaded-hi
 alternatives("Hip flexion mobility", "quadruped-rock-back", "supine-bent-knee-hip-flexion-pails-rails", "supine-straight-knee-hip-flexion-pails-rails");
 alternatives("Hip rotation with balance", "single-leg-hip-airplane", "single-leg-hip-opening-balance", "supported-hinge-rotation-reach", "two-pole-single-leg-hip-opener");
 alternatives("Lateral band steps", "banded-farmer-side-steps", "banded-v-steps");
-alternatives("Hip hinges", "alternating-loaded-hip-hinges", "barbell-romanian-deadlift", "dumbbell-stiff-leg-deadlift", "kettlebell-swing", "kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "single-leg-romanian-deadlift", "suitcase-hip-hinge", "supported-single-leg-dumbbell-rdl", "tall-kneeling-hip-hinge");
+alternatives("Hip hinges", "alternating-loaded-hip-hinges", "barbell-romanian-deadlift", "dumbbell-stiff-leg-deadlift", "kettlebell-swing", "kickstand-dumbbell-hinge", "kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "single-leg-romanian-deadlift", "suitcase-hip-hinge", "supported-single-leg-dumbbell-rdl", "tall-kneeling-hip-hinge");
 alternatives("Bridges with a band", "balance-platform-band-bridge", "banded-glute-bridge", "banded-hip-abduction-bridge");
 alternatives("Bridges with a march", "bench-bridge-march", "bridge-march", "elevated-bridge-march", "hip-flexion-twist-bridge");
 alternatives("Hip extension", "banded-single-leg-carry-hip-thrust", "glute-bridge", "single-hip-step-bridge", "sumo-wall-sit-hip-thrust", "wall-bridge");

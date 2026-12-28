@@ -181,6 +181,7 @@ export const catalog: Record<string, Classification> = {
   "isometric-hallux-press": ["Foot", "Standing", "Foot & toe control", "Motor control", "Isometric"],
   "kettlebell-goblet-squat": ["Knee", "Standing", "Squat", "Strength"],
   "kettlebell-swing": ["Hip", "Standing", "Hinge", "Strength"],
+  "kickstand-dumbbell-hinge": ["Hip", "Standing", "Hinge", "Strength"],
   "kickstand-hip-hinge": ["Hip", "Standing", "Hinge", "Balance"],
   "kickstand-kettlebell-deadlift": ["Hip", "Standing", "Hinge", "Strength"],
   "knee-tibial-rotation": ["Knee", "Standing", "Knee rotation", "Motor control"],
