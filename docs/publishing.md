@@ -108,18 +108,32 @@ Confirm `package.json`, `LICENSE`, and `dist-lib/{index.js,index.d.ts,registry.j
 
 ## 2. Publishing `anatomy-rig-viewer` to npmjs.org
 
-1. Bump `viewer/package.json` `"version"` (and commit + tag if releasing a new version).
-2. Rebuild and test:
+1. Bump `viewer/package.json` `"version"` (and commit + tag if releasing a new version). Skip any version already used for R2 assets.
+2. Sign in with `npm login`, then check the account and version before announcing anything:
+   ```bash
+   npm --prefix viewer run release:check
+   ```
+3. Rebuild and test:
    ```bash
    cd viewer
    npm ci
    npm run build:lib
    npm test
    ```
-3. Publish to npm (requires `npm login` or `NPM_TOKEN`):
+4. Publish from an interactive terminal. It repeats the check, rebuilds the library, then opens a browser page to approve with a passkey:
    ```bash
    npm publish --access public
    ```
+5. Wait for `npm view anatomy-rig-viewer version` to show the new version. npm can accept an upload a minute or more before listing it. Do not publish again while waiting.
+6. Install the exact version in an empty project. Import `anatomy-rig-viewer/registry` in Node, then play a band or cuff motion with `mountMovementViewer`.
+
+### When npm and R2 are out of step
+
+R2 releases can be ahead of npm, because motion-only releases skip npm.
+
+- **The package exists as a release file but not on npm:** compare its SHA-256 with the GitHub release notes, and its contents with a build from the tag. If both match, publish that file with `npm publish <file.tgz> --access public`. This keeps the integrity hash that existing lockfiles use.
+- **They differ, or npm already has that version:** publish a new version. npm versions are permanent.
+- Leave published `/v<version>/` files and release downloads in place. Consumers may install straight from those URLs.
 
 ---
 
