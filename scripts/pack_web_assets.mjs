@@ -46,7 +46,8 @@ export function packWebAssets(bundle, dest) {
   const shared_geometry = `motions/${filename}`;
   fs.mkdirSync(path.join(dest, "motions"));
   fs.writeFileSync(path.join(dest, shared_geometry), body);
-  for (const rel of [manifest.base_figure, manifest.muscle_mask ?? "muscle-mask.png"]) {
+  const posters = [...files.keys()].filter((rel) => rel.startsWith("posters/"));
+  for (const rel of [manifest.base_figure, manifest.muscle_mask ?? "muscle-mask.png", ...posters]) {
     fs.mkdirSync(path.dirname(path.join(dest, rel)), { recursive: true });
     fs.copyFileSync(files.get(rel), path.join(dest, rel));
   }

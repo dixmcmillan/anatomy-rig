@@ -27,6 +27,7 @@ const CONTENT_TYPES = {
   ".glb": "model/gltf-binary",
   ".bin": "application/octet-stream",
   ".png": "image/png",
+  ".webp": "image/webp",
 };
 
 function hasControlChars(str) {
@@ -375,11 +376,19 @@ function validateFileBytes(filePath, ext) {
       if (bytesRead < 8 || !header.subarray(0, 8).equals(PNG_MAGIC)) {
         throw new Error(`Invalid PNG signature in ${filePath}`);
       }
+    } else if (ext === ".webp" && header.toString("latin1", 0, 4) !== "RIFF") {
+      throw new Error(`Invalid WebP signature in ${filePath}`);
     }
   } finally {
     fs.closeSync(fd);
   }
   return stat.size;
+}
+
+// Posters are all or nothing: a release either has one per motion or none, so a
+// host never has to guess which motions are missing theirs.
+function posterPaths(manifest) {
+  return manifest.motions.map((entry) => `posters/${entry.id}.webp`);
 }
 
 export function collectPublishBundle(distDir) {
@@ -411,6 +420,8 @@ export function collectPublishBundle(distDir) {
   for (const entry of manifest.motions) {
     relPaths.add(entry.glb);
   }
+  const hasPosters = fs.existsSync(path.join(distDir, "posters"));
+  if (hasPosters) posterPaths(manifest).forEach((relPath) => relPaths.add(relPath));
 
   const resolvedDist = fs.realpathSync(distDir);
   const assets = [];
@@ -449,6 +460,7 @@ export function collectPublishBundle(distDir) {
     distDir,
     manifest,
     assets,
+    hasPosters,
     totalBytes,
   };
 }
@@ -685,6 +697,24 @@ export async function publishR2Assets(opts, deps = {}) {
         ]);
       });
 
+      // Releases from before posters existed have none; one present means all are.
+      const posters = posterPaths(remoteManifest);
+      const fetchPoster = async (relPath) => {
+        const destPath = path.join(resolvedStageDir, relPath);
+        fs.mkdirSync(path.dirname(destPath), { recursive: true });
+        await execWrangler(opts.wranglerBin, [
+          "r2", "object", "get", `${opts.bucket}/${versionPrefix}/${relPath}`, "--file", destPath, "--remote",
+        ]);
+      };
+      try {
+        await fetchPoster(posters[0]);
+        await runPool(posters.slice(1), opts.concurrency, fetchPoster);
+      } catch (err) {
+        if (!isMissingObjectKeyError(err instanceof Error ? err.message : String(err)) ||
+            fs.existsSync(path.join(resolvedStageDir, posters[0]))) throw err;
+        fs.rmSync(path.join(resolvedStageDir, "posters"), { recursive: true, force: true });
+      }
+
       const committedBundle = collectPublishBundle(resolvedStageDir);
       const plan = buildUploadPlan(committedBundle, opts);
       const mb = (plan.totalBytes / (1024 * 1024)).toFixed(2);
@@ -722,6 +752,8 @@ async function publishBundle(bundle, opts, execWrangler, log) {
       `files=${plan.uniqueFileCount} (${plan.motionCount} motions, ${mb} MiB) ` +
       `prefixes=${plan.prefixes.map((p) => p.prefix).join(", ")}`
   );
+
+  if (!bundle.hasPosters) log("  No posters: run `make posters` first if hosts show motions in lists.");
 
   if (opts.dryRun) {
     if (!opts.skipCors) {

@@ -11,7 +11,7 @@
   "focus": ["hip", "core"],
   "difficulty": "foundational",
   "tags": ["quadruped-hip-sweep"],
-  "recommended_views": ["side_right", "back", "three_quarter", "top"],
+  "recommended_views": ["back", "side_right", "three_quarter", "top"],
   "muscles": {
     "primary": ["gluteus_medius_R", "gluteus_maximus_R"],
     "secondary": ["abdominals", "obliques_L", "obliques_R", "gluteus_medius_L"]

@@ -591,7 +591,10 @@ test("shared geometry publishes before clips, preserves buffer views and survive
         if (key.endsWith(".bin")) assert.equal(args[args.indexOf("--content-type") + 1], "application/octet-stream");
         objects.set(key, fs.readFileSync(file));
       }
-      if (args[2] === "get") fs.writeFileSync(file, objects.get(key));
+      if (args[2] === "get") {
+        if (!objects.has(key)) throw new Error("The specified key does not exist.");
+        fs.writeFileSync(file, objects.get(key));
+      }
       return { stdout: "{}", stderr: "" };
     },
   };
@@ -619,6 +622,47 @@ test("shared geometry publishes before clips, preserves buffer views and survive
   }
   objects.set("v1.0.0/" + shared_geometry, Buffer.from("oops"));
   await assert.rejects(publishR2Assets(promote, deps), /digest mismatch/);
+});
+
+test("posters publish with their type, survive packing and promotion, and must be complete", async (t) => {
+  const dir = createSyntheticDistFixture();
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const body = { buffer: 0, byteLength: 4 };
+  fs.writeFileSync(path.join(dir, "base-figure.glb"), fixtureGlb("body", [body]));
+  fs.writeFileSync(path.join(dir, "motions/bodyweight-squat.glb"), fixtureGlb("bodyanim", [body, { ...body, byteOffset: 4 }]));
+  fs.mkdirSync(path.join(dir, "posters"));
+  assert.throws(() => collectPublishBundle(dir), /Missing referenced runtime asset/);
+  const poster = path.join(dir, "posters", "bodyweight-squat.webp");
+  fs.writeFileSync(poster, "not a picture");
+  assert.throws(() => collectPublishBundle(dir), /Invalid WebP signature/);
+  fs.writeFileSync(poster, "RIFF0000WEBP");
+
+  const objects = new Map();
+  const deps = {
+    log: () => {},
+    execWrangler: async (_, args) => {
+      const file = args[args.indexOf("--file") + 1];
+      const key = args[3].slice("bucket/".length);
+      if (args[2] === "put") {
+        if (key.endsWith(".webp")) assert.equal(args[args.indexOf("--content-type") + 1], "image/webp");
+        objects.set(key, fs.readFileSync(file));
+      }
+      if (args[2] === "get") {
+        if (!objects.has(key)) throw new Error("The specified key does not exist.");
+        fs.writeFileSync(file, objects.get(key));
+      }
+      return { stdout: "{}", stderr: "" };
+    },
+  };
+  const options = ["--dist-dir", dir, "--bucket", "bucket", "--version", "1.0.0", "--skip-cors"];
+  await publishR2Assets(parseArgs([...options, "--shared-geometry", "--no-latest"]), deps);
+  await publishR2Assets(parseArgs([...options, "--alias-only"]), deps);
+  assert.equal(String(objects.get("latest/posters/bodyweight-squat.webp")), "RIFF0000WEBP");
+
+  objects.delete("v1.0.0/posters/bodyweight-squat.webp");
+  objects.delete("latest/posters/bodyweight-squat.webp");
+  await publishR2Assets(parseArgs([...options, "--alias-only"]), deps);
+  assert.equal(objects.has("latest/posters/bodyweight-squat.webp"), false);
 });
 
 test("shared geometry refuses mismatched or overlapping data before any remote operation", async (t) => {
