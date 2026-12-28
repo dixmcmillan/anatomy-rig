@@ -30,7 +30,7 @@
   "focus": ["shoulder"],
   "difficulty": "foundational",
   "tags": ["weighted-prone-shoulder-hover"],
-  "recommended_views": ["side_right", "top", "three_quarter", "front"],
+  "recommended_views": ["top", "side_right", "three_quarter", "front"],
   "muscles": {
     "primary": ["deltoid_R"],
     "secondary": ["trapezius_upper_R", "triceps_R", "latissimus_R"]

@@ -139,6 +139,15 @@ Confirm `package.json`, `LICENSE`, and `dist-lib/{index.js,index.d.ts,registry.j
    ```
    > **Note**: In `config/r2-cors.json`, `origins` defaults to `["*"]` for open public consumption. Restrict `allowed.origins` to specific host origins if hosting a private bucket.
 
+### Motion posters
+
+Run `make posters` after `make build` to render one transparent WebP per
+motion into `dist/posters/<id>.webp`. Hosts use them where a list shows many
+exercises and cannot run a 3D viewer in each row. The poster shows the pose
+furthest from the start, from the motion's first `recommended_views` angle.
+Publishing includes them when `dist/posters/` exists and stops if any motion
+is missing one. The first run needs `cd viewer && npx playwright install chromium`.
+
 ### Single-Command Versioned Publish
 
 After `make build` regenerates `dist/`:

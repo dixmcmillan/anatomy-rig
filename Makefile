@@ -1,7 +1,7 @@
 BLENDER ?= blender
 PYTHON ?= python3
 
-.PHONY: help validate build-rig compile-motions build test test-parity viewer-install viewer-dev viewer-build viewer-lib viewer-test deploy-homelab deploy-homelab-quick publish-assets-dry-run publish-assets clean
+.PHONY: help validate build-rig compile-motions build test test-parity viewer-install viewer-dev viewer-build viewer-lib viewer-test posters deploy-homelab deploy-homelab-quick publish-assets-dry-run publish-assets clean
 
 help:
 	@echo "Targets:"
@@ -16,6 +16,7 @@ help:
 	@echo "  make viewer-build           - Type-check and production-build the viewer bundle"
 	@echo "  make viewer-lib             - Build embeddable Three.js library + TypeScript declarations"
 	@echo "  make viewer-test            - Run Node unit tests for registry, embed bridge, and R2 publisher"
+	@echo "  make posters                - Render one still per built motion into dist/posters (needs Playwright Chromium)"
 	@echo "  make deploy-homelab         - Build and deploy the static viewer to the configured private host"
 	@echo "  make deploy-homelab-quick   - Deploy viewer changes using verified local motion assets"
 	@echo "  make publish-assets-dry-run - Validate dist/ + R2 CORS config and print versioned upload plan"
@@ -61,6 +62,9 @@ viewer-lib:
 
 viewer-test: viewer-lib
 	cd viewer && npm test
+
+posters: viewer-lib
+	node scripts/render_posters.mjs
 
 deploy-homelab:
 	$(PYTHON) scripts/deploy_viewer.py
