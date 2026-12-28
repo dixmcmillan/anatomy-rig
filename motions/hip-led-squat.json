@@ -1,0 +1,156 @@
+{
+  "id": "hip-led-squat",
+  "name": "Hip-Led Squat",
+  "description": "Send your hips back, let your chest tip forward and keep your shins close to upright. Then stand up tall.",
+  "fps": 30,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "category": "strength",
+  "equipment": ["bodyweight"],
+  "focus": ["hip", "posterior_chain", "knee"],
+  "difficulty": "foundational",
+  "tags": ["squat", "hip-hinge", "squat-foundation", "bilateral", "closed-chain"],
+  "prop": "none",
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+    "secondary": ["quadriceps_L", "quadriceps_R", "erector_spinae", "abdominals"]
+  },
+  "teaching": {
+    "status": "draft",
+    "goal": "Learn to drive the squat with your hips.",
+    "why": "Most people were never really taught to squat. We start with the hips because they should be doing most of the work before we add weight. So this version sends your hips back and tips your chest forward more than you may be used to. It looks a little like a deadlift, and that's fine for now.",
+    "setup": "Stand with your feet about shoulder-width apart and your toes turned out slightly. Let your arms hang. They'll reach forward as your hips go back, which helps you balance.",
+    "watch_for": [
+      "You feel your hamstrings load.",
+      "Your shins stay close to vertical.",
+      "Your weight stays over the middle of your foot."
+    ],
+    "off_goal": "If your chest stays tall and your knees travel forward, that isn't a bad squat. It just isn't teaching your hips to lead yet.",
+    "next_step": "Once your hips lead reliably, let your chest come up and your knees move forward, as far as your ankles allow.",
+    "deeper": "Your hamstrings attach to the bottom of your pelvis. When you hinge, your pelvis tips forward and your low back stays steady, so the hamstrings lengthen and take load. If your low back rounds or arches instead, it's doing the moving and your hamstrings get less of the work. You also won't go as deep as a full squat here. With your shins this upright, going lower would put your weight behind your heels.",
+    "support": "Put a bench behind you and tap it with your hips."
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Hips back",
+      "cue": "Send your hips back and let your chest tip forward.",
+      "best_view": "side_right",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Pause",
+      "cue": "Feel your hamstrings.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 56,
+        "hip_flexion_L": 107,
+        "hip_flexion_R": 107,
+        "knee_flexion_L": 64,
+        "knee_flexion_R": 64,
+        "ankle_dorsiflexion_L": 13,
+        "ankle_dorsiflexion_R": 13,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "neck_flexion": -26,
+        "shoulder_flexion_L": 112,
+        "shoulder_flexion_R": 112,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Stand",
+      "cue": "Push through your whole foot and drive your hips up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 56,
+        "hip_flexion_L": 107,
+        "hip_flexion_R": 107,
+        "knee_flexion_L": 64,
+        "knee_flexion_R": 64,
+        "ankle_dorsiflexion_L": 13,
+        "ankle_dorsiflexion_R": 13,
+        "hip_abduction_L": 9,
+        "hip_abduction_R": 9,
+        "hip_external_rotation_L": 10,
+        "hip_external_rotation_R": 10,
+        "neck_flexion": -26,
+        "shoulder_flexion_L": 112,
+        "shoulder_flexion_R": 112,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Hips back",
+      "cue": "Send your hips back and let your chest tip forward.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0,
+        "hip_flexion_L": 0,
+        "hip_flexion_R": 0,
+        "knee_flexion_L": 0,
+        "knee_flexion_R": 0,
+        "ankle_dorsiflexion_L": 0,
+        "ankle_dorsiflexion_R": 0,
+        "hip_abduction_L": 7,
+        "hip_abduction_R": 7,
+        "hip_external_rotation_L": 8,
+        "hip_external_rotation_R": 8,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "hand_grip_L": 18,
+        "hand_grip_R": 18
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "erector_spinae", "abdominals"]
+      }
+    }
+  ]
+}

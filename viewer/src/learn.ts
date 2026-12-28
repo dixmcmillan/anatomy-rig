@@ -44,7 +44,7 @@ function list(items: Array<string | HTMLElement[]>) {
   return ul;
 }
 
-/** Step-by-step view: setup, one step at a time, then what to check. */
+/** Step-by-step view: the goal, setup, one step at a time, then what to check. */
 export function mountLearn(viewer: MovementViewer) {
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const app = el("app");
@@ -63,7 +63,7 @@ export function mountLearn(viewer: MovementViewer) {
 
   let motion: MotionEntry | null = null;
   let steps: LearnStep[] = [];
-  let page = -1; // -1 is the setup and steps.length is the finish.
+  let page = -1; // -2 is the goal, -1 the setup and steps.length the finish.
   let stopAt: number | null = null;
   let paused = false;
   let lastTime = 0;
@@ -72,6 +72,10 @@ export function mountLearn(viewer: MovementViewer) {
   let loadedView = viewer.getCameraView();
   let unsubscribe = () => {};
 
+  const firstPage = () => {
+    const { goal, why, deeper } = motion!.teaching!;
+    return goal || why || deeper ? -2 : -1;
+  };
   const recommendedView = () => motion!.recommended_views[0] ?? "three_quarter";
 
   // Leave a camera the learner has moved or picked alone until they press Reset view.
@@ -131,6 +135,17 @@ export function mountLearn(viewer: MovementViewer) {
     if (content) body.append(element("h3", title), typeof content === "string" ? element("p", content) : content);
   }
 
+  function renderGoal() {
+    const { goal, why, deeper } = motion!.teaching!;
+    if (goal) body.append(element("p", goal));
+    section("Why", why);
+    if (deeper) {
+      const details = document.createElement("details");
+      details.append(element("summary", "Go deeper"), element("p", deeper));
+      body.append(details);
+    }
+  }
+
   function renderSetup() {
     const { teaching = { status: "draft" }, description, equipment = [] } = motion!;
     const items = equipment.filter(item => item !== "bodyweight").map(formatEquipment);
@@ -143,14 +158,16 @@ export function mountLearn(viewer: MovementViewer) {
   }
 
   function renderFinish() {
-    const { watch_for, mistakes, other_side } = motion!.teaching ?? {};
-    if (watch_for?.length) section("Watch for", list(watch_for));
+    const { watch_for, off_goal, mistakes, other_side, next_step } = motion!.teaching ?? {};
+    if (watch_for?.length) section("You're on track when", list(watch_for));
+    section("Different goal", off_goal);
     if (mistakes?.length) {
       section("Common mistakes", list(mistakes.map(({ mistake, fix }) => [
         element("div", mistake), element("div", `Fix: ${fix}`),
       ])));
     }
     section("Other side", other_side);
+    section("What's next", next_step);
     if (!body.childElementCount) body.append(element("p", "You have seen every step."));
   }
 
@@ -165,14 +182,15 @@ export function mountLearn(viewer: MovementViewer) {
       heading.textContent = title;
       body.append(...step.cues.map(cue => element("p", cue)));
     } else {
-      heading.textContent = page < 0 ? "Setup" : "Finish";
-      if (page < 0) renderSetup();
+      heading.textContent = page === -2 ? "Goal" : page < 0 ? "Setup" : "Finish";
+      if (page === -2) renderGoal();
+      else if (page < 0) renderSetup();
       else renderFinish();
     }
-    back.hidden = page < 0;
+    back.hidden = page === firstPage();
     replay.hidden = !step || step.end - step.start <= STOP_GAP;
     next.hidden = page === steps.length;
-    next.textContent = page < 0 ? "Start" : last ? "Finish" : "Next";
+    next.textContent = page === -2 ? "Set up" : page < 0 ? "Start" : last ? "Finish" : "Next";
     strip.querySelectorAll("button").forEach((button, index) => {
       const current = index === page;
       button.classList.toggle("active", current);
@@ -223,7 +241,7 @@ export function mountLearn(viewer: MovementViewer) {
     draft.hidden = motion.teaching!.status !== "draft";
     panel.hidden = false;
     skipLink.hash = "learn-heading";
-    show(-1);
+    show(firstPage());
     // Listen last, so other listeners never keep the frame that ran past the end.
     unsubscribe = viewer.onFrame(onFrame);
   }

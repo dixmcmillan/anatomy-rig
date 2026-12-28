@@ -160,6 +160,29 @@ test("strength demos preserve foot and bench contacts and clear both dumbbells",
     });
   }
 
+  // The teaching text promises upright shins, hips that travel back and a light tap on the wall.
+  const seat = group(/^(pelvis|thigh)/);
+  for (const [id, bottom] of [["wall-reach-hip-hinge", 2.5], ["hip-led-squat", 2.6]]) {
+    sample(id, (t, motion, where) => {
+      const shin = at("shin_L").sub(at("hindfoot_L"));
+      assert.ok(Math.abs(shin.z / shin.y) < 0.22, where + " upright shin");
+      const wall = id === "wall-reach-hip-hinge" && bounds(viewer.apparatusGroup.children[0].children[0]);
+      if (wall) assert.ok(min(seat, p => p.z - wall.max.z) > -0.002, where + " hips pass through the wall");
+      if (t !== bottom) return;
+      if (wall) assert.ok(min(seat, p => p.z - wall.max.z) < 0.003, where + " hips tap the wall");
+      assert.ok(at("hindfoot_L").z - at("thigh_L").z > 0.14, where + " hips back");
+      assert.ok(at("head").z > at("toe_1_02_L").z, where + " chest forward");
+    });
+  }
+
+  // "Sit back" ends when the hips reach the seat.
+  sample("bench-sit-to-stand", (t, motion, where) => {
+    const { position_m: [, y], size_m: [, depth, height] } = motion.apparatus[0];
+    const gap = min(seat, p => Math.abs(p.z + y) < depth / 2 ? p.y - height : Infinity);
+    assert.ok(gap > -0.0005, where + " hips sink into the bench");
+    if ([0, 1.5, 5.5].includes(t)) assert.ok(gap < 0.004, where + " hips on the seat");
+  });
+
   const heights = [];
   sample("hip-thrust", () => heights.push(at("pelvis").y));
   assert.ok(Math.max(...heights) - heights[0] > 0.2, "hip extension");

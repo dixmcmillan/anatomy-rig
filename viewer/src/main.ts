@@ -1378,7 +1378,7 @@ async function init(): Promise<void> {
     if (!viewer.getCurrentMotion() && ev.key !== "?") return;
     // These would play or step past the end of the current step.
     if (learn.isOpen && ["ArrowLeft", "ArrowRight", ",", ".", "l", "L"].includes(ev.key)) return;
-    if (ev.key === " " && !ev.target.closest("button, a, [role='button']")) {
+    if (ev.key === " " && !ev.target.closest("button, a, summary, [role='button']")) {
       ev.preventDefault();
       if (learn.isOpen) return learn.togglePlay();
       const playing = viewer.togglePlay();

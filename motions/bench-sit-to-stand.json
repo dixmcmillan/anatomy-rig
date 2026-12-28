@@ -18,7 +18,7 @@
       "size_m": [
         0.52,
         0.347,
-        0.37
+        0.3688
       ]
     }
   ],
@@ -55,22 +55,17 @@
   },
   "teaching": {
     "status": "draft",
+    "goal": "Learn to reach your hips back and stay in control all the way to the seat.",
+    "why": "You already do this every day. Using a seat lets you reach your hips back farther than you'd trust yourself to otherwise, because there's something there to catch you.",
     "setup": "Use a steady bench, or a chair without wheels that cannot slide. Sit near the front with your hips fully on the seat. Place your feet flat and hip-width apart, with your heels under your knees. Reach both arms forward.",
     "watch_for": [
-      "Your head comes forward over your feet before you stand.",
-      "You feel both feet push evenly into the floor.",
-      "You touch the seat softly when you sit down."
+      "Your chest comes forward over your feet before you stand.",
+      "Your hips lead on the way down, and your shins stay fairly upright.",
+      "You touch the seat softly."
     ],
-    "mistakes": [
-      {
-        "mistake": "You rock back to swing yourself up.",
-        "fix": "Lean forward first, then push through your feet."
-      },
-      {
-        "mistake": "You drop onto the seat.",
-        "fix": "Keep leaning forward and lower slowly until you feel the seat."
-      }
-    ],
+    "off_goal": "If you sit tall and rock yourself up, you'll still get out of the chair. You're using momentum, though, and we want your hips to learn the work.",
+    "next_step": "Tap the seat without resting on it, then stand again. When that's easy, take the bench away.",
+    "deeper": "Your weight has to be over your feet before you can stand. On a seat it's behind them, so your chest has to come forward first. That's why sitting up straight and pushing hard doesn't get you very far.",
     "support": "Try a higher seat, as long as both feet still rest flat. You can also push down on the armrests of a sturdy chair with your hands.",
     "substitutes": [
       "A sturdy chair without wheels, with its back against a wall"
@@ -108,7 +103,8 @@
           "quadriceps_L",
           "quadriceps_R"
         ]
-      }
+      },
+      "best_view": "side_right"
     },
     {
       "t": 1.5,
@@ -122,16 +118,51 @@
         "shoulder_abduction_R": 10,
         "elbow_flexion_L": 8,
         "elbow_flexion_R": 8,
-        "pelvis_anterior_tilt": 32,
-        "hip_flexion_L": 119,
-        "hip_flexion_R": 119,
-        "knee_flexion_L": 99,
-        "knee_flexion_R": 99,
+        "pelvis_anterior_tilt": 44,
+        "hip_flexion_L": 134.0,
+        "hip_flexion_R": 134.0,
+        "knee_flexion_L": 102.0,
+        "knee_flexion_R": 102.0,
         "ankle_dorsiflexion_L": 12,
         "ankle_dorsiflexion_R": 12,
-        "shoulder_flexion_L": 78,
-        "shoulder_flexion_R": 78,
-        "neck_flexion": -19.2
+        "shoulder_flexion_L": 100,
+        "shoulder_flexion_R": 100,
+        "neck_flexion": -24
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "erector_spinae"
+        ]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Stand",
+      "cue": "Push through both feet and stand.",
+      "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 42,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
+        "knee_flexion_L": 70,
+        "knee_flexion_R": 70,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "shoulder_flexion_L": 92,
+        "shoulder_flexion_R": 92,
+        "neck_flexion": -23
       },
       "active_muscles": {
         "primary": [
@@ -149,7 +180,7 @@
       "t": 3.5,
       "label": "Sit back",
       "cue": "Reach your hips back to the seat.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -181,10 +212,10 @@
       }
     },
     {
-      "t": 5.5,
-      "label": "Sit up",
-      "cue": "Bring your chest up tall.",
-      "easing": "smooth",
+      "t": 4.7,
+      "label": "Sit back",
+      "cue": "Reach your hips back to the seat.",
+      "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -192,16 +223,51 @@
         "shoulder_abduction_R": 10,
         "elbow_flexion_L": 8,
         "elbow_flexion_R": 8,
-        "pelvis_anterior_tilt": 32,
-        "hip_flexion_L": 119,
-        "hip_flexion_R": 119,
-        "knee_flexion_L": 99,
-        "knee_flexion_R": 99,
+        "pelvis_anterior_tilt": 42,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
+        "knee_flexion_L": 70,
+        "knee_flexion_R": 70,
+        "ankle_dorsiflexion_L": 14,
+        "ankle_dorsiflexion_R": 14,
+        "shoulder_flexion_L": 92,
+        "shoulder_flexion_R": 92,
+        "neck_flexion": -23
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Sit up",
+      "cue": "Bring your chest up tall.",
+      "easing": "ease_out",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 44,
+        "hip_flexion_L": 134.0,
+        "hip_flexion_R": 134.0,
+        "knee_flexion_L": 102.0,
+        "knee_flexion_R": 102.0,
         "ankle_dorsiflexion_L": 12,
         "ankle_dorsiflexion_R": 12,
-        "shoulder_flexion_L": 78,
-        "shoulder_flexion_R": 78,
-        "neck_flexion": -19.2
+        "shoulder_flexion_L": 100,
+        "shoulder_flexion_R": 100,
+        "neck_flexion": -24
       },
       "active_muscles": {
         "primary": [

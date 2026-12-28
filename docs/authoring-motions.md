@@ -147,7 +147,9 @@ The warnings are a screening aid. They read labels and joint angles, so they can
 
 ## Teaching fields
 
-A motion with a `teaching` object gets a **Learn** button in the viewer. Learn shows the setup, plays each step once and stops, then shows what to check. Neighboring keyframes with the same label become one step that lists each different cue.
+A motion with a `teaching` object gets a **Learn** button in the viewer. Learn shows the goal and the setup, plays each step once and stops, then shows what to check. Neighboring keyframes with the same label become one step that lists each different cue.
+
+Start with `goal` and `why`. The rest of the text is right or wrong relative to that goal. A movement can be sound and still train something else, so say that in `off_goal` instead of calling it bad form. Keep the main text short and put background in `deeper`. The demo has to show the goal too. In the [Hip-Led Squat](../motions/hip-led-squat.json) the shins stay close to upright, the chest tips forward and the weight stays over the middle of the foot, because the text says so.
 
 Every field here is optional, and older motions stay valid without them. Teaching text is public. Use everyday words, and leave out medical claims and set or rep prescriptions.
 
@@ -162,10 +164,15 @@ A motion can have one top-level `teaching` object. A draft needs only `status` i
 ```json
 "teaching": {
   "status": "draft",
+  "goal": "Learn to bend your elbow without help from the rest of your body.",
+  "why": "Your arm only does the work if everything else stays still.",
   "setup": "Stand tall with a weight in your right hand and the palm facing in.",
   "watch_for": ["Your elbow stays beside your ribs."],
+  "off_goal": "If you swing your hips to lift a heavier weight, you are training a different lift.",
   "mistakes": [{ "mistake": "Your body swings to lift the weight.", "fix": "Use a lighter weight and stand still." }],
   "other_side": "Repeat with the left arm.",
+  "next_step": "Use a slightly heavier weight.",
+  "deeper": "The muscle on the front of your upper arm also turns your palm up.",
   "support": "Sit on a chair if standing is tiring.",
   "substitutes": ["A full water bottle"]
 }
@@ -175,10 +182,15 @@ A motion can have one top-level `teaching` object. A draft needs only `status` i
 | --- | --- |
 | `status` | `draft` or `reviewed` |
 | `reviewed_hash` | Written by the review command. Required when `reviewed`, not allowed on a `draft` |
+| `goal` | What the exercise is for, in one sentence |
+| `why` | Why it is done this way to reach the goal, in two or three sentences |
 | `setup` | How to get into the starting position |
-| `watch_for` | List of things a learner can see or feel when it goes well |
+| `watch_for` | List of things a learner can see or feel when the movement serves its goal. Shown as **You're on track when** |
+| `off_goal` | A sound way to move that trains something else. Shown as **Different goal** |
 | `mistakes` | List of common mistakes, each with its `fix` |
 | `other_side` | How to repeat on the other side. Leave it out when the clip already works both sides |
+| `next_step` | What to try once the goal is met. Shown as **What's next** |
+| `deeper` | Background for learners who want more. Collapsed under **Go deeper** |
 | `support` | A way to add support or steady the balance |
 | `substitutes` | List of household items that can replace the equipment |
 
