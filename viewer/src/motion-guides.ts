@@ -25,7 +25,7 @@ const drop = { moving: "hindfoot_R", path: "Ankle path", reference: "toe_1_01_R"
 const breath = (phase: string) => {
   switch (phase) {
     case "Forward": case "Widen": return "Inhale as the outline expands";
-    case "Pause": return "Pause at the wider outline";
+    case "Pause": return "Pause at the expanded outline";
     case "Return": return "Exhale as the outline returns";
     case "Still outline": case "Still profile": return "Rest at the starting outline";
     default: return "";
@@ -36,7 +36,7 @@ const guides = new Map<string, Guide>([
   ["bodyweight-squat", hips],
   ["hip-led-squat", hips],
   ["wall-reach-hip-hinge", hips],
-  ["kettlebell-goblet-squat", { ...hips, cue: () => "Gravity pulls the bell down" }],
+  ["kettlebell-goblet-squat", { ...hips, cue: () => "Bell pulls down, band pulls inward" }],
   ["knee-to-wall-ankle-rock", rock],
   ["banded-ankle-dorsiflexion-mobilization", { ...rock, cue: () => "Band pull · back toward the low pole" }],
   ["elevated-foot-banded-ankle-rock", { ...rock, cue: () => "Band pull · down and back to the pole" }],
@@ -200,7 +200,8 @@ export class ComparisonLines extends GuideGroup {
 export class MotionGuides extends GuideGroup {
   private readonly path = new THREE.Group();
   private readonly steady = new THREE.Group();
-  private readonly cursor = mark(14, cyan);
+  private readonly cursor: ReturnType<typeof mark>;
+  private readonly margin: number;
   private readonly anchor = mark(21, gold, true);
   private readonly referencePoint = mark(8, gold);
   private readonly start: THREE.Mesh;
@@ -215,6 +216,10 @@ export class MotionGuides extends GuideGroup {
     super();
     const body = root.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh;
     this.moving = landmark(root, body, guide);
+    // Breath moves the outline by less than a centimetre. Keep the two
+    // endpoints distinct even when focusing on a narrow phone screen.
+    this.cursor = mark(guide.surface ? 6 : 14, cyan);
+    this.margin = guide.surface ? 0.016 : 0.11;
     this.reference = root.getObjectByName(guide.reference)!;
     pose(0);
     root.updateMatrixWorld(true);
@@ -232,6 +237,11 @@ export class MotionGuides extends GuideGroup {
     const route = line(this.samples, 0x7ac9df, 2, 2);
     this.trail = line(this.samples.slice(0, this.tail + 1), cyan, 4, 3);
     this.path.add(outline, route, this.trail, this.cursor);
+    if (guide.surface) {
+      const origin = mark(9, cyan, true);
+      origin.position.copy(this.samples[0]);
+      this.path.add(origin);
+    }
     this.steady.add(this.anchor, this.referencePoint);
     this.add(this.path, this.steady, this.start);
   }
@@ -246,8 +256,9 @@ export class MotionGuides extends GuideGroup {
     // Include the whole path and enough of the limb around each landmark
     // for short movements like the overhead turn to make sense in context.
     const points = [];
+    const bounds = [-this.margin, this.margin];
     for (const p of [this.anchor.position, ...this.samples]) {
-      for (const x of [-0.11, 0.11]) for (const y of [-0.11, 0.11]) for (const z of [-0.11, 0.11]) {
+      for (const x of bounds) for (const y of bounds) for (const z of bounds) {
         points.push(p.x + x, p.y + y, p.z + z);
       }
     }

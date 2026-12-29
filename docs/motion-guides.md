@@ -28,9 +28,9 @@ Toggle the layers independently during playback or while paused. Close the guide
 | Abdominal Excursion | Abdominal surface | Lower spine | Side, focus at 1.5 s |
 | Lateral Rib Expansion | Right rib outline | Mid-spine | Front, focus at 1.5 s |
 
-The two torso views track a point on the moving skin. The breath example follows the authored phases. Scrub through expansion, pause and return to compare the outline against the spine. This is one possible rhythm. It does not measure breathing or tell you how to breathe.
+The two torso views track a point on the moving skin. A small cyan ring marks its starting position. Use Focus to see the dot move away from the ring. The breath example follows the authored phases. Scrub through expansion, pause and return to compare the outline against the spine. This is one possible rhythm. It does not measure breathing or tell you how to breathe.
 
-In the goblet squat the bell's weight acts downward during both descent and ascent. In each banded rock the orange arrow follows the line from the ankle toward the tie. The knee moves over the planted foot while this line stays nearly still. Direction is illustrative. Arrow length does not indicate tension. Hiding equipment leaves the example unchanged.
+In the goblet squat the bell's weight acts downward during both descent and ascent. The loop band pulls the thighs inward. In each banded rock the orange arrow follows the line from the ankle toward the tie. The knee moves over the planted foot while this line stays nearly still. Direction is illustrative. Arrow length does not indicate tension. Hiding equipment leaves the example unchanged.
 
 Other points track landmarks on the animated skeleton. The thoracic spine stands in for the rib cage and upper chest. The guides remain visible through the figure, so orbit to check depth. A short projected path can hide movement toward the camera. The overlays do not measure muscle activity, force, contact pressure or movement quality.
 

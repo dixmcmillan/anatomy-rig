@@ -218,19 +218,21 @@
               </button>
               <div id="guide-tools" role="group" aria-label="Motion guides" hidden>
                 <span id="guide-cue" hidden></span>
-                <button type="button" id="guide-path" aria-pressed="true" title="Follow the bright dot and its recent path"></button>
-                <button type="button" id="guide-steady" aria-pressed="true" title="Compare the dot with the ring at its starting position"></button>
-                <button type="button" id="guide-start" aria-pressed="false" title="Compare with the first pose">Start pose</button>
-                <button type="button" id="frame-guides" aria-pressed="false" aria-label="Focus on motion guides" title="Focus on motion guides">
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M7 10h6"/><path d="M10 7v6"/>
-                  </svg>
-                </button>
-                <button type="button" id="close-guides" aria-label="Close motion guides" title="Close motion guides">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="m5 5 14 14M19 5 5 19"/>
-                  </svg>
-                </button>
+                <div class="guide-buttons">
+                  <button type="button" id="guide-path" aria-pressed="true" title="Follow the bright dot and its recent path"></button>
+                  <button type="button" id="guide-steady" aria-pressed="true" title="Compare the dot with the ring at its starting position"></button>
+                  <button type="button" id="guide-start" aria-pressed="false" title="Compare with the first pose">Start pose</button>
+                  <button type="button" id="frame-guides" aria-pressed="false" aria-label="Focus on motion guides" title="Focus on motion guides">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                      <circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M7 10h6"/><path d="M10 7v6"/>
+                    </svg>
+                  </button>
+                  <button type="button" id="close-guides" aria-label="Close motion guides" title="Close motion guides">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                      <path d="m5 5 14 14M19 5 5 19"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
             <div id="shoulder-tools" role="group" aria-label="Shoulder anatomy" hidden>

@@ -3329,9 +3329,9 @@ body.resizing-sidebar {
   box-shadow: 0 2px 12px #0002;
   font-size: 13px;
 }
-#guide-tools:not([hidden]) { flex-wrap: wrap; justify-content: center; }
+#guide-tools:not([hidden]) { flex-direction: column; }
+.guide-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: inherit; }
 #guide-cue {
-  flex-basis: 100%;
   color: #dfecff;
   text-align: center;
   font-size: 12px;

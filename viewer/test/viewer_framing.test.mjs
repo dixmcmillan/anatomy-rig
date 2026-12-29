@@ -590,6 +590,11 @@ test("breath guides follow the changing surface while the spine stays still", {
     assert.match(cue(), /Pause/);
     const travel = Math.abs(g.cursor.position[axis] - start[axis]);
     assert.ok(travel > 0.006 && travel < 0.011, id);
+    viewer.frameMotionGuides();
+    viewer.camera.updateMatrixWorld();
+    const screenX = p => p.clone().project(viewer.camera).x * viewer.container.clientWidth / 2;
+    const pixels = Math.abs(screenX(g.cursor.position) - screenX(start));
+    assert.ok(pixels > g.cursor.material.size * 1.5, id + " travel " + pixels);
     assert.ok(Math.abs(mid[axis] - start[axis]) < travel && mid.distanceTo(start) > 0.002);
     assert.ok(g.anchor.position.distanceTo(g.referencePoint.position) < 0.001);
     viewer.seek(3.5);
@@ -599,6 +604,18 @@ test("breath guides follow the changing surface while the spine stays still", {
     assert.ok(g.cursor.position.distanceTo(mid) < 1e-6);
     viewer.seek(0);
     assert.ok(g.cursor.position.distanceTo(start) < 1e-6);
+
+    const draft = JSON.parse(fs.readFileSync(new URL(`../../motions/${id}.json`, import.meta.url)));
+    viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+    const base = fs.readFileSync(new URL("base-figure.glb", assets));
+    viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+    await viewer.loadMotionDraft(draft, { initialTime: 2.5 });
+    const excursion = () => viewer.guides.cursor.position.distanceTo(viewer.guides.samples[0]);
+    const full = excursion();
+    assert.ok(Math.abs(full - travel) < 0.001);
+    for (const frame of draft.keyframes) frame.shape_weights[motionGuideFor(id).surface] *= 0.5;
+    viewer.updateMotionDraft(draft, { preserveTime: true });
+    assert.ok(Math.abs(excursion() - full / 2) < 1e-5);
   }
 });
 

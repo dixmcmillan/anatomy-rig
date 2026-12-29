@@ -62,7 +62,7 @@ export function mountGuideControls(viewer: MovementViewer) {
     if (!id) return;
     const guide = motionGuideFor(id);
     const detail = guide?.cue?.(state.phaseLabel);
-    const text = detail ? "Example · " + detail : "";
+    const text = detail ? "Illustration · " + detail : "";
     if (cue.textContent !== text) {
       cue.textContent = text;
       cue.hidden = !text;
