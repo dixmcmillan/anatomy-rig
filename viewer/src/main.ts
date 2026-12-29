@@ -1423,7 +1423,7 @@ async function init(): Promise<void> {
       studio.redo();
       return;
     }
-    if (ev.key === "Escape" && propOptions.matches(":popover-open")) return;
+    if (ev.key === "Escape" && document.querySelector(":popover-open")) return;
     if (ev.key === "Escape" && !shortcutsPopover.hidden) {
       ev.preventDefault();
       toggleShortcutsPopover(false);

@@ -838,7 +838,11 @@ if (uShoulderSide != 0.0) {
   vec3 mStr = sampleMuscleStrength(vMuscleUv);
   diffuseColor.rgb = surfaceColor(diffuseColor.rgb, vRestPos, mStr.z);
   float jBand = evalJointBand(vRestPos);
-  diffuseColor.rgb = mix(diffuseColor.rgb, uJointBandColor, jBand);
+  vec3 bandColor = uJointBandColor;
+  if (uFinish == 2 && dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) < 0.12) {
+    bandColor = vec3(0.46, 0.50, 0.53);
+  }
+  diffuseColor.rgb = mix(diffuseColor.rgb, bandColor, jBand);
   musclePrim = clamp(mStr.x, 0.0, 1.0);
   muscleSec = clamp(mStr.y, 0.0, 1.0) * (1.0 - musclePrim);
   diffuseColor.rgb = mix(diffuseColor.rgb, uPrimaryColor, musclePrim * 0.86);
