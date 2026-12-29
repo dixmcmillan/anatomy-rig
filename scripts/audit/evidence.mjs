@@ -6,6 +6,19 @@ import { chromium } from "../../viewer/node_modules/playwright/index.mjs";
 const roll = "modified-90-90-liftoff-rollover", stretch = "worlds-greatest-stretch";
 const low = [2.15, 0.5, 1.58, 0, 0.38, 0.1];
 const sheets = {
+  "suspension-arcs": [
+    ["suspension-snow-angels", [0,1.5,3.1], [2.8,1.34,2.6,0,1.02,-0.39]],
+    ["suspension-alligator", [0,1.5,4.7], [3.14,1.36,2.94,0,1.02,0.32]],
+    ["suspension-iron-angels", [0,1.5,3], [-2.68,1.56,3.28,0,1.1,0.22]],
+    ["suspension-overhead-push-up", [0,0.7,1.4], [2.84,1.44,3.14,0,1.1,0.17]],
+    ["kneeling-suspension-triceps-extension", [0,0.7,1.4], [-4.22,1.25,1.51,0,1.13,-0.23]],
+  ],
+  "suspension-pulls": [
+    ["suspension-lat-pull", [0,0.7,1.4], [4.05,1.39,1.8,0,1.13,0.52]],
+    ["suspension-single-arm-lat-pull", [0,0.7,1.4], [-4.29,1.48,1.3,0,1.13,0.49]],
+    ["suspension-horse-squat", [0,0.7,1.4], [-3.69,1.54,2.88,0,1.13,0.47]],
+    ["suspension-hover-squat", [0,0.7,1.4], [4.16,1.4,1.58,0,1.13,0.53]],
+  ],
   "wall-contacts": [
     ["wall-bridge", [0,1.4,3.467], [-2.85,0.49,0,0,0.32,0]],
     ["wall-angels", [0,1.533,2.7], [-2.35,1.51,1.6,0,1.52,0]],
