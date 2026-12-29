@@ -1,5 +1,7 @@
 # Contact and playback audit of 635 movements
 
+**Baseline scan, 2026-12-29.** The [second playback review](triage/README.md) covers the other 64 flagged movements and all 70 of their listed peaks. The two passes now include all 94 flagged movements. The counts, rankings and confidence labels below describe the first pass.
+
 **Start with the two seated turns and the slider plank.** In one turn the foot disappears below the floor entirely between two good foot positions. In the plank both hands leave the floor as a foot separates from its slider.
 
 The [inventory](inventory.csv) covers every movement. The [review queue](candidates.csv) gives the strongest event per motion and class, including the phase, contact, measured value, threshold, angle and viewer query. [Run the audit](../../scripts/audit/README.md) for every event, signed heights, contact windows, unknowns and hashes. This is the evidence for [#221](https://github.com/dixmcmillan/anatomy-rig/issues/221). Pose corrections belong in follow-ups.
@@ -8,7 +10,7 @@ The [inventory](inventory.csv) covers every movement. The [review queue](candida
 | ---: | ---: | ---: | ---: | ---: |
 | 635 | 225,293 | 94 | 541 | 42 (30 flagged, 12 clear) |
 
-There were 398 excursions across 122 motion and class combinations. **64 flagged clips still need visual review.** A threshold hit can be a deliberate hop, a roll or a regrip. A clear measurement covers only the tested geometry, landmarks and times.
+There were 398 excursions across 122 motion and class combinations. The first pass left 64 flagged clips for playback review. A threshold hit can be a deliberate hop, a roll or a regrip. A clear measurement covers only the tested geometry, landmarks and times.
 
 ## Ranked findings
 
@@ -109,7 +111,7 @@ Counts below are **distinct clips** per class. Checked means at least one eligib
 Nine clips with named plants lacked a tracked sliding patch. Of the 352 clips with equipment, 236 include some shape outside the box test, 44 have unmeasured attachments and 14 have unmeasured surface contacts. These sets overlap. A grip can remain close with the wrong wrist orientation. Nearest-point checks can miss a partial release, a rolling contact can change patches and apparent self-intersection can reflect a fold. [Measurement rules, thresholds and blind spots](../../scripts/audit/README.md#interpretation-and-limits) explain the approximations. The generated coverage file lists unknowns by motion and object.
 
 <details>
-<summary>Which 64 flagged motions still need playback review?</summary>
+<summary>Which 64 flagged motions went to the second playback review?</summary>
 
 Each motion appears once, grouped by the first check to make. Use the [review queue](candidates.csv) for individual times, angles and any additional classes. Raw event count can overstate priority. For example, 81 of the 115 velocity excursions come from one long clip, `timed-up-and-go`.
 
