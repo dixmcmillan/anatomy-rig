@@ -55,6 +55,23 @@ All output stays under `dist/audit/`. A full rerun replaces the CSVs, summary an
 
 Start the viewer with `npm --prefix viewer run dev` after syncing the assets. Append a query from the output to the viewer origin, turn highlights off and scrub before and after the indicated time. Camera presets refit the viewport. The six-number views specify position and target, in that order. The capture script uses the built library offline in Playwright Chromium. It advances the animation clock at half speed through the middle time of each triplet, verifies progress, scrubs backwards and renders the exact poses.
 
+## Second pass playback
+
+Use the same matching export, built viewer library and Playwright Chromium as above. The [second review](../../docs/motion-audit/triage/README.md) has a fixed [capture plan](triage.mjs) independent of the scanner. Run either command from the repository root.
+
+```sh
+node scripts/audit/evidence.mjs --triage
+node scripts/audit/evidence.mjs --triage cradle speed
+```
+
+The first command plays all 70 events. The second selects two sheets by name. Other names are `knees`, `bracing`, `stance`, `stack`, `depth`, `seated`, `contact`, `spans` and `flight`. Outputs go under `dist/audit/triage/`, separate from the first pass.
+
+- `<name>.jpg` shows the peak in context, then three exact seeks in one fixed view. For peaks at the start or end of a loop, read across the wrap.
+- `<name>-live.jpg` shows seven frames copied from the running viewer in each view, context above detail. The clock runs at half speed, or at one tenth speed for the timed turn and one third for the block touchdown. Timestamps can vary with rendering speed.
+- `<name>-views.json` records ID, three seek times, both camera angles, playback times and, for suspension drills, visible strap lengths at each seek in metres (left then right, null if hidden). Use the second angle for the detail sequence. For example, append `?motion=cat-cow&t=1.5&view=-1.12_0.17_0.38_-0.12_0.12_0.03` to the viewer origin.
+
+For a new export, check the event times and views against the new queue before reusing a sheet. The capture plan does not discover new peaks.
+
 ## Interpretation and limits
 
 The inventory resolves each per-key array over the motion default, including an explicit empty array. A name present at both ends is a candidate plant. A changed pin is a release or acquisition. Surface distances require full weight at both ends. Changing offsets, partial constraints and no named support warrant manual review. Without floor or surface pins the stance modes provide candidate feet or palms. The generic floor mode specifies the lowest point only. Hints from tags and names help choose a view and never enter a measurement. Self pins, offsets and other metadata remain available for interpreting contact.

@@ -108,6 +108,18 @@ try {
     await v.loadManifest("/dist/motions/manifest.json", "/dist");
     v.setAutoMuscleHighlight(false);
   });
+  if (args[0] === "--triage") {
+    const { captureTriage } = await import("./triage.mjs");
+    await captureTriage(page, args.slice(1));
+  } else {
+    await captureBaseline(page, errors);
+  }
+  if (errors.length) throw Error(errors.join("\n"));
+} finally {
+  await browser.close();
+}
+
+async function captureBaseline(page, errors) {
   for (const [name, rows] of Object.entries(sheets)) {
     if (args.length && !args.includes(name)) continue;
     const themes = name === "phone" ? ["dark", "light"] : ["light"];
@@ -180,6 +192,4 @@ try {
     writeFileSync("dist/audit/" + name + ".jpg", Buffer.from(data,"base64"));
     writeFileSync("dist/audit/" + name + "-views.json", JSON.stringify(proof,null,2));
   }
-} finally {
-  await browser.close();
 }
