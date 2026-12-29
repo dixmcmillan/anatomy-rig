@@ -3447,3 +3447,33 @@ body.resizing-sidebar {
   #compare-labels:not([hidden]) { font-size: 12px; }
   #compare-labels > div { gap: 5px; padding-top: 8px; }
 }
+
+#figure-button { padding: 0 7px; display: inline-grid; place-items: center; min-height: 34px; }
+#figure-options {
+  inset: auto;
+  margin: 0;
+  width: min(280px, calc(100vw - 16px));
+  padding: 15px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+  font: 600 13px/1.45 system-ui, sans-serif;
+  box-shadow: 0 12px 36px #0005;
+}
+#figure-options select { display: block; width: 100%; margin-top: 6px; min-height: 38px; }
+#figure-options fieldset { padding: 0; border: 0; margin: 12px 0 0; }
+#figure-options legend { padding: 0; }
+#figure-options fieldset label { display: inline-grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+#figure-options input {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid #fff6;
+  cursor: pointer;
+}
+#figure-options input:checked { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px #94e5ff; }
+#figure-options input:focus-visible { outline: 2px solid white; outline-offset: 6px; }
+#figure-note { font-weight: 400; margin: 12px 0 0; }

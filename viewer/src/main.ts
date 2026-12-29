@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import "./style.css";
+import { mountFigureControls } from "./figure-controls";
 import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
 import { mountLearn } from "./learn";
 import { mountShoulderControls } from "./shoulder-controls";
@@ -154,6 +155,7 @@ async function init(): Promise<void> {
   const viewer = new MovementViewer(host, { theme: initialTheme, orbitElement: panes });
   const shoulder = mountShoulderControls(viewer);
   mountGuideControls(viewer);
+  mountFigureControls(viewer);
   const comparison = mountComparisonControls(viewer, message => showToast(message, "warn"), renderPropControls);
 
   function applyUiTheme(theme: ViewerThemePreset): void {

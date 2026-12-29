@@ -1,4 +1,5 @@
 import { propItems, type PropItem } from "./prop-items.js";
+import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
 import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
 import { ComparisonLines, MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
@@ -85,6 +86,7 @@ export interface MovementViewerOptions {
   showProps?: boolean;
   backgroundColor?: string | number | null;
   theme?: ViewerThemePreset;
+  appearance?: FigureAppearance;
   initialPreset?: CameraPreset;
   /** Defaults to true, or false when the visitor prefers reduced motion. */
   autoPlay?: boolean;
@@ -315,6 +317,7 @@ export class MovementViewer {
   private secondaryMuscleColor = new THREE.Color(0xf5b642);
   private jointBandColor = new THREE.Color(0x2a313d);
   private restClayColor = new THREE.Color(0xb5aba6);
+  private readonly surface = new SurfaceStyle();
   private jointBandUniform = { value: 0.0 };
   private emissiveScaleUniform = { value: 1.0 };
   private themePalette: ViewerThemePalette;
@@ -394,6 +397,7 @@ export class MovementViewer {
     this.playing = options.autoPlay ?? !prefersReducedMotion();
     this.explicitBackgroundColor = options.backgroundColor;
     this.themePalette = resolveViewerThemePalette(options.theme);
+    if (options.appearance) this.surface.apply(options.appearance);
     this.loader.setCrossOrigin("anonymous");
     this.textureLoader.setCrossOrigin("anonymous");
 
@@ -551,6 +555,15 @@ export class MovementViewer {
     return this.themePalette.id;
   }
 
+  public getFigureAppearance(): FigureAppearance {
+    return this.surface.appearance;
+  }
+
+  public setFigureAppearance(style: FigureAppearance): void {
+    this.surface.apply(style);
+    this.comparison?.other.setFigureAppearance(style);
+  }
+
   public setTheme(theme: ViewerThemePreset): void {
     this.comparison?.other.setTheme(theme);
     const palette = resolveViewerThemePalette(theme);
@@ -697,6 +710,9 @@ export class MovementViewer {
 
     mat.customProgramCacheKey = () => "anatomy-muscle-mask-v2";
     mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uFinish = this.surface.finish;
+      shader.uniforms.uSkin = this.surface.skin;
+      shader.uniforms.uShirt = this.surface.shirt;
       shader.uniforms.uShoulderSide = this.shoulderSide;
       shader.uniforms.uShoulderFocus = this.shoulderFocus;
       shader.uniforms.uShowLat = this.showLat;
@@ -757,7 +773,8 @@ float evalJointBand(vec3 p) {
   return clamp(band * uJointBandStrength, 0.0, 1.0);
 }
 
-vec2 evalMuscleTexel(vec2 sampleUv) {
+${surfaceShader}
+vec3 evalMuscleTexel(vec2 sampleUv) {
   vec3 raw = floor(texture2D(uMuscleMask, sampleUv).rgb * 255.0 + 0.5);
   float w1Lo = floor(raw.r / 64.0);
   float id1 = raw.r - w1Lo * 64.0;
@@ -775,19 +792,19 @@ vec2 evalMuscleTexel(vec2 sampleUv) {
 
   float p = (st1 > 1.5 ? w1 : 0.0) + (st2 > 1.5 ? w2 : 0.0);
   float s = ((st1 > 0.5 && st1 < 1.5) ? w1 : 0.0) + ((st2 > 0.5 && st2 < 1.5) ? w2 : 0.0);
-  return vec2(clamp(p, 0.0, 1.0), clamp(s, 0.0, 1.0));
+  return vec3(clamp(p, 0.0, 1.0), clamp(s, 0.0, 1.0), max(w1, w2));
 }
 
-vec2 sampleMuscleStrength(vec2 uv) {
-  if (uHasMuscleMask < 0.5) return vec2(0.0);
+vec3 sampleMuscleStrength(vec2 uv) {
+  if (uHasMuscleMask < 0.5) return vec3(0.0);
   vec2 texCoord = uv * uMuscleTexSize - 0.5;
   vec2 base = floor(texCoord);
   vec2 f = fract(texCoord);
   vec2 invSize = 1.0 / uMuscleTexSize;
-  vec2 m00 = evalMuscleTexel((base + vec2(0.5, 0.5)) * invSize);
-  vec2 m10 = evalMuscleTexel((base + vec2(1.5, 0.5)) * invSize);
-  vec2 m01 = evalMuscleTexel((base + vec2(0.5, 1.5)) * invSize);
-  vec2 m11 = evalMuscleTexel((base + vec2(1.5, 1.5)) * invSize);
+  vec3 m00 = evalMuscleTexel((base + vec2(0.5, 0.5)) * invSize);
+  vec3 m10 = evalMuscleTexel((base + vec2(1.5, 0.5)) * invSize);
+  vec3 m01 = evalMuscleTexel((base + vec2(0.5, 1.5)) * invSize);
+  vec3 m11 = evalMuscleTexel((base + vec2(1.5, 1.5)) * invSize);
   return mix(mix(m00, m10, f.x), mix(m01, m11, f.x), f.y);
 }
 `;
@@ -818,9 +835,10 @@ if (uShoulderSide != 0.0) {
     diffuseColor.a *= 1.0 - window * (0.93 - 0.26 * rim);
   #endif
 } else {
+  vec3 mStr = sampleMuscleStrength(vMuscleUv);
+  diffuseColor.rgb = surfaceColor(diffuseColor.rgb, vRestPos, mStr.z);
   float jBand = evalJointBand(vRestPos);
   diffuseColor.rgb = mix(diffuseColor.rgb, uJointBandColor, jBand);
-  vec2 mStr = sampleMuscleStrength(vMuscleUv);
   musclePrim = clamp(mStr.x, 0.0, 1.0);
   muscleSec = clamp(mStr.y, 0.0, 1.0) * (1.0 - musclePrim);
   diffuseColor.rgb = mix(diffuseColor.rgb, uPrimaryColor, musclePrim * 0.86);
@@ -3241,7 +3259,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (!this.currentMotion || !this.manifest) throw new Error("Load a motion before comparing");
     this.clearComparison();
     const other = new MovementViewer(container, {
-      autoPlay: false, theme: this.getTheme(), showProps: this.showProps,
+      autoPlay: false, theme: this.getTheme(), showProps: this.showProps, appearance: this.getFigureAppearance(),
       showFloor: this.floorMesh?.visible, showGrid: this.gridVisible, backgroundColor: this.explicitBackgroundColor,
     });
     // Only the primary tick drives the pair, including when paused or stepping backward.

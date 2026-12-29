@@ -241,3 +241,20 @@ test("embeds can discover props, hide one or restore all", async () => {
     detach();
   });
 });
+
+test("figure appearance stays separate from the theme and requires a style payload", async () => {
+  const origin = "https://viewer.example.com";
+  const env = createMockEnv(origin);
+  const style = { finish: "training", kit: "ocean", tone: "umber" };
+  env.mockViewer.setFigureAppearance = value => env.calls.push(value);
+  await withMockWindow(env.mockWindow, async () => {
+    const detach = attachPostMessageBridge(env.mockViewer);
+    const data = { channel: "anatomy-rig-viewer", type: "command", command: "setFigureAppearance" };
+    await env.dispatchMessage({ origin, data });
+    assert.equal(env.posted.at(-1).msg.event, "error");
+    await env.dispatchMessage({ origin, data: { ...data, payload: style } });
+    assert.equal(env.posted.at(-1).msg.event, "ack");
+    assert.deepEqual(env.calls, [style]);
+    detach();
+  });
+});
