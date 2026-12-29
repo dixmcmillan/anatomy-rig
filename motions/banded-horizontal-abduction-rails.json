@@ -36,6 +36,7 @@
       "label": "Set tension",
       "cue": "Stand side-on to the anchor and take up the slack.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_R": 42,
         "knee_flexion_R": 54,
@@ -65,6 +66,7 @@
       "label": "Turn away",
       "cue": "Rotate the chest right with the arm long.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_R": 42,
         "knee_flexion_R": 54,
@@ -96,6 +98,7 @@
       "label": "RAILs",
       "cue": "Try to sweep the arm farther behind you without turning the ribs.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_R": 42,
         "knee_flexion_R": 54,
@@ -128,6 +131,7 @@
       "label": "Reset",
       "cue": "Release the effort and turn back toward center.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_R": 42,
         "knee_flexion_R": 54,
