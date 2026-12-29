@@ -130,6 +130,7 @@ export const STUDIO_ACCORDIONS: StudioAccordionSpec[] = [
       { key: "shoulder_flexion", label: "Shoulder Ext – Flex", bilateral: true },
       { key: "shoulder_abduction", label: "Shoulder Add – Abd", bilateral: true },
       { key: "shoulder_external_rotation", label: "Shoulder IR – ER", bilateral: true, isMacro: true },
+      { key: "shoulder_axial_rotation", label: "Shoulder IR – ER (fixed elbow)", bilateral: true, isIk: true },
       { key: "elbow_flexion", label: "Elbow Flexion", bilateral: true },
       { key: "forearm_pronation", label: "Forearm Sup – Pron", bilateral: true, isMacro: true },
       { key: "wrist_flexion", label: "Wrist Ext – Flex", bilateral: true },

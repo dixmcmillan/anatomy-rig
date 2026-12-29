@@ -27,6 +27,8 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - **Micro segmental DOFs** (`dofs`) target individual bones directly (e.g., `lumbar_lower_flexion`, `lumbar_upper_flexion`, `thoracic_lower_flexion`, `thoracic_mid_flexion`, `thoracic_upper_flexion`, individual finger joints, `midfoot_arch_flexion_*`, `forefoot_dorsiflexion_*`, and individual toes `toe_1_01_extension_*`–`toe_5_02_extension_*`).
   - **Override rule**: if a keyframe specifies both a macro DOF and one of its target micro DOFs, the explicit micro DOF overrides the macro contribution for that micro DOF while the remaining macro targets still receive their scaled ratios.
 - **IK DOFs (`ik_dofs`)**:
+  - Use `shoulder_axial_rotation_L/R` (−120° to +100°) to turn the upper arm around the line from shoulder to elbow. Positive values turn outward on either side. In Studio, use **Shoulders & Arms → Shoulder IR – ER (fixed elbow)**. Keep shoulder flexion, abduction and the shoulder girdle steady during an isolated turn. The control preserves the elbow position set by those angles. It does not pin the arm to the room.
+  - The existing `shoulder_external_rotation_L/R` macro can also move the elbow because it rotates both segments around their vertical rest axes. Keep it for fitted poses such as the press. The axial control adds to the authored pose, so avoid keying the same turn twice. See [overhead rotation](../motions/overhead-shoulder-axial-rotation.json) and [rotation in extension](../motions/shoulder-axial-rotation-in-extension.json).
   - `foot_roll_L` / `foot_roll_R` (`-25°` to `+65°`):
     - **Positive (`> 0°`)**: heel rise over the ball of the foot (plantarflexion / calf raise), keeping the forefoot and toes on the floor.
     - **Negative (`< 0°`)**: heel rocker / forefoot lift (dorsiflexion rocking onto the calcaneus).
@@ -35,7 +37,8 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - **Automatic screw-home mechanism**: when `knee_flexion_*` moves within `0°–30°` (`unlock_range_deg: 30°`) and `tibial_external_rotation_*` is omitted, the compiler automatically applies screw-home unlocking/locking (`open_chain_internal_deg: 8°` for open-chain tibial rotation; `closed_chain_femoral_deg: 6°` for closed-chain femoral rotation on a planted foot). Explicit `tibial_external_rotation_*` overrides automatic screw-home.
   - **Automatic patellar glide**: `patella_L/R` automatically tracks the femoral trochlea (`arc_ratio: 0.62`, `pitch_ratio: 0.68`, `lateral_track_m: 0.003`) from `knee_flexion_*`.
 - **Coupled Scapulohumeral Rhythm**:
-  - When `shoulder_flexion_*` or `shoulder_abduction_*` exceeds `30°`, `clavicle_elevation_*` (`0.14`) and `scapula_upward_rotation_*` (`0.18`) are applied automatically unless explicitly specified in the keyframe's `dofs`.
+  - Above 30° of flexion or abduction, the solver applies the corresponding `coupled_rhythms` in the [rig schema](../schemas/rig-schema.json). The larger contribution wins for each target. An explicit value, including zero, overrides that target for the span. Keep overrides consistent across adjacent keys.
+  - The [standing overhead press](../motions/overhead-press.json) and [wall slide](../motions/wall-slide.json) key clavicle elevation and posterior rotation together with scapular upward rotation and posterior tilt. The wall slide also keys protraction. If you change these angles, check both palms through the ascent and return. Moving the shoulder girdle shifts the arm's starting point.
 - **Keep stance feet grounded in closed-chain movements**:
   - Set `"ground_contact"` to `"both_feet"`, `"left_foot"`, `"right_foot"`, `"floor"` (pins the lowest deformed mesh vertex to `Z = 0` every frame for 90/90s and floor transitions), `"hands_and_feet"` (closed-chain quadruped/plank mode pinning both forefeet/toes and flat palms to `Z = 0` via analytical 2-bone arm IK and forefoot anchoring), or `"none"`.
   - For flat-footed squats, deadlifts, and lunges, balance sagittal angles (`pelvis_anterior_tilt - hip_flexion + knee_flexion - ankle_dorsiflexion ≈ 0°`) so the soles stay horizontal while the compiler grounds the pelvis vertically; use `foot_roll_*` for deliberate heel rise or forefoot lift.
@@ -316,7 +319,7 @@ For `directional-hip-mobilization`, use `three_quarter` first and the cuff-side 
 
 ### Barbell grips and plates
 
-For `"prop": "barbell"`, the viewer draws a 28 mm shaft between the two grip points. Use the `barbell-grip` tag for the closed grip in the [bench press](../motions/barbell-bench-press.json) and [high-bar squat](../motions/barbell-back-squat.json). Add `front-rack` for the [front squat](../motions/barbell-front-squat.json) to move the shaft toward the fingers of the open hand. The tags apply for the whole motion. Keep the grip width steady and check both shoulders through the turn at the bottom.
+For `"prop": "barbell"`, the viewer draws a 28 mm shaft between the two grip points. Use the `barbell-grip` tag for the closed grip in the [standing overhead press](../motions/overhead-press.json), [bench press](../motions/barbell-bench-press.json) and [high-bar squat](../motions/barbell-back-squat.json). Add `front-rack` for the [front squat](../motions/barbell-front-squat.json) to move the shaft toward the fingers of the open hand. The tags apply for the whole motion. Keep the grip width steady and check both shoulders through the turn at the bottom.
 
 The default plates are 390 mm across. The [conventional deadlift](../motions/conventional-barbell-deadlift.json) uses `full-size-plates` for 450 mm plates. At rest the grip line must be level and 225 mm above the floor. Check the return as well as the initial pull. The viewer follows the hands without solving collisions or animating a rack or handoff.
 
@@ -344,6 +347,7 @@ Use **Right Side** for the arc and **3/4 View** for the hand and plate. After `m
 | `shoulder_flexion_*` | Arm lifts forward & overhead (`0`–`180°`) | Extension behind body |
 | `shoulder_abduction_*` | Arm lifts out laterally (`0`–`180°`) | Adduction across body |
 | `shoulder_external_rotation_*` | Forearm / anterior humerus rotates outward | Internal rotation |
+| `shoulder_axial_rotation_*` | Outward turn about the shoulder-to-elbow line | Inward turn about the same line |
 | `elbow_flexion_*` | Bending elbow (`0`–`145°`) | — |
 | `forearm_pronation_*` | Palm rotates backward / downward | Supination |
 | `wrist_flexion_*` | Palmar flexion | Wrist extension (dorsiflexion) |

@@ -1587,7 +1587,12 @@ export class RigSolver {
     }
   }
 
-  private applyClinicalFkDofs(microVals: Record<string, number>, headingDeg: number): Map<string, THREE.Matrix3> {
+  private applyClinicalFkDofs(
+    microVals: Record<string, number>,
+    headingDeg: number,
+    ikVals: Record<string, number>,
+    pinAnchors?: KfPinAnchor[] | null,
+  ): Map<string, THREE.Matrix3> {
     const dofsSpec = this.schema.dofs;
     const byBone = new Map<string, Array<{ order: number; axis: "X" | "Y" | "Z"; rad: number }>>();
     for (const [dofName, deg] of Object.entries(microVals)) {
@@ -1636,6 +1641,32 @@ export class RigSolver {
           .multiply(boneRWorld.get(scap) ?? IDENTITY_MAT3);
         const rHt = boneRWorld.get(ua) ?? IDENTITY_MAT3;
         boneRWorld.set(ua, rGirdle.transpose().multiply(rHt));
+      }
+
+      // Match Blender's roll split. Rotate about the upper arm's rest axis,
+      // then undo the transfer at its child to preserve the elbow and grip.
+      const axial = THREE.MathUtils.degToRad(ikVals[`shoulder_axial_rotation_${side}`] ?? 0) * (side === "L" ? -1 : 1);
+      const flex = microVals[`shoulder_flexion_${side}`] ?? 0;
+      // Pin releases interpolate the segments separately. Preserve the
+      // authored roll split for an arm that blends into an IK target.
+      const pinned = pinAnchors?.some(a => a.hands[side] || a.elbows?.[side]);
+      if (axial || (flex > 35 && !pinned)) {
+        const twist = `upper_arm_twist_${side}`;
+        const info = this.boneInfos.get(ua)!;
+        const segment = info.restTailBl.clone().sub(info.restHeadBl);
+        const proximal = (boneRWorld.get(ua) ?? IDENTITY_MAT3).clone();
+        const distal = boneRWorld.get(twist) ?? IDENTITY_MAT3;
+        const q = mat3ToQuat(info.restWorldRotBlInv.clone().multiply(proximal).multiply(info.restWorldRotBl));
+        const { twistRad } = toSwingTwist(q, "Y");
+        const share = pinned ? 0 : 0.60 * smoothstep((flex - 35) / 85) * smoothstep(Math.abs(q.w) / 0.18);
+        if (axial) {
+          const child = this.boneInfos.get(twist)!;
+          const elbow = child.restTailBl.clone().sub(child.restHeadBl).applyMatrix3(distal).add(segment);
+          proximal.multiply(rotVecMat3(elbow.normalize(), axial));
+        }
+        const transfer = rotVecMat3(segment.normalize(), twistRad * share + axial * 0.5);
+        boneRWorld.set(ua, proximal.multiply(transfer.clone().transpose()));
+        boneRWorld.set(twist, transfer.multiply(distal));
       }
     }
 
@@ -1913,7 +1944,7 @@ export class RigSolver {
           openTibRad[side] = THREE.MathUtils.degToRad(microVals[tibName] ?? 0);
         }
       }
-      const boneRWorld = this.applyClinicalFkDofs(microVals, kf.heading_deg ?? 0);
+      const boneRWorld = this.applyClinicalFkDofs(microVals, kf.heading_deg ?? 0, expanded.ikDofs);
       this.applyShapeWeights(kf.shape_weights);
       const pelvisWorldRot = boneRWorld.get("pelvis") ?? IDENTITY_MAT3;
 
@@ -3016,7 +3047,11 @@ export class RigSolver {
     for (const side of ["L", "R"] as const) {
       const flex = Math.max(0, microVals[`shoulder_flexion_${side}`] ?? 0);
       const abd = Math.max(0, microVals[`shoulder_abduction_${side}`] ?? 0);
-      const wElev = smoothstep((Math.max(flex, abd) - 55) / 115);
+      // Project both swings onto vertical so the wide part of a CAR
+      // doesn't apply the full overhead corrective.
+      const vertical = Math.cos(THREE.MathUtils.degToRad(flex)) * Math.cos(THREE.MathUtils.degToRad(abd));
+      const elevation = THREE.MathUtils.radToDeg(Math.acos(vertical));
+      const wElev = smoothstep((elevation - 55) / 115);
       const denom = flex * flex + abd * abd;
       const wFlex = denom > 1e-4 ? wElev * ((flex * flex) / denom) : 0;
       const wAbd = denom > 1e-4 ? wElev * ((abd * abd) / denom) : 0;
@@ -3251,7 +3286,7 @@ export class RigSolver {
       }
     }
 
-    const boneRWorld = this.applyClinicalFkDofs(microVals, headingDeg);
+    const boneRWorld = this.applyClinicalFkDofs(microVals, headingDeg, ikVals, pinAnchors);
     this.applyShapeWeights(shapeWeights);
     const pelvisInfo = this.boneInfos.get("pelvis")!;
     const pelvisWorldRot = boneRWorld.get("pelvis") ?? IDENTITY_MAT3;

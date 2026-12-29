@@ -3820,6 +3820,18 @@
     }
   },
   "ik_dofs": {
+    "shoulder_axial_rotation_L": {
+      "side": "L",
+      "type": "shoulder_axial_rotation",
+      "min_deg": -120,
+      "max_deg": 100
+    },
+    "shoulder_axial_rotation_R": {
+      "side": "R",
+      "type": "shoulder_axial_rotation",
+      "min_deg": -120,
+      "max_deg": 100
+    },
     "foot_roll_L": {
       "side": "L",
       "type": "foot_roll",

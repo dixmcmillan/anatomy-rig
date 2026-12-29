@@ -23,42 +23,20 @@
     }
   ],
   "category": "mobility",
-  "equipment": [
-    "bodyweight",
-    "wall"
-  ],
-  "focus": [
-    "shoulder"
-  ],
+  "equipment": ["bodyweight", "wall"],
+  "focus": ["shoulder"],
   "difficulty": "foundational",
-  "tags": [
-    "wall",
-    "serratus"
-  ],
+  "tags": ["wall", "serratus"],
   "prop": "none",
-  "recommended_views": [
-    "side_right",
-    "three_quarter",
-    "front"
-  ],
+  "recommended_views": ["side_right", "three_quarter", "front"],
   "muscles": {
-    "primary": [
-      "serratus_L",
-      "serratus_R"
-    ],
-    "secondary": [
-      "deltoid_L",
-      "deltoid_R"
-    ]
+    "primary": ["serratus_L", "serratus_R"],
+    "secondary": ["deltoid_L", "deltoid_R"]
   },
   "teaching": {
     "status": "draft",
     "setup": "Stand facing a wall, about a forearm's length away, with your feet hip-width apart. Bend your elbows and rest both palms on the wall in front of your shoulders.",
-    "watch_for": [
-      "Both palms stay in light contact with the wall.",
-      "Your elbows straighten as your hands go up.",
-      "Your body stays upright and still."
-    ],
+    "watch_for": ["Both palms stay in light contact with the wall.", "Your elbows straighten as your hands go up.", "Your body stays upright and still."],
     "mistakes": [
       {
         "mistake": "Your lower back arches as you reach up.",
@@ -73,309 +51,703 @@
   },
   "keyframes": [
     {
-      "t": 0,
+      "t": 0.0,
       "label": "Slide up",
       "cue": "Slide both hands up the wall.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 78,
-        "elbow_flexion_R": 78,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 42,
-        "shoulder_flexion_R": 42,
-        "wrist_flexion_L": -52,
-        "wrist_flexion_R": -52
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 2.091, "clavicle_elevation_R": 2.091,
+        "clavicle_posterior_rotation_L": 2.23, "clavicle_posterior_rotation_R": 2.23,
+        "scapula_upward_rotation_L": 4.6, "scapula_upward_rotation_R": 4.6,
+        "scapula_posterior_tilt_L": 2.648, "scapula_posterior_tilt_R": 2.648,
+        "clavicle_protraction_L": 3.558, "clavicle_protraction_R": 3.558,
+        "scapula_protraction_L": 4.697, "scapula_protraction_R": 4.697,
+        "shoulder_flexion_L": 42.551, "shoulder_flexion_R": 42.551,
+        "shoulder_abduction_L": 2.355, "shoulder_abduction_R": 2.355,
+        "shoulder_external_rotation_L": 0.649, "shoulder_external_rotation_R": 0.649,
+        "elbow_flexion_L": 82.262, "elbow_flexion_R": 82.262,
+        "forearm_pronation_L": 87.627, "forearm_pronation_R": 87.627,
+        "wrist_flexion_L": -49.728, "wrist_flexion_R": -49.728,
+        "wrist_radial_deviation_L": 14.103, "wrist_radial_deviation_R": 14.103
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 0.25,
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 2.221, "clavicle_elevation_R": 2.221,
+        "clavicle_posterior_rotation_L": 2.369, "clavicle_posterior_rotation_R": 2.369,
+        "scapula_upward_rotation_L": 4.886, "scapula_upward_rotation_R": 4.886,
+        "scapula_posterior_tilt_L": 2.813, "scapula_posterior_tilt_R": 2.813,
+        "clavicle_protraction_L": 3.592, "clavicle_protraction_R": 3.592,
+        "scapula_protraction_L": 4.74, "scapula_protraction_R": 4.74,
+        "shoulder_flexion_L": 43.472, "shoulder_flexion_R": 43.472,
+        "shoulder_abduction_L": 2.436, "shoulder_abduction_R": 2.436,
+        "shoulder_external_rotation_L": 0.541, "shoulder_external_rotation_R": 0.541,
+        "elbow_flexion_L": 82.409, "elbow_flexion_R": 82.409,
+        "forearm_pronation_L": 87.664, "forearm_pronation_R": 87.664,
+        "wrist_flexion_L": -48.697, "wrist_flexion_R": -48.697,
+        "wrist_radial_deviation_L": 13.946, "wrist_radial_deviation_R": 13.946
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 2.602, "clavicle_elevation_R": 2.602,
+        "clavicle_posterior_rotation_L": 2.776, "clavicle_posterior_rotation_R": 2.776,
+        "scapula_upward_rotation_L": 5.725, "scapula_upward_rotation_R": 5.725,
+        "scapula_posterior_tilt_L": 3.296, "scapula_posterior_tilt_R": 3.296,
+        "clavicle_protraction_L": 3.694, "clavicle_protraction_R": 3.694,
+        "scapula_protraction_L": 4.867, "scapula_protraction_R": 4.867,
+        "shoulder_flexion_L": 46.289, "shoulder_flexion_R": 46.289,
+        "shoulder_abduction_L": 2.672, "shoulder_abduction_R": 2.672,
+        "shoulder_external_rotation_L": 0.218, "shoulder_external_rotation_R": 0.218,
+        "elbow_flexion_L": 82.632, "elbow_flexion_R": 82.632,
+        "forearm_pronation_L": 87.731, "forearm_pronation_R": 87.731,
+        "wrist_flexion_L": -45.767, "wrist_flexion_R": -45.767,
+        "wrist_radial_deviation_L": 13.522, "wrist_radial_deviation_R": 13.522
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 0.75,
       "label": "Slide up",
       "cue": "Slide both hands up the wall.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 76,
-        "elbow_flexion_R": 76,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 62,
-        "shoulder_flexion_R": 62,
-        "wrist_flexion_L": -34,
-        "wrist_flexion_R": -34
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 3.209, "clavicle_elevation_R": 3.209,
+        "clavicle_posterior_rotation_L": 3.423, "clavicle_posterior_rotation_R": 3.423,
+        "scapula_upward_rotation_L": 7.06, "scapula_upward_rotation_R": 7.06,
+        "scapula_posterior_tilt_L": 4.065, "scapula_posterior_tilt_R": 4.065,
+        "clavicle_protraction_L": 3.856, "clavicle_protraction_R": 3.856,
+        "scapula_protraction_L": 5.07, "scapula_protraction_R": 5.07,
+        "shoulder_flexion_L": 51.101, "shoulder_flexion_R": 51.101,
+        "shoulder_abduction_L": 3.029, "shoulder_abduction_R": 3.029,
+        "shoulder_external_rotation_L": -0.307, "shoulder_external_rotation_R": -0.307,
+        "elbow_flexion_L": 82.335, "elbow_flexion_R": 82.335,
+        "forearm_pronation_L": 87.727, "forearm_pronation_R": 87.727,
+        "wrist_flexion_L": -41.419, "wrist_flexion_R": -41.419,
+        "wrist_radial_deviation_L": 12.952, "wrist_radial_deviation_R": 12.952
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.0,
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 4, "clavicle_elevation_R": 4,
+        "clavicle_posterior_rotation_L": 4.267, "clavicle_posterior_rotation_R": 4.267,
+        "scapula_upward_rotation_L": 8.8, "scapula_upward_rotation_R": 8.8,
+        "scapula_posterior_tilt_L": 5.067, "scapula_posterior_tilt_R": 5.067,
+        "clavicle_protraction_L": 4.067, "clavicle_protraction_R": 4.067,
+        "scapula_protraction_L": 5.333, "scapula_protraction_R": 5.333,
+        "shoulder_flexion_L": 57.897, "shoulder_flexion_R": 57.897,
+        "shoulder_abduction_L": 3.424, "shoulder_abduction_R": 3.424,
+        "shoulder_external_rotation_L": -0.992, "shoulder_external_rotation_R": -0.992,
+        "elbow_flexion_L": 80.751, "elbow_flexion_R": 80.751,
+        "forearm_pronation_L": 87.569, "forearm_pronation_R": 87.569,
+        "wrist_flexion_L": -36.412, "wrist_flexion_R": -36.412,
+        "wrist_radial_deviation_L": 12.385, "wrist_radial_deviation_R": 12.385
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 4.921, "clavicle_elevation_R": 4.921,
+        "clavicle_posterior_rotation_L": 5.249, "clavicle_posterior_rotation_R": 5.249,
+        "scapula_upward_rotation_L": 10.826, "scapula_upward_rotation_R": 10.826,
+        "scapula_posterior_tilt_L": 6.233, "scapula_posterior_tilt_R": 6.233,
+        "clavicle_protraction_L": 4.312, "clavicle_protraction_R": 4.312,
+        "scapula_protraction_L": 5.64, "scapula_protraction_R": 5.64,
+        "shoulder_flexion_L": 66.413, "shoulder_flexion_R": 66.413,
+        "shoulder_abduction_L": 3.727, "shoulder_abduction_R": 3.727,
+        "shoulder_external_rotation_L": -1.751, "shoulder_external_rotation_R": -1.751,
+        "elbow_flexion_L": 77.198, "elbow_flexion_R": 77.198,
+        "forearm_pronation_L": 87.262, "forearm_pronation_R": 87.262,
+        "wrist_flexion_L": -31.655, "wrist_flexion_R": -31.655,
+        "wrist_radial_deviation_L": 11.965, "wrist_radial_deviation_R": 11.965
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 1.5,
       "label": "Slide up",
       "cue": "Slide both hands up the wall.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 63,
-        "elbow_flexion_R": 63,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 83,
-        "shoulder_flexion_R": 83,
-        "wrist_flexion_L": -26,
-        "wrist_flexion_R": -26
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 5.909, "clavicle_elevation_R": 5.909,
+        "clavicle_posterior_rotation_L": 6.303, "clavicle_posterior_rotation_R": 6.303,
+        "scapula_upward_rotation_L": 13, "scapula_upward_rotation_R": 13,
+        "scapula_posterior_tilt_L": 7.485, "scapula_posterior_tilt_R": 7.485,
+        "clavicle_protraction_L": 4.576, "clavicle_protraction_R": 4.576,
+        "scapula_protraction_L": 5.97, "scapula_protraction_R": 5.97,
+        "shoulder_flexion_L": 76.137, "shoulder_flexion_R": 76.137,
+        "shoulder_abduction_L": 3.795, "shoulder_abduction_R": 3.795,
+        "shoulder_external_rotation_L": -2.446, "shoulder_external_rotation_R": -2.446,
+        "elbow_flexion_L": 71.298, "elbow_flexion_R": 71.298,
+        "forearm_pronation_L": 86.915, "forearm_pronation_R": 86.915,
+        "wrist_flexion_L": -27.997, "wrist_flexion_R": -27.997,
+        "wrist_radial_deviation_L": 11.814, "wrist_radial_deviation_R": 11.814
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 6.897, "clavicle_elevation_R": 6.897,
+        "clavicle_posterior_rotation_L": 7.357, "clavicle_posterior_rotation_R": 7.357,
+        "scapula_upward_rotation_L": 15.174, "scapula_upward_rotation_R": 15.174,
+        "scapula_posterior_tilt_L": 8.737, "scapula_posterior_tilt_R": 8.737,
+        "clavicle_protraction_L": 4.839, "clavicle_protraction_R": 4.839,
+        "scapula_protraction_L": 6.299, "scapula_protraction_R": 6.299,
+        "shoulder_flexion_L": 86.454, "shoulder_flexion_R": 86.454,
+        "shoulder_abduction_L": 3.538, "shoulder_abduction_R": 3.538,
+        "shoulder_external_rotation_L": -2.9, "shoulder_external_rotation_R": -2.9,
+        "elbow_flexion_L": 63.05, "elbow_flexion_R": 63.05,
+        "forearm_pronation_L": 86.706, "forearm_pronation_R": 86.706,
+        "wrist_flexion_L": -26.01, "wrist_flexion_R": -26.01,
+        "wrist_radial_deviation_L": 11.998, "wrist_radial_deviation_R": 11.998
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.0,
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 7.818, "clavicle_elevation_R": 7.818,
+        "clavicle_posterior_rotation_L": 8.339, "clavicle_posterior_rotation_R": 8.339,
+        "scapula_upward_rotation_L": 17.2, "scapula_upward_rotation_R": 17.2,
+        "scapula_posterior_tilt_L": 9.903, "scapula_posterior_tilt_R": 9.903,
+        "clavicle_protraction_L": 5.085, "clavicle_protraction_R": 5.085,
+        "scapula_protraction_L": 6.606, "scapula_protraction_R": 6.606,
+        "shoulder_flexion_L": 96.801, "shoulder_flexion_R": 96.801,
+        "shoulder_abduction_L": 2.982, "shoulder_abduction_R": 2.982,
+        "shoulder_external_rotation_L": -2.947, "shoulder_external_rotation_R": -2.947,
+        "elbow_flexion_L": 52.79, "elbow_flexion_R": 52.79,
+        "forearm_pronation_L": 86.803, "forearm_pronation_R": 86.803,
+        "wrist_flexion_L": -25.905, "wrist_flexion_R": -25.905,
+        "wrist_radial_deviation_L": 12.485, "wrist_radial_deviation_R": 12.485
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 2.25,
       "label": "Slide up",
       "cue": "Slide both hands up the wall.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 43,
-        "elbow_flexion_R": 43,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 102,
-        "shoulder_flexion_R": 102,
-        "wrist_flexion_L": -27,
-        "wrist_flexion_R": -27
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 8.609, "clavicle_elevation_R": 8.609,
+        "clavicle_posterior_rotation_L": 9.183, "clavicle_posterior_rotation_R": 9.183,
+        "scapula_upward_rotation_L": 18.94, "scapula_upward_rotation_R": 18.94,
+        "scapula_posterior_tilt_L": 10.905, "scapula_posterior_tilt_R": 10.905,
+        "clavicle_protraction_L": 5.296, "clavicle_protraction_R": 5.296,
+        "scapula_protraction_L": 6.87, "scapula_protraction_R": 6.87,
+        "shoulder_flexion_L": 106.728, "shoulder_flexion_R": 106.728,
+        "shoulder_abduction_L": 2.268, "shoulder_abduction_R": 2.268,
+        "shoulder_external_rotation_L": -2.495, "shoulder_external_rotation_R": -2.495,
+        "elbow_flexion_L": 41.09, "elbow_flexion_R": 41.09,
+        "forearm_pronation_L": 87.302, "forearm_pronation_R": 87.302,
+        "wrist_flexion_L": -27.576, "wrist_flexion_R": -27.576,
+        "wrist_radial_deviation_L": 13.14, "wrist_radial_deviation_R": 13.14
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 9.216, "clavicle_elevation_R": 9.216,
+        "clavicle_posterior_rotation_L": 9.83, "clavicle_posterior_rotation_R": 9.83,
+        "scapula_upward_rotation_L": 20.275, "scapula_upward_rotation_R": 20.275,
+        "scapula_posterior_tilt_L": 11.673, "scapula_posterior_tilt_R": 11.673,
+        "clavicle_protraction_L": 5.458, "clavicle_protraction_R": 5.458,
+        "scapula_protraction_L": 7.072, "scapula_protraction_R": 7.072,
+        "shoulder_flexion_L": 115.785, "shoulder_flexion_R": 115.785,
+        "shoulder_abduction_L": 1.608, "shoulder_abduction_R": 1.608,
+        "shoulder_external_rotation_L": -1.585, "shoulder_external_rotation_R": -1.585,
+        "elbow_flexion_L": 28.817, "elbow_flexion_R": 28.817,
+        "forearm_pronation_L": 88.19, "forearm_pronation_R": 88.19,
+        "wrist_flexion_L": -30.642, "wrist_flexion_R": -30.642,
+        "wrist_radial_deviation_L": 13.759, "wrist_radial_deviation_R": 13.759
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 2.75,
+      "label": "Slide up",
+      "cue": "Slide both hands up the wall.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 9.597, "clavicle_elevation_R": 9.597,
+        "clavicle_posterior_rotation_L": 10.237, "clavicle_posterior_rotation_R": 10.237,
+        "scapula_upward_rotation_L": 21.114, "scapula_upward_rotation_R": 21.114,
+        "scapula_posterior_tilt_L": 12.156, "scapula_posterior_tilt_R": 12.156,
+        "clavicle_protraction_L": 5.559, "clavicle_protraction_R": 5.559,
+        "scapula_protraction_L": 7.199, "scapula_protraction_R": 7.199,
+        "shoulder_flexion_L": 123.126, "shoulder_flexion_R": 123.126,
+        "shoulder_abduction_L": 1.198, "shoulder_abduction_R": 1.198,
+        "shoulder_external_rotation_L": -0.494, "shoulder_external_rotation_R": -0.494,
+        "elbow_flexion_L": 17.71, "elbow_flexion_R": 17.71,
+        "forearm_pronation_L": 89.264, "forearm_pronation_R": 89.264,
+        "wrist_flexion_L": -34.238, "wrist_flexion_R": -34.238,
+        "wrist_radial_deviation_L": 14.14, "wrist_radial_deviation_R": 14.14
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 3.0,
       "label": "Slide down",
       "cue": "Slide both hands back down.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 20,
-        "elbow_flexion_R": 20,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 119,
-        "shoulder_flexion_R": 119,
-        "wrist_flexion_L": -33,
-        "wrist_flexion_R": -33
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 9.727, "clavicle_elevation_R": 9.727,
+        "clavicle_posterior_rotation_L": 10.376, "clavicle_posterior_rotation_R": 10.376,
+        "scapula_upward_rotation_L": 21.4, "scapula_upward_rotation_R": 21.4,
+        "scapula_posterior_tilt_L": 12.321, "scapula_posterior_tilt_R": 12.321,
+        "clavicle_protraction_L": 5.594, "clavicle_protraction_R": 5.594,
+        "scapula_protraction_L": 7.242, "scapula_protraction_R": 7.242,
+        "shoulder_flexion_L": 126.384, "shoulder_flexion_R": 126.384,
+        "shoulder_abduction_L": 1.088, "shoulder_abduction_R": 1.088,
+        "shoulder_external_rotation_L": 0.057, "shoulder_external_rotation_R": 0.057,
+        "elbow_flexion_L": 12.429, "elbow_flexion_R": 12.429,
+        "forearm_pronation_L": 89.835, "forearm_pronation_R": 89.835,
+        "wrist_flexion_L": -36.158, "wrist_flexion_R": -36.158,
+        "wrist_radial_deviation_L": 14.23, "wrist_radial_deviation_R": 14.23
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 9.597, "clavicle_elevation_R": 9.597,
+        "clavicle_posterior_rotation_L": 10.237, "clavicle_posterior_rotation_R": 10.237,
+        "scapula_upward_rotation_L": 21.114, "scapula_upward_rotation_R": 21.114,
+        "scapula_posterior_tilt_L": 12.156, "scapula_posterior_tilt_R": 12.156,
+        "clavicle_protraction_L": 5.559, "clavicle_protraction_R": 5.559,
+        "scapula_protraction_L": 7.199, "scapula_protraction_R": 7.199,
+        "shoulder_flexion_L": 123.126, "shoulder_flexion_R": 123.126,
+        "shoulder_abduction_L": 1.198, "shoulder_abduction_R": 1.198,
+        "shoulder_external_rotation_L": -0.494, "shoulder_external_rotation_R": -0.494,
+        "elbow_flexion_L": 17.71, "elbow_flexion_R": 17.71,
+        "forearm_pronation_L": 89.264, "forearm_pronation_R": 89.264,
+        "wrist_flexion_L": -34.238, "wrist_flexion_R": -34.238,
+        "wrist_radial_deviation_L": 14.14, "wrist_radial_deviation_R": 14.14
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 9.216, "clavicle_elevation_R": 9.216,
+        "clavicle_posterior_rotation_L": 9.83, "clavicle_posterior_rotation_R": 9.83,
+        "scapula_upward_rotation_L": 20.275, "scapula_upward_rotation_R": 20.275,
+        "scapula_posterior_tilt_L": 11.673, "scapula_posterior_tilt_R": 11.673,
+        "clavicle_protraction_L": 5.458, "clavicle_protraction_R": 5.458,
+        "scapula_protraction_L": 7.072, "scapula_protraction_R": 7.072,
+        "shoulder_flexion_L": 115.785, "shoulder_flexion_R": 115.785,
+        "shoulder_abduction_L": 1.608, "shoulder_abduction_R": 1.608,
+        "shoulder_external_rotation_L": -1.585, "shoulder_external_rotation_R": -1.585,
+        "elbow_flexion_L": 28.817, "elbow_flexion_R": 28.817,
+        "forearm_pronation_L": 88.19, "forearm_pronation_R": 88.19,
+        "wrist_flexion_L": -30.642, "wrist_flexion_R": -30.642,
+        "wrist_radial_deviation_L": 13.759, "wrist_radial_deviation_R": 13.759
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 3.75,
       "label": "Slide down",
       "cue": "Slide both hands back down.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 43,
-        "elbow_flexion_R": 43,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 102,
-        "shoulder_flexion_R": 102,
-        "wrist_flexion_L": -27,
-        "wrist_flexion_R": -27
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 8.609, "clavicle_elevation_R": 8.609,
+        "clavicle_posterior_rotation_L": 9.183, "clavicle_posterior_rotation_R": 9.183,
+        "scapula_upward_rotation_L": 18.94, "scapula_upward_rotation_R": 18.94,
+        "scapula_posterior_tilt_L": 10.905, "scapula_posterior_tilt_R": 10.905,
+        "clavicle_protraction_L": 5.296, "clavicle_protraction_R": 5.296,
+        "scapula_protraction_L": 6.87, "scapula_protraction_R": 6.87,
+        "shoulder_flexion_L": 106.728, "shoulder_flexion_R": 106.728,
+        "shoulder_abduction_L": 2.268, "shoulder_abduction_R": 2.268,
+        "shoulder_external_rotation_L": -2.495, "shoulder_external_rotation_R": -2.495,
+        "elbow_flexion_L": 41.09, "elbow_flexion_R": 41.09,
+        "forearm_pronation_L": 87.302, "forearm_pronation_R": 87.302,
+        "wrist_flexion_L": -27.576, "wrist_flexion_R": -27.576,
+        "wrist_radial_deviation_L": 13.14, "wrist_radial_deviation_R": 13.14
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 4.0,
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 7.818, "clavicle_elevation_R": 7.818,
+        "clavicle_posterior_rotation_L": 8.339, "clavicle_posterior_rotation_R": 8.339,
+        "scapula_upward_rotation_L": 17.2, "scapula_upward_rotation_R": 17.2,
+        "scapula_posterior_tilt_L": 9.903, "scapula_posterior_tilt_R": 9.903,
+        "clavicle_protraction_L": 5.085, "clavicle_protraction_R": 5.085,
+        "scapula_protraction_L": 6.606, "scapula_protraction_R": 6.606,
+        "shoulder_flexion_L": 96.801, "shoulder_flexion_R": 96.801,
+        "shoulder_abduction_L": 2.982, "shoulder_abduction_R": 2.982,
+        "shoulder_external_rotation_L": -2.947, "shoulder_external_rotation_R": -2.947,
+        "elbow_flexion_L": 52.79, "elbow_flexion_R": 52.79,
+        "forearm_pronation_L": 86.803, "forearm_pronation_R": 86.803,
+        "wrist_flexion_L": -25.905, "wrist_flexion_R": -25.905,
+        "wrist_radial_deviation_L": 12.485, "wrist_radial_deviation_R": 12.485
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 6.897, "clavicle_elevation_R": 6.897,
+        "clavicle_posterior_rotation_L": 7.357, "clavicle_posterior_rotation_R": 7.357,
+        "scapula_upward_rotation_L": 15.174, "scapula_upward_rotation_R": 15.174,
+        "scapula_posterior_tilt_L": 8.737, "scapula_posterior_tilt_R": 8.737,
+        "clavicle_protraction_L": 4.839, "clavicle_protraction_R": 4.839,
+        "scapula_protraction_L": 6.299, "scapula_protraction_R": 6.299,
+        "shoulder_flexion_L": 86.454, "shoulder_flexion_R": 86.454,
+        "shoulder_abduction_L": 3.538, "shoulder_abduction_R": 3.538,
+        "shoulder_external_rotation_L": -2.9, "shoulder_external_rotation_R": -2.9,
+        "elbow_flexion_L": 63.05, "elbow_flexion_R": 63.05,
+        "forearm_pronation_L": 86.706, "forearm_pronation_R": 86.706,
+        "wrist_flexion_L": -26.01, "wrist_flexion_R": -26.01,
+        "wrist_radial_deviation_L": 11.998, "wrist_radial_deviation_R": 11.998
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 4.5,
       "label": "Slide down",
       "cue": "Slide both hands back down.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 63,
-        "elbow_flexion_R": 63,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 83,
-        "shoulder_flexion_R": 83,
-        "wrist_flexion_L": -26,
-        "wrist_flexion_R": -26
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 5.909, "clavicle_elevation_R": 5.909,
+        "clavicle_posterior_rotation_L": 6.303, "clavicle_posterior_rotation_R": 6.303,
+        "scapula_upward_rotation_L": 13, "scapula_upward_rotation_R": 13,
+        "scapula_posterior_tilt_L": 7.485, "scapula_posterior_tilt_R": 7.485,
+        "clavicle_protraction_L": 4.576, "clavicle_protraction_R": 4.576,
+        "scapula_protraction_L": 5.97, "scapula_protraction_R": 5.97,
+        "shoulder_flexion_L": 76.137, "shoulder_flexion_R": 76.137,
+        "shoulder_abduction_L": 3.795, "shoulder_abduction_R": 3.795,
+        "shoulder_external_rotation_L": -2.446, "shoulder_external_rotation_R": -2.446,
+        "elbow_flexion_L": 71.298, "elbow_flexion_R": 71.298,
+        "forearm_pronation_L": 86.915, "forearm_pronation_R": 86.915,
+        "wrist_flexion_L": -27.997, "wrist_flexion_R": -27.997,
+        "wrist_radial_deviation_L": 11.814, "wrist_radial_deviation_R": 11.814
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 4.921, "clavicle_elevation_R": 4.921,
+        "clavicle_posterior_rotation_L": 5.249, "clavicle_posterior_rotation_R": 5.249,
+        "scapula_upward_rotation_L": 10.826, "scapula_upward_rotation_R": 10.826,
+        "scapula_posterior_tilt_L": 6.233, "scapula_posterior_tilt_R": 6.233,
+        "clavicle_protraction_L": 4.312, "clavicle_protraction_R": 4.312,
+        "scapula_protraction_L": 5.64, "scapula_protraction_R": 5.64,
+        "shoulder_flexion_L": 66.413, "shoulder_flexion_R": 66.413,
+        "shoulder_abduction_L": 3.727, "shoulder_abduction_R": 3.727,
+        "shoulder_external_rotation_L": -1.751, "shoulder_external_rotation_R": -1.751,
+        "elbow_flexion_L": 77.198, "elbow_flexion_R": 77.198,
+        "forearm_pronation_L": 87.262, "forearm_pronation_R": 87.262,
+        "wrist_flexion_L": -31.655, "wrist_flexion_R": -31.655,
+        "wrist_radial_deviation_L": 11.965, "wrist_radial_deviation_R": 11.965
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 5.0,
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 4, "clavicle_elevation_R": 4,
+        "clavicle_posterior_rotation_L": 4.267, "clavicle_posterior_rotation_R": 4.267,
+        "scapula_upward_rotation_L": 8.8, "scapula_upward_rotation_R": 8.8,
+        "scapula_posterior_tilt_L": 5.067, "scapula_posterior_tilt_R": 5.067,
+        "clavicle_protraction_L": 4.067, "clavicle_protraction_R": 4.067,
+        "scapula_protraction_L": 5.333, "scapula_protraction_R": 5.333,
+        "shoulder_flexion_L": 57.897, "shoulder_flexion_R": 57.897,
+        "shoulder_abduction_L": 3.424, "shoulder_abduction_R": 3.424,
+        "shoulder_external_rotation_L": -0.992, "shoulder_external_rotation_R": -0.992,
+        "elbow_flexion_L": 80.751, "elbow_flexion_R": 80.751,
+        "forearm_pronation_L": 87.569, "forearm_pronation_R": 87.569,
+        "wrist_flexion_L": -36.412, "wrist_flexion_R": -36.412,
+        "wrist_radial_deviation_L": 12.385, "wrist_radial_deviation_R": 12.385
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 5.25,
       "label": "Slide down",
       "cue": "Slide both hands back down.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 76,
-        "elbow_flexion_R": 76,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 62,
-        "shoulder_flexion_R": 62,
-        "wrist_flexion_L": -34,
-        "wrist_flexion_R": -34
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 3.209, "clavicle_elevation_R": 3.209,
+        "clavicle_posterior_rotation_L": 3.423, "clavicle_posterior_rotation_R": 3.423,
+        "scapula_upward_rotation_L": 7.06, "scapula_upward_rotation_R": 7.06,
+        "scapula_posterior_tilt_L": 4.065, "scapula_posterior_tilt_R": 4.065,
+        "clavicle_protraction_L": 3.856, "clavicle_protraction_R": 3.856,
+        "scapula_protraction_L": 5.07, "scapula_protraction_R": 5.07,
+        "shoulder_flexion_L": 51.101, "shoulder_flexion_R": 51.101,
+        "shoulder_abduction_L": 3.029, "shoulder_abduction_R": 3.029,
+        "shoulder_external_rotation_L": -0.307, "shoulder_external_rotation_R": -0.307,
+        "elbow_flexion_L": 82.335, "elbow_flexion_R": 82.335,
+        "forearm_pronation_L": 87.727, "forearm_pronation_R": 87.727,
+        "wrist_flexion_L": -41.419, "wrist_flexion_R": -41.419,
+        "wrist_radial_deviation_L": 12.952, "wrist_radial_deviation_R": 12.952
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 2.602, "clavicle_elevation_R": 2.602,
+        "clavicle_posterior_rotation_L": 2.776, "clavicle_posterior_rotation_R": 2.776,
+        "scapula_upward_rotation_L": 5.725, "scapula_upward_rotation_R": 5.725,
+        "scapula_posterior_tilt_L": 3.296, "scapula_posterior_tilt_R": 3.296,
+        "clavicle_protraction_L": 3.694, "clavicle_protraction_R": 3.694,
+        "scapula_protraction_L": 4.867, "scapula_protraction_R": 4.867,
+        "shoulder_flexion_L": 46.289, "shoulder_flexion_R": 46.289,
+        "shoulder_abduction_L": 2.672, "shoulder_abduction_R": 2.672,
+        "shoulder_external_rotation_L": 0.218, "shoulder_external_rotation_R": 0.218,
+        "elbow_flexion_L": 82.632, "elbow_flexion_R": 82.632,
+        "forearm_pronation_L": 87.731, "forearm_pronation_R": 87.731,
+        "wrist_flexion_L": -45.767, "wrist_flexion_R": -45.767,
+        "wrist_radial_deviation_L": 13.522, "wrist_radial_deviation_R": 13.522
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 5.75,
+      "label": "Slide down",
+      "cue": "Slide both hands back down.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 2.221, "clavicle_elevation_R": 2.221,
+        "clavicle_posterior_rotation_L": 2.369, "clavicle_posterior_rotation_R": 2.369,
+        "scapula_upward_rotation_L": 4.886, "scapula_upward_rotation_R": 4.886,
+        "scapula_posterior_tilt_L": 2.813, "scapula_posterior_tilt_R": 2.813,
+        "clavicle_protraction_L": 3.592, "clavicle_protraction_R": 3.592,
+        "scapula_protraction_L": 4.74, "scapula_protraction_R": 4.74,
+        "shoulder_flexion_L": 43.472, "shoulder_flexion_R": 43.472,
+        "shoulder_abduction_L": 2.436, "shoulder_abduction_R": 2.436,
+        "shoulder_external_rotation_L": 0.541, "shoulder_external_rotation_R": 0.541,
+        "elbow_flexion_L": 82.409, "elbow_flexion_R": 82.409,
+        "forearm_pronation_L": 87.664, "forearm_pronation_R": 87.664,
+        "wrist_flexion_L": -48.697, "wrist_flexion_R": -48.697,
+        "wrist_radial_deviation_L": 13.946, "wrist_radial_deviation_R": 13.946
+      },
+      "active_muscles": {
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 6.0,
       "label": "Slide up",
       "cue": "Slide both hands up the wall.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 9,
-        "elbow_flexion_L": 78,
-        "elbow_flexion_R": 78,
-        "forearm_pronation_L": 84,
-        "forearm_pronation_R": 84,
-        "thumb_cmc_flexion_L": -17,
-        "thumb_cmc_flexion_R": -17,
-        "thumb_cmc_opposition_L": -12,
-        "thumb_cmc_opposition_R": -12,
-        "shoulder_flexion_L": 42,
-        "shoulder_flexion_R": 42,
-        "wrist_flexion_L": -52,
-        "wrist_flexion_R": -52
+        "hip_abduction_L": 5, "hip_abduction_R": 5,
+        "thumb_cmc_flexion_L": -17, "thumb_cmc_flexion_R": -17,
+        "thumb_cmc_opposition_L": -12, "thumb_cmc_opposition_R": -12,
+        "clavicle_elevation_L": 2.091, "clavicle_elevation_R": 2.091,
+        "clavicle_posterior_rotation_L": 2.23, "clavicle_posterior_rotation_R": 2.23,
+        "scapula_upward_rotation_L": 4.6, "scapula_upward_rotation_R": 4.6,
+        "scapula_posterior_tilt_L": 2.648, "scapula_posterior_tilt_R": 2.648,
+        "clavicle_protraction_L": 3.558, "clavicle_protraction_R": 3.558,
+        "scapula_protraction_L": 4.697, "scapula_protraction_R": 4.697,
+        "shoulder_flexion_L": 42.551, "shoulder_flexion_R": 42.551,
+        "shoulder_abduction_L": 2.355, "shoulder_abduction_R": 2.355,
+        "shoulder_external_rotation_L": 0.649, "shoulder_external_rotation_R": 0.649,
+        "elbow_flexion_L": 82.262, "elbow_flexion_R": 82.262,
+        "forearm_pronation_L": 87.627, "forearm_pronation_R": 87.627,
+        "wrist_flexion_L": -49.728, "wrist_flexion_R": -49.728,
+        "wrist_radial_deviation_L": 14.103, "wrist_radial_deviation_R": 14.103
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "deltoid_L",
-          "deltoid_R"
-        ]
+        "primary": ["serratus_L", "serratus_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     }
   ]
