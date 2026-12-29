@@ -65,3 +65,32 @@ For a visual check, compare Studio with exported playback at the same moment. Tr
 | Wall slide | 3 s | The cuff over the raised upper arm |
 | Quadruped scapular push-up | 2 s | Serratus and the blade relative to the inclined chest |
 | Overhead shoulder axial rotation | 1 s | The humerus turning with the elbow steady |
+
+## Pulls, pushes and reaches
+
+Start with the two bar movements from **Back**. Turn off highlights and follow the elbows against the bar. Open **Shoulder anatomy**, choose **Muscles** and toggle **Lat**. Follow the lower tip of the blade against the ribs as the body rises. On the return, watch the cuff and the narrow end of the lat follow the upper arm. Switch sides to check the other grip.
+
+![Before and revised views of the initial pull-up hang, the dumbbell raise at shoulder height and the bottom of the floor push-up](shoulder-mechanics.jpg)
+
+The left column uses [633adc6](https://github.com/dixmcmillan/anatomy-rig/tree/633adc61da1c9f110ef949652bbf056d7634e14f). Each pair shares the same camera and time. From top to bottom, use Back at 0 s, Back at 1.3 s and Right Side at 1.65 s. Zoom in on the upper body for the first two.
+
+| Movement | View and time | What to watch |
+| --- | --- | --- |
+| [Scapular pull-up](../motions/scapular-pull-up.json) | Back, 0.5 to 1.83 s | The body rises about 63 mm with the elbows long. Both hands stay on the bar. |
+| [Pull-up](../motions/pull-up.json) | Back, 0 to 0.6 s, then 1.8 s | The blades draw down before the elbows bend into the full pull. Follow the grip through the return from 2.5 s. |
+| [Supported dumbbell row](../motions/single-arm-dumbbell-row.json) | Right Side, 0 to 1.35 s | Orbit toward the back. The right shoulder draws back with a small chest turn. The left palm stays on the bench. |
+| [Suspension row](../motions/trx-suspension-row.json) | Right Side, 0 to 1.45 s | The chest approaches the handles as the elbows bend. Both straps keep their length and the heels stay put. |
+| [Push-up](../motions/push-up.json) | Right Side, 0 to 1.65 s | The shoulders move forward a little as the elbows bend. Check the toes and palms, then use Top for the blades. |
+| [Incline push-up](../motions/incline-push-up.json) | Top, 2.3 to 2.7 s | The blades move together on the way down. The hands stay on the bench as the body presses away. |
+| [Dumbbell lateral raise](../motions/dumbbell-lateral-raise.json) | Back, 1.3 s, then Top | The weights pause near shoulder height. From above, the upper arms travel slightly forward throughout the lift. |
+| [Landmine press](../motions/half-kneeling-landmine-press.json) | Right Side, 0 to 2 s | Follow the collarbone as the hand arcs up and forward. The bar pivots at the floor and the knee stays on the pad. |
+| [Band external rotation](../motions/band-shoulder-external-rotation-at-shoulder-height.json) | Front, 0 to 2 s | The forearm turns up around the lifted elbow. Use Right Side to follow the band back toward the anchor. |
+| [Shelf reach](../motions/standing-overhead-shelf-reach.json) | Right Side, 2.375 to 3.625 s | The fingers clear the front edge before reaching over the shelf. Check the return from the same angle. |
+
+### Rechecking the fits
+
+The pull-up, suspension row, floor push-up, lateral raise and band rotation use revised poses. The other five retained their existing paths. With a fresh build, run `make viewer-test`. The [shoulder tests](../viewer/test/shoulder.test.mjs) sample live and baked poses. The [equipment test](../viewer/test/viewer_framing.test.mjs) measures the rendered straps.
+
+The two hangs share the same bar dimensions. The full pull-up uses a grip pin on each side. Its offset places the shaft inside the curled fingers after the solver applies its palm and wrist offsets. Check the hand surface as well as wrist drift when changing the grip. In the band drill, use axial rotation to turn the humerus about the shoulder-to-elbow line.
+
+These are reference poses for this figure. The measured angles and distances describe these clips only.

@@ -603,6 +603,22 @@ async function loadEquipmentMotion(id) {
   return viewer;
 }
 
+test("suspension row keeps each strap at a fixed length through the pull and return", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("trx-suspension-row");
+  const { fps, duration_s } = viewer.currentMotion;
+  const straps = [viewer.trxStrapL, viewer.trxStrapR];
+  const lengths = straps.map(() => []);
+  for (let i = 0; i <= duration_s * fps; i++) {
+    viewer.seek(i / fps);
+    straps.forEach((strap, side) => lengths[side].push(strap.scale.y));
+  }
+  for (const samples of lengths) {
+    assert.ok(Math.max(...samples) - Math.min(...samples) < 0.004, "strap stretches during the row");
+  }
+});
+
 test("breath guides follow the changing surface while the spine stays still", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

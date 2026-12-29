@@ -54,7 +54,7 @@
     {
       "t": 0,
       "label": "Rotate up",
-      "cue": "Turn the forearm upward while keeping the elbow at shoulder level.",
+      "cue": "Keep the elbow still. Rotate the forearm up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -64,7 +64,7 @@
         "elbow_flexion_L": 8,
         "elbow_flexion_R": 90,
         "hand_grip_R": 73,
-        "shoulder_external_rotation_R": 12
+        "shoulder_axial_rotation_R": 12
       },
       "active_muscles": {
         "primary": [
@@ -88,7 +88,7 @@
         "elbow_flexion_L": 8,
         "elbow_flexion_R": 90,
         "hand_grip_R": 73,
-        "shoulder_external_rotation_R": 74
+        "shoulder_axial_rotation_R": 74
       },
       "active_muscles": {
         "primary": [
@@ -101,8 +101,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Face the anchor with the right elbow lifted and bent.",
+      "label": "Rotate up",
+      "cue": "Keep the elbow still. Rotate the forearm up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -112,7 +112,7 @@
         "elbow_flexion_L": 8,
         "elbow_flexion_R": 90,
         "hand_grip_R": 73,
-        "shoulder_external_rotation_R": 12
+        "shoulder_axial_rotation_R": 12
       },
       "active_muscles": {
         "primary": [
