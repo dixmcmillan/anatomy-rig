@@ -1,3 +1,4 @@
+import type { FigureBuild } from "./figure-build";
 import { finishes, kits, tones, type FigureAppearance } from "./appearance";
 import type { MovementViewer } from "./viewer";
 
@@ -7,6 +8,25 @@ export function mountFigureControls(viewer: MovementViewer) {
   const finish = document.querySelector<HTMLSelectElement>("#figure-finish")!;
   const clothing = document.getElementById("training-options")!;
   const note = document.getElementById("figure-note")!;
+
+  const builds = document.getElementById("build-options")!;
+  const select = document.querySelector<HTMLSelectElement>("#figure-build")!;
+  const labels = { original: "Original", waist: "Fuller waist", legs: "Fuller legs" };
+  let choices: readonly FigureBuild[] | undefined;
+  function refreshBuilds() {
+    const available = viewer.getFigureBuilds();
+    if (choices !== available) {
+      choices = available;
+      builds.hidden = available.length < 2;
+      select.replaceChildren(...available.map(id => new Option(labels[id], id)));
+    }
+    const build = viewer.getFigureBuild();
+    if (select.value !== build) select.value = build;
+  }
+  select.addEventListener("change", event => {
+    event.stopPropagation();
+    if (!viewer.setFigureBuild(select.value as FigureBuild)) refreshBuilds();
+  });
 
   for (const [key, label] of Object.entries(finishes)) finish.add(new Option(label, key));
 
@@ -43,6 +63,16 @@ export function mountFigureControls(viewer: MovementViewer) {
     panel.style.top = rect.bottom + 6 + "px";
     panel.style.maxHeight = Math.max(96, innerHeight - rect.bottom - 14) + "px";
   }
-  panel.addEventListener("beforetoggle", position);
+  // A clip or shoulder atlas can finish loading with the panel open.
+  let unsubscribe: (() => void) | undefined;
+  panel.addEventListener("beforetoggle", event => {
+    if (event.newState === "open") {
+      position();
+      refreshBuilds();
+      unsubscribe = viewer.onFrame(refreshBuilds);
+    } else {
+      unsubscribe?.();
+    }
+  });
   window.addEventListener("resize", position);
 }

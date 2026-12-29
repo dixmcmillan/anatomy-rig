@@ -1,5 +1,6 @@
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
+import { buildControl, buildsFor, type FigureBuild } from "./figure-build.js";
 import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
 import { ComparisonLines, MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
@@ -290,6 +291,8 @@ export class MovementViewer {
   private shoulderCamera: ReturnType<MovementViewer["getCameraView"]> | null = null;
   private shoulderMinDistance = DEFAULT_MIN_DISTANCE;
   private shoulderTarget: THREE.Vector3 | null = null;
+  private figureBuild?: FigureBuild;
+  private changeBuild?: ReturnType<typeof buildControl>;
   private currentRoot: THREE.Object3D | null = null;
   private mixer: THREE.AnimationMixer | null = null;
   private action: THREE.AnimationAction | null = null;
@@ -861,6 +864,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private clearCurrentFigure(): void {
+    this.figureBuild = undefined;
+    this.changeBuild = undefined;
     this.clearComparison();
     this.head = null;
     if (this.currentRoot) {
@@ -2676,6 +2681,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (view && this.shoulder?.side !== view.side) {
       const atlas = await import("./shoulder-atlas.json");
       if (this.disposed || !this.currentRoot || request !== this.shoulderRequest) return;
+      // The lower lat attachment is fitted to the original waist.
+      this.setFigureBuild("original");
       const next = new ShoulderCutaway(atlas.default, this.currentRoot, view.side);
       if (!this.shoulder) {
         this.shoulderCamera = this.getCameraView();
@@ -2786,6 +2793,30 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const second = (b & 15) * 4 + (g >> 6);
     if (!first && !second) return null;
     return zones[((first >= second ? r : g) & 63) - 1] ?? null;
+  }
+
+  /** Verified builds for the current compiled clip. Comparisons, cutaways and drafts use the original. */
+  public getFigureBuilds(): readonly FigureBuild[] {
+    // A draft can have the same ID, even during a failed return to a compiled clip.
+    return buildsFor(this.action && !this.comparison && !this.shoulder ? this.currentMotion?.id : undefined);
+  }
+
+  public getFigureBuild(): FigureBuild {
+    return this.figureBuild ?? "original";
+  }
+
+  /** Returns false for an unsupported combination, leaving the current build intact. */
+  public setFigureBuild(build: FigureBuild): boolean {
+    if (!this.getFigureBuilds().includes(build)) return false;
+    if (build === this.getFigureBuild()) return true;
+    const body = this.currentRoot?.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh | undefined;
+    if (!body?.isSkinnedMesh || !body.geometry.morphTargetsRelative) return false;
+    this.changeBuild ??= buildControl(body);
+    this.changeBuild(build);
+    this.figureBuild = build;
+    this.framingPoints = null;
+    this.refreshMotionGuides();
+    return true;
   }
 
   public getCurrentMotion(): MotionEntry | null {
@@ -3262,6 +3293,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public async compareWith(container: HTMLElement, motion: string | MotionDocument, timeAt = (t: number) => t): Promise<void> {
     if (!this.currentMotion || !this.manifest) throw new Error("Load a motion before comparing");
     this.clearComparison();
+    this.setFigureBuild("original");
     const other = new MovementViewer(container, {
       autoPlay: false, theme: this.getTheme(), showProps: this.showProps, appearance: this.getFigureAppearance(),
       showFloor: this.floorMesh?.visible, showGrid: this.gridVisible, backgroundColor: this.explicitBackgroundColor,

@@ -717,6 +717,82 @@ test("both ankle comparison entries keep the same band slopes, ties and step in 
   }
 });
 
+test("a draft keeps its original build if the compiled clip fails to reload", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("bodyweight-squat");
+  assert.ok(viewer.setFigureBuild("legs"));
+  const draft = JSON.parse(fs.readFileSync(new URL("../../motions/bodyweight-squat.json", import.meta.url)));
+  viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+  const base = fs.readFileSync(new URL("base-figure.glb", assets));
+  viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+  await viewer.loadMotionDraft(draft);
+  assert.equal(viewer.getFigureBuild(), "original");
+  assert.deepEqual(viewer.getFigureBuilds(), ["original"]);
+  viewer.loader.loadAsync = async () => { throw new Error("offline"); };
+  await assert.rejects(viewer.exitDraftMode(), /offline/);
+  assert.deepEqual(viewer.getFigureBuilds(), ["original"]);
+  assert.equal(viewer.setFigureBuild("waist"), false);
+});
+
+test("opening the shoulder restores the original waist for the lat attachment", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("overhead-press");
+  const { position } = viewer.currentRoot.getObjectByName("AnatomyFigure").geometry.attributes;
+  const original = position.clone();
+  assert.ok(viewer.setFigureBuild("waist"));
+  await viewer.setShoulderCutaway({ side: "left", layer: "muscles", showLat: true });
+  assert.equal(viewer.getFigureBuild(), "original");
+  assert.deepEqual(position.array, original.array);
+  assert.equal(viewer.setFigureBuild("waist"), false);
+  await viewer.setShoulderCutaway(null);
+  assert.ok(viewer.setFigureBuild("waist"));
+});
+
+test("figure builds preserve contact geometry and restore the exact neutral mesh", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  for (const id of [
+    "bodyweight-squat", "hip-led-squat", "kettlebell-goblet-squat", "wall-slide",
+    "overhead-press", "shoulder-car", "straight-knee-heel-drop-off-a-step", "bent-knee-heel-drop-off-a-step",
+  ]) {
+    const viewer = await loadEquipmentMotion(id);
+    const body = viewer.currentRoot.getObjectByName("AnatomyFigure");
+    const { position, normal, skinIndex, uv } = body.geometry.attributes;
+    const initial = position.clone(), normals = normal.clone(), mask = uv.clone();
+    const triplet = (a, i) => new THREE.Vector3().fromBufferAttribute(a, i);
+    const builds = id === "kettlebell-goblet-squat" ? ["original", "waist"] : ["original", "waist", "legs"];
+    assert.deepEqual(viewer.getFigureBuilds(), builds);
+    assert.equal(viewer.getFigureBuild(), "original");
+    viewer.setMotionGuides({ path: true, steady: true, start: true });
+    viewer.seek(0.63);
+    const pose = viewer.guides.start.geometry.attributes.position.clone();
+    const time = viewer.getCurrentPlaybackTime();
+    for (const build of builds.slice(1)) {
+      assert.ok(viewer.setFigureBuild(build));
+      assert.equal(viewer.getCurrentPlaybackTime(), time);
+      assert.notDeepEqual(viewer.guides.start.geometry.attributes.position.array, pose.array);
+      assert.deepEqual(uv.array, mask.array);
+      let peak = 0;
+      for (let i = 0; i < position.count; i++) {
+        const delta = triplet(initial, i).distanceTo(triplet(position, i));
+        if (!delta) continue;
+        const bone = body.skeleton.bones[skinIndex.getX(i)].name;
+        assert.match(bone, build === "waist" ? /^(spine|pelvis|thigh)/ : /^(shin|thigh)/, id);
+        assert.ok(Math.abs(triplet(normal, i).length() - 1) < 1e-5);
+        peak = Math.max(peak, delta);
+      }
+      assert.ok(peak > 0.006 && peak < 0.024, id + " displacement " + peak);
+    }
+    if (id === "kettlebell-goblet-squat") assert.equal(viewer.setFigureBuild("legs"), false);
+    assert.ok(viewer.setFigureBuild("original"));
+    assert.deepEqual(position.array, initial.array);
+    assert.deepEqual(normal.array, normals.array);
+    assert.deepEqual(viewer.guides.start.geometry.attributes.position.array, pose.array);
+  }
+});
+
 test("both gaze views keep the marker clear and the pupils readable after a workspace resize", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {
