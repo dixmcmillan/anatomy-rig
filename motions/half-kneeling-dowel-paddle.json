@@ -6,6 +6,14 @@
   "loop": true,
   "ground_contact": "none",
   "floor_pins": ["foot_L", "shin_R"],
+  "apparatus": [
+    {
+      "id": "knee_pad",
+      "kind": "box",
+      "size_m": [0.28, 0.24, 0.01885],
+      "position_m": [-0.25, 0.0724, 0]
+    }
+  ],
   "accessories": [
     {
       "kind": "dowel",
@@ -13,7 +21,7 @@
     }
   ],
   "category": "mobility",
-  "equipment": ["dowel"],
+  "equipment": ["dowel", "knee_pad"],
   "focus": ["shoulder", "core"],
   "difficulty": "foundational",
   "tags": ["half-kneeling-dowel-paddle"],
@@ -27,7 +35,7 @@
     {
       "t": 0,
       "label": "Setup",
-      "cue": "Start with the left end of the dowel high and the right knee down.",
+      "cue": "Rest the right knee on the pad and start with the left end of the dowel high.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -40,12 +48,12 @@
         "hip_abduction_R": 6,
         "hand_grip_L": 74,
         "hand_grip_R": 74,
-        "shoulder_flexion_L": 106,
-        "shoulder_abduction_L": -20,
-        "elbow_flexion_L": 22,
-        "shoulder_flexion_R": 39,
-        "shoulder_abduction_R": 2,
-        "elbow_flexion_R": 42
+        "shoulder_flexion_L": 116,
+        "shoulder_abduction_L": -6.5,
+        "elbow_flexion_L": 25,
+        "shoulder_flexion_R": 31,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_R": 40
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
@@ -68,12 +76,12 @@
         "hip_abduction_R": 6,
         "hand_grip_L": 74,
         "hand_grip_R": 74,
-        "shoulder_flexion_L": 63,
-        "shoulder_abduction_L": 44,
-        "elbow_flexion_L": 9,
-        "shoulder_flexion_R": 11,
-        "shoulder_abduction_R": 22,
-        "elbow_flexion_R": 23,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": 24,
+        "elbow_flexion_L": 16,
+        "shoulder_flexion_R": 9,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_R": 22,
         "spine_rotation_left": 25,
         "spine_lateral_flexion_left": -16
       },
@@ -83,7 +91,7 @@
       }
     },
     {
-      "t": 2.0,
+      "t": 2,
       "label": "Hold",
       "cue": "Keep the pelvis centered over the kneeling leg.",
       "easing": "smooth",
@@ -98,12 +106,12 @@
         "hip_abduction_R": 6,
         "hand_grip_L": 74,
         "hand_grip_R": 74,
-        "shoulder_flexion_L": 63,
-        "shoulder_abduction_L": 44,
-        "elbow_flexion_L": 9,
-        "shoulder_flexion_R": 11,
-        "shoulder_abduction_R": 22,
-        "elbow_flexion_R": 23,
+        "shoulder_flexion_L": 60,
+        "shoulder_abduction_L": 24,
+        "elbow_flexion_L": 16,
+        "shoulder_flexion_R": 9,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_R": 22,
         "spine_rotation_left": 25,
         "spine_lateral_flexion_left": -16
       },
@@ -128,12 +136,12 @@
         "hip_abduction_R": 6,
         "hand_grip_L": 74,
         "hand_grip_R": 74,
-        "shoulder_flexion_L": 106,
-        "shoulder_abduction_L": -20,
-        "elbow_flexion_L": 22,
-        "shoulder_flexion_R": 39,
-        "shoulder_abduction_R": 2,
-        "elbow_flexion_R": 42
+        "shoulder_flexion_L": 116,
+        "shoulder_abduction_L": -6.5,
+        "elbow_flexion_L": 25,
+        "shoulder_flexion_R": 31,
+        "shoulder_abduction_R": 13,
+        "elbow_flexion_R": 40
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],

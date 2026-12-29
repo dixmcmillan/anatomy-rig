@@ -8,7 +8,7 @@ import { GazeOverlay } from "./gaze.js";
 import { Examiner, examinerAt } from "./examiner.js";
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
 import { createLandmine } from "./landmine.js";
-import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, updateFoamRoller, updateToePressArrow, updateTrainingProp } from "./training-props.js";
+import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, platformLift, updateFoamRoller, updateToePressArrow, updateTrainingProp } from "./training-props.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -2186,7 +2186,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         const angle = Math.atan2(left.y - right.y, Math.max(0.05, left.x - right.x));
         support.rotation.z = THREE.MathUtils.clamp(angle, -0.35, 0.35);
         // Keep the center of the deck under the two wrists as the dome rolls.
-        const height = this.currentMotion.apparatus?.[index].size_m?.[2] ?? 0.23;
+        const platform = this.currentMotion.apparatus?.[index];
+        const [width, , height] = platform?.size_m ?? [0.62, 0.62, 0.23];
+        support.position.y = (platform?.position_m?.[2] ?? 0) + platformLift(width, height, support.rotation.z);
         support.position.x = (left.x + right.x) / 2 + height * Math.sin(support.rotation.z);
       }
     }

@@ -1276,8 +1276,9 @@ export class RigSolver {
     side: "L" | "R",
     origin: THREE.Vector3,
     normal: THREE.Vector3,
-    cElbow = 0.032,
-    cWrist = 0.022
+    // Bone-to-skin depths along the wall normal during a paired glide.
+    cElbow = 0.0565,
+    cWrist = 0.0295
   ): number {
     const sx = side === "L" ? 1 : -1;
     const n = normal.clone().normalize();

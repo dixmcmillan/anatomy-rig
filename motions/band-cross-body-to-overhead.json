@@ -99,14 +99,13 @@
         "knee_flexion_R": 24,
         "ankle_dorsiflexion_L": 7,
         "ankle_dorsiflexion_R": 7,
-        "shoulder_abduction_L": 4,
+        "shoulder_abduction_L": 29,
         "shoulder_abduction_R": -14,
-        "elbow_flexion_L": 8,
+        "elbow_flexion_L": 36,
         "elbow_flexion_R": 6,
         "shoulder_flexion_R": 177,
         "hand_grip_R": 75,
-        "spine_lateral_flexion_left": 37,
-        "pelvis_lateral_tilt": 5
+        "spine_lateral_flexion_left": 37
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
