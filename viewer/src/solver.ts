@@ -266,6 +266,7 @@ export interface ResolvedSurfacePin {
 export interface KfPinAnchor {
   pins: Set<FloorPinId>;
   sitBones: boolean;
+  seatedShins?: boolean;
   sitTargetZ?: number;
   sitSurface?: string;
   legs: Partial<Record<"L" | "R", LegPinAnchor>>;
@@ -416,6 +417,19 @@ export function interpolateShapeWeights(a: MotionKeyframe, b: MotionKeyframe, w:
     if (start !== undefined || end !== undefined) result[name] = (start ?? 0) * (1 - w) + (end ?? 0) * w;
   }
   return result;
+}
+
+// Each knee minus its hip is a sphere centre in translation space. Choose
+// the nearest point on the circle where the two thigh-length spheres meet.
+function shinRiseShift(left: THREE.Vector3, right: THREE.Vector3, thighLength: number): THREE.Vector3 {
+  const axis = left.clone().sub(right);
+  const radiusSq = thighLength ** 2 - axis.lengthSq() * 0.25;
+  if (axis.length() < 1e-6 || radiusSq < 0) return new THREE.Vector3();
+  axis.normalize();
+  const center = left.clone().lerp(right, 0.5);
+  const radial = center.clone().addScaledVector(axis, -center.dot(axis));
+  if (radial.length() < 1e-6) return new THREE.Vector3();
+  return center.addScaledVector(radial.normalize(), -Math.sqrt(radiusSq));
 }
 
 function smoothstep(x: number): number {
@@ -2452,7 +2466,10 @@ export class RigSolver {
         }
       }
 
-      anchorsList.push({ pins, sitBones, sitTargetZ, sitSurface, legs, hands, elbows });
+      // Keep the same contact model through a hold at the top of a rise.
+      const seatedShins = pins.has("shin_L") && pins.has("shin_R") &&
+        (pins.has("sit_bones") || Boolean(prev?.seatedShins));
+      anchorsList.push({ pins, sitBones, seatedShins, sitTargetZ, sitSurface, legs, hands, elbows });
     }
     return anchorsList;
   }
@@ -3453,6 +3470,40 @@ export class RigSolver {
             snapB = this.snapBoneQuats(bnames);
           }
           this.slerpBoneQuats(snapA, snapB, alpha);
+        }
+      }
+
+      // Rolling from the sides to the fronts of planted shins changes the
+      // skin depth under both joints. Refit heights, keeping the floor XYs.
+      if (ancA.seatedShins && ancB.seatedShins) {
+        const rise = 1 - ((1 - spanW) * Number(ancA.sitBones) + spanW * Number(ancB.sitBones));
+        if (rise > 0) {
+          const weight = smoothstep(rise / 0.25);
+          const knees = { L: ancA.legs.L!.knee!.clone(), R: ancA.legs.R!.knee!.clone() };
+          const ankles = { L: ancA.legs.L!.ankle.clone(), R: ancA.legs.R!.ankle.clone() };
+          // The first fit rotates the legs. Measure the new contact once more.
+          for (let i = 0; i < 2; i++) {
+            this.root.updateMatrixWorld(true);
+            this.applyPoseSpaceCorrectives(microVals, boneRWorld);
+            for (const s of ["L", "R"] as const) {
+              knees[s].z -= weight * this.computeMinZ(s === "L" ? this.shinKneeVertIdxsL : this.shinKneeVertIdxsR);
+              ankles[s].z -= weight * Math.min(
+                this.computeMinZ(s === "L" ? this.shinAnkleVertIdxsL : this.shinAnkleVertIdxsR),
+                this.computeMinZ(s === "L" ? this.footVertIdxsL : this.footVertIdxsR)
+              );
+            }
+            const hipL = this.getBoneHeadBl("thigh_L");
+            worldShift.add(shinRiseShift(
+              knees.L.clone().sub(hipL), knees.R.clone().sub(this.getBoneHeadBl("thigh_R")),
+              this.getBoneHeadBl("shin_L").distanceTo(hipL)
+            ));
+            this.setPoseLocLocal("pelvis", worldShift.clone().applyMatrix3(pelvisInfo.restWorldRotBlInv));
+            this.root.updateMatrixWorld(true);
+            for (const s of ["L", "R"] as const) {
+              this.solveShinIK(s, knees[s], ankles[s], pelvisWorldRot, openTibRad[s]);
+            }
+          }
+          this.root.updateMatrixWorld(true);
         }
       }
 
