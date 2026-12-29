@@ -44,7 +44,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -76,7 +76,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -108,7 +108,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -140,7 +140,7 @@
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -172,7 +172,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -204,7 +204,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -236,7 +236,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -268,7 +268,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -300,7 +300,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -332,7 +332,7 @@
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -364,7 +364,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -396,7 +396,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -428,7 +428,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -460,7 +460,7 @@
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -492,7 +492,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -524,7 +524,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -556,7 +556,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -588,7 +588,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -620,7 +620,7 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -652,7 +652,7 @@
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,
@@ -684,7 +684,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
+        "neck_flexion": -4.25,
         "knee_flexion_L": 5,
         "knee_flexion_R": 5,
         "ankle_dorsiflexion_L": -44,

@@ -44,9 +44,9 @@
       "target": "occiput",
       "mode": "touch",
       "offset_m": [
-        -0.115,
-        -0.114,
-        -0.004
+        -0.1515,
+        -0.127,
+        -0.09
       ]
     }
   ],
@@ -102,7 +102,9 @@
         "shoulder_abduction_R": 30,
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 132,
-        "shoulder_external_rotation_R": -40
+        "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": -15.5,
+        "wrist_flexion_R": -10
       },
       "active_muscles": {
         "primary": [],
@@ -129,10 +131,12 @@
         "shoulder_flexion_L": 14,
         "shoulder_flexion_R": 31,
         "shoulder_abduction_L": 14,
-        "shoulder_abduction_R": 30,
+        "shoulder_abduction_R": 40.2,
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 132,
         "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": -16.5,
+        "wrist_flexion_R": -2.65,
         "neck_lateral_flexion_left": 14
       },
       "active_muscles": {
@@ -160,10 +164,12 @@
         "shoulder_flexion_L": 14,
         "shoulder_flexion_R": 31,
         "shoulder_abduction_L": 14,
-        "shoulder_abduction_R": 30,
+        "shoulder_abduction_R": 40.2,
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 132,
         "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": -16.5,
+        "wrist_flexion_R": -2.65,
         "neck_lateral_flexion_left": 14
       },
       "active_muscles": {
@@ -193,10 +199,12 @@
         "shoulder_flexion_L": 14,
         "shoulder_flexion_R": 31,
         "shoulder_abduction_L": 14,
-        "shoulder_abduction_R": 30,
+        "shoulder_abduction_R": 40.2,
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 132,
         "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": -16.5,
+        "wrist_flexion_R": -2.65,
         "neck_lateral_flexion_left": 14
       },
       "active_muscles": {
@@ -225,10 +233,12 @@
         "shoulder_flexion_L": 14,
         "shoulder_flexion_R": 31,
         "shoulder_abduction_L": 14,
-        "shoulder_abduction_R": 30,
+        "shoulder_abduction_R": 40.2,
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 132,
         "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": -16.5,
+        "wrist_flexion_R": -2.65,
         "neck_lateral_flexion_left": 14
       },
       "active_muscles": {
@@ -259,7 +269,9 @@
         "shoulder_abduction_R": 30,
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 132,
-        "shoulder_external_rotation_R": -40
+        "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": -15.5,
+        "wrist_flexion_R": -10
       },
       "active_muscles": {
         "primary": [],

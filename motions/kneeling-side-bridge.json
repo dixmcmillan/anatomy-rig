@@ -75,6 +75,7 @@
         "thoracic_lateral_flexion_left": 3.43,
         "hip_abduction_R": -19.31,
         "hip_abduction_L": 6,
+        "hip_external_rotation_L": 0.9,
         "hip_external_rotation_R": 0.67,
         "ankle_inversion_R": 0.6,
         "shoulder_abduction_R": 49.06
@@ -123,6 +124,7 @@
         "thoracic_lateral_flexion_left": 0.38,
         "hip_abduction_R": -4.35,
         "hip_abduction_L": -9,
+        "hip_external_rotation_L": -2.6,
         "hip_external_rotation_R": 3.7,
         "ankle_inversion_R": 1,
         "shoulder_abduction_R": 58.68
@@ -171,6 +173,7 @@
         "thoracic_lateral_flexion_left": 0.38,
         "hip_abduction_R": -4.35,
         "hip_abduction_L": -9,
+        "hip_external_rotation_L": -2.6,
         "hip_external_rotation_R": 3.7,
         "ankle_inversion_R": 1,
         "shoulder_abduction_R": 58.68
@@ -214,6 +217,7 @@
         "thoracic_lateral_flexion_left": 3.43,
         "hip_abduction_R": -19.31,
         "hip_abduction_L": 6,
+        "hip_external_rotation_L": 0.9,
         "hip_external_rotation_R": 0.67,
         "ankle_inversion_R": 0.6,
         "shoulder_abduction_R": 49.06

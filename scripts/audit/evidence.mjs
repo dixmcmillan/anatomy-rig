@@ -11,6 +11,13 @@ const hands = [
   ["hollow-ankle-taps", [3.5,3.767,4.1], [1.27,0.67,0.74,0,0.36,0]],
 ];
 const sheets = {
+  "self-contact": [
+    ["kettlebell-swing", [0,0.1,1.75], [0,0.64,-0.5,0,0.61,0.17]],
+    ["kneeling-side-bridge", [0.75,1.416667,4.5], [0.38,0.12,-0.83,0.66,0.08,-0.2]],
+    ["weighted-prone-shoulder-hover", [0,4.9,8.4], [-0.45,0.055,0.6,0.22,0.06,0.85]],
+    ["seated-cervical-lateral-flexion-pails-rails", [0,2,9], [-0.15,1.47,0.48,0,1.21,-0.12]],
+    ["seated-cervical-rotation-pails-rails", [0,2,9], [-0.36,1.54,-0.1,0.16,1.16,0.23]],
+  ],
   "hand-clearance": [
     ...hands,
     ["hollow-ankle-taps", [8.3,8.583,8.9], [-1.27,0.67,0.74,0,0.36,0]],

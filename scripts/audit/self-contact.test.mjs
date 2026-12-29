@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { Box3, Quaternion, Triangle, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { insideCount, loadClip, skinReader } from "./geometry.mjs";
+import { scanMotion, timeline } from "./scan.mjs";
+
+const entries = JSON.parse(readFileSync("dist/motions/manifest.json")).motions;
+
+async function clip(id) {
+  const entry = entries.find(m => m.id === id);
+  const { mesh, scene, mixer, action } = await loadClip(entry);
+  const skin = skinReader(mesh);
+  const points = pattern => skin.vertices.filter(v => pattern.test(v.bone)).map(v => v.p);
+  function* frames() {
+    for (const [t] of timeline(entry)) {
+      action.time = t;
+      mixer.update(0);
+      scene.updateMatrixWorld(true);
+      skin.read();
+      yield t;
+    }
+  }
+  return { groups: skin.groups, points, scene, frames };
+}
+
+// Signed vertex-to-triangle distance for the contact patch, in millimetres.
+// Positive distances beyond 2 mm are irrelevant to a touch. Keep every
+// vertex inside the target box so deeper crossings still fail.
+function gap(points, target) {
+  const bounds = target.box.clone().expandByScalar(0.002);
+  const probes = points.filter(p => bounds.containsPoint(p)).map(p => ({ p, distance: Infinity }));
+  const face = new Box3(), triangle = new Triangle(), closest = new Vector3(), normal = new Vector3();
+  for (const vertices of target.faces) {
+    face.setFromPoints(vertices);
+    triangle.set(...vertices);
+    triangle.getNormal(normal);
+    for (const probe of probes) {
+      const { p, distance } = probe;
+      if (face.distanceToPoint(p) >= Math.abs(distance)) continue;
+      triangle.closestPointToPoint(p, closest);
+      const d = p.distanceTo(closest);
+      if (d < Math.abs(distance)) probe.distance = closest.sub(p).dot(normal) > 0 ? -d : d;
+    }
+  }
+  return 1000 * Math.min(...probes.map(v => v.distance));
+}
+
+test("both hands keep the bell and clear the inner thighs through the backswing", async () => {
+  const id = "kettlebell-swing";
+  const { peaks } = await scanMotion(id);
+  const { groups, frames } = await clip(id);
+  for (const side of ["L", "R"]) {
+    const hand = "hand_" + side;
+    assert.equal(peaks["body:" + hand + "/shin_" + side].value, 0);
+    assert.ok(peaks["grip:kettlebell0/" + hand].value < 2, side + " grip");
+    assert.ok(peaks["support:foot_" + side].value < 3, side + " sole");
+  }
+  for (const t of frames()) {
+    for (const side of ["L", "R"]) {
+      const hand = groups["hand_" + side];
+      assert.ok(gap(hand.points, groups["shin_" + side]) > 1, `${side} thigh clearance at ${t} s`);
+      if (t === 0 || t === 1.8) assert.ok(hand.low < 0.6, side + " backswing");
+      if (t === 0.9) assert.ok(hand.low > 1.3, side + " float");
+    }
+  }
+});
+
+test("the bridge stacks the forefeet without losing the forearm and knee support", async () => {
+  const { groups, points, scene, frames } = await clip("kneeling-side-bridge");
+  const left = points(/^(midfoot|forefoot|toe.*)_L$/);
+  const right = points(/^(midfoot|forefoot|toe.*)_R$/);
+  const pelvis = scene.getObjectByName("pelvis");
+  let start;
+  for (const t of frames()) {
+    const stack = Math.min(gap(left, groups.foot_R), gap(right, groups.foot_L));
+    assert.ok(Math.abs(stack) < 2, `forefeet at ${t} s, ${stack} mm`);
+    for (const part of [groups.elbow_R, groups.shin_R, groups.foot_R])
+      assert.ok(Math.abs(part.low) < 0.003, `${part.name} support at ${t} s`);
+    const height = pelvis.getWorldPosition(new Vector3()).y;
+    start ??= height;
+    if (t >= 1.5 && t <= 4) assert.ok(height - start > 0.06, "hip lift");
+  }
+});
+
+test("the forehead rests on the left hand while the loaded arm sweeps clear", async () => {
+  const { groups, points, frames } = await clip("weighted-prone-shoulder-hover");
+  const { hand_L, head, hand_R, elbow_R } = groups;
+  const palm = points(/^hand_L$/), thumb = points(/^thumb.*_L$/);
+  for (const t of frames()) {
+    assert.equal(insideCount(hand_L, head), 0, `buried hand at ${t} s`);
+    assert.ok(gap(thumb, head) > -1, `thumb clearance at ${t} s`);
+    assert.ok(Math.abs(gap(palm, head)) < 2 && Math.abs(hand_L.low) < 0.002, `forehead support at ${t} s`);
+    for (const part of [hand_R, elbow_R])
+      assert.ok(!part.box.intersectsBox(head.box) && !part.box.intersectsBox(hand_L.box), `sweep at ${t} s`);
+  }
+});
+
+for (const [movement, degrees] of [["lateral-flexion", 14], ["rotation", 24]]) {
+  const id = "seated-cervical-" + movement + "-pails-rails";
+  test(id + " keeps two fingertips on the temple through the hold and return", async () => {
+    const { groups, points, scene, frames } = await clip(id);
+    const index = points(/^index_03_R$/), middle = points(/^middle_03_R$/);
+    const skull = scene.getObjectByName("head");
+    const initial = new Quaternion(), current = new Quaternion();
+    for (const t of frames()) {
+      assert.equal(insideCount(groups.hand_R, groups.head), 0, `buried hand at ${t} s`);
+      for (const finger of [index, middle])
+        assert.ok(Math.abs(gap(finger, groups.head)) < 2, `fingertip contact at ${t} s`);
+      if (t === 0) skull.getWorldQuaternion(initial);
+      if (t >= 2 && t <= 8) {
+        const angle = initial.angleTo(skull.getWorldQuaternion(current)) * 180 / Math.PI;
+        assert.ok(Math.abs(angle - degrees) < 0.1, `head range at ${t} s`);
+      }
+    }
+  });
+}
