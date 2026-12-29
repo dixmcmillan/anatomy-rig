@@ -24,6 +24,18 @@ All armature bones use `QUATERNION` rotation mode with deterministic anterior `-
 - **Single-Material Shell & Smooth UV Muscle Mask**: `build_rig.py` assigns a single continuous `mat_body_shell` matte warm-stone clay material (`(0.68, 0.65, 0.60, 1.0)`, `roughness=0.68`) so zero primitive splitting occurs along muscle boundaries, and bakes a `1024x1024` lossless RGB8 UV mask (`dist/muscle-mask.png`, referenced as `"muscle_mask": "muscle-mask.png"` in `dist/motions/manifest.json`) packing top-2 overlapping muscle zones and 6-bit smoothstep feathering weights with `4 px` UV gutter dilation for seamless WebGL/Three.js shader highlighting in [`viewer/src/viewer.ts`](../viewer/src/viewer.ts).
 - **Surface Mask Baker ([`rig/muscle_zones.py`](../rig/muscle_zones.py))**: Evaluates organic bilateral-symmetric 3D anatomical muscle fields across rasterized UV texels (with bone-part gating to prevent arm/trunk bleed) while ensuring `>= 1000` primary texels per zone. (Retains `assign_muscle_zones` for legacy per-face slot fallback.)
 
+## Shoulder deformation
+
+The arm’s rest axis slopes outward. For isolated rotation, `shoulder_axial_rotation_*` rolls the chain about the actual shoulder-to-elbow line. During forward elevation, the compiler and Studio transfer part of the upper arm’s roll to `upper_arm_twist_*`. Equal and opposite rotations around the proximal segment preserve the pose at the elbow and hand. The transfer fades near a half-turn, where the roll direction becomes ambiguous. Arms with hand or elbow pins keep their original split through release because the solver interpolates the two segments separately.
+
+The build adjusts the collarbone, rear shoulder and deltoid on the existing mesh. It transfers stray influences below the armpit to the thoracic spine. The shoulder correctives use the same pose solver as the exported motions. They smooth the fold while preserving volume around the joint. Playback weights the two existing shoulder shapes by combined elevation so a wide sweep can move out of the overhead shape.
+
+Review with highlights off. Compare the [shoulder CAR](../motions/shoulder-car.json) at 5.6 and 7.8 seconds with its return at 22.2 and 20 seconds from behind and to the side. Check the press at lockout, the wall slide from the side and the [scapular push-up](../motions/quadruped-scapular-push-up.json) from above. In the [overhead rotation drill](../motions/overhead-shoulder-axial-rotation.json), watch the hand turn while the elbow stays in place.
+
+![Matched views of the shoulder circle, standing press and wall slide before and after the shoulder changes](shoulder-comparison.png)
+
+The left column shows the rig at `2797aca`. Each pair uses the same camera and playback time, with muscle highlights off.
+
 ## Build Pipeline
 
 ```bash

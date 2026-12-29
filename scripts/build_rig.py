@@ -23,6 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.compile_motion import _apply_clinical_fk_dofs, _apply_coupled_rhythms, smoothstep  # noqa: E402
 from rig.muscle_zones import bake_muscle_mask_texture  # noqa: E402
 
 
@@ -112,6 +113,41 @@ def build_armature(rig_schema: dict) -> bpy.types.Object:
     return arm_obj
 
 
+def refine_shoulder(co: Vector, weights: dict[str, float]) -> None:
+    """Keep the side of the chest on the ribs as the scapula moves overhead."""
+    x, y, z = abs(co.x), co.y, co.z
+    if not (1.23 < z < 1.53 and x < 0.31):
+        return
+    # A small amount of arm or blade weight below the axillary fold drags a
+    # ridge of rib skin up the arm. Transfer it to the nearest thoracic group.
+    spine = [name for name in weights if name.startswith("spine_thoracic")]
+    arm = sum(w for name, w in weights.items() if name.startswith("upper_arm"))
+    if spine and arm < 0.68:
+        anchor = max(spine, key=weights.get)
+        # Leave the central back and its floor and roller contacts alone.
+        fade = (
+            smoothstep((1.41 - z) / 0.125)
+            * smoothstep((0.68 - arm) / 0.48)
+            * smoothstep((x - 0.105) / 0.04)
+        )
+        for name in weights:
+            if name.startswith(("scapula_", "upper_arm", "clavicle_")):
+                amount = weights[name] * fade
+                weights[anchor] += amount
+                weights[name] -= amount
+
+    # Shallow paired ridges follow the clavicle in front and the scapular
+    # spine behind. Keep the deltoid rounded over the outside of the joint.
+    def bell(a: float) -> float:
+        return math.exp(-a * a)
+
+    if y < 0:
+        co.y -= 0.002 * smoothstep(-y / 0.06) * bell((x - 0.10) / 0.049) * bell((z - 1.395 - 0.29 * x) / 0.014)
+    else:
+        co.y += 0.001 * smoothstep(y / 0.05) * bell((x - 0.105) / 0.052) * bell((z - 1.375 - 0.34 * x) / 0.019)
+    co.x += math.copysign(0.0015 * bell((x - 0.239) / 0.025) * bell((z - 1.395) / 0.044), co.x)
+
+
 def build_figure_mesh(
     rig_schema: dict,
     rig_source: dict,
@@ -146,18 +182,15 @@ def build_figure_mesh(
     vert_bone_weights: list[dict[str, float]] = []
     bm_verts: list[bmesh.types.BMVert] = []
     for vi, co in enumerate(verts_data):
-        v = bm.verts.new(co)
-        w_entries = weights_data[vi]
-        assert 1 <= len(w_entries) <= 4, f"Vertex {vi} has {len(w_entries)} weights (expected 1..4)"
-        dvert = v[deform_layer]
-        bw_map: dict[str, float] = {}
-        w_sum = 0.0
-        for src_b_idx, wt in w_entries:
-            bname = source_bones[src_b_idx]
-            dvert[bone_index[bname]] = wt
-            bw_map[bname] = wt
-            w_sum += wt
-        assert abs(w_sum - 1.0) < 1e-5, f"Vertex {vi} weight sum {w_sum} != 1.0"
+        weights = {source_bones[idx]: wt for idx, wt in weights_data[vi]}
+        point = Vector(co)
+        refine_shoulder(point, weights)
+        v = bm.verts.new(point)
+        bw_map = {name: wt for name, wt in weights.items() if wt > 0.0}
+        assert 1 <= len(bw_map) <= 4, f"Vertex {vi} has {len(bw_map)} weights (expected 1..4)"
+        assert abs(sum(bw_map.values()) - 1.0) < 1e-5, f"Vertex {vi} weights must sum to one"
+        for name, wt in bw_map.items():
+            v[deform_layer][bone_index[name]] = wt
         vert_bone_weights.append(bw_map)
         bm_verts.append(v)
 
@@ -207,60 +240,9 @@ def _apply_calibration_dofs(
     rig_schema: dict,
     dofs_map: dict[str, float],
 ) -> None:
-    dofs_spec = rig_schema["dofs"]
     micro_vals = dict(dofs_map)
-
-    rhythm_targets: dict[str, float] = {}
-    for rhythm in rig_schema.get("coupled_rhythms", []):
-        max_drv = max((micro_vals.get(drv, 0.0) for drv in rhythm.get("drivers", [])), default=0.0)
-        thresh = float(rhythm.get("threshold_deg", 0.0))
-        if max_drv > thresh:
-            excess = max_drv - thresh
-            for tgt in rhythm.get("targets", []):
-                tdof = tgt["dof"]
-                if tdof not in dofs_map:
-                    val = excess * float(tgt["ratio"])
-                    if tdof not in rhythm_targets or abs(val) > abs(rhythm_targets[tdof]):
-                        rhythm_targets[tdof] = val
-
-    for tdof, val in rhythm_targets.items():
-        spec = dofs_spec[tdof]
-        micro_vals[tdof] = max(spec["min_deg"], min(spec["max_deg"], val))
-
-    for pb in arm_obj.pose.bones:
-        pb.rotation_mode = "QUATERNION"
-        pb.rotation_quaternion = (1.0, 0.0, 0.0, 0.0)
-        pb.location = (0.0, 0.0, 0.0)
-
-    by_bone: dict[str, list[tuple[int, str, float]]] = {}
-    for dof_name, deg in micro_vals.items():
-        if abs(deg) < 1e-6 or dof_name not in dofs_spec:
-            continue
-        spec = dofs_spec[dof_name]
-        rad = math.radians(deg * spec["sign"])
-        by_bone.setdefault(spec["bone"], []).append((spec.get("order", 0), spec["world_axis"], rad))
-
-    bone_r_world: dict[str, Matrix] = {}
-    for bone_name, items in by_bone.items():
-        items.sort(key=lambda x: x[0])
-        r_world = Matrix.Identity(3)
-        for _, axis, rad in items:
-            r_world = r_world @ Matrix.Rotation(rad, 3, axis)
-        bone_r_world[bone_name] = r_world
-
-    for side in ("L", "R"):
-        ua = f"upper_arm_{side}"
-        clav = f"clavicle_{side}"
-        scap = f"scapula_{side}"
-        if ua in bone_r_world or clav in bone_r_world or scap in bone_r_world:
-            r_girdle = bone_r_world.get(clav, Matrix.Identity(3)) @ bone_r_world.get(scap, Matrix.Identity(3))
-            r_ht = bone_r_world.get(ua, Matrix.Identity(3))
-            bone_r_world[ua] = r_girdle.inverted() @ r_ht
-
-    for bone_name, r_world in bone_r_world.items():
-        pb = arm_obj.pose.bones[bone_name]
-        r_rest = pb.bone.matrix_local.to_3x3()
-        pb.rotation_quaternion = (r_rest.inverted() @ r_world @ r_rest).to_quaternion()
+    _apply_coupled_rhythms(micro_vals, set(dofs_map), rig_schema)
+    _apply_clinical_fk_dofs(arm_obj, rig_schema["dofs"], micro_vals, 0.0, {})
 
 
 def bake_pose_space_correctives(
@@ -289,8 +271,12 @@ def bake_pose_space_correctives(
         hip_head = Vector(arm_obj.data.bones[f"thigh_{side}"].head_local)
         knee_head = Vector(arm_obj.data.bones[f"shin_{side}"].head_local)
         specs.extend([
-            (f"psd_shoulder_flex_{side}", {f"shoulder_flexion_{side}": 170.0}, sh_head, 0.125, 2),
-            (f"psd_shoulder_abd_{side}", {f"shoulder_abduction_{side}": 170.0}, sh_head, 0.125, 2),
+            (f"psd_shoulder_flex_{side}", {
+                f"shoulder_flexion_{side}": 175.0, f"shoulder_abduction_{side}": 6.0,
+                f"clavicle_elevation_{side}": 15.0, f"clavicle_posterior_rotation_{side}": 16.0,
+                f"scapula_upward_rotation_{side}": 33.0, f"scapula_posterior_tilt_{side}": 19.0,
+            }, sh_head, 0.17, 24),
+            (f"psd_shoulder_abd_{side}", {f"shoulder_abduction_{side}": 170.0}, sh_head, 0.17, 24),
             (f"psd_hip_flex_{side}", {f"hip_flexion_{side}": 115.0}, hip_head, 0.140, 2),
             (f"psd_knee_flex_{side}", {f"knee_flexion_{side}": 120.0}, knee_head, 0.110, 2),
         ])
@@ -316,18 +302,31 @@ def bake_pose_space_correctives(
         mod.use_deform_preserve_volume = False
 
         v_tgt = [p.copy() for p in v_dqs]
+        shoulder = sk_name.startswith("psd_shoulder")
         mask_indices = [
             v.index
             for v in fig_obj.data.vertices
-            if (v.co - joint_center).length < radius and (v_dqs[v.index] - v_lbs[v.index]).length > 0.0008
+            if (v.co - joint_center).length < radius and (shoulder or (v_dqs[v.index] - v_lbs[v.index]).length > 0.0008)
         ]
-        for _ in range(smooth_passes):
+        if shoulder:
+            center = arm_obj.pose.bones[f"upper_arm_{sk_name[-1]}"].head
+            # Relax the axillary fold without collapsing the deltoid. Fade
+            # the radius constraint out toward the ribs and finish with a
+            # few free passes so the edge of the constraint stays smooth.
+        for step in range(smooth_passes):
             updates: dict[int, Vector] = {}
             for vi in mask_indices:
                 nbrs = adj[vi]
                 if nbrs:
                     avg = sum((v_tgt[ni] for ni in nbrs), Vector()) / len(nbrs)
-                    updates[vi] = v_tgt[vi].lerp(avg, 0.30)
+                    target = v_tgt[vi].lerp(avg, 0.30)
+                    if shoulder and step < smooth_passes - 6:
+                        radial = target - center
+                        dr = (fig_obj.data.vertices[vi].co - joint_center).length
+                        limit = dr * smoothstep((0.14 - dr) / 0.055)
+                        if radial.length < limit:
+                            target += radial.normalized() * (limit - radial.length)
+                    updates[vi] = target
             for vi, pt in updates.items():
                 v_tgt[vi] = pt
 
@@ -342,6 +341,8 @@ def bake_pose_space_correctives(
             if (v.co - joint_center).length > cutoff:
                 continue
             diff = v_tgt[v.index] - v_lbs[v.index]
+            if shoulder:
+                diff *= smoothstep((radius - (v.co - joint_center).length) / 0.06)
             if diff.length < 0.0004:
                 continue
             l_mat = Matrix(((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), (0.0, 0.0, 0.0)))

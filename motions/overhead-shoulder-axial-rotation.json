@@ -36,8 +36,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Fix the arm",
-      "cue": "Reach up beside the ear and keep the ribs down.",
+      "label": "Rotate out",
+      "cue": "Turn elbow crease out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -60,8 +60,8 @@
     },
     {
       "t": 1,
-      "label": "Rotate out",
-      "cue": "Turn the elbow crease outward with the wrist straight.",
+      "label": "Rotate in",
+      "cue": "Keep your elbow still.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -72,7 +72,7 @@
         "elbow_flexion_R": 18,
         "shoulder_flexion_R": 151,
         "hand_grip_R": 18,
-        "shoulder_external_rotation_R": 54
+        "shoulder_axial_rotation_R": 54
       },
       "active_muscles": {
         "primary": [
@@ -85,8 +85,8 @@
     },
     {
       "t": 2,
-      "label": "Rotate in",
-      "cue": "Spiral inward from the shoulder with the elbow in place.",
+      "label": "Rotate out",
+      "cue": "Turn out again.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -97,7 +97,7 @@
         "elbow_flexion_R": 18,
         "shoulder_flexion_R": 151,
         "hand_grip_R": 18,
-        "shoulder_external_rotation_R": -48
+        "shoulder_axial_rotation_R": -48
       },
       "active_muscles": {
         "primary": [
@@ -110,8 +110,8 @@
     },
     {
       "t": 3,
-      "label": "Reverse rotate out",
-      "cue": "Turn the upper arm out again with the same small bend in the elbow.",
+      "label": "Reset",
+      "cue": "Return to neutral.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -122,7 +122,7 @@
         "elbow_flexion_R": 18,
         "shoulder_flexion_R": 151,
         "hand_grip_R": 18,
-        "shoulder_external_rotation_R": 54
+        "shoulder_axial_rotation_R": 54
       },
       "active_muscles": {
         "primary": [
@@ -135,8 +135,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Unwind to the starting angle.",
+      "label": "Rotate out",
+      "cue": "Turn elbow crease out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

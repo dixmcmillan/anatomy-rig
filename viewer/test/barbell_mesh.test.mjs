@@ -9,6 +9,7 @@ const root = new URL("../../", import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path, root)));
 const pull = "conventional-barbell-deadlift";
 const bench = "barbell-bench-press";
+const press = "overhead-press";
 
 function setup() {
   const viewer = Object.assign(Object.create(MovementViewer.prototype), {
@@ -29,7 +30,7 @@ test("switching from a floor pull restores the original barbell size and grip", 
     middle.position.set(wrist.position.x, 0, 0.1);
     viewer.currentRoot.add(wrist, middle);
   }
-  for (const [id, diameter] of [[pull, 0.45], ["barbell-romanian-deadlift", 0.39], ["overhead-press", 0.39]]) {
+  for (const [id, diameter] of [[pull, 0.45], ["barbell-romanian-deadlift", 0.39], [press, 0.39]]) {
     viewer.currentMotion = read("motions/" + id + ".json");
     viewer.updateProps();
     const box = new Box3().setFromObject(viewer.barbellPlates, true);
@@ -38,7 +39,7 @@ test("switching from a floor pull restores the original barbell size and grip", 
   }
 });
 
-for (const id of [pull, "barbell-back-squat", "barbell-front-squat", bench]) {
+for (const id of [pull, "barbell-back-squat", "barbell-front-squat", bench, press]) {
   const motion = read("motions/" + id + ".json");
   for (const baked of [false, true]) {
     const file = new URL(baked ? "dist/motions/" + id + ".glb" : "dist/base-figure.glb", root);
@@ -100,6 +101,11 @@ for (const id of [pull, "barbell-back-squat", "barbell-front-squat", bench]) {
           const bottom = new Box3().setFromObject(viewer.barbellPlates, true).min.y;
           assert.ok(bottom > -0.001, where + " floor clearance");
           if (Math.min(f, end - f) <= motion.fps / 2) assert.ok(bottom < 0.001, where + " resting plates");
+        } else if (id === press) {
+          if (f === end / 2) {
+            assert.ok(center.y - start.y > 0.45, where + " overhead lockout");
+            assert.ok(center.y - Math.max(...face.map(p => p.y)) > 0.15, where + " above head");
+          }
         } else if (id === bench) {
           const { size_m: [w, length, h], position_m: [, y] } = motion.apparatus[0];
           for (const area of supports) {

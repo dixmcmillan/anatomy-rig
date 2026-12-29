@@ -975,7 +975,10 @@ def apply_pose_space_correctives(
     for side in ("L", "R"):
         flex = max(0.0, micro_vals.get(f"shoulder_flexion_{side}", 0.0))
         abd = max(0.0, micro_vals.get(f"shoulder_abduction_{side}", 0.0))
-        w_elev = smoothstep((max(flex, abd) - 55.0) / 115.0)
+        # During a wide sweep, large flexion and abduction can put the arm
+        # near horizontal. Project the two swings onto the vertical axis.
+        elevation = math.degrees(math.acos(math.cos(math.radians(flex)) * math.cos(math.radians(abd))))
+        w_elev = smoothstep((elevation - 55.0) / 115.0)
         denom = flex * flex + abd * abd
         if denom > 1e-4:
             w_flex = w_elev * (flex * flex / denom)
@@ -1010,6 +1013,8 @@ def _apply_clinical_fk_dofs(
     dofs_spec: dict,
     micro_vals: dict[str, float],
     heading_deg: float,
+    ik_vals: dict[str, float],
+    pin_anchors: list[dict] | None = None,
 ) -> dict[str, Matrix]:
     by_bone: dict[str, list[tuple[int, str, float]]] = {}
     for dof_name, deg in micro_vals.items():
@@ -1049,6 +1054,37 @@ def _apply_clinical_fk_dofs(
             r_girdle = bone_r_world.get(clav, Matrix.Identity(3)) @ bone_r_world.get(scap, Matrix.Identity(3))
             r_ht = bone_r_world.get(ua, Matrix.Identity(3))
             bone_r_world[ua] = r_girdle.inverted() @ r_ht
+
+        # Roll about the actual humerus, which is inclined in the rest mesh.
+        # Transfer some of the shoulder's roll down the arm. The inverse on
+        # the child cancels it exactly at the elbow, including for held props.
+        axial = math.radians(ik_vals.get(f"shoulder_axial_rotation_{side}", 0.0))
+        flex = micro_vals.get(f"shoulder_flexion_{side}", 0.0)
+        # A pin release interpolates each segment separately. Keep the
+        # original split throughout that arm's clip to preserve its path.
+        pinned = any(side in a["hands"] or side in a.get("elbows", {}) for a in pin_anchors or ())
+        if axial or (flex > 35.0 and not pinned):
+            twist = f"upper_arm_twist_{side}"
+            bone = arm_obj.data.bones[ua]
+            segment = bone.tail_local - bone.head_local
+            proximal = bone_r_world.get(ua, Matrix.Identity(3))
+            distal = bone_r_world.get(twist, Matrix.Identity(3))
+            # Fade near the half-turn where the twist sign is ambiguous.
+            rest = bone.matrix_local.to_3x3()
+            q = (rest.inverted() @ proximal @ rest).to_quaternion()
+            _, roll = q.to_swing_twist("Y")
+            share = 0.0 if pinned else 0.60 * smoothstep((flex - 35.0) / 85.0) * smoothstep(abs(q.w) / 0.18)
+            if axial:
+                # The two segments are slightly non-collinear. Roll about
+                # the entire shoulder-to-elbow vector before splitting.
+                child = arm_obj.data.bones[twist]
+                elbow = segment + distal @ (child.tail_local - child.head_local)
+                if side == "L":
+                    axial = -axial
+                proximal = proximal @ Matrix.Rotation(axial, 3, elbow.normalized())
+            transfer = Matrix.Rotation(roll * share + axial * 0.5, 3, segment.normalized())
+            bone_r_world[ua] = proximal @ transfer.transposed()
+            bone_r_world[twist] = transfer @ distal
 
     # Turn about the pelvis before anatomical rotations. Offsets and IK targets stay in world space.
     if heading_deg:
@@ -1631,7 +1667,7 @@ def capture_pin_keyframes(
         reset_shapes(fig_obj, kf.get("shape_weights", {}))
         pins = pin_sets[k_idx]
         surfs = surf_sets[k_idx]
-        micro_vals, _ik_vals, exp_union = expand_keyframe_dofs(kf.get("dofs", {}), rig_schema)
+        micro_vals, ik_vals, exp_union = expand_keyframe_dofs(kf.get("dofs", {}), rig_schema)
         _apply_coupled_rhythms(micro_vals, set(micro_vals.keys()), rig_schema)
         screw_cfg = rig_schema.get("biomechanics", {}).get("screw_home", {})
         unlock_range_deg = float(screw_cfg.get("unlock_range_deg", 30.0))
@@ -1672,7 +1708,7 @@ def capture_pin_keyframes(
                     val = micro_vals.get(tib_name, 0.0) - open_chain_internal_deg * w_unlock
                     micro_vals[tib_name] = max(tib_spec["min_deg"], min(tib_spec["max_deg"], val))
                 open_tib_rad[side] = math.radians(micro_vals.get(tib_name, 0.0))
-        bone_r_world = _apply_clinical_fk_dofs(arm_obj, dofs_spec, micro_vals, kf.get("heading_deg", 0.0))
+        bone_r_world = _apply_clinical_fk_dofs(arm_obj, dofs_spec, micro_vals, kf.get("heading_deg", 0.0), ik_vals)
         pelvis_world_rot = bone_r_world.get("pelvis", Matrix.Identity(3))
 
         poff = Vector(kf.get("pelvis_offset_m", [0.0, 0.0, 0.0]))
@@ -2355,7 +2391,7 @@ def apply_pose(
             if f"tibial_external_rotation_{side}" in explicit_micro_union:
                 closed_tib_rad[side] = math.radians(micro_vals.get(f"tibial_external_rotation_{side}", 0.0))
 
-    bone_r_world = _apply_clinical_fk_dofs(arm_obj, dofs_spec, micro_vals, heading_deg)
+    bone_r_world = _apply_clinical_fk_dofs(arm_obj, dofs_spec, micro_vals, heading_deg, ik_vals, pin_anchors)
 
     pelvis_pb = arm_obj.pose.bones["pelvis"]
     pelvis_rest = pelvis_pb.bone.matrix_local.to_3x3()
