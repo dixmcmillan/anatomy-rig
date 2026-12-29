@@ -6,6 +6,20 @@ import { chromium } from "../../viewer/node_modules/playwright/index.mjs";
 const roll = "modified-90-90-liftoff-rollover", stretch = "worlds-greatest-stretch";
 const low = [2.15, 0.5, 1.58, 0, 0.38, 0.1];
 const sheets = {
+  "wall-contacts": [
+    ["wall-bridge", [0,1.4,3.467], [-2.85,0.49,0,0,0.32,0]],
+    ["wall-angels", [0,1.533,2.7], [-2.35,1.51,1.6,0,1.52,0]],
+    ["sumo-wall-sit-hip-thrust", [0,1.833,3.1], [-2.88,1.04,0.46,0,0.85,0.18]],
+    ["sumo-wall-sit-hip-thrust", [0,1.833,3.1], "front"],
+    ["alternating-wall-march", [1.125,1.271,1.375], [-2.72,0.94,0.64,0,0.84,0.3]],
+  ],
+  "equipment-contacts": [
+    ["half-kneeling-dowel-paddle", [0,0.7,1.4], "front"],
+    ["standing-assisted-dowel-flexion", [0,0.7,1.4], "front"],
+    ["bench-thoracic-rotation-pails-rails", [0,3.667,4.5], [-2.22,0.8,-0.16,0,0.70,0.12]],
+    ["band-cross-body-to-overhead", [0,3.3,4.6], [0,0.96,3.45,0,0.92,0]],
+    ["balance-platform-plank-tilt", [1.2,2.3,3.5], [0,0.28,2.12,0,0.22,0.55]],
+  ],
   followup: [
     ["wall-bridge", [0,3.467,3.7], "side_right"],
     ["wall-angels", [0,1.533,2.7], "side_right"],

@@ -87,11 +87,22 @@ export function ballShell(half = false): THREE.Group {
   return group;
 }
 
+const deckThickness = 0.024;
+const domeRadiusRatio = 0.47;
+
+// The distance from the center of the tilted ellipsoid to its lowest point
+// changes with roll. Lift from the authored base, including the wider deck rim.
+export function platformLift(width: number, height: number, roll: number): number {
+  const centerY = (height - deckThickness) * Math.cos(roll);
+  const spanY = width * Math.abs(Math.sin(roll));
+  return Math.max(Math.hypot(centerY, domeRadiusRatio * spanY), spanY / 2) - centerY;
+}
+
 export function addBallSupport(group: THREE.Group, kind: ApparatusSpec["kind"], w: number, d: number, h: number): void {
   const dome = kind !== "stability_ball";
   const shell = ballShell(dome);
   if (dome) {
-    const thickness = 0.024;
+    const thickness = deckThickness;
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, thickness, 64), tread());
     disc.scale.set(w / 2, 1, d / 2);
     disc.receiveShadow = disc.castShadow = true;
@@ -99,7 +110,7 @@ export function addBallSupport(group: THREE.Group, kind: ApparatusSpec["kind"], 
     disc.position.y = flatUp ? h - thickness / 2 : thickness / 2;
     shell.rotation.x = flatUp ? Math.PI : 0;
     shell.position.y = flatUp ? h - thickness : thickness;
-    shell.scale.set(w * 0.47, h - thickness, d * 0.47);
+    shell.scale.set(w * domeRadiusRatio, h - thickness, d * domeRadiusRatio);
     group.add(disc);
   } else {
     shell.position.y = h / 2;

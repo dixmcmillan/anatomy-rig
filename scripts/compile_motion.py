@@ -870,8 +870,9 @@ def _solve_wall_arm_glide(
     side: str,
     origin: Vector,
     normal: Vector,
-    c_elbow: float = 0.032,
-    c_wrist: float = 0.022,
+    # Bone-to-skin depths along the wall normal during a paired glide.
+    c_elbow: float = 0.0565,
+    c_wrist: float = 0.0295,
 ) -> float:
     """Keep both elbow and wrist gliding flush on a wall plane along reachable shoulder/forearm arcs."""
     sx = 1.0 if side == "L" else -1.0

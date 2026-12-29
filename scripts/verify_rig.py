@@ -1195,8 +1195,9 @@ def _verify_apparatus_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads
         for side in ("L", "R"):
             elb_y = _bone_head_world(arm_wa, f"forearm_{side}").y
             wr_y = _bone_head_world(arm_wa, f"hand_{side}").y
-            err_e = abs(elb_y - 0.093)
-            err_w = abs(wr_y - 0.103)
+            # The wall face is at y=0.125. Check joint depth separately from skin contact.
+            err_e = abs((0.125 - elb_y) - 0.0565)
+            err_w = abs((0.125 - wr_y) - 0.0295)
             assert err_e < 0.005 and err_w < 0.005, (
                 f"wall-angels t={t_s} {side}: wall clearance err elb={err_e:.4f}m, wr={err_w:.4f}m"
             )

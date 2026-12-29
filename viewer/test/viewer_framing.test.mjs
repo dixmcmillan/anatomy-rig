@@ -615,11 +615,6 @@ test("training props track the correct limbs, and switching motions resets the s
   await load("seated-ball-adduction");
   const ball = viewer.accessoryBindings[0].objs[0];
   assert.ok(ball.position.distanceTo(at("shin_L").lerp(at("shin_R"), 0.5)) < 1e-5);
-  await load("balance-platform-plank-tilt");
-  const platform = viewer.apparatusGroup.children[0];
-  const tilt = platform.rotation.z;
-  viewer.seek(viewer.currentMotion.phases[3].t);
-  assert.ok(tilt * platform.rotation.z < 0);
   for (const id of ["suspension-lunge-fly", "suspension-lunge-shoulder-stretch"]) {
     await load(id);
     const beam = viewer.trxAnchorBeam.position;
@@ -648,6 +643,41 @@ async function loadEquipmentMotion(id) {
   await viewer.loadMotion(id);
   return viewer;
 }
+
+test("the platform rolls on the floor while both hands stay on the deck", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("balance-platform-plank-tilt");
+  const platform = viewer.apparatusGroup.children[0];
+  const deck = platform.children[0];
+  const mesh = viewer.currentRoot.getObjectByProperty("isSkinnedMesh", true);
+  const { skinIndex } = mesh.geometry.attributes;
+  const hands = { L: [], R: [] };
+  for (let i = 0; i < skinIndex.count; i++) {
+    const name = mesh.skeleton.bones[skinIndex.getX(i)].name;
+    if (/^(hand|palm|thumb|index|middle|ring|pinky)_.*[LR]$/.test(name)) hands[name.at(-1)].push(i);
+  }
+  const point = new THREE.Vector3();
+  let tilt;
+  for (const phase of [1, 2, 3, 1]) {
+    viewer.seek(viewer.currentMotion.phases[phase].t);
+    if (phase === 1) tilt = platform.rotation.z;
+    if (phase === 3) assert.ok(tilt * platform.rotation.z < 0);
+    const bottom = new THREE.Box3().setFromObject(platform, true).min.y;
+    assert.ok(Math.abs(bottom) < 0.001, `platform base at ${bottom} m in phase ${phase}`);
+    viewer.currentRoot.updateMatrixWorld(true);
+    const toDeck = deck.matrixWorld.clone().invert().multiply(mesh.matrixWorld);
+    for (const hand of Object.values(hands)) {
+      let gap = Infinity;
+      for (const i of hand) {
+        mesh.getVertexPosition(i, point).applyMatrix4(toDeck);
+        if (Math.hypot(point.x, point.z) <= deck.geometry.parameters.radiusTop)
+          gap = Math.min(gap, point.y - deck.geometry.parameters.height / 2);
+      }
+      assert.ok(Math.abs(gap) < 0.002, `hand gap of ${gap} m in phase ${phase}`);
+    }
+  }
+});
 
 test("the tracked inferior angle matches the animated cutaway vertex and the gold point stays on the supporting hand", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
