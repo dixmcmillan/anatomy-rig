@@ -2117,14 +2117,25 @@ export class RigSolver {
               this.computeMinZ(side === "L" ? this.shinAnkleVertIdxsL : this.shinAnkleVertIdxsR),
               this.computeMinZ(side === "L" ? this.footVertIdxsL : this.footVertIdxsR)
             );
-            const kThick = Math.max(0.035, 0.055 - kMin);
+            // A kneeling figure can lower its pelvis to reach a floor anchor.
+            // The seated and mixed-support cases also have to respect other pins.
+            // Floor pins also describe thin knee pads in existing clips. Keep
+            // their fitted clearance, but ignore blocks under the hands.
+            const padded = [...appMap.values()].some(app => {
+              if (app.kind !== "yoga_block") return false;
+              const offset = kneePt.clone().sub(app.origin);
+              return Math.abs(offset.dot(app.u)) <= app.halfU && Math.abs(offset.dot(app.v)) <= app.halfV;
+            });
+            const kneeling = !sitBones && !padded && hipPos.z - kneePt.z > l1 / 2 &&
+              Object.values(legSources).every(l => l.kind === "shin" && l.surface === "floor");
+            const kThick = kneeling ? Math.max(0.01, kNom.z - kMin) : Math.max(0.035, 0.055 - kMin);
             const aThick = Math.max(0.035, 0.050 - aMin);
             this.restoreBoneQuats(snapFk);
             this.root.updateMatrixWorld(true);
 
             const dzFem = Math.max(-(l1 - 0.002), Math.min(l1 - 0.002, kThick - hipPos.z));
             const rFemXY = Math.sqrt(Math.max(0, l1 * l1 - dzFem * dzFem));
-            const kneeAnchor = new THREE.Vector3(hipPos.x + kXY.x * rFemXY, hipPos.y + kXY.y * rFemXY, hipPos.z + dzFem);
+            const kneeAnchor = new THREE.Vector3(hipPos.x + kXY.x * rFemXY, hipPos.y + kXY.y * rFemXY, kneeling ? kThick : hipPos.z + dzFem);
 
             const dzShin = Math.max(-(l2 - 0.002), Math.min(l2 - 0.002, aThick - kneeAnchor.z));
             const rShinXY = Math.sqrt(Math.max(0, l2 * l2 - dzShin * dzShin));
