@@ -25,10 +25,13 @@ Requirements: **Blender** (`blender` on PATH), **Python 3.10+**, **Node 20+**.
 ```bash
 make viewer-install
 make build          # validate schemas -> build rig in Blender -> compile sample motions
-make test           # run headless Blender biomechanical regression checks
+make test           # run Blender and compiled movement regression checks
+make audit          # scan the full library and write a review queue to dist/audit/
 make viewer-dev     # launch interactive 3D viewer at http://localhost:5173
 make viewer-lib     # build embeddable ESM Three.js library + TypeScript declarations
 ```
+
+See the [movement audit guide](scripts/audit/README.md) for playback links, measurement limits and instructions for checking a few clips.
 
 ## Explore a movement
 

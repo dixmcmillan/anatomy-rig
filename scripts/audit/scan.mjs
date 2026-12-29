@@ -129,11 +129,16 @@ export async function scan(entry, phases) {
     unknown: [...(props?.unknown ?? [])], columns: ["s", ...skin.parts.map(g => g.name)], trace };
 }
 
+let entries;
+export function scanMotion(id) {
+  entries ??= JSON.parse(readFileSync("dist/motions/manifest.json")).motions;
+  const source = JSON.parse(readFileSync("motions/" + id + ".json"));
+  return scan(entries.find(m => m.id === id), inventory(source));
+}
+
 if (process.argv[1] === import.meta.filename) {
-  const entries = JSON.parse(readFileSync("dist/motions/manifest.json")).motions;
   for (const id of process.argv.slice(2)) {
-    const source = JSON.parse(readFileSync("motions/" + id + ".json"));
-    const row = await scan(entries.find(m => m.id === id), inventory(source));
+    const row = await scanMotion(id);
     row.sha256 = createHash("sha256").update(readFileSync("dist/motions/" + id + ".glb")).digest("hex");
     writeFileSync("dist/audit/" + id + ".json", JSON.stringify(row,
       (_, value) => typeof value === "number" ? +value.toFixed(6) : value));
