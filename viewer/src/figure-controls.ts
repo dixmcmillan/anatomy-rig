@@ -1,28 +1,43 @@
-import type { FigureBuild } from "./figure-build";
+import { buildsFor, type FigureBuild } from "./figure-build";
+import { buildLabels } from "./features";
 import { finishes, kits, tones, type FigureAppearance } from "./appearance";
 import type { MovementViewer } from "./viewer";
 
-export function mountFigureControls(viewer: MovementViewer) {
+export function mountFigureControls(viewer: MovementViewer, singleFigure: () => void, findFeatures: () => void) {
   const button = document.getElementById("figure-button")!;
   const panel = document.getElementById("figure-options")!;
   const finish = document.querySelector<HTMLSelectElement>("#figure-finish")!;
   const clothing = document.getElementById("training-options")!;
   const note = document.getElementById("figure-note")!;
 
-  const builds = document.getElementById("build-options")!;
+  const buildNote = document.getElementById("build-note")!;
+  const single = document.getElementById("single-figure")!;
+  const find = document.getElementById("find-features")!;
   const select = document.querySelector<HTMLSelectElement>("#figure-build")!;
-  const labels = { original: "Original", waist: "Fuller waist", legs: "Fuller legs" };
   let choices: readonly FigureBuild[] | undefined;
+  let movement: readonly FigureBuild[] | undefined;
   function refreshBuilds() {
     const available = viewer.getFigureBuilds();
-    if (choices !== available) {
+    const supported = buildsFor(viewer.getCurrentMotion()?.id);
+    if (choices !== available || movement !== supported) {
       choices = available;
-      builds.hidden = available.length < 2;
-      select.replaceChildren(...available.map(id => new Option(labels[id], id)));
+      movement = supported;
+      select.disabled = available.length < 2;
+      select.replaceChildren(...available.map(id => new Option(buildLabels[id], id)));
+      single.hidden = supported.length === available.length;
+      const alternates = supported.slice(1).map(id => buildLabels[id]).join(" and ");
+      buildNote.textContent = !alternates ? "Only Original is available for this movement."
+        : single.hidden ? "Compare, Studio and shoulder anatomy use Original."
+        : `Switch to a single figure in View for ${alternates}.`;
     }
     const build = viewer.getFigureBuild();
     if (select.value !== build) select.value = build;
   }
+  single.onclick = singleFigure;
+  find.onclick = () => {
+    panel.hidePopover();
+    findFeatures();
+  };
   select.addEventListener("change", event => {
     event.stopPropagation();
     if (!viewer.setFigureBuild(select.value as FigureBuild)) refreshBuilds();
@@ -59,8 +74,10 @@ export function mountFigureControls(viewer: MovementViewer) {
 
   function position() {
     const rect = button.getBoundingClientRect();
-    panel.style.left = Math.max(8, Math.min(rect.left, innerWidth - 288)) + "px";
-    panel.style.top = rect.bottom + 6 + "px";
+    // Keep the figure visible while changing builds on a phone.
+    const phone = innerWidth <= 600;
+    panel.style.left = phone ? "50%" : Math.max(8, Math.min(rect.left, innerWidth - 288)) + "px";
+    panel.style.top = phone ? "auto" : rect.bottom + 6 + "px";
     panel.style.maxHeight = Math.max(96, innerHeight - rect.bottom - 14) + "px";
   }
   // A clip or shoulder atlas can finish loading with the panel open.
@@ -75,4 +92,14 @@ export function mountFigureControls(viewer: MovementViewer) {
     }
   });
   window.addEventListener("resize", position);
+  return {
+    open() {
+      if (!panel.matches(":popover-open")) {
+        button.focus();
+        panel.showPopover();
+      }
+      refreshBuilds();
+      select.focus();
+    },
+  };
 }

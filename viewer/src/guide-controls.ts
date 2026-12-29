@@ -33,21 +33,23 @@ export function mountGuideControls(viewer: MovementViewer) {
     viewer.setMotionGuides({ path: active(path), steady: active(steady), start: active(start) });
   }
 
-  open.onclick = () => {
+  function show() {
     if (![path, steady, start].some(active)) path.setAttribute("aria-pressed", "true");
     update();
     tools.hidden = false;
     open.hidden = true;
     path.focus();
-  };
-  close.onclick = () => {
+  }
+  function hide() {
+    if (tools.hidden) return;
     if (priorView) viewer.restoreCameraView(priorView);
     clearFocus();
     viewer.setMotionGuides(null);
     tools.hidden = true;
     open.hidden = false;
-    open.focus();
-  };
+  }
+  open.onclick = show;
+  close.onclick = () => { hide(); open.focus(); };
   for (const button of [path, steady, start]) {
     button.onclick = () => {
       button.setAttribute("aria-pressed", String(!active(button)));
@@ -77,4 +79,5 @@ export function mountGuideControls(viewer: MovementViewer) {
     }
     open.hidden = !guide || !tools.hidden;
   });
+  return { show, hide };
 }

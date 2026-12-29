@@ -3,6 +3,7 @@ import type { MotionDocument } from "./solver";
 import { catalog } from "./catalog";
 import { methodsFor, trainingMethods } from "./methods";
 import { relationships, type Relation } from "./relationships";
+import { featuresFor, type Feature } from "./features";
 
 export const CATEGORY_LABELS: Record<MotionCategory, string> = {
   strength: "Strength",
@@ -78,7 +79,7 @@ type Movement = MotionEntry | MotionDocument;
 export type Filters = Partial<Record<
   "area" | "muscle" | "method" | "technique" | "pattern" | "position" |
   "goal" | "difficulty" | "category" | "equipment", string
->>;
+>> & { feature?: Feature };
 
 export function normalize(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
@@ -115,7 +116,7 @@ const focusAreas: Record<string, string> = {
 };
 
 // Use whole-exercise targets, never an incidental highlight from a setup phase.
-export function indexMovement<T extends Movement>(motion: T) {
+export function indexMovement<T extends Movement>(motion: T, { customDraft = false } = {}) {
   const { id, name, category = "mobility", tags = [], equipment = ["bodyweight"], focus = [] } = motion;
   const [area, position, pattern, goal, technique] = Object.hasOwn(catalog, id) ? catalog[id] : [];
   const areas = new Set([area, ...focus.map(f => focusAreas[f])].filter(Boolean));
@@ -132,6 +133,7 @@ export function indexMovement<T extends Movement>(motion: T) {
   const title = normalize(name);
   return {
     motion, title, slug: normalize(id), category, equipment, areas,
+    features: featuresFor(motion, customDraft),
     // Some ball and band setups draw a wall or anchor pole without listing it as equipment.
     gear: new Set([...equipment, ...(motion.apparatus ?? []).map(a => a.kind).filter(k => k === "wall" || k === "pole")]),
     goals, position, pattern, technique, methods,
@@ -438,6 +440,7 @@ function relevance(entry: Entry, words: string[], exact: string) {
 
 type SearchResult<T> = {
   results: { entry: T; reason: string; score: number }[];
+  featureCounts: Map<Feature, number>;
   guide?: Guide;
   related?: Related;
   supporting: number;
@@ -449,13 +452,15 @@ export function search<T extends Entry>(
   entries: T[], query: string, filters: Filters = {}, includeSupporting = false, related?: Related,
 ): SearchResult<T> {
   const plan = interpret(query, entries, related);
-  if (plan.blocked) return { results: [], guide: plan.guide, supporting: 0, kept: plan.kept };
+  const featureCounts = new Map<Feature, number>();
+  if (plan.blocked) return { results: [], featureCounts, guide: plan.guide, supporting: 0, kept: plan.kept };
 
   const muscle = plan.muscle || filters.muscle;
   const method = plan.method || filters.method;
   const links = plan.related && relationships.get(plan.related.id);
   const results: SearchResult<T>["results"] = [];
-  const filtered = plan.words.length > 0 || plan.excluded.size > 0 || Object.values(filters).some(Boolean);
+  const filtered = plan.words.length > 0 || plan.excluded.size > 0 ||
+    Object.entries(filters).some(([key, value]) => key !== "feature" && value);
   let supporting = 0;
 
   for (const entry of entries) {
@@ -480,12 +485,13 @@ export function search<T extends Entry>(
       if (filterReason && filterReason !== reason) reasons.push(filterReason);
       if (reason.startsWith("Tagged")) score += 20;
     }
+    const compatible = !filters.feature || entry.features.includes(filters.feature);
     if (muscle) {
       if (filters.muscle && filters.muscle !== muscle && !hasMuscle(entry.primary, filters.muscle)) continue;
       const primary = hasMuscle(entry.primary, muscle);
       if (!primary) {
         if (!hasMuscle(entry.secondary, muscle)) continue;
-        supporting++;
+        if (compatible) supporting++;
         if (!includeSupporting) continue;
       }
       reasons.push((muscleLabels[muscle] ?? "Glutes") + (primary ? " · Primary" : " · Supporting"));
@@ -493,6 +499,10 @@ export function search<T extends Entry>(
       if (muscle === "glutes" && entry.title.includes("glute")) score += 8;
       if (entry.motion.difficulty === "foundational" && entry.category === "strength") score += 2;
     }
+    // Count the other choices before applying this selector, with the same
+    // search, facets and primary/secondary muscle rules as the results.
+    for (const key of entry.features) featureCounts.set(key, (featureCounts.get(key) ?? 0) + 1);
+    if (!compatible) continue;
     if (plan.bodyweight || filters.equipment === "none") reasons.push("No equipment");
     if (!reasons.length && filtered) {
       reasons.push([entry.technique ?? entry.pattern, entry.position, filters.goal ?? [...entry.goals][0]].filter(Boolean).join(" · "));
@@ -512,5 +522,5 @@ export function search<T extends Entry>(
     guide = unreadable;
   }
   results.sort((a, b) => b.score - a.score);
-  return { results, guide, related: plan.related, supporting, kept: plan.kept };
+  return { results, featureCounts, guide, related: plan.related, supporting, kept: plan.kept };
 }

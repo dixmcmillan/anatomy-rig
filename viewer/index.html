@@ -51,10 +51,12 @@
             </svg>
           </button>
           <div id="figure-options" popover aria-label="Figure appearance" role="group">
-            <div id="build-options" hidden>
+            <div id="build-options">
               <label for="figure-build">Figure build</label>
-              <select id="figure-build" class="btn"></select>
-              <p>Original build in Compare, Studio and shoulder anatomy.</p>
+              <select id="figure-build" class="btn" aria-describedby="build-note"></select>
+              <p id="build-note"></p>
+              <button class="btn" type="button" id="single-figure" hidden>Open single figure in View</button>
+              <button class="btn" type="button" id="find-features">Find builds &amp; tools</button>
             </div>
             <label for="figure-finish">Figure material</label>
             <select id="figure-finish" class="btn"></select>
@@ -192,6 +194,18 @@
               <button class="btn" id="open-filters" type="button" aria-haspopup="dialog">Filters</button>
               <button class="btn" id="related-exercises" type="button" disabled>Related</button>
               <button class="btn" id="search-examples" type="button" aria-expanded="false">Examples</button>
+            </div>
+            <select id="feature-filter" aria-label="Figure build or teaching tool" aria-describedby="feature-hint">
+              <option value="">All builds &amp; tools</option>
+              <optgroup label="Figure build"></optgroup>
+              <optgroup label="Teaching tool"></optgroup>
+            </select>
+            <div class="feature-help">
+              <span id="feature-hint" role="status"></span>
+              <span class="studio-only">Builds, Learn and comparisons open in View.</span>
+              <span class="comparison-hint">Builds, guides, shoulder anatomy and Learn need a single figure.</span>
+              <span class="anatomy-hint">The cutaway uses Original and hides guides and comparisons.</span>
+              <span class="guide-hint">Motion guides hide shoulder anatomy and comparisons.</span>
             </div>
             <div id="examples" hidden></div>
             <div id="active-filters" aria-label="Applied filters"></div>

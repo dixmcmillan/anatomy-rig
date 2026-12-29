@@ -314,7 +314,7 @@ export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => 
   });
 
   return {
-    close, togglePlay,
+    open, close, togglePlay,
     get isOpen() { return !!motion; },
     /** Set when the learner picks a view, cleared by Reset view or a new movement. */
     set viewPicked(picked: boolean) { viewPicked = picked; },

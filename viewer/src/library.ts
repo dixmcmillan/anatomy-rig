@@ -1,10 +1,24 @@
 import { CATEGORY_LABELS, formatEquipment, indexMovement, muscleKey, muscleLabels, search, type Filters, type Guide, type Related } from "./discovery";
 import { relationships, type Relation } from "./relationships";
 import { trainingMethods } from "./methods";
+import { buildLabels, featureLabels, type Feature } from "./features";
 import type { MotionEntry, MuscleZoneSpec } from "./registry";
 import type { MotionDocument } from "./solver";
 
 const el = (id: string) => document.getElementById(id)!;
+
+type Facet = Exclude<keyof Filters, "feature">;
+
+const featureHints: Record<Feature, string> = {
+  waist: "Open a result in View with Fuller waist.",
+  legs: "Open a result in View with Fuller legs.",
+  guides: "Choose a movement to trace its path on a single figure.",
+  anatomy: "Open any movement to inspect either shoulder.",
+  learn: "Choose a movement to open its step-by-step lesson in View.",
+  pair: "Choose a movement to compare two different exercises in View.",
+  variation: "Choose a reach to compare it with an illustrated change in trunk position.",
+  limit: "Choose a movement to see it stop sooner. This illustration cannot assess your range of motion.",
+};
 
 function action(label: string, run: () => void) {
   const button = document.createElement("button");
@@ -23,13 +37,29 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
   const kind = el("relationship-filter") as HTMLSelectElement;
   const examples = el("examples");
   const index = motions.map(m => indexMovement(m));
-  const facets = new Map<keyof Filters, HTMLSelectElement>();
+  const facets = new Map<Facet, HTMLSelectElement>();
+  const feature = el("feature-filter") as HTMLSelectElement;
+  const groups = feature.querySelectorAll("optgroup");
+  const options = new Map<Feature, HTMLOptionElement>();
+  for (const key of Object.keys(featureLabels) as Feature[]) {
+    const option = new Option(featureLabels[key], key);
+    groups[key in buildLabels ? 0 : 1].append(option);
+    options.set(key, option);
+  }
+  feature.onchange = refresh;
+  const selectedFeature = () => feature.value as Feature | "";
+  const shoulders = action("Show shoulder movements", () => {
+    facets.get("area")!.value = "Shoulder";
+    refresh();
+    feature.focus();
+  });
+  el("feature-hint").after(shoulders);
   let anchor: Related | undefined;
   let currentId = "";
   let shown: Related | undefined;
   let kept = "";
 
-  function facet(key: keyof Filters, label: string, values: (string | undefined)[], format = (v: string) => v) {
+  function facet(key: Facet, label: string, values: (string | undefined)[], format = (v: string) => v) {
     const field = document.createElement("label");
     field.textContent = label;
     const select = document.createElement("select");
@@ -66,6 +96,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
 
   function resetFilters() {
     for (const select of facets.values()) select.value = "";
+    feature.value = "";
     support.checked = false;
   }
 
@@ -179,11 +210,22 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     el("active-filters").replaceChildren(...chips);
     el("open-filters").textContent = chips.length ? "Filters (" + chips.length + ")" : "Filters";
 
-    const entries = [...index, ...drafts.map(draft => indexMovement(draft))];
+    const selected = selectedFeature();
+    if (selected) filters.feature = selected;
+    const entries = [...index, ...drafts.map(draft => indexMovement(draft, { customDraft: true }))];
     const result = search(entries, input.value, filters, support.checked, anchor);
+    for (const [key, option] of options) {
+      const label = featureLabels[key];
+      const text = reviewFiltered ? label : `${label} (${result.featureCounts.get(key) ?? 0})`;
+      if (option.text !== text) option.text = text;
+    }
+    const hint = el("feature-hint");
+    const message = selected && result.results.length ? featureHints[selected] : "";
+    if (hint.textContent !== message) hint.textContent = message;
+    shoulders.hidden = selected !== "anatomy" || !!filters.area || !result.results.some(r => r.entry.areas.has("Shoulder"));
     shown = result.related;
     kept = result.kept;
-    const active = Boolean(input.value || shown || chips.length);
+    const active = Boolean(input.value || shown || chips.length || selected);
     el("related-controls").hidden = !shown;
     relatedButton.disabled = !relationships.has(currentId);
     relatedButton.textContent = shown?.id === currentId ? "All exercises" : "Related";
@@ -207,7 +249,16 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
       if ("glb" in entry.motion) matches.push(entry.motion);
       else custom.push(entry.motion);
     }
-    return { matches, custom, reasons, active, guide: result.guide && describeGuide(result.guide) };
+    let guide = result.guide && describeGuide(result.guide);
+    if (selected && !result.results.length && result.featureCounts.size && !reviewFiltered) {
+      guide = describeGuide({ message: `No matches for “${featureLabels[selected]}” with these filters.` });
+      guide.append(action("Show all builds & tools", () => {
+        feature.value = "";
+        refresh();
+        feature.focus();
+      }));
+    }
+    return { matches, custom, reasons, active, guide };
   }
 
   function upsert(entry: MotionEntry) {
@@ -215,5 +266,10 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
     index[at < 0 ? index.length : at] = indexMovement(entry);
   }
 
-  return { find, clear, showMuscle, related, showRelated, upsert };
+  function showFeatures() {
+    openLibrary();
+    feature.focus();
+  }
+
+  return { find, clear, showMuscle, related, showRelated, upsert, selectedFeature, showFeatures };
 }
