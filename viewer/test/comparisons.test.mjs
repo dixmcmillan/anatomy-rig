@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { Vector3 } from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { createServer } from "vite";
+import { RigSolver } from "../dist-lib/index.js";
+
+const vite = await createServer({
+  configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
+});
+const { comparisonFor, trunkVariation } = await vite.ssrLoadModule("/src/comparisons.ts");
+await vite.close();
+
+const root = new URL("../../", import.meta.url);
+const read = path => JSON.parse(readFileSync(new URL(path, root)));
+const motion = id => read("motions/" + id + ".json");
+
+test("the lift-off fits inside the pause, including backward seeks and the return to setup", () => {
+  const slide = motion("forearm-wall-slide");
+  const pair = comparisonFor(slide.id);
+  const lift = motion(pair.clip);
+  const reverse = comparisonFor(lift.id);
+  assert.equal(reverse.clip, slide.id);
+  const at = (doc, label) => doc.keyframes.find(k => k.label === label).t;
+  assert.equal(pair.timeAt(at(slide, "Pause")), at(lift, "Lift off"));
+  assert.equal(pair.timeAt(at(slide, "Lower")), at(lift, "Lower"));
+  assert.ok(pair.timeAt(pair.moment) >= at(lift, "Hold") && pair.timeAt(pair.moment) < at(lift, "Replace"));
+  assert.equal(pair.timeAt(slide.duration_s), lift.duration_s);
+  for (const t of [0, 1.25, 2.5, 3.25, 5.75, 3.5, 3, 2.5, 0]) {
+    assert.ok(Math.abs(reverse.timeAt(pair.timeAt(t)) - t) < 1e-9);
+    if (t <= 2.5) assert.equal(pair.timeAt(t), t);
+    if (t >= 3.5) assert.equal(lift.duration_s - pair.timeAt(t), slide.duration_s - t);
+  }
+});
+
+const base = new URL("dist/base-figure.glb", root);
+for (const id of ["shoulder-car", "staggered-stance-arm-raise"]) {
+  const source = motion(id);
+  const variation = trunkVariation(source);
+  const moment = comparisonFor(id).moment;
+  test(id + " leaves the original, timing, stance and loop seam intact", () => {
+    assert.deepEqual(source, motion(id));
+    assert.deepEqual(variation.keyframes.map(k => k.t), source.keyframes.map(k => k.t));
+    assert.deepEqual(variation.keyframes[0], source.keyframes[0]);
+    assert.deepEqual(variation.keyframes.at(-1), source.keyframes.at(-1));
+    for (const [i, frame] of variation.keyframes.entries()) {
+      const original = source.keyframes[i];
+      if (Math.abs(original.dofs.shoulder_abduction_R) >= 60) assert.deepEqual(frame, original);
+      const extension = -(frame.dofs.thoracic_flexion ?? 0) - (frame.dofs.lumbar_flexion ?? 0);
+      assert.ok(extension >= 0 && extension <= 20);
+      assert.ok(Math.abs((frame.dofs.shoulder_flexion_R ?? 0) + extension - (original.dofs.shoulder_flexion_R ?? 0)) < 1e-6);
+    }
+  });
+
+  test(id + " changes trunk inclination while preserving arm direction and planted feet", {
+    skip: !existsSync(base) && "run make build to generate the base figure",
+  }, async () => {
+    const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+    const solver = new RigSolver(read("schemas/rig-schema.json"), scene);
+    function sample(doc) {
+      solver.applyMotionAt(doc, solver.captureAnchors(doc), moment);
+      const point = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+      return {
+        trunk: point("spine_thoracic_upper").sub(point("pelvis")),
+        arms: ["L", "R"].map(side => point("forearm_" + side).sub(point("upper_arm_" + side))),
+        feet: ["L", "R"].map(side => point("hindfoot_" + side)),
+      };
+    }
+    const a = sample(source), b = sample(variation);
+    assert.ok(b.trunk.z < a.trunk.z - 0.05);
+    for (const i of [0, 1]) {
+      assert.ok(a.arms[i].angleTo(b.arms[i]) < 0.01);
+      assert.ok(a.feet[i].distanceTo(b.feet[i]) < 0.001);
+    }
+  });
+}

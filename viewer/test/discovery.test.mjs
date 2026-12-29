@@ -645,6 +645,8 @@ test("the timing note covers holds, and share links carry only the moment", () =
   assert.deepEqual([...new URL(url).searchParams.keys()], ["motion", "t", "view"]);
   assert.equal(new URL(url).hash, "");
   assert.deepEqual(readShare(new URL(url).search), { id: "push-up", time: 1.235, view: custom });
+  const comparison = { id: "forearm-wall-slide", time: 3, view: custom, compare: true };
+  assert.deepEqual(readShare(new URL(shareUrl(url, comparison)).search), comparison);
   assert.equal(readShare("?motion=push-up&t=1&view=back").view.preset, "back");
   assert.deepEqual(readShare("?motion=push-up&t=x&view=1_2_3"), { id: "push-up", time: 0, view: null });
   assert.equal(readShare("?motion=push-up&view=0_1_0_0_1_0").view, null);

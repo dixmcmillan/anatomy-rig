@@ -124,6 +124,48 @@ test("fits the full skinned clip on load, resize and preset changes without movi
   checkFit(viewer, [1, 2, 0]);
 });
 
+test("comparison fits both clips and keeps the second pose and lines in sync through reverse seeks", async () => {
+  const first = floorMotion(), other = floorMotion();
+  await first.loadMotion("floor");
+  const soloDistance = first.controls.getDistance();
+  // Move the second figure well beyond the original clip's bounds.
+  const { animations } = await other.loader.loadAsync();
+  animations[0].tracks[1].values[5] = 2.4;
+  await other.loadMotion("floor");
+  for (const viewer of [first, other]) {
+    const tip = new THREE.Bone();
+    tip.name = "tip";
+    tip.position.y = 0.5;
+    viewer.pelvisBone.add(tip);
+  }
+  other.renderer.render = () => {};
+  other.applyMuscleHighlights = () => {};
+  first.comparison = { other, timeAt: t => t / 2 };
+  first.setComparisonLines([["pelvis", "tip"]]);
+  first.setCameraPreset("side_right", true);
+  assert.ok(first.controls.getDistance() > soloDistance);
+  for (const t of [0, 0.5, 2, 1, 0.5]) {
+    first.seek(t);
+    first.syncComparisonPose();
+    first.renderComparison();
+    assert.equal(other.action.time, t / 2);
+    assert.ok(other.action.paused);
+    assert.deepEqual(first.camera.position, other.camera.position);
+    assert.deepEqual(first.camera.projectionMatrix, other.camera.projectionMatrix);
+    for (const [i, viewer] of [first, other].entries()) {
+      const [start, end] = first.comparison.lines[i].children.filter(obj => obj.isPoints);
+      assert.ok(start.position.distanceTo(viewer.pelvisBone.position) < 1e-6);
+      const tip = viewer.currentRoot.getObjectByName("tip").getWorldPosition(new THREE.Vector3());
+      assert.ok(end.position.distanceTo(tip) < 1e-6);
+      const bounds = projectedBounds(viewer);
+      assert.ok(bounds.min.x > -1 && bounds.max.x < 1);
+    }
+  }
+  const lines = first.comparison.lines;
+  first.setComparisonLines([]);
+  assert.ok(lines.every(line => !line.parent));
+});
+
 test("preserves manual framing and the paused playhead until a preset is requested", async () => {
   const viewer = floorMotion();
   viewer.camera.position.set(-1, 1, 1.5);

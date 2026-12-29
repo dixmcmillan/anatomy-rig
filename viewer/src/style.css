@@ -539,7 +539,6 @@ body {
   background: radial-gradient(circle at 50% 35%, #1d2534 0%, #0f131a 72%);
 }
 
-#canvas-host { flex: 1; min-height: 0; }
 .figure-tools { display: contents; }
 
 .canvas-host canvas {
@@ -3343,4 +3342,55 @@ body.resizing-sidebar {
 }
 @container (max-width: 360px) {
   #guide-tools button { padding: 0 4px; font-size: 11px; }
+}
+
+/* Both panes use the same projection. Keep their canvas sizes equal. */
+#model-panes { display: flex; flex: 1; min-height: 0; position: relative; }
+#canvas-host, #comparison-host { flex: 1; min-width: 0; overflow: hidden; }
+#compare-lines[aria-pressed="true"] { background: #344769; border-color: #8ebaff; }
+#app:has(#compare-labels[hidden]) .comparison-hint,
+#app:has(#compare-labels:not([hidden])) .surface-hint { display: none; }
+#compare-labels:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6ebf2;
+}
+#compare-labels > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 5px 4px;
+}
+#compare-labels b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #092137;
+  background: #8adef1;
+}
+#compare-labels div + div b { background: #cebaff; }
+.theme-style-a2 #compare-labels { color: #1e293b; }
+#compare-labels:not([hidden]) + #model-panes::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  inset-block: 0;
+  width: 1px;
+  background: linear-gradient(transparent, #8895af70 15% 85%, transparent);
+  pointer-events: none;
+}
+#app .stage-wrap:has(#compare-labels:not([hidden])) :is(.figure-tools, #btn-learn, #btn-easier, #btn-harder, #btn-swap, #timing-note),
+.stage-wrap:has(#guide-tools:not([hidden]), #shoulder-tools:not([hidden]), #open-shoulder:disabled, #motion-load-status:not([hidden])) #btn-compare {
+  display: none;
+}
+@container (max-width: 480px) {
+  #compare-labels:not([hidden]) { font-size: 12px; }
+  #compare-labels > div { gap: 5px; padding-top: 8px; }
 }

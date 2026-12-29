@@ -189,8 +189,15 @@
 
         <section class="stage-wrap">
           <div class="canvas-host">
-            <div id="canvas-host" tabindex="0" role="group"
-              aria-label="3D model. Tap a muscle to find exercises or use the muscle list. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view."></div>
+            <div id="compare-labels" hidden>
+              <div><b>A</b><span id="compare-left"></span></div>
+              <div><b>B</b><span id="compare-right"></span></div>
+            </div>
+            <div id="model-panes">
+              <div id="canvas-host" tabindex="0" role="group"
+                aria-label="3D model. Tap a muscle to find exercises or use the muscle list. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view."></div>
+              <div id="comparison-host" hidden></div>
+            </div>
             <div class="figure-tools">
               <button id="open-shoulder" type="button" class="btn" aria-controls="shoulder-tools" hidden>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -275,6 +282,9 @@
 
           <div id="movement-options" class="movement-options" role="group" aria-label="Movement options">
             <button id="btn-learn" class="btn primary" type="button" title="Go through this movement one step at a time" hidden>Learn</button>
+            <button id="btn-compare" class="btn" type="button" aria-controls="comparison-host" aria-expanded="false" hidden>Compare</button>
+            <button id="compare-jump" class="btn primary" type="button" hidden></button>
+            <button id="compare-lines" class="btn" type="button" aria-pressed="true" title="Connect matching landmarks on both figures" hidden>Lines</button>
             <button id="btn-easier" class="btn" type="button" hidden>Easier</button>
             <button id="btn-harder" class="btn" type="button" hidden>Harder</button>
             <button id="btn-swap" class="btn" type="button" hidden>Swap</button>
@@ -440,6 +450,7 @@
                 <span class="surface-hint">Tap a muscle on the model or use Find to search. Select a muscle name to highlight it.</span>
                 <span class="anatomy-hint">The cutaway colors identify structures. Close shoulder anatomy to see muscle highlights on the surface.</span>
                 <span class="guide-hint">The bright trail shows recent movement. Compare the gold dot with its starting ring. Start pose shows the figure at setup.</span>
+                <span class="comparison-hint">The timeline and muscle highlights follow A. Both figures show the same muscle selection.</span>
                 Drag to orbit and scroll to zoom.
               </p>
             </div>
