@@ -185,6 +185,53 @@ test("preserves manual framing and the paused playhead until a preset is request
   checkFit(viewer, [0, 1, 2]);
 });
 
+test("one prop can stay visible after hiding all, then a different motion starts fresh", async () => {
+  const viewer = floorMotion();
+  const entry = viewer.manifest.motions[0];
+  entry.accessories = [
+    { kind: "kettlebell", attach: "both_hands" },
+    { kind: "thigh_band", attach: "thighs" },
+  ];
+  viewer.manifest.motions.push({
+    ...entry, id: "press", accessories: [{ kind: "dumbbell", attach: "both_hands" }],
+    apparatus: [{ id: "bench", kind: "bench" }, { id: "armrest", kind: "bench" }],
+  });
+  await viewer.loadMotion("floor");
+  const [bell, band] = viewer.getProps();
+  assert.deepEqual([bell.label, band.label], ["Kettlebell", "Thigh band"]);
+  const visible = () => viewer.accessoryGroup.children.map(obj => obj.visible && obj.parent.visible);
+  viewer.setPropVisible(band.id, false);
+  viewer.seek(0.75);
+  assert.deepEqual(visible(), [true, false]);
+  viewer.setPropsVisible(false);
+  assert.deepEqual(visible(), [false, false]);
+  viewer.setPropVisible(band.id, true);
+  assert.deepEqual(visible(), [false, true]);
+  viewer.setPropsVisible(true);
+  assert.deepEqual(visible(), [true, true]);
+
+  viewer.setPropsVisible(false);
+  await viewer.loadMotion("press");
+  assert.deepEqual(visible(), [true, true]);
+  assert.throws(() => viewer.setPropVisible(band.id, false), /Unknown prop/);
+  const props = viewer.getProps();
+  assert.deepEqual(props.map(p => p.label), ["Bench", "Armrest", "Dumbbells"]);
+  viewer.setPropVisible(props[2].id, false);
+  assert.deepEqual(visible(), [false, false]);
+  viewer.setPropVisible(props[1].id, false);
+  assert.deepEqual(viewer.apparatusGroup.children.map(g => g.visible), [true, false]);
+});
+
+test("paired supports share a control and keep a separate anchor", async () => {
+  const viewer = floorMotion();
+  viewer.manifest.motions[0].apparatus = ["anchor", "left", "right"].map(id => ({ id, kind: "pole" }));
+  await viewer.loadMotion("floor");
+  const props = viewer.getProps();
+  assert.deepEqual(props.map(p => p.label), ["Anchor", "Poles"]);
+  viewer.setPropVisible(props[1].id, false);
+  assert.deepEqual(viewer.apparatusGroup.children.map(g => g.visible), [true, false, false]);
+});
+
 test("visible props contribute to the fit and hidden props and floor scenery do not", async () => {
   const viewer = floorMotion();
   viewer.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(100, 100)));

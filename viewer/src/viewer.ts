@@ -1,3 +1,4 @@
+import { propItems, type PropItem } from "./prop-items.js";
 import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
 import { ComparisonLines, MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
@@ -370,6 +371,8 @@ export class MovementViewer {
   private speed = 1.0;
   private loopRange: LoopRange | null = null;
   private showProps = true;
+  private readonly defaultShowProps: boolean;
+  private props?: ReturnType<typeof propItems>;
   private autoMuscleHighlight = true;
   private manualPrimary = new Set<string>();
   private manualSecondary = new Set<string>();
@@ -443,7 +446,8 @@ export class MovementViewer {
     this.setTheme(options.theme ?? "dark");
     this.setFloorVisible(options.showFloor ?? true);
     this.setGridVisible(options.showGrid ?? true);
-    this.setPropsVisible(options.showProps ?? true);
+    this.defaultShowProps = options.showProps ?? true;
+    this.setPropsVisible(this.defaultShowProps);
 
     this.resizeObserver = new ResizeObserver(() => this.handleResize());
     this.resizeObserver.observe(container);
@@ -1019,7 +1023,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.action.paused = !this.playing;
     }
 
-    this.currentMotion = entry;
+    this.setMotionProps(entry);
     this.refreshMotionGuides();
     this.prepareExaminer();
     this.prepareSledTrack();
@@ -1064,7 +1068,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.draftTime = Math.max(0, Math.min(motion.duration_s, options.initialTime ?? 0));
     this.loopRange = null;
     this.draftAnchors = this.solver.captureAnchors(motion);
-    this.currentMotion = this.toDraftEntry(motion);
+    const entry = this.toDraftEntry(motion);
+    this.setMotionProps(entry);
     this.refreshMotionGuides();
     this.prepareExaminer();
     this.prepareSledTrack();
@@ -1073,7 +1078,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.updateProps();
     this.frameLoadedMotion(options.preserveCamera);
     this.emitFrameState();
-    return this.currentMotion;
+    return entry;
   }
 
   public updateMotionDraft(
@@ -1086,7 +1091,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const needAnchors = options.recomputeAnchors ?? true;
 
     this.draftMotion = motion;
-    this.currentMotion = this.toDraftEntry(motion);
+    this.setMotionProps(this.toDraftEntry(motion));
     // Keep the editor's view steady. Re-sample only when a fit is requested.
     this.framingPoints = null;
     if (!options.preserveTime) {
@@ -1461,6 +1466,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         this.apparatusGroup.add(grp);
       }
     }
+    this.apparatusGroup.children.forEach((group, i) => {
+      group.visible = this.props?.apparatus[i]?.visible ?? true;
+    });
     this.apparatusGroup.visible = this.showProps && list.length > 0;
   }
 
@@ -1846,8 +1854,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const basisL = this.getHandBasis("L");
     const basisR = this.getHandBasis("R");
 
-    for (const b of this.accessoryBindings) {
+    for (const [i, b] of this.accessoryBindings.entries()) {
       const { spec, objs } = b;
+      const visible = this.props?.accessories[i]?.visible ?? true;
+      for (const obj of objs) obj.visible = visible;
+      if (!visible) continue;
       if (isTrainingProp(spec)) {
         if (basisL && basisR) {
           updateTrainingProp(spec, objs, this.currentRoot, basisL.palmCenter, basisR.palmCenter,
@@ -2141,7 +2152,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.updateAccessories();
     const propKind: MotionProp = this.currentMotion?.prop ?? "none";
     if (this.landmine) this.landmine.station.visible = false;
-    if (propKind === "landmine" && this.showProps && this.currentRoot && this.handBoneR) {
+    const showBuiltIn = this.showProps && this.props?.builtIn?.visible !== false;
+    if (propKind === "landmine" && showBuiltIn && this.currentRoot && this.handBoneR) {
       if (!this.landmine) {
         this.landmine = createLandmine();
         this.propGroup.add(this.landmine.station);
@@ -2151,7 +2163,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       arm.quaternion.setFromUnitVectors(Y_AXIS, axis.normalize());
       station.visible = true;
     }
-    const visible = this.showProps && (propKind === "barbell" || propKind === "trx") &&
+    const visible = showBuiltIn && (propKind === "barbell" || propKind === "trx") &&
       !!this.currentRoot && !!this.handBoneL && !!this.handBoneR;
     if (!visible) {
       if (this.barbellGroup) this.barbellGroup.visible = false;
@@ -2770,15 +2782,45 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (this.gridHelper) this.gridHelper.visible = visible;
   }
 
+  private setMotionProps(entry: MotionEntry): void {
+    const previous = this.currentMotion?.id === entry.id ? this.props : undefined;
+    if (this.currentMotion && !previous) this.showProps = this.defaultShowProps ?? true;
+    this.currentMotion = entry;
+    this.props = propItems(entry);
+    for (const item of this.props.items.values()) {
+      item.visible = previous?.items.get(item.id)?.visible ?? this.showProps;
+    }
+  }
+
+  /** Logical items for the loaded motion. Changing a snapshot has no effect. */
+  public getProps(): PropItem[] {
+    return Array.from(this.props?.items.values() ?? [], item => ({ ...item }));
+  }
+
+  public setPropVisible(id: string, visible: boolean): void {
+    const item = this.props?.items.get(id);
+    if (!item) throw new Error("Unknown prop: " + id);
+    if (typeof visible !== "boolean") throw new Error("Expected a visibility flag");
+    const other = this.comparison?.other;
+    if (other?.props?.items.has(id)) other.setPropVisible(id, visible);
+    if (item.visible === visible) return;
+    item.visible = visible;
+    if (visible) this.showProps = true;
+    this.refreshPropVisibility();
+  }
+
   public setPropsVisible(visible: boolean): void {
     this.comparison?.other.setPropsVisible(visible);
-    const changed = this.showProps !== visible;
+    const changed = this.showProps !== visible || this.getProps().some(item => item.visible !== visible);
     this.showProps = visible;
+    this.props?.items.forEach(item => { item.visible = visible; });
+    if (changed) this.refreshPropVisibility();
+  }
+
+  private refreshPropVisibility(): void {
     this.updateProps();
-    if (changed) {
-      this.framingPoints = null;
-      if (this.activePreset) this.setCameraPreset(this.activePreset, true);
-    }
+    this.framingPoints = null;
+    if (this.activePreset) this.setCameraPreset(this.activePreset, true);
   }
 
   public play(): void {
@@ -3196,6 +3238,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       if (typeof motion === "string") await other.loadMotion(motion, { isCanceled });
       else await other.loadMotionDraft(motion, { isCanceled });
       if (isCanceled()) return;
+      // The primary controls can change while the second clip is loading.
+      other.setPropsVisible(this.showProps);
+      for (const item of this.getProps()) {
+        if (other.props?.items.has(item.id)) other.setPropVisible(item.id, item.visible);
+      }
       if (this.activePreset) this.setCameraPreset(this.activePreset, true);
       this.emitFrameState();
     } catch (error) {

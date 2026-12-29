@@ -202,7 +202,6 @@ async function init(): Promise<void> {
     }, 3400);
   }
 
-  let propsVisible = true;
   const narrow = window.matchMedia("(max-width: 960px)");
   const drawer = document.getElementById("panel-drawer") as HTMLDialogElement;
   const libraryPanel = document.getElementById("library-panel")!;
@@ -348,11 +347,66 @@ async function init(): Promise<void> {
   });
   window.addEventListener("resize", () => applyStudioSidebarWidth());
 
+  const propOptions = document.getElementById("prop-options")!;
+  const propItems = document.getElementById("prop-items")!;
+  const allProps = document.getElementById("props-all") as HTMLInputElement;
+
+  function syncPropControls() {
+    const items = viewer.getProps();
+    const count = items.filter(item => item.visible).length;
+    allProps.checked = count === items.length;
+    allProps.indeterminate = count > 0 && count < items.length;
+    btnToggleProps.classList.toggle("active", count > 0);
+    if (items.length === 1) btnToggleProps.setAttribute("aria-pressed", String(count > 0));
+    propItems.querySelectorAll("input").forEach((input, i) => { input.checked = items[i].visible; });
+  }
+
+  function toggleAllProps() {
+    viewer.setPropsVisible(!allProps.checked);
+    syncPropControls();
+  }
+
+  function renderPropControls() {
+    const items = viewer.getProps();
+    propOptions.hidePopover();
+    btnToggleProps.hidden = !items.length;
+    btnToggleProps.popoverTargetElement = items.length > 1 ? propOptions : null;
+    btnToggleProps.removeAttribute("aria-pressed");
+    const single = items.length === 1 ? items[0] : undefined;
+    const caption = single?.id.startsWith("prop:") ? single.label : "Props";
+    btnToggleProps.textContent = items.length > 1 ? "Props ▾" : caption;
+    const name = single && caption === "Props" ? "Props (" + single.label + ")" : caption;
+    btnToggleProps.setAttribute("aria-label", name);
+    btnToggleProps.title = items.length === 1 ? name + " (P)" : "Choose visible props (P toggles all)";
+    propItems.replaceChildren(...(items.length > 1 ? items : []).map(item => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.onchange = () => {
+        viewer.setPropVisible(item.id, input.checked);
+        syncPropControls();
+      };
+      label.append(input, item.label);
+      return label;
+    }));
+    syncPropControls();
+  }
+
+  function placePropOptions() {
+    const rect = btnToggleProps.getBoundingClientRect();
+    propOptions.style.top = rect.bottom + 6 + "px";
+    propOptions.style.left = Math.max(8, Math.min(rect.left, innerWidth - 268)) + "px";
+    propOptions.style.maxHeight = Math.max(96, innerHeight - rect.bottom - 14) + "px";
+  }
+
+  propOptions.addEventListener("beforetoggle", placePropOptions);
+  window.addEventListener("resize", placePropOptions);
   btnToggleProps.addEventListener("click", () => {
-    propsVisible = !propsVisible;
-    viewer.setPropsVisible(propsVisible);
-    btnToggleProps.classList.toggle("active", propsVisible);
-    btnToggleProps.setAttribute("aria-pressed", String(propsVisible));
+    if (!btnToggleProps.popoverTargetElement) toggleAllProps();
+  });
+  allProps.addEventListener("change", () => {
+    viewer.setPropsVisible(allProps.checked);
+    syncPropControls();
   });
 
   const resetView = document.getElementById("btn-reset-view")!;
@@ -785,9 +839,6 @@ async function init(): Promise<void> {
     category?: MotionCategory;
     equipment?: string[];
     difficulty?: string;
-    prop?: string;
-    apparatusCount?: number;
-    accessoriesCount?: number;
     dirty?: boolean;
   }): void {
     appEl.classList.add("has-motion");
@@ -803,11 +854,7 @@ async function init(): Promise<void> {
     }
     activeMotionBadges.replaceChildren(...badges);
 
-    const hasProp =
-      (opts.prop ?? "none") !== "none" || (opts.apparatusCount ?? 0) > 0 || (opts.accessoriesCount ?? 0) > 0;
-    btnToggleProps.hidden = !hasProp;
-    btnToggleProps.textContent =
-      opts.prop === "trx" ? "TRX Straps" : opts.prop === "barbell" ? "Barbell" : "Props";
+    renderPropControls();
   }
 
   const relatedButtons = ([
@@ -1005,9 +1052,6 @@ async function init(): Promise<void> {
                 category: draft.category,
                 equipment: draft.equipment,
                 difficulty: draft.difficulty,
-                prop: draft.prop,
-                apparatusCount: draft.apparatus?.length ?? 0,
-                accessoriesCount: draft.accessories?.length ?? 0,
                 dirty,
               });
               renderPhaseMarkerButtons(
@@ -1253,11 +1297,7 @@ async function init(): Promise<void> {
         if (stale()) return;
         lastManifestMotionId = activeMotionId = loaded.id;
         scrubber.max = String(loaded.duration_s);
-        renderHeaderSummary({
-          ...loaded,
-          apparatusCount: loaded.apparatus?.length,
-          accessoriesCount: loaded.accessories?.length,
-        });
+        renderHeaderSummary(loaded);
         renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
         movementOptions.hidden = false;
         if (moment) {
@@ -1381,6 +1421,7 @@ async function init(): Promise<void> {
       studio.redo();
       return;
     }
+    if (ev.key === "Escape" && propOptions.matches(":popover-open")) return;
     if (ev.key === "Escape" && !shortcutsPopover.hidden) {
       ev.preventDefault();
       toggleShortcutsPopover(false);
@@ -1393,10 +1434,17 @@ async function init(): Promise<void> {
       return;
     }
     if (mod || !singleKeyShortcuts.checked || !(ev.target instanceof HTMLElement)) return;
-    if (ev.target.isContentEditable || ev.target.closest("input, textarea, select, dialog")) return;
+    const inProps = propOptions.contains(ev.target);
+    if (!inProps && (ev.target.isContentEditable || ev.target.closest("input, textarea, select, dialog"))) return;
     if (!viewer.getCurrentMotion() && ev.key !== "?") return;
     // These would play or step past the end of the current step.
     if (learn.isOpen && ["ArrowLeft", "ArrowRight", ",", ".", "l", "L"].includes(ev.key)) return;
+    if (ev.key.toLowerCase() === "p" && !btnToggleProps.hidden) {
+      ev.preventDefault();
+      if (!ev.repeat) toggleAllProps();
+      return;
+    }
+    if (inProps) return;
     if (ev.key === " " && !ev.target.closest("button, a, summary, [role='button']")) {
       ev.preventDefault();
       if (learn.isOpen) return learn.togglePlay();
@@ -1431,11 +1479,6 @@ async function init(): Promise<void> {
     if (ev.key.toLowerCase() === "l") {
       ev.preventDefault();
       btnLoopPhase.click();
-      return;
-    }
-    if (ev.key.toLowerCase() === "p" && !btnToggleProps.hidden) {
-      ev.preventDefault();
-      btnToggleProps.click();
       return;
     }
     if (/^[1-6]$/.test(ev.key) && !ev.shiftKey) {
