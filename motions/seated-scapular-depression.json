@@ -1,7 +1,7 @@
 {
   "id": "seated-scapular-depression",
   "name": "Scapular Depression with Forward Reach",
-  "description": "Hold the block in the left hand with the arm extended in front. Glide the shoulder blade down without dropping the arm.",
+  "description": "Balance the block on the open left palm with the arm extended in front. Glide the shoulder blade down without dropping the arm.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -42,7 +42,7 @@
     {
       "t": 0,
       "label": "Setup",
-      "cue": "Hold the block in the left hand with the arm extended in front.",
+      "cue": "Balance the block on the open left palm with the arm extended in front.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -56,8 +56,10 @@
         "shoulder_abduction_R": 7,
         "elbow_flexion_L": 5,
         "elbow_flexion_R": 35,
-        "hand_grip_L": 47,
-        "clavicle_elevation_L": 16
+        "clavicle_elevation_L": 16,
+        "forearm_pronation_L": -90,
+        "wrist_flexion_L": 11,
+        "thumb_cmc_flexion_L": -25
       },
       "active_muscles": {
         "primary": ["latissimus_L"],
@@ -81,9 +83,11 @@
         "shoulder_abduction_R": 7,
         "elbow_flexion_L": 5,
         "elbow_flexion_R": 35,
-        "hand_grip_L": 47,
         "clavicle_elevation_L": -9,
-        "scapula_protraction_L": 6
+        "scapula_protraction_L": 6,
+        "forearm_pronation_L": -90,
+        "wrist_flexion_L": 11,
+        "thumb_cmc_flexion_L": -25
       },
       "active_muscles": {
         "primary": ["latissimus_L"],
@@ -107,9 +111,11 @@
         "shoulder_abduction_R": 7,
         "elbow_flexion_L": 5,
         "elbow_flexion_R": 35,
-        "hand_grip_L": 47,
         "clavicle_elevation_L": -9,
-        "scapula_protraction_L": 6
+        "scapula_protraction_L": 6,
+        "forearm_pronation_L": -90,
+        "wrist_flexion_L": 11,
+        "thumb_cmc_flexion_L": -25
       },
       "active_muscles": {
         "primary": ["latissimus_L"],
@@ -133,8 +139,10 @@
         "shoulder_abduction_R": 7,
         "elbow_flexion_L": 5,
         "elbow_flexion_R": 35,
-        "hand_grip_L": 47,
-        "clavicle_elevation_L": 16
+        "clavicle_elevation_L": 16,
+        "forearm_pronation_L": -90,
+        "wrist_flexion_L": 11,
+        "thumb_cmc_flexion_L": -25
       },
       "active_muscles": {
         "primary": ["latissimus_L"],

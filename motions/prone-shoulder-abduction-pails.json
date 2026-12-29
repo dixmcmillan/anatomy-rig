@@ -9,7 +9,7 @@
     {
       "kind": "yoga_block",
       "id": "pad",
-      "position_m": [-0.44, -0.78, 0],
+      "position_m": [-0.44, -0.84, 0],
       "size_m": [0.15, 0.22, 0.065]
     }
   ],
@@ -42,11 +42,14 @@
         "elbow_flexion_L": 5,
         "elbow_flexion_R": 85,
         "forearm_pronation_L": 70,
-        "forearm_pronation_R": 70,
+        "forearm_pronation_R": -6,
         "shoulder_flexion_L": -12,
-        "shoulder_flexion_R": -5,
+        "shoulder_flexion_R": -19,
         "shoulder_external_rotation_L": 12,
-        "shoulder_external_rotation_R": 80
+        "shoulder_external_rotation_R": 80,
+        "wrist_flexion_R": -20,
+        "thumb_cmc_flexion_R": -25,
+        "wrist_radial_deviation_R": 12
       },
       "active_muscles": {
         "primary": ["pectoralis_R"],
@@ -70,13 +73,16 @@
         "elbow_flexion_L": 5,
         "elbow_flexion_R": 85,
         "forearm_pronation_L": 70,
-        "forearm_pronation_R": 70,
+        "forearm_pronation_R": -6,
         "shoulder_flexion_L": -12,
-        "shoulder_flexion_R": -5,
+        "shoulder_flexion_R": -16.5,
         "shoulder_external_rotation_L": 12,
         "shoulder_external_rotation_R": 80,
         "clavicle_protraction_R": 4,
-        "scapula_protraction_R": 3
+        "scapula_protraction_R": 3,
+        "wrist_flexion_R": -18,
+        "thumb_cmc_flexion_R": -25,
+        "wrist_radial_deviation_R": 12
       },
       "active_muscles": {
         "primary": ["pectoralis_R"],
@@ -100,13 +106,16 @@
         "elbow_flexion_L": 5,
         "elbow_flexion_R": 85,
         "forearm_pronation_L": 70,
-        "forearm_pronation_R": 70,
+        "forearm_pronation_R": -6,
         "shoulder_flexion_L": -12,
-        "shoulder_flexion_R": -5,
+        "shoulder_flexion_R": -16.5,
         "shoulder_external_rotation_L": 12,
         "shoulder_external_rotation_R": 80,
         "clavicle_protraction_R": 4,
-        "scapula_protraction_R": 3
+        "scapula_protraction_R": 3,
+        "wrist_flexion_R": -18,
+        "thumb_cmc_flexion_R": -25,
+        "wrist_radial_deviation_R": 12
       },
       "active_muscles": {
         "primary": ["pectoralis_R"],
@@ -130,11 +139,14 @@
         "elbow_flexion_L": 5,
         "elbow_flexion_R": 85,
         "forearm_pronation_L": 70,
-        "forearm_pronation_R": 70,
+        "forearm_pronation_R": -6,
         "shoulder_flexion_L": -12,
-        "shoulder_flexion_R": -5,
+        "shoulder_flexion_R": -19,
         "shoulder_external_rotation_L": 12,
-        "shoulder_external_rotation_R": 80
+        "shoulder_external_rotation_R": 80,
+        "wrist_flexion_R": -20,
+        "thumb_cmc_flexion_R": -25,
+        "wrist_radial_deviation_R": 12
       },
       "active_muscles": {
         "primary": ["pectoralis_R"],
