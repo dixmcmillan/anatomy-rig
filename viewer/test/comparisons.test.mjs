@@ -103,3 +103,60 @@ test("lower-body pairs match the actual pause boundaries and return in either di
     }
   }
 });
+
+test("hypothetical stops stay on the source excursion and retrace it around the hold", () => {
+  for (const id of ["mini-squat", "knee-to-wall-ankle-rock", "wall-reach-hip-hinge"]) {
+    const doc = motion(id);
+    const { clip, limit, moment, timeAt } = comparisonFor(id);
+    assert.ok(limit);
+    assert.equal(clip, id);
+    const arrival = doc.keyframes[1].t;
+    const departure = id === "mini-squat" ? arrival : doc.keyframes[2].t;
+    const reset = doc.keyframes.find(k => k.label === "Reset")?.t ?? doc.duration_s;
+    assert.equal(moment, arrival);
+    assert.equal(timeAt(arrival), arrival / 2);
+    assert.equal(timeAt((arrival + departure) / 2), arrival / 2);
+    assert.equal(timeAt(departure), arrival / 2);
+    assert.equal(timeAt(doc.duration_s), 0);
+    let previous = -1;
+    for (let step = 0; step <= 32; step++) {
+      const outward = timeAt(arrival * step / 32);
+      const returning = timeAt(reset - (reset - departure) * step / 32);
+      assert.ok(outward > previous && outward <= arrival / 2);
+      assert.ok(Math.abs(outward - returning) < 1e-9);
+      previous = outward;
+    }
+  }
+});
+
+test("the shorter reaches change knee travel, wall clearance and depth while the feet stay put", {
+  skip: !existsSync(base) && "run make build to generate the base figure",
+}, async () => {
+  const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+  const solver = new RigSolver(read("schemas/rig-schema.json"), scene);
+  const point = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+  for (const id of ["mini-squat", "knee-to-wall-ankle-rock", "wall-reach-hip-hinge"]) {
+    const doc = motion(id), anchors = solver.captureAnchors(doc);
+    const { moment, timeAt } = comparisonFor(id);
+    function sample(t) {
+      solver.applyMotionAt(doc, anchors, t);
+      return {
+        pelvis: point("pelvis"), knee: point("shin_R"), foot: point("hindfoot_R"),
+        hand: point("hand_R"), rear: point("hindfoot_L"),
+      };
+    }
+    const a = sample(moment), b = sample(timeAt(moment));
+    assert.ok(a.foot.distanceTo(b.foot) < 0.003, id);
+    if (id === "knee-to-wall-ankle-rock") {
+      assert.ok(a.hand.distanceTo(b.hand) < 0.003);
+      assert.ok(a.knee.z > b.knee.z + 0.04);
+    } else {
+      assert.ok(a.rear.distanceTo(b.rear) < 0.003, id);
+      if (id === "wall-reach-hip-hinge") assert.ok(a.pelvis.z < b.pelvis.z - 0.06);
+      else {
+        assert.ok(a.pelvis.y < b.pelvis.y - 0.02);
+        assert.ok(a.knee.z > b.knee.z + 0.025);
+      }
+    }
+  }
+});

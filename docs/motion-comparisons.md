@@ -39,6 +39,10 @@ Open either motion first. The [comparison study](research/comparison-candidates.
 
 **Props** merges matching items across the two panes. An item exclusive to one side carries its pane letter, such as **Box (B)**. The API lists these items through `getProps()` while comparing. Hidden supports still constrain the motion.
 
+## What if the movement stops sooner?
+
+Use a single figure to check whether a heel stays down. To see how an earlier stop changes the gap to a wall or the depth of a squat, try the [three hypothetical examples](illustrative-limits.md). Their [time mappings](../viewer/src/travel-limits.ts) reuse part of the same clip in both panes.
+
 ## Embedding a pair
 
 Give two equal-sized panes a common parent. Pass that parent as `orbitElement` when creating the viewer in the left pane. Load the manifest and first clip as usual, then show the right pane.
