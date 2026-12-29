@@ -84,7 +84,7 @@
       "t": 2.0,
       "label": "Open Hip & Trunk Outward",
       "cue": "Rotate pelvis and torso outward away from the left stance leg while using the poles to keep the left knee stacked over the ankle.",
-      "easing": "ease_out",
+      "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 28,
         "pelvis_lateral_tilt": -22,
@@ -106,7 +106,7 @@
         "shoulder_abduction_L": 14,
         "elbow_flexion_L": 18,
         "shoulder_flexion_R": 62,
-        "shoulder_abduction_R": 14,
+        "shoulder_abduction_R": 10,
         "elbow_flexion_R": 18,
         "hand_grip_L": 82,
         "hand_grip_R": 82
@@ -142,7 +142,7 @@
         "shoulder_abduction_L": 14,
         "elbow_flexion_L": 18,
         "shoulder_flexion_R": 62,
-        "shoulder_abduction_R": 14,
+        "shoulder_abduction_R": 10,
         "elbow_flexion_R": 18,
         "hand_grip_L": 82,
         "hand_grip_R": 82

@@ -2174,12 +2174,32 @@ def capture_pin_keyframes(
         anchors_list.append({
             "pins": pins,
             "sit_bones": sit_bones,
+            # Keep the same contact model through a hold at the top of a rise.
+            "seated_shins": {"shin_L", "shin_R"} <= pins and (
+                "sit_bones" in pins or bool(prev and prev["seated_shins"])
+            ),
             "sit_target_z": sit_target_z,
             "legs": legs,
             "hands": hands,
             "elbows": elbows,
         })
     return anchors_list
+
+
+def _shin_rise_shift(left: Vector, right: Vector, thigh_length: float) -> Vector:
+    """Nearest pelvis translation that puts both hips one thigh length from their knees."""
+    # Each knee minus its hip is a sphere centre in translation space.
+    # The equal-radius spheres meet in a circle perpendicular to their axis.
+    axis = left - right
+    radius_sq = thigh_length ** 2 - axis.length_squared * 0.25
+    if axis.length < 1e-6 or radius_sq < 0:
+        return Vector((0, 0, 0))
+    axis.normalize()
+    center = (left + right) * 0.5
+    radial = center - axis * center.dot(axis)
+    if radial.length < 1e-6:
+        return Vector((0, 0, 0))
+    return center - radial.normalized() * math.sqrt(radius_sq)
 
 
 def _compute_pin_pelvis_shift(
@@ -2569,6 +2589,34 @@ def apply_pose(
                 else:
                     snap_b = snap_fk
                 _slerp_bones(arm_obj, snap_a, snap_b, alpha)
+
+        # Rolling from the sides to the fronts of planted shins changes the
+        # skin depth under both joints. Refit heights, keeping the floor XYs.
+        if fig_obj and anc_a["seated_shins"] and anc_b["seated_shins"]:
+            rise = 1 - ((1 - span_w) * anc_a["sit_bones"] + span_w * anc_b["sit_bones"])
+            if rise > 0:
+                weight = smoothstep(rise / 0.25)
+                knees = {s: leg["knee"].copy() for s, leg in anc_a["legs"].items()}
+                ankles = {s: leg["ankle"].copy() for s, leg in anc_a["legs"].items()}
+                bones = arm_obj.pose.bones
+                # The first fit rotates the legs. Measure the new contact once more.
+                for _ in range(2):
+                    bpy.context.view_layer.update()
+                    apply_pose_space_correctives(arm_obj, fig_obj, micro_vals)
+                    bpy.context.view_layer.update()
+                    for s in knees:
+                        knees[s].z -= weight * _min_z_verts(fig_obj, pin_verts[f"shin_knee_{s}"])
+                        distal = pin_verts[f"shin_ankle_{s}"] + pin_verts[f"foot_{s}"]
+                        ankles[s].z -= weight * _min_z_verts(fig_obj, distal)
+                    world_shift += _shin_rise_shift(
+                        knees["L"] - bones["thigh_L"].head, knees["R"] - bones["thigh_R"].head,
+                        (bones["shin_L"].head - bones["thigh_L"].head).length,
+                    )
+                    pelvis_pb.location = pelvis_rest.inverted() @ world_shift
+                    bpy.context.view_layer.update()
+                    for s in knees:
+                        solve_shin_ik(arm_obj, s, knees[s], ankles[s], pelvis_world_rot, open_tib_rad[s])
+                bpy.context.view_layer.update()
 
         # A sweeping leg can change the lowest part of the seated mesh.
         # Ease out at either plant, and solve the arms after settling the seat.
