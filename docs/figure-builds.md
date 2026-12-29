@@ -28,4 +28,4 @@ const active = viewer.getFigureBuild();
 viewer.setFigureBuild("original");
 ```
 
-An unsupported selection returns `false` and leaves the current figure intact. To add a demonstration, check the sampled movement, hand and foot contacts, equipment fit and any cutaways through the whole range before adding it to the [supported set](../viewer/src/figure-build.ts).
+An unsupported selection returns `false` and leaves the current figure intact. Before adding or changing a [supported demonstration](../viewer/src/figure-build.ts), check the sampled movement, hand and foot contacts, equipment fit and any cutaways through the whole range.

@@ -735,6 +735,21 @@ test("a draft keeps its original build if the compiled clip fails to reload", {
   assert.equal(viewer.setFigureBuild("waist"), false);
 });
 
+test("opening the shoulder restores the original waist for the lat attachment", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("overhead-press");
+  const { position } = viewer.currentRoot.getObjectByName("AnatomyFigure").geometry.attributes;
+  const original = position.clone();
+  assert.ok(viewer.setFigureBuild("waist"));
+  await viewer.setShoulderCutaway({ side: "left", layer: "muscles", showLat: true });
+  assert.equal(viewer.getFigureBuild(), "original");
+  assert.deepEqual(position.array, original.array);
+  assert.equal(viewer.setFigureBuild("waist"), false);
+  await viewer.setShoulderCutaway(null);
+  assert.ok(viewer.setFigureBuild("waist"));
+});
+
 test("figure builds preserve contact geometry and restore the exact neutral mesh", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {
