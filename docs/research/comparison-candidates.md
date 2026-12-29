@@ -37,9 +37,13 @@ The starting feet match. At bottom, the pelvis bone is about 750 / 534 mm above 
 
 ### 3. Band direction at the ankle
 
-[Floor rock](../../motions/banded-ankle-dorsiflexion-mobilization.json) / [elevated rock](../../motions/elevated-foot-banded-ankle-rock.json). Both start rocking at 1, pause at **2.75**, return at 4.25 and reset at 6. From Right Side, trace the right knee, cuff and rear tie. Compare a mostly backward line with one angled down and back. The step is 240 mm high. The anchor also rises 40 mm, and the rear knee leaves the floor in the standing setup. Both show direction only. Keep the tie in frame and distinguish the illustrations from measured tension.
+[Floor rock](../../motions/banded-ankle-dorsiflexion-mobilization.json) / [elevated rock](../../motions/elevated-foot-banded-ankle-rock.json). Both start rocking at 1, pause at **2.75**, return at 4.25 and reset at 6. Watch the right knee move over the planted foot. Trace the steady band from the instep strap to the rear tie. The orange arrow shows direction only. Band tension is unknown.
 
-**Phone check.** At 390 px wide, keep both ties, cuffs and the step edge in view. Scrub into and out of the pause. Check that each band is distinct from the shin and can be traced back to its own pole at the same scale.
+Both setups are valid for illustrating different lines of pull. In B the foot rests on a 240 mm step, the anchor rises 40 mm and the rear knee leaves the floor. The figure also leans farther forward. A comparison cannot isolate the effect of step height.
+
+Use one camera directly to the right of both figures. The standalone Right Side button gives these clips different oblique angles. Sharing either angle can distort the slope or hide the band behind the far foot. The current `frameComparison` fits bone origins. Extend that fit to include both instep straps, rear ties and the step along with the knees and feet.
+
+**Phone check.** At 390 px wide, scrub into and out of the pause. At the same scale the floor band should look nearly level and the elevated band should slope down toward the pole. Follow both bands all the way to their ties. Check that the far foot and step edge leave the lines and direction arrows readable.
 
 ### 4. Push-up incline
 
