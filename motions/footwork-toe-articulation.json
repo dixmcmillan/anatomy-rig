@@ -13,19 +13,12 @@
   "tags": ["short-foot", "toe-yoga", "intrinsic"],
   "recommended_views": ["three_quarter", "front", "side_left", "top"],
   "muscles": {
-    "primary": [
-      "foot_intrinsics_L",
-      "foot_intrinsics_R",
-      "tibialis_anterior_L",
-      "tibialis_anterior_R",
-      "calves_L",
-      "calves_R"
-    ],
+    "primary": ["foot_intrinsics_L", "foot_intrinsics_R", "tibialis_anterior_L", "tibialis_anterior_R", "calves_L", "calves_R"],
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
   },
   "keyframes": [
     {
-      "t": 0.0,
+      "t": 0,
       "label": "Tripod Stance",
       "cue": "Weight balanced evenly across heel, first metatarsal head, and fifth metatarsal head.",
       "easing": "smooth",
@@ -43,7 +36,7 @@
       }
     },
     {
-      "t": 1.0,
+      "t": 1,
       "label": "Short-Foot Arch Dome & Toe Splay",
       "cue": "Draw metatarsal heads gently toward the heel to dome the medial arch while spreading all toes wide without curling.",
       "easing": "smooth",
@@ -131,6 +124,24 @@
       }
     },
     {
+      "t": 3.65,
+      "label": "Settle Toes",
+      "cue": "Relax the arch.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R", "tibialis_anterior_L", "tibialis_anterior_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
       "t": 4.4,
       "label": "Bilateral Heel Rise (Calf Raise)",
       "cue": "Press vertically through the balls of the feet to lift heels high while preserving arch tension and glute engagement.",
@@ -140,8 +151,6 @@
         "hip_abduction_R": 5,
         "foot_roll_L": 48,
         "foot_roll_R": 48,
-        "foot_arch_dome_L": 14,
-        "foot_arch_dome_R": 14,
         "shoulder_abduction_L": 14,
         "shoulder_abduction_R": 14,
         "elbow_flexion_L": 12,
@@ -150,6 +159,24 @@
       "active_muscles": {
         "primary": ["calves_L", "calves_R", "foot_intrinsics_L", "foot_intrinsics_R"],
         "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.92,
+      "label": "Lower Heels",
+      "cue": "Lower both heels.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12
+      },
+      "active_muscles": {
+        "primary": ["foot_intrinsics_L", "foot_intrinsics_R", "tibialis_anterior_L", "tibialis_anterior_R"],
+        "secondary": ["abdominals"]
       }
     },
     {
