@@ -475,7 +475,7 @@ export class MovementViewer {
     this.scene.add(hemi);
     this.hemiLight = hemi;
 
-    const keyLight = new THREE.DirectionalLight(0xfff6ec, 1.65);
+    const keyLight = new THREE.DirectionalLight(0xfff6ec, 2.05);
     keyLight.position.set(3.6, 4.1, 2.4);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -489,6 +489,7 @@ export class MovementViewer {
     keyLight.shadow.bias = -0.0004;
     keyLight.shadow.normalBias = 0.02;
     keyLight.shadow.radius = 3.5;
+    keyLight.shadow.intensity = 0.78;
     this.scene.add(keyLight);
     this.keyLight = keyLight;
 
@@ -498,12 +499,12 @@ export class MovementViewer {
     this.scene.add(contactLight);
     this.contactLight = contactLight;
 
-    const fillLight = new THREE.DirectionalLight(0xb8d0f5, 0.55);
+    const fillLight = new THREE.DirectionalLight(0xb8d0f5, 0.38);
     fillLight.position.set(-2.8, 2.2, 1.8);
     this.scene.add(fillLight);
     this.fillLight = fillLight;
 
-    const rimLight = new THREE.DirectionalLight(0x8ab8ff, 0.95);
+    const rimLight = new THREE.DirectionalLight(0x8ab8ff, 1.18);
     rimLight.position.set(-1.8, 2.8, -3.0);
     this.scene.add(rimLight);
     this.rimLight = rimLight;
@@ -711,7 +712,7 @@ export class MovementViewer {
     }
     mat.userData.__anatomyShaderAttached = true;
 
-    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v2";
+    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v3";
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uFinish = this.surface.finish;
       shader.uniforms.uSkin = this.surface.skin;
@@ -840,6 +841,15 @@ if (uShoulderSide != 0.0) {
 } else {
   vec3 mStr = sampleMuscleStrength(vMuscleUv);
   diffuseColor.rgb = surfaceColor(diffuseColor.rgb, vRestPos, mStr.z);
+  // Soft cavity shading in the hollow above the sculpted clavicle.
+  // Follow refine_landmarks in bind space, under the highlight layer.
+  if (uFinish == 0 || uFinish == 1) {
+    float x = abs(vRestPos.x);
+    float span = smoothstep(0.008, 0.043, x) * (1.0 - smoothstep(0.121, 0.173, x));
+    float height = vRestPos.y - (1.402 + 0.33 * x);
+    float hollow = 1.0 - smoothstep(0.0, 0.026, abs(height - 0.023));
+    diffuseColor.rgb *= 1.0 - 0.33 * hollow * span * smoothstep(0.0, 0.065, vRestPos.z);
+  }
   float jBand = evalJointBand(vRestPos);
   vec3 bandColor = uJointBandColor;
   if (uFinish == 2 && dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) < 0.12) {
@@ -1198,7 +1208,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private setupProps(): void {
     const steelMat = new THREE.MeshStandardMaterial({ color: 0xa4aebc, roughness: 0.36, metalness: 0.68 });
     const collarMat = new THREE.MeshStandardMaterial({ color: 0x5c6674, roughness: 0.48, metalness: 0.55 });
-    const plateMat = new THREE.MeshStandardMaterial({ color: 0x252d3b, roughness: 0.85, metalness: 0.1 });
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0x465769, roughness: 0.85, metalness: 0.1 });
 
     const barGroup = new THREE.Group();
     const shaftGeo = new THREE.CylinderGeometry(0.014, 0.014, 2.0, 24);
@@ -1287,8 +1297,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         pole: { size: [0.028, 0.028, 1.5], pos: [0, -0.35, 0] },
       };
 
-      const padMat = new THREE.MeshStandardMaterial({ color: 0x262d38, roughness: 0.76, metalness: 0.08 });
-      const boxMat = new THREE.MeshStandardMaterial({ color: 0x2d3542, roughness: 0.84, metalness: 0.06 });
+      const padMat = new THREE.MeshStandardMaterial({ color: 0x364250, roughness: 0.76, metalness: 0.08 });
+      const boxMat = new THREE.MeshStandardMaterial({ color: 0x495d73, roughness: 0.84, metalness: 0.06 });
       const steelDarkMat = new THREE.MeshStandardMaterial({ color: 0x1c2330, roughness: 0.46, metalness: 0.62 });
       const barMat = new THREE.MeshStandardMaterial({ color: 0xb4becb, roughness: 0.3, metalness: 0.76 });
       const knurlMat = new THREE.MeshStandardMaterial({ color: 0x566070, roughness: 0.52, metalness: 0.5 });
@@ -1502,7 +1512,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private createDumbbellMesh(): THREE.Group {
     const grp = new THREE.Group();
     const steelMat = new THREE.MeshStandardMaterial({ color: 0xaab4c2, roughness: 0.34, metalness: 0.72 });
-    const hexMat = new THREE.MeshStandardMaterial({ color: 0x232933, roughness: 0.82, metalness: 0.08 });
+    const hexMat = new THREE.MeshStandardMaterial({ color: 0x405263, roughness: 0.82, metalness: 0.08 });
     const handleGeo = new THREE.CylinderGeometry(0.0155, 0.0155, 0.135, 18);
     handleGeo.rotateZ(Math.PI / 2);
     const handle = new THREE.Mesh(handleGeo, steelMat);
@@ -1529,7 +1539,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private createKettlebellMesh(extraHandle = 0): THREE.Group {
     const grp = new THREE.Group();
-    const ironMat = new THREE.MeshStandardMaterial({ color: 0x212730, roughness: 0.68, metalness: 0.34 });
+    const ironMat = new THREE.MeshStandardMaterial({ color: 0x4a6074, roughness: 0.68, metalness: 0.34 });
     const handleMat = new THREE.MeshStandardMaterial({ color: 0x5c6676, roughness: 0.42, metalness: 0.56 });
     const accentMat = new THREE.MeshStandardMaterial({ color: 0x2fa4b8, roughness: 0.55, metalness: 0.12 });
 

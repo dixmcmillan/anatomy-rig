@@ -122,11 +122,18 @@ def refine_landmarks(co: Vector) -> None:
     x, y, z = abs(co.x), co.y, co.z
     side = math.copysign(1, co.x)
     if 1.37 < z < 1.55 and y < 0:
-        # Hollow above the clavicle and the paired lines climbing the neck.
+        # Follow the upward slope of the clavicle from sternum to shoulder.
+        # Here the chest faces both forward and up. Shape the ridge and its
+        # hollow together, tapering before the deltoid and the throat.
         front = smoothstep(-y / 0.065)
-        hollow = bell((x - 0.088) / 0.048) * bell((z - 1.419 - 0.29 * x) / 0.018)
+        span = smoothstep((x - 0.008) / 0.035) * smoothstep((0.173 - x) / 0.052)
+        height = z - (1.402 + 0.33 * x)
+        ridge = bell(height / 0.014)
+        hollow = bell((height - 0.026) / 0.017)
+        relief = 0.0055 * front * span * (ridge - hollow)
         neck = bell((x - 0.024 - 0.27 * (z - 1.43)) / 0.012) * bell((z - 1.477) / 0.047)
-        co.y += front * (0.0035 * hollow - 0.0028 * neck)
+        co.y -= 0.8 * relief + 0.0028 * front * neck * smoothstep((1.55 - z) / 0.02)
+        co.z += 0.6 * relief
     elif 0.81 < z < 0.97 and x > 0.23:
         # The back of the hand faces out. Keep the palm and finger pads
         # unchanged so grips, pinch and weight-bearing poses still fit.
@@ -153,7 +160,7 @@ def refine_landmarks(co: Vector) -> None:
         ankle = bell((z - (0.077 if outer else 0.089)) / 0.015) * bell((y - 0.005) / 0.021)
         co.x += side * (0.002 if outer else -0.002) * ankle * smoothstep(abs(x - 0.115) / 0.026)
         instep = bell((x - 0.102) / 0.018) * bell((y + 0.083) / 0.042)
-        co.z += 0.0018 * instep * smoothstep((z - 0.035) / 0.022)
+        co.z += 0.0018 * instep * smoothstep((z - 0.035) / 0.022) * smoothstep((0.16 - z) / 0.03)
 
 
 def refine_shoulder(co: Vector, weights: dict[str, float]) -> None:
