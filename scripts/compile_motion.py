@@ -449,6 +449,7 @@ def solve_heel_ik(
     pelvis_world_rot: Matrix,
     tib_rad: float = 0.0,
     knee_min_z: float = 0.14,
+    knee_pole: Vector | None = None,
 ) -> None:
     """Analytical 2-bone IK planting the heel while preserving the FK knee flexion plane."""
     sx = 1.0 if side == "L" else -1.0
@@ -471,7 +472,7 @@ def solve_heel_ik(
     d_clamped = max(min_d, min(max_d, dist))
     u = delta / dist
 
-    pole_raw = fk_knee_pos - hip_pos
+    pole_raw = (knee_pole if knee_pole is not None else fk_knee_pos) - hip_pos
     v = pole_raw - u * pole_raw.dot(u)
     if v.length < 1e-4:
         fk_fwd = r_shin_fk @ Vector((0.0, -1.0, 0.0))
@@ -2417,6 +2418,8 @@ def apply_pose(
         bpy.context.view_layer.update()
 
         alpha = smoothstep(span_w)
+        seated_sweeps = 0
+        shin_release = False
         for side in ("L", "R"):
             la = anc_a["legs"].get(side)
             lb = anc_b["legs"].get(side)
@@ -2454,18 +2457,31 @@ def apply_pose(
                 r_b = math.hypot(v_b.x, v_b.y)
                 ang_a = math.atan2(v_a.y, v_a.x)
                 ang_b = math.atan2(v_b.y, v_b.x)
-                r_sw = r_a * (1.0 - alpha) + r_b * alpha
-                ang_sw = ang_a + _wrap_pi(ang_b - ang_a) * alpha
-                z_sw = la["ankle"].z * (1.0 - alpha) + lb["ankle"].z * alpha + 0.08 * math.sin(math.pi * alpha)
+                # Follow the authored easing once so the ankle rises with the knee.
+                shin = None
+                if {la["kind"], lb["kind"]} == {"shin", "heel"}:
+                    shin = la if la["kind"] == "shin" else lb
+                sweep = span_w if shin else alpha
+                r_sw = r_a * (1.0 - sweep) + r_b * sweep
+                ang_sw = ang_a + _wrap_pi(ang_b - ang_a) * sweep
+                z_sw = la["ankle"].z * (1.0 - sweep) + lb["ankle"].z * sweep + 0.08 * math.sin(math.pi * sweep)
                 ank_sw = Vector((hip_pos.x + r_sw * math.cos(ang_sw), hip_pos.y + r_sw * math.sin(ang_sw), z_sw))
                 kz_a = la["knee"].z if la["kind"] == "shin" else 0.16
                 kz_b = lb["knee"].z if lb["kind"] == "shin" else 0.16
-                kmin = max(kz_a * (1.0 - alpha) + kz_b * alpha, 0.16 * math.sin(math.pi * alpha))
+                kmin = max(kz_a * (1.0 - sweep) + kz_b * sweep, 0.16 * math.sin(math.pi * sweep))
                 bnames = _leg_bone_names(side)
                 snap_fk = _snap_bones(arm_obj, bnames)
-                solve_heel_ik(arm_obj, side, ank_sw, pelvis_world_rot, tib_rad=open_tib_rad[side], knee_min_z=kmin)
+                # The FK knee can cross the hip-ankle axis. Steer its pole
+                # up and toward the pinned knee, independent of playback order.
+                pole = None
+                if shin is not None:
+                    seated_sweeps += 1
+                    weight = 1 - sweep if shin is la else sweep
+                    pole = arm_obj.pose.bones[f"thigh_twist_{side}"].tail.lerp(shin["knee"], weight)
+                    pole.z += 0.25 * math.sin(math.pi * weight)
+                solve_heel_ik(arm_obj, side, ank_sw, pelvis_world_rot, open_tib_rad[side], kmin, pole)
                 snap_sw = _snap_bones(arm_obj, bnames)
-                if alpha < 0.15:
+                if sweep < 0.15:
                     _restore_bones(arm_obj, snap_fk)
                     _solve_pin_leg(
                         arm_obj,
@@ -2481,8 +2497,8 @@ def apply_pose(
                         open_tib_rad[side],
                     )
                     snap_a = _snap_bones(arm_obj, bnames)
-                    _slerp_bones(arm_obj, snap_a, snap_sw, smoothstep(alpha / 0.15))
-                elif alpha > 0.85:
+                    _slerp_bones(arm_obj, snap_a, snap_sw, smoothstep(sweep / 0.15))
+                elif sweep > 0.85:
                     _restore_bones(arm_obj, snap_fk)
                     _solve_pin_leg(
                         arm_obj,
@@ -2498,8 +2514,9 @@ def apply_pose(
                         open_tib_rad[side],
                     )
                     snap_b = _snap_bones(arm_obj, bnames)
-                    _slerp_bones(arm_obj, snap_sw, snap_b, smoothstep((alpha - 0.85) / 0.15))
+                    _slerp_bones(arm_obj, snap_sw, snap_b, smoothstep((sweep - 0.85) / 0.15))
             else:
+                shin_release |= (la or lb)["kind"] == "shin"
                 bnames = _leg_bone_names(side)
                 snap_fk = _snap_bones(arm_obj, bnames)
                 if la is not None:
@@ -2538,6 +2555,20 @@ def apply_pose(
                 else:
                     snap_b = snap_fk
                 _slerp_bones(arm_obj, snap_a, snap_b, alpha)
+
+        # A sweeping leg can change the lowest part of the seated mesh.
+        # Ease out at either plant, and solve the arms after settling the seat.
+        if (seated_sweeps == 2 or shin_release) and fig_obj and "sit_bones" in anc_a["pins"] & anc_b["pins"]:
+            bpy.context.view_layer.update()
+            apply_pose_space_correctives(arm_obj, fig_obj, micro_vals)
+            bpy.context.view_layer.update()
+            weight = smoothstep(min(span_w, 1 - span_w) / (0.15 if seated_sweeps == 2 else 0.05))
+            groups = ("sit", "foot_L", "foot_R", "shin_knee_L", "shin_knee_R")
+            low = _min_z_verts(fig_obj, [i for group in groups for i in pin_verts[group]])
+            # Do not drag a planted shin down while the other one lifts.
+            world_shift.z -= weight * (low if seated_sweeps == 2 else min(0.0, low))
+            pelvis_pb.location = pelvis_rest.inverted() @ world_shift
+            bpy.context.view_layer.update()
 
         for side, sx in (("L", 1.0), ("R", -1.0)):
             ha = anc_a["hands"].get(side)

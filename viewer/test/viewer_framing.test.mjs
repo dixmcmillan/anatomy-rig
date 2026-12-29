@@ -568,7 +568,10 @@ test("public seated, prone, standing and overhead poses fit phone and wide views
     const viewer = makeViewer(entry, gltf);
     await viewer.loadMotion(id);
     const times = entry.phases.map((p) => p.t);
-    if (id === "modified-90-90-liftoff-rollover") times.push(2.2, 6.6);
+    // The widest part of the seated arc falls between the authored poses.
+    if (id === "modified-90-90-liftoff-rollover") {
+      for (let i = 0; i < entry.duration_s * entry.fps; i += 3) times.push(i / entry.fps);
+    }
     for (const [width, height] of [[320, 256], [960, 480]]) {
       Object.assign(viewer.container, { clientWidth: width, clientHeight: height });
       viewer.handleResize();

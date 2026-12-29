@@ -1398,7 +1398,8 @@ export class RigSolver {
     ankleTarget: THREE.Vector3,
     pelvisWorldRot: THREE.Matrix3,
     tibRad: number,
-    kneeMinZ = 0.14
+    kneeMinZ = 0.14,
+    kneePole?: THREE.Vector3
   ): number {
     const sx = side === "L" ? 1 : -1;
     const thighInfo = this.boneInfos.get(`thigh_${side}`)!;
@@ -1420,7 +1421,7 @@ export class RigSolver {
     const dClamped = Math.max(minD, Math.min(maxD, dist));
     const u = delta.clone().divideScalar(dist);
 
-    const poleRaw = fkKneePos.clone().sub(hipPos);
+    const poleRaw = (kneePole ?? fkKneePos).clone().sub(hipPos);
     let v = poleRaw.clone().addScaledVector(u, -poleRaw.dot(u));
     if (v.length() < 1e-4) {
       const fkFwd = new THREE.Vector3(0, -1, 0).applyMatrix3(rShinFk);
@@ -3312,6 +3313,8 @@ export class RigSolver {
       const legStretch = { L: 0, R: 0 };
       const armStretch = { L: 0, R: 0 };
 
+      let seatedSweeps = 0;
+      let shinRelease = false;
       for (const side of ["L", "R"] as const) {
         const la = ancA.legs[side];
         const lb = ancB.legs[side];
@@ -3347,18 +3350,31 @@ export class RigSolver {
           const rB = Math.hypot(vB.x, vB.y);
           const angA = Math.atan2(vA.y, vA.x);
           const angB = Math.atan2(vB.y, vB.x);
-          const rSw = rA * (1 - alpha) + rB * alpha;
-          const angSw = angA + this.wrapPi(angB - angA) * alpha;
-          const zSw = la.ankle.z * (1 - alpha) + lb.ankle.z * alpha + 0.08 * Math.sin(Math.PI * alpha);
+          const shin = la.kind === "shin" && lb.kind === "heel" ? la
+            : lb.kind === "shin" && la.kind === "heel" ? lb : undefined;
+          // Follow the authored easing once so the ankle rises with the knee.
+          const sweep = shin ? spanW : alpha;
+          const rSw = rA * (1 - sweep) + rB * sweep;
+          const angSw = angA + this.wrapPi(angB - angA) * sweep;
+          const zSw = la.ankle.z * (1 - sweep) + lb.ankle.z * sweep + 0.08 * Math.sin(Math.PI * sweep);
           const ankSw = new THREE.Vector3(hipPos.x + rSw * Math.cos(angSw), hipPos.y + rSw * Math.sin(angSw), zSw);
           const kzA = la.kind === "shin" && la.knee ? la.knee.z : 0.16;
           const kzB = lb.kind === "shin" && lb.knee ? lb.knee.z : 0.16;
-          const kmin = Math.max(kzA * (1 - alpha) + kzB * alpha, 0.16 * Math.sin(Math.PI * alpha));
+          const kmin = Math.max(kzA * (1 - sweep) + kzB * sweep, 0.16 * Math.sin(Math.PI * sweep));
           const bnames = this.legBoneNames(side);
           const snapFk = this.snapBoneQuats(bnames);
-          legStretch[side] = this.solveHeelIK(side, ankSw, pelvisWorldRot, openTibRad[side], kmin);
+          // As the ankle swings under the knee the FK pole can cross the
+          // hip-ankle axis. Carry the pinned knee through the transfer.
+          let pole: THREE.Vector3 | undefined;
+          if (shin?.knee) {
+            seatedSweeps++;
+            const weight = shin === la ? 1 - sweep : sweep;
+            pole = this.getBoneTailBl(`thigh_twist_${side}`).lerp(shin.knee, weight);
+            pole.z += 0.25 * Math.sin(Math.PI * weight);
+          }
+          legStretch[side] = this.solveHeelIK(side, ankSw, pelvisWorldRot, openTibRad[side], kmin, pole);
           const snapSw = this.snapBoneQuats(bnames);
-          if (alpha < 0.15) {
+          if (sweep < 0.15) {
             this.restoreBoneQuats(snapFk);
             this.solvePinLeg(
               side,
@@ -3372,8 +3388,8 @@ export class RigSolver {
               openTibRad[side]
             );
             const snapA = this.snapBoneQuats(bnames);
-            this.slerpBoneQuats(snapA, snapSw, smoothstep(alpha / 0.15));
-          } else if (alpha > 0.85) {
+            this.slerpBoneQuats(snapA, snapSw, smoothstep(sweep / 0.15));
+          } else if (sweep > 0.85) {
             this.restoreBoneQuats(snapFk);
             this.solvePinLeg(
               side,
@@ -3387,9 +3403,10 @@ export class RigSolver {
               openTibRad[side]
             );
             const snapB = this.snapBoneQuats(bnames);
-            this.slerpBoneQuats(snapSw, snapB, smoothstep((alpha - 0.85) / 0.15));
+            this.slerpBoneQuats(snapSw, snapB, smoothstep((sweep - 0.85) / 0.15));
           }
         } else {
+          shinRelease ||= (la ?? lb)?.kind === "shin";
           const bnames = this.legBoneNames(side);
           const snapFk = this.snapBoneQuats(bnames);
           let snapA = snapFk;
@@ -3427,6 +3444,20 @@ export class RigSolver {
         }
       }
 
+      // A sweeping leg can change the lowest part of the seated mesh.
+      // Ease out at either plant, and solve the arms after settling the seat.
+      if ((seatedSweeps === 2 || shinRelease) && ancA.pins.has("sit_bones") && ancB.pins.has("sit_bones")) {
+        this.root.updateMatrixWorld(true);
+        this.applyPoseSpaceCorrectives(microVals, boneRWorld);
+        const weight = smoothstep(Math.min(spanW, 1 - spanW) / (seatedSweeps === 2 ? 0.15 : 0.05));
+        const low = Math.min(this.computeMinZ(this.sitVertIdxs),
+          this.computeMinZ(this.footVertIdxsL), this.computeMinZ(this.footVertIdxsR),
+          this.computeMinZ(this.shinKneeVertIdxsL), this.computeMinZ(this.shinKneeVertIdxsR));
+        // Do not drag a planted shin down while the other one lifts.
+        worldShift.z -= weight * (seatedSweeps === 2 ? low : Math.min(0, low));
+        this.setPoseLocLocal("pelvis", worldShift.clone().applyMatrix3(pelvisInfo.restWorldRotBlInv));
+        this.root.updateMatrixWorld(true);
+      }
       for (const [side, sx] of [
         ["L", 1],
         ["R", -1],
