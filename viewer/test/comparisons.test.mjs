@@ -75,3 +75,31 @@ for (const id of ["shoulder-car", "staggered-stance-arm-raise"]) {
     }
   });
 }
+
+test("lower-body pairs match the actual pause boundaries and return in either direction", () => {
+  for (const [first, second, start, end] of [
+    ["straight-knee-heel-drop-off-a-step", "bent-knee-heel-drop-off-a-step", "Pause", "Rise"],
+    ["hip-led-squat", "bodyweight-squat", "Pause", "Stand"],
+    ["banded-ankle-dorsiflexion-mobilization", "elevated-foot-banded-ankle-rock", "Pause", "Rock back"],
+  ]) {
+    const a = motion(first), b = motion(second);
+    const forward = comparisonFor(first), reverse = comparisonFor(second);
+    assert.equal(forward.clip, second);
+    assert.equal(reverse.clip, first);
+    const at = (doc, label) => doc.keyframes.find(k => k.label === label).t;
+    assert.equal(forward.moment, at(a, start));
+    assert.equal(reverse.moment, at(b, second === "bodyweight-squat" ? "Bottom hold" : start));
+    assert.equal(forward.timeAt(forward.moment), reverse.moment);
+    assert.equal(forward.timeAt(at(a, end)), at(b, end));
+    assert.equal(forward.timeAt(a.duration_s), b.duration_s);
+    let previous = -1;
+    for (let i = 0; i <= 64; i++) {
+      const t = a.duration_s * i / 64;
+      const mapped = forward.timeAt(t);
+      assert.ok(mapped > previous);
+      assert.ok(Math.abs(reverse.timeAt(mapped) - t) < 1e-9);
+      if (first !== "hip-led-squat") assert.ok(Math.abs(mapped - t) < 1e-9);
+      previous = mapped;
+    }
+  }
+});

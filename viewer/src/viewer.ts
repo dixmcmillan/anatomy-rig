@@ -2362,6 +2362,13 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       } else if (motion.tags.includes("knee-traction")) {
         pos = detail ? [-0.35, 0.16, 1] : [-0.55, 0.26, 1];
       } else if (motion.tags.includes("posterior-glide")) {
+        // A shared oblique can reverse the apparent slope of the floor band.
+        // Use both clips' sampled ankle-detail bounds, including the low ties,
+        // step and straps. A bone-only fit can leave the poles off screen.
+        if (detail && this.comparison?.other.currentMotion?.tags?.includes("posterior-glide")) {
+          return fitPreset({ pos: [-1, 0, 0], target: [0, 0, 0] },
+            camera, this.getFramingPoints(preset), this.controls.minDistance);
+        }
         // Look from behind on the step so the far foot stays clear of the band.
         pos = motion.tags.includes("elevated-foot")
           ? [-1, 0.44, -0.52] : [-1, 0.4, 0.55];
