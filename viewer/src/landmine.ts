@@ -10,7 +10,7 @@ export function createLandmine() {
 
   const frame = new THREE.MeshStandardMaterial({ color: 0x344454, roughness: 0.62, metalness: 0.35 });
   const steel = new THREE.MeshStandardMaterial({ color: 0xb1bcc9, roughness: 0.38, metalness: 0.64 });
-  const rubber = new THREE.MeshStandardMaterial({ color: 0x202936, roughness: 0.85 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x61778c, roughness: 0.85 });
   const grip = new THREE.MeshStandardMaterial({ color: 0xe9a337, roughness: 0.58 });
 
   function part(parent: THREE.Group, name: string, shape: THREE.BufferGeometry, material: THREE.Material, y: number) {

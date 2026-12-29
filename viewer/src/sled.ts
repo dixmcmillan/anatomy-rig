@@ -66,7 +66,7 @@ export class Sled extends THREE.Group {
     this.add(this.belt, this.load, this.line);
     const steel = new THREE.MeshStandardMaterial({ color: 0x75899a, metalness: 0.6, roughness: 0.4 });
     const frame = new THREE.MeshStandardMaterial({ color: 0x147f94, roughness: 0.6 });
-    const rubber = new THREE.MeshStandardMaterial({ color: 0x263342, roughness: 0.85 });
+    const rubber = new THREE.MeshStandardMaterial({ color: 0x465769, roughness: 0.85 });
 
     // Taper the belt up the waist and place the ring at the back.
     const belt = part(this.belt, new THREE.CylinderGeometry(0.94, 1, 0.078, 48), rubber, 0, 0.06, 0.012);
