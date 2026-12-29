@@ -424,7 +424,7 @@ export class MovementViewer {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
+    this.renderer.toneMappingExposure = 1.00;
     container.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, options.orbitElement ?? this.renderer.domElement);
@@ -467,7 +467,7 @@ export class MovementViewer {
     const envRT = pmrem.fromScene(roomEnv, 0.04);
     this.envRenderTarget = envRT;
     this.scene.environment = envRT.texture;
-    this.scene.environmentIntensity = 0.45;
+    this.scene.environmentIntensity = 0.32;
     pmrem.dispose();
     roomEnv.dispose();
 
@@ -476,7 +476,7 @@ export class MovementViewer {
     this.hemiLight = hemi;
 
     const keyLight = new THREE.DirectionalLight(0xfff6ec, 1.65);
-    keyLight.position.set(2.6, 4.4, 3.0);
+    keyLight.position.set(3.6, 4.1, 2.4);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 0.5;
@@ -592,7 +592,7 @@ export class MovementViewer {
     for (const entry of this.bodyShellMaterials) {
       if (isLight) {
         entry.material.color.set(palette.bodyClay);
-        entry.material.roughness = 0.76;
+        entry.material.roughness = 0.68;
       } else {
         entry.material.color.copy(entry.baseColor);
         entry.material.roughness = entry.baseRoughness;
@@ -602,31 +602,31 @@ export class MovementViewer {
 
     if (this.hemiLight && this.keyLight && this.contactLight && this.fillLight && this.rimLight) {
       if (isLight) {
-        this.scene.environmentIntensity = 0.55;
-        this.renderer.toneMappingExposure = 1.02;
+        this.scene.environmentIntensity = 0.34;
+        this.renderer.toneMappingExposure = 0.98;
         this.hemiLight.color.set(0xffffff);
-        this.hemiLight.groundColor.set(0xd5dce6);
-        this.hemiLight.intensity = 0.95;
+        this.hemiLight.groundColor.set(0x94a0af);
+        this.hemiLight.intensity = 0.60;
         this.keyLight.color.set(0xfffaf4);
-        this.keyLight.intensity = 1.35;
+        this.keyLight.intensity = 1.85;
         this.contactLight.intensity = 0.30;
         this.fillLight.color.set(0xdbe6f7);
-        this.fillLight.intensity = 0.60;
+        this.fillLight.intensity = 0.40;
         this.rimLight.color.set(0xeef4ff);
-        this.rimLight.intensity = 0.55;
+        this.rimLight.intensity = 0.68;
       } else {
-        this.scene.environmentIntensity = 0.45;
-        this.renderer.toneMappingExposure = 1.08;
+        this.scene.environmentIntensity = 0.32;
+        this.renderer.toneMappingExposure = 1.00;
         this.hemiLight.color.set(0xdce6f7);
         this.hemiLight.groundColor.set(0x232936);
         this.hemiLight.intensity = 0.45;
         this.keyLight.color.set(0xfff6ec);
-        this.keyLight.intensity = 1.65;
+        this.keyLight.intensity = 2.05;
         this.contactLight.intensity = 0.35;
         this.fillLight.color.set(0xb8d0f5);
-        this.fillLight.intensity = 0.55;
+        this.fillLight.intensity = 0.38;
         this.rimLight.color.set(0x8ab8ff);
-        this.rimLight.intensity = 0.95;
+        this.rimLight.intensity = 1.18;
       }
     }
 
@@ -703,7 +703,7 @@ export class MovementViewer {
     }
     if (this.themePalette.id === "style-a2") {
       mat.color.set(this.themePalette.bodyClay);
-      mat.roughness = 0.76;
+      mat.roughness = 0.68;
     }
     if (mat.userData.__anatomyShaderAttached) {
       mat.needsUpdate = true;
