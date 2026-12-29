@@ -49,7 +49,7 @@ Use one camera directly to the right of both figures. The standalone Right Side 
 
 [Floor](../../motions/push-up.json) / [bench](../../motions/incline-push-up.json). Match top, bottom **1.65 / 2.3**, press 2.15 / 2.7 and top 4 / 4.6. From Right Side compare only the shoulder-to-ankle slope at the bottom. A 460 mm bench raises the palms in B.
 
-Review the floor foot contact before building this pair. The floor figure rolls over its toes and its right ankle travels about 180 mm forward during descent. The bench figure's ankle barely moves. Stance, hand spacing, trunk curve and elbow flare also differ. Hand height alone cannot explain the differences. Avoid load comparisons or judging either strategy. Both clips solve palm contacts, so inspect the baked elbows and palms.
+The [shoulder review](../shoulder-cutaway.md#pulls-pushes-and-reaches) reduced the floor figure’s forward ankle travel from 181 mm to 37 mm between the start and bottom. Its forefeet stay planted. The bench figure's ankle barely moves. Stance, hand spacing, trunk curve and elbow flare also differ. Hand height alone cannot explain the differences. Avoid load comparisons or judging either strategy. Both clips solve palm contacts, so inspect the baked elbows and palms.
 
 **Phone check.** At 320 px wide, follow the near foot through the descent in each pane. Rotate slightly to see where the palms meet the bench or floor. Keep the toes, full body line and bench top in view together.
 
