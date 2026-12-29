@@ -8,20 +8,18 @@ The [reviewed findings](../../docs/motion-audit/README.md) are a snapshot. Use N
 # Source inventory only, without Blender, viewer dependencies or any GLBs
 node scripts/audit/run.mjs --inventory
 
-# For geometry use the same revision for motions, compiler, rig and viewer.
-# Start with a fresh export or substitute an existing matching make build.
-make build
+# Build once, check known regressions and generate the full review queue
 npm --prefix viewer ci
-make viewer-lib
-node --test scripts/audit/audit.test.mjs
-node scripts/audit/run.mjs
+make test audit
 
 # Optional playback evidence
 (cd viewer && npx playwright install chromium)
 node scripts/audit/evidence.mjs
 ```
 
-For a smaller check append exact IDs, for example `node scripts/audit/run.mjs push-up pull-up`. This replaces the aggregate files with the selected subset. Run without IDs for the complete library. The scanner starts two Node processes by default and recycles them after twelve clips each. Set `AUDIT_JOBS=1` for less concurrency or up to 4 on a larger machine. A missing clip, different schema, changed runtime manifest or mismatched duration fails the run. A change to joint angles alone can leave the slim manifest unchanged. Rebuild after source edits.
+CI inventories every source and runs the detector tests without Blender or exported assets. Locally, `make test` runs Blender checks and all `scripts/audit/*.test.mjs` tests against a fresh build. A regression in a tested contact fails the target. `make audit` writes a review queue and succeeds even when it finds candidates. Inspect playback before deciding whether to change a movement.
+
+With matching exports and viewer library already built, run `node --test scripts/audit/*.test.mjs` to repeat just the tests or `node scripts/audit/run.mjs` for a new queue. Limit the scan by appending exact IDs, for example `node scripts/audit/run.mjs push-up pull-up`. This replaces the aggregate files with the selected subset. Run without IDs for the complete library. The scanner starts two Node processes by default and recycles them after twelve clips each. Set `AUDIT_JOBS=1` for less concurrency or up to 4 on a larger machine. A missing clip, different schema, changed runtime manifest or mismatched duration fails the run. A change to joint angles alone can leave the slim manifest unchanged. Rebuild after source edits.
 
 On a memory-limited machine, a slower equivalent in a clean checkout is `make validate build-rig`, then for each input invoke the compiler with `--only` so Blender exits between clips. Keep existing exports out of the output directory when doing this.
 

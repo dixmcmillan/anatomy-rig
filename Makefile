@@ -1,7 +1,7 @@
 BLENDER ?= blender
 PYTHON ?= python3
 
-.PHONY: help validate build-rig compile-motions build test test-parity viewer-install viewer-dev viewer-build viewer-lib viewer-test posters deploy-homelab deploy-homelab-quick publish-assets-dry-run publish-assets clean
+.PHONY: help validate build-rig compile-motions build test test-parity audit viewer-install viewer-dev viewer-build viewer-lib viewer-test posters deploy-homelab deploy-homelab-quick publish-assets-dry-run publish-assets clean
 
 help:
 	@echo "Targets:"
@@ -9,7 +9,8 @@ help:
 	@echo "  make build-rig              - Generate canonical biomechanical rig + base figure (.blend and .glb)"
 	@echo "  make compile-motions        - Compile all motions/*.json into animated .glb + slim manifest in dist/"
 	@echo "  make build                  - Run full pipeline: validate -> build-rig -> compile-motions -> sync viewer assets"
-	@echo "  make test                   - Build and run headless Blender biomechanical regression checks"
+	@echo "  make test                   - Run Blender and compiled movement regression checks"
+	@echo "  make audit                  - Scan all compiled movements for contact and playback issues in dist/audit/"
 	@echo "  make test-parity            - Compare live TypeScript RigSolver against Blender-baked GLB clips"
 	@echo "  make viewer-install         - Install viewer npm dependencies"
 	@echo "  make viewer-dev             - Build assets and launch interactive Three.js viewer"
@@ -42,8 +43,12 @@ sync-viewer-assets:
 
 build: validate compile-motions sync-viewer-assets
 
-test: build
+test: build viewer-lib
 	$(BLENDER) --background --python-exit-code 1 --python scripts/verify_rig.py -- --dist-dir dist --schema schemas/rig-schema.json --motions-dir motions --viewer-assets viewer/public/assets
+	node --test scripts/audit/*.test.mjs
+
+audit: build viewer-lib
+	node scripts/audit/run.mjs
 
 test-parity: build viewer-lib
 	node scripts/verify_solver_parity.mjs
