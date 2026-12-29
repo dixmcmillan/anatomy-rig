@@ -45,11 +45,13 @@
         "hip_abduction_L": 2,
         "hip_abduction_R": 2,
         "shoulder_flexion_L": 84,
-        "shoulder_flexion_R": 164,
+        "shoulder_flexion_R": 167.2,
         "shoulder_abduction_L": 4,
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
-        "elbow_flexion_R": 6
+        "elbow_flexion_R": 6,
+        "clavicle_elevation_R": 11,
+        "scapula_upward_rotation_R": 18
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -139,11 +141,13 @@
         "hip_abduction_L": 2,
         "hip_abduction_R": 2,
         "shoulder_flexion_L": 84,
-        "shoulder_flexion_R": 164,
+        "shoulder_flexion_R": 167.2,
         "shoulder_abduction_L": 4,
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
-        "elbow_flexion_R": 6
+        "elbow_flexion_R": 6,
+        "clavicle_elevation_R": 11,
+        "scapula_upward_rotation_R": 18
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
