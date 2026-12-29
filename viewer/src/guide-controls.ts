@@ -9,8 +9,14 @@ export function mountGuideControls(viewer: MovementViewer) {
   const steady = document.getElementById("guide-steady")!;
   const cue = document.getElementById("guide-cue")!;
   const start = document.getElementById("guide-start")!;
+  const fade = document.querySelector<HTMLButtonElement>("#guide-fade")!;
+  const tracking = document.getElementById("guide-tracking")!;
+  const landmark = document.querySelector<HTMLSelectElement>("#guide-landmark")!;
+  const coordinates = document.querySelector<HTMLSelectElement>("#guide-frame")!;
   const frame = document.getElementById("frame-guides")!;
   const active = (button: HTMLElement) => button.getAttribute("aria-pressed") === "true";
+  let previous: string | undefined;
+  let originalView: ReturnType<MovementViewer["getCameraView"]> | null = null;
   let priorView: ReturnType<MovementViewer["getCameraView"]> | null = null;
 
   function clearFocus() {
@@ -18,31 +24,50 @@ export function mountGuideControls(viewer: MovementViewer) {
     frame.setAttribute("aria-pressed", "false");
   }
 
-  frame.onclick = () => {
-    if (priorView) {
-      viewer.restoreCameraView(priorView);
-      clearFocus();
-    } else {
-      priorView = viewer.getCameraView();
-      viewer.frameMotionGuides();
-      frame.setAttribute("aria-pressed", "true");
+  function focus() {
+    priorView = viewer.getCameraView();
+    // The default three-quarter view looks through the supporting arm.
+    if (previous === "single-arm-dumbbell-row" && priorView.preset === "three_quarter") {
+      viewer.setCameraPreset("side_right", true);
     }
+    viewer.frameMotionGuides();
+    frame.setAttribute("aria-pressed", "true");
+  }
+  frame.onclick = () => {
+    if (!priorView) return focus();
+    viewer.restoreCameraView(priorView, true);
+    clearFocus();
+  };
+  new ResizeObserver(() => {
+    if (priorView && !viewer.getCameraView().preset) viewer.frameMotionGuides();
+  }).observe(document.getElementById("canvas-host")!);
+
+  function update(refit = false) {
+    fade.disabled = !active(path);
+    viewer.setMotionGuides({
+      path: active(path), steady: active(steady), start: active(start), fade: active(fade),
+      landmark: landmark.value, frame: coordinates.value === "chest" ? "chest" : "room",
+    });
+    if (refit && priorView) viewer.frameMotionGuides();
+  }
+  landmark.onchange = coordinates.onchange = event => {
+    path.setAttribute("aria-pressed", "true");
+    update(event.target === landmark);
   };
 
-  function update() {
-    viewer.setMotionGuides({ path: active(path), steady: active(steady), start: active(start) });
-  }
-
   function show() {
+    originalView = viewer.getCameraView();
     if (![path, steady, start].some(active)) path.setAttribute("aria-pressed", "true");
     update();
     tools.hidden = false;
     open.hidden = true;
-    path.focus();
+    if (!coordinates.hidden && originalView.preset) focus();
+    (tracking.hidden ? path : landmark).focus();
   }
   function hide() {
     if (tools.hidden) return;
-    if (priorView) viewer.restoreCameraView(priorView);
+    if (originalView) viewer.restoreCameraView(originalView, true);
+    originalView = null;
     clearFocus();
     viewer.setMotionGuides(null);
     tools.hidden = true;
@@ -50,34 +75,42 @@ export function mountGuideControls(viewer: MovementViewer) {
   }
   open.onclick = show;
   close.onclick = () => { hide(); open.focus(); };
-  for (const button of [path, steady, start]) {
+  for (const button of [path, steady, start, fade]) {
     button.onclick = () => {
       button.setAttribute("aria-pressed", String(!active(button)));
-      update();
+      update(button === steady);
     };
   }
 
-  let previous: string | undefined;
   viewer.onFrame(state => {
     const id = viewer.getCurrentMotion()?.id;
     if (priorView && (previous !== id || viewer.getCameraView().preset)) clearFocus();
     if (!id) return;
     const guide = motionGuideFor(id);
     const detail = guide?.cue?.(state.phaseLabel);
-    const text = detail ? "Illustration · " + detail : "";
+    const text = detail ? "Illustration · " + detail : guide?.question?.(state.phaseLabel) ?? "";
     if (cue.textContent !== text) {
       cue.textContent = text;
       cue.hidden = !text;
     }
     if (previous === id) return;
     previous = id;
+    // The viewer drops the previous guide when the movement changes.
+    // Keep the new movement's own camera, including a shared view.
+    originalView = null;
+    tools.hidden = true;
+    open.hidden = !guide;
     if (guide) {
-      path.textContent = guide.path;
+      tracking.hidden = !guide.alternatives;
+      landmark.replaceChildren(...[guide, ...(guide.alternatives ?? [])].map(p => new Option(p.path, p.moving)));
+      coordinates.hidden = !guide.chestFrame;
+      coordinates.value = guide.chestFrame ? "chest" : "room";
+      path.textContent = guide.alternatives ? "Path" : guide.path;
       steady.textContent = guide.steady;
-    } else {
-      tools.hidden = true;
+      for (const button of [path, steady, start, fade]) {
+        button.setAttribute("aria-pressed", String(button === path || button === steady));
+      }
     }
-    open.hidden = !guide || !tools.hidden;
   });
   return { show, hide };
 }

@@ -2,16 +2,27 @@ import * as THREE from "three";
 import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { addGuideBlade, ScapulaPose } from "./shoulder.js";
 
 export interface MotionGuideLayers {
   path: boolean;
   steady: boolean;
   start: boolean;
+  fade?: boolean;
+  /** One of the movement's offered points. Defaults to the first. */
+  landmark?: string;
+  frame?: "room" | "chest";
 }
 
-interface Guide {
+interface Landmark {
   moving: string;
   path: string;
+}
+
+interface Guide extends Landmark {
+  alternatives?: readonly Landmark[];
+  chestFrame?: boolean;
+  question?: (phase: string) => string;
   reference: string;
   steady: string;
   surface?: "abdominal_excursion" | "lateral_rib_expansion";
@@ -19,7 +30,16 @@ interface Guide {
 }
 
 const reach = { moving: "hand_R", path: "Wrist path", reference: "spine_thoracic_mid", steady: "Steady ribs" };
-const hips = { moving: "pelvis", path: "Hip path", reference: "hindfoot_R", steady: "Ankle" };
+const knee = { moving: "shin_R", path: "Right knee" };
+const pelvis = { moving: "pelvis", path: "Pelvis" };
+const upperChest = { moving: "spine_thoracic_upper", path: "Upper chest" };
+const elbow = { moving: "forearm_R", path: "Right elbow" };
+const bar = {
+  moving: "inferior_angle_R", path: "Right blade tip", alternatives: [elbow], chestFrame: true,
+  reference: "middle_01_R", steady: "Bar hand",
+};
+const stance = { reference: "hindfoot_R", steady: "R ankle" };
+const hips = { ...pelvis, ...stance, alternatives: [knee] };
 const rock = { moving: "shin_R", path: "Knee path", reference: "hindfoot_R", steady: "Ankle" };
 const drop = { moving: "hindfoot_R", path: "Ankle path", reference: "toe_1_01_R", steady: "Big toe" };
 const breath = (phase: string) => {
@@ -33,6 +53,33 @@ const breath = (phase: string) => {
 };
 
 const guides = new Map<string, Guide>([
+  ["scapular-pull-up", {
+    ...bar, question: () => "How far does the blade slide with long arms?",
+  }],
+  ["pull-up", {
+    ...bar, question: phase => phase === "Lower" ? "When do the arms straighten again?"
+      : "What moves before the elbows bend?",
+  }],
+  ["single-arm-dumbbell-row", {
+    ...bar, alternatives: [elbow, { moving: "hand_R", path: "Right wrist" }],
+    reference: "middle_01_L", steady: "Bench hand",
+    question: () => "What changes when you follow the chest turn?",
+  }],
+  ["bench-sit-to-stand", {
+    ...upperChest, ...stance, alternatives: [pelvis],
+    question: () => "Does the chest move before the hips rise?",
+  }],
+  ["half-kneel-to-stand", {
+    ...knee, alternatives: [{ moving: "toe_1_01_R", path: "Right big toe" }],
+    reference: "hindfoot_L", steady: "L ankle",
+    question: phase => ["Shift left", "Step back", "Lower"].includes(phase)
+      ? "When does the right foot step back?"
+      : "Does the knee lift before the foot steps in?",
+  }],
+  ["single-leg-romanian-deadlift", {
+    moving: "hindfoot_L", path: "Left ankle", ...stance, alternatives: [upperChest],
+    question: () => "Where does the ankle go as the chest tips forward?",
+  }],
   ["bodyweight-squat", hips],
   ["hip-led-squat", hips],
   ["wall-reach-hip-hinge", hips],
@@ -161,6 +208,7 @@ class GuideGroup extends THREE.Group {
         object.material.dispose();
       }
     });
+    this.clear();
   }
 }
 
@@ -198,7 +246,11 @@ export class ComparisonLines extends GuideGroup {
 }
 
 export class MotionGuides extends GuideGroup {
+  readonly worldPoint = new THREE.Vector3();
   private readonly path = new THREE.Group();
+  private readonly route = new THREE.Group();
+  private readonly chest?: THREE.Object3D;
+  private readonly sweep = new THREE.Box3();
   private readonly steady = new THREE.Group();
   private readonly cursor: ReturnType<typeof mark>;
   private readonly margin: number;
@@ -212,13 +264,27 @@ export class MotionGuides extends GuideGroup {
   private readonly rate: number;
   private readonly tail: number;
 
-  constructor(root: THREE.Object3D, guide: Guide, duration: number, pose: (time: number) => void) {
+  constructor(root: THREE.Object3D, guide: Guide, layers: MotionGuideLayers, duration: number, pose: (time: number) => void) {
     super();
     const body = root.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh;
-    this.moving = landmark(root, body, guide);
+    const selected = guide.alternatives?.find(p => p.moving === layers.landmark) ?? guide;
+    if (selected.moving === "inferior_angle_R") {
+      const blade = new ScapulaPose(body.skeleton, -1);
+      this.moving = point => {
+        blade.update();
+        // First lowest vertex of the right blade in the bind atlas (metres).
+        return point.set(-0.1014, 1.294, -0.0442).applyMatrix4(blade.plate.matrixWorld);
+      };
+      void addGuideBlade(this.path, blade).catch(error => console.warn("Could not load the blade illustration", error));
+    } else {
+      this.moving = landmark(root, body, { ...guide, ...selected });
+    }
+    const chest = guide.chestFrame && root.getObjectByName("spine_thoracic_upper");
+    if (chest && layers.frame === "chest") this.chest = chest;
+    this.route.matrixAutoUpdate = !this.chest;
     // Breath moves the outline by less than a centimetre. Keep the two
     // endpoints distinct even when focusing on a narrow phone screen.
-    this.cursor = mark(guide.surface ? 6 : 14, cyan);
+    this.cursor = mark(guide.surface ? 6 : guide.chestFrame ? 11 : 14, cyan);
     this.margin = guide.surface ? 0.016 : 0.11;
     this.reference = root.getObjectByName(guide.reference)!;
     pose(0);
@@ -228,19 +294,32 @@ export class MotionGuides extends GuideGroup {
     // Bounded sampling is independent of frame rate, seek order and playback speed.
     const steps = THREE.MathUtils.clamp(Math.ceil(duration * 16), 32, 180);
     this.rate = steps / duration;
+    const localBounds = new THREE.Box3();
+    const chestPoses = [];
     for (let i = 0; i <= steps; i++) {
       if (i) pose(duration * i / steps);
-      this.samples.push(this.moving(new THREE.Vector3()));
+      const point = this.moving(new THREE.Vector3());
+      // Remove both rotation and translation at *each* sample. Only the
+      // route rides the current chest. The setup and support stay in the room.
+      if (chest) {
+        localBounds.expandByPoint(chest.worldToLocal(this.chest ? point : point.clone()));
+        chestPoses.push(chest.matrixWorld.clone());
+      }
+      this.samples.push(point);
     }
+    // Fit both frames at the same scale, even as the chest turns. The
+    // envelope of the moving path also contains the entire room path.
+    for (const matrix of chestPoses) this.sweep.union(localBounds.clone().applyMatrix4(matrix));
     this.tail = Math.ceil(this.rate * Math.min(1.6, duration / 5));
     const outline = line(this.samples, 0x102b40, 4, 1);
     const route = line(this.samples, 0x7ac9df, 2, 2);
     this.trail = line(this.samples.slice(0, this.tail + 1), cyan, 4, 3);
-    this.path.add(outline, route, this.trail, this.cursor);
-    if (guide.surface) {
-      const origin = mark(9, cyan, true);
+    this.route.add(outline, route, this.trail, this.cursor);
+    this.path.add(this.route);
+    if (guide.surface || guide.chestFrame) {
+      const origin = mark(guide.surface ? 9 : 15, cyan, true);
       origin.position.copy(this.samples[0]);
-      this.path.add(origin);
+      this.route.add(origin);
     }
     this.steady.add(this.anchor, this.referencePoint);
     this.add(this.path, this.steady, this.start);
@@ -255,20 +334,30 @@ export class MotionGuides extends GuideGroup {
   framingPoints(): Float32Array {
     // Include the whole path and enough of the limb around each landmark
     // for short movements like the overhead turn to make sense in context.
-    const points = [];
-    const bounds = [-this.margin, this.margin];
-    for (const p of [this.anchor.position, ...this.samples]) {
-      for (const x of bounds) for (const y of bounds) for (const z of bounds) {
-        points.push(p.x + x, p.y + y, p.z + z);
+    const points: number[] = [];
+    const addBox = (min: THREE.Vector3, max = min) => {
+      const m = this.margin;
+      for (const x of [min.x - m, max.x + m]) for (const y of [min.y - m, max.y + m]) {
+        points.push(x, y, min.z - m, x, y, max.z + m);
       }
-    }
+    };
+    if (this.steady.visible) addBox(this.anchor.position);
+    if (this.sweep.isEmpty()) {
+      for (const sample of this.samples) addBox(sample);
+    } else addBox(this.sweep.min, this.sweep.max);
     return new Float32Array(points);
   }
 
   update(time: number) {
     if (this.steady.visible) this.reference.getWorldPosition(this.referencePoint.position);
     if (!this.path.visible) return;
-    this.moving(this.cursor.position);
+    this.moving(this.worldPoint);
+    this.cursor.position.copy(this.worldPoint);
+    if (this.chest) {
+      this.chest.worldToLocal(this.cursor.position);
+      this.route.matrix.copy(this.chest.matrixWorld);
+      this.route.matrixWorldNeedsUpdate = true;
+    }
     // End the bright segment on the exact current pose, even between samples.
     const last = Math.min(Math.ceil(time * this.rate), this.samples.length - 1);
     const first = Math.max(0, last - this.tail);
