@@ -154,7 +154,7 @@ async function init(): Promise<void> {
   const viewer = new MovementViewer(host, { theme: initialTheme, orbitElement: panes });
   const shoulder = mountShoulderControls(viewer);
   mountGuideControls(viewer);
-  const comparison = mountComparisonControls(viewer, message => showToast(message, "warn"));
+  const comparison = mountComparisonControls(viewer, message => showToast(message, "warn"), renderPropControls);
 
   function applyUiTheme(theme: ViewerThemePreset): void {
     viewer.setTheme(theme);

@@ -1,7 +1,7 @@
 import { comparisonFor, trunkVariation, type Comparison } from "./comparisons";
 import type { MovementViewer } from "./viewer";
 
-export function mountComparisonControls(viewer: MovementViewer, warn: (message: string) => void) {
+export function mountComparisonControls(viewer: MovementViewer, warn: (message: string) => void, refreshProps: () => void) {
   const toggle = document.getElementById("btn-compare")!;
   const jump = document.querySelector<HTMLButtonElement>("#compare-jump")!;
   const lines = document.getElementById("compare-lines")!;
@@ -24,6 +24,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     ++request;
     active = undefined;
     viewer.clearComparison();
+    refreshProps();
     labels.hidden = host.hidden = jump.hidden = lines.hidden = true;
     toggle.setAttribute("aria-expanded", "false");
     toggle.removeAttribute("aria-label");
@@ -55,6 +56,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
       }
       if (seq !== request) return;
       if (pair.profile && !keepView) viewer.setCameraPreset("side_right", true);
+      refreshProps();
       right.textContent = pair.right;
       jump.textContent = pair.jump;
       jump.hidden = lines.hidden = false;

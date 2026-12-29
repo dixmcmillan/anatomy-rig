@@ -244,6 +244,35 @@ test("paired supports share a control and keep a separate anchor", async () => {
   assert.deepEqual(viewer.apparatusGroup.children.map(g => g.visible), [true, false, false]);
 });
 
+test("shared bands and a step exclusive to either pane stay addressable in Compare", async () => {
+  const floor = floorMotion(), raised = floorMotion();
+  for (const viewer of [floor, raised]) {
+    const entry = viewer.manifest.motions[0];
+    entry.apparatus = [{ id: "anchor", kind: "pole" }];
+    if (viewer === raised) entry.apparatus.push({ id: "step", kind: "box" });
+    entry.accessories = [{ kind: "resistance_band", attach: "ankle_glide_to_pole_R" }];
+    await viewer.loadMotion("floor");
+  }
+  for (const first of [floor, raised]) {
+    const other = first === floor ? raised : floor;
+    first.comparison = { other, timeAt: t => t };
+    const props = first.getProps();
+    assert.equal(props.length, 3);
+    const step = props.find(p => p.id === "apparatus:step");
+    assert.equal(step.label, first === raised ? "Box (A)" : "Box (B)");
+    first.setPropsVisible(false);
+    first.setPropVisible(step.id, true);
+    assert.ok(raised.apparatusGroup.visible && raised.apparatusGroup.children[1].visible);
+    assert.ok(!raised.apparatusGroup.children[0].visible);
+    first.setPropVisible(props.find(p => p.label === "Resistance band").id, true);
+    assert.ok([first, other].every(v => v.accessoryGroup.visible));
+    first.setPropsVisible(true);
+    first.comparison = null;
+    assert.equal(floor.getProps().length, 2);
+    assert.equal(raised.getProps()[1].label, "Box");
+  }
+});
+
 test("visible props contribute to the fit and hidden props and floor scenery do not", async () => {
   const viewer = floorMotion();
   viewer.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(100, 100)));

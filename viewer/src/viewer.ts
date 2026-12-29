@@ -2799,17 +2799,32 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
   }
 
-  /** Logical items for the loaded motion. Changing a snapshot has no effect. */
+  /** Matching items share a toggle. Label items exclusive to one pane. */
   public getProps(): PropItem[] {
-    return Array.from(this.props?.items.values() ?? [], item => ({ ...item }));
+    const items = Array.from(this.props?.items.values() ?? [], item => ({ ...item }));
+    const other = this.comparison?.other.props;
+    if (other) {
+      for (const item of items) {
+        if (!other.items.has(item.id)) item.label += " (A)";
+      }
+      for (const item of other.items.values()) {
+        if (!this.props?.items.has(item.id)) items.push({ ...item, label: item.label + " (B)" });
+      }
+    }
+    return items;
   }
 
   public setPropVisible(id: string, visible: boolean): void {
     const item = this.props?.items.get(id);
-    if (!item) throw new Error("Unknown prop: " + id);
-    if (typeof visible !== "boolean") throw new Error("Expected a visibility flag");
     const other = this.comparison?.other;
-    if (other?.props?.items.has(id)) other.setPropVisible(id, visible);
+    const shared = other?.props?.items.has(id);
+    if (!item && !shared) throw new Error("Unknown prop: " + id);
+    if (typeof visible !== "boolean") throw new Error("Expected a visibility flag");
+    if (shared) other?.setPropVisible(id, visible);
+    if (!item) {
+      if (this.activePreset) this.setCameraPreset(this.activePreset, true);
+      return;
+    }
     if (item.visible === visible) return;
     item.visible = visible;
     if (visible) this.showProps = true;
@@ -2817,8 +2832,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   public setPropsVisible(visible: boolean): void {
-    this.comparison?.other.setPropsVisible(visible);
     const changed = this.showProps !== visible || this.getProps().some(item => item.visible !== visible);
+    this.comparison?.other.setPropsVisible(visible);
     this.showProps = visible;
     this.props?.items.forEach(item => { item.visible = visible; });
     if (changed) this.refreshPropVisibility();
@@ -3247,7 +3262,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       if (isCanceled()) return;
       // The primary controls can change while the second clip is loading.
       other.setPropsVisible(this.showProps);
-      for (const item of this.getProps()) {
+      for (const item of this.props?.items.values() ?? []) {
         if (other.props?.items.has(item.id)) other.setPropVisible(item.id, item.visible);
       }
       if (this.activePreset) this.setCameraPreset(this.activePreset, true);
