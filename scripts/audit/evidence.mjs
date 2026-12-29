@@ -5,7 +5,20 @@ import { chromium } from "../../viewer/node_modules/playwright/index.mjs";
 
 const roll = "modified-90-90-liftoff-rollover", stretch = "worlds-greatest-stretch";
 const low = [2.15, 0.5, 1.58, 0, 0.38, 0.1];
+const hands = [
+  ["bilateral-shoulder-cars", [0.38,0.617,0.83], [0.73,0.73,1.24,0.14,0.53,0.28]],
+  ["bent-arm-shoulder-car", [6.3,6.6,6.95], [-0.45,1.18,1.1,-0.07,1.07,0]],
+  ["hollow-ankle-taps", [3.5,3.767,4.1], [1.27,0.67,0.74,0,0.36,0]],
+];
 const sheets = {
+  "hand-clearance": [
+    ...hands,
+    ["hollow-ankle-taps", [8.3,8.583,8.9], [-1.27,0.67,0.74,0,0.36,0]],
+    ["hollow-ankle-taps", [1.7,2,2.9], [0.85,0.35,0.5,0.12,0.5,0.38]],
+    ["hollow-ankle-taps", [6.5,6.8,7.7], [-0.85,0.35,0.5,-0.12,0.5,0.38]],
+    ["hollow-ankle-taps", [4.8,5.4,6.8], [1,0.5,-0.3,0.15,0.34,0]],
+    ["bilateral-shoulder-cars", [11.2,11.517,11.85], [0,0.73,1.94,0,0.65,0.26]],
+  ],
   "suspension-arcs": [
     ["suspension-snow-angels", [0,1.5,3.1], [2.8,1.34,2.6,0,1.02,-0.39]],
     ["suspension-alligator", [0,1.5,4.7], [3.14,1.36,2.94,0,1.02,0.32]],
@@ -55,9 +68,7 @@ const sheets = {
     ["bench-prayer-stretch", [0,1.7,3.2], [-1.23,0.37,0.67,0,0.32,0.63]],
   ],
   contact: [
-    ["bilateral-shoulder-cars", [0.38,0.617,0.83], [0.73,0.73,1.24,0.14,0.53,0.28]],
-    ["bent-arm-shoulder-car", [6.3,6.6,6.95], [-0.45,1.18,1.1,-0.07,1.07,0]],
-    ["hollow-ankle-taps", [3.5,3.767,4.1], [1.27,0.67,0.74,0,0.36,0]],
+    ...hands,
     ["footwork-toe-articulation", [2.9,3.233,3.6], [0.55,0.1,0.78,0.2,0.055,0.1]],
   ],
   transfers: [

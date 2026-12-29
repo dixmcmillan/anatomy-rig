@@ -182,7 +182,7 @@
         "shoulder_external_rotation_L": -56,
         "hand_grip_R": 24,
         "shoulder_flexion_R": -34,
-        "shoulder_external_rotation_R": -44
+        "shoulder_external_rotation_R": -29
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
