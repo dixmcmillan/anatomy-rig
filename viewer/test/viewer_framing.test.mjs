@@ -244,6 +244,35 @@ test("paired supports share a control and keep a separate anchor", async () => {
   assert.deepEqual(viewer.apparatusGroup.children.map(g => g.visible), [true, false, false]);
 });
 
+test("shared bands and a step exclusive to either pane stay addressable in Compare", async () => {
+  const floor = floorMotion(), raised = floorMotion();
+  for (const viewer of [floor, raised]) {
+    const entry = viewer.manifest.motions[0];
+    entry.apparatus = [{ id: "anchor", kind: "pole" }];
+    if (viewer === raised) entry.apparatus.push({ id: "step", kind: "box" });
+    entry.accessories = [{ kind: "resistance_band", attach: "ankle_glide_to_pole_R" }];
+    await viewer.loadMotion("floor");
+  }
+  for (const first of [floor, raised]) {
+    const other = first === floor ? raised : floor;
+    first.comparison = { other, timeAt: t => t };
+    const props = first.getProps();
+    assert.equal(props.length, 3);
+    const step = props.find(p => p.id === "apparatus:step");
+    assert.equal(step.label, first === raised ? "Box (A)" : "Box (B)");
+    first.setPropsVisible(false);
+    first.setPropVisible(step.id, true);
+    assert.ok(raised.apparatusGroup.visible && raised.apparatusGroup.children[1].visible);
+    assert.ok(!raised.apparatusGroup.children[0].visible);
+    first.setPropVisible(props.find(p => p.label === "Resistance band").id, true);
+    assert.ok([first, other].every(v => v.accessoryGroup.visible));
+    first.setPropsVisible(true);
+    first.comparison = null;
+    assert.equal(floor.getProps().length, 2);
+    assert.equal(raised.getProps()[1].label, "Box");
+  }
+});
+
 test("visible props contribute to the fit and hidden props and floor scenery do not", async () => {
   const viewer = floorMotion();
   viewer.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(100, 100)));
@@ -639,6 +668,52 @@ test("lower-body paths travel relative to the named steady reference", {
       assert.ok(drift < 0.012, id + " drift " + drift);
     }
     assert.ok(g.cursor.position.distanceTo(first) < 1e-5);
+  }
+});
+
+test("both ankle comparison entries keep the same band slopes, ties and step in view", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const floor = await loadEquipmentMotion("banded-ankle-dorsiflexion-mobilization");
+  const raised = await loadEquipmentMotion("elevated-foot-banded-ankle-rock");
+  for (const viewer of [floor, raised]) {
+    viewer.container.clientWidth = 160;
+    viewer.container.clientHeight = 344;
+    viewer.handleResize();
+    viewer.seek(2.75);
+    viewer.currentRoot.updateMatrixWorld(true);
+    viewer.apparatusGroup.updateMatrixWorld(true);
+  }
+  for (const preset of ["side_right", "three_quarter"]) {
+    let previous;
+    for (const first of [floor, raised]) {
+      first.comparison = { other: first === floor ? raised : floor, timeAt: t => t };
+      first.setCameraPreset(preset, true);
+      first.camera.updateMatrixWorld();
+      if (previous) assert.ok(previous.distanceTo(first.camera.position) < 1e-5, preset);
+      previous = first.camera.position.clone();
+      const project = p => {
+        p.project(first.camera);
+        assert.ok(Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && Math.abs(p.z) < 1, preset);
+        return p;
+      };
+      const slopes = [floor, raised].map(viewer => {
+        const pole = viewer.currentMotion.apparatus.find(a => a.kind === "pole");
+        const [x, y, z] = pole.position_m;
+        const tie = project(new THREE.Vector3(x, z + pole.size_m[2] - 0.024, -y));
+        const ankle = project(viewer.currentRoot.getObjectByName("hindfoot_R").getWorldPosition(new THREE.Vector3()));
+        return (ankle.y - tie.y) / (ankle.x - tie.x);
+      });
+      assert.ok(slopes[0] > 0 && slopes[1] > slopes[0], preset + " slopes " + slopes);
+      const step = raised.apparatusGroup.children[1];
+      step.traverseVisible(object => {
+        if (!object.isMesh) return;
+        for (let i = 0; i < object.geometry.attributes.position.count; i++) {
+          project(object.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(object.matrixWorld));
+        }
+      });
+      first.comparison = null;
+    }
   }
 });
 

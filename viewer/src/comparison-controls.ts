@@ -1,7 +1,7 @@
 import { comparisonFor, trunkVariation, type Comparison } from "./comparisons";
 import type { MovementViewer } from "./viewer";
 
-export function mountComparisonControls(viewer: MovementViewer, warn: (message: string) => void) {
+export function mountComparisonControls(viewer: MovementViewer, warn: (message: string) => void, refreshProps: () => void) {
   const toggle = document.getElementById("btn-compare")!;
   const jump = document.querySelector<HTMLButtonElement>("#compare-jump")!;
   const lines = document.getElementById("compare-lines")!;
@@ -14,7 +14,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
 
   function updateLines() {
     const show = lines.getAttribute("aria-pressed") === "true";
-    viewer.setComparisonLines(!show ? [] : active?.clip
+    viewer.setComparisonLines(!show ? [] : active?.profile ? active.profile.lines : active?.clip
       ? [["forearm_R", "hand_R"]]
       : [["pelvis", "spine_thoracic_upper"], ["upper_arm_R", "forearm_R"]]);
   }
@@ -24,13 +24,14 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     ++request;
     active = undefined;
     viewer.clearComparison();
+    refreshProps();
     labels.hidden = host.hidden = jump.hidden = lines.hidden = true;
     toggle.setAttribute("aria-expanded", "false");
     toggle.removeAttribute("aria-label");
     toggle.textContent = "Compare";
   }
 
-  async function open() {
+  async function open(keepView = false) {
     const motion = viewer.getCurrentMotion();
     const pair = motion && comparisonFor(motion.id);
     if (!pair || viewer.isDraftMode()) return;
@@ -54,6 +55,8 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
         await viewer.compareWith(host, trunkVariation(source));
       }
       if (seq !== request) return;
+      if (pair.profile && !keepView) viewer.setCameraPreset("side_right", true);
+      refreshProps();
       right.textContent = pair.right;
       jump.textContent = pair.jump;
       jump.hidden = lines.hidden = false;
@@ -76,6 +79,11 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     if (loop && (active.moment < loop.start || active.moment >= loop.end)) viewer.setLoopRange(null);
     viewer.pause();
     viewer.seek(active.moment);
+    if (active.profile) {
+      if (active.profile.focus) viewer.frameComparison("side_right", active.profile.focus);
+      else viewer.setCameraPreset("side_right", true);
+      return;
+    }
     viewer.frameComparison("side_right", [
       active.clip ? "spine_thoracic_mid" : "pelvis", "upper_arm_R", "forearm_R", "middle_03_R",
     ]);
@@ -84,10 +92,10 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
   return {
     get active() { return active; },
     close,
-    loaded(id: string, compare = false) {
+    loaded(id: string, compare = false, keepView = false) {
       close();
       toggle.hidden = !comparisonFor(id);
-      if (compare && !toggle.hidden) void open();
+      if (compare && !toggle.hidden) void open(keepView);
     },
   };
 }

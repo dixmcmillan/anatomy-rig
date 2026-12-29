@@ -2362,9 +2362,13 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       } else if (motion.tags.includes("knee-traction")) {
         pos = detail ? [-0.35, 0.16, 1] : [-0.55, 0.26, 1];
       } else if (motion.tags.includes("posterior-glide")) {
-        // Look from behind on the step so the far foot stays clear of the band.
-        pos = motion.tags.includes("elevated-foot")
-          ? [-1, 0.44, -0.52] : [-1, 0.4, 0.55];
+        // A front oblique can reverse the apparent slope of the floor band.
+        // From either entry, show the true side profile for detail and look
+        // from behind for the full setup so the far foot clears the straps.
+        const paired = this.comparison?.other.currentMotion?.tags?.includes("posterior-glide");
+        if (paired && detail) pos = [-1, 0, 0];
+        else if (paired || motion.tags.includes("elevated-foot")) pos = [-1, 0.44, -0.52];
+        else pos = [-1, 0.4, 0.55];
       } else if (detail) {
         const weighted = motion.accessories?.some(a => a.kind === "ankle_weight");
         pos = weighted ? [-0.15, 0.18, 1] : [-1, 0.72, 0.34];
@@ -2792,17 +2796,33 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
   }
 
-  /** Logical items for the loaded motion. Changing a snapshot has no effect. */
+  /** Matching items share a toggle. Label items exclusive to one pane. */
   public getProps(): PropItem[] {
-    return Array.from(this.props?.items.values() ?? [], item => ({ ...item }));
+    const items = Array.from(this.props?.items.values() ?? [], item => ({ ...item }));
+    const other = this.comparison?.other.props;
+    if (other) {
+      for (const item of items) {
+        if (!other.items.has(item.id)) item.label += " (A)";
+      }
+      for (const item of other.items.values()) {
+        if (!this.props?.items.has(item.id)) items.push({ ...item, label: item.label + " (B)" });
+      }
+    }
+    return items;
   }
 
   public setPropVisible(id: string, visible: boolean): void {
     const item = this.props?.items.get(id);
-    if (!item) throw new Error("Unknown prop: " + id);
-    if (typeof visible !== "boolean") throw new Error("Expected a visibility flag");
     const other = this.comparison?.other;
-    if (other?.props?.items.has(id)) other.setPropVisible(id, visible);
+    const otherItem = other?.props?.items.get(id);
+    if (!item && !otherItem) throw new Error("Unknown prop: " + id);
+    if (typeof visible !== "boolean") throw new Error("Expected a visibility flag");
+    if (!item && otherItem?.visible === visible) return;
+    if (otherItem) other?.setPropVisible(id, visible);
+    if (!item) {
+      if (this.activePreset) this.setCameraPreset(this.activePreset, true);
+      return;
+    }
     if (item.visible === visible) return;
     item.visible = visible;
     if (visible) this.showProps = true;
@@ -2810,8 +2830,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   public setPropsVisible(visible: boolean): void {
-    this.comparison?.other.setPropsVisible(visible);
     const changed = this.showProps !== visible || this.getProps().some(item => item.visible !== visible);
+    this.comparison?.other.setPropsVisible(visible);
     this.showProps = visible;
     this.props?.items.forEach(item => { item.visible = visible; });
     if (changed) this.refreshPropVisibility();
@@ -3240,7 +3260,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       if (isCanceled()) return;
       // The primary controls can change while the second clip is loading.
       other.setPropsVisible(this.showProps);
-      for (const item of this.getProps()) {
+      for (const item of this.props?.items.values() ?? []) {
         if (other.props?.items.has(item.id)) other.setPropVisible(item.id, item.visible);
       }
       if (this.activePreset) this.setCameraPreset(this.activePreset, true);

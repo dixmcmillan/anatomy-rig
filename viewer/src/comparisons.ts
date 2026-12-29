@@ -5,6 +5,7 @@ export interface Comparison {
   right: string;
   cue: string;
   moment: number;
+  profile?: { lines: [string, string][]; focus?: string[] };
   jump: string;
   // Omit the second clip for an illustrative variation of the first.
   clip?: string;
@@ -50,6 +51,65 @@ const comparisons = new Map<string, Comparison>([
     moment: 4, timeAt: t => matchSlide(t, 3.5, 1),
   }],
 ]);
+
+// Match the two edges of each pause separately so the figures start
+// rising together. Keep the mapping invertible for either entry point.
+type Events = [arrival: number, departure: number, end: number];
+
+function phaseMap(from: Events, to: Events) {
+  return (time: number) => {
+    const i = time < from[0] ? 0 : time < from[1] ? 1 : 2;
+    const start = i ? from[i - 1] : 0;
+    const other = i ? to[i - 1] : 0;
+    return other + (time - start) / (from[i] - start) * (to[i] - other);
+  };
+}
+
+function pair(
+  a: [id: string, label: string, events: Events],
+  b: [id: string, label: string, events: Events],
+  lesson: Pick<Comparison, "profile" | "jump" | "cue">,
+) {
+  for (const [first, second] of [[a, b], [b, a]]) {
+    comparisons.set(first[0], {
+      ...lesson, left: first[1], right: second[1], clip: second[0],
+      moment: first[2][0], timeAt: phaseMap(first[2], second[2]),
+    });
+  }
+}
+
+const drop: Events = [4.5, 5, 6.75];
+pair(
+  ["straight-knee-heel-drop-off-a-step", "Straight knee", drop],
+  ["bent-knee-heel-drop-off-a-step", "Bent knee", drop],
+  {
+    jump: "See low point",
+    cue: "At the low pause the ankles line up. The bent knee sits farther forward over the same step. Both options keep their chosen bend.",
+    profile: {
+      lines: [["thigh_R", "shin_R"], ["shin_R", "hindfoot_R"]],
+      focus: ["thigh_R", "shin_R", "hindfoot_R", "toe_1_02_R"],
+    },
+  },
+);
+pair(
+  ["hip-led-squat", "Hip-led", [2.6, 3.5, 6]],
+  ["bodyweight-squat", "Deeper squat", [1.85, 2.3, 4]],
+  {
+    jump: "See bottom",
+    cue: "Both are squat options. For a near-upright shin, watch the hip-led one. The deeper squat adds knee travel and changes the arm reach.",
+    profile: { lines: [["hindfoot_R", "shin_R"], ["pelvis", "spine_thoracic_upper"]] },
+  },
+);
+const rock: Events = [2.75, 4.25, 6];
+pair(
+  ["banded-ankle-dorsiflexion-mobilization", "On floor", rock],
+  ["elevated-foot-banded-ankle-rock", "On step", rock],
+  {
+    jump: "See band",
+    cue: "In profile, the band on the step slopes more. Tie height, rear support and trunk lean also differ. Arrows show direction only.",
+    profile: { lines: [["shin_R", "hindfoot_R"]] },
+  },
+);
 
 export function comparisonFor(id: string) {
   return comparisons.get(id);

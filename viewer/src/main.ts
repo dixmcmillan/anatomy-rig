@@ -154,7 +154,7 @@ async function init(): Promise<void> {
   const viewer = new MovementViewer(host, { theme: initialTheme, orbitElement: panes });
   const shoulder = mountShoulderControls(viewer);
   mountGuideControls(viewer);
-  const comparison = mountComparisonControls(viewer, message => showToast(message, "warn"));
+  const comparison = mountComparisonControls(viewer, message => showToast(message, "warn"), renderPropControls);
 
   function applyUiTheme(theme: ViewerThemePreset): void {
     viewer.setTheme(theme);
@@ -1305,7 +1305,7 @@ async function init(): Promise<void> {
           viewer.seek(moment.time);
           if (moment.view) viewer.restoreCameraView(moment.view, true);
         }
-        comparison.loaded(loaded.id, moment?.compare);
+        comparison.loaded(loaded.id, moment?.compare, !!moment?.view);
         learn.motionLoaded();
         onLoaded?.();
         if (reviews) reviews.setMotion(loaded);
@@ -1531,6 +1531,10 @@ async function init(): Promise<void> {
     let phase = state.phaseLabel;
     if (pair && !pair.clip) phase += " · Illustrated variation";
     if (pair?.clip && state.comparison) phase = `A · ${phase}  /  B · ${state.comparison.phaseLabel}`;
+    if (pair?.profile && state.comparison && toggleAuto.checked &&
+        (state.primaryMuscles.length || state.secondaryMuscles.length)) {
+      phase += " · Muscle colors follow A";
+    }
     const cue = pair?.cue ?? state.cue;
     if (cuePhase.textContent !== phase || cueText.textContent !== cue) {
       cuePhase.textContent = phase;
