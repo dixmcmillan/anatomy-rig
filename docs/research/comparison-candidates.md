@@ -1,19 +1,19 @@
 # Which movements benefit from a second view?
 
-For [#200](https://github.com/dixmcmillan/anatomy-rig/issues/200), start with **heel drops, squat strategies and push-up inclines**. In each, a viewer can look across at the same instant and see what changed around a shared landmark. These are recommendations for [the comparison viewer](../motion-comparisons.md). A separate change would enable each pair.
+For [#200](https://github.com/dixmcmillan/anatomy-rig/issues/200), start with **heel drops, squat strategies and ankle band direction**. In each, a viewer can look across at the same instant and see what changed around a shared landmark. These are recommendations for [the comparison viewer](../motion-comparisons.md). A separate change would enable each pair.
 
 I checked the 635-motion catalog at [4d10509](https://github.com/dixmcmillan/anatomy-rig/tree/4d1050941c83b441ddcb7cd5d69fbb8c9c3f2a6d), including the [related exercise links](../../viewer/src/relationships.ts), source poses, supports and phase times. The rankings favor a clear question and a difference visible on a phone. Shared contacts and corresponding events reduce the work and the chance of a misleading comparison.
 
-| Rank | Question | Visibility | Timing | Work |
-| --- | --- | --- | --- | --- |
-| 1 | Where does the knee sit over the same moving foot? | Clear in a leg close-up | Identical | Low |
-| 2 | How do the shins and trunk share a squat? | Clear side silhouettes | Match both ends of the pause | Low |
-| 3 | How does raising the hands change the body line? | Clear across the full body | Match descent, hold and press | Moderate |
-| 4 | Where does the ankle band point? | Needs a close-up and a visible anchor | Identical | Moderate |
-| 5 | What changes when a backward reach becomes a lunge? | Clear rear knee difference | A tap and a drop differ | Moderate |
-| 6 | How does sitting down differ from reaching back? | Clear hip path, wall adds clutter | Match the stops | Moderate |
-| 7 | Where does the free foot travel relative to the step? | Oblique view needed | Identical | High |
-| 8 | What stays fixed with hand support? | Small difference | Only one clip pauses | High |
+| Rank | Pair | Teaching value | Visibility | Timing | Work |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Heel drops | Compare knee positions with the ankle in the same place | Clear in a leg close-up | Identical | Low |
+| 2 | Squats | See shin travel and depth together at each pause | Clear side silhouettes | Match both ends of the pause | Low |
+| 3 | Ankle rocks | Trace the band between two visible endpoints at different heights | Needs a close-up and a visible anchor | Identical | Moderate |
+| 4 | Push-ups | Compare body slopes, with a foot contact caveat | Clear across the full body | Match descent, hold and press | Moderate |
+| 5 | Reach and lunge | Distinguish a toe tap from a lowering phase | Clear rear knee difference | A tap and a drop differ | Moderate |
+| 6 | Hinge and squat | Separate downward and backward travel | Clear hip path, wall adds clutter | Match the stops | Moderate |
+| 7 | Step approaches | Find where the free foot starts relative to the box | Oblique view needed | Identical | High |
+| 8 | Mini squats | Identify a fixed hand, also easy to see alone | Small difference | Only one clip pauses | High |
 
 ## Events to match
 
@@ -25,7 +25,7 @@ Times are seconds in source order, A / B. Equal times apply to both clips. Start
 
 Both clips use a 140 mm step. At the low pause the right ankle bone origins coincide to the nearest millimeter, but the bent-knee version places the knee about 74 mm farther forward. Pelvis and trunk position change too. Both are valid ways to keep a chosen knee bend through the drop. Avoid inferring which muscle works harder.
 
-**Phone check.** At 390 px wide, frame hips through toes together. Scrub across 4.5 and back through 2.375. Keep the forefeet, step edge and both heels visible with the lines off.
+**Phone check.** At 390 px wide, frame hips through toes together. Scrub across 4.5 and back through 2.375. Keep the forefeet, step edge and near heel in each pane visible with the lines off.
 
 ### 2. Squat strategies
 
@@ -35,17 +35,19 @@ The starting feet match. At bottom, the pelvis bone is about 750 / 534 mm above 
 
 **Phone check.** Pause at both boundaries of the hold, then reverse across the first. Verify both figures start rising together in playback and that the ankles stay in frame. Do not enlarge the shallower squat independently.
 
-### 3. Push-up incline
-
-[Floor](../../motions/push-up.json) / [bench](../../motions/incline-push-up.json). Match top, bottom **1.65 / 2.3**, press 2.15 / 2.7 and top 4 / 4.6. Use Right Side. Follow shoulder, pelvis and ankle relative to the wrist. A 460 mm bench raises the palms in B. Both whole-body strategies are legitimate.
-
-Hand spacing, foot spacing and ankle rotation also differ. The floor clip uses solved hand contacts. Check the baked elbow and palm positions rather than reading elbow angles directly from its keys. Avoid a load comparison.
-
-**Phone check.** At 320 px wide, check the shared wide view first. Rotate slightly to see both contacts. If the near hand disappears into the bench, offer a shared detail view that retains the feet and the bench top.
-
-### 4. Band direction at the ankle
+### 3. Band direction at the ankle
 
 [Floor rock](../../motions/banded-ankle-dorsiflexion-mobilization.json) / [elevated rock](../../motions/elevated-foot-banded-ankle-rock.json). Both start rocking at 1, pause at **2.75**, return at 4.25 and reset at 6. From Right Side, trace the right knee, cuff and rear tie. Compare a mostly backward line with one angled down and back. The step is 240 mm high. The anchor also rises 40 mm, and the rear knee leaves the floor in the standing setup. Both show direction only. Keep the tie in frame and distinguish the illustrations from measured tension.
+
+**Phone check.** At 390 px wide, keep both ties, cuffs and the step edge in view. Scrub into and out of the pause. Check that each band is distinct from the shin and can be traced back to its own pole at the same scale.
+
+### 4. Push-up incline
+
+[Floor](../../motions/push-up.json) / [bench](../../motions/incline-push-up.json). Match top, bottom **1.65 / 2.3**, press 2.15 / 2.7 and top 4 / 4.6. From Right Side compare only the shoulder-to-ankle slope at the bottom. A 460 mm bench raises the palms in B.
+
+Review the floor foot contact before building this pair. The floor figure rolls over its toes and its right ankle travels about 180 mm forward during descent. The bench figure's ankle barely moves. Stance, hand spacing, trunk curve and elbow flare also differ. Hand height alone cannot explain the differences. Avoid load comparisons or judging either strategy. Both clips solve palm contacts, so inspect the baked elbows and palms.
+
+**Phone check.** At 320 px wide, follow the near foot through the descent in each pane. Rotate slightly to see where the palms meet the bench or floor. Keep the toes, full body line and bench top in view together.
 
 ### 5. Backward reach or lunge
 
@@ -57,7 +59,7 @@ Hand spacing, foot spacing and ankle rotation also differ. The floor clip uses s
 
 ### 7. Step approach
 
-[Forward step up](../../motions/forward-step-up.json) / [lateral step up](../../motions/lateral-step-up.json). Both plant the left foot on a 125 mm box, turn at 2 and lower until 5. Inspect **1** and 3.5 in a three-quarter view that reveals the right ankle behind or beside the step. Track the right toe and knee against the near corner. The knee lift also differs. Verify the forward clip’s toe clearance at setup before calling it a planted start. Neither this pair nor the [reverse step](../../motions/reverse-step-up.json) isolates height. The latter uses a 100 mm step, a different lead side and a different stepping sequence. Author and check a second height on the same path first.
+[Forward step up](../../motions/forward-step-up.json) / [lateral step up](../../motions/lateral-step-up.json). Both plant the left foot on a 125 mm box, turn at 2 and lower until 5. Orbit to a front-right three-quarter view. Inspect **0** to see the right ankle behind or beside the step, then follow it through 1. Track the right toe and knee against the near corner. The knee lift also differs. Verify the forward clip’s toe clearance at setup before calling it a planted start. Neither this pair nor the [reverse step](../../motions/reverse-step-up.json) isolates height. The latter uses a 100 mm step, a different lead side and a different stepping sequence. Author and check a second height on the same path first.
 
 ### 8. Hand support
 
@@ -67,4 +69,4 @@ Hand spacing, foot spacing and ankle rotation also differ. The floor clip uses s
 
 A [knee-to-wall rock](../../motions/knee-to-wall-ankle-rock.json) needs a view of heel contact and the distance to the wall. A [seated ankle circle](../../motions/seated-ankle-cars.json) needs a toe path and a steady shin. For the wall hinge above, show the hip approaching its target. A second figure would reduce the space available for each detail.
 
-To reproduce the geometry checks, run `make build`, load each compiled GLB with Three.js and sample its animation at the named times. After updating world matrices, read Y for the pelvis and Z for the right shin and hindfoot origins. These are rig landmarks in meters. Inspect the skinned surface separately for actual contact. New illustrations and any claims about real people need their own review.
+To reproduce the geometry checks, run `make build`, load each compiled GLB with Three.js and sample its animation at the named times. After updating world matrices, read Y for the pelvis and Z for the right shin and all three coordinates for the right hindfoot origin. These are rig landmarks in meters. Inspect the skinned surface separately for actual contact. New illustrations and any claims about real people need their own review.
