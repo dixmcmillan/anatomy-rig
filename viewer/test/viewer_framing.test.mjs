@@ -717,6 +717,24 @@ test("both ankle comparison entries keep the same band slopes, ties and step in 
   }
 });
 
+test("a draft keeps its original build if the compiled clip fails to reload", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("bodyweight-squat");
+  assert.ok(viewer.setFigureBuild("legs"));
+  const draft = JSON.parse(fs.readFileSync(new URL("../../motions/bodyweight-squat.json", import.meta.url)));
+  viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+  const base = fs.readFileSync(new URL("base-figure.glb", assets));
+  viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+  await viewer.loadMotionDraft(draft);
+  assert.equal(viewer.getFigureBuild(), "original");
+  assert.deepEqual(viewer.getFigureBuilds(), ["original"]);
+  viewer.loader.loadAsync = async () => { throw new Error("offline"); };
+  await assert.rejects(viewer.exitDraftMode(), /offline/);
+  assert.deepEqual(viewer.getFigureBuilds(), ["original"]);
+  assert.equal(viewer.setFigureBuild("waist"), false);
+});
+
 test("figure builds preserve contact geometry and restore the exact neutral mesh", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

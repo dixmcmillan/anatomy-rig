@@ -2797,7 +2797,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   /** Verified builds for the current compiled clip. Comparisons, cutaways and drafts use the original. */
   public getFigureBuilds(): readonly FigureBuild[] {
-    return buildsFor(this.comparison || this.draftMotion || this.shoulder ? undefined : this.currentMotion?.id);
+    // A draft can have the same ID, even during a failed return to a compiled clip.
+    return buildsFor(this.action && !this.comparison && !this.shoulder ? this.currentMotion?.id : undefined);
   }
 
   public getFigureBuild(): FigureBuild {
