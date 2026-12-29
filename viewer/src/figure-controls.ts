@@ -1,3 +1,4 @@
+import type { FigureBuild } from "./figure-build";
 import { finishes, kits, tones, type FigureAppearance } from "./appearance";
 import type { MovementViewer } from "./viewer";
 
@@ -7,6 +8,21 @@ export function mountFigureControls(viewer: MovementViewer) {
   const finish = document.querySelector<HTMLSelectElement>("#figure-finish")!;
   const clothing = document.getElementById("training-options")!;
   const note = document.getElementById("figure-note")!;
+
+  const builds = document.getElementById("build-options")!;
+  const select = document.querySelector<HTMLSelectElement>("#figure-build")!;
+  const labels = { original: "Original", waist: "Fuller waist", legs: "Fuller legs" };
+  function refreshBuilds() {
+    const available = viewer.getFigureBuilds();
+    builds.hidden = available.length < 2;
+    select.replaceChildren(...available.map(id => new Option(labels[id], id)));
+    select.value = viewer.getFigureBuild();
+  }
+  panel.addEventListener("beforetoggle", refreshBuilds);
+  select.addEventListener("change", event => {
+    event.stopPropagation();
+    if (!viewer.setFigureBuild(select.value as FigureBuild)) refreshBuilds();
+  });
 
   for (const [key, label] of Object.entries(finishes)) finish.add(new Option(label, key));
 

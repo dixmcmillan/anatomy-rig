@@ -3461,6 +3461,8 @@ body.resizing-sidebar {
   font: 600 13px/1.45 system-ui, sans-serif;
   box-shadow: 0 12px 36px #0005;
 }
+#build-options { margin-bottom: 14px; }
+#build-options p { font-size: 12px; font-weight: 400; margin: 5px 0 0; }
 #figure-options select { display: block; width: 100%; margin-top: 6px; min-height: 38px; }
 #figure-options fieldset { padding: 0; border: 0; margin: 12px 0 0; }
 #figure-options legend { padding: 0; }
