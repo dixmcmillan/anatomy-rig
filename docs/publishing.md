@@ -192,8 +192,8 @@ With shared geometry, every motion GLB references the same adjacent
 file alongside the clips when mirroring them. The manifest's optional
 `shared_geometry` path lets players request the body alongside the first
 motion. Subsequent clips reuse the cached body. Packaging stops before upload
-if the clips do not share the exact base bytes or a buffer view crosses the
-split. An `--alias-only` retry copies the already published files and verifies
+if any mesh or skin data in a clip differs from the base figure. Clips may omit
+shapes they never use. An `--alias-only` retry copies the already published files and verifies
 the geometry digest automatically. Omit `--shared-geometry` on retries.
 
 Each prefix uploads the shared buffer first when present, then the GLBs and

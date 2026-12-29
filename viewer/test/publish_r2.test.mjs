@@ -556,9 +556,11 @@ test("rejects bloated manifest with dofs and missing referenced GLB", () => {
   }
 });
 
-function fixtureGlb(data, bufferViews) {
+function fixtureGlb(data, bufferViews, geometry = [0]) {
   const json = Buffer.from(JSON.stringify({
     asset: { version: "2.0" }, buffers: [{ byteLength: data.length }], bufferViews,
+    accessors: bufferViews.map((_, bufferView) => ({ bufferView })),
+    meshes: [{ primitives: [{ attributes: Object.fromEntries(geometry.map(i => ["A" + i, i])) }] }],
   }));
   const padded = Buffer.alloc(Math.ceil(json.length / 4) * 4, 0x20);
   json.copy(padded);
@@ -577,9 +579,11 @@ test("shared geometry publishes before clips, preserves buffer views and survive
   const dir = createSyntheticDistFixture();
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const body = { buffer: 0, byteLength: 4 };
-  const clip = fixtureGlb("bodyanim", [body, { ...body, byteOffset: 4 }]);
+  // The clip lacks the unused "drop" shape, so "skin" sits at another offset.
+  const clip = fixtureGlb("bodyskinanim", [body, { ...body, byteOffset: 4 }, { ...body, byteOffset: 8 }], [0, 1]);
   const glb = "motions/bodyweight-squat.glb";
-  fs.writeFileSync(path.join(dir, "base-figure.glb"), fixtureGlb("body", [body]));
+  fs.writeFileSync(path.join(dir, "base-figure.glb"), fixtureGlb("bodydropskin",
+    [body, { ...body, byteOffset: 4 }, { ...body, byteOffset: 8 }]));
   fs.writeFileSync(path.join(dir, glb), clip);
 
   const objects = new Map();
@@ -608,10 +612,10 @@ test("shared geometry publishes before clips, preserves buffer views and survive
   const end = 20 + packed.readUInt32LE(12);
   assert.equal(packed.readUInt32LE(8), packed.length);
   const json = JSON.parse(packed.toString("utf8", 20, end));
-  assert.deepEqual(json.buffers, [{ byteLength: 4 }, { byteLength: 4, uri: path.basename(shared_geometry) }]);
+  assert.deepEqual(json.buffers, [{ byteLength: 4 }, { byteLength: 12, uri: path.basename(shared_geometry) }]);
   const buffers = [packed.subarray(end + 8), objects.get("v1.0.0/" + shared_geometry)];
   assert.deepEqual(json.bufferViews.map(({ buffer, byteOffset = 0, byteLength }) =>
-    buffers[buffer].toString("utf8", byteOffset, byteOffset + byteLength)), ["body", "anim"]);
+    buffers[buffer].toString("utf8", byteOffset, byteOffset + byteLength)), ["body", "skin", "anim"]);
 
   const promote = parseArgs([...options, "--alias-only"]);
   await publishR2Assets(promote, deps);
@@ -619,7 +623,7 @@ test("shared geometry publishes before clips, preserves buffer views and survive
     const keys = [...objects.keys()].filter(key => key.startsWith(prefix));
     assert.equal(keys[0], prefix + shared_geometry);
     assert.equal(keys.at(-1), prefix + "motions/manifest.json");
-    assert.deepEqual(objects.get(prefix + shared_geometry), Buffer.from("body"));
+    assert.deepEqual(objects.get(prefix + shared_geometry), Buffer.from("bodydropskin"));
   }
   objects.set("v1.0.0/" + shared_geometry, Buffer.from("oops"));
   await assert.rejects(publishR2Assets(promote, deps), /digest mismatch/);
@@ -666,7 +670,7 @@ test("posters publish with their type, survive packing and promotion, and must b
   assert.equal(objects.has("latest/posters/bodyweight-squat.webp"), false);
 });
 
-test("shared geometry refuses mismatched or overlapping data before any remote operation", async (t) => {
+test("shared geometry refuses mismatched or out-of-range data before any remote operation", async (t) => {
   const dir = createSyntheticDistFixture();
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const options = parseArgs(["--shared-geometry", "--dist-dir", dir, "--bucket", "bucket"]);
@@ -676,6 +680,6 @@ test("shared geometry refuses mismatched or overlapping data before any remote o
   const deps = { execWrangler: () => assert.fail("must validate before upload") };
   fs.writeFileSync(glb, fixtureGlb("diffanim", [body]));
   await assert.rejects(publishR2Assets(options, deps), /Cannot share base geometry/);
-  fs.writeFileSync(glb, fixtureGlb("bodyanim", [{ ...body, byteLength: 8 }]));
-  await assert.rejects(publishR2Assets(options, deps), /Cannot split buffer view/);
+  fs.writeFileSync(glb, fixtureGlb("bodyanim", [{ ...body, byteLength: 12 }]));
+  await assert.rejects(publishR2Assets(options, deps), /Invalid buffer view/);
 });

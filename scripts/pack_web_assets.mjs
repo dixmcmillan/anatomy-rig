@@ -35,15 +35,30 @@ function writeGlb(file, json, bin) {
   fs.writeFileSync(file, Buffer.concat([header, text, padding, chunk, bin]));
 }
 
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+
+function viewBytes(view, bin, file) {
+  const start = view.byteOffset ?? 0;
+  const end = start + view.byteLength;
+  if (view.buffer !== 0 || !Number.isInteger(start) || start < 0 ||
+      !Number.isInteger(view.byteLength) || view.byteLength <= 0 || end > bin.length) {
+    throw new Error(`Invalid buffer view in ${file}`);
+  }
+  return bin.subarray(start, end);
+}
+
 /** Stage a validated publication in an empty directory. Keep the authoring
  * GLBs standalone, and keep all animation data bit-for-bit unchanged. */
 export function packWebAssets(bundle, dest) {
   const { manifest, assets } = bundle;
   const files = new Map(assets.map((asset) => [asset.relativePath, asset.localPath]));
-  const { bin: body } = readGlb(files.get(manifest.base_figure));
-  const hash = createHash("sha256").update(body).digest("hex");
-  const filename = `geometry-${hash}.bin`;
+  const { json: base, bin: body } = readGlb(files.get(manifest.base_figure));
+  const filename = `geometry-${sha256(body)}.bin`;
   const shared_geometry = `motions/${filename}`;
+  // Blender drops the shape keys a clip never uses, so a clip can carry only
+  // some of the base figure's views. Match each view by its bytes.
+  const shared = new Map(base.bufferViews.map((view) =>
+    [sha256(viewBytes(view, body, manifest.base_figure)), view.byteOffset ?? 0]));
   fs.mkdirSync(path.join(dest, "motions"));
   fs.writeFileSync(path.join(dest, shared_geometry), body);
   const posters = [...files.keys()].filter((rel) => rel.startsWith("posters/"));
@@ -53,26 +68,41 @@ export function packWebAssets(bundle, dest) {
   }
   for (const { glb } of manifest.motions) {
     const { json, bin } = readGlb(files.get(glb));
-    if (path.posix.dirname(glb) !== "motions" || bin.length <= body.length ||
-        !bin.subarray(0, body.length).equals(body)) {
+    // Views keep their order, so all accessor indices, including sparse morph
+    // targets and inverse bind matrices, stay intact.
+    const own = [];
+    let length = 0;
+    for (const view of json.bufferViews) {
+      const bytes = viewBytes(view, bin, glb);
+      const offset = shared.get(sha256(bytes));
+      if (offset !== undefined) {
+        view.buffer = 1;
+        view.byteOffset = offset;
+        continue;
+      }
+      view.byteOffset = length;
+      const padding = Buffer.alloc((4 - bytes.length % 4) % 4);
+      own.push(bytes, padding);
+      length += bytes.length + padding.length;
+    }
+    // Mesh and skin data must come from the base figure, or the clip would
+    // silently carry its own copy of the body.
+    const views = (index) => {
+      const { bufferView, sparse } = json.accessors[index];
+      return [bufferView, sparse?.indices.bufferView, sparse?.values.bufferView];
+    };
+    const geometry = [
+      ...(json.meshes ?? []).flatMap((mesh) => mesh.primitives).flatMap((primitive) =>
+        [primitive.indices, ...[primitive.attributes, ...(primitive.targets ?? [])].flatMap(Object.values)]),
+      ...(json.skins ?? []).map((skin) => skin.inverseBindMatrices),
+    ].filter((index) => index !== undefined).flatMap(views).filter((index) => index !== undefined);
+    if (path.posix.dirname(glb) !== "motions" || !own.length || !geometry.length ||
+        geometry.some((index) => json.bufferViews[index].buffer !== 1)) {
       throw new Error(`Cannot share base geometry for ${glb}`);
     }
-    // GLB buffer zero remains the embedded animation. All accessor indices,
-    // including sparse morph targets and inverse bind matrices, stay intact.
-    for (const view of json.bufferViews) {
-      const start = view.byteOffset ?? 0;
-      const end = start + view.byteLength;
-      if (view.buffer !== 0 || !Number.isInteger(start) || start < 0 ||
-          !Number.isInteger(view.byteLength) || view.byteLength <= 0 || end > bin.length ||
-          (start < body.length && end > body.length)) {
-        throw new Error(`Cannot split buffer view in ${glb}`);
-      }
-      if (end <= body.length) view.buffer = 1;
-      else view.byteOffset = start - body.length;
-    }
-    json.buffers[0].byteLength -= body.length;
+    json.buffers[0].byteLength = length;
     json.buffers.push({ uri: filename, byteLength: body.length });
-    writeGlb(path.join(dest, glb), json, bin.subarray(body.length));
+    writeGlb(path.join(dest, glb), json, Buffer.concat(own));
   }
   fs.writeFileSync(path.join(dest, "motions/manifest.json"), JSON.stringify({ ...manifest, shared_geometry }));
 }
