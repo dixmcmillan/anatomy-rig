@@ -1,0 +1,74 @@
+# Audit compiled movement
+
+The [reviewed findings](../../docs/motion-audit/README.md) are a snapshot. Use Node 24 and Python 3. Run the following from the repository root to inspect another export. A flag requests inspection. A clean result covers only the contacts and times measured.
+
+## Run
+
+```sh
+# Source inventory only, without Blender, viewer dependencies or any GLBs
+node scripts/audit/run.mjs --inventory
+
+# For geometry use the same revision for motions, compiler, rig and viewer.
+# Start with a fresh export or substitute an existing matching make build.
+make build
+npm --prefix viewer ci
+make viewer-lib
+node --test scripts/audit/audit.test.mjs
+node scripts/audit/run.mjs
+
+# Optional playback evidence
+(cd viewer && npx playwright install chromium)
+node scripts/audit/evidence.mjs
+```
+
+For a smaller check append exact IDs, for example `node scripts/audit/run.mjs push-up pull-up`. This replaces the aggregate files with the selected subset. Run without IDs for the complete library. The scanner starts two Node processes by default and recycles them after twelve clips each. Set `AUDIT_JOBS=1` for less concurrency or up to 4 on a larger machine. A missing clip, different schema, changed runtime manifest or mismatched duration fails the run. A change to joint angles alone can leave the slim manifest unchanged. Rebuild after source edits.
+
+On a memory-limited machine, a slower equivalent in a clean checkout is `make validate build-rig`, then for each input invoke the compiler with `--only` so Blender exits between clips. Keep existing exports out of the output directory when doing this.
+
+```sh
+set -e
+for source in motions/*.json; do
+  id=$(basename "$source" .json)
+  blender -t 2 --background --python-exit-code 1 --python scripts/compile_motion.py -- \
+    --rig dist/base-figure.blend --schema schemas/rig-schema.json \
+    --motions-dir motions --out-dir dist/motions --only "$id"
+done
+make sync-viewer-assets
+```
+
+For the historical controls, use the GLBs built at `633adc6` or `9dc46d3` with the audit scripts and run `AUDIT_BASELINE=1 node --test scripts/audit/audit.test.mjs`. Only this opt-in check expects the defects in #219 and #220. The ordinary tests check the repaired seat in #115, pin overrides, roll versus slip, timing, box geometry and alignment with Three.js.
+
+## Read the output
+
+All output stays under `dist/audit/`. A full rerun replaces the CSVs, summary and per-motion traces. Only selected evidence and the reviewed snapshot belong in Git.
+
+| File | Contents |
+| --- | --- |
+| `inventory.csv` | Compact source review, one row per motion. Merge adjacent identical phase labels or support sets. `?` means unclear, `-` means a release and `+` an acquisition somewhere in the interval. |
+| `phases.csv` | One row per source key with bounds in seconds, including the terminal key. Full floor and surface plants, acquires and releases, partial surface and self contacts at the key, equipment and uncertainty. Surface fields use effector / object / contact / weight. |
+| `coverage.csv` | Per clip, measured classes, flagged classes, unsupported equipment checks, unclear interval count, observed floor contact windows and GLB SHA-256. A window means a group's lowest vertex stayed within ±6 mm. No force or load is inferred. |
+| `flags.csv` | Individual threshold excursions sorted by class and magnitude, with first and last sample, peak, phase, contact context, units and a viewer query. The phase at the peak follows the authored start time. |
+| `candidates.csv` | Strongest excursion for each flagged motion and class, sorted by class and magnitude. Inspect the full flags for the opposite side, recurrences or smaller events. |
+| `summary.json` | Distinct clip counts per class. The export fingerprint hashes one line per clip in source filename order, formatted as ID, space, GLB SHA-256 and LF. |
+| `<id>.json` | Key intervals, per-contact peaks, events, equipment coverage and full signed heights. Read `trace` using `columns`, with seconds first and millimetres above the floor thereafter. |
+| `*.jpg`, `*-views.json` | Selected, time-matched 360 × 400 viewer captures and the exact queries to replay them. Pass a sheet name to the evidence command to render just that sheet. |
+
+Start the viewer with `npm --prefix viewer run dev` after syncing the assets. Append a query from the output to the viewer origin, turn highlights off and scrub before and after the indicated time. Camera presets refit the viewport. The six-number views specify position and target, in that order. The capture script uses the built library offline in Playwright Chromium. It advances the animation clock at half speed through the middle time of each triplet, verifies progress, scrubs backwards and renders the exact poses.
+
+## Interpretation and limits
+
+The inventory resolves each per-key array over the motion default, including an explicit empty array. A name present at both ends is a candidate plant. A changed pin is a release or acquisition. Surface distances require full weight at both ends. Changing offsets, partial constraints and no named support warrant manual review. Without floor or surface pins the stance modes provide candidate feet or palms. The generic floor mode specifies the lowest point only. Hints from tags and names help choose a view and never enter a measurement. Self pins, offsets and other metadata remain available for interpreting contact.
+
+The scan reads the first compiled animation, including its true end before wrapping, at baked frames, half frames and authored times. For a duration rounded off the frame grid the final sample is at the declared end. Motion deltas use only the regular grid. The default body uses all position morphs and skin weights in world space. Vertex labels follow the first exported skin influence. The seat includes pelvis and proximal thighs. The shin group includes patella and distal thigh. Elbow includes forearm and distal upper arm. Hands and feet include digits. A nearby finger, knee or thigh can therefore mask loss of the particular contact intended.
+
+| Class | Review condition |
+| --- | --- |
+| floor, hover, support | Any group's low point >4 mm below world Y = 0, whole figure >30 mm up during floor mode, a named ground plant or an unsupported scene without apparatus, or a planted group's low point >20 mm up. Flight and deliberate lifts need context. |
+| slide | The least-travelled of at least three identical vertices that remain within ±6 mm moves >25 mm horizontally after at least 150 ms of plant. Reset on release or turnover. A fixed pivot suppresses a flag. Individual heel pins and sliding along apparatus are outside this test. |
+| jump, velocity, seam | Any skin vertex moves >100 mm in a half frame, changes velocity by >2,000 mm/s between half steps, or ends a looping clip >20 mm from its start. Fast drills can cross the speed thresholds. A pose-continuous loop can still change speed. |
+| body | More than eight hand vertices inside a foot, shin, trunk or head, or foot vertices inside the opposite foot. The nearest triangle on each side along world X must face outwards with >1 mm clearance. Only triangles wholly in the target group count. Seams, folds and open boundaries make this a proxy. Counts measure neither penetration depth nor unique anatomical points. |
+| box, surface, equipmentFloor | Skin >12 mm inside an unscaled oriented box, a named support >20 mm from the nearest box of the assigned object, or a rendered equipment vertex >5 mm below the floor. Frames and legs of a bench count too. A nearby side can mask a missing top contact. |
+| shaft, grip, axial, barTravel | A non-hand vertex >5 mm inside a modelled barbell shaft, landmine shaft or suspension strap. For supported grips, >12 mm clearance from the nearest hand skin to the handle capsule, kettlebell tube or band tip. Also check >25 mm palm travel along a straight moving grip or in world space at a fixed pull-up bar. Rounded cylinder ends and a single touching finger can hide poor grasps. |
+| strap, attachment | Suspension strap length differs from its initial length by >50 mm, or the nearest sampled slider or wrap point is >30 mm from its assigned foot, shin or proximal thigh group. Up to 48 vertices per component are compared with the skin. Slack, tension, wrapping and pressure are unknown. |
+
+Equipment transforms come from the viewer's prop builders and updates on the baked skeleton. The adapter bypasses WebGL for measurements and depends on internal viewer methods. It does not simulate an examiner, clothing, alternate builds, camera occlusion, friction or joint forces. Curved surfaces outside the listed approximations, contact between props, unlisted body pairs, mid-triangle crossings and sub-sample events can escape detection. Verify a suspected defect in playback before changing a pose.
