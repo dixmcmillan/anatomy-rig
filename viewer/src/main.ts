@@ -1532,7 +1532,8 @@ async function init(): Promise<void> {
     const pair = comparison.active;
     let phase = state.phaseLabel;
     if (pair && !pair.clip) phase += " · Illustrated variation";
-    if (pair?.clip && state.comparison) phase = `A · ${phase}  /  B · ${state.comparison.phaseLabel}`;
+    if (pair?.limit) phase = "Hypothetical · A " + phase;
+    else if (pair?.clip && state.comparison) phase = `A · ${phase}  /  B · ${state.comparison.phaseLabel}`;
     if (pair?.profile && state.comparison && toggleAuto.checked &&
         (state.primaryMuscles.length || state.secondaryMuscles.length)) {
       phase += " · Muscle colors follow A";

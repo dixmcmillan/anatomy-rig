@@ -22,13 +22,13 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
   function close() {
     if (!active) return;
     ++request;
+    toggle.textContent = active.limit ? "What if?" : "Compare";
     active = undefined;
     viewer.clearComparison();
     refreshProps();
     labels.hidden = host.hidden = jump.hidden = lines.hidden = true;
     toggle.setAttribute("aria-expanded", "false");
     toggle.removeAttribute("aria-label");
-    toggle.textContent = "Compare";
   }
 
   async function open(keepView = false) {
@@ -94,7 +94,9 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     close,
     loaded(id: string, compare = false, keepView = false) {
       close();
-      toggle.hidden = !comparisonFor(id);
+      const pair = comparisonFor(id);
+      toggle.hidden = !pair;
+      toggle.textContent = pair?.limit ? "What if?" : "Compare";
       if (compare && !toggle.hidden) void open(keepView);
     },
   };

@@ -103,3 +103,28 @@ test("lower-body pairs match the actual pause boundaries and return in either di
     }
   }
 });
+
+test("hypothetical stops stay on the source excursion and retrace it around the hold", () => {
+  for (const id of ["mini-squat", "knee-to-wall-ankle-rock", "wall-reach-hip-hinge"]) {
+    const doc = motion(id);
+    const { clip, limit, moment, timeAt } = comparisonFor(id);
+    assert.ok(limit);
+    assert.equal(clip, id);
+    const arrival = doc.keyframes[1].t;
+    const departure = id === "mini-squat" ? arrival : doc.keyframes[2].t;
+    const reset = doc.keyframes.find(k => k.label === "Reset")?.t ?? doc.duration_s;
+    assert.equal(moment, arrival);
+    assert.equal(timeAt(arrival), arrival / 2);
+    assert.equal(timeAt((arrival + departure) / 2), arrival / 2);
+    assert.equal(timeAt(departure), arrival / 2);
+    assert.equal(timeAt(doc.duration_s), 0);
+    let previous = -1;
+    for (let step = 0; step <= 32; step++) {
+      const outward = timeAt(arrival * step / 32);
+      const returning = timeAt(reset - (reset - departure) * step / 32);
+      assert.ok(outward > previous && outward <= arrival / 2);
+      assert.ok(Math.abs(outward - returning) < 1e-9);
+      previous = outward;
+    }
+  }
+});

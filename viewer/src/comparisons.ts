@@ -1,3 +1,4 @@
+import { travelLimits } from "./travel-limits";
 import type { MotionDocument } from "./solver";
 
 export interface Comparison {
@@ -6,6 +7,7 @@ export interface Comparison {
   cue: string;
   moment: number;
   profile?: { lines: [string, string][]; focus?: string[] };
+  limit?: boolean;
   jump: string;
   // Omit the second clip for an illustrative variation of the first.
   clip?: string;
@@ -112,7 +114,7 @@ pair(
 );
 
 export function comparisonFor(id: string) {
-  return comparisons.get(id);
+  return comparisons.get(id) ?? travelLimits.get(id);
 }
 
 /** Shift part of the overhead lift to the trunk, leaving setup and stance unchanged. */
