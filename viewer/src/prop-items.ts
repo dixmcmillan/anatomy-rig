@@ -28,20 +28,23 @@ export function propItems(motion: MotionEntry) {
     const mate = side && side[1] + opposite[side[2] as keyof typeof opposite];
     if (side && supports.some(other => other.kind === kind && other.id === mate)) {
       const key = "pair:" + kind + ":" + side[1];
-      return items.get(key) ?? add(key, title(kind) + "s");
+      return items.get(key) ?? add(key, title(kind) + (kind === "box" || kind === "bench" ? "es" : "s"));
     }
     const named = supports.some(other => other.kind === kind && other.id !== id);
-    return add("apparatus:" + id, title(named || id === "knee_pad" ? id : kind));
+    const label = named && id !== kind ? title(id) + " (" + title(kind) + ")" : title(id === "knee_pad" ? id : kind);
+    return add("apparatus:" + id, label);
   });
   const accessories = (motion.accessories ?? []).map(({ kind, attach }) => {
     const pairedKind = ["dumbbell", "indian_club", "yoga_block"].includes(kind);
     const pair = (attach === "both_hands" && pairedKind) ||
       attach === "both_feet" || attach === "both_heels";
-    const separateHands = attach === "hand_L" || attach === "hand_R";
-    if (separateHands && pairedKind &&
-        motion.accessories?.some(a => a.kind === kind && a.attach === (attach === "hand_L" ? "hand_R" : "hand_L"))) {
-      const key = "accessory:" + kind + ":pair";
-      return items.get(key) ?? add(key, title(kind) + "s");
+    const side = attach.match(/^(hand|ankle|foot|heel)_([LR])$/);
+    if (side) {
+      const mate = side[1] + (side[2] === "L" ? "_R" : "_L");
+      if (motion.accessories?.some(a => a.kind === kind && a.attach === mate)) {
+        const key = "accessory:" + kind + ":" + side[1] + ":pair";
+        return items.get(key) ?? add(key, title(kind) + "s");
+      }
     }
     const key = "accessory:" + kind + ":" + attach;
     const repeated = motion.accessories?.some(a => a.kind === kind && a.attach !== attach);

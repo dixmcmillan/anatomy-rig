@@ -215,11 +215,23 @@ test("one prop can stay visible after hiding all, then a different motion starts
   assert.deepEqual(visible(), [true, true]);
   assert.throws(() => viewer.setPropVisible(band.id, false), /Unknown prop/);
   const props = viewer.getProps();
-  assert.deepEqual(props.map(p => p.label), ["Bench", "Armrest", "Dumbbells"]);
+  assert.deepEqual(props.map(p => p.label), ["Bench", "Armrest (Bench)", "Dumbbells"]);
   viewer.setPropVisible(props[2].id, false);
   assert.deepEqual(visible(), [false, false]);
   viewer.setPropVisible(props[1].id, false);
   assert.deepEqual(viewer.apparatusGroup.children.map(g => g.visible), [true, false]);
+});
+
+test("separate boxes name their kind and matching handheld weights share a toggle", async () => {
+  const viewer = floorMotion();
+  const entry = viewer.manifest.motions[0];
+  entry.apparatus = ["low", "high", "box_l", "box_r"].map(id => ({ id, kind: "box" }));
+  entry.accessories = ["hand_L", "hand_R"].map(attach => ({ kind: "kettlebell", attach }));
+  await viewer.loadMotion("floor");
+  const props = viewer.getProps();
+  assert.deepEqual(props.map(p => p.label), ["Low (Box)", "High (Box)", "Boxes", "Kettlebells"]);
+  viewer.setPropVisible(props[3].id, false);
+  assert.deepEqual(viewer.accessoryGroup.children.map(o => o.visible), [false, false]);
 });
 
 test("paired supports share a control and keep a separate anchor", async () => {
@@ -227,7 +239,7 @@ test("paired supports share a control and keep a separate anchor", async () => {
   viewer.manifest.motions[0].apparatus = ["anchor", "left", "right"].map(id => ({ id, kind: "pole" }));
   await viewer.loadMotion("floor");
   const props = viewer.getProps();
-  assert.deepEqual(props.map(p => p.label), ["Anchor", "Poles"]);
+  assert.deepEqual(props.map(p => p.label), ["Anchor (Pole)", "Poles"]);
   viewer.setPropVisible(props[1].id, false);
   assert.deepEqual(viewer.apparatusGroup.children.map(g => g.visible), [true, false, false]);
 });
