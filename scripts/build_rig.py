@@ -225,7 +225,6 @@ def build_figure_mesh(
         weights = {source_bones[idx]: wt for idx, wt in weights_data[vi]}
         point = Vector(co)
         refine_shoulder(point, weights)
-        refine_landmarks(point)
         v = bm.verts.new(point)
         bw_map = {name: wt for name, wt in weights.items() if wt > 0.0}
         assert 1 <= len(bw_map) <= 4, f"Vertex {vi} has {len(bw_map)} weights (expected 1..4)"
@@ -264,6 +263,11 @@ def build_figure_mesh(
         size=1024,
     )
 
+    # The zone classifier reads positions. Bake against the original surface
+    # so local relief cannot move a muscle boundary on the shared UV map.
+    for vertex in bm.verts:
+        refine_landmarks(vertex.co)
+    bm.normal_update()
     bm.to_mesh(mesh)
     bm.free()
 

@@ -28,7 +28,7 @@ All armature bones use `QUATERNION` rotation mode with deterministic anterior `-
 
 `refine_landmarks` in [build_rig.py](../scripts/build_rig.py) shapes shallow relief on the existing 1.75 m mesh in its bind pose. It defines the knuckles and backs of the hands, hollows above the clavicles, sides of the neck, pelvic crests, hip and knee folds, ankles and insteps. Coordinates refer to this specific neutral source. Recheck them before replacing the source mesh.
 
-The adjustments occur before corrective shapes are built. They keep vertex indices, weights and UVs, and taper away from the soles and fingertips. The viewer uses a side key and softer ambient light to reveal curvature when highlights are off. Check both palettes with the hand grip and pinch, a heel drop, a squat, the loaded press and the shoulder demonstrations. Check compiled contacts separately from floor shadows.
+Bake the muscle mask before adding relief because zone classification uses vertex positions. Build corrective shapes on the refined surface. They keep vertex indices, weights and UVs, and taper away from the soles and fingertips. The viewer uses a side key and softer ambient light to reveal curvature when highlights are off. Check both palettes with the hand grip and pinch, a heel drop, a squat, the loaded press and the shoulder demonstrations. Check compiled contacts separately from floor shadows.
 
 ## Shoulder deformation
 
