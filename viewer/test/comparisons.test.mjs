@@ -128,3 +128,35 @@ test("hypothetical stops stay on the source excursion and retrace it around the 
     }
   }
 });
+
+test("the shorter reaches change knee travel, wall clearance and depth while the feet stay put", {
+  skip: !existsSync(base) && "run make build to generate the base figure",
+}, async () => {
+  const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+  const solver = new RigSolver(read("schemas/rig-schema.json"), scene);
+  const point = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+  for (const id of ["mini-squat", "knee-to-wall-ankle-rock", "wall-reach-hip-hinge"]) {
+    const doc = motion(id), anchors = solver.captureAnchors(doc);
+    const { moment, timeAt } = comparisonFor(id);
+    function sample(t) {
+      solver.applyMotionAt(doc, anchors, t);
+      return {
+        pelvis: point("pelvis"), knee: point("shin_R"), foot: point("hindfoot_R"),
+        hand: point("hand_R"), rear: point("hindfoot_L"),
+      };
+    }
+    const a = sample(moment), b = sample(timeAt(moment));
+    assert.ok(a.foot.distanceTo(b.foot) < 0.003, id);
+    if (id === "knee-to-wall-ankle-rock") {
+      assert.ok(a.hand.distanceTo(b.hand) < 0.003);
+      assert.ok(a.knee.z > b.knee.z + 0.04);
+    } else {
+      assert.ok(a.rear.distanceTo(b.rear) < 0.003, id);
+      if (id === "wall-reach-hip-hinge") assert.ok(a.pelvis.z < b.pelvis.z - 0.06);
+      else {
+        assert.ok(a.pelvis.y < b.pelvis.y - 0.02);
+        assert.ok(a.knee.z > b.knee.z + 0.025);
+      }
+    }
+  }
+});

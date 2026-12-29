@@ -64,7 +64,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     } catch {
       if (seq !== request) return;
       close();
-      warn("Could not load the comparison. Try Compare again.");
+      warn("Could not load the comparison. Try again.");
     }
   }
 
