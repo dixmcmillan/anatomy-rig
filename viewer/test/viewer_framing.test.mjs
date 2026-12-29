@@ -671,6 +671,52 @@ test("lower-body paths travel relative to the named steady reference", {
   }
 });
 
+test("both ankle comparison entries keep the same band slopes, ties and step in view", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const floor = await loadEquipmentMotion("banded-ankle-dorsiflexion-mobilization");
+  const raised = await loadEquipmentMotion("elevated-foot-banded-ankle-rock");
+  for (const viewer of [floor, raised]) {
+    viewer.container.clientWidth = 160;
+    viewer.container.clientHeight = 344;
+    viewer.handleResize();
+    viewer.seek(2.75);
+    viewer.currentRoot.updateMatrixWorld(true);
+    viewer.apparatusGroup.updateMatrixWorld(true);
+  }
+  for (const preset of ["side_right", "three_quarter"]) {
+    let previous;
+    for (const first of [floor, raised]) {
+      first.comparison = { other: first === floor ? raised : floor, timeAt: t => t };
+      first.setCameraPreset(preset, true);
+      first.camera.updateMatrixWorld();
+      if (previous) assert.ok(previous.distanceTo(first.camera.position) < 1e-5, preset);
+      previous = first.camera.position.clone();
+      const project = p => {
+        p.project(first.camera);
+        assert.ok(Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && Math.abs(p.z) < 1, preset);
+        return p;
+      };
+      const slopes = [floor, raised].map(viewer => {
+        const pole = viewer.currentMotion.apparatus.find(a => a.kind === "pole");
+        const [x, y, z] = pole.position_m;
+        const tie = project(new THREE.Vector3(x, z + pole.size_m[2] - 0.024, -y));
+        const ankle = project(viewer.currentRoot.getObjectByName("hindfoot_R").getWorldPosition(new THREE.Vector3()));
+        return (ankle.y - tie.y) / (ankle.x - tie.x);
+      });
+      assert.ok(slopes[0] > 0 && slopes[1] > slopes[0], preset + " slopes " + slopes);
+      const step = raised.apparatusGroup.children[1];
+      step.traverseVisible(object => {
+        if (!object.isMesh) return;
+        for (let i = 0; i < object.geometry.attributes.position.count; i++) {
+          project(object.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(object.matrixWorld));
+        }
+      });
+      first.comparison = null;
+    }
+  }
+});
+
 test("both gaze views keep the marker clear and the pupils readable after a workspace resize", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

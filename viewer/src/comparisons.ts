@@ -106,7 +106,7 @@ pair(
   ["elevated-foot-banded-ankle-rock", "On step", rock],
   {
     jump: "See band",
-    cue: "Trace each band back to its pole. The raised foot gives a steeper line. Tie height and rear support also change. The arrows show direction only.",
+    cue: "In profile, the band on the step slopes more. Tie height, rear support and trunk lean also differ. Arrows show direction only.",
     profile: { lines: [["shin_R", "hindfoot_R"]] },
   },
 );

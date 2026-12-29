@@ -17,7 +17,7 @@ In **View**, open **Shoulder CAR**, choose **Compare** below the figure, then **
 | Hip-led squat or bodyweight squat | See bottom, 2.6 or 1.85 s | Shin and trunk angle at two different depths |
 | Banded ankle dorsiflexion mobilization or elevated-foot banded ankle rock | See band, 2.75 s | Direction from the ankle strap toward the pole |
 
-Drag or zoom either figure to move both cameras. **Lines** connects the same landmarks on each figure. For reaches, it shows the trunk and right upper arm. For wall slides, it joins the right elbow and wrist. The lines remain visible through the surface. Choose **Right Side** to return from a close-up. For the banded ankle pair this fits the working legs, steps and anchors. Use **3/4 View** for the full setup.
+Drag or zoom either figure to move both cameras. **Lines** connects the same landmarks on each figure. For reaches, it shows the trunk and right upper arm. For wall slides, it joins the right elbow and wrist. The lines remain visible through the surface. Choose **Right Side** to return from a close-up. For the banded ankle pair this fits the working legs, steps and anchors. Use **3/4 View** for the full setup from behind. Return to **Right Side** to compare slopes.
 
 **A** is the selected movement. Play, speed, phase loops and the scrubber follow its timeline. The captions show each clip’s current phase when comparing two library movements. Try looping **Pause** on Forearm Wall Slide. Its one-second pause spans the other clip’s 3.5 seconds of lifting away, holding and returning. Both slides take 2.5 seconds up and 2.5 seconds down. The palm and forearm slides both take six seconds and retain their own timing through the top.
 
@@ -33,7 +33,7 @@ Muscle colors follow A’s phase or your manual selection on both figures. They 
 
 Open either motion first. The [comparison study](research/comparison-candidates.md) records the phase events and why these pairs are useful.
 
-- **Heel drops.** The lines connect each right hip, knee and ankle. Check the near heel in each pane with Lines off. The step and descent times match. Both knee positions are legitimate choices.
+- **Heel drops.** The lines connect each right hip, knee and ankle. Check the near heel in each pane with Lines off. The step and descent times match. Both knee positions are legitimate choices. Hip bend, pelvis position and trunk lean change too.
 - **Squats.** The hip-led squat keeps the shins nearer vertical. That matters if vertical shins are the goal. The deeper squat also changes the arm reach and hip opening. The clips cannot isolate a single cause. Arrival, departure and finish match at 2.6, 3.5 and 6 seconds in the hip-led clip and 1.85, 2.3 and 4 in the bodyweight clip. Time between events scales separately.
 - **Ankle rocks.** A shared profile keeps both poles visible. The floor strap runs nearly level. The other drops toward its pole. The step, tie height, rear support and forward lean differ. The arrows illustrate direction only. Orbit to check depth and use See band to return to profile.
 

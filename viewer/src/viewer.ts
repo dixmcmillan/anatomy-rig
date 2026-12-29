@@ -2362,16 +2362,13 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       } else if (motion.tags.includes("knee-traction")) {
         pos = detail ? [-0.35, 0.16, 1] : [-0.55, 0.26, 1];
       } else if (motion.tags.includes("posterior-glide")) {
-        // A shared oblique can reverse the apparent slope of the floor band.
-        // Use both clips' sampled ankle-detail bounds, including the low ties,
-        // step and straps. A bone-only fit can leave the poles off screen.
-        if (detail && this.comparison?.other.currentMotion?.tags?.includes("posterior-glide")) {
-          return fitPreset({ pos: [-1, 0, 0], target: [0, 0, 0] },
-            camera, this.getFramingPoints(preset), this.controls.minDistance);
-        }
-        // Look from behind on the step so the far foot stays clear of the band.
-        pos = motion.tags.includes("elevated-foot")
-          ? [-1, 0.44, -0.52] : [-1, 0.4, 0.55];
+        // A front oblique can reverse the apparent slope of the floor band.
+        // From either entry, show the true side profile for detail and look
+        // from behind for the full setup so the far foot clears the straps.
+        const paired = this.comparison?.other.currentMotion?.tags?.includes("posterior-glide");
+        if (paired && detail) pos = [-1, 0, 0];
+        else if (paired || motion.tags.includes("elevated-foot")) pos = [-1, 0.44, -0.52];
+        else pos = [-1, 0.4, 0.55];
       } else if (detail) {
         const weighted = motion.accessories?.some(a => a.kind === "ankle_weight");
         pos = weighted ? [-0.15, 0.18, 1] : [-1, 0.72, 0.34];
@@ -2817,10 +2814,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public setPropVisible(id: string, visible: boolean): void {
     const item = this.props?.items.get(id);
     const other = this.comparison?.other;
-    const shared = other?.props?.items.has(id);
-    if (!item && !shared) throw new Error("Unknown prop: " + id);
+    const otherItem = other?.props?.items.get(id);
+    if (!item && !otherItem) throw new Error("Unknown prop: " + id);
     if (typeof visible !== "boolean") throw new Error("Expected a visibility flag");
-    if (shared) other?.setPropVisible(id, visible);
+    if (!item && otherItem?.visible === visible) return;
+    if (otherItem) other?.setPropVisible(id, visible);
     if (!item) {
       if (this.activePreset) this.setCameraPreset(this.activePreset, true);
       return;

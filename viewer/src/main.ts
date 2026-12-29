@@ -1531,7 +1531,10 @@ async function init(): Promise<void> {
     let phase = state.phaseLabel;
     if (pair && !pair.clip) phase += " · Illustrated variation";
     if (pair?.clip && state.comparison) phase = `A · ${phase}  /  B · ${state.comparison.phaseLabel}`;
-    if (pair?.profile && state.comparison) phase += " · Colors follow A";
+    if (pair?.profile && state.comparison && toggleAuto.checked &&
+        (state.primaryMuscles.length || state.secondaryMuscles.length)) {
+      phase += " · Muscle colors follow A";
+    }
     const cue = pair?.cue ?? state.cue;
     if (cuePhase.textContent !== phase || cueText.textContent !== cue) {
       cuePhase.textContent = phase;
