@@ -1,4 +1,5 @@
 import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
+import { MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
 import { GazeOverlay } from "./gaze.js";
 import { Examiner, examinerAt } from "./examiner.js";
@@ -269,6 +270,8 @@ export class MovementViewer {
   private assetBaseUrl = "/assets";
   private currentMotion: MotionEntry | null = null;
   private shoulder: ShoulderCutaway | null = null;
+  private guides: MotionGuides | null = null;
+  private guideLayers: MotionGuideLayers | null = null;
   private shoulderRequest = 0;
   private shoulderSide = { value: 0 };
   private shoulderFocus = { value: false };
@@ -1000,6 +1003,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     this.currentMotion = entry;
+    this.refreshMotionGuides();
     this.prepareExaminer();
     this.prepareSledTrack();
     if (this.mixer) {
@@ -1044,6 +1048,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.loopRange = null;
     this.draftAnchors = this.solver.captureAnchors(motion);
     this.currentMotion = this.toDraftEntry(motion);
+    this.refreshMotionGuides();
     this.prepareExaminer();
     this.prepareSledTrack();
     this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors, this.draftTime);
@@ -1090,6 +1095,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (needAnchors) {
       this.draftAnchors = this.solver.captureAnchors(motion);
     }
+    this.refreshMotionGuides();
     this.prepareExaminer();
     this.prepareSledTrack();
     this.lastDiagnostics = this.solver.applyMotionAt(motion, this.draftAnchors!, this.draftTime);
@@ -2063,6 +2069,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateProps(): void {
+    this.guides?.update(this.getCurrentPlaybackTime());
     if (this.shoulder) {
       this.shoulder.update();
       if (this.shoulderTarget) {
@@ -2554,6 +2561,48 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.motionVersion.set(entry.id, Date.now());
   }
 
+  /** Display the current demonstration's guides. Unsupported motions clear the layers. */
+  public setMotionGuides(layers: MotionGuideLayers | null): void {
+    this.guideLayers = layers;
+    if (layers && this.guides) {
+      this.guides.show(layers);
+      this.guides.update(this.getCurrentPlaybackTime());
+    } else {
+      this.refreshMotionGuides();
+    }
+  }
+
+  /** Fit the whole path and steady landmark from the current viewing direction. */
+  public frameMotionGuides(): void {
+    if (!this.guides) return;
+    const pos = this.camera.position.clone().sub(this.controls.target).toArray();
+    const { position, target } = fitPreset({ pos, target: [0, 0, 0] },
+      this.camera, this.guides.framingPoints(), this.controls.minDistance);
+    this.restoreCameraView({ preset: null, position: position.toArray(), target: target.toArray() }, true);
+  }
+
+  private refreshMotionGuides(): void {
+    this.guides?.dispose();
+    this.guides = null;
+    if (!this.guideLayers) return;
+    const motion = this.currentMotion;
+    const guide = motion && motionGuideFor(motion.id);
+    if (!motion || !guide || !this.currentRoot) {
+      this.guideLayers = null;
+      return;
+    }
+    const time = this.getCurrentPlaybackTime();
+    try {
+      this.guides = new MotionGuides(this.currentRoot, guide, motion.duration_s, t => this.applyFigurePose(t));
+    } finally {
+      this.applyFigurePose(time);
+      this.currentRoot.updateMatrixWorld(true);
+    }
+    this.guides.show(this.guideLayers);
+    this.guides.update(time);
+    this.scene.add(this.guides);
+  }
+
   /** Reveal one shoulder at the current playhead. Passing null restores the surface and camera. */
   public async setShoulderCutaway(view: ShoulderView | null): Promise<void> {
     const request = ++this.shoulderRequest;
@@ -2905,16 +2954,20 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return { phase, primary, secondary };
   }
 
+  private applyFigurePose(time: number): void {
+    if (this.solver && this.draftMotion && this.draftAnchors) {
+      this.draftTime = time;
+      this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, time);
+    } else if (this.action && this.mixer) {
+      this.action.time = time;
+      this.mixer.update(0);
+    }
+  }
+
   private applyPoseSilent(timeSeconds: number, updateHighlights = true): void {
     if (!this.currentMotion) return;
     const clamped = Math.max(0, Math.min(this.currentMotion.duration_s, timeSeconds));
-    if (this.solver && this.draftMotion && this.draftAnchors) {
-      this.draftTime = clamped;
-      this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, this.draftTime);
-    } else if (this.action && this.mixer) {
-      this.action.time = clamped;
-      this.mixer.update(0);
-    }
+    this.applyFigurePose(clamped);
     if (updateHighlights) {
       const { primary, secondary } = this.resolveHighlightsAt(clamped);
       this.applyMuscleHighlights(primary, secondary);
@@ -3134,7 +3187,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
     this.controls.update();
     // A fitted wrist-to-anchor view can be centred above standing height.
-    const overhead = this.currentMotion?.tags?.includes("wrist-cuff");
+    const overhead = this.guides || this.currentMotion?.tags?.includes("wrist-cuff");
     const clampedTargetY = THREE.MathUtils.clamp(this.controls.target.y, 0.05, overhead ? 2.5 : 1.75);
     if (clampedTargetY !== this.controls.target.y) {
       this.camera.position.y += clampedTargetY - this.controls.target.y;
@@ -3165,6 +3218,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.resizeObserver.disconnect();
     this.frameListeners.clear();
     this.controls.dispose();
+    this.guides?.dispose();
     this.shoulder?.dispose();
     if (this.currentRoot) {
       this.disposeObjectSubtree(this.currentRoot);

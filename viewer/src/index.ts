@@ -1,4 +1,5 @@
 export type { ShoulderStructure, ShoulderView } from "./shoulder.js";
+export { motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
 
 export {
   MovementViewer,

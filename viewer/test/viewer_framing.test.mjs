@@ -160,10 +160,81 @@ test("visible props contribute to the fit and hidden props and floor scenery do 
   assert.ok(Math.abs(viewer.controls.getDistance() - withProp) < 1e-6);
 });
 
+test("motion guides freeze setup, follow the actual pose and rewind without playback history", async () => {
+  const viewer = floorMotion();
+  const { scene, animations } = await viewer.loader.loadAsync();
+  scene.name = "AnatomyFigure";
+  const wrist = new THREE.Bone();
+  wrist.name = "hand_R";
+  scene.getObjectByName("pelvis").add(wrist);
+  const ribs = new THREE.Bone();
+  ribs.name = "spine_thoracic_mid";
+  scene.add(ribs);
+  // Deliberately move the reference away from the intended steady position.
+  animations[0].tracks.push(new THREE.VectorKeyframeTrack("spine_thoracic_mid.position", [0, 2], [0, 1, 0, 0.1, 1, 0]));
+  viewer.manifest.motions.push({ ...viewer.manifest.motions[0], id: "shoulder-car" });
+  await viewer.loadMotion("shoulder-car");
+  const start = scene.getVertexPosition(0, new THREE.Vector3());
+  viewer.seek(0.73);
+  const view = cameraState(viewer);
+  const layers = { path: true, steady: true, start: true };
+  viewer.setMotionGuides(layers);
+  assert.deepEqual(cameraState(viewer), view);
+  assert.equal(viewer.action.time, 0.73);
+  assert.ok(viewer.action.paused);
+  const g = viewer.guides;
+  const trailEnd = () => new THREE.Vector3().fromBufferAttribute(
+    g.trail.geometry.attributes.instanceEnd, g.trail.geometry.instanceCount - 1);
+  const end = trailEnd();
+  for (const t of [1.6, 2, 0.73]) {
+    viewer.seek(t);
+    assert.ok(g.cursor.position.distanceTo(wrist.getWorldPosition(new THREE.Vector3())) < 1e-6);
+    assert.ok(trailEnd().distanceTo(g.cursor.position) < 1e-6);
+    assert.ok(g.anchor.position.equals(new THREE.Vector3(0, 1, 0)));
+    assert.ok(g.referencePoint.position.equals(ribs.position));
+    assert.ok(g.start.getVertexPosition(0, new THREE.Vector3()).distanceTo(start) < 1e-6);
+  }
+  assert.deepEqual(trailEnd(), end);
+  viewer.seek(0);
+  assert.equal(g.trail.geometry.instanceCount, 0);
+  viewer.setMotionGuides({ ...layers, path: false, start: false });
+  assert.ok(!g.path.visible && !g.start.visible && g.steady.visible);
+  await viewer.loadMotion("floor");
+  assert.equal(g.parent, null);
+  assert.equal(viewer.guides, null);
+});
+
 // CI can run the synthetic cases without Blender. Also check the public clips
 // when make build has generated them locally.
 const assets = new URL("../../dist/", import.meta.url);
 const manifestPath = new URL("motions/manifest.json", assets);
+
+test("an edited overhead turn redraws the path at the same time and keeps the elbow reference", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const draft = JSON.parse(fs.readFileSync(new URL("../motions/overhead-shoulder-axial-rotation.json", assets)));
+  const data = fs.readFileSync(new URL("base-figure.glb", assets));
+  const viewer = makeViewer(draft, await new GLTFLoader().parseAsync(Uint8Array.from(data).buffer, ""));
+  viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+  await viewer.loadMotionDraft(draft, { initialTime: 1, preserveCamera: true });
+  viewer.setMotionGuides({ path: true, steady: true, start: false });
+  const hand = viewer.guides.cursor.position.clone();
+  const elbow = viewer.guides.anchor.position.clone();
+  draft.keyframes[1].dofs.shoulder_axial_rotation_R = -20;
+  viewer.updateMotionDraft(draft, { preserveTime: true });
+  const g = viewer.guides;
+  assert.equal(viewer.draftTime, 1);
+  assert.ok(g.cursor.position.distanceTo(hand) > 0.04);
+  assert.ok(g.samples.some(point => point.distanceTo(g.cursor.position) < 1e-6));
+  assert.ok(g.referencePoint.position.distanceTo(elbow) < 0.001);
+  viewer.frameMotionGuides();
+  viewer.camera.updateMatrixWorld();
+  for (const point of [elbow, ...g.samples]) {
+    const p = point.clone().project(viewer.camera);
+    assert.ok(Math.max(Math.abs(p.x), Math.abs(p.y)) < 0.9);
+  }
+});
+
 async function shoulderViewer() {
   const viewer = floorMotion();
   await viewer.loadMotion("floor", { preserveCamera: true });
