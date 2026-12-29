@@ -2,11 +2,12 @@
 
 Pause the shoulder CAR at **5.6 seconds** and open **Shoulder anatomy**. The view moves behind the figure’s right shoulder. Scrub back to the start and watch the lower tip of the shoulder blade move relative to the ribs.
 
-![The same overhead pose with bones, cuff muscles and the shoulder blade isolated](shoulder-cutaway.png)
+![The same overhead pose showing bones, the rotator cuff with serratus anterior, and the optional purple lat](shoulder-cutaway.png)
 
 - **Right shoulder** and **Left shoulder** refer to the figure’s sides.
-- **Bones** shows the scapula, clavicle, humerus and first eight ribs on that side. Orbit to the front to follow the collarbone.
-- **Muscles** adds the four rotator cuff muscles and serratus anterior. The colors identify structures. Surface highlights resume when you close the cutaway.
+- **Bones** shows the scapula, clavicle, humerus and ribs on that side. Orbit to the front to follow the collarbone.
+- **Muscles** adds the four rotator cuff muscles and serratus anterior (teal). The pale ends of the cuff show where the tendons attach to the upper arm. Try overhead shoulder axial rotation and watch the tips turn with the bone while the broad ends stay on the blade.
+- **Lat** adds a purple illustration of latissimus dorsi over either layer. The view widens to show the muscle running from the lower back to the upper arm. Toggle it off to return to the close view. Colors identify structures. Surface highlights resume when you close the cutaway.
 - Tap a structure or choose it from **All structures** to isolate it and read a short explanation. The menu also reaches structures behind bone, such as subscapularis. Pick **All structures** again to clear the selection.
 - Drag to orbit, use a camera preset for a wider view or choose **Recenter shoulder** to follow the joint again. Closing the cutaway restores the previous view and keeps the current playhead. Playback continues if it was running.
 
@@ -19,19 +20,22 @@ Load a movement first. The first call loads a separate atlas chunk. Ship the gen
 ```ts
 await viewer.setShoulderCutaway({ side: "right", layer: "bones" });
 await viewer.setShoulderCutaway({ side: "right", layer: "muscles", focus: "serratus" });
+await viewer.setShoulderCutaway({ side: "right", layer: "muscles", showLat: true });
 viewer.frameShoulder();
 await viewer.setShoulderCutaway(null);
 ```
 
-Use `pickShoulderStructure(clientX, clientY)` for pointer selection. The viewer exports the `ShoulderStructure` and `ShoulderView` types. Surface picking is suspended while the cutaway is open.
+Use `pickShoulderStructure(clientX, clientY)` for pointer selection. The viewer exports the `ShoulderStructure` and `ShoulderView` types. Surface picking is suspended while the cutaway is open. The lat defaults to hidden. Use `showLat: true` with `focus: "latissimus"` to isolate it.
 
 ## How to interpret it
 
 This is an illustration for teaching movement. It cannot establish an individual’s joint clearance, muscle activity, tissue load or diagnosis. The meshes represent one body fitted to the neutral rig, mirrored for the opposite side. Bone shapes and muscle attachment regions are simplified. The model omits the spine, sternum, cartilage, joint capsule and separate tendon paths.
 
-The skin window follows the rest coordinates of the selected side. A second skin uses the same joint transforms as the visible figure. The upper arm follows the full twist bone, and the ribs move with the upper thorax. The rig’s short scapula segment includes clavicle movement. Applying its entire rotation to a full blade would swing its lower tip away from the chest. The displayed blade instead pivots about the moving socket with an illustrative share of elevation, tilt and travel around the ribs. The clavicle blends toward its meeting point with the blade. The cuff follows mostly the blade, with limited motion over the upper arm. Serratus blends between the ribs and the medial border. These fitted weights and angles are visual approximations. At extreme poses, structures can overlap or separate.
+The skin window follows the rest coordinates of the selected side. A second skin uses the same joint transforms as the visible figure. The ribs follow the thoracic spine. The rig’s short scapula segment includes clavicle movement. Applying its entire rotation to a full blade would swing its lower tip away from the chest. The displayed blade instead pivots about the moving socket with an illustrative share of elevation, tilt and travel around the ribs. The clavicle blends toward its meeting point with the blade. Serratus blends between the ribs and the medial border.
 
-The structure descriptions draw on the StatPearls entries for the [scapula](https://www.ncbi.nlm.nih.gov/sites/books/NBK538319/), [rotator cuff](https://www.ncbi.nlm.nih.gov/sites/books/NBK441844/) and [serratus anterior](https://www.ncbi.nlm.nih.gov/sites/books/NBK531457/).
+The humerus and the insertion regions of the four cuff muscles share the full upper-arm twist. The broad ends follow the blade. Between them, the mesh bends around the socket. The pale regions are part of the muscle meshes. The optional lat is a separate, hand-shaped surface generated in the viewer. Its broad end follows the pelvis and spine, its fold under the arm follows part of the reach, and its tip turns with the humerus. The model does not calculate tissue collisions. Surfaces can overlap or separate in extreme poses.
+
+The structure descriptions draw on the StatPearls entries for the [scapula](https://www.ncbi.nlm.nih.gov/sites/books/NBK538319/), [rotator cuff](https://www.ncbi.nlm.nih.gov/sites/books/NBK441844/), [serratus anterior](https://www.ncbi.nlm.nih.gov/sites/books/NBK531457/) and [extrinsic back muscles](https://www.ncbi.nlm.nih.gov/sites/books/NBK537216/). See also the [shoulder anatomy review](https://pmc.ncbi.nlm.nih.gov/articles/PMC6251069/) for the cuff attachments.
 
 ## Mesh source and regeneration
 
@@ -46,11 +50,11 @@ blender --background --factory-startup --python-exit-code 1 \
   --python scripts/prepare_shoulder.py -- /path/to/isa_BP3D_4.0_obj_99.zip
 ```
 
-The [preparation script](../scripts/prepare_shoulder.py) lists the source element IDs. It welds seams, simplifies the meshes, fits the shoulder and elbow landmarks, allows space for the cuff, and bakes soft contact shading. Positions are stored in tenths of a millimeter. The [viewer](../viewer/src/shoulder.ts) handles mirroring, skinning and selection.
+The [preparation script](../scripts/prepare_shoulder.py) lists the source element IDs. It welds seams, simplifies the meshes, adds detail where the cuff bends, fits the shoulder and elbow landmarks, preserves contact at the insertions and bakes soft contact shading. Positions are stored in tenths of a millimeter. The [viewer](../viewer/src/shoulder.ts) generates the lat and handles mirroring, skinning and selection.
 
 ## Verification
 
-With the generated GLBs present, run `make viewer-build viewer-test`. The viewer tests cover side switching, layer visibility, playhead and orbit restoration, and upper-arm rotation with a stationary scapula. The rotation check needs exported clips.
+With the generated GLBs present, run `make viewer-build viewer-test`. The viewer tests cover independent layers, playhead and orbit restoration, cuff and lat attachments on both sides, and scrubbing through a half-turn. The overhead rotation check also uses an exported clip.
 
 For a visual check, compare Studio with exported playback at the same moment. Try both themes and sides. In each view, play, pause, scrub past the target, return to it, and orbit before closing.
 

@@ -272,6 +272,7 @@ export class MovementViewer {
   private shoulderRequest = 0;
   private shoulderSide = { value: 0 };
   private shoulderFocus = { value: false };
+  private showLat = { value: false };
   private shoulderCamera: ReturnType<MovementViewer["getCameraView"]> | null = null;
   private shoulderMinDistance = DEFAULT_MIN_DISTANCE;
   private shoulderTarget: THREE.Vector3 | null = null;
@@ -675,6 +676,7 @@ export class MovementViewer {
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uShoulderSide = this.shoulderSide;
       shader.uniforms.uShoulderFocus = this.shoulderFocus;
+      shader.uniforms.uShowLat = this.showLat;
       shader.uniforms.uMuscleMask = this.muscleMaskUniform;
       shader.uniforms.uMuscleTexSize = this.muscleTexSizeUniform;
       shader.uniforms.uHasMuscleMask = this.hasMuscleMaskUniform;
@@ -694,6 +696,7 @@ export class MovementViewer {
 #include <common>
 uniform float uShoulderSide;
 uniform bool uShoulderFocus;
+uniform bool uShowLat;
 uniform sampler2D uMuscleMask;
 uniform vec2 uMuscleTexSize;
 uniform float uHasMuscleMask;
@@ -779,6 +782,10 @@ if (uShoulderSide != 0.0) {
   float thorax = length((p - vec2(0.144, 1.354)) / vec2(0.158, 0.193));
   float arm = length((p - vec2(0.207, 1.332)) / vec2(0.089, 0.191));
   float window = 1.0 - smoothstep(0.64, 1.06, min(thorax, arm));
+  if (uShowLat) {
+    vec2 trunk = (p - vec2(0.09, 1.18)) / vec2(0.13, 0.295);
+    window = max(window, 1.0 - smoothstep(0.66, 1.02, length(trunk)));
+  }
   float rim = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 3.0);
   #ifdef FLIP_SIDED
     // A matte inner wall keeps pale bone legible against both backgrounds.
@@ -2561,10 +2568,18 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.shoulder?.dispose();
       this.shoulder = next;
       this.scene.add(next);
+      next.show(view);
       this.frameShoulder();
-    }
-    if (view) {
-      this.shoulder?.show(view);
+    } else if (view && this.shoulder) {
+      const previous = this.shoulderDistance();
+      const wasVisible = this.shoulder.latVisible;
+      this.shoulder.show(view);
+      if (this.shoulderTarget && wasVisible !== this.shoulder.latVisible) {
+        // Widen the field for the lower back, keeping the user's orbit and zoom.
+        this.camera.position.sub(this.controls.target).multiplyScalar(this.shoulderDistance() / previous).add(this.controls.target);
+        this.updateProps();
+        this.controls.update();
+      }
     } else if (this.shoulder) {
       this.shoulder.dispose();
       this.shoulder = null;
@@ -2578,6 +2593,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateShoulderShell(): void {
+    this.showLat.value = this.shoulder?.latVisible ?? false;
     this.shoulderSide.value = this.shoulder?.sign ?? 0;
     for (const { material } of this.bodyShellMaterials) {
       const open = !!this.shoulder;
@@ -2585,6 +2601,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       material.transparent = open;
       material.needsUpdate = true;
     }
+  }
+
+  private shoulderDistance(): number {
+    return Math.max(this.shoulder?.latVisible ? 1.23 : 0.72, 0.55 / this.camera.aspect);
   }
 
   /** Return to a close posterior oblique view after orbiting or choosing a preset. */
@@ -2597,7 +2617,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.controls.minDistance = 0.22;
     this.shoulderTarget = this.shoulder.center.clone();
     this.controls.target.copy(this.shoulderTarget);
-    const distance = Math.max(0.72, 0.55 / this.camera.aspect);
+    const distance = this.shoulderDistance();
     this.camera.position.copy(this.shoulder.viewDirection()).multiplyScalar(distance).add(this.shoulderTarget);
     this.controls.update();
   }

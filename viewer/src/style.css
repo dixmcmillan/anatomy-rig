@@ -3226,6 +3226,8 @@ body.resizing-sidebar {
 #shoulder-tools select { background-color: #ffffff10; }
 #shoulder-tools option { background-color: var(--panel); }
 .shoulder-bar button[aria-pressed="true"] { background: #b2d8ff; color: #132542; }
+#shoulder-lat { border-left: 1px solid #ffffff30; }
+#shoulder-lat[aria-pressed="true"] { background: #e0c1ff; color: #38244a; }
 .shoulder-info { bottom: 12px; gap: 10px; padding-right: 12px; }
 #shoulder-note { max-width: 35ch; line-height: 1.4; }
 .shoulder-info a { color: #aac1de; font-size: 11px; }
@@ -3243,9 +3245,13 @@ body.resizing-sidebar {
   .shoulder-info a { margin-left: auto; }
 }
 
+@container (max-width: 360px) {
+  .shoulder-bar button, #shoulder-tools select { padding-inline: 4px; }
+}
 /* Preserve the playhead and leave room for the model on short phones. */
 @media (max-height: 760px) and (max-width: 600px) {
   .stage-wrap:has(#shoulder-tools:not([hidden])) .movement-options { display: none; }
+  .shoulder-info:has(option[value=""]:checked) #shoulder-note { display: none; }
 }
 #canvas-host:has(#shoulder-tools:not([hidden])) { min-height: 280px; }
 #app:has(#shoulder-tools:not([hidden])) .surface-hint,

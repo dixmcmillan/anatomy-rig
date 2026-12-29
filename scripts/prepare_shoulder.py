@@ -6,13 +6,14 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
+import bmesh
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 # BodyParts3D 4.0 IS-A, right side. Each pair is (element file, triangle budget).
 PARTS = {
-    "ribs": [(n, 620) for n in [3334, 3336, 3338, 3340, 3342, 3344, 3346, 3347]],
+    "ribs": [(n, 620) for n in [3334, 3336, 3338, 3340, 3342, 3344, 3346, 3347, 3348, 3330, 3331, 3332]],
     "scapula": [(3384, 4800)],
     "clavicle": [(3362, 1100)],
     "humerus": [(3368, 2400)],
@@ -25,6 +26,7 @@ PARTS = {
 
 
 BONES = {"ribs", "scapula", "clavicle", "humerus"}
+CUFF = set(PARTS) - BONES - {"serratus"}
 
 
 def register(point, name):
@@ -35,11 +37,13 @@ def register(point, name):
     shaft = max(0, 1290 - z) / 244 if name == "humerus" else 0
     p = Vector((1.08 * x + 5.5 * shaft, 1411 + 0.9 * (z - 1314) + 7.9 * shaft,
                 15.3 - 0.84 * (y + 76 - 8 * shaft)))
-    if name not in BONES and name != "serratus":
-        # Allow the greater tubercle to turn under the cuff. Taper this small
-        # clearance to zero away from the head.
+    if name in CUFF:
+        # Leave the atlas insertions touching the humerus. Allow clearance
+        # over the head only in the portion between the belly and tendon.
+        edge = 169 if name == "subscapularis" else 193
+        free = max(0, min(1, (p.x + edge) / 24))
         radial = p - Vector((-175.2, 1411, 15.3))
-        p += radial * (0.18 * max(0, min(1, (48 - radial.length) / 19)))
+        p += radial * (0.18 * free * max(0, min(1, (48 - radial.length) / 19)))
     return p
 
 
@@ -101,6 +105,16 @@ def main():
         for name, elements in PARTS.items():
             parts[name] = [simplify(archive, number, budget) for number, budget in elements]
             for mesh in parts[name]:
+                if name in CUFF:
+                    # Sparse triangles spanning the bend cut across the joint
+                    # during rotation. Add samples just on those long edges.
+                    bm = bmesh.new()
+                    bm.from_mesh(mesh)
+                    edges = [e for e in bm.edges if e.calc_length() > 6 and
+                             min(v.co.x for v in e.verts) < -115]
+                    bmesh.ops.subdivide_edges(bm, edges=edges, cuts=2, use_grid_fill=True)
+                    bm.to_mesh(mesh)
+                    bm.free()
                 for vertex in mesh.vertices:
                     vertex.co = register(vertex.co, name)
                 mesh.update()

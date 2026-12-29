@@ -7,7 +7,7 @@ const bones = {
   humerus: ["Humerus", "The rounded head of the upper arm turns in the socket of the shoulder blade."],
   ribs: ["Ribs", "The ribs form the curved surface that the shoulder blade slides over."],
 };
-const parts = {
+const muscles = {
   ...bones,
   supraspinatus: ["Supraspinatus", "This cuff muscle passes under the bony roof of the shoulder and helps raise the arm."],
   infraspinatus: ["Infraspinatus", "This broad cuff muscle on the back of the blade helps turn the arm outward."],
@@ -15,6 +15,9 @@ const parts = {
   subscapularis: ["Subscapularis", "This cuff muscle faces the ribs and helps turn the arm inward."],
   serratus: ["Serratus anterior", "This muscle runs from the ribs to the inner edge of the blade and helps rotate it upward."],
 };
+
+const lat = { latissimus: ["Latissimus dorsi", "The lat fans out over the lower back. Follow its tendon to the upper arm as you reach."] };
+const parts = { ...muscles, ...lat };
 
 export function mountShoulderControls(viewer: MovementViewer) {
   const open = document.querySelector<HTMLButtonElement>("#open-shoulder")!;
@@ -25,22 +28,29 @@ export function mountShoulderControls(viewer: MovementViewer) {
   const side = document.querySelector<HTMLSelectElement>("#shoulder-side")!;
   const part = document.querySelector<HTMLSelectElement>("#shoulder-part")!;
   const note = document.getElementById("shoulder-note")!;
+  const latToggle = document.getElementById("shoulder-lat")!;
   const layers = tools.querySelectorAll<HTMLButtonElement>("[data-layer]");
   let layer: ShoulderView["layer"] = "bones";
+  let showLat = false;
   let focus: ShoulderStructure | undefined;
 
   function update() {
-    note.textContent = focus ? parts[focus][1] : "Tap a structure to isolate it.";
+    note.textContent = focus ? parts[focus][1]
+      : showLat ? "The purple layer illustrates the lat. Tap to isolate."
+      : layer === "muscles" ? "Pale tips show the cuff tendons. Tap to isolate."
+      : "Tap a structure to isolate it.";
     part.value = focus ?? "";
-    return viewer.setShoulderCutaway({ layer, side: side.value as ShoulderView["side"], focus });
+    return viewer.setShoulderCutaway({ layer, side: side.value as ShoulderView["side"], focus, showLat });
   }
 
   function setLayer(next: ShoulderView["layer"]) {
     layer = next;
-    if (focus && layer === "bones" && !(focus in bones)) focus = undefined;
+    const visible = { ...(layer === "bones" ? bones : muscles), ...(showLat ? lat : {}) };
+    if (focus && !(focus in visible)) focus = undefined;
+    latToggle.setAttribute("aria-pressed", String(showLat));
     for (const button of layers) button.setAttribute("aria-pressed", String(button.dataset.layer === layer));
     part.replaceChildren(new Option("All structures", ""));
-    for (const [id, [label]] of Object.entries(layer === "bones" ? bones : parts)) part.add(new Option(label, id));
+    for (const [id, [label]] of Object.entries(visible)) part.add(new Option(label, id));
     return update();
   }
 
@@ -65,6 +75,11 @@ export function mountShoulderControls(viewer: MovementViewer) {
     tools.hidden = true;
     open.hidden = false;
     open.focus();
+  };
+  latToggle.onclick = () => {
+    showLat = !showLat;
+    focus = undefined;
+    void setLayer(layer);
   };
   side.onchange = update;
   for (const button of layers) button.onclick = () => setLayer(button.dataset.layer as ShoulderView["layer"]);
