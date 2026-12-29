@@ -10,8 +10,8 @@
     {
       "kind": "bench",
       "id": "bench",
-      "position_m": [0, -0.747, 0],
-      "size_m": [0.8, 0.152, 0.319]
+      "position_m": [0, -0.63, 0],
+      "size_m": [0.8, 0.152, 0.329]
     }
   ],
   "surface_pins": [
@@ -79,7 +79,7 @@
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": -11,
-        "neck_flexion": -24,
+        "neck_flexion": -37,
         "hip_flexion_L": 122,
         "hip_flexion_R": 122,
         "knee_flexion_L": 126,
@@ -109,7 +109,7 @@
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": -11,
-        "neck_flexion": -24,
+        "neck_flexion": -37,
         "hip_flexion_L": 122,
         "hip_flexion_R": 122,
         "knee_flexion_L": 126,
@@ -139,7 +139,7 @@
         "pelvis_anterior_tilt": 90,
         "lumbar_flexion": 4,
         "thoracic_flexion": -11,
-        "neck_flexion": -24,
+        "neck_flexion": -37,
         "hip_flexion_L": 122,
         "hip_flexion_R": 122,
         "knee_flexion_L": 126,

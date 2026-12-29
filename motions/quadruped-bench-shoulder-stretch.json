@@ -11,7 +11,7 @@
       "kind": "bench",
       "id": "bench",
       "position_m": [-0.53, -0.55, 0],
-      "size_m": [0.26, 0.38, 0.4]
+      "size_m": [0.26, 0.38, 0.36]
     }
   ],
   "surface_pins": [
@@ -70,7 +70,7 @@
       "cue": "Rotate the chest away from the bent arm to open the front of the shoulder.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 81,
+        "pelvis_anterior_tilt": 89,
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
         "neck_flexion": -24,
@@ -89,8 +89,10 @@
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 83,
         "shoulder_external_rotation_R": 58,
-        "spine_rotation_left": 23,
-        "clavicle_protraction_R": -10
+        "spine_rotation_left": 16,
+        "clavicle_protraction_R": -10,
+        "clavicle_elevation_L": -9,
+        "clavicle_protraction_L": 16
       },
       "active_muscles": {
         "primary": ["pectoralis_R"],
@@ -103,7 +105,7 @@
       "cue": "Keep the upper arm steady and breathe.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 81,
+        "pelvis_anterior_tilt": 89,
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
         "neck_flexion": -24,
@@ -122,8 +124,10 @@
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 83,
         "shoulder_external_rotation_R": 58,
-        "spine_rotation_left": 23,
-        "clavicle_protraction_R": -10
+        "spine_rotation_left": 16,
+        "clavicle_protraction_R": -10,
+        "clavicle_elevation_L": -9,
+        "clavicle_protraction_L": 16
       },
       "active_muscles": {
         "primary": ["pectoralis_R"],

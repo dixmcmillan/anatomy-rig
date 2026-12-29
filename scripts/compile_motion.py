@@ -1869,14 +1869,27 @@ def capture_pin_keyframes(
                         _min_z_verts(fig_obj, pin_verts[f"shin_ankle_{side}"]),
                         _min_z_verts(fig_obj, pin_verts[f"foot_{side}"]),
                     )
-                    k_thick = max(0.035, 0.055 - k_min)
+                    # A kneeling figure can lower its pelvis to reach a floor anchor.
+                    # The seated and mixed-support cases also have to respect other pins.
+                    # Keep the existing fitted clearance above a knee pad, but
+                    # ignore blocks under the hands.
+                    padded = any(
+                        app["kind"] == "yoga_block"
+                        and abs((knee_pt - app["origin"]).dot(app["u"])) <= app["half_u"]
+                        and abs((knee_pt - app["origin"]).dot(app["v"])) <= app["half_v"]
+                        for app in app_map.values()
+                    )
+                    kneeling = not sit_bones and not padded and hip_pos.z - knee_pt.z > l1 / 2 and all(
+                        leg["kind"] == "shin" and leg["surface"] == "floor" for leg in leg_sources.values()
+                    )
+                    k_thick = max(0.01, k_nom.z - k_min) if kneeling else max(0.035, 0.055 - k_min)
                     a_thick = max(0.035, 0.050 - a_min)
                     _restore_bones(arm_obj, snap_fk)
                     bpy.context.view_layer.update()
 
                     dz_fem = max(-(l1 - 0.002), min(l1 - 0.002, k_thick - hip_pos.z))
                     r_fem_xy = math.sqrt(max(0.0, l1 * l1 - dz_fem * dz_fem))
-                    knee_anchor = Vector((hip_pos.x + k_xy.x * r_fem_xy, hip_pos.y + k_xy.y * r_fem_xy, hip_pos.z + dz_fem))
+                    knee_anchor = Vector((hip_pos.x + k_xy.x * r_fem_xy, hip_pos.y + k_xy.y * r_fem_xy, k_thick if kneeling else hip_pos.z + dz_fem))
 
                     dz_shin = max(-(l2 - 0.002), min(l2 - 0.002, a_thick - knee_anchor.z))
                     r_shin_xy = math.sqrt(max(0.0, l2 * l2 - dz_shin * dz_shin))
