@@ -218,3 +218,26 @@ test("supports explicit '*' opt-in and rejects invalid allowedOrigins entries", 
     detach();
   });
 });
+
+test("embeds can discover props, hide one or restore all", async () => {
+  const env = createMockEnv();
+  const items = [{ id: "band", label: "Thigh band", visible: true }];
+  Object.assign(env.mockViewer, {
+    getProps: () => items,
+    setPropVisible: (id, visible) => env.calls.push([id, visible]),
+    setPropsVisible: visible => env.calls.push(["all", visible]),
+  });
+  await withMockWindow(env.mockWindow, async () => {
+    const detach = attachPostMessageBridge(env.mockViewer);
+    const send = (command, payload) => env.dispatchMessage({
+      origin: env.mockWindow.location.origin,
+      data: { channel: "anatomy-rig-viewer", type: "command", command, payload },
+    });
+    await send("getProps");
+    assert.deepEqual(env.posted[0].msg.payload, items);
+    await send("setPropVisible", { id: "band", visible: false });
+    await send("setPropsVisible", { visible: true });
+    assert.deepEqual(env.calls, [["band", false], ["all", true]]);
+    detach();
+  });
+});

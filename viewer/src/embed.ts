@@ -38,6 +38,8 @@ export type ViewerCommand =
   | { channel: string; type: "command"; id?: string; command: "clearManualMuscles" }
   | { channel: string; type: "command"; id?: string; command: "setFloorVisible"; payload: { visible: boolean } }
   | { channel: string; type: "command"; id?: string; command: "setGridVisible"; payload: { visible: boolean } }
+  | { channel: string; type: "command"; id?: string; command: "getProps" }
+  | { channel: string; type: "command"; id?: string; command: "setPropVisible"; payload: { id: string; visible: boolean } }
   | { channel: string; type: "command"; id?: string; command: "setPropsVisible"; payload: { visible: boolean } };
 
 export type ViewerEvent =
@@ -290,6 +292,15 @@ export function attachPostMessageBridge(
           viewer.setGridVisible(requirePayload(data.payload, data.command).visible);
           post({ channel, type: "event", event: "ack", id: data.id, command: data.command }, replyOrigin);
           break;
+        case "getProps":
+          post({ channel, type: "event", event: "ack", id: data.id, command: data.command, payload: viewer.getProps() }, replyOrigin);
+          break;
+        case "setPropVisible": {
+          const p = requirePayload(data.payload, data.command);
+          viewer.setPropVisible(p.id, p.visible);
+          post({ channel, type: "event", event: "ack", id: data.id, command: data.command }, replyOrigin);
+          break;
+        }
         case "setPropsVisible":
           viewer.setPropsVisible(requirePayload(data.payload, data.command).visible);
           post({ channel, type: "event", event: "ack", id: data.id, command: data.command }, replyOrigin);

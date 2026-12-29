@@ -1,3 +1,4 @@
+export type { PropItem } from "./prop-items.js";
 export type { ShoulderStructure, ShoulderView } from "./shoulder.js";
 export { motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
 

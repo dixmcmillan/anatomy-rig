@@ -48,6 +48,11 @@
           <button id="btn-toggle-props" class="btn active" aria-pressed="true" type="button" hidden title="Toggle props & apparatus (P)">
             Props
           </button>
+          <div id="prop-options" popover role="group" aria-label="Visible props" aria-describedby="prop-note">
+            <label><input type="checkbox" id="props-all" /> All props <kbd aria-hidden="true">P</kbd></label>
+            <div id="prop-items"></div>
+            <p id="prop-note">Hiding equipment leaves the movement, cues and highlights unchanged.</p>
+          </div>
           <div class="camera-presets" id="camera-presets" role="group" aria-label="Camera views">
             <button id="btn-reset-view" type="button" class="btn" title="Restore the recommended camera view">Reset view</button>
           </div>

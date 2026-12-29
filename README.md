@@ -53,10 +53,13 @@ The model starts paused and camera presets change at once when your system asks 
 
 On small screens, the library and inspector open over the viewer. Choose an exercise or close the panel to return to the model.
 
+- Choose **Props** to hide or show individual items, including supports. A matched pair shares one control. With one item, the button toggles it directly. Press **P** to hide everything or restore all items. A different exercise starts with its equipment visible. The movement, cues and muscle highlights stay the same, even when the support under the figure is hidden.
 - Select a phase or use the arrows beside the timeline to jump between phases. **Loop Phase** repeats the entire named phase, including consecutive poses with the same label.
 - Select a muscle to highlight it manually. **Resume by phase** restores the exercise’s highlights. Selecting a new exercise also restores them.
 - Choose **Reset view** to return to the suggested camera angle. Focus the model to orbit with the arrow keys, pan with Shift and arrows, zoom with + or −, or reset with Home. Open **?** to see or disable single-key shortcuts.
 - In **Studio**, the inspector shows which keyframe receives edits. Scrubbing previews the movement independently. Use **Jump** to return to the selected keyframe. Closely spaced keyframes appear in a time picker.
+
+Embedding hosts can call `viewer.getProps()` for the current motion’s `{ id, label, visible }` items, then `viewer.setPropVisible(id, false)` to hide one. The bridge accepts `getProps` (items in the acknowledgment payload) and `setPropVisible` with `{ id, visible }`. Use `setPropsVisible` for everything. The constructor’s `showProps` option sets the initial visibility for each exercise. Wait for the `loadMotion` acknowledgment before changing visibility for the new exercise. Hiding individual items affects only those items. Use the all-props command to start additional items hidden in Studio or Compare.
 
 ### Maintaining discovery data
 

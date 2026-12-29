@@ -1,0 +1,54 @@
+import type { MotionEntry } from "./registry.js";
+
+export interface PropItem {
+  id: string;
+  label: string;
+  visible: boolean;
+}
+
+function title(text: string) {
+  return text.replace(/[_-]/g, " ").replace(/^./, c => c.toUpperCase());
+}
+
+// A logical item can drive several meshes (a band and its loops), or
+// several authored supports. Never join two benches just by their kind.
+export function propItems(motion: MotionEntry) {
+  const items = new Map<string, PropItem>();
+  function add(id: string, label: string) {
+    const item = { id, label, visible: true };
+    items.set(id, item);
+    return item;
+  }
+  const prop = motion.prop;
+  const builtIn = prop && prop !== "none" ? add("prop:" + prop, prop === "trx" ? "TRX straps" : title(prop)) : null;
+  const supports = motion.apparatus ?? [];
+  const apparatus = supports.map(({ id, kind }) => {
+    const side = id.match(/^(.*[_-]|)(left|right|l|r)$/);
+    const opposite = { left: "right", right: "left", l: "r", r: "l" };
+    const mate = side && side[1] + opposite[side[2] as keyof typeof opposite];
+    if (side && supports.some(other => other.kind === kind && other.id === mate)) {
+      const key = "pair:" + kind + ":" + side[1];
+      return items.get(key) ?? add(key, title(kind) + (kind === "box" || kind === "bench" ? "es" : "s"));
+    }
+    const named = supports.some(other => other.kind === kind && other.id !== id);
+    const label = named && id !== kind ? title(id) + " (" + title(kind) + ")" : title(id === "knee_pad" ? id : kind);
+    return add("apparatus:" + id, label);
+  });
+  const accessories = (motion.accessories ?? []).map(({ kind, attach }) => {
+    const pairedKind = ["dumbbell", "indian_club", "yoga_block"].includes(kind);
+    const pair = (attach === "both_hands" && pairedKind) ||
+      attach === "both_feet" || attach === "both_heels";
+    const side = attach.match(/^(hand|ankle|foot|heel)_([LR])$/);
+    if (side) {
+      const mate = side[1] + (side[2] === "L" ? "_R" : "_L");
+      if (motion.accessories?.some(a => a.kind === kind && a.attach === mate)) {
+        const key = "accessory:" + kind + ":" + side[1] + ":pair";
+        return items.get(key) ?? add(key, title(kind) + "s");
+      }
+    }
+    const key = "accessory:" + kind + ":" + attach;
+    const repeated = motion.accessories?.some(a => a.kind === kind && a.attach !== attach);
+    return add(key, title(kind) + (pair ? "s" : "") + (repeated ? " (" + title(attach) + ")" : ""));
+  });
+  return { items, builtIn, apparatus, accessories };
+}
