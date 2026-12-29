@@ -4,6 +4,7 @@ import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
 import { mountLearn } from "./learn";
 import { mountShoulderControls } from "./shoulder-controls";
 import { mountGuideControls } from "./guide-controls";
+import { mountComparisonControls } from "./comparison-controls";
 import { mountDiscovery } from "./library";
 import { Spherical, Vector3 } from "three";
 import { resolveViewerThemePalette } from "./registry";
@@ -149,9 +150,11 @@ async function init(): Promise<void> {
   const initialTheme: ViewerThemePreset =
     rawThemeParam === "style-a2" || rawThemeParam === "light" ? "style-a2" : "dark";
 
-  const viewer = new MovementViewer(host, { theme: initialTheme });
+  const panes = document.getElementById("model-panes")!;
+  const viewer = new MovementViewer(host, { theme: initialTheme, orbitElement: panes });
   const shoulder = mountShoulderControls(viewer);
   mountGuideControls(viewer);
+  const comparison = mountComparisonControls(viewer, message => showToast(message, "warn"));
 
   function applyUiTheme(theme: ViewerThemePreset): void {
     viewer.setTheme(theme);
@@ -486,19 +489,18 @@ async function init(): Promise<void> {
   });
 
   // A drag or pinch should only move the camera.
-  const canvas = host.querySelector("canvas")!;
   let tap: PointerEvent | null = null;
   function moved(event: MouseEvent) {
     return !tap || Math.hypot(tap.clientX - event.clientX, tap.clientY - event.clientY) > 5;
   }
-  canvas.addEventListener("pointerdown", event => {
+  panes.addEventListener("pointerdown", event => {
     tap = event.isPrimary && event.button === 0 ? event : null;
   });
-  canvas.addEventListener("pointermove", event => {
+  panes.addEventListener("pointermove", event => {
     if (moved(event)) tap = null;
   });
   // Opening on pointerup lets the same click dismiss the mobile dialog.
-  canvas.addEventListener("click", event => {
+  panes.addEventListener("click", event => {
     if (moved(event) || reviews?.batch) return;
     tap = null;
     if (shoulder.pick(event.clientX, event.clientY)) return;
@@ -850,6 +852,7 @@ async function init(): Promise<void> {
     if (!motion) return;
     const url = shareUrl(location.href, {
       id: motion.id, time: viewer.getFrameState()?.time ?? 0, view: viewer.getCameraView(),
+      compare: !!comparison.active,
     });
     try {
       await navigator.clipboard.writeText(url);
@@ -1202,6 +1205,7 @@ async function init(): Promise<void> {
     movementOptions.hidden = studioMode || viewer.isDraftMode();
     studio?.setActive(studioMode);
     if (studioMode) {
+      comparison.close();
       reviews?.endBatch();
       reviews?.setMotion(null);
       viewer.pause();
@@ -1225,6 +1229,7 @@ async function init(): Promise<void> {
     studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment; onLoaded?: () => void;
   } = {}): Promise<void> {
     learn.close(!studioMode);
+    comparison.close();
     closeLibraryDrawer();
     const seq = ++selectMotionSeq;
     const stale = () => seq !== selectMotionSeq;
@@ -1260,6 +1265,7 @@ async function init(): Promise<void> {
           viewer.seek(moment.time);
           if (moment.view) viewer.restoreCameraView(moment.view, true);
         }
+        comparison.loaded(loaded.id, moment?.compare);
         learn.motionLoaded();
         onLoaded?.();
         if (reviews) reviews.setMotion(loaded);
@@ -1478,9 +1484,14 @@ async function init(): Promise<void> {
       scrubber.value = state.time.toFixed(3);
     }
     timeReadout.textContent = `${state.time.toFixed(2)}s / ${state.duration.toFixed(2)}s`;
-    if (cuePhase.textContent !== state.phaseLabel || cueText.textContent !== state.cue) {
-      cuePhase.textContent = state.phaseLabel;
-      cueText.textContent = state.cue;
+    const pair = comparison.active;
+    let phase = state.phaseLabel;
+    if (pair && !pair.clip) phase += " · Illustrated variation";
+    if (pair?.clip && state.comparison) phase = `A · ${phase}  /  B · ${state.comparison.phaseLabel}`;
+    const cue = pair?.cue ?? state.cue;
+    if (cuePhase.textContent !== phase || cueText.textContent !== cue) {
+      cuePhase.textContent = phase;
+      cueText.textContent = cue;
       cueCard.scrollTop = 0;
     }
     const playLabel = state.playing ? "Pause" : "Play";

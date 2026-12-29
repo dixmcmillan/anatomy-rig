@@ -1,5 +1,5 @@
 import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
-import { MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
+import { ComparisonLines, MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
 import { GazeOverlay } from "./gaze.js";
 import { Examiner, examinerAt } from "./examiner.js";
@@ -63,6 +63,7 @@ export interface CaptureSnapshotOptions {
 }
 
 export interface FrameState {
+  comparison?: { time: number; phaseLabel: string };
   examiner?: NonNullable<ReturnType<typeof examinerAt>>;
   time: number;
   duration: number;
@@ -76,6 +77,8 @@ export interface FrameState {
 }
 
 export interface MovementViewerOptions {
+  /** Route orbit gestures through a shared surface, e.g. two adjacent panes. */
+  orbitElement?: HTMLElement;
   showFloor?: boolean;
   showGrid?: boolean;
   showProps?: boolean;
@@ -269,6 +272,11 @@ export class MovementViewer {
   private rigSchema: RigSchema | null = null;
   private assetBaseUrl = "/assets";
   private currentMotion: MotionEntry | null = null;
+  private comparison: {
+    other: MovementViewer;
+    timeAt: (time: number) => number;
+    lines?: [ComparisonLines, ComparisonLines];
+  } | null = null;
   private shoulder: ShoulderCutaway | null = null;
   private guides: MotionGuides | null = null;
   private guideLayers: MotionGuideLayers | null = null;
@@ -409,7 +417,7 @@ export class MovementViewer {
     this.renderer.toneMappingExposure = 1.08;
     container.appendChild(this.renderer.domElement);
 
-    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls = new OrbitControls(this.camera, options.orbitElement ?? this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.enablePan = true;
@@ -540,6 +548,7 @@ export class MovementViewer {
   }
 
   public setTheme(theme: ViewerThemePreset): void {
+    this.comparison?.other.setTheme(theme);
     const palette = resolveViewerThemePalette(theme);
     this.themePalette = palette;
     const isLight = palette.id === "style-a2";
@@ -622,8 +631,11 @@ export class MovementViewer {
     if (!res.ok) {
       throw new Error(`Failed to fetch manifest (${res.status}): ${manifestUrl}`);
     }
-    this.manifest = (await res.json()) as MotionManifest;
+    return this.useManifest(await res.json());
+  }
 
+  private async useManifest(manifest: MotionManifest): Promise<MotionManifest> {
+    this.manifest = manifest;
     this.muscleZoneIndex.clear();
     this.manifest.muscle_zones.forEach((mz, idx) => {
       this.muscleZoneIndex.set(mz.id, idx + 1);
@@ -636,6 +648,10 @@ export class MovementViewer {
     if (this.manifest.muscle_mask) {
       const maskUrl = resolveAssetUrl(this.assetBaseUrl, this.manifest.muscle_mask);
       const tex = await this.textureLoader.loadAsync(maskUrl);
+      if (this.disposed) {
+        tex.dispose();
+        return manifest;
+      }
       tex.flipY = false;
       tex.colorSpace = THREE.NoColorSpace;
       tex.minFilter = THREE.NearestFilter;
@@ -819,6 +835,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private clearCurrentFigure(): void {
+    this.clearComparison();
     this.head = null;
     if (this.currentRoot) {
       this.scene.remove(this.currentRoot);
@@ -2401,6 +2418,18 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private getFramingPoints(preset: CameraPreset): Float32Array {
+    if (this.comparison?.other.currentMotion) {
+      const first = this.figureFramingPoints(preset);
+      const second = this.comparison.other.figureFramingPoints(preset);
+      const points = new Float32Array(first.length + second.length);
+      points.set(first);
+      points.set(second, first.length);
+      return points;
+    }
+    return this.figureFramingPoints(preset);
+  }
+
+  private figureFramingPoints(preset: CameraPreset): Float32Array {
     if (this.currentMotion?.tags?.includes("foot-detail") && preset === this.currentMotion.recommended_views[0]) {
       const points: number[] = [];
       for (const side of ["L", "R"]) {
@@ -2689,6 +2718,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   /** Identify the visible muscle at a client point using the rendered pose and shader mask. */
   public pickMuscle(clientX: number, clientY: number): MuscleZoneSpec | null {
+    const other = this.comparison?.other;
+    if (other && clientX >= other.container.getBoundingClientRect().left) return other.pickMuscle(clientX, clientY);
     if (this.shoulder || !this.currentRoot || !this.manifest) return null;
     const ray = this.pickRay(clientX, clientY);
     if (!ray) return null;
@@ -2728,16 +2759,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   public setFloorVisible(visible: boolean): void {
+    this.comparison?.other.setFloorVisible(visible);
     if (this.floorMesh) this.floorMesh.visible = visible;
     if (this.shadowFloorMesh) this.shadowFloorMesh.visible = visible;
   }
 
   public setGridVisible(visible: boolean): void {
+    this.comparison?.other.setGridVisible(visible);
     this.gridVisible = visible;
     if (this.gridHelper) this.gridHelper.visible = visible;
   }
 
   public setPropsVisible(visible: boolean): void {
+    this.comparison?.other.setPropsVisible(visible);
     const changed = this.showProps !== visible;
     this.showProps = visible;
     this.updateProps();
@@ -3119,6 +3153,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       diagnostics: this.lastDiagnostics,
       loopRange: this.loopRange ? { ...this.loopRange } : null,
     };
+    const other = this.syncComparisonPose();
+    if (other?.currentMotion) {
+      const time = other.getCurrentPlaybackTime();
+      state.comparison = { time, phaseLabel: other.getCurrentPhase(time)?.label ?? other.currentMotion.name };
+    }
     this.lastFrameState = state;
     for (const listener of this.frameListeners) {
       listener(state);
@@ -3133,6 +3172,97 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
     if (aspectChanged && this.activePreset) this.setCameraPreset(this.activePreset, true);
+  }
+
+  /** Draw a second motion in an equal-sized pane from the same camera and playhead. */
+  public async compareWith(container: HTMLElement, motion: string | MotionDocument, timeAt = (t: number) => t): Promise<void> {
+    if (!this.currentMotion || !this.manifest) throw new Error("Load a motion before comparing");
+    this.clearComparison();
+    const other = new MovementViewer(container, {
+      autoPlay: false, theme: this.getTheme(), showProps: this.showProps,
+      showFloor: this.floorMesh?.visible, showGrid: this.gridVisible, backgroundColor: this.explicitBackgroundColor,
+    });
+    // Only the primary tick drives the pair, including when paused or stepping backward.
+    cancelAnimationFrame(other.rafId);
+    other.controls.enabled = false;
+    other.assetBaseUrl = this.assetBaseUrl;
+    other.rigSchema = this.rigSchema;
+    other.motionVersion = this.motionVersion;
+    this.comparison = { other, timeAt };
+    const isCanceled = () => this.comparison?.other !== other;
+    try {
+      await other.useManifest(this.manifest);
+      if (isCanceled()) return;
+      if (typeof motion === "string") await other.loadMotion(motion, { isCanceled });
+      else await other.loadMotionDraft(motion, { isCanceled });
+      if (isCanceled()) return;
+      if (this.activePreset) this.setCameraPreset(this.activePreset, true);
+      this.emitFrameState();
+    } catch (error) {
+      if (isCanceled()) return;
+      this.clearComparison();
+      throw error;
+    }
+  }
+
+  public clearComparison(): void {
+    if (!this.comparison) return;
+    this.setComparisonLines([]);
+    this.comparison.other.dispose();
+    this.comparison.other.renderer.forceContextLoss();
+    this.comparison = null;
+    if (!this.disposed && this.activePreset) this.setCameraPreset(this.activePreset, true);
+  }
+
+  /** Connect the same pairs of bone origins on both figures. An empty list hides the lines. */
+  public setComparisonLines(pairs: [string, string][]): void {
+    if (!this.comparison) return;
+    const { other, lines } = this.comparison;
+    lines?.forEach(line => line.dispose());
+    this.comparison.lines = undefined;
+    if (!pairs.length || !this.currentRoot || !other.currentRoot) return;
+    const left = new ComparisonLines(this.currentRoot, pairs, 0x76e8ff);
+    const right = new ComparisonLines(other.currentRoot, pairs, 0xd4baff);
+    this.scene.add(left);
+    other.scene.add(right);
+    this.comparison.lines = [left, right];
+  }
+
+  /** Fit the current pose around the specified landmarks, keeping both figures at one scale. */
+  public frameComparison(preset: CameraPreset, bones: string[]): void {
+    const other = this.syncComparisonPose();
+    if (!other) return;
+    const points: number[] = [];
+    for (const root of [this.currentRoot, other.currentRoot]) {
+      for (const name of bones) {
+        const p = root?.getObjectByName(name)?.getWorldPosition(new THREE.Vector3());
+        if (!p) continue;
+        for (const x of [-0.1, 0.1]) for (const y of [-0.1, 0.1]) for (const z of [-0.1, 0.1]) {
+          points.push(p.x + x, p.y + y, p.z + z);
+        }
+      }
+    }
+    if (!points.length) return;
+    const { position, target } = fitPreset(CAMERA_PRESETS[preset], this.camera, new Float32Array(points), this.controls.minDistance);
+    this.restoreCameraView({ preset: null, position: position.toArray(), target: target.toArray() }, true);
+  }
+
+  private syncComparisonPose() {
+    if (!this.comparison?.other.currentMotion) return;
+    const { other, timeAt } = this.comparison;
+    const time = timeAt(this.getCurrentPlaybackTime());
+    if (time !== other.getCurrentPlaybackTime()) other.applyPoseSilent(time, false);
+    this.comparison.lines?.forEach(line => line.update());
+    return other;
+  }
+
+  private renderComparison(): void {
+    const other = this.comparison?.other;
+    if (!other?.currentMotion) return;
+    // The muscle panel controls the same selection on both figures.
+    other.applyMuscleHighlights(this.lastActivePrimary, this.lastActiveSecondary);
+    other.camera.copy(this.camera);
+    other.renderer.render(other.scene, other.camera);
   }
 
   private tick = (): void => {
@@ -3196,6 +3326,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
     this.emitFrameState();
     this.updateProps();
+    this.renderComparison();
     this.renderer.render(this.scene, this.camera);
   };
 
@@ -3214,6 +3345,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   public dispose(): void {
     this.disposed = true;
+    this.clearComparison();
     cancelAnimationFrame(this.rafId);
     this.resizeObserver.disconnect();
     this.frameListeners.clear();

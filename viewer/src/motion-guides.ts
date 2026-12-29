@@ -92,7 +92,52 @@ function line(points: THREE.Vector3[], color: number, width: number, order: numb
 const cyan = 0x44edff;
 const gold = 0xffc45b;
 
-export class MotionGuides extends THREE.Group {
+class GuideGroup extends THREE.Group {
+  dispose() {
+    this.removeFromParent();
+    this.traverse(object => {
+      if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
+        object.geometry.dispose();
+        object.material.dispose();
+      }
+    });
+  }
+}
+
+/** Screen-width segments between live landmarks on each comparison figure. */
+export class ComparisonLines extends GuideGroup {
+  private readonly segments: Array<() => void> = [];
+
+  constructor(root: THREE.Object3D, pairs: [string, string][], color: number) {
+    super();
+    for (const [from, to] of pairs) {
+      const a = root.getObjectByName(from);
+      const b = root.getObjectByName(to);
+      if (!a || !b) continue;
+      const start = mark(10, color);
+      const end = mark(10, color);
+      const points = [start.position, end.position];
+      const strokes = [line(points, 0x13243b, 4.5, 1), line(points, color, 2, 2)];
+      this.add(...strokes, start, end);
+      this.segments.push(() => {
+        a.getWorldPosition(start.position);
+        b.getWorldPosition(end.position);
+        for (const stroke of strokes) {
+          const { instanceStart, instanceEnd } = stroke.geometry.attributes;
+          instanceStart.setXYZ(0, start.position.x, start.position.y, start.position.z);
+          instanceEnd.setXYZ(0, end.position.x, end.position.y, end.position.z);
+          instanceStart.needsUpdate = instanceEnd.needsUpdate = true;
+        }
+      });
+    }
+  }
+
+  update() {
+    for (const update of this.segments) update();
+  }
+}
+
+export class MotionGuides extends GuideGroup {
   private readonly path = new THREE.Group();
   private readonly steady = new THREE.Group();
   private readonly cursor = mark(14, cyan);
@@ -166,15 +211,5 @@ export class MotionGuides extends THREE.Group {
     }
     instanceStart.needsUpdate = true;
     instanceEnd.needsUpdate = true;
-  }
-
-  dispose() {
-    this.removeFromParent();
-    this.traverse(object => {
-      if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
-        object.geometry.dispose();
-        object.material.dispose();
-      }
-    });
   }
 }
