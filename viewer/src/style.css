@@ -3329,6 +3329,15 @@ body.resizing-sidebar {
   box-shadow: 0 2px 12px #0002;
   font-size: 13px;
 }
+#guide-tools:not([hidden]) { flex-direction: column; }
+.guide-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: inherit; }
+#guide-cue {
+  color: #dfecff;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 3px 4px;
+}
 #open-guides:not([hidden]) { padding: 9px 12px; gap: 8px; }
 #open-guides svg { color: #62e3f6; }
 #guide-tools button {
