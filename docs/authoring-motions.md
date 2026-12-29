@@ -120,6 +120,14 @@ To move the dot, scrub to a new time, select **+ Key at playhead** and edit X, Y
 
 Both playback modes sample the target at the current playhead and aim each eye from its own position. Keep the dot in front of the face and check both close views after edits. At extreme angles the illustrated pupils stop inside the outlines. Omitting `gaze_target` hides the eyes and dot. The viewer reads them from the draft or manifest. A standalone GLB contains only the figure, so the tracking clip appears still and the second clip shows only the head turn.
 
+## Checking floor support
+
+A grounded toe can hide a floating seat. In [Floor Get-Up Practice](../motions/floor-get-up.json), the pelvis path is explicit. Check the compiled skin against the floor under each support, including the frames between steps. At Sit, the right foot, seat and left palm share support. The free heel leaves the floor before the leg sweeps underneath. The hand lifts after the knee lands.
+
+![Before at left and after at right, showing Roll and Sit from a low side view, then Sweep and Sit through from an oblique view](floor-get-up.jpg)
+
+The rows show Roll at 1.4 seconds, Sit at 2.6, Sweep at 4.2 and Sit through at 9.7. The [compiled contact test](../viewer/test/floor_get_up.test.mjs) checks the transitions in both directions without relying on shadows.
+
 ## Cue timing
 
 A keyframe's `label`, `cue` and `active_muscles` describe the movement that **starts** at that keyframe. The viewer shows them from that keyframe until the next one. Do not describe the pose the keyframe has just reached.
