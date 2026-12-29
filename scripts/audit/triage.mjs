@@ -112,11 +112,47 @@ const sheets = {
   ],
 };
 
+// Opt-in sheets for the equipment pass. Keep the original 70-event replay
+// unchanged when no names are supplied.
+const kneeGap = [0,0.51,-0.77,0,0.46,0.03];
+const equipment = {
+  "equipment-gaps": [
+    ["wall-sit-hamstring-tuck", [3,0,1.5], [0,1.39,0.18,0,0.47,0.01]],
+    ["seated-block-calf-raise", [0,1.717,3.2], [0,1.42,0.6,0,0.5,0.42]],
+    ["mini-wipers", [0,1.2,3.5], kneeGap],
+    ["single-leg-heel-dig-bridge", [2,3.8,1.4], kneeGap],
+    ["supine-hamstring-activation", [2,4.55,0.5], kneeGap],
+    ["knees-up-cross-crunch", [3.5,0,1.2], kneeGap],
+    ["heel-dig-with-block", [0,1.17,3.4], kneeGap],
+  ],
+  "equipment-hands": [
+    ["seated-hip-ir-liftoff", [0,3.083,5.533], [-0.43,1.13,0.73,-0.03,1.17,0.49]],
+    ["seated-scapular-depression", [0,2,3.5], [0.85,1.03,0.83,0.25,1,0.56]],
+    ["prone-shoulder-abduction-pails", [0,5.05,5.6], [-1,0.11,0.91,-0.44,0.07,0.78]],
+    ["prone-block-swimmer", [6.6,6.733,6.9], [-0.89,0.085,1.06,-0.3,0.06,1.05]],
+    ["double-yoga-block-pike-fold", [1.5,2.333,3.7], [-0.6,0.25,0.74,-0.18,0.235,0.34]],
+    ["two-pole-single-leg-hip-opener", [1.683,1.717,1.75], [0.12,1.27,1.72,0.12,1.26,0.42]],
+  ],
+  "equipment-balls": [
+    ["kneeling-ball-thoracic-cars", [7.8,0,1.6], [1.81,0.92,0.03,0,0.81,0.35]],
+    ["half-kneeling-ball-twist-press", [3.5,4.6,1.2], [-1.9,1.18,0.18,0,1.05,0.23]],
+    ["prone-ball-shoulder-car", [21,0,3.07], [0.95,0.28,1.15,0.14,0.25,0.55]],
+    ["seated-ball-adduction", [4.2,6,1.4], [0,1.87,0.71,0,0.46,0.37]],
+    ["half-kneeling-ball-hip-flexor-stretch", [0,1.4,3.5], [-1.9,1.18,0.18,0,1.05,0.23]],
+  ],
+  "equipment-bands": [
+    ["banded-v-steps", [1.3,2.5,3.6], [-0.19,0.72,1.61,-0.19,0.61,0]],
+    ["seated-banded-ankle-eversion", [0,1.5,3.5], [0,0.27,1.32,0,0.12,0.6]],
+    ["inferior-shoulder-self-mobilization", [0,2,4], [0.52,1.15,1.58,0.18,0.94,0.21]],
+    ["spanish-squat", [0,1.5,3], "side_right"],
+  ],
+};
+
 export async function captureTriage(page, names) {
   const out = "dist/audit/triage";
   mkdirSync(out, {recursive: true});
   for (const name of names.length ? names : Object.keys(sheets)) {
-    const rows = sheets[name];
+    const rows = sheets[name] ?? equipment[name];
     if (!Array.isArray(rows)) throw Error("Unknown sheet " + name);
     await page.evaluate(n => {
       window.sheet = document.createElement("canvas");

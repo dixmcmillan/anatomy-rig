@@ -1,5 +1,7 @@
 import { Box3, Group, Line3, Matrix4, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 import { MovementViewer } from "../../viewer/dist-lib/index.js";
+import { bandReader, wrapGap } from "./bands.mjs";
+import { solid } from "./solids.mjs";
 
 // Use the production prop builders and attachment updates without starting a
 // renderer for every clip. Keep the dependency on viewer internals here.
@@ -84,12 +86,24 @@ export function propReader(entry, clip, skin) {
   const v = equipment(entry, clip);
   const checked = new Set(), unknown = new Set();
   const initial = new Map();
+  const hasBand = entry.accessories?.some(a => a.kind === "thigh_band" || a.kind === "resistance_band");
+  const sampleBand = hasBand && bandReader(skin);
+  const poleIndex = entry.apparatus?.findIndex(a => a.kind === "pole");
   function sample(phase, record) {
     v.updateProps();
     v.propGroup.updateMatrixWorld(true);
     const pins = phase.surfaces.map(p => ({ ...p, gap: Infinity }));
-    function inspect(root, name, contacts = []) {
+    function measure(kind, key, value) {
+      if (value === Infinity) {
+        unknown.add(kind + ":" + key);
+        return;
+      }
+      checked.add(kind + ":" + key);
+      record(kind, key, value);
+    }
+    function inspect(root, name, contacts = [], kind) {
       let bottom = Infinity;
+      const shapes = [];
       root.traverseVisible(mesh => {
         if (!mesh.isMesh) return;
         if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
@@ -97,12 +111,38 @@ export function propReader(entry, clip, skin) {
         if (mesh.geometry.type === "BoxGeometry" && mesh.getWorldScale(point).distanceToSquared(unit) < 1e-10) {
           checked.add("box:" + name);
           inspectBox(mesh, name, contacts, skin, record);
-        } else unknown.add("solid:" + name);
+          return;
+        }
+        const shape = kind && solid(mesh, kind);
+        if (!shape) {
+          unknown.add("solid:" + name);
+          return;
+        }
+        shapes.push(shape);
+        const depth = kind === "pole" ? "shaft" : kind === "yoga_block" ? "box" : "ball";
+        checked.add(depth + ":" + name);
+        for (const group of skin.parts) {
+          if (depth === "shaft" && group.name.startsWith("hand_")) continue;
+          if (!shape.bounds.intersectsBox(group.box)) continue;
+          const d = shape.distance(group.points, false, 0);
+          if (d < 0) record(depth, name, -d, group.name);
+        }
+        for (const pin of contacts) {
+          const group = skin.groups[pin.effector];
+          if (!group) continue;
+          // Flat supports require the finite upper face. On a pole the
+          // third cylinder is the top cap. Grips can move along the shaft.
+          const top = kind === "yoga_block" || (kind === "pole" && pin.contact === "palm");
+          if (top && kind === "pole" && mesh !== root.children[2]) continue;
+          pin.gap = Math.min(pin.gap, shape.distance(group.points, top, pin.gap));
+          if (kind === "pole" && !top && pin.effector.startsWith("hand_")) pin.grip = true;
+        }
       });
       if (isFinite(bottom)) {
         checked.add("equipmentFloor:" + name);
         record("equipmentFloor", name, -bottom);
       }
+      return shapes;
     }
     function checkShaft(name, mesh, axis) {
       const line = shaft(mesh, axis);
@@ -129,7 +169,7 @@ export function propReader(entry, clip, skin) {
     for (const [i, item] of (entry.apparatus ?? []).entries()) {
       const obj = v.apparatusGroup.children[i];
       const contacts = pins.filter(p => p.surface === item.id);
-      inspect(obj, item.id, contacts);
+      inspect(obj, item.id, contacts, item.kind);
       if (item.kind === "bar" && item.id === "pullup_bar") {
         const bar = obj.children[0], line = shaft(bar, "x");
         for (const side of ["L", "R"]) {
@@ -143,54 +183,45 @@ export function propReader(entry, clip, skin) {
     }
     for (const pin of pins) {
       const key = pin.surface + "/" + pin.effector;
-      if (Number.isFinite(pin.gap)) {
-        checked.add("surface:" + key);
-        record("surface", key, pin.gap);
-      } else if (pin.surface !== "pullup_bar") unknown.add("surface:" + key);
+      if (pin.surface === "pullup_bar" && pin.gap === Infinity) continue;
+      measure("surface", key, pin.gap);
+      if (pin.grip) measure("grip", key, pin.gap);
     }
     for (const [i, { spec, objs }] of v.accessoryBindings.entries()) {
       const name = spec.kind + i;
-      for (const obj of objs) inspect(obj, name);
+      const shapes = objs.map(obj => inspect(obj, name, [], spec.kind));
       const sides = ["both_hands", "between_hands"].includes(spec.attach) ? ["L","R"] :
         /^hand_[LR]$/.test(spec.attach) ? [spec.attach.at(-1)] : [];
-      // Sample the body-side wrap or slider. This tests proximity only,
-      // not the complete routing of a band or pressure around a cuff.
-      const leg = spec.attach.endsWith("_R") ? "R" : "L";
-      let wraps = [];
-      if (spec.kind === "slider")
-        wraps = objs.map((obj, j) => [obj, "foot_" + (j ? "R" : leg)]);
-      else if (spec.kind === "ankle_weight" || spec.attach.startsWith("ankle_to_pole"))
-        wraps = [[objs[0], "shin_" + leg]];
-      else if (spec.attach.startsWith("proximal_thigh_to_pole"))
-        wraps = [[objs[0], "sit_bones"]];
-      else if (spec.attach.startsWith("forefoot_"))
-        wraps = [[objs[0], "foot_" + leg]];
-      if (!sides.length && !wraps.length) unknown.add("attachment:" + name);
-      for (const [obj, part] of wraps) {
-        const key = name + "/" + part;
-        let min = Infinity;
-        obj.traverseVisible(mesh => {
-          if (!mesh.isMesh) return;
-          const attr = mesh.geometry.attributes.position;
-          for (let k = 0; k < attr.count; k += Math.ceil(attr.count/48)) {
-            point.fromBufferAttribute(attr, k).applyMatrix4(mesh.matrixWorld);
-            for (const p of skin.groups[part].points) min = Math.min(min, p.distanceToSquared(point));
-          }
-        });
-        if (isFinite(min)) {
-          checked.add("attachment:" + key);
-          record("attachment", key, Math.sqrt(min));
-        } else unknown.add("attachment:" + key);
+      if (spec.kind === "yoga_block" || spec.kind === "stability_ball") {
+        const parts = spec.attach === "between_knees" ? ["shin_L", "shin_R"] : sides.map(s => "hand_" + s);
+        if (!parts.length) unknown.add("attachment:" + name);
+        for (const [j, part] of parts.entries()) {
+          const pieces = shapes[spec.attach === "both_hands" ? j : 0] ?? [];
+          const distances = pieces.map(shape => shape.distance(skin.groups[part].points));
+          measure("attachment", name + "/" + part, Math.min(...distances));
+        }
+        continue;
       }
+      if (spec.kind === "thigh_band" || spec.kind === "resistance_band") {
+        sampleBand(v.accessoryBindings[i], name, v.apparatusGroup.children[poleIndex], measure);
+        continue;
+      }
+      if (spec.kind === "slider" || spec.kind === "ankle_weight") {
+        // Only the cuff touches the ankle. The other object is a direction arrow.
+        const wraps = spec.kind === "slider" ? objs : [objs[0]];
+        for (const [j, obj] of wraps.entries()) {
+          const side = j || spec.attach.endsWith("_R") ? "R" : "L";
+          const part = (spec.kind === "slider" ? "foot_" : "shin_") + side;
+          measure("attachment", name + "/" + part, wrapGap(obj, skin.groups[part].points));
+        }
+        continue;
+      }
+      if (!sides.length) unknown.add("attachment:" + name);
       for (const [j, side] of sides.entries()) {
         const obj = objs[j] ?? objs[0];
         if (spec.kind === "dumbbell" || spec.kind === "dowel") {
           const mesh = spec.kind === "dowel" ? v.accessoryBindings[i].shaftMesh : obj.children[0];
           grip(name, side, shaft(mesh, "x"), mesh.geometry.parameters.radiusTop, true);
-        } else if (spec.kind === "resistance_band") {
-          const line = shaft(obj, "y");
-          const end = sides.length === 2 && side === "L" ? line.start : line.end;
-          grip(name, side, new Line3(end, end), obj.geometry.parameters.radiusTop);
         } else if (spec.kind === "kettlebell") {
           const center = obj.children[1].geometry.parameters.path;
           const segs = center.getPoints(28).map(p => p.applyMatrix4(obj.matrixWorld));

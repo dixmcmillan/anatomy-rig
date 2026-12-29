@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Box3, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
-import { boxDistance } from "./equipment.mjs";
+import { Box3, Group, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { boxDistance, propReader } from "./equipment.mjs";
 import { insideCount } from "./geometry.mjs";
 import { inventory } from "./inventory.mjs";
-import { sliding, timeline } from "./scan.mjs";
+import { limits, sliding, timeline } from "./scan.mjs";
 
 test("an empty override releases the contact until the next plant", () => {
   const hand = { effector: "hand_L", surface: "bench", contact: "palm" };
@@ -60,4 +60,143 @@ test("body overlap requires two outward faces and excludes grazing skin", () => 
   assert.equal(insideCount(source, target), 0);
   faces.pop();
   assert.equal(insideCount(source, target), 0);
+});
+
+// Run the production builders on a minimal skeleton. Move the skin probes
+// independently of the bones so a broken attachment can't pass by construction.
+function equipment({ apparatus = [], accessories = [] }, probes) {
+  const scene = new Group();
+  for (const sign of [1,-1]) {
+    const bone = (name, y, z = 0, dx = 0) => {
+      const joint = new Group();
+      joint.name = name + (sign > 0 ? "_L" : "_R");
+      joint.position.set(sign * 0.2 + dx, y, z);
+      scene.add(joint);
+    };
+    bone("thigh", 1);
+    bone("shin", 0.5);
+    bone("forearm", 0.8);
+    bone("hand", 1);
+    bone("middle_01", 1.1);
+    bone("index_01", 1.1, 0, 0.02);
+    bone("pinky_01", 1.1, 0, -0.02);
+    bone("toe_1_02", 0.01);
+    bone("forefoot", 0.01);
+  }
+  const vertices = [], groups = {};
+  for (const [name, [bone, ...points]] of Object.entries(probes)) {
+    groups[name] = { name, points, box: new Box3() };
+    for (const p of points) vertices.push({ p, bone });
+  }
+  const parts = Object.values(groups);
+  const reader = propReader({ id: "test", prop: "none", apparatus, accessories }, { scene },
+    { vertices, groups, parts });
+  return (surfaces = []) => {
+    for (const g of parts) g.box.setFromPoints(g.points);
+    const result = {};
+    reader.sample({ surfaces }, (kind, name, meters) => {
+      const key = kind + ":" + name;
+      result[key] = Math.max(result[key] ?? -Infinity, meters * 1000);
+    });
+    return { ...result, unknown: [...reader.unknown] };
+  };
+}
+
+test("a named grip can slide or release, but misses beyond the cap and other poles cannot satisfy it", () => {
+  const pole = { id: "stick", kind: "pole", position_m: [0,-0.4,0.1], size_m: [0.028,0.028,1.5] };
+  const hand = new Vector3(0,1.3,0.416);
+  const sample = equipment({ apparatus: [pole, { ...pole, id: "other", position_m: [0.5,-0.4,0.1] }] },
+    { hand_R: ["hand_R", hand], trunk: ["spine_lumbar_lower", new Vector3(0,1,0.4)] });
+  const pins = [{ surface: "stick", effector: "hand_R", contact: "grip" }];
+  const key = "grip:stick/hand_R";
+  assert.ok(sample(pins)[key] < 0, "inside the grip sleeve");
+  hand.y = 0.6;
+  assert.ok(sample(pins)[key] < limits.grip);
+  hand.set(0,1.64,0.4);
+  assert.ok(Math.abs(sample(pins)[key] - 40) < 0.01);
+  assert.equal(sample()[key], undefined);
+  hand.set(0.5,1.3,0.4);
+  assert.ok(sample(pins)["surface:stick/hand_R"] > 470);
+  assert.ok(sample()["shaft:stick"] > limits.shaft);
+});
+
+test("a rotated block needs support on the finite top, even when touching its side", () => {
+  const hand = new Vector3(0,0.3,0.08);
+  const sample = equipment({ apparatus: [
+    { id: "pad", kind: "yoga_block", yaw_deg: 90, position_m: [0,0,0.1], size_m: [0.24,0.1,0.2] },
+  ] }, { hand_L: ["hand_L", hand] });
+  const pins = [{ effector: "hand_L", surface: "pad", contact: "palm" }];
+  const key = "surface:pad/hand_L";
+  assert.ok(sample(pins)[key] < 0.01);
+  hand.set(0.05,0.2,0);
+  assert.ok(sample(pins)[key] > 99);
+  hand.set(0,0.2,0);
+  assert.ok(Math.abs(sample()["box:pad"] - 50) < 0.01);
+});
+
+test("a between-knees block and a moving ball require both contacts, and record overlap separately", () => {
+  const left = new Vector3(), right = new Vector3();
+  for (const [kind, radius] of [["yoga_block",0.044], ["stability_ball",0.135]]) {
+    const y = kind === "yoga_block" ? 0.57 : 0.5;
+    const sample = equipment({ accessories: [{ kind, attach: "between_knees" }] },
+      { shin_L: ["shin_L", left], shin_R: ["shin_R", right] });
+    left.set(radius,y,0);
+    right.set(-radius-0.06,y,0);
+    const gaps = sample();
+    assert.ok(Math.abs(gaps["attachment:" + kind + "0/shin_L"]) < 0.01);
+    assert.ok(Math.abs(gaps["attachment:" + kind + "0/shin_R"] - 60) < 0.01);
+    right.set(0,y,0);
+    const k = kind === "yoga_block" ? "box" : "ball";
+    assert.ok(sample()[k + ":" + kind + "0"] > limits[k]);
+  }
+});
+
+test("one loose thigh arc or toe end is visible even with the other side touching", () => {
+  const sample = equipment({ accessories: [
+    { kind: "thigh_band", attach: "thighs" }, { kind: "resistance_band", attach: "between_toes" },
+  ] }, {
+    shin_L: ["thigh_twist_L", new Vector3(0.276,0.678,0)],
+    shin_R: ["thigh_twist_R", new Vector3(0.276,0.678,0)],
+    foot_L: ["toe_1_02_L", new Vector3(0.2,0.01,0)],
+    foot_R: ["toe_1_02_R", new Vector3(-0.3,0.01,0)],
+  });
+  const result = sample();
+  assert.ok(result["attachment:thigh_band0/thigh_L"] < limits.attachment);
+  assert.ok(result["attachment:thigh_band0/thigh_R"] > limits.attachment);
+  assert.ok(result["attachment:resistance_band1/toe_L"] < limits.attachment);
+  assert.ok(result["attachment:resistance_band1/toe_R"] > limits.attachment);
+  assert.ok(result.unknown.includes("solid:resistance_band1"));
+});
+
+test("both forefoot loops and both ends of their span are checked independently", () => {
+  const sample = equipment({ accessories: [{ kind: "resistance_band", attach: "between_forefeet" }] }, {
+    foot_L: ["forefoot_L", new Vector3(0.15,0.01,0)],
+    foot_R: ["forefoot_R", new Vector3(-0.35,0.01,0)],
+  });
+  const r = sample();
+  assert.ok(r["attachment:resistance_band0/foot_L"] < limits.attachment);
+  assert.ok(r["attachment:resistance_band0/foot_R"] > limits.attachment);
+  for (const side of ["L","R"]) assert.ok(r["attachment:resistance_band0/join_" + side] < limits.attachment);
+});
+
+test("the ankle cuff alone determines contact even when its direction arrow is closer", () => {
+  const shin = new Vector3(-0.251,0.819,-0.031);
+  const sample = equipment({ accessories: [{ kind: "ankle_weight", attach: "ankle_R" }] },
+    { shin_R: ["shin_R", shin] });
+  const key = "attachment:ankle_weight0/shin_R";
+  assert.ok(sample()[key] < limits.attachment);
+  shin.x = -0.305;
+  assert.ok(sample()[key] > limits.attachment);
+});
+
+test("a hidden glide strap and a non-spherical ball remain unmeasured", () => {
+  const sample = equipment({
+    accessories: [{ kind: "resistance_band", attach: "ankle_glide_to_pole_R" }],
+    apparatus: [{ kind: "stability_ball", id: "ball", size_m: [0.4,0.3,0.5] }],
+  }, { foot_R: ["hindfoot_R", new Vector3()] });
+  const r = sample([{ surface: "ball", effector: "foot_R" }]);
+  for (const key of ["surface:ball/foot_R", "attachment:resistance_band0/foot_R", "attachment:resistance_band0/tie_b"]) {
+    assert.equal(r[key], undefined);
+    assert.ok(r.unknown.includes(key));
+  }
 });

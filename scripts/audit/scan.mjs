@@ -17,7 +17,7 @@ export function timeline(entry) {
 export const limits = {
   floor: 4, hover: 30, support: 20, slide: 25, jump: 100, velocity: 2000,
   seam: 20, body: 8, box: 12, equipmentFloor: 5, surface: 20,
-  grip: 12, axial: 25, barTravel: 25, strap: 50, shaft: 5, attachment: 30,
+  grip: 12, axial: 25, barTravel: 25, strap: 50, shaft: 5, attachment: 30, ball: 30,
 };
 
 function motionReader(vertices, fps) {
