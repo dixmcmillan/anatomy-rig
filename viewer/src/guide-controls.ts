@@ -7,6 +7,7 @@ export function mountGuideControls(viewer: MovementViewer) {
   const close = document.getElementById("close-guides")!;
   const path = document.getElementById("guide-path")!;
   const steady = document.getElementById("guide-steady")!;
+  const cue = document.getElementById("guide-cue")!;
   const start = document.getElementById("guide-start")!;
   const frame = document.getElementById("frame-guides")!;
   const active = (button: HTMLElement) => button.getAttribute("aria-pressed") === "true";
@@ -55,12 +56,19 @@ export function mountGuideControls(viewer: MovementViewer) {
   }
 
   let previous: string | undefined;
-  viewer.onFrame(() => {
+  viewer.onFrame(state => {
     const id = viewer.getCurrentMotion()?.id;
     if (priorView && (previous !== id || viewer.getCameraView().preset)) clearFocus();
-    if (!id || previous === id) return;
-    previous = id;
+    if (!id) return;
     const guide = motionGuideFor(id);
+    const detail = guide?.cue?.(state.phaseLabel);
+    const text = detail ? "Example · " + detail : "";
+    if (cue.textContent !== text) {
+      cue.textContent = text;
+      cue.hidden = !text;
+    }
+    if (previous === id) return;
+    previous = id;
     if (guide) {
       path.textContent = guide.path;
       steady.textContent = guide.steady;

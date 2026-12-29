@@ -4,7 +4,7 @@ import test from "node:test";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { MovementViewer } from "../dist-lib/index.js";
+import { MovementViewer, motionGuideFor } from "../dist-lib/index.js";
 
 // Exercise real mixer, controls, mesh deformation and prop placement without WebGL.
 function makeViewer(entry, gltf) {
@@ -573,6 +573,57 @@ async function loadEquipmentMotion(id) {
   await viewer.loadMotion(id);
   return viewer;
 }
+
+test("breath guides follow the changing surface while the spine stays still", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  for (const [id, axis] of [["abdominal-excursion", "z"], ["lateral-rib-expansion", "x"]]) {
+    const viewer = await loadEquipmentMotion(id);
+    viewer.setMotionGuides({ path: true, steady: true, start: true });
+    const g = viewer.guides;
+    const cue = () => motionGuideFor(id).cue(viewer.getCurrentPhase(viewer.getCurrentPlaybackTime()).label);
+    const start = g.cursor.position.clone();
+    viewer.seek(1.5);
+    assert.match(cue(), /Inhale/);
+    const mid = g.cursor.position.clone();
+    viewer.seek(2.5);
+    assert.match(cue(), /Pause/);
+    const travel = Math.abs(g.cursor.position[axis] - start[axis]);
+    assert.ok(travel > 0.006 && travel < 0.011, id);
+    assert.ok(Math.abs(mid[axis] - start[axis]) < travel && mid.distanceTo(start) > 0.002);
+    assert.ok(g.anchor.position.distanceTo(g.referencePoint.position) < 0.001);
+    viewer.seek(3.5);
+    assert.match(cue(), /Exhale/);
+    viewer.seek(1.5);
+    assert.match(cue(), /Inhale/);
+    assert.ok(g.cursor.position.distanceTo(mid) < 1e-6);
+    viewer.seek(0);
+    assert.ok(g.cursor.position.distanceTo(start) < 1e-6);
+  }
+});
+
+test("lower-body paths travel relative to the named steady reference", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  for (const id of [
+    "bodyweight-squat", "hip-led-squat", "kettlebell-goblet-squat", "wall-reach-hip-hinge",
+    "knee-to-wall-ankle-rock", "banded-ankle-dorsiflexion-mobilization", "elevated-foot-banded-ankle-rock",
+    "straight-knee-heel-drop-off-a-step", "bent-knee-heel-drop-off-a-step", "seated-ankle-cars",
+  ]) {
+    const viewer = await loadEquipmentMotion(id);
+    viewer.setMotionGuides({ path: true, steady: true, start: true });
+    const g = viewer.guides;
+    const duration = viewer.getCurrentMotion().duration_s;
+    const first = g.samples[0];
+    assert.ok(g.samples.some(p => p.distanceTo(first) > 0.045), id);
+    for (let i = 32; i >= 0; i--) {
+      viewer.seek(duration * i / 32);
+      const drift = g.anchor.position.distanceTo(g.referencePoint.position);
+      assert.ok(drift < 0.012, id + " drift " + drift);
+    }
+    assert.ok(g.cursor.position.distanceTo(first) < 1e-5);
+  }
+});
 
 test("both gaze views keep the marker clear and the pupils readable after a workspace resize", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
