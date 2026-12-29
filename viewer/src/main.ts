@@ -3,6 +3,7 @@ import "./style.css";
 import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
 import { mountLearn } from "./learn";
 import { mountShoulderControls } from "./shoulder-controls";
+import { mountGuideControls } from "./guide-controls";
 import { mountDiscovery } from "./library";
 import { Spherical, Vector3 } from "three";
 import { resolveViewerThemePalette } from "./registry";
@@ -150,6 +151,7 @@ async function init(): Promise<void> {
 
   const viewer = new MovementViewer(host, { theme: initialTheme });
   const shoulder = mountShoulderControls(viewer);
+  mountGuideControls(viewer);
 
   function applyUiTheme(theme: ViewerThemePreset): void {
     viewer.setTheme(theme);

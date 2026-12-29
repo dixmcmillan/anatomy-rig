@@ -530,11 +530,17 @@ body {
 }
 
 .canvas-host {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
   flex: 1 0 180px;
   min-height: 0;
   position: relative;
   background: radial-gradient(circle at 50% 35%, #1d2534 0%, #0f131a 72%);
 }
+
+#canvas-host { flex: 1; min-height: 0; }
+.figure-tools { display: contents; }
 
 .canvas-host canvas {
   display: block;
@@ -3253,6 +3259,88 @@ body.resizing-sidebar {
   .stage-wrap:has(#shoulder-tools:not([hidden])) .movement-options { display: none; }
   .shoulder-info:has(option[value=""]:checked) #shoulder-note { display: none; }
 }
-#canvas-host:has(#shoulder-tools:not([hidden])) { min-height: 280px; }
+.canvas-host:has(#shoulder-tools:not([hidden])) { min-height: 280px; }
 #app:has(#shoulder-tools:not([hidden])) .surface-hint,
 #app:has(#shoulder-tools[hidden]) .anatomy-hint { display: none; }
+
+/* Keep the full-figure guides separate from the close shoulder inspection. */
+.figure-tools:has(#open-shoulder[hidden]),
+.figure-tools:has(#open-shoulder:disabled) #open-guides,
+.figure-tools:has(#guide-tools:not([hidden])) #open-shoulder,
+#app:has(#guide-tools:not([hidden])) .surface-hint,
+#app:has(#guide-tools[hidden]) .guide-hint { display: none; }
+
+#open-guides:not([hidden]), #guide-tools:not([hidden]) {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  max-width: calc(100% - 24px);
+  background: #141c2bef;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #0002;
+  font-size: 13px;
+}
+#open-guides:not([hidden]) { padding: 9px 12px; gap: 8px; }
+#open-guides svg { color: #62e3f6; }
+#guide-tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 9px;
+  gap: 6px;
+  font: inherit;
+  font-weight: 550;
+  border: none;
+  border-radius: 8px;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+#open-guides:hover, #guide-tools button:hover { background: #2a364a; }
+#guide-tools button[aria-pressed="true"] { color: var(--ink); background: var(--tint); }
+#guide-path { --ink: #073747; --tint: #89e6fa; }
+#guide-steady { --ink: #422704; --tint: #ffda8f; }
+#guide-start { --ink: #172554; --tint: #bacafa; }
+#frame-guides { --ink: #10305b; --tint: #b2d8ff; }
+#frame-guides[aria-pressed="true"] path:last-child { display: none; }
+#guide-path::before, #guide-steady::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#guide-steady::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+/* On a narrow stage even a small floating button can cover an overhead hand. */
+@container (max-width: 800px) {
+  .figure-tools:not(:has(#open-shoulder[hidden])):has(#open-guides:not([hidden]), #guide-tools:not([hidden])) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: none;
+    gap: 6px;
+    min-height: 48px;
+    background: var(--panel);
+    border-top: 1px solid var(--panel-border);
+  }
+  .figure-tools:has(#open-guides:not([hidden])) #open-shoulder,
+  #open-guides:not([hidden]), #guide-tools:not([hidden]) {
+    position: static;
+    font-size: 12px;
+    gap: 5px;
+    box-shadow: none;
+    padding: 8px;
+  }
+  #guide-tools:not([hidden]) { gap: 2px; padding: 0; border: 0; background: none; }
+  #guide-tools button { padding: 0 6px; gap: 4px; }
+}
+@container (max-width: 360px) {
+  #guide-tools button { padding: 0 4px; font-size: 11px; }
+}

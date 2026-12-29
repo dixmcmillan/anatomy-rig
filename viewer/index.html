@@ -188,14 +188,38 @@
         </aside>
 
         <section class="stage-wrap">
-          <div id="canvas-host" class="canvas-host" tabindex="0" role="group"
-            aria-label="3D model. Tap a muscle to find exercises or use the muscle list. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view.">
-            <button id="open-shoulder" type="button" class="btn" aria-controls="shoulder-tools" hidden>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
-              </svg>
-              Shoulder anatomy
-            </button>
+          <div class="canvas-host">
+            <div id="canvas-host" tabindex="0" role="group"
+              aria-label="3D model. Tap a muscle to find exercises or use the muscle list. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view."></div>
+            <div class="figure-tools">
+              <button id="open-shoulder" type="button" class="btn" aria-controls="shoulder-tools" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+                </svg>
+                Shoulder anatomy
+              </button>
+              <button id="open-guides" type="button" class="btn" aria-controls="guide-tools" hidden>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="5" cy="18" r="2.5"/><path d="M5 15.5V13a8 8 0 0 1 8-8h8m-4-4 4 4-4 4"/>
+                </svg>
+                Motion guides
+              </button>
+              <div id="guide-tools" role="group" aria-label="Motion guides" hidden>
+                <button type="button" id="guide-path" aria-pressed="true" title="Follow the bright dot and its recent path"></button>
+                <button type="button" id="guide-steady" aria-pressed="true" title="Compare the dot with the ring at its starting position"></button>
+                <button type="button" id="guide-start" aria-pressed="false" title="Compare with the first pose">Start pose</button>
+                <button type="button" id="frame-guides" aria-pressed="false" aria-label="Focus on motion guides" title="Focus on motion guides">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M7 10h6"/><path d="M10 7v6"/>
+                  </svg>
+                </button>
+                <button type="button" id="close-guides" aria-label="Close motion guides" title="Close motion guides">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="m5 5 14 14M19 5 5 19"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
             <div id="shoulder-tools" role="group" aria-label="Shoulder anatomy" hidden>
               <div class="shoulder-bar">
                 <select id="shoulder-side" aria-label="Figure’s shoulder">
@@ -415,6 +439,7 @@
               <p class="hint">
                 <span class="surface-hint">Tap a muscle on the model or use Find to search. Select a muscle name to highlight it.</span>
                 <span class="anatomy-hint">The cutaway colors identify structures. Close shoulder anatomy to see muscle highlights on the surface.</span>
+                <span class="guide-hint">The bright trail shows recent movement. Compare the gold dot with its starting ring. Start pose shows the figure at setup.</span>
                 Drag to orbit and scroll to zoom.
               </p>
             </div>
