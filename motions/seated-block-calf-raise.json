@@ -18,7 +18,8 @@
     {
       "effector": "sit_bones",
       "surface": "bench",
-      "contact": "sit"
+      "contact": "sit",
+      "offset_m": [0, 0, -0.0025]
     }
   ],
   "accessories": [
@@ -47,8 +48,8 @@
       "dofs": {
         "hip_flexion_L": 90,
         "hip_flexion_R": 90,
-        "hip_abduction_L": 8,
-        "hip_abduction_R": 8,
+        "hip_abduction_L": 0.9,
+        "hip_abduction_R": 0.9,
         "knee_flexion_L": 90,
         "knee_flexion_R": 90,
         "shoulder_flexion_L": 25,
@@ -71,8 +72,8 @@
       "dofs": {
         "hip_flexion_L": 90,
         "hip_flexion_R": 90,
-        "hip_abduction_L": 8,
-        "hip_abduction_R": 8,
+        "hip_abduction_L": 0.9,
+        "hip_abduction_R": 0.9,
         "knee_flexion_L": 90,
         "knee_flexion_R": 90,
         "shoulder_flexion_L": 25,
@@ -97,8 +98,8 @@
       "dofs": {
         "hip_flexion_L": 90,
         "hip_flexion_R": 90,
-        "hip_abduction_L": 8,
-        "hip_abduction_R": 8,
+        "hip_abduction_L": 0.9,
+        "hip_abduction_R": 0.9,
         "knee_flexion_L": 90,
         "knee_flexion_R": 90,
         "shoulder_flexion_L": 25,
@@ -123,8 +124,8 @@
       "dofs": {
         "hip_flexion_L": 90,
         "hip_flexion_R": 90,
-        "hip_abduction_L": 8,
-        "hip_abduction_R": 8,
+        "hip_abduction_L": 0.9,
+        "hip_abduction_R": 0.9,
         "knee_flexion_L": 90,
         "knee_flexion_R": 90,
         "shoulder_flexion_L": 25,
