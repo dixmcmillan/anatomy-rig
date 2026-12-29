@@ -28,6 +28,7 @@
       "label": "Setup",
       "cue": "Set the left foot wide as a kickstand and hold the weights at your sides.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.04],
       "dofs": {
         "hip_abduction_L": 21,
         "hip_abduction_R": 5,
@@ -114,6 +115,7 @@
       "label": "Reset",
       "cue": "Rise through the right foot.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.04],
       "dofs": {
         "hip_abduction_L": 21,
         "hip_abduction_R": 5,

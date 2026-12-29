@@ -36,6 +36,7 @@
       "label": "Reach",
       "cue": "Hold the band at shoulder level with the opposite foot forward.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_L": 42,
         "knee_flexion_L": 54,
@@ -64,6 +65,7 @@
       "label": "Row",
       "cue": "Pull the elbow back level with the shoulder.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_L": 42,
         "knee_flexion_L": 54,
@@ -93,6 +95,7 @@
       "label": "Open",
       "cue": "Sweep the elbow wider and draw the shoulder blade back.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_L": 42,
         "knee_flexion_L": 54,
@@ -124,6 +127,7 @@
       "label": "Recenter",
       "cue": "Return the elbow beside the shoulder.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_L": 42,
         "knee_flexion_L": 54,
@@ -153,6 +157,7 @@
       "label": "Reset",
       "cue": "Extend the arm toward the anchor.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
         "hip_flexion_L": 42,
         "knee_flexion_L": 54,
