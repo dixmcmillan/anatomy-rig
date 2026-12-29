@@ -12,20 +12,20 @@ export function createFoamRoller(width: number, depth: number, height: number, m
   const section = [[0.54, -0.5], [0.94, -0.5], [1, -0.487], [1, 0.487],
     [0.94, 0.5], [0.54, 0.5], [0.54, -0.5]];
   const geometry = new THREE.LatheGeometry(section.map(([r, y]) => new THREE.Vector2(r, y)), 64);
-  const charcoal = new THREE.Color(0x2d3542);
+  const foamColor = new THREE.Color(0x458faa);
   if (marked) {
     // Paint one stripe across the barrel and both rims without changing the radius.
     const pos = geometry.getAttribute("position");
     const colors = new THREE.BufferAttribute(new Float32Array(pos.count * 3), 3);
     const stripe = new THREE.Color(0xffb348);
     for (let i = 0; i < pos.count; i++) {
-      const color = Math.abs(Math.atan2(pos.getZ(i), pos.getX(i))) < 0.16 ? stripe : charcoal;
+      const color = Math.abs(Math.atan2(pos.getZ(i), pos.getX(i))) < 0.16 ? stripe : foamColor;
       colors.setXYZ(i, color.r, color.g, color.b);
     }
     geometry.setAttribute("color", colors);
   }
   const roller = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
-    color: marked ? 0xffffff : charcoal, vertexColors: marked, roughness: 0.84, metalness: 0.06,
+    color: marked ? 0xffffff : foamColor, vertexColors: marked, roughness: 0.84, metalness: 0.06,
   }));
   roller.rotation.z = Math.PI / 2;
   roller.scale.set(height / 2, width, depth / 2);

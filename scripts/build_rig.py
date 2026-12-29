@@ -28,7 +28,7 @@ from rig.muscle_zones import bake_muscle_mask_texture  # noqa: E402
 
 
 CLAY_BASE_RGBA = (0.68, 0.65, 0.60, 1.0)
-CLAY_ROUGHNESS = 0.68
+CLAY_ROUGHNESS = 0.61
 
 
 def parse_args() -> argparse.Namespace:
@@ -113,6 +113,56 @@ def build_armature(rig_schema: dict) -> bpy.types.Object:
     return arm_obj
 
 
+def bell(a: float) -> float:
+    return math.exp(-a * a)
+
+
+def refine_landmarks(co: Vector) -> None:
+    """Shallow relief in the 1.75 m bind pose, before baking correctives."""
+    x, y, z = abs(co.x), co.y, co.z
+    side = math.copysign(1, co.x)
+    if 1.37 < z < 1.55 and y < 0:
+        # Follow the upward slope of the clavicle from sternum to shoulder.
+        # Here the chest faces both forward and up. Shape the ridge and its
+        # hollow together, tapering before the deltoid and the throat.
+        front = smoothstep(-y / 0.065)
+        span = smoothstep((x - 0.008) / 0.035) * smoothstep((0.173 - x) / 0.052)
+        height = z - (1.402 + 0.33 * x)
+        ridge = bell(height / 0.014)
+        hollow = bell((height - 0.026) / 0.017)
+        relief = 0.0055 * front * span * (ridge - hollow)
+        neck = bell((x - 0.024 - 0.27 * (z - 1.43)) / 0.012) * bell((z - 1.477) / 0.047)
+        co.y -= 0.8 * relief + 0.0028 * front * neck * smoothstep((1.55 - z) / 0.02)
+        co.z += 0.6 * relief
+    elif 0.81 < z < 0.97 and x > 0.23:
+        # The back of the hand faces out. Keep the palm and finger pads
+        # unchanged so grips, pinch and weight-bearing poses still fit.
+        dorsal = smoothstep((x - (0.254 + 0.19 * (0.944 - z))) / 0.012)
+        for knuckle, height in ((-0.046, 0.839), (-0.024, 0.839), (-0.002, 0.845), (0.017, 0.854)):
+            line = knuckle + (-0.015 - knuckle) * (z - height) / (0.944 - height)
+            ridge = bell((y - line) / 0.006)
+            co.x += side * dorsal * ridge * (
+                0.0017 * bell((z - height) / 0.011) + 0.0009 * bell((z - 0.884) / 0.038)
+            )
+    elif 0.82 < z < 1.07 and x < 0.19:
+        # Front of the iliac crest above a softer diagonal hip crease.
+        front = smoothstep(-y / 0.07)
+        crest = bell((x - 0.132) / 0.035) * bell((z - 0.966 - 0.35 * (x - 0.132)) / 0.027)
+        crease = bell((x - 0.103) / 0.052) * bell((z - 0.843 - 0.62 * x) / 0.017)
+        co.y += front * (0.003 * crease - 0.0035 * crest)
+        co.x += side * 0.002 * front * crest
+    elif 0.40 < z < 0.55 and y > 0:
+        # Taper the fold behind the knee, away from kneeling contacts.
+        co.y -= 0.0025 * smoothstep(y / 0.065) * bell((z - 0.475) / 0.016) * bell((x - 0.115) / 0.042)
+    elif 0.035 < z < 0.16:
+        # Ankle contours and instep. Fade out before the sole and toes.
+        outer = x > 0.115
+        ankle = bell((z - (0.077 if outer else 0.089)) / 0.015) * bell((y - 0.005) / 0.021)
+        co.x += side * (0.002 if outer else -0.002) * ankle * smoothstep(abs(x - 0.115) / 0.026)
+        instep = bell((x - 0.102) / 0.018) * bell((y + 0.083) / 0.042)
+        co.z += 0.0018 * instep * smoothstep((z - 0.035) / 0.022) * smoothstep((0.16 - z) / 0.03)
+
+
 def refine_shoulder(co: Vector, weights: dict[str, float]) -> None:
     """Keep the side of the chest on the ribs as the scapula moves overhead."""
     x, y, z = abs(co.x), co.y, co.z
@@ -138,9 +188,6 @@ def refine_shoulder(co: Vector, weights: dict[str, float]) -> None:
 
     # Shallow paired ridges follow the clavicle in front and the scapular
     # spine behind. Keep the deltoid rounded over the outside of the joint.
-    def bell(a: float) -> float:
-        return math.exp(-a * a)
-
     if y < 0:
         co.y -= 0.002 * smoothstep(-y / 0.06) * bell((x - 0.10) / 0.049) * bell((z - 1.395 - 0.29 * x) / 0.014)
     else:
@@ -223,6 +270,11 @@ def build_figure_mesh(
         size=1024,
     )
 
+    # The zone classifier reads positions. Bake against the original surface
+    # so local relief cannot move a muscle boundary on the shared UV map.
+    for vertex in bm.verts:
+        refine_landmarks(vertex.co)
+    bm.normal_update()
     bm.to_mesh(mesh)
     bm.free()
 

@@ -424,7 +424,7 @@ export class MovementViewer {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
+    this.renderer.toneMappingExposure = 1.00;
     container.appendChild(this.renderer.domElement);
 
     this.controls = new OrbitControls(this.camera, options.orbitElement ?? this.renderer.domElement);
@@ -467,7 +467,7 @@ export class MovementViewer {
     const envRT = pmrem.fromScene(roomEnv, 0.04);
     this.envRenderTarget = envRT;
     this.scene.environment = envRT.texture;
-    this.scene.environmentIntensity = 0.45;
+    this.scene.environmentIntensity = 0.32;
     pmrem.dispose();
     roomEnv.dispose();
 
@@ -475,8 +475,8 @@ export class MovementViewer {
     this.scene.add(hemi);
     this.hemiLight = hemi;
 
-    const keyLight = new THREE.DirectionalLight(0xfff6ec, 1.65);
-    keyLight.position.set(2.6, 4.4, 3.0);
+    const keyLight = new THREE.DirectionalLight(0xfff6ec, 2.05);
+    keyLight.position.set(3.6, 4.1, 2.4);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 0.5;
@@ -489,6 +489,7 @@ export class MovementViewer {
     keyLight.shadow.bias = -0.0004;
     keyLight.shadow.normalBias = 0.02;
     keyLight.shadow.radius = 3.5;
+    keyLight.shadow.intensity = 0.78;
     this.scene.add(keyLight);
     this.keyLight = keyLight;
 
@@ -498,12 +499,12 @@ export class MovementViewer {
     this.scene.add(contactLight);
     this.contactLight = contactLight;
 
-    const fillLight = new THREE.DirectionalLight(0xb8d0f5, 0.55);
+    const fillLight = new THREE.DirectionalLight(0xb8d0f5, 0.38);
     fillLight.position.set(-2.8, 2.2, 1.8);
     this.scene.add(fillLight);
     this.fillLight = fillLight;
 
-    const rimLight = new THREE.DirectionalLight(0x8ab8ff, 0.95);
+    const rimLight = new THREE.DirectionalLight(0x8ab8ff, 1.18);
     rimLight.position.set(-1.8, 2.8, -3.0);
     this.scene.add(rimLight);
     this.rimLight = rimLight;
@@ -592,7 +593,7 @@ export class MovementViewer {
     for (const entry of this.bodyShellMaterials) {
       if (isLight) {
         entry.material.color.set(palette.bodyClay);
-        entry.material.roughness = 0.76;
+        entry.material.roughness = 0.68;
       } else {
         entry.material.color.copy(entry.baseColor);
         entry.material.roughness = entry.baseRoughness;
@@ -602,31 +603,31 @@ export class MovementViewer {
 
     if (this.hemiLight && this.keyLight && this.contactLight && this.fillLight && this.rimLight) {
       if (isLight) {
-        this.scene.environmentIntensity = 0.55;
-        this.renderer.toneMappingExposure = 1.02;
+        this.scene.environmentIntensity = 0.34;
+        this.renderer.toneMappingExposure = 0.98;
         this.hemiLight.color.set(0xffffff);
-        this.hemiLight.groundColor.set(0xd5dce6);
-        this.hemiLight.intensity = 0.95;
+        this.hemiLight.groundColor.set(0x94a0af);
+        this.hemiLight.intensity = 0.60;
         this.keyLight.color.set(0xfffaf4);
-        this.keyLight.intensity = 1.35;
+        this.keyLight.intensity = 1.85;
         this.contactLight.intensity = 0.30;
         this.fillLight.color.set(0xdbe6f7);
-        this.fillLight.intensity = 0.60;
+        this.fillLight.intensity = 0.40;
         this.rimLight.color.set(0xeef4ff);
-        this.rimLight.intensity = 0.55;
+        this.rimLight.intensity = 0.68;
       } else {
-        this.scene.environmentIntensity = 0.45;
-        this.renderer.toneMappingExposure = 1.08;
+        this.scene.environmentIntensity = 0.32;
+        this.renderer.toneMappingExposure = 1.00;
         this.hemiLight.color.set(0xdce6f7);
         this.hemiLight.groundColor.set(0x232936);
         this.hemiLight.intensity = 0.45;
         this.keyLight.color.set(0xfff6ec);
-        this.keyLight.intensity = 1.65;
+        this.keyLight.intensity = 2.05;
         this.contactLight.intensity = 0.35;
         this.fillLight.color.set(0xb8d0f5);
-        this.fillLight.intensity = 0.55;
+        this.fillLight.intensity = 0.38;
         this.rimLight.color.set(0x8ab8ff);
-        this.rimLight.intensity = 0.95;
+        this.rimLight.intensity = 1.18;
       }
     }
 
@@ -703,7 +704,7 @@ export class MovementViewer {
     }
     if (this.themePalette.id === "style-a2") {
       mat.color.set(this.themePalette.bodyClay);
-      mat.roughness = 0.76;
+      mat.roughness = 0.68;
     }
     if (mat.userData.__anatomyShaderAttached) {
       mat.needsUpdate = true;
@@ -711,7 +712,7 @@ export class MovementViewer {
     }
     mat.userData.__anatomyShaderAttached = true;
 
-    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v2";
+    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v3";
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uFinish = this.surface.finish;
       shader.uniforms.uSkin = this.surface.skin;
@@ -840,6 +841,15 @@ if (uShoulderSide != 0.0) {
 } else {
   vec3 mStr = sampleMuscleStrength(vMuscleUv);
   diffuseColor.rgb = surfaceColor(diffuseColor.rgb, vRestPos, mStr.z);
+  // Soft cavity shading in the hollow above the sculpted clavicle.
+  // Follow refine_landmarks in bind space, under the highlight layer.
+  if (uFinish == 0 || uFinish == 1) {
+    float x = abs(vRestPos.x);
+    float span = smoothstep(0.008, 0.043, x) * (1.0 - smoothstep(0.121, 0.173, x));
+    float height = vRestPos.y - (1.402 + 0.33 * x);
+    float hollow = 1.0 - smoothstep(0.0, 0.026, abs(height - 0.023));
+    diffuseColor.rgb *= 1.0 - 0.33 * hollow * span * smoothstep(0.0, 0.065, vRestPos.z);
+  }
   float jBand = evalJointBand(vRestPos);
   vec3 bandColor = uJointBandColor;
   if (uFinish == 2 && dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)) < 0.12) {
@@ -1198,7 +1208,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private setupProps(): void {
     const steelMat = new THREE.MeshStandardMaterial({ color: 0xa4aebc, roughness: 0.36, metalness: 0.68 });
     const collarMat = new THREE.MeshStandardMaterial({ color: 0x5c6674, roughness: 0.48, metalness: 0.55 });
-    const plateMat = new THREE.MeshStandardMaterial({ color: 0x252d3b, roughness: 0.85, metalness: 0.1 });
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0x465769, roughness: 0.85, metalness: 0.1 });
 
     const barGroup = new THREE.Group();
     const shaftGeo = new THREE.CylinderGeometry(0.014, 0.014, 2.0, 24);
@@ -1287,12 +1297,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         pole: { size: [0.028, 0.028, 1.5], pos: [0, -0.35, 0] },
       };
 
-      const padMat = new THREE.MeshStandardMaterial({ color: 0x262d38, roughness: 0.76, metalness: 0.08 });
-      const boxMat = new THREE.MeshStandardMaterial({ color: 0x2d3542, roughness: 0.84, metalness: 0.06 });
+      const padMat = new THREE.MeshStandardMaterial({ color: 0x364250, roughness: 0.76, metalness: 0.08 });
+      const boxMat = new THREE.MeshStandardMaterial({ color: 0x495d73, roughness: 0.84, metalness: 0.06 });
       const steelDarkMat = new THREE.MeshStandardMaterial({ color: 0x1c2330, roughness: 0.46, metalness: 0.62 });
       const barMat = new THREE.MeshStandardMaterial({ color: 0xb4becb, roughness: 0.3, metalness: 0.76 });
       const knurlMat = new THREE.MeshStandardMaterial({ color: 0x566070, roughness: 0.52, metalness: 0.5 });
-      const wedgeMat = new THREE.MeshStandardMaterial({ color: 0x2a323e, roughness: 0.86, metalness: 0.06 });
+      const wedgeMat = new THREE.MeshStandardMaterial({ color: 0x495d73, roughness: 0.86, metalness: 0.06 });
       const gripMat = new THREE.MeshStandardMaterial({ color: 0x1c222b, roughness: 0.94, metalness: 0.02 });
       const yogaBlockMat = new THREE.MeshStandardMaterial({ color: 0x3b6e82, roughness: 0.86, metalness: 0.02 });
       const wallMat = new THREE.MeshStandardMaterial({
@@ -1502,7 +1512,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private createDumbbellMesh(): THREE.Group {
     const grp = new THREE.Group();
     const steelMat = new THREE.MeshStandardMaterial({ color: 0xaab4c2, roughness: 0.34, metalness: 0.72 });
-    const hexMat = new THREE.MeshStandardMaterial({ color: 0x232933, roughness: 0.82, metalness: 0.08 });
+    const hexMat = new THREE.MeshStandardMaterial({ color: 0x405263, roughness: 0.82, metalness: 0.08 });
     const handleGeo = new THREE.CylinderGeometry(0.0155, 0.0155, 0.135, 18);
     handleGeo.rotateZ(Math.PI / 2);
     const handle = new THREE.Mesh(handleGeo, steelMat);
@@ -1529,7 +1539,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private createKettlebellMesh(extraHandle = 0): THREE.Group {
     const grp = new THREE.Group();
-    const ironMat = new THREE.MeshStandardMaterial({ color: 0x212730, roughness: 0.68, metalness: 0.34 });
+    const ironMat = new THREE.MeshStandardMaterial({ color: 0x4a6074, roughness: 0.68, metalness: 0.34 });
     const handleMat = new THREE.MeshStandardMaterial({ color: 0x5c6676, roughness: 0.42, metalness: 0.56 });
     const accentMat = new THREE.MeshStandardMaterial({ color: 0x2fa4b8, roughness: 0.55, metalness: 0.12 });
 
