@@ -38,6 +38,7 @@ Open **Library** and try **Examples** or enter a goal like “improve my squat�
 - Tap a muscle on the model or choose **Find** beside a muscle in the inspector. “Glute med” finds gluteus medius on either side. Use **Include secondary matches** to add supporting roles. Search uses whole-exercise targets, independent of the phase playing.
 - **Related** shows variations of the current exercise. Try “easier than a hip airplane” or “what comes after a glute bridge?”. Each progression explains what changes. If a direction has no curated link, choose **All connections** to see other options.
 - Leave equipment out with phrases such as “no bench”, “row without a bench” or “glutes, no bands or dumbbells”. **Related** keeps the exclusion. “No equipment” shows bodyweight and floor exercises.
+- Open **Shoulder anatomy** to look inside either shoulder at the current moment. Choose **Muscles** to follow the cuff tendons as the upper arm turns. Toggle **Lat** over either layer to see the connection to the lower back. Tap a structure or pick it from the list to isolate it. See the [cutaway guide](docs/shoulder-cutaway.md) for the model, controls and limits.
 - **Learn** appears for movements with teaching text. It starts with the goal of the exercise and why it is done that way, then shows the setup and plays one step at a time. It ends with signs you are on track and what to try next. Text that no coach has reviewed is labeled as a draft.
 - **Easier**, **Harder** and **Swap** beside the player follow the curated links. A number means there are several to compare. A control is hidden when the movement has no link of that type.
 - **Copy link** saves the movement, time and camera view, and nothing else. Opening the link shows that moment paused.
@@ -145,5 +146,6 @@ Code, schemas, scripts, and the `anatomy-rig-viewer` library in this repository 
 
 Surface-mesh provenance and attribution notes:
 - **MPFB2 / MakeHuman** base meshes (used to build the bundled procedural mannequin in [`rig/mpfb_body_cc0.json.gz`](rig/mpfb_body_cc0.json.gz)) are **CC0 1.0 Universal** (public domain).
-- **Z-Anatomy / BodyParts3D** meshes (for optional high-detail visual surface upgrades) are **CC BY-SA 4.0** (commercial use allowed; keep derivative 3D assets under CC BY-SA 4.0 with attribution).
+- The [shoulder cutaway](docs/shoulder-cutaway.md) uses simplified, fitted, mirrored and animated meshes from the [BodyParts3D archive](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+- **Z-Anatomy** meshes (for optional high-detail visual surface upgrades) are **CC BY-SA 4.0** (commercial use allowed; keep derivative 3D assets under CC BY-SA 4.0 with attribution).
 - Avoid bundling **SMPL / SMPL-X** meshes directly in commercial-use open-source distributions (their default license is non-commercial research only); retarget joint rotations onto your own CC0/CC BY-SA rig instead.

@@ -21,6 +21,10 @@ function makeViewer(entry, gltf) {
     assetBaseUrl: "/assets",
     motionVersion: new Map(),
     motionLoadSeq: 0,
+    shoulderRequest: 0,
+    shoulderSide: { value: 0 },
+    shoulderFocus: { value: false },
+    showLat: { value: false },
     playing: false,
     showProps: true,
     propGroup: new THREE.Group(),
@@ -160,6 +164,145 @@ test("visible props contribute to the fit and hidden props and floor scenery do 
 // when make build has generated them locally.
 const assets = new URL("../../dist/", import.meta.url);
 const manifestPath = new URL("motions/manifest.json", assets);
+async function shoulderViewer() {
+  const viewer = floorMotion();
+  await viewer.loadMotion("floor", { preserveCamera: true });
+  const rig = JSON.parse(fs.readFileSync(new URL("../../schemas/rig-schema.json", import.meta.url)));
+  const bones = rig.bones.map(({ name, head: [x, y, z] }) => {
+    const bone = new THREE.Bone();
+    bone.name = name;
+    bone.position.set(x, z, -y);
+    return bone;
+  });
+  const figure = new THREE.SkinnedMesh();
+  figure.name = "AnatomyFigure";
+  figure.add(...bones);
+  figure.updateMatrixWorld();
+  figure.bind(new THREE.Skeleton(bones));
+  viewer.currentRoot = figure;
+  const material = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide });
+  viewer.bodyShellMaterials = [{ material }];
+  return viewer;
+}
+
+test("shoulder layers mirror the figure, leave the playhead alone and restore the prior orbit", async () => {
+  const viewer = await shoulderViewer();
+  const { material } = viewer.bodyShellMaterials[0];
+  viewer.seek(0.75);
+  viewer.camera.position.set(-1, 1.2, 1.5);
+  viewer.controls.target.set(0, 0.5, 0);
+  viewer.controls.update();
+  const before = cameraState(viewer);
+  await viewer.setShoulderCutaway({ side: "right", layer: "bones" });
+  assert.ok(material.transparent);
+  assert.equal(viewer.shoulder.getObjectByName("serratus").visible, false);
+  const distance = viewer.controls.getDistance();
+  await viewer.setShoulderCutaway({ side: "right", layer: "bones", showLat: true });
+  assert.ok(viewer.shoulder.getObjectByName("latissimus").visible);
+  assert.equal(viewer.shoulder.getObjectByName("serratus").visible, false);
+  assert.ok(viewer.controls.getDistance() > distance);
+  await viewer.setShoulderCutaway({ side: "right", layer: "muscles" });
+  assert.equal(viewer.shoulder.getObjectByName("latissimus").visible, false);
+  assert.ok(Math.abs(viewer.controls.getDistance() - distance) < 1e-6);
+  const vertex = () => viewer.shoulder.getObjectByName("scapula").getVertexPosition(0, new THREE.Vector3());
+  const right = vertex();
+  assert.ok(right.x < 0);
+  await viewer.setShoulderCutaway({ side: "left", layer: "muscles", focus: "serratus" });
+  assert.ok(vertex().distanceTo(right.multiply(new THREE.Vector3(-1, 1, 1))) < 1e-6);
+  assert.ok(viewer.shoulder.getObjectByName("serratus").visible);
+  assert.ok(viewer.shoulder.getObjectByName("scapula").material.transparent);
+  await viewer.setShoulderCutaway(null);
+  assert.equal(viewer.action.time, 0.75);
+  assert.ok(viewer.action.paused);
+  assert.equal(material.transparent, false);
+  assert.ok(cameraState(viewer).every((v, i) => Math.abs(v - before[i]) < 1e-8));
+});
+
+test("cuff and lat insertions turn with the humerus while their origins stay put", async () => {
+  const viewer = await shoulderViewer();
+  // Landmarks on the fitted humerus in millimetres, in the neutral pose.
+  const insertions = {
+    supraspinatus: [200, 1416, 24], infraspinatus: [197, 1425, 10],
+    teresMinor: [204, 1410, 19], subscapularis: [179, 1415, 35], latissimus: [190, 1377, 24],
+  };
+  for (const [side, suffix, sign] of [["right", "R", -1], ["left", "L", 1]]) {
+    await viewer.setShoulderCutaway({ side, layer: "muscles", showLat: true });
+    const head = viewer.currentRoot.getObjectByName("upper_arm_" + suffix).position;
+    const twist = viewer.currentRoot.getObjectByName("upper_arm_twist_" + suffix);
+    twist.quaternion.setFromAxisAngle(twist.position.clone().sub(head).normalize(), sign * Math.PI / 2);
+    viewer.currentRoot.updateMatrixWorld();
+    viewer.shoulder.update();
+    for (const [name, [x, y, z]] of Object.entries(insertions)) {
+      const mesh = viewer.shoulder.getObjectByName(name);
+      const points = mesh.geometry.attributes.position;
+      const target = new THREE.Vector3(sign * x, y, z).multiplyScalar(0.001);
+      const rest = new THREE.Vector3();
+      let attached = 0, medial = 0;
+      for (let i = 0; i < points.count; i++) {
+        rest.fromBufferAttribute(points, i);
+        if (rest.distanceTo(target) < 0.001) {
+          rest.sub(head).applyQuaternion(twist.quaternion).add(head);
+          attached++;
+        } else if (Math.abs(rest.x) < 0.12) {
+          medial++;
+        } else continue;
+        assert.ok(mesh.getVertexPosition(i, new THREE.Vector3()).distanceTo(rest) < 0.0001, name);
+      }
+      assert.ok(attached && medial, name);
+    }
+  }
+});
+
+test("scrubbing across a half-turn keeps the cuff on a continuous path", async () => {
+  const viewer = await shoulderViewer();
+  await viewer.setShoulderCutaway({ side: "right", layer: "muscles" });
+  const mesh = viewer.shoulder.getObjectByName("infraspinatus");
+  const twist = viewer.currentRoot.getObjectByName("upper_arm_twist_R");
+  const head = viewer.currentRoot.getObjectByName("upper_arm_R").position;
+  const offset = twist.position.clone().sub(head);
+  const pose = angle => {
+    twist.rotation.x = angle;
+    twist.position.copy(offset).applyQuaternion(twist.quaternion).add(head);
+    viewer.currentRoot.updateMatrixWorld();
+    viewer.shoulder.update();
+    return Array.from({ length: mesh.geometry.attributes.position.count },
+      (_, i) => mesh.getVertexPosition(i, new THREE.Vector3()));
+  };
+  const before = pose(Math.PI - 0.001);
+  const after = pose(Math.PI + 0.001);
+  assert.ok(after.every((v, i) => v.distanceTo(before[i]) < 0.001));
+  assert.deepEqual(pose(Math.PI - 0.001), before);
+});
+
+test("the cutaway humerus follows axial rotation while the socket stays put", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const { motions } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const entry = motions.find(m => m.id === "overhead-shoulder-axial-rotation");
+  const data = fs.readFileSync(new URL(entry.glb, assets));
+  const gltf = await new GLTFLoader().parseAsync(Uint8Array.from(data).buffer, "");
+  const viewer = makeViewer(entry, gltf);
+  await viewer.loadMotion(entry.id);
+  await viewer.setShoulderCutaway({ side: "right", layer: "bones" });
+  const landmark = name => viewer.shoulder.getObjectByName(name).getVertexPosition(0, new THREE.Vector3());
+  const socket = landmark("scapula");
+  const arm = landmark("humerus");
+  const position = name => gltf.scene.getObjectByName(name).getWorldPosition(new THREE.Vector3());
+  const head = position("upper_arm_R");
+  const axis = position("forearm_R").sub(head).normalize();
+  const rotation = new THREE.Quaternion();
+  const forearm = gltf.scene.getObjectByName("forearm_R");
+  const start = forearm.getWorldQuaternion(rotation.clone()).invert();
+  for (const t of [1, 3, 0]) {
+    viewer.seek(t);
+    forearm.getWorldQuaternion(rotation).multiply(start);
+    const expected = arm.clone().sub(head).applyQuaternion(rotation).add(head);
+    assert.ok(landmark("humerus").distanceTo(expected) < 0.001);
+    assert.ok(landmark("scapula").distanceTo(socket) < 0.001);
+    assert.ok(position("forearm_R").sub(head).normalize().angleTo(axis) < 0.001);
+  }
+});
+
 test("public seated, prone, standing and overhead poses fit phone and wide views", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

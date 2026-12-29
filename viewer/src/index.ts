@@ -1,3 +1,5 @@
+export type { ShoulderStructure, ShoulderView } from "./shoulder.js";
+
 export {
   MovementViewer,
   type CameraPreset,

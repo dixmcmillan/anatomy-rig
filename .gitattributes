@@ -4,3 +4,6 @@
 *.fbx filter=lfs diff=lfs merge=lfs -text
 *.glb filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
+
+# Rebuilt from the published mesh archive by scripts/prepare_shoulder.py
+viewer/src/shoulder-atlas.json linguist-generated=true
