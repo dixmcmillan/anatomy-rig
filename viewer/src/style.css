@@ -3308,7 +3308,7 @@ body.resizing-sidebar {
 }
 /* Preserve the playhead and leave room for the model on short phones. */
 @media (max-height: 760px) and (max-width: 600px) {
-  .stage-wrap:has(#shoulder-tools:not([hidden])) .movement-options { display: none; }
+  .stage-wrap:has(#shoulder-tools:not([hidden]), #guide-tools:not([hidden])) .movement-options { display: none; }
   .shoulder-info:has(option[value=""]:checked) #shoulder-note { display: none; }
 }
 .canvas-host:has(#shoulder-tools:not([hidden])) { min-height: 280px; }
@@ -3322,7 +3322,7 @@ body.resizing-sidebar {
 #app:has(#guide-tools:not([hidden])) .surface-hint,
 #app:has(#guide-tools[hidden]) .guide-hint { display: none; }
 
-#open-guides:not([hidden]), #guide-tools:not([hidden]) {
+#open-guides:not([hidden]) {
   position: absolute;
   z-index: 1;
   left: 12px;
@@ -3338,9 +3338,40 @@ body.resizing-sidebar {
   box-shadow: 0 2px 12px #0002;
   font-size: 13px;
 }
-#guide-tools:not([hidden]) { flex-direction: column; }
-.guide-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: inherit; }
+/* Leave the lower part of the canvas clear for feet and kneeling paths. */
+#guide-tools:not([hidden]) {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 10px;
+  width: 100%;
+  padding: 6px;
+  background: var(--panel);
+  border-top: 1px solid var(--panel-border);
+  font-size: 13px;
+}
+.guide-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+#guide-tracking:not([hidden]), #guide-tracking label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #bdc8d9;
+}
+#guide-tools select {
+  font: inherit;
+  font-weight: 550;
+  color: var(--text);
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  background: #263245;
+  padding: 0 6px;
+  height: 36px;
+}
+#guide-tools #guide-landmark { color: #89e6fa; }
 #guide-cue {
+  flex-basis: 100%;
   color: #dfecff;
   text-align: center;
   font-size: 12px;
@@ -3369,6 +3400,9 @@ body.resizing-sidebar {
 #guide-path { --ink: #073747; --tint: #89e6fa; }
 #guide-steady { --ink: #422704; --tint: #ffda8f; }
 #guide-start { --ink: #172554; --tint: #bacafa; }
+#guide-fade { --ink: #172438; --tint: #d0d8e4; }
+#guide-fade:disabled { opacity: 0.5; cursor: default; }
+#frame-guides, #close-guides { min-width: 34px; }
 #frame-guides { --ink: #10305b; --tint: #b2d8ff; }
 #frame-guides[aria-pressed="true"] path:last-child { display: none; }
 #guide-path::before, #guide-steady::before {
@@ -3381,7 +3415,7 @@ body.resizing-sidebar {
 #guide-steady::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
 /* On a narrow stage even a small floating button can cover an overhead hand. */
 @container (max-width: 800px) {
-  .figure-tools:not(:has(#open-shoulder[hidden])):has(#open-guides:not([hidden]), #guide-tools:not([hidden])) {
+  .figure-tools:not(:has(#open-shoulder[hidden])):has(#open-guides:not([hidden])) {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -3392,14 +3426,15 @@ body.resizing-sidebar {
     border-top: 1px solid var(--panel-border);
   }
   .figure-tools:has(#open-guides:not([hidden])) #open-shoulder,
-  #open-guides:not([hidden]), #guide-tools:not([hidden]) {
+  #open-guides:not([hidden]) {
     position: static;
     font-size: 12px;
     gap: 5px;
     box-shadow: none;
     padding: 8px;
   }
-  #guide-tools:not([hidden]) { gap: 2px; padding: 0; border: 0; background: none; }
+  #guide-tools:not([hidden]) { gap: 3px 8px; padding: 3px 4px; font-size: 12px; }
+  .guide-buttons { gap: 3px; }
   #guide-tools button { padding: 0 6px; gap: 4px; }
 }
 @container (max-width: 360px) {

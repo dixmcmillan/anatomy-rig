@@ -12,7 +12,7 @@ type Facet = Exclude<keyof Filters, "feature">;
 const featureHints: Record<Feature, string> = {
   waist: "Open a result in View with Fuller waist.",
   legs: "Open a result in View with Fuller legs.",
-  guides: "Choose a movement to trace its path on a single figure.",
+  guides: "Choose a movement to trace a point. Try Pull-Up to switch between the blade tip and elbow.",
   anatomy: "Open any movement to inspect either shoulder.",
   learn: "Choose a movement to open its step-by-step lesson in View.",
   pair: "Choose a movement to compare two different exercises in View.",

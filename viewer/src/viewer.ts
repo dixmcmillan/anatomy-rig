@@ -284,6 +284,7 @@ export class MovementViewer {
   private shoulder: ShoulderCutaway | null = null;
   private guides: MotionGuides | null = null;
   private guideLayers: MotionGuideLayers | null = null;
+  private readonly guidePoint = { value: new THREE.Vector3() };
   private shoulderRequest = 0;
   private shoulderSide = { value: 0 };
   private shoulderFocus = { value: false };
@@ -720,6 +721,7 @@ export class MovementViewer {
       shader.uniforms.uShoulderSide = this.shoulderSide;
       shader.uniforms.uShoulderFocus = this.shoulderFocus;
       shader.uniforms.uShowLat = this.showLat;
+      shader.uniforms.uGuidePoint = this.guidePoint;
       shader.uniforms.uMuscleMask = this.muscleMaskUniform;
       shader.uniforms.uMuscleTexSize = this.muscleTexSizeUniform;
       shader.uniforms.uHasMuscleMask = this.hasMuscleMaskUniform;
@@ -740,6 +742,7 @@ export class MovementViewer {
 uniform float uShoulderSide;
 uniform bool uShoulderFocus;
 uniform bool uShowLat;
+uniform vec3 uGuidePoint;
 uniform sampler2D uMuscleMask;
 uniform vec2 uMuscleTexSize;
 uniform float uHasMuscleMask;
@@ -839,6 +842,11 @@ if (uShoulderSide != 0.0) {
     diffuseColor.a *= 1.0 - window * (0.93 - 0.26 * rim);
   #endif
 } else {
+  // Preserve the surface around the live landmark as the rest fades away.
+  if (opacity < 1.0) {
+    vec3 point = (viewMatrix * vec4(uGuidePoint, 1.0)).xyz;
+    diffuseColor.a = mix(1.0, opacity, smoothstep(0.11, 0.31, distance(point, -vViewPosition)));
+  }
   vec3 mStr = sampleMuscleStrength(vMuscleUv);
   diffuseColor.rgb = surfaceColor(diffuseColor.rgb, vRestPos, mStr.z);
   // Soft cavity shading in the hollow above the sculpted clavicle.
@@ -956,7 +964,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         }
       }
     });
-    if (this.shoulder) this.updateShoulderShell();
+    if (this.shoulder) this.updateBodyShell();
   }
 
   private toDraftEntry(motion: MotionDocument): MotionEntry {
@@ -2645,10 +2653,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   /** Display the current demonstration's guides. Unsupported motions clear the layers. */
   public setMotionGuides(layers: MotionGuideLayers | null): void {
-    this.guideLayers = layers;
-    if (layers && this.guides) {
+    const previous = this.guideLayers;
+    this.guideLayers = layers && { ...layers };
+    if (layers && this.guides && layers.landmark === previous?.landmark && layers.frame === previous?.frame) {
       this.guides.show(layers);
       this.guides.update(this.getCurrentPlaybackTime());
+      this.updateBodyShell();
     } else {
       this.refreshMotionGuides();
     }
@@ -2664,18 +2674,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private refreshMotionGuides(): void {
+    if (!this.guides && !this.guideLayers) return;
     this.guides?.dispose();
     this.guides = null;
-    if (!this.guideLayers) return;
     const motion = this.currentMotion;
     const guide = motion && motionGuideFor(motion.id);
-    if (!motion || !guide || !this.currentRoot) {
+    if (!this.guideLayers || !motion || !guide || !this.currentRoot) {
       this.guideLayers = null;
+      this.updateBodyShell();
       return;
     }
     const time = this.getCurrentPlaybackTime();
     try {
-      this.guides = new MotionGuides(this.currentRoot, guide, motion.duration_s, t => this.applyFigurePose(t));
+      this.guides = new MotionGuides(this.currentRoot, guide, this.guideLayers, motion.duration_s, t => this.applyFigurePose(t));
     } finally {
       this.applyFigurePose(time);
       this.currentRoot.updateMatrixWorld(true);
@@ -2683,6 +2694,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.guides.show(this.guideLayers);
     this.guides.update(time);
     this.scene.add(this.guides);
+    this.guidePoint.value = this.guides.worldPoint;
+    this.updateBodyShell();
   }
 
   /** Reveal one shoulder at the current playhead. Passing null restores the surface and camera. */
@@ -2722,16 +2735,18 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.shoulderCamera = null;
     }
     this.shoulderFocus.value = !!view?.focus;
-    this.updateShoulderShell();
+    this.updateBodyShell();
   }
 
-  private updateShoulderShell(): void {
+  private updateBodyShell(): void {
     this.showLat.value = this.shoulder?.latVisible ?? false;
     this.shoulderSide.value = this.shoulder?.sign ?? 0;
+    const fade = !this.shoulder && this.guideLayers?.fade && this.guideLayers.path;
     for (const { material } of this.bodyShellMaterials) {
-      const open = !!this.shoulder;
-      if (material.transparent === open) continue;
-      material.transparent = open;
+      material.opacity = fade ? 0.2 : 1;
+      const transparent = !!this.shoulder || !!fade;
+      if (material.transparent === transparent) continue;
+      material.transparent = transparent;
       material.needsUpdate = true;
     }
   }
@@ -2850,6 +2865,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private setMotionProps(entry: MotionEntry): void {
+    if (this.currentMotion?.id !== entry.id) this.guideLayers = null;
     const previous = this.currentMotion?.id === entry.id ? this.props : undefined;
     if (this.currentMotion && !previous) this.showProps = this.defaultShowProps ?? true;
     this.currentMotion = entry;

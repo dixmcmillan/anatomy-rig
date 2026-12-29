@@ -251,10 +251,18 @@
               </button>
               <div id="guide-tools" role="group" aria-label="Motion guides" hidden>
                 <span id="guide-cue" hidden></span>
+                <div id="guide-tracking" hidden>
+                  <label>Track <select id="guide-landmark" aria-label="Track landmark"></select></label>
+                  <select id="guide-frame" aria-label="Path relative to" hidden>
+                    <option value="chest">Relative to chest</option>
+                    <option value="room">In room</option>
+                  </select>
+                </div>
                 <div class="guide-buttons">
                   <button type="button" id="guide-path" aria-pressed="true" title="Follow the bright dot and its recent path"></button>
                   <button type="button" id="guide-steady" aria-pressed="true" title="Compare the dot with the ring at its starting position"></button>
                   <button type="button" id="guide-start" aria-pressed="false" title="Compare with the first pose">Start pose</button>
+                  <button type="button" id="guide-fade" aria-pressed="false" title="Fade anatomy away from the moving point">Fade</button>
                   <button type="button" id="frame-guides" aria-pressed="false" aria-label="Focus on motion guides" title="Focus on motion guides">
                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                       <circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M7 10h6"/><path d="M10 7v6"/>
@@ -490,7 +498,7 @@
               <p class="hint">
                 <span class="surface-hint">Tap a muscle on the model or use Find to search. Select a muscle name to highlight it.</span>
                 <span class="anatomy-hint">The cutaway colors identify structures. Close shoulder anatomy to see muscle highlights on the surface.</span>
-                <span class="guide-hint">The bright trail shows recent movement. Compare the gold dot with its starting ring. Start pose shows setup. Breath and resistance cues are illustrations. They do not measure breathing, force or activation.</span>
+                <span class="guide-hint">Follow the cyan dot and its bright trail. The gold ring marks where the gold dot started. The path can follow the chest or stay fixed in the room. Start pose stays in the room. Breath and resistance cues are illustrations.</span>
                 <span class="comparison-hint">The timeline and muscle highlights follow A. Both figures show the same muscle selection.</span>
                 Drag to orbit and scroll to zoom.
               </p>

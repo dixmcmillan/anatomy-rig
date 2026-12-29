@@ -146,8 +146,71 @@ function geometry(data: PartData, name: ShoulderStructure, mirror: boolean, guid
   return geo;
 }
 
+// Both the full cutaway and the landmark overlay must use this same fitted
+// blade. The short scapula bone on the rig does not reach the inferior angle.
+export class ScapulaPose {
+  readonly plate = new THREE.Bone();
+  readonly socket: THREE.Bone;
+  readonly spine: THREE.Bone;
+  readonly thorax = new THREE.Matrix4();
+  readonly restSocket = new THREE.Vector3();
+  readonly center = new THREE.Vector3();
+  private readonly scapula: THREE.Bone;
+  private readonly inverseSpine: THREE.Matrix4;
+  private readonly inverseScapula: THREE.Matrix4;
+  private readonly relative = new THREE.Matrix4();
+  private readonly tilt = new THREE.Quaternion();
+  private readonly axis = new THREE.Vector3();
+
+  constructor(rig: THREE.Skeleton, private readonly sign: number) {
+    const suffix = sign > 0 ? "_L" : "_R";
+    this.spine = rig.getBoneByName("spine_thoracic_upper")!;
+    this.socket = rig.getBoneByName("upper_arm" + suffix)!;
+    this.scapula = rig.getBoneByName("scapula" + suffix)!;
+    const inverse = (bone: THREE.Bone) => rig.boneInverses[rig.bones.indexOf(bone)];
+    this.inverseSpine = inverse(this.spine);
+    this.inverseScapula = inverse(this.scapula);
+    this.restSocket.setFromMatrixPosition(inverse(this.socket).clone().invert());
+  }
+
+  update(): void {
+    this.socket.updateWorldMatrix(true, true);
+    this.thorax.multiplyMatrices(this.spine.matrixWorld, this.inverseSpine);
+    this.relative.copy(this.thorax).invert();
+    this.center.setFromMatrixPosition(this.socket.matrixWorld).applyMatrix4(this.relative);
+    this.relative.multiply(this.scapula.matrixWorld).multiply(this.inverseScapula);
+    // The short rig segment includes clavicle elevation. Apply only the blade's
+    // share in the plane of the back, around the moving socket. Follow the
+    // shoulder around the rib cage as it protracts, independently of trunk lean.
+    const m = this.relative.elements;
+    const rise = this.sign * Math.atan2(m[1], m[0]) * 0.57;
+    const wrap = -this.sign * Math.atan2(this.center.z - this.restSocket.z, 0.14);
+    this.tilt.setFromAxisAngle(this.axis.set(-0.68, 0, 0.74 * this.sign).normalize(), rise);
+    this.plate.quaternion.setFromAxisAngle(this.axis.set(0, 1, 0), wrap).multiply(this.tilt);
+    this.plate.quaternion.premultiply(this.tilt.setFromAxisAngle(this.axis.set(1, 0, 0), rise * 0.36));
+    this.plate.position.copy(this.restSocket).applyQuaternion(this.plate.quaternion).negate().add(this.center);
+    this.plate.updateMatrix();
+    this.plate.matrixWorld.multiplyMatrices(this.thorax, this.plate.matrix);
+  }
+}
+
+// One rigid, see-through blade gives the point anatomical context. Keep
+// the atlas out of ordinary playback and the synchronous path sampler.
+export async function addGuideBlade(parent: THREE.Group, pose: ScapulaPose) {
+  const { default: atlas } = await import("./shoulder-atlas.json");
+  if (!parent.parent) return;
+  const mesh = new THREE.Mesh(geometry(atlas.scapula, "scapula", false, []),
+    new THREE.MeshStandardMaterial({
+      vertexColors: true, roughness: 0.7, transparent: true, opacity: 0.78, depthWrite: false, depthTest: false,
+    }));
+  mesh.matrixAutoUpdate = false;
+  mesh.matrix = pose.plate.matrixWorld;
+  mesh.name = "scapula";
+  parent.add(mesh);
+}
+
 export class ShoulderCutaway extends THREE.Group {
-  private readonly plate = new THREE.Bone();
+  private pose!: ScapulaPose;
   private readonly skin = new THREE.Skeleton();
   private readonly wrap = Array.from({ length: (wrapSteps - 1) * cuffNames.length }, () => new CuffGuide());
   private readonly arc = new THREE.Object3D();
@@ -158,13 +221,6 @@ export class ShoulderCutaway extends THREE.Group {
   private readonly joint = new THREE.Vector3();
   private readonly lat = new THREE.Bone();
   latVisible = false;
-  private socket!: THREE.Bone;
-  private scapula!: THREE.Bone;
-  private readonly inverseScapula = new THREE.Matrix4();
-  private readonly restSocket = new THREE.Vector3();
-  private readonly thorax = new THREE.Matrix4();
-  private readonly relative = new THREE.Matrix4();
-  private readonly tilt = new THREE.Quaternion();
   private readonly axis = new THREE.Vector3();
   private readonly parts = new Map<ShoulderStructure, THREE.SkinnedMesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>>();
   readonly center = new THREE.Vector3();
@@ -193,41 +249,22 @@ export class ShoulderCutaway extends THREE.Group {
   bindFigure(root: THREE.Object3D): void {
     const rig = (root.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh).skeleton;
     const suffix = this.side === "left" ? "_L" : "_R";
-    const spine = rig.getBoneByName("spine_thoracic_upper")!;
-    this.socket = rig.getBoneByName("upper_arm" + suffix)!;
-    this.scapula = rig.getBoneByName("scapula" + suffix)!;
+    this.pose = new ScapulaPose(rig, this.sign);
     const collar = rig.getBoneByName("clavicle" + suffix)!;
     const twist = rig.getBoneByName("upper_arm_twist" + suffix)!;
     const inverse = (bone: THREE.Bone) => rig.boneInverses[rig.bones.indexOf(bone)];
-    this.inverseScapula.copy(inverse(this.scapula));
-    this.restSocket.setFromMatrixPosition(inverse(this.socket).clone().invert());
-    this.skin.bones = [spine, this.plate, twist, collar, rig.getBoneByName("pelvis")!,
+    this.skin.bones = [this.pose.spine, this.pose.plate, twist, collar, rig.getBoneByName("pelvis")!,
       rig.getBoneByName("spine_lumbar_upper")!, rig.getBoneByName("spine_thoracic_lower")!, this.lat, ...this.wrap];
     this.skin.boneInverses = this.skin.bones.map(bone => inverse(bone) ?? new THREE.Matrix4());
   }
 
   update(): void {
-    this.socket.updateWorldMatrix(true, true);
-    this.thorax.multiplyMatrices(this.skin.bones[chest].matrixWorld, this.skin.boneInverses[chest]);
-    this.relative.copy(this.thorax).invert();
-    this.center.setFromMatrixPosition(this.socket.matrixWorld).applyMatrix4(this.relative);
-    this.relative.multiply(this.scapula.matrixWorld).multiply(this.inverseScapula);
-    // The short rig segment includes clavicle elevation. Apply only the blade's
-    // share in the plane of the back, around the moving socket. Follow the
-    // shoulder around the rib cage as it protracts, independently of trunk lean.
-    const m = this.relative.elements;
-    const rise = this.sign * Math.atan2(m[1], m[0]) * 0.57;
-    const wrap = -this.sign * Math.atan2(this.center.z - this.restSocket.z, 0.14);
-    this.tilt.setFromAxisAngle(this.axis.set(-0.68, 0, 0.74 * this.sign).normalize(), rise);
-    this.plate.quaternion.setFromAxisAngle(this.axis.set(0, 1, 0), wrap).multiply(this.tilt);
-    this.plate.quaternion.premultiply(this.tilt.setFromAxisAngle(this.axis.set(1, 0, 0), rise * 0.36));
-    this.plate.position.copy(this.restSocket).applyQuaternion(this.plate.quaternion).negate().add(this.center);
-    this.plate.updateMatrix();
-    this.plate.matrixWorld.multiplyMatrices(this.thorax, this.plate.matrix);
+    this.pose.update();
+    this.center.copy(this.pose.center);
     this.updateAttachments();
     this.center.x -= this.sign * (this.latVisible ? 0.085 : 0.045);
     this.center.y -= this.latVisible ? 0.235 : 0.08;
-    this.center.applyMatrix4(this.thorax);
+    this.center.applyMatrix4(this.pose.thorax);
   }
 
   private updateAttachments(): void {
@@ -235,8 +272,8 @@ export class ShoulderCutaway extends THREE.Group {
     // Interpolate rotations around the socket, then skin between adjacent arcs.
     this.armTransform.multiplyMatrices(this.skin.bones[arm].matrixWorld, this.skin.boneInverses[arm]);
     this.armTurn.setFromRotationMatrix(this.armTransform).normalize();
-    this.bladeTurn.setFromRotationMatrix(this.plate.matrixWorld).normalize();
-    this.joint.setFromMatrixPosition(this.socket.matrixWorld);
+    this.bladeTurn.setFromRotationMatrix(this.pose.plate.matrixWorld).normalize();
+    this.joint.setFromMatrixPosition(this.pose.socket.matrixWorld);
     // At half a turn the two arcs are equally short. Bend around the back
     // of the head there so scrubbing either way follows the same path.
     const halfTurn = 1 - smoothstep(Math.abs(this.bladeTurn.dot(this.armTurn)), 0, 0.18);
@@ -246,11 +283,11 @@ export class ShoulderCutaway extends THREE.Group {
     for (let step = 1; step < wrapSteps; step++) {
       const t = step / wrapSteps;
       arc.quaternion.slerpQuaternions(this.bladeTurn, this.armTurn, t);
-      arc.position.copy(this.restSocket).applyQuaternion(arc.quaternion).negate().add(this.joint);
+      arc.position.copy(this.pose.restSocket).applyQuaternion(arc.quaternion).negate().add(this.joint);
       arc.updateMatrix();
       if (halfTurn > 0) {
         const m = arc.matrix.elements;
-        const a = this.plate.matrixWorld.elements, b = this.armTransform.elements;
+        const a = this.pose.plate.matrixWorld.elements, b = this.armTransform.elements;
         for (let j = 0; j < 16; j++) m[j] += halfTurn * (a[j] + t * (b[j] - a[j]) - m[j]);
         arc.position.setFromMatrixPosition(arc.matrix).addScaledVector(bend, halfTurn * 4 * t * (1 - t));
         arc.matrix.setPosition(arc.position);
@@ -275,16 +312,16 @@ export class ShoulderCutaway extends THREE.Group {
     // The broad back stays on the torso. The axillary fold follows part of
     // the travel of the lat insertion without rolling the whole sheet with it.
     const grip = this.axis.set(this.sign * 0.191, 1.367, 0.025);
-    this.joint.copy(grip).applyMatrix4(this.armTransform).sub(grip.applyMatrix4(this.thorax));
-    this.lat.matrixWorld.copy(this.thorax);
-    const lift = this.axis.set(0, 1, 0).transformDirection(this.thorax).dot(this.joint);
-    this.joint.multiplyScalar(0.27).addScaledVector(this.axis.set(this.sign, 0, 0).transformDirection(this.thorax), Math.max(0, lift) * 0.17);
-    this.lat.position.setFromMatrixPosition(this.thorax).add(this.joint);
+    this.joint.copy(grip).applyMatrix4(this.armTransform).sub(grip.applyMatrix4(this.pose.thorax));
+    this.lat.matrixWorld.copy(this.pose.thorax);
+    const lift = this.axis.set(0, 1, 0).transformDirection(this.pose.thorax).dot(this.joint);
+    this.joint.multiplyScalar(0.27).addScaledVector(this.axis.set(this.sign, 0, 0).transformDirection(this.pose.thorax), Math.max(0, lift) * 0.17);
+    this.lat.position.setFromMatrixPosition(this.pose.thorax).add(this.joint);
     this.lat.matrixWorld.setPosition(this.lat.position);
   }
 
   viewDirection(): THREE.Vector3 {
-    return new THREE.Vector3(0.64 * this.sign, 0.2, -1).transformDirection(this.thorax);
+    return new THREE.Vector3(0.64 * this.sign, 0.2, -1).transformDirection(this.pose.thorax);
   }
 
   show({ layer, focus, showLat = false }: ShoulderView): void {

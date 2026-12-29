@@ -26,6 +26,11 @@ test("movement options distinguish supported builds, teaching text and the share
   assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["waist", "legs", "guides", "anatomy", "learn", "pair"]));
   assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["waist", "guides", "anatomy", "learn"]));
   assert.deepEqual(options("a-skip"), ["anatomy"]);
+  const guided = ids(find("", { feature: "guides" }));
+  for (const id of ["scapular-pull-up", "pull-up", "single-arm-dumbbell-row",
+    "bench-sit-to-stand", "half-kneel-to-stand", "single-leg-romanian-deadlift"]) {
+    assert.ok(guided.includes(id), id);
+  }
   assert.deepEqual(ids(find("", { feature: "learn" })), entries.filter(e => e.motion.teaching).map(e => e.motion.id));
   const draft = indexMovement({ id: "custom", name: "Custom", teaching: { status: "draft" } }, { customDraft: true });
   assert.deepEqual(draft.features, ["anatomy"]);

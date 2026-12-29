@@ -22,6 +22,7 @@ function makeViewer(entry, gltf) {
     motionVersion: new Map(),
     motionLoadSeq: 0,
     shoulderRequest: 0,
+    guidePoint: { value: new THREE.Vector3() },
     shoulderSide: { value: 0 },
     shoulderFocus: { value: false },
     showLat: { value: false },
@@ -334,6 +335,48 @@ test("motion guides freeze setup, follow the actual pose and rewind without play
   assert.equal(viewer.guides, null);
 });
 
+test("switching frames removes the chest turn and travel without moving the elbow or the hand", async () => {
+  const viewer = floorMotion();
+  const { scene, animations } = await viewer.loader.loadAsync();
+  scene.name = "AnatomyFigure";
+  const chest = new THREE.Bone(), elbow = new THREE.Bone(), hand = new THREE.Bone();
+  chest.name = "spine_thoracic_upper";
+  elbow.name = "forearm_R";
+  hand.name = "middle_01_R";
+  hand.position.set(0, 2, 0);
+  elbow.position.set(0.3, 0, 0);
+  scene.add(hand);
+  scene.getObjectByName("pelvis").add(chest);
+  chest.add(elbow);
+  animations[0].tracks.push(new THREE.QuaternionKeyframeTrack(
+    "spine_thoracic_upper.quaternion", [0, 2], [0, 0, 0, 1, 0, 1, 0, 0]));
+  viewer.manifest.motions.push({ ...viewer.manifest.motions[0], id: "pull-up" });
+  await viewer.loadMotion("pull-up");
+  const material = new THREE.MeshStandardMaterial();
+  viewer.bodyShellMaterials = [{ material }];
+  viewer.seek(0.83);
+  const layers = { path: true, steady: true, start: true, landmark: "forearm_R", fade: true };
+  const actual = elbow.getWorldPosition(new THREE.Vector3());
+  const cursor = () => viewer.guides.cursor.getWorldPosition(new THREE.Vector3());
+  viewer.setMotionGuides({ ...layers, frame: "room" });
+  assert.ok(viewer.guides.samples.some(p => p.distanceTo(actual) > 0.5));
+  assert.ok(cursor().distanceTo(actual) < 1e-6);
+  const fit = viewer.guides.framingPoints();
+  viewer.setMotionGuides({ ...layers, frame: "chest" });
+  assert.deepEqual(viewer.guides.framingPoints(), fit);
+  assert.ok(viewer.guides.samples.every(p => p.distanceTo(elbow.position) < 1e-6));
+  assert.equal(viewer.action.time, 0.83);
+  assert.ok(material.transparent && material.opacity < 1);
+  for (const t of [1.9, 0, 0.83]) {
+    viewer.seek(t);
+    assert.ok(cursor().distanceTo(elbow.getWorldPosition(new THREE.Vector3())) < 1e-6);
+    assert.ok(viewer.guidePoint.value.distanceTo(cursor()) < 1e-6);
+    assert.ok(viewer.guides.referencePoint.position.equals(hand.position));
+  }
+  viewer.setMotionGuides(null);
+  assert.ok(!material.transparent && material.opacity === 1);
+});
+
 // CI can run the synthetic cases without Blender. Also check the public clips
 // when make build has generated them locally.
 const assets = new URL("../../dist/", import.meta.url);
@@ -603,6 +646,40 @@ async function loadEquipmentMotion(id) {
   return viewer;
 }
 
+test("the tracked inferior angle matches the animated cutaway vertex and the gold point stays on the supporting hand", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  for (const id of ["scapular-pull-up", "pull-up", "single-arm-dumbbell-row"]) {
+    const viewer = await loadEquipmentMotion(id);
+    const anatomy = await loadEquipmentMotion(id);
+    await anatomy.setShoulderCutaway({ side: "right", layer: "bones" });
+    const blade = anatomy.shoulder.getObjectByName("scapula");
+    const rest = blade.geometry.attributes.position;
+    let tip = 0;
+    for (let i = 1; i < rest.count; i++) if (rest.getY(i) < rest.getY(tip)) tip = i;
+    const hand = viewer.currentRoot.getObjectByName(id === "single-arm-dumbbell-row" ? "middle_01_L" : "middle_01_R");
+    for (const frame of ["chest", "room"]) {
+      viewer.setMotionGuides({ path: true, steady: true, start: true, frame });
+      const g = viewer.guides;
+      viewer.setCameraPreset(frame === "room" ? "back" : "side_right", true);
+      viewer.frameMotionGuides();
+      viewer.camera.updateMatrixWorld();
+      for (const t of [0, 0.6, 1.35, 1.8, 3.17, 0.6, viewer.currentMotion.duration_s, 0.27]) {
+        viewer.seek(t);
+        anatomy.seek(t);
+        const point = g.cursor.getWorldPosition(new THREE.Vector3());
+        assert.ok(point.distanceTo(blade.getVertexPosition(tip, new THREE.Vector3())) < 1e-6, id + " at " + t);
+        assert.ok(g.referencePoint.position.distanceTo(hand.getWorldPosition(new THREE.Vector3())) < 1e-6);
+        assert.ok(g.anchor.position.distanceTo(g.referencePoint.position) < 0.002);
+        for (const sample of g.samples) {
+          const p = g.route.localToWorld(sample.clone()).project(viewer.camera);
+          assert.ok(Math.max(Math.abs(p.x), Math.abs(p.y)) < 0.9, id + " clipped route");
+        }
+      }
+    }
+  }
+});
+
 test("suspension row keeps each strap at a fixed length through the pull and return", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {
@@ -781,13 +858,16 @@ test("figure builds preserve contact geometry and restore the exact neutral mesh
     const builds = id === "kettlebell-goblet-squat" ? ["original", "waist"] : ["original", "waist", "legs"];
     assert.deepEqual(viewer.getFigureBuilds(), builds);
     assert.equal(viewer.getFigureBuild(), "original");
-    viewer.setMotionGuides({ path: true, steady: true, start: true });
+    const landmark = motionGuideFor(id).alternatives?.[0].moving ?? motionGuideFor(id).moving;
+    viewer.setMotionGuides({ path: true, steady: true, start: true, landmark });
     viewer.seek(0.63);
     const pose = viewer.guides.start.geometry.attributes.position.clone();
     const time = viewer.getCurrentPlaybackTime();
     for (const build of builds.slice(1)) {
       assert.ok(viewer.setFigureBuild(build));
       assert.equal(viewer.getCurrentPlaybackTime(), time);
+      const joint = viewer.currentRoot.getObjectByName(landmark).getWorldPosition(new THREE.Vector3());
+      assert.ok(viewer.guides.worldPoint.distanceTo(joint) < 1e-6, id + " " + build);
       assert.notDeepEqual(viewer.guides.start.geometry.attributes.position.array, pose.array);
       assert.deepEqual(uv.array, mask.array);
       let peak = 0;
