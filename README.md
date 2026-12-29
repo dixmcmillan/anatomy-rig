@@ -55,6 +55,7 @@ On small screens, the library and inspector open over the viewer. Choose an exer
 
 - Choose **Props** to hide or show individual items, including supports. A matched pair shares one control. With one item, the button toggles it directly. Press **P** to hide everything or restore all items. A different exercise starts with its equipment visible. The movement, cues and muscle highlights stay the same, even when the support under the figure is hidden.
 - Select a phase or use the arrows beside the timeline to jump between phases. **Loop Phase** repeats the entire named phase, including consecutive poses with the same label.
+- Use the shirt button for **Figure appearance**. Choose neutral or graphite clay, training clothes with a skin tone and shirt color, or an anatomical zone map. Green marks approximate surface regions. Exercise highlights appear over them. Shoulder inspection temporarily uses the neutral shell. The choice stays local and applies to both panes in Compare.
 - Select a muscle to highlight it manually. **Resume by phase** restores the exercise’s highlights. Selecting a new exercise also restores them.
 - Choose **Reset view** to return to the suggested camera angle. Focus the model to orbit with the arrow keys, pan with Shift and arrows, zoom with + or −, or reset with Home. Open **?** to see or disable single-key shortcuts.
 - In **Studio**, the inspector shows which keyframe receives edits. Scrubbing previews the movement independently. Use **Jump** to return to the selected keyframe. Closely spaced keyframes appear in a time picker.
@@ -64,6 +65,8 @@ Embedding hosts can call `viewer.getProps()` for the current motion’s `{ id, l
 ### Maintaining discovery data
 
 Before adapting an exercise, check the [motion feasibility reviews](docs/motion-feasibility.md) for tested contacts, equipment limits and procedures that need a distinct setup.
+
+Embedding hosts can pass `appearance` at construction, call `viewer.setFigureAppearance({ finish: "training", tone: "umber", kit: "ocean" })`, or send that object as the `setFigureAppearance` command payload. Use `viewer.getFigureAppearance()` to read the selection. The other finishes are `clay` (default), `graphite` and `anatomy`. Clothing is drawn on the surface and does not alter body dimensions.
 
 When adding a library movement, use its ID in [the catalog](viewer/src/catalog.ts) and add a meaningful connection in [the relationships file](viewer/src/relationships.ts). Use `alternatives` for a shared focus, `progress` for a change with a reason in both directions, `prepare` for a component skill or `pair` for complementary work. Keep the authored muscle roles, equipment, difficulty and method tags in the motion itself. Studio drafts can be searched before classification.
 

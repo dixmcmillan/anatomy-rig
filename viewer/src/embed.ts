@@ -1,3 +1,4 @@
+import type { FigureAppearance } from "./appearance.js";
 import {
   CameraPreset,
   FrameState,
@@ -31,6 +32,7 @@ export type ViewerCommand =
   | { channel: string; type: "command"; id?: string; command: "seek"; payload: { timeSeconds: number } }
   | { channel: string; type: "command"; id?: string; command: "setSpeed"; payload: { rate: number } }
   | { channel: string; type: "command"; id?: string; command: "setCameraPreset"; payload: { preset: CameraPreset; immediate?: boolean } }
+  | { channel: string; type: "command"; id?: string; command: "setFigureAppearance"; payload: FigureAppearance }
   | { channel: string; type: "command"; id?: string; command: "setTheme"; payload: { theme: ViewerThemePreset } }
   | { channel: string; type: "command"; id?: string; command: "setAutoMuscleHighlight"; payload: { enabled: boolean } }
   | { channel: string; type: "command"; id?: string; command: "setHighlightedMuscles"; payload: { primary: string[]; secondary?: string[] } }
@@ -260,6 +262,10 @@ export function attachPostMessageBridge(
           post({ channel, type: "event", event: "ack", id: data.id, command: data.command }, replyOrigin);
           break;
         }
+        case "setFigureAppearance":
+          viewer.setFigureAppearance(requirePayload(data.payload, data.command));
+          post({ channel, type: "event", event: "ack", id: data.id, command: data.command }, replyOrigin);
+          break;
         case "setTheme": {
           const p = requirePayload(data.payload, data.command);
           viewer.setTheme(p.theme);
