@@ -91,7 +91,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
 
   return {
     get active() { return active; },
-    close,
+    open, close,
     loaded(id: string, compare = false, keepView = false) {
       close();
       const pair = comparisonFor(id);

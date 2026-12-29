@@ -54,28 +54,35 @@ export function mountShoulderControls(viewer: MovementViewer) {
     return update();
   }
 
-  open.onclick = async () => {
+  let request = 0;
+  async function show() {
+    const seq = ++request;
     open.disabled = true;
     try {
       await setLayer(layer);
+      if (seq !== request) return;
       host.setAttribute("aria-label", "3D shoulder anatomy. Select a structure to isolate it. Use arrows to orbit and plus or minus to zoom.");
       tools.hidden = false;
       open.hidden = true;
       side.focus();
     } catch {
-      open.textContent = "Retry shoulder anatomy";
+      if (seq === request) open.textContent = "Retry shoulder anatomy";
     } finally {
-      open.disabled = false;
+      if (seq === request) open.disabled = false;
     }
-  };
-  close.onclick = () => {
+  }
+  function hide() {
+    if (tools.hidden && !open.disabled) return;
+    ++request;
+    open.disabled = false;
     void viewer.setShoulderCutaway(null);
     focus = undefined;
     host.setAttribute("aria-label", originalLabel);
     tools.hidden = true;
     open.hidden = false;
-    open.focus();
-  };
+  }
+  open.onclick = show;
+  close.onclick = () => { hide(); open.focus(); };
   latToggle.onclick = () => {
     showLat = !showLat;
     focus = undefined;
@@ -90,6 +97,7 @@ export function mountShoulderControls(viewer: MovementViewer) {
   };
 
   return {
+    show, hide,
     ready() { if (tools.hidden && open.hidden) open.hidden = false; },
     pick(x: number, y: number) {
       if (tools.hidden) return false;

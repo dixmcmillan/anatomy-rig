@@ -21,6 +21,41 @@ const entries = readdirSync(dir).filter(file => file.endsWith(".json")).sort()
 const find = (...args) => search(entries, ...args);
 const ids = result => result.results.map(row => row.entry.motion.id);
 
+test("movement options distinguish supported builds, teaching text and the shared cutaway", () => {
+  const options = id => entries.find(e => e.motion.id === id).features;
+  assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["waist", "legs", "guides", "anatomy", "learn", "pair"]));
+  assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["waist", "guides", "anatomy", "learn"]));
+  assert.deepEqual(options("a-skip"), ["anatomy"]);
+  assert.deepEqual(ids(find("", { feature: "learn" })), entries.filter(e => e.motion.teaching).map(e => e.motion.id));
+  const draft = indexMovement({ id: "custom", name: "Custom", teaching: { status: "draft" } }, { customDraft: true });
+  assert.deepEqual(draft.features, ["anatomy"]);
+});
+
+test("paired exercises, illustrated reaches and What if? lead to different examples", () => {
+  const pairs = ids(find("", { feature: "pair" }));
+  assert.ok(pairs.includes("bodyweight-squat") && pairs.includes("hip-led-squat"));
+  const reaches = ids(find("", { feature: "variation" }));
+  const limits = ids(find("", { feature: "limit" }));
+  assert.deepEqual(reaches, ["shoulder-car", "staggered-stance-arm-raise"]);
+  assert.deepEqual(limits, ["knee-to-wall-ankle-rock", "mini-squat", "wall-reach-hip-hinge"]);
+  assert.ok([...reaches, ...limits].every(id => !pairs.includes(id)));
+});
+
+test("option counts keep the query and other filters when switching even from no matches", () => {
+  const filters = { equipment: "kettlebell" };
+  const none = find("squat", { ...filters, feature: "legs" });
+  assert.deepEqual(ids(none), []);
+  assert.equal(none.featureCounts.get("waist"), 1);
+  assert.deepEqual(ids(find("squat", { ...filters, feature: "waist" })), ["kettlebell-goblet-squat"]);
+  assert.equal(none.featureCounts.get("anatomy"), find("squat", filters).results.length);
+  const hamstrings = { muscle: "hamstrings", feature: "legs" };
+  const primary = find("", hamstrings);
+  const all = find("", hamstrings, true);
+  assert.ok(!ids(primary).includes("bodyweight-squat") && ids(all).includes("bodyweight-squat"));
+  assert.equal(all.featureCounts.get("legs"), primary.results.length + primary.supporting);
+  assert.equal(find("my knee hurts", { feature: "limit" }).featureCounts.size, 0);
+});
+
 test("review batches cover the loaded library exactly once, including uncatalogued demos", () => {
   const motions = entries.map(entry => entry.motion);
   for (const library of [motions, [...motions.slice(0, 70), { id: "new-demo" }]]) {

@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import "./style.css";
 import { mountFigureControls } from "./figure-controls";
+import { featureLabels, featuresFor, type Feature } from "./features";
 import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
 import { mountLearn } from "./learn";
 import { mountShoulderControls } from "./shoulder-controls";
@@ -154,8 +155,7 @@ async function init(): Promise<void> {
   const panes = document.getElementById("model-panes")!;
   const viewer = new MovementViewer(host, { theme: initialTheme, orbitElement: panes });
   const shoulder = mountShoulderControls(viewer);
-  mountGuideControls(viewer);
-  mountFigureControls(viewer);
+  const guides = mountGuideControls(viewer);
   const comparison = mountComparisonControls(viewer, message => showToast(message, "warn"), renderPropControls);
 
   function applyUiTheme(theme: ViewerThemePreset): void {
@@ -542,6 +542,17 @@ async function init(): Promise<void> {
     if (drawer.open) drawer.close();
     if (narrow.matches) openDrawer(libraryPanel);
     else if (workspaceEl.classList.contains("library-collapsed")) btnToggleLibrary.click();
+  });
+  const figure = mountFigureControls(viewer, () => {
+    const entry = manifest.motions.find(m => m.id === activeMotionId);
+    if (!entry) return;
+    comparison.close();
+    shoulder.hide();
+    if (isStudioMode) void selectMotion(entry, { studioMode: false, onLoaded: figure.open });
+    else figure.open();
+  }, () => {
+    learn.close();
+    discovery.showFeatures();
   });
 
   // A drag or pinch should only move the camera.
@@ -1083,6 +1094,25 @@ async function init(): Promise<void> {
     return studioInitPromise;
   }
 
+  function openFeature(feature: Feature) {
+    switch (feature) {
+      case "waist":
+      case "legs":
+        viewer.setFigureBuild(feature);
+        figure.open();
+        break;
+      case "anatomy": void shoulder.show(); break;
+      case "guides": guides.show(); break;
+      case "learn": learn.open(); break;
+      case "pair":
+      case "variation":
+      case "limit":
+        void comparison.open();
+        document.getElementById("btn-compare")!.focus();
+        break;
+    }
+  }
+
   function createExerciseCard(m: MotionEntry): HTMLDivElement {
     const card = document.createElement("div");
     card.className = "exercise-card";
@@ -1136,7 +1166,21 @@ async function init(): Promise<void> {
     const reason = document.createElement("div");
     reason.className = "match-reason";
     card.append(topRow, reason, descEl, badgeRow);
-    card.addEventListener("click", () => void selectMotion(m));
+    // Shoulder inspection is shared by every figure.
+    const extras = featuresFor(m).filter(key => key !== "anatomy");
+    if (extras.length) {
+      const summary = document.createElement("div");
+      summary.id = `features-${m.id}`;
+      summary.className = "exercise-features";
+      summary.textContent = extras.map(key => featureLabels[key]).join(" · ");
+      titleEl.setAttribute("aria-describedby", summary.id);
+      card.append(summary);
+    }
+    card.addEventListener("click", () => {
+      const feature = !reviews?.batch && discovery.selectedFeature();
+      if (!feature) return void selectMotion(m);
+      void selectMotion(m, { studioMode: false, feature });
+    });
     return card;
   }
 
@@ -1168,8 +1212,9 @@ async function init(): Promise<void> {
     topRow.append(titleEl);
     card.append(topRow, badgeRow);
     card.addEventListener("click", () => {
+      const inspect = discovery.selectedFeature() === "anatomy";
       void runStudioAction(async (s) => {
-        await s.openCachedDraft(draft.id);
+        if (await s.openCachedDraft(draft.id) && inspect) openFeature("anatomy");
       });
     });
     return card;
@@ -1271,8 +1316,8 @@ async function init(): Promise<void> {
   }
 
   // Keep the previous model, title and review draft together until its replacement is ready.
-  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment, onLoaded }: {
-    studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment; onLoaded?: () => void;
+  async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment, feature, onLoaded }: {
+    studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment; feature?: Feature; onLoaded?: () => void;
   } = {}): Promise<void> {
     learn.close(!studioMode);
     comparison.close();
@@ -1297,6 +1342,10 @@ async function init(): Promise<void> {
       } else {
         const loaded = await viewer.loadMotion(entry.id, { preserveCamera, isCanceled: stale });
         if (stale()) return;
+        if (feature) {
+          guides.hide();
+          shoulder.hide();
+        }
         lastManifestMotionId = activeMotionId = loaded.id;
         scrubber.max = String(loaded.duration_s);
         renderHeaderSummary(loaded);
@@ -1316,6 +1365,7 @@ async function init(): Promise<void> {
       if (viewer.getCurrentMotion()?.tags?.includes("examiner")) setPlaybackSpeed(1);
       if (!toggleAuto.checked) setAutoMuscles(true);
       showLoadStatus();
+      if (feature) openFeature(feature);
     } catch {
       if (stale()) return;
       restoreLoadedWorkspace();
@@ -1323,7 +1373,7 @@ async function init(): Promise<void> {
         activeMotionTitle.textContent = "No exercise loaded";
         cuePhase.textContent = "";
       }
-      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera, moment, onLoaded }));
+      showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera, moment, feature, onLoaded }));
     } finally {
       if (!stale()) reviews?.setLoading(false);
     }

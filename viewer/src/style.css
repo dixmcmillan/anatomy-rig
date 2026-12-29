@@ -379,7 +379,16 @@ body {
   padding-inline: 5px;
 }
 
-#active-filters:empty, .match-reason:empty { display: none; }
+#active-filters:empty, .match-reason:empty, #feature-hint:empty { display: none; }
+#feature-filter { min-height: 36px; }
+.feature-help, .exercise-features {
+  color: #b6d8ff;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.feature-help { display: contents; }
+.feature-help > :not(#feature-hint) { color: #c0c8d6; }
+.feature-help .btn { min-height: 34px; }
 #active-filters .btn, #examples .btn, .search-guide .btn {
   color: #b6d8ff;
   padding: 5px 8px;
@@ -3121,7 +3130,7 @@ body.resizing-sidebar {
 }
 
 /* During a batch the library shows its fixed roster, including completed demos. */
-#app.reviewing :is(.library-filters, .find-muscle, #btn-easier, #btn-harder, #btn-swap, #btn-learn),
+#app.reviewing :is(.library-filters, .find-muscle, #find-features, #btn-easier, #btn-harder, #btn-swap, #btn-learn),
 #app:not(.reviewing) #review-save-hint,
 #app:has(#single-key-shortcuts:not(:checked)) #review-session kbd {
   display: none;
@@ -3463,7 +3472,13 @@ body.resizing-sidebar {
 }
 #build-options { margin-bottom: 14px; }
 #build-options p { font-size: 12px; font-weight: 400; margin: 5px 0 0; }
+#build-options button { margin-top: 6px; min-height: 34px; width: 100%; }
+#build-options #single-figure { color: #b6d8ff; border-color: #4f9cf9; }
 #figure-options select { display: block; width: 100%; margin-top: 6px; min-height: 38px; }
+@media (max-width: 600px) {
+  #figure-options { bottom: 8px; transform: translateX(-50%); }
+  #figure-options select { font-size: 16px; }
+}
 #figure-options fieldset { padding: 0; border: 0; margin: 12px 0 0; }
 #figure-options legend { padding: 0; }
 #figure-options fieldset label { display: inline-grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
