@@ -1,0 +1,39 @@
+# Five self-contacts in playback
+
+All five unresolved body contacts from [triage](triage/README.md) were **confirmed clipping defects**. The revised clips keep the forehead, temple and foot contacts and give the swing clearance on both sides. The [original audit](README.md) for [#221](https://github.com/dixmcmillan/anatomy-rig/issues/221) remains unchanged.
+
+| Before · [d359181](https://github.com/dixmcmillan/anatomy-rig/commit/d359181286ab0d14d919f4a637cb65157d9cdb25) | Revised · same cameras and times |
+| --- | --- |
+| [![Original contact details](self-contact-before.jpg)](self-contact-before.jpg) | [![Revised contact details](self-contact.jpg)](self-contact.jpg) |
+
+Open either sheet at full size. Rows follow the table below. Signed distances are in millimetres. Negative values mean overlap and positive values mean clearance.
+
+| Movement and view | Original playback | Revised playback |
+| --- | --- | --- |
+| [Swing](../../motions/kettlebell-swing.json) · rear | Both little fingers enter the inner thighs at 0 and 1.8 s (−10.22). They still intersect at 0.1 and 1.7 s (about −4.9). | Opening each hip another 3.25° gives both hands at least +2.21. Grip span stays 90–95 mm. The bell follows the same arc relative to the torso. The wider stance puts the peak 15 mm lower at 0.9 s and shifts the bell forward by at most 5.3 mm. |
+| [Side bridge](../../motions/kneeling-side-bridge.json) · soles | The upper foot crosses the lower forefoot at 1.416667 s (−14.94) and throughout the hold. The lower big toe reaches −16.05 at 1.145833 and 4.354167 s. | Turning the upper leg keeps the forefeet stacked (−0.94 to +1.21). The right forearm, knee region and foot stay within 1.5 mm of the floor. The pelvis still rises 68 mm. |
+| [Prone hover](../../motions/weighted-prone-shoulder-hover.json) · low, thumb side | The left thumb (−13.33) and back of the hand (−12.83) sink into the head at 0 s and through both sweeps. | The forehead rests on the grounded hand (−0.41). The thumb just clears (+0.08). The right forearm and hand clear both the head and support hand. The dumbbell follows its original path. |
+| [Seated side bend](../../motions/seated-cervical-lateral-flexion-pails-rails.json) · front oblique | The fingers sink in at setup (−9.28), lose contact during the hold (+4.59 at 2–8 s) and sink back in on return. | The index and middle fingertips track the temple through the 14° bend and return (−0.45 to −0.34). |
+| [Seated turn](../../motions/seated-cervical-rotation-pails-rails.json) · high rear | Same setup. The thumb disappears as the head turns (−20.42 at 1 and 9 s, −32.39 at 2–8 s). | The same fingertips follow the 24° turn (−0.58 to +0.24). The index stays in contact. The thumb clears by at least 21.5 mm. |
+
+Both seated clips keep the hand pinned relative to the head. A new offset places the fingertips at the right temple. The shoulder, forearm and wrist angles now follow the head. The figure stays seated on the bench with both feet on the floor.
+
+## Reproduce
+
+With [the audit prerequisites](../../scripts/audit/README.md#run), run from the repository root.
+
+```sh
+make build viewer-lib
+node --test scripts/audit/self-contact.test.mjs
+node scripts/audit/run.mjs kettlebell-swing kneeling-side-bridge weighted-prone-shoulder-hover \
+  seated-cervical-lateral-flexion-pails-rails seated-cervical-rotation-pails-rails
+node scripts/audit/evidence.mjs self-contact
+```
+
+Both sets used Blender 5.3.1 and the same rig, compiler and viewer. To reproduce the original poses, bake the five motion files from `d359181`. The [capture plan](../../scripts/audit/evidence.mjs) writes exact viewer queries to `dist/audit/self-contact-views.json`. The sheets show seeks. Separate Playwright runs played each full loop across the seam in two detail views and a wider view with props on and highlights off.
+
+The [skin reader](../../scripts/audit/geometry.mjs) sampled the default compiled mesh at frames, half frames, authored times and both endpoints (2,350 poses per set). For each source vertex, find the closest point on the target triangles. Sign the distance using the outward face normal and take the minimum over the patch. Check the feet in both directions and each hand against its own distal thigh and knee in the swing. The [tests](../../scripts/audit/self-contact.test.mjs) check the intended contacts within 2 mm and use independent ray counts for hand overlaps.
+
+**The five clips went from 10 audit events to zero.** Skin positions at each loop seam match within 0.001 mm. The inventory still marks two supports as unclear because the bridge and hover specify only `floor`. The tests check the actual support points in those clips. The audit does not cover the full solids of the kettlebell, dumbbell or blocks.
+
+The bridge still reaches one enclosed vertex in each direction at separate samples. A grazing ray can travel farther through a foot than the distance to its nearest surface. Open region boundaries, triangle edges and contacts between samples limit precision. These checks do not measure pressure or cover alternate figure builds.
