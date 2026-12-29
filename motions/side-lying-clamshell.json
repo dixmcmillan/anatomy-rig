@@ -78,11 +78,11 @@
         "shoulder_abduction_L": -26,
         "elbow_flexion_L": 78,
         "forearm_pronation_L": 65,
-        "hip_abduction_L": 0.65,
+        "hip_abduction_L": 3.6,
         "lumbar_lateral_flexion_left": 22,
         "thoracic_lateral_flexion_left": -24,
         "neck_lateral_flexion_left": -23,
-        "hip_external_rotation_L": 11
+        "hip_external_rotation_L": 24
       },
       "active_muscles": {
         "primary": [
@@ -116,11 +116,11 @@
         "shoulder_abduction_L": -26,
         "elbow_flexion_L": 78,
         "forearm_pronation_L": 65,
-        "hip_abduction_L": 13,
+        "hip_abduction_L": 12,
         "lumbar_lateral_flexion_left": 22,
         "thoracic_lateral_flexion_left": -24,
         "neck_lateral_flexion_left": -23,
-        "hip_external_rotation_L": 29
+        "hip_external_rotation_L": 34
       },
       "active_muscles": {
         "primary": [
@@ -154,11 +154,11 @@
         "shoulder_abduction_L": -26,
         "elbow_flexion_L": 78,
         "forearm_pronation_L": 65,
-        "hip_abduction_L": 0.65,
+        "hip_abduction_L": 3.6,
         "lumbar_lateral_flexion_left": 22,
         "thoracic_lateral_flexion_left": -24,
         "neck_lateral_flexion_left": -23,
-        "hip_external_rotation_L": 11
+        "hip_external_rotation_L": 24
       },
       "active_muscles": {
         "primary": [
