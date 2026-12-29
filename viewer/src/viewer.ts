@@ -1,3 +1,4 @@
+import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
 import { Sled, sledTravel } from "./sled.js";
 import { GazeOverlay } from "./gaze.js";
 import { Examiner, examinerAt } from "./examiner.js";
@@ -267,6 +268,13 @@ export class MovementViewer {
   private rigSchema: RigSchema | null = null;
   private assetBaseUrl = "/assets";
   private currentMotion: MotionEntry | null = null;
+  private shoulder: ShoulderCutaway | null = null;
+  private shoulderRequest = 0;
+  private shoulderSide = { value: 0 };
+  private shoulderFocus = { value: false };
+  private shoulderCamera: ReturnType<MovementViewer["getCameraView"]> | null = null;
+  private shoulderMinDistance = DEFAULT_MIN_DISTANCE;
+  private shoulderTarget: THREE.Vector3 | null = null;
   private currentRoot: THREE.Object3D | null = null;
   private mixer: THREE.AnimationMixer | null = null;
   private action: THREE.AnimationAction | null = null;
@@ -665,6 +673,8 @@ export class MovementViewer {
 
     mat.customProgramCacheKey = () => "anatomy-muscle-mask-v2";
     mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uShoulderSide = this.shoulderSide;
+      shader.uniforms.uShoulderFocus = this.shoulderFocus;
       shader.uniforms.uMuscleMask = this.muscleMaskUniform;
       shader.uniforms.uMuscleTexSize = this.muscleTexSizeUniform;
       shader.uniforms.uHasMuscleMask = this.hasMuscleMaskUniform;
@@ -682,6 +692,8 @@ export class MovementViewer {
 
       const fragHeader = `
 #include <common>
+uniform float uShoulderSide;
+uniform bool uShoulderFocus;
 uniform sampler2D uMuscleMask;
 uniform vec2 uMuscleTexSize;
 uniform float uHasMuscleMask;
@@ -759,13 +771,31 @@ vec2 sampleMuscleStrength(vec2 uv) {
         .replace(
           "#include <color_fragment>",
           `#include <color_fragment>
-float jBand = evalJointBand(vRestPos);
-diffuseColor.rgb = mix(diffuseColor.rgb, uJointBandColor, jBand);
-vec2 mStr = sampleMuscleStrength(vMuscleUv);
-float musclePrim = clamp(mStr.x, 0.0, 1.0);
-float muscleSec = clamp(mStr.y, 0.0, 1.0) * (1.0 - musclePrim);
-diffuseColor.rgb = mix(diffuseColor.rgb, uPrimaryColor, musclePrim * 0.86);
-diffuseColor.rgb = mix(diffuseColor.rgb, uSecondaryColor, muscleSec * 0.78);
+float musclePrim = 0.0, muscleSec = 0.0;
+if (uShoulderSide != 0.0) {
+  // In bind space the window stays on the same skin as the arm turns.
+  float x = vRestPos.x * uShoulderSide;
+  vec2 p = vec2(x, vRestPos.y);
+  float thorax = length((p - vec2(0.144, 1.354)) / vec2(0.158, 0.193));
+  float arm = length((p - vec2(0.207, 1.332)) / vec2(0.089, 0.191));
+  float window = 1.0 - smoothstep(0.64, 1.06, min(thorax, arm));
+  float rim = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 3.0);
+  #ifdef FLIP_SIDED
+    // A matte inner wall keeps pale bone legible against both backgrounds.
+    diffuseColor.rgb = vec3(0.022, 0.032, 0.05);
+    diffuseColor.a = (uShoulderFocus ? 0.2 : 1.0) * (1.0 - smoothstep(0.14, 0.18, x));
+  #else
+    diffuseColor.a *= 1.0 - window * (0.93 - 0.26 * rim);
+  #endif
+} else {
+  float jBand = evalJointBand(vRestPos);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uJointBandColor, jBand);
+  vec2 mStr = sampleMuscleStrength(vMuscleUv);
+  musclePrim = clamp(mStr.x, 0.0, 1.0);
+  muscleSec = clamp(mStr.y, 0.0, 1.0) * (1.0 - musclePrim);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uPrimaryColor, musclePrim * 0.86);
+  diffuseColor.rgb = mix(diffuseColor.rgb, uSecondaryColor, muscleSec * 0.78);
+}
 `
         )
         .replace(
@@ -814,6 +844,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private attachLoadedFigure(root: THREE.Object3D): void {
     this.currentRoot = root;
     this.scene.add(this.currentRoot);
+    this.shoulder?.bindFigure(root);
     const head = root.getObjectByName("head");
     if (head) {
       // Cancel the head bone's bind tilt before applying the illustrated face offsets.
@@ -857,6 +888,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         }
       }
     });
+    if (this.shoulder) this.updateShoulderShell();
   }
 
   private toDraftEntry(motion: MotionDocument): MotionEntry {
@@ -2024,6 +2056,15 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateProps(): void {
+    if (this.shoulder) {
+      this.shoulder.update();
+      if (this.shoulderTarget) {
+        this.shoulderTarget.sub(this.shoulder.center);
+        this.camera.position.sub(this.shoulderTarget);
+        this.controls.target.sub(this.shoulderTarget);
+        this.shoulderTarget.copy(this.shoulder.center);
+      }
+    }
     const track = this.currentMotion?.gaze_target;
     if (track?.length && this.head) {
       if (!this.gaze) {
@@ -2165,6 +2206,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       return;
     }
     this.setCameraPreset(this.currentMotion!.recommended_views[0] ?? this.activePreset ?? "three_quarter", true);
+    if (this.shoulder) {
+      this.shoulderCamera = this.getCameraView();
+      this.shoulderMinDistance = this.controls.minDistance;
+      this.frameShoulder();
+    }
   }
 
   private updateKneeDetail(): void {
@@ -2445,6 +2491,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.targetCamPos = null;
     this.targetLookAt = null;
     this.flushOrbitDamping();
+    this.shoulderTarget = null;
     this.camera.position.fromArray(view.position);
     this.controls.target.fromArray(view.target);
     // A view saved on a phone can sit farther back than this screen's preset allows.
@@ -2462,6 +2509,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   public setCameraPreset(preset: CameraPreset, immediate = prefersReducedMotion()): void {
     if (!CAMERA_PRESETS[preset]) return;
+    this.shoulderTarget = null;
     const tags = this.currentMotion?.tags;
     const allowCloseUp = this.currentMotion?.gaze_target || tags?.some(tag =>
       ["wrist-traction", "shoulder-traction", "right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail", "ankle-detail", "torso-detail"].includes(tag)
@@ -2499,9 +2547,67 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.motionVersion.set(entry.id, Date.now());
   }
 
-  /** Identify the visible muscle at a client point using the rendered pose and shader mask. */
-  public pickMuscle(clientX: number, clientY: number): MuscleZoneSpec | null {
-    if (!this.currentRoot || !this.manifest) return null;
+  /** Reveal one shoulder at the current playhead. Passing null restores the surface and camera. */
+  public async setShoulderCutaway(view: ShoulderView | null): Promise<void> {
+    const request = ++this.shoulderRequest;
+    if (view && this.shoulder?.side !== view.side) {
+      const atlas = await import("./shoulder-atlas.json");
+      if (this.disposed || !this.currentRoot || request !== this.shoulderRequest) return;
+      const next = new ShoulderCutaway(atlas.default, this.currentRoot, view.side);
+      if (!this.shoulder) {
+        this.shoulderCamera = this.getCameraView();
+        this.shoulderMinDistance = this.controls.minDistance;
+      }
+      this.shoulder?.dispose();
+      this.shoulder = next;
+      this.scene.add(next);
+      this.frameShoulder();
+    }
+    if (view) {
+      this.shoulder?.show(view);
+    } else if (this.shoulder) {
+      this.shoulder.dispose();
+      this.shoulder = null;
+      this.shoulderTarget = null;
+      this.controls.minDistance = this.shoulderMinDistance;
+      if (this.shoulderCamera) this.restoreCameraView(this.shoulderCamera);
+      this.shoulderCamera = null;
+    }
+    this.shoulderFocus.value = !!view?.focus;
+    this.updateShoulderShell();
+  }
+
+  private updateShoulderShell(): void {
+    this.shoulderSide.value = this.shoulder?.sign ?? 0;
+    for (const { material } of this.bodyShellMaterials) {
+      const open = !!this.shoulder;
+      if (material.transparent === open) continue;
+      material.transparent = open;
+      material.needsUpdate = true;
+    }
+  }
+
+  /** Return to a close posterior oblique view after orbiting or choosing a preset. */
+  public frameShoulder(): void {
+    if (!this.shoulder) return;
+    this.shoulder.update();
+    this.flushOrbitDamping();
+    this.activePreset = null;
+    this.targetCamPos = this.targetLookAt = null;
+    this.controls.minDistance = 0.22;
+    this.shoulderTarget = this.shoulder.center.clone();
+    this.controls.target.copy(this.shoulderTarget);
+    const distance = Math.max(0.72, 0.55 / this.camera.aspect);
+    this.camera.position.copy(this.shoulder.viewDirection()).multiplyScalar(distance).add(this.shoulderTarget);
+    this.controls.update();
+  }
+
+  public pickShoulderStructure(clientX: number, clientY: number): ShoulderStructure | null {
+    const ray = this.pickRay(clientX, clientY);
+    return ray && this.shoulder ? this.shoulder.pick(ray) : null;
+  }
+
+  private pickRay(clientX: number, clientY: number): THREE.Raycaster | null {
     const rect = this.renderer.domElement.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
     const ray = new THREE.Raycaster();
@@ -2509,6 +2615,14 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       2 * (clientX - rect.left) / rect.width - 1,
       1 - 2 * (clientY - rect.top) / rect.height,
     ), this.camera);
+    return ray;
+  }
+
+  /** Identify the visible muscle at a client point using the rendered pose and shader mask. */
+  public pickMuscle(clientX: number, clientY: number): MuscleZoneSpec | null {
+    if (this.shoulder || !this.currentRoot || !this.manifest) return null;
+    const ray = this.pickRay(clientX, clientY);
+    if (!ray) return null;
     // A skinned mesh can have moved outside the bounds of its previous pose.
     this.currentRoot.traverse(obj => {
       if (obj instanceof THREE.SkinnedMesh) obj.computeBoundingSphere();
@@ -3031,6 +3145,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.resizeObserver.disconnect();
     this.frameListeners.clear();
     this.controls.dispose();
+    this.shoulder?.dispose();
     if (this.currentRoot) {
       this.disposeObjectSubtree(this.currentRoot);
     }

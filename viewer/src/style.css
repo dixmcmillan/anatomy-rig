@@ -3185,3 +3185,68 @@ body.resizing-sidebar {
   #app.reviews-enabled .mode-switch .seg-btn { padding-inline: 6px; }
   #app.reviews-enabled .mode-switch { margin-left: 0; }
 }
+
+/* Keep the cutaway controls on the stage in View, Learn and Studio. */
+#open-shoulder:not([hidden]),
+.shoulder-bar,
+.shoulder-info {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 24px);
+  padding: 4px;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  background: #141c2bef;
+  box-shadow: 0 2px 12px #0002;
+  color: var(--text);
+  font-size: 13px;
+}
+#open-shoulder:not([hidden]), .shoulder-bar { top: 12px; }
+#open-shoulder:not([hidden]) { padding: 9px 12px; gap: 8px; }
+#open-shoulder svg { color: #92c4ff; }
+#open-shoulder:hover, .shoulder-bar button:hover, #shoulder-tools select:hover { background: #2a364a; }
+.shoulder-bar button, #shoulder-tools select {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  min-width: 0;
+  border: 0;
+  border-radius: 8px;
+  padding-inline: 9px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+}
+#shoulder-tools select { background-color: #ffffff10; }
+#shoulder-tools option { background-color: var(--panel); }
+.shoulder-bar button[aria-pressed="true"] { background: #b2d8ff; color: #132542; }
+.shoulder-info { bottom: 12px; gap: 10px; padding-right: 12px; }
+#shoulder-note { max-width: 35ch; line-height: 1.4; }
+.shoulder-info a { color: #aac1de; font-size: 11px; }
+@container (max-width: 590px) {
+  #open-shoulder:not([hidden]), .shoulder-bar, .shoulder-info {
+    left: 6px;
+    max-width: calc(100% - 12px);
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .shoulder-bar { top: 6px; gap: 1px; }
+  .shoulder-bar button, #shoulder-tools select { padding-inline: 6px; }
+  .shoulder-info { bottom: 6px; gap: 2px 10px; }
+  #shoulder-note { order: 1; width: 100%; max-width: none; padding: 2px 5px 4px; }
+  .shoulder-info a { margin-left: auto; }
+}
+
+/* Preserve the playhead and leave room for the model on short phones. */
+@media (max-height: 760px) and (max-width: 600px) {
+  .stage-wrap:has(#shoulder-tools:not([hidden])) .movement-options { display: none; }
+}
+#canvas-host:has(#shoulder-tools:not([hidden])) { min-height: 280px; }
+#app:has(#shoulder-tools:not([hidden])) .surface-hint,
+#app:has(#shoulder-tools[hidden]) .anatomy-hint { display: none; }

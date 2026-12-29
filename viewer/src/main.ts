@@ -2,6 +2,7 @@
 import "./style.css";
 import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
 import { mountLearn } from "./learn";
+import { mountShoulderControls } from "./shoulder-controls";
 import { mountDiscovery } from "./library";
 import { Spherical, Vector3 } from "three";
 import { resolveViewerThemePalette } from "./registry";
@@ -148,6 +149,7 @@ async function init(): Promise<void> {
     rawThemeParam === "style-a2" || rawThemeParam === "light" ? "style-a2" : "dark";
 
   const viewer = new MovementViewer(host, { theme: initialTheme });
+  const shoulder = mountShoulderControls(viewer);
 
   function applyUiTheme(theme: ViewerThemePreset): void {
     viewer.setTheme(theme);
@@ -497,6 +499,7 @@ async function init(): Promise<void> {
   canvas.addEventListener("click", event => {
     if (moved(event) || reviews?.batch) return;
     tap = null;
+    if (shoulder.pick(event.clientX, event.clientY)) return;
     const muscle = viewer.pickMuscle(event.clientX, event.clientY);
     if (muscle) discovery.showMuscle(muscle);
   });
@@ -1452,6 +1455,7 @@ async function init(): Promise<void> {
 
   // Live HUD updates
   viewer.onFrame((state) => {
+    shoulder.ready();
     if (state.examiner) {
       if (examiner.hidden) examiner.hidden = false;
       const { elapsed, duration, cue } = state.examiner;

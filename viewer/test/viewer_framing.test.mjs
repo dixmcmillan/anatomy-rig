@@ -21,6 +21,9 @@ function makeViewer(entry, gltf) {
     assetBaseUrl: "/assets",
     motionVersion: new Map(),
     motionLoadSeq: 0,
+    shoulderRequest: 0,
+    shoulderSide: { value: 0 },
+    shoulderFocus: { value: false },
     playing: false,
     showProps: true,
     propGroup: new THREE.Group(),
@@ -160,6 +163,75 @@ test("visible props contribute to the fit and hidden props and floor scenery do 
 // when make build has generated them locally.
 const assets = new URL("../../dist/", import.meta.url);
 const manifestPath = new URL("motions/manifest.json", assets);
+test("shoulder layers mirror the figure, leave the playhead alone and restore the prior orbit", async () => {
+  const viewer = floorMotion();
+  await viewer.loadMotion("floor", { preserveCamera: true });
+  viewer.seek(0.75);
+  viewer.camera.position.set(-1, 1.2, 1.5);
+  viewer.controls.target.set(0, 0.5, 0);
+  viewer.controls.update();
+  const before = cameraState(viewer);
+  const rig = JSON.parse(fs.readFileSync(new URL("../../schemas/rig-schema.json", import.meta.url)));
+  const bones = rig.bones.map(({ name, head: [x, y, z] }) => {
+    const bone = new THREE.Bone();
+    bone.name = name;
+    bone.position.set(x, z, -y);
+    return bone;
+  });
+  const figure = new THREE.SkinnedMesh();
+  figure.name = "AnatomyFigure";
+  figure.add(...bones);
+  figure.updateMatrixWorld();
+  figure.bind(new THREE.Skeleton(bones));
+  viewer.currentRoot = figure;
+  const material = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide });
+  viewer.bodyShellMaterials = [{ material }];
+  await viewer.setShoulderCutaway({ side: "right", layer: "bones" });
+  assert.ok(material.transparent);
+  assert.equal(viewer.shoulder.getObjectByName("serratus").visible, false);
+  const vertex = () => viewer.shoulder.getObjectByName("scapula").getVertexPosition(0, new THREE.Vector3());
+  const right = vertex();
+  assert.ok(right.x < 0);
+  await viewer.setShoulderCutaway({ side: "left", layer: "muscles", focus: "serratus" });
+  assert.ok(vertex().distanceTo(right.multiply(new THREE.Vector3(-1, 1, 1))) < 1e-6);
+  assert.ok(viewer.shoulder.getObjectByName("serratus").visible);
+  assert.ok(viewer.shoulder.getObjectByName("scapula").material.transparent);
+  await viewer.setShoulderCutaway(null);
+  assert.equal(viewer.action.time, 0.75);
+  assert.ok(viewer.action.paused);
+  assert.equal(material.transparent, false);
+  assert.ok(cameraState(viewer).every((v, i) => Math.abs(v - before[i]) < 1e-8));
+});
+
+test("the cutaway humerus follows axial rotation while the socket stays put", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const { motions } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  const entry = motions.find(m => m.id === "overhead-shoulder-axial-rotation");
+  const data = fs.readFileSync(new URL(entry.glb, assets));
+  const gltf = await new GLTFLoader().parseAsync(Uint8Array.from(data).buffer, "");
+  const viewer = makeViewer(entry, gltf);
+  await viewer.loadMotion(entry.id);
+  await viewer.setShoulderCutaway({ side: "right", layer: "bones" });
+  const landmark = name => viewer.shoulder.getObjectByName(name).getVertexPosition(0, new THREE.Vector3());
+  const socket = landmark("scapula");
+  const arm = landmark("humerus");
+  const position = name => gltf.scene.getObjectByName(name).getWorldPosition(new THREE.Vector3());
+  const head = position("upper_arm_R");
+  const axis = position("forearm_R").sub(head).normalize();
+  const rotation = new THREE.Quaternion();
+  const forearm = gltf.scene.getObjectByName("forearm_R");
+  const start = forearm.getWorldQuaternion(rotation.clone()).invert();
+  for (const t of [1, 3, 0]) {
+    viewer.seek(t);
+    forearm.getWorldQuaternion(rotation).multiply(start);
+    const expected = arm.clone().sub(head).applyQuaternion(rotation).add(head);
+    assert.ok(landmark("humerus").distanceTo(expected) < 0.001);
+    assert.ok(landmark("scapula").distanceTo(socket) < 0.001);
+    assert.ok(position("forearm_R").sub(head).normalize().angleTo(axis) < 0.001);
+  }
+});
+
 test("public seated, prone, standing and overhead poses fit phone and wide views", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

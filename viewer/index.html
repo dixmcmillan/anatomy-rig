@@ -190,6 +190,38 @@
         <section class="stage-wrap">
           <div id="canvas-host" class="canvas-host" tabindex="0" role="group"
             aria-label="3D model. Tap a muscle to find exercises or use the muscle list. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view.">
+            <button id="open-shoulder" type="button" class="btn" aria-controls="shoulder-tools" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+              </svg>
+              Shoulder anatomy
+            </button>
+            <div id="shoulder-tools" role="group" aria-label="Shoulder anatomy" hidden>
+              <div class="shoulder-bar">
+                <select id="shoulder-side" aria-label="Figure’s shoulder">
+                  <option value="right">Right shoulder</option>
+                  <option value="left">Left shoulder</option>
+                </select>
+                <button type="button" data-layer="bones" aria-pressed="true">Bones</button>
+                <button type="button" data-layer="muscles" aria-pressed="false">Muscles</button>
+                <button type="button" id="frame-shoulder" aria-label="Recenter shoulder" title="Recenter shoulder">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/>
+                  </svg>
+                </button>
+                <button type="button" id="close-shoulder" aria-label="Close shoulder anatomy" title="Close shoulder anatomy">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m5 5 14 14M19 5 5 19"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="shoulder-info">
+                <select id="shoulder-part" aria-label="Isolate a structure"></select>
+                <span role="status" id="shoulder-note"></span>
+                <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener"
+                  title="Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International">BodyParts3D</a>
+              </div>
+            </div>
             <div id="motion-load-status" hidden>
               <span role="status" id="motion-load-message"></span>
               <button id="btn-retry-motion" type="button" class="btn primary" hidden>Retry</button>
@@ -380,7 +412,9 @@
 
             <div class="panel-footer">
               <p class="hint">
-                Tap a muscle on the model or use Find to search. Select a muscle name to highlight it. Drag to orbit and scroll to zoom.
+                <span class="surface-hint">Tap a muscle on the model or use Find to search. Select a muscle name to highlight it.</span>
+                <span class="anatomy-hint">The cutaway colors identify structures. Close shoulder anatomy to see muscle highlights on the surface.</span>
+                Drag to orbit and scroll to zoom.
               </p>
             </div>
           </div>

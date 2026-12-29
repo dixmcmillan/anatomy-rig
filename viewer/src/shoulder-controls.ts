@@ -1,0 +1,87 @@
+import type { MovementViewer } from "./viewer";
+import type { ShoulderStructure, ShoulderView } from "./shoulder";
+
+const bones = {
+  scapula: ["Scapula", "The shoulder blade carries the socket. Watch its lower tip move as the arm rises."],
+  clavicle: ["Clavicle", "The collarbone links the shoulder blade to the breastbone. Look from the front."],
+  humerus: ["Humerus", "The rounded head of the upper arm turns in the socket of the shoulder blade."],
+  ribs: ["Ribs", "The ribs form the curved surface that the shoulder blade slides over."],
+};
+const parts = {
+  ...bones,
+  supraspinatus: ["Supraspinatus", "This cuff muscle passes under the bony roof of the shoulder and helps raise the arm."],
+  infraspinatus: ["Infraspinatus", "This broad cuff muscle on the back of the blade helps turn the arm outward."],
+  teresMinor: ["Teres minor", "This narrow cuff muscle just below infraspinatus also helps turn the arm outward."],
+  subscapularis: ["Subscapularis", "This cuff muscle faces the ribs and helps turn the arm inward."],
+  serratus: ["Serratus anterior", "This muscle runs from the ribs to the inner edge of the blade and helps rotate it upward."],
+};
+
+export function mountShoulderControls(viewer: MovementViewer) {
+  const open = document.querySelector<HTMLButtonElement>("#open-shoulder")!;
+  const host = document.getElementById("canvas-host")!;
+  const originalLabel = host.getAttribute("aria-label")!;
+  const tools = document.getElementById("shoulder-tools")!;
+  const close = document.getElementById("close-shoulder")!;
+  const side = document.querySelector<HTMLSelectElement>("#shoulder-side")!;
+  const part = document.querySelector<HTMLSelectElement>("#shoulder-part")!;
+  const note = document.getElementById("shoulder-note")!;
+  const layers = tools.querySelectorAll<HTMLButtonElement>("[data-layer]");
+  let layer: ShoulderView["layer"] = "bones";
+  let focus: ShoulderStructure | undefined;
+
+  function update() {
+    note.textContent = focus ? parts[focus][1] : "Tap a structure to isolate it.";
+    part.value = focus ?? "";
+    return viewer.setShoulderCutaway({ layer, side: side.value as ShoulderView["side"], focus });
+  }
+
+  function setLayer(next: ShoulderView["layer"]) {
+    layer = next;
+    if (focus && layer === "bones" && !(focus in bones)) focus = undefined;
+    for (const button of layers) button.setAttribute("aria-pressed", String(button.dataset.layer === layer));
+    part.replaceChildren(new Option("All structures", ""));
+    for (const [id, [label]] of Object.entries(layer === "bones" ? bones : parts)) part.add(new Option(label, id));
+    return update();
+  }
+
+  open.onclick = async () => {
+    open.disabled = true;
+    try {
+      await setLayer(layer);
+      host.setAttribute("aria-label", "3D shoulder anatomy. Select a structure to isolate it. Use arrows to orbit and plus or minus to zoom.");
+      tools.hidden = false;
+      open.hidden = true;
+      side.focus();
+    } catch {
+      open.textContent = "Retry shoulder anatomy";
+    } finally {
+      open.disabled = false;
+    }
+  };
+  close.onclick = () => {
+    void viewer.setShoulderCutaway(null);
+    focus = undefined;
+    host.setAttribute("aria-label", originalLabel);
+    tools.hidden = true;
+    open.hidden = false;
+    open.focus();
+  };
+  side.onchange = update;
+  for (const button of layers) button.onclick = () => setLayer(button.dataset.layer as ShoulderView["layer"]);
+  document.getElementById("frame-shoulder")!.onclick = () => viewer.frameShoulder();
+  part.onchange = () => {
+    focus = part.value as ShoulderStructure || undefined;
+    void update();
+  };
+
+  return {
+    ready() { if (tools.hidden && open.hidden) open.hidden = false; },
+    pick(x: number, y: number) {
+      if (tools.hidden) return false;
+      const hit = viewer.pickShoulderStructure(x, y);
+      focus = hit && hit !== focus ? hit : undefined;
+      void update();
+      return true;
+    },
+  };
+}
