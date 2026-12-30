@@ -284,8 +284,12 @@
                   <span title="Pelvis relative to upright">Pelvis tilt <b></b></span>
                   <span title="Thigh direction relative to the pelvis">Thigh to pelvis <b></b></span>
                 </div>
-                <button type="button" data-layer="bones" aria-pressed="true">Bones</button>
-                <button type="button" data-layer="muscles" aria-pressed="false">Muscles</button>
+                <div class="anatomy-layers">
+                  <button type="button" data-layer="bones" aria-pressed="true">Bones</button>
+                  <button type="button" data-layer="muscles" aria-pressed="false">Muscles</button>
+                  <button type="button" data-layer="glutes" aria-pressed="false" hidden>Glutes</button>
+                  <button type="button" data-layer="deep" aria-pressed="false" hidden>Deep rotators</button>
+                </div>
                 <button type="button" id="shoulder-lat" aria-pressed="false" title="Toggle latissimus dorsi" aria-label="Latissimus dorsi layer">Lat</button>
                 <button type="button" id="frame-anatomy" aria-label="Recenter shoulder" title="Recenter shoulder">
                   <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -299,10 +303,15 @@
                 </button>
               </div>
               <div class="anatomy-info">
+                <select id="hip-layer" aria-label="Hip layer" hidden>
+                  <option value="bones">Bones</option>
+                  <option value="glutes">Glutes</option>
+                  <option value="deep">Deep rotators</option>
+                </select>
                 <select id="anatomy-part" aria-label="Isolate a structure"></select>
                 <span role="status" id="anatomy-note"></span>
                 <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener"
-                  title="Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International">BodyParts3D</a>
+                  title="Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"><span>BodyParts3D</span><abbr>BP3D</abbr></a>
               </div>
             </div>
             <div id="motion-load-status" hidden>
