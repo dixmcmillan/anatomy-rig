@@ -14,6 +14,7 @@ export const featureLabels = {
   anatomy: "Shoulder anatomy",
   hip: "Hip anatomy",
   knee: "Knee anatomy",
+  ankle: "Ankle anatomy",
   learn: "Learn",
   pair: "Paired comparison",
   variation: "Illustrated variation",
@@ -30,6 +31,11 @@ export function hasKneeCutaway(id: string) {
   return id === "forward-step-down" || id === "long-arc-knee-extension" || id === "bodyweight-squat";
 }
 
+export function hasAnkleCutaway(id: string) {
+  return id === "ankle-pump" || id === "knee-to-wall-ankle-rock"
+    || id === "straight-knee-heel-drop-off-a-step" || id === "bent-knee-heel-drop-off-a-step";
+}
+
 // Describe the movement independently of the active view. The shoulder
 // cutaway attaches to the shared rig, including on unbaked Studio drafts.
 export function featuresFor(motion: Pick<MotionEntry, "id" | "teaching">, customDraft = false): Feature[] {
@@ -38,6 +44,7 @@ export function featuresFor(motion: Pick<MotionEntry, "id" | "teaching">, custom
   const { id, teaching } = motion;
   if (hasHipCutaway(id)) features.push("hip");
   if (hasKneeCutaway(id)) features.push("knee");
+  if (hasAnkleCutaway(id)) features.push("ankle");
   for (const build of buildsFor(id)) {
     if (build !== "original") features.push(build);
   }

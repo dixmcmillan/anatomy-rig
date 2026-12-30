@@ -1,6 +1,7 @@
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
 import { buildControl, buildsFor, type FigureBuild } from "./figure-build.js";
+import type { AnkleCutaway, AnkleStructure, AnkleView } from "./ankle.js";
 import type { KneeCutaway, KneeStructure, KneeView } from "./knee.js";
 import type { HipCutaway, HipStructure, HipView } from "./hip.js";
 import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
@@ -283,13 +284,14 @@ export class MovementViewer {
     timeAt: (time: number) => number;
     lines?: [ComparisonLines, ComparisonLines];
   } | null = null;
-  private cutaway: ShoulderCutaway | HipCutaway | KneeCutaway | null = null;
+  private cutaway: ShoulderCutaway | HipCutaway | KneeCutaway | AnkleCutaway | null = null;
   private guides: MotionGuides | null = null;
   private guideLayers: MotionGuideLayers | null = null;
   private readonly guidePoint = { value: new THREE.Vector3() };
   private cutawayRequest = 0;
   private cutawaySide = { value: 0 };
   private cutawayFocus = { value: false };
+  private showAnkle = { value: false };
   private showKnee = { value: false };
   private showHip = { value: false };
   private showLat = { value: false };
@@ -724,6 +726,7 @@ export class MovementViewer {
       shader.uniforms.uShirt = this.surface.shirt;
       shader.uniforms.uCutawaySide = this.cutawaySide;
       shader.uniforms.uCutawayFocus = this.cutawayFocus;
+      shader.uniforms.uShowAnkle = this.showAnkle;
       shader.uniforms.uShowKnee = this.showKnee;
       shader.uniforms.uShowHip = this.showHip;
       shader.uniforms.uShowLat = this.showLat;
@@ -748,6 +751,7 @@ export class MovementViewer {
 uniform float uCutawaySide;
 uniform bool uCutawayFocus;
 uniform bool uShowHip;
+uniform bool uShowAnkle;
 uniform bool uShowKnee;
 uniform bool uShowLat;
 uniform vec3 uGuidePoint;
@@ -835,7 +839,9 @@ if (uCutawaySide != 0.0) {
   float x = vRestPos.x * uCutawaySide;
   vec2 p = vec2(x, vRestPos.y);
   float window;
-  if (uShowKnee) {
+  if (uShowAnkle) {
+    window = smoothstep(0.015, 0.053, x) * (1.0 - smoothstep(0.164, 0.247, p.y));
+  } else if (uShowKnee) {
     window = smoothstep(0.012, 0.048, x) * (1.0 - smoothstep(0.086, 0.162, abs(p.y - 0.474)));
   } else if (uShowHip) {
     float basin = length((p - vec2(0.061, 0.945)) / vec2(0.181, 0.187));
@@ -859,11 +865,13 @@ if (uCutawaySide != 0.0) {
     float fold = (1.0 - smoothstep(0.012, 0.044, abs(x))) * smoothstep(0.82, 0.89, p.y)
                * (1.0 - smoothstep(-0.065, -0.012, vRestPos.z));
     float lining = uShowHip ? 1.0 - fold : 1.0 - smoothstep(0.14, 0.18, x);
+    // The inner skin of a nearer toe would hide the bones of its neighbors.
+    if (uShowAnkle) lining = 1.0 - 0.94 * smoothstep(0.077, 0.108, vRestPos.z);
     // At deep bends the inner face of the crease can fold across the shaft.
     if (uShowKnee) lining = 1.0 - window * smoothstep(0.124, 0.145, x);
     diffuseColor.a = (uCutawayFocus ? 0.2 : 1.0) * lining;
   #else
-    diffuseColor.a *= 1.0 - window * (0.93 - (uShowHip || uShowKnee ? 0.12 : 0.26) * rim);
+    diffuseColor.a *= 1.0 - window * (0.93 - (uShowHip || uShowKnee || uShowAnkle ? 0.12 : 0.26) * rim);
   #endif
 } else {
   // Preserve the surface around the live landmark as the rest fades away.
@@ -2168,7 +2176,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private updateProps(): void {
     this.guides?.update(this.getCurrentPlaybackTime());
     if (this.cutaway) {
-      this.cutaway.update();
+      this.cutaway.update(this.currentMotion?.id);
       if (this.cutawayTarget) {
         this.cutawayTarget.sub(this.cutaway.center);
         this.camera.position.sub(this.cutawayTarget);
@@ -2790,7 +2798,24 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.updateBodyShell();
   }
 
-  private openCutaway(next: HipCutaway | KneeCutaway | ShoulderCutaway): void {
+  /** Inspect the ankle and foot at the current playhead. Pass null to restore the surface. */
+  public async setAnkleCutaway(view: AnkleView | null): Promise<void> {
+    const request = ++this.cutawayRequest;
+    if (!view) return this.closeCutaway();
+    const { AnkleCutaway } = await import("./ankle.js");
+    if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
+    if (this.cutaway?.region === "ankle" && this.cutaway.side === view.side) {
+      this.cutaway.show(view);
+    } else {
+      const next = new AnkleCutaway(this.currentRoot, view.side);
+      next.show(view);
+      this.openCutaway(next);
+    }
+    this.cutawayFocus.value = !!view.focus;
+    this.updateBodyShell();
+  }
+
+  private openCutaway(next: NonNullable<MovementViewer["cutaway"]>): void {
     this.setFigureBuild("original");
     if (!this.cutaway) {
       this.cutawayCamera = this.getCameraView();
@@ -2815,6 +2840,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateBodyShell(): void {
+    this.showAnkle.value = this.cutaway?.region === "ankle";
     this.showKnee.value = this.cutaway?.region === "knee";
     this.showHip.value = this.cutaway?.region === "hip";
     this.showLat.value = this.cutaway?.region === "shoulder" && this.cutaway.latVisible;
@@ -2830,6 +2856,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private cutawayDistance(): number {
+    if (this.cutaway?.region === "ankle") return Math.max(0.44, 0.49 / this.camera.aspect);
     if (this.cutaway?.region === "knee") return Math.max(0.345, 0.30 / this.camera.aspect);
     if (this.cutaway?.region === "hip") return Math.max(0.66, 0.52 / this.camera.aspect);
     return Math.max(this.cutaway?.latVisible ? 1.23 : 0.72, 0.55 / this.camera.aspect);
@@ -2838,6 +2865,21 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   /** Return to a close posterior oblique view after orbiting or choosing a preset. */
   public frameShoulder(): void {
     if (this.cutaway?.region === "shoulder") this.frameCutaway();
+  }
+
+  public frameAnkle(): void {
+    if (this.cutaway?.region === "ankle") this.frameCutaway();
+  }
+
+  public pickAnkleStructure(clientX: number, clientY: number): AnkleStructure | null {
+    const ray = this.pickRay(clientX, clientY);
+    return ray && this.cutaway?.region === "ankle" ? this.cutaway.pick(ray) : null;
+  }
+
+  /** Degrees from the displayed pose. Positive flexion approaches the shin,
+   * positive hindfoot pitch points up. Shin inclination is unsigned. */
+  public getAnkleAngles() {
+    return this.cutaway?.region === "ankle" ? this.cutaway.angles() : null;
   }
 
   public frameKnee(): void {
@@ -2860,14 +2902,14 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private frameCutaway(): void {
     if (!this.cutaway) return;
-    this.cutaway.update();
+    this.cutaway.update(this.currentMotion?.id);
     this.flushOrbitDamping();
     this.activePreset = null;
     this.targetCamPos = this.targetLookAt = null;
     this.controls.minDistance = 0.22;
     this.cutawayTarget = this.cutaway.center.clone();
     this.controls.target.copy(this.cutawayTarget);
-    this.camera.position.copy(this.cutaway.viewDirection()).multiplyScalar(this.cutawayDistance()).add(this.cutawayTarget);
+    this.camera.position.copy(this.cutaway.viewDirection(this.currentMotion?.id)).multiplyScalar(this.cutawayDistance()).add(this.cutawayTarget);
     this.controls.update();
   }
 
@@ -3420,7 +3462,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const width = Math.max(1, this.container.clientWidth);
     const height = Math.max(1, this.container.clientHeight);
     const aspectChanged = this.camera.aspect !== width / height;
+    const ankleDistance = aspectChanged && this.cutawayTarget && this.cutaway?.region === "ankle"
+      ? this.cutawayDistance() : 0;
     this.camera.aspect = width / height;
+    if (ankleDistance) {
+      this.camera.position.sub(this.controls.target).multiplyScalar(this.cutawayDistance() / ankleDistance).add(this.controls.target);
+    }
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
     if (aspectChanged && this.activePreset) this.setCameraPreset(this.activePreset, true);

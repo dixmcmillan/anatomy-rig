@@ -30,6 +30,9 @@ test("movement options distinguish supported builds, teaching text and the share
   assert.deepEqual(ids(find("", { feature: "knee" })).sort(), [
     "bodyweight-squat", "forward-step-down", "long-arc-knee-extension",
   ]);
+  assert.deepEqual(ids(find("", { feature: "ankle" })).sort(), [
+    "ankle-pump", "bent-knee-heel-drop-off-a-step", "knee-to-wall-ankle-rock", "straight-knee-heel-drop-off-a-step",
+  ]);
   const guided = ids(find("", { feature: "guides" }));
   for (const id of ["scapular-pull-up", "pull-up", "single-arm-dumbbell-row",
     "bench-sit-to-stand", "half-kneel-to-stand", "single-leg-romanian-deadlift"]) {

@@ -1,6 +1,7 @@
 export type { PropItem } from "./prop-items.js";
 export type { FigureAppearance } from "./appearance.js";
 export type { FigureBuild } from "./figure-build.js";
+export type { AnkleStructure, AnkleView } from "./ankle.js";
 export type { KneeStructure, KneeView } from "./knee.js";
 export type { HipStructure, HipView } from "./hip.js";
 export type { ShoulderStructure, ShoulderView } from "./shoulder.js";
