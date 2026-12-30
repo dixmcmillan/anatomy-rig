@@ -37,6 +37,13 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel tall with your hips extended and both arms reaching forward.",
+    "watch_for": [
+      "Your shoulders, hips and knees stay in line as you lean back and return upright."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -74,7 +81,7 @@
     {
       "t": 4,
       "label": "Rise",
-      "cue": "Pull the body upright without sitting on the heels.",
+      "cue": "Rise without sitting on your heels.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -112,8 +119,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Kneel tall with the hips extended and arms forward.",
+      "label": "Lean back",
+      "cue": "Lean back from the knees in a short arc with hips and shoulders aligned.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

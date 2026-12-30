@@ -33,11 +33,19 @@
       "gluteus_medius_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance on your right foot with both thighs vertical and your left foot off the floor.",
+    "watch_for": [
+      "Pause when your left shin is level. Finish with your left foot still off the floor."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Curl the left heel up until the shin is horizontal.",
+      "cue": "Curl your left heel up.",
+      "best_view": "side_left",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -64,6 +72,7 @@
       "t": 2,
       "label": "Hold",
       "cue": "Keep the left thigh beside the right and the hips level.",
+      "best_view": "side_left",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -90,6 +99,7 @@
       "t": 5,
       "label": "Lower",
       "cue": "Lower the foot slowly without lifting the knee forward.",
+      "best_view": "side_left",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -114,8 +124,9 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Balance on the right foot with both thighs vertical.",
+      "label": "Lift",
+      "cue": "Curl your left heel up.",
+      "best_view": "side_left",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

@@ -33,6 +33,13 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your left foot planted and your right leg straight.",
+    "watch_for": [
+      "Keep your right knee straight all the way up and back down. Your left foot stays planted."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -73,7 +80,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Hold and breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -144,8 +151,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Plant the left foot and straighten the right leg.",
+      "label": "Lift",
+      "cue": "Raise the right thigh with the knee straight.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

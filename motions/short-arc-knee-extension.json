@@ -1,7 +1,7 @@
 {
   "id": "short-arc-knee-extension",
   "name": "Short Arc Knee Extension",
-  "description": "Rest the back of the right knee on a low block. Lift the heel while keeping the thigh supported.",
+  "description": "Lie on your back with a low block beneath your right knee. Straighten the knee to lift your heel, then lower slowly.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
@@ -50,11 +50,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with a low block beneath your bent right knee and your heel down.",
+    "watch_for": [
+      "Your thigh stays still as you lift your heel. Lower the heel slowly to the start."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Straighten",
-      "cue": "Lift the heel while keeping the thigh supported.",
+      "cue": "Lift your right heel. Keep your thigh still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -90,7 +97,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Hold and breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -161,8 +168,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Rest the back of the right knee on a low block.",
+      "label": "Straighten",
+      "cue": "Lift your right heel. Keep your thigh still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

@@ -1,7 +1,7 @@
 {
   "id": "half-kneeling-hamstring-curl",
   "name": "Half-Kneeling Hamstring Curl",
-  "description": "Start on the right knee with the left foot planted in front. Bend the back knee to draw the heel up while keeping the hip extended.",
+  "description": "From a half-kneeling position with the left foot forward, curl the right heel up and lower it slowly. Keep the right hip extended.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -25,11 +25,18 @@
     "secondary": ["gluteus_maximus_L", "abdominals"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Plant your left foot in front. Hold the pole in your right hand with your bent right knee low beneath your hip.",
+    "watch_for": [
+      "Your right thigh stays nearly vertical. Draw your toes toward your shin as your heel rises and point them back as it lowers."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Start on the right knee with the left foot planted in front.",
+      "label": "Curl",
+      "cue": "Curl your right heel up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -53,8 +60,8 @@
     },
     {
       "t": 1.4,
-      "label": "Curl",
-      "cue": "Bend the back knee to draw the heel up while keeping the hip extended.",
+      "label": "Hold",
+      "cue": "Hold high.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -78,8 +85,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the right thigh still and draw the toes toward the shin.",
+      "label": "Lower",
+      "cue": "Lower your heel, keeping your knee bent.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -103,8 +110,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lengthen the lower leg back to the floor.",
+      "label": "Curl",
+      "cue": "Curl your right heel up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

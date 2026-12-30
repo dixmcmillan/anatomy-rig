@@ -87,11 +87,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on the bench with your left foot planted. Loop the band around your right forefoot and anchor it low behind you.",
+    "watch_for": [
+      "Keep your thigh on the bench and your toes drawn back. The band stays taut as the foot returns below the knee."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Extend",
-      "cue": "Keep the thigh down as you straighten the right knee.",
+      "cue": "Straighten your right knee against the band.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -125,7 +132,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Pause with the toes drawing back toward the shin.",
+      "cue": "Keep toes pulled back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -193,7 +200,7 @@
     {
       "t": 5.5,
       "label": "Reset",
-      "cue": "Let the foot hang below the knee. Keep the band taut.",
+      "cue": "Stay tall.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -227,7 +234,7 @@
     {
       "t": 6,
       "label": "Extend",
-      "cue": "Keep the thigh down as you straighten the right knee.",
+      "cue": "Straighten your right knee against the band.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

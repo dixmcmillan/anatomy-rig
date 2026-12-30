@@ -64,6 +64,13 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on the bench with your left foot flat and your right shin vertical.",
+    "watch_for": [
+      "Hold the halfway position for four seconds, then lower until your shin hangs straight down again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -157,8 +164,8 @@
     },
     {
       "t": 9,
-      "label": "Reset",
-      "cue": "Sit with the left foot flat and the right shin vertical.",
+      "label": "Lift",
+      "cue": "Lift the right shin halfway toward horizontal.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

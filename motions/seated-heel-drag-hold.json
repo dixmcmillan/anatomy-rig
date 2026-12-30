@@ -62,11 +62,18 @@
       "calves_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on the bench with your right heel forward and your toes lifted.",
+    "watch_for": [
+      "Once your heel is under the knee, keep it still as you pull. Ease off before sliding it forward."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Pull",
-      "cue": "Draw the heel under the knee and press down.",
+      "cue": "Draw your right heel back and press down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -96,7 +103,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Press the heel down and try to pull it back without moving it.",
+      "cue": "Press down and pull back without moving your heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -145,18 +152,14 @@
         "elbow_flexion_R": 20
       },
       "active_muscles": {
-        "primary": [
-          "hamstrings_R"
-        ],
-        "secondary": [
-          "calves_R"
-        ]
+        "primary": [],
+        "secondary": []
       }
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Sit with the right heel forward.",
+      "label": "Pull",
+      "cue": "Draw your right heel back and press down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

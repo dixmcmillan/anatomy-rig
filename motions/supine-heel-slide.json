@@ -34,6 +34,13 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your right heel on the floor and your left leg long.",
+    "watch_for": [
+      "Your foot settles flat at the deepest bend. Slide your heel away until your leg is long with a slight bend."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -74,7 +81,7 @@
     {
       "t": 1.5,
       "label": "Bend",
-      "cue": "Continue bending the knee as the foot comes flat.",
+      "cue": "Let your foot flatten.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -110,7 +117,7 @@
     {
       "t": 2.5,
       "label": "Extend",
-      "cue": "Push the heel away along the floor.",
+      "cue": "Slide your heel away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -146,7 +153,7 @@
     {
       "t": 3.5,
       "label": "Return",
-      "cue": "Let the leg lengthen without locking the knee.",
+      "cue": "Lengthen without locking your knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -181,8 +188,8 @@
     },
     {
       "t": 5.0,
-      "label": "Reset",
-      "cue": "Rest the right heel on the floor.",
+      "label": "Draw in",
+      "cue": "Slide the heel toward the hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

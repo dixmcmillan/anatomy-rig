@@ -7,6 +7,53 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_hamstring_curls_pause_at_the_deepest_bend_then_lower(self):
+        for slug in ("half-kneeling-hamstring-curl", "supported-standing-hamstring-curl"):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                start, hold, lower, end = motion["keyframes"]
+                self.assertEqual(hold["dofs"], lower["dofs"])
+                self.assertGreater(hold["dofs"]["knee_flexion_R"], start["dofs"]["knee_flexion_R"])
+                self.assertEqual(end["dofs"], start["dofs"])
+                self.assertEqual([k["label"] for k in (start, hold, lower, end)], ["Curl", "Hold", "Lower", "Curl"])
+                self.assertEqual(end["cue"], start["cue"])
+                self.assertEqual(timing_warnings(motion), [])
+
+    def test_standing_shin_turns_change_effort_at_each_reversal(self):
+        motion = json.loads((MOTIONS_DIR / "knee-tibial-rotation.json").read_text())
+        phases = build_runtime_manifest_entry(motion)["phases"]
+        extend, bend, outward, inward, recenter, end = motion["keyframes"]
+        self.assertGreater(extend["dofs"]["knee_flexion_R"], bend["dofs"]["knee_flexion_R"])
+        for key in (outward, inward, recenter, end):
+            self.assertEqual(key["dofs"]["knee_flexion_R"], 90)
+        self.assertGreater(inward["dofs"]["tibial_external_rotation_R"], 0)
+        self.assertLess(recenter["dofs"]["tibial_external_rotation_R"], 0)
+        self.assertEqual([p["label"] for p in phases[:-1]], ["Extend", "Bend", "Turn out", "Turn in", "Recenter"])
+        for phase, effort in zip(phases[:-1], [
+            {"quadriceps_R"}, {"hamstrings_R"}, {"hamstrings_R"},
+            {"hamstrings_R", "tibialis_anterior_R"}, {"hamstrings_R"},
+        ], strict=True):
+            self.assertEqual(set(phase["active_muscles"]["primary"]), effort | {"gluteus_medius_L"}, phase["t"])
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(phases[-1][field], phases[0][field])
+
+    def test_slider_hamstrings_wait_for_the_return_after_rest(self):
+        motion = json.loads((MOTIONS_DIR / "eccentric-slider-hamstring-curl.json").read_text())
+        phases = build_runtime_manifest_entry(motion)["phases"]
+        rest = next(i for i, phase in enumerate(phases) if phase["label"] == "Rest")
+        self.assertEqual(phases[rest]["active_muscles"]["primary"], [])
+        self.assertEqual(phases[rest + 1]["active_muscles"]["primary"], ["hamstrings_L", "hamstrings_R"])
+        self.assertEqual(timing_warnings(motion), [])
+
+    def test_isometric_effort_ends_before_release(self):
+        for slug, muscle in (("seated-heel-drag-hold", "hamstrings_R"), ("supine-quad-set", "quadriceps_R")):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                start, hold, release, end = build_runtime_manifest_entry(motion)["phases"]
+                for phase in (start, hold, end):
+                    self.assertIn(muscle, phase["active_muscles"]["primary"])
+                self.assertNotIn(muscle, release["active_muscles"]["primary"])
+
     def test_alternating_calf_colors_follow_the_heel_on_the_way_up_and_down(self):
         motion = json.loads((MOTIONS_DIR / "alternating-loaded-seated-calf-raise.json").read_text())
         phases = build_runtime_manifest_entry(motion)["phases"]
