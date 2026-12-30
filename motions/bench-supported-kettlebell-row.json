@@ -40,11 +40,20 @@
     "secondary": ["biceps_R", "deltoid_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.4,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hinge forward. Brace your left hand on the bench and let the kettlebell hang from your right hand.",
+    "watch_for": [
+      "Your left hand stays on the bench as your right shoulder blade draws back and then slides forward."
+    ],
+    "other_side": "Brace with your right hand and row with your left."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Hinge",
-      "cue": "Reach the left hand to the bench with the bell under the right shoulder.",
+      "label": "Row",
+      "cue": "Pull your right elbow back.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -78,8 +87,9 @@
     },
     {
       "t": 1.4,
-      "label": "Row",
-      "cue": "Draw the elbow back toward the waist.",
+      "label": "Lower",
+      "cue": "Lower the bell. Stay hinged.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -114,8 +124,8 @@
     },
     {
       "t": 3.4,
-      "label": "Reset",
-      "cue": "Lower the weight in a controlled arc.",
+      "label": "Row",
+      "cue": "Pull your right elbow back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 68,

@@ -2,10 +2,67 @@ import json
 import unittest
 
 from scripts.audit_cue_timing import change
+from scripts.manifest_utils import build_runtime_manifest_entry
 from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_push_and_pull_highlights_begin_on_the_first_moving_frame(self):
+        for slug, starts, primary, secondary in (
+            ("double-push-up",
+             [(0, "First descent"), (0.9, "First press"), (1.6, "Second descent"), (2.5, "Second press")],
+             ("pectoralis", "triceps"), "serratus"),
+            ("dumbbell-bench-press", [(0, "Lower"), (1.8, "Press"), (2.6, "Finish")],
+             ("pectoralis", "triceps"), "deltoid"),
+            ("dumbbell-bent-over-row", [(0, "Pull"), (1.4, "Lower")],
+             ("latissimus", "biceps"), "forearm_flexors"),
+        ):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                phases = build_runtime_manifest_entry(motion)["phases"]
+                muscles = phases[0]["active_muscles"]
+                for side in ("L", "R"):
+                    for name in primary:
+                        self.assertIn(f"{name}_{side}", muscles["primary"])
+                    self.assertIn(f"{secondary}_{side}", muscles["secondary"])
+                steps = [
+                    (p["t"], p["label"]) for i, p in enumerate(phases[:-1])
+                    if not i or phases[i - 1]["label"] != p["label"]
+                ]
+                self.assertEqual(steps, starts)
+                for field in ("label", "cue", "active_muscles"):
+                    self.assertEqual(phases[-1][field], phases[0][field])
+                self.assertEqual(timing_warnings(motion), [])
+
+    def test_pike_keeps_the_top_hold_but_wraps_to_descent_highlights(self):
+        motion = json.loads((MOTIONS_DIR / "pike-push-up.json").read_text())
+        first, hover, press, top, end = build_runtime_manifest_entry(motion)["phases"]
+        self.assertEqual([hover["label"], press["label"], top["label"]], ["Hover", "Press", "Pike"])
+        self.assertIn("serratus_R", top["active_muscles"]["primary"])
+        self.assertIn("triceps_R", first["active_muscles"]["primary"])
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(end[field], first[field])
+
+    def test_curl_releases_the_left_hand_before_the_right_elbow_opens(self):
+        motion = json.loads((MOTIONS_DIR / "eccentric-dumbbell-curl.json").read_text())
+        start, lower, reach, assist, end = motion["keyframes"]
+        self.assertEqual(start["dofs"]["elbow_flexion_R"], lower["dofs"]["elbow_flexion_R"])
+        self.assertLess(lower["dofs"]["elbow_flexion_L"], start["dofs"]["elbow_flexion_L"])
+        self.assertLess(reach["dofs"]["elbow_flexion_R"], lower["dofs"]["elbow_flexion_R"])
+        self.assertGreater(assist["dofs"]["elbow_flexion_L"], reach["dofs"]["elbow_flexion_L"])
+        self.assertEqual([k["label"] for k in (start, lower, reach, assist, end)],
+                         ["Release left hand", "Lower slowly", "Left hand returns", "Assist", "Release left hand"])
+        self.assertEqual(timing_warnings(motion), [])
+
+    def test_split_rows_reverse_the_turn_before_reaching_forward(self):
+        for slug, turn in (("split-stance-horizontal-band-row", "Turn right"),
+                           ("split-stance-row-to-high-abduction", "Lift and turn")):
+            with self.subTest(slug=slug):
+                keys = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())["keyframes"]
+                self.assertEqual(keys[1]["dofs"], keys[3]["dofs"])
+                self.assertLess(keys[2]["dofs"]["spine_rotation_left"], 0)
+                self.assertEqual([k["label"] for k in keys], ["Row", turn, "Recenter", "Reach", "Row"])
+
     def test_hinge_cues_and_highlights_start_with_the_effort(self):
         for slug in ("barbell-romanian-deadlift", "kickstand-hip-hinge", "kickstand-kettlebell-deadlift"):
             with self.subTest(slug=slug):

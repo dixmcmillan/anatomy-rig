@@ -16,11 +16,18 @@
     "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
     "secondary": ["serratus_L", "serratus_R", "abdominals", "trapezius_upper_L", "trapezius_upper_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start in an inverted V with your hips high. Keep your palms and forefeet in place.",
+    "watch_for": [
+      "Your head travels forward of your hands, pauses above the floor and comes back between your arms."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Bend the elbows and take the head forward of the hands.",
+      "cue": "Bend your elbows. Move forward and down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -50,7 +57,7 @@
     {
       "t": 1.92,
       "label": "Hover",
-      "cue": "Pause with the head just above the floor and the hips high.",
+      "cue": "Pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -80,7 +87,7 @@
     {
       "t": 2.33,
       "label": "Press",
-      "cue": "Push through both palms to lift the head back between the arms.",
+      "cue": "Push back up through both palms.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -110,7 +117,7 @@
     {
       "t": 3.83,
       "label": "Pike",
-      "cue": "Reach the hips up with the arms long.",
+      "cue": "Hold.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -139,8 +146,8 @@
     },
     {
       "t": 4.25,
-      "label": "Pike",
-      "cue": "Keep the hands and forefeet in place.",
+      "label": "Lower",
+      "cue": "Bend your elbows. Move forward and down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105.0,
@@ -163,8 +170,8 @@
         "scapula_protraction_R": 6.0
       },
       "active_muscles": {
-        "primary": ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R"],
-        "secondary": ["triceps_L", "triceps_R", "abdominals"]
+        "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals", "trapezius_upper_L", "trapezius_upper_R"]
       }
     }
   ]

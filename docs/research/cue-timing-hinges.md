@@ -79,6 +79,8 @@ Update the [family table](cue-timing-635.md#remaining-work-by-family) with these
 
 **Next, pushing and pulling.** Family 4 has 32 clips, 15 timing candidates, three highlight checks and 99 warnings across 22 clips.
 
+**Follow-up** · [Pushing and pulling playback, corrections and remaining queue](cue-timing-pushing-pulling.md)
+
 ## Verification
 
 Repeat the [build and viewer checks](support-intent.md#repeat-the-review) using `bd8511a` as the before revision, then run these commands.

@@ -34,11 +34,19 @@
       "forearm_flexors_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hinge forward with a dumbbell in your right hand. Draw your right elbow behind your ribs.",
+    "watch_for": [
+      "Your upper arm stays still while the weight returns slowly."
+    ],
+    "other_side": "Repeat with your left arm."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Extend",
-      "cue": "Straighten the arm without swinging the shoulder.",
+      "cue": "Straighten your right elbow.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -105,8 +113,8 @@
     },
     {
       "t": 5.5,
-      "label": "Reset",
-      "cue": "Hinge forward with the right elbow drawn behind the ribs.",
+      "label": "Extend",
+      "cue": "Straighten your right elbow.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

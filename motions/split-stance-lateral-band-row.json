@@ -30,11 +30,19 @@
     "secondary": ["deltoid_L", "latissimus_L", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Step your right foot forward. Hold the band out to your left with your left hand.",
+    "watch_for": [
+      "Your left elbow bends and moves down as you pull. Reach back out toward the side anchor."
+    ],
+    "other_side": "Put the anchor on your right, step your left foot forward and row with your right hand."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Hold the band in the left hand with the right foot forward.",
+      "label": "Row",
+      "cue": "Draw your left elbow down.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -63,8 +71,8 @@
     },
     {
       "t": 1.4,
-      "label": "Row",
-      "cue": "Pull the elbow down and bend the arm against the lateral pull.",
+      "label": "Reach",
+      "cue": "Reach out toward the anchor again.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -95,8 +103,8 @@
     },
     {
       "t": 3.2,
-      "label": "Reset",
-      "cue": "Reach out to shoulder level.",
+      "label": "Row",
+      "cue": "Draw your left elbow down.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {

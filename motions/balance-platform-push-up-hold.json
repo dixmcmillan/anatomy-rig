@@ -24,11 +24,18 @@
     "secondary": ["abdominals", "serratus_L", "serratus_R"]
   },
   "duration_s": 5.7,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start in a high plank with the flat side of the platform up and your hands near opposite edges.",
+    "watch_for": [
+      "Your chest stays low through the pause. Your hips and chest rise together."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Set both hands on the edges with the flat side up.",
+      "label": "Lower",
+      "cue": "Bend both elbows together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 69,
@@ -55,8 +62,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lower",
-      "cue": "Bend both elbows to lower the chest over the platform.",
+      "label": "Hold",
+      "cue": "Keep your chest low and the platform level.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 74,
@@ -85,8 +92,8 @@
     },
     {
       "t": 3.9,
-      "label": "Hold",
-      "cue": "Keep the chest suspended and the platform level.",
+      "label": "Press",
+      "cue": "Push back up to the plank.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 74,
@@ -115,8 +122,8 @@
     },
     {
       "t": 5.7,
-      "label": "Reset",
-      "cue": "Press both arms straight without losing alignment.",
+      "label": "Lower",
+      "cue": "Bend both elbows together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 69,

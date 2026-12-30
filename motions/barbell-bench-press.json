@@ -33,11 +33,18 @@
       ]
     }
   ],
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on the bench with your feet flat and the bar above your shoulders. Keep your head, upper back and hips on the pad.",
+    "watch_for": [
+      "The bar lowers slightly toward your feet, pauses just above your chest and returns over your shoulders. Keep your wrists over your elbows at the pause."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
       "label": "Start",
-      "cue": "Hold the bar over the shoulders. Keep the feet flat and the head, upper back and hips on the pad.",
+      "cue": "Brace.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.36,
@@ -93,7 +100,7 @@
     {
       "t": 0.5,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.36,
@@ -149,7 +156,7 @@
     {
       "t": 0.6,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.357,
@@ -205,7 +212,7 @@
     {
       "t": 0.7,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.347,
@@ -261,7 +268,7 @@
     {
       "t": 0.8,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.332,
@@ -317,7 +324,7 @@
     {
       "t": 0.9,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.312,
@@ -373,7 +380,7 @@
     {
       "t": 1.0,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.287,
@@ -429,7 +436,7 @@
     {
       "t": 1.1,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.258,
@@ -485,7 +492,7 @@
     {
       "t": 1.2,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.227,
@@ -541,7 +548,7 @@
     {
       "t": 1.3,
       "label": "Lower",
-      "cue": "Bend both elbows as the bar moves down and slightly toward the feet.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.195,
@@ -597,7 +604,7 @@
     {
       "t": 1.4,
       "label": "Approach the chest",
-      "cue": "Keep the wrists above the elbows as the bar nears the chest.",
+      "cue": "Wrists steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.163,
@@ -653,7 +660,7 @@
     {
       "t": 1.5,
       "label": "Approach the chest",
-      "cue": "Keep the wrists above the elbows as the bar nears the chest.",
+      "cue": "Wrists steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.132,
@@ -709,7 +716,7 @@
     {
       "t": 1.6,
       "label": "Approach the chest",
-      "cue": "Keep the wrists above the elbows as the bar nears the chest.",
+      "cue": "Wrists steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.103,
@@ -765,7 +772,7 @@
     {
       "t": 1.7,
       "label": "Approach the chest",
-      "cue": "Keep the wrists above the elbows as the bar nears the chest.",
+      "cue": "Wrists steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.078,
@@ -821,7 +828,7 @@
     {
       "t": 1.8,
       "label": "Approach the chest",
-      "cue": "Keep the wrists above the elbows as the bar nears the chest.",
+      "cue": "Wrists steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.058,
@@ -877,7 +884,7 @@
     {
       "t": 1.9,
       "label": "Approach the chest",
-      "cue": "Keep the wrists above the elbows as the bar nears the chest.",
+      "cue": "Wrists steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.043,
@@ -933,7 +940,7 @@
     {
       "t": 2.0,
       "label": "Approach the chest",
-      "cue": "Keep the wrists above the elbows as the bar nears the chest.",
+      "cue": "Wrists steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.033,
@@ -989,7 +996,7 @@
     {
       "t": 2.1,
       "label": "Pause",
-      "cue": "Hold the bar just above the chest with both forearms nearly vertical.",
+      "cue": "Hold.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.03,
@@ -1045,7 +1052,7 @@
     {
       "t": 2.433333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.03,
@@ -1101,7 +1108,7 @@
     {
       "t": 2.533333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.033,
@@ -1157,7 +1164,7 @@
     {
       "t": 2.633333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.043,
@@ -1213,7 +1220,7 @@
     {
       "t": 2.733333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.058,
@@ -1269,7 +1276,7 @@
     {
       "t": 2.833333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.078,
@@ -1325,7 +1332,7 @@
     {
       "t": 2.933333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.103,
@@ -1381,7 +1388,7 @@
     {
       "t": 3.033333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.132,
@@ -1437,7 +1444,7 @@
     {
       "t": 3.133333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.163,
@@ -1493,7 +1500,7 @@
     {
       "t": 3.233333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.195,
@@ -1549,7 +1556,7 @@
     {
       "t": 3.333333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.227,
@@ -1605,7 +1612,7 @@
     {
       "t": 3.433333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.258,
@@ -1661,7 +1668,7 @@
     {
       "t": 3.533333,
       "label": "Press",
-      "cue": "Extend both elbows and guide the bar up and back toward the shoulders.",
+      "cue": "Drive up and back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.287,
@@ -1717,7 +1724,7 @@
     {
       "t": 3.633333,
       "label": "Finish",
-      "cue": "Straighten the arms together while keeping the upper back on the bench.",
+      "cue": "Straighten.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.312,
@@ -1773,7 +1780,7 @@
     {
       "t": 3.733333,
       "label": "Finish",
-      "cue": "Straighten the arms together while keeping the upper back on the bench.",
+      "cue": "Straighten.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.332,
@@ -1829,7 +1836,7 @@
     {
       "t": 3.833333,
       "label": "Finish",
-      "cue": "Straighten the arms together while keeping the upper back on the bench.",
+      "cue": "Straighten.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.347,
@@ -1885,7 +1892,7 @@
     {
       "t": 3.933333,
       "label": "Finish",
-      "cue": "Straighten the arms together while keeping the upper back on the bench.",
+      "cue": "Straighten.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.357,
@@ -1941,7 +1948,7 @@
     {
       "t": 4.033333,
       "label": "Reset",
-      "cue": "Steady the bar above the shoulders with both feet planted.",
+      "cue": "Bar steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.36,
@@ -1996,8 +2003,8 @@
     },
     {
       "t": 4.533333,
-      "label": "Reset",
-      "cue": "Steady the bar above the shoulders with both feet planted.",
+      "label": "Start",
+      "cue": "Brace.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.36,

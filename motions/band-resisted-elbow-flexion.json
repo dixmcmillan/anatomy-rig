@@ -51,6 +51,14 @@
       "forearm_flexors_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the low band in your right hand with your palm forward. Stand with your elbow close to your ribs.",
+    "watch_for": [
+      "Your upper arm stays by your side as you lower your hand."
+    ],
+    "other_side": "Switch hands and move the anchor to your left."
+  },
   "keyframes": [
     {
       "t": 0,
@@ -102,8 +110,8 @@
     },
     {
       "t": 7,
-      "label": "Reset",
-      "cue": "Hold a low band in the right hand with the palm forward.",
+      "label": "Curl",
+      "cue": "Curl the hand toward the shoulder with the elbow near the ribs.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

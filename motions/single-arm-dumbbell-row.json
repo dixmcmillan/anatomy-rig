@@ -46,12 +46,12 @@
     "watch_for": [
       "The weight moves up and back toward your hip.",
       "Your elbow passes close to your ribs.",
-      "Your back stays still as your arm moves."
+      "Your hips stay still as your chest turns slightly."
     ],
     "mistakes": [
       {
-        "mistake": "Your body twists to lift the weight.",
-        "fix": "Use a lighter weight and keep your chest facing the floor."
+        "mistake": "You swing your whole body to lift the weight.",
+        "fix": "Use a lighter weight and keep your hips facing the floor."
       },
       {
         "mistake": "Your shoulder lifts toward your ear.",
@@ -99,7 +99,7 @@
       },
       "active_muscles": {
         "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
-        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae"]
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae", "triceps_L"]
       }
     },
     {
@@ -136,7 +136,7 @@
       },
       "active_muscles": {
         "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
-        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae"]
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae", "triceps_L"]
       }
     },
     {
@@ -173,7 +173,7 @@
       },
       "active_muscles": {
         "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
-        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R"]
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "triceps_L"]
       }
     },
     {
@@ -208,7 +208,7 @@
       },
       "active_muscles": {
         "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
-        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae"]
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "erector_spinae", "triceps_L"]
       }
     }
   ]

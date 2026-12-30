@@ -22,11 +22,19 @@
     "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
   },
   "duration_s": 5.4,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your elbows wide, a dumbbell above each elbow and your palms facing your feet.",
+    "watch_for": [
+      "Your palms turn toward your head as your elbows tuck in. Keep that grip for the second press, then turn back as you lower."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Wide setup",
-      "cue": "Set the elbows wide and hold the wrists over them.",
+      "label": "Wide press",
+      "cue": "Press both weights up.",
+      "best_view": "top",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -55,8 +63,9 @@
     },
     {
       "t": 1.2,
-      "label": "Wide press",
-      "cue": "Press both weights up above the chest.",
+      "label": "Turn and lower",
+      "cue": "Turn palms toward your head.",
+      "best_view": "top",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -87,8 +96,9 @@
     },
     {
       "t": 2.6,
-      "label": "Rotate and lower",
-      "cue": "Turn the palms toward the face as the elbows come in next to the ribs.",
+      "label": "Supinated press",
+      "cue": "Press without turning again.",
+      "best_view": "top",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -119,8 +129,9 @@
     },
     {
       "t": 3.8,
-      "label": "Supinated press",
-      "cue": "Push up with the palms still facing the head.",
+      "label": "Lower wide",
+      "cue": "Turn back as elbows spread.",
+      "best_view": "top",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -151,8 +162,8 @@
     },
     {
       "t": 5.4,
-      "label": "Reset",
-      "cue": "Rotate back into the wide start as the elbows lower.",
+      "label": "Wide press",
+      "cue": "Press both weights up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

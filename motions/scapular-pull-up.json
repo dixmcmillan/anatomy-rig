@@ -24,11 +24,18 @@
     "primary": ["latissimus_L", "latissimus_R"],
     "secondary": ["forearm_flexors_L", "forearm_flexors_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hang from the bar with an overhand grip. Keep your arms long and your legs quiet.",
+    "watch_for": [
+      "Your body rises a little without an elbow bend. Let your shoulders come back toward your ears without swinging."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Hang",
-      "cue": "Hang from the bar with straight arms and quiet legs.",
+      "cue": "Arms long.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -4.0,
@@ -92,7 +99,7 @@
     {
       "t": 0.5,
       "label": "Draw down",
-      "cue": "Draw the shoulder blades down to lift the body a little.",
+      "cue": "Draw your shoulder blades down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -4.0,
@@ -156,7 +163,7 @@
     {
       "t": 1.17,
       "label": "Draw down",
-      "cue": "Keep both elbows straight as the shoulders move away from the ears.",
+      "cue": "Draw your shoulder blades down.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -4.0,
@@ -220,7 +227,7 @@
     {
       "t": 1.83,
       "label": "Hold",
-      "cue": "Pause with the neck long and the legs still.",
+      "cue": "Keep still.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -4.0,
@@ -284,7 +291,7 @@
     {
       "t": 2.67,
       "label": "Lower",
-      "cue": "Let the shoulders rise toward the ears as the body lowers.",
+      "cue": "Let your shoulders rise slowly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -4.0,
@@ -348,7 +355,7 @@
     {
       "t": 3.42,
       "label": "Lower",
-      "cue": "Return to the full hang without swinging.",
+      "cue": "Let your shoulders rise slowly.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -4.0,
@@ -412,7 +419,7 @@
     {
       "t": 4.25,
       "label": "Hang",
-      "cue": "Keep the overhand grip and let the shoulders rise.",
+      "cue": "Arms long.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -4.0,

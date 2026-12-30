@@ -22,11 +22,20 @@
     "secondary": ["forearm_flexors_R"]
   },
   "duration_s": 6.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold a dumbbell near your right shoulder with your elbow bent. Use your left hand to help lift it.",
+    "watch_for": [
+      "Your right elbow stays near your ribs as you lower the weight with your right arm alone. Bring your left hand back for the lift."
+    ],
+    "other_side": "Hold the weight in your left hand and assist with your right."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Set the weight",
-      "cue": "Start with the right elbow bent and the weight near the shoulder.",
+      "label": "Release left hand",
+      "cue": "Hold high.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -55,8 +64,9 @@
     },
     {
       "t": 0.7,
-      "label": "Release",
-      "cue": "Take the assisting hand away and keep the elbow close.",
+      "label": "Lower slowly",
+      "cue": "Resist the weight as your right elbow slowly straightens.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -82,8 +92,9 @@
     },
     {
       "t": 4.3,
-      "label": "Eccentric lower",
-      "cue": "Resist the weight as the right elbow slowly straightens.",
+      "label": "Left hand returns",
+      "cue": "Start lifting.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -110,7 +121,8 @@
     {
       "t": 5.0,
       "label": "Assist",
-      "cue": "Bring the other palm under the weight to help raise it.",
+      "cue": "Help the weight up.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -139,8 +151,8 @@
     },
     {
       "t": 6.2,
-      "label": "Reset",
-      "cue": "Use both arms to return to the top.",
+      "label": "Release left hand",
+      "cue": "Hold high.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

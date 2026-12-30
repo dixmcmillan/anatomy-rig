@@ -38,11 +38,18 @@
     "primary": ["pectoralis_L", "pectoralis_R", "triceps_L", "triceps_R"],
     "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Set both palms on a stable bench. Step your feet back and balance on your toes.",
+    "watch_for": [
+      "Your shoulders, hips and heels stay in line. Your chest clears the bench through the pause."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Bend your elbows and lower your chest toward the bench.",
+      "cue": "Bend both elbows.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, 0.00263, -0.26224],
       "dofs": {
@@ -73,7 +80,7 @@
     {
       "t": 0.5,
       "label": "Lower",
-      "cue": "Bend your elbows and lower your chest toward the bench.",
+      "cue": "Bend both elbows.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 54.376,
@@ -103,7 +110,7 @@
     {
       "t": 0.8,
       "label": "Lower",
-      "cue": "Bend your elbows and lower your chest toward the bench.",
+      "cue": "Bend both elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 56.34,
@@ -133,7 +140,7 @@
     {
       "t": 1.1,
       "label": "Stay aligned",
-      "cue": "Keep a straight line from your shoulders to your heels.",
+      "cue": "Lower in one piece.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 58.877,
@@ -163,7 +170,7 @@
     {
       "t": 1.4,
       "label": "Stay aligned",
-      "cue": "Keep a straight line from your shoulders to your heels.",
+      "cue": "Lower in one piece.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 61.46,
@@ -193,7 +200,7 @@
     {
       "t": 1.7,
       "label": "Stay aligned",
-      "cue": "Keep a straight line from your shoulders to your heels.",
+      "cue": "Lower in one piece.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 63.821,
@@ -223,7 +230,7 @@
     {
       "t": 2.3,
       "label": "Pause",
-      "cue": "Keep your chest clear of the bench.",
+      "cue": "Hold.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 65.996,
@@ -253,7 +260,7 @@
     {
       "t": 2.7,
       "label": "Press",
-      "cue": "Push the bench away and raise your chest and hips together.",
+      "cue": "Push up together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 65.996,
@@ -283,7 +290,7 @@
     {
       "t": 3,
       "label": "Press",
-      "cue": "Push the bench away and raise your chest and hips together.",
+      "cue": "Push up together.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 63.821,
@@ -313,7 +320,7 @@
     {
       "t": 3.27,
       "label": "Press",
-      "cue": "Push the bench away and raise your chest and hips together.",
+      "cue": "Push up together.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 61.46,
@@ -343,7 +350,7 @@
     {
       "t": 3.54,
       "label": "Straighten",
-      "cue": "Lengthen both arms while keeping your toes planted.",
+      "cue": "Press the bench away.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 58.877,
@@ -373,7 +380,7 @@
     {
       "t": 3.81,
       "label": "Straighten",
-      "cue": "Lengthen both arms while keeping your toes planted.",
+      "cue": "Press the bench away.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 56.34,
@@ -403,7 +410,7 @@
     {
       "t": 4.08,
       "label": "Straighten",
-      "cue": "Lengthen both arms while keeping your toes planted.",
+      "cue": "Press the bench away.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 54.376,
@@ -432,8 +439,8 @@
     },
     {
       "t": 4.6,
-      "label": "Reset",
-      "cue": "Stay tall through the shoulders.",
+      "label": "Lower",
+      "cue": "Bend both elbows.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.0, 0.00263, -0.26224],
       "dofs": {

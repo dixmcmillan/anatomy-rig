@@ -39,11 +39,18 @@
     "secondary": ["deltoid_L", "deltoid_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit near the edge of a bench with a dumbbell in each hand. Lean forward and draw both elbows back.",
+    "watch_for": [
+      "Your upper arms stay close to your sides and your neck stays long as you bend your elbows again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Sit near the edge with the trunk inclined and elbows drawn back.",
+      "label": "Extend",
+      "cue": "Straighten your elbows behind you.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 125,
@@ -69,8 +76,8 @@
     },
     {
       "t": 1.4,
-      "label": "Extend",
-      "cue": "Straighten both elbows and reach the weights behind you.",
+      "label": "Hold",
+      "cue": "Stay still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 125,
@@ -96,8 +103,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the shoulders quiet and the neck long.",
+      "label": "Bend",
+      "cue": "Bend both elbows without swinging your shoulders.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 125,
@@ -123,8 +130,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Bend the elbows without letting the upper arms swing.",
+      "label": "Extend",
+      "cue": "Straighten your elbows behind you.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 125,

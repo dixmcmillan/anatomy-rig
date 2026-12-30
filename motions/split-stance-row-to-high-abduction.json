@@ -22,11 +22,20 @@
     "secondary": ["biceps_R", "latissimus_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 4.9,
+  "teaching": {
+    "status": "draft",
+    "setup": "Step your left foot forward. Hold a light dumbbell in your right hand and reach forward at shoulder height.",
+    "watch_for": [
+      "Your forearm turns up as your right elbow rises and your chest turns slightly right. Reverse the turn before reaching forward."
+    ],
+    "other_side": "Switch your stance and lift with your left arm, turning left."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Reach",
-      "cue": "Take a staggered stance with a light dumbbell in the right hand.",
+      "label": "Row",
+      "cue": "Right elbow back.",
+      "best_view": "front",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -54,8 +63,9 @@
     },
     {
       "t": 1.2,
-      "label": "Row",
-      "cue": "Pull the elbow back level with the shoulder.",
+      "label": "Lift and turn",
+      "cue": "Forearm up. Turn right.",
+      "best_view": "front",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -84,8 +94,9 @@
     },
     {
       "t": 2.3,
-      "label": "Lift",
-      "cue": "Raise the elbow and rotate the forearm upward.",
+      "label": "Recenter",
+      "cue": "Lower. Face forward.",
+      "best_view": "front",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -116,8 +127,9 @@
     },
     {
       "t": 3.3,
-      "label": "Recenter",
-      "cue": "Return the elbow beside the shoulder.",
+      "label": "Reach",
+      "cue": "Extend your arm at shoulder height.",
+      "best_view": "front",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -146,8 +158,8 @@
     },
     {
       "t": 4.9,
-      "label": "Reset",
-      "cue": "Extend the arm to shoulder height.",
+      "label": "Row",
+      "cue": "Right elbow back.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {

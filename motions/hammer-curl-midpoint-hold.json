@@ -34,6 +34,14 @@
       "forearm_flexors_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold a dumbbell in your right hand with your thumb pointing forward.",
+    "watch_for": [
+      "Your right forearm stays level through the pause before you lower the weight."
+    ],
+    "other_side": "Repeat with the dumbbell in your left hand."
+  },
   "keyframes": [
     {
       "t": 0,
@@ -106,8 +114,8 @@
     },
     {
       "t": 9,
-      "label": "Reset",
-      "cue": "Hold the dumbbell with the thumb forward.",
+      "label": "Lift",
+      "cue": "Curl until the forearm is level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

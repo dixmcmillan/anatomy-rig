@@ -22,11 +22,19 @@
     "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with a light dumbbell in your right hand. Reach your right arm out to the side with a slight elbow bend.",
+    "watch_for": [
+      "Your chest stays facing up as the weight travels in a wide arc and returns to the side."
+    ],
+    "other_side": "Repeat with the weight in your left hand."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Extend the right arm to the side with a light dumbbell.",
+      "label": "Fly",
+      "cue": "Sweep up over your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -57,8 +65,8 @@
     },
     {
       "t": 1.4,
-      "label": "Fly",
-      "cue": "Bring the right hand up over the chest in a wide arc.",
+      "label": "Open",
+      "cue": "Open slowly without turning your trunk.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -89,8 +97,8 @@
     },
     {
       "t": 3.2,
-      "label": "Reset",
-      "cue": "Open slowly without turning the trunk.",
+      "label": "Fly",
+      "cue": "Sweep up over your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

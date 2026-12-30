@@ -22,11 +22,18 @@
     "secondary": ["serratus_L", "serratus_R"]
   },
   "duration_s": 6.1,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with a dumbbell above each shoulder and a slight bend in both elbows.",
+    "watch_for": [
+      "The weights stay clear of the floor as you sweep toward your hips and back out."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Over the chest",
-      "cue": "Start with the bells above the chest and soft elbows.",
+      "label": "Open wide",
+      "cue": "Open both arms with soft elbows.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -57,8 +64,8 @@
     },
     {
       "t": 1.8,
-      "label": "Open wide",
-      "cue": "Open the arms to a T with the weights clear of the floor.",
+      "label": "Sweep down",
+      "cue": "Sweep toward your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -89,8 +96,8 @@
     },
     {
       "t": 3.2,
-      "label": "Sweep down",
-      "cue": "Trace a low arc toward the pockets.",
+      "label": "Sweep out",
+      "cue": "Reverse the arc out wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -121,8 +128,8 @@
     },
     {
       "t": 4.6,
-      "label": "Sweep out",
-      "cue": "Reverse the arc until the arms are wide again.",
+      "label": "Close",
+      "cue": "Bring both weights over your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -153,8 +160,8 @@
     },
     {
       "t": 6.1,
-      "label": "Reset",
-      "cue": "Bring the weights back over the chest.",
+      "label": "Open wide",
+      "cue": "Open both arms with soft elbows.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
