@@ -4,16 +4,38 @@ import type { HipStructure, HipView } from "./hip";
 import type { KneeStructure, KneeView } from "./knee";
 import type { MovementViewer } from "./viewer";
 import type { ShoulderStructure, ShoulderView } from "./shoulder";
-import type { SpineStructure } from "./spine";
+import { intervals } from "./spine-levels";
+import type { SpineStructure, SpineView } from "./spine";
 
 const spine = {
   pelvis: ["Pelvis", "Blue tips with the sacrum. Zero is upright. Forward is +, back is −."],
   sacrum: ["Sacrum", "This wedge moves with the hip bones. The spine sits on top of it."],
   lumbar: ["Lumbar spine", "Two controls turn five gold bones. Watch the low back round (+) or arch (−)."],
   thoracic: ["Thoracic spine", "Three controls turn twelve coral bones. Watch the upper back round (+) or extend (−)."],
-} satisfies Record<SpineStructure, string[]>;
+};
+const discs = Object.fromEntries(intervals.map(id => [
+  id, [id.replace("-", "–") + " disc", id === "L5-S1" ? "Model gap above the sacrum" :
+    id === "T12-L1" ? "Model gap where coral meets gold" : "Model gap between endplates"],
+]));
+const spineLayers = {
+  bones: spine,
+  discs: { ...discs, ...spine },
+  ligaments: {
+    anterior: ["Anterior (ALL)", "Anterior longitudinal ligament. Follow the ivory band down the front of the vertebral bodies."],
+    posterior: ["Posterior (PLL)", "Posterior longitudinal ligament. Pink follows the backs of the bodies inside the spinal canal."],
+    supraspinous: ["Supraspinous", "Trace the green ligament along the tips of the spinous processes, down to L4."],
+    interspinous: ["Interspinous", "These violet sheets connect neighboring spinous processes in the lower back."],
+    ...discs, ...spine,
+  },
+} satisfies Record<NonNullable<SpineView["layer"]>, Partial<Record<SpineStructure, string[]>>>;
 
-function spineNote(id?: string) {
+function spineNote(id: string | undefined, layer: SpineView["layer"]) {
+  if (layer === "ligaments") return "Ivory runs in front of the bodies, pink behind. Green and violet connect the spinous processes.";
+  if (layer === "discs") {
+    if (id === "cat-cow") return "Pick a blue disc. Its front narrows in Cat and its back narrows in Cow.";
+    if (id === "lumbar-roll-up") return "Select L5–S1 above the sacrum. Which edge opens as the pelvis lifts?";
+    return "Select a blue disc. How much do its edges change as the pelvis tips forward?";
+  }
   if (id === "cat-cow") return "Watch the pelvis tip as the gold and coral curves round (+) and extend (−).";
   if (id === "lumbar-roll-up") return "Watch the pelvis lift. Does the gold lower back round (+) or extend (−)?";
   return "Compare the forward tip of the pelvis with the small bends in gold and coral.";
@@ -159,6 +181,8 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   const close = document.getElementById("close-anatomy")!;
   const frame = document.getElementById("frame-anatomy")!;
   const side = document.querySelector<HTMLSelectElement>("#anatomy-side")!;
+  const spineSelect = document.querySelector<HTMLSelectElement>("#spine-layer")!;
+  const gap = document.getElementById("spine-gap")!;
   const hipSelect = document.querySelector<HTMLSelectElement>("#hip-layer")!;
   const ankleSelect = document.querySelector<HTMLSelectElement>("#ankle-layer")!;
   const kneeSelect = document.querySelector<HTMLSelectElement>("#knee-layer")!;
@@ -175,6 +199,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   const latToggle = document.getElementById("shoulder-lat")!;
   const layers = tools.querySelectorAll<HTMLButtonElement>("[data-layer]");
   let shoulderLayer: ShoulderView["layer"] = "bones";
+  let spineLayer: NonNullable<SpineView["layer"]> = "bones";
   let hipLayer: NonNullable<HipView["layer"]> = "bones";
   let ankleLayer: NonNullable<AnkleView["layer"]> = "bones";
   let kneeLayer: NonNullable<KneeView["layer"]> = "bones";
@@ -188,7 +213,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
 
   function update() {
     note.textContent = focus ? visible[focus]![1]
-      : region === "spine" ? spineNote(previous)
+      : region === "spine" ? spineNote(previous, spineLayer)
       : region === "ankle" ? ankleNote(previous, sides.ankle, ankleLayer)
       : region === "knee" ? kneeNote(previous, sides.knee, kneeLayer)
       : region === "hip" && hipLayer === "glutes" ? "Tap a muscle to see its attachments. Choose Deep rotators to see beneath it."
@@ -198,7 +223,8 @@ export function mountAnatomyControls(viewer: MovementViewer) {
       : shoulderLayer === "muscles" ? "Pale tips show the cuff tendons. Tap to isolate."
       : "Tap a structure to isolate it.";
     part.value = focus ?? "";
-    if (region === "spine") return viewer.setSpineCutaway({ focus: focus as SpineStructure | undefined });
+    gap.hidden = true;
+    if (region === "spine") return viewer.setSpineCutaway({ layer: spineLayer, focus: focus as SpineStructure | undefined });
     if (region === "ankle") return viewer.setAnkleCutaway({ side: sides.ankle, layer: ankleLayer, focus: focus as AnkleStructure | undefined });
     if (region === "knee") return viewer.setKneeCutaway({ side: sides.knee, layer: kneeLayer, focus: focus as KneeStructure | undefined });
     return region === "hip"
@@ -212,8 +238,10 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     const isAnkle = region === "ankle";
     ankleSelect.hidden = ankleAngles.hidden = !isAnkle;
     ankleSelect.value = ankleLayer;
-    spineAngles.hidden = region !== "spine";
-    visible = region === "spine" ? spine
+    const isSpine = region === "spine";
+    spineSelect.hidden = spineAngles.hidden = !isSpine;
+    spineSelect.value = spineLayer;
+    visible = isSpine ? spineLayers[spineLayer]
       : isAnkle ? ankleLayers[ankleLayer]
       : isKnee ? kneeLayers[kneeLayer]
       : isHip ? hipLayers[hipLayer]
@@ -227,12 +255,12 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     latToggle.setAttribute("aria-pressed", String(showLat));
     for (const button of layers) {
       const id = button.dataset.layer!;
-      button.hidden = region === "spine" ? true
+      button.hidden = isSpine ? !(id in spineLayers)
         : isAnkle ? !(id in ankleLayers)
         : isKnee ? !(id in kneeLayers)
         : isHip ? !(id in hipLayers)
         : id !== "bones" && id !== "muscles";
-      button.setAttribute("aria-pressed", String(id === (isAnkle ? ankleLayer : isKnee ? kneeLayer : isHip ? hipLayer : shoulderLayer)));
+      button.setAttribute("aria-pressed", String(id === (isSpine ? spineLayer : isAnkle ? ankleLayer : isKnee ? kneeLayer : isHip ? hipLayer : shoulderLayer)));
     }
     part.replaceChildren(new Option("All structures", ""));
     for (const [id, [label]] of Object.entries(visible)) part.add(new Option(label, id));
@@ -267,8 +295,9 @@ export function mountAnatomyControls(viewer: MovementViewer) {
       if (!changeLayer) side.focus({ preventScroll: true });
     } catch {
       if (seq === request) {
-        if (changeLayer && (region === "ankle" ? ankleLayer : region === "hip" ? hipLayer : kneeLayer) !== "bones") {
-          if (region === "ankle") ankleLayer = "bones";
+        if (changeLayer && (region === "spine" ? spineLayer : region === "ankle" ? ankleLayer : region === "hip" ? hipLayer : kneeLayer) !== "bones") {
+          if (region === "spine") spineLayer = "bones";
+          else if (region === "ankle") ankleLayer = "bones";
           else if (region === "hip") hipLayer = "bones";
           else kneeLayer = "bones";
           await setLayer();
@@ -314,12 +343,14 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     void show(next);
   };
   function selectLayer(value: string) {
-    if (region === "ankle") ankleLayer = value as typeof ankleLayer;
+    if (region === "spine") spineLayer = value as typeof spineLayer;
+    else if (region === "ankle") ankleLayer = value as typeof ankleLayer;
     else if (region === "hip") hipLayer = value as typeof hipLayer;
     else kneeLayer = value as typeof kneeLayer;
     focus = undefined;
     void show(region, true);
   }
+  spineSelect.onchange = () => selectLayer(spineSelect.value);
   hipSelect.onchange = () => selectLayer(hipSelect.value);
   ankleSelect.onchange = () => selectLayer(ankleSelect.value);
   kneeSelect.onchange = () => selectLayer(kneeSelect.value);
@@ -382,6 +413,12 @@ export function mountAnatomyControls(viewer: MovementViewer) {
         degrees(pelvis, values.pelvis, true);
         degrees(lumbar, values.lumbar, true);
         degrees(thoracic, values.thoracic, true);
+        const gaps = viewer.getSpineDiscGaps();
+        gap.hidden = !gaps;
+        if (gaps) {
+          const text = `Front ${gaps.front.toFixed(1)} mm · Back ${gaps.back.toFixed(1)} mm`;
+          if (gap.textContent !== text) gap.textContent = text;
+        }
       } else if (region === "ankle") {
         const values = viewer.getAnkleAngles();
         if (!values) return;

@@ -815,6 +815,93 @@ test("spine picks through the iliac wing, keeps the moment and restores the pre-
   cameraState(viewer).forEach((n, i) => assert.ok(Math.abs(n - before[i]) < 1e-8));
 });
 
+function tissuePoint(mesh, row, column) {
+  return new THREE.Vector3().fromBufferAttribute(mesh.geometry.attributes.position, row * mesh.sides + column);
+}
+
+// Save actual mesh points in the frame of the intended attachment bone.
+// A point frozen in the other end's frame would pass at rest only.
+function spineAttachments(spine) {
+  const { discs, ligaments } = spine.tissues;
+  const checks = [];
+  const attach = (mesh, row, column, bone) => {
+    const local = () => tissuePoint(mesh, row, column).applyMatrix4(bone.matrixWorld.clone().invert());
+    const rest = local();
+    assert.ok(distanceToSurface(rest, bone) < 1e-6, mesh.name + " off " + bone.name);
+    checks.push(() => assert.ok(local().distanceTo(rest) < 1e-6, mesh.name + " slipped on " + bone.name));
+  };
+  assert.equal(discs.length, 17);
+  const bones = [spine.getObjectByName("sacrum"), ...spine.levels.map(l => l.mesh)];
+  discs.forEach((disc, i) => {
+    for (let j = 0; j < disc.sides; j += disc.sides / 4) {
+      attach(disc, 3, j, bones[i]);
+      attach(disc, 9, j, bones[i + 1]);
+    }
+  });
+  for (const band of ligaments) {
+    if (band.part === "interspinous") continue;
+    const tips = band.part === "supraspinous";
+    bones.slice(tips ? 2 : 0).forEach((bone, i) => {
+      attach(band, tips ? i : 6 * i + 2, band.sides / 2, bone);
+    });
+  }
+  ligaments.filter(m => m.part === "interspinous").forEach((sheet, i) => {
+    for (const col of [0, sheet.sides / 2]) {
+      attach(sheet, 0, col, bones[i + 1]);
+      attach(sheet, sheet.rows - 1, col, bones[i + 2]);
+    }
+  });
+  return () => {
+    for (const check of checks) check();
+    for (const [i, disc] of discs.entries()) {
+      for (const [id, j] of [["anterior", 0], ["posterior", disc.sides / 2]]) {
+        const band = spine.getObjectByName(id);
+        const rim = tissuePoint(disc, 6, j);
+        assert.ok(rim.distanceTo(tissuePoint(band, 6 * i + 5, band.sides / 2)) < 1e-6, id + " detached");
+      }
+      const up = new THREE.Vector3(0, 1, 0).transformDirection(bones[i].matrixWorld);
+      for (let j = 0; j < disc.sides; j++) {
+        const span = tissuePoint(disc, 9, j).sub(tissuePoint(disc, 3, j));
+        assert.ok(span.dot(up) > 0.001, disc.name + " collapsed");
+      }
+    }
+  };
+}
+
+test("both disc faces and ligament insertions follow independent turns, selection and reverse seeks", async () => {
+  const viewer = await shoulderViewer();
+  viewer.restoreCameraView({ preset: null, target: [0, 1, 0], position: [-1, 1.1, 2] });
+  const before = cameraState(viewer);
+  await viewer.setSpineCutaway({ layer: "ligaments" });
+  const spine = viewer.cutaway;
+  const check = spineAttachments(spine);
+  for (const angle of [0, 1, -1, 0]) {
+    Object.values(spineControls).forEach((name, i) => {
+      const bone = viewer.currentRoot.skeleton.getBoneByName(name);
+      bone.rotation.set(angle * (0.2 + i * 0.06), 0.14 * angle, -angle * 0.01 * i);
+    });
+    viewer.currentRoot.updateMatrixWorld(true);
+    viewer.frameSpine();
+    check();
+  }
+  for (const mesh of [...spine.tissues.discs, ...spine.tissues.ligaments]) {
+    await viewer.setSpineCutaway({ layer: "ligaments", focus: mesh.part });
+    const target = tissuePoint(mesh, Math.floor(mesh.rows / 2), 0);
+    const ray = new THREE.Raycaster(target.clone().addScalar(0.15), new THREE.Vector3(-1, -1, -1).normalize());
+    assert.equal(spine.pick(ray), mesh.part);
+    assert.ok(mesh.material.depthWrite && !spine.getObjectByName("L4").material.depthWrite);
+  }
+  await viewer.setSpineCutaway({ layer: "discs", focus: "L5-S1" });
+  assert.ok(spine.tissues.ligaments.every(m => !m.visible));
+  assert.ok(viewer.controls.target.distanceTo(spine.levels[0].pivot) < 1e-6);
+  assert.ok(viewer.getSpineDiscGaps().back > 10);
+  await viewer.setSpineCutaway({});
+  assert.equal(viewer.getSpineDiscGaps(), null);
+  assert.ok(spine.tissues.discs.every(m => !m.visible));
+  await viewer.setSpineCutaway(null);
+  cameraState(viewer).forEach((n, i) => assert.ok(Math.abs(n - before[i]) < 1e-8));
+});
+
 for (const [id, poses] of [
   ["cat-cow", [[0, 90, 4, 4], [1.5, 54, 18, 36], [2.8, 90, 4, 4], [4.2, 105, -10, -22], [5.6, 90, 4, 4]]],
   ["lumbar-roll-up", [[0, -90, 0, 0], [1.4, -95, -8, 4], [2, -95, -8, 4], [3.8, -90, 0, 0]]],
@@ -824,7 +911,8 @@ for (const [id, poses] of [
     skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
   }, async () => {
     const viewer = await loadEquipmentMotion(id);
-    await viewer.setSpineCutaway({});
+    await viewer.setSpineCutaway({ layer: "ligaments", focus: "L5-S1" });
+    const verifyAttachments = spineAttachments(viewer.cutaway);
     const bakedLoader = viewer.loader.loadAsync;
     const baked = new Map();
     for (const live of [false, true]) {
@@ -837,11 +925,26 @@ for (const [id, poses] of [
       for (const [t, ...expected] of live ? poses.slice().reverse() : poses) {
         viewer.seek(t);
         checkSpine(viewer, expected);
+        verifyAttachments();
+        const gaps = viewer.getSpineDiscGaps();
+        if (live) {
+          const reference = baked.get(t).gaps;
+          assert.ok(Math.abs(reference.front - gaps.front) < 0.01 && Math.abs(reference.back - gaps.back) < 0.01);
+        }
         const tip = new THREE.Vector3(0, 1.45, 0).applyMatrix4(viewer.cutaway.getObjectByName("T1").matrixWorld);
-        if (live) assert.ok(tip.distanceTo(baked.get(t)) < 0.001, "T1 at " + t);
-        else baked.set(t, tip);
-        if (t === poses.at(-1)[0]) assert.ok(tip.distanceTo(baked.get(0)) < 0.0001, "loop discontinuity");
+        if (live) assert.ok(tip.distanceTo(baked.get(t).tip) < 0.001, "T1 at " + t);
+        else baked.set(t, { tip, gaps });
+        if (t === poses.at(-1)[0]) assert.ok(tip.distanceTo(baked.get(0).tip) < 0.0001, "loop discontinuity");
       }
+    }
+    const start = baked.get(0).gaps;
+    const peak = baked.get(poses[1][0]).gaps;
+    if (id === "cat-cow") {
+      const cow = baked.get(4.2).gaps;
+      assert.ok(peak.front < start.front && start.front < cow.front);
+      assert.ok(peak.back > start.back && start.back > cow.back);
+    } else if (id === "barbell-romanian-deadlift") {
+      assert.ok(Math.abs(peak.front - start.front) < 0.2 && Math.abs(peak.back - start.back) < 0.2);
     }
     const [time, ...angles] = poses[1];
     viewer.seek(time);

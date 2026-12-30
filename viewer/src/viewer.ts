@@ -2857,12 +2857,17 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public async setSpineCutaway(view: SpineView | null): Promise<void> {
     const request = ++this.cutawayRequest;
     if (!view) return this.closeCutaway();
-    const { SpineCutaway } = await import("./spine.js");
+    const [{ SpineCutaway }, tissues] = await Promise.all([
+      import("./spine.js"),
+      view.layer && view.layer !== "bones" ? import("./spine-tissues.js") : undefined,
+    ]);
     if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
     const next = this.cutaway?.region === "spine" ? this.cutaway : new SpineCutaway(this.currentRoot);
-    next.show(view);
+    const { layer, detail } = next;
+    next.show(view, tissues?.fitSpine);
     if (next !== this.cutaway) this.openCutaway(next);
-    this.cutawayFocus.value = !!view.focus;
+    else if (next.layer !== layer || next.detail !== detail) this.frameCutaway();
+    this.cutawayFocus.value = !!view.focus || next.layer === "ligaments";
     this.updateBodyShell();
   }
 
@@ -2940,6 +2945,11 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return this.cutaway?.region === "spine" ? this.cutaway.angles() : null;
   }
 
+  /** Fitted distances in mm between the selected disc’s front and back rim pairs. */
+  public getSpineDiscGaps() {
+    return this.cutaway?.region === "spine" ? this.cutaway.gaps() : null;
+  }
+
   public frameAnkle(): void {
     if (this.cutaway?.region === "ankle") this.frameCutaway();
   }
@@ -2979,9 +2989,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.flushOrbitDamping();
     this.activePreset = null;
     this.targetCamPos = this.targetLookAt = null;
-    this.controls.maxPolarAngle = this.cutaway.region === "ankle" && this.cutaway.layer === "fascia"
-      ? Math.PI : this.cutawayMaxPolarAngle;
-    this.controls.minDistance = this.cutaway.region === "ankle" && this.cutaway.layer !== "bones" ? 0.12 : 0.22;
+    const sole = this.cutaway.region === "ankle" && this.cutaway.layer === "fascia";
+    const frontBand = this.cutaway.region === "spine" && this.cutaway.detail === "anterior";
+    this.controls.maxPolarAngle = sole ? Math.PI : frontBand ? Math.PI * 0.63 : this.cutawayMaxPolarAngle;
+    this.controls.minDistance = (this.cutaway.region === "ankle" || this.cutaway.region === "spine") && this.cutaway.layer !== "bones" ? 0.12 : 0.22;
     this.cutawayTarget = this.cutaway.center.clone();
     this.controls.target.copy(this.cutawayTarget);
     this.camera.position.copy(this.cutaway.viewDirection(this.currentMotion?.id)).multiplyScalar(this.cutawayDistance()).add(this.cutawayTarget);
