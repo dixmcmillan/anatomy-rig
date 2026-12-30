@@ -7,6 +7,48 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_suitcase_march_highlights_the_lift_before_the_still_balance(self):
+        motion = json.loads((MOTIONS_DIR / "suitcase-step-and-balance.json").read_text())
+        lift, hold, lower, reach, end = motion["keyframes"]
+        self.assertEqual([k["label"] for k in motion["keyframes"]], [
+            "Lift", "Hold", "Lower", "Reach back", "Lift",
+        ])
+        self.assertIn("right knee", lift["cue"])
+        self.assertEqual(hold["dofs"], lower["dofs"])
+        self.assertGreater(lower["dofs"]["hip_flexion_R"], reach["dofs"]["hip_flexion_R"])
+        for key in (lift, hold, lower, reach):
+            muscles = key["active_muscles"]
+            self.assertIn("gluteus_medius_L", muscles["primary"])
+            self.assertEqual("quadriceps_R" in muscles["primary"], key is lift)
+        self.assertIn("quadriceps_R", hold["active_muscles"]["secondary"])
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(end[field], lift[field])
+        self.assertEqual(timing_warnings(motion), [])
+
+    def test_short_foot_lesson_shows_the_knee_drive_between_arch_closeups(self):
+        motion = json.loads((MOTIONS_DIR / "single-leg-short-foot-with-knee-drive.json").read_text())
+        arch, drive, hold, lower, release, _ = motion["keyframes"]
+        detail = motion["recommended_views"][0]
+        for key in (arch, release):
+            self.assertEqual(key.get("best_view", detail), detail)
+        for key in (drive, hold, lower):
+            self.assertNotEqual(key.get("best_view", detail), detail)
+            self.assertIn("foot_intrinsics_R", key["active_muscles"]["primary"])
+        self.assertIn("teaching", motion)
+        self.assertIn("left knee", drive["cue"])
+        self.assertEqual(hold["dofs"], lower["dofs"])
+        self.assertIn("foot_intrinsics_R", release["active_muscles"]["secondary"])
+
+    def test_weight_shifts_restore_the_first_direction_when_parked_at_the_end(self):
+        for slug in ("lateral-weight-shift", "diagonal-weight-shift", "forward-and-backward-weight-shift"):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                first, center, opposite, recenter, end = build_runtime_manifest_entry(motion)["phases"]
+                self.assertNotEqual(first["active_muscles"], opposite["active_muscles"])
+                self.assertEqual(center["active_muscles"], recenter["active_muscles"])
+                for field in ("label", "cue", "active_muscles"):
+                    self.assertEqual(first[field], end[field])
+
     def test_alternating_lifts_highlight_the_leg_in_motion_through_the_lower(self):
         motion = json.loads((MOTIONS_DIR / "alternating-leg-lifts.json").read_text())
         keys = motion["keyframes"]

@@ -36,11 +36,19 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance on your right foot. Lift your left foot and open both arms to the sides.",
+    "watch_for": [
+      "Your left hand crosses in front as your chest turns right. Keep your left foot lifted."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Reach across",
-      "cue": "Bend the right knee as the left hand reaches across the body.",
+      "label": "Left hand across",
+      "cue": "Bend your right knee and reach across.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -70,7 +78,8 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Stay turned right.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -104,7 +113,8 @@
     {
       "t": 3,
       "label": "Unwind",
-      "cue": "Unwind to face forward and straighten the support leg.",
+      "cue": "Turn forward and rise.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -137,8 +147,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Balance on the right leg with the chest facing forward.",
+      "label": "Left hand across",
+      "cue": "Bend your right knee and reach across.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

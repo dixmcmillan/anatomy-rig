@@ -1,7 +1,7 @@
 {
   "id": "single-leg-hip-opening-balance",
   "name": "Single Leg Hip Opening Balance",
-  "description": "Stand on the right foot with the left heel raised. Turn the left knee out as the heel draws toward the right thigh.",
+  "description": "Balance on your right foot. Lift your left knee out to the side as your left heel moves inward.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot. Bend your left knee and lift your left foot just off the floor.",
+    "watch_for": [
+      "Your left heel draws toward your right leg as your knee opens. Your hips stay level."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Open",
-      "cue": "Turn the left knee out as the heel draws toward the right thigh.",
+      "cue": "Lift your left knee up and out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -70,7 +77,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep your knee open.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 29,
@@ -101,7 +108,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Bring the knee forward again without dropping the hip.",
+      "cue": "Bring your left knee forward and down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 29,
@@ -131,8 +138,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Stand on the right foot with the left heel raised.",
+      "label": "Open",
+      "cue": "Lift your left knee up and out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

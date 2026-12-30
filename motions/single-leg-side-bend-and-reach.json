@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand tall on your right foot with your left foot lifted and your left arm down.",
+    "watch_for": [
+      "Your left hand reaches overhead as your ribs tip right. Your left foot stays up."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Side bend",
-      "cue": "Sweep the left arm up as you tip the ribs slightly right.",
+      "cue": "Raise your left arm and lean right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -70,7 +77,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep reaching overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -101,7 +108,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Return to vertical without letting the left foot touch.",
+      "cue": "Stand tall and lower your left arm.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -131,8 +138,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Balance over the right foot with the trunk tall.",
+      "label": "Side bend",
+      "cue": "Raise your left arm and lean right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

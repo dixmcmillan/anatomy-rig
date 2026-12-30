@@ -37,6 +37,13 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance on your right foot with your left foot lifted. Hold the ball in both hands at chest height.",
+    "watch_for": [
+      "The ball rises and lowers in front of you without your back arching."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -73,7 +80,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep the ball high.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -136,8 +143,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Balance on the right foot holding the ball in front.",
+      "label": "Lift",
+      "cue": "Carry the ball overhead without leaning back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

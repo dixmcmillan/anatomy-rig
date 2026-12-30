@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot with your left foot lifted. Bring your left hand across your waist.",
+    "watch_for": [
+      "Your left arm opens on a diagonal while your hips face forward."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Sweep",
-      "cue": "Sweep the hand up and out along a diagonal without rotating the pelvis.",
+      "cue": "Sweep your left hand up and out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -72,7 +79,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep your hips square.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -135,8 +142,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Stand on the right foot and bring the left hand across the waist.",
+      "label": "Sweep",
+      "cue": "Sweep your left hand up and out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

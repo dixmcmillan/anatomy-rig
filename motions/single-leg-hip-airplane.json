@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Bend your right knee slightly and hinge forward. Reach your left leg back and spread your arms.",
+    "watch_for": [
+      "Your left hip rises and falls while your right knee stays over your foot."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Open",
-      "cue": "Open the pelvis slightly while keeping the right knee over the foot.",
+      "cue": "Lift your left hip without standing up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -72,7 +79,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Stay hinged.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -104,7 +111,7 @@
     {
       "t": 3,
       "label": "Square",
-      "cue": "Turn the hips back to face the floor.",
+      "cue": "Level your hips again.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -135,8 +142,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Hold a hinge over the right leg with the left leg trailing.",
+      "label": "Open",
+      "cue": "Lift your left hip without standing up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

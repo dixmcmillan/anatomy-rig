@@ -36,11 +36,18 @@
       "gluteus_medius_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot with your left foot just off the floor. Hold a dumbbell overhead in your right hand.",
+    "watch_for": [
+      "Your right arm stays up and your trunk stays upright as your left knee moves."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "March",
-      "cue": "Lift the left knee without tilting toward the weight.",
+      "cue": "Lift your left knee without leaning.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -74,7 +81,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "cue": "Breathe with your ribs over your hips.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -108,7 +115,7 @@
     {
       "t": 4,
       "label": "Lower",
-      "cue": "Lower the knee to a hover with the arm still overhead.",
+      "cue": "Lower your left foot to a hover.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -141,8 +148,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Hold a weight above the right shoulder while balancing on the right foot.",
+      "label": "March",
+      "cue": "Lift your left knee without leaning.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

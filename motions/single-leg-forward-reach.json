@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance on your right foot with your left knee bent. Open your arms to the sides.",
+    "watch_for": [
+      "Your left leg reaches back as both hands reach forward. Your right knee stays bent."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Bend at the hips and reach both hands forward.",
+      "cue": "Hinge and reach both hands forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -70,7 +77,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep reaching forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -135,8 +142,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Set the weight over the right arch.",
+      "label": "Reach",
+      "cue": "Hinge and reach both hands forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

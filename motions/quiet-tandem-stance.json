@@ -41,11 +41,18 @@
       "hamstrings_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet side by side. Look straight ahead. Shift onto your left foot before each step.",
+    "watch_for": [
+      "Your left foot stays still. Your right heel lands just ahead of your left toes, then your foot returns beside the left."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Shift left",
-      "cue": "Shift onto the left foot with the eyes forward.",
+      "cue": "Eyes forward.",
       "easing": "smooth",
       "floor_pins": [
         "foot_L",
@@ -85,7 +92,7 @@
     {
       "t": 0.625,
       "label": "Step forward",
-      "cue": "Lift the right foot and step forward.",
+      "cue": "Right heel to left toes.",
       "easing": "smooth",
       "floor_pins": [
         "foot_L",
@@ -125,7 +132,7 @@
     {
       "t": 0.875,
       "label": "Step forward",
-      "cue": "Lift the right foot and step forward.",
+      "cue": "Right heel to left toes.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -167,8 +174,8 @@
     },
     {
       "t": 1.25,
-      "label": "Line up",
-      "cue": "Set the right heel just ahead of the left toes.",
+      "label": "Step forward",
+      "cue": "Right heel to left toes.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -210,8 +217,8 @@
     },
     {
       "t": 1.625,
-      "label": "Line up",
-      "cue": "Set the right heel just ahead of the left toes.",
+      "label": "Step forward",
+      "cue": "Right heel to left toes.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -254,7 +261,7 @@
     {
       "t": 2,
       "label": "Center",
-      "cue": "Shift forward until the weight rests on both feet.",
+      "cue": "Balance evenly.",
       "easing": "linear",
       "floor_pins": [
         "foot_L",
@@ -343,8 +350,8 @@
     },
     {
       "t": 5.125,
-      "label": "Shift back",
-      "cue": "Move back over the left foot.",
+      "label": "Shift back left",
+      "cue": "Stay tall.",
       "easing": "smooth",
       "floor_pins": [
         "foot_L",
@@ -387,7 +394,7 @@
     {
       "t": 5.75,
       "label": "Step back",
-      "cue": "Lift the right foot and bring it back beside the left.",
+      "cue": "Step your right foot back.",
       "easing": "smooth",
       "floor_pins": [
         "foot_L",
@@ -430,7 +437,7 @@
     {
       "t": 6.125,
       "label": "Step back",
-      "cue": "Lift the right foot and bring it back beside the left.",
+      "cue": "Step your right foot back.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -473,7 +480,7 @@
     {
       "t": 6.5,
       "label": "Step back",
-      "cue": "Lift the right foot and bring it back beside the left.",
+      "cue": "Step your right foot back.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -516,7 +523,7 @@
     {
       "t": 6.875,
       "label": "Step back",
-      "cue": "Lift the right foot and bring it back beside the left.",
+      "cue": "Step your right foot back.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -559,7 +566,7 @@
     {
       "t": 7.125,
       "label": "Center",
-      "cue": "Share the weight evenly between both feet.",
+      "cue": "Stand evenly.",
       "easing": "linear",
       "floor_pins": [
         "foot_L",
@@ -600,8 +607,8 @@
     },
     {
       "t": 7.75,
-      "label": "Reset",
-      "cue": "Stand with the feet side by side.",
+      "label": "Shift left",
+      "cue": "Eyes forward.",
       "easing": "smooth",
       "floor_pins": [
         "foot_L",
