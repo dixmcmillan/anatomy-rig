@@ -33,11 +33,18 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your arms hanging by your sides.",
+    "watch_for": [
+      "Keep your neck relaxed as your shoulder blades move slightly down and toward each other."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Set blades",
-      "cue": "Draw the shoulder blades slightly down and toward each other.",
+      "label": "Draw back",
+      "cue": "Draw your shoulder blades down and together.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -117,8 +124,8 @@
     },
     {
       "t": 7,
-      "label": "Reset",
-      "cue": "Let the arms hang at the sides.",
+      "label": "Draw back",
+      "cue": "Draw your shoulder blades down and together.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

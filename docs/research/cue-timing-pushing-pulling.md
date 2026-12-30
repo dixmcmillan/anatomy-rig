@@ -73,6 +73,8 @@ Check the pull-up guide as the shoulders move first, then the elbows bend. At 2.
 
 ## Remaining queue
 
+See the [shoulder strength review](cue-timing-shoulders.md#remaining-queue) for the next batch and updated counts.
+
 Counts are **warnings / distinct clips**. The 21 unique endpoints included 18 with both a new cue and label, three with a new cue only. Nineteen clips had both a reading-time and an endpoint warning. Eight clips triggered one or both motion warnings.
 
 | Screen | Family before | Family after | Library before | Library after |

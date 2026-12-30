@@ -31,11 +31,19 @@
     "secondary": ["biceps_R", "deltoid_R", "abdominals", "serratus_L"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel with your left palm planted. Reach your right hand toward the high band anchor.",
+    "watch_for": [
+      "Your right elbow moves back and out as your hand rises. Keep your hips square through the reach."
+    ],
+    "other_side": "Plant your right palm and row with your left arm."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Reach",
-      "cue": "Extend the right arm toward the high anchor with the left palm planted.",
+      "label": "Row",
+      "cue": "Draw your right elbow back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,
@@ -65,8 +73,8 @@
     },
     {
       "t": 1.4,
-      "label": "Row",
-      "cue": "Draw the elbow toward the ribs and the hand beside the ear.",
+      "label": "Pause",
+      "cue": "Stay square.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,
@@ -98,8 +106,8 @@
     },
     {
       "t": 2.0,
-      "label": "Pause",
-      "cue": "Stay square through the hips as the shoulder blade draws back.",
+      "label": "Reach",
+      "cue": "Reach toward the anchor again.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,
@@ -131,8 +139,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Reach long again without losing the supporting shoulder.",
+      "label": "Row",
+      "cue": "Draw your right elbow back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,

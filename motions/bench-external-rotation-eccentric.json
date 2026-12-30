@@ -49,11 +49,19 @@
     "secondary": ["biceps_R", "trapezius_upper_R"]
   },
   "duration_s": 5.4,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit beside the support. Rest your right elbow out to the side with your forearm raised and a dumbbell in your hand.",
+    "watch_for": [
+      "Your elbow stays in place. Take longer to lower the weight than to bring it back up."
+    ],
+    "other_side": "Switch the support and weight to your left side."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Support the right elbow out to the side with the forearm raised.",
+      "label": "Slow lower",
+      "cue": "Slowly lower your right forearm forward over four seconds.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -78,8 +86,8 @@
     },
     {
       "t": 4,
-      "label": "Slow lower",
-      "cue": "Slowly lower the forearm forward while keeping the elbow fixed.",
+      "label": "Reset",
+      "cue": "Bring your forearm back up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -104,8 +112,8 @@
     },
     {
       "t": 5.4,
-      "label": "Reset",
-      "cue": "Bring the forearm up for the next eccentric.",
+      "label": "Slow lower",
+      "cue": "Slowly lower your right forearm forward over four seconds.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

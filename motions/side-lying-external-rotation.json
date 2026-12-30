@@ -33,11 +33,19 @@
       "biceps_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your right side with your left elbow bent beside your ribs.",
+    "watch_for": [
+      "Keep your chest facing forward as the left forearm turns up and back down."
+    ],
+    "other_side": "Lie on your left side and turn your right forearm up."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Rotate out",
-      "cue": "Turn the left forearm up without rolling the chest back.",
+      "cue": "Turn your left forearm up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -112,8 +120,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Lie on the right side with the left elbow bent beside the ribs.",
+      "label": "Rotate out",
+      "cue": "Turn your left forearm up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,

@@ -1,7 +1,7 @@
 {
   "id": "prone-w-raise",
   "name": "Prone W Raise",
-  "description": "Lie face down with the arms with elbows bent and forearms angled forward. Lift both arms slightly and draw the shoulder blades back.",
+  "description": "Lie face down with your elbows bent and forearms angled forward. Lift both arms slightly and draw the shoulder blades back.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
@@ -34,11 +34,18 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face down with your arms bent into a W and your forearms angled forward.",
+    "watch_for": [
+      "Draw your shoulder blades together as your arms lift. Keep your chest still through the return."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Lift both arms slightly and draw the shoulder blades back.",
+      "cue": "Lift both arms slightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -76,7 +83,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -151,8 +158,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Lie face down with the arms with elbows bent and forearms angled forward.",
+      "label": "Lift",
+      "cue": "Lift both arms slightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

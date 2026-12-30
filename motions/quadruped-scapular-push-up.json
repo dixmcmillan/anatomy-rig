@@ -42,11 +42,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on hands and knees with both elbows long.",
+    "watch_for": [
+      "Your shoulder blades spread around your ribs as your chest rises. Keep your palms still as you lower."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Press",
-      "cue": "Press through both palms to spread the shoulder blades.",
+      "cue": "Press through both palms. Spread your shoulder blades.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -126,8 +133,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Set up on all fours with the elbows long.",
+      "label": "Press",
+      "cue": "Press through both palms. Spread your shoulder blades.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

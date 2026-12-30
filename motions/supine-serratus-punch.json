@@ -35,11 +35,18 @@
       "deltoid_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both arms pointing toward the ceiling and your elbows long.",
+    "watch_for": [
+      "Your shoulder blades glide around your ribs. Keep both elbows straight as you reach and settle."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Reach higher by sliding the shoulder blades around the ribs.",
+      "cue": "Reach both hands higher toward the ceiling.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -122,8 +129,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Point both arms at the ceiling with elbows long.",
+      "label": "Reach",
+      "cue": "Reach both hands higher toward the ceiling.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

@@ -1,7 +1,7 @@
 {
   "id": "one-arm-kneeling-scapular-push-up",
   "name": "One-Arm Kneeling Scapular Push-Up",
-  "description": "Set the left palm on a block and tuck the other arm against the ribs. Press the support away and spread the left shoulder blade without bending the elbow.",
+  "description": "Press through the left palm on a block to spread the shoulder blade, then let it glide back.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -32,11 +32,19 @@
     "secondary": ["abdominals", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel with your left palm on the block. Tuck your right arm against your ribs.",
+    "watch_for": [
+      "The left shoulder blade spreads around your ribs as you press. Keep that palm planted through the return."
+    ],
+    "other_side": "Switch the block to your right palm and tuck your left arm."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Set the left palm on a block and tuck the other arm against the ribs.",
+      "label": "Press",
+      "cue": "Press through your left palm.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 84,
@@ -68,8 +76,8 @@
     },
     {
       "t": 1.4,
-      "label": "Protract",
-      "cue": "Press the support away and spread the left shoulder blade without bending the elbow.",
+      "label": "Hold",
+      "cue": "Stay wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 79,
@@ -101,8 +109,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Stay tall over the supporting arm.",
+      "label": "Release",
+      "cue": "Let your shoulder blade glide back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 79,
@@ -134,8 +142,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Let the chest sink slightly between the shoulders.",
+      "label": "Press",
+      "cue": "Press through your left palm.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 84,

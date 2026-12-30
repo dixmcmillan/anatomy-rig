@@ -51,11 +51,19 @@
       "triceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Face the anchor with the band in your right hand. Reach forward with a slight bend in your elbow.",
+    "watch_for": [
+      "Your trunk stays upright as your arm passes your hip."
+    ],
+    "other_side": "Repeat with the band in your left hand."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Pull down",
-      "cue": "Draw the arm down past the hip without leaning forward.",
+      "cue": "Draw your right hand past your hip.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -105,8 +113,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Face the anchor with the band in the right hand.",
+      "label": "Pull down",
+      "cue": "Draw your right hand past your hip.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

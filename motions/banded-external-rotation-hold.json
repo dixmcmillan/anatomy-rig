@@ -35,11 +35,18 @@
       "biceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the band between your hands with your elbows bent and close to your sides.",
+    "watch_for": [
+      "Keep your forearms level and wrists steady. Keep your chest tall as your hands come back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Rotate out",
-      "cue": "Separate the hands by rotating the upper arms outward.",
+      "cue": "Turn both forearms out to stretch the band.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -122,8 +129,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Hold a band between the hands with elbows tucked.",
+      "label": "Rotate out",
+      "cue": "Turn both forearms out to stretch the band.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

@@ -22,11 +22,18 @@
     "secondary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"]
   },
   "duration_s": 4.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face down with a dumbbell in each hand. Bend both elbows and lift them beside your ribs.",
+    "watch_for": [
+      "Pulse both elbows up and down once. Keep your upper arms raised as you straighten and bend your elbows."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Bend",
-      "cue": "Draw the elbows up alongside the ribs.",
+      "label": "Pulse up",
+      "cue": "Elbows up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -55,8 +62,8 @@
     },
     {
       "t": 0.65,
-      "label": "Pulse",
-      "cue": "Lift both elbows a little higher.",
+      "label": "Pulse down",
+      "cue": "Ease down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -85,8 +92,8 @@
     },
     {
       "t": 1.3,
-      "label": "Lower",
-      "cue": "Keep the upper arms clear of the mat.",
+      "label": "Extend",
+      "cue": "Straighten both elbows.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -115,8 +122,8 @@
     },
     {
       "t": 2.3,
-      "label": "Extend",
-      "cue": "Straighten the elbows while keeping the arms elevated.",
+      "label": "Hold",
+      "cue": "Reach back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -145,8 +152,8 @@
     },
     {
       "t": 3.0,
-      "label": "Squeeze",
-      "cue": "Reach the weights toward the heels.",
+      "label": "Bend",
+      "cue": "Bend both elbows again.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -175,8 +182,8 @@
     },
     {
       "t": 4.2,
-      "label": "Reset",
-      "cue": "Bend both elbows again.",
+      "label": "Pulse up",
+      "cue": "Elbows up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

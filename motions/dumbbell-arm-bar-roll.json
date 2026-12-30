@@ -1,7 +1,7 @@
 {
   "id": "dumbbell-arm-bar-roll",
   "name": "Dumbbell Arm Bar Shoulder Roll",
-  "description": "Balance one weight above the right shoulder and extend the left arm out. Roll toward the left shoulder while keeping the weight vertical.",
+  "description": "Roll and unwind with the right arm extended above the chest and the left arm out to the side.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -22,11 +22,19 @@
     "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your knees bent. Hold one weight above your right shoulder and extend your left arm out to the side.",
+    "watch_for": [
+      "Keep reaching through your right knuckles as you roll and unwind. Keep your right elbow long."
+    ],
+    "other_side": "Switch the weight to your left hand and reverse sides."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Balance one weight above the right shoulder and extend the left arm out.",
+      "label": "Roll",
+      "cue": "Roll with your arm extended.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -56,8 +64,8 @@
     },
     {
       "t": 1.4,
-      "label": "Roll",
-      "cue": "Roll toward the left shoulder while keeping the weight vertical.",
+      "label": "Hold",
+      "cue": "Reach up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -90,8 +98,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Reach the right knuckles toward the ceiling.",
+      "label": "Unwind",
+      "cue": "Roll slowly back onto your back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -124,8 +132,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Unwind the ribs to settle the shoulder blade.",
+      "label": "Roll",
+      "cue": "Roll with your arm extended.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

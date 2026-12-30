@@ -38,11 +38,18 @@
     "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with the dowel just above your thighs. Take a wide grip with your palms up.",
+    "watch_for": [
+      "Keep the dowel level and your ribs over your pelvis as you lift and lower."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Sit tall with a wide grip on the dowel and palms up.",
+      "label": "Lift",
+      "cue": "Raise the dowel overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -65,12 +72,13 @@
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
         "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
-      }
+      },
+      "best_view": "side_right"
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Raise the dowel in front of the chest and continue overhead.",
+      "label": "Hold",
+      "cue": "Stay tall.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -99,8 +107,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the dowel level and the ribs stacked.",
+      "label": "Lower",
+      "cue": "Lower to just above your thighs.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -129,8 +137,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower to just above the thighs.",
+      "label": "Lift",
+      "cue": "Raise the dowel overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -153,7 +161,8 @@
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
         "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R"]
-      }
+      },
+      "best_view": "side_right"
     }
   ]
 }

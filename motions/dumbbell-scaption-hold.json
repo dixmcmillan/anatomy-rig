@@ -37,11 +37,18 @@
       "forearm_flexors_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with a weight in each hand and your thumbs pointing forward.",
+    "watch_for": [
+      "Both arms stop below shoulder height. Keep your elbows soft on the way down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Raise the arms out and slightly forward below shoulder height.",
+      "cue": "Lift out and slightly forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -130,8 +137,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Stand with the thumbs forward and a weight in each hand.",
+      "label": "Lift",
+      "cue": "Lift out and slightly forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

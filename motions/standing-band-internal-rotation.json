@@ -50,11 +50,19 @@
       "deltoid_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with the anchor on your right. Hold the band in your right hand with your elbow bent by your side.",
+    "watch_for": [
+      "Keep your elbow near your ribs as the forearm turns toward your waist and returns."
+    ],
+    "other_side": "Face the other way and repeat with your left arm."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Rotate",
-      "cue": "Rotate the forearm inward toward the waist without moving the elbow.",
+      "label": "Rotate in",
+      "cue": "Turn your right forearm in.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -101,8 +109,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Stand side on to the band with the right elbow bent at the side.",
+      "label": "Rotate in",
+      "cue": "Turn your right forearm in.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
