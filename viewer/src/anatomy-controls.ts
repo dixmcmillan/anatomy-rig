@@ -34,7 +34,22 @@ const knee = {
   tibia: ["Tibia", "The top of the shin forms a shelf under the thigh bone. Follow the blue shaft toward the ankle."],
   fibula: ["Fibula", "This slender bone moves with the outer shin. Its head sits below the knee, beside the tibia."],
 };
-function kneeNote(id: string | undefined, side: KneeView["side"]) {
+const extensor = {
+  quadricepsTendon: ["Quadriceps tendon", "Follow the thigh muscles into the pale tendon. Its lower end follows the top of the kneecap."],
+  patellarLigament: ["Patellar ligament", "From the tip of the kneecap to the bump on the front of the shin. Watch the shin end swing."],
+};
+const inside = {
+  medialMeniscus: ["Medial meniscus", "The inner crescent follows the tibia. Its two ends stay rooted on top of the bone."],
+  lateralMeniscus: ["Lateral meniscus", "The outer crescent has two roots on the tibia. Its rim slides back a little farther as you bend."],
+  acl: ["ACL", "Anterior cruciate ligament. Trace it from the front of the tibia up to the outer femoral condyle."],
+  pcl: ["PCL", "Posterior cruciate ligament. Follow it from the back of the tibia to the inner femoral condyle."],
+};
+const kneeLayers = {
+  bones: knee, extensor: { ...extensor, ...knee }, inside: { ...inside, ...knee },
+};
+function kneeNote(id: string | undefined, side: KneeView["side"], layer: KneeView["layer"]) {
+  if (layer === "extensor") return "Follow the pale tendon to the red kneecap, then the peach ligament to the shin.";
+  if (layer === "inside") return "The gold ACL and pink PCL cross between the two crescents. Orbit above to see both menisci.";
   if (id === "long-arc-knee-extension") return side === "right"
     ? "The thigh stays level. Watch the blue shin swing and the red kneecap slide up the thigh."
     : "This foot stays down. Switch to the right knee to see the free shin swing.";
@@ -77,6 +92,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   const frame = document.getElementById("frame-anatomy")!;
   const side = document.querySelector<HTMLSelectElement>("#anatomy-side")!;
   const hipSelect = document.querySelector<HTMLSelectElement>("#hip-layer")!;
+  const kneeSelect = document.querySelector<HTMLSelectElement>("#knee-layer")!;
   const part = document.querySelector<HTMLSelectElement>("#anatomy-part")!;
   const note = document.getElementById("anatomy-note")!;
   const angles = document.getElementById("hip-angles")!;
@@ -87,6 +103,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   const layers = tools.querySelectorAll<HTMLButtonElement>("[data-layer]");
   let shoulderLayer: ShoulderView["layer"] = "bones";
   let hipLayer: NonNullable<HipView["layer"]> = "bones";
+  let kneeLayer: NonNullable<KneeView["layer"]> = "bones";
   let showLat = false;
   let region: Region = "shoulder";
   const sides: Record<Region, HipView["side"]> = { hip: "right", knee: "right", shoulder: "right" };
@@ -97,7 +114,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
 
   function update() {
     note.textContent = focus ? visible[focus]![1]
-      : region === "knee" ? kneeNote(previous, sides.knee)
+      : region === "knee" ? kneeNote(previous, sides.knee, kneeLayer)
       : region === "hip" && hipLayer === "glutes" ? "Tap a muscle to see its attachments. Choose Deep rotators to see beneath it."
       : region === "hip" && hipLayer === "deep" ? "Follow the pale tips as the thigh turns. Tap a deep rotator to isolate it."
       : region === "hip" ? "Blue follows the pelvis. Gold follows the thigh. Tap to isolate."
@@ -105,7 +122,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
       : shoulderLayer === "muscles" ? "Pale tips show the cuff tendons. Tap to isolate."
       : "Tap a structure to isolate it.";
     part.value = focus ?? "";
-    if (region === "knee") return viewer.setKneeCutaway({ side: sides.knee, focus: focus as KneeStructure | undefined });
+    if (region === "knee") return viewer.setKneeCutaway({ side: sides.knee, layer: kneeLayer, focus: focus as KneeStructure | undefined });
     return region === "hip"
       ? viewer.setHipCutaway({ side: sides.hip, layer: hipLayer, focus: focus as HipStructure | undefined })
       : viewer.setShoulderCutaway({ layer: shoulderLayer, side: sides.shoulder, focus: focus as ShoulderStructure | undefined, showLat });
@@ -114,17 +131,18 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   function setLayer() {
     const isHip = region === "hip";
     const isKnee = region === "knee";
-    visible = isKnee ? knee : isHip ? hipLayers[hipLayer] : { ...(shoulderLayer === "bones" ? bones : muscles), ...(showLat ? lat : {}) };
+    visible = isKnee ? kneeLayers[kneeLayer] : isHip ? hipLayers[hipLayer] : { ...(shoulderLayer === "bones" ? bones : muscles), ...(showLat ? lat : {}) };
     if (focus && !(focus in visible)) focus = undefined;
-    kneeAngles.hidden = !isKnee;
+    kneeSelect.hidden = kneeAngles.hidden = !isKnee;
+    kneeSelect.value = kneeLayer;
     hipSelect.hidden = angles.hidden = !isHip;
     hipSelect.value = hipLayer;
     latToggle.hidden = isHip || isKnee;
     latToggle.setAttribute("aria-pressed", String(showLat));
     for (const button of layers) {
-      const id = button.dataset.layer;
-      button.hidden = isKnee || (isHip ? id === "muscles" : id === "glutes" || id === "deep");
-      button.setAttribute("aria-pressed", String(id === (isHip ? hipLayer : shoulderLayer)));
+      const id = button.dataset.layer!;
+      button.hidden = isKnee ? !(id in kneeLayers) : isHip ? !(id in hipLayers) : id !== "bones" && id !== "muscles";
+      button.setAttribute("aria-pressed", String(id === (isKnee ? kneeLayer : isHip ? hipLayer : shoulderLayer)));
     }
     part.replaceChildren(new Option("All structures", ""));
     for (const [id, [label]] of Object.entries(visible)) part.add(new Option(label, id));
@@ -159,11 +177,12 @@ export function mountAnatomyControls(viewer: MovementViewer) {
       if (!changeLayer) side.focus({ preventScroll: true });
     } catch {
       if (seq === request) {
-        if (changeLayer && hipLayer !== "bones") {
-          hipLayer = "bones";
+        if (changeLayer && (region === "hip" ? hipLayer : kneeLayer) !== "bones") {
+          if (region === "hip") hipLayer = "bones";
+          else kneeLayer = "bones";
           await setLayer();
           if (seq === request) {
-            note.textContent = "Muscles could not load. Reload to try again.";
+            note.textContent = "This layer could not load. Reload to try again.";
           }
           return;
         }
@@ -201,15 +220,17 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     sides[next] = side.value.endsWith("-left") ? "left" : "right";
     void show(next);
   };
-  function selectHipLayer(value: string) {
-    hipLayer = value as typeof hipLayer;
+  function selectLayer(value: string) {
+    if (region === "hip") hipLayer = value as typeof hipLayer;
+    else kneeLayer = value as typeof kneeLayer;
     focus = undefined;
-    void show("hip", true);
+    void show(region, true);
   }
-  hipSelect.onchange = () => selectHipLayer(hipSelect.value);
+  hipSelect.onchange = () => selectLayer(hipSelect.value);
+  kneeSelect.onchange = () => selectLayer(kneeSelect.value);
   for (const button of layers) button.onclick = () => {
-    if (region === "hip") {
-      selectHipLayer(button.dataset.layer!);
+    if (region !== "shoulder") {
+      selectLayer(button.dataset.layer!);
     } else {
       shoulderLayer = button.dataset.layer as typeof shoulderLayer;
       void setLayer();

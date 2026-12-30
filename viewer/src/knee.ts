@@ -1,11 +1,13 @@
 import * as THREE from "three";
 import atlas from "./knee-atlas.json";
+import type { KneeTissue, KneeTissues } from "./knee-tissues.js";
 
 const colors = { femur: 0xffdfab, tibia: 0xaed4e4, fibula: 0x5dcac4, patella: 0xff704e };
 type Bone = keyof typeof colors;
-export type KneeStructure = Bone | "groove";
+export type KneeStructure = Bone | "groove" | KneeTissue;
 export interface KneeView {
   side: "left" | "right";
+  layer?: "bones" | "extensor" | "inside";
   focus?: KneeStructure;
 }
 
@@ -58,17 +60,19 @@ class KneeBone extends THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMateri
     return this.part;
   }
 
-  show(focus?: KneeStructure) {
+  show({ focus, layer }: KneeView) {
     const { position, color } = this.geometry.attributes;
     const tint = new THREE.Color();
-    const active = !focus || focus === this.part;
+    const inside = layer === "inside" && !focus;
+    const active = !inside && (!focus || focus === this.part);
     for (let i = 0; i < position.count; i++) {
       const p = this.point.fromBufferAttribute(position, i);
       const weight = this.part === "femur" ? groove(p) : 0;
       const strength = active ? 1 : focus === "groove" ? weight : 0;
       tint.copy(this.tint).lerp(channel, weight).multiplyScalar(atlas[this.part].ambient[i] / 100);
       const end = 1 - smoothstep(Math.abs(p.y - 0.4739), 0.105, 0.164);
-      color.setXYZW(i, tint.r, tint.g, tint.b, end * (0.21 + 0.79 * strength));
+      const opacity = inside ? (this.part === "patella" ? 0.1 : 0.35) : 0.21 + 0.79 * strength;
+      color.setXYZW(i, tint.r, tint.g, tint.b, end * opacity);
     }
     color.needsUpdate = true;
     this.material.depthWrite = active;
@@ -81,6 +85,7 @@ export class KneeCutaway extends THREE.Group {
   readonly sign: number;
   readonly center = new THREE.Vector3();
   private readonly parts: KneeBone[];
+  private tissues?: KneeTissues;
   private focus?: KneeStructure;
   private readonly thigh = new THREE.Vector3();
   private readonly shin = new THREE.Vector3();
@@ -109,13 +114,14 @@ export class KneeCutaway extends THREE.Group {
     // The patella track already contains glide, lateral offset and pitch.
     // Keep each complete bind delta, including distal roll on the femur.
     for (const part of this.parts) part.pose();
-    const [femur, tibia] = this.parts;
+    const [femur, tibia, , patella] = this.parts;
     this.thigh.setFromMatrixColumn(femur.matrix, 1);
     this.shin.setFromMatrixColumn(tibia.matrix, 1);
 
     // The rig hinge sits near the anterior skin. Seat the entire assembly
     // inside the bend with a shared offset. Relative movement is unchanged.
     const bend = this.thigh.angleTo(this.shin);
+    this.tissues?.pose(femur.matrix, tibia.matrix, patella.matrix, bend);
     this.axis.setFromMatrixColumn(femur.matrix, 0);
     this.position.setFromMatrixColumn(femur.matrix, 2).applyAxisAngle(this.axis, 0.9 * bend)
       .multiplyScalar(-0.044 - 0.013 * Math.sin(bend / 2) ** 2);
@@ -135,9 +141,15 @@ export class KneeCutaway extends THREE.Group {
     return new THREE.Vector3(this.sign * 1.54, 0.46, 1).normalize();
   }
 
-  show(view: KneeView) {
+  show(view: KneeView, Layer?: typeof KneeTissues) {
     this.focus = view.focus;
-    for (const part of this.parts) part.show(view.focus);
+    if (Layer && !this.tissues) {
+      this.tissues = new Layer(this.sign, this.parts);
+      this.add(this.tissues);
+    }
+    this.tissues?.show(view);
+    for (const part of this.parts) part.show(view);
+    this.update();
   }
 
   pick(ray: THREE.Raycaster): KneeStructure | null {
@@ -145,11 +157,16 @@ export class KneeCutaway extends THREE.Group {
     // A ghosted bone can lie in front of the isolated structure.
     if (this.focus && hits.some(hit => hit.object.structure(hit.point) === this.focus)) return this.focus;
     const hit = hits[0];
+    const tissue = this.tissues?.pick(ray);
+    if (tissue && (!hit || !hit.object.material.depthWrite || tissue.distance < hit.distance)) {
+      return tissue.object.part;
+    }
     return hit ? hit.object.structure(hit.point) : null;
   }
 
   dispose() {
     this.removeFromParent();
+    this.tissues?.dispose();
     for (const part of this.parts) {
       part.geometry.dispose();
       part.material.dispose();
