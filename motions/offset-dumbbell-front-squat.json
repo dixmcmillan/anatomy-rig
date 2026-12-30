@@ -38,6 +38,13 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold one dumbbell beside your right shoulder.",
+    "watch_for": [
+      "Your chest stays centered between your feet."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -79,7 +86,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "cue": "Breathe. Keep your ribs over your hips.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -158,8 +165,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Hold one dumbbell at the right shoulder.",
+      "label": "Squat",
+      "cue": "Squat with the chest centered over the feet.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

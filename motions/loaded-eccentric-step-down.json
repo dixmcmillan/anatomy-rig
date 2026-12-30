@@ -49,11 +49,18 @@
     "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
   },
   "duration_s": 5.4,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on the step on your left foot. Hold the weight in your left hand and the pole in your right.",
+    "watch_for": [
+      "Your weight stays on your left foot at the bottom."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Stand on the left foot with a weight in the left hand and the right hand on the pole.",
+      "label": "Lower slowly",
+      "cue": "Bend your left knee. Lower your right heel beside the step.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -77,8 +84,8 @@
     },
     {
       "t": 3.7,
-      "label": "Lower",
-      "cue": "Bend the left knee slowly to lower the free heel beside the step.",
+      "label": "Pause",
+      "cue": "Balance.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -105,8 +112,8 @@
     },
     {
       "t": 4.1,
-      "label": "Hold",
-      "cue": "Tap the heel without shifting weight.",
+      "label": "Rise",
+      "cue": "Push through your left foot.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -133,8 +140,8 @@
     },
     {
       "t": 5.4,
-      "label": "Reset",
-      "cue": "Push back up through the left leg.",
+      "label": "Lower slowly",
+      "cue": "Bend your left knee. Lower your right heel beside the step.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

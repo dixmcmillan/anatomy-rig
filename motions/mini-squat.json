@@ -35,11 +35,18 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with both feet flat.",
+    "watch_for": [
+      "Your knees straighten smoothly without snapping back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Bend",
-      "cue": "Bend the knees a short distance with a small hip hinge.",
+      "cue": "Bend slightly. Send your hips back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -106,8 +113,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Stand with both feet flat.",
+      "label": "Bend",
+      "cue": "Bend slightly. Send your hips back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

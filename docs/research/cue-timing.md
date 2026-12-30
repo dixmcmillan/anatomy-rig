@@ -1,5 +1,7 @@
 # Cue timing across the motion library
 
+> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work.
+
 **Correct 249 of the 620 motions, starting with squats, bridges and hinges.** In 175 the text is late whenever the body moves. In 74 it is late for part of the clip. 370 are fine and 1 is unclear. The highlights are late too in 87 of the 249.
 
 Another 242 motions are fine while they play but keep text on the final keyframe, where a loop never shows it. They need a simpler fix: repeat the first keyframe's label and cue there, or move the lost text into `teaching.setup`.

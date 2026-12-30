@@ -24,11 +24,18 @@
     "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Place the ball behind your hips. Stand with your feet just wider than your hips.",
+    "watch_for": [
+      "Your hips hover above the ball without bouncing off it."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Place the ball behind the hips and stand with feet just beyond hip width.",
+      "label": "Lower",
+      "cue": "Sit back toward the ball.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 11,
@@ -55,8 +62,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lower",
-      "cue": "Sit back until the hips hover over the ball.",
+      "label": "Hover",
+      "cue": "Stay clear.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 11,
@@ -85,8 +92,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Stay just clear of the surface.",
+      "label": "Stand",
+      "cue": "Press through both heels and stand.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 11,
@@ -115,8 +122,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Stand through both heels without bouncing.",
+      "label": "Lower",
+      "cue": "Sit back toward the ball.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 11,

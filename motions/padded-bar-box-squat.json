@@ -1,7 +1,7 @@
 {
   "id": "padded-bar-box-squat",
   "name": "Box Squat with Padded Bar",
-  "description": "Set the padded bar across the upper back. Reach back and down to touch the box with the hips.",
+  "description": "Set the padded bar across the upper back. Sit back, pause just above the box, then stand.",
   "fps": 30,
   "loop": true,
   "ground_contact": "both_feet",
@@ -30,11 +30,18 @@
     "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
   },
   "duration_s": 4.3,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand just in front of the box. Rest the padded bar across your upper back.",
+    "watch_for": [
+      "The bar stays steady as you pause above the box."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Set the padded bar across the upper back.",
+      "label": "Sit back",
+      "cue": "Lower your hips toward the box.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,
@@ -65,8 +72,8 @@
     },
     {
       "t": 2.1,
-      "label": "Sit back",
-      "cue": "Reach back and down to touch the box with the hips.",
+      "label": "Pause",
+      "cue": "Stay braced.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,
@@ -99,8 +106,8 @@
     },
     {
       "t": 2.7,
-      "label": "Hold",
-      "cue": "Keep tension as the hips touch the box.",
+      "label": "Stand",
+      "cue": "Press both feet into the floor.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,
@@ -133,8 +140,8 @@
     },
     {
       "t": 4.3,
-      "label": "Reset",
-      "cue": "Push through the floor and straighten the legs.",
+      "label": "Sit back",
+      "cue": "Lower your hips toward the box.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,

@@ -16,11 +16,18 @@
     "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
     "secondary": ["hamstrings_L", "hamstrings_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand wide with your toes turned out slightly.",
+    "watch_for": [
+      "You stay low as you shift from left to right."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Wide Athletic Stance",
-      "cue": "Wide stance with feet turned slightly out (~20 deg) and trunk upright.",
+      "label": "Sink left",
+      "cue": "Sink left. Lift your right toes.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 17,
@@ -35,14 +42,14 @@
         "hand_grip_R": 18
       },
       "active_muscles": {
-        "primary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"],
-        "secondary": ["quadriceps_L", "quadriceps_R"]
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_R", "tibialis_anterior_R", "abdominals", "erector_spinae"]
       }
     },
     {
       "t": 1.6,
-      "label": "Left Cossack Sink",
-      "cue": "Shift pelvis laterally over the planted left foot; right knee straightens with toes rocking upward onto the heel.",
+      "label": "Shift to center",
+      "cue": "Stay low. Bend both knees.",
       "easing": "smooth",
       "pelvis_offset_m": [0.02, 0.02, -0.14],
       "dofs": {
@@ -70,14 +77,14 @@
         "hand_grip_R": 24
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
-        "secondary": ["hamstrings_R", "tibialis_anterior_R", "abdominals", "erector_spinae"]
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"]
       }
     },
     {
       "t": 2.9,
-      "label": "Low Lateral Center Shift",
-      "cue": "Stay low through the middle sumo squat to transfer tension smoothly across the frontal plane.",
+      "label": "Shift right",
+      "cue": "Straighten your left leg.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, 0.01, -0.10],
       "dofs": {
@@ -105,14 +112,14 @@
         "hand_grip_R": 24
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"]
+        "primary": ["quadriceps_R", "gluteus_maximus_R", "gluteus_medius_R"],
+        "secondary": ["hamstrings_L", "tibialis_anterior_L", "abdominals", "erector_spinae"]
       }
     },
     {
       "t": 4.2,
-      "label": "Right Cossack Sink",
-      "cue": "Settle onto the planted right heel-to-toe tripod while rotating left toes smoothly skyward.",
+      "label": "Stand",
+      "cue": "Push through your right foot.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.02, 0.02, -0.14],
       "dofs": {
@@ -140,14 +147,14 @@
         "hand_grip_R": 24
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "gluteus_maximus_R", "gluteus_medius_R"],
-        "secondary": ["hamstrings_L", "tibialis_anterior_L", "abdominals", "erector_spinae"]
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"]
       }
     },
     {
       "t": 5.8,
-      "label": "Return to Wide Stance",
-      "cue": "Drive out of the right leg cleanly back to wide neutral stance.",
+      "label": "Sink left",
+      "cue": "Sink left. Lift your right toes.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 17,
@@ -162,8 +169,8 @@
         "hand_grip_R": 18
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "gluteus_maximus_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"]
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_R", "tibialis_anterior_R", "abdominals", "erector_spinae"]
       }
     }
   ]
