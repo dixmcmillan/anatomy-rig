@@ -1,10 +1,10 @@
 {
   "id": "balancing-hip-dip",
   "name": "Balancing Hip Dips",
-  "description": "Balance on one foot with the other knee bent. Dip straight down on the right leg while the left foot stays clear.",
+  "description": "Dip on the right leg with the left foot clear. Rise, change feet and repeat on the left.",
   "fps": 30,
   "loop": true,
-  "ground_contact": "floor",
+  "ground_contact": "none",
   "category": "strength",
   "equipment": ["bodyweight"],
   "focus": ["hip", "knee"],
@@ -16,20 +16,25 @@
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
   },
   "duration_s": 4.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance on your right foot with your left knee bent and your hands in front of your chest.",
+    "watch_for": ["The free foot stays clear during the dip. Both feet meet the floor as you switch sides."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Balance on one foot with the other knee bent.",
+      "label": "Dip right",
+      "cue": "Bend your right knee.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
-        "hip_abduction_R": 4,
-        "hip_flexion_L": 12,
+        "hip_abduction_L": 1,
+        "hip_abduction_R": -8,
+        "hip_flexion_L": 18,
         "hip_flexion_R": 4,
-        "knee_flexion_L": 28,
+        "knee_flexion_L": 56,
         "knee_flexion_R": 7,
-        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_L": 27,
         "ankle_dorsiflexion_R": 3,
         "shoulder_abduction_L": -9,
         "shoulder_abduction_R": -9,
@@ -40,26 +45,30 @@
         "shoulder_external_rotation_L": -26,
         "shoulder_external_rotation_R": -26,
         "hand_grip_L": 41,
-        "hand_grip_R": 41
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 2.624
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
-      }
+        "primary": ["gluteus_medius_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_R"]
+      },
+      "floor_pins": ["foot_R"],
+      "pelvis_offset_m": [-0.087, 0, 0]
     },
     {
       "t": 1.2,
-      "label": "Right",
-      "cue": "Dip straight down on the right leg while the left foot stays clear.",
+      "label": "Switch left",
+      "cue": "Rise and switch feet.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
-        "hip_abduction_R": 4,
-        "hip_flexion_L": 29,
+        "hip_abduction_L": 0,
+        "hip_abduction_R": -9,
+        "hip_flexion_L": 54,
         "hip_flexion_R": 39,
-        "knee_flexion_L": 62,
+        "knee_flexion_L": 86,
         "knee_flexion_R": 48,
-        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_L": 37,
         "ankle_dorsiflexion_R": 21,
         "shoulder_abduction_L": -9,
         "shoulder_abduction_R": -9,
@@ -72,56 +81,29 @@
         "hand_grip_L": 41,
         "hand_grip_R": 41,
         "pelvis_anterior_tilt": 12,
-        "pelvis_lateral_tilt": -9
+        "pelvis_lateral_tilt": 0,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
-      }
+        "primary": ["gluteus_medius_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_R"]
+      },
+      "floor_pins": ["foot_R"]
     },
     {
-      "t": 2.3,
-      "label": "Center",
-      "cue": "Rise and transfer weight to the other leg.",
+      "t": 1.9,
+      "label": "Switch left",
+      "cue": "Rise and switch feet.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
-        "hip_abduction_R": 4,
-        "hip_flexion_L": 12,
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "hip_flexion_L": 4,
         "hip_flexion_R": 4,
-        "knee_flexion_L": 28,
+        "knee_flexion_L": 7,
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
-        "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -9,
-        "shoulder_abduction_R": -9,
-        "elbow_flexion_L": 105,
-        "elbow_flexion_R": 105,
-        "shoulder_flexion_L": 20,
-        "shoulder_flexion_R": 20,
-        "shoulder_external_rotation_L": -26,
-        "shoulder_external_rotation_R": -26,
-        "hand_grip_L": 41,
-        "hand_grip_R": 41
-      },
-      "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
-      }
-    },
-    {
-      "t": 3.5,
-      "label": "Left",
-      "cue": "Dip straight down on the left leg while the right foot stays clear.",
-      "easing": "smooth",
-      "dofs": {
-        "hip_abduction_L": 4,
-        "hip_abduction_R": 4,
-        "hip_flexion_L": 39,
-        "hip_flexion_R": 29,
-        "knee_flexion_L": 48,
-        "knee_flexion_R": 62,
-        "ankle_dorsiflexion_L": 21,
         "ankle_dorsiflexion_R": 3,
         "shoulder_abduction_L": -9,
         "shoulder_abduction_R": -9,
@@ -133,25 +115,95 @@
         "shoulder_external_rotation_R": -26,
         "hand_grip_L": 41,
         "hand_grip_R": 41,
-        "pelvis_anterior_tilt": 12,
-        "pelvis_lateral_tilt": 9
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
-      }
+        "primary": ["gluteus_medius_L", "quadriceps_L"],
+        "secondary": ["gluteus_maximus_L"]
+      },
+      "floor_pins": ["foot_L", "foot_R"]
     },
     {
-      "t": 4.6,
-      "label": "Reset",
-      "cue": "Rise and transfer weight to the other leg.",
+      "t": 2.3,
+      "label": "Dip left",
+      "cue": "Bend your left knee.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
-        "hip_abduction_R": 4,
-        "hip_flexion_L": 12,
+        "hip_abduction_L": -8,
+        "hip_abduction_R": 1,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 18,
+        "knee_flexion_L": 7,
+        "knee_flexion_R": 56,
+        "ankle_dorsiflexion_L": 3,
+        "ankle_dorsiflexion_R": 27,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 2.624,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "quadriceps_L"],
+        "secondary": ["gluteus_maximus_L"]
+      },
+      "floor_pins": ["foot_L"],
+      "pelvis_offset_m": [0.087, 0, 0]
+    },
+    {
+      "t": 3.5,
+      "label": "Switch right",
+      "cue": "Rise and switch feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -9,
+        "hip_abduction_R": 0,
+        "hip_flexion_L": 39,
+        "hip_flexion_R": 54,
+        "knee_flexion_L": 48,
+        "knee_flexion_R": 86,
+        "ankle_dorsiflexion_L": 21,
+        "ankle_dorsiflexion_R": 37,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "pelvis_anterior_tilt": 12,
+        "pelvis_lateral_tilt": 0,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_L", "quadriceps_L"],
+        "secondary": ["gluteus_maximus_L"]
+      },
+      "floor_pins": ["foot_L"]
+    },
+    {
+      "t": 4.2,
+      "label": "Switch right",
+      "cue": "Rise and switch feet.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": -2,
+        "hip_abduction_R": -2,
+        "hip_flexion_L": 4,
         "hip_flexion_R": 4,
-        "knee_flexion_L": 28,
+        "knee_flexion_L": 7,
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
@@ -164,12 +216,49 @@
         "shoulder_external_rotation_L": -26,
         "shoulder_external_rotation_R": -26,
         "hand_grip_L": 41,
-        "hand_grip_R": 41
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
-      }
+        "primary": ["gluteus_medius_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_R"]
+      },
+      "floor_pins": ["foot_L", "foot_R"]
+    },
+    {
+      "t": 4.6,
+      "label": "Dip right",
+      "cue": "Bend your right knee.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_abduction_L": 1,
+        "hip_abduction_R": -8,
+        "hip_flexion_L": 18,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 56,
+        "knee_flexion_R": 7,
+        "ankle_dorsiflexion_L": 27,
+        "ankle_dorsiflexion_R": 3,
+        "shoulder_abduction_L": -9,
+        "shoulder_abduction_R": -9,
+        "elbow_flexion_L": 105,
+        "elbow_flexion_R": 105,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_external_rotation_L": -26,
+        "shoulder_external_rotation_R": -26,
+        "hand_grip_L": 41,
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 2.624
+      },
+      "active_muscles": {
+        "primary": ["gluteus_medius_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_R"]
+      },
+      "floor_pins": ["foot_R"],
+      "pelvis_offset_m": [-0.087, 0, 0]
     }
   ]
 }

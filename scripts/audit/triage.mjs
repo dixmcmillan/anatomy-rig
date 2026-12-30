@@ -116,6 +116,30 @@ const sheets = {
 // unchanged when no names are supplied.
 const kneeGap = [0,0.51,-0.77,0,0.46,0.03];
 const equipment = {
+  "support-intent": [
+    ["adductor-twist-squat", [0.85,1.7,2.4], [-0.75,0.14,1.35,-0.09,0.23,0.06], front],
+    ["banded-twist-squat", [3.95,4.8,5.5], [0.75,0.14,1.35,0.09,0.23,0.06], front],
+    ["balancing-hip-dip", [4.2,0,1.2], stanceL, front],
+    ["balancing-hip-dip", [1.9,2.3,3.5], stanceL, front],
+    ["hip-flexion-twist-bridge", [1.2,2.6,4], [1,0.1,0.91,0,0.13,0.53]],
+    ["single-hip-step-bridge", [0,1.6,2.8], [1.05,0.16,-0.64,0,0.19,-0.38]],
+    ["side-supported-hip-extension-adduction", [0,2.6,4.7], [1.26,0.275,0.59,0.83,0.23,-0.06], front],
+    ["side-supported-hip-flexion", [1.2,3.8,5.6], [1.24,0.25,0.65,0.83,0.23,0.01], front],
+  ],
+  "support-checks": [
+    ["side-lying-adduction-extension", [0,1.6,4.4], [1.26,0.275,0.59,0.83,0.23,-0.06], front],
+    ["lumbar-roll-up", [3.5,0,0.7], [1.1,0.08,0.91,0,0.12,0.56]],
+    ["long-lever-heel-bridge", [5,6.5,8], [1.1,0.085,1,0.12,0.12,0.82]],
+    ["seated-tibialis-raise", [0,1.5,2.5], [1.04,0.09,0.71,0.12,0.09,0.5]],
+    ["seated-ball-adduction", [0,1.4,6], [0,0.18,1.82,0,0.12,0.48], front],
+    ["two-leg-snap-down-to-stick", [1,1.125,1.375], toe, full],
+    ["banded-glute-bridge", [3.7,0,0.75], [1.1,0.08,0.91,0,0.12,0.56]],
+    ["side-lying-hip-ir-isometric", [3.8,4.7,5.6], [1.4,0.18,0.58,0.49,0.22,0.21], front],
+    ["seated-loaded-hip-flexion", [0,1.4,3.8], [-0.95,0.85,1.05,-0.18,0.7,0.33], front],
+    ["bridge-march", [0,2,6], [1.6,0.29,1.45,0,0.34,0.55]],
+    ["controlled-foot-rollover", [0,5,7.5], [-1.1,0.08,0.25,-0.12,0.1,0.05], full],
+    ["glute-bridge", [0,2,6], [1.1,0.08,0.91,0,0.12,0.56]],
+  ],
   "hip-ir-blocks": [
     ["seated-hip-ir-liftoff", [0,1,4.6], [0,1.09,0.27,0,0.475,0.39]],
     ["side-lying-hip-ir-isometric", [0,1.4,4.6], [-0.68,0.21,0.67,0.14,0.21,0.36]],

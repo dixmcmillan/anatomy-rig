@@ -1,10 +1,10 @@
 {
   "id": "adductor-twist-squat",
   "name": "Adductor-Focused Twist Squats",
-  "description": "Start in a narrow stance with hands together at chest height. Turn right and squat with the knees moving apart. Keep most pressure on the right foot.",
+  "description": "Squat as you turn right, keeping most pressure on the right foot. Rise to center and repeat to the left.",
   "fps": 30,
   "loop": true,
-  "ground_contact": "floor",
+  "ground_contact": "both_feet",
   "category": "strength",
   "equipment": ["bodyweight"],
   "focus": ["hip", "knee", "core"],
@@ -16,11 +16,16 @@
     "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 6.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet just outside your hips and toes turned out slightly. Hold your hands in front of your chest.",
+    "watch_for": ["Both feet stay down. Your knees spread as you turn and come closer as you stand."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Start in a narrow stance with hands together at chest height.",
+      "label": "Squat right",
+      "cue": "Turn and load your right foot.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -40,17 +45,19 @@
         "shoulder_external_rotation_L": -26,
         "shoulder_external_rotation_R": -26,
         "hand_grip_L": 41,
-        "hand_grip_R": 41
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 16,
+        "tibial_external_rotation_R": 16
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+        "primary": ["gluteus_maximus_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "quadriceps_L", "gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 1.7,
-      "label": "Right",
-      "cue": "Turn right and squat with the knees moving apart. Keep most pressure on the right foot.",
+      "label": "Rise",
+      "cue": "Stand and face forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 19,
@@ -75,17 +82,20 @@
         "pelvis_anterior_tilt": 24,
         "pelvis_rotation_left": -30,
         "spine_rotation_left": -14,
-        "neck_flexion": -9
+        "neck_flexion": -9,
+        "tibial_external_rotation_L": 16,
+        "tibial_external_rotation_R": 16
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
-      }
+        "primary": ["gluteus_maximus_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "quadriceps_L", "gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      },
+      "pelvis_offset_m": [-0.21, 0, -0.075]
     },
     {
       "t": 3.1,
-      "label": "Center",
-      "cue": "Draw the thighs back toward center as you rise.",
+      "label": "Squat left",
+      "cue": "Turn and load your left foot.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -105,17 +115,19 @@
         "shoulder_external_rotation_L": -26,
         "shoulder_external_rotation_R": -26,
         "hand_grip_L": 41,
-        "hand_grip_R": 41
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 16,
+        "tibial_external_rotation_R": 16
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+        "primary": ["gluteus_maximus_L", "quadriceps_L"],
+        "secondary": ["gluteus_maximus_R", "quadriceps_R", "gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 4.8,
-      "label": "Left",
-      "cue": "Turn left and squat with the knees moving apart. Keep most pressure on the left foot.",
+      "label": "Rise",
+      "cue": "Stand and face forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 32,
@@ -140,17 +152,20 @@
         "pelvis_anterior_tilt": 24,
         "pelvis_rotation_left": 30,
         "spine_rotation_left": 14,
-        "neck_flexion": -9
+        "neck_flexion": -9,
+        "tibial_external_rotation_L": 16,
+        "tibial_external_rotation_R": 16
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
-      }
+        "primary": ["gluteus_maximus_L", "quadriceps_L"],
+        "secondary": ["gluteus_maximus_R", "quadriceps_R", "gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+      },
+      "pelvis_offset_m": [0.21, 0, -0.075]
     },
     {
       "t": 6.2,
-      "label": "Reset",
-      "cue": "Draw the thighs back toward center as you rise.",
+      "label": "Squat right",
+      "cue": "Turn and load your right foot.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -170,11 +185,13 @@
         "shoulder_external_rotation_L": -26,
         "shoulder_external_rotation_R": -26,
         "hand_grip_L": 41,
-        "hand_grip_R": 41
+        "hand_grip_R": 41,
+        "tibial_external_rotation_L": 16,
+        "tibial_external_rotation_R": 16
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
+        "primary": ["gluteus_maximus_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "quadriceps_L", "gluteus_medius_L", "gluteus_medius_R", "obliques_L", "obliques_R"]
       }
     }
   ]

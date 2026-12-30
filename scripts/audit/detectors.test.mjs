@@ -5,6 +5,7 @@ import { boxDistance, propReader } from "./equipment.mjs";
 import { insideCount } from "./geometry.mjs";
 import { inventory } from "./inventory.mjs";
 import { limits, sliding, timeline } from "./scan.mjs";
+import { supportIntents } from "./support-intent.mjs";
 
 test("an empty override releases the contact until the next plant", () => {
   const hand = { effector: "hand_L", surface: "bench", contact: "palm" };
@@ -199,4 +200,47 @@ test("a hidden glide strap and a non-spherical ball remain unmeasured", () => {
     assert.equal(r[key], undefined);
     assert.ok(r.unknown.includes(key));
   }
+});
+
+test("support cues keep the named side, separate setup from travel and skip the loop endpoint", () => {
+  const rows = supportIntents({
+    ground_contact: "floor",
+    teaching: { setup: "Start with your feet hip-width apart." },
+    keyframes: [
+      { t: 0, dofs: {}, cue: "Plant both feet. Don't load the left heel." },
+      { t: 1, dofs: {}, cue: "Load the right foot while the left foot stays clear." },
+      { t: 2, dofs: {}, cue: "Set the left heel down." },
+      { t: 3, dofs: {}, cue: "Press through both heels." },
+    ],
+  });
+  assert.deepEqual(rows.map(r => [r.source, r.part, r.start, r.end]), [
+    ["cue", "foot_L", 0, 0], ["cue", "foot_R", 0, 0], ["cue", "foot_R", 1, 2],
+  ]);
+});
+
+test("a side-specific release or heel rise does not erase the other plant", () => {
+  const rows = supportIntents({
+    floor_pins: ["foot_L", "foot_R"],
+    keyframes: [
+      { t: 0, dofs: {}, cue: "Both heels down." },
+      { t: 1, dofs: { foot_roll_L: 30 }, cue: "Push through both feet." },
+      { t: 2, dofs: {}, floor_pins: ["foot_L"] },
+    ],
+  });
+  assert.deepEqual(rows.map(r => [r.part, r.skip]), [
+    ["heel_L", "heel rise"], ["heel_R", undefined], ["foot_L", undefined], ["foot_R", "transfer"],
+  ]);
+});
+
+test("an upper ankle requires a stable side and a single identified step", () => {
+  const motion = {
+    apparatus: [{ kind: "box", id: "step", size_m: [0.3, 0.5, 0.2] }],
+    keyframes: [
+      { t: 0, dofs: { pelvis_lateral_tilt: -90 }, cue: "Rest the upper ankle on the step." },
+      { t: 1, dofs: { pelvis_lateral_tilt: -90 } },
+    ],
+  };
+  assert.deepEqual(supportIntents(motion).map(r => [r.part, r.surface]), [["ankle_R", "step"]]);
+  motion.keyframes[1].dofs.pelvis_lateral_tilt = 0;
+  assert.deepEqual(supportIntents(motion), []);
 });

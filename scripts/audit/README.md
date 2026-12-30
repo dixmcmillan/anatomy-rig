@@ -21,6 +21,8 @@ CI inventories every source and runs the detector tests without Blender or expor
 
 With matching exports and viewer library already built, run `node --test scripts/audit/*.test.mjs` to repeat just the tests or `node scripts/audit/run.mjs` for a new queue. Limit the scan by appending exact IDs, for example `node scripts/audit/run.mjs push-up pull-up`. This replaces the aggregate files with the selected subset. Run without IDs for the complete library. The scanner starts two Node processes by default and recycles them after twelve clips each. Set `AUDIT_JOBS=1` for less concurrency or up to 4 on a larger machine. A missing clip, different schema, changed runtime manifest or mismatched duration fails the run. A change to joint angles alone can leave the slim manifest unchanged. Rebuild after source edits.
 
+After this check, run `node scripts/audit/support-intent.mjs` to compare a subset of explicit support instructions with the baked skin. Optional motion IDs narrow the run. It replaces `dist/audit/support-intent.json` with per-side intervals, skipped claims, samples, peaks and travel. Rows marked `review` use manually chosen windows for the seven [support repairs](../../docs/research/support-intent.md). Other rows are text matches. Inspect the wording and adjacent phases before acting on either. Recreate the playback sheets with `node scripts/audit/evidence.mjs --triage support-intent support-checks`.
+
 On a memory-limited machine, a slower equivalent in a clean checkout is `make validate build-rig`, then for each input invoke the compiler with `--only` so Blender exits between clips. Keep existing exports out of the output directory when doing this.
 
 ```sh

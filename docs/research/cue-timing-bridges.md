@@ -72,6 +72,8 @@ These ten clips already had the right action sequence. In particular, a stable j
 
 ## Needs a movement decision
 
+**Follow-up** · [All four supports repaired and rechecked in playback](support-intent.md#bridges-and-step-contact). The observations below describe the earlier build.
+
 The following four files are unchanged. Their 22 warnings include all remaining family flags. The two bridge clips also account for both outstanding highlight checks. Confirm the intended support before moving these instructions or colors.
 
 ![Support checks at the paused review times. The twist bridge loses left foot contact, the step bridge loses upper back support and both side-supported clips leave space above the step.](cue-timing-bridge-supports.jpg)
