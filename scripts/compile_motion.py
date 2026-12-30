@@ -3166,6 +3166,8 @@ def compile_single_motion(
                     kb.keyframe_insert(data_path="value", frame=frame)
 
     glb_path = out_dir / f"{motion_id}.glb"
+    # Viewer builds hard link this file. Replace it so they keep the clip they were built with.
+    glb_path.unlink(missing_ok=True)
     bpy.ops.export_scene.gltf(
         filepath=str(glb_path),
         export_format="GLB",

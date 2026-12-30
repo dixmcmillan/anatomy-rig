@@ -35,10 +35,14 @@ build-rig:
 compile-motions: build-rig
 	$(BLENDER) --background --python-exit-code 1 --python scripts/compile_motion.py -- --rig dist/base-figure.blend --schema schemas/rig-schema.json --motions-dir motions --out-dir dist/motions
 
+# The compiled clips are hard linked: the same file on disk under a second name.
+# Copy them where the filesystem cannot link.
 sync-viewer-assets:
 	rm -rf viewer/public/assets
-	mkdir -p viewer/public/assets/motions-source
-	cp -R dist/base-figure.glb dist/muscle-mask.png dist/rig-schema.json dist/motions viewer/public/assets/
+	mkdir -p viewer/public/assets/motions viewer/public/assets/motions-source
+	cp dist/base-figure.glb dist/muscle-mask.png dist/rig-schema.json viewer/public/assets/
+	cp dist/motions/manifest.json viewer/public/assets/motions/
+	ln -L dist/motions/*.glb viewer/public/assets/motions/ || cp -f dist/motions/*.glb viewer/public/assets/motions/
 	cp motions/*.json viewer/public/assets/motions-source/
 
 build: validate compile-motions sync-viewer-assets

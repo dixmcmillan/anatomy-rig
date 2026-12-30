@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { copyFileSync, existsSync, linkSync, mkdirSync, readdirSync } from "node:fs";
 import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -390,6 +390,46 @@ function studioDevApiPlugin(): Plugin {
   };
 }
 
+/** Replaces Vite's public copy: hard links the compiled clips, which are most of the build, and copies the rest. */
+function linkPublicClipsPlugin(): Plugin {
+  let publicDir = "";
+  let outDir = "";
+
+  function place(from: string, to: string): void {
+    mkdirSync(to, { recursive: true });
+    for (const entry of readdirSync(from, { withFileTypes: true })) {
+      const src = path.join(from, entry.name);
+      const dest = path.join(to, entry.name);
+      if (entry.isDirectory()) {
+        place(src, dest);
+        continue;
+      }
+      if (entry.isFile() && entry.name.endsWith(".glb")) {
+        try {
+          linkSync(src, dest);
+          continue;
+        } catch {
+          // The filesystem cannot link here, so copy instead.
+        }
+      }
+      copyFileSync(src, dest);
+    }
+  }
+
+  return {
+    name: "anatomy-rig-link-public-clips",
+    apply: "build",
+    config: () => ({ build: { copyPublicDir: false } }),
+    configResolved(config) {
+      publicDir = config.publicDir;
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    writeBundle() {
+      if (existsSync(publicDir)) place(publicDir, outDir);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [studioDevApiPlugin()],
+  plugins: [studioDevApiPlugin(), linkPublicClipsPlugin()],
 });
