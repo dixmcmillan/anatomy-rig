@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
-import { scanMotion } from "./scan.mjs";
+import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { loadClip } from "./geometry.mjs";
+import { scanMotion, timeline } from "./scan.mjs";
 
 for (const id of [
   "wall-sit-hamstring-tuck", "seated-block-calf-raise", "mini-wipers",
   "single-leg-heel-dig-bridge", "supine-hamstring-activation", "knees-up-cross-crunch",
-  "heel-dig-with-block",
+  "heel-dig-with-block", "seated-hip-ir-liftoff", "side-lying-hip-ir-isometric",
 ]) {
   test(id + " holds the block against both knees throughout the rep", async () => {
     const { checked, unknown, peaks, columns, trace } = await scanMotion(id);
@@ -23,6 +26,20 @@ for (const id of [
     assert.ok(depth < 2, `block depth ${depth} mm`);
 
     const heights = part => trace.map(row => row[columns.indexOf(part)]);
+    if (id === "seated-hip-ir-liftoff") {
+      assert.ok(heights("sit_bones").every(y => Math.abs(y - 440) < 2), "bench support");
+      assert.ok(heights("foot_L").every(y => Math.abs(y) < 1), "left sole stays down");
+      const foot = heights("foot_R");
+      assert.ok(Math.abs(foot[0]) < 1 && Math.abs(foot.at(-1)) < 1, "right foot returns");
+      assert.ok(Math.min(...foot) > -3, "right sole sinks less than 3 mm during the transitions");
+      for (const [i, [t]] of trace.entries())
+        if (t >= 1.6 && t <= 3.8) assert.ok(foot[i] > 75, `right foot lift at ${t} s`);
+    }
+    if (id === "side-lying-hip-ir-isometric") {
+      for (const part of ["arm_R", "elbow_R", "foot_R"])
+        assert.ok(heights(part).every(y => Math.abs(y) < 3), part + " support");
+      assert.equal(peaks["body:hand_R/head"].value, 0, "support hand clears the head");
+    }
     if (id === "wall-sit-hamstring-tuck" || id === "seated-block-calf-raise") {
       for (const foot of ["foot_L", "foot_R"])
         assert.ok(heights(foot).every(y => Math.abs(y) < 3), foot + " stays grounded");
@@ -41,3 +58,22 @@ for (const id of [
     }
   });
 }
+
+test("the side-lying foot arcs up without lifting the top knee", async () => {
+  const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
+  const entry = motions.find(m => m.id === "side-lying-hip-ir-isometric");
+  const { scene, action, mixer } = await loadClip(entry);
+  const knee = scene.getObjectByName("shin_L"), ankle = scene.getObjectByName("hindfoot_L");
+  let start, height;
+  for (const [t] of timeline(entry)) {
+    action.time = t;
+    mixer.update(0);
+    scene.updateMatrixWorld(true);
+    const position = knee.getWorldPosition(new Vector3());
+    const y = ankle.getWorldPosition(new Vector3()).y;
+    start ??= position;
+    height ??= y;
+    assert.ok(position.distanceTo(start) < 0.001, `knee moved at ${t} s`);
+    if (t >= 1.4 && t <= 3.8) assert.ok(y - height > 0.21, `ankle lift at ${t} s`);
+  }
+});

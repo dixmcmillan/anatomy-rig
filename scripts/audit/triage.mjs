@@ -116,6 +116,11 @@ const sheets = {
 // unchanged when no names are supplied.
 const kneeGap = [0,0.51,-0.77,0,0.46,0.03];
 const equipment = {
+  "hip-ir-blocks": [
+    ["seated-hip-ir-liftoff", [0,1,4.6], [0,1.09,0.27,0,0.475,0.39]],
+    ["side-lying-hip-ir-isometric", [0,1.4,4.6], [-0.68,0.21,0.67,0.14,0.21,0.36]],
+    ["seated-hip-ir-liftoff", [5.533,0,1.6], [-0.525,1.19,0.81,-0.03,1.17,0.51]],
+  ],
   "equipment-gaps": [
     ["wall-sit-hamstring-tuck", [3,0,1.5], [0,1.39,0.18,0,0.47,0.01]],
     ["seated-block-calf-raise", [0,1.717,3.2], [0,1.42,0.6,0,0.5,0.42]],

@@ -1,5 +1,7 @@
 # Contact and playback audit of 635 movements
 
+**[Post-repair results and remaining coverage gaps](post-repair/README.md)** include the full rescan after the equipment fixes. The tables and images below preserve the original evidence.
+
 **Baseline scan, 2026-12-29.** The [second playback review](triage/README.md) covers the other 64 flagged movements and all 70 of their listed peaks. The two passes now include all 94 flagged movements. The counts, rankings and confidence labels below describe the first pass.
 
 **Start with the two seated turns and the slider plank.** In one turn the foot disappears below the floor entirely between two good foot positions. In the plank both hands leave the floor as a foot separates from its slider.
