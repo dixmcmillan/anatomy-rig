@@ -1,7 +1,7 @@
 {
   "id": "dowel-shoulder-passthrough",
   "name": "Dowel Shoulder Passthrough (Dislocates)",
-  "description": "Wide overhand dowel sweep moving continuously from the front waist overhead and behind the back while keeping elbows extended to open shoulder flexion, extension, and scapular upward rotation.",
+  "description": "Compare a wide grip in front of the waist, overhead and behind the hips. The animation does not show a continuous path around the body.",
   "fps": 30,
   "duration_s": 5.2,
   "loop": true,
@@ -22,11 +22,19 @@
     "primary": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R"],
     "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Look for a wide overhand grip in front of the hips. Compare the three positions only. The animated dowel crosses the torso between the overhead and rear positions.",
+    "watch_for": [
+      "The arms stay long as the hands rise and lower.",
+      "The dowel returns to waist height in front."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Wide Front Grip",
-      "cue": "Hold the dowel wide in front of the thighs with ribs braced and elbows soft.",
+      "label": "Lift",
+      "cue": "Lift both hands overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -45,14 +53,14 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["abdominals"],
-        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "deltoid_L", "deltoid_R"]
+        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
       }
     },
     {
       "t": 1.1,
-      "label": "Overhead Reach",
-      "cue": "Lift the dowel overhead with straight arms as scapulae elevate and rotate upward smoothly.",
+      "label": "Lower",
+      "cue": "Follow the hands down.",
       "easing": "smooth",
       "dofs": {
         "thoracic_flexion": -4,
@@ -76,14 +84,14 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
         "secondary": ["serratus_L", "serratus_R", "abdominals"]
       }
     },
     {
       "t": 2.4,
-      "label": "Behind-Back Tap",
-      "cue": "Pass the dowel behind your hips without flaring ribs forward or bending the elbows.",
+      "label": "Lift again",
+      "cue": "Watch both hands rise again.",
       "easing": "smooth",
       "dofs": {
         "thoracic_flexion": -2,
@@ -107,14 +115,14 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
+        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
         "secondary": ["serratus_L", "serratus_R", "abdominals"]
       }
     },
     {
       "t": 3.8,
-      "label": "Overhead Return",
-      "cue": "Sweep the dowel cleanly back up through overhead flexion with steady core tension.",
+      "label": "Return",
+      "cue": "Lower to waist height.",
       "easing": "smooth",
       "dofs": {
         "thoracic_flexion": -4,
@@ -138,14 +146,14 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
-        "secondary": ["serratus_L", "serratus_R", "abdominals"]
+        "primary": ["abdominals"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 5.2,
-      "label": "Return Waist Hold",
-      "cue": "Lower softly back to the starting waist position.",
+      "label": "Lift",
+      "cue": "Lift both hands overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -164,8 +172,8 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["abdominals"],
-        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "deltoid_L", "deltoid_R"]
+        "primary": ["deltoid_L", "deltoid_R", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["serratus_L", "serratus_R", "abdominals"]
       }
     }
   ]

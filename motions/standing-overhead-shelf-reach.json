@@ -30,11 +30,19 @@
     "primary": ["deltoid_R", "serratus_R"],
     "secondary": ["trapezius_upper_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand facing the shelf with your right arm by your side. Keep both heels down and look up as you lift your hand.",
+    "watch_for": [
+      "Your open hand clears the edge before reaching over the shelf.",
+      "You draw your hand clear before lowering it and finish looking ahead."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Look up toward the shelf as the right elbow bends.",
+      "cue": "Bend your elbow.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 9,
@@ -58,7 +66,7 @@
     {
       "t": 0.5,
       "label": "Lift",
-      "cue": "Look up toward the shelf as the right elbow bends.",
+      "cue": "Bend your elbow.",
       "easing": "ease_in",
       "dofs": {
         "neck_flexion": -9,
@@ -84,7 +92,7 @@
     {
       "t": 0.875,
       "label": "Reach up",
-      "cue": "Raise the hand close to the body until it clears the edge.",
+      "cue": "Lift above the shelf.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -15,
@@ -112,7 +120,7 @@
     {
       "t": 1.25,
       "label": "Reach up",
-      "cue": "Raise the hand close to the body until it clears the edge.",
+      "cue": "Lift above the shelf.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -19,
@@ -140,7 +148,7 @@
     {
       "t": 1.625,
       "label": "Reach up",
-      "cue": "Raise the hand close to the body until it clears the edge.",
+      "cue": "Lift above the shelf.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -23,
@@ -169,7 +177,7 @@
     {
       "t": 2,
       "label": "Reach over",
-      "cue": "Straighten the elbow and reach over the shelf with open fingers.",
+      "cue": "Reach forward.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -23,
@@ -198,7 +206,7 @@
     {
       "t": 2.375,
       "label": "Reach over",
-      "cue": "Straighten the elbow and reach over the shelf with open fingers.",
+      "cue": "Reach forward.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -23,
@@ -226,7 +234,7 @@
     {
       "t": 2.875,
       "label": "Pause",
-      "cue": "Hold the hand above the shelf with both heels down.",
+      "cue": "Keep heels down.",
       "easing": "ease_out",
       "dofs": {
         "neck_flexion": -23,
@@ -254,7 +262,7 @@
     {
       "t": 3.625,
       "label": "Draw back",
-      "cue": "Bring the hand back past the edge before lowering it.",
+      "cue": "Pull clear of the edge.",
       "easing": "smooth",
       "dofs": {
         "neck_flexion": -23,
@@ -282,7 +290,7 @@
     {
       "t": 4.125,
       "label": "Draw back",
-      "cue": "Bring the hand back past the edge before lowering it.",
+      "cue": "Pull clear of the edge.",
       "easing": "ease_in",
       "dofs": {
         "neck_flexion": -23,
@@ -310,7 +318,7 @@
     {
       "t": 4.5,
       "label": "Draw back",
-      "cue": "Bring the hand back past the edge before lowering it.",
+      "cue": "Pull clear of the edge.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -23,
@@ -339,7 +347,7 @@
     {
       "t": 4.875,
       "label": "Lower",
-      "cue": "Let the right arm come down and return the gaze forward.",
+      "cue": "Lower your arm and look ahead.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -23,
@@ -368,7 +376,7 @@
     {
       "t": 5.25,
       "label": "Lower",
-      "cue": "Let the right arm come down and return the gaze forward.",
+      "cue": "Lower your arm and look ahead.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -19,
@@ -396,7 +404,7 @@
     {
       "t": 5.625,
       "label": "Lower",
-      "cue": "Let the right arm come down and return the gaze forward.",
+      "cue": "Lower your arm and look ahead.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -15,
@@ -424,7 +432,7 @@
     {
       "t": 6,
       "label": "Lower",
-      "cue": "Let the right arm come down and return the gaze forward.",
+      "cue": "Lower your arm and look ahead.",
       "easing": "linear",
       "dofs": {
         "neck_flexion": -9,
@@ -450,7 +458,7 @@
     {
       "t": 6.5,
       "label": "Reset",
-      "cue": "Rest the arm by the side.",
+      "cue": "Arm relaxed.",
       "easing": "ease_out",
       "dofs": {
         "knee_flexion_L": 9,
@@ -473,8 +481,8 @@
     },
     {
       "t": 7,
-      "label": "Reset",
-      "cue": "Rest the arm by the side.",
+      "label": "Lift",
+      "cue": "Bend your elbow.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 9,
@@ -491,8 +499,8 @@
         "hand_grip_R": 8
       },
       "active_muscles": {
-        "primary": ["abdominals", "erector_spinae"],
-        "secondary": ["deltoid_R"]
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
       }
     }
   ]

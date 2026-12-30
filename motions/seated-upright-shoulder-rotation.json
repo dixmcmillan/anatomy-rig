@@ -1,7 +1,7 @@
 {
   "id": "seated-upright-shoulder-rotation",
   "name": "Seated Upright Shoulder Rotation",
-  "description": "The straight working arm rotates beside the bench while the shoulder blade stays down.",
+  "description": "Rotate the straight right arm in and out beside the bench, reach down and return to neutral.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -38,11 +38,19 @@
     "secondary": ["forearm_flexors_R", "trapezius_upper_R"]
   },
   "duration_s": 6.0,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on the bench with both feet down. Hold a weight clear of the seat in your right hand with the elbow long.",
+    "watch_for": [
+      "Your arm stays turned outward as you reach down.",
+      "The shoulder settles and your arm returns to its starting angle."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Hang",
-      "cue": "Sit tall with the weight clear of the right side of the seat.",
+      "label": "Turn inward",
+      "cue": "Turn your right upper arm inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -66,8 +74,8 @@
     },
     {
       "t": 1.5,
-      "label": "Turn inward",
-      "cue": "Turn the upper arm inward while keeping the elbow long.",
+      "label": "Rotate out",
+      "cue": "Turn outward with your chest still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -92,8 +100,8 @@
     },
     {
       "t": 3.5,
-      "label": "Rotate out",
-      "cue": "Rotate the arm outward while the ribs stay stacked.",
+      "label": "Reach down",
+      "cue": "Reach your knuckles down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -113,13 +121,13 @@
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
-        "secondary": ["forearm_flexors_R", "trapezius_upper_R"]
+        "secondary": ["latissimus_R"]
       }
     },
     {
       "t": 4.5,
-      "label": "Reach down",
-      "cue": "Gently reach the knuckles down.",
+      "label": "Return",
+      "cue": "Relax the shoulder and untwist.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -140,13 +148,13 @@
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
-        "secondary": ["latissimus_R"]
+        "secondary": ["forearm_flexors_R", "trapezius_upper_R"]
       }
     },
     {
       "t": 6.0,
-      "label": "Reset",
-      "cue": "Settle the shoulder and return to neutral.",
+      "label": "Turn inward",
+      "cue": "Turn your right upper arm inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

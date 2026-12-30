@@ -7,6 +7,50 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_dowel_paddle_pauses_between_the_stroke_and_left_hand_return(self):
+        motion = json.loads((MOTIONS_DIR / "half-kneeling-dowel-paddle.json").read_text())
+        stroke, pause, lift, end = motion["keyframes"]
+        self.assertGreater(stroke["dofs"]["shoulder_flexion_L"], pause["dofs"]["shoulder_flexion_L"])
+        self.assertEqual(pause["dofs"], lift["dofs"])
+        self.assertEqual([k["label"] for k in motion["keyframes"]], ["Paddle", "Pause", "Return", "Paddle"])
+        self.assertIn("right hip", stroke["cue"])
+        self.assertIn("left hand", lift["cue"])
+        self.assertEqual(stroke["cue"], end["cue"])
+        self.assertIn("pad", motion["teaching"]["setup"])
+
+    def test_bench_rotation_reverses_while_passive_rotation_settles(self):
+        for slug, label in (("bench-fly-stretch-rotations", "Rotate in"),
+                            ("bench-passive-external-rotation", "Settle")):
+            with self.subTest(slug=slug):
+                keys = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())["keyframes"]
+                start, turn, returning, end = [k["dofs"]["shoulder_external_rotation_R"] for k in keys]
+                self.assertGreater(turn, start)
+                self.assertEqual(returning < turn, label == "Rotate in")
+                self.assertEqual(start, end)
+                self.assertEqual([k["label"] for k in keys], ["Rotate out", label, "Return", "Rotate out"])
+
+    def test_swimmer_highlights_switch_as_the_elbows_unfold(self):
+        motion = json.loads((MOTIONS_DIR / "prone-bilateral-swimmer.json").read_text())
+        fold, unfold, spread = motion["keyframes"][4:7]
+        self.assertLess(fold["dofs"]["elbow_flexion_R"], unfold["dofs"]["elbow_flexion_R"])
+        self.assertLess(spread["dofs"]["elbow_flexion_R"], unfold["dofs"]["elbow_flexion_R"])
+        self.assertEqual([fold["label"], unfold["label"]], ["Fold", "Unfold"])
+        for side in ("L", "R"):
+            self.assertIn(f"biceps_{side}", fold["active_muscles"]["secondary"])
+            self.assertIn(f"triceps_{side}", unfold["active_muscles"]["primary"])
+            self.assertIn(f"deltoid_{side}", spread["active_muscles"]["primary"])
+
+    def test_wall_slide_lift_off_returns_to_contact_before_lowering(self):
+        motion = json.loads((MOTIONS_DIR / "wall-slide-with-lift-off.json").read_text())
+        keys = {k["t"]: k for k in motion["keyframes"]}
+        self.assertEqual(keys[3.5]["dofs"], keys[4.5]["dofs"])
+        self.assertEqual(keys[2.5]["dofs"], keys[5.5]["dofs"])
+        self.assertEqual(keys[5.5]["dofs"], keys[6]["dofs"])
+        self.assertEqual([keys[t]["label"] for t in (2.5, 3.5, 4.5, 5.5, 6)],
+                         ["Lift off", "Hold", "Replace", "Pause", "Lower"])
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(keys[0][field], keys[8.5][field])
+
     def test_cat_cow_highlights_follow_the_wave_through_tabletop(self):
         motion = json.loads((MOTIONS_DIR / "cat-cow.json").read_text())
         start, cat, middle, cow, end = motion["keyframes"]

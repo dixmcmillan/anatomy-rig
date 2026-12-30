@@ -22,11 +22,19 @@
     "secondary": ["trapezius_upper_L", "serratus_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with a wide grip on the dowel in front of your thighs. Keep your right elbow long and use your left hand to help lift the right end.",
+    "watch_for": [
+      "Your right elbow stays long while your left elbow bends.",
+      "The dowel finishes level in front of your thighs."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Take a wide grip at the front of the thighs.",
+      "label": "Lift",
+      "cue": "Guide the right end overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -53,8 +61,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Guide the right end overhead using the left hand to assist.",
+      "label": "Hold",
+      "cue": "Stay tall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -81,8 +89,8 @@
     },
     {
       "t": 2,
-      "label": "Hold",
-      "cue": "Keep the right elbow long and the shoulders low.",
+      "label": "Lower",
+      "cue": "Lower until the dowel is level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -109,8 +117,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Return the stick to horizontal.",
+      "label": "Lift",
+      "cue": "Guide the right end overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

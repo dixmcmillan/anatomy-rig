@@ -41,11 +41,19 @@
       "forearm_flexors_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your right hand closed in front of your left hip.",
+    "watch_for": [
+      "Your fingers start to open before your arm lifts. At the top your wrist bends back.",
+      "Your hand closes again as it returns to your left hip."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Flexion",
-      "cue": "Open the hand and turn the arm outward as you reach up and right.",
+      "cue": "Open your hand. Turn outward and reach up to the right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -83,7 +91,7 @@
     {
       "t": 0.5,
       "label": "Flexion",
-      "cue": "Open the hand and turn the arm outward as you reach up and right.",
+      "cue": "Open your hand. Turn outward and reach up to the right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -124,7 +132,7 @@
     {
       "t": 3,
       "label": "High reach",
-      "cue": "Reach high with the fingers spread and wrist bent back.",
+      "cue": "Keep your fingers spread.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -163,7 +171,7 @@
     {
       "t": 4,
       "label": "Extension",
-      "cue": "Close the hand and turn the arm inward as you pull down and across.",
+      "cue": "Close your hand. Turn inward and pull down across your body.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -203,7 +211,7 @@
     {
       "t": 4.5,
       "label": "Extension",
-      "cue": "Close the hand and turn the arm inward as you pull down and across.",
+      "cue": "Close your hand. Turn inward and pull down across your body.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -244,7 +252,7 @@
     {
       "t": 7,
       "label": "Low reach",
-      "cue": "Keep the hand in front of the left hip.",
+      "cue": "Hold near your hip.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -280,8 +288,8 @@
     },
     {
       "t": 8,
-      "label": "Low reach",
-      "cue": "Keep the hand in front of the left hip.",
+      "label": "Flexion",
+      "cue": "Open your hand. Turn outward and reach up to the right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -308,10 +316,11 @@
       },
       "active_muscles": {
         "primary": [
-          "pectoralis_R"
+          "deltoid_R"
         ],
         "secondary": [
-          "forearm_flexors_R"
+          "biceps_R",
+          "pectoralis_R"
         ]
       }
     }

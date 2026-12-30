@@ -22,11 +22,19 @@
     "secondary": ["deltoid_R", "forearm_flexors_R"]
   },
   "duration_s": 5,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold a weight in your right hand with your elbow long. Tip your left ear toward your left shoulder and keep that tilt.",
+    "watch_for": [
+      "Your right shoulder rolls back, down and forward while your head stays tilted.",
+      "The weight settles beside your thigh."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Tilt",
-      "cue": "Hold the weight on the right and tip the left ear toward the left shoulder.",
+      "label": "Shrug",
+      "cue": "Lift your right shoulder.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -53,8 +61,8 @@
     },
     {
       "t": 1,
-      "label": "Shrug",
-      "cue": "Lift the right shoulder while keeping the elbow straight.",
+      "label": "Roll back",
+      "cue": "Draw the shoulder back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -82,8 +90,8 @@
     },
     {
       "t": 2,
-      "label": "Roll back",
-      "cue": "Draw the shoulder blade back.",
+      "label": "Lower",
+      "cue": "Reach the weight down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -113,8 +121,8 @@
     },
     {
       "t": 3,
-      "label": "Lower",
-      "cue": "Reach the weight down beside the thigh.",
+      "label": "Roll forward",
+      "cue": "Glide the shoulder forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -143,8 +151,8 @@
     },
     {
       "t": 4,
-      "label": "Roll forward",
-      "cue": "Let the shoulder blade glide forward around the ribs.",
+      "label": "Center",
+      "cue": "Center your shoulder.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -173,8 +181,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Finish with the shoulder centered.",
+      "label": "Shrug",
+      "cue": "Lift your right shoulder.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

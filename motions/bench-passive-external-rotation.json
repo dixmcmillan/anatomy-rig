@@ -41,11 +41,19 @@
     ]
   },
   "duration_s": 4.9,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie back on the bench with a light weight in each hand. Open your upper arms out to the sides with your elbows bent and forearms raised.",
+    "watch_for": [
+      "Your shoulder blades stay heavy as the weights settle.",
+      "The weights come back up over your elbows."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Open",
-      "cue": "Lie back on the bench and open the arms with the elbows bent.",
+      "label": "Rotate out",
+      "cue": "Let both forearms tip back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -86,8 +94,8 @@
     },
     {
       "t": 1.6,
-      "label": "Rotate out",
-      "cue": "Turn the arms backward while keeping the shoulder blades heavy.",
+      "label": "Settle",
+      "cue": "Let the weights settle a little.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -128,8 +136,8 @@
     },
     {
       "t": 3.2,
-      "label": "Hold",
-      "cue": "Let the forearms settle toward the floor.",
+      "label": "Return",
+      "cue": "Guide the weights back up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -170,8 +178,8 @@
     },
     {
       "t": 4.9,
-      "label": "Reset",
-      "cue": "Guide the weights back up over the elbows.",
+      "label": "Rotate out",
+      "cue": "Let both forearms tip back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

@@ -37,11 +37,19 @@
       "deltoid_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your right side with knees bent and stacked. Reach your right arm past your head. Start with your left shoulder near your ear.",
+    "watch_for": [
+      "Your left shoulder traces a circle while your knees stay stacked.",
+      "The shoulder finishes back by your ear."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Up and forward",
-      "cue": "Glide the left shoulder from the ear toward the front of the chest.",
+      "label": "Glide forward",
+      "cue": "Glide your left shoulder forward from your ear.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -84,8 +92,8 @@
     },
     {
       "t": 0.75,
-      "label": "Up and forward",
-      "cue": "Glide the left shoulder from the ear toward the front of the chest.",
+      "label": "Glide forward",
+      "cue": "Glide your left shoulder forward from your ear.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -130,8 +138,8 @@
     },
     {
       "t": 1.5,
-      "label": "Up and forward",
-      "cue": "Glide the left shoulder from the ear toward the front of the chest.",
+      "label": "Glide forward",
+      "cue": "Glide your left shoulder forward from your ear.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -177,7 +185,7 @@
     {
       "t": 2.25,
       "label": "Forward and down",
-      "cue": "Let the shoulder arc down toward the hip. Keep the elbow soft.",
+      "cue": "Arc toward your hip with your elbow soft.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -222,7 +230,7 @@
     {
       "t": 3,
       "label": "Forward and down",
-      "cue": "Let the shoulder arc down toward the hip. Keep the elbow soft.",
+      "cue": "Arc toward your hip with your elbow soft.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -266,7 +274,7 @@
     {
       "t": 3.75,
       "label": "Forward and down",
-      "cue": "Let the shoulder arc down toward the hip. Keep the elbow soft.",
+      "cue": "Arc toward your hip with your elbow soft.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -443,7 +451,7 @@
     {
       "t": 6.75,
       "label": "Back and up",
-      "cue": "Bring the shoulder back toward the ear to complete the circle.",
+      "cue": "Circle back up toward your ear.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -488,7 +496,7 @@
     {
       "t": 7.5,
       "label": "Back and up",
-      "cue": "Bring the shoulder back toward the ear to complete the circle.",
+      "cue": "Circle back up toward your ear.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -533,7 +541,7 @@
     {
       "t": 8.25,
       "label": "Back and up",
-      "cue": "Bring the shoulder back toward the ear to complete the circle.",
+      "cue": "Circle back up toward your ear.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -577,8 +585,8 @@
     },
     {
       "t": 9,
-      "label": "Back and up",
-      "cue": "Bring the shoulder back toward the ear to complete the circle.",
+      "label": "Glide forward",
+      "cue": "Glide your left shoulder forward from your ear.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -611,7 +619,8 @@
       },
       "active_muscles": {
         "primary": [
-          "trapezius_upper_L"
+          "trapezius_upper_L",
+          "serratus_L"
         ],
         "secondary": [
           "deltoid_L"

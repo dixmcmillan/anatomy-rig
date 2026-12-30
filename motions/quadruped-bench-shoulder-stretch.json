@@ -32,11 +32,19 @@
     "secondary": ["deltoid_R", "serratus_L"]
   },
   "duration_s": 5.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on hands and knees beside a bench. Keep your left palm on the floor. Place your right hand wide on the bench with the elbow bent.",
+    "watch_for": [
+      "Both hands stay in place as your chest turns away from your right arm.",
+      "Your chest comes back between your hands."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Place the right hand outside the shoulder on a raised bench.",
+      "label": "Turn away",
+      "cue": "Turn your chest left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,
@@ -66,8 +74,8 @@
     },
     {
       "t": 1.4,
-      "label": "Turn away",
-      "cue": "Rotate the chest away from the bent arm to open the front of the shoulder.",
+      "label": "Hold",
+      "cue": "Keep your upper arm steady and breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 89,
@@ -101,8 +109,8 @@
     },
     {
       "t": 3.4,
-      "label": "Hold",
-      "cue": "Keep the upper arm steady and breathe.",
+      "label": "Return",
+      "cue": "Bring your chest back between your hands.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 89,
@@ -136,8 +144,8 @@
     },
     {
       "t": 5.2,
-      "label": "Reset",
-      "cue": "Bring the sternum back between the arms.",
+      "label": "Turn away",
+      "cue": "Turn your chest left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,
