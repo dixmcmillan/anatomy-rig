@@ -736,7 +736,7 @@ function anklePoints(ankle) {
     ["talus", "hindfoot", 110, 82, 22], ["calcaneus", "hindfoot", 115, 32, -39],
     ["navicular", "midfoot", 105, 53, 51], ["cuboid", "midfoot", 132, 42, 53],
     ["cuneiforms", "midfoot", 110, 52, 66],
-    ["metatarsals", "midfoot", 125, 47, 68], ["metatarsals", "forefoot", 108, 19, 134],
+    ["metatarsals", "midfoot", 125, 47, 68], ["metatarsals", "midfoot", 108, 19, 134],
   ];
   for (const [i, [x, base, tip]] of [[85, 144, 180], [108, 145, 182], [125, 142, 175], [139, 130, 161], [153, 124, 149]].entries()) {
     const group = i === 0 ? "hallux" : "toes";
@@ -763,6 +763,46 @@ function anklePoints(ankle) {
     };
   });
 }
+
+test("rolling over the ball of the foot leaves all five metatarsals rigid on the arch", async () => {
+  const viewer = await shoulderViewer();
+  const rig = viewer.currentRoot.skeleton;
+  for (const side of ["right", "left"]) {
+    await viewer.setAnkleCutaway({ side });
+    const mesh = viewer.cutaway.getObjectByName("metatarsals");
+    const { position } = mesh.geometry.attributes;
+    // The fixture starts with independent bones. Recreate the shared
+    // forefoot pivot for the little toe, the joint farthest behind it.
+    const suffix = side === "right" ? "_R" : "_L";
+    const ball = rig.getBoneByName("forefoot" + suffix);
+    const little = rig.getBoneByName("toe_5_01" + suffix);
+    ball.attach(little);
+    const toes = viewer.cutaway.getObjectByName("toes");
+    const joints = toes.geometry.attributes.skinIndex;
+    const littleIndex = rig.bones.indexOf(little);
+    for (const angle of [-27, 6]) {
+      ball.rotation.x = THREE.MathUtils.degToRad(angle);
+      viewer.currentRoot.updateMatrixWorld(true);
+      viewer.frameAnkle();
+      const rest = new THREE.Vector3(), posed = new THREE.Vector3();
+      let drift = 0;
+      for (let i = 0; i < position.count; i++) {
+        rest.fromBufferAttribute(position, i);
+        mesh.getVertexPosition(i, posed).applyMatrix4(mesh.matrixWorld);
+        drift = Math.max(drift, posed.distanceTo(rest));
+      }
+      assert.ok(drift < 1e-6, side + " metatarsals moved " + drift * 1000 + " mm");
+      // Making the shafts rigid without fitting the joint leaves an 8 mm gap.
+      let gap = Infinity;
+      for (let i = 0; i < joints.count; i++) {
+        if (joints.getX(i) !== littleIndex) continue;
+        toes.getVertexPosition(i, posed).applyMatrix4(toes.matrixWorld);
+        gap = Math.min(gap, distanceToSurface(posed, mesh));
+      }
+      assert.ok(gap > 0.0001 && gap < 0.003, side + " little toe gap " + gap * 1000 + " mm");
+    }
+  }
+});
 
 test("ankle isolation follows the picked heel and independent toe and foot turns on either side", async () => {
   const viewer = await shoulderViewer();

@@ -52,11 +52,13 @@ The labels and descriptions draw on [OpenStax lower limb bones](https://openstax
 | Talus, calcaneus | 3385, 3360 | Both follow `hindfoot` through ankle flexion and inversion. |
 | Navicular, cuboid | 3308, 3364 | Both follow `midfoot` through arch flexion and supination. |
 | Cuneiforms | 3377, 3370, 3373 | Medial, intermediate and lateral move together on `midfoot`. |
-| Metatarsals | 3351, 3353, 3355, 3357, 3359 | Bases on `midfoot`, heads on `forefoot`. |
+| Metatarsals | 3351, 3353, 3355, 3357, 3359 | Each bone moves rigidly with `midfoot` from base to head. |
 | Big toe | 3310, 3192 | Proximal and distal phalanges use `toe_1_01` and `toe_1_02`. |
 | Lesser toes | Proximal 3319, 3320, 3321, 3324. Middle 3300, 3301, 3302, 3305. Distal 3189, 3190, 3191, 3195. | Each toe has its own proximal segment. Its middle and distal phalanges share that toe’s second segment. |
 
-All surfaces use the displayed skeleton and inverse bind matrices, including roll, solved counter-rotation and toe edits. The four clips do not independently curl the toes. The step movements use the arch and forefoot controls. The rig places the forefoot pivot near the ball at 140 mm forward in bind coordinates. Applying its entire rotation at the metatarsal bases would pull them away from the tarsals. Instead the shaft weights shift smoothly from 78 mm to the respective head regions at 128, 124, 120, 116 and 112 mm. This can visibly bend the illustrated shafts when the heels are high. Real metatarsals do not flex this way.
+All surfaces use the displayed skeleton and inverse bind matrices, including roll, solved counter-rotation and toe edits. The four clips do not independently curl the toes. In a heel drop, follow the gold heel up and watch where the toes turn relative to the metatarsals. The metatarsals stay rigid with the arch. The toes inherit the rig's shared `forefoot` pivot, 140 mm forward in bind coordinates.
+
+The fit brings the three outer toe joints closer to that pivot while keeping the toe tips and metatarsal bases in place. This lengthens the outer metatarsals and shortens the corresponding toe bones in the illustration. The space at the little toe varies most during the heel drop. The fitted proportions are specific to this mannequin.
 
 The fit omits cartilage, sesamoids, separate fibular and subtalar motion, independent tarsal glides, muscles and connective tissues. The heel and talus have distinct shapes and colors but no independent joint here. The model does not solve bone contact. Edited poses beyond the reviewed clips may overlap.
 
@@ -73,7 +75,7 @@ blender --background --factory-startup --python-exit-code 1 \
   --python scripts/prepare_ankle.py -- /path/to/isa_BP3D_4.0_obj_99.zip
 ```
 
-The script levels the oblique source foot, registers the dome near the right ankle pivot (−115.3, 75.2, 12.8) mm in glTF space, crops the shank and fits each ray to the mannequin. It relieves overlapping facets with a smoothed correction, sampling the dome through the pilot arc and the midfoot through the arch turn. It welds and shades the surfaces and writes tenths of a millimeter. The viewer mirrors X and reverses winding for the left. The regional fit is independent of the knee. Two Blender 5.3.1 runs on macOS produced identical [atlas](../viewer/src/ankle-atlas.json) bytes. Normal builds use the checked-in data.
+The script levels the oblique source foot, registers the dome near the right ankle pivot (−115.3, 75.2, 12.8) mm in glTF space, crops the shank and fits each ray to the mannequin. It relieves overlapping facets with a smoothed correction, sampling the dome through the pilot arc, the midfoot through the arch turn and the base of each toe through the heel drop. It welds and shades the surfaces and writes tenths of a millimeter. The viewer mirrors X and reverses winding for the left. The regional fit is independent of the knee. Two Blender 5.3.1 runs on macOS produced identical [atlas](../viewer/src/ankle-atlas.json) bytes. Normal builds use the checked-in data.
 
 ## Embedding
 
@@ -90,7 +92,7 @@ await viewer.setAnkleCutaway(null);
 
 ## Checks and limits
 
-Run `make viewer-test` after building the clips. The [framing tests](../viewer/test/viewer_framing.test.mjs) sample the fitted dome, compare 19 landmarks against their own rig transforms on both sides, check live and baked poses through reverse seeks and exercise independent toe turns. [Discovery tests](../viewer/test/discovery.test.mjs) check the four entries.
+Run `make viewer-test` after building the clips. The [framing tests](../viewer/test/viewer_framing.test.mjs) sample the fitted dome, compare 19 landmarks against their own rig transforms on both sides, check live and baked poses through reverse seeks and exercise independent toe turns. A separate test holds the arch still, turns the forefoot in both directions and checks every metatarsal vertex and the gap at the little toe. It runs even without compiled clips. [Discovery tests](../viewer/test/discovery.test.mjs) check the four entries.
 
 A separate local Blender check used all 24 fps frames plus authored times on both sides in both modes, including both loop endpoints. Across **2,056 poses**, triangle overlap tests found no crossings between distinct bones or between bones and the local skinned shell. Minimum distances from the sampled vertices of the first bone to triangles of its neighbor were as follows.
 
@@ -102,20 +104,26 @@ A separate local Blender check used all 24 fps frames plus authored times on bot
 | Talus to navicular | 0.53 to 1.19 |
 | Calcaneus to cuboid | 0.44 to 2.10 |
 | Medial cuneiform to first metatarsal | 0.52 |
-| Fifth metatarsal to little toe | 0.69 |
+| Big toe to first metatarsal | 0.35 to 1.03 |
+| Second metatarsal to second toe | 0.54 to 0.90 |
+| Third metatarsal to third toe | 0.38 to 0.97 |
+| Fourth metatarsal to fourth toe | 0.36 to 1.60 |
+| Fifth metatarsal to little toe | 0.37 to 2.44 |
+
+Across these same poses, a local check of the built viewer measured each metatarsal between two fixed groups of vertices. Each group comprised the first or last 10% of vertices along the forward axis in the bind pose. The distance between group centers changed by less than **0.001 mm** from rest in all 10,280 samples.
 
 The lowest bone vertex stayed at least **8.1 mm** above the floor. In both heel drops the minimum bone vertex distance to the 140 mm step box was **8.6 mm**. The lowest point of the heel bone moved from 211.4 to 127.5 mm above the floor, behind the step edge. The forefoot pivot stayed within 0.9 mm of its starting fore-aft position. Bone spacing leaves room for the overlying sole. These samples measure this fitted illustration, without certifying skin contact or clearance between sampled frames.
 
 ## Loading and playback cost
 
-The production app keeps the ankle in one optional chunk, **559.04 kB minified, 207.14 kB gzip**. It contains 13,784 vertices and 27,382 triangles across ten skinned meshes. The library build keeps its own optional chunk at 209.04 kB gzip. No regional chunk loaded during ordinary playback of these clips. Opening the ankle fetched just that region once per fresh page. Switching sides, selecting structures and changing modes reused it.
+The production app keeps the ankle in one optional chunk, **558.96 kB minified, 206.94 kB gzip**. It contains 13,784 vertices and 27,382 triangles across ten skinned meshes. The library build keeps its own optional chunk at 208.80 kB gzip. No regional chunk loaded during ordinary playback of these clips. Opening the ankle fetched just that region once per fresh page. Switching sides, selecting structures and changing modes reused it.
 
 Local headless Chromium 153 on an Apple M3 Pro with Metal ran the production build at normal speed. Each viewport covered four clips, both sides and both View and Studio. Each run passed at least one loop boundary and advanced a full clip duration after 15 warmup frames. For comparison, each ordinary View clip contributed 100 frame intervals.
 
 | Viewport | Full anatomy loops | Mean frame rate, surface and anatomy | 95th percentile frame interval | First open across four fresh contexts |
 | --- | --- | --- | --- | --- |
-| 1440 × 960 | 16 | 60 fps | 16.7 to 16.8 ms | 92 to 132 ms |
-| 390 × 844 with touch | 16 | 60 fps | 16.7 to 16.8 ms | 68 to 82 ms |
+| 1440 × 960 | 16 | 60 fps | 16.7 to 16.8 ms | 83 to 91 ms |
+| 390 × 844 with touch | 16 | 60 fps | 16.7 to 16.8 ms | 64 to 81 ms |
 
 Intervals measure animation callbacks at a 60 Hz refresh limit. First open measures from click to the frame after the controls become available over localhost. These figures describe this Mac at pixel ratio 1. Mobile hardware and network costs remain unmeasured.
 

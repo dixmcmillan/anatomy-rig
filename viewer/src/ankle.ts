@@ -30,9 +30,9 @@ function segment(part: AnkleStructure, bone: Bone) {
   return "midfoot";
 }
 
-// One draw per selectable structure. The rig's forefoot pivot is near the
-// ball, well forward of the metatarsal bases. Keep the bases on the arch
-// and blend along the shafts so the heads travel with the toe joints.
+// One draw per selectable structure, with one rigid transform per bone.
+// The forefoot pivot turns the toes at the ball. The metatarsals travel
+// with the arch all the way to their heads.
 class Surface extends THREE.SkinnedMesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> {
   constructor(readonly part: AnkleStructure, mirror: boolean) {
     super(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({
@@ -42,19 +42,17 @@ class Surface extends THREE.SkinnedMesh<THREE.BufferGeometry, THREE.MeshStandard
     this.frustumCulled = false;
     const tint = new THREE.Color(colors[part]);
     const positions = [], indices = [], shades = [], weights = [];
-    for (const [index, bone] of groups[part].entries()) {
+    for (const bone of groups[part]) {
       const data = atlas[bone];
       const start = positions.length / 3;
-      // Atlas units are 0.1 mm. The outer metatarsal heads sit farther back.
-      const head = 1280 - index * 40;
+      // Atlas units are 0.1 mm.
       for (const i of data.indices) indices.push(start + i);
       for (let i = 0; i < data.ambient.length; i++) {
         const x = data.positions[3 * i], y = data.positions[3 * i + 1], z = data.positions[3 * i + 2];
         positions.push(x * (mirror ? -0.0001 : 0.0001), y * 0.0001, z * 0.0001);
         const light = data.ambient[i] / 100;
         shades.push(tint.r * light, tint.g * light, tint.b * light, 1 - smoothstep(y, 1720, 2350));
-        const w = part === "metatarsals" ? smoothstep(z, 780, head) : 0;
-        weights.push(1 - w, w, 0, 0);
+        weights.push(1, 0, 0, 0);
       }
     }
     this.geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
@@ -67,12 +65,11 @@ class Surface extends THREE.SkinnedMesh<THREE.BufferGeometry, THREE.MeshStandard
 
   bindFigure(rig: THREE.Skeleton, suffix: string) {
     const index = (name: string) => rig.bones.indexOf(rig.getBoneByName(name + suffix)!);
-    const forefoot = index("forefoot");
     const joints = this.geometry.attributes.skinIndex;
     let offset = 0;
     for (const bone of groups[this.part]) {
       const joint = index(segment(this.part, bone));
-      for (let i = 0; i < atlas[bone].ambient.length; i++) joints.setXYZW(offset++, joint, forefoot, 0, 0);
+      for (let i = 0; i < atlas[bone].ambient.length; i++) joints.setX(offset++, joint);
     }
     joints.needsUpdate = true;
     this.bind(rig, new THREE.Matrix4());

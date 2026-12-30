@@ -66,9 +66,19 @@ def register(point, name):
         tip = (184, 184, 176, 162, 150)[i]
         lateral += weight * (target + width * (x - axis) - lateral)
         up += weight * ((-58, -57, -58, -59, -58)[i] + 0.83 * (y + (46, 46, 48, 49, 51)[i]) - up)
-        if name == "met5":
-            up += (1.3 - 3.2 * ramp(y, -51, -40)) * ramp(z, 75, 96)
         front += weight * (tip - 12.8 + 0.94 * (z - end) - front)
+        # Fit the outer joints closer to the rig's shared ball pivot.
+        # Taper toward both the tarsals and the toe tips to keep them fixed.
+        joint = (134, 134, 128, 119, 114)[i]
+        along = front + PIVOT.z
+        fit = max(0, min((along - 78) / (joint - 78), (tip - along) / (tip - joint)))
+        front += fit * (0, 0, 4, 10, 16)[i]
+        up -= fit * (0, 0, 0.4, 1, 0.7)[i]
+        if i == 4:
+            # The little toe sits inside a narrower, lower part of the shell.
+            lateral += fit * (-2 - 0.25 * (lateral + 37))
+            if name == "met5":
+                up += (1.3 - 5.5 * ramp(y, -51, -40)) * ramp(z, 75, 96)
     return PIVOT + Vector((lateral, up, front))
 
 
@@ -93,6 +103,8 @@ def separate(parts):
     ankle = [Matrix.Rotation(math.radians(t), 3, "X") for t in range(-37, 49, 5)]
     arches = [Matrix.Rotation(math.radians(t), 3, "X") for t in (7, 14.79)]
     pivot = Vector((-115.3, 42, 68))
+    ball = Vector((-115.5, 20, 140))
+    rolls = [Matrix.Rotation(math.radians(t), 3, "X") for t in (-27, -18, -9, 6)]
     for _ in range(6):
         trees = {k: occluders(parts, [k]) for k in parts}
         for name, (mesh,) in parts.items():
@@ -128,6 +140,18 @@ def separate(parts):
                                 depth = 1.2 - (p - q).dot(normal)
                                 if depth > 0:
                                     move += arch.transposed() @ normal * (0.5 * depth)
+                if name.startswith("prox"):
+                    # Test the base of each toe against its rigid metatarsal
+                    # through the heel-drop arc in the midfoot frame.
+                    head = trees["met" + name[-1]]
+                    for roll in rolls:
+                        p = ball + roll @ (vertex.co - ball)
+                        q, normal, _, _ = head.find_nearest(p, 3)
+                        if q is None or (roll @ vertex.normal).dot(normal) > 0:
+                            continue
+                        depth = 0.9 - (p - q).dot(normal)
+                        if depth > 0 and depth * 0.6 > move.length:
+                            move = roll.transposed() @ normal * (depth * 0.6)
                 moves.append(move)
             smooth(mesh, moves)
             mesh.update()
