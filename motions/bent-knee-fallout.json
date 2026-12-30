@@ -50,25 +50,141 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 42.7,
-        "hip_flexion_R": 42.7,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 45.43,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "knee_flexion_L": 101,
-        "knee_flexion_R": 101,
-        "ankle_dorsiflexion_L": -32,
-        "ankle_dorsiflexion_R": -32,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.17,
         "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "shoulder_flexion_L": -18,
-        "shoulder_flexion_R": -18,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
         "elbow_flexion_L": 6,
         "elbow_flexion_R": 6,
         "forearm_pronation_L": 68,
         "forearm_pronation_R": 68,
-        "neck_flexion": -11,
-        "lumbar_flexion": -2,
-        "thoracic_flexion": 1
+        "neck_flexion": -12.4,
+        "tibial_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 0.66,
+      "label": "Open",
+      "cue": "Open the right knee without tipping the pelvis.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 45.05,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 11.25,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -12.4,
+        "tibial_external_rotation_R": -1.7,
+        "hip_external_rotation_R": 4.71,
+        "ankle_inversion_R": -8.8
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Open",
+      "cue": "Open the right knee without tipping the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 44.39,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 16.5,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -12.4,
+        "tibial_external_rotation_R": -2.16,
+        "hip_external_rotation_R": 9.58,
+        "ankle_inversion_R": -15.61
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 1.34,
+      "label": "Open",
+      "cue": "Open the right knee without tipping the pelvis.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 43.2,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 21.75,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.57,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -12.4,
+        "tibial_external_rotation_R": -2.6,
+        "hip_external_rotation_R": 14.75,
+        "ankle_inversion_R": -22.55
       },
       "active_muscles": {
         "primary": [
@@ -85,29 +201,146 @@
       "t": 2,
       "label": "Close",
       "cue": "Guide the knee back over the foot.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 42.7,
-        "hip_flexion_R": 38,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 41.78,
         "hip_abduction_L": 6,
         "hip_abduction_R": 27,
-        "knee_flexion_L": 101,
-        "knee_flexion_R": 101,
-        "ankle_dorsiflexion_L": -32,
-        "ankle_dorsiflexion_R": -31,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.6,
         "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "shoulder_flexion_L": -18,
-        "shoulder_flexion_R": -18,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
         "elbow_flexion_L": 6,
         "elbow_flexion_R": 6,
         "forearm_pronation_L": 68,
         "forearm_pronation_R": 68,
-        "neck_flexion": -11,
-        "lumbar_flexion": -2,
-        "thoracic_flexion": 1,
-        "hip_external_rotation_R": 23
+        "neck_flexion": -12.4,
+        "hip_external_rotation_R": 19.95,
+        "tibial_external_rotation_R": -2.74,
+        "ankle_inversion_R": -25
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 2.66,
+      "label": "Close",
+      "cue": "Guide the knee back over the foot.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 43.2,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 21.75,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.57,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -12.4,
+        "hip_external_rotation_R": 14.75,
+        "tibial_external_rotation_R": -2.6,
+        "ankle_inversion_R": -22.55
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Close",
+      "cue": "Guide the knee back over the foot.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 44.39,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 16.5,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.32,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -12.4,
+        "hip_external_rotation_R": 9.58,
+        "tibial_external_rotation_R": -2.16,
+        "ankle_inversion_R": -15.61
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 3.34,
+      "label": "Close",
+      "cue": "Guide the knee back over the foot.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 45.05,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 11.25,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.12,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -12.4,
+        "hip_external_rotation_R": 4.71,
+        "tibial_external_rotation_R": -1.7,
+        "ankle_inversion_R": -8.8
       },
       "active_muscles": {
         "primary": [
@@ -124,28 +357,27 @@
       "t": 4,
       "label": "Open",
       "cue": "Open the right knee without tipping the pelvis.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 42.7,
-        "hip_flexion_R": 42.7,
+        "hip_flexion_L": 45.17,
+        "hip_flexion_R": 45.43,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "knee_flexion_L": 101,
-        "knee_flexion_R": 101,
-        "ankle_dorsiflexion_L": -32,
-        "ankle_dorsiflexion_R": -32,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.17,
+        "ankle_dorsiflexion_R": -31.17,
         "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "shoulder_flexion_L": -18,
-        "shoulder_flexion_R": -18,
+        "shoulder_flexion_L": -16.9,
+        "shoulder_flexion_R": -16.9,
         "elbow_flexion_L": 6,
         "elbow_flexion_R": 6,
         "forearm_pronation_L": 68,
         "forearm_pronation_R": 68,
-        "neck_flexion": -11,
-        "lumbar_flexion": -2,
-        "thoracic_flexion": 1
+        "neck_flexion": -12.4,
+        "tibial_external_rotation_R": 0
       },
       "active_muscles": {
         "primary": [

@@ -9,8 +9,8 @@
     {
       "kind": "bench",
       "id": "bench",
-      "position_m": [0, -0.595, 0],
-      "size_m": [0.78, 0.46, 0.417]
+      "position_m": [0, -0.365, 0],
+      "size_m": [0.78, 0.46, 0.436]
     }
   ],
   "category": "strength",
@@ -52,8 +52,8 @@
         "hip_flexion_R": 90,
         "hip_abduction_L": 7,
         "hip_abduction_R": 7,
-        "knee_flexion_L": 93,
-        "knee_flexion_R": 93,
+        "knee_flexion_L": 94.25,
+        "knee_flexion_R": 94.25,
         "ankle_dorsiflexion_L": 4,
         "ankle_dorsiflexion_R": 4
       },
@@ -82,12 +82,14 @@
         "hip_flexion_R": 90,
         "hip_abduction_L": 7,
         "hip_abduction_R": 7,
-        "knee_flexion_L": 93,
-        "knee_flexion_R": 93,
+        "knee_flexion_L": 94.25,
+        "knee_flexion_R": 94.25,
         "ankle_dorsiflexion_L": 4,
         "ankle_dorsiflexion_R": 4,
         "thoracic_flexion": 24,
-        "thoracic_rotation_left": -28
+        "thoracic_rotation_left": -28,
+        "clavicle_protraction_L": 12,
+        "scapula_protraction_L": 18
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R", "abdominals"],
@@ -114,8 +116,8 @@
         "hip_flexion_R": 90,
         "hip_abduction_L": 7,
         "hip_abduction_R": 7,
-        "knee_flexion_L": 93,
-        "knee_flexion_R": 93,
+        "knee_flexion_L": 94.25,
+        "knee_flexion_R": 94.25,
         "ankle_dorsiflexion_L": 4,
         "ankle_dorsiflexion_R": 4
       },
@@ -144,12 +146,14 @@
         "hip_flexion_R": 90,
         "hip_abduction_L": 7,
         "hip_abduction_R": 7,
-        "knee_flexion_L": 93,
-        "knee_flexion_R": 93,
+        "knee_flexion_L": 94.25,
+        "knee_flexion_R": 94.25,
         "ankle_dorsiflexion_L": 4,
         "ankle_dorsiflexion_R": 4,
         "thoracic_flexion": 24,
-        "thoracic_rotation_left": 28
+        "thoracic_rotation_left": 28,
+        "clavicle_protraction_R": 12,
+        "scapula_protraction_R": 18
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R", "abdominals"],
@@ -176,8 +180,8 @@
         "hip_flexion_R": 90,
         "hip_abduction_L": 7,
         "hip_abduction_R": 7,
-        "knee_flexion_L": 93,
-        "knee_flexion_R": 93,
+        "knee_flexion_L": 94.25,
+        "knee_flexion_R": 94.25,
         "ankle_dorsiflexion_L": 4,
         "ankle_dorsiflexion_R": 4
       },

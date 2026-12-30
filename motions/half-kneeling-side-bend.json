@@ -4,8 +4,7 @@
   "description": "Bend right from a half-kneeling stance. Pause before coming upright.",
   "fps": 30,
   "loop": true,
-  "ground_contact": "none",
-  "floor_pins": ["foot_L", "shin_R"],
+  "ground_contact": "floor",
   "accessories": [
     {
       "kind": "dumbbell",
@@ -37,11 +36,11 @@
       "cue": "Bend right without turning.",
       "easing": "smooth",
       "dofs": {
-        "hip_flexion_L": 87,
+        "hip_flexion_L": 92.72,
         "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_L": -0.7,
         "hip_flexion_R": -4,
-        "knee_flexion_R": 96,
+        "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -48,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -52,7 +51,9 @@
         "elbow_flexion_L": 116,
         "elbow_flexion_R": 116,
         "hand_grip_L": 80,
-        "hand_grip_R": 80
+        "hand_grip_R": 80,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
@@ -65,11 +66,11 @@
       "cue": "Hips level.",
       "easing": "smooth",
       "dofs": {
-        "hip_flexion_L": 87,
+        "hip_flexion_L": 92.72,
         "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_L": -0.7,
         "hip_flexion_R": -4,
-        "knee_flexion_R": 96,
+        "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -48,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -81,7 +82,9 @@
         "elbow_flexion_R": 116,
         "hand_grip_L": 80,
         "hand_grip_R": 80,
-        "spine_lateral_flexion_left": -26
+        "spine_lateral_flexion_left": -26,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
@@ -94,11 +97,11 @@
       "cue": "Lift your ribs back over your hips.",
       "easing": "smooth",
       "dofs": {
-        "hip_flexion_L": 87,
+        "hip_flexion_L": 92.72,
         "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_L": -0.7,
         "hip_flexion_R": -4,
-        "knee_flexion_R": 96,
+        "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -48,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -110,7 +113,9 @@
         "elbow_flexion_R": 116,
         "hand_grip_L": 80,
         "hand_grip_R": 80,
-        "spine_lateral_flexion_left": -26
+        "spine_lateral_flexion_left": -26,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
@@ -123,11 +128,11 @@
       "cue": "Bend right without turning.",
       "easing": "smooth",
       "dofs": {
-        "hip_flexion_L": 87,
+        "hip_flexion_L": 92.72,
         "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_L": -0.7,
         "hip_flexion_R": -4,
-        "knee_flexion_R": 96,
+        "knee_flexion_R": 92,
         "ankle_dorsiflexion_R": -48,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -138,7 +143,9 @@
         "elbow_flexion_L": 116,
         "elbow_flexion_R": 116,
         "hand_grip_L": 80,
-        "hand_grip_R": 80
+        "hand_grip_R": 80,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
