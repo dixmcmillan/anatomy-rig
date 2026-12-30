@@ -4,6 +4,8 @@
 
 [Issue #222](https://github.com/dixmcmillan/anatomy-rig/issues/222) · [Two support repairs](support-follow-up.md) · [Remaining queue](#remaining-queue) · [Verification](#verification)
 
+**Follow-up** · [Load paths, foot support and matched poses after the repairs](hinge-support.md)
+
 ![Matched frames and live labels. The RDL begins with hamstrings, both kickstands are rising and the supported RDL is returning.](cue-timing-hinges.jpg)
 
 ## Timing and highlights

@@ -4,6 +4,8 @@ The two extra gaps in [the first support review](support-intent.md#other-candida
 
 [Issue #221](https://github.com/dixmcmillan/anatomy-rig/issues/221) · [Issue #222](https://github.com/dixmcmillan/anatomy-rig/issues/222) · [Baseline after #254 and #256](https://github.com/dixmcmillan/anatomy-rig/tree/bd8511a70332055e258541ac7296b3bd719acca6)
 
+**Follow-up** · [Load paths, foot support and matched poses after the repairs](hinge-support.md)
+
 ![Same pose times, cameras and detail views before and after. The ankle gap closes at rest and on the press. The feet land on reset and still lift in the curl.](support-follow-up.jpg)
 
 Times are seconds and distances are millimeters. Sides belong to the figure. Positive clearance means a gap, negative means penetration. Skin geometry can show contact and motion. It cannot establish pressure, effort or load transfer.

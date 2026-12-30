@@ -18,6 +18,26 @@ function equipment(entry, clip) {
   return viewer;
 }
 
+// For the hinge checks, keep the shaft or all five pieces of each dumbbell.
+// The viewer builds the accessories lazily on its first pose update.
+export function freeWeightReader(entry, clip) {
+  const v = equipment(entry, clip);
+  return () => {
+    v.updateProps();
+    v.propGroup.updateMatrixWorld(true);
+    if (entry.prop === "barbell") {
+      const width = v.getHandBasis("L").palmCenter.distanceTo(v.getHandBasis("R").palmCenter);
+      return [{ pieces: [v.barbellGroup.children[0]], hands: ["L", "R"], width }];
+    }
+    const { spec, objs } = v.accessoryBindings[0];
+    if (spec.kind !== "dumbbell") throw Error("Expected dumbbell in " + entry.id);
+    return objs.map((obj, i) => ({
+      pieces: obj.children,
+      hands: [i || spec.attach === "hand_R" ? "R" : "L"],
+    }));
+  };
+}
+
 const point = new Vector3();
 const inverse = new Matrix4(), bounds = new Box3();
 

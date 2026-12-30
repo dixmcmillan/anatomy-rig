@@ -58,7 +58,7 @@
         "elbow_flexion_R": 8,
         "hip_flexion_L": 12,
         "knee_flexion_L": 36,
-        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_L": 15,
         "knee_flexion_R": 6,
         "ankle_dorsiflexion_R": 6
       },
@@ -121,7 +121,7 @@
         "elbow_flexion_R": 8,
         "hip_flexion_L": 12,
         "knee_flexion_L": 36,
-        "ankle_dorsiflexion_L": 10,
+        "ankle_dorsiflexion_L": 15,
         "knee_flexion_R": 6,
         "ankle_dorsiflexion_R": 6
       },
