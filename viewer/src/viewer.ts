@@ -293,6 +293,7 @@ export class MovementViewer {
   private cutawaySide = { value: 0 };
   private cutawayFocus = { value: false };
   private showSpine = { value: false };
+  private showSpineMuscles = { value: false };
   private showAnkle = { value: false };
   private showKnee = { value: false };
   private showHip = { value: false };
@@ -730,6 +731,7 @@ export class MovementViewer {
       shader.uniforms.uCutawaySide = this.cutawaySide;
       shader.uniforms.uCutawayFocus = this.cutawayFocus;
       shader.uniforms.uShowSpine = this.showSpine;
+      shader.uniforms.uShowSpineMuscles = this.showSpineMuscles;
       shader.uniforms.uShowAnkle = this.showAnkle;
       shader.uniforms.uShowKnee = this.showKnee;
       shader.uniforms.uShowHip = this.showHip;
@@ -756,6 +758,7 @@ uniform float uCutawaySide;
 uniform bool uCutawayFocus;
 uniform bool uShowHip;
 uniform bool uShowSpine;
+uniform bool uShowSpineMuscles;
 uniform bool uShowAnkle;
 uniform bool uShowKnee;
 uniform bool uShowLat;
@@ -848,6 +851,8 @@ if (uShowSpine || uCutawaySide != 0.0) {
     // The arms can cross both the upper spine and the pelvis in profile.
     window = max(smoothstep(0.77, 0.866, p.y) * (1.0 - smoothstep(1.475, 1.545, p.y)),
                  smoothstep(0.155, 0.198, abs(vRestPos.x)));
+    // The thighs and heels project through the sacrum from behind.
+    if (uShowSpineMuscles) window = max(window, 0.92 * (1.0 - smoothstep(0.82, 0.86, p.y)));
   } else if (uShowAnkle) {
     window = smoothstep(0.015, 0.053, x) * (1.0 - smoothstep(0.164, 0.247, p.y));
   } else if (uShowKnee) {
@@ -2857,17 +2862,18 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public async setSpineCutaway(view: SpineView | null): Promise<void> {
     const request = ++this.cutawayRequest;
     if (!view) return this.closeCutaway();
-    const [{ SpineCutaway }, tissues] = await Promise.all([
+    const [{ SpineCutaway }, tissues, muscles] = await Promise.all([
       import("./spine.js"),
-      view.layer && view.layer !== "bones" ? import("./spine-tissues.js") : undefined,
+      view.layer === "discs" || view.layer === "ligaments" ? import("./spine-tissues.js") : undefined,
+      view.layer === "erectors" || view.layer === "multifidus" ? import("./spine-muscles.js") : undefined,
     ]);
     if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
     const next = this.cutaway?.region === "spine" ? this.cutaway : new SpineCutaway(this.currentRoot);
     const { layer, detail } = next;
-    next.show(view, tissues?.fitSpine);
+    next.show(view, tissues?.fitSpine, muscles?.fitMuscles);
     if (next !== this.cutaway) this.openCutaway(next);
     else if (next.layer !== layer || next.detail !== detail) this.frameCutaway();
-    this.cutawayFocus.value = !!view.focus || next.layer === "ligaments";
+    this.cutawayFocus.value = !!view.focus || next.layer === "ligaments" || next.muscleLayer;
     this.updateBodyShell();
   }
 
@@ -2899,6 +2905,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private updateBodyShell(): void {
     this.showSpine.value = this.cutaway?.region === "spine";
+    this.showSpineMuscles.value = this.cutaway?.region === "spine" && this.cutaway.muscleLayer;
     this.showAnkle.value = this.cutaway?.region === "ankle";
     // Looking up through the step should still show its edge. Leave the
     // user's prop visibility choice intact, including across draft reloads.
@@ -2991,7 +2998,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.targetCamPos = this.targetLookAt = null;
     const sole = this.cutaway.region === "ankle" && this.cutaway.layer === "fascia";
     const frontBand = this.cutaway.region === "spine" && this.cutaway.detail === "anterior";
-    this.controls.maxPolarAngle = sole ? Math.PI : frontBand ? Math.PI * 0.63 : this.cutawayMaxPolarAngle;
+    const dorsal = this.cutaway.region === "spine" && this.cutaway.muscleLayer;
+    this.controls.maxPolarAngle = sole || dorsal ? Math.PI : frontBand ? Math.PI * 0.63 : this.cutawayMaxPolarAngle;
     this.controls.minDistance = (this.cutaway.region === "ankle" || this.cutaway.region === "spine") && this.cutaway.layer !== "bones" ? 0.12 : 0.22;
     this.cutawayTarget = this.cutaway.center.clone();
     this.controls.target.copy(this.cutawayTarget);

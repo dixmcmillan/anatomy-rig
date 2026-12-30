@@ -16,6 +16,7 @@ for (const id of [
     const entry = entries.find(m => m.id === id);
     const rows = reviewedSupports(id, entry.duration_s);
     const keys = new Map();
+    let previousFoot;
     const phase = t => entry.phases.find(p => p.t === t);
     await measureSupports(entry, rows, (t, skin, scene) => {
       const bone = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
@@ -27,8 +28,15 @@ for (const id of [
       }
       if (id === "lumbar-roll-up") {
         assert.ok(Math.abs(skin.groups.trunk.low) < 0.004, "back at " + t);
-        if (t >= 1.4 && t <= 2)
-          for (const side of ["L", "R"]) assert.ok(skin.groups["foot_" + side].low > 0.28, "curl at " + t);
+        assert.ok(Math.abs(skin.groups.head.low) < 0.002, "head at " + t);
+        const foot = skin.groups.foot_L.low;
+        assert.ok(Math.abs(foot - skin.groups.foot_R.low) < 0.001, "feet together at " + t);
+        if (previousFoot !== undefined) {
+          const step = foot - previousFoot;
+          assert.ok(t <= 1.4 ? step >= -0.0001 : step <= 0.0001, "smooth lift and return at " + t);
+        }
+        if (t >= 1.4 && t <= 2) assert.ok(foot > 0.28, "curl at " + t);
+        previousFoot = foot;
       }
       if (id === "hip-flexion-twist-bridge")
         assert.ok(Math.abs(skin.groups.trunk.low) < 0.006, "back at " + t);
@@ -81,7 +89,10 @@ for (const id of [
       assert.ok(phase(0).active_muscles.primary.includes("gluteus_maximus_L"));
       assert.deepEqual(entry.phases.map(p => p.label), ["Press and extend", "Hold", "Return", "Press and extend"]);
     } else if (id === "lumbar-roll-up") {
-      assert.ok(keys.get(1.4).pelvis.y > keys.get(0).pelvis.y + 0.06);
+      for (const t of [1.4, 2]) {
+        const lift = keys.get(t).pelvis.y - keys.get(0).pelvis.y;
+        assert.ok(lift > 0.015 && lift < 0.025, "small pelvic lift at " + t);
+      }
       assert.ok(keys.get(1.4).right.z < keys.get(0).right.z - 0.2);
       assert.deepEqual(entry.phases.map(p => p.label), ["Curl", "Hold", "Lower", "Curl"]);
     } else {
