@@ -86,7 +86,7 @@
         "shoulder_flexion_L": 25,
         "shoulder_flexion_R": 21,
         "shoulder_abduction_L": 7,
-        "shoulder_abduction_R": 1,
+        "shoulder_abduction_R": 5.3,
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 71,
         "hand_grip_R": 73
@@ -111,7 +111,7 @@
         "shoulder_flexion_L": 25,
         "shoulder_flexion_R": 21,
         "shoulder_abduction_L": 7,
-        "shoulder_abduction_R": 1,
+        "shoulder_abduction_R": 5.3,
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 71,
         "hand_grip_R": 73
