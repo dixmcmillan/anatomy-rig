@@ -45,10 +45,12 @@
         "ankle_dorsiflexion_R": -45,
         "forefoot_dorsiflexion_R": -28,
         "toe_curl_R": 20,
-        "shoulder_flexion_L": 48,
-        "shoulder_flexion_R": 48,
-        "elbow_flexion_L": 20,
-        "elbow_flexion_R": 20
+        "shoulder_flexion_L": 45.05,
+        "shoulder_flexion_R": 45.05,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "forearm_pronation_L": 61,
+        "forearm_pronation_R": 61
       },
       "active_muscles": {
         "primary": ["tibialis_anterior_R"],
@@ -66,14 +68,16 @@
         "knee_flexion_L": 39,
         "ankle_dorsiflexion_L": 21,
         "hip_flexion_R": -9,
-        "knee_flexion_R": 18,
+        "knee_flexion_R": 18.4,
         "ankle_dorsiflexion_R": -50,
         "forefoot_dorsiflexion_R": -28,
         "toe_curl_R": 20,
-        "shoulder_flexion_L": 48,
-        "shoulder_flexion_R": 48,
-        "elbow_flexion_L": 20,
-        "elbow_flexion_R": 20
+        "shoulder_flexion_L": 41.67,
+        "shoulder_flexion_R": 41.67,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "forearm_pronation_L": 65.5,
+        "forearm_pronation_R": 65.5
       },
       "active_muscles": {
         "primary": ["tibialis_anterior_R"],
@@ -91,14 +95,16 @@
         "knee_flexion_L": 39,
         "ankle_dorsiflexion_L": 21,
         "hip_flexion_R": -9,
-        "knee_flexion_R": 18,
+        "knee_flexion_R": 18.4,
         "ankle_dorsiflexion_R": -50,
         "forefoot_dorsiflexion_R": -28,
         "toe_curl_R": 20,
-        "shoulder_flexion_L": 48,
-        "shoulder_flexion_R": 48,
-        "elbow_flexion_L": 20,
-        "elbow_flexion_R": 20
+        "shoulder_flexion_L": 41.67,
+        "shoulder_flexion_R": 41.67,
+        "elbow_flexion_L": 22,
+        "elbow_flexion_R": 22,
+        "forearm_pronation_L": 65.5,
+        "forearm_pronation_R": 65.5
       },
       "active_muscles": {
         "primary": ["tibialis_anterior_R"],
@@ -120,10 +126,12 @@
         "ankle_dorsiflexion_R": -45,
         "forefoot_dorsiflexion_R": -28,
         "toe_curl_R": 20,
-        "shoulder_flexion_L": 48,
-        "shoulder_flexion_R": 48,
-        "elbow_flexion_L": 20,
-        "elbow_flexion_R": 20
+        "shoulder_flexion_L": 45.05,
+        "shoulder_flexion_R": 45.05,
+        "elbow_flexion_L": 12,
+        "elbow_flexion_R": 12,
+        "forearm_pronation_L": 61,
+        "forearm_pronation_R": 61
       },
       "active_muscles": {
         "primary": ["tibialis_anterior_R"],
