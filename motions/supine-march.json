@@ -50,25 +50,23 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 42.7,
-        "hip_flexion_R": 42.7,
+        "hip_flexion_L": 45.33,
+        "hip_flexion_R": 45.33,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "knee_flexion_L": 101,
-        "knee_flexion_R": 101,
-        "ankle_dorsiflexion_L": -32,
-        "ankle_dorsiflexion_R": -32,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.33,
+        "ankle_dorsiflexion_R": -31.33,
         "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "shoulder_flexion_L": -18,
-        "shoulder_flexion_R": -18,
+        "shoulder_flexion_L": -16.72,
+        "shoulder_flexion_R": -16.72,
         "elbow_flexion_L": 6,
         "elbow_flexion_R": 6,
         "forearm_pronation_L": 68,
         "forearm_pronation_R": 68,
-        "neck_flexion": -11,
-        "lumbar_flexion": -2,
-        "thoracic_flexion": 1
+        "neck_flexion": -11.85
       },
       "active_muscles": {
         "primary": [
@@ -87,14 +85,14 @@
       "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 42.7,
+        "pelvis_anterior_tilt": -89.02,
+        "hip_flexion_L": 45.33,
         "hip_flexion_R": 89,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "knee_flexion_L": 101,
+        "knee_flexion_L": 103.9,
         "knee_flexion_R": 91,
-        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_L": -30.47,
         "ankle_dorsiflexion_R": -9,
         "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
@@ -104,9 +102,8 @@
         "elbow_flexion_R": 6,
         "forearm_pronation_L": 68,
         "forearm_pronation_R": 68,
-        "neck_flexion": -11,
-        "lumbar_flexion": -2,
-        "thoracic_flexion": 1
+        "neck_flexion": -11.85,
+        "lumbar_flexion": -1.9
       },
       "active_muscles": {
         "primary": [
@@ -125,14 +122,14 @@
       "cue": "Lower without shifting your left knee.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 42.7,
+        "pelvis_anterior_tilt": -89.02,
+        "hip_flexion_L": 45.33,
         "hip_flexion_R": 89,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "knee_flexion_L": 101,
+        "knee_flexion_L": 103.9,
         "knee_flexion_R": 91,
-        "ankle_dorsiflexion_L": -32,
+        "ankle_dorsiflexion_L": -30.47,
         "ankle_dorsiflexion_R": -9,
         "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
@@ -142,9 +139,8 @@
         "elbow_flexion_R": 6,
         "forearm_pronation_L": 68,
         "forearm_pronation_R": 68,
-        "neck_flexion": -11,
-        "lumbar_flexion": -2,
-        "thoracic_flexion": 1
+        "neck_flexion": -11.85,
+        "lumbar_flexion": -1.9
       },
       "active_muscles": {
         "primary": [
@@ -164,25 +160,23 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 42.7,
-        "hip_flexion_R": 42.7,
+        "hip_flexion_L": 45.33,
+        "hip_flexion_R": 45.33,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "knee_flexion_L": 101,
-        "knee_flexion_R": 101,
-        "ankle_dorsiflexion_L": -32,
-        "ankle_dorsiflexion_R": -32,
+        "knee_flexion_L": 104,
+        "knee_flexion_R": 104,
+        "ankle_dorsiflexion_L": -31.33,
+        "ankle_dorsiflexion_R": -31.33,
         "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "shoulder_flexion_L": -18,
-        "shoulder_flexion_R": -18,
+        "shoulder_flexion_L": -16.72,
+        "shoulder_flexion_R": -16.72,
         "elbow_flexion_L": 6,
         "elbow_flexion_R": 6,
         "forearm_pronation_L": 68,
         "forearm_pronation_R": 68,
-        "neck_flexion": -11,
-        "lumbar_flexion": -2,
-        "thoracic_flexion": 1
+        "neck_flexion": -11.85
       },
       "active_muscles": {
         "primary": [

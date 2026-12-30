@@ -31,7 +31,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "neck_flexion": -11.85,
         "shoulder_flexion_L": 142,
         "shoulder_flexion_R": 142,
         "shoulder_abduction_L": 5,
@@ -40,14 +40,14 @@
         "elbow_flexion_R": 65,
         "forearm_pronation_L": 70,
         "forearm_pronation_R": 70,
-        "hip_flexion_L": 48,
-        "hip_flexion_R": 48,
+        "hip_flexion_L": 45.33,
+        "hip_flexion_R": 45.33,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 104,
         "knee_flexion_R": 104,
-        "ankle_dorsiflexion_L": -34,
-        "ankle_dorsiflexion_R": -34
+        "ankle_dorsiflexion_L": -31.33,
+        "ankle_dorsiflexion_R": -31.33
       },
       "active_muscles": {
         "primary": ["abdominals", "quadriceps_R"],
@@ -60,8 +60,8 @@
       "cue": "Lower your right foot.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "pelvis_anterior_tilt": -89.02,
+        "neck_flexion": -11.85,
         "shoulder_flexion_L": 142,
         "shoulder_flexion_R": 142,
         "shoulder_abduction_L": 5,
@@ -70,13 +70,14 @@
         "elbow_flexion_R": 65,
         "forearm_pronation_L": 70,
         "forearm_pronation_R": 70,
-        "hip_flexion_L": 48,
+        "hip_flexion_L": 45.33,
         "hip_flexion_R": 93,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "knee_flexion_L": 104,
+        "knee_flexion_L": 103.9,
         "knee_flexion_R": 89,
-        "ankle_dorsiflexion_L": -34
+        "ankle_dorsiflexion_L": -30.47,
+        "lumbar_flexion": -1.9
       },
       "active_muscles": {
         "primary": ["abdominals", "quadriceps_R"],
@@ -91,7 +92,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "neck_flexion": -11.85,
         "shoulder_flexion_L": 142,
         "shoulder_flexion_R": 142,
         "shoulder_abduction_L": 5,
@@ -100,14 +101,14 @@
         "elbow_flexion_R": 65,
         "forearm_pronation_L": 70,
         "forearm_pronation_R": 70,
-        "hip_flexion_L": 48,
-        "hip_flexion_R": 48,
+        "hip_flexion_L": 45.33,
+        "hip_flexion_R": 45.33,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 104,
         "knee_flexion_R": 104,
-        "ankle_dorsiflexion_L": -34,
-        "ankle_dorsiflexion_R": -34
+        "ankle_dorsiflexion_L": -31.33,
+        "ankle_dorsiflexion_R": -31.33
       },
       "active_muscles": {
         "primary": ["abdominals", "quadriceps_L"],
@@ -121,8 +122,8 @@
       "cue": "Lower your left foot.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "pelvis_anterior_tilt": -89.02,
+        "neck_flexion": -11.85,
         "shoulder_flexion_L": 142,
         "shoulder_flexion_R": 142,
         "shoulder_abduction_L": 5,
@@ -132,12 +133,13 @@
         "forearm_pronation_L": 70,
         "forearm_pronation_R": 70,
         "hip_flexion_L": 93,
-        "hip_flexion_R": 48,
+        "hip_flexion_R": 45.33,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 89,
-        "knee_flexion_R": 104,
-        "ankle_dorsiflexion_R": -34
+        "knee_flexion_R": 103.9,
+        "ankle_dorsiflexion_R": -30.47,
+        "lumbar_flexion": -1.9
       },
       "active_muscles": {
         "primary": ["abdominals", "quadriceps_L"],
@@ -151,7 +153,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "neck_flexion": -11.85,
         "shoulder_flexion_L": 142,
         "shoulder_flexion_R": 142,
         "shoulder_abduction_L": 5,
@@ -160,14 +162,14 @@
         "elbow_flexion_R": 65,
         "forearm_pronation_L": 70,
         "forearm_pronation_R": 70,
-        "hip_flexion_L": 48,
-        "hip_flexion_R": 48,
+        "hip_flexion_L": 45.33,
+        "hip_flexion_R": 45.33,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 104,
         "knee_flexion_R": 104,
-        "ankle_dorsiflexion_L": -34,
-        "ankle_dorsiflexion_R": -34
+        "ankle_dorsiflexion_L": -31.33,
+        "ankle_dorsiflexion_R": -31.33
       },
       "active_muscles": {
         "primary": ["abdominals", "quadriceps_R"],
