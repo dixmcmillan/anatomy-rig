@@ -5,6 +5,7 @@
 *.glb filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
 
-# Rebuilt from the published mesh archive by scripts/prepare_shoulder.py and scripts/prepare_hip.py
+# Regional atlases rebuilt from the published mesh archive with scripts/prepare_*.py
 viewer/src/shoulder-atlas.json linguist-generated=true
 viewer/src/hip-atlas.json linguist-generated=true
+viewer/src/knee-atlas.json linguist-generated=true

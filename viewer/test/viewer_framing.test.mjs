@@ -27,6 +27,7 @@ function makeViewer(entry, gltf) {
     cutawayFocus: { value: false },
     showLat: { value: false },
     showHip: { value: false },
+    showKnee: { value: false },
     playing: false,
     showProps: true,
     propGroup: new THREE.Group(),
@@ -495,6 +496,43 @@ test("switching hip and shoulder preserves the original orbit, playhead and inde
   assert.equal(viewer.cutaway, null);
 });
 
+test("knee picking, isolation and joint switches preserve time and restore the orbit", async () => {
+  const viewer = await shoulderViewer();
+  viewer.seek(0.75);
+  viewer.restoreCameraView({ preset: null, target: [0, 0.8, 0], position: [-1, 1, 2] });
+  const before = cameraState(viewer);
+  for (const side of ["left", "right"]) {
+    await viewer.setKneeCutaway({ side });
+    const knee = viewer.cutaway;
+    assert.ok(viewer.showKnee.value && !viewer.showHip.value && !viewer.showLat.value);
+    assert.deepEqual(viewer.getKneeAngles(), { bend: 0, thigh: 0, shin: 0 });
+    const ray = new THREE.Raycaster(new THREE.Vector3(knee.sign * 0.1153, 0.48, 0.25), new THREE.Vector3(0, 0, -1));
+    assert.equal(knee.pick(ray), "patella");
+    const close = cameraState(viewer);
+    await viewer.setKneeCutaway({ side, focus: "groove" });
+    assert.equal(knee.pick(ray), "groove", "pick through the transparent patella");
+    await viewer.setKneeCutaway({ side, focus: "patella" });
+    assert.equal(knee.getObjectByName("femur").material.depthWrite, false);
+    assert.equal(knee.getObjectByName("patella").material.depthWrite, true);
+    assert.deepEqual(cameraState(viewer), close);
+    viewer.restoreCameraView({ preset: null, target: [0, 1, 0], position: [0, 1, 2] });
+    viewer.frameKnee();
+    assert.deepEqual(cameraState(viewer), close);
+  }
+  await viewer.setHipCutaway({ side: "left", layer: "deep" });
+  assert.ok(viewer.showHip.value && !viewer.showKnee.value);
+  assert.equal(viewer.getKneeAngles(), null);
+  assert.ok(viewer.cutaway.getObjectByName("piriformis").visible);
+  const stale = viewer.setKneeCutaway({ side: "right" });
+  await viewer.setShoulderCutaway({ side: "left", layer: "muscles", showLat: true });
+  await stale;
+  assert.ok(viewer.showLat.value && !viewer.showKnee.value);
+  await viewer.setShoulderCutaway(null);
+  assert.equal(viewer.action.time, 0.75);
+  assert.ok(viewer.action.paused);
+  assert.ok(cameraState(viewer).every((v, i) => Math.abs(v - before[i]) < 1e-8));
+});
+
 // Bind-space samples on the actual atlas footprints, in mm. Use landmarks
 // independent of the skin weights so a change to the weights can fail here.
 const footprints = {
@@ -518,6 +556,72 @@ function distanceToSurface(point, { geometry }) {
     distance = Math.min(distance, triangle.closestPointToPoint(point, nearest).distanceTo(point));
   }
   return distance;
+}
+
+for (const [id, times] of Object.entries({
+  "forward-step-down": [0, 1.5, 3, 4, 0],
+  "long-arc-knee-extension": [0, 1, 2, 4.5, 0],
+  "bodyweight-squat": [0, 1.1, 1.85, 3.5, 0],
+})) {
+  test(id + " tracks the patella against the distal femur on both sides in View and Studio", {
+    skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+  }, async () => {
+    const viewer = await loadEquipmentMotion(id);
+    const schema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+    const { arc_ratio, pitch_ratio } = schema.biomechanics.patellar_glide;
+    const baked = new Map();
+    for (const live of [false, true]) {
+      if (live) {
+        const draft = JSON.parse(fs.readFileSync(new URL("../motions/" + id + ".json", assets)));
+        const base = fs.readFileSync(new URL("base-figure.glb", assets));
+        viewer.rigSchema = schema;
+        viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+        await viewer.loadMotionDraft(draft);
+      }
+      const rig = viewer.currentRoot.getObjectByName("AnatomyFigure").skeleton;
+      for (const side of live ? ["left", "right"] : ["right", "left"]) {
+        await viewer.setKneeCutaway({ side });
+        const suffix = side === "left" ? "_L" : "_R";
+        const knee = viewer.cutaway;
+        const femur = knee.getObjectByName("femur");
+        const patella = knee.getObjectByName("patella");
+        const joint = new THREE.Vector3(knee.sign * 0.1153, 0.4739, 0.0128);
+        for (const t of times) {
+          viewer.seek(t);
+          const where = [id, live, side, t].join(" ");
+          // All four rigid surfaces share the same shell fit. Check complete
+          // rotations (including axial roll) and translations after removing it.
+          for (const [part, name] of Object.entries({ femur: "thigh_twist", patella: "patella", tibia: "shin", fibula: "shin" })) {
+            const bone = rig.getBoneByName(name + suffix);
+            const delta = bone.matrixWorld.clone().multiply(rig.boneInverses[rig.bones.indexOf(bone)]);
+            const actual = knee.matrixWorld.clone().invert().multiply(knee.getObjectByName(part).matrixWorld);
+            assert.ok(actual.elements.every((v, i) => Math.abs(v - delta.elements[i]) < 1e-6), where + part);
+          }
+          const relative = femur.matrixWorld.clone().invert().multiply(patella.matrixWorld);
+          const bend = THREE.MathUtils.degToRad(viewer.getKneeAngles().bend);
+          const pitch = new THREE.Vector3().setFromMatrixColumn(relative, 1).angleTo(THREE.Object3D.DEFAULT_UP);
+          assert.ok(Math.abs(pitch - bend * pitch_ratio) < 0.0001, where);
+          const offset = new THREE.Vector3(0, 0.008, 0.0464);
+          const head = offset.clone().add(joint).applyMatrix4(relative).sub(joint);
+          offset.applyAxisAngle(new THREE.Vector3(1, 0, 0), bend * arc_ratio);
+          assert.ok(Math.hypot(head.y - offset.y, head.z - offset.z) < 0.00002, where);
+          if (live) assert.ok(head.distanceTo(baked.get(side + t)) < 0.00005, where);
+          else baked.set(side + t, head);
+
+          // Sample the fitted surface as well as the rig marker. A mesh can
+          // follow the correct path and still be visibly detached.
+          let gap = Infinity;
+          const point = new THREE.Vector3();
+          const positions = patella.geometry.attributes.position;
+          for (let i = 0; i < positions.count; i += 12) {
+            point.fromBufferAttribute(positions, i).applyMatrix4(relative);
+            gap = Math.min(gap, distanceToSurface(point, femur));
+          }
+          assert.ok(gap > 0.0005 && gap < 0.007, where + " gap " + gap);
+        }
+      }
+    }
+  });
 }
 
 function hipFootprints(hip) {

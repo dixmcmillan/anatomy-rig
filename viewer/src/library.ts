@@ -15,6 +15,7 @@ const featureHints: Record<Feature, string> = {
   guides: "Choose a movement to trace a point. Try Pull-Up to switch between the blade tip and elbow.",
   anatomy: "Open any movement to inspect either shoulder.",
   hip: "Inspect either hip during a hip CAR or a bodyweight squat.",
+  knee: "Follow the kneecap with the foot supported or free. Try the step down and seated extension.",
   learn: "Choose a movement to open its step-by-step lesson in View.",
   pair: "Choose a movement to compare two different exercises in View.",
   variation: "Choose a reach to compare it with an illustrated change in trunk position.",
