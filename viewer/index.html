@@ -241,6 +241,7 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
                 </svg>
+                <button id="open-spine" type="button" aria-controls="anatomy-tools" hidden>Spine anatomy</button>
                 <button id="open-ankle" type="button" aria-controls="anatomy-tools" hidden>Ankle anatomy</button>
                 <button id="open-knee" type="button" aria-controls="anatomy-tools" hidden>Knee anatomy</button>
                 <button id="open-hip" type="button" aria-controls="anatomy-tools" hidden>Hip<span> anatomy</span></button>
@@ -281,10 +282,15 @@
             </div>
             <div id="anatomy-tools" role="group" aria-label="Shoulder anatomy" hidden>
               <div class="anatomy-bar">
-                <select id="anatomy-side" aria-label="Joint and side"></select>
+                <select id="anatomy-side" aria-label="Region and side"></select>
                 <div id="hip-angles" hidden>
                   <span title="Pelvis relative to upright">Pelvis tilt <b></b></span>
                   <span title="Thigh direction relative to the pelvis">Thigh to pelvis <b></b></span>
+                </div>
+                <div id="spine-angles" hidden>
+                  <span title="Pelvis from upright. Positive tips forward, negative tips back">Pelvis <b></b></span>
+                  <span title="Lower back relative to pelvis. Positive flexes, negative extends">Lumbar <b></b></span>
+                  <span title="Upper back relative to lower back. Positive flexes, negative extends">Thoracic <b></b></span>
                 </div>
                 <div id="ankle-angles" hidden>
                   <span title="Hindfoot relative to shin. Positive toward the shin, negative pointing away">Ankle <b></b></span>

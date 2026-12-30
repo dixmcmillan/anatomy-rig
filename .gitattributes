@@ -10,3 +10,4 @@ viewer/src/shoulder-atlas.json linguist-generated=true
 viewer/src/hip-atlas.json linguist-generated=true
 viewer/src/knee-atlas.json linguist-generated=true
 viewer/src/ankle-atlas.json linguist-generated=true
+viewer/src/spine-atlas.json linguist-generated=true

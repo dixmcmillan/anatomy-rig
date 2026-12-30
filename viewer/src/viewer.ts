@@ -1,6 +1,7 @@
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
 import { buildControl, buildsFor, type FigureBuild } from "./figure-build.js";
+import type { SpineCutaway, SpineStructure, SpineView } from "./spine.js";
 import type { AnkleCutaway, AnkleStructure, AnkleView } from "./ankle.js";
 import type { KneeCutaway, KneeStructure, KneeView } from "./knee.js";
 import type { HipCutaway, HipStructure, HipView } from "./hip.js";
@@ -284,13 +285,14 @@ export class MovementViewer {
     timeAt: (time: number) => number;
     lines?: [ComparisonLines, ComparisonLines];
   } | null = null;
-  private cutaway: ShoulderCutaway | HipCutaway | KneeCutaway | AnkleCutaway | null = null;
+  private cutaway: ShoulderCutaway | HipCutaway | KneeCutaway | AnkleCutaway | SpineCutaway | null = null;
   private guides: MotionGuides | null = null;
   private guideLayers: MotionGuideLayers | null = null;
   private readonly guidePoint = { value: new THREE.Vector3() };
   private cutawayRequest = 0;
   private cutawaySide = { value: 0 };
   private cutawayFocus = { value: false };
+  private showSpine = { value: false };
   private showAnkle = { value: false };
   private showKnee = { value: false };
   private showHip = { value: false };
@@ -727,6 +729,7 @@ export class MovementViewer {
       shader.uniforms.uShirt = this.surface.shirt;
       shader.uniforms.uCutawaySide = this.cutawaySide;
       shader.uniforms.uCutawayFocus = this.cutawayFocus;
+      shader.uniforms.uShowSpine = this.showSpine;
       shader.uniforms.uShowAnkle = this.showAnkle;
       shader.uniforms.uShowKnee = this.showKnee;
       shader.uniforms.uShowHip = this.showHip;
@@ -752,6 +755,7 @@ export class MovementViewer {
 uniform float uCutawaySide;
 uniform bool uCutawayFocus;
 uniform bool uShowHip;
+uniform bool uShowSpine;
 uniform bool uShowAnkle;
 uniform bool uShowKnee;
 uniform bool uShowLat;
@@ -835,12 +839,16 @@ vec3 sampleMuscleStrength(vec2 uv) {
           "#include <color_fragment>",
           `#include <color_fragment>
 float musclePrim = 0.0, muscleSec = 0.0;
-if (uCutawaySide != 0.0) {
+if (uShowSpine || uCutawaySide != 0.0) {
   // Anchor the opening to the same patch of skin through a turn.
   float x = vRestPos.x * uCutawaySide;
   vec2 p = vec2(x, vRestPos.y);
   float window;
-  if (uShowAnkle) {
+  if (uShowSpine) {
+    // The arms can cross both the upper spine and the pelvis in profile.
+    window = max(smoothstep(0.77, 0.866, p.y) * (1.0 - smoothstep(1.475, 1.545, p.y)),
+                 smoothstep(0.155, 0.198, abs(vRestPos.x)));
+  } else if (uShowAnkle) {
     window = smoothstep(0.015, 0.053, x) * (1.0 - smoothstep(0.164, 0.247, p.y));
   } else if (uShowKnee) {
     window = smoothstep(0.012, 0.048, x) * (1.0 - smoothstep(0.086, 0.162, abs(p.y - 0.474)));
@@ -866,13 +874,15 @@ if (uCutawaySide != 0.0) {
     float fold = (1.0 - smoothstep(0.012, 0.044, abs(x))) * smoothstep(0.82, 0.89, p.y)
                * (1.0 - smoothstep(-0.065, -0.012, vRestPos.z));
     float lining = uShowHip ? 1.0 - fold : 1.0 - smoothstep(0.14, 0.18, x);
+    // Look through the arms while retaining the wall of the torso.
+    if (uShowSpine) lining = 1.0 - smoothstep(0.12, 0.165, abs(vRestPos.x));
     // The inner skin of a nearer toe would hide the bones of its neighbors.
     if (uShowAnkle) lining = 1.0 - 0.94 * smoothstep(0.077, 0.108, vRestPos.z);
     // At deep bends the inner face of the crease can fold across the shaft.
     if (uShowKnee) lining = 1.0 - window * smoothstep(0.124, 0.145, x);
     diffuseColor.a = (uCutawayFocus ? 0.2 : 1.0) * lining;
   #else
-    diffuseColor.a *= 1.0 - window * (0.93 - (uShowHip || uShowKnee || uShowAnkle ? 0.12 : 0.26) * rim);
+    diffuseColor.a *= 1.0 - window * (0.93 - (uShowSpine || uShowHip || uShowKnee || uShowAnkle ? 0.12 : 0.26) * rim);
   #endif
 } else {
   // Preserve the surface around the live landmark as the rest fades away.
@@ -1081,6 +1091,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       return this.currentMotion ?? entry;
     }
 
+    // Returning from Studio to inspect the same anatomy should keep the
+    // displayed moment, even when the edited draft has a longer duration.
+    const inspectionTime = this.cutaway && options.preserveCamera && this.draftMotion?.id === motionId
+      ? Math.min(this.draftTime, entry.duration_s) : 0;
     this.solver = null;
     this.draftMotion = null;
     this.draftAnchors = null;
@@ -1105,6 +1119,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.refreshMotionGuides();
     this.prepareExaminer();
     this.prepareSledTrack();
+    if (this.action) this.action.time = inspectionTime;
     if (this.mixer) {
       this.mixer.update(0);
     }
@@ -2838,6 +2853,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.updateBodyShell();
   }
 
+  /** Inspect the midline at the current playhead. Pass null to restore the surface. */
+  public async setSpineCutaway(view: SpineView | null): Promise<void> {
+    const request = ++this.cutawayRequest;
+    if (!view) return this.closeCutaway();
+    const { SpineCutaway } = await import("./spine.js");
+    if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
+    const next = this.cutaway?.region === "spine" ? this.cutaway : new SpineCutaway(this.currentRoot);
+    next.show(view);
+    if (next !== this.cutaway) this.openCutaway(next);
+    this.cutawayFocus.value = !!view.focus;
+    this.updateBodyShell();
+  }
+
   private openCutaway(next: NonNullable<MovementViewer["cutaway"]>): void {
     this.setFigureBuild("original");
     if (!this.cutaway) {
@@ -2865,6 +2893,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateBodyShell(): void {
+    this.showSpine.value = this.cutaway?.region === "spine";
     this.showAnkle.value = this.cutaway?.region === "ankle";
     // Looking up through the step should still show its edge. Leave the
     // user's prop visibility choice intact, including across draft reloads.
@@ -2872,7 +2901,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.showKnee.value = this.cutaway?.region === "knee";
     this.showHip.value = this.cutaway?.region === "hip";
     this.showLat.value = this.cutaway?.region === "shoulder" && this.cutaway.latVisible;
-    this.cutawaySide.value = this.cutaway?.sign ?? 0;
+    this.cutawaySide.value = this.cutaway?.region === "spine" ? 0 : this.cutaway?.sign ?? 0;
     const fade = !this.cutaway && this.guideLayers?.fade && this.guideLayers.path;
     for (const { material } of this.bodyShellMaterials) {
       material.opacity = fade ? 0.2 : 1;
@@ -2884,6 +2913,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private cutawayDistance(): number {
+    if (this.cutaway?.region === "spine") return this.cutaway.distance(this.camera.aspect, this.currentMotion?.id);
     if (this.cutaway?.region === "ankle") return this.cutaway.distance(this.camera.aspect);
     if (this.cutaway?.region === "knee") return Math.max(0.345, 0.30 / this.camera.aspect);
     if (this.cutaway?.region === "hip") return Math.max(0.66, 0.52 / this.camera.aspect);
@@ -2893,6 +2923,21 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   /** Return to a close posterior oblique view after orbiting or choosing a preset. */
   public frameShoulder(): void {
     if (this.cutaway?.region === "shoulder") this.frameCutaway();
+  }
+
+  public frameSpine(): void {
+    if (this.cutaway?.region === "spine") this.frameCutaway();
+  }
+
+  public pickSpineStructure(clientX: number, clientY: number): SpineStructure | null {
+    const ray = this.pickRay(clientX, clientY);
+    return ray && this.cutaway?.region === "spine" ? this.cutaway.pick(ray) : null;
+  }
+
+  /** Signed degrees. Pelvis tips forward from upright. Lumbar and thoracic
+   * flexion are relative to the region below, measured from bind. */
+  public getSpineAngles() {
+    return this.cutaway?.region === "spine" ? this.cutaway.angles() : null;
   }
 
   public frameAnkle(): void {
@@ -3492,11 +3537,12 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const width = Math.max(1, this.container.clientWidth);
     const height = Math.max(1, this.container.clientHeight);
     const aspectChanged = this.camera.aspect !== width / height;
-    const ankleDistance = aspectChanged && this.cutawayTarget && this.cutaway?.region === "ankle"
+    const previousDistance = aspectChanged && this.cutawayTarget &&
+      (this.cutaway?.region === "ankle" || this.cutaway?.region === "spine")
       ? this.cutawayDistance() : 0;
     this.camera.aspect = width / height;
-    if (ankleDistance) {
-      this.camera.position.sub(this.controls.target).multiplyScalar(this.cutawayDistance() / ankleDistance).add(this.controls.target);
+    if (previousDistance) {
+      this.camera.position.sub(this.controls.target).multiplyScalar(this.cutawayDistance() / previousDistance).add(this.controls.target);
     }
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height);
