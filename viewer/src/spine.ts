@@ -1,9 +1,13 @@
 import * as THREE from "three";
 import hip from "./hip-atlas.json";
 import atlas from "./spine-atlas.json";
+import { intervals, type Disc } from "./spine-levels.js";
+import type { fitSpine, Ligament } from "./spine-tissues.js";
 
-export type SpineStructure = "pelvis" | "sacrum" | "lumbar" | "thoracic";
+type SpineBone = "pelvis" | "sacrum" | "lumbar" | "thoracic";
+export type SpineStructure = SpineBone | Disc | Ligament;
 export interface SpineView {
+  layer?: "bones" | "discs" | "ligaments";
   focus?: SpineStructure;
 }
 
@@ -20,7 +24,7 @@ const groups = [
 ] as const;
 
 class Surface extends THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> {
-  constructor(name: string, readonly part: SpineStructure, data: typeof hip.pelvis, mirror = false) {
+  constructor(name: string, readonly part: SpineBone, data: typeof hip.pelvis, mirror = false) {
     super(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({
       color: colors[part], roughness: 0.7, vertexColors: true, transparent: true,
     }));
@@ -65,6 +69,10 @@ function pitch(reference: THREE.Vector3, frame: THREE.Matrix4) {
 export class SpineCutaway extends THREE.Group {
   readonly region = "spine";
   readonly center = new THREE.Vector3();
+  layer: NonNullable<SpineView["layer"]> = "bones";
+  detail?: Disc | Ligament;
+  private discIndex = -1;
+  private tissues?: ReturnType<typeof fitSpine>;
   private readonly ring = [
     new Surface("pelvis_R", "pelvis", hip.pelvis),
     new Surface("pelvis_L", "pelvis", hip.pelvis, true),
@@ -114,6 +122,18 @@ export class SpineCutaway extends THREE.Group {
       below = mesh.matrix;
     }
     this.center.lerp(this.joint, 0.46);
+    if (this.layer !== "bones" && this.tissues) {
+      for (const surface of this.tissues.discs) surface.pose();
+      if (this.layer === "ligaments") for (const surface of this.tissues.ligaments) surface.pose();
+      if (this.discIndex >= 0) {
+        const { pivot, mesh } = this.levels[this.discIndex];
+        this.center.copy(pivot).applyMatrix4(mesh.matrix);
+      } else if (this.detail === "interspinous") {
+        this.center.set(0, 1.073, -0.016).applyMatrix4(this.levels[2].mesh.matrix);
+      } else {
+        this.center.copy(this.levels[0].pivot).applyMatrix4(this.ring[2].matrix).lerp(this.joint, 0.5);
+      }
+    }
     this.updateMatrixWorld(true);
   }
 
@@ -128,32 +148,82 @@ export class SpineCutaway extends THREE.Group {
   }
 
   distance(aspect: number, id?: string) {
+    if (this.detail === "interspinous") return Math.max(0.25, 0.24 / aspect);
+    if (this.discIndex >= 0) return Math.max(0.165, 0.155 / aspect);
+    if (this.layer !== "bones") return Math.max(id === "barbell-romanian-deadlift" ? 0.94 : 0.55, 0.82 / aspect);
     return id === "barbell-romanian-deadlift" ? Math.max(1.17, 0.98 / aspect) : Math.max(0.73, 1.02 / aspect);
   }
 
   viewDirection(id?: string) {
+    if (this.detail === "anterior" || this.detail === "posterior" || this.detail === "supraspinous") {
+      // Keep the near plate and shaft away from the sacral attachment.
+      if (id === "barbell-romanian-deadlift" && this.detail !== "anterior") {
+        return new THREE.Vector3(-1, 0.06, -0.32).normalize();
+      }
+      const turn = this.detail === "anterior" ? 1 : -1;
+      const oblique = new THREE.Vector3(-1, 0, turn * 1.1).transformDirection(this.levels[6].mesh.matrix);
+      if (id === "lumbar-roll-up") oblique.y = Math.max(0.08, oblique.y);
+      // Keep an upward look at the front of a horizontal trunk shallow.
+      oblique.y = Math.max(oblique.y, -0.36);
+      return oblique.normalize();
+    }
+    if (this.layer !== "bones") {
+      const hingeOverview = id === "barbell-romanian-deadlift" && this.discIndex < 0;
+      return new THREE.Vector3(-1, 0.06, hingeOverview ? -0.14 : 0.1).normalize();
+    }
     return new THREE.Vector3(-1, id === "lumbar-roll-up" ? 0.25 : 0.11, -0.22).normalize();
   }
 
-  show({ focus }: SpineView) {
+  show({ focus, layer = "bones" }: SpineView, fit?: typeof fitSpine) {
+    if (fit && !this.tissues) {
+      this.tissues = fit(this.ring[2], this.levels);
+      this.add(...this.tissues.discs, ...this.tissues.ligaments);
+    }
+    this.layer = layer;
+    this.detail = undefined;
+    if (this.tissues) {
+      const { discs, ligaments } = this.tissues;
+      for (const mesh of [...discs, ...ligaments]) {
+        const disc = discs.some(d => d === mesh);
+        mesh.visible = layer === "ligaments" || (layer === "discs" && disc);
+        if (mesh.visible && mesh.part === focus) this.detail = mesh.part;
+        const active = focus ? mesh.part === focus : layer === "discs" || !disc;
+        mesh.material.opacity = active ? 1 : focus ? 0.14 : 0.66;
+        mesh.material.depthWrite = active;
+        mesh.renderOrder = active ? -1 : -2;
+      }
+    }
+    this.discIndex = intervals.findIndex(id => id === this.detail);
+    const above = this.levels[this.discIndex]?.mesh;
+    const below = this.discIndex === 0 ? this.ring[2] : this.levels[this.discIndex - 1]?.mesh;
     for (const mesh of this.parts) {
-      // See the sacral base and L5 through the nearer iliac wing.
-      const solid = focus ? mesh.part === focus : mesh.part !== "pelvis";
-      mesh.material.opacity = solid ? 1 : focus ? 0.11 : 0.45;
-      mesh.material.depthWrite = !focus || solid;
-      mesh.renderOrder = solid ? -2 : -1;
+      // Look through the iliac wing at L5 and through the arches at the
+      // posterior longitudinal ligament on the canal side of the bodies.
+      const solid = focus ? mesh.part === focus : layer !== "ligaments" && mesh.part !== "pelvis";
+      let opacity = focus ? 0.11 : 0.45;
+      if (layer !== "bones" && (!focus || this.detail)) {
+        opacity = mesh.part === "pelvis" ? 0.08 : !this.detail || mesh === above || mesh === below ? 0.56 : 0.26;
+      }
+      mesh.material.opacity = solid ? 1 : opacity;
+      mesh.material.depthWrite = solid || (!focus && layer === "bones");
+      mesh.renderOrder = solid ? -2 : layer === "bones" ? -1 : -3;
     }
   }
 
+  gaps() {
+    return this.tissues?.discs[this.discIndex]?.gaps() ?? null;
+  }
+
   pick(ray: THREE.Raycaster): SpineStructure | null {
-    const hits = ray.intersectObjects<Surface>(this.parts, false);
+    const candidates = this.tissues ? [...this.parts, ...this.tissues.discs, ...this.tissues.ligaments] : this.parts;
+    const hits = ray.intersectObjects<typeof candidates[number]>(candidates.filter(m => m.visible), false);
     const solid = hits.find(hit => hit.object.material.opacity === 1);
     return solid?.object.part ?? hits[0]?.object.part ?? null;
   }
 
   dispose() {
     this.removeFromParent();
-    for (const mesh of this.parts) {
+    for (const mesh of [...this.parts, ...(this.tissues?.discs ?? []), ...(this.tissues?.ligaments ?? [])]) {
       mesh.geometry.dispose();
       mesh.material.dispose();
     }
