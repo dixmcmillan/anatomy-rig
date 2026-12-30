@@ -152,8 +152,14 @@ const kneeLayers = {
   bones: knee, extensor: { ...extensor, ...knee }, inside: { ...inside, ...knee },
 };
 function kneeNote(id: string | undefined, side: KneeView["side"], layer: KneeView["layer"]) {
+  if (id === "reverse-lunge" && layer === "extensor") return side === "left"
+    ? "Front leg. Trace the pale tendon to the kneecap and the peach ligament to the shin."
+    : "Rear leg. At 2.4 s, follow the peach ligament under the shin. Isolate it to see where it attaches.";
   if (layer === "extensor") return "Follow the pale tendon to the red kneecap, then the peach ligament to the shin.";
   if (layer === "inside") return "The gold ACL and pink PCL cross between the two crescents. Orbit above to see both menisci.";
+  if (id === "reverse-lunge") return side === "left"
+    ? "Front leg. At 2.4 s the kneecap faces forward. Switch to the right knee at the same instant."
+    : "Rear leg. Watch the kneecap turn toward the floor as the shin swings back.";
   if (id === "long-arc-knee-extension") return side === "right"
     ? "The thigh stays level. Watch the blue shin swing and the red kneecap slide up the thigh."
     : "This foot stays down. Switch to the right knee to see the free shin swing.";
@@ -178,6 +184,14 @@ const rotators = {
 const hipLayers = {
   bones: hip, glutes: { ...hip, ...glutes }, deep: { ...hip, ...rotators },
 };
+function hipNote(id: string | undefined, layer: HipView["layer"]) {
+  if (layer === "glutes") return "Tap a muscle to see its attachments. Choose Deep rotators to see beneath it.";
+  if (layer === "deep") return "Follow the pale tips as the thigh turns. Tap a deep rotator to isolate it.";
+  if (id === "hip-led-squat") return "At 2.6 s, watch the blue pelvis tip forward. How far does the gold thigh turn relative to it?";
+  if (id === "bodyweight-squat") return "Compare the blue pelvis at 1.85 s with Hip-Led Squat at 2.6 s. Which tips farther?";
+  return "Blue follows the pelvis. Gold follows the thigh. Tap to isolate.";
+}
+
 type Region = "spine" | "ankle" | "hip" | "knee" | "shoulder";
 type Structure = SpineStructure | AnkleStructure | ShoulderStructure | HipStructure | KneeStructure;
 
@@ -227,17 +241,19 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   let request = 0;
   let previous: string | undefined;
 
-  function update() {
+  function updateNote() {
     note.textContent = focus ? visible[focus]![1]
       : region === "spine" ? spineNote(previous, spineLayer)
       : region === "ankle" ? ankleNote(previous, sides.ankle, ankleLayer)
       : region === "knee" ? kneeNote(previous, sides.knee, kneeLayer)
-      : region === "hip" && hipLayer === "glutes" ? "Tap a muscle to see its attachments. Choose Deep rotators to see beneath it."
-      : region === "hip" && hipLayer === "deep" ? "Follow the pale tips as the thigh turns. Tap a deep rotator to isolate it."
-      : region === "hip" ? "Blue follows the pelvis. Gold follows the thigh. Tap to isolate."
+      : region === "hip" ? hipNote(previous, hipLayer)
       : showLat ? "The purple layer illustrates the lat. Tap to isolate."
       : shoulderLayer === "muscles" ? "Pale tips show the cuff tendons. Tap to isolate."
       : "Tap a structure to isolate it.";
+  }
+
+  function update() {
+    updateNote();
     part.value = focus ?? "";
     gap.hidden = true;
     if (region === "spine") return viewer.setSpineCutaway({ layer: spineLayer, focus: focus as SpineStructure | undefined });
@@ -408,7 +424,8 @@ export function mountAnatomyControls(viewer: MovementViewer) {
         buttons.ankle.hidden = !hasAnkleCutaway(id);
         if (buttons[region].hidden || region === "knee" || region === "ankle" || region === "spine") hide();
         sides.ankle = "right";
-        sides.knee = id === "forward-step-down" ? "left" : "right";
+        sides.knee = id === "forward-step-down" || id === "reverse-lunge" ? "left" : "right";
+        if (!tools.hidden) updateNote();
         entry.hidden = !tools.hidden;
         side.replaceChildren();
         for (const joint of joints) {

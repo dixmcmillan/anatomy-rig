@@ -26,9 +26,9 @@ test("movement options distinguish supported builds, teaching text and the share
   assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["waist", "legs", "guides", "anatomy", "hip", "knee", "learn", "pair"]));
   assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["waist", "guides", "anatomy", "learn"]));
   assert.deepEqual(options("a-skip"), ["anatomy"]);
-  assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car"]);
+  assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car", "hip-led-squat"]);
   assert.deepEqual(ids(find("", { feature: "knee" })).sort(), [
-    "bodyweight-squat", "forward-step-down", "long-arc-knee-extension",
+    "bodyweight-squat", "forward-step-down", "long-arc-knee-extension", "reverse-lunge",
   ]);
   assert.deepEqual(ids(find("", { feature: "spine" })).sort(), [
     "barbell-romanian-deadlift", "cat-cow", "lumbar-roll-up",

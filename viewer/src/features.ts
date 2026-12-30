@@ -25,11 +25,12 @@ export const featureLabels = {
 export type Feature = keyof typeof featureLabels;
 
 export function hasHipCutaway(id: string) {
-  return id === "hip-car" || id === "bodyweight-squat";
+  return id === "hip-car" || id === "bodyweight-squat" || id === "hip-led-squat";
 }
 
 export function hasKneeCutaway(id: string) {
-  return id === "forward-step-down" || id === "long-arc-knee-extension" || id === "bodyweight-squat";
+  return id === "forward-step-down" || id === "long-arc-knee-extension"
+    || id === "bodyweight-squat" || id === "reverse-lunge";
 }
 
 export function hasAnkleCutaway(id: string) {

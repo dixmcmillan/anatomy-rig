@@ -6,6 +6,14 @@ Open **All builds & tools → Knee anatomy** and choose a movement. You can also
 
 ![Left stance knee at the top and bottom of the step down, then the right knee bent and straightened on the bench](knee-cutaway.jpg)
 
+## Follow the kneecap in a reverse lunge
+
+Open **Reverse Lunge → Knee anatomy → Extensor**. The left leg stays in front. Scrub from **1.1 s** to **2.4 s**, where the rise begins. Trace the pale quadriceps tendon to the red kneecap, then the peach patellar ligament to the blue shin.
+
+Switch to **Right knee** without moving the playhead. Both knees bend about the same amount (98° in front, 103° behind), yet the rear kneecap turns toward the floor. The nearly level camera lets you follow the ligament under the shin. Choose **Patellar ligament** to see its attachment through the bone, then **All structures** to follow the return.
+
+![Front and rear knees at 1.1 and 2.4 seconds, then the patellar ligament isolated on both sides at 2.4 seconds](knee-reverse-lunge.jpg)
+
 ## Follow the tissues
 
 Start with **Bones**. Switch layers without changing your view or playhead. On narrow screens the layer menu sits beside **All structures**. Tap a colored surface or choose its name to isolate it. Tap again to clear. Pinch or scroll to inspect the attachment sites.
@@ -41,6 +49,7 @@ Run `make viewer-build`, then `cd viewer && npm run preview -- --port 4173 --str
 | [Forward Step Down](../motions/forward-step-down.json) | [0 s](http://localhost:4173/?motion=forward-step-down&t=0) | [1.5 s](http://localhost:4173/?motion=forward-step-down&t=1.5) | [3 s](http://localhost:4173/?motion=forward-step-down&t=3) | [4 s](http://localhost:4173/?motion=forward-step-down&t=4) |
 | [Long Arc Knee Extension](../motions/long-arc-knee-extension.json) | [0 s](http://localhost:4173/?motion=long-arc-knee-extension&t=0) | [1 s](http://localhost:4173/?motion=long-arc-knee-extension&t=1) | [2 s](http://localhost:4173/?motion=long-arc-knee-extension&t=2) | [4.5 s](http://localhost:4173/?motion=long-arc-knee-extension&t=4.5) |
 | [Bodyweight Squat](../motions/bodyweight-squat.json) | [0 s](http://localhost:4173/?motion=bodyweight-squat&t=0) | [1.1 s](http://localhost:4173/?motion=bodyweight-squat&t=1.1) | [1.85 s](http://localhost:4173/?motion=bodyweight-squat&t=1.85) | [3.5 s](http://localhost:4173/?motion=bodyweight-squat&t=3.5) |
+| [Reverse Lunge](../motions/reverse-lunge.json) | [0 s](http://localhost:4173/?motion=reverse-lunge&t=0) | [1.1 s](http://localhost:4173/?motion=reverse-lunge&t=1.1), [1.45 s](http://localhost:4173/?motion=reverse-lunge&t=1.45) | [2.4 s](http://localhost:4173/?motion=reverse-lunge&t=2.4) | [3.1 s](http://localhost:4173/?motion=reverse-lunge&t=3.1), [4.2 s](http://localhost:4173/?motion=reverse-lunge&t=4.2) |
 
 ## What the rig shows
 
@@ -81,7 +90,7 @@ The input SHA-256 was `ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107a
 
 ## Embedding and verification
 
-Keep the dynamic chunks alongside the viewer entry. After loading a pilot clip, use the exported `KneeView` and `KneeStructure` types with these methods.
+Keep the dynamic chunks alongside the viewer entry. After loading a supported clip, use the exported `KneeView` and `KneeStructure` types with these methods.
 
 ```ts
 await viewer.setKneeCutaway({ side: "left" });
@@ -96,15 +105,17 @@ await viewer.setKneeCutaway(null);
 
 Omitting `layer` selects bones. The extensor layer adds `quadricepsTendon` and `patellarLigament`. The inside layer adds `medialMeniscus`, `lateralMeniscus`, `acl` and `pcl` to the bone choices. Omit `focus` to clear isolation. The front tissues stay faint in the inside view and let taps through. Layer and selection are local to the viewer.
 
-Run `make viewer-test` after building the clips. The [viewer tests](../viewer/test/viewer_framing.test.mjs) check picking, isolation, side changes, camera restoration, cancellation, draft rebinding, full bone transforms and patellar glide. They also sample four points per attachment in each parent bone's coordinates, check the meniscus roots during a turn and test for an inverted or collapsed cruciate section. The [library test](../viewer/test/discovery.test.mjs) checks the three supported movements.
+Run `make viewer-test` after building the clips. The [viewer tests](../viewer/test/viewer_framing.test.mjs) check picking, isolation, side changes, camera restoration, cancellation, draft rebinding, full bone transforms and patellar glide. They also sample four points per attachment in each parent bone's coordinates, check the meniscus roots during a turn and test for an inverted or collapsed cruciate section. At 2.4 s in Reverse Lunge, the default camera must reach both extensor paths near each end and in the middle on each side. The [library test](../viewer/test/discovery.test.mjs) checks the four supported movements.
 
 The original bone fit sampled every baked frame and authored key time on both sides in View and Studio. The largest difference in marker position relative to the femur between corresponding modes was 0.015 mm. The nearest sampled patella vertex to a femur triangle ranged from 0.89 to 4.36 mm.
 
 A separate local check of the tissue fit used the same **1,552 poses**, including the between-frame squat hold. It transformed each attachment rim back into its moving bone frame and compared every vertex with its initial location and the nearest bone triangle. Both maximum drift and maximum distance were **under 0.001 mm** across the eleven bone attachments. The four sampled underside points per interior meniscus section sat **0.20 to 1.18 mm** from the plateau. In Blender, triangle overlap checks found no tissue self-crossings, tissue pairs crossing each other or tissue crossings of the local skin or bones away from attachment seams. These are sampled model checks. They exclude the footprint caps and immediately adjacent band of faces from the bone intersection count.
 
+For Reverse Lunge, a separate sweep sampled 144 poses per side in each mode, including every baked frame and authored key. The sampled tissue attachments drifted less than 0.001 mm in their bone frames. Triangle checks across those 576 poses found no crossings between tissue interiors or through the local bones or skin, excluding the attachment seams.
+
 ### Local playback cost
 
-Headless Chromium 153 with Metal on an Apple M3 Pro requested no regional chunks at startup. Opening the knee fetched **80.38 kB gzip**. The first tissue layer added **2.99 kB gzip**. Switching layers, isolating and changing knees reused those downloads. Hip, hip muscle and shoulder chunks loaded only when selected.
+Headless Chromium 153 with Metal on an Apple M3 Pro requested no regional chunks at startup. Opening the knee fetched **80.44 kB gzip**. The first tissue layer added **2.99 kB gzip**. Switching layers, isolating and changing knees reused those downloads. Hip, hip muscle and shoulder chunks loaded only when selected.
 
 | Movement | Extensor | Inside after Extensor | View bend, left / right | Studio bend, left / right |
 | --- | ---: | ---: | --- | --- |
@@ -115,3 +126,5 @@ Headless Chromium 153 with Metal on an Apple M3 Pro requested no regional chunks
 Times are medians of three fresh desktop contexts per clip on the full production build, from the click until one animation frame after controls became available. Switching knees took 68 to 78 ms. An earlier first reveal took 247 ms during the asset build.
 
 The playback check used the same production bundles and three compiled clips at 1440 × 960 and a touch viewport of 390 × 844, both at device scale 1. After 18 warmup frames it recorded 125 intervals on the surface and a full loop for each combination of movement, side, tissue layer, viewport and playback mode. The surface and all **48 loops** averaged **60 fps** with 95th percentile frame intervals of 16.7 to 16.8 ms. These are local browser frame timings. The phone-sized views ran on the Mac. Separate checks covered tapping all six structures, orbiting, zooming, seeking, switching joints, a failed tissue download and the controls at widths down to 320 px.
+
+For **Reverse Lunge**, the first Bones view took **110 ms** and the first Extensor layer added **89 ms** at 1440 × 960. At 390 × 844 with touch enabled, they took **66 ms** and **64 ms**. These are medians of three fresh contexts per size. Both legs and all three layers in View and Studio averaged **60 fps** across 24 full loops at normal speed, with 95th percentile intervals of 16.7 to 16.8 ms.

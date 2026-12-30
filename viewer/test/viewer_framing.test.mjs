@@ -660,10 +660,37 @@ test("a deep bend with distal roll keeps the cruciates open and the meniscus roo
   }
 });
 
+test("reverse lunge exposes both extensor paths at the bottom from the initial camera", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("reverse-lunge");
+  viewer.seek(2.4);
+  for (const side of ["left", "right"]) {
+    await viewer.setKneeCutaway({ side, layer: "extensor" });
+    const knee = viewer.cutaway;
+    viewer.camera.updateMatrixWorld();
+    for (const name of ["quadricepsTendon", "patellarLigament"]) {
+      const mesh = knee.getObjectByName(name);
+      // Leave room for controls and aim through the center of each section.
+      for (const fraction of [0.1, 0.5, 0.9]) {
+        const row = Math.round(mesh.rows * fraction);
+        const center = tissuePoint(mesh, row, 0).lerp(tissuePoint(mesh, row, mesh.sides / 2), 0.5)
+          .applyMatrix4(mesh.matrixWorld);
+        const screen = center.clone().project(viewer.camera);
+        assert.ok(Math.abs(screen.x) < 1 && Math.abs(screen.y) < 0.6, side + " " + name);
+        const origin = viewer.camera.position;
+        const ray = new THREE.Raycaster(origin, center.sub(origin).normalize());
+        assert.equal(knee.pick(ray), name, side + " at " + fraction);
+      }
+    }
+  }
+});
+
 for (const [id, times] of Object.entries({
   "forward-step-down": [0, 1.5, 3, 4, 0],
   "long-arc-knee-extension": [0, 1, 2, 4.5, 0],
   "bodyweight-squat": [0, 1.1, 1.85, 3.5, 0],
+  "reverse-lunge": [0, 0.5, 1.1, 1.45, 2.4, 3.1, 4.2, 4.7, 0],
 })) {
   test(id + " tracks the patella and knee tissue attachments on both sides in View and Studio", {
     skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
@@ -704,7 +731,12 @@ for (const [id, times] of Object.entries({
             assert.ok(actual.elements.every((v, i) => Math.abs(v - delta.elements[i]) < 1e-6), where + part);
           }
           const relative = femur.matrixWorld.clone().invert().multiply(patella.matrixWorld);
-          const bend = THREE.MathUtils.degToRad(viewer.getKneeAngles().bend);
+          const angles = viewer.getKneeAngles();
+          if (id === "reverse-lunge" && t === 2.4) {
+            assert.deepEqual([angles.bend, angles.thigh, angles.shin].map(Math.round),
+              side === "left" ? [98, 79, 19] : [103, 3, 101], where);
+          }
+          const bend = THREE.MathUtils.degToRad(angles.bend);
           const pitch = new THREE.Vector3().setFromMatrixColumn(relative, 1).angleTo(THREE.Object3D.DEFAULT_UP);
           assert.ok(Math.abs(pitch - bend * pitch_ratio) < 0.0001, where);
           const offset = new THREE.Vector3(0, 0.008, 0.0464);
@@ -1390,14 +1422,15 @@ test("hip layers pick through the glutes, isolate a rotator and follow pure dist
   assert.equal(viewer.cutaway, null);
 });
 
-for (const id of ["hip-car", "bodyweight-squat"]) {
+for (const id of ["hip-car", "bodyweight-squat", "hip-led-squat"]) {
   test(id + " keeps both heads seated and muscle attachments fixed through turns, return and draft rebinding", {
     skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
   }, async () => {
     const viewer = await loadEquipmentMotion(id);
     const draft = JSON.parse(fs.readFileSync(new URL("../motions/" + id + ".json", assets)));
-    if (id === "bodyweight-squat") assert.ok(viewer.setFigureBuild("legs"));
-    const times = [...draft.keyframes.map(k => k.t), 0.7, 1.85, 1.9, 0];
+    if (id !== "hip-car") assert.ok(viewer.setFigureBuild("legs"));
+    const between = id === "hip-led-squat" ? [1.3, 3, 4.75] : [0.7, 1.85, 1.9];
+    const times = [...draft.keyframes.map(k => k.t), ...between, 0];
     const baked = {};
     for (const live of [false, true]) {
       if (live) {
@@ -1457,6 +1490,9 @@ for (const id of ["hip-car", "bodyweight-squat"]) {
           }
           if (id === "bodyweight-squat" && t === 1.85) {
             assert.ok(Math.abs(tilt - 33) < 1 && Math.abs(thigh - 108) < 1, where);
+          }
+          if (id === "hip-led-squat" && t === 2.6) {
+            assert.deepEqual([Math.round(tilt), Math.round(thigh)], [56, 107], where);
           }
         }
       }
