@@ -30,11 +30,20 @@
     "secondary": ["biceps_R", "latissimus_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 4.9,
+  "teaching": {
+    "status": "draft",
+    "setup": "Step your left foot forward and reach toward the anchor with the band in your right hand.",
+    "watch_for": [
+      "Your right elbow stays high as you turn your chest slightly right and draw your shoulder blade back. Face forward again before straightening your arm."
+    ],
+    "other_side": "Switch your stance and row with your left hand, turning left."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Reach",
-      "cue": "Hold the band at shoulder level with the opposite foot forward.",
+      "label": "Row",
+      "cue": "Right elbow back.",
+      "best_view": "side_right",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -62,8 +71,9 @@
     },
     {
       "t": 1.2,
-      "label": "Row",
-      "cue": "Pull the elbow back level with the shoulder.",
+      "label": "Turn right",
+      "cue": "Pull a little farther.",
+      "best_view": "side_right",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -92,8 +102,9 @@
     },
     {
       "t": 2.3,
-      "label": "Open",
-      "cue": "Sweep the elbow wider and draw the shoulder blade back.",
+      "label": "Recenter",
+      "cue": "Turn your chest forward.",
+      "best_view": "side_right",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -124,8 +135,9 @@
     },
     {
       "t": 3.3,
-      "label": "Recenter",
-      "cue": "Return the elbow beside the shoulder.",
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "best_view": "side_right",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -154,8 +166,8 @@
     },
     {
       "t": 4.9,
-      "label": "Reset",
-      "cue": "Extend the arm toward the anchor.",
+      "label": "Row",
+      "cue": "Right elbow back.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {

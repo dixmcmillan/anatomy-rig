@@ -40,6 +40,13 @@
     "primary": ["latissimus_L", "latissimus_R", "biceps_L", "biceps_R"],
     "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Take an overhand grip on the bar and hang with long arms.",
+    "watch_for": [
+      "Your shoulders move first. Your elbows bend for the pull and straighten again as you lower."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -73,8 +80,8 @@
         "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
       },
       "active_muscles": {
-        "primary": ["latissimus_L", "latissimus_R", "trapezius_upper_L", "trapezius_upper_R"],
-        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "abdominals"]
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
       }
     },
     {
@@ -368,8 +375,8 @@
         "middle_mcp_flexion_L": 59, "middle_mcp_flexion_R": 59
       },
       "active_muscles": {
-        "primary": ["latissimus_L", "latissimus_R", "trapezius_upper_L", "trapezius_upper_R"],
-        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "abdominals"]
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "trapezius_upper_L", "trapezius_upper_R", "abdominals"]
       }
     }
   ]

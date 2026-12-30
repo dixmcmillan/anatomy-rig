@@ -48,11 +48,18 @@
       "forearm_flexors_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hinge forward with both knees slightly bent. Let the dumbbells hang beneath your shoulders, palms facing in.",
+    "watch_for": [
+      "Your chest stays at the same height as the weights pass outside your thighs and return beneath your shoulders."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Hang",
-      "cue": "Keep a soft bend in both knees and let the weights hang with palms facing in.",
+      "label": "Pull",
+      "cue": "Draw both elbows back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 65,
@@ -93,23 +100,12 @@
         "thumb_cmc_abduction_R": 3,
         "palm_pinky_cup_L": 0,
         "palm_pinky_cup_R": 0
-      },
-      "active_muscles": {
-        "primary": [
-          "erector_spinae"
-        ],
-        "secondary": [
-          "latissimus_L",
-          "latissimus_R",
-          "forearm_flexors_L",
-          "forearm_flexors_R"
-        ]
       }
     },
     {
       "t": 0.7,
       "label": "Pull",
-      "cue": "Draw both elbows toward your hips as the weights pass outside your thighs.",
+      "cue": "Draw both elbows back.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 65,
@@ -154,8 +150,8 @@
     },
     {
       "t": 1.4,
-      "label": "Top",
-      "cue": "Bring the weights alongside your lower ribs and keep the chest at the same height.",
+      "label": "Lower",
+      "cue": "Stay hinged as you lower both weights.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 65,
@@ -201,7 +197,7 @@
     {
       "t": 2.3,
       "label": "Lower",
-      "cue": "Reach toward the floor with both hands while holding the hinge.",
+      "cue": "Stay hinged as you lower both weights.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 65,
@@ -246,8 +242,8 @@
     },
     {
       "t": 3.2,
-      "label": "Hang",
-      "cue": "Finish with both weights beneath the shoulders.",
+      "label": "Pull",
+      "cue": "Draw both elbows back.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 65,
@@ -288,17 +284,6 @@
         "thumb_cmc_abduction_R": 3,
         "palm_pinky_cup_L": 0,
         "palm_pinky_cup_R": 0
-      },
-      "active_muscles": {
-        "primary": [
-          "erector_spinae"
-        ],
-        "secondary": [
-          "latissimus_L",
-          "latissimus_R",
-          "forearm_flexors_L",
-          "forearm_flexors_R"
-        ]
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "id": "floor-press-hover-abduction",
   "name": "Floor Press Hover with Abduction",
-  "description": "Lie with your head on a block. Tuck the pelvis, float the elbows and open the upper arms without moving the wrists or forearms. Rest on the floor between repetitions.",
+  "description": "Tuck your pelvis and lift both elbows. Open and close your arms with your forearms upright, then lower your elbows and release the tuck.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -22,11 +22,18 @@
     "secondary": ["pectoralis_L", "pectoralis_R", "gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R", "abdominals"]
   },
   "duration_s": 10.4,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with a block under your head. Bend your knees and hold a dumbbell above each elbow.",
+    "watch_for": [
+      "Your wrists travel with your elbows as your arms open and close. Keep your forearms upright and release the tuck after lowering."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Relax",
-      "cue": "Arms rest. Let go.",
+      "cue": "Keep your grip. Breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -86,
@@ -129,6 +136,7 @@
       "t": 3.6,
       "label": "Open",
       "cue": "Elbows go wide. Forearms stay upright.",
+      "best_view": "top",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -197,6 +205,7 @@
       "t": 5.8,
       "label": "Pause",
       "cue": "Hold.",
+      "best_view": "top",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -231,6 +240,7 @@
       "t": 6.4,
       "label": "Close",
       "cue": "Elbows in. Keep the tuck.",
+      "best_view": "top",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -332,7 +342,7 @@
     {
       "t": 9.4,
       "label": "Relax",
-      "cue": "Arms rest. Let go.",
+      "cue": "Release the tuck.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -366,7 +376,7 @@
     {
       "t": 10.4,
       "label": "Relax",
-      "cue": "Arms rest. Let go.",
+      "cue": "Keep your grip. Breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -86,

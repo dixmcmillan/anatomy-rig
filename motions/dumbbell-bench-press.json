@@ -62,11 +62,18 @@
       "deltoid_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on the bench with a dumbbell over each shoulder. Keep both feet flat and your head, upper back and hips on the pad.",
+    "watch_for": [
+      "Your elbows move out on a diagonal. Keep each wrist above its elbow and leave a gap between the weights at the top."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Start above the chest",
-      "cue": "Keep your head, upper back and hips on the pad with both feet flat.",
+      "label": "Lower",
+      "cue": "Lower both weights beside your chest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.36,
@@ -107,24 +114,12 @@
         "thumb_cmc_abduction_R": 3,
         "palm_pinky_cup_L": 0,
         "palm_pinky_cup_R": 0
-      },
-      "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "pectoralis_L",
-          "pectoralis_R",
-          "deltoid_L",
-          "deltoid_R"
-        ]
       }
     },
     {
       "t": 0.6,
       "label": "Lower",
-      "cue": "Bend both elbows and let them travel out on a diagonal.",
+      "cue": "Lower both weights beside your chest.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -91.22,
@@ -170,7 +165,7 @@
     {
       "t": 0.9,
       "label": "Lower",
-      "cue": "Keep each wrist above its elbow as the weights move apart.",
+      "cue": "Lower both weights beside your chest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.11,
@@ -216,7 +211,7 @@
     {
       "t": 1.2,
       "label": "Lower",
-      "cue": "Keep each wrist above its elbow as the weights move apart.",
+      "cue": "Lower both weights beside your chest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.055,
@@ -262,7 +257,7 @@
     {
       "t": 1.8,
       "label": "Press",
-      "cue": "Press both weights up from the sides of your chest.",
+      "cue": "Press up together.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -91.03,
@@ -308,7 +303,7 @@
     {
       "t": 2.3,
       "label": "Press",
-      "cue": "Press both weights up from the sides of your chest.",
+      "cue": "Press up together.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -91.055,
@@ -354,7 +349,7 @@
     {
       "t": 2.6,
       "label": "Finish",
-      "cue": "Straighten your arms and leave a gap between the weights.",
+      "cue": "Straighten both arms.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.11,
@@ -400,7 +395,7 @@
     {
       "t": 2.9,
       "label": "Finish",
-      "cue": "Straighten your arms and leave a gap between the weights.",
+      "cue": "Straighten both arms.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.22,
@@ -445,8 +440,8 @@
     },
     {
       "t": 3.4,
-      "label": "Return",
-      "cue": "Settle the weights above your shoulders.",
+      "label": "Lower",
+      "cue": "Lower both weights beside your chest.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -91.36,
@@ -487,18 +482,6 @@
         "thumb_cmc_abduction_R": 3,
         "palm_pinky_cup_L": 0,
         "palm_pinky_cup_R": 0
-      },
-      "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "pectoralis_L",
-          "pectoralis_R",
-          "deltoid_L",
-          "deltoid_R"
-        ]
       }
     }
   ]

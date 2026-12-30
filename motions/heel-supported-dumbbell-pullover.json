@@ -30,11 +30,18 @@
     "secondary": ["abdominals", "pectoralis_L", "pectoralis_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your heels on the bench. Hold a dumbbell in each hand above your chest.",
+    "watch_for": [
+      "Keep pressure through your heels as you reach overhead and bring the weights back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Press the heels into the bench and hold two weights above the chest.",
+      "label": "Reach overhead",
+      "cue": "Reach overhead with your pelvis tucked.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -94,
@@ -67,8 +74,8 @@
     },
     {
       "t": 2,
-      "label": "Reach overhead",
-      "cue": "Reach both arms overhead while keeping the pelvis tucked.",
+      "label": "Return",
+      "cue": "Pull both weights back over your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -94,
@@ -101,8 +108,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Pull the weights back over the chest without releasing the heels.",
+      "label": "Reach overhead",
+      "cue": "Reach overhead with your pelvis tucked.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -94,
