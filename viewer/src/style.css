@@ -3506,7 +3506,7 @@ body.resizing-sidebar {
 #guide-steady::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
 /* On a narrow stage even a small floating button can cover an overhead hand. */
 @container (max-width: 800px) {
-  .figure-tools:not(:has(#anatomy-entry[hidden])):has(#open-guides:not([hidden]), :is(#open-hip, #open-knee, #open-ankle, #open-spine):not([hidden])) {
+  .figure-tools:has(#anatomy-entry:not([hidden])) {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -3516,7 +3516,7 @@ body.resizing-sidebar {
     background: var(--panel);
     border-top: 1px solid var(--panel-border);
   }
-  .figure-tools:has(#open-guides:not([hidden]), :is(#open-hip, #open-knee, #open-ankle, #open-spine):not([hidden])) #anatomy-entry,
+  .figure-tools #anatomy-entry:not([hidden]),
   #open-guides:not([hidden]) {
     position: static;
     font-size: 12px;
