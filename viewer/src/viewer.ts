@@ -1,6 +1,7 @@
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
 import { buildControl, buildsFor, type FigureBuild } from "./figure-build.js";
+import type { HipCutaway, HipStructure, HipView } from "./hip.js";
 import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
 import { ComparisonLines, MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
@@ -281,17 +282,18 @@ export class MovementViewer {
     timeAt: (time: number) => number;
     lines?: [ComparisonLines, ComparisonLines];
   } | null = null;
-  private shoulder: ShoulderCutaway | null = null;
+  private cutaway: ShoulderCutaway | HipCutaway | null = null;
   private guides: MotionGuides | null = null;
   private guideLayers: MotionGuideLayers | null = null;
   private readonly guidePoint = { value: new THREE.Vector3() };
-  private shoulderRequest = 0;
-  private shoulderSide = { value: 0 };
-  private shoulderFocus = { value: false };
+  private cutawayRequest = 0;
+  private cutawaySide = { value: 0 };
+  private cutawayFocus = { value: false };
+  private showHip = { value: false };
   private showLat = { value: false };
-  private shoulderCamera: ReturnType<MovementViewer["getCameraView"]> | null = null;
-  private shoulderMinDistance = DEFAULT_MIN_DISTANCE;
-  private shoulderTarget: THREE.Vector3 | null = null;
+  private cutawayCamera: ReturnType<MovementViewer["getCameraView"]> | null = null;
+  private cutawayMinDistance = DEFAULT_MIN_DISTANCE;
+  private cutawayTarget: THREE.Vector3 | null = null;
   private figureBuild?: FigureBuild;
   private changeBuild?: ReturnType<typeof buildControl>;
   private currentRoot: THREE.Object3D | null = null;
@@ -718,8 +720,9 @@ export class MovementViewer {
       shader.uniforms.uFinish = this.surface.finish;
       shader.uniforms.uSkin = this.surface.skin;
       shader.uniforms.uShirt = this.surface.shirt;
-      shader.uniforms.uShoulderSide = this.shoulderSide;
-      shader.uniforms.uShoulderFocus = this.shoulderFocus;
+      shader.uniforms.uCutawaySide = this.cutawaySide;
+      shader.uniforms.uCutawayFocus = this.cutawayFocus;
+      shader.uniforms.uShowHip = this.showHip;
       shader.uniforms.uShowLat = this.showLat;
       shader.uniforms.uGuidePoint = this.guidePoint;
       shader.uniforms.uMuscleMask = this.muscleMaskUniform;
@@ -739,8 +742,9 @@ export class MovementViewer {
 
       const fragHeader = `
 #include <common>
-uniform float uShoulderSide;
-uniform bool uShoulderFocus;
+uniform float uCutawaySide;
+uniform bool uCutawayFocus;
+uniform bool uShowHip;
 uniform bool uShowLat;
 uniform vec3 uGuidePoint;
 uniform sampler2D uMuscleMask;
@@ -822,24 +826,36 @@ vec3 sampleMuscleStrength(vec2 uv) {
           "#include <color_fragment>",
           `#include <color_fragment>
 float musclePrim = 0.0, muscleSec = 0.0;
-if (uShoulderSide != 0.0) {
-  // In bind space the window stays on the same skin as the arm turns.
-  float x = vRestPos.x * uShoulderSide;
+if (uCutawaySide != 0.0) {
+  // Anchor the opening to the same patch of skin through a turn.
+  float x = vRestPos.x * uCutawaySide;
   vec2 p = vec2(x, vRestPos.y);
-  float thorax = length((p - vec2(0.144, 1.354)) / vec2(0.158, 0.193));
-  float arm = length((p - vec2(0.207, 1.332)) / vec2(0.089, 0.191));
-  float window = 1.0 - smoothstep(0.64, 1.06, min(thorax, arm));
-  if (uShowLat) {
-    vec2 trunk = (p - vec2(0.09, 1.18)) / vec2(0.13, 0.295);
-    window = max(window, 1.0 - smoothstep(0.66, 1.02, length(trunk)));
+  float window;
+  if (uShowHip) {
+    float basin = length((p - vec2(0.061, 0.945)) / vec2(0.181, 0.187));
+    float thigh = length((p - vec2(0.105, 0.843)) / vec2(0.115, 0.192));
+    window = (1.0 - smoothstep(0.67, 1.0, min(basin, thigh))) * (1.0 - smoothstep(0.181, 0.211, x));
+  } else {
+    float thorax = length((p - vec2(0.144, 1.354)) / vec2(0.158, 0.193));
+    float arm = length((p - vec2(0.207, 1.332)) / vec2(0.089, 0.191));
+    window = 1.0 - smoothstep(0.64, 1.06, min(thorax, arm));
+    if (uShowLat) {
+      vec2 trunk = (p - vec2(0.09, 1.18)) / vec2(0.13, 0.295);
+      window = max(window, 1.0 - smoothstep(0.66, 1.02, length(trunk)));
+    }
   }
   float rim = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 3.0);
   #ifdef FLIP_SIDED
     // A matte inner wall keeps pale bone legible against both backgrounds.
     diffuseColor.rgb = vec3(0.022, 0.032, 0.05);
-    diffuseColor.a = (uShoulderFocus ? 0.2 : 1.0) * (1.0 - smoothstep(0.14, 0.18, x));
+    // Fade the back wall only within the gluteal fold, where it can
+    // cross the sacrum. Keep the lining behind the entire raised thigh.
+    float fold = (1.0 - smoothstep(0.012, 0.044, abs(x))) * smoothstep(0.82, 0.89, p.y)
+               * (1.0 - smoothstep(-0.065, -0.012, vRestPos.z));
+    float lining = uShowHip ? 1.0 - fold : 1.0 - smoothstep(0.14, 0.18, x);
+    diffuseColor.a = (uCutawayFocus ? 0.2 : 1.0) * lining;
   #else
-    diffuseColor.a *= 1.0 - window * (0.93 - 0.26 * rim);
+    diffuseColor.a *= 1.0 - window * (0.93 - (uShowHip ? 0.12 : 0.26) * rim);
   #endif
 } else {
   // Preserve the surface around the live landmark as the rest fades away.
@@ -920,7 +936,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private attachLoadedFigure(root: THREE.Object3D): void {
     this.currentRoot = root;
     this.scene.add(this.currentRoot);
-    this.shoulder?.bindFigure(root);
+    this.cutaway?.bindFigure(root);
     const head = root.getObjectByName("head");
     if (head) {
       // Cancel the head bone's bind tilt before applying the illustrated face offsets.
@@ -964,7 +980,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         }
       }
     });
-    if (this.shoulder) this.updateBodyShell();
+    if (this.cutaway) this.updateBodyShell();
   }
 
   private toDraftEntry(motion: MotionDocument): MotionEntry {
@@ -2143,13 +2159,13 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private updateProps(): void {
     this.guides?.update(this.getCurrentPlaybackTime());
-    if (this.shoulder) {
-      this.shoulder.update();
-      if (this.shoulderTarget) {
-        this.shoulderTarget.sub(this.shoulder.center);
-        this.camera.position.sub(this.shoulderTarget);
-        this.controls.target.sub(this.shoulderTarget);
-        this.shoulderTarget.copy(this.shoulder.center);
+    if (this.cutaway) {
+      this.cutaway.update();
+      if (this.cutawayTarget) {
+        this.cutawayTarget.sub(this.cutaway.center);
+        this.camera.position.sub(this.cutawayTarget);
+        this.controls.target.sub(this.cutawayTarget);
+        this.cutawayTarget.copy(this.cutaway.center);
       }
     }
     const track = this.currentMotion?.gaze_target;
@@ -2296,10 +2312,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       return;
     }
     this.setCameraPreset(this.currentMotion!.recommended_views[0] ?? this.activePreset ?? "three_quarter", true);
-    if (this.shoulder) {
-      this.shoulderCamera = this.getCameraView();
-      this.shoulderMinDistance = this.controls.minDistance;
-      this.frameShoulder();
+    if (this.cutaway) {
+      this.cutawayCamera = this.getCameraView();
+      this.cutawayMinDistance = this.controls.minDistance;
+      this.frameCutaway();
     }
   }
 
@@ -2597,7 +2613,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.targetCamPos = null;
     this.targetLookAt = null;
     this.flushOrbitDamping();
-    this.shoulderTarget = null;
+    this.cutawayTarget = null;
     this.camera.position.fromArray(view.position);
     this.controls.target.fromArray(view.target);
     // A view saved on a phone can sit farther back than this screen's preset allows.
@@ -2615,7 +2631,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   public setCameraPreset(preset: CameraPreset, immediate = prefersReducedMotion()): void {
     if (!CAMERA_PRESETS[preset]) return;
-    this.shoulderTarget = null;
+    this.cutawayTarget = null;
     const tags = this.currentMotion?.tags;
     const allowCloseUp = this.currentMotion?.gaze_target || tags?.some(tag =>
       ["wrist-traction", "shoulder-traction", "right-knee-detail", "standing-hallux-press", "right-hand-detail", "right-foot-detail", "ankle-detail", "torso-detail"].includes(tag)
@@ -2702,79 +2718,124 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   /** Reveal one shoulder at the current playhead. Passing null restores the surface and camera. */
   public async setShoulderCutaway(view: ShoulderView | null): Promise<void> {
-    const request = ++this.shoulderRequest;
-    if (view && this.shoulder?.side !== view.side) {
-      const atlas = await import("./shoulder-atlas.json");
-      if (this.disposed || !this.currentRoot || request !== this.shoulderRequest) return;
-      // The lower lat attachment is fitted to the original waist.
-      this.setFigureBuild("original");
-      const next = new ShoulderCutaway(atlas.default, this.currentRoot, view.side);
-      if (!this.shoulder) {
-        this.shoulderCamera = this.getCameraView();
-        this.shoulderMinDistance = this.controls.minDistance;
-      }
-      this.shoulder?.dispose();
-      this.shoulder = next;
-      this.scene.add(next);
-      next.show(view);
-      this.frameShoulder();
-    } else if (view && this.shoulder) {
-      const previous = this.shoulderDistance();
-      const wasVisible = this.shoulder.latVisible;
-      this.shoulder.show(view);
-      if (this.shoulderTarget && wasVisible !== this.shoulder.latVisible) {
+    const request = ++this.cutawayRequest;
+    if (!view) return this.closeCutaway();
+    if (this.cutaway?.region === "shoulder" && this.cutaway.side === view.side) {
+      const previous = this.cutawayDistance();
+      const wasVisible = this.cutaway.latVisible;
+      this.cutaway.show(view);
+      if (this.cutawayTarget && wasVisible !== this.cutaway.latVisible) {
         // Widen the field for the lower back, keeping the user's orbit and zoom.
-        this.camera.position.sub(this.controls.target).multiplyScalar(this.shoulderDistance() / previous).add(this.controls.target);
+        this.camera.position.sub(this.controls.target).multiplyScalar(this.cutawayDistance() / previous).add(this.controls.target);
         this.updateProps();
         this.controls.update();
       }
-    } else if (this.shoulder) {
-      this.shoulder.dispose();
-      this.shoulder = null;
-      this.shoulderTarget = null;
-      this.controls.minDistance = this.shoulderMinDistance;
-      if (this.shoulderCamera) this.restoreCameraView(this.shoulderCamera);
-      this.shoulderCamera = null;
+    } else {
+      const { default: atlas } = await import("./shoulder-atlas.json");
+      if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
+      const next = new ShoulderCutaway(atlas, this.currentRoot, view.side);
+      next.show(view);
+      this.openCutaway(next);
     }
-    this.shoulderFocus.value = !!view?.focus;
+    this.cutawayFocus.value = !!view.focus;
+    this.updateBodyShell();
+  }
+
+  /** Inspect the joint without interrupting the current clip or draft. */
+  public async setHipCutaway(view: HipView | null): Promise<void> {
+    const request = ++this.cutawayRequest;
+    if (!view) return this.closeCutaway();
+    if (this.cutaway?.region === "hip" && this.cutaway.side === view.side) {
+      this.cutaway.show(view);
+    } else {
+      const { HipCutaway } = await import("./hip.js");
+      if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
+      const next = new HipCutaway(this.currentRoot, view.side);
+      next.show(view);
+      this.openCutaway(next);
+    }
+    this.cutawayFocus.value = !!view.focus;
+    this.updateBodyShell();
+  }
+
+  private openCutaway(next: HipCutaway | ShoulderCutaway): void {
+    this.setFigureBuild("original");
+    if (!this.cutaway) {
+      this.cutawayCamera = this.getCameraView();
+      this.cutawayMinDistance = this.controls.minDistance;
+    }
+    this.cutaway?.dispose();
+    this.cutaway = next;
+    this.scene.add(next);
+    this.frameCutaway();
+  }
+
+  private closeCutaway(): void {
+    if (!this.cutaway) return;
+    this.cutaway.dispose();
+    this.cutaway = null;
+    this.cutawayTarget = null;
+    this.controls.minDistance = this.cutawayMinDistance;
+    if (this.cutawayCamera) this.restoreCameraView(this.cutawayCamera);
+    this.cutawayCamera = null;
+    this.cutawayFocus.value = false;
     this.updateBodyShell();
   }
 
   private updateBodyShell(): void {
-    this.showLat.value = this.shoulder?.latVisible ?? false;
-    this.shoulderSide.value = this.shoulder?.sign ?? 0;
-    const fade = !this.shoulder && this.guideLayers?.fade && this.guideLayers.path;
+    this.showHip.value = this.cutaway?.region === "hip";
+    this.showLat.value = this.cutaway?.region === "shoulder" && this.cutaway.latVisible;
+    this.cutawaySide.value = this.cutaway?.sign ?? 0;
+    const fade = !this.cutaway && this.guideLayers?.fade && this.guideLayers.path;
     for (const { material } of this.bodyShellMaterials) {
       material.opacity = fade ? 0.2 : 1;
-      const transparent = !!this.shoulder || !!fade;
+      const transparent = !!this.cutaway || !!fade;
       if (material.transparent === transparent) continue;
       material.transparent = transparent;
       material.needsUpdate = true;
     }
   }
 
-  private shoulderDistance(): number {
-    return Math.max(this.shoulder?.latVisible ? 1.23 : 0.72, 0.55 / this.camera.aspect);
+  private cutawayDistance(): number {
+    if (this.cutaway?.region === "hip") return Math.max(0.66, 0.52 / this.camera.aspect);
+    return Math.max(this.cutaway?.latVisible ? 1.23 : 0.72, 0.55 / this.camera.aspect);
   }
 
   /** Return to a close posterior oblique view after orbiting or choosing a preset. */
   public frameShoulder(): void {
-    if (!this.shoulder) return;
-    this.shoulder.update();
+    if (this.cutaway?.region === "shoulder") this.frameCutaway();
+  }
+
+  public frameHip(): void {
+    if (this.cutaway?.region === "hip") this.frameCutaway();
+  }
+
+  private frameCutaway(): void {
+    if (!this.cutaway) return;
+    this.cutaway.update();
     this.flushOrbitDamping();
     this.activePreset = null;
     this.targetCamPos = this.targetLookAt = null;
     this.controls.minDistance = 0.22;
-    this.shoulderTarget = this.shoulder.center.clone();
-    this.controls.target.copy(this.shoulderTarget);
-    const distance = this.shoulderDistance();
-    this.camera.position.copy(this.shoulder.viewDirection()).multiplyScalar(distance).add(this.shoulderTarget);
+    this.cutawayTarget = this.cutaway.center.clone();
+    this.controls.target.copy(this.cutawayTarget);
+    this.camera.position.copy(this.cutaway.viewDirection()).multiplyScalar(this.cutawayDistance()).add(this.cutawayTarget);
     this.controls.update();
   }
 
   public pickShoulderStructure(clientX: number, clientY: number): ShoulderStructure | null {
     const ray = this.pickRay(clientX, clientY);
-    return ray && this.shoulder ? this.shoulder.pick(ray) : null;
+    return ray && this.cutaway?.region === "shoulder" ? this.cutaway.pick(ray) : null;
+  }
+
+  public pickHipStructure(clientX: number, clientY: number): HipStructure | null {
+    const ray = this.pickRay(clientX, clientY);
+    return ray && this.cutaway?.region === "hip" ? this.cutaway.pick(ray) : null;
+  }
+
+  /** Unsigned angles in degrees, measured from the actual rig transforms. */
+  public getHipAngles() {
+    return this.cutaway?.region === "hip" ? this.cutaway.angles() : null;
   }
 
   private pickRay(clientX: number, clientY: number): THREE.Raycaster | null {
@@ -2792,7 +2853,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public pickMuscle(clientX: number, clientY: number): MuscleZoneSpec | null {
     const other = this.comparison?.other;
     if (other && clientX >= other.container.getBoundingClientRect().left) return other.pickMuscle(clientX, clientY);
-    if (this.shoulder || !this.currentRoot || !this.manifest) return null;
+    if (this.cutaway || !this.currentRoot || !this.manifest) return null;
     const ray = this.pickRay(clientX, clientY);
     if (!ray) return null;
     // A skinned mesh can have moved outside the bounds of its previous pose.
@@ -2825,7 +2886,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   /** Verified builds for the current compiled clip. Comparisons, cutaways and drafts use the original. */
   public getFigureBuilds(): readonly FigureBuild[] {
     // A draft can have the same ID, even during a failed return to a compiled clip.
-    return buildsFor(this.action && !this.comparison && !this.shoulder ? this.currentMotion?.id : undefined);
+    return buildsFor(this.action && !this.comparison && !this.cutaway ? this.currentMotion?.id : undefined);
   }
 
   public getFigureBuild(): FigureBuild {
@@ -3473,8 +3534,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.controls.target.y = clampedTargetY;
       this.camera.lookAt(this.controls.target);
     }
-    this.emitFrameState();
     this.updateProps();
+    this.emitFrameState();
     this.renderComparison();
     this.renderer.render(this.scene, this.camera);
   };
@@ -3500,7 +3561,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.frameListeners.clear();
     this.controls.dispose();
     this.guides?.dispose();
-    this.shoulder?.dispose();
+    this.cutaway?.dispose();
     if (this.currentRoot) {
       this.disposeObjectSubtree(this.currentRoot);
     }

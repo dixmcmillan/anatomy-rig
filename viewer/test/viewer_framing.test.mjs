@@ -21,11 +21,12 @@ function makeViewer(entry, gltf) {
     assetBaseUrl: "/assets",
     motionVersion: new Map(),
     motionLoadSeq: 0,
-    shoulderRequest: 0,
+    cutawayRequest: 0,
     guidePoint: { value: new THREE.Vector3() },
-    shoulderSide: { value: 0 },
-    shoulderFocus: { value: false },
+    cutawaySide: { value: 0 },
+    cutawayFocus: { value: false },
     showLat: { value: false },
+    showHip: { value: false },
     playing: false,
     showProps: true,
     propGroup: new THREE.Group(),
@@ -439,28 +440,126 @@ test("shoulder layers mirror the figure, leave the playhead alone and restore th
   const before = cameraState(viewer);
   await viewer.setShoulderCutaway({ side: "right", layer: "bones" });
   assert.ok(material.transparent);
-  assert.equal(viewer.shoulder.getObjectByName("serratus").visible, false);
+  assert.equal(viewer.cutaway.getObjectByName("serratus").visible, false);
   const distance = viewer.controls.getDistance();
   await viewer.setShoulderCutaway({ side: "right", layer: "bones", showLat: true });
-  assert.ok(viewer.shoulder.getObjectByName("latissimus").visible);
-  assert.equal(viewer.shoulder.getObjectByName("serratus").visible, false);
+  assert.ok(viewer.cutaway.getObjectByName("latissimus").visible);
+  assert.equal(viewer.cutaway.getObjectByName("serratus").visible, false);
   assert.ok(viewer.controls.getDistance() > distance);
   await viewer.setShoulderCutaway({ side: "right", layer: "muscles" });
-  assert.equal(viewer.shoulder.getObjectByName("latissimus").visible, false);
+  assert.equal(viewer.cutaway.getObjectByName("latissimus").visible, false);
   assert.ok(Math.abs(viewer.controls.getDistance() - distance) < 1e-6);
-  const vertex = () => viewer.shoulder.getObjectByName("scapula").getVertexPosition(0, new THREE.Vector3());
+  const vertex = () => viewer.cutaway.getObjectByName("scapula").getVertexPosition(0, new THREE.Vector3());
   const right = vertex();
   assert.ok(right.x < 0);
   await viewer.setShoulderCutaway({ side: "left", layer: "muscles", focus: "serratus" });
   assert.ok(vertex().distanceTo(right.multiply(new THREE.Vector3(-1, 1, 1))) < 1e-6);
-  assert.ok(viewer.shoulder.getObjectByName("serratus").visible);
-  assert.ok(viewer.shoulder.getObjectByName("scapula").material.transparent);
+  assert.ok(viewer.cutaway.getObjectByName("serratus").visible);
+  assert.ok(viewer.cutaway.getObjectByName("scapula").material.transparent);
   await viewer.setShoulderCutaway(null);
   assert.equal(viewer.action.time, 0.75);
   assert.ok(viewer.action.paused);
   assert.equal(material.transparent, false);
   assert.ok(cameraState(viewer).every((v, i) => Math.abs(v - before[i]) < 1e-8));
 });
+
+test("switching hip and shoulder preserves the original orbit, playhead and independent layers", async () => {
+  const viewer = await shoulderViewer();
+  viewer.seek(0.75);
+  viewer.restoreCameraView({ preset: null, target: [0, 0.8, 0], position: [-1, 1, 2] });
+  const before = cameraState(viewer);
+  const shoulder = { side: "left", layer: "muscles", showLat: true };
+  await viewer.setShoulderCutaway(shoulder);
+  const old = viewer.cutaway;
+  await viewer.setHipCutaway({ side: "right" });
+  assert.ok(!old.parent && !viewer.showLat.value && viewer.showHip.value);
+  const bone = viewer.cutaway.getObjectByName("femur");
+  assert.ok(bone.geometry.attributes.position.getX(0) < 0);
+  await viewer.setHipCutaway({ side: "left", focus: "acetabulum" });
+  assert.ok(viewer.cutaway.getObjectByName("femur").geometry.attributes.position.getX(0) > 0);
+  assert.ok(!viewer.scene.getObjectById(bone.id) && viewer.cutawayFocus.value);
+  viewer.restoreCameraView({ preset: null, target: [0, 1, 0], position: [0, 1, 2] });
+  viewer.frameHip();
+  assert.ok(viewer.controls.target.x > 0);
+  await viewer.setShoulderCutaway(shoulder);
+  assert.ok(!viewer.showHip.value && viewer.showLat.value);
+  assert.ok(viewer.cutaway.getObjectByName("latissimus").visible);
+  assert.ok(viewer.cutaway.getObjectByName("infraspinatus").visible);
+  await viewer.setShoulderCutaway(null);
+  assert.equal(viewer.action.time, 0.75);
+  assert.ok(cameraState(viewer).every((v, i) => Math.abs(v - before[i]) < 1e-8));
+
+  const loading = viewer.setHipCutaway({ side: "right" });
+  await viewer.setHipCutaway(null);
+  await loading;
+  assert.equal(viewer.cutaway, null);
+});
+
+for (const id of ["hip-car", "bodyweight-squat"]) {
+  test(id + " keeps both fitted heads seated through turns, return and draft rebinding", {
+    skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+  }, async () => {
+    const viewer = await loadEquipmentMotion(id);
+    const draft = JSON.parse(fs.readFileSync(new URL("../motions/" + id + ".json", assets)));
+    if (id === "bodyweight-squat") assert.ok(viewer.setFigureBuild("legs"));
+    const times = [...draft.keyframes.map(k => k.t), 0.7, 1.9, 0];
+    const baked = {};
+    for (const live of [false, true]) {
+      if (live) {
+        viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+        const base = fs.readFileSync(new URL("base-figure.glb", assets));
+        viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+        await viewer.loadMotionDraft(draft);
+      }
+      const rig = viewer.currentRoot.getObjectByName("AnatomyFigure").skeleton;
+      const inverse = bone => rig.boneInverses[rig.bones.indexOf(bone)];
+      // Start the draft on the same side so it has to reuse the bound meshes.
+      for (const side of live ? ["left", "right"] : ["right", "left"]) {
+        await viewer.setHipCutaway({ side });
+        assert.equal(viewer.getFigureBuild(), "original");
+        assert.deepEqual(viewer.getFigureBuilds(), ["original"]);
+        const suffix = side === "left" ? "_L" : "_R";
+        const socket = rig.getBoneByName("thigh" + suffix);
+        const twist = rig.getBoneByName("thigh_twist" + suffix);
+        const joint = new THREE.Vector3().setFromMatrixPosition(inverse(socket).clone().invert());
+        const femur = viewer.cutaway.getObjectByName("femur");
+        const cup = viewer.cutaway.getObjectByName("pelvis");
+        const point = new THREE.Vector3();
+        const vertices = mesh => {
+          const positions = mesh.geometry.attributes.position;
+          return Array.from({ length: positions.count }, (_, i) => point.fromBufferAttribute(positions, i).distanceTo(joint));
+        };
+        // Check the actual fitted surfaces, including the side of the mirror.
+        const ball = vertices(femur).filter(r => Math.abs(r - 0.019) < 0.001);
+        assert.ok(ball.length > 100);
+        const radius = Math.min(...vertices(cup));
+        assert.ok(radius > 0.020 && radius < 0.022);
+        for (const t of times) {
+          viewer.seek(t);
+          const where = [id, live, side, t].join(" ");
+          const pivot = socket.getWorldPosition(new THREE.Vector3());
+          for (const mesh of [cup, femur]) {
+            assert.ok(joint.clone().applyMatrix4(mesh.matrixWorld).distanceTo(pivot) < 0.0001, where);
+          }
+          const fullTurn = twist.matrixWorld.clone().multiply(inverse(twist));
+          const neck = joint.clone().add(new THREE.Vector3(side === "left" ? 0.02 : -0.02, -0.016, -0.005));
+          const actual = neck.clone().applyMatrix4(femur.matrixWorld);
+          assert.ok(actual.distanceTo(neck.applyMatrix4(fullTurn)) < 0.0001, where);
+          const key = side + t;
+          if (!live) baked[key] = actual;
+          else assert.ok(actual.distanceTo(baked[key]) < 0.001, where);
+          const { tilt, thigh } = viewer.getHipAngles();
+          if (id === "hip-car" && t === 1) {
+            assert.ok(tilt < 1 && (side === "left" ? thigh < 6 : thigh > 100), where);
+          }
+          if (id === "bodyweight-squat" && t === 1.85) {
+            assert.ok(Math.abs(tilt - 33) < 1 && Math.abs(thigh - 108) < 1, where);
+          }
+        }
+      }
+    }
+  });
+}
 
 test("cuff and lat insertions turn with the humerus while their origins stay put", async () => {
   const viewer = await shoulderViewer();
@@ -475,9 +574,9 @@ test("cuff and lat insertions turn with the humerus while their origins stay put
     const twist = viewer.currentRoot.getObjectByName("upper_arm_twist_" + suffix);
     twist.quaternion.setFromAxisAngle(twist.position.clone().sub(head).normalize(), sign * Math.PI / 2);
     viewer.currentRoot.updateMatrixWorld();
-    viewer.shoulder.update();
+    viewer.cutaway.update();
     for (const [name, [x, y, z]] of Object.entries(insertions)) {
-      const mesh = viewer.shoulder.getObjectByName(name);
+      const mesh = viewer.cutaway.getObjectByName(name);
       const points = mesh.geometry.attributes.position;
       const target = new THREE.Vector3(sign * x, y, z).multiplyScalar(0.001);
       const rest = new THREE.Vector3();
@@ -500,7 +599,7 @@ test("cuff and lat insertions turn with the humerus while their origins stay put
 test("scrubbing across a half-turn keeps the cuff on a continuous path", async () => {
   const viewer = await shoulderViewer();
   await viewer.setShoulderCutaway({ side: "right", layer: "muscles" });
-  const mesh = viewer.shoulder.getObjectByName("infraspinatus");
+  const mesh = viewer.cutaway.getObjectByName("infraspinatus");
   const twist = viewer.currentRoot.getObjectByName("upper_arm_twist_R");
   const head = viewer.currentRoot.getObjectByName("upper_arm_R").position;
   const offset = twist.position.clone().sub(head);
@@ -508,7 +607,7 @@ test("scrubbing across a half-turn keeps the cuff on a continuous path", async (
     twist.rotation.x = angle;
     twist.position.copy(offset).applyQuaternion(twist.quaternion).add(head);
     viewer.currentRoot.updateMatrixWorld();
-    viewer.shoulder.update();
+    viewer.cutaway.update();
     return Array.from({ length: mesh.geometry.attributes.position.count },
       (_, i) => mesh.getVertexPosition(i, new THREE.Vector3()));
   };
@@ -528,7 +627,7 @@ test("the cutaway humerus follows axial rotation while the socket stays put", {
   const viewer = makeViewer(entry, gltf);
   await viewer.loadMotion(entry.id);
   await viewer.setShoulderCutaway({ side: "right", layer: "bones" });
-  const landmark = name => viewer.shoulder.getObjectByName(name).getVertexPosition(0, new THREE.Vector3());
+  const landmark = name => viewer.cutaway.getObjectByName(name).getVertexPosition(0, new THREE.Vector3());
   const socket = landmark("scapula");
   const arm = landmark("humerus");
   const position = name => gltf.scene.getObjectByName(name).getWorldPosition(new THREE.Vector3());
@@ -686,7 +785,7 @@ test("the tracked inferior angle matches the animated cutaway vertex and the gol
     const viewer = await loadEquipmentMotion(id);
     const anatomy = await loadEquipmentMotion(id);
     await anatomy.setShoulderCutaway({ side: "right", layer: "bones" });
-    const blade = anatomy.shoulder.getObjectByName("scapula");
+    const blade = anatomy.cutaway.getObjectByName("scapula");
     const rest = blade.geometry.attributes.position;
     let tip = 0;
     for (let i = 1; i < rest.count; i++) if (rest.getY(i) < rest.getY(tip)) tip = i;

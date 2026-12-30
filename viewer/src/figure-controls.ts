@@ -27,7 +27,7 @@ export function mountFigureControls(viewer: MovementViewer, singleFigure: () => 
       single.hidden = supported.length === available.length;
       const alternates = supported.slice(1).map(id => buildLabels[id]).join(" and ");
       buildNote.textContent = !alternates ? "Only Original is available for this movement."
-        : single.hidden ? "Compare, Studio and shoulder anatomy use Original."
+        : single.hidden ? "Compare, Studio and cutaways use Original."
         : `Switch to a single figure in View for ${alternates}.`;
     }
     const build = viewer.getFigureBuild();
@@ -80,7 +80,7 @@ export function mountFigureControls(viewer: MovementViewer, singleFigure: () => 
     panel.style.top = phone ? "auto" : rect.bottom + 6 + "px";
     panel.style.maxHeight = Math.max(96, innerHeight - rect.bottom - 14) + "px";
   }
-  // A clip or shoulder atlas can finish loading with the panel open.
+  // A clip or anatomy atlas can finish loading with the panel open.
   let unsubscribe: (() => void) | undefined;
   panel.addEventListener("beforetoggle", event => {
     if (event.newState === "open") {

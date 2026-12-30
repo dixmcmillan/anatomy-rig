@@ -210,6 +210,7 @@ export async function addGuideBlade(parent: THREE.Group, pose: ScapulaPose) {
 }
 
 export class ShoulderCutaway extends THREE.Group {
+  readonly region = "shoulder";
   private pose!: ScapulaPose;
   private readonly skin = new THREE.Skeleton();
   private readonly wrap = Array.from({ length: (wrapSteps - 1) * cuffNames.length }, () => new CuffGuide());

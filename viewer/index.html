@@ -203,9 +203,9 @@
             <div class="feature-help">
               <span id="feature-hint" role="status"></span>
               <span class="studio-only">Builds, Learn and comparisons open in View.</span>
-              <span class="comparison-hint">Builds, guides, shoulder anatomy and Learn need a single figure.</span>
+              <span class="comparison-hint">Builds, guides, anatomy and Learn need a single figure.</span>
               <span class="anatomy-hint">The cutaway uses Original and hides guides and comparisons.</span>
-              <span class="guide-hint">Motion guides hide shoulder anatomy and comparisons.</span>
+              <span class="guide-hint">Motion guides hide anatomy and comparisons.</span>
             </div>
             <div id="examples" hidden></div>
             <div id="active-filters" aria-label="Applied filters"></div>
@@ -237,12 +237,13 @@
               <div id="comparison-host" hidden></div>
             </div>
             <div class="figure-tools">
-              <button id="open-shoulder" type="button" class="btn" aria-controls="shoulder-tools" hidden>
+              <div id="anatomy-entry" hidden>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
                 </svg>
-                Shoulder anatomy
-              </button>
+                <button id="open-hip" type="button" aria-controls="anatomy-tools" hidden>Hip anatomy</button>
+                <button id="open-shoulder" type="button" aria-controls="anatomy-tools">Shoulder anatomy</button>
+              </div>
               <button id="open-guides" type="button" class="btn" aria-controls="guide-tools" hidden>
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
                   <circle cx="5" cy="18" r="2.5"/><path d="M5 15.5V13a8 8 0 0 1 8-8h8m-4-4 4 4-4 4"/>
@@ -276,29 +277,30 @@
                 </div>
               </div>
             </div>
-            <div id="shoulder-tools" role="group" aria-label="Shoulder anatomy" hidden>
-              <div class="shoulder-bar">
-                <select id="shoulder-side" aria-label="Figure’s shoulder">
-                  <option value="right">Right shoulder</option>
-                  <option value="left">Left shoulder</option>
-                </select>
+            <div id="anatomy-tools" role="group" aria-label="Shoulder anatomy" hidden>
+              <div class="anatomy-bar">
+                <select id="anatomy-side" aria-label="Joint and side"></select>
+                <div id="hip-angles" hidden>
+                  <span title="Pelvis relative to upright">Pelvis tilt <b></b></span>
+                  <span title="Thigh direction relative to the pelvis">Thigh to pelvis <b></b></span>
+                </div>
                 <button type="button" data-layer="bones" aria-pressed="true">Bones</button>
                 <button type="button" data-layer="muscles" aria-pressed="false">Muscles</button>
                 <button type="button" id="shoulder-lat" aria-pressed="false" title="Toggle latissimus dorsi" aria-label="Latissimus dorsi layer">Lat</button>
-                <button type="button" id="frame-shoulder" aria-label="Recenter shoulder" title="Recenter shoulder">
+                <button type="button" id="frame-anatomy" aria-label="Recenter shoulder" title="Recenter shoulder">
                   <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/>
                   </svg>
                 </button>
-                <button type="button" id="close-shoulder" aria-label="Close shoulder anatomy" title="Close shoulder anatomy">
+                <button type="button" id="close-anatomy" aria-label="Close shoulder anatomy" title="Close shoulder anatomy">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="m5 5 14 14M19 5 5 19"/>
                   </svg>
                 </button>
               </div>
-              <div class="shoulder-info">
-                <select id="shoulder-part" aria-label="Isolate a structure"></select>
-                <span role="status" id="shoulder-note"></span>
+              <div class="anatomy-info">
+                <select id="anatomy-part" aria-label="Isolate a structure"></select>
+                <span role="status" id="anatomy-note"></span>
                 <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener"
                   title="Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International">BodyParts3D</a>
               </div>
@@ -497,7 +499,7 @@
             <div class="panel-footer">
               <p class="hint">
                 <span class="surface-hint">Tap a muscle on the model or use Find to search. Select a muscle name to highlight it.</span>
-                <span class="anatomy-hint">The cutaway colors identify structures. Close shoulder anatomy to see muscle highlights on the surface.</span>
+                <span class="anatomy-hint">The cutaway colors identify structures. Close anatomy to see muscle highlights on the surface.</span>
                 <span class="guide-hint">Follow the cyan dot and its bright trail. The gold ring marks where the gold dot started. The path can follow the chest or stay fixed in the room. Start pose stays in the room. Breath and resistance cues are illustrations.</span>
                 <span class="comparison-hint">The timeline and muscle highlights follow A. Both figures show the same muscle selection.</span>
                 Drag to orbit and scroll to zoom.

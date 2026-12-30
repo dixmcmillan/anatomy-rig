@@ -3245,9 +3245,9 @@ body.resizing-sidebar {
 }
 
 /* Keep the cutaway controls on the stage in View, Learn and Studio. */
-#open-shoulder:not([hidden]),
-.shoulder-bar,
-.shoulder-info {
+#anatomy-entry:not([hidden]),
+.anatomy-bar,
+.anatomy-info {
   position: absolute;
   z-index: 1;
   left: 12px;
@@ -3263,11 +3263,21 @@ body.resizing-sidebar {
   color: var(--text);
   font-size: 13px;
 }
-#open-shoulder:not([hidden]), .shoulder-bar { top: 12px; }
-#open-shoulder:not([hidden]) { padding: 9px 12px; gap: 8px; }
-#open-shoulder svg { color: #92c4ff; }
-#open-shoulder:hover, .shoulder-bar button:hover, #shoulder-tools select:hover { background: #2a364a; }
-.shoulder-bar button, #shoulder-tools select {
+#anatomy-entry:not([hidden]), .anatomy-bar { top: 12px; }
+#anatomy-entry:not([hidden]) { padding: 3px 4px 3px 10px; gap: 2px; }
+#anatomy-entry svg { color: #92c4ff; }
+#anatomy-entry button {
+  border: none;
+  border-radius: 7px;
+  padding: 8px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+#open-hip:not([hidden]) + #open-shoulder { border-left: 1px solid #ffffff30; }
+#anatomy-entry button:hover, .anatomy-bar button:hover, #anatomy-tools select:hover { background: #2a364a; }
+.anatomy-bar button, #anatomy-tools select {
   display: grid;
   place-items: center;
   height: 36px;
@@ -3281,44 +3291,57 @@ body.resizing-sidebar {
   font: inherit;
   font-weight: 550;
 }
-#shoulder-tools select { background-color: #ffffff10; }
-#shoulder-tools option { background-color: var(--panel); }
-.shoulder-bar button[aria-pressed="true"] { background: #b2d8ff; color: #132542; }
+#anatomy-tools select { background-color: #ffffff10; }
+.anatomy-bar button[hidden] { display: none; }
+#hip-angles:not([hidden]) {
+  display: grid;
+  gap: 2px;
+  padding-inline: 8px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #ade5f4;
+}
+#hip-angles span { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+#hip-angles b { text-align: right; min-width: 4ch; }
+#hip-angles span + span { color: #ffda98; }
+#anatomy-tools option { background-color: var(--panel); }
+.anatomy-bar button[aria-pressed="true"] { background: #b2d8ff; color: #132542; }
 #shoulder-lat { border-left: 1px solid #ffffff30; }
 #shoulder-lat[aria-pressed="true"] { background: #e0c1ff; color: #38244a; }
-.shoulder-info { bottom: 12px; gap: 10px; padding-right: 12px; }
-#shoulder-note { max-width: 35ch; line-height: 1.4; }
-.shoulder-info a { color: #aac1de; font-size: 11px; }
+.anatomy-info { bottom: 12px; gap: 10px; padding-right: 12px; }
+#anatomy-note { max-width: 35ch; line-height: 1.4; }
+.anatomy-info a { color: #aac1de; font-size: 11px; }
 @container (max-width: 590px) {
-  #open-shoulder:not([hidden]), .shoulder-bar, .shoulder-info {
+  #anatomy-entry:not([hidden]), .anatomy-bar, .anatomy-info {
     left: 6px;
     max-width: calc(100% - 12px);
     font-size: 12px;
     flex-wrap: wrap;
   }
-  .shoulder-bar { top: 6px; gap: 1px; }
-  .shoulder-bar button, #shoulder-tools select { padding-inline: 6px; }
-  .shoulder-info { bottom: 6px; gap: 2px 10px; }
-  #shoulder-note { order: 1; width: 100%; max-width: none; padding: 2px 5px 4px; }
-  .shoulder-info a { margin-left: auto; }
+  .anatomy-bar { top: 6px; gap: 1px; }
+  #hip-angles:not([hidden]) { padding-inline: 4px; font-size: 11px; }
+  .anatomy-bar button, #anatomy-tools select { padding-inline: 6px; }
+  .anatomy-info { bottom: 6px; gap: 2px 10px; }
+  #anatomy-note { order: 1; width: 100%; max-width: none; padding: 2px 5px 4px; }
+  .anatomy-info a { margin-left: auto; }
 }
 
 @container (max-width: 360px) {
-  .shoulder-bar button, #shoulder-tools select { padding-inline: 4px; }
+  .anatomy-bar button, #anatomy-tools select { padding-inline: 4px; }
 }
 /* Preserve the playhead and leave room for the model on short phones. */
 @media (max-height: 760px) and (max-width: 600px) {
-  .stage-wrap:has(#shoulder-tools:not([hidden]), #guide-tools:not([hidden])) .movement-options { display: none; }
-  .shoulder-info:has(option[value=""]:checked) #shoulder-note { display: none; }
+  .stage-wrap:has(#anatomy-tools:not([hidden]), #guide-tools:not([hidden])) .movement-options { display: none; }
+  .anatomy-info:has(option[value=""]:checked) #anatomy-note { display: none; }
 }
-.canvas-host:has(#shoulder-tools:not([hidden])) { min-height: 280px; }
-#app:has(#shoulder-tools:not([hidden])) .surface-hint,
-#app:has(#shoulder-tools[hidden]) .anatomy-hint { display: none; }
+.canvas-host:has(#anatomy-tools:not([hidden])) { min-height: 280px; }
+#app:has(#anatomy-tools:not([hidden])) .surface-hint,
+#app:has(#anatomy-tools[hidden]) .anatomy-hint { display: none; }
 
-/* Keep the full-figure guides separate from the close shoulder inspection. */
-.figure-tools:has(#open-shoulder[hidden]),
+/* Keep the full-figure guides separate from the close anatomy inspection. */
+.figure-tools:has(#anatomy-entry[hidden]),
 .figure-tools:has(#open-shoulder:disabled) #open-guides,
-.figure-tools:has(#guide-tools:not([hidden])) #open-shoulder,
+.figure-tools:has(#guide-tools:not([hidden])) #anatomy-entry,
 #app:has(#guide-tools:not([hidden])) .surface-hint,
 #app:has(#guide-tools[hidden]) .guide-hint { display: none; }
 
@@ -3415,7 +3438,7 @@ body.resizing-sidebar {
 #guide-steady::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
 /* On a narrow stage even a small floating button can cover an overhead hand. */
 @container (max-width: 800px) {
-  .figure-tools:not(:has(#open-shoulder[hidden])):has(#open-guides:not([hidden])) {
+  .figure-tools:not(:has(#anatomy-entry[hidden])):has(#open-guides:not([hidden]), #open-hip:not([hidden])) {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -3425,7 +3448,7 @@ body.resizing-sidebar {
     background: var(--panel);
     border-top: 1px solid var(--panel-border);
   }
-  .figure-tools:has(#open-guides:not([hidden])) #open-shoulder,
+  .figure-tools:has(#open-guides:not([hidden]), #open-hip:not([hidden])) #anatomy-entry,
   #open-guides:not([hidden]) {
     position: static;
     font-size: 12px;
@@ -3433,12 +3456,17 @@ body.resizing-sidebar {
     box-shadow: none;
     padding: 8px;
   }
+  #anatomy-entry:not([hidden]) { padding: 2px 4px; }
+  #anatomy-entry button { padding: 8px 6px; }
+  #anatomy-entry:has(#open-hip:not([hidden])) svg { display: none; }
   #guide-tools:not([hidden]) { gap: 3px 8px; padding: 3px 4px; font-size: 12px; }
   .guide-buttons { gap: 3px; }
   #guide-tools button { padding: 0 6px; gap: 4px; }
 }
 @container (max-width: 360px) {
   #guide-tools button { padding: 0 4px; font-size: 11px; }
+  .figure-tools:has(#open-hip:not([hidden])) #open-guides svg { display: none; }
+  #anatomy-entry button { padding-inline: 4px; }
 }
 
 /* Both panes use the same projection. Keep their canvas sizes equal. */
@@ -3484,7 +3512,7 @@ body.resizing-sidebar {
   pointer-events: none;
 }
 #app .stage-wrap:has(#compare-labels:not([hidden])) :is(.figure-tools, #btn-learn, #btn-easier, #btn-harder, #btn-swap, #timing-note),
-.stage-wrap:has(#guide-tools:not([hidden]), #shoulder-tools:not([hidden]), #open-shoulder:disabled, #motion-load-status:not([hidden])) #btn-compare {
+.stage-wrap:has(#guide-tools:not([hidden]), #anatomy-tools:not([hidden]), #open-shoulder:disabled, #motion-load-status:not([hidden])) #btn-compare {
   display: none;
 }
 @container (max-width: 480px) {
