@@ -1750,7 +1750,8 @@ def _verify_phase8_hip_brief_motions(
     # 9. Side-lying adduction into extension
     m = by_id["side-lying-adduction-extension"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
-    hf_l_0 = hf_l_push = None
+    hf_l_0 = None
+    extension = {}
     for t_s in (0.0, 1.6, 2.6, 4.4):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
@@ -1761,21 +1762,21 @@ def _verify_phase8_hip_brief_motions(
             f"side-lying-adduction t={t_s}: not cleanly side-lying pel_z={pel_z:.3f}m dth={th_l_z - th_r_z:.3f}m"
         )
         hf_l = _bone_head_world(arm_obj, "hindfoot_L")
-        if abs(t_s - 0.0) < 1e-3:
-            hf_l_0 = hf_l.copy()
-        elif abs(t_s - 1.6) < 1e-3:
-            hf_l_push = hf_l.copy()
-    assert hf_l_0.z - hf_l_push.z >= 0.015 and hf_l_push.z >= 0.23, (
-        f"side-lying-adduction step press invalid: z0={hf_l_0.z:.3f}m z1={hf_l_push.z:.3f}m"
-    )
-    assert hf_l_push.y - hf_l_0.y >= 0.25, (
-        f"side-lying-adduction hip extension sweep too small: {hf_l_push.y - hf_l_0.y:.3f}m"
-    )
+        if hf_l_0 is None:
+            hf_l_0 = hf_l
+        assert (hf_l - hf_l_0).length < 0.005, f"side-lying-adduction t={t_s}: ankle moved off its plant"
+        # With the ankle planted, measure hip extension in the pelvis frame.
+        femur = _bone_head_world(arm_obj, "shin_L") - _bone_head_world(arm_obj, "thigh_L")
+        local = _bone_world_delta(arm_obj, "pelvis").inverted() @ femur
+        extension[t_s] = math.degrees(math.atan2(local.y, -local.z))
+    sweep = extension[1.6] - extension[0.0]
+    assert sweep > 24 and abs(extension[1.6] - extension[2.6]) < 1, f"invalid extension or hold: {extension}"
+    assert abs(extension[4.4] - extension[0.0]) < 1, f"incomplete return: {extension}"
 
     print(
         f"[PASS] phase8 hip brief motions (9 clips): ir_lift={ir_lift_z:.3f}m, "
         f"bridge_drop={pel_top - pel_bot:.3f}m, march_lift={kn_r_march - kn_r_0:.3f}m, "
-        f"adduction_ext={hf_l_push.y - hf_l_0.y:.3f}m"
+        f"adduction_ext={sweep:.1f}deg"
     )
 
 
