@@ -2773,16 +2773,20 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public async setKneeCutaway(view: KneeView | null): Promise<void> {
     const request = ++this.cutawayRequest;
     if (!view) return this.closeCutaway();
-    const { KneeCutaway } = await import("./knee.js");
+    const [{ KneeCutaway }, tissues] = await Promise.all([
+      import("./knee.js"),
+      view.layer && view.layer !== "bones" ? import("./knee-tissues.js") : undefined,
+    ]);
     if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
     if (this.cutaway?.region === "knee" && this.cutaway.side === view.side) {
-      this.cutaway.show(view);
+      this.cutaway.show(view, tissues?.KneeTissues);
     } else {
       const next = new KneeCutaway(this.currentRoot, view.side);
-      next.show(view);
+      next.show(view, tissues?.KneeTissues);
       this.openCutaway(next);
     }
-    this.cutawayFocus.value = !!view.focus;
+    // The matte back of the skin would erase the translucent bone context.
+    this.cutawayFocus.value = !!view.focus || view.layer === "inside";
     this.updateBodyShell();
   }
 

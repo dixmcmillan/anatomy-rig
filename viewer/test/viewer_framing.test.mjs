@@ -496,6 +496,39 @@ test("switching hip and shoulder preserves the original orbit, playhead and inde
   assert.equal(viewer.cutaway, null);
 });
 
+test("knee layers pick through faded structures without moving the camera or playhead", async () => {
+  const viewer = await shoulderViewer();
+  viewer.seek(0.75);
+  for (const side of ["left", "right"]) {
+    await viewer.setKneeCutaway({ side });
+    const knee = viewer.cutaway;
+    const camera = cameraState(viewer);
+    assert.equal(knee.getObjectByName("acl"), undefined);
+    const origin = new THREE.Vector3(knee.sign * 0.1153, 0.4739, 0.0128).add(knee.position);
+    const front = (x, y) => new THREE.Raycaster(origin.clone().add(new THREE.Vector3(knee.sign * x, y, 0.2)), new THREE.Vector3(0, 0, -1));
+    const top = x => new THREE.Raycaster(origin.clone().add(new THREE.Vector3(knee.sign * x, 0.2, 0)), new THREE.Vector3(0, -1, 0));
+    for (const [layer, targets] of Object.entries({
+      extensor: { quadricepsTendon: front(0, 0.04), patellarLigament: front(0, -0.03) },
+      inside: { acl: front(0.002, -0.012), pcl: front(-0.004, -0.016), medialMeniscus: top(-0.025), lateralMeniscus: top(0.024) },
+    })) {
+      for (const [focus, ray] of Object.entries(targets)) {
+        await viewer.setKneeCutaway({ side, layer });
+        assert.equal(knee.getObjectByName("acl").visible, layer === "inside");
+        assert.equal(knee.pick(ray), focus);
+        await viewer.setKneeCutaway({ side, layer, focus });
+        assert.equal(knee.pick(ray), focus);
+        const solid = [];
+        knee.traverseVisible(m => { if (m.isMesh && m.material.depthWrite) solid.push(m.name); });
+        assert.deepEqual(solid, [focus]);
+      }
+    }
+    await viewer.setKneeCutaway({ side });
+    assert.equal(knee.pick(front(0, 0.04)), "femur");
+    assert.deepEqual(cameraState(viewer), camera);
+    assert.equal(viewer.action.time, 0.75);
+  }
+});
+
 test("knee picking, isolation and joint switches preserve time and restore the orbit", async () => {
   const viewer = await shoulderViewer();
   viewer.seek(0.75);
@@ -523,7 +556,7 @@ test("knee picking, isolation and joint switches preserve time and restore the o
   assert.ok(viewer.showHip.value && !viewer.showKnee.value);
   assert.equal(viewer.getKneeAngles(), null);
   assert.ok(viewer.cutaway.getObjectByName("piriformis").visible);
-  const stale = viewer.setKneeCutaway({ side: "right" });
+  const stale = viewer.setKneeCutaway({ side: "right", layer: "inside" });
   await viewer.setShoulderCutaway({ side: "left", layer: "muscles", showLat: true });
   await stale;
   assert.ok(viewer.showLat.value && !viewer.showKnee.value);
@@ -558,12 +591,78 @@ function distanceToSurface(point, { geometry }) {
   return distance;
 }
 
+// Compare actual rim vertices in the corresponding bone's coordinate system.
+// This includes the common bend offset, even after the figure is rebound.
+function kneeAttachments(knee) {
+  const ends = {
+    quadricepsTendon: ["patella", "femur"], patellarLigament: ["patella", "tibia"],
+    acl: ["femur", "tibia"], pcl: ["femur", "tibia"],
+    medialMeniscus: ["tibia", "tibia"], lateralMeniscus: ["tibia", "tibia"],
+  };
+  return Object.entries(ends).flatMap(([name, bones]) => {
+    const mesh = knee.getObjectByName(name);
+    const { position } = mesh.geometry.attributes;
+    return bones.flatMap((part, end) => {
+      const bone = knee.getObjectByName(part);
+      return Array.from({ length: 4 }, (_, i) => {
+        const index = (end ? position.count - mesh.sides : 0) + Math.floor(i * mesh.sides / 4);
+        const current = () => new THREE.Vector3().fromBufferAttribute(position, index)
+          .applyMatrix4(mesh.matrixWorld).applyMatrix4(bone.matrixWorld.clone().invert());
+        const initial = current();
+        // The proximal tendon continues into the quadriceps above the cut.
+        if (name !== "quadricepsTendon" || !end) {
+          assert.ok(distanceToSurface(initial, bone) < 1e-6, name + " misses " + part);
+        }
+        return { name, part, current, initial };
+      });
+    });
+  });
+}
+
+test("a deep bend with distal roll keeps the cruciates open and the meniscus roots planted", async () => {
+  const viewer = await shoulderViewer();
+  await viewer.setKneeCutaway({ side: "left", layer: "inside" });
+  const knee = viewer.cutaway;
+  const attachments = kneeAttachments(knee);
+  const shin = viewer.currentRoot.getObjectByName("shin_L");
+  const thigh = viewer.currentRoot.getObjectByName("thigh_twist_L");
+  const patella = viewer.currentRoot.getObjectByName("patella_L");
+  const rim = name => {
+    const mesh = knee.getObjectByName(name);
+    return mesh.geometry.attributes.position.getZ(mesh.sides * mesh.rows / 2);
+  };
+  const medial = rim("medialMeniscus"), lateral = rim("lateralMeniscus");
+  thigh.rotation.y = -0.1;
+  shin.rotation.x = 1.88;
+  patella.position.y -= 0.045;
+  patella.position.z -= 0.02;
+  patella.rotation.x = 1.28;
+  knee.update();
+  for (const { name, current, initial } of attachments) {
+    assert.ok(current().distanceTo(initial) < 1e-6, name);
+  }
+  const shift = medial - rim("medialMeniscus");
+  assert.ok(shift > 0 && lateral - rim("lateralMeniscus") > shift);
+  // A collapsed or inverted section can still have perfect endpoints.
+  for (const name of ["acl", "pcl"]) {
+    const { sides, rows, geometry } = knee.getObjectByName(name);
+    const point = (i, j) => new THREE.Vector3().fromBufferAttribute(geometry.attributes.position, i * sides + j);
+    const center = i => point(i, 0).lerp(point(i, sides / 2), 0.5);
+    for (let i = 1; i < rows; i++) {
+      const along = center(i + 1).sub(center(i - 1)).normalize();
+      const width = point(i, 0).sub(point(i, sides / 2));
+      const depth = point(i, sides / 4).sub(point(i, sides * 3 / 4));
+      assert.ok(width.cross(depth).dot(along) > 0.000004, name + " folded at row " + i);
+    }
+  }
+});
+
 for (const [id, times] of Object.entries({
   "forward-step-down": [0, 1.5, 3, 4, 0],
   "long-arc-knee-extension": [0, 1, 2, 4.5, 0],
   "bodyweight-squat": [0, 1.1, 1.85, 3.5, 0],
 })) {
-  test(id + " tracks the patella against the distal femur on both sides in View and Studio", {
+  test(id + " tracks the patella and knee tissue attachments on both sides in View and Studio", {
     skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
   }, async () => {
     const viewer = await loadEquipmentMotion(id);
@@ -580,15 +679,19 @@ for (const [id, times] of Object.entries({
       }
       const rig = viewer.currentRoot.getObjectByName("AnatomyFigure").skeleton;
       for (const side of live ? ["left", "right"] : ["right", "left"]) {
-        await viewer.setKneeCutaway({ side });
+        await viewer.setKneeCutaway({ side, layer: "inside" });
         const suffix = side === "left" ? "_L" : "_R";
         const knee = viewer.cutaway;
+        const attachments = kneeAttachments(knee);
         const femur = knee.getObjectByName("femur");
         const patella = knee.getObjectByName("patella");
         const joint = new THREE.Vector3(knee.sign * 0.1153, 0.4739, 0.0128);
         for (const t of times) {
           viewer.seek(t);
           const where = [id, live, side, t].join(" ");
+          for (const { name, part, current, initial } of attachments) {
+            assert.ok(current().distanceTo(initial) < 1e-6, where + " " + name + " drift on " + part);
+          }
           // All four rigid surfaces share the same shell fit. Check complete
           // rotations (including axial roll) and translations after removing it.
           for (const [part, name] of Object.entries({ femur: "thigh_twist", patella: "patella", tibia: "shin", fibula: "shin" })) {

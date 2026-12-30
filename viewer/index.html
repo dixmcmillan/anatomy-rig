@@ -295,6 +295,8 @@
                   <button type="button" data-layer="muscles" aria-pressed="false">Muscles</button>
                   <button type="button" data-layer="glutes" aria-pressed="false" hidden>Glutes</button>
                   <button type="button" data-layer="deep" aria-pressed="false" hidden>Deep rotators</button>
+                  <button type="button" data-layer="extensor" aria-pressed="false" hidden>Extensor</button>
+                  <button type="button" data-layer="inside" aria-pressed="false" hidden>Inside</button>
                 </div>
                 <button type="button" id="shoulder-lat" aria-pressed="false" title="Toggle latissimus dorsi" aria-label="Latissimus dorsi layer">Lat</button>
                 <button type="button" id="frame-anatomy" aria-label="Recenter shoulder" title="Recenter shoulder">
@@ -313,6 +315,11 @@
                   <option value="bones">Bones</option>
                   <option value="glutes">Glutes</option>
                   <option value="deep">Deep rotators</option>
+                </select>
+                <select id="knee-layer" aria-label="Knee layer" hidden>
+                  <option value="bones">Bones</option>
+                  <option value="extensor">Extensor</option>
+                  <option value="inside">Inside</option>
                 </select>
                 <select id="anatomy-part" aria-label="Isolate a structure"></select>
                 <span role="status" id="anatomy-note"></span>
