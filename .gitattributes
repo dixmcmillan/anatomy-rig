@@ -5,5 +5,6 @@
 *.glb filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
 
-# Rebuilt from the published mesh archive by scripts/prepare_shoulder.py
+# Rebuilt from the published mesh archive by scripts/prepare_shoulder.py and scripts/prepare_hip.py
 viewer/src/shoulder-atlas.json linguist-generated=true
+viewer/src/hip-atlas.json linguist-generated=true

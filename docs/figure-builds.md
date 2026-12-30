@@ -9,7 +9,7 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Standing Overhead Press, Wall Slide, Shoulder CAR | Yes | Yes | Bar, wall contact and reach from the same skeleton |
 | Straight and bent knee heel drops off a step | Yes | Yes | Calf outline and the forefoot on the step |
 
-**Original** restores the exact mesh. Loading a movement, opening a comparison, entering Studio or looking inside the shoulder uses the original build. The cutaway includes a lat attachment fitted to the original lower back. Material and outfit choices are separate. Builds are local to the current view and do not change exported clips or shared links.
+**Original** restores the exact mesh. Loading a movement, opening a comparison, entering Studio or opening either anatomy cutaway uses the original build. The lat attachment and pelvic ring are fitted to that surface. Material and outfit choices are separate. Builds are local to the current view and do not change exported clips or shared links.
 
 ## What changes
 

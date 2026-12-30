@@ -4,7 +4,7 @@ import { mountFigureControls } from "./figure-controls";
 import { featureLabels, featuresFor, type Feature } from "./features";
 import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
 import { mountLearn } from "./learn";
-import { mountShoulderControls } from "./shoulder-controls";
+import { mountAnatomyControls } from "./anatomy-controls";
 import { mountGuideControls } from "./guide-controls";
 import { mountComparisonControls } from "./comparison-controls";
 import { mountDiscovery } from "./library";
@@ -154,7 +154,7 @@ async function init(): Promise<void> {
 
   const panes = document.getElementById("model-panes")!;
   const viewer = new MovementViewer(host, { theme: initialTheme, orbitElement: panes });
-  const shoulder = mountShoulderControls(viewer);
+  const anatomy = mountAnatomyControls(viewer);
   const guides = mountGuideControls(viewer);
   const comparison = mountComparisonControls(viewer, message => showToast(message, "warn"), renderPropControls);
 
@@ -547,7 +547,7 @@ async function init(): Promise<void> {
     const entry = manifest.motions.find(m => m.id === activeMotionId);
     if (!entry) return;
     comparison.close();
-    shoulder.hide();
+    anatomy.hide();
     if (isStudioMode) void selectMotion(entry, { studioMode: false, onLoaded: figure.open });
     else figure.open();
   }, () => {
@@ -570,7 +570,7 @@ async function init(): Promise<void> {
   panes.addEventListener("click", event => {
     if (moved(event) || reviews?.batch) return;
     tap = null;
-    if (shoulder.pick(event.clientX, event.clientY)) return;
+    if (anatomy.pick(event.clientX, event.clientY)) return;
     const muscle = viewer.pickMuscle(event.clientX, event.clientY);
     if (muscle) discovery.showMuscle(muscle);
   });
@@ -1101,7 +1101,8 @@ async function init(): Promise<void> {
         viewer.setFigureBuild(feature);
         figure.open();
         break;
-      case "anatomy": void shoulder.show(); break;
+      case "anatomy": void anatomy.show("shoulder"); break;
+      case "hip": void anatomy.show("hip"); break;
       case "guides": guides.show(); break;
       case "learn": learn.open(); break;
       case "pair":
@@ -1344,7 +1345,7 @@ async function init(): Promise<void> {
         if (stale()) return;
         if (feature) {
           guides.hide();
-          shoulder.hide();
+          anatomy.hide();
         }
         lastManifestMotionId = activeMotionId = loaded.id;
         scrubber.max = String(loaded.duration_s);
@@ -1558,7 +1559,7 @@ async function init(): Promise<void> {
 
   // Live HUD updates
   viewer.onFrame((state) => {
-    shoulder.ready();
+    anatomy.ready();
     if (state.examiner) {
       if (examiner.hidden) examiner.hidden = false;
       const { elapsed, duration, cue } = state.examiner;
