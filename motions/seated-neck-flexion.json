@@ -66,11 +66,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall and look straight ahead with your shoulders relaxed.",
+    "watch_for": [
+      "Your chin moves toward your chest.",
+      "You return to eye level without leaning back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Look down",
-      "cue": "Nod and let the chin move toward the breastbone.",
+      "cue": "Nod toward your breastbone.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -100,7 +108,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -163,8 +171,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Look straight ahead with the shoulders relaxed.",
+      "label": "Look down",
+      "cue": "Nod toward your breastbone.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

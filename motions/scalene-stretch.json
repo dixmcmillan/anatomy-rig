@@ -1,7 +1,7 @@
 {
   "id": "scalene-stretch",
   "name": "Scalene Stretch",
-  "description": "Sit tall with the hands resting over the upper breastbone. Tilt the head gently up and to the left to stretch the right side of the neck.",
+  "description": "Sit tall with one hand over the other at chest height. Tilt the head gently up and to the left to stretch the right side of the neck.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
@@ -91,11 +91,19 @@
       "trapezius_upper_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with one hand over the other in front of your upper chest.",
+    "watch_for": [
+      "Your head tilts left while your right shoulder stays low.",
+      "Your hands stay in place as your head returns to center."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Tilt",
-      "cue": "Tip the left ear toward the shoulder and look slightly up.",
+      "label": "Tilt left",
+      "cue": "Tilt left and look slightly up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -126,7 +134,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the hands on the breastbone and the right shoulder low.",
+      "cue": "Hands still. Keep your right shoulder low.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -158,7 +166,7 @@
     {
       "t": 4,
       "label": "Return",
-      "cue": "Bring the head back to center with the chest still.",
+      "cue": "Return to center without moving your chest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -190,8 +198,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Rest the hands lightly on the chest.",
+      "label": "Tilt left",
+      "cue": "Tilt left and look slightly up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -212,8 +220,10 @@
       "active_muscles": {
         "primary": [],
         "secondary": [
+          "erector_spinae",
           "deltoid_L",
-          "deltoid_R"
+          "deltoid_R",
+          "trapezius_upper_L"
         ]
       }
     }

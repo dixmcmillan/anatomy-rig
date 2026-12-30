@@ -66,11 +66,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with your weight even on both sides. Relax your right shoulder and look straight ahead.",
+    "watch_for": [
+      "Your left ear moves toward your left shoulder while your nose points forward.",
+      "Your head comes back upright and your shoulders relax."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Tilt left",
-      "cue": "Tilt the left ear toward the left shoulder without turning the chin.",
+      "cue": "Tilt left. Keep facing forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -163,8 +171,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Keep the right shoulder relaxed and low.",
+      "label": "Tilt left",
+      "cue": "Tilt left. Keep facing forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

@@ -34,11 +34,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both knees bent. Rest your head on the floor.",
+    "watch_for": [
+      "You make a small nod as if saying yes.",
+      "Your head stays down as your chin returns to the start."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Nod",
-      "cue": "Nod slightly as if saying yes, keeping the head on the floor.",
+      "cue": "Nod gently without lifting your head.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -147,8 +155,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Rest the head on the floor with knees bent.",
+      "label": "Nod",
+      "cue": "Nod gently without lifting your head.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

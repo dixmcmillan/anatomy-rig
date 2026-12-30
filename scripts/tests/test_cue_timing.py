@@ -7,6 +7,43 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_neck_isometrics_separate_the_right_hand_approach_from_still_effort(self):
+        for slug, approach, effort_start, direction in (
+            ("neutral-cervical-rotation-isometric", "Set up", 1.5, "turn right"),
+            ("seated-cervical-extension-isometric", "Reach", 2, "back"),
+            ("seated-cervical-flexion-isometric", "Reach", 2, "forward"),
+            ("seated-cervical-side-bend-isometric", "Reach", 2, "sideways"),
+        ):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                phases = build_runtime_manifest_entry(motion)["phases"]
+                start, resist, release, end = phases
+                initial, contact, held, final = [key["dofs"] for key in motion["keyframes"]]
+                self.assertNotEqual(initial["elbow_flexion_R"], contact["elbow_flexion_R"])
+                self.assertEqual(contact, held)
+                self.assertEqual(initial, final)
+                self.assertEqual([p["label"] for p in phases], [approach, "Resist", "Release", approach])
+                self.assertEqual((resist["t"], release["t"]), (effort_start, effort_start + 3))
+                self.assertIn(direction, resist["cue"].lower())
+                for phase in phases:
+                    active = phase["active_muscles"]
+                    zones = active["primary"] + active["secondary"]
+                    self.assertIn("deltoid_R", zones)
+                    self.assertEqual("erector_spinae" in zones, phase is resist)
+                self.assertEqual(end["cue"], start["cue"])
+                self.assertFalse(any(kind == "long_cue" for kind, _ in timing_warnings(motion)))
+
+    def test_wall_tuck_and_scalene_stretch_restart_with_the_moving_highlights(self):
+        for slug in ("standing-wall-chin-tuck", "scalene-stretch"):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                start, hold, release, end = build_runtime_manifest_entry(motion)["phases"]
+                for phase in (start, release, end):
+                    self.assertIn("trapezius_upper_L", phase["active_muscles"]["secondary"])
+                self.assertNotIn("trapezius_upper_L", hold["active_muscles"]["secondary"])
+                for field in ("label", "cue", "active_muscles"):
+                    self.assertEqual(end[field], start[field])
+
     def test_hamstring_curls_pause_at_the_deepest_bend_then_lower(self):
         for slug in ("half-kneeling-hamstring-curl", "supported-standing-hamstring-curl"):
             with self.subTest(slug=slug):

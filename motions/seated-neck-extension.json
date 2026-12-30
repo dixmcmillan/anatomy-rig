@@ -66,6 +66,14 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with your ribs over your hips and your eyes level.",
+    "watch_for": [
+      "Your chest stays still as you look up.",
+      "You finish looking straight ahead."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -100,7 +108,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -163,8 +171,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Keep the rib cage stacked above the hips.",
+      "label": "Look up",
+      "cue": "Look up a little without lifting the chest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

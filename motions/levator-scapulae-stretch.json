@@ -66,11 +66,20 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall and let your right shoulder drop. Face straight ahead.",
+    "watch_for": [
+      "Your chest stays still as you look down to the left.",
+      "You finish facing forward with your right shoulder relaxed."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Look down",
-      "cue": "Turn left and lower the gaze toward the left armpit.",
+      "label": "Look down and left",
+      "cue": "Turn left and look toward your left armpit.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -101,6 +110,7 @@
       "t": 2,
       "label": "Hold",
       "cue": "Keep the chest still and let the right arm hang loose.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -135,6 +145,7 @@
       "t": 6,
       "label": "Return",
       "cue": "Lift the gaze and turn back to center.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -167,8 +178,9 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Sit tall with the right shoulder low.",
+      "label": "Look down and left",
+      "cue": "Turn left and look toward your left armpit.",
+      "best_view": "front",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

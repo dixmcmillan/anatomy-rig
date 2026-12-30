@@ -67,11 +67,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall and look straight ahead. Bend your right elbow and raise your hand in front of your shoulder.",
+    "watch_for": [
+      "Your chin stays level as you press back.",
+      "You breathe freely and release the pressure before lowering your hand."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Contact",
-      "cue": "Rest the right hand behind the head.",
+      "label": "Reach",
+      "cue": "Bring your right hand behind your head.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -102,7 +110,8 @@
     {
       "t": 2,
       "label": "Resist",
-      "cue": "Press gently backward into the hand. Keep the head still and breathe freely.",
+      "cue": "Press gently back into your hand. Keep your head still.",
+      "best_view": "back",
       "easing": "smooth",
       "self_pins": [
         {
@@ -188,8 +197,8 @@
     },
     {
       "t": 7,
-      "label": "Reset",
-      "cue": "Sit tall and keep the gaze level.",
+      "label": "Reach",
+      "cue": "Bring your right hand behind your head.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

@@ -71,11 +71,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with your nose pointing forward. Raise your right hand beside your face, palm facing in.",
+    "watch_for": [
+      "Your head stays centered as you try to turn right.",
+      "You ease off before moving your hand away."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Bring the right palm to the side of the face.",
+      "cue": "Right palm toward your cheek.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -110,7 +118,7 @@
     {
       "t": 1.5,
       "label": "Resist",
-      "cue": "Try to turn right as the palm keeps the head still.",
+      "cue": "Try to turn right against your hand. Keep your head still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -182,8 +190,8 @@
     },
     {
       "t": 6.5,
-      "label": "Reset",
-      "cue": "Sit tall with the nose facing forward.",
+      "label": "Set up",
+      "cue": "Right palm toward your cheek.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

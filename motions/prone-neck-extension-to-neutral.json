@@ -34,6 +34,14 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face down with your arms beside your hips.",
+    "watch_for": [
+      "Your forehead lifts a little while you keep looking down.",
+      "Your head lowers gently and your neck relaxes."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -101,7 +109,7 @@
     {
       "t": 4,
       "label": "Return",
-      "cue": "Lower the head slowly and let the neck relax.",
+      "cue": "Lower your head slowly. Relax your neck.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -132,8 +140,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Lie face down with arms beside the hips.",
+      "label": "Lift",
+      "cue": "Lift the forehead slightly while looking down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
