@@ -30,6 +30,9 @@ test("movement options distinguish supported builds, teaching text and the share
   assert.deepEqual(ids(find("", { feature: "knee" })).sort(), [
     "bodyweight-squat", "forward-step-down", "long-arc-knee-extension",
   ]);
+  assert.deepEqual(ids(find("", { feature: "spine" })).sort(), [
+    "barbell-romanian-deadlift", "cat-cow", "lumbar-roll-up",
+  ]);
   assert.deepEqual(ids(find("", { feature: "ankle" })).sort(), [
     "ankle-pump", "bent-knee-heel-drop-off-a-step", "knee-to-wall-ankle-rock", "straight-knee-heel-drop-off-a-step",
   ]);

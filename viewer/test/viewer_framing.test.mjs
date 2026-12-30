@@ -28,6 +28,7 @@ function makeViewer(entry, gltf) {
     showLat: { value: false },
     showHip: { value: false },
     showKnee: { value: false },
+    showSpine: { value: false },
     showAnkle: { value: false },
     playing: false,
     showProps: true,
@@ -730,6 +731,127 @@ for (const [id, times] of Object.entries({
 
 // Pick independent bind-space landmarks. An authored toe can be still in
 // the pilot clips, so also exercise each segment with its own rotation.
+const spineAtlas = JSON.parse(fs.readFileSync(new URL("../src/spine-atlas.json", import.meta.url)));
+const spineControls = {
+  sacrum: "pelvis", L4: "spine_lumbar_lower", L1: "spine_lumbar_upper",
+  T9: "spine_thoracic_lower", T5: "spine_thoracic_mid", T1: "spine_thoracic_upper",
+};
+
+function checkSpine(viewer, expected) {
+  const spine = viewer.cutaway;
+  const rig = viewer.currentRoot.getObjectByName("AnatomyFigure").skeleton;
+  const { pelvis, lumbar, thoracic } = viewer.getSpineAngles();
+  [pelvis, lumbar, thoracic].forEach((angle, i) => assert.ok(Math.abs(angle - expected[i]) < 0.06, angle + " vs " + expected[i]));
+  const matrix = name => spine.getObjectByName(name).matrixWorld;
+  for (const [part, name] of Object.entries(spineControls)) {
+    const bone = rig.getBoneByName(name);
+    const delta = bone.matrixWorld.clone().multiply(rig.boneInverses[rig.bones.indexOf(bone)]);
+    for (let i = 0; i < 12; i++) assert.ok(Math.abs(matrix(part).elements[i] - delta.elements[i]) < 1e-6, name);
+    if (name === "pelvis") {
+      for (const hip of ["pelvis_L", "pelvis_R", "sacrum"]) assert.ok(matrix(hip).equals(delta));
+    }
+  }
+  let below = matrix("sacrum");
+  for (const name of ["L5", "L4", "L3", "L2", "L1", ...Array.from({ length: 12 }, (_, i) => "T" + (12 - i))]) {
+    const pivot = new THREE.Vector3().fromArray(spineAtlas[name].pivot).multiplyScalar(0.0001);
+    const here = matrix(name);
+    assert.ok(pivot.clone().applyMatrix4(below).distanceTo(pivot.applyMatrix4(here)) < 1e-7, name + " detached");
+    const identity = new THREE.Matrix3().setFromMatrix4(here);
+    const gram = identity.clone().transpose().multiply(identity);
+    gram.elements.forEach((n, i) => assert.ok(Math.abs(n - Number(i % 4 === 0)) < 1e-6, name + " distorted"));
+    below = here;
+  }
+}
+
+test("spine reads the displayed chain through horizontal, yaw and reverse seeks", async () => {
+  const viewer = await shoulderViewer();
+  const rig = viewer.currentRoot.skeleton;
+  await viewer.setSpineCutaway({});
+  // The shared pivots must actually sit near both opposing endplates.
+  let below = viewer.cutaway.getObjectByName("sacrum");
+  for (const { mesh, pivot } of viewer.cutaway.levels) {
+    for (const bone of [below, mesh]) {
+      const distance = distanceToSurface(pivot, bone);
+      assert.ok(distance > 0.001 && distance < 0.007, bone.name + " pivot gap " + distance);
+    }
+    below = mesh;
+  }
+  for (const pitch of [0, 89, 90, 105, -95, -90, -89, 105]) {
+    // Give the intermediate controls their own turns, independent of macro ratios.
+    Object.values(spineControls).forEach((name, i) => {
+      const bone = rig.getBoneByName(name);
+      bone.rotation.set(THREE.MathUtils.degToRad(pitch + [0, -6, -8, -4, -1, -3][i]), 2.8, 0, "YXZ");
+    });
+    viewer.currentRoot.updateMatrixWorld(true);
+    viewer.frameSpine();
+    checkSpine(viewer, [pitch, -8, 5]);
+  }
+});
+
+test("spine picks through the iliac wing, keeps the moment and restores the pre-cutaway orbit", async () => {
+  const viewer = await shoulderViewer();
+  viewer.seek(0.75);
+  viewer.restoreCameraView({ preset: null, target: [0, 0.8, 0], position: [-1, 1, 2] });
+  const before = cameraState(viewer);
+  await viewer.setSpineCutaway({});
+  const spine = viewer.cutaway;
+  const ray = new THREE.Raycaster(new THREE.Vector3(-0.3, 0.965, -0.024), new THREE.Vector3(1, 0, 0));
+  assert.equal(spine.pick(ray), "sacrum");
+  const orbit = cameraState(viewer);
+  await viewer.setSpineCutaway({ focus: "sacrum" });
+  assert.deepEqual(cameraState(viewer), orbit);
+  assert.ok(spine.getObjectByName("sacrum").material.depthWrite && !spine.getObjectByName("L5").material.depthWrite);
+  await viewer.setShoulderCutaway({ side: "right", layer: "muscles", showLat: true });
+  assert.ok(!viewer.showSpine.value && viewer.showLat.value && !spine.parent);
+  await viewer.setAnkleCutaway({ side: "left", layer: "fascia" });
+  await viewer.setSpineCutaway({});
+  assert.ok(viewer.showSpine.value && !viewer.showAnkle.value && !viewer.showLat.value);
+  const pending = viewer.setSpineCutaway({ focus: "thoracic" });
+  await viewer.setSpineCutaway(null);
+  await pending;
+  assert.equal(viewer.getSpineAngles(), null);
+  assert.equal(viewer.action.time, 0.75);
+  assert.ok(!viewer.bodyShellMaterials[0].material.transparent && !viewer.showSpine.value);
+  cameraState(viewer).forEach((n, i) => assert.ok(Math.abs(n - before[i]) < 1e-8));
+});
+
+for (const [id, poses] of [
+  ["cat-cow", [[0, 90, 4, 4], [1.5, 54, 18, 36], [2.8, 90, 4, 4], [4.2, 105, -10, -22], [5.6, 90, 4, 4]]],
+  ["lumbar-roll-up", [[0, -90, 0, 0], [1.4, -95, -8, 4], [2, -95, -8, 4], [3.8, -90, 0, 0]]],
+  ["barbell-romanian-deadlift", [[0, 4, 0, 0], [2, 64, 2, 2], [2.45, 64, 2, 2], [4.2, 4, 0, 0]]],
+]) {
+  test(id + " keeps the spine seated in View and Studio", {
+    skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+  }, async () => {
+    const viewer = await loadEquipmentMotion(id);
+    await viewer.setSpineCutaway({});
+    const bakedLoader = viewer.loader.loadAsync;
+    const baked = new Map();
+    for (const live of [false, true]) {
+      if (live) {
+        viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+        const base = fs.readFileSync(new URL("base-figure.glb", assets));
+        viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+        await viewer.loadMotionDraft(JSON.parse(fs.readFileSync(new URL("../motions/" + id + ".json", assets))));
+      }
+      for (const [t, ...expected] of live ? poses.slice().reverse() : poses) {
+        viewer.seek(t);
+        checkSpine(viewer, expected);
+        const tip = new THREE.Vector3(0, 1.45, 0).applyMatrix4(viewer.cutaway.getObjectByName("T1").matrixWorld);
+        if (live) assert.ok(tip.distanceTo(baked.get(t)) < 0.001, "T1 at " + t);
+        else baked.set(t, tip);
+        if (t === poses.at(-1)[0]) assert.ok(tip.distanceTo(baked.get(0)) < 0.0001, "loop discontinuity");
+      }
+    }
+    const [time, ...angles] = poses[1];
+    viewer.seek(time);
+    viewer.loader.loadAsync = bakedLoader;
+    await viewer.loadMotion(id, { preserveCamera: true });
+    assert.equal(viewer.action.time, time);
+    checkSpine(viewer, angles);
+  });
+}
+
 function anklePoints(ankle) {
   const landmarks = [
     ["tibia", "shin", 107, 106, 12], ["fibula", "shin", 136, 74, 7],
