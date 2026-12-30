@@ -1,6 +1,6 @@
 import { Box3, Matrix4, Plane, Triangle, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 
-// Only the viewer's closed, convex block extrusions and individual pole
+// Only the viewer's closed, unscaled convex extrusions and individual
 // cylinders. Keep the actual bevels, tapered sides and flat ends.
 const cache = new WeakMap();
 function facesOf(geometry) {
@@ -20,12 +20,30 @@ function facesOf(geometry) {
 }
 
 const local = new Vector3(), closest = new Vector3();
-function convex(mesh) {
+export function convex(mesh) {
+  if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
   const box = mesh.geometry.boundingBox;
   const { faces, top } = facesOf(mesh.geometry);
   const inverse = new Matrix4().copy(mesh.matrixWorld).invert();
   return {
     bounds: box.clone().applyMatrix4(mesh.matrixWorld),
+    // A head can cut across a skin triangle without enclosing a vertex.
+    // Clip the triangle to the inside of each outward-facing plane.
+    intersectsTriangle(points) {
+      let polygon = points.map(p => p.clone().applyMatrix4(inverse));
+      for (const { plane } of faces) {
+        const next = [];
+        for (let i = 0; i < polygon.length; i++) {
+          const a = polygon[i], b = polygon[(i + 1) % polygon.length];
+          const da = plane.distanceToPoint(a), db = plane.distanceToPoint(b);
+          if (da <= 0) next.push(a);
+          if ((da <= 0) !== (db <= 0)) next.push(a.clone().lerp(b, da / (da - db)));
+        }
+        if (!next.length) return false;
+        polygon = next;
+      }
+      return true;
+    },
     distance(points, topOnly = false, min = Infinity) {
       for (const p of points) {
         local.copy(p).applyMatrix4(inverse);
