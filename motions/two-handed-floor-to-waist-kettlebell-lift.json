@@ -23,11 +23,18 @@
     "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
     "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae", "forearm_flexors_L", "forearm_flexors_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand over the bell with your feet wide. Bend your hips and knees to take the handle in both hands.",
+    "watch_for": [
+      "Your elbows move out as the handle reaches your waist. Straighten your arms on the way down and keep your grip as the bell settles between your feet."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Start with both hands around the handle. Push through both feet.",
+      "cue": "Push down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 51,
@@ -69,7 +76,7 @@
     {
       "t": 0.5,
       "label": "Lift",
-      "cue": "Start with both hands around the handle. Push through both feet.",
+      "cue": "Push down.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 51,
@@ -111,7 +118,7 @@
     {
       "t": 0.875,
       "label": "Stand",
-      "cue": "Extend the hips and knees with the bell close to the body.",
+      "cue": "Straighten both legs.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 45,
@@ -153,7 +160,7 @@
     {
       "t": 1.25,
       "label": "Stand",
-      "cue": "Extend the hips and knees with the bell close to the body.",
+      "cue": "Straighten both legs.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 36,
@@ -195,7 +202,7 @@
     {
       "t": 1.625,
       "label": "Draw up",
-      "cue": "Bend the elbows out to bring the handle to waist height.",
+      "cue": "Bend your elbows out.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -237,7 +244,7 @@
     {
       "t": 2,
       "label": "Draw up",
-      "cue": "Bend the elbows out to bring the handle to waist height.",
+      "cue": "Bend your elbows out.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -278,7 +285,7 @@
     {
       "t": 2.375,
       "label": "Draw up",
-      "cue": "Bend the elbows out to bring the handle to waist height.",
+      "cue": "Bend your elbows out.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -318,7 +325,7 @@
     {
       "t": 2.625,
       "label": "Draw up",
-      "cue": "Bend the elbows out to bring the handle to waist height.",
+      "cue": "Bend your elbows out.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 3,
@@ -358,7 +365,7 @@
     {
       "t": 3,
       "label": "Pause",
-      "cue": "Keep the handle level and the bell close.",
+      "cue": "Keep it level.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 2,
@@ -398,7 +405,7 @@
     {
       "t": 3.75,
       "label": "Lower",
-      "cue": "Lengthen both arms as the handle drops below the waist.",
+      "cue": "Let both arms lengthen.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 2,
@@ -438,7 +445,7 @@
     {
       "t": 4.125,
       "label": "Lower",
-      "cue": "Lengthen both arms as the handle drops below the waist.",
+      "cue": "Let both arms lengthen.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 3,
@@ -478,7 +485,7 @@
     {
       "t": 4.375,
       "label": "Lower",
-      "cue": "Lengthen both arms as the handle drops below the waist.",
+      "cue": "Let both arms lengthen.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -518,7 +525,7 @@
     {
       "t": 4.75,
       "label": "Lower",
-      "cue": "Lengthen both arms as the handle drops below the waist.",
+      "cue": "Let both arms lengthen.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -559,7 +566,7 @@
     {
       "t": 5.125,
       "label": "Hinge",
-      "cue": "Bend at the hips and knees to lower the bell between the feet.",
+      "cue": "Bend your hips and knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -601,7 +608,7 @@
     {
       "t": 5.5,
       "label": "Hinge",
-      "cue": "Bend at the hips and knees to lower the bell between the feet.",
+      "cue": "Bend your hips and knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 36,
@@ -643,7 +650,7 @@
     {
       "t": 5.875,
       "label": "Hinge",
-      "cue": "Bend at the hips and knees to lower the bell between the feet.",
+      "cue": "Bend your hips and knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 45,
@@ -685,7 +692,7 @@
     {
       "t": 6.25,
       "label": "Hinge",
-      "cue": "Bend at the hips and knees to lower the bell between the feet.",
+      "cue": "Bend your hips and knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 51,
@@ -727,7 +734,7 @@
     {
       "t": 6.75,
       "label": "Settle",
-      "cue": "Keep both hands on the handle as the bell rests on the floor.",
+      "cue": "Keep your grip.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 51,
@@ -768,8 +775,8 @@
     },
     {
       "t": 7.5,
-      "label": "Settle",
-      "cue": "Keep both hands on the handle as the bell rests on the floor.",
+      "label": "Lift",
+      "cue": "Push down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 51,
@@ -804,8 +811,8 @@
         "hand_grip_R": 86
       },
       "active_muscles": {
-        "primary": ["forearm_flexors_L", "forearm_flexors_R", "erector_spinae"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"]
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "erector_spinae", "forearm_flexors_L", "forearm_flexors_R"]
       }
     }
   ]

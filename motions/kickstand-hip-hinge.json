@@ -1,7 +1,7 @@
 {
   "id": "kickstand-hip-hinge",
   "name": "Kickstand Hip Hinges",
-  "description": "Bodyweight kickstand hinge teaching pelvic back-shift and clean anterior hip crease clearance with hands resting on the hips, stopping smoothly short of any front-of-hip pinch.",
+  "description": "Hinge over the front left leg, pause short of any pinch and stand tall again.",
   "fps": 30,
   "duration_s": 3.8,
   "loop": true,
@@ -30,11 +30,19 @@
     "primary": ["hamstrings_L", "gluteus_maximus_L"],
     "secondary": ["erector_spinae", "abdominals", "gluteus_medius_L"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your left foot flat in front and your right heel raised behind you. Rest your hands on your hips. Use the right toes for balance.",
+    "watch_for": [
+      "Stop before you feel a pinch at the front of your hip. Return to the same tall stance."
+    ],
+    "other_side": "Switch feet and hinge over your right leg."
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Tall Kickstand Braced",
-      "cue": "Place hands lightly on hips, load the flat front left foot, and set the right ball of foot behind as a light balance kickstand.",
+      "label": "Hinge",
+      "cue": "Fold at your left hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 2,
@@ -53,43 +61,14 @@
         "elbow_flexion_R": 64
       },
       "active_muscles": {
-        "primary": ["abdominals"],
-        "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
-      }
-    },
-    {
-      "t": 1.5,
-      "label": "Pre-Pinch Hinge Bottom",
-      "cue": "Draw the hips back first so the torso tips forward smoothly, stopping cleanly short of any front-of-hip pinch.",
-      "easing": "smooth",
-      "dofs": {
-        "pelvis_anterior_tilt": 46,
-        "lumbar_flexion": 0,
-        "thoracic_flexion": 2,
-        "neck_flexion": -16,
-        "hip_flexion_L": 58,
-        "hip_abduction_L": 6,
-        "knee_flexion_L": 18,
-        "ankle_dorsiflexion_L": 6,
-        "hip_flexion_R": 24,
-        "hip_abduction_R": 6,
-        "knee_flexion_R": 34,
-        "ankle_dorsiflexion_R": 22,
-        "foot_roll_R": 48,
-        "shoulder_abduction_L": 24,
-        "elbow_flexion_L": 64,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64
-      },
-      "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],
         "secondary": ["erector_spinae", "abdominals", "gluteus_medius_L"]
       }
     },
     {
-      "t": 2.2,
-      "label": "Controlled Pause",
-      "cue": "Feel long hamstring stretch without forcing extra depth into the hip crease.",
+      "t": 1.5,
+      "label": "Pause",
+      "cue": "Pause here.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 46,
@@ -116,9 +95,38 @@
       }
     },
     {
+      "t": 2.2,
+      "label": "Stand",
+      "cue": "Straighten your left hip to stand.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 46,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 2,
+        "neck_flexion": -16,
+        "hip_flexion_L": 58,
+        "hip_abduction_L": 6,
+        "knee_flexion_L": 18,
+        "ankle_dorsiflexion_L": 6,
+        "hip_flexion_R": 24,
+        "hip_abduction_R": 6,
+        "knee_flexion_R": 34,
+        "ankle_dorsiflexion_R": 22,
+        "foot_roll_R": 48,
+        "shoulder_abduction_L": 24,
+        "elbow_flexion_L": 64,
+        "shoulder_abduction_R": 24,
+        "elbow_flexion_R": 64
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L"],
+        "secondary": ["abdominals", "gluteus_medius_L"]
+      }
+    },
+    {
       "t": 3.8,
-      "label": "Hips Forward to Tall",
-      "cue": "Drive the hips forward to stand upright, letting the chest follow the pelvis.",
+      "label": "Hinge",
+      "cue": "Fold at your left hip.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 2,
@@ -137,8 +145,8 @@
         "elbow_flexion_R": 64
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L"],
-        "secondary": ["abdominals", "gluteus_medius_L"]
+        "primary": ["hamstrings_L", "gluteus_maximus_L"],
+        "secondary": ["erector_spinae", "abdominals", "gluteus_medius_L"]
       }
     }
   ]

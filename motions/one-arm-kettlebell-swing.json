@@ -22,11 +22,19 @@
     "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
     "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand wide with the bell in your right hand. Start hinged with the bell between your thighs.",
+    "watch_for": [
+      "Your hips straighten before the bell reaches shoulder height. Let it fall before you hinge and guide it back between your thighs."
+    ],
+    "other_side": "Repeat with the bell in your left hand."
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Hike",
-      "cue": "Let the bell pass between the thighs as the hips move back.",
+      "label": "Drive",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.2975, -0.1506],
       "dofs": {
@@ -71,8 +79,8 @@
     },
     {
       "t": 0.066667,
-      "label": "Hike",
-      "cue": "Let the bell pass between the thighs as the hips move back.",
+      "label": "Drive",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.29382, -0.14781],
       "dofs": {
@@ -118,7 +126,7 @@
     {
       "t": 0.133333,
       "label": "Drive",
-      "cue": "Press through both feet and extend the hips. Let the right arm follow.",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.28464, -0.14099],
       "dofs": {
@@ -164,7 +172,7 @@
     {
       "t": 0.2,
       "label": "Drive",
-      "cue": "Press through both feet and extend the hips. Let the right arm follow.",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.27055, -0.13079],
       "dofs": {
@@ -210,7 +218,7 @@
     {
       "t": 0.266667,
       "label": "Drive",
-      "cue": "Press through both feet and extend the hips. Let the right arm follow.",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.2422, -0.11136],
       "dofs": {
@@ -256,7 +264,7 @@
     {
       "t": 0.333333,
       "label": "Drive",
-      "cue": "Press through both feet and extend the hips. Let the right arm follow.",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.20354, -0.08744],
       "dofs": {
@@ -302,7 +310,7 @@
     {
       "t": 0.4,
       "label": "Drive",
-      "cue": "Press through both feet and extend the hips. Let the right arm follow.",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.13811, -0.05496],
       "dofs": {
@@ -348,7 +356,7 @@
     {
       "t": 0.466667,
       "label": "Drive",
-      "cue": "Press through both feet and extend the hips. Let the right arm follow.",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.076, -0.035],
       "dofs": {
@@ -394,7 +402,7 @@
     {
       "t": 0.533333,
       "label": "Drive",
-      "cue": "Press through both feet and extend the hips. Let the right arm follow.",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.04307, -0.02904],
       "dofs": {
@@ -439,8 +447,8 @@
     },
     {
       "t": 0.6,
-      "label": "Float",
-      "cue": "Stand tall with the shoulders square as the bell floats to shoulder height.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.02774, -0.02735],
       "dofs": {
@@ -483,8 +491,8 @@
     },
     {
       "t": 0.666667,
-      "label": "Float",
-      "cue": "Stand tall with the shoulders square as the bell floats to shoulder height.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00048, 0.02774, -0.02735],
       "dofs": {
@@ -527,8 +535,8 @@
     },
     {
       "t": 0.733333,
-      "label": "Float",
-      "cue": "Stand tall with the shoulders square as the bell floats to shoulder height.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00048, 0.02774, -0.02735],
       "dofs": {
@@ -571,8 +579,8 @@
     },
     {
       "t": 0.8,
-      "label": "Float",
-      "cue": "Stand tall with the shoulders square as the bell floats to shoulder height.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00048, 0.02774, -0.02735],
       "dofs": {
@@ -615,8 +623,8 @@
     },
     {
       "t": 0.866667,
-      "label": "Float",
-      "cue": "Stand tall with the shoulders square as the bell floats to shoulder height.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00048, 0.02774, -0.02735],
       "dofs": {
@@ -659,8 +667,8 @@
     },
     {
       "t": 0.933333,
-      "label": "Float",
-      "cue": "Stand tall with the shoulders square as the bell floats to shoulder height.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00048, 0.02774, -0.02735],
       "dofs": {
@@ -703,8 +711,8 @@
     },
     {
       "t": 1.0,
-      "label": "Drop",
-      "cue": "Let the bell fall in an arc while the hips stay tall.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00048, 0.02774, -0.02735],
       "dofs": {
@@ -747,8 +755,8 @@
     },
     {
       "t": 1.066667,
-      "label": "Drop",
-      "cue": "Let the bell fall in an arc while the hips stay tall.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.02865, -0.02743],
       "dofs": {
@@ -793,8 +801,8 @@
     },
     {
       "t": 1.133333,
-      "label": "Drop",
-      "cue": "Let the bell fall in an arc while the hips stay tall.",
+      "label": "Float and drop",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.03122, -0.02767],
       "dofs": {
@@ -839,8 +847,8 @@
     },
     {
       "t": 1.2,
-      "label": "Drop",
-      "cue": "Let the bell fall in an arc while the hips stay tall.",
+      "label": "Hinge",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.04091, -0.02876],
       "dofs": {
@@ -879,14 +887,14 @@
         "clavicle_protraction_R": 7.0
       },
       "active_muscles": {
-        "primary": ["abdominals", "obliques_L", "obliques_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "forearm_flexors_R"]
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_R"]
       }
     },
     {
       "t": 1.266667,
       "label": "Hinge",
-      "cue": "Send the hips back as the upper arm meets the ribs. Guide the bell between the thighs.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.08106, -0.0362],
       "dofs": {
@@ -932,7 +940,7 @@
     {
       "t": 1.333333,
       "label": "Hinge",
-      "cue": "Send the hips back as the upper arm meets the ribs. Guide the bell between the thighs.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.1302, -0.0518],
       "dofs": {
@@ -978,7 +986,7 @@
     {
       "t": 1.4,
       "label": "Hinge",
-      "cue": "Send the hips back as the upper arm meets the ribs. Guide the bell between the thighs.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.18422, -0.07674],
       "dofs": {
@@ -1024,7 +1032,7 @@
     {
       "t": 1.466667,
       "label": "Hinge",
-      "cue": "Send the hips back as the upper arm meets the ribs. Guide the bell between the thighs.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.23776, -0.10845],
       "dofs": {
@@ -1070,7 +1078,7 @@
     {
       "t": 1.533333,
       "label": "Hinge",
-      "cue": "Send the hips back as the upper arm meets the ribs. Guide the bell between the thighs.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.26587, -0.12748],
       "dofs": {
@@ -1116,7 +1124,7 @@
     {
       "t": 1.6,
       "label": "Hinge",
-      "cue": "Send the hips back as the upper arm meets the ribs. Guide the bell between the thighs.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.28216, -0.13917],
       "dofs": {
@@ -1162,7 +1170,7 @@
     {
       "t": 1.666667,
       "label": "Hinge",
-      "cue": "Send the hips back as the upper arm meets the ribs. Guide the bell between the thighs.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.29018, -0.14509],
       "dofs": {
@@ -1208,7 +1216,7 @@
     {
       "t": 1.733333,
       "label": "Hinge",
-      "cue": "Send the hips back as the upper arm meets the ribs. Guide the bell between the thighs.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.29541, -0.14901],
       "dofs": {
@@ -1253,8 +1261,8 @@
     },
     {
       "t": 1.8,
-      "label": "Hike",
-      "cue": "Let the bell pass between the thighs as the hips move back.",
+      "label": "Drive",
+      "cue": "Extend hips.",
       "easing": "linear",
       "pelvis_offset_m": [0.00047, 0.2975, -0.1506],
       "dofs": {

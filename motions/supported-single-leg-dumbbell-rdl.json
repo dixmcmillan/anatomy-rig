@@ -1,7 +1,7 @@
 {
   "id": "supported-single-leg-dumbbell-rdl",
   "name": "Supported Single-Leg Romanian Deadlift",
-  "description": "Set the left hand on the support and balance on the right foot with a dumbbell. Hinge forward as the left leg lifts behind and the weight lowers toward the shin.",
+  "description": "Deepen the hinge over your right leg as you lower the dumbbell. Pause and return partway up.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -39,11 +39,19 @@
     "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold a dumbbell in your right hand. Start tipped forward on your right foot, left hand on the bench and left leg raised behind you.",
+    "watch_for": [
+      "Your right arm hangs down and your left hand stays on the bench. Return to the starting hinge with the left foot still up."
+    ],
+    "other_side": "Switch hands and balance on your left foot."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Set the left hand on the support and balance on the right foot with a dumbbell.",
+      "label": "Hinge",
+      "cue": "Lift your left leg back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -69,8 +77,8 @@
     },
     {
       "t": 1.4,
-      "label": "Hinge",
-      "cue": "Hinge forward as the left leg lifts behind and the weight lowers toward the shin.",
+      "label": "Hold",
+      "cue": "Reach back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -96,8 +104,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Reach the free heel away and keep the spine long.",
+      "label": "Return",
+      "cue": "Raise your chest as the leg lowers.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -123,8 +131,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Stand through the right hip.",
+      "label": "Hinge",
+      "cue": "Lift your left leg back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

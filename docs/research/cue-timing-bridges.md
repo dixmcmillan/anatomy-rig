@@ -96,6 +96,8 @@ The [two twist squats and balancing hip dip](cue-timing-635.md#needs-a-movement-
 
 ## Remaining queue
 
+**Follow-up** · [Hinges and deadlifts, playback evidence and updated queue](cue-timing-hinges.md)
+
 **Next, hinges and deadlifts.** Family 3 still has 69 warnings in 13 of 18 clips. The six timing candidates below are leads from unchanged phases. Verify supports, prop paths and direction in the current exports before reusing the text.
 
 | ID | Starts to inspect (s) | Highlight check |

@@ -35,6 +35,14 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right leg with your left foot just off the floor. Let your arms hang.",
+    "watch_for": [
+      "Your left leg reaches back as your chest tips forward. Finish balanced on your right leg."
+    ],
+    "other_side": "Balance on your left leg and reach back with your right."
+  },
   "keyframes": [
     {
       "t": 0,
@@ -68,7 +76,7 @@
     {
       "t": 4,
       "label": "Stand",
-      "cue": "Drive the right hip forward and return to balance.",
+      "cue": "Straighten your right hip and regain balance.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -101,8 +109,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Stand on the right leg with the left foot hovering.",
+      "label": "Hinge",
+      "cue": "Hinge as the left leg reaches back and the arms hang down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

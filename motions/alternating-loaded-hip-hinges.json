@@ -1,7 +1,7 @@
 {
   "id": "alternating-loaded-hip-hinges",
   "name": "Alternating Loaded Hip Hinges",
-  "description": "Stand wide with a dumbbell in each hand near the waist. Hinge toward the right hip and load the right heel.",
+  "description": "Shift into a right hip hinge with two dumbbells. Stand up between sides, then repeat to the left.",
   "fps": 30,
   "loop": true,
   "ground_contact": "both_feet",
@@ -22,11 +22,18 @@
     "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
   },
   "duration_s": 6.0,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet wide and a dumbbell in each hand. Bend your elbows and hold the weights in front.",
+    "watch_for": [
+      "Keep both feet down. Come all the way back to center before changing sides."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Stand wide with a dumbbell in each hand near the waist.",
+      "label": "Hinge right",
+      "cue": "Load your right heel and hinge.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 12,
@@ -53,8 +60,8 @@
     },
     {
       "t": 1.7,
-      "label": "Right",
-      "cue": "Hinge toward the right hip and load the right heel.",
+      "label": "Center",
+      "cue": "Stand tall in the middle.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.06, 0, -0.03],
       "dofs": {
@@ -86,8 +93,8 @@
     },
     {
       "t": 3.0,
-      "label": "Center",
-      "cue": "Drive the hips forward to center.",
+      "label": "Hinge left",
+      "cue": "Load your left heel and hinge.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 12,
@@ -114,8 +121,8 @@
     },
     {
       "t": 4.7,
-      "label": "Left",
-      "cue": "Hinge toward the left hip and load the left heel.",
+      "label": "Center",
+      "cue": "Stand tall in the middle.",
       "easing": "smooth",
       "pelvis_offset_m": [0.06, 0, -0.03],
       "dofs": {
@@ -147,8 +154,8 @@
     },
     {
       "t": 6.0,
-      "label": "Reset",
-      "cue": "Drive the hips forward to center.",
+      "label": "Hinge right",
+      "cue": "Load your right heel and hinge.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 12,

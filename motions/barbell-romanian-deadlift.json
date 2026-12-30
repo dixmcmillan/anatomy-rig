@@ -1,7 +1,7 @@
 {
   "id": "barbell-romanian-deadlift",
   "name": "Barbell Romanian Deadlift",
-  "description": "Strict posterior-chain hip hinge maintaining soft knee unlock, neutral lumbar-thoracic bracing, active lat engagement keeping the barbell close to the thighs, and forceful hip extension lockout.",
+  "description": "Hinge with soft knees and long arms. Pause at the bottom, then extend your hips to stand.",
   "fps": 30,
   "duration_s": 4.2,
   "loop": true,
@@ -17,11 +17,18 @@
     "primary": ["hamstrings_L", "hamstrings_R", "gluteus_maximus_L", "gluteus_maximus_R"],
     "secondary": ["erector_spinae", "latissimus_L", "latissimus_R", "forearm_flexors_L", "forearm_flexors_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand tall with the bar at your thighs. Soften your knees, brace your middle and draw your shoulders down.",
+    "watch_for": [
+      "Your knees stay slightly bent. Finish with your ribs over your hips without leaning back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Top Hang Setup",
-      "cue": "Soft knees unlocked, bar resting cleanly at upper thighs, lats packed down and ribs braced.",
+      "label": "Hinge",
+      "cue": "Tip forward from your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 4,
@@ -49,14 +56,14 @@
         "hand_grip_R": 80
       },
       "active_muscles": {
-        "primary": ["abdominals", "erector_spinae"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "latissimus_L", "latissimus_R", "forearm_flexors_L", "forearm_flexors_R"]
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae", "latissimus_L", "latissimus_R", "forearm_flexors_L", "forearm_flexors_R"]
       }
     },
     {
       "t": 1.4,
-      "label": "Eccentric Hip Hinge",
-      "cue": "Push hips straight back as torso tips over mid-foot; lats sweep the bar vertically along the shins.",
+      "label": "Hinge",
+      "cue": "Keep lowering.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 42,
@@ -93,8 +100,8 @@
     },
     {
       "t": 2.0,
-      "label": "Bottom End-Range Hinge",
-      "cue": "Pause just below the knees with long hamstrings under load and zero lumbar rounding.",
+      "label": "Pause",
+      "cue": "Pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 64,
@@ -131,8 +138,8 @@
     },
     {
       "t": 2.45,
-      "label": "Isometric Bottom Pause",
-      "cue": "Own the stretch: wedge tension into the mid-foot before driving the hips forward.",
+      "label": "Stand",
+      "cue": "Drive your hips forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 64,
@@ -163,14 +170,14 @@
         "hand_grip_R": 84
       },
       "active_muscles": {
-        "primary": ["hamstrings_L", "hamstrings_R", "gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["erector_spinae", "latissimus_L", "latissimus_R", "forearm_flexors_L", "forearm_flexors_R", "abdominals"]
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
+        "secondary": ["erector_spinae", "abdominals", "forearm_flexors_L", "forearm_flexors_R"]
       }
     },
     {
       "t": 3.55,
-      "label": "Concentric Hip Drive",
-      "cue": "Drive hips through to stack tall over the heels; squeeze glutes without leaning back.",
+      "label": "Stand",
+      "cue": "Finish tall.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -205,8 +212,8 @@
     },
     {
       "t": 4.2,
-      "label": "Top Lockout",
-      "cue": "Finish tall with ribs over pelvis and shoulders packed.",
+      "label": "Hinge",
+      "cue": "Tip forward from your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 4,
@@ -234,8 +241,8 @@
         "hand_grip_R": 80
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"],
-        "secondary": ["erector_spinae", "latissimus_L", "latissimus_R"]
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae", "latissimus_L", "latissimus_R", "forearm_flexors_L", "forearm_flexors_R"]
       }
     }
   ]
