@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { Box3, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 import { freeWeightReader, platformDeck } from "./equipment.mjs";
 import { insideCount, loadClip, skinReader } from "./geometry.mjs";
 import { sliding, timeline } from "./scan.mjs";
-import { convex } from "./solids.mjs";
+import { convex, dumbbellIntersection } from "./solids.mjs";
 import { measureSupports } from "./support-intent.mjs";
 
 const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
@@ -67,28 +67,14 @@ test("the curl clears the thigh, releases and regains the inside head for the as
   const skin = skinReader(clip.mesh);
   const weights = freeWeightReader(entry, clip);
   const { hand_L, hand_R, elbow_L, trunk } = skin.groups;
-  const index = clip.mesh.geometry.index.array;
-  const faces = [], box = new Box3();
-  for (let i = 0; i < index.length; i += 3) {
-    const vs = [0, 1, 2].map(j => skin.vertices[index[i + j]]);
-    faces.push({ points: vs.map(v => v.p), grip: vs.every(v => v.group === hand_R) });
-  }
+  const crossing = dumbbellIntersection(clip.mesh, skin);
   let previous;
   for (const [t] of timeline(entry)) {
     pose(clip, skin, t);
     const [{ pieces }] = weights();
     assert.equal(pieces.length, 5);
     const shapes = pieces.map(convex);
-    const bounds = new Box3();
-    for (const shape of shapes) bounds.union(shape.bounds);
-    for (const { points, grip } of faces) {
-      if (!box.setFromPoints(points).intersectsBox(bounds)) continue;
-      // The curled fingers enclose only the handle. Include mixed faces at the wrist.
-      for (let i = grip ? 1 : 0; i < shapes.length; i++) {
-        if (box.intersectsBox(shapes[i].bounds))
-          assert.ok(!shapes[i].intersectsTriangle(points), "skin crosses piece " + i + " at " + t);
-      }
-    }
+    assert.equal(crossing(shapes, hand_R), null, "skin crosses dumbbell at " + t);
     assert.ok(shapes[0].distance(hand_R.points) < 0.002);
     assert.equal(insideCount(elbow_L, trunk), 0);
     const gap = shapes[1].distance(hand_L.points);

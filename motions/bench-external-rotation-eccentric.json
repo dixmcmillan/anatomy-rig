@@ -29,7 +29,8 @@
     {
       "effector": "elbow_R",
       "surface": "support",
-      "contact": "elbow"
+      "contact": "elbow",
+      "offset_m": [-0.016, 0.016, -0.0111]
     }
   ],
   "accessories": [
@@ -77,7 +78,8 @@
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 91,
         "shoulder_external_rotation_R": 83,
-        "hand_grip_R": 67
+        "hand_grip_R": 67,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -103,12 +105,26 @@
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 91,
         "shoulder_external_rotation_R": -9,
-        "hand_grip_R": 67
+        "hand_grip_R": 67,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
         "secondary": ["biceps_R", "trapezius_upper_R"]
-      }
+      },
+      "surface_pins": [
+        {
+          "effector": "sit_bones",
+          "surface": "bench",
+          "contact": "sit"
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "support",
+          "contact": "elbow",
+          "offset_m": [-0.016, 0.016, -0.0058]
+        }
+      ]
     },
     {
       "t": 5.4,
@@ -129,7 +145,8 @@
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 91,
         "shoulder_external_rotation_R": 83,
-        "hand_grip_R": 67
+        "hand_grip_R": 67,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["deltoid_R"],

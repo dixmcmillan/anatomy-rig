@@ -44,8 +44,8 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6,
+        "shoulder_abduction_L": 8.5,
+        "shoulder_abduction_R": 8.5,
         "elbow_flexion_L": 7,
         "elbow_flexion_R": 7,
         "hand_grip_L": 80,
@@ -53,7 +53,9 @@
         "shoulder_flexion_L": 2,
         "shoulder_flexion_R": 2,
         "forearm_pronation_L": -64,
-        "forearm_pronation_R": -64
+        "forearm_pronation_R": -64,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["biceps_L", "biceps_R"],
@@ -74,8 +76,8 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6,
+        "shoulder_abduction_L": 8.5,
+        "shoulder_abduction_R": 8.5,
         "elbow_flexion_L": 90,
         "elbow_flexion_R": 90,
         "hand_grip_L": 80,
@@ -83,7 +85,9 @@
         "shoulder_flexion_L": 2,
         "shoulder_flexion_R": 2,
         "forearm_pronation_L": -64,
-        "forearm_pronation_R": -64
+        "forearm_pronation_R": -64,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
@@ -104,8 +108,8 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6,
+        "shoulder_abduction_L": 8.5,
+        "shoulder_abduction_R": 8.5,
         "elbow_flexion_L": 90,
         "elbow_flexion_R": 90,
         "hand_grip_L": 80,
@@ -115,7 +119,9 @@
         "forearm_pronation_L": -64,
         "forearm_pronation_R": -64,
         "shoulder_external_rotation_L": 54,
-        "shoulder_external_rotation_R": 54
+        "shoulder_external_rotation_R": 54,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
@@ -136,8 +142,8 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6,
+        "shoulder_abduction_L": 8.5,
+        "shoulder_abduction_R": 8.5,
         "elbow_flexion_L": 88,
         "elbow_flexion_R": 88,
         "hand_grip_L": 80,
@@ -147,7 +153,9 @@
         "forearm_pronation_L": -64,
         "forearm_pronation_R": -64,
         "shoulder_external_rotation_L": 54,
-        "shoulder_external_rotation_R": 54
+        "shoulder_external_rotation_R": 54,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
@@ -168,8 +176,8 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6,
+        "shoulder_abduction_L": 8.5,
+        "shoulder_abduction_R": 8.5,
         "elbow_flexion_L": 10,
         "elbow_flexion_R": 10,
         "hand_grip_L": 80,
@@ -179,7 +187,9 @@
         "forearm_pronation_L": -64,
         "forearm_pronation_R": -64,
         "shoulder_external_rotation_L": 51,
-        "shoulder_external_rotation_R": 51
+        "shoulder_external_rotation_R": 51,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
@@ -200,8 +210,8 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6,
+        "shoulder_abduction_L": 8.5,
+        "shoulder_abduction_R": 8.5,
         "elbow_flexion_L": 7,
         "elbow_flexion_R": 7,
         "hand_grip_L": 80,
@@ -209,7 +219,9 @@
         "shoulder_flexion_L": 2,
         "shoulder_flexion_R": 2,
         "forearm_pronation_L": -64,
-        "forearm_pronation_R": -64
+        "forearm_pronation_R": -64,
+        "palm_pinky_adduction_L": 10,
+        "palm_pinky_adduction_R": 10
       },
       "active_muscles": {
         "primary": ["biceps_L", "biceps_R"],
