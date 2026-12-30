@@ -2,12 +2,13 @@ import * as THREE from "three";
 import hip from "./hip-atlas.json";
 import atlas from "./spine-atlas.json";
 import { intervals, type Disc } from "./spine-levels.js";
+import type { fitMuscles, SpineMuscle } from "./spine-muscles.js";
 import type { fitSpine, Ligament } from "./spine-tissues.js";
 
 type SpineBone = "pelvis" | "sacrum" | "lumbar" | "thoracic";
-export type SpineStructure = SpineBone | Disc | Ligament;
+export type SpineStructure = SpineBone | Disc | Ligament | SpineMuscle;
 export interface SpineView {
-  layer?: "bones" | "discs" | "ligaments";
+  layer?: "bones" | "discs" | "ligaments" | "erectors" | "multifidus";
   focus?: SpineStructure;
 }
 
@@ -70,7 +71,16 @@ export class SpineCutaway extends THREE.Group {
   readonly region = "spine";
   readonly center = new THREE.Vector3();
   layer: NonNullable<SpineView["layer"]> = "bones";
-  detail?: Disc | Ligament;
+  detail?: Disc | Ligament | SpineMuscle;
+  private readonly muscles: Partial<Record<"erectors" | "multifidus", ReturnType<typeof fitMuscles>>> = {};
+
+  get muscleLayer() {
+    return this.layer === "erectors" || this.layer === "multifidus";
+  }
+
+  // The usual studio lights face down. Supply fill for the underside of
+  // the supine cutaway without changing the surface or the other layers.
+  private readonly fill = new THREE.DirectionalLight(0xfff6ed, 1.3);
   private discIndex = -1;
   private tissues?: ReturnType<typeof fitSpine>;
   private readonly ring = [
@@ -91,7 +101,9 @@ export class SpineCutaway extends THREE.Group {
 
   constructor(root: THREE.Object3D) {
     super();
-    this.add(...this.parts);
+    this.fill.position.set(-0.4, -1, 0.3);
+    this.fill.visible = false;
+    this.add(...this.parts, this.fill);
     this.bindFigure(root);
   }
 
@@ -103,7 +115,7 @@ export class SpineCutaway extends THREE.Group {
     });
   }
 
-  update() {
+  update(id?: string) {
     this.controls[5].bone.updateWorldMatrix(true, false);
     for (const { bone, inverse, delta, turn } of this.controls) {
       delta.multiplyMatrices(bone.matrixWorld, inverse);
@@ -122,7 +134,19 @@ export class SpineCutaway extends THREE.Group {
       below = mesh.matrix;
     }
     this.center.lerp(this.joint, 0.46);
-    if (this.layer !== "bones" && this.tissues) {
+    this.fill.visible = this.muscleLayer && id === "lumbar-roll-up";
+    if (this.layer === "erectors" || this.layer === "multifidus") {
+      for (const mesh of this.muscles[this.layer]!) mesh.pose();
+      if (this.detail?.startsWith("multifidusUpper")) {
+        this.center.set(0, 1.285, -0.035).applyMatrix4(this.levels[9].mesh.matrix);
+      } else if (this.detail?.startsWith("multifidusLower") || this.detail?.startsWith("iliocostalis")) {
+        this.center.set(0, 1.064, -0.025).applyMatrix4(this.levels[2].mesh.matrix);
+      } else {
+        this.center.set(0, 0.966, -0.04).applyMatrix4(this.ring[2].matrix);
+        this.joint.set(0, 1.419, -0.02).applyMatrix4(this.levels[14].mesh.matrix);
+        this.center.lerp(this.joint, 0.5);
+      }
+    } else if (this.layer !== "bones" && this.tissues) {
       for (const surface of this.tissues.discs) surface.pose();
       if (this.layer === "ligaments") for (const surface of this.tissues.ligaments) surface.pose();
       if (this.discIndex >= 0) {
@@ -148,6 +172,11 @@ export class SpineCutaway extends THREE.Group {
   }
 
   distance(aspect: number, id?: string) {
+    if (this.muscleLayer) {
+      if (this.detail?.startsWith("multifidusUpper")) return Math.max(0.49, 0.47 / aspect);
+      if (this.detail && !this.detail.startsWith("longissimus")) return Math.max(0.4, 0.38 / aspect);
+      return Math.max(0.95, (this.detail || id === "cat-cow" ? 0.84 : 0.52) / aspect);
+    }
     if (this.detail === "interspinous") return Math.max(0.25, 0.24 / aspect);
     if (this.discIndex >= 0) return Math.max(0.165, 0.155 / aspect);
     if (this.layer !== "bones") return Math.max(id === "barbell-romanian-deadlift" ? 0.94 : 0.55, 0.82 / aspect);
@@ -155,6 +184,16 @@ export class SpineCutaway extends THREE.Group {
   }
 
   viewDirection(id?: string) {
+    if (this.muscleLayer) {
+      // Look at the dorsal surface, including from under the supine trunk.
+      const x = this.detail?.endsWith("Left") ? 0.42 : this.detail ? -0.42 : -0.025;
+      if (id === "lumbar-roll-up") return new THREE.Vector3(x, -1, -0.13).normalize();
+      if (id === "cat-cow") {
+        // The oblique overview keeps both columns and the change in curvature legible.
+        return (this.detail ? new THREE.Vector3(x, 1, -0.13) : new THREE.Vector3(-0.65, 1, -0.44)).normalize();
+      }
+      return new THREE.Vector3(x, 0.6, -1).normalize();
+    }
     if (this.detail === "anterior" || this.detail === "posterior" || this.detail === "supraspinous") {
       // Keep the near plate and shaft away from the sacral attachment.
       if (id === "barbell-romanian-deadlift" && this.detail !== "anterior") {
@@ -174,13 +213,31 @@ export class SpineCutaway extends THREE.Group {
     return new THREE.Vector3(-1, id === "lumbar-roll-up" ? 0.25 : 0.11, -0.22).normalize();
   }
 
-  show({ focus, layer = "bones" }: SpineView, fit?: typeof fitSpine) {
+  show({ focus, layer = "bones" }: SpineView, fit?: typeof fitSpine, muscleFit?: typeof fitMuscles) {
     if (fit && !this.tissues) {
       this.tissues = fit(this.ring[2], this.levels);
       this.add(...this.tissues.discs, ...this.tissues.ligaments);
     }
+    if (muscleFit && (layer === "erectors" || layer === "multifidus") && !this.muscles[layer]) {
+      this.muscles[layer] = muscleFit(this.ring, this.levels, layer);
+      this.add(...this.muscles[layer]);
+    }
     this.layer = layer;
     this.detail = undefined;
+    const attachments = new Set<THREE.Mesh>();
+    for (const [name, paths] of Object.entries(this.muscles)) {
+      for (const mesh of paths) {
+        mesh.visible = layer === name;
+        if (mesh.visible && mesh.part === focus) {
+          this.detail = mesh.part;
+          for (const bone of mesh.attachments) attachments.add(bone);
+        }
+        const active = !focus || mesh.part === focus;
+        mesh.material.opacity = active ? 1 : 0.12;
+        mesh.material.depthWrite = active;
+        mesh.renderOrder = active ? -1 : -2;
+      }
+    }
     if (this.tissues) {
       const { discs, ligaments } = this.tissues;
       for (const mesh of [...discs, ...ligaments]) {
@@ -199,9 +256,11 @@ export class SpineCutaway extends THREE.Group {
     for (const mesh of this.parts) {
       // Look through the iliac wing at L5 and through the arches at the
       // posterior longitudinal ligament on the canal side of the bodies.
-      const solid = focus ? mesh.part === focus : layer !== "ligaments" && mesh.part !== "pelvis";
+      const solid = focus ? mesh.part === focus : !this.muscleLayer && layer !== "ligaments" && mesh.part !== "pelvis";
       let opacity = focus ? 0.11 : 0.45;
-      if (layer !== "bones" && (!focus || this.detail)) {
+      if (this.muscleLayer && (!focus || this.detail)) {
+        opacity = attachments.has(mesh) ? 0.85 : mesh.part === "pelvis" ? 0.28 : focus ? 0.21 : 0.58;
+      } else if (layer !== "bones" && (!focus || this.detail)) {
         opacity = mesh.part === "pelvis" ? 0.08 : !this.detail || mesh === above || mesh === below ? 0.56 : 0.26;
       }
       mesh.material.opacity = solid ? 1 : opacity;
@@ -215,15 +274,21 @@ export class SpineCutaway extends THREE.Group {
   }
 
   pick(ray: THREE.Raycaster): SpineStructure | null {
-    const candidates = this.tissues ? [...this.parts, ...this.tissues.discs, ...this.tissues.ligaments] : this.parts;
+    const candidates = this.surfaces();
     const hits = ray.intersectObjects<typeof candidates[number]>(candidates.filter(m => m.visible), false);
     const solid = hits.find(hit => hit.object.material.opacity === 1);
     return solid?.object.part ?? hits[0]?.object.part ?? null;
   }
 
+  private surfaces() {
+    return [...this.parts, ...(this.tissues?.discs ?? []), ...(this.tissues?.ligaments ?? []),
+      ...Object.values(this.muscles).flat()];
+  }
+
   dispose() {
     this.removeFromParent();
-    for (const mesh of [...this.parts, ...(this.tissues?.discs ?? []), ...(this.tissues?.ligaments ?? [])]) {
+    for (const paths of Object.values(this.muscles)) paths[0].material.map?.dispose();
+    for (const mesh of this.surfaces()) {
       mesh.geometry.dispose();
       mesh.material.dispose();
     }

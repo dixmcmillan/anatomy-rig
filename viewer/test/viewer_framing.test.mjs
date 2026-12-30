@@ -29,6 +29,7 @@ function makeViewer(entry, gltf) {
     showHip: { value: false },
     showKnee: { value: false },
     showSpine: { value: false },
+    showSpineMuscles: { value: false },
     showAnkle: { value: false },
     playing: false,
     showProps: true,
@@ -902,6 +903,64 @@ test("both disc faces and ligament insertions follow independent turns, selectio
   cameraState(viewer).forEach((n, i) => assert.ok(Math.abs(n - before[i]) < 1e-8));
 });
 
+// Record the ends from the posed geometry, independently of the blend weights.
+function muscleAttachments(spine, layer) {
+  const checks = [];
+  for (const mesh of spine.muscles[layer]) {
+    const position = mesh.geometry.attributes.position;
+    for (const [end, bone] of mesh.attachments.entries()) {
+      const index = end ? position.count - 1 : 0;
+      const local = () => new THREE.Vector3().fromBufferAttribute(position, index)
+        .applyMatrix4(bone.matrixWorld.clone().invert());
+      const initial = local();
+      assert.ok(distanceToSurface(initial, bone) < 1e-6, mesh.name + " misses " + bone.name);
+      checks.push(() => assert.ok(initial.distanceTo(local()) < 1e-6, mesh.name + " slipped on " + bone.name));
+    }
+  }
+  return () => checks.forEach(check => check());
+}
+
+test("spine builds only the requested muscles and picks both sides on independent moving bones", async () => {
+  const viewer = await shoulderViewer();
+  viewer.seek(0.75);
+  viewer.restoreCameraView({ preset: null, target: [0, 1, 0], position: [-1, 1.1, 2] });
+  const before = cameraState(viewer);
+  await viewer.setSpineCutaway({ layer: "erectors" });
+  const spine = viewer.cutaway;
+  assert.equal(spine.tissues, undefined);
+  assert.equal(spine.muscles.multifidus, undefined);
+  for (const layer of ["erectors", "multifidus"]) {
+    await viewer.setSpineCutaway({ layer });
+    const paths = spine.muscles[layer];
+    const check = muscleAttachments(spine, layer);
+    for (const angle of [0.5, -0.25, 0]) {
+      Object.values(spineControls).forEach((name, i) => {
+        viewer.currentRoot.skeleton.getBoneByName(name).rotation.set(angle * (1 + 0.1 * i), 0, 0);
+      });
+      viewer.currentRoot.updateMatrixWorld(true);
+      viewer.frameSpine();
+      check();
+    }
+    const parts = new Set(paths.map(mesh => mesh.part));
+    assert.equal(parts.size, 4);
+    for (const focus of parts) {
+      await viewer.setSpineCutaway({ layer, focus });
+      const path = paths.find(mesh => mesh.part === focus);
+      const target = path.geometry.boundingSphere.center;
+      const ray = new THREE.Raycaster(target.clone().add(new THREE.Vector3(0, 0, -0.2)), new THREE.Vector3(0, 0, 1));
+      assert.equal(spine.pick(ray), focus);
+      assert.ok(paths.every(m => m.material.depthWrite === (m.part === focus)));
+      assert.ok(path.attachments.every(bone => bone.material.opacity > 0.8));
+    }
+  }
+  await viewer.setSpineCutaway({ layer: "discs", focus: "L5-S1" });
+  assert.ok(Object.values(spine.muscles).flat().every(m => !m.visible));
+  assert.ok(viewer.getSpineDiscGaps().front > 0);
+  await viewer.setSpineCutaway(null);
+  assert.equal(viewer.action.time, 0.75);
+  cameraState(viewer).forEach((n, i) => assert.ok(Math.abs(n - before[i]) < 1e-8));
+});
+
 for (const [id, poses] of [
   ["cat-cow", [[0, 90, 4, 4], [1.5, 54, 18, 36], [2.8, 90, 4, 4], [4.2, 105, -10, -22], [5.6, 90, 4, 4]]],
   ["lumbar-roll-up", [[0, -90, 0, 0], [1.4, -95, 3, 0], [2, -95, 3, 0], [3.8, -90, 0, 0]]],
@@ -914,6 +973,7 @@ for (const [id, poses] of [
     await viewer.setSpineCutaway({ layer: "ligaments", focus: "L5-S1" });
     const verifyAttachments = spineAttachments(viewer.cutaway);
     const bakedLoader = viewer.loader.loadAsync;
+    const muscleChecks = new Map();
     const baked = new Map();
     for (const live of [false, true]) {
       if (live) {
@@ -936,6 +996,16 @@ for (const [id, poses] of [
         else baked.set(t, { tip, gaps });
         if (t === poses.at(-1)[0]) assert.ok(tip.distanceTo(baked.get(0).tip) < 0.0001, "loop discontinuity");
       }
+      for (const layer of ["erectors", "multifidus"]) {
+        await viewer.setSpineCutaway({ layer });
+        assert.equal(viewer.getSpineDiscGaps(), null);
+        if (!live) muscleChecks.set(layer, muscleAttachments(viewer.cutaway, layer));
+        for (const [t] of live ? poses : poses.slice().reverse()) {
+          viewer.seek(t);
+          muscleChecks.get(layer)();
+        }
+      }
+      await viewer.setSpineCutaway({ layer: "ligaments", focus: "L5-S1" });
     }
     const start = baked.get(0).gaps;
     const peak = baked.get(poses[1][0]).gaps;

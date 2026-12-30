@@ -34,6 +34,21 @@ Tap the blue hip bones, teal sacrum, gold lumbar spine or coral thoracic spine. 
 
 ![Four isolated ligament views in Cat at 1.5 seconds](spine-ligaments.jpg)
 
+## Compare the back muscles
+
+Pause in [Cat](http://localhost:4173/?motion=cat-cow&t=1.5). Choose **Erector spinae** and trace a red column from the sacrum toward the shoulders. The shorter orange slip starts farther out on the hip. Switch to **Multifidus** at the same moment. The deep bundles run inward to the midline over just two or three levels. Scrub to [Cow](http://localhost:4173/?motion=cat-cow&t=4.2) to see the paths follow the changing curve.
+
+Tap a muscle or choose its left or right entry to bring the bones at its ends into view. The pale tips mark the attachment sites. Try the outer slip from underneath in the [roll-up](http://localhost:4173/?motion=lumbar-roll-up&t=1.4), then a lower bundle during the [hinge](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2). In the gallery the first two columns share a camera at each pose. The third shows a selected attachment in closer detail.
+
+![Erector spinae, multifidus and an isolated path in Cat, Cow, the revised roll-up and the Romanian deadlift](spine-muscles.jpg)
+
+These are [illustrative paths](../viewer/src/spine-muscles.ts) fitted to the [BodyParts3D bones](#source-and-fit). Color distinguishes structures. It conveys no measured activation, tension, force or pathology. The surface highlights remain the movement author's teaching choices.
+
+- **Erector spinae.** Longissimus runs from the sacral tendon region to the T3 transverse process. The lateral iliocostalis example runs from the posterior iliac crest to L1. These simplify the common tendon and the many lumbar and thoracic attachments. The view omits spinalis, rib insertions and neck continuations. See [Gray's deep muscles of the back](https://anatomie.cosminpopa.ro/en/6-the-fasci-and-muscles-of-the-trunk-a-the-deep-muscles-of-the-back/) (1918, public domain) and the [lumbar and thoracic subdivisions in this spine model](https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2015.00111/full) (CC BY).
+- **Multifidus.** The lower examples span sacrum to L4, L4 to L2 and L2 to T12. The upper examples span T12 to T9, T10 to T7, T8 to T5 and T6 to T3. They approximate paths from the sacrum, lumbar mammillary region or thoracic transverse processes to the sides of spinous processes. The separate bundles leave room to see both ends. Real bundles overlap and blend, as shown in [Soer et al.'s dissections and ultrasound study](https://link.springer.com/article/10.1186/s12891-022-05590-5) (2022, CC BY 4.0).
+
+The geometry and fiber shading are original. The viewer projects both ends onto each side's bone triangles at rest. Those footprints move rigidly with their bones. Each intermediate cross-section blends the transforms of two neighboring levels along the path. Width, depth and the pale transitions are fitted for visibility on this figure. They do not reconstruct individual fibers or predict how tissue deforms under load.
+
 ## Does the roll-up stay curled?
 
 At [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4&view=side_right) and [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2&view=side_right) the lower back now flexes **3°** as the pelvis tips back **5°** and rises **19 mm**. The upper back keeps its resting curve. Watch the back edge of L5–S1 open a little. At [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8&view=side_right) both feet settle into the starting pose.
@@ -96,7 +111,7 @@ blender --background --factory-startup --python-exit-code 1 \
 
 ## Embedding and verification
 
-Keep the optional chunks beside the viewer entry. After loading a pilot clip, use the exported `SpineView` and `SpineStructure` types. All layers accept `pelvis`, `sacrum`, `lumbar` and `thoracic`. Both tissue layers accept the interval IDs. The ligament layer also accepts `anterior`, `posterior`, `supraspinous` and `interspinous`.
+Keep the optional chunks beside the viewer entry. After loading a pilot clip, use the exported `SpineView` and `SpineStructure` types. All layers accept `pelvis`, `sacrum`, `lumbar` and `thoracic`. Discs and Ligaments accept the interval IDs. Ligaments also accepts `anterior`, `posterior`, `supraspinous` and `interspinous`. Append `Left` or `Right` to `longissimus`, `iliocostalis`, `multifidusLower` or `multifidusUpper` for muscle selection.
 
 ```ts
 await viewer.setSpineCutaway({});
@@ -104,12 +119,18 @@ await viewer.setSpineCutaway({ layer: "discs", focus: "L5-S1" });
 const angles = viewer.getSpineAngles();
 const gaps = viewer.getSpineDiscGaps(); // { front, back } in mm, null without a selected disc
 await viewer.setSpineCutaway({ layer: "ligaments", focus: "posterior" });
+await viewer.setSpineCutaway({ layer: "erectors", focus: "longissimusLeft" });
+await viewer.setSpineCutaway({ layer: "multifidus", focus: "multifidusLowerRight" });
 const part = viewer.pickSpineStructure(clientX, clientY);
 viewer.frameSpine();
 await viewer.setSpineCutaway(null);
 ```
 
 Run `make viewer-test` after building the clips. The [tests](../viewer/test/viewer_framing.test.mjs) check readings, rigid transforms, joint centers, seating on both bones, attachment continuity, picking, camera restoration and rebinding in View and Studio.
+
+A local sweep of the three clips including the revised roll-up covered **826 poses** in View and Studio at 30 Hz plus authored times. All 864 muscle footprint vertices stayed within **0.001 mm** of their initial positions relative to the attached bone. The lowest muscle vertex cleared the floor by **28.9 mm**. The closest vertex to the skin was **1.81 mm** away.
+
+Blender 5.3.1 found no unintended muscle triangle crossings against the other muscles, 20 bones, 17 discs, seven ligament meshes or skinned shell. The test allows the cap and first strip at either end to meet their own attachment bone. It skips faces sharing a vertex within a muscle and excludes props. Clearance between samples and in arbitrary Studio edits remains unverified.
 
 A separate local sweep for v0.5.0 sampled every 30 fps frame plus authored times, including both ends. The **941 poses** included 826 across the three pilots in both modes and 115 for the Studio alternative.
 
@@ -119,8 +140,18 @@ A separate local sweep for v0.5.0 sampled every 30 fps frame plus authored times
 
 ## Loading and playback cost
 
-The surface fetched none of these chunks. Opening Spine loaded **164.46 kB** of gzipped JavaScript plus **116.64 kB** for the shared hip atlas on a cold visit. The first tissue layer added **3.06 kB** for both layers. Switching modes reused them. The bones use 19,715 vertices and 39,458 triangles. The discs add 8,840 vertices and 17,612 triangles. The ligaments add another 5,000 vertices and 9,972 triangles.
+The surface fetched none of these chunks. Opening Spine loaded **165.05 kB** of gzipped JavaScript plus **116.64 kB** for the shared hip atlas on a cold visit. Discs and Ligaments share another **3.06 kB**. The first muscle selection adds **2.43 kB** for both muscle layers. Each builds its own geometry on first use. Switching layers reuses the geometry and updates only the visible paths.
 
-With Bones already open, the first local selection of Discs took **90.5–92.8 ms** at 1440 × 960 and **79.5–83.0 ms** at 390 × 844 with touch emulation. Timing ran from the layer input through two animation frames after the structure selector became available. Each clip started in a fresh headless Chromium 153 context at pixel ratio 1 on an M3 Pro with Metal.
+| Layer | Vertices | Triangles |
+| --- | ---: | ---: |
+| Bones | 19,715 | 39,458 |
+| Discs | 8,840 | 17,612 |
+| Ligaments | 5,000 | 9,972 |
+| Erector spinae | 5,856 | 11,696 |
+| Multifidus | 6,384 | 12,712 |
 
-After 18 warmup frames the surface (100 intervals per clip and layout) and the two tissue layers (one full loop each in View and Studio per clip and layout, 24 loops total) averaged **60 fps** with 95th percentile frame intervals of **16.7–16.8 ms**. These measurements reflect the 60 Hz desktop setup. Mobile hardware and network latency remain untested.
+With Bones open, the first local selection of Erector spinae took **90.5–139.6 ms** at 1440 × 960 and **62.7–105.8 ms** at 390 × 844 with touch emulation. Switching to Multifidus took **78.6–94.7 ms** and **80.0–98.1 ms** respectively. Timing ran from the layer input through two animation frames after the structure selector became available. Each clip started in a fresh headless Chromium 153 context at pixel ratio 1 on an M3 Pro with Metal.
+
+After 18 warmup frames, the surface and both muscle layers each averaged **60 fps** with 95th percentile frame intervals of **16.7–16.8 ms**. Playwright measured a full loop per clip, layer, layout and mode (View and Studio), **36 loops** in all. It also checked backward seeks, selection, recentering, switching back to L5–S1 and the posterior ligament, and leaving the cutaway at the same time. These measurements reflect the local 60 Hz desktop setup. Mobile hardware and network latency remain untested.
+
+In the [v0.5.0 measurements](https://github.com/dixmcmillan/anatomy-rig/blob/c7e8840e94f74f0bd8878f006a6d6432b0d52efe/docs/spine-cutaway.md#loading-and-playback-cost), Discs and Ligaments also averaged 60 fps over 24 loops.

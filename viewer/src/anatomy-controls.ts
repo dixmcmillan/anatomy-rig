@@ -20,6 +20,20 @@ const discs = Object.fromEntries(intervals.map(id => [
 const spineLayers = {
   bones: spine,
   discs: { ...discs, ...spine },
+  erectors: {
+    longissimusLeft: ["L · Longissimus", "Follow the pale ends from the sacrum to the left transverse process of T3."],
+    longissimusRight: ["R · Longissimus", "Follow the pale ends from the sacrum to the right transverse process of T3."],
+    iliocostalisLeft: ["L · Iliocostalis", "The outer slip runs from the left iliac crest to the transverse process of L1."],
+    iliocostalisRight: ["R · Iliocostalis", "The outer slip runs from the right iliac crest to the transverse process of L1."],
+    ...spine,
+  },
+  multifidus: {
+    multifidusLowerLeft: ["Left · Lower", "Follow the lowest bundle from the sacrum to the left side of the L4 spinous process."],
+    multifidusLowerRight: ["Right · Lower", "Follow the lowest bundle from the sacrum to the right side of the L4 spinous process."],
+    multifidusUpperLeft: ["Left · Upper", "From a left transverse process, trace inward to the spinous process three levels up."],
+    multifidusUpperRight: ["Right · Upper", "From a right transverse process, trace inward to the spinous process three levels up."],
+    ...spine,
+  },
   ligaments: {
     anterior: ["Anterior (ALL)", "Anterior longitudinal ligament. Follow the ivory band down the front of the vertebral bodies."],
     posterior: ["Posterior (PLL)", "Posterior longitudinal ligament. Pink follows the backs of the bodies inside the spinal canal."],
@@ -30,6 +44,8 @@ const spineLayers = {
 } satisfies Record<NonNullable<SpineView["layer"]>, Partial<Record<SpineStructure, string[]>>>;
 
 function spineNote(id: string | undefined, layer: SpineView["layer"]) {
+  if (layer === "erectors") return "Pick a long red column or a shorter orange slip. Colors show anatomy only.";
+  if (layer === "multifidus") return "Pick a deep bundle. Each runs inward across two or three levels.";
   if (layer === "ligaments") return "Ivory runs in front of the bodies, pink behind. Green and violet connect the spinous processes.";
   if (layer === "discs") {
     if (id === "cat-cow") return "Pick a blue disc. Its front narrows in Cat and its back narrows in Cow.";
