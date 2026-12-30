@@ -70,11 +70,16 @@
       "tibialis_anterior_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your heels down and toes up. Loop the band around both forefeet so it pulls them together.",
+    "watch_for": ["Your knees face forward as your soles turn out."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Turn out",
-      "cue": "Keep the heels down and turn both soles outward.",
+      "cue": "Turn both soles outward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -112,7 +117,7 @@
     {
       "t": 1.75,
       "label": "Hold",
-      "cue": "Keep the kneecaps pointing forward and the toes lifted.",
+      "cue": "Keep your toes up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -188,7 +193,7 @@
     {
       "t": 5,
       "label": "Reset",
-      "cue": "Bring the feet parallel without dropping the toes.",
+      "cue": "Feet parallel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -226,7 +231,7 @@
     {
       "t": 5.5,
       "label": "Turn out",
-      "cue": "Keep the heels down and turn both soles outward.",
+      "cue": "Turn both soles outward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

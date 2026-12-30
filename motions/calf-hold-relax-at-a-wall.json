@@ -81,11 +81,16 @@
       "quadriceps_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Face the wall with both palms on it. Step your right foot back and keep that leg straight with the heel down.",
+    "watch_for": ["You release the pressure before leaning farther in."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lean in",
-      "cue": "Bend the left knee toward the wall. Keep the right leg long and the heel down.",
+      "cue": "Bend your left knee toward the wall.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12.24,
@@ -119,7 +124,7 @@
     {
       "t": 1.75,
       "label": "Hold",
-      "cue": "Press the ball of the right foot into the floor. Keep the heel down and the body still.",
+      "cue": "Press the ball of your right foot down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 14.96,
@@ -153,7 +158,7 @@
     {
       "t": 4.25,
       "label": "Release",
-      "cue": "Let the calf relax. Stay in place with both hands on the wall.",
+      "cue": "Relax your calf without moving.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 14.96,
@@ -185,7 +190,7 @@
     {
       "t": 5.5,
       "label": "Reposition",
-      "cue": "Bend the left knee a little more to move closer to the wall.",
+      "cue": "Bend your left knee farther.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 14.96,
@@ -219,7 +224,7 @@
     {
       "t": 7,
       "label": "Pause",
-      "cue": "Keep both heels down and the right knee long.",
+      "cue": "Keep both heels down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 17.68,
@@ -251,7 +256,7 @@
     {
       "t": 8,
       "label": "Return",
-      "cue": "Ease back by straightening the left knee. Keep both feet planted.",
+      "cue": "Ease back, keeping both feet flat.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 17.68,
@@ -285,7 +290,7 @@
     {
       "t": 10,
       "label": "Lean in",
-      "cue": "Bend the left knee toward the wall. Keep the right leg long and the heel down.",
+      "cue": "Bend your left knee toward the wall.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12.24,

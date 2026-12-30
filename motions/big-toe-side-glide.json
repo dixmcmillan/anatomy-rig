@@ -61,11 +61,16 @@
       "tibialis_anterior_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your right foot flat below your knee. Start with the big toe beside the second toe.",
+    "watch_for": ["The smaller toes stay relaxed on the floor."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Separate",
-      "cue": "Draw the right big toe away from the second toe.",
+      "cue": "Slide your big toe away.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -95,7 +100,7 @@
     {
       "t": 1.5,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Hold the gap.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -126,7 +131,7 @@
     {
       "t": 2.5,
       "label": "Return",
-      "cue": "Let it return without rolling the foot.",
+      "cue": "Slide it back without rolling.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -156,8 +161,8 @@
     },
     {
       "t": 4.0,
-      "label": "Reset",
-      "cue": "Keep the lesser toes relaxed on the floor.",
+      "label": "Separate",
+      "cue": "Slide your big toe away.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

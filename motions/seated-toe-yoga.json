@@ -61,11 +61,16 @@
       "tibialis_anterior_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your right heel down. Lift just the right big toe.",
+    "watch_for": ["The big toe and smaller toes take turns lifting."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Small toes",
-      "cue": "Lower the big toe and lift the four smaller toes.",
+      "cue": "Big toe down, four toes up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -97,7 +102,7 @@
     {
       "t": 1.5,
       "label": "Big toe",
-      "cue": "Reverse the pattern with the heel still.",
+      "cue": "Four toes down, big toe up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -130,8 +135,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Lift the right big toe with the other toes down.",
+      "label": "Small toes",
+      "cue": "Big toe down, four toes up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

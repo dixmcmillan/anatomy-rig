@@ -63,11 +63,16 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with both feet flat below your knees.",
+    "watch_for": ["Both heels stay down as the forefeet rise."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Lift both forefeet with the heels down.",
+      "cue": "Lift both forefeet together.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -99,7 +104,7 @@
     {
       "t": 1.5,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep both forefeet up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 91.6,
@@ -131,7 +136,7 @@
     {
       "t": 2.5,
       "label": "Lower",
-      "cue": "Lower the balls of the feet together.",
+      "cue": "Lower both forefeet slowly.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 91.6,
@@ -162,8 +167,8 @@
     },
     {
       "t": 4.0,
-      "label": "Reset",
-      "cue": "Place both feet flat below the knees.",
+      "label": "Lift",
+      "cue": "Lift both forefeet together.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

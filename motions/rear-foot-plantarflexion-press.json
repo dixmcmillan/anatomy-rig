@@ -1,7 +1,7 @@
 {
   "id": "rear-foot-plantarflexion-press",
   "name": "Rear Foot Plantar Flexion Stretch and Press",
-  "description": "A trailing foot rests on the top of the toes, then presses into the floor.",
+  "description": "Bend the front knee to lower the trailing toes. Press down briefly, then rise to take the pressure off.",
   "fps": 30,
   "loop": true,
   "ground_contact": "left_foot",
@@ -24,11 +24,16 @@
     "secondary": ["calves_R", "foot_intrinsics_R"]
   },
   "duration_s": 4.9,
+  "teaching": {
+    "status": "draft",
+    "setup": "Face the bench with your hands ready for balance. Stand on your left foot and point your right toes behind you.",
+    "watch_for": ["Your right heel stays high as the tops of your toes reach the floor."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Trail the foot",
-      "cue": "Use the bench for balance and point the right toes behind you.",
+      "label": "Bend",
+      "cue": "Bend your left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -52,33 +57,8 @@
     },
     {
       "t": 1.6,
-      "label": "Settle",
-      "cue": "Bend the left knee to bring the top of the right toes to the floor.",
-      "easing": "smooth",
-      "dofs": {
-        "pelvis_anterior_tilt": 14,
-        "hip_flexion_L": 32,
-        "knee_flexion_L": 39,
-        "ankle_dorsiflexion_L": 21,
-        "hip_flexion_R": -9,
-        "knee_flexion_R": 18,
-        "ankle_dorsiflexion_R": -50,
-        "forefoot_dorsiflexion_R": -28,
-        "toe_curl_R": 20,
-        "shoulder_flexion_L": 48,
-        "shoulder_flexion_R": 48,
-        "elbow_flexion_L": 20,
-        "elbow_flexion_R": 20
-      },
-      "active_muscles": {
-        "primary": ["tibialis_anterior_R"],
-        "secondary": ["calves_R", "foot_intrinsics_R"]
-      }
-    },
-    {
-      "t": 3.4,
       "label": "Press",
-      "cue": "Press the top of the foot down while the heel stays high.",
+      "cue": "Press the tops of your toes down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -101,9 +81,34 @@
       }
     },
     {
+      "t": 3.4,
+      "label": "Rise",
+      "cue": "Ease off and rise.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 39,
+        "ankle_dorsiflexion_L": 21,
+        "hip_flexion_R": -9,
+        "knee_flexion_R": 18,
+        "ankle_dorsiflexion_R": -50,
+        "forefoot_dorsiflexion_R": -28,
+        "toe_curl_R": 20,
+        "shoulder_flexion_L": 48,
+        "shoulder_flexion_R": 48,
+        "elbow_flexion_L": 20,
+        "elbow_flexion_R": 20
+      },
+      "active_muscles": {
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["calves_R", "foot_intrinsics_R"]
+      }
+    },
+    {
       "t": 4.9,
-      "label": "Reset",
-      "cue": "Shift forward to unload the toes.",
+      "label": "Bend",
+      "cue": "Bend your left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 14,

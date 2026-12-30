@@ -60,11 +60,16 @@
     "ankle_foot"
   ],
   "difficulty": "foundational",
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with both legs out and heels down. Loop the band around your right forefoot and anchor it low beyond your foot.",
+    "watch_for": ["Your right heel stays down as the band pulls forward."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Draw back",
-      "cue": "Draw the ball of the right foot toward the shin against the band.",
+      "cue": "Pull your right forefoot toward your shin.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,
@@ -107,7 +112,7 @@
     {
       "t": 1.75,
       "label": "Pause",
-      "cue": "Keep the heel down and the toes relaxed.",
+      "cue": "Relax your toes.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,
@@ -193,7 +198,7 @@
     {
       "t": 4.75,
       "label": "Reset",
-      "cue": "Keep the heel down as the foot settles into the starting angle.",
+      "cue": "Heel down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,
@@ -234,7 +239,7 @@
     {
       "t": 5.25,
       "label": "Draw back",
-      "cue": "Draw the ball of the right foot toward the shin against the band.",
+      "cue": "Pull your right forefoot toward your shin.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,

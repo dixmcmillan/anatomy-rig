@@ -34,11 +34,16 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand tall with both feet flat and parallel.",
+    "watch_for": ["Your heels stay down and your toes rise together."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Rock onto the heels and bring both forefeet up.",
+      "cue": "Rock onto your heels and lift both forefeet.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -66,7 +71,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Stay on your heels.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -121,8 +126,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Stand tall with the feet parallel.",
+      "label": "Lift",
+      "cue": "Rock onto your heels and lift both forefeet.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

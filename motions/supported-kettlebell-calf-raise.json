@@ -1,7 +1,7 @@
 {
   "id": "supported-kettlebell-calf-raise",
   "name": "Supported Single-Leg Kettlebell Calf Raise",
-  "description": "A lightly supported left foot on a step lets the loaded right calf raise and lower the body.",
+  "description": "Raise and lower the right heel with a kettlebell on the same side and the left foot over a step.",
   "fps": 30,
   "loop": true,
   "ground_contact": "right_foot",
@@ -30,11 +30,17 @@
     "secondary": ["foot_intrinsics_R", "forearm_flexors_R", "gluteus_medius_R"]
   },
   "duration_s": 4.0,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the kettlebell in your right hand. Keep your weight on your right foot and position your left foot over the step.",
+    "watch_for": ["Your weight stays over the right forefoot as you rise and pause."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Offset stance",
-      "cue": "Set the left foot lightly on the step and hold the bell on the right.",
+      "label": "Rise",
+      "cue": "Lift your right heel.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_R": 7,
@@ -55,8 +61,9 @@
     },
     {
       "t": 1.3,
-      "label": "Rise",
-      "cue": "Press through the ball of the right foot as the left knee opens.",
+      "label": "Hold",
+      "cue": "Stay tall.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_R": 7,
@@ -78,8 +85,9 @@
     },
     {
       "t": 2.0,
-      "label": "Steady",
-      "cue": "Keep the weight over the right forefoot.",
+      "label": "Lower",
+      "cue": "Lower your right heel slowly.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_R": 7,
@@ -101,8 +109,9 @@
     },
     {
       "t": 4.0,
-      "label": "Reset",
-      "cue": "Return the right heel to the floor.",
+      "label": "Rise",
+      "cue": "Lift your right heel.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_R": 7,

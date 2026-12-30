@@ -16,11 +16,16 @@
     "secondary": ["calves_R"]
   },
   "duration_s": 4.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your right big toe slightly raised. Keep your heel and the other toes down.",
+    "watch_for": ["The big toe stays long as you press."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Set the foot",
-      "cue": "Start with the big toe slightly lifted and the other toes quiet.",
+      "label": "Lower",
+      "cue": "Lower your big toe.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -38,14 +43,14 @@
         "toe_1_01_extension_R": 15
       },
       "active_muscles": {
-        "primary": ["tibialis_anterior_R"],
-        "secondary": ["foot_intrinsics_R"]
+        "primary": ["foot_intrinsics_R"],
+        "secondary": ["calves_R"]
       }
     },
     {
       "t": 1.2,
       "label": "Press",
-      "cue": "Press the toe pad into the floor without curling the tip.",
+      "cue": "Press down without curling the tip.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -69,8 +74,8 @@
     },
     {
       "t": 3.2,
-      "label": "Isometric hold",
-      "cue": "Keep the base of the toe grounded and maintain pressure.",
+      "label": "Release",
+      "cue": "Lift your big toe.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -88,14 +93,14 @@
         "foot_arch_dome_R": 5
       },
       "active_muscles": {
-        "primary": ["foot_intrinsics_R"],
-        "secondary": ["calves_R"]
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
       }
     },
     {
       "t": 4.2,
-      "label": "Reset",
-      "cue": "Ease off and allow the toe to rise again.",
+      "label": "Lower",
+      "cue": "Lower your big toe.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -113,8 +118,8 @@
         "toe_1_01_extension_R": 15
       },
       "active_muscles": {
-        "primary": ["tibialis_anterior_R"],
-        "secondary": ["foot_intrinsics_R"]
+        "primary": ["foot_intrinsics_R"],
+        "secondary": ["calves_R"]
       }
     }
   ]

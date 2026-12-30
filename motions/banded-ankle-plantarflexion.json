@@ -58,11 +58,16 @@
       "forearm_flexors_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your right calf on a block and your heel free. Pass the band under the ball of your foot and hold an end in each hand.",
+    "watch_for": ["Both hands stay still and the band stays taut."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Press",
-      "cue": "Hold both hands still and press the ball of the right foot away.",
+      "cue": "Press your forefoot away against the band.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 99,
@@ -104,7 +109,7 @@
     {
       "t": 1.75,
       "label": "Hold",
-      "cue": "Keep the knee quiet and the toes long.",
+      "cue": "Toes stay long.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 99,
@@ -146,7 +151,7 @@
     {
       "t": 2.5,
       "label": "Return",
-      "cue": "Resist the band as the foot comes back toward you.",
+      "cue": "Resist the pull on the way back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 99,
@@ -188,7 +193,7 @@
     {
       "t": 5,
       "label": "Reset",
-      "cue": "Keep the calf supported and both tails taut.",
+      "cue": "Band taut.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 99,
@@ -230,7 +235,7 @@
     {
       "t": 5.5,
       "label": "Press",
-      "cue": "Hold both hands still and press the ball of the right foot away.",
+      "cue": "Press your forefoot away against the band.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 99,

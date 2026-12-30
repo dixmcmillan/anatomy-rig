@@ -64,11 +64,17 @@
       "tibialis_anterior_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit on the bench and lift your right foot clear of the floor.",
+    "watch_for": ["Your ankle stays still as the toes curl and straighten."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Curl",
-      "cue": "Curl the toes under while keeping the ankle still.",
+      "cue": "Curl your right toes under.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -98,7 +104,8 @@
     {
       "t": 1.5,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep them curled.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -129,7 +136,8 @@
     {
       "t": 2.5,
       "label": "Release",
-      "cue": "Lengthen the toes and release the curl.",
+      "cue": "Straighten your toes slowly.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -159,8 +167,9 @@
     },
     {
       "t": 4.0,
-      "label": "Reset",
-      "cue": "Lift the right foot clear of the floor.",
+      "label": "Curl",
+      "cue": "Curl your right toes under.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

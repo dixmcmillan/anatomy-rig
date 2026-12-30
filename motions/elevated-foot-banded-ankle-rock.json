@@ -83,11 +83,16 @@
       ]
     }
   ],
+  "teaching": {
+    "status": "draft",
+    "setup": "Anchor the band low behind you. Set your right foot flat on the step with your left foot behind you. Fit the band just below your right ankle bones.",
+    "watch_for": ["Your right heel stays down as the band pulls back and down.", "After the last rock, move toward the anchor to slacken the band before stepping out."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Keep the full right foot on the step. Check the low rear anchor.",
+      "cue": "Check the rear anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -120,7 +125,8 @@
     {
       "t": 1,
       "label": "Rock forward",
-      "cue": "Bend toward the raised knee, tracking it over the middle toes.",
+      "cue": "Guide your knee over the middle toes.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -153,7 +159,8 @@
     {
       "t": 2.75,
       "label": "Pause",
-      "cue": "Keep the heel on the step as the band pulls back and down.",
+      "cue": "Keep your heel on the step.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 21,
@@ -186,7 +193,8 @@
     {
       "t": 4.25,
       "label": "Rock back",
-      "cue": "Ease the knee back over the heel without lifting the toes.",
+      "cue": "Draw your knee back over your heel.",
+      "best_view": "side_right",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 21,
@@ -218,8 +226,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Shift toward the anchor to slacken the band before stepping out.",
+      "label": "Set up",
+      "cue": "Check the rear anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,

@@ -33,11 +33,16 @@
       "gluteus_medius_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand over your right foot with your left foot clear of the floor.",
+    "watch_for": ["Your heel stays at the same height throughout the hold."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Rise onto the forefoot and pause at mid height.",
+      "cue": "Raise your right heel halfway.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_R": -4,
@@ -123,8 +128,8 @@
     },
     {
       "t": 9,
-      "label": "Reset",
-      "cue": "Stand over the right foot with the left foot clear.",
+      "label": "Lift",
+      "cue": "Raise your right heel halfway.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_R": -4,

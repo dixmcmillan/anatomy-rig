@@ -65,11 +65,16 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your right thigh supported and your right foot off the floor. Start with the foot pointed.",
+    "watch_for": ["Your knee stays still as your foot moves."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Flex",
-      "cue": "Draw the forefoot toward the shin without bending the knee.",
+      "cue": "Pull your foot toward your shin.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -128,8 +133,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Support the thigh on the seat and point the foot.",
+      "label": "Flex",
+      "cue": "Pull your foot toward your shin.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

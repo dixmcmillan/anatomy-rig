@@ -60,11 +60,16 @@
     "ankle_foot"
   ],
   "difficulty": "foundational",
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your legs apart and heels down. Loop the band around your right forefoot and anchor it to your right at forefoot height.",
+    "watch_for": ["Your right knee faces up as the sole turns inward."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Turn in",
-      "cue": "Turn the right sole toward the left foot against the band.",
+      "cue": "Turn your right sole toward the left.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,
@@ -107,7 +112,7 @@
     {
       "t": 1.75,
       "label": "Pause",
-      "cue": "Keep the right knee facing up and the heel on the floor.",
+      "cue": "Heel stays down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,
@@ -150,7 +155,7 @@
     {
       "t": 2.5,
       "label": "Return",
-      "cue": "Let the band draw the foot back until the sole faces forward.",
+      "cue": "Let the band pull your foot back slowly.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,
@@ -193,7 +198,7 @@
     {
       "t": 4.75,
       "label": "Reset",
-      "cue": "Settle with the feet facing forward and the legs apart.",
+      "cue": "Stay centered.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,
@@ -234,7 +239,7 @@
     {
       "t": 5.25,
       "label": "Turn in",
-      "cue": "Turn the right sole toward the left foot against the band.",
+      "cue": "Turn your right sole toward the left.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 94.6,
