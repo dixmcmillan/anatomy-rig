@@ -16,6 +16,7 @@ const featureHints: Record<Feature, string> = {
   anatomy: "Open any movement to inspect either shoulder.",
   hip: "Inspect either hip during a hip CAR or a bodyweight squat.",
   knee: "Follow the kneecap with the foot supported or free. Try the step down and seated extension.",
+  ankle: "Compare a free foot in Ankle Pump with a planted foot in the wall rock or either heel drop.",
   learn: "Choose a movement to open its step-by-step lesson in View.",
   pair: "Choose a movement to compare two different exercises in View.",
   variation: "Choose a reach to compare it with an illustrated change in trunk position.",

@@ -1,0 +1,176 @@
+import * as THREE from "three";
+import atlas from "./ankle-atlas.json";
+
+type Bone = Exclude<keyof typeof atlas, "credit">;
+const groups = {
+  tibia: ["tibia"], fibula: ["fibula"], talus: ["talus"], calcaneus: ["calcaneus"],
+  navicular: ["navicular"], cuboid: ["cuboid"], cuneiforms: ["medial", "intermediate", "lateral"],
+  metatarsals: ["met1", "met2", "met3", "met4", "met5"],
+  hallux: ["prox1", "tip1"],
+  toes: ["prox2", "middle2", "tip2", "prox3", "middle3", "tip3", "prox4", "middle4", "tip4", "prox5", "middle5", "tip5"],
+} satisfies Record<string, Bone[]>;
+
+export type AnkleStructure = keyof typeof groups;
+export interface AnkleView {
+  side: "left" | "right";
+  focus?: AnkleStructure;
+}
+
+const colors = {
+  tibia: 0xaed4e4, fibula: 0x5dcac4, talus: 0xff7659, calcaneus: 0xffbf67,
+  navicular: 0x9aadee, cuboid: 0x78d6bb, cuneiforms: 0xa3dfd8,
+  metatarsals: 0xffdfab, hallux: 0xffac86, toes: 0xffc994,
+};
+const { smoothstep, radToDeg } = THREE.MathUtils;
+
+function segment(part: AnkleStructure, bone: Bone) {
+  if (part === "tibia" || part === "fibula") return "shin";
+  if (part === "talus" || part === "calcaneus") return "hindfoot";
+  if (part === "hallux" || part === "toes") return `toe_${bone.slice(-1)}_${bone.startsWith("prox") ? "01" : "02"}`;
+  return "midfoot";
+}
+
+// One draw per selectable structure, with one rigid transform per bone.
+// The forefoot pivot turns the toes at the ball. The metatarsals travel
+// with the arch all the way to their heads.
+class Surface extends THREE.SkinnedMesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> {
+  constructor(readonly part: AnkleStructure, mirror: boolean) {
+    super(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({
+      roughness: 0.68, vertexColors: true, transparent: true, alphaTest: 0.001,
+    }));
+    this.name = part;
+    this.frustumCulled = false;
+    const tint = new THREE.Color(colors[part]);
+    const positions = [], indices = [], shades = [], weights = [];
+    for (const bone of groups[part]) {
+      const data = atlas[bone];
+      const start = positions.length / 3;
+      // Atlas units are 0.1 mm.
+      for (const i of data.indices) indices.push(start + i);
+      for (let i = 0; i < data.ambient.length; i++) {
+        const x = data.positions[3 * i], y = data.positions[3 * i + 1], z = data.positions[3 * i + 2];
+        positions.push(x * (mirror ? -0.0001 : 0.0001), y * 0.0001, z * 0.0001);
+        const light = data.ambient[i] / 100;
+        shades.push(tint.r * light, tint.g * light, tint.b * light, 1 - smoothstep(y, 1720, 2350));
+        weights.push(1, 0, 0, 0);
+      }
+    }
+    this.geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    this.geometry.setAttribute("color", new THREE.Float32BufferAttribute(shades, 4));
+    this.geometry.setAttribute("skinIndex", new THREE.Uint16BufferAttribute(new Uint16Array(weights.length), 4));
+    this.geometry.setAttribute("skinWeight", new THREE.Float32BufferAttribute(weights, 4));
+    this.geometry.setIndex(mirror ? indices.reverse() : indices);
+    this.geometry.computeVertexNormals();
+  }
+
+  bindFigure(rig: THREE.Skeleton, suffix: string) {
+    const index = (name: string) => rig.bones.indexOf(rig.getBoneByName(name + suffix)!);
+    const joints = this.geometry.attributes.skinIndex;
+    let offset = 0;
+    for (const bone of groups[this.part]) {
+      const joint = index(segment(this.part, bone));
+      for (let i = 0; i < atlas[bone].ambient.length; i++) joints.setX(offset++, joint);
+    }
+    joints.needsUpdate = true;
+    this.bind(rig, new THREE.Matrix4());
+  }
+}
+
+export class AnkleCutaway extends THREE.Group {
+  readonly region = "ankle";
+  readonly sign: number;
+  readonly center = new THREE.Vector3();
+  private readonly parts: Surface[];
+  private readonly shin = new THREE.Matrix4();
+  private readonly hindfoot = new THREE.Matrix4();
+  private readonly shinUp = new THREE.Vector3();
+  private readonly forward = new THREE.Vector3();
+  private readonly foot = new THREE.Vector3();
+  private rig!: THREE.Skeleton;
+  private shinIndex!: number;
+  private footIndex!: number;
+  private ball!: THREE.Bone;
+  private focus?: AnkleStructure;
+
+  constructor(root: THREE.Object3D, readonly side: AnkleView["side"]) {
+    super();
+    this.sign = side === "left" ? 1 : -1;
+    this.parts = (Object.keys(groups) as AnkleStructure[]).map(part => new Surface(part, this.sign > 0));
+    this.add(...this.parts);
+    this.bindFigure(root);
+  }
+
+  bindFigure(root: THREE.Object3D) {
+    const rig = this.rig = (root.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh).skeleton;
+    const suffix = this.sign > 0 ? "_L" : "_R";
+    this.shinIndex = rig.bones.indexOf(rig.getBoneByName("shin" + suffix)!);
+    this.footIndex = rig.bones.indexOf(rig.getBoneByName("hindfoot" + suffix)!);
+    this.ball = rig.getBoneByName("forefoot" + suffix)!;
+    for (const part of this.parts) part.bindFigure(rig, suffix);
+  }
+
+  update(motionId?: string) {
+    const { bones, boneInverses } = this.rig;
+    bones[this.footIndex].updateWorldMatrix(true, true);
+    this.shin.multiplyMatrices(bones[this.shinIndex].matrixWorld, boneInverses[this.shinIndex]);
+    this.hindfoot.multiplyMatrices(bones[this.footIndex].matrixWorld, boneInverses[this.footIndex]);
+    this.shinUp.setFromMatrixColumn(this.shin, 1).normalize();
+    this.forward.setFromMatrixColumn(this.shin, 2).normalize();
+    this.foot.setFromMatrixColumn(this.hindfoot, 2).normalize();
+    // Keep the moving end free to travel across the frame. The step
+    // supports the ball of the foot. The seated pump has a steady ankle.
+    if (motionId?.endsWith("-heel-drop-off-a-step")) {
+      this.center.setFromMatrixPosition(this.ball.matrixWorld);
+      this.center.y += 0.045;
+      this.center.z -= 0.055;
+    } else {
+      this.center.setFromMatrixPosition(bones[this.footIndex].matrixWorld);
+      if (motionId === "ankle-pump" && this.side === "right") {
+        this.center.z += 0.065;
+      } else {
+        this.center.addScaledVector(this.foot, 0.065);
+        this.center.y -= 0.013;
+      }
+    }
+    this.updateMatrixWorld(true);
+  }
+
+  angles() {
+    return {
+      flexion: radToDeg(Math.atan2(this.foot.dot(this.shinUp), this.foot.dot(this.forward))),
+      pitch: radToDeg(Math.atan2(this.foot.y, Math.hypot(this.foot.x, this.foot.z))),
+      shin: radToDeg(this.shinUp.angleTo(THREE.Object3D.DEFAULT_UP)),
+    };
+  }
+
+  viewDirection(motionId?: string) {
+    if (motionId === "knee-to-wall-ankle-rock") return new THREE.Vector3(this.sign, 0.26, 0.1).normalize();
+    if (motionId?.endsWith("-heel-drop-off-a-step")) return new THREE.Vector3(this.sign, 0.11, 0.18).normalize();
+    return new THREE.Vector3(this.sign, 0.28, 0.33).normalize();
+  }
+
+  show({ focus }: AnkleView) {
+    this.focus = focus;
+    for (const mesh of this.parts) {
+      const active = !focus || mesh.part === focus;
+      mesh.material.opacity = active ? 1 : 0.18;
+      mesh.material.depthWrite = active;
+      mesh.renderOrder = active ? -1 : -2;
+    }
+  }
+
+  pick(ray: THREE.Raycaster) {
+    // Skinned bounds can move between taps, including on reverse seeks.
+    for (const part of this.parts) part.computeBoundingSphere();
+    const hits = ray.intersectObjects<Surface>(this.parts, false);
+    return hits.find(hit => hit.object.part === this.focus)?.object.part ?? hits[0]?.object.part ?? null;
+  }
+
+  dispose() {
+    this.removeFromParent();
+    for (const mesh of this.parts) {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    }
+  }
+}

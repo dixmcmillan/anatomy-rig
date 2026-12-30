@@ -1,4 +1,5 @@
-import { hasHipCutaway, hasKneeCutaway } from "./features";
+import type { AnkleStructure, AnkleView } from "./ankle";
+import { hasAnkleCutaway, hasHipCutaway, hasKneeCutaway } from "./features";
 import type { HipStructure, HipView } from "./hip";
 import type { KneeStructure, KneeView } from "./knee";
 import type { MovementViewer } from "./viewer";
@@ -34,6 +35,29 @@ const knee = {
   tibia: ["Tibia", "The top of the shin forms a shelf under the thigh bone. Follow the blue shaft toward the ankle."],
   fibula: ["Fibula", "This slender bone moves with the outer shin. Its head sits below the knee, beside the tibia."],
 };
+const ankle = {
+  talus: ["Talus", "The dome of this bone fits between the two ankle bumps. Watch it turn with the heel."],
+  calcaneus: ["Calcaneus", "The heel bone sits under the talus. Compare its height with the ball of the foot."],
+  tibia: ["Tibia", "The broad shin bone forms the roof and inner wall of the ankle socket."],
+  fibula: ["Fibula", "The slender outer bone ends at the outer ankle bump. It follows the shin here."],
+  navicular: ["Navicular", "On the big toe side, this bone links the head of the talus to the three cuneiforms."],
+  cuboid: ["Cuboid", "Follow the outer edge from the heel through this bone to the fourth and fifth metatarsals."],
+  cuneiforms: ["Cuneiforms", "These three wedges sit between the navicular and the first three metatarsals."],
+  metatarsals: ["Metatarsals", "Five long bones fan toward the toes. Their rounded ends form the ball of the foot."],
+  hallux: ["Big toe", "The big toe has two bones. Follow the first metatarsal to find their base."],
+  toes: ["Lesser toes", "Each smaller toe has three bones. The two farthest from the ankle move together here."],
+} satisfies Record<AnkleStructure, string[]>;
+
+function ankleNote(id: string | undefined, side: AnkleView["side"]) {
+  if (id === "ankle-pump") return side === "right"
+    ? "The shin holds still. The foot points away (−) then lifts toward the shin (+)."
+    : "This foot rests on the floor. Switch to the right ankle to watch the pump.";
+  if (id === "knee-to-wall-ankle-rock") return side === "right"
+    ? "The foot stays level as the blue shin tips over the red talus."
+    : "The trailing foot points back. Switch to the right ankle for the rock.";
+  return "Watch the gold heel drop below the step while the ball of the foot stays supported.";
+}
+
 const extensor = {
   quadricepsTendon: ["Quadriceps tendon", "Follow the thigh muscles into the pale tendon. Its lower end follows the top of the kneecap."],
   patellarLigament: ["Patellar ligament", "From the tip of the kneecap to the bump on the front of the shin. Watch the shin end swing."],
@@ -74,12 +98,13 @@ const rotators = {
 const hipLayers = {
   bones: hip, glutes: { ...hip, ...glutes }, deep: { ...hip, ...rotators },
 };
-type Region = "hip" | "knee" | "shoulder";
-type Structure = ShoulderStructure | HipStructure | KneeStructure;
+type Region = "ankle" | "hip" | "knee" | "shoulder";
+type Structure = AnkleStructure | ShoulderStructure | HipStructure | KneeStructure;
 
 export function mountAnatomyControls(viewer: MovementViewer) {
   const entry = document.getElementById("anatomy-entry")!;
   const buttons = {
+    ankle: document.querySelector<HTMLButtonElement>("#open-ankle")!,
     hip: document.querySelector<HTMLButtonElement>("#open-hip")!,
     knee: document.querySelector<HTMLButtonElement>("#open-knee")!,
     shoulder: document.querySelector<HTMLButtonElement>("#open-shoulder")!,
@@ -97,6 +122,8 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   const note = document.getElementById("anatomy-note")!;
   const angles = document.getElementById("hip-angles")!;
   const kneeAngles = document.getElementById("knee-angles")!;
+  const ankleAngles = document.getElementById("ankle-angles")!;
+  const [flexion, pitch, incline] = ankleAngles.querySelectorAll("b");
   const [bend, femur, shin] = kneeAngles.querySelectorAll("b");
   const [tilt, thigh] = angles.querySelectorAll("b");
   const latToggle = document.getElementById("shoulder-lat")!;
@@ -106,7 +133,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   let kneeLayer: NonNullable<KneeView["layer"]> = "bones";
   let showLat = false;
   let region: Region = "shoulder";
-  const sides: Record<Region, HipView["side"]> = { hip: "right", knee: "right", shoulder: "right" };
+  const sides: Record<Region, HipView["side"]> = { ankle: "right", hip: "right", knee: "right", shoulder: "right" };
   let focus: Structure | undefined;
   let visible: Partial<Record<Structure, string[]>> = bones;
   let request = 0;
@@ -114,6 +141,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
 
   function update() {
     note.textContent = focus ? visible[focus]![1]
+      : region === "ankle" ? ankleNote(previous, sides.ankle)
       : region === "knee" ? kneeNote(previous, sides.knee, kneeLayer)
       : region === "hip" && hipLayer === "glutes" ? "Tap a muscle to see its attachments. Choose Deep rotators to see beneath it."
       : region === "hip" && hipLayer === "deep" ? "Follow the pale tips as the thigh turns. Tap a deep rotator to isolate it."
@@ -122,6 +150,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
       : shoulderLayer === "muscles" ? "Pale tips show the cuff tendons. Tap to isolate."
       : "Tap a structure to isolate it.";
     part.value = focus ?? "";
+    if (region === "ankle") return viewer.setAnkleCutaway({ side: sides.ankle, focus: focus as AnkleStructure | undefined });
     if (region === "knee") return viewer.setKneeCutaway({ side: sides.knee, layer: kneeLayer, focus: focus as KneeStructure | undefined });
     return region === "hip"
       ? viewer.setHipCutaway({ side: sides.hip, layer: hipLayer, focus: focus as HipStructure | undefined })
@@ -131,17 +160,22 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   function setLayer() {
     const isHip = region === "hip";
     const isKnee = region === "knee";
-    visible = isKnee ? kneeLayers[kneeLayer] : isHip ? hipLayers[hipLayer] : { ...(shoulderLayer === "bones" ? bones : muscles), ...(showLat ? lat : {}) };
+    const isAnkle = region === "ankle";
+    ankleAngles.hidden = !isAnkle;
+    visible = isAnkle ? ankle
+      : isKnee ? kneeLayers[kneeLayer]
+      : isHip ? hipLayers[hipLayer]
+      : { ...(shoulderLayer === "bones" ? bones : muscles), ...(showLat ? lat : {}) };
     if (focus && !(focus in visible)) focus = undefined;
     kneeSelect.hidden = kneeAngles.hidden = !isKnee;
     kneeSelect.value = kneeLayer;
     hipSelect.hidden = angles.hidden = !isHip;
     hipSelect.value = hipLayer;
-    latToggle.hidden = isHip || isKnee;
+    latToggle.hidden = region !== "shoulder";
     latToggle.setAttribute("aria-pressed", String(showLat));
     for (const button of layers) {
       const id = button.dataset.layer!;
-      button.hidden = isKnee ? !(id in kneeLayers) : isHip ? !(id in hipLayers) : id !== "bones" && id !== "muscles";
+      button.hidden = isAnkle || (isKnee ? !(id in kneeLayers) : isHip ? !(id in hipLayers) : id !== "bones" && id !== "muscles");
       button.setAttribute("aria-pressed", String(id === (isKnee ? kneeLayer : isHip ? hipLayer : shoulderLayer)));
     }
     part.replaceChildren(new Option("All structures", ""));
@@ -199,7 +233,8 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     if (tools.hidden && !buttons.shoulder.disabled) return;
     ++request;
     loading(false);
-    if (region === "knee") void viewer.setKneeCutaway(null);
+    if (region === "ankle") void viewer.setAnkleCutaway(null);
+    else if (region === "knee") void viewer.setKneeCutaway(null);
     else if (region === "hip") void viewer.setHipCutaway(null);
     else void viewer.setShoulderCutaway(null);
     focus = undefined;
@@ -237,7 +272,8 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     }
   };
   frame.onclick = () => {
-    if (region === "knee") viewer.frameKnee();
+    if (region === "ankle") viewer.frameAnkle();
+    else if (region === "knee") viewer.frameKnee();
     else if (region === "hip") viewer.frameHip();
     else viewer.frameShoulder();
   };
@@ -246,8 +282,9 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     void update();
   };
 
-  function degrees(label: HTMLElement, value: number) {
-    const text = Math.round(value) + "°";
+  function degrees(label: HTMLElement, value: number, signed = false) {
+    const rounded = Math.round(value);
+    const text = (signed && rounded > 0 ? "+" : "") + rounded + "°";
     if (label.textContent !== text) label.textContent = text;
   }
 
@@ -259,7 +296,9 @@ export function mountAnatomyControls(viewer: MovementViewer) {
         previous = id;
         buttons.hip.hidden = !hasHipCutaway(id);
         buttons.knee.hidden = !hasKneeCutaway(id);
-        if (buttons[region].hidden || region === "knee") hide();
+        buttons.ankle.hidden = !hasAnkleCutaway(id);
+        if (buttons[region].hidden || region === "knee" || region === "ankle") hide();
+        sides.ankle = "right";
         sides.knee = id === "forward-step-down" ? "left" : "right";
         entry.hidden = !tools.hidden;
         side.replaceChildren();
@@ -271,7 +310,13 @@ export function mountAnatomyControls(viewer: MovementViewer) {
         side.value = region + "-" + sides[region];
       }
       if (tools.hidden) return;
-      if (region === "knee") {
+      if (region === "ankle") {
+        const values = viewer.getAnkleAngles();
+        if (!values) return;
+        degrees(flexion, values.flexion, true);
+        degrees(pitch, values.pitch, true);
+        degrees(incline, values.shin);
+      } else if (region === "knee") {
         const values = viewer.getKneeAngles();
         if (!values) return;
         degrees(bend, values.bend);
@@ -287,7 +332,8 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     pick(x: number, y: number) {
       if (tools.hidden) return false;
       if (side.disabled) return true;
-      const hit = region === "knee" ? viewer.pickKneeStructure(x, y)
+      const hit = region === "ankle" ? viewer.pickAnkleStructure(x, y)
+        : region === "knee" ? viewer.pickKneeStructure(x, y)
         : region === "hip" ? viewer.pickHipStructure(x, y) : viewer.pickShoulderStructure(x, y);
       focus = hit && hit !== focus ? hit : undefined;
       void update();

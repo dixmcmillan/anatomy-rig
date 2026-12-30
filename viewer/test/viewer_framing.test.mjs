@@ -28,6 +28,7 @@ function makeViewer(entry, gltf) {
     showLat: { value: false },
     showHip: { value: false },
     showKnee: { value: false },
+    showAnkle: { value: false },
     playing: false,
     showProps: true,
     propGroup: new THREE.Group(),
@@ -721,6 +722,168 @@ for (const [id, times] of Object.entries({
             gap = Math.min(gap, distanceToSurface(point, femur));
           }
           assert.ok(gap > 0.0005 && gap < 0.007, where + " gap " + gap);
+        }
+      }
+    }
+  });
+}
+
+// Pick independent bind-space landmarks. An authored toe can be still in
+// the pilot clips, so also exercise each segment with its own rotation.
+function anklePoints(ankle) {
+  const landmarks = [
+    ["tibia", "shin", 107, 106, 12], ["fibula", "shin", 136, 74, 7],
+    ["talus", "hindfoot", 110, 82, 22], ["calcaneus", "hindfoot", 115, 32, -39],
+    ["navicular", "midfoot", 105, 53, 51], ["cuboid", "midfoot", 132, 42, 53],
+    ["cuneiforms", "midfoot", 110, 52, 66],
+    ["metatarsals", "midfoot", 125, 47, 68], ["metatarsals", "midfoot", 108, 19, 134],
+  ];
+  for (const [i, [x, base, tip]] of [[85, 144, 180], [108, 145, 182], [125, 142, 175], [139, 130, 161], [153, 124, 149]].entries()) {
+    const group = i === 0 ? "hallux" : "toes";
+    landmarks.push([group, "toe_" + (i + 1) + "_01", x, 17, base], [group, "toe_" + (i + 1) + "_02", x, 14, tip]);
+  }
+  return landmarks.map(([part, name, x, y, z]) => {
+    const mesh = ankle.getObjectByName(part);
+    const position = mesh.geometry.attributes.position;
+    const mark = new THREE.Vector3(ankle.sign * x, y, z).multiplyScalar(0.001);
+    const p = new THREE.Vector3();
+    let index = 0, distance = Infinity;
+    for (let i = 0; i < position.count; i++) {
+      const d = p.fromBufferAttribute(position, i).distanceTo(mark);
+      if (d < distance) { index = i; distance = d; }
+    }
+    assert.ok(distance < 0.014, part);
+    const rest = p.fromBufferAttribute(position, index);
+    return rig => {
+      const bone = rig.getBoneByName(name + (ankle.sign > 0 ? "_L" : "_R"));
+      const expected = rest.clone().applyMatrix4(rig.boneInverses[rig.bones.indexOf(bone)]).applyMatrix4(bone.matrixWorld);
+      const actual = mesh.getVertexPosition(index, new THREE.Vector3()).applyMatrix4(mesh.matrixWorld);
+      assert.ok(actual.distanceTo(expected) < 1e-6, part + " drifted from " + bone.name);
+      return actual;
+    };
+  });
+}
+
+test("rolling over the ball of the foot leaves all five metatarsals rigid on the arch", async () => {
+  const viewer = await shoulderViewer();
+  const rig = viewer.currentRoot.skeleton;
+  for (const side of ["right", "left"]) {
+    await viewer.setAnkleCutaway({ side });
+    const mesh = viewer.cutaway.getObjectByName("metatarsals");
+    const { position } = mesh.geometry.attributes;
+    // The fixture starts with independent bones. Recreate the shared
+    // forefoot pivot for the little toe, the joint farthest behind it.
+    const suffix = side === "right" ? "_R" : "_L";
+    const ball = rig.getBoneByName("forefoot" + suffix);
+    const little = rig.getBoneByName("toe_5_01" + suffix);
+    ball.attach(little);
+    const toes = viewer.cutaway.getObjectByName("toes");
+    const joints = toes.geometry.attributes.skinIndex;
+    const littleIndex = rig.bones.indexOf(little);
+    for (const angle of [-27, 6]) {
+      ball.rotation.x = THREE.MathUtils.degToRad(angle);
+      viewer.currentRoot.updateMatrixWorld(true);
+      viewer.frameAnkle();
+      const rest = new THREE.Vector3(), posed = new THREE.Vector3();
+      let drift = 0;
+      for (let i = 0; i < position.count; i++) {
+        rest.fromBufferAttribute(position, i);
+        mesh.getVertexPosition(i, posed).applyMatrix4(mesh.matrixWorld);
+        drift = Math.max(drift, posed.distanceTo(rest));
+      }
+      assert.ok(drift < 1e-6, side + " metatarsals moved " + drift * 1000 + " mm");
+      // Making the shafts rigid without fitting the joint leaves an 8 mm gap.
+      let gap = Infinity;
+      for (let i = 0; i < joints.count; i++) {
+        if (joints.getX(i) !== littleIndex) continue;
+        toes.getVertexPosition(i, posed).applyMatrix4(toes.matrixWorld);
+        gap = Math.min(gap, distanceToSurface(posed, mesh));
+      }
+      assert.ok(gap > 0.0001 && gap < 0.003, side + " little toe gap " + gap * 1000 + " mm");
+    }
+  }
+});
+
+test("ankle isolation follows the picked heel and independent toe and foot turns on either side", async () => {
+  const viewer = await shoulderViewer();
+  viewer.seek(0.75);
+  viewer.restoreCameraView({ preset: null, target: [0, 0.8, 0], position: [-1, 1, 2] });
+  const before = cameraState(viewer);
+  const rig = viewer.currentRoot.skeleton;
+  for (const side of ["right", "left"]) {
+    await viewer.setAnkleCutaway({ side });
+    const ankle = viewer.cutaway;
+    const orbit = cameraState(viewer);
+    const ray = new THREE.Raycaster(new THREE.Vector3(0.3 * ankle.sign, 0.035, -0.02), new THREE.Vector3(-ankle.sign, 0, 0));
+    assert.equal(ankle.pick(ray), "calcaneus");
+    await viewer.setAnkleCutaway({ side, focus: "calcaneus" });
+    assert.equal(ankle.getObjectByName("talus").material.depthWrite, false);
+    assert.equal(ankle.getObjectByName("calcaneus").material.depthWrite, true);
+    assert.deepEqual(cameraState(viewer), orbit);
+    const samples = anklePoints(ankle);
+    for (const [i, bone] of rig.bones.entries()) {
+      if (bone.name.endsWith(side === "right" ? "_R" : "_L")) bone.rotation.set(i * 0.01, -0.25, 0.4);
+    }
+    viewer.currentRoot.updateMatrixWorld(true);
+    viewer.frameAnkle();
+    for (const check of samples) check(rig);
+  }
+  await viewer.setShoulderCutaway({ side: "left", layer: "muscles", showLat: true });
+  assert.ok(!viewer.showAnkle.value && viewer.showLat.value);
+  assert.equal(viewer.getAnkleAngles(), null);
+  const pending = viewer.setAnkleCutaway({ side: "left" });
+  await viewer.setAnkleCutaway(null);
+  await pending;
+  assert.equal(viewer.action.time, 0.75);
+  assert.ok(viewer.action.paused && !viewer.cutaway);
+  assert.ok(cameraState(viewer).every((v, i) => Math.abs(v - before[i]) < 1e-8));
+});
+
+for (const [id, end, flexion, inclination] of [
+  ["ankle-pump", 1.5, 17, 35], ["knee-to-wall-ankle-rock", 1.75, 28, 28],
+  ["straight-knee-heel-drop-off-a-step", 4.5, 26, 9], ["bent-knee-heel-drop-off-a-step", 4.5, 37, 20],
+]) {
+  test(id + " keeps ankle landmarks on the displayed rig in View and Studio", {
+    skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+  }, async () => {
+    const viewer = await loadEquipmentMotion(id);
+    const baked = new Map();
+    for (const live of [false, true]) {
+      if (live) {
+        viewer.rigSchema = JSON.parse(fs.readFileSync(new URL("rig-schema.json", assets)));
+        const base = fs.readFileSync(new URL("base-figure.glb", assets));
+        viewer.loader.loadAsync = () => new GLTFLoader().parseAsync(Uint8Array.from(base).buffer, "");
+        await viewer.loadMotionDraft(JSON.parse(fs.readFileSync(new URL("../motions/" + id + ".json", assets))));
+      }
+      const rig = viewer.currentRoot.getObjectByName("AnatomyFigure").skeleton;
+      for (const side of live ? ["left", "right"] : ["right", "left"]) {
+        await viewer.setAnkleCutaway({ side });
+        const points = anklePoints(viewer.cutaway);
+        const talus = viewer.cutaway.getObjectByName("talus");
+        const tibia = viewer.cutaway.getObjectByName("tibia");
+        const shin = rig.getBoneByName(side === "right" ? "shin_R" : "shin_L");
+        for (const time of [0, end, end / 2, 0]) {
+          viewer.seek(time);
+          const posed = points.map(check => check(rig));
+          if (live) posed.forEach((p, i) => assert.ok(p.distanceTo(baked.get(side + time)[i]) < 0.00025, side + " at " + time));
+          else baked.set(side + time, posed);
+          // A correct transform can still leave a detached dome. Measure
+          // the moving talus against triangles in the tibia's rest frame.
+          const toShin = shin.matrixWorld.clone().multiply(rig.boneInverses[rig.bones.indexOf(shin)]).invert();
+          const dome = new THREE.Vector3(0, -Infinity, 0);
+          const p = new THREE.Vector3();
+          for (let i = 0; i < talus.geometry.attributes.position.count; i++) {
+            talus.getVertexPosition(i, p).applyMatrix4(toShin);
+            if (Math.abs(Math.abs(p.x) - 0.1153) < 0.005 && Math.abs(p.z - 0.0128) < 0.005 && p.y > dome.y) dome.copy(p);
+          }
+          const gap = distanceToSurface(dome, tibia);
+          assert.ok(gap > 0.00025 && gap < 0.005, side + " at " + time + " gap " + gap);
+          if (side === "right" && time === end) {
+            const a = viewer.getAnkleAngles();
+            assert.equal(Math.round(a.flexion), flexion);
+            assert.equal(Math.round(a.shin), inclination);
+            if (id === "knee-to-wall-ankle-rock") assert.ok(Math.abs(a.pitch) < 0.01);
+          }
         }
       }
     }
