@@ -1,7 +1,7 @@
 {
   "id": "stability-ball-dead-bug",
   "name": "Stability Ball Dead Bug",
-  "description": "Balance the ball between both hands and the knees above the abdomen. Reach the right arm back and lengthen the left leg while pressing the opposite pair into the ball.",
+  "description": "Reach the opposite arm and leg away from the ball, come back to center and switch sides.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -24,11 +24,18 @@
     "secondary": ["quadriceps_L", "quadriceps_R", "serratus_L", "serratus_R"]
   },
   "duration_s": 6.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with the ball between your hands and knees above your abdomen.",
+    "watch_for": [
+      "As one arm reaches overhead, straighten the opposite leg. Keep the other hand and knee at the ball."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Balance the ball between both hands and the knees above the abdomen.",
+      "label": "Right arm",
+      "cue": "Reach right arm back, left leg out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -57,8 +64,8 @@
     },
     {
       "t": 1.8,
-      "label": "Right",
-      "cue": "Reach the right arm back and lengthen the left leg while pressing the opposite pair into the ball.",
+      "label": "Return",
+      "cue": "Bring both back to the ball.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -87,8 +94,9 @@
     },
     {
       "t": 3.4,
-      "label": "Center",
-      "cue": "Return the limbs without shifting the ball.",
+      "label": "Left arm",
+      "best_view": "side_left",
+      "cue": "Reach left arm back, right leg out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -117,8 +125,8 @@
     },
     {
       "t": 5.2,
-      "label": "Left",
-      "cue": "Reach the left arm back and lengthen the right leg while pressing the opposite pair into the ball.",
+      "label": "Return",
+      "cue": "Bring both back to the ball.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -147,8 +155,8 @@
     },
     {
       "t": 6.8,
-      "label": "Reset",
-      "cue": "Return the limbs without shifting the ball.",
+      "label": "Right arm",
+      "cue": "Reach right arm back, left leg out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

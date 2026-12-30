@@ -41,11 +41,18 @@
       "gluteus_maximus_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Plant both palms and float the left knee.",
+    "watch_for": [
+      "Keep both palms down and your waist steady. Bring the knee back to a hover."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Reach the left leg back without arching the waist.",
+      "cue": "Reach back with your left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -81,7 +88,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -152,8 +159,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Plant both palms and float the left knee.",
+      "label": "Reach",
+      "cue": "Reach back with your left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

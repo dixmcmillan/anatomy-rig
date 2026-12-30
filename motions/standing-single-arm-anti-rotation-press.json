@@ -53,6 +53,13 @@
       "triceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with a band pulling the right hand to the right.",
+    "watch_for": [
+      "Resist the sideways pull. Keep your chest and hips facing ahead as the elbow bends again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -85,7 +92,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "cue": "Keep your ribs over your hips. Breathe.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -113,7 +120,7 @@
     {
       "t": 4,
       "label": "Return",
-      "cue": "Draw the hand back while keeping the shoulders square.",
+      "cue": "Draw your hand back without turning.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -140,8 +147,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Stand with a band pulling the right hand to the right.",
+      "label": "Press",
+      "cue": "Press forward without turning toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

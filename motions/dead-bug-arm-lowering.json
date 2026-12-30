@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the knees above the hips and hands above the shoulders.",
+    "watch_for": [
+      "Both arms move together while your legs and ribs stay still."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Reach both arms overhead while the ribs stay quiet.",
+      "cue": "Reach overhead without lifting your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -79,7 +86,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -156,8 +163,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Hold the knees above the hips and hands above the shoulders.",
+      "label": "Reach",
+      "cue": "Reach overhead without lifting your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

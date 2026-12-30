@@ -58,11 +58,18 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel on the right shin with the left foot forward and a band pulling from the right.",
+    "watch_for": [
+      "Keep your chest and hips facing ahead as the band pulls from your right."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Press",
-      "cue": "Press the right hand ahead while keeping the pelvis square.",
+      "cue": "Press your right hand forward. Stay square.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -97,7 +104,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "cue": "Breathe with your ribs over your hips.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -166,8 +173,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Kneel on the right shin with the left foot forward and a band pulling from the right.",
+      "label": "Press",
+      "cue": "Press your right hand forward. Stay square.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

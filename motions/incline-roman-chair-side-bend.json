@@ -1,7 +1,7 @@
 {
   "id": "incline-roman-chair-side-bend",
   "name": "Roman Chair Side Bend",
-  "description": "Lie sideways across the elevated hip support with arms folded across the chest. Lower the rib cage toward the floor along the side of the support.",
+  "description": "Lower the rib cage sideways, pause and return to the starting line.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -30,11 +30,18 @@
     "secondary": ["gluteus_medius_L", "gluteus_medius_R", "erector_spinae"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Set up sideways with your right side lower and your arms folded across your chest.",
+    "watch_for": [
+      "Keep facing forward as you lower your ribs, then lift your trunk back in line with your legs."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Lie sideways across the elevated hip support with arms folded across the chest.",
+      "label": "Bend",
+      "cue": "Lower your ribs sideways.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 48,
@@ -60,8 +67,8 @@
     },
     {
       "t": 1.4,
-      "label": "Bend",
-      "cue": "Lower the rib cage toward the floor along the side of the support.",
+      "label": "Hold",
+      "cue": "Face forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 48,
@@ -89,8 +96,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the chest facing forward.",
+      "label": "Rise",
+      "cue": "Lift back in line with your legs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 48,
@@ -118,8 +125,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lift the trunk back in line with the legs.",
+      "label": "Bend",
+      "cue": "Lower your ribs sideways.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 48,

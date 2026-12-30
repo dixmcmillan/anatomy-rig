@@ -37,6 +37,13 @@
       "quadriceps_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold one dumbbell above the right shoulder with both knees up.",
+    "watch_for": [
+      "Keep the weight still while the left leg reaches away and comes back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -81,7 +88,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the trunk steady and breathe freely.",
+      "cue": "Keep your trunk steady and breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -160,8 +167,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Hold one dumbbell above the right shoulder with both knees up.",
+      "label": "Reach",
+      "cue": "Lengthen the left leg without lifting the ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

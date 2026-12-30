@@ -16,11 +16,18 @@
     "primary": ["obliques_R", "gluteus_medius_R"],
     "secondary": ["abdominals", "serratus_R", "deltoid_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Support the right side on the forearm and stacked feet.",
+    "watch_for": [
+      "Stack your shoulders over the right elbow and reach up with your left arm. Keep your legs straight on the way down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Press the right forearm and outer edge of the right foot down to lift the waist.",
+      "cue": "Lift your waist.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.02935, 0, 0],
       "dofs": {
@@ -48,7 +55,7 @@
     {
       "t": 0.55,
       "label": "Lift",
-      "cue": "Press the right forearm and outer edge of the right foot down to lift the waist.",
+      "cue": "Lift your waist.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.0228, 0, 0],
       "dofs": {
@@ -76,7 +83,7 @@
     {
       "t": 0.95,
       "label": "Rise",
-      "cue": "Keep your chest facing forward as you lift.",
+      "cue": "Chest forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0128, 0, 0],
       "dofs": {
@@ -104,7 +111,7 @@
     {
       "t": 1.7,
       "label": "Hold",
-      "cue": "Stack your shoulders over the right elbow and reach up through the left hand.",
+      "cue": "Reach up. Keep your hips stacked.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_lateral_tilt": 76.21,
@@ -131,7 +138,7 @@
     {
       "t": 4.3,
       "label": "Lower",
-      "cue": "Lower your right hip toward the floor with your legs straight.",
+      "cue": "Lower your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 76.21,
@@ -158,7 +165,7 @@
     {
       "t": 4.7,
       "label": "Lower",
-      "cue": "Lower your right hip toward the floor with your legs straight.",
+      "cue": "Lower your hips.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.0128, 0, 0],
       "dofs": {
@@ -186,7 +193,7 @@
     {
       "t": 5.1,
       "label": "Return",
-      "cue": "Keep your feet stacked and right forearm planted.",
+      "cue": "Keep feet stacked.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0228, 0, 0],
       "dofs": {
@@ -213,8 +220,8 @@
     },
     {
       "t": 5.9,
-      "label": "Reset",
-      "cue": "Settle onto the outside of your right thigh.",
+      "label": "Lift",
+      "cue": "Lift your waist.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.02935, 0, 0],
       "dofs": {

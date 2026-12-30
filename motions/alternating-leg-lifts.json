@@ -1,7 +1,7 @@
 {
   "id": "alternating-leg-lifts",
   "name": "Alternating Bent-Knee Leg Lifts",
-  "description": "Lie back with bent knees and reach both arms overhead. Bring the right knee over the hip without lifting the opposite heel.",
+  "description": "Alternate bent-knee lifts with both arms overhead. Keep the pelvis steady as each leg returns.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -16,11 +16,18 @@
     "secondary": ["obliques_L", "obliques_R"]
   },
   "duration_s": 4.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your knees bent and both arms overhead.",
+    "watch_for": [
+      "Bring one knee over its hip while the other leg stays quiet. Lower before switching sides."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Lie back with bent knees and reach both arms overhead.",
+      "label": "Lift right",
+      "cue": "Lift your right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -43,14 +50,14 @@
         "ankle_dorsiflexion_R": -34
       },
       "active_muscles": {
-        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "primary": ["abdominals", "quadriceps_R"],
         "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
       "t": 1.2,
-      "label": "Right",
-      "cue": "Bring the right knee over the hip without lifting the opposite heel.",
+      "label": "Lower right",
+      "cue": "Lower your right foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -72,14 +79,15 @@
         "ankle_dorsiflexion_L": -34
       },
       "active_muscles": {
-        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "primary": ["abdominals", "quadriceps_R"],
         "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
       "t": 2.3,
-      "label": "Center",
-      "cue": "Lower the foot until it touches the mat.",
+      "label": "Lift left",
+      "best_view": "side_left",
+      "cue": "Lift your left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -102,14 +110,15 @@
         "ankle_dorsiflexion_R": -34
       },
       "active_muscles": {
-        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "primary": ["abdominals", "quadriceps_L"],
         "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
       "t": 3.5,
-      "label": "Left",
-      "cue": "Bring the left knee over the hip without lifting the opposite heel.",
+      "label": "Lower left",
+      "best_view": "side_left",
+      "cue": "Lower your left foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -131,14 +140,14 @@
         "ankle_dorsiflexion_R": -34
       },
       "active_muscles": {
-        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "primary": ["abdominals", "quadriceps_L"],
         "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
       "t": 4.6,
-      "label": "Reset",
-      "cue": "Lower the foot until it touches the mat.",
+      "label": "Lift right",
+      "cue": "Lift your right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -161,7 +170,7 @@
         "ankle_dorsiflexion_R": -34
       },
       "active_muscles": {
-        "primary": ["abdominals", "quadriceps_L", "quadriceps_R"],
+        "primary": ["abdominals", "quadriceps_R"],
         "secondary": ["obliques_L", "obliques_R"]
       }
     }

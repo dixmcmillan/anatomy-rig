@@ -36,11 +36,18 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both knees over your hips. Reach toward your feet.",
+    "watch_for": [
+      "Your knees move away a little as you curl. Keep your arms reaching forward during the hold."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Curl",
-      "cue": "Curl the shoulder blades up as the knees move a little away.",
+      "cue": "Curl up as your knees move away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -79,7 +86,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the lower back steady and the arms parallel to the floor.",
+      "cue": "Keep reaching forward. Breathe steadily.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -156,8 +163,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Hold both knees over the hips and reach toward the feet.",
+      "label": "Curl",
+      "cue": "Curl up as your knees move away.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

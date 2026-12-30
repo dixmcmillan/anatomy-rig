@@ -41,11 +41,18 @@
       "serratus_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start with the right arm forward and left leg extended.",
+    "watch_for": [
+      "Draw your right elbow and left knee toward each other as you round. Reach them apart again without swaying sideways."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Fold",
-      "cue": "Bend the knee and elbow as the trunk starts to round.",
+      "cue": "Bend your knee and elbow.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -82,7 +89,7 @@
     {
       "t": 1.25,
       "label": "Draw in",
-      "cue": "Round gently as the right elbow moves toward the left knee.",
+      "cue": "Round gently.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -120,7 +127,7 @@
     {
       "t": 2,
       "label": "Unfold",
-      "cue": "Separate the knee and elbow without swaying sideways.",
+      "cue": "Move your knee and elbow apart.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -158,7 +165,7 @@
     {
       "t": 3.75,
       "label": "Lengthen",
-      "cue": "Lengthen the arm and leg apart again.",
+      "cue": "Reach in opposite directions.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -195,8 +202,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Start with the right arm forward and left leg extended.",
+      "label": "Fold",
+      "cue": "Bend your knee and elbow.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

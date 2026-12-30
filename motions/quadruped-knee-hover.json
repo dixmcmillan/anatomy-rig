@@ -44,11 +44,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on hands and knees with toes tucked.",
+    "watch_for": [
+      "Keep both palms and toes planted as the knees lift just clear of the floor."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Hover",
-      "cue": "Press through the palms and toes to lift both knees a little.",
+      "cue": "Raise both knees a little.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83.4,
@@ -91,7 +98,7 @@
     {
       "t": 1.5,
       "label": "Hold",
-      "cue": "Keep the back level and the knees under the hips.",
+      "cue": "Keep your back level. Breathe.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 86.5,
@@ -134,7 +141,7 @@
     {
       "t": 3.5,
       "label": "Lower",
-      "cue": "Bend the knees slowly until they touch down.",
+      "cue": "Lower your knees together.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 86.5,
@@ -176,8 +183,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Keep the toes tucked and the hands under the shoulders.",
+      "label": "Hover",
+      "cue": "Raise both knees a little.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83.4,
@@ -203,12 +210,17 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_L",
-          "serratus_R"
+          "abdominals",
+          "quadriceps_L",
+          "quadriceps_R"
         ],
         "secondary": [
+          "serratus_L",
+          "serratus_R",
           "triceps_L",
-          "triceps_R"
+          "triceps_R",
+          "obliques_L",
+          "obliques_R"
         ]
       }
     }

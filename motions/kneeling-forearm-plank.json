@@ -17,11 +17,18 @@
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
   },
   "duration_s": 6.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on your forearms and knees with a small bend at the hips.",
+    "watch_for": [
+      "Press through your forearms and straighten at the hips. Keep your ribs steady during the hold."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Rest on both forearms and knees with the hips slightly flexed.",
+      "label": "Lengthen",
+      "cue": "Straighten at the hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 80.4,
@@ -46,8 +53,8 @@
     },
     {
       "t": 1.4,
-      "label": "Brace",
-      "cue": "Lengthen the hips into a line from the shoulders to the knees.",
+      "label": "Hold",
+      "cue": "Press your forearms down. Keep your trunk steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 74.6,
@@ -70,8 +77,8 @@
     },
     {
       "t": 4.4,
-      "label": "Hold",
-      "cue": "Press the forearms down and keep the ribs over the pelvis.",
+      "label": "Return",
+      "cue": "Bend slightly at the hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 74.6,
@@ -94,8 +101,8 @@
     },
     {
       "t": 6.2,
-      "label": "Reset",
-      "cue": "Bend at the hips to unload the forearms.",
+      "label": "Lengthen",
+      "cue": "Straighten at the hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 80.4,

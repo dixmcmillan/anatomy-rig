@@ -37,11 +37,18 @@
       "triceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your feet planted and the dumbbell over your right elbow.",
+    "watch_for": [
+      "Keep both sides of your trunk steady as you press. Lower your upper arm toward the floor."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Press",
-      "cue": "Press the weight up without rolling onto the left side.",
+      "cue": "Press up without rolling left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -82,7 +89,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the trunk steady and breathe freely.",
+      "cue": "Keep your trunk steady and breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -123,7 +130,7 @@
     {
       "t": 4,
       "label": "Lower",
-      "cue": "Lower until the upper arm is near the floor.",
+      "cue": "Lower your upper arm toward the floor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -163,8 +170,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Lie with both feet planted and the weight over the right elbow.",
+      "label": "Press",
+      "cue": "Press up without rolling left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

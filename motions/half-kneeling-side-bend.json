@@ -1,7 +1,7 @@
 {
   "id": "half-kneeling-side-bend",
   "name": "Half-Kneeling Dumbbell Side Bend",
-  "description": "Kneel on the right knee with a dumbbell at each shoulder. Bend to the right without rotating the chest.",
+  "description": "Bend right from a half-kneeling stance. Pause before coming upright.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -23,11 +23,18 @@
     "secondary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel with your left foot forward and a dumbbell at each shoulder.",
+    "watch_for": [
+      "Your shoulders tilt while your hips stay level and your chest faces forward."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Kneel on the right knee with a dumbbell at each shoulder.",
+      "label": "Bend right",
+      "cue": "Bend right without turning.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -54,8 +61,8 @@
     },
     {
       "t": 1.4,
-      "label": "Side bend",
-      "cue": "Bend to the right without rotating the chest.",
+      "label": "Hold",
+      "cue": "Hips level.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -83,8 +90,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep both hips level.",
+      "label": "Rise",
+      "cue": "Lift your ribs back over your hips.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -112,8 +119,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lift the ribs back over the pelvis.",
+      "label": "Bend right",
+      "cue": "Bend right without turning.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

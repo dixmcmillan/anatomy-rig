@@ -16,11 +16,18 @@
     "primary": ["abdominals", "serratus_L", "serratus_R"],
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on both forearms and knees with the toes tucked.",
+    "watch_for": [
+      "Press down through both forearms. Reach back through your heels and keep your shoulders over your elbows."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Press your forearms down and lift both knees off the floor.",
+      "cue": "Lift both knees.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.07355, 0],
       "dofs": {
@@ -60,7 +67,7 @@
     {
       "t": 0.5,
       "label": "Lift",
-      "cue": "Press your forearms down and lift both knees off the floor.",
+      "cue": "Lift both knees.",
       "easing": "ease_in",
       "pelvis_offset_m": [0, 0.03962, 0],
       "dofs": {
@@ -100,7 +107,7 @@
     {
       "t": 0.8,
       "label": "Straighten",
-      "cue": "Reach back through both heels as your knees straighten.",
+      "cue": "Straighten both legs.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.01738, 0],
       "dofs": {
@@ -140,7 +147,7 @@
     {
       "t": 1.1,
       "label": "Straighten",
-      "cue": "Reach back through both heels as your knees straighten.",
+      "cue": "Straighten both legs.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.00416, 0],
       "dofs": {
@@ -180,7 +187,7 @@
     {
       "t": 1.7,
       "label": "Hold",
-      "cue": "Keep your shoulders over your elbows and your hips in line with your ankles.",
+      "cue": "Keep a straight line from shoulders to heels.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, 9e-05, 0],
       "dofs": {
@@ -220,7 +227,7 @@
     {
       "t": 4.3,
       "label": "Lower",
-      "cue": "Bend your knees and lower them together under control.",
+      "cue": "Bend slowly.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 9e-05, 0],
       "dofs": {
@@ -260,7 +267,7 @@
     {
       "t": 4.6,
       "label": "Lower",
-      "cue": "Bend your knees and lower them together under control.",
+      "cue": "Bend slowly.",
       "easing": "ease_in",
       "pelvis_offset_m": [0, 0.00416, 0],
       "dofs": {
@@ -300,7 +307,7 @@
     {
       "t": 4.9,
       "label": "Return",
-      "cue": "Keep both forearms down as your knees approach the floor.",
+      "cue": "Lower both knees.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.01738, 0],
       "dofs": {
@@ -340,7 +347,7 @@
     {
       "t": 5.2,
       "label": "Return",
-      "cue": "Keep both forearms down as your knees approach the floor.",
+      "cue": "Lower both knees.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.03962, 0],
       "dofs": {
@@ -379,8 +386,8 @@
     },
     {
       "t": 5.8,
-      "label": "Reset",
-      "cue": "Rest both knees on the floor with your toes tucked.",
+      "label": "Lift",
+      "cue": "Lift both knees.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, 0.07355, 0],
       "dofs": {

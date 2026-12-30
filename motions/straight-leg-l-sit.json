@@ -30,11 +30,18 @@
     "primary": ["abdominals", "quadriceps_L", "quadriceps_R", "triceps_L", "triceps_R"],
     "secondary": ["obliques_L", "obliques_R", "latissimus_L", "latissimus_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Press into two blocks beside your hips. Start with your seat lifted and your heels down.",
+    "watch_for": [
+      "Keep pushing down with long arms. Lift both straight legs together and keep your seat up as the heels return."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Support",
-      "cue": "Press both palms into the blocks and keep the elbows straight.",
+      "cue": "Press down.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.1, -0.7212],
       "dofs": {
@@ -91,7 +98,7 @@
     {
       "t": 0.5,
       "label": "Lift",
-      "cue": "Lift the heels together with the knees straight.",
+      "cue": "Lift both heels together.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.1, -0.7212],
       "dofs": {
@@ -144,7 +151,7 @@
     {
       "t": 1.75,
       "label": "Hold the L",
-      "cue": "Reach the toes forward at hip height and keep pushing down through both hands.",
+      "cue": "Keep your legs straight and push down.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.1, -0.7212],
       "dofs": {
@@ -197,7 +204,7 @@
     {
       "t": 3.75,
       "label": "Lower",
-      "cue": "Keep the seat lifted as both heels return to the floor.",
+      "cue": "Lower heels. Keep hips up.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.1, -0.7212],
       "dofs": {
@@ -250,7 +257,7 @@
     {
       "t": 5,
       "label": "Support",
-      "cue": "Keep the arms long as the heels settle.",
+      "cue": "Press down.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.1, -0.7212],
       "dofs": {

@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Rest both hands under the lower back with the right knee bent and the left leg long.",
+    "watch_for": [
+      "Keep both hands under your back and your left leg long. The head and shoulders move as a unit."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Keep both hands under the low back as the head and shoulders rise.",
+      "cue": "Lift head and shoulders together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -87,
@@ -87,7 +94,7 @@
     {
       "t": 1.5,
       "label": "Hold",
-      "cue": "Hold the small lift with the neck still and the left leg long.",
+      "cue": "Hold the small lift with your neck still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -87,
@@ -134,7 +141,7 @@
     {
       "t": 4.5,
       "label": "Lower",
-      "cue": "Lower the head and shoulders together onto the floor.",
+      "cue": "Lower head and shoulders together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -87,
@@ -180,8 +187,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Keep the right foot flat and both hands under the lower back.",
+      "label": "Lift",
+      "cue": "Lift head and shoulders together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -87,

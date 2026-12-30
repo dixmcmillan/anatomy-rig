@@ -34,11 +34,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your knees over your hips.",
+    "watch_for": [
+      "Keep the movement small. Let your hips peel up and settle back without swinging your legs."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Curl",
-      "cue": "Curl the pelvis toward the ribs without swinging the feet.",
+      "cue": "Curl your pelvis toward your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -75,7 +82,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Stay curled.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -80,
@@ -112,7 +119,7 @@
     {
       "t": 3,
       "label": "Unroll",
-      "cue": "Roll the pelvis down until the thighs are vertical.",
+      "cue": "Lower your hips until your thighs point up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -80,
@@ -148,8 +155,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Bring the knees above the hips.",
+      "label": "Curl",
+      "cue": "Curl your pelvis toward your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

@@ -34,11 +34,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the shins level with the arms beside the hips.",
+    "watch_for": [
+      "Keep your right knee bent as the heel arcs down. Bring the thigh back up without rocking your pelvis."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Tap",
-      "cue": "Keep the right knee bent and arc the heel toward the floor.",
+      "cue": "Lower your right heel toward the floor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -111,8 +118,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Hold the shins level with the arms beside the hips.",
+      "label": "Tap",
+      "cue": "Lower your right heel toward the floor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
