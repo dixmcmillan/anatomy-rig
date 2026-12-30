@@ -37,6 +37,13 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand heel to toe with your right foot in front. Spread your arms and look slightly down.",
+    "watch_for": [
+      "Only your head tips up and down. Your feet stay still."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -74,7 +81,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep looking up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -7.8,
@@ -107,7 +114,7 @@
     {
       "t": 3,
       "label": "Nod",
-      "cue": "Lower the gaze with the feet still.",
+      "cue": "Look slightly down again.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -7.8,
@@ -139,8 +146,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Stand heel to toe with the right foot forward and look down slightly.",
+      "label": "Look up",
+      "cue": "Raise the gaze without rocking back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -7.8,

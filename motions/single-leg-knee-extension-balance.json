@@ -1,7 +1,7 @@
 {
   "id": "single-leg-knee-extension-balance",
   "name": "Single Leg Knee Extension Balance",
-  "description": "Hold the left knee up and steady the right foot. Straighten the left knee without letting the thigh drop.",
+  "description": "Balance on your right foot with your left knee raised. Extend the lower leg partway, then bend the knee again.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right leg. Raise your bent left knee and let your shin hang down.",
+    "watch_for": [
+      "Your left thigh stays at the same height while your lower leg swings out and back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Extend",
-      "cue": "Straighten the left knee without letting the thigh drop.",
+      "cue": "Extend your left knee partway.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -70,7 +77,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep your thigh up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -100,7 +107,7 @@
     {
       "t": 3,
       "label": "Fold",
-      "cue": "Bend it back to the starting angle.",
+      "cue": "Bend your left knee again.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -129,8 +136,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Hold the left knee up and steady the right foot.",
+      "label": "Extend",
+      "cue": "Extend your left knee partway.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

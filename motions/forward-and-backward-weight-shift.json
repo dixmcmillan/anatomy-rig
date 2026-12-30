@@ -39,11 +39,18 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet parallel and your knees soft. Feel both heels and the balls of both feet on the floor.",
+    "watch_for": [
+      "Your hips move forward and back without lifting your heels or toes."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Forward",
-      "cue": "Shift toward the balls of both feet with the heels down.",
+      "cue": "Shift forward with heels down.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -78,7 +85,7 @@
     {
       "t": 1.5,
       "label": "Center",
-      "cue": "Return to even pressure across both soles.",
+      "cue": "Center your weight.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -115,7 +122,7 @@
     {
       "t": 3,
       "label": "Back",
-      "cue": "Shift toward the heels with the toes down.",
+      "cue": "Shift toward your heels, toes down.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -150,7 +157,7 @@
     {
       "t": 4.5,
       "label": "Center",
-      "cue": "Return to even pressure across both soles.",
+      "cue": "Center your weight.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -186,8 +193,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Center the weight over both feet.",
+      "label": "Forward",
+      "cue": "Shift forward with heels down.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -211,9 +218,7 @@
       "active_muscles": {
         "primary": [
           "calves_L",
-          "calves_R",
-          "tibialis_anterior_L",
-          "tibialis_anterior_R"
+          "calves_R"
         ],
         "secondary": [
           "foot_intrinsics_L",

@@ -37,6 +37,13 @@
       "gluteus_medius_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your right foot forward. Reach both arms out in front of your chest and turn your ribs left.",
+    "watch_for": [
+      "Your arms follow your chest while your hips face forward and your heels stay down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -76,7 +83,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Stay turned right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -2,
@@ -111,7 +118,7 @@
     {
       "t": 3,
       "label": "Left",
-      "cue": "Return to the left while keeping both heels down.",
+      "cue": "Turn your ribs back to the left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -2,
@@ -145,8 +152,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Stand in a staggered stance with arms forward and ribs turned left.",
+      "label": "Right",
+      "cue": "Turn the ribs right without moving the feet.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -2,

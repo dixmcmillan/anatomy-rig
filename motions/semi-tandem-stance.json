@@ -38,11 +38,18 @@
       "calves_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Place your left big toe beside your right instep. Start with your arms out to the sides.",
+    "watch_for": [
+      "Your feet stay still as your arms lower, rest by your sides and open again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Settle",
-      "cue": "Lower the arms with the left big toe beside the right instep.",
+      "cue": "Lower both arms.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 13.25,
@@ -110,7 +117,7 @@
     {
       "t": 5,
       "label": "Open",
-      "cue": "Float the arms out without changing the foot position.",
+      "cue": "Float both arms out.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 13.25,
@@ -143,8 +150,8 @@
     },
     {
       "t": 6.5,
-      "label": "Reset",
-      "cue": "Stand with the left big toe beside the right instep.",
+      "label": "Settle",
+      "cue": "Lower both arms.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 13.25,

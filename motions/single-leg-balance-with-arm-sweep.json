@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot. Lift your left foot just off the floor and keep your arms low.",
+    "watch_for": [
+      "Both hands trace a wide arc while your left foot stays in the air."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Sweep up",
-      "cue": "Sweep both arms up in a wide arc without leaning.",
+      "cue": "Sweep both arms out and up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -70,7 +77,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep your chest tall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -100,7 +107,7 @@
     {
       "t": 3,
       "label": "Lower",
-      "cue": "Lower the arms and keep the right foot still.",
+      "cue": "Lower both arms without leaning.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -129,8 +136,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Hold the left foot just off the floor.",
+      "label": "Sweep up",
+      "cue": "Sweep both arms out and up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

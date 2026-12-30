@@ -37,11 +37,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet close together. Relax your arms and look ahead.",
+    "watch_for": [
+      "Your chest stays forward while your head turns left and comes back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Look left",
-      "cue": "Look over the left shoulder without turning the trunk.",
+      "cue": "Look left without turning your shoulders.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -4,
@@ -68,7 +75,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep looking left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -4,
@@ -121,8 +128,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Stand with the feet close and the arms relaxed.",
+      "label": "Look left",
+      "cue": "Look left without turning your shoulders.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -4,

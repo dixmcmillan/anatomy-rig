@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot. Lift your left foot, spread your arms and look slightly left.",
+    "watch_for": [
+      "Your shoulders face forward throughout the turn and your hips stay level."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Look right",
-      "cue": "Turn the head to the right without turning the shoulders.",
+      "cue": "Turn your head to the right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -71,7 +78,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep looking right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -102,7 +109,7 @@
     {
       "t": 3,
       "label": "Look left",
-      "cue": "Return the gaze to the left and keep the pelvis level.",
+      "cue": "Look back to the left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -132,8 +139,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Stand on the right foot and look slightly left.",
+      "label": "Look right",
+      "cue": "Turn your head to the right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

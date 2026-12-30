@@ -36,6 +36,13 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your right foot a small step ahead of your left. Start with both arms down.",
+    "watch_for": [
+      "Your ribs stay over your hips as both arms rise. Keep weight on both feet."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -73,7 +80,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep your trunk steady.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -2,
@@ -106,7 +113,7 @@
     {
       "t": 3,
       "label": "Lower",
-      "cue": "Lower the arms with the weight shared between both feet.",
+      "cue": "Lower both arms evenly.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -2,
@@ -138,8 +145,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Set the right foot a small step ahead of the left.",
+      "label": "Lift",
+      "cue": "Raise both arms without shifting the feet.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -2,

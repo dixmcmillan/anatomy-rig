@@ -39,11 +39,18 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet wide apart, knees slightly bent and hips centered.",
+    "watch_for": [
+      "The knee on the side you move toward bends more. Both feet stay in place."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Right",
-      "cue": "Move the hips right and bend the right knee.",
+      "cue": "Shift right. Bend your right knee.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -80,7 +87,7 @@
     {
       "t": 1.5,
       "label": "Center",
-      "cue": "Bring the hips back between the feet.",
+      "cue": "Bring your hips to center.",
       "easing": "smooth",
       "pelvis_offset_m": [
         -0.146,
@@ -119,7 +126,7 @@
     {
       "t": 3,
       "label": "Left",
-      "cue": "Move the hips left and bend the left knee.",
+      "cue": "Shift left. Bend your left knee.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -156,7 +163,7 @@
     {
       "t": 4.5,
       "label": "Center",
-      "cue": "Bring the hips back between the feet.",
+      "cue": "Bring your hips to center.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0.146,
@@ -194,8 +201,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Center the hips between the feet.",
+      "label": "Right",
+      "cue": "Shift right. Bend your right knee.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -220,14 +227,12 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_L",
           "gluteus_medius_R",
-          "quadriceps_L",
           "quadriceps_R"
         ],
         "secondary": [
-          "foot_intrinsics_L",
-          "foot_intrinsics_R"
+          "foot_intrinsics_R",
+          "calves_R"
         ]
       }
     }

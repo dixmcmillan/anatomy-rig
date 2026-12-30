@@ -37,11 +37,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot with your left knee bent and foot lifted. Draw the ball of your right foot toward your heel without curling your toes.",
+    "watch_for": [
+      "Your right heel stays down. Keep the arch lifted until your left knee has lowered."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Short foot",
-      "cue": "Draw the ball of the right foot toward the heel. Keep the toes long.",
+      "cue": "Lift your arch. Keep toes long.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 7,
@@ -76,7 +83,8 @@
     {
       "t": 1.5,
       "label": "Knee drive",
-      "cue": "Raise the left knee while keeping the arch lifted.",
+      "cue": "Raise your left knee, arch lifted.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 7,
@@ -112,7 +120,8 @@
     {
       "t": 3,
       "label": "Balance",
-      "cue": "Keep the hips level and the right heel heavy.",
+      "cue": "Keep your hips level.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 7,
@@ -148,7 +157,8 @@
     {
       "t": 4.5,
       "label": "Lower",
-      "cue": "Lower the knee. Keep the left foot off the floor.",
+      "cue": "Lower your knee without touching down.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 7,
@@ -184,7 +194,7 @@
     {
       "t": 6,
       "label": "Release",
-      "cue": "Soften the arch while staying on the right foot.",
+      "cue": "Relax your right arch.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 7,
@@ -219,7 +229,7 @@
     {
       "t": 7.5,
       "label": "Short foot",
-      "cue": "Draw the ball of the right foot toward the heel. Keep the toes long.",
+      "cue": "Lift your arch. Keep toes long.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 7,

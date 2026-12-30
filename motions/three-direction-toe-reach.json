@@ -34,6 +34,13 @@
       "calves_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot. Bend your left knee so your toes hover under your hip.",
+    "watch_for": [
+      "Your left knee bends between reaches and your right foot stays in place."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -66,7 +73,7 @@
     {
       "t": 1.5,
       "label": "Center",
-      "cue": "Bend the left knee to clear the floor.",
+      "cue": "Bend your left knee and hover.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -94,7 +101,7 @@
     {
       "t": 3.0,
       "label": "Side",
-      "cue": "Open the left leg to the side.",
+      "cue": "Reach your left toes out sideways.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -177,8 +184,8 @@
     },
     {
       "t": 7.5,
-      "label": "Reset",
-      "cue": "Return the foot under the hip.",
+      "label": "Center",
+      "cue": "Return to a hover.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -205,8 +212,8 @@
     },
     {
       "t": 9.0,
-      "label": "Reset",
-      "cue": "Stand over the right foot.",
+      "label": "Forward",
+      "cue": "Reach the left toes forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

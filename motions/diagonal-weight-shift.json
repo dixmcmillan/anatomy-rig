@@ -39,11 +39,19 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet hip-width apart and your right foot one step ahead.",
+    "watch_for": [
+      "Your front knee bends as you move forward. Your back knee bends as you move back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Forward",
-      "cue": "Shift forward and right over the front foot.",
+      "cue": "Shift forward and right.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -79,7 +87,8 @@
     {
       "t": 1.5,
       "label": "Center",
-      "cue": "Bring the hips back between the feet.",
+      "cue": "Center your hips.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "pelvis_offset_m": [
         -0.099,
@@ -117,7 +126,8 @@
     {
       "t": 3,
       "label": "Back",
-      "cue": "Shift back and left toward the rear foot.",
+      "cue": "Shift back and left.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -153,7 +163,8 @@
     {
       "t": 4.5,
       "label": "Center",
-      "cue": "Bring the hips back between the feet.",
+      "cue": "Center your hips.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "pelvis_offset_m": [
         0.099,
@@ -190,8 +201,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Settle between the front and back feet.",
+      "label": "Forward",
+      "cue": "Shift forward and right.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -215,14 +226,12 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_L",
           "gluteus_medius_R",
-          "quadriceps_L",
           "quadriceps_R"
         ],
         "secondary": [
-          "foot_intrinsics_L",
-          "foot_intrinsics_R"
+          "foot_intrinsics_R",
+          "calves_R"
         ]
       }
     }
