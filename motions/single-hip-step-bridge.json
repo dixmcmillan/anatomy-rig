@@ -1,7 +1,7 @@
 {
   "id": "single-hip-step-bridge",
   "name": "Single-Hip Loaded Bridge (Shoulders on Step)",
-  "description": "Elevated hip bridge with upper back resting on a low aerobic step and a sandbag draped across the working left hip crease, folding partway down cleanly clear of the floor before driving the loaded hip slightly higher at lockout.",
+  "description": "Rest the upper back on a low step with both feet planted and a sandbag over the left hip. Lower partway, then drive the left hip slightly higher and pause.",
   "fps": 30,
   "duration_s": 5.2,
   "loop": true,
@@ -32,17 +32,23 @@
     "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
     "secondary": ["gluteus_maximus_R", "hamstrings_L", "hamstrings_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Rest your upper back on the step. Set the sandbag across your left hip crease. Start with hips raised and both feet flat.",
+    "watch_for": ["Your upper back stays on the step and the left hip finishes slightly higher."],
+    "other_side": "Move the bag to your right hip and repeat."
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Top Bridge & Loaded Hip Bias",
-      "cue": "Upper back anchored on the step edge with chin tucked, sandbag over the left hip crease rising slightly higher into full hip lockout.",
+      "label": "Lower",
+      "cue": "Lower your hips partway.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -92,
-        "pelvis_lateral_tilt": 6,
-        "lumbar_flexion": -8,
-        "thoracic_flexion": -4,
+        "pelvis_lateral_tilt": 0,
+        "lumbar_flexion": -6.6,
+        "thoracic_flexion": -3,
         "neck_flexion": 36,
         "hip_flexion_L": 14,
         "hip_abduction_L": 8,
@@ -59,31 +65,32 @@
         "shoulder_flexion_R": 38,
         "shoulder_abduction_R": -26,
         "shoulder_external_rotation_R": -78,
-        "elbow_flexion_R": 112
+        "elbow_flexion_R": 112,
+        "pelvis_rotation_left": -3
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
-        "secondary": ["gluteus_maximus_R", "abdominals", "hamstrings_L"]
+        "primary": ["hamstrings_L", "gluteus_maximus_L"],
+        "secondary": ["hamstrings_R", "abdominals"]
       }
     },
     {
       "t": 1.6,
-      "label": "Partial Hip-Crease Drop",
-      "cue": "Fold at the hip crease and lower the pelvis partway without dropping near the floor or losing upper-back anchor.",
+      "label": "Drive",
+      "cue": "Push through both heels.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -74,
+        "pelvis_anterior_tilt": -82,
         "pelvis_lateral_tilt": 0,
-        "lumbar_flexion": 4,
-        "thoracic_flexion": 2,
+        "lumbar_flexion": -2.9,
+        "thoracic_flexion": -8.9,
         "neck_flexion": 34,
-        "hip_flexion_L": 44,
+        "hip_flexion_L": 38,
         "hip_abduction_L": 8,
-        "knee_flexion_L": 92,
+        "knee_flexion_L": 102,
         "ankle_dorsiflexion_L": -18,
-        "hip_flexion_R": 44,
+        "hip_flexion_R": 38,
         "hip_abduction_R": 8,
-        "knee_flexion_R": 92,
+        "knee_flexion_R": 102,
         "ankle_dorsiflexion_R": -18,
         "shoulder_flexion_L": 38,
         "shoulder_abduction_L": -26,
@@ -95,53 +102,20 @@
         "elbow_flexion_R": 112
       },
       "active_muscles": {
-        "primary": ["hamstrings_L", "gluteus_maximus_L"],
-        "secondary": ["hamstrings_R", "abdominals"]
-      }
-    },
-    {
-      "t": 2.8,
-      "label": "Drive Back to Loaded Top",
-      "cue": "Drive evenly through the heels focusing through the left glute without arching the low back.",
-      "easing": "ease_out",
-      "dofs": {
-        "pelvis_anterior_tilt": -92,
-        "pelvis_lateral_tilt": 6,
-        "lumbar_flexion": -8,
-        "thoracic_flexion": -4,
-        "neck_flexion": 36,
-        "hip_flexion_L": 14,
-        "hip_abduction_L": 8,
-        "knee_flexion_L": 92,
-        "ankle_dorsiflexion_L": -12,
-        "hip_flexion_R": 14,
-        "hip_abduction_R": 8,
-        "knee_flexion_R": 92,
-        "ankle_dorsiflexion_R": -12,
-        "shoulder_flexion_L": 38,
-        "shoulder_abduction_L": -26,
-        "shoulder_external_rotation_L": -78,
-        "elbow_flexion_L": 112,
-        "shoulder_flexion_R": 38,
-        "shoulder_abduction_R": -26,
-        "shoulder_external_rotation_R": -78,
-        "elbow_flexion_R": 112
-      },
-      "active_muscles": {
         "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
         "secondary": ["gluteus_maximus_R", "abdominals", "hamstrings_L"]
       }
     },
     {
-      "t": 4.4,
-      "label": "10s Isometric Top Hold",
-      "cue": "Squeeze at the top bridge line (held 10 seconds on the last rep), chin tucked and ribs stacked.",
-      "easing": "smooth",
+      "t": 2.8,
+      "label": "Hold",
+      "cue": "Keep the left hip slightly higher.",
+      "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -92,
-        "pelvis_lateral_tilt": 6,
-        "lumbar_flexion": -8,
-        "thoracic_flexion": -4,
+        "pelvis_lateral_tilt": 0,
+        "lumbar_flexion": -6.6,
+        "thoracic_flexion": -3,
         "neck_flexion": 36,
         "hip_flexion_L": 14,
         "hip_abduction_L": 8,
@@ -158,7 +132,42 @@
         "shoulder_flexion_R": 38,
         "shoulder_abduction_R": -26,
         "shoulder_external_rotation_R": -78,
-        "elbow_flexion_R": 112
+        "elbow_flexion_R": 112,
+        "pelvis_rotation_left": -3
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["gluteus_maximus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Hold",
+      "cue": "Keep the left hip slightly higher.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -92,
+        "pelvis_lateral_tilt": 0,
+        "lumbar_flexion": -6.6,
+        "thoracic_flexion": -3,
+        "neck_flexion": 36,
+        "hip_flexion_L": 14,
+        "hip_abduction_L": 8,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": -12,
+        "hip_flexion_R": 14,
+        "hip_abduction_R": 8,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": -12,
+        "shoulder_flexion_L": 38,
+        "shoulder_abduction_L": -26,
+        "shoulder_external_rotation_L": -78,
+        "elbow_flexion_L": 112,
+        "shoulder_flexion_R": 38,
+        "shoulder_abduction_R": -26,
+        "shoulder_external_rotation_R": -78,
+        "elbow_flexion_R": 112,
+        "pelvis_rotation_left": -3
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
@@ -167,14 +176,14 @@
     },
     {
       "t": 5.2,
-      "label": "Cycle Reset",
-      "cue": "Hold steady top alignment before the next controlled descent.",
+      "label": "Lower",
+      "cue": "Lower your hips partway.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -92,
-        "pelvis_lateral_tilt": 6,
-        "lumbar_flexion": -8,
-        "thoracic_flexion": -4,
+        "pelvis_lateral_tilt": 0,
+        "lumbar_flexion": -6.6,
+        "thoracic_flexion": -3,
         "neck_flexion": 36,
         "hip_flexion_L": 14,
         "hip_abduction_L": 8,
@@ -191,11 +200,12 @@
         "shoulder_flexion_R": 38,
         "shoulder_abduction_R": -26,
         "shoulder_external_rotation_R": -78,
-        "elbow_flexion_R": 112
+        "elbow_flexion_R": 112,
+        "pelvis_rotation_left": -3
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_medius_L"],
-        "secondary": ["gluteus_maximus_R", "abdominals", "hamstrings_L"]
+        "primary": ["hamstrings_L", "gluteus_maximus_L"],
+        "secondary": ["hamstrings_R", "abdominals"]
       }
     }
   ]

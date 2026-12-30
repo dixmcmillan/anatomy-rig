@@ -122,6 +122,8 @@ All 13 retain the original cameras. The opening label, cue and effective highlig
 
 ### Needs a movement decision
 
+**Follow-up** · [All three supports repaired and rechecked in playback](support-intent.md#standing-turns-and-transfers). The observations below describe the earlier build.
+
 The two twists and the dip still have late instructions. Moving the old words earlier would tell the learner to load a foot that is off the ground. Using the same skin reader, take the lowest vertex of each foot at the indicated time.
 
 - [Adductor twist squat](http://localhost:5173/?motion=adductor-twist-squat&t=1.7&view=front) and [banded twist squat](http://localhost:5173/?motion=banded-twist-squat&t=4.8&view=front) turn right at 0–1.7 and left at 3.1–4.8. The named foot clears the floor by about 309 mm at each turn. Both return intervals still show the turn.
