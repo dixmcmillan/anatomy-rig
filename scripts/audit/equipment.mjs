@@ -5,7 +5,7 @@ import { solid } from "./solids.mjs";
 
 // Use the production prop builders and attachment updates without starting a
 // renderer for every clip. Keep the dependency on viewer internals here.
-function equipment(entry, clip) {
+export function equipment(entry, clip) {
   const viewer = Object.assign(Object.create(MovementViewer.prototype), {
     scene: new Group(), propGroup: new Group(), apparatusGroup: new Group(),
     accessoryGroup: new Group(), mixer: clip.mixer, action: clip.action,

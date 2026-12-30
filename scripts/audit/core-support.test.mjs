@@ -1,0 +1,205 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { equipment } from "./equipment.mjs";
+import { insideCount, loadClip, skinReader } from "./geometry.mjs";
+import { timeline } from "./scan.mjs";
+import { convex, dumbbellIntersection, solid } from "./solids.mjs";
+
+const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
+const sides = ["L", "R"];
+const horizontal = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+
+// Sample the exported skin and the same prop meshes used during playback.
+// All distances are in metres. Include half frames, off-grid keys and both ends.
+async function sample(id, check) {
+  const entry = motions.find(m => m.id === id);
+  const clip = await loadClip(entry);
+  const skin = skinReader(clip.mesh);
+  const viewer = equipment(entry, clip);
+  const bone = name => clip.scene.getObjectByName(name).getWorldPosition(new Vector3());
+  const points = pattern => skin.vertices.filter(v => pattern.test(v.bone)).map(v => v.p);
+  const palms = { L: points(/^(hand|palm.*)_L$/), R: points(/^(hand|palm.*)_R$/) };
+  const start = {};
+  const drift = name => horizontal(bone(name), start[name]);
+  const weights = entry.accessories?.[0].kind === "dumbbell";
+  const fixed = entry.apparatus?.some(a => a.kind === "bench");
+  const crossing = (fixed || weights) && dumbbellIntersection(clip.mesh, skin);
+  const apparatus = {};
+  let firstPose;
+  for (const [t] of timeline(entry)) {
+    clip.action.time = t;
+    clip.mixer.update(0);
+    clip.scene.updateMatrixWorld(true);
+    skin.read();
+    if (!t) for (const { name } of clip.mesh.skeleton.bones) start[name] = bone(name);
+    viewer.updateProps();
+    viewer.propGroup.updateMatrixWorld(true);
+    const at = id + " at " + t;
+    if (!t) firstPose = skin.vertices.map(v => v.p.clone());
+    if (t === entry.duration_s)
+      assert.ok(skin.vertices.every(v => v.p.distanceTo(firstPose[v.i]) < 0.0001), "wrap " + at);
+    const g = skin.groups;
+    const down = (...names) => {
+      for (const name of names)
+        assert.ok(g[name].low >= -0.0002 && g[name].low < 0.0025, name + " " + at);
+    };
+    const palm = s => {
+      down("hand_" + s);
+      assert.ok(Math.min(...palms[s].map(p => p.y)) < 0.001, "palm " + s + " " + at);
+      assert.ok(drift("hand_" + s) < 0.001, "wrist " + s + " " + at);
+    };
+    if (fixed) {
+      // A pad edge or a post can cross a triangle without enclosing a vertex.
+      // No hand exemption for fixed supports.
+      for (const elbow of [g.elbow_L, g.elbow_R])
+        assert.equal(insideCount(elbow, g.trunk) + insideCount(g.trunk, elbow), 0, "arm through trunk " + at);
+      for (const [i, item] of entry.apparatus.entries()) {
+        const shapes = apparatus[item.id] ??= viewer.apparatusGroup.children[i].children.map(convex);
+        assert.equal(crossing(shapes), null, item.id + " " + at);
+      }
+    }
+    const objects = viewer.accessoryBindings[0]?.objs;
+    if (weights) {
+      for (const [i, obj] of objects.entries()) {
+        const s = i || entry.accessories[0].attach === "hand_R" ? "R" : "L";
+        const hand = g["hand_" + s];
+        const pieces = obj.children.map(convex);
+        assert.ok(pieces[0].distance(hand.points) < 0.002, "grip " + at);
+        assert.equal(crossing(pieces, hand), null, "weight " + at);
+      }
+    }
+    check({ t, at, g, down, palm, drift, bone, points, apparatus, objects, viewer });
+  }
+}
+
+test("Roman chair supports the lower thigh and restrains the upper shin", async () => {
+  let thigh, shin;
+  await sample("incline-roman-chair-side-bend", ({ apparatus, points, g, down, at }) => {
+    thigh ??= points(/^thigh_twist_R$/);
+    shin ??= points(/^shin_L$/);
+    down("foot_R");
+    assert.ok(apparatus.thigh_pad?.[1].distance(thigh, true) < 0.002, "inclined deck " + at);
+    // Only the transverse bar and sleeves count, never the posts or feet.
+    assert.ok(apparatus.bar.slice(0, 3).some(s => s.distance(shin) < 0.003), "restraint " + at);
+    assert.equal(insideCount(g.hand_L, g.hand_R) + insideCount(g.hand_R, g.hand_L), 0, at);
+  });
+});
+
+test("twist crunch supports both calves and heels on the finite bench top", async () => {
+  let contacts;
+  await sample("thoracic-twist-crunch", ({ apparatus, points, drift, at }) => {
+    contacts ??= ["shin_L", "shin_R", "hindfoot_L", "hindfoot_R"].map(
+      name => [name, points(new RegExp("^" + name + "$"))]);
+    for (const [name, skin] of contacts) {
+      assert.ok(apparatus.bench[0].distance(skin, true) < 0.002, name + " " + at);
+      assert.ok(drift(name) < 0.001, at);
+    }
+  });
+});
+
+for (const variant of ["anti-rotation-row", "band-press-hold", "single-arm-dumbbell-press", "ball-twist-press", "side-bend"]) {
+  test("half-kneeling " + variant + " stays on the rear knee and front foot", async () => {
+    let heel, toes;
+    await sample("half-kneeling-" + variant, ({ points, down, drift, at }) => {
+      down("shin_R", "foot_L");
+      heel ??= points(/^hindfoot_L$/);
+      toes ??= points(/^toe_.*_L$/);
+      for (const patch of [heel, toes]) assert.ok(patch.some(p => p.y < 0.002), at);
+      for (const name of ["shin_R", "hindfoot_L", "forefoot_L"]) assert.ok(drift(name) < 0.001, at);
+    });
+  });
+}
+
+test("kneeling plank lengthens over planted elbows and knees", async () => {
+  let height;
+  await sample("kneeling-forearm-plank", ({ t, down, drift, bone, at }) => {
+    down("shin_L", "shin_R", "elbow_L", "elbow_R");
+    for (const name of ["shin_L", "shin_R", "forearm_L", "forearm_R"]) assert.ok(drift(name) < 0.002, at);
+    height ??= bone("pelvis").y;
+    if (t >= 1.4 && t <= 4.4) assert.ok(bone("pelvis").y < height - 0.04, at);
+  });
+});
+
+test("loaded bird dog releases the left knee and returns without sinking", async () => {
+  await sample("loaded-bird-dog", ({ t, down, palm, g, at }) => {
+    down("shin_R");
+    palm("L");
+    assert.ok(g.shin_L.low >= 0 && g.foot_L.low >= 0, at);
+    if (t === 0 || t === 6.3) down("shin_L");
+    if (t >= 2.6 && t <= 3.9) assert.ok(g.shin_L.low > 0.35, at);
+  });
+});
+
+for (const id of ["alternating-leg-lifts", "bent-knee-fallout", "supine-march", "double-knee-fold",
+  "single-arm-floor-press", "single-arm-pullover-hold"]) {
+  test(id + " keeps the resting supports down", async () => {
+    let pivot;
+    const lifts = id === "alternating-leg-lifts", fold = id === "double-knee-fold", march = id === "supine-march";
+    await sample(id, ({ t, down, g, drift, at, objects, bone }) => {
+      down("head", "trunk");
+      assert.ok(g.sit_bones.low >= 0 && g.sit_bones.low < 0.005, "seat " + at);
+      if (!fold && (!lifts || t <= 2.3)) down("foot_L");
+      if (!fold && !march && (!lifts || t >= 2.3)) down("foot_R");
+      if (!t) down("foot_L", "foot_R");
+      if (lifts || march || fold) {
+        if (t === (lifts ? 1.2 : 2)) assert.ok(g.foot_R.low > 0.25, at);
+        if ((lifts && t === 3.5) || (fold && t === 2)) assert.ok(g.foot_L.low > 0.25, at);
+      }
+      if (id === "bent-knee-fallout") {
+        // Keep the same patch of sole down while the knee opens.
+        pivot ??= g.foot_R.points.filter(p => p.y < 0.006).map(p => [p, p.clone()]);
+        pivot = pivot.filter(([p, start]) => p.y < 0.006 && horizontal(p, start) < 0.005);
+        assert.ok(pivot.length >= 3, "right foot pivot " + at);
+        assert.ok(drift("forefoot_R") < 0.002 && drift("hindfoot_R") < 0.004, at);
+        if (t === 2) assert.ok(drift("shin_R") > 0.14, at);
+      }
+      if (objects) {
+        const handle = objects[0].getWorldPosition(new Vector3());
+        const press = id === "single-arm-floor-press";
+        if (press) {
+          if (!t) down("elbow_R");
+          assert.ok(horizontal(handle, bone("forearm_R")) < 0.04, "handle over elbow " + at);
+        }
+        if (press ? t >= 2 && t <= 4 : !t) assert.ok(horizontal(handle, bone("upper_arm_R")) < 0.005, at);
+      }
+    });
+  });
+}
+
+test("dead bug keeps one diagonal on the ball as the other releases", async () => {
+  let ball;
+  await sample("stability-ball-dead-bug", ({ t, down, viewer, g, at }) => {
+    down("head", "trunk", "sit_bones");
+    const root = viewer.apparatusGroup.children[0];
+    ball ??= solid(root.getObjectByProperty("type", "Mesh"), "stability_ball");
+    for (const [hand, knee] of [["L", "R"], ["R", "L"]]) {
+      const moving = t < 3.4 ? hand === "R" : hand === "L";
+      for (const group of [g["hand_" + hand], g["shin_" + knee]]) {
+        const gap = ball.distance(group.points);
+        assert.ok(gap >= -0.001, group.name + " " + at);
+        if (!moving || [0, 3.4, 6.8].includes(t)) assert.ok(gap < 0.001, group.name + " " + at);
+        else if (t === 1.8 || t === 5.2) assert.ok(gap > 0.2, at);
+      }
+    }
+  });
+});
+
+test("climbers drive each disc while palms and the opposite disc stay planted", async () => {
+  await sample("slider-mountain-climbers", ({ t, palm, objects, g, drift, bone, at }) => {
+    for (const [i, s] of sides.entries()) {
+      palm(s);
+      const disc = objects[i], center = disc.getWorldPosition(new Vector3());
+      const { radiusTop, height } = disc.geometry.parameters;
+      const over = g["foot_" + s].points.filter(p => horizontal(p, center) < radiusTop);
+      const gap = Math.min(...over.map(p => p.y)) - center.y - height / 2;
+      assert.ok(Math.abs(gap) < 0.0023, s + " disc " + at);
+      const foot = "forefoot_" + s;
+      assert.ok(horizontal(center, bone(foot)) < 0.001, at);
+      const travel = drift(foot);
+      if (s === "L" ? t <= 1.5 : t >= 1.5) assert.ok(travel < 0.001, at);
+      if (t === (s === "L" ? 2.25 : 0.75)) assert.ok(travel > 0.5, at);
+    }
+  });
+});
