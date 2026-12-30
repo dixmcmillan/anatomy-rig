@@ -3491,6 +3491,12 @@ body.resizing-sidebar {
 #guide-tools button[aria-pressed="true"] { color: var(--ink); background: var(--tint); }
 #guide-path { --ink: #073747; --tint: #89e6fa; }
 #guide-steady { --ink: #422704; --tint: #ffda8f; }
+#guide-tools button[hidden] { display: none; }
+#guide-resistance { --ink: #47200d; --tint: #ffac81; }
+#guide-resistance::before { content: "➜"; font-size: 1.2em; transform: rotate(90deg); }
+#guide-resistance.band::before { transform: rotate(155deg); }
+#guide-support { --ink: #063f35; --tint: #79ffd3; }
+#guide-support::before { content: ""; width: 8px; height: 8px; transform: rotate(45deg); background: currentColor; }
 #guide-start { --ink: #172554; --tint: #bacafa; }
 #guide-fade { --ink: #172438; --tint: #d0d8e4; }
 #guide-fade:disabled { opacity: 0.5; cursor: default; }
@@ -3537,10 +3543,19 @@ body.resizing-sidebar {
   .figure-tools:has(:is(#open-knee, #open-ankle, #open-spine):not([hidden])) #open-guides svg { display: none; }
   .figure-tools:has(:is(#open-knee, #open-ankle, #open-spine):not([hidden])) #open-guides { white-space: nowrap; }
 }
+@container (max-width: 400px) {
+  .guide-buttons:has(#guide-resistance:not([hidden])) #guide-start span { display: none; }
+  #guide-tools .guide-buttons:has(#guide-resistance:not([hidden])) button { padding: 0 4px; font-size: 11px; }
+  #guide-tools .guide-buttons:has(#guide-resistance.band) button { padding: 0 3px; gap: 3px; }
+}
 @container (max-width: 360px) {
   #guide-tools button { padding: 0 4px; font-size: 11px; }
   .figure-tools:has(:is(#open-hip, #open-knee, #open-ankle, #open-spine):not([hidden])) #open-guides svg { display: none; }
   #anatomy-entry button { padding-inline: 4px; }
+}
+@container (max-width: 355px) {
+  /* Keep focus and close together when a second row is needed. */
+  .guide-buttons:has(:is(#guide-resistance, #guide-support):not([hidden])) { max-width: 232px; }
 }
 
 /* Both panes use the same projection. Keep their canvas sizes equal. */

@@ -7,6 +7,8 @@ export function mountGuideControls(viewer: MovementViewer) {
   const close = document.getElementById("close-guides")!;
   const path = document.getElementById("guide-path")!;
   const steady = document.getElementById("guide-steady")!;
+  const resistance = document.getElementById("guide-resistance")!;
+  const support = document.getElementById("guide-support")!;
   const cue = document.getElementById("guide-cue")!;
   const start = document.getElementById("guide-start")!;
   const fade = document.querySelector<HTMLButtonElement>("#guide-fade")!;
@@ -46,6 +48,7 @@ export function mountGuideControls(viewer: MovementViewer) {
     fade.disabled = !active(path);
     viewer.setMotionGuides({
       path: active(path), steady: active(steady), start: active(start), fade: active(fade),
+      resistance: active(resistance), support: active(support),
       landmark: landmark.value, frame: coordinates.value === "chest" ? "chest" : "room",
     });
     if (refit && priorView) viewer.frameMotionGuides();
@@ -57,10 +60,14 @@ export function mountGuideControls(viewer: MovementViewer) {
 
   function show() {
     originalView = viewer.getCameraView();
-    if (![path, steady, start].some(active)) path.setAttribute("aria-pressed", "true");
+    if (![path, steady, start, resistance, support].some(active)) path.setAttribute("aria-pressed", "true");
     update();
     tools.hidden = false;
     open.hidden = true;
+    // In profile the two kneeling contacts project onto one another.
+    if (previous === "loaded-bird-dog" && originalView.preset === "side_right") {
+      viewer.setCameraPreset("three_quarter", true);
+    }
     if (!coordinates.hidden && originalView.preset) focus();
     (tracking.hidden ? path : landmark).focus();
   }
@@ -75,10 +82,10 @@ export function mountGuideControls(viewer: MovementViewer) {
   }
   open.onclick = show;
   close.onclick = () => { hide(); open.focus(); };
-  for (const button of [path, steady, start, fade]) {
+  for (const button of [path, steady, resistance, support, start, fade]) {
     button.onclick = () => {
       button.setAttribute("aria-pressed", String(!active(button)));
-      update(button === steady);
+      update(button === steady || button === resistance || button === support);
     };
   }
 
@@ -87,8 +94,8 @@ export function mountGuideControls(viewer: MovementViewer) {
     if (priorView && (previous !== id || viewer.getCameraView().preset)) clearFocus();
     if (!id) return;
     const guide = motionGuideFor(id);
-    const detail = guide?.cue?.(state.phaseLabel);
-    const text = detail ? "Illustration · " + detail : guide?.question?.(state.phaseLabel) ?? "";
+    const detail = !guide?.resistance && guide?.cue?.(state.phaseLabel);
+    const text = state.guideCue ?? (detail ? "Illustration · " + detail : guide?.question?.(state.phaseLabel) ?? "");
     if (cue.textContent !== text) {
       cue.textContent = text;
       cue.hidden = !text;
@@ -106,9 +113,14 @@ export function mountGuideControls(viewer: MovementViewer) {
       coordinates.hidden = !guide.chestFrame;
       coordinates.value = guide.chestFrame ? "chest" : "room";
       path.textContent = guide.alternatives ? "Path" : guide.path;
-      steady.textContent = guide.steady;
-      for (const button of [path, steady, start, fade]) {
-        button.setAttribute("aria-pressed", String(button === path || button === steady));
+      steady.hidden = !guide.steady;
+      steady.textContent = guide.steady ?? "";
+      resistance.hidden = !guide.resistance;
+      resistance.classList.toggle("band", guide.resistance === "band");
+      resistance.textContent = guide.resistance === "band" ? "Band pull" : "Gravity";
+      support.hidden = !guide.support;
+      for (const button of [path, steady, resistance, support, start, fade]) {
+        button.setAttribute("aria-pressed", String(!button.hidden && button !== start && button !== fade));
       }
     }
   });

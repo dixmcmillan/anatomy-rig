@@ -1926,6 +1926,159 @@ test("lower-body paths travel relative to the named steady reference", {
   }
 });
 
+const directionOnly = { path: false, steady: false, start: false, resistance: true };
+const up = new THREE.Vector3(0, 1, 0);
+
+test("gravity follows the right handle through translation and rotation without inheriting its axes", async () => {
+  const viewer = floorMotion();
+  const { scene } = await viewer.loader.loadAsync();
+  scene.name = "AnatomyFigure";
+  const arm = scene.getObjectByName("pelvis");
+  for (const [name, x, y] of [
+    ["upper_arm", 0, 0], ["forearm", 0, 0.2], ["hand", 0, 0.4],
+    ["middle_01", 0, 0.5], ["index_01", 0.03, 0.5], ["pinky_01", -0.03, 0.5],
+  ]) {
+    const bone = new THREE.Bone();
+    bone.name = name + "_R";
+    bone.position.set(x, y, 0);
+    arm.add(bone);
+  }
+  const entry = viewer.manifest.motions[0];
+  entry.id = "dumbbell-arm-bar-roll";
+  entry.accessories = [{ kind: "dumbbell", attach: "hand_R" }];
+  await viewer.loadMotion(entry.id);
+  viewer.setMotionGuides(directionOnly);
+  const { arrow } = viewer.guides;
+  const handle = viewer.accessoryGroup.children[0].children[0];
+  const original = arrow.position.clone();
+  for (const t of [1, 0.23, 2, 0]) {
+    viewer.seek(t);
+    handle.parent.rotation.z = t + 0.7;
+    viewer.guides.update(t);
+    assert.ok(arrow.visible && !viewer.guides.path.visible);
+    assert.ok(arrow.position.distanceTo(handle.getWorldPosition(new THREE.Vector3())) < 1e-6);
+    assert.equal(up.clone().applyQuaternion(arrow.quaternion).y, -1);
+  }
+  assert.ok(arrow.position.distanceTo(original) < 1e-6);
+  viewer.setMotionGuides({ ...directionOnly, path: true, resistance: false });
+  assert.ok(!arrow.visible && viewer.guides.path.visible);
+});
+
+const compiledGuides = { skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs" };
+
+test("gravity stays on the actual weight through both holds, backward seeks, orbit and wrap", compiledGuides, async () => {
+  for (const id of ["dumbbell-arm-bar-roll", "kettlebell-goblet-squat"]) {
+    const viewer = await loadEquipmentMotion(id);
+    const duration = viewer.currentMotion.duration_s;
+    const weight = viewer.accessoryGroup.children[0].children[0];
+    viewer.seek(1.7);
+    viewer.setMotionGuides(directionOnly);
+    const { arrow } = viewer.guides;
+    const held = arrow.position.clone();
+    viewer.frameMotionGuides();
+    viewer.camera.updateMatrixWorld();
+    for (const t of [0, 0.7, 1.4, 1.65, 2, 2.3, 3.17, duration - 0.001, duration, 0.001, 1.7, 0]) {
+      viewer.seek(t);
+      const center = new THREE.Box3().setFromObject(weight, true).getCenter(new THREE.Vector3());
+      assert.ok(arrow.position.distanceTo(center) < 1e-6, id + " " + t);
+      assert.ok(up.clone().applyQuaternion(arrow.quaternion).distanceTo(new THREE.Vector3(0, -1, 0)) < 1e-6);
+      for (const point of [center, arrow.tip.clone()]) {
+        point.project(viewer.camera);
+        assert.ok(Math.abs(point.x) < 1 && Math.abs(point.y) < 1, id + " " + t);
+      }
+    }
+    assert.ok(held.distanceTo(arrow.position) > 0.09);
+    viewer.setCameraPreset("front", true);
+    viewer.setPropsVisible(false);
+    assert.ok(!arrow.visible);
+    viewer.setPropsVisible(true);
+    assert.ok(arrow.visible && up.clone().applyQuaternion(arrow.quaternion).y === -1);
+    viewer.setMotionGuides(null);
+    assert.equal(arrow.parent, null);
+  }
+});
+
+test("one switchable pull follows the real strap edge toward the pole in both ankle rocks", compiledGuides, async () => {
+  for (const id of ["banded-ankle-dorsiflexion-mobilization", "elevated-foot-banded-ankle-rock"]) {
+    const viewer = await loadEquipmentMotion(id);
+    const [strap, ordinary] = viewer.accessoryBindings[0].objs;
+    assert.ok(ordinary.visible);
+    viewer.setMotionGuides({ path: true, steady: true, start: false });
+    assert.ok(ordinary.visible, "old embeds keep the prop arrow");
+    viewer.setMotionGuides(directionOnly);
+    const { arrow } = viewer.guides;
+    const { position_m: [x, y, z], size_m: [, , height] } = viewer.currentMotion.apparatus[0];
+    const tie = new THREE.Vector3(x, z + height - 0.024, -y);
+    for (const t of [5.999, 6, 0.001, 1.35, 2.75, 4.25, 5, 2.75, 0]) {
+      viewer.seek(t);
+      const at = i => new THREE.Vector3().fromBufferAttribute(strap.geometry.attributes.position, i);
+      const exit = at(2).lerp(at(3), 0.5);
+      assert.ok(arrow.visible && !ordinary.visible);
+      assert.ok(arrow.position.distanceTo(exit) < 1e-6);
+      assert.ok(up.clone().applyQuaternion(arrow.quaternion).dot(tie.clone().sub(exit).normalize()) > 0.999999);
+    }
+    // The authored foot stays planted. Move it relative to the pole to
+    // distinguish a live attachment from a cached line through setup.
+    const start = arrow.position.clone();
+    viewer.currentRoot.position.x += 0.06;
+    viewer.seek(2.75);
+    assert.ok(Math.abs(arrow.position.x - start.x - 0.06) < 1e-5);
+    assert.ok(up.clone().applyQuaternion(arrow.quaternion).dot(tie.sub(arrow.position).normalize()) > 0.999999);
+    viewer.currentRoot.position.x -= 0.06;
+    for (const item of viewer.getProps().filter(p => p.label !== "Box")) {
+      viewer.setPropVisible(item.id, false);
+      assert.ok(!arrow.visible && !ordinary.visible);
+      viewer.setPropVisible(item.id, true);
+      assert.ok(arrow.visible && !ordinary.visible);
+    }
+    viewer.setMotionGuides({ ...directionOnly, resistance: false });
+    viewer.seek(2.75);
+    assert.ok(!ordinary.visible && !arrow.visible && strap.visible);
+    viewer.setMotionGuides(null);
+    assert.ok(ordinary.visible);
+  }
+});
+
+test("bird dog marks only the confirmed palm and knee patches, including both sides of the release", compiledGuides, async () => {
+  const viewer = await loadEquipmentMotion("loaded-bird-dog");
+  const layers = { path: false, steady: false, start: false, support: true };
+  viewer.setMotionGuides(layers);
+  const g = viewer.guides;
+  const [hand, right, left] = ["Left palm", "Right knee", "Left knee"].map(name => g.getObjectByName(name));
+  // Sample the moving skin without relying on a render pass or on the dumbbell's matrix updates.
+  viewer.setPropsVisible(false);
+  for (const t of [0, 0.133, 0.15, 1.5, 2.6, 3.9, 4.87, 6.15, 6.167, 6.299, 6.3, 0.001, 6.15, 0.133]) {
+    viewer.seek(t);
+    assert.ok(hand.visible && right.visible && !g.path.visible);
+    assert.equal(left.visible, t < 0.15 || t > 6.15, String(t));
+    for (const [mark, x, z] of [[hand, 0.3295, 0.5518], [right, -0.1505, 0.0858], [left, 0.1368, 0.087]]) {
+      if (!mark.visible) continue;
+      assert.ok(Math.abs(mark.position.y) < 0.0025 && mark.position.distanceTo(new THREE.Vector3(x, 0, z)) < 0.01);
+    }
+  }
+  viewer.setMotionGuides({ ...layers, support: false, path: true });
+  assert.ok(g.path.visible && !hand.visible && !right.visible && !left.visible);
+});
+
+test("the chair marks the right thigh deck and left shin sleeve only while each is shown", compiledGuides, async () => {
+  const viewer = await loadEquipmentMotion("incline-roman-chair-side-bend");
+  viewer.setMotionGuides({ path: true, steady: false, start: false, support: true });
+  const pad = viewer.guides.getObjectByName("Right thigh pad");
+  const bar = viewer.guides.getObjectByName("Left shin restraint");
+  for (const t of [0, 0.72, 1.4, 2, 3.799, 3.8, 0.001, 2.7, 1.41]) {
+    viewer.seek(t);
+    assert.ok(pad.visible && bar.visible);
+    assert.ok(pad.position.distanceTo(new THREE.Vector3(0.0802, 0.4319, 0.0300)) < 0.001);
+    assert.ok(bar.position.distanceTo(new THREE.Vector3(0.6556, 0.2964, -0.0291)) < 0.001);
+  }
+  viewer.setPropVisible("apparatus:thigh_pad", false);
+  assert.ok(!pad.visible && bar.visible);
+  viewer.setPropVisible("apparatus:bar", false);
+  assert.ok(!bar.visible && viewer.guides.path.visible);
+  viewer.setPropsVisible(true);
+  assert.ok(pad.visible && bar.visible);
+});
+
 test("both ankle comparison entries keep the same band slopes, ties and step in view", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

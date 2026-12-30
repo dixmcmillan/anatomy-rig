@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { Line2 } from "three/examples/jsm/lines/Line2.js";
 import { LineGeometry } from "three/examples/jsm/lines/LineGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { PullArrow, supportPatches, type GuideEquipment } from "./guide-geometry.js";
 import { addGuideBlade, ScapulaPose } from "./shoulder.js";
 
 export interface MotionGuideLayers {
@@ -9,6 +10,10 @@ export interface MotionGuideLayers {
   steady: boolean;
   start: boolean;
   fade?: boolean;
+  /** Direction only, from the visible load or ankle strap. */
+  resistance?: boolean;
+  /** Intended supports confirmed at the current pose. */
+  support?: boolean;
   /** One of the movement's offered points. Defaults to the first. */
   landmark?: string;
   frame?: "room" | "chest";
@@ -23,8 +28,10 @@ interface Guide extends Landmark {
   alternatives?: readonly Landmark[];
   chestFrame?: boolean;
   question?: (phase: string) => string;
-  reference: string;
-  steady: string;
+  reference?: string;
+  steady?: string;
+  resistance?: "dumbbell" | "kettlebell" | "band";
+  support?: "floor" | "chair";
   surface?: "abdominal_excursion" | "lateral_rib_expansion";
   cue?: (phase: string) => string;
 }
@@ -83,10 +90,22 @@ const guides = new Map<string, Guide>([
   ["bodyweight-squat", hips],
   ["hip-led-squat", hips],
   ["wall-reach-hip-hinge", hips],
-  ["kettlebell-goblet-squat", { ...hips, cue: () => "Bell pulls down, band pulls inward" }],
+  ["kettlebell-goblet-squat", {
+    ...hips, resistance: "kettlebell", cue: () => "Gravity pulls the bell down · The band pulls inward",
+  }],
+  ["dumbbell-arm-bar-roll", {
+    moving: "upper_arm_R", path: "R shoulder path", resistance: "dumbbell",
+    cue: () => "Gravity pulls the right dumbbell down",
+  }],
+  ["loaded-bird-dog", { moving: "shin_L", path: "L knee path", support: "floor" }],
+  ["incline-roman-chair-side-bend", { moving: "spine_thoracic_upper", path: "Chest path", support: "chair" }],
   ["knee-to-wall-ankle-rock", rock],
-  ["banded-ankle-dorsiflexion-mobilization", { ...rock, cue: () => "Band pull · back toward the low pole" }],
-  ["elevated-foot-banded-ankle-rock", { ...rock, cue: () => "Band pull · down and back to the pole" }],
+  ["banded-ankle-dorsiflexion-mobilization", {
+    ...rock, resistance: "band", cue: () => "Band pulls back toward the low pole",
+  }],
+  ["elevated-foot-banded-ankle-rock", {
+    ...rock, resistance: "band", cue: () => "Band pulls down and back toward the low pole",
+  }],
   ["straight-knee-heel-drop-off-a-step", drop],
   ["bent-knee-heel-drop-off-a-step", drop],
   ["seated-ankle-cars", {
@@ -164,13 +183,15 @@ function startingPose(body: THREE.SkinnedMesh) {
 
 // Screen-sized marks stay legible when the model is small. Use an outlined
 // ring for the fixed target and a solid dot for the actual joint.
-function mark(size: number, color: number, ring = false) {
+function mark(size: number, color: number, shape: "ring" | "dot" | "diamond" = "dot") {
+  const ring = shape === "ring";
   const material = new THREE.PointsMaterial({
     size, color, sizeAttenuation: false, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
   });
   material.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace("#include <map_particle_fragment>", `
-      float r = length(gl_PointCoord * 2.0 - 1.0);
+      vec2 p = abs(gl_PointCoord * 2.0 - 1.0);
+      float r = ${shape === "diamond" ? "p.x + p.y" : "length(p)"};
       float edge = fwidth(r) * 0.55;
       ${ring ? "r = abs(r - 0.74) / 0.26; edge /= 0.26;" : ""}
       float border = ${ring ? "0.60" : "0.78"};
@@ -179,7 +200,7 @@ function mark(size: number, color: number, ring = false) {
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.008, 0.023, 0.044), rim);
     `);
   };
-  material.customProgramCacheKey = () => ring ? "guide-ring" : "guide-dot";
+  material.customProgramCacheKey = () => "guide-" + shape;
   const point = new THREE.Points(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3()]), material);
   point.renderOrder = 5;
   return point;
@@ -254,17 +275,29 @@ export class MotionGuides extends GuideGroup {
   private readonly steady = new THREE.Group();
   private readonly cursor: ReturnType<typeof mark>;
   private readonly margin: number;
-  private readonly anchor = mark(21, gold, true);
+  private readonly anchor = mark(21, gold, "ring");
   private readonly referencePoint = mark(8, gold);
   private readonly start: THREE.Mesh;
   private readonly trail: Line2;
   private readonly samples: THREE.Vector3[] = [];
   private readonly moving: (point: THREE.Vector3) => THREE.Vector3;
-  private readonly reference: THREE.Object3D;
+  private readonly reference?: THREE.Object3D;
+  private readonly arrow?: PullArrow;
+  private readonly supports: {
+    mark: ReturnType<typeof mark>;
+    anchored: (point: THREE.Vector3) => boolean;
+    changing: boolean;
+  }[] = [];
+  private resistance?: boolean;
+  private support = false;
+  cue?: string;
   private readonly rate: number;
   private readonly tail: number;
 
-  constructor(root: THREE.Object3D, guide: Guide, layers: MotionGuideLayers, duration: number, pose: (time: number) => void) {
+  constructor(
+    private readonly root: THREE.Object3D, guide: Guide, layers: MotionGuideLayers,
+    duration: number, pose: (time: number) => void, equipment: GuideEquipment,
+  ) {
     super();
     const body = root.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh;
     const selected = guide.alternatives?.find(p => p.moving === layers.landmark) ?? guide;
@@ -286,11 +319,24 @@ export class MotionGuides extends GuideGroup {
     // endpoints distinct even when focusing on a narrow phone screen.
     this.cursor = mark(guide.surface ? 6 : guide.chestFrame ? 11 : 14, cyan);
     this.margin = guide.surface ? 0.016 : 0.11;
-    this.reference = root.getObjectByName(guide.reference)!;
+    if (guide.reference) this.reference = root.getObjectByName(guide.reference);
     pose(0);
     root.updateMatrixWorld(true);
     this.start = startingPose(body);
-    this.reference.getWorldPosition(this.anchor.position);
+    this.reference?.getWorldPosition(this.anchor.position);
+    if (guide.resistance) {
+      this.arrow = new PullArrow(guide.resistance, equipment, guide.cue?.(""));
+      this.add(this.arrow);
+    }
+    if (guide.support) {
+      for (const patch of supportPatches(guide.support, body, this.start.geometry, equipment)) {
+        const point = mark(22, 0x79ffd3, "diamond");
+        point.name = patch.label;
+        point.renderOrder = 6;
+        this.add(point);
+        this.supports.push({ mark: point, anchored: patch.anchored, changing: patch.changing });
+      }
+    }
     // Bounded sampling is independent of frame rate, seek order and playback speed.
     const steps = THREE.MathUtils.clamp(Math.ceil(duration * 16), 32, 180);
     this.rate = steps / duration;
@@ -305,6 +351,7 @@ export class MotionGuides extends GuideGroup {
         localBounds.expandByPoint(chest.worldToLocal(this.chest ? point : point.clone()));
         chestPoses.push(chest.matrixWorld.clone());
       }
+      this.arrow?.update(true);
       this.samples.push(point);
     }
     // Fit both frames at the same scale, even as the chest turns. The
@@ -317,7 +364,7 @@ export class MotionGuides extends GuideGroup {
     this.route.add(outline, route, this.trail, this.cursor);
     this.path.add(this.route);
     if (guide.surface || guide.chestFrame) {
-      const origin = mark(guide.surface ? 9 : 15, cyan, true);
+      const origin = mark(guide.surface ? 9 : 15, cyan, "ring");
       origin.position.copy(this.samples[0]);
       this.route.add(origin);
     }
@@ -327,7 +374,9 @@ export class MotionGuides extends GuideGroup {
 
   show(layers: MotionGuideLayers) {
     this.path.visible = layers.path;
-    this.steady.visible = layers.steady;
+    this.steady.visible = !!this.reference && layers.steady;
+    this.resistance = layers.resistance;
+    this.support = !!layers.support;
     this.start.visible = layers.start;
   }
 
@@ -342,6 +391,8 @@ export class MotionGuides extends GuideGroup {
       }
     };
     if (this.steady.visible) addBox(this.anchor.position);
+    if (this.arrow?.visible) addBox(this.arrow.bounds.min, this.arrow.bounds.max);
+    for (const { mark } of this.supports) if (mark.visible) addBox(mark.position);
     if (this.sweep.isEmpty()) {
       for (const sample of this.samples) addBox(sample);
     } else addBox(this.sweep.min, this.sweep.max);
@@ -349,7 +400,21 @@ export class MotionGuides extends GuideGroup {
   }
 
   update(time: number) {
-    if (this.steady.visible) this.reference.getWorldPosition(this.referencePoint.position);
+    if (this.steady.visible) this.reference?.getWorldPosition(this.referencePoint.position);
+    if (this.arrow) {
+      this.arrow.update(this.resistance);
+      this.cue = this.resistance ? this.arrow.cue : undefined;
+    }
+    if (this.supports.length) {
+      if (this.support) this.root.updateMatrixWorld(true);
+      const active = [];
+      for (const { mark, anchored, changing } of this.supports) {
+        mark.visible = this.support && anchored(mark.position);
+        if (changing) active.push(mark.name + (mark.visible ? " down" : " free"));
+        else if (mark.visible) active.push(mark.name);
+      }
+      this.cue = this.support ? active.join(" · ") || "No visible support confirmed" : undefined;
+    }
     if (!this.path.visible) return;
     this.moving(this.worldPoint);
     this.cursor.position.copy(this.worldPoint);
