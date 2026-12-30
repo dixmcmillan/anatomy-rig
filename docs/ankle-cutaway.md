@@ -10,8 +10,8 @@ The ordinary surface opens first unless you use the anatomy filter. In View or S
 
 - **Ankle Pump** starts with the right foot pointing away from the shin. The ankle moves from −30° to +17° at **1.5 s** and back to −30° at **3 s**. The shin stays 35° from vertical. Switch to the resting left foot at the same instant.
 - **Knee-to-Wall Ankle Rock** keeps the right foot level. Watch the blue tibia advance from 9° to 28° from vertical by **1.75 s**. The red talus and gold heel stay steady as the shin returns. The left foot trails behind the kneeling leg.
-- **Straight-Knee Heel Drop Off a Step** starts with the heels high. Watch the gold heel travel below the step by **4.5 s**, pause until **5 s**, then rise. The shin holds at 9°. The ankle changes from −13° to +26°.
-- **Bent-Knee Heel Drop Off a Step** repeats the same hindfoot pitch change, −22° to +17°. With the shin already inclined 20°, the ankle changes from −2° to +37°. Compare the outer ankle bump with the red dome, then follow the small bones across the arch to the ball of the foot.
+- **Straight Knee Heel Drop off a Step** starts with the heels high. Watch the gold heel travel below the step by **4.5 s**, pause until **5 s**, then rise. The shin holds at 9°. The ankle changes from −13° to +26°.
+- **Bent Knee Heel Drop off a Step** repeats the same hindfoot pitch change, −22° to +17°. With the shin already inclined 20°, the ankle changes from −2° to +37°. Compare the outer ankle bump with the red dome, then follow the small bones across the arch to the ball of the foot.
 
 ![Matched heel drops at 0 and 4.5 seconds with the knee nearly straight and bent](ankle-heel-drops.jpg)
 
@@ -19,7 +19,23 @@ Tap a structure or choose it from **All structures** to isolate it. Tap again or
 
 ![Phone close-ups showing isolation and the opposite ankle in Studio](ankle-structures.jpg)
 
-### Read the three angles
+## Follow the soft tissues
+
+Try **Straight Knee Heel Drop off a Step** and **Bent Knee Heel Drop off a Step**. Pause at **0 s** with both heels high. Open **Ankle anatomy** and start with **Bones**. Choose a layer above the figure or use the menu beside **All structures** on smaller stages. Scrub through **2.375 s** to **4.5 s**, then back up through **6 s**. Switch legs at the bottom.
+
+- **Achilles** · Where does the calf tendon meet the moving heel? Look from behind. Follow the pale tendon to the back of the gold calcaneus. Compare the heel’s path with the angle of the shin in each drop. In the wall rock the heel stays level while the calf moves forward.
+- **Plantar fascia** · What turns under the ball of the foot? Look up at the green fan. The step fades so you can follow five slips from the heel to the bases of the toes. Compare the turn near the big toe across the two poses. The [Props control](#review-poses) can hide the step completely.
+
+![Right heel at 0 and 4.5 seconds. Straight knee above bent knee, with the Achilles pair on the left and the plantar fascia pair on the right.](ankle-tissues.jpg)
+
+- **Outer ligaments** · Which bands go to the talus, and which goes to the heel? The slender fibula fades at the outer ankle. Follow the gold anterior talofibular ligament (ATFL) forward and the pink posterior talofibular ligament (PTFL) behind it. The green calcaneofibular ligament (CFL) runs down to the heel. Try **Ankle Pump** at **0** and **1.5 s**.
+- **Inner ligaments** · Where does the deltoid fan out as the shin advances? Start at the inner bump on the blue tibia in **Knee-to-Wall Ankle Rock**. Trace the gold band to the navicular, the green one to the heel and the pink one to the talus. Scrub from **0** to **1.75 s** and watch the upper ends move with the shin.
+
+![Outer and inner ligament pairs at 0 and 4.5 seconds in the bent-knee heel drop, followed by the outer pump and inner wall rock at setup and end range.](ankle-ligaments.jpg)
+
+Changing layers frames the relevant attachments. **Recenter ankle** returns to that layer’s angle. Tap a band or select its name to read about it and dim the rest. Tap again or choose **All structures** to clear. **Bones** hides every soft tissue. **×** returns to the earlier camera at the current playhead. The colors identify anatomy throughout the movement.
+
+## Read the three angles
 
 The [cutaway](../viewer/src/ankle.ts) reads the final bone transforms relative to bind in both modes. The room is Y-up. Forward in neutral is +Z. Values round to the nearest degree.
 
@@ -33,7 +49,7 @@ Neutral reads zero on all three. Only in a side-plane movement with the shin lea
 
 ## Review poses
 
-Run `make viewer-build`, then `cd viewer && npm run preview -- --port 4173 --strictPort`. Open each paused link and choose **Ankle anatomy**. The camera stays level with the room. It follows the supported ball in the heel drops and the ankle pivot for the free pump. Toggle the step in the props control to inspect the sole.
+Run `make viewer-build`, then `cd viewer && npm run preview -- --port 4173 --strictPort`. Open each paused link and choose **Ankle anatomy**. In **Bones** the camera stays level with the room. It follows the supported ball in the heel drops and the ankle pivot for the free pump. Use **Props** (P) to hide or show the step. The plantar view makes a visible step translucent and restores its opacity when you leave that layer.
 
 | Movement | Setup | Approach | End range | Return |
 | --- | --- | --- | --- | --- |
@@ -60,13 +76,28 @@ All surfaces use the displayed skeleton and inverse bind matrices, including rol
 
 The fit brings the three outer toe joints closer to that pivot while keeping the toe tips and metatarsal bases in place. This lengthens the outer metatarsals and shortens the corresponding toe bones in the illustration. The space at the little toe varies most during the heel drop. The fitted proportions are specific to this mannequin.
 
-The fit omits cartilage, sesamoids, separate fibular and subtalar motion, independent tarsal glides, muscles and connective tissues. The heel and talus have distinct shapes and colors but no independent joint here. The model does not solve bone contact. Edited poses beyond the reviewed clips may overlap.
+The fit omits cartilage, sesamoids, separate fibular and subtalar motion, independent tarsal glides, full muscles and most connective tissues. The heel and talus have distinct shapes and colors but no independent joint here. The model does not solve bone contact. Edited poses beyond the reviewed clips may overlap.
+
+### Footprints and limits
+
+The [tissue generator](../viewer/src/ankle-tissues.ts) uses original dimensions and curves fitted to this mannequin. The anatomical references guide the locations and names. No figures, scans or meshes from the papers are included.
+
+| Structure | Displayed attachment and simplification | Reference |
+| --- | --- | --- |
+| Achilles tendon | A single flare covers part of the posterior calcaneal tuberosity. The proximal end fades into a calf continuation carried by the shin. Gastrocnemius and soleus subtendons and the muscle bellies are omitted. | [Ballal et al., cadaveric insertion footprints](https://pubmed.ncbi.nlm.nih.gov/25274919/) |
+| Plantar fascia | Five adjacent strips represent the central aponeurosis. They start at the medial plantar heel and fan under the arch and metatarsal heads. Each ends on a proximal phalanx as a proxy for the connection through the plantar plate. No separate plates, skin slips or lateral band are shown. | [Chen et al., dissection of the five bundles](https://doi.org/10.1371/journal.pone.0084347) and [central band origin](https://pmc.ncbi.nlm.nih.gov/articles/PMC7309290/) |
+| ATFL, CFL, PTFL | From the anterior fibular margin to the lateral talar body near the neck, from near the fibular tip to the lateral calcaneus, and from the inside of the posterior fibular rim toward the posterolateral talus. Each is drawn as a single band. | [Golanó et al., anatomy of the ankle ligaments](https://doi.org/10.1007/s00167-010-1100-x) and [collateral ligament footprints](https://discovery.dundee.ac.uk/en/studentTheses/morphology-of-the-ankle-collateral-ligaments/) |
+| Deltoid | Three representative bands from the medial malleolus. Tibionavicular goes to the medial navicular, tibiocalcaneal to the sustentaculum tali and posterior tibiotalar to the posteromedial talus. The illustration omits other fascicles, the spring ligament and distinctions between deep and superficial posterior fibres. | [MRI anatomy of the ankle ligaments](https://pmc.ncbi.nlm.nih.gov/articles/PMC6319113/) and [medial attachments](https://pmc.ncbi.nlm.nih.gov/articles/PMC3830799/) |
+
+At setup, rays land each attachment rim on triangles of the fitted atlas. The viewer mirrors the points and winding for the left side. Each longitudinal fibre follows quadratic Bézier segments whose controls move with their own bones relative to bind. The tendon follows the heel and shin. The fascia uses the heel, arch and five separate proximal toe transforms. This includes rotation inherited from the shared forefoot pivot without bending the metatarsals. The navicular end follows the arch. The other ligament ends on the foot follow the shared hindfoot.
+
+These are illustrative paths with changing length and thickness. The profile, fine stripes and shading aid identification. The viewer does not calculate tissue strain, slack, force, injury risk or joint stability. A change of shape cannot establish how much a tissue is loaded. No extra motion is added to suggest tension. Edited drafts outside the four reviewed movements can overlap.
 
 ## Source and regeneration
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
-Retain this credit with the adapted meshes and images under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [archive license](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). The code remains MIT licensed.
+Retain this credit with the adapted meshes and images under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [archive license](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). The code, including the original procedural tissue paths and shading, remains MIT licensed.
 
 The [preparation script](../scripts/prepare_ankle.py) uses the [IS-A 4.0 OBJ archive at 99% reduction](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html). Check the element numbers against `isa_element_parts.txt` from the same download page. The ZIP used here has SHA-256 `ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793`. Run from the repository root.
 
@@ -84,17 +115,37 @@ Keep the dynamic chunks beside the viewer entry. Use the exported `AnkleView` an
 ```ts
 await viewer.setAnkleCutaway({ side: "right" });
 await viewer.setAnkleCutaway({ side: "left", focus: "talus" });
+await viewer.setAnkleCutaway({ side: "right", layer: "fascia", focus: "plantarFascia" });
 const angles = viewer.getAnkleAngles();
 const hit = viewer.pickAnkleStructure(clientX, clientY);
 viewer.frameAnkle();
 await viewer.setAnkleCutaway(null);
 ```
 
+Omitting `layer` selects `bones`. Any layer accepts a bone focus. Use tissue IDs with the matching layer.
+
+| Layer | Additional focus IDs |
+| --- | --- |
+| `achilles` | `achilles` |
+| `fascia` | `plantarFascia` selects the five slips together |
+| `lateral` | `atfl`, `cfl`, `ptfl` |
+| `medial` | `tibionavicular`, `tibiocalcaneal`, `posteriorTibiotalar` |
+
 ## Checks and limits
 
 Run `make viewer-test` after building the clips. The [framing tests](../viewer/test/viewer_framing.test.mjs) sample the fitted dome, compare 19 landmarks against their own rig transforms on both sides, check live and baked poses through reverse seeks and exercise independent toe turns. A separate test holds the arch still, turns the forefoot in both directions and checks every metatarsal vertex and the gap at the little toe. It runs even without compiled clips. [Discovery tests](../viewer/test/discovery.test.mjs) check the four entries.
 
-A separate local Blender check used all 24 fps frames plus authored times on both sides in both modes, including both loop endpoints. Across **2,056 poses**, triangle overlap tests found no crossings between distinct bones or between bones and the local skinned shell. Minimum distances from the sampled vertices of the first bone to triangles of its neighbor were as follows.
+The tissue tests check picking, isolation, camera restoration, changing joints, reverse seeks and step opacity. They sample four points on every attachment rim in its bone’s local frame, check for collapsed or flipped cross sections and verify clearance under the metatarsal heads. The baked and live cases use all four clips. The independent toe and shared pivot checks also run without compiled clips.
+
+### Tissue clearance
+
+A local sweep used the built library and Blender 5.3.1 on freshly compiled assets from `ab94655` with the tissue changes. It included every 24 fps frame, authored times and loop endpoints, covering both sides and both modes in all four clips. Across **2,056 poses**, maximum drift from bind and maximum distance to the intended bone surface were each **under 0.001 mm** at the vertices of all **23 attachment rims**. These are numerical fit checks. They do not measure anatomical accuracy.
+
+Triangle tests found **zero unintended crossings** against the 28 bone surfaces, the local skinned shell, other bands or non-adjacent faces of the same band. Only the cap and first strip of faces at each insertion were exempt from overlap checks against their own attachment bone. Tissue vertices stayed at least **7.9 mm above the floor** and **6.4 mm from the step** in the heel drops. These local checks cover sampled poses only.
+
+### Bone fit
+
+The earlier local Blender check of the unchanged bone atlas used all 24 fps frames plus authored times on both sides in both modes, including both loop endpoints. Across **2,056 poses**, triangle overlap tests found no crossings between distinct bones or between bones and the local skinned shell. Minimum distances from the sampled vertices of the first bone to triangles of its neighbor were as follows.
 
 | Pair | Range in mm |
 | --- | --- |
@@ -116,15 +167,20 @@ The lowest bone vertex stayed at least **8.1 mm** above the floor. In both heel 
 
 ## Loading and playback cost
 
-The production app keeps the ankle in one optional chunk, **558.96 kB minified, 206.94 kB gzip**. It contains 13,784 vertices and 27,382 triangles across ten skinned meshes. The library build keeps its own optional chunk at 208.80 kB gzip. No regional chunk loaded during ordinary playback of these clips. Opening the ankle fetched just that region once per fresh page. Switching sides, selecting structures and changing modes reused it.
+The app loads two optional chunks. Ordinary playback fetched neither. **Ankle anatomy** fetched the bones once. The first soft tissue selection fetched one additional chunk. Changing sides, layers, structures or modes reused the downloads.
 
-Local headless Chromium 153 on an Apple M3 Pro with Metal ran the production build at normal speed. Each viewport covered four clips, both sides and both View and Studio. Each run passed at least one loop boundary and advanced a full clip duration after 15 warmup frames. For comparison, each ordinary View clip contributed 100 frame intervals.
-
-| Viewport | Full anatomy loops | Mean frame rate, surface and anatomy | 95th percentile frame interval | First open across four fresh contexts |
+| Optional chunk | App minified | App gzip | Library gzip | Geometry |
 | --- | --- | --- | --- | --- |
-| 1440 × 960 | 16 | 60 fps | 16.7 to 16.8 ms | 83 to 91 ms |
-| 390 × 844 with touch | 16 | 60 fps | 16.7 to 16.8 ms | 64 to 81 ms |
+| Ankle bones | 560.52 kB | 207.40 kB | 209.28 kB | 13,784 vertices, 27,382 triangles |
+| Ankle tissues | 6.51 kB | 3.11 kB | 3.72 kB | 7,504 vertices, 14,960 triangles |
 
-Intervals measure animation callbacks at a 60 Hz refresh limit. First open measures from click to the frame after the controls become available over localhost. These figures describe this Mac at pixel ratio 1. Mobile hardware and network costs remain unmeasured.
+Only the visible layer updates its curves and normals. The step, lighting and other figure parts remain in the scene. Headless Chromium 153 on an Apple M3 Pro with Metal ran the production app at normal speed. Each viewport covered four clips, both sides and both View and Studio, rotating the four tissue layers across runs. Each run advanced a full clip across a loop boundary after 18 warmup frames. Each ordinary View clip contributed 100 intervals for comparison.
 
-The desktop plates show the right side in View. The narrow captures show the right talus at 1.5 s in the pump, the right metatarsals from above at 1.75 s in the wall rock and the left heel at 4.5 s in the straight-knee drop in Studio. After switching joints and closing inspection, the paused stage matched its original pixels and time on all four clips. Blocking the optional download left the ordinary view at the requested time.
+| Viewport | Tissue loops | Mean fps, surface / tissues | Tissue frame interval, 95th percentile | First tissue reveal |
+| --- | --- | --- | --- | --- |
+| 1440 × 960 | 16 | 60 / 60 | 16.7 to 16.8 ms | 56.5 to 59.7 ms |
+| 390 × 844 with touch | 16 | 60 / 60 | 16.7 to 16.8 ms | 42.7 to 52.8 ms |
+
+Intervals measure animation callbacks at a 60 Hz refresh limit and pixel ratio 1. First reveal measures from layer selection to the frame after controls became available over localhost, with the bones already open. The narrow viewport ran on the same Mac. Physical phone GPU and network costs remain unmeasured.
+
+The new plates show the right side in View. Close-up review also covered the approach, return, last 40 ms and loop endpoint, plus the left side in View and Studio. In the bent-knee drop, picking and clearing each of the eight tissues worked by mouse and touch. After visiting the shoulder cuff and lat, returning to the sole and closing the cutaway restored the original paused pixels at 4.5 s. Blocking the tissue download kept the bones visible at 4.5 s in the straight-knee drop.

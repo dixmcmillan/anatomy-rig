@@ -3328,12 +3328,21 @@ body.resizing-sidebar {
 .anatomy-info a { color: #aac1de; font-size: 11px; }
 .anatomy-info a abbr { display: none; }
 /* A second toolbar row would cover the crest in a short Studio canvas. */
-#anatomy-tools :is(#hip-layer, #knee-layer) { display: none; }
+#anatomy-tools :is(#hip-layer, #knee-layer, #ankle-layer) { display: none; }
+.anatomy-bar:has(#ankle-angles:not([hidden])) [data-layer] { padding-inline: 6px; }
+@container (max-width: 860px) {
+  .anatomy-bar:has(#ankle-angles:not([hidden])) .anatomy-layers { display: none; }
+  #anatomy-tools #ankle-layer:not([hidden]) { display: block; }
+}
+@container (min-width: 631px) and (max-width: 860px) {
+  /* Wrap the note before truncating a selected ligament's name. */
+  #ankle-layer:not([hidden]), #ankle-layer:not([hidden]) ~ #anatomy-part { flex-shrink: 0; }
+}
 @container (max-width: 630px) {
   .anatomy-bar:has(:is(#hip-angles, #knee-angles):not([hidden])) .anatomy-layers { display: none; }
-  #anatomy-tools :is(#hip-layer, #knee-layer):not([hidden]) { display: block; }
-  .anatomy-info:has(:is(#hip-layer, #knee-layer):not([hidden])) { flex-wrap: wrap; gap: 2px 5px; }
-  .anatomy-info:has(:is(#hip-layer, #knee-layer):not([hidden])) #anatomy-note { order: 1; width: 100%; max-width: none; }
+  #anatomy-tools :is(#hip-layer, #knee-layer, #ankle-layer):not([hidden]) { display: block; }
+  .anatomy-info:has(:is(#hip-layer, #knee-layer, #ankle-layer):not([hidden])) { flex-wrap: wrap; gap: 2px 5px; }
+  .anatomy-info:has(:is(#hip-layer, #knee-layer, #ankle-layer):not([hidden])) #anatomy-note { order: 1; width: 100%; max-width: none; }
 }
 @container (max-width: 590px) {
   #anatomy-entry:not([hidden]), .anatomy-bar, .anatomy-info {
@@ -3358,10 +3367,10 @@ body.resizing-sidebar {
   .anatomy-bar button, #anatomy-tools select { padding-inline: 4px; }
   .anatomy-bar:has(:is(#knee-angles, #ankle-angles):not([hidden])) #anatomy-side { width: 97px; }
   :is(#knee-angles, #ankle-angles):not([hidden]) { gap: 2px 4px; }
-  .anatomy-info:has(:is(#hip-layer, #knee-layer):not([hidden])) a span { display: none; }
-  .anatomy-info:has(:is(#hip-layer, #knee-layer):not([hidden])) a abbr { display: inline; }
-  .anatomy-info:has(:is(#hip-layer, #knee-layer):not([hidden])) { padding-right: 5px; }
-  #anatomy-tools :is(#hip-layer, #knee-layer), #anatomy-tools :is(#hip-layer, #knee-layer):not([hidden]) ~ #anatomy-part { font-size: 11px; }
+  .anatomy-info:has(:is(#hip-layer, #knee-layer, #ankle-layer):not([hidden])) a span { display: none; }
+  .anatomy-info:has(:is(#hip-layer, #knee-layer, #ankle-layer):not([hidden])) a abbr { display: inline; }
+  .anatomy-info:has(:is(#hip-layer, #knee-layer, #ankle-layer):not([hidden])) { padding-right: 5px; }
+  #anatomy-tools :is(#hip-layer, #knee-layer, #ankle-layer), #anatomy-tools :is(#hip-layer, #knee-layer, #ankle-layer):not([hidden]) ~ #anatomy-part { font-size: 11px; }
 }
 /* Preserve the playhead and leave room for the model on short phones. */
 @media (max-height: 760px) and (max-width: 600px) {

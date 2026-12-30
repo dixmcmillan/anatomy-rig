@@ -296,6 +296,7 @@ export class MovementViewer {
   private showHip = { value: false };
   private showLat = { value: false };
   private cutawayCamera: ReturnType<MovementViewer["getCameraView"]> | null = null;
+  private cutawayMaxPolarAngle = Math.PI * 0.49;
   private cutawayMinDistance = DEFAULT_MIN_DISTANCE;
   private cutawayTarget: THREE.Vector3 | null = null;
   private figureBuild?: FigureBuild;
@@ -1547,6 +1548,21 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       group.visible = this.props?.apparatus[i]?.visible ?? true;
     });
     this.apparatusGroup.visible = this.showProps && list.length > 0;
+    this.updateStepOpacity();
+  }
+
+  private updateStepOpacity(): void {
+    if (!this.currentMotion?.id.endsWith("-heel-drop-off-a-step")) return;
+    const sole = this.cutaway?.region === "ankle" && this.cutaway.layer === "fascia";
+    const index = this.currentMotion.apparatus?.findIndex(item => item.kind === "box" && item.id === "step");
+    const step = this.apparatusGroup.children[index ?? -1];
+    step?.traverse(mesh => {
+      if (!(mesh instanceof THREE.Mesh) || mesh.material.transparent === sole) return;
+      mesh.material.transparent = sole;
+      mesh.material.depthWrite = !sole;
+      mesh.material.opacity = sole ? 0.13 : 1;
+      mesh.material.needsUpdate = true;
+    });
   }
 
   private createDumbbellMesh(): THREE.Group {
@@ -2802,16 +2818,23 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public async setAnkleCutaway(view: AnkleView | null): Promise<void> {
     const request = ++this.cutawayRequest;
     if (!view) return this.closeCutaway();
-    const { AnkleCutaway } = await import("./ankle.js");
+    const [{ AnkleCutaway }, tissues] = await Promise.all([
+      import("./ankle.js"),
+      view.layer && view.layer !== "bones" ? import("./ankle-tissues.js") : undefined,
+    ]);
     if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
     if (this.cutaway?.region === "ankle" && this.cutaway.side === view.side) {
-      this.cutaway.show(view);
+      const previous = this.cutaway.layer;
+      this.cutaway.show(view, tissues?.AnkleTissues);
+      if (previous !== this.cutaway.layer) this.frameCutaway();
     } else {
       const next = new AnkleCutaway(this.currentRoot, view.side);
-      next.show(view);
+      next.show(view, tissues?.AnkleTissues);
       this.openCutaway(next);
     }
-    this.cutawayFocus.value = !!view.focus;
+    // The folded lining behind the trailing heel would mask the tendon.
+    this.cutawayFocus.value = !!view.focus || view.layer === "lateral" ||
+      (view.layer === "achilles" && view.side === "left" && this.currentMotion?.id === "knee-to-wall-ankle-rock");
     this.updateBodyShell();
   }
 
@@ -2820,6 +2843,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (!this.cutaway) {
       this.cutawayCamera = this.getCameraView();
       this.cutawayMinDistance = this.controls.minDistance;
+      this.cutawayMaxPolarAngle = this.controls.maxPolarAngle;
     }
     this.cutaway?.dispose();
     this.cutaway = next;
@@ -2833,6 +2857,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.cutaway = null;
     this.cutawayTarget = null;
     this.controls.minDistance = this.cutawayMinDistance;
+    this.controls.maxPolarAngle = this.cutawayMaxPolarAngle;
     if (this.cutawayCamera) this.restoreCameraView(this.cutawayCamera);
     this.cutawayCamera = null;
     this.cutawayFocus.value = false;
@@ -2841,6 +2866,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private updateBodyShell(): void {
     this.showAnkle.value = this.cutaway?.region === "ankle";
+    // Looking up through the step should still show its edge. Leave the
+    // user's prop visibility choice intact, including across draft reloads.
+    this.updateStepOpacity();
     this.showKnee.value = this.cutaway?.region === "knee";
     this.showHip.value = this.cutaway?.region === "hip";
     this.showLat.value = this.cutaway?.region === "shoulder" && this.cutaway.latVisible;
@@ -2856,7 +2884,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private cutawayDistance(): number {
-    if (this.cutaway?.region === "ankle") return Math.max(0.44, 0.49 / this.camera.aspect);
+    if (this.cutaway?.region === "ankle") return this.cutaway.distance(this.camera.aspect);
     if (this.cutaway?.region === "knee") return Math.max(0.345, 0.30 / this.camera.aspect);
     if (this.cutaway?.region === "hip") return Math.max(0.66, 0.52 / this.camera.aspect);
     return Math.max(this.cutaway?.latVisible ? 1.23 : 0.72, 0.55 / this.camera.aspect);
@@ -2906,7 +2934,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.flushOrbitDamping();
     this.activePreset = null;
     this.targetCamPos = this.targetLookAt = null;
-    this.controls.minDistance = 0.22;
+    this.controls.maxPolarAngle = this.cutaway.region === "ankle" && this.cutaway.layer === "fascia"
+      ? Math.PI : this.cutawayMaxPolarAngle;
+    this.controls.minDistance = this.cutaway.region === "ankle" && this.cutaway.layer !== "bones" ? 0.12 : 0.22;
     this.cutawayTarget = this.cutaway.center.clone();
     this.controls.target.copy(this.cutawayTarget);
     this.camera.position.copy(this.cutaway.viewDirection(this.currentMotion?.id)).multiplyScalar(this.cutawayDistance()).add(this.cutawayTarget);
