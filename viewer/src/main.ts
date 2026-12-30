@@ -1102,7 +1102,7 @@ async function init(): Promise<void> {
         figure.open();
         break;
       case "anatomy": void anatomy.show("shoulder"); break;
-      case "hip": void anatomy.show("hip"); break;
+      case "hip": case "knee": void anatomy.show(feature); break;
       case "guides": guides.show(); break;
       case "learn": learn.open(); break;
       case "pair":

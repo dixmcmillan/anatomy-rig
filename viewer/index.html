@@ -241,8 +241,9 @@
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M2 8 12 3l10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
                 </svg>
-                <button id="open-hip" type="button" aria-controls="anatomy-tools" hidden>Hip anatomy</button>
-                <button id="open-shoulder" type="button" aria-controls="anatomy-tools">Shoulder anatomy</button>
+                <button id="open-knee" type="button" aria-controls="anatomy-tools" hidden>Knee anatomy</button>
+                <button id="open-hip" type="button" aria-controls="anatomy-tools" hidden>Hip<span> anatomy</span></button>
+                <button id="open-shoulder" type="button" aria-controls="anatomy-tools">Shoulder<span> anatomy</span></button>
               </div>
               <button id="open-guides" type="button" class="btn" aria-controls="guide-tools" hidden>
                 <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
@@ -283,6 +284,11 @@
                 <div id="hip-angles" hidden>
                   <span title="Pelvis relative to upright">Pelvis tilt <b></b></span>
                   <span title="Thigh direction relative to the pelvis">Thigh to pelvis <b></b></span>
+                </div>
+                <div id="knee-angles" hidden>
+                  <span title="Angle between thigh and shin">Bend <b></b></span>
+                  <span title="Thigh from vertical">Thigh <b></b></span>
+                  <span title="Shin from vertical">Shin <b></b></span>
                 </div>
                 <div class="anatomy-layers">
                   <button type="button" data-layer="bones" aria-pressed="true">Bones</button>

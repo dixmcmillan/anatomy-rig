@@ -23,10 +23,13 @@ const ids = result => result.results.map(row => row.entry.motion.id);
 
 test("movement options distinguish supported builds, teaching text and the shared cutaway", () => {
   const options = id => entries.find(e => e.motion.id === id).features;
-  assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["waist", "legs", "guides", "anatomy", "hip", "learn", "pair"]));
+  assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["waist", "legs", "guides", "anatomy", "hip", "knee", "learn", "pair"]));
   assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["waist", "guides", "anatomy", "learn"]));
   assert.deepEqual(options("a-skip"), ["anatomy"]);
   assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car"]);
+  assert.deepEqual(ids(find("", { feature: "knee" })).sort(), [
+    "bodyweight-squat", "forward-step-down", "long-arc-knee-extension",
+  ]);
   const guided = ids(find("", { feature: "guides" }));
   for (const id of ["scapular-pull-up", "pull-up", "single-arm-dumbbell-row",
     "bench-sit-to-stand", "half-kneel-to-stand", "single-leg-romanian-deadlift"]) {

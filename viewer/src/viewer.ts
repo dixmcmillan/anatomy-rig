@@ -1,6 +1,7 @@
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
 import { buildControl, buildsFor, type FigureBuild } from "./figure-build.js";
+import type { KneeCutaway, KneeStructure, KneeView } from "./knee.js";
 import type { HipCutaway, HipStructure, HipView } from "./hip.js";
 import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
 import { ComparisonLines, MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
@@ -282,13 +283,14 @@ export class MovementViewer {
     timeAt: (time: number) => number;
     lines?: [ComparisonLines, ComparisonLines];
   } | null = null;
-  private cutaway: ShoulderCutaway | HipCutaway | null = null;
+  private cutaway: ShoulderCutaway | HipCutaway | KneeCutaway | null = null;
   private guides: MotionGuides | null = null;
   private guideLayers: MotionGuideLayers | null = null;
   private readonly guidePoint = { value: new THREE.Vector3() };
   private cutawayRequest = 0;
   private cutawaySide = { value: 0 };
   private cutawayFocus = { value: false };
+  private showKnee = { value: false };
   private showHip = { value: false };
   private showLat = { value: false };
   private cutawayCamera: ReturnType<MovementViewer["getCameraView"]> | null = null;
@@ -722,6 +724,7 @@ export class MovementViewer {
       shader.uniforms.uShirt = this.surface.shirt;
       shader.uniforms.uCutawaySide = this.cutawaySide;
       shader.uniforms.uCutawayFocus = this.cutawayFocus;
+      shader.uniforms.uShowKnee = this.showKnee;
       shader.uniforms.uShowHip = this.showHip;
       shader.uniforms.uShowLat = this.showLat;
       shader.uniforms.uGuidePoint = this.guidePoint;
@@ -745,6 +748,7 @@ export class MovementViewer {
 uniform float uCutawaySide;
 uniform bool uCutawayFocus;
 uniform bool uShowHip;
+uniform bool uShowKnee;
 uniform bool uShowLat;
 uniform vec3 uGuidePoint;
 uniform sampler2D uMuscleMask;
@@ -831,7 +835,9 @@ if (uCutawaySide != 0.0) {
   float x = vRestPos.x * uCutawaySide;
   vec2 p = vec2(x, vRestPos.y);
   float window;
-  if (uShowHip) {
+  if (uShowKnee) {
+    window = smoothstep(0.012, 0.048, x) * (1.0 - smoothstep(0.086, 0.162, abs(p.y - 0.474)));
+  } else if (uShowHip) {
     float basin = length((p - vec2(0.061, 0.945)) / vec2(0.181, 0.187));
     float thigh = length((p - vec2(0.105, 0.843)) / vec2(0.115, 0.192));
     window = (1.0 - smoothstep(0.67, 1.0, min(basin, thigh))) * (1.0 - smoothstep(0.181, 0.211, x));
@@ -853,9 +859,11 @@ if (uCutawaySide != 0.0) {
     float fold = (1.0 - smoothstep(0.012, 0.044, abs(x))) * smoothstep(0.82, 0.89, p.y)
                * (1.0 - smoothstep(-0.065, -0.012, vRestPos.z));
     float lining = uShowHip ? 1.0 - fold : 1.0 - smoothstep(0.14, 0.18, x);
+    // At deep bends the inner face of the crease can fold across the shaft.
+    if (uShowKnee) lining = 1.0 - window * smoothstep(0.124, 0.145, x);
     diffuseColor.a = (uCutawayFocus ? 0.2 : 1.0) * lining;
   #else
-    diffuseColor.a *= 1.0 - window * (0.93 - (uShowHip ? 0.12 : 0.26) * rim);
+    diffuseColor.a *= 1.0 - window * (0.93 - (uShowHip || uShowKnee ? 0.12 : 0.26) * rim);
   #endif
 } else {
   // Preserve the surface around the live landmark as the rest fades away.
@@ -2761,7 +2769,24 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.updateBodyShell();
   }
 
-  private openCutaway(next: HipCutaway | ShoulderCutaway): void {
+  /** Follow the selected knee without changing the playhead or playback state. */
+  public async setKneeCutaway(view: KneeView | null): Promise<void> {
+    const request = ++this.cutawayRequest;
+    if (!view) return this.closeCutaway();
+    const { KneeCutaway } = await import("./knee.js");
+    if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
+    if (this.cutaway?.region === "knee" && this.cutaway.side === view.side) {
+      this.cutaway.show(view);
+    } else {
+      const next = new KneeCutaway(this.currentRoot, view.side);
+      next.show(view);
+      this.openCutaway(next);
+    }
+    this.cutawayFocus.value = !!view.focus;
+    this.updateBodyShell();
+  }
+
+  private openCutaway(next: HipCutaway | KneeCutaway | ShoulderCutaway): void {
     this.setFigureBuild("original");
     if (!this.cutaway) {
       this.cutawayCamera = this.getCameraView();
@@ -2786,6 +2811,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateBodyShell(): void {
+    this.showKnee.value = this.cutaway?.region === "knee";
     this.showHip.value = this.cutaway?.region === "hip";
     this.showLat.value = this.cutaway?.region === "shoulder" && this.cutaway.latVisible;
     this.cutawaySide.value = this.cutaway?.sign ?? 0;
@@ -2800,6 +2826,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private cutawayDistance(): number {
+    if (this.cutaway?.region === "knee") return Math.max(0.345, 0.30 / this.camera.aspect);
     if (this.cutaway?.region === "hip") return Math.max(0.66, 0.52 / this.camera.aspect);
     return Math.max(this.cutaway?.latVisible ? 1.23 : 0.72, 0.55 / this.camera.aspect);
   }
@@ -2807,6 +2834,20 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   /** Return to a close posterior oblique view after orbiting or choosing a preset. */
   public frameShoulder(): void {
     if (this.cutaway?.region === "shoulder") this.frameCutaway();
+  }
+
+  public frameKnee(): void {
+    if (this.cutaway?.region === "knee") this.frameCutaway();
+  }
+
+  public pickKneeStructure(clientX: number, clientY: number): KneeStructure | null {
+    const ray = this.pickRay(clientX, clientY);
+    return ray && this.cutaway?.region === "knee" ? this.cutaway.pick(ray) : null;
+  }
+
+  /** Unsigned bend and inclinations from vertical, in degrees. */
+  public getKneeAngles() {
+    return this.cutaway?.region === "knee" ? this.cutaway.angles() : null;
   }
 
   public frameHip(): void {
