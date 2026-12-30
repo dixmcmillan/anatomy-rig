@@ -66,6 +66,14 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with your head level. Look straight ahead.",
+    "watch_for": [
+      "Your chin slides back before you look up.",
+      "You look straight ahead again before letting your chin come forward."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -100,7 +108,7 @@
     {
       "t": 1.5,
       "label": "Look up",
-      "cue": "Raise the gaze only as far as feels comfortable.",
+      "cue": "Look up within a comfortable range.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -133,8 +141,8 @@
     },
     {
       "t": 3.0,
-      "label": "Level",
-      "cue": "Lower the gaze with the chin still tucked.",
+      "label": "Look ahead",
+      "cue": "Lower your gaze. Stay tucked.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -199,8 +207,8 @@
     },
     {
       "t": 6.0,
-      "label": "Reset",
-      "cue": "Sit tall with the head level.",
+      "label": "Retract",
+      "cue": "Draw the chin straight back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

@@ -52,11 +52,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your upper back against a wall. Relax your shoulders and look straight ahead.",
+    "watch_for": [
+      "Your eyes stay level as your head slides back.",
+      "Your upper back stays against the wall as your head moves forward again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Draw back",
-      "cue": "Slide the head straight back with the eyes level.",
+      "cue": "Slide your head back, eyes level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -82,7 +90,7 @@
     {
       "t": 1.75,
       "label": "Hold",
-      "cue": "Let the back of the head rest lightly on the wall.",
+      "cue": "Rest lightly against the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -106,7 +114,7 @@
     {
       "t": 3.25,
       "label": "Release",
-      "cue": "Ease the head forward while the upper back stays in place.",
+      "cue": "Ease your head forward without leaning.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -131,8 +139,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Keep the shoulders relaxed against the wall.",
+      "label": "Draw back",
+      "cue": "Slide your head back, eyes level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -149,6 +157,8 @@
       "active_muscles": {
         "primary": [],
         "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
           "erector_spinae"
         ]
       }

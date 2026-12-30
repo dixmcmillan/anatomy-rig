@@ -35,11 +35,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both knees bent. Rest your head and shoulders on the floor.",
+    "watch_for": [
+      "Your head lifts slightly while your shoulders stay down.",
+      "Your head settles back onto the floor as the tuck eases."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Nod and lift",
-      "cue": "Tuck the chin slightly and float the head just above the floor.",
+      "cue": "Tuck your chin and lift your head slightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -75,7 +83,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the shoulders heavy and the chin gently tucked.",
+      "cue": "Keep your chin tucked and your shoulders heavy.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -112,7 +120,7 @@
     {
       "t": 4,
       "label": "Return",
-      "cue": "Lower the head before releasing the nod.",
+      "cue": "Lower your head as the tuck eases.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -148,8 +156,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Rest the head and bend both knees.",
+      "label": "Nod and lift",
+      "cue": "Tuck your chin and lift your head slightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

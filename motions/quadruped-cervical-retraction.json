@@ -40,11 +40,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on your hands and knees. Look down at the floor.",
+    "watch_for": [
+      "Your head draws back in line with your upper spine.",
+      "You keep looking down as you release."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Retract",
-      "cue": "Draw the head back in line with the upper spine without looking ahead.",
+      "cue": "Draw your head back. Keep looking down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -145,8 +153,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Start on all fours with the gaze down.",
+      "label": "Retract",
+      "cue": "Draw your head back. Keep looking down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
