@@ -41,9 +41,9 @@
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
         "neck_flexion": -24,
-        "hip_flexion_L": 94,
+        "hip_flexion_L": 96,
         "hip_flexion_R": 94,
-        "knee_flexion_L": 109,
+        "knee_flexion_L": 111,
         "knee_flexion_R": 109,
         "ankle_dorsiflexion_L": -35,
         "ankle_dorsiflexion_R": -35,
@@ -55,7 +55,13 @@
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 99,
-        "hand_grip_R": 82
+        "hand_grip_R": 82,
+        "palm_pinky_adduction_R": 10,
+        "palm_pinky_cup_L": 14.75,
+        "hand_grip_L": -5.9,
+        "pinky_mcp_flexion_L": -28,
+        "pinky_pip_flexion_L": -10,
+        "pinky_dip_flexion_L": -8
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -86,7 +92,13 @@
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 103,
-        "hand_grip_R": 82
+        "hand_grip_R": 82,
+        "palm_pinky_adduction_R": 10,
+        "palm_pinky_cup_L": 14.75,
+        "hand_grip_L": -5.9,
+        "pinky_mcp_flexion_L": -28,
+        "pinky_pip_flexion_L": -10,
+        "pinky_dip_flexion_L": -8
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -119,7 +131,13 @@
         "shoulder_abduction_R": 3,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 6,
-        "hand_grip_R": 80
+        "hand_grip_R": 80,
+        "palm_pinky_adduction_R": 10,
+        "palm_pinky_cup_L": 14.75,
+        "hand_grip_L": -5.9,
+        "pinky_mcp_flexion_L": -28,
+        "pinky_pip_flexion_L": -10,
+        "pinky_dip_flexion_L": -8
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -151,7 +169,13 @@
         "shoulder_abduction_R": 3,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 6,
-        "hand_grip_R": 80
+        "hand_grip_R": 80,
+        "palm_pinky_adduction_R": 10,
+        "palm_pinky_cup_L": 14.75,
+        "hand_grip_L": -5.9,
+        "pinky_mcp_flexion_L": -28,
+        "pinky_pip_flexion_L": -10,
+        "pinky_dip_flexion_L": -8
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -183,7 +207,13 @@
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 103,
-        "hand_grip_R": 82
+        "hand_grip_R": 82,
+        "palm_pinky_adduction_R": 10,
+        "palm_pinky_cup_L": 14.75,
+        "hand_grip_L": -5.9,
+        "pinky_mcp_flexion_L": -28,
+        "pinky_pip_flexion_L": -10,
+        "pinky_dip_flexion_L": -8
       },
       "active_muscles": {
         "primary": ["abdominals"],
@@ -201,9 +231,9 @@
         "lumbar_flexion": 4,
         "thoracic_flexion": 4,
         "neck_flexion": -24,
-        "hip_flexion_L": 94,
+        "hip_flexion_L": 96,
         "hip_flexion_R": 94,
-        "knee_flexion_L": 109,
+        "knee_flexion_L": 111,
         "knee_flexion_R": 109,
         "ankle_dorsiflexion_L": -35,
         "ankle_dorsiflexion_R": -35,
@@ -215,7 +245,13 @@
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 99,
-        "hand_grip_R": 82
+        "hand_grip_R": 82,
+        "palm_pinky_adduction_R": 10,
+        "palm_pinky_cup_L": 14.75,
+        "hand_grip_L": -5.9,
+        "pinky_mcp_flexion_L": -28,
+        "pinky_pip_flexion_L": -10,
+        "pinky_dip_flexion_L": -8
       },
       "active_muscles": {
         "primary": ["abdominals"],
