@@ -839,6 +839,134 @@ test("ankle isolation follows the picked heel and independent toe and foot turns
   assert.ok(cameraState(viewer).every((v, i) => Math.abs(v - before[i]) < 1e-8));
 });
 
+// Sample attachment rims in each owner's bind frame. The proximal
+// Achilles continues into the calf, so only its heel end touches bone.
+function ankleAttachments(ankle, rig) {
+  const attachments = {
+    achilles: [["calcaneus", "hindfoot"], [null, "shin"]],
+    atfl: [["fibula", "shin"], ["talus", "hindfoot"]],
+    cfl: [["fibula", "shin"], ["calcaneus", "hindfoot"]],
+    ptfl: [["fibula", "shin"], ["talus", "hindfoot"]],
+    tibionavicular: [["tibia", "shin"], ["navicular", "midfoot"]],
+    tibiocalcaneal: [["tibia", "shin"], ["calcaneus", "hindfoot"]],
+    posteriorTibiotalar: [["tibia", "shin"], ["talus", "hindfoot"]],
+  };
+  const bands = ankle.tissues.children.filter(m => m.visible);
+  const suffix = ankle.sign > 0 ? "_L" : "_R";
+  const samples = bands.flatMap(({ name, geometry, rows, sides }, i) => {
+    const ends = attachments[name] ?? [["calcaneus", "hindfoot"], [i ? "toes" : "hallux", "toe_" + (i + 1) + "_01"]];
+    return ends.map(([part, owner], end) => {
+      const joint = rig.bones.indexOf(rig.getBoneByName(owner + suffix));
+      const local = () => {
+        const inverse = rig.bones[joint].matrixWorld.clone().multiply(rig.boneInverses[joint]).invert();
+        return [0, 1, 2, 3].map(j => new THREE.Vector3()
+          .fromBufferAttribute(geometry.attributes.position, sides * (end * rows + j / 4)).applyMatrix4(inverse));
+      };
+      const rest = local();
+      if (part) for (const p of rest) {
+        assert.ok(distanceToSurface(p, ankle.getObjectByName(part)) < 1e-6, name + " misses " + part);
+      }
+      return () => local().forEach((p, j) => assert.ok(p.distanceTo(rest[j]) < 1e-6, name + " left " + owner));
+    });
+  });
+  return () => samples.forEach(check => check());
+}
+
+test("ankle layers isolate visible structures and restore the surface orbit after looking under the foot", async () => {
+  const viewer = await shoulderViewer();
+  viewer.controls.maxPolarAngle = 1.53;
+  viewer.seek(0.75);
+  viewer.restoreCameraView({ preset: null, position: [-1, 1, 2], target: [0, 0.8, 0] });
+  const before = cameraState(viewer);
+  for (const side of ["right", "left"]) {
+    await viewer.setAnkleCutaway({ side });
+    const ankle = viewer.cutaway;
+    assert.equal(ankle.tissues, undefined);
+    for (const [layer, names] of Object.entries({
+      achilles: ["achilles"], lateral: ["atfl", "cfl", "ptfl"],
+      medial: ["tibionavicular", "tibiocalcaneal", "posteriorTibiotalar"], fascia: Array(5).fill("plantarFascia"),
+    })) {
+      await viewer.setAnkleCutaway({ side, layer });
+      const orbit = cameraState(viewer);
+      const bands = ankle.tissues.children.filter(m => m.visible);
+      assert.deepEqual(bands.map(m => m.name), names);
+      for (const mesh of bands) {
+        const { rows, sides, geometry } = mesh;
+        const target = new THREE.Vector3().fromBufferAttribute(geometry.attributes.position, rows / 2 * sides)
+          .lerp(new THREE.Vector3().fromBufferAttribute(geometry.attributes.position, (rows / 2 + 0.5) * sides), 0.5);
+        const ray = new THREE.Raycaster(viewer.camera.position, target.sub(viewer.camera.position).normalize());
+        assert.equal(ankle.pick(ray), mesh.name);
+        await viewer.setAnkleCutaway({ side, layer, focus: mesh.name });
+        assert.equal(ankle.pick(ray), mesh.name);
+        assert.ok(bands.every(m => m.material.depthWrite === (m.name === mesh.name)));
+        assert.ok(!ankle.getObjectByName("calcaneus").material.depthWrite);
+        await viewer.setAnkleCutaway({ side, layer });
+        assert.deepEqual(cameraState(viewer), orbit);
+      }
+    }
+    assert.ok(viewer.camera.position.y < viewer.controls.target.y);
+    await viewer.setAnkleCutaway({ side });
+    assert.ok(!ankle.tissues.visible && ankle.getObjectByName("calcaneus").material.depthWrite);
+    assert.equal(viewer.controls.maxPolarAngle, 1.53);
+  }
+  await viewer.setAnkleCutaway({ side: "left", layer: "fascia" });
+  await viewer.setKneeCutaway({ side: "right", layer: "inside" });
+  assert.equal(viewer.controls.maxPolarAngle, 1.53);
+  assert.ok(viewer.cutaway.getObjectByName("acl").visible);
+  const pending = viewer.setAnkleCutaway({ side: "right", layer: "achilles" });
+  await viewer.setKneeCutaway(null);
+  await pending;
+  assert.ok(!viewer.cutaway && viewer.action.paused && viewer.action.time === 0.75);
+  assert.ok(cameraState(viewer).every((v, i) => Math.abs(v - before[i]) < 1e-8));
+});
+
+test("ankle fibres keep moving footprints, open sections and space under the metatarsal heads", async () => {
+  const viewer = await shoulderViewer();
+  const rig = viewer.currentRoot.skeleton;
+  // Recreate the rig's shared heel and ball pivots in the unbaked fixture.
+  const heel = rig.getBoneByName("hindfoot_R"), arch = rig.getBoneByName("midfoot_R");
+  const ball = rig.getBoneByName("forefoot_R");
+  heel.attach(arch);
+  arch.attach(ball);
+  for (let i = 1; i <= 5; i++) ball.attach(rig.getBoneByName("toe_" + i + "_01_R"));
+  for (const layer of ["achilles", "lateral", "medial", "fascia"]) {
+    await viewer.setAnkleCutaway({ side: "right", layer });
+    const ankle = viewer.cutaway;
+    const check = ankleAttachments(ankle, rig);
+    const signs = new Map();
+    for (const [flexion, roll] of [[0, 0], [-48, 0], [-13, 26.84], [37, -6], [9, 0]]) {
+      heel.rotation.x = THREE.MathUtils.degToRad(-flexion);
+      ball.rotation.x = THREE.MathUtils.degToRad(-roll);
+      ankle.update();
+      check();
+      for (const mesh of ankle.tissues.children.filter(m => m.visible)) {
+        const { sides, rows, geometry, name } = mesh;
+        const point = (i, j) => new THREE.Vector3().fromBufferAttribute(geometry.attributes.position, i * sides + j);
+        const center = i => point(i, 0).lerp(point(i, sides / 2), 0.5);
+        for (let i = 1; i < rows; i++) {
+          const along = center(i + 1).sub(center(i - 1)).normalize();
+          const width = point(i, 0).sub(point(i, sides / 2));
+          const depth = point(i, sides / 4).sub(point(i, sides * 3 / 4));
+          const area = width.cross(depth).dot(along);
+          if (!signs.has(mesh)) signs.set(mesh, Math.sign(area));
+          assert.ok(area * signs.get(mesh) > 1e-6, name + " folded at " + flexion + "° row " + i);
+        }
+        if (layer === "fascia") {
+          const inverse = arch.matrixWorld.clone().multiply(rig.boneInverses[rig.bones.indexOf(arch)]).invert();
+          const underBall = center(rows - 10).applyMatrix4(inverse);
+          assert.ok(underBall.y < 0.013 && underBall.y > 0.006);
+          assert.ok(distanceToSurface(underBall, ankle.getObjectByName("metatarsals")) > 0.002);
+        }
+      }
+    }
+    if (layer === "fascia") {
+      rig.getBoneByName("toe_1_01_R").rotation.x = -0.15;
+      ankle.update();
+      check();
+    }
+  }
+});
+
 for (const [id, end, flexion, inclination] of [
   ["ankle-pump", 1.5, 17, 35], ["knee-to-wall-ankle-rock", 1.75, 28, 28],
   ["straight-knee-heel-drop-off-a-step", 4.5, 26, 9], ["bent-knee-heel-drop-off-a-step", 4.5, 37, 20],
@@ -883,6 +1011,18 @@ for (const [id, end, flexion, inclination] of [
             assert.equal(Math.round(a.flexion), flexion);
             assert.equal(Math.round(a.shin), inclination);
             if (id === "knee-to-wall-ankle-rock") assert.ok(Math.abs(a.pitch) < 0.01);
+          }
+        }
+        for (const layer of ["achilles", "lateral", "medial", "fascia"]) {
+          await viewer.setAnkleCutaway({ side, layer });
+          const check = ankleAttachments(viewer.cutaway, rig);
+          for (const time of [end, end / 2, 0]) {
+            viewer.seek(time);
+            check();
+          }
+          if (id.endsWith("-heel-drop-off-a-step")) {
+            const step = viewer.apparatusGroup.children[0].children[0];
+            assert.equal(step.material.transparent, layer === "fascia");
           }
         }
       }

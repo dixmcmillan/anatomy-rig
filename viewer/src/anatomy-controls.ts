@@ -46,9 +46,37 @@ const ankle = {
   metatarsals: ["Metatarsals", "Five long bones fan toward the toes. Their rounded ends form the ball of the foot."],
   hallux: ["Big toe", "The big toe has two bones. Follow the first metatarsal to find their base."],
   toes: ["Lesser toes", "Each smaller toe has three bones. The two farthest from the ankle move together here."],
-} satisfies Record<AnkleStructure, string[]>;
+};
+const tendon = {
+  achilles: ["Achilles tendon", "The calf tendon spreads across the back of the heel. Watch the gold bone carry its lower end."],
+};
+const fascia = {
+  plantarFascia: ["Plantar fascia", "Five slips wrap under the ball of the foot to the toe bases. Watch them turn with the toes."],
+};
+const lateral = {
+  atfl: ["ATFL", "Anterior talofibular ligament. From the front of the outer ankle bump to the side of the talus."],
+  cfl: ["CFL", "Calcaneofibular ligament. Follow the lower tip of the fibula down to the outer heel."],
+  ptfl: ["PTFL", "Posterior talofibular ligament. Look behind the fibula to see where it meets the back of the talus."],
+};
+const medial = {
+  tibionavicular: ["Tibionavicular", "This front band of the deltoid reaches from the inner shin to the navicular above the arch."],
+  tibiocalcaneal: ["Tibiocalcaneal", "Follow this band from the inner ankle bump to the shelf on the heel bone beneath the talus."],
+  posteriorTibiotalar: ["Posterior tibiotalar", "This rear band of the deltoid runs from the inner shin to the back of the talus."],
+};
+const ankleLayers = {
+  bones: ankle, achilles: { ...tendon, ...ankle }, fascia: { ...fascia, ...ankle },
+  lateral: { ...lateral, ...ankle }, medial: { ...medial, ...ankle },
+} satisfies Record<NonNullable<AnkleView["layer"]>, Partial<Record<AnkleStructure, string[]>>>;
 
-function ankleNote(id: string | undefined, side: AnkleView["side"]) {
+function ankleNote(id: string | undefined, side: AnkleView["side"], layer: AnkleView["layer"]) {
+  if (id?.endsWith("-heel-drop-off-a-step")) {
+    if (layer === "achilles") return "Watch the heel carry the tendon’s lower end below the step and back up.";
+    if (layer === "fascia") return "Watch the five green slips turn under the ball of the foot as the heel rises.";
+  }
+  if (layer === "achilles") return "Follow the pale tendon down the calf. Where does it meet the gold heel?";
+  if (layer === "fascia") return "Look up under the arch. Follow the green fan from the heel to all five toe bases.";
+  if (layer === "lateral") return "From the outer ankle, follow gold and pink to the talus. The green band reaches the heel.";
+  if (layer === "medial") return "Three bands of the deltoid fan out from the inner shin. Which one reaches the arch?";
   if (id === "ankle-pump") return side === "right"
     ? "The shin holds still. The foot points away (−) then lifts toward the shin (+)."
     : "This foot rests on the floor. Switch to the right ankle to watch the pump.";
@@ -117,6 +145,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   const frame = document.getElementById("frame-anatomy")!;
   const side = document.querySelector<HTMLSelectElement>("#anatomy-side")!;
   const hipSelect = document.querySelector<HTMLSelectElement>("#hip-layer")!;
+  const ankleSelect = document.querySelector<HTMLSelectElement>("#ankle-layer")!;
   const kneeSelect = document.querySelector<HTMLSelectElement>("#knee-layer")!;
   const part = document.querySelector<HTMLSelectElement>("#anatomy-part")!;
   const note = document.getElementById("anatomy-note")!;
@@ -130,6 +159,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   const layers = tools.querySelectorAll<HTMLButtonElement>("[data-layer]");
   let shoulderLayer: ShoulderView["layer"] = "bones";
   let hipLayer: NonNullable<HipView["layer"]> = "bones";
+  let ankleLayer: NonNullable<AnkleView["layer"]> = "bones";
   let kneeLayer: NonNullable<KneeView["layer"]> = "bones";
   let showLat = false;
   let region: Region = "shoulder";
@@ -141,7 +171,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
 
   function update() {
     note.textContent = focus ? visible[focus]![1]
-      : region === "ankle" ? ankleNote(previous, sides.ankle)
+      : region === "ankle" ? ankleNote(previous, sides.ankle, ankleLayer)
       : region === "knee" ? kneeNote(previous, sides.knee, kneeLayer)
       : region === "hip" && hipLayer === "glutes" ? "Tap a muscle to see its attachments. Choose Deep rotators to see beneath it."
       : region === "hip" && hipLayer === "deep" ? "Follow the pale tips as the thigh turns. Tap a deep rotator to isolate it."
@@ -150,7 +180,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
       : shoulderLayer === "muscles" ? "Pale tips show the cuff tendons. Tap to isolate."
       : "Tap a structure to isolate it.";
     part.value = focus ?? "";
-    if (region === "ankle") return viewer.setAnkleCutaway({ side: sides.ankle, focus: focus as AnkleStructure | undefined });
+    if (region === "ankle") return viewer.setAnkleCutaway({ side: sides.ankle, layer: ankleLayer, focus: focus as AnkleStructure | undefined });
     if (region === "knee") return viewer.setKneeCutaway({ side: sides.knee, layer: kneeLayer, focus: focus as KneeStructure | undefined });
     return region === "hip"
       ? viewer.setHipCutaway({ side: sides.hip, layer: hipLayer, focus: focus as HipStructure | undefined })
@@ -161,8 +191,9 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     const isHip = region === "hip";
     const isKnee = region === "knee";
     const isAnkle = region === "ankle";
-    ankleAngles.hidden = !isAnkle;
-    visible = isAnkle ? ankle
+    ankleSelect.hidden = ankleAngles.hidden = !isAnkle;
+    ankleSelect.value = ankleLayer;
+    visible = isAnkle ? ankleLayers[ankleLayer]
       : isKnee ? kneeLayers[kneeLayer]
       : isHip ? hipLayers[hipLayer]
       : { ...(shoulderLayer === "bones" ? bones : muscles), ...(showLat ? lat : {}) };
@@ -175,8 +206,11 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     latToggle.setAttribute("aria-pressed", String(showLat));
     for (const button of layers) {
       const id = button.dataset.layer!;
-      button.hidden = isAnkle || (isKnee ? !(id in kneeLayers) : isHip ? !(id in hipLayers) : id !== "bones" && id !== "muscles");
-      button.setAttribute("aria-pressed", String(id === (isKnee ? kneeLayer : isHip ? hipLayer : shoulderLayer)));
+      button.hidden = isAnkle ? !(id in ankleLayers)
+        : isKnee ? !(id in kneeLayers)
+        : isHip ? !(id in hipLayers)
+        : id !== "bones" && id !== "muscles";
+      button.setAttribute("aria-pressed", String(id === (isAnkle ? ankleLayer : isKnee ? kneeLayer : isHip ? hipLayer : shoulderLayer)));
     }
     part.replaceChildren(new Option("All structures", ""));
     for (const [id, [label]] of Object.entries(visible)) part.add(new Option(label, id));
@@ -211,8 +245,9 @@ export function mountAnatomyControls(viewer: MovementViewer) {
       if (!changeLayer) side.focus({ preventScroll: true });
     } catch {
       if (seq === request) {
-        if (changeLayer && (region === "hip" ? hipLayer : kneeLayer) !== "bones") {
-          if (region === "hip") hipLayer = "bones";
+        if (changeLayer && (region === "ankle" ? ankleLayer : region === "hip" ? hipLayer : kneeLayer) !== "bones") {
+          if (region === "ankle") ankleLayer = "bones";
+          else if (region === "hip") hipLayer = "bones";
           else kneeLayer = "bones";
           await setLayer();
           if (seq === request) {
@@ -256,12 +291,14 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     void show(next);
   };
   function selectLayer(value: string) {
-    if (region === "hip") hipLayer = value as typeof hipLayer;
+    if (region === "ankle") ankleLayer = value as typeof ankleLayer;
+    else if (region === "hip") hipLayer = value as typeof hipLayer;
     else kneeLayer = value as typeof kneeLayer;
     focus = undefined;
     void show(region, true);
   }
   hipSelect.onchange = () => selectLayer(hipSelect.value);
+  ankleSelect.onchange = () => selectLayer(ankleSelect.value);
   kneeSelect.onchange = () => selectLayer(kneeSelect.value);
   for (const button of layers) button.onclick = () => {
     if (region !== "shoulder") {

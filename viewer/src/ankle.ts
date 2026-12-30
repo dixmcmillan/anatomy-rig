@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { AnkleTissue, AnkleTissues } from "./ankle-tissues.js";
 import atlas from "./ankle-atlas.json";
 
 type Bone = Exclude<keyof typeof atlas, "credit">;
@@ -10,9 +11,11 @@ const groups = {
   toes: ["prox2", "middle2", "tip2", "prox3", "middle3", "tip3", "prox4", "middle4", "tip4", "prox5", "middle5", "tip5"],
 } satisfies Record<string, Bone[]>;
 
-export type AnkleStructure = keyof typeof groups;
+type AnkleBone = keyof typeof groups;
+export type AnkleStructure = AnkleBone | AnkleTissue;
 export interface AnkleView {
   side: "left" | "right";
+  layer?: "bones" | "achilles" | "fascia" | "lateral" | "medial";
   focus?: AnkleStructure;
 }
 
@@ -23,7 +26,7 @@ const colors = {
 };
 const { smoothstep, radToDeg } = THREE.MathUtils;
 
-function segment(part: AnkleStructure, bone: Bone) {
+function segment(part: AnkleBone, bone: Bone) {
   if (part === "tibia" || part === "fibula") return "shin";
   if (part === "talus" || part === "calcaneus") return "hindfoot";
   if (part === "hallux" || part === "toes") return `toe_${bone.slice(-1)}_${bone.startsWith("prox") ? "01" : "02"}`;
@@ -34,7 +37,7 @@ function segment(part: AnkleStructure, bone: Bone) {
 // The forefoot pivot turns the toes at the ball. The metatarsals travel
 // with the arch all the way to their heads.
 class Surface extends THREE.SkinnedMesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> {
-  constructor(readonly part: AnkleStructure, mirror: boolean) {
+  constructor(readonly part: AnkleBone, mirror: boolean) {
     super(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({
       roughness: 0.68, vertexColors: true, transparent: true, alphaTest: 0.001,
     }));
@@ -90,12 +93,14 @@ export class AnkleCutaway extends THREE.Group {
   private shinIndex!: number;
   private footIndex!: number;
   private ball!: THREE.Bone;
+  layer: NonNullable<AnkleView["layer"]> = "bones";
+  private tissues?: AnkleTissues;
   private focus?: AnkleStructure;
 
   constructor(root: THREE.Object3D, readonly side: AnkleView["side"]) {
     super();
     this.sign = side === "left" ? 1 : -1;
-    this.parts = (Object.keys(groups) as AnkleStructure[]).map(part => new Surface(part, this.sign > 0));
+    this.parts = (Object.keys(groups) as AnkleBone[]).map(part => new Surface(part, this.sign > 0));
     this.add(...this.parts);
     this.bindFigure(root);
   }
@@ -107,6 +112,7 @@ export class AnkleCutaway extends THREE.Group {
     this.footIndex = rig.bones.indexOf(rig.getBoneByName("hindfoot" + suffix)!);
     this.ball = rig.getBoneByName("forefoot" + suffix)!;
     for (const part of this.parts) part.bindFigure(rig, suffix);
+    this.tissues?.bindFigure(rig, suffix);
   }
 
   update(motionId?: string) {
@@ -114,12 +120,19 @@ export class AnkleCutaway extends THREE.Group {
     bones[this.footIndex].updateWorldMatrix(true, true);
     this.shin.multiplyMatrices(bones[this.shinIndex].matrixWorld, boneInverses[this.shinIndex]);
     this.hindfoot.multiplyMatrices(bones[this.footIndex].matrixWorld, boneInverses[this.footIndex]);
+    this.tissues?.pose(this.rig);
     this.shinUp.setFromMatrixColumn(this.shin, 1).normalize();
     this.forward.setFromMatrixColumn(this.shin, 2).normalize();
     this.foot.setFromMatrixColumn(this.hindfoot, 2).normalize();
     // Keep the moving end free to travel across the frame. The step
     // supports the ball of the foot. The seated pump has a steady ankle.
-    if (motionId?.endsWith("-heel-drop-off-a-step")) {
+    if (this.layer === "lateral" || this.layer === "medial") {
+      this.center.setFromMatrixPosition(bones[this.footIndex].matrixWorld).addScaledVector(this.shinUp, -0.007);
+    } else if (this.layer === "achilles") {
+      this.center.set(this.sign * 0.112, 0.079, -0.026).applyMatrix4(this.shin);
+    } else if (this.layer === "fascia") {
+      this.center.set(this.sign * 0.115, 0.025, 0.068).applyMatrix4(this.hindfoot);
+    } else if (motionId?.endsWith("-heel-drop-off-a-step")) {
       this.center.setFromMatrixPosition(this.ball.matrixWorld);
       this.center.y += 0.045;
       this.center.z -= 0.055;
@@ -143,19 +156,48 @@ export class AnkleCutaway extends THREE.Group {
     };
   }
 
+  distance(aspect: number) {
+    if (this.layer === "lateral" || this.layer === "medial") return Math.max(0.19, 0.195 / aspect);
+    if (this.layer === "achilles") return Math.max(0.41, 0.31 / aspect);
+    if (this.layer === "fascia") return Math.max(0.37, 0.42 / aspect);
+    return Math.max(0.44, 0.49 / aspect);
+  }
+
   viewDirection(motionId?: string) {
+    // The kneeling foot points back with its sole facing up.
+    const trailing = motionId === "knee-to-wall-ankle-rock" && this.side === "left";
+    if (this.layer === "achilles") return trailing
+      ? new THREE.Vector3(this.sign, 0.85, 0.2).normalize()
+      : new THREE.Vector3(this.sign * 0.62, 0.16, -1).normalize();
+    if (this.layer === "lateral") return new THREE.Vector3(this.sign, 0.13, 0.19).normalize();
+    if (this.layer === "medial") return new THREE.Vector3(-this.sign, 0.12, -0.52).normalize();
+    if (this.layer === "fascia") return trailing
+      ? new THREE.Vector3(this.sign * 0.42, -1, 0).transformDirection(this.hindfoot)
+      : new THREE.Vector3(-this.sign * 0.49, -1, motionId === "ankle-pump" && this.side === "right" ? 0.37 : 0).normalize();
     if (motionId === "knee-to-wall-ankle-rock") return new THREE.Vector3(this.sign, 0.26, 0.1).normalize();
     if (motionId?.endsWith("-heel-drop-off-a-step")) return new THREE.Vector3(this.sign, 0.11, 0.18).normalize();
     return new THREE.Vector3(this.sign, 0.28, 0.33).normalize();
   }
 
-  show({ focus }: AnkleView) {
+  show(view: AnkleView, Layer?: typeof AnkleTissues) {
+    const { focus, layer = "bones" } = view;
     this.focus = focus;
+    this.layer = layer;
+    if (Layer && !this.tissues) {
+      this.tissues = new Layer(this.sign, atlas, this.shin, this.hindfoot);
+      this.tissues.bindFigure(this.rig, this.sign > 0 ? "_L" : "_R");
+      this.add(this.tissues);
+    }
+    this.tissues?.show(view);
+
+    // The PTFL starts behind the outer ankle bump. Draw the translucent
+    // fibula after the talus and before its three attachments.
     for (const mesh of this.parts) {
-      const active = !focus || mesh.part === focus;
-      mesh.material.opacity = active ? 1 : 0.18;
+      const behind = layer === "lateral" && mesh.part === "fibula";
+      const active = focus ? mesh.part === focus : !behind;
+      mesh.material.opacity = active ? 1 : focus ? 0.18 : 0.6;
       mesh.material.depthWrite = active;
-      mesh.renderOrder = active ? -1 : -2;
+      mesh.renderOrder = focus ? (active ? -1 : -2) : (behind ? -2 : -3);
     }
   }
 
@@ -163,11 +205,16 @@ export class AnkleCutaway extends THREE.Group {
     // Skinned bounds can move between taps, including on reverse seeks.
     for (const part of this.parts) part.computeBoundingSphere();
     const hits = ray.intersectObjects<Surface>(this.parts, false);
-    return hits.find(hit => hit.object.part === this.focus)?.object.part ?? hits[0]?.object.part ?? null;
+    if (this.focus && hits.some(hit => hit.object.part === this.focus)) return this.focus;
+    const tissue = this.tissues?.pick(ray);
+    const bone = hits[0];
+    if (tissue && (!bone || !bone.object.material.depthWrite || tissue.distance < bone.distance)) return tissue.object.part;
+    return bone?.object.part ?? null;
   }
 
   dispose() {
     this.removeFromParent();
+    this.tissues?.dispose();
     for (const mesh of this.parts) {
       mesh.geometry.dispose();
       mesh.material.dispose();
