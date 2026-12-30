@@ -47,11 +47,18 @@
       "deltoid_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Rest the left hand on the hip and support the right side on the forearm and bent knees.",
+    "watch_for": [
+      "Keep your left hand on your hip. Lift your waist until your shoulder, hip and knee form a line."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Press the right forearm and knee down to lift the waist.",
+      "cue": "Press down. Lift your waist.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 88,
@@ -95,7 +102,7 @@
     {
       "t": 1.5,
       "label": "Hold",
-      "cue": "Keep the shoulder above the elbow and the hips stacked.",
+      "cue": "Keep your hips stacked and shoulder over elbow.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0.0024,
@@ -144,7 +151,7 @@
     {
       "t": 4,
       "label": "Lower",
-      "cue": "Lower the hips slowly, keeping the chest facing forward.",
+      "cue": "Lower slowly. Keep facing forward.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0.0024,
@@ -192,8 +199,8 @@
     },
     {
       "t": 5.5,
-      "label": "Reset",
-      "cue": "Keep the right elbow under the shoulder.",
+      "label": "Lift",
+      "cue": "Press down. Lift your waist.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 88,
@@ -224,11 +231,13 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_R"
+          "obliques_R",
+          "gluteus_medius_R"
         ],
         "secondary": [
-          "deltoid_R",
-          "obliques_R"
+          "abdominals",
+          "serratus_R",
+          "deltoid_R"
         ]
       }
     }

@@ -35,11 +35,18 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie with the knees bent and feet grounded.",
+    "watch_for": [
+      "Keep your left knee still as your right knee comes over your hip and the foot returns."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Float the right leg into tabletop with the pelvis still.",
+      "cue": "Bring your right knee over your hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -77,7 +84,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -115,7 +122,7 @@
     {
       "t": 3,
       "label": "Lower",
-      "cue": "Place the foot back without shifting the left knee.",
+      "cue": "Lower without shifting your left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -152,8 +159,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Lie with the knees bent and feet grounded.",
+      "label": "Lift",
+      "cue": "Bring your right knee over your hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

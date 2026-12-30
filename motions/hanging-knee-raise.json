@@ -25,11 +25,18 @@
     "primary": ["abdominals"],
     "secondary": ["forearm_flexors_L", "forearm_flexors_R", "obliques_L", "obliques_R", "latissimus_L", "latissimus_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Take an overhand grip and settle into a still hang with long arms.",
+    "watch_for": [
+      "Keep both hands fixed. Curl your pelvis toward your ribs as the knees rise, then lengthen your legs without swinging."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Hang",
-      "cue": "Keep both hands fixed on the bar and settle into a straight-arm hang.",
+      "cue": "Stay still.",
       "easing": "smooth",
       "pelvis_offset_m": [0.023908, 0.017786, 0.287987],
       "heading_deg": -20,
@@ -98,7 +105,7 @@
     {
       "t": 0.5,
       "label": "Raise",
-      "cue": "Bend both knees as you bring the thighs up and curl the pelvis toward the ribs.",
+      "cue": "Lift knees and curl pelvis.",
       "easing": "smooth",
       "pelvis_offset_m": [0.023908, 0.017786, 0.287987],
       "heading_deg": -20,
@@ -163,7 +170,7 @@
     {
       "t": 2,
       "label": "Pause",
-      "cue": "Hold the knees above hip height with the shoulders steady.",
+      "cue": "Knees above hips.",
       "easing": "smooth",
       "pelvis_offset_m": [0.017954, 0.001429, 0.292771],
       "heading_deg": -20,
@@ -228,7 +235,7 @@
     {
       "t": 2.75,
       "label": "Lower",
-      "cue": "Uncurl the pelvis and lengthen both legs without swinging past the bar.",
+      "cue": "Uncurl and lower both legs without swinging.",
       "easing": "smooth",
       "pelvis_offset_m": [0.017954, 0.001429, 0.292771],
       "heading_deg": -20,
@@ -292,8 +299,8 @@
     },
     {
       "t": 4.5,
-      "label": "Settle",
-      "cue": "Finish with both feet still beneath the hips.",
+      "label": "Hang",
+      "cue": "Stay still.",
       "easing": "smooth",
       "pelvis_offset_m": [0.023908, 0.017786, 0.287987],
       "heading_deg": -20,

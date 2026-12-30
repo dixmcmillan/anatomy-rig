@@ -39,11 +39,18 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel tall and hold the weights forward at shoulder level.",
+    "watch_for": [
+      "Keep your ribs over your hips as you lift both weights and lower them to shoulder level."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Raise both arms overhead without letting the lower back arch.",
+      "cue": "Raise both arms without arching your back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -80,7 +87,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "cue": "Keep your ribs over your hips. Breathe.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -153,8 +160,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Kneel tall and hold the weights forward at shoulder level.",
+      "label": "Lift",
+      "cue": "Raise both arms without arching your back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

@@ -34,11 +34,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie with the right knee bent and left leg long.",
+    "watch_for": [
+      "Reach past your hips as your shoulder blades lift. Let your head settle as you lower."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Curl",
-      "cue": "Curl the shoulder blades up while reaching past the hips.",
+      "cue": "Curl up and reach past your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -75,7 +82,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -112,7 +119,7 @@
     {
       "t": 3,
       "label": "Lower",
-      "cue": "Lower the upper back and let the head settle.",
+      "cue": "Lower your shoulders and head together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -148,8 +155,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Lie with the right knee bent and left leg long.",
+      "label": "Curl",
+      "cue": "Curl up and reach past your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

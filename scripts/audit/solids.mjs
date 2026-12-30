@@ -86,3 +86,26 @@ export function solid(mesh, kind) {
       kind === "pole" && type === "CylinderGeometry") return convex(mesh);
 }
 const unit = new Vector3(1,1,1);
+
+// Cache references to the moving skin. Only faces entirely on the holding
+// hand can touch the handle. Check mixed faces and both collars and heads.
+export function dumbbellIntersection(mesh, skin) {
+  const index = mesh.geometry.index.array;
+  const faces = [], box = new Box3();
+  for (let i = 0; i < index.length; i += 3) {
+    const vs = [0, 1, 2].map(j => skin.vertices[index[i + j]]);
+    const group = vs.every(v => v.group === vs[0].group) ? vs[0].group : null;
+    faces.push({ points: vs.map(v => v.p), group });
+  }
+  return (shapes, hand) => {
+    const bounds = new Box3();
+    for (const shape of shapes) bounds.union(shape.bounds);
+    for (const { points, group } of faces) {
+      if (!box.setFromPoints(points).intersectsBox(bounds)) continue;
+      for (let i = group === hand ? 1 : 0; i < shapes.length; i++) {
+        if (box.intersectsBox(shapes[i].bounds) && shapes[i].intersectsTriangle(points)) return i;
+      }
+    }
+    return null;
+  };
+}

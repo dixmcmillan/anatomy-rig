@@ -1,7 +1,7 @@
 {
   "id": "half-kneeling-ball-twist-press",
   "name": "Half-Kneeling Ball Wall Twist Press",
-  "description": "Kneel with the ball against a wall in front of the chest. Press the left hand forward as the chest turns right around the ball.",
+  "description": "Turn your chest around the ball, pressing forward with the opposite hand. Return to center between turns.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -31,11 +31,19 @@
     "secondary": ["pectoralis_L", "pectoralis_R", "serratus_L", "serratus_R"]
   },
   "duration_s": 4.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel with your left foot forward and the ball between your hands and the wall.",
+    "watch_for": [
+      "As you turn right, your left arm straightens. Switch arms on the left turn. Keep both hands on the ball."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Kneel with the ball against a wall in front of the chest.",
+      "label": "Turn right",
+      "best_view": "side_left",
+      "cue": "Press left hand forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -68,8 +76,8 @@
     },
     {
       "t": 1.2,
-      "label": "Right",
-      "cue": "Press the left hand forward as the chest turns right around the ball.",
+      "label": "Center",
+      "cue": "Even out the pressure.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -104,8 +112,9 @@
     },
     {
       "t": 2.3,
-      "label": "Center",
-      "cue": "Return to even pressure through both hands.",
+      "label": "Turn left",
+      "best_view": "side_right",
+      "cue": "Press right hand forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -138,8 +147,8 @@
     },
     {
       "t": 3.5,
-      "label": "Left",
-      "cue": "Press the right hand forward as the chest turns left around the ball.",
+      "label": "Center",
+      "cue": "Even out the pressure.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -174,8 +183,9 @@
     },
     {
       "t": 4.6,
-      "label": "Reset",
-      "cue": "Return to even pressure through both hands.",
+      "label": "Turn right",
+      "best_view": "side_left",
+      "cue": "Press left hand forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

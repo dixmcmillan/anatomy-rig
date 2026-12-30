@@ -44,11 +44,18 @@
     "primary": ["abdominals", "triceps_L", "triceps_R"],
     "secondary": ["obliques_L", "obliques_R", "latissimus_L", "latissimus_R", "quadriceps_L", "quadriceps_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Support the body on two blocks, starting with the heels down.",
+    "watch_for": [
+      "Push down through both palms. Keep your hips clear as your knees draw in and your heels return."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Press down on the blocks and lift both heels together.",
+      "cue": "Lift both heels.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -14.0,
@@ -85,7 +92,7 @@
     {
       "t": 0.75,
       "label": "Tuck",
-      "cue": "Draw the knees toward the chest as the feet come in.",
+      "cue": "Draw knees in.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -14.0,
@@ -122,7 +129,7 @@
     {
       "t": 1.58,
       "label": "Hold",
-      "cue": "Keep the arms long and the hips and feet above the floor.",
+      "cue": "Keep pushing down. Stay tucked.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -14.0,
@@ -159,7 +166,7 @@
     {
       "t": 3.58,
       "label": "Lower",
-      "cue": "Ease the knees forward while maintaining pressure on both blocks.",
+      "cue": "Ease knees forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -14.0,
@@ -196,7 +203,7 @@
     {
       "t": 4.42,
       "label": "Lower",
-      "cue": "Reach the heels forward and lower them together.",
+      "cue": "Lower both heels.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -14.0,
@@ -232,8 +239,8 @@
     },
     {
       "t": 5.25,
-      "label": "Reset",
-      "cue": "Rest the heels lightly with the hands beside the hips.",
+      "label": "Lift",
+      "cue": "Lift both heels.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -14.0,

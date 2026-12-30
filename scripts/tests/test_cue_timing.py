@@ -7,6 +7,40 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_alternating_lifts_highlight_the_leg_in_motion_through_the_lower(self):
+        motion = json.loads((MOTIONS_DIR / "alternating-leg-lifts.json").read_text())
+        keys = motion["keyframes"]
+        for start, end in zip(keys, keys[1:]):
+            for side in "LR":
+                hip = f"hip_flexion_{side}"
+                moving = start["dofs"][hip] != end["dofs"][hip]
+                self.assertEqual(f"quadriceps_{side}" in start["active_muscles"]["primary"], moving)
+                if moving:
+                    self.assertIn("left" if side == "L" else "right", start["cue"])
+        self.assertEqual(keys[-1]["active_muscles"], keys[0]["active_muscles"])
+
+    def test_loaded_bird_dog_tucks_on_both_sides_of_the_reach(self):
+        motion = json.loads((MOTIONS_DIR / "loaded-bird-dog.json").read_text())
+        keys = motion["keyframes"]
+        self.assertEqual([k["label"] for k in keys], ["Tuck", "Reach", "Hold", "Tuck", "Return", "Tuck"])
+        self.assertEqual(keys[2]["dofs"], keys[3]["dofs"])
+        for i in (0, 3):
+            self.assertGreater(keys[i+1]["dofs"]["knee_flexion_L"], keys[i]["dofs"]["knee_flexion_L"])
+        self.assertGreater(keys[2]["dofs"]["shoulder_flexion_R"], keys[1]["dofs"]["shoulder_flexion_R"])
+        self.assertEqual(timing_warnings(motion), [])
+
+    def test_slider_climbers_group_intermediate_keys_and_wrap_to_the_right_drive(self):
+        motion = json.loads((MOTIONS_DIR / "slider-mountain-climbers.json").read_text())
+        keys = motion["keyframes"]
+        for start, end in zip(keys, keys[1:]):
+            side, = (s for s in "LR" if start["dofs"][f"knee_flexion_{s}"] != end["dofs"][f"knee_flexion_{s}"])
+            knee = f"knee_flexion_{side}"
+            direction = "knee in" if start["dofs"][knee] < end["dofs"][knee] else "leg back"
+            self.assertEqual(start["label"], ("Left " if side == "L" else "Right ") + direction)
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(keys[-1][field], keys[0][field])
+        self.assertEqual(timing_warnings(motion), [])
+
     def test_rotation_curls_keep_the_outward_turn_during_the_lower(self):
         for slug, seated in (("seated-external-rotation-curl", True), ("zero-curl-external-rotation", False)):
             with self.subTest(slug=slug):

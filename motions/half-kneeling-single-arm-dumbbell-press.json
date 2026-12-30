@@ -1,7 +1,7 @@
 {
   "id": "half-kneeling-single-arm-dumbbell-press",
   "name": "Half Kneeling Single Arm Dumbbell Press",
-  "description": "Set the right knee down and hold the weight near the shoulder. Press upward without arching the lower back.",
+  "description": "Press a dumbbell overhead with the right arm from a half-kneeling stance.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
@@ -40,6 +40,13 @@
       "deltoid_R",
       "triceps_R",
       "gluteus_maximus_R"
+    ]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start half kneeling with your left foot forward. Hold the dumbbell at your right shoulder.",
+    "watch_for": [
+      "Press straight up without arching your back or leaning to the side."
     ]
   },
   "keyframes": [
@@ -83,7 +90,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "cue": "Keep your ribs over your hips. Breathe.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -156,8 +163,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Set the right knee down and hold the weight near the shoulder.",
+      "label": "Press",
+      "cue": "Press upward without arching the lower back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

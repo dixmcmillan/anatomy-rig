@@ -22,11 +22,18 @@
     "secondary": ["deltoid_L", "deltoid_R"]
   },
   "duration_s": 3.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the weights above the chest with the knees drawn in.",
+    "watch_for": [
+      "Both arms open as the hips lift. Bring the weights together as the hips come back down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Hold the weights above the chest with the knees drawn in.",
+      "label": "Open and curl",
+      "cue": "Open arms and lift hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -57,8 +64,8 @@
     },
     {
       "t": 1.4,
-      "label": "Open and curl",
-      "cue": "Roll the pelvis off the floor while opening both arms out wide.",
+      "label": "Close and unroll",
+      "cue": "Close your arms and lower your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -91,8 +98,8 @@
     },
     {
       "t": 3.2,
-      "label": "Reset",
-      "cue": "Close the arms over the chest and unroll the pelvis.",
+      "label": "Open and curl",
+      "cue": "Open arms and lift hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

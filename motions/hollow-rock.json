@@ -16,11 +16,18 @@
     "primary": ["abdominals"],
     "secondary": ["obliques_L", "obliques_R", "quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your head and heels raised, arms overhead and knees straight.",
+    "watch_for": [
+      "Keep the same shallow curve. Your shoulders lower as the heels rise, then the shoulders lift as the heels descend."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Rock back",
-      "cue": "Reach overhead and let the heels rise as weight rolls toward the shoulder blades.",
+      "cue": "Let your heels rise.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.016, 0],
       "dofs": {
@@ -46,7 +53,7 @@
     {
       "t": 1,
       "label": "Rock forward",
-      "cue": "Roll toward the pelvis with the knees straight and both heels above the floor.",
+      "cue": "Lift your shoulders.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.016, 0],
       "dofs": {
@@ -72,7 +79,7 @@
     {
       "t": 2,
       "label": "Rock back",
-      "cue": "Keep the ribs tucked as the legs rise and the shoulders lower.",
+      "cue": "Let your heels rise.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.016, 0],
       "dofs": {
@@ -98,7 +105,7 @@
     {
       "t": 3,
       "label": "Rock forward",
-      "cue": "Lift the shoulders as the heels sweep down. Keep the hip angle steady.",
+      "cue": "Lift your shoulders.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.016, 0],
       "dofs": {
@@ -123,8 +130,8 @@
     },
     {
       "t": 4,
-      "label": "Reverse",
-      "cue": "Keep the arms long and the head clear as you change direction.",
+      "label": "Rock back",
+      "cue": "Let your heels rise.",
       "easing": "smooth",
       "pelvis_offset_m": [0, -0.016, 0],
       "dofs": {

@@ -41,11 +41,18 @@
       "deltoid_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Set both knees down and hover the right hand.",
+    "watch_for": [
+      "Keep your chest facing down and your left palm planted. Return to a hover under your right shoulder."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Float the right arm forward without turning the chest.",
+      "cue": "Reach your right arm forward without turning.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -83,7 +90,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -121,7 +128,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Lower the hand beneath the shoulder.",
+      "cue": "Lower your hand to a hover.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -158,8 +165,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Set both knees down and hover the right hand.",
+      "label": "Reach",
+      "cue": "Reach your right arm forward without turning.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

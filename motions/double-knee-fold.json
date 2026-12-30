@@ -34,6 +34,13 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on your back with both feet down.",
+    "watch_for": [
+      "Both knees fold together. Lower the feet slowly without rocking your back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -75,7 +82,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -112,7 +119,7 @@
     {
       "t": 3,
       "label": "Lower",
-      "cue": "Lower both feet slowly while keeping the back quiet.",
+      "cue": "Lower both feet slowly. Keep your back still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -148,8 +155,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Start on your back with both feet down.",
+      "label": "Fold",
+      "cue": "Fold both knees toward the chest together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

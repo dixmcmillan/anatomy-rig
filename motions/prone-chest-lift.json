@@ -35,6 +35,13 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face down with arms beside the body.",
+    "watch_for": [
+      "Keep looking down as you lift. Let your shoulders settle on the way back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -71,7 +78,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -138,8 +145,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Lie face down with arms beside the body.",
+      "label": "Lift",
+      "cue": "Lift the breastbone slightly with the gaze down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

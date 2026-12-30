@@ -1,7 +1,7 @@
 {
   "id": "knees-up-cross-crunch",
   "name": "Knees-Up Dumbbell Cross Crunch",
-  "description": "Raise the bent legs and hold the weights above the elbows. Curl the left shoulder toward the right thigh while pressing the left weight up.",
+  "description": "With the knees raised, alternate diagonal curls and press the opposite weight up.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -26,11 +26,18 @@
     "secondary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"]
   },
   "duration_s": 4.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Raise the bent legs and hold the weights above the elbows.",
+    "watch_for": [
+      "Curl one shoulder toward the opposite thigh as you press that weight up. Settle back and bend the elbow before changing sides."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Raise the bent legs and hold the weights above the elbows.",
+      "label": "Curl right",
+      "cue": "Press left weight up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -63,8 +70,8 @@
     },
     {
       "t": 1.2,
-      "label": "Right",
-      "cue": "Curl the left shoulder toward the right thigh while pressing the left weight up.",
+      "label": "Center",
+      "cue": "Lower and bend.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -98,8 +105,8 @@
     },
     {
       "t": 2.3,
-      "label": "Center",
-      "cue": "Settle the shoulder back and bend the elbow.",
+      "label": "Curl left",
+      "cue": "Press right weight up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -132,8 +139,8 @@
     },
     {
       "t": 3.5,
-      "label": "Left",
-      "cue": "Curl the right shoulder toward the left thigh while pressing the right weight up.",
+      "label": "Center",
+      "cue": "Lower and bend.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -167,8 +174,8 @@
     },
     {
       "t": 4.6,
-      "label": "Reset",
-      "cue": "Settle the shoulder back and bend the elbow.",
+      "label": "Curl right",
+      "cue": "Press left weight up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

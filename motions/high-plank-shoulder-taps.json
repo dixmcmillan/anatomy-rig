@@ -40,11 +40,18 @@
       "triceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start in a high plank with your feet wide. Press the floor away.",
+    "watch_for": [
+      "Keep your hips facing the floor. Replace each hand before lifting the other."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Plank",
-      "cue": "Press the floor away and keep the feet wide.",
+      "cue": "Stay wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,
@@ -109,7 +116,7 @@
     {
       "t": 0.5,
       "label": "Right hand",
-      "cue": "Lift the right hand toward the left shoulder.",
+      "cue": "Reach to left shoulder.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,
@@ -173,7 +180,7 @@
     {
       "t": 1.5,
       "label": "Tap",
-      "cue": "Touch the left shoulder without turning the hips.",
+      "cue": "Hips steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,
@@ -237,7 +244,7 @@
     {
       "t": 2,
       "label": "Return",
-      "cue": "Set the right palm back under the shoulder.",
+      "cue": "Replace your right hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,
@@ -301,7 +308,7 @@
     {
       "t": 3,
       "label": "Plank",
-      "cue": "Press the floor away and keep the feet wide.",
+      "cue": "Stay wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,
@@ -366,7 +373,7 @@
     {
       "t": 3.5,
       "label": "Left hand",
-      "cue": "Lift the left hand toward the right shoulder.",
+      "cue": "Reach to right shoulder.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,
@@ -430,7 +437,7 @@
     {
       "t": 4.5,
       "label": "Tap",
-      "cue": "Touch the right shoulder without turning the hips.",
+      "cue": "Hips steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,
@@ -494,7 +501,7 @@
     {
       "t": 5,
       "label": "Return",
-      "cue": "Set the left palm back under the shoulder.",
+      "cue": "Replace your left hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,
@@ -558,7 +565,7 @@
     {
       "t": 6,
       "label": "Plank",
-      "cue": "Press the floor away and keep the feet wide.",
+      "cue": "Stay wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67.5,

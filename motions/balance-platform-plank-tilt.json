@@ -1,7 +1,7 @@
 {
   "id": "balance-platform-plank-tilt",
   "name": "Balance Platform Plank Tilts",
-  "description": "Hold the rim with both hands and set a long plank. Tip the right edge toward the floor while keeping the hips steady.",
+  "description": "From a plank, tip the platform right and left. Level it between sides.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -24,11 +24,18 @@
     "secondary": ["abdominals", "triceps_L", "triceps_R"]
   },
   "duration_s": 4.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start in a plank with a hand on each side of the platform.",
+    "watch_for": [
+      "Lower one edge while keeping your hips level. Bring the platform back to level before switching sides."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Hold the rim with both hands and set a long plank.",
+      "label": "Tip right",
+      "cue": "Right edge down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 69,
@@ -57,8 +64,8 @@
     },
     {
       "t": 1.2,
-      "label": "Right",
-      "cue": "Tip the right edge toward the floor while keeping the hips steady.",
+      "label": "Level",
+      "cue": "Level the platform.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 69,
@@ -90,8 +97,8 @@
     },
     {
       "t": 2.3,
-      "label": "Center",
-      "cue": "Level the platform before switching sides.",
+      "label": "Tip left",
+      "cue": "Left edge down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 69,
@@ -120,8 +127,8 @@
     },
     {
       "t": 3.5,
-      "label": "Left",
-      "cue": "Tip the left edge toward the floor while keeping the hips steady.",
+      "label": "Level",
+      "cue": "Level the platform.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 69,
@@ -153,8 +160,8 @@
     },
     {
       "t": 4.6,
-      "label": "Reset",
-      "cue": "Level the platform before switching sides.",
+      "label": "Tip right",
+      "cue": "Right edge down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 69,

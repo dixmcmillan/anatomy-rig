@@ -25,11 +25,18 @@
     "secondary": ["obliques_L", "obliques_R"]
   },
   "duration_s": 5.0,
+  "teaching": {
+    "status": "draft",
+    "setup": "Rest your back across the dome and reach both arms overhead.",
+    "watch_for": [
+      "Reach diagonally up as you curl. Take longer to uncurl than to lift."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Lengthen",
-      "cue": "Rest the low back across the dome and reach both arms overhead.",
+      "label": "Curl",
+      "cue": "Lift your upper back and reach up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -57,8 +64,8 @@
     },
     {
       "t": 1.9,
-      "label": "Curl",
-      "cue": "Lift the upper back and reach diagonally up.",
+      "label": "Pause",
+      "cue": "Stay curled.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -87,8 +94,8 @@
     },
     {
       "t": 2.7,
-      "label": "Pause",
-      "cue": "Hold the ribs close to the pelvis.",
+      "label": "Uncurl",
+      "cue": "Ease your back over the dome.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -117,8 +124,8 @@
     },
     {
       "t": 5.0,
-      "label": "Reset",
-      "cue": "Uncurl slowly over the dome.",
+      "label": "Curl",
+      "cue": "Lift your upper back and reach up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,

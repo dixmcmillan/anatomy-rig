@@ -36,11 +36,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold a dumbbell above the right shoulder with the feet planted.",
+    "watch_for": [
+      "Keep your ribs quiet and your elbow angle steady as the weight travels overhead and back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Arc the arm overhead without letting the ribs rise.",
+      "cue": "Arc overhead without lifting your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -79,7 +86,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the trunk steady and breathe freely.",
+      "cue": "Keep your trunk steady and breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -156,8 +163,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Hold a dumbbell above the right shoulder with the feet planted.",
+      "label": "Reach",
+      "cue": "Arc overhead without lifting your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

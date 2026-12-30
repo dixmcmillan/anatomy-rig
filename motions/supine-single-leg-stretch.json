@@ -35,11 +35,18 @@
       "quadriceps_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start with the shins level and arms reaching down the sides.",
+    "watch_for": [
+      "One knee draws in while the other leg reaches away. Bring both knees back together."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Fold the right knee in as the left leg lengthens away.",
+      "cue": "Right knee in, left leg out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -114,8 +121,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Start with the shins level and arms reaching down the sides.",
+      "label": "Reach",
+      "cue": "Right knee in, left leg out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

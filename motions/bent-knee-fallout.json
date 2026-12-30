@@ -35,6 +35,13 @@
       "gluteus_medius_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie with both feet flat and knees pointing up.",
+    "watch_for": [
+      "Only your right knee opens. Keep your pelvis level."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -115,8 +122,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Lie with both feet flat and knees pointing up.",
+      "label": "Open",
+      "cue": "Open the right knee without tipping the pelvis.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

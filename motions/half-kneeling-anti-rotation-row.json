@@ -58,11 +58,18 @@
       "biceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel on the right shin facing the anchor.",
+    "watch_for": [
+      "Keep both shoulders facing the anchor as the elbow moves back beside your ribs."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Row",
-      "cue": "Row the right hand toward the waist while keeping both shoulders square.",
+      "cue": "Pull your right hand toward your waist.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -96,7 +103,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "cue": "Keep your ribs over your hips. Breathe.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -131,7 +138,7 @@
     {
       "t": 4,
       "label": "Return",
-      "cue": "Reach toward the anchor without letting the ribs turn.",
+      "cue": "Reach forward without letting your ribs turn.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -165,8 +172,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Kneel on the right shin facing the anchor.",
+      "label": "Row",
+      "cue": "Pull your right hand toward your waist.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

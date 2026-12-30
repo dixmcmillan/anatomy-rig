@@ -1,7 +1,7 @@
 {
   "id": "supine-cross-body-reach",
   "name": "Supine Cross Body Reach",
-  "description": "Reach toward the ceiling with both knees bent. Reach the right hand past the left shoulder as the rib cage turns left.",
+  "description": "Reach the right hand across the body as the chest turns left. Pause, then unwind.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -35,11 +35,18 @@
       "deltoid_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Reach toward the ceiling with both knees bent.",
+    "watch_for": [
+      "Roll your right shoulder up and across as your chest turns left. Unwind slowly to bring your arms upright."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Reach the right hand past the left shoulder as the rib cage turns left.",
+      "cue": "Reach your right hand across to the left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -77,7 +84,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Stay turned.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -116,7 +123,7 @@
     {
       "t": 3,
       "label": "Return",
-      "cue": "Unwind to bring both shoulders back down.",
+      "cue": "Unwind and reach toward the ceiling.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -154,8 +161,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Reach toward the ceiling with both knees bent.",
+      "label": "Reach",
+      "cue": "Reach your right hand across to the left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

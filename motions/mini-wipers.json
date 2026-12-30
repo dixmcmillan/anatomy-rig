@@ -1,7 +1,7 @@
 {
   "id": "mini-wipers",
   "name": "Mini Wipers with Block",
-  "description": "Hold a block between the knees with the shins parallel to the floor. Tilt the knees a short distance right while squeezing the block.",
+  "description": "Sweep both feet from side to side with a block between the knees. Come back to center between sweeps.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -22,11 +22,18 @@
     "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
   },
   "duration_s": 4.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with a block between your bent knees. Reach your arms overhead.",
+    "watch_for": [
+      "Keep the block between your knees as your feet sweep to one side and return."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Hold a block between the knees with the shins parallel to the floor.",
+      "label": "Sweep left",
+      "cue": "Feet to the left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -55,8 +62,8 @@
     },
     {
       "t": 1.2,
-      "label": "Right",
-      "cue": "Tilt the knees a short distance right while squeezing the block.",
+      "label": "Center",
+      "cue": "Bring your feet back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -89,8 +96,8 @@
     },
     {
       "t": 2.3,
-      "label": "Center",
-      "cue": "Use the lower side of the waist to draw the knees back up.",
+      "label": "Sweep right",
+      "cue": "Feet to the right.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -119,8 +126,8 @@
     },
     {
       "t": 3.5,
-      "label": "Left",
-      "cue": "Tilt the knees a short distance left while squeezing the block.",
+      "label": "Center",
+      "cue": "Bring your feet back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -153,8 +160,8 @@
     },
     {
       "t": 4.6,
-      "label": "Reset",
-      "cue": "Use the lower side of the waist to draw the knees back up.",
+      "label": "Sweep left",
+      "cue": "Feet to the left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

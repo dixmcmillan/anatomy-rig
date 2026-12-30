@@ -1,7 +1,7 @@
 {
   "id": "thoracic-twist-crunch",
   "name": "Thoracic Twist Crunch",
-  "description": "Rest the heels on a bench and reach straight up. Curl and rotate the upper back to reach outside the right knee.",
+  "description": "Curl and turn toward one knee, then lower the shoulders and repeat to the other side.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -24,11 +24,18 @@
     "secondary": ["serratus_L", "serratus_R"]
   },
   "duration_s": 4.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with bent knees, lower legs over the bench and arms reaching up.",
+    "watch_for": [
+      "Turn your upper back as you curl toward one knee. Lower your shoulders together before switching sides."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Rest the heels on a bench and reach straight up.",
+      "label": "Curl right",
+      "cue": "Reach toward right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -57,8 +64,8 @@
     },
     {
       "t": 1.2,
-      "label": "Right",
-      "cue": "Curl and rotate the upper back to reach outside the right knee.",
+      "label": "Center",
+      "cue": "Lower both shoulders.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -89,8 +96,8 @@
     },
     {
       "t": 2.3,
-      "label": "Center",
-      "cue": "Lower the shoulder blades together.",
+      "label": "Curl left",
+      "cue": "Reach toward left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -119,8 +126,8 @@
     },
     {
       "t": 3.5,
-      "label": "Left",
-      "cue": "Curl and rotate the upper back to reach outside the left knee.",
+      "label": "Center",
+      "cue": "Lower both shoulders.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -151,8 +158,8 @@
     },
     {
       "t": 4.6,
-      "label": "Reset",
-      "cue": "Lower the shoulder blades together.",
+      "label": "Curl right",
+      "cue": "Reach toward right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
