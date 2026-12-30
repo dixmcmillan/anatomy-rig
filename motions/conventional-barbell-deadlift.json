@@ -17,11 +17,18 @@
     "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
     "secondary": ["erector_spinae", "quadriceps_L", "quadriceps_R", "forearm_flexors_L", "forearm_flexors_R", "latissimus_L", "latissimus_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Place the bar over the middle of both feet. Grip just outside your legs with both palms facing back. Brace before lifting.",
+    "watch_for": [
+      "Your hips and shoulders rise together. Keep your arms long as the bar passes your knees. Both plates settle together with your hands still on the bar."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
       "label": "Floor setup",
-      "cue": "Set the bar over the middle of both feet. Grip just outside the legs with both palms facing back.",
+      "cue": "Brace.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 60.662,
@@ -80,7 +87,7 @@
     {
       "t": 0.5,
       "label": "Lift off",
-      "cue": "Press through both feet and let the hips and shoulders rise together.",
+      "cue": "Push down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 60.662,
@@ -143,7 +150,7 @@
     {
       "t": 0.6,
       "label": "Lift off",
-      "cue": "Press through both feet and let the hips and shoulders rise together.",
+      "cue": "Push down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 60.447,
@@ -206,7 +213,7 @@
     {
       "t": 0.7,
       "label": "Lift off",
-      "cue": "Press through both feet and let the hips and shoulders rise together.",
+      "cue": "Push down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 59.822,
@@ -269,7 +276,7 @@
     {
       "t": 0.8,
       "label": "Lift off",
-      "cue": "Press through both feet and let the hips and shoulders rise together.",
+      "cue": "Push down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 58.842,
@@ -332,7 +339,7 @@
     {
       "t": 0.9,
       "label": "Lift off",
-      "cue": "Press through both feet and let the hips and shoulders rise together.",
+      "cue": "Push down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 57.603,
@@ -395,7 +402,7 @@
     {
       "t": 1.0,
       "label": "Clear the knees",
-      "cue": "Keep the arms long as the knees move back and the bar passes the shins.",
+      "cue": "Lift.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 56.238,
@@ -458,7 +465,7 @@
     {
       "t": 1.1,
       "label": "Clear the knees",
-      "cue": "Keep the arms long as the knees move back and the bar passes the shins.",
+      "cue": "Lift.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 55.056,
@@ -521,7 +528,7 @@
     {
       "t": 1.2,
       "label": "Clear the knees",
-      "cue": "Keep the arms long as the knees move back and the bar passes the shins.",
+      "cue": "Lift.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 53.619,
@@ -584,7 +591,7 @@
     {
       "t": 1.3,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 50.219,
@@ -643,7 +650,7 @@
     {
       "t": 1.4,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 45.198,
@@ -702,7 +709,7 @@
     {
       "t": 1.5,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 38.986,
@@ -761,7 +768,7 @@
     {
       "t": 1.6,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 32.381,
@@ -820,7 +827,7 @@
     {
       "t": 1.7,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 26.408,
@@ -879,7 +886,7 @@
     {
       "t": 1.8,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 20.829,
@@ -938,7 +945,7 @@
     {
       "t": 1.9,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 15.701,
@@ -997,7 +1004,7 @@
     {
       "t": 2.0,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 11.133,
@@ -1056,7 +1063,7 @@
     {
       "t": 2.1,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 7.247,
@@ -1115,7 +1122,7 @@
     {
       "t": 2.2,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 4.13,
@@ -1174,7 +1181,7 @@
     {
       "t": 2.3,
       "label": "Extend the hips",
-      "cue": "Bring the hips forward as the bar travels up the thighs.",
+      "cue": "Bring your hips forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 1.853,
@@ -1233,7 +1240,7 @@
     {
       "t": 2.4,
       "label": "Stand tall",
-      "cue": "Finish with hips and knees extended and the bar at the thighs.",
+      "cue": "Steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 0.466,
@@ -1292,7 +1299,7 @@
     {
       "t": 2.5,
       "label": "Stand tall",
-      "cue": "Finish with hips and knees extended and the bar at the thighs.",
+      "cue": "Steady.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -1351,7 +1358,7 @@
     {
       "t": 2.833333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -1410,7 +1417,7 @@
     {
       "t": 2.933333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 0.466,
@@ -1469,7 +1476,7 @@
     {
       "t": 3.033333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 1.853,
@@ -1528,7 +1535,7 @@
     {
       "t": 3.133333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 4.13,
@@ -1587,7 +1594,7 @@
     {
       "t": 3.233333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 7.247,
@@ -1646,7 +1653,7 @@
     {
       "t": 3.333333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 11.133,
@@ -1705,7 +1712,7 @@
     {
       "t": 3.433333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 15.701,
@@ -1764,7 +1771,7 @@
     {
       "t": 3.533333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 20.829,
@@ -1823,7 +1830,7 @@
     {
       "t": 3.633333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 26.408,
@@ -1882,7 +1889,7 @@
     {
       "t": 3.733333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 32.381,
@@ -1941,7 +1948,7 @@
     {
       "t": 3.833333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 38.986,
@@ -2000,7 +2007,7 @@
     {
       "t": 3.933333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 45.198,
@@ -2059,7 +2066,7 @@
     {
       "t": 4.033333,
       "label": "Hinge",
-      "cue": "Send the hips back and keep the bar close as it lowers past the knees.",
+      "cue": "Send your hips back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 50.219,
@@ -2118,7 +2125,7 @@
     {
       "t": 4.133333,
       "label": "Lower to the floor",
-      "cue": "Bend the knees as the bar passes them. Set both plates down together.",
+      "cue": "Bend knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 53.619,
@@ -2181,7 +2188,7 @@
     {
       "t": 4.233333,
       "label": "Lower to the floor",
-      "cue": "Bend the knees as the bar passes them. Set both plates down together.",
+      "cue": "Bend knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 55.056,
@@ -2244,7 +2251,7 @@
     {
       "t": 4.333333,
       "label": "Lower to the floor",
-      "cue": "Bend the knees as the bar passes them. Set both plates down together.",
+      "cue": "Bend knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 56.238,
@@ -2307,7 +2314,7 @@
     {
       "t": 4.433333,
       "label": "Lower to the floor",
-      "cue": "Bend the knees as the bar passes them. Set both plates down together.",
+      "cue": "Bend knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 57.603,
@@ -2370,7 +2377,7 @@
     {
       "t": 4.533333,
       "label": "Lower to the floor",
-      "cue": "Bend the knees as the bar passes them. Set both plates down together.",
+      "cue": "Bend knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 58.842,
@@ -2433,7 +2440,7 @@
     {
       "t": 4.633333,
       "label": "Lower to the floor",
-      "cue": "Bend the knees as the bar passes them. Set both plates down together.",
+      "cue": "Bend knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 59.822,
@@ -2496,7 +2503,7 @@
     {
       "t": 4.733333,
       "label": "Lower to the floor",
-      "cue": "Bend the knees as the bar passes them. Set both plates down together.",
+      "cue": "Bend knees.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 60.447,
@@ -2559,7 +2566,7 @@
     {
       "t": 4.833333,
       "label": "Reset",
-      "cue": "Let the plates settle on the floor with both hands still on the bar.",
+      "cue": "Keep holding.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 60.662,
@@ -2617,8 +2624,8 @@
     },
     {
       "t": 5.333333,
-      "label": "Reset",
-      "cue": "Let the plates settle on the floor with both hands still on the bar.",
+      "label": "Floor setup",
+      "cue": "Brace.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 60.662,

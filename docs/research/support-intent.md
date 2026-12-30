@@ -4,6 +4,8 @@
 
 [Issue #221](https://github.com/dixmcmillan/anatomy-rig/issues/221) · [Issue #222](https://github.com/dixmcmillan/anatomy-rig/issues/222) · [Other candidates and controls](#other-candidates-and-controls) · [Repeat the review](#repeat-the-review)
 
+**Follow-up** · [Two further repairs and decisions on travel, release and equipment](support-follow-up.md)
+
 ![Same time and camera before and after each repair, with a close view of the support next to the full pose.](support-intent.jpg)
 
 The figure's right appears on the left in front view. Times are source seconds. Clearance is the signed height of the lowest skin point in the indicated region above its support, rounded to millimeters in the pictures. Small negative values mean slight penetration. Pressure, effort and muscle emphasis come from the exercise instructions. Neither contact nor the highlight colors establish how much weight a limb carries.

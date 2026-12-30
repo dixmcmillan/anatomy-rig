@@ -33,11 +33,18 @@
     "primary": ["erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R"],
     "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit wide on the bench with both feet flat and your arms reaching forward.",
+    "watch_for": [
+      "Stay seated as your chest and pelvis come upright together. Keep your knees apart through the reset."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Hinge",
-      "cue": "Sit wide and tip the pelvis forward with the arms out in front.",
+      "cue": "Tip forward between your knees.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -69,7 +76,7 @@
     {
       "t": 2.375,
       "label": "Pause",
-      "cue": "Keep both feet flat and the seat in contact with the bench.",
+      "cue": "Keep feet flat.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 46,
@@ -137,7 +144,7 @@
     {
       "t": 5.5,
       "label": "Reset",
-      "cue": "Stay seated with the knees apart.",
+      "cue": "Stay seated.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -168,8 +175,8 @@
     },
     {
       "t": 6.125,
-      "label": "Reset",
-      "cue": "Stay seated with the knees apart.",
+      "label": "Hinge",
+      "cue": "Tip forward between your knees.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -194,8 +201,8 @@
         "hand_grip_R": 14
       },
       "active_muscles": {
-        "primary": ["erector_spinae", "abdominals"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"]
+        "primary": ["erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
       }
     }
   ]

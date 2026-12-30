@@ -38,11 +38,19 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with a dumbbell beside your right thigh and your shoulders level.",
+    "watch_for": [
+      "Your right arm hangs beneath the shoulder. Finish tall with the dumbbell back at your side."
+    ],
+    "other_side": "Hold the dumbbell in your left hand."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Hinge",
-      "cue": "Reach the hips back and let the weight hang beneath the shoulder.",
+      "cue": "Hinge and let the weight hang.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -76,7 +84,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the ribs stacked over the pelvis and breathe steadily.",
+      "cue": "Keep your trunk steady and breathe.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -151,8 +159,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Hold a dumbbell beside the right thigh.",
+      "label": "Hinge",
+      "cue": "Hinge and let the weight hang.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

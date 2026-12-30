@@ -1,7 +1,7 @@
 {
   "id": "supported-hinge-rotation-reach",
   "name": "Supported Internal Rotation Reach Back",
-  "description": "Hinge over the right foot with the opposite leg long and both hands on the bench. Turn over the standing hip and reach back through the free heel.",
+  "description": "Turn over your right leg as the left heel sweeps out to the left. Hold, then square your hips again.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -39,11 +39,19 @@
     "secondary": ["hamstrings_R", "gluteus_medius_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hinge on your right foot with both hands on the bench. Reach your left leg straight behind you.",
+    "watch_for": [
+      "Your palms stay on the bench. Finish with your hips level and the left leg behind you."
+    ],
+    "other_side": "Stand on your left foot and reach back with your right leg."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Hinge over the right foot with the opposite leg long and both hands on the bench.",
+      "label": "Rotate",
+      "cue": "Turn your left hip down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -68,8 +76,8 @@
     },
     {
       "t": 1.4,
-      "label": "Rotate",
-      "cue": "Turn over the standing hip and reach back through the free heel.",
+      "label": "Hold",
+      "cue": "Reach long.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 18,
@@ -98,8 +106,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Reach the free heel away and keep the spine long.",
+      "label": "Return",
+      "cue": "Bring your hips back to level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 18,
@@ -128,8 +136,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Square the hips over the planted foot.",
+      "label": "Rotate",
+      "cue": "Turn your left hip down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

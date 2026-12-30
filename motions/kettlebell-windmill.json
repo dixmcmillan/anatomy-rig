@@ -22,11 +22,19 @@
     "primary": ["gluteus_maximus_R", "hamstrings_R", "obliques_R"],
     "secondary": ["obliques_L", "deltoid_R", "triceps_R", "erector_spinae"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Angle both feet to your left. Hold the bell overhead in your right hand. Let the left knee soften as you shift.",
+    "watch_for": [
+      "Both heels stay down as your left hand reaches toward your shin. Keep your right arm up through the finish."
+    ],
+    "other_side": "Hold the bell in your left hand and angle your feet to the right."
+  },
   "keyframes": [
     {
       "t": 0.0,
       "label": "Set the stance",
-      "cue": "Angle both feet to the left and hold the bell over the right shoulder.",
+      "cue": "Brace.",
       "easing": "linear",
       "pelvis_offset_m": [0.0001, 0.01515, -0.00778],
       "dofs": {
@@ -75,7 +83,7 @@
     {
       "t": 0.333333,
       "label": "Shift back",
-      "cue": "Move the right hip back and to the right. Let the left knee soften.",
+      "cue": "Right hip back.",
       "easing": "linear",
       "pelvis_offset_m": [0.0001, 0.01515, -0.00778],
       "dofs": {
@@ -124,7 +132,7 @@
     {
       "t": 0.5,
       "label": "Shift back",
-      "cue": "Move the right hip back and to the right. Let the left knee soften.",
+      "cue": "Right hip back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00134, 0.01654, -0.00796],
       "dofs": {
@@ -175,7 +183,7 @@
     {
       "t": 0.666667,
       "label": "Shift back",
-      "cue": "Move the right hip back and to the right. Let the left knee soften.",
+      "cue": "Right hip back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0054, 0.02047, -0.0086],
       "dofs": {
@@ -226,7 +234,7 @@
     {
       "t": 0.833333,
       "label": "Shift back",
-      "cue": "Move the right hip back and to the right. Let the left knee soften.",
+      "cue": "Right hip back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01167, 0.02657, -0.00998],
       "dofs": {
@@ -277,7 +285,7 @@
     {
       "t": 1.0,
       "label": "Shift back",
-      "cue": "Move the right hip back and to the right. Let the left knee soften.",
+      "cue": "Right hip back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01975, 0.03449, -0.0125],
       "dofs": {
@@ -328,7 +336,7 @@
     {
       "t": 1.166667,
       "label": "Shift back",
-      "cue": "Move the right hip back and to the right. Let the left knee soften.",
+      "cue": "Right hip back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0292, 0.04386, -0.01654],
       "dofs": {
@@ -378,7 +386,7 @@
     {
       "t": 1.333333,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03973, 0.05439, -0.02395],
       "dofs": {
@@ -428,7 +436,7 @@
     {
       "t": 1.5,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0507, 0.06546, -0.03346],
       "dofs": {
@@ -478,7 +486,7 @@
     {
       "t": 1.666667,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06158, 0.0765, -0.04007],
       "dofs": {
@@ -528,7 +536,7 @@
     {
       "t": 1.833333,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07205, 0.08712, -0.04531],
       "dofs": {
@@ -578,7 +586,7 @@
     {
       "t": 2.0,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0818, 0.09704, -0.05002],
       "dofs": {
@@ -628,7 +636,7 @@
     {
       "t": 2.166667,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09057, 0.10594, -0.0542],
       "dofs": {
@@ -678,7 +686,7 @@
     {
       "t": 2.333333,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09802, 0.11346, -0.05761],
       "dofs": {
@@ -728,7 +736,7 @@
     {
       "t": 2.5,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10379, 0.11927, -0.06016],
       "dofs": {
@@ -778,7 +786,7 @@
     {
       "t": 2.666667,
       "label": "Turn under the bell",
-      "cue": "Open the chest to the right as the left hand reaches toward the inside of the shin.",
+      "cue": "Turn your chest to the right.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10752, 0.12301, -0.06178],
       "dofs": {
@@ -828,7 +836,7 @@
     {
       "t": 2.833333,
       "label": "Hold the hinge",
-      "cue": "Keep both heels down and the right wrist over the shoulder.",
+      "cue": "Heels down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10884, 0.12433, -0.06234],
       "dofs": {
@@ -878,7 +886,7 @@
     {
       "t": 3.5,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10884, 0.12433, -0.06234],
       "dofs": {
@@ -928,7 +936,7 @@
     {
       "t": 3.666667,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10752, 0.12301, -0.06178],
       "dofs": {
@@ -978,7 +986,7 @@
     {
       "t": 3.833333,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10379, 0.11927, -0.06016],
       "dofs": {
@@ -1028,7 +1036,7 @@
     {
       "t": 4.0,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09802, 0.11346, -0.05761],
       "dofs": {
@@ -1078,7 +1086,7 @@
     {
       "t": 4.166667,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09057, 0.10594, -0.0542],
       "dofs": {
@@ -1128,7 +1136,7 @@
     {
       "t": 4.333333,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0818, 0.09704, -0.05002],
       "dofs": {
@@ -1178,7 +1186,7 @@
     {
       "t": 4.5,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07205, 0.08712, -0.04531],
       "dofs": {
@@ -1228,7 +1236,7 @@
     {
       "t": 4.666667,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06158, 0.0765, -0.04007],
       "dofs": {
@@ -1278,7 +1286,7 @@
     {
       "t": 4.833333,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0507, 0.06546, -0.03346],
       "dofs": {
@@ -1328,7 +1336,7 @@
     {
       "t": 5.0,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03973, 0.05439, -0.02395],
       "dofs": {
@@ -1378,7 +1386,7 @@
     {
       "t": 5.166667,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0292, 0.04386, -0.01654],
       "dofs": {
@@ -1428,7 +1436,7 @@
     {
       "t": 5.333333,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01975, 0.03449, -0.0125],
       "dofs": {
@@ -1479,7 +1487,7 @@
     {
       "t": 5.5,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01167, 0.02657, -0.00998],
       "dofs": {
@@ -1530,7 +1538,7 @@
     {
       "t": 5.666667,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0054, 0.02047, -0.0086],
       "dofs": {
@@ -1581,7 +1589,7 @@
     {
       "t": 5.833333,
       "label": "Stand up",
-      "cue": "Press through the right foot and bring the hips back under the shoulders.",
+      "cue": "Press through your right foot to stand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00134, 0.01654, -0.00796],
       "dofs": {

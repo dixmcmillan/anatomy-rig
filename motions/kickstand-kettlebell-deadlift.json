@@ -1,7 +1,7 @@
 {
   "id": "kickstand-kettlebell-deadlift",
   "name": "Kickstand Kettlebell Deadlift (Hip-Drive Focus)",
-  "description": "Unilateral-biased kickstand deadlift loading the front flat left leg with a right ball-of-foot kickstand behind and kettlebell in the left hand, emphasizing hip-lead drive to a tall glute squeeze at lockout.",
+  "description": "Lower the kettlebell with a left-leg hinge. Stand through the left hip, then ease back into the starting stance.",
   "fps": 30,
   "duration_s": 4.4,
   "loop": true,
@@ -22,11 +22,19 @@
     "primary": ["gluteus_maximus_L", "hamstrings_L", "erector_spinae"],
     "secondary": ["gluteus_medius_L", "abdominals", "forearm_flexors_L", "quadriceps_L"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the kettlebell in your left hand. Set your left foot flat in front with the right heel raised behind you. Use the right toes for balance.",
+    "watch_for": [
+      "Your left arm stays long. Squeeze your left glute as you stand, then soften your knees for the next hinge."
+    ],
+    "other_side": "Switch feet and hold the bell in your right hand."
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Kickstand Tall Top",
-      "cue": "Load the flat front left foot with right foot perched lightly on the ball behind as a kickstand and the kettlebell hanging long in the left hand.",
+      "label": "Hinge",
+      "cue": "Hinge over your left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 2,
@@ -48,14 +56,14 @@
         "hand_fist_R": 60
       },
       "active_muscles": {
-        "primary": ["abdominals", "gluteus_maximus_L"],
-        "secondary": ["forearm_flexors_L", "gluteus_medius_L"]
+        "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "forearm_flexors_L", "abdominals"]
       }
     },
     {
       "t": 1.6,
-      "label": "Shin-Height Hip Hinge Bottom",
-      "cue": "Push the left hip straight back with a flat braced spine until the kettlebell hangs near shin height without shifting onto the back toe.",
+      "label": "Stand",
+      "cue": "Stand through your left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 58,
@@ -83,14 +91,14 @@
         "hand_fist_R": 60
       },
       "active_muscles": {
-        "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],
-        "secondary": ["gluteus_medius_L", "forearm_flexors_L", "abdominals"]
+        "primary": ["gluteus_maximus_L", "hamstrings_L"],
+        "secondary": ["quadriceps_L", "erector_spinae", "abdominals"]
       }
     },
     {
       "t": 2.4,
-      "label": "Hip-Lead Drive Through",
-      "cue": "Push the hip forward powerfully first rather than lifting with the shoulders.",
+      "label": "Stand",
+      "cue": "Stand through your left leg.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 26,
@@ -122,8 +130,8 @@
     },
     {
       "t": 3.2,
-      "label": "Lockout & Glute Squeeze",
-      "cue": "Finish tall with hips fully extended, pelvis level, and left glute strongly contracted.",
+      "label": "Reset",
+      "cue": "Soften your knees again.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -4,
@@ -151,8 +159,8 @@
     },
     {
       "t": 4.4,
-      "label": "Reset Stance",
-      "cue": "Reset tension cleanly over the front foot before the next hinge.",
+      "label": "Hinge",
+      "cue": "Hinge over your left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 2,
@@ -174,8 +182,8 @@
         "hand_fist_R": 60
       },
       "active_muscles": {
-        "primary": ["abdominals", "gluteus_maximus_L"],
-        "secondary": ["forearm_flexors_L", "gluteus_medius_L"]
+        "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "forearm_flexors_L", "abdominals"]
       }
     }
   ]

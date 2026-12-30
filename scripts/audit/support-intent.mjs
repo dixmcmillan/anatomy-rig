@@ -118,6 +118,19 @@ export function reviewedSupports(id, end) {
     case "side-supported-hip-flexion":
       for (const part of ["ankle_L", "distal_shin_L", "foot_L"]) expect(part, 0, end, "box");
       break;
+    case "side-lying-adduction-extension":
+      for (const part of ["ankle_L", "distal_shin_L", "foot_L"]) expect(part, 0, end, "adduction_step");
+      expect("arm_R"); expect("shin_R");
+      break;
+    case "lumbar-roll-up":
+      for (const side of ["L", "R"]) {
+        for (const part of ["foot_", "heel_"]) {
+          expect(part + side, 0, 0);
+          expect(part + side, end);
+        }
+        expect("arm_" + side); expect("elbow_" + side); expect("hand_" + side);
+      }
+      break;
   }
   return rows;
 }

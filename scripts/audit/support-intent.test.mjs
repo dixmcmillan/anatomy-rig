@@ -10,6 +10,7 @@ for (const id of [
   "adductor-twist-squat", "banded-twist-squat", "balancing-hip-dip",
   "hip-flexion-twist-bridge", "single-hip-step-bridge",
   "side-supported-hip-extension-adduction", "side-supported-hip-flexion",
+  "side-lying-adduction-extension", "lumbar-roll-up",
 ]) {
   test(id + " keeps the intended support through the action and return", async () => {
     const entry = entries.find(m => m.id === id);
@@ -17,16 +18,28 @@ for (const id of [
     const keys = new Map();
     const phase = t => entry.phases.find(p => p.t === t);
     await measureSupports(entry, rows, (t, skin, scene) => {
+      const bone = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+      if (id === "side-lying-adduction-extension") {
+        const hip = bone("thigh_L"), knee = bone("shin_L");
+        assert.ok(hip.y - bone("thigh_R").y > 0.23, "hips stacked at " + t);
+        assert.ok(knee.sub(hip).angleTo(bone("hindfoot_L").sub(bone("shin_L"))) < 0.15,
+          "long top leg at " + t);
+      }
+      if (id === "lumbar-roll-up") {
+        assert.ok(Math.abs(skin.groups.trunk.low) < 0.004, "back at " + t);
+        if (t >= 1.4 && t <= 2)
+          for (const side of ["L", "R"]) assert.ok(skin.groups["foot_" + side].low > 0.28, "curl at " + t);
+      }
       if (id === "hip-flexion-twist-bridge")
         assert.ok(Math.abs(skin.groups.trunk.low) < 0.006, "back at " + t);
       if (id.startsWith("side-supported-"))
         assert.ok(Math.abs(skin.groups.arm_R.low) < 0.003, "lower arm at " + t);
       if (!phase(t)) return;
-      const bone = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
       keys.set(t, {
         pelvis: bone("pelvis"), left: bone("shin_L"), right: bone("shin_R"),
         footL: skin.groups.foot_L.low, footR: skin.groups.foot_R.low,
         hipBias: bone("thigh_L").y - bone("thigh_R").y,
+        hipL: bone("thigh_L"),
       });
     });
     assert.ok(rows.length);
@@ -62,6 +75,15 @@ for (const id of [
       assert.ok(keys.get(2.8).pelvis.y - keys.get(1.6).pelvis.y > 0.08);
       assert.ok(phase(0).active_muscles.primary.includes("hamstrings_L"));
       assert.equal(phase(2.8).label, phase(4.4).label);
+    } else if (id === "side-lying-adduction-extension") {
+      const start = keys.get(0), press = keys.get(1.6);
+      assert.ok(press.hipL.z > start.hipL.z + 0.008);
+      assert.ok(phase(0).active_muscles.primary.includes("gluteus_maximus_L"));
+      assert.deepEqual(entry.phases.map(p => p.label), ["Press and extend", "Hold", "Return", "Press and extend"]);
+    } else if (id === "lumbar-roll-up") {
+      assert.ok(keys.get(1.4).pelvis.y > keys.get(0).pelvis.y + 0.06);
+      assert.ok(keys.get(1.4).right.z < keys.get(0).right.z - 0.2);
+      assert.deepEqual(entry.phases.map(p => p.label), ["Curl", "Hold", "Lower", "Curl"]);
     } else {
       assert.ok(keys.get(2.6).right.y - keys.get(1.2).right.y > 0.07);
       assert.ok(keys.get(2.6).right.distanceTo(keys.get(3.8).right) < 0.001);
@@ -72,3 +94,13 @@ for (const id of [
     for (const field of ["label", "cue", "active_muscles"]) assert.deepEqual(last[field], first[field]);
   });
 }
+
+test("snap-down lands on the heels after the descent starts", async () => {
+  const entry = entries.find(m => m.id === "two-leg-snap-down-to-stick");
+  const rows = ["L", "R"].map(side => ({ part: "heel_" + side, surface: "floor", start: 1, end: 3.375 }));
+  for (const { samples } of await measureSupports(entry, rows)) {
+    assert.ok(samples[0].mm > 25);
+    assert.ok(samples.find(p => p.t === 1.125).mm > 15);
+    assert.ok(samples.filter(p => p.t >= 1.25).every(p => Math.abs(p.mm) < 3));
+  }
+});
