@@ -19,7 +19,7 @@
       "effector": "sit_bones",
       "surface": "bench",
       "contact": "sit",
-      "offset_m": [0, 0, 0.021]
+      "offset_m": [0, 0, 0.0164]
     }
   ],
   "accessories": [

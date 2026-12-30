@@ -2,6 +2,8 @@
 
 [Family 4 cue review](cue-timing-pushing-pulling.md) · [Pose follow-up #221](https://github.com/dixmcmillan/anatomy-rig/issues/221)
 
+**Update.** See the [nine repairs and matched replays](pushing-support-repairs.md) for results after this baseline review.
+
 **Start with the platform and the eccentric curl.** Both show contact problems during the rep. The floor clips also need a decision about which surfaces should bear weight. The animations and equipment here are identical on both sides of the [cue review](https://github.com/dixmcmillan/anatomy-rig/issues/222). The pairs compare times or movements at a fixed camera angle. Open the time links with the local viewer running and turn off muscle colors for the same detail.
 
 ## Hands and equipment

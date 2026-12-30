@@ -18,6 +18,14 @@ function equipment(entry, clip) {
   return viewer;
 }
 
+// The flat side is the first cylinder in the platform group.
+export function platformDeck(entry, clip) {
+  const v = equipment(entry, clip);
+  v.updateProps();
+  v.propGroup.updateMatrixWorld(true);
+  return v.apparatusGroup.children[0].children[0];
+}
+
 // For the hinge checks, keep the shaft or all five pieces of each dumbbell.
 // The viewer builds the accessories lazily on its first pose update.
 export function freeWeightReader(entry, clip) {
