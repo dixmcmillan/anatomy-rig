@@ -282,7 +282,19 @@ export function updateTrainingProp(
     const end = knees ? point("shin_R") : right;
     if (!start || !end) return;
     obj.position.lerpVectors(start, end, 0.5);
-    obj.scale.setScalar(THREE.MathUtils.clamp(start.distanceTo(end) / 2 - (knees ? 0.065 : 0.02), 0.13, 0.4));
+    let radius = start.distanceTo(end) / 2 - (knees ? 0.065 : 0.02);
+    if (knees) {
+      // With the knees apart the shell meets the inner thighs before the knees.
+      // Approximate the taper from a 65 mm knee to 83 mm at 150 mm up the femur.
+      const fit = (knee: THREE.Vector3, hip?: THREE.Vector3) => {
+        if (!hip) return radius;
+        const axis = new THREE.Line3(knee, hip);
+        const nearest = axis.closestPointToPoint(obj.position, true, new THREE.Vector3());
+        return nearest.distanceTo(obj.position) - (0.065 + 0.12 * nearest.distanceTo(knee));
+      };
+      radius = Math.min(radius, fit(start, point("thigh_L")), fit(end, point("thigh_R")));
+    }
+    obj.scale.setScalar(THREE.MathUtils.clamp(radius, 0.13, 0.4));
   } else if (spec.kind === "ankle_weight") {
     updateAnkleProp(objs, root, side);
   } else if (spec.attach === "between_forefeet") {
