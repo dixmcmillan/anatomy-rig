@@ -22,11 +22,18 @@
     "secondary": ["gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Set your left foot wide as a kickstand. Hold a dumbbell in each hand. Keep the left foot light.",
+    "watch_for": [
+      "Your right knee bends much more than your left."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Set the left foot wide as a kickstand and hold the weights at your sides.",
+      "label": "Sit right",
+      "cue": "Bend your right knee.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.04],
       "dofs": {
@@ -52,8 +59,8 @@
     },
     {
       "t": 1.4,
-      "label": "Sit right",
-      "cue": "Bend the right knee and sit into the right hip with the left leg long.",
+      "label": "Pause",
+      "cue": "Stay low.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 46,
@@ -82,8 +89,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the left foot light.",
+      "label": "Rise",
+      "cue": "Push through your right foot.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 46,
@@ -112,8 +119,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Rise through the right foot.",
+      "label": "Sit right",
+      "cue": "Bend your right knee.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.04],
       "dofs": {

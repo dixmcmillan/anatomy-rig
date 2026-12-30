@@ -40,11 +40,18 @@
     "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
     "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "erector_spinae", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on the 20-degree wedge with your heels at the high end. Keep both soles on the board.",
+    "watch_for": [
+      "Your knees travel forward and your heels stay down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Wedge Stance Setup",
-      "cue": "Stand tall on the 20-degree wedge with both soles evenly weighted from heel to ball.",
+      "label": "Lower",
+      "cue": "Let your knees move forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -66,14 +73,14 @@
         "elbow_flexion_R": 22
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R"],
-        "secondary": ["calves_L", "calves_R", "abdominals"]
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["tibialis_anterior_L", "tibialis_anterior_R", "calves_L", "calves_R", "erector_spinae", "abdominals"]
       }
     },
     {
       "t": 1.7,
-      "label": "Deep Knee-Over-Toes Bottom",
-      "cue": "Track knees smoothly forward over toes into deep flexion while keeping the torso upright.",
+      "label": "Pause",
+      "cue": "Heels down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -103,8 +110,8 @@
     },
     {
       "t": 2.4,
-      "label": "ATG Bottom Hold",
-      "cue": "Own full knee flexion at the bottom with heels heavy against the high wedge edge.",
+      "label": "Rise",
+      "cue": "Push evenly through both feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -128,14 +135,14 @@
         "elbow_flexion_R": 28
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["tibialis_anterior_L", "tibialis_anterior_R", "calves_L", "calves_R", "erector_spinae", "abdominals"]
+        "primary": ["quadriceps_L", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
       }
     },
     {
       "t": 4.4,
-      "label": "Stand Upright",
-      "cue": "Drive evenly through the wedge surface back to tall lockout.",
+      "label": "Lower",
+      "cue": "Let your knees move forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -157,8 +164,8 @@
         "elbow_flexion_R": 22
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "abdominals"]
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["tibialis_anterior_L", "tibialis_anterior_R", "calves_L", "calves_R", "erector_spinae", "abdominals"]
       }
     }
   ]

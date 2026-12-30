@@ -22,11 +22,18 @@
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
   },
   "duration_s": 6.1,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start with your feet close together. Hold the dumbbell at your right side.",
+    "watch_for": [
+      "You step out before each squat and bring your feet together as you rise."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Set",
-      "cue": "Stand with the feet together and the weight at one side.",
+      "label": "Step right",
+      "cue": "Right foot out.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -50,8 +57,8 @@
     },
     {
       "t": 0.85,
-      "label": "Step right",
-      "cue": "Open the right foot to the side.",
+      "label": "Squat",
+      "cue": "Sit your hips back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_R": 18,
@@ -77,8 +84,8 @@
     },
     {
       "t": 2.05,
-      "label": "Load",
-      "cue": "Sit the hips back and keep the knees tracking over the feet.",
+      "label": "Rise",
+      "cue": "Left foot steps in.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 16,
@@ -108,8 +115,8 @@
     },
     {
       "t": 3.05,
-      "label": "Gather",
-      "cue": "Bring the left foot toward the right without losing balance.",
+      "label": "Step left",
+      "cue": "Left foot out.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -134,8 +141,8 @@
     },
     {
       "t": 3.95,
-      "label": "Step left",
-      "cue": "Reverse the path with the left foot.",
+      "label": "Squat",
+      "cue": "Sit your hips back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 18,
@@ -161,8 +168,8 @@
     },
     {
       "t": 5.1,
-      "label": "Load left",
-      "cue": "Shift the weight into the left leg.",
+      "label": "Rise",
+      "cue": "Right foot steps in.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 16,
@@ -192,8 +199,8 @@
     },
     {
       "t": 6.1,
-      "label": "Reset",
-      "cue": "Bring the right foot back to center.",
+      "label": "Step right",
+      "cue": "Right foot out.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,

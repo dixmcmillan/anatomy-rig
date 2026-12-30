@@ -1,7 +1,7 @@
 {
   "id": "goblet-box-squat",
   "name": "Goblet Box Squat",
-  "description": "Hold the weight at the chest with the box just behind you. Reach back and down to touch the box with the hips.",
+  "description": "Hold the weight at the chest with the box just behind you. Sit back, pause just above the box, then stand.",
   "fps": 30,
   "loop": true,
   "ground_contact": "both_feet",
@@ -30,11 +30,18 @@
     "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
   },
   "duration_s": 4.3,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand just in front of the box. Hold the kettlebell in both hands at chest height.",
+    "watch_for": [
+      "You pause just above the box without rocking back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Hold the weight at the chest with the box just behind you.",
+      "label": "Sit back",
+      "cue": "Reach your hips back toward the box.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,
@@ -65,8 +72,8 @@
     },
     {
       "t": 2.1,
-      "label": "Sit back",
-      "cue": "Reach back and down to touch the box with the hips.",
+      "label": "Pause",
+      "cue": "Stay braced.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,
@@ -99,8 +106,8 @@
     },
     {
       "t": 2.7,
-      "label": "Hold",
-      "cue": "Keep tension as the hips touch the box.",
+      "label": "Stand",
+      "cue": "Push through both feet to stand.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,
@@ -133,8 +140,8 @@
     },
     {
       "t": 4.3,
-      "label": "Reset",
-      "cue": "Push through the floor and straighten the legs.",
+      "label": "Sit back",
+      "cue": "Reach your hips back toward the box.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,

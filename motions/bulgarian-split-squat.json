@@ -35,11 +35,18 @@
     "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
     "secondary": ["hamstrings_L", "quadriceps_R", "calves_L", "abdominals", "erector_spinae"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Plant your left foot flat. Rest the top of your right foot on the bench behind you.",
+    "watch_for": [
+      "Your front heel stays down as you lower and rise."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Split Stance Setup",
-      "cue": "Plant the lead left foot squarely on the floor with the right instep balanced on the rear bench pad.",
+      "label": "Lower",
+      "cue": "Bend your left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -63,14 +70,14 @@
         "hand_fist_R": 30
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "quadriceps_L"],
-        "secondary": ["abdominals", "erector_spinae"]
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_L", "quadriceps_R", "calves_L", "abdominals"]
       }
     },
     {
       "t": 1.7,
-      "label": "Deep Split Bottom",
-      "cue": "Lower straight down until the lead thigh nears parallel while keeping the rear instep anchored on the bench.",
+      "label": "Pause",
+      "cue": "Stay steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -100,8 +107,8 @@
     },
     {
       "t": 2.4,
-      "label": "Bottom Drive Pause",
-      "cue": "Hold tension through the whole lead foot before driving back up.",
+      "label": "Rise",
+      "cue": "Push through your whole left foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -125,14 +132,14 @@
         "hand_fist_R": 45
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
-        "secondary": ["hamstrings_L", "quadriceps_R", "calves_L", "abdominals"]
+        "primary": ["quadriceps_L", "gluteus_maximus_L"],
+        "secondary": ["calves_L", "abdominals"]
       }
     },
     {
       "t": 4.4,
-      "label": "Lockout Return",
-      "cue": "Drive evenly through heel and midfoot back to tall split stance.",
+      "label": "Lower",
+      "cue": "Bend your left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -156,8 +163,8 @@
         "hand_fist_R": 30
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "gluteus_maximus_L"],
-        "secondary": ["calves_L", "abdominals"]
+        "primary": ["quadriceps_L", "gluteus_maximus_L", "gluteus_medius_L"],
+        "secondary": ["hamstrings_L", "quadriceps_R", "calves_L", "abdominals"]
       }
     }
   ]

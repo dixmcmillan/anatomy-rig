@@ -36,6 +36,13 @@
       "gluteus_medius_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Step your right foot forward. Hold the weights at your sides.",
+    "watch_for": [
+      "Your front heel stays down and your back heel stays lifted."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -73,7 +80,7 @@
     {
       "t": 4,
       "label": "Rise",
-      "cue": "Drive through the front foot and return to the split stance.",
+      "cue": "Push through your front foot to stand.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -106,8 +113,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Step the right foot forward with weights at the sides.",
+      "label": "Lower",
+      "cue": "Lower slowly with the front heel planted and back heel raised.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
