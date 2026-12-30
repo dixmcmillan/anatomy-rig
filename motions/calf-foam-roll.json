@@ -61,11 +61,16 @@
       ]
     }
   ],
+  "teaching": {
+    "status": "draft",
+    "setup": "Rest your right calf across the roller. Plant your left foot and both palms behind your hips. Keep your right heel up.",
+    "watch_for": ["The roller turns under your calf and stops short of the knee."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Roll forward",
-      "cue": "Keep both palms and the left sole down. Shift the hips toward the feet with the right heel lifted.",
+      "cue": "Slide your hips toward your feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -50,
@@ -90,7 +95,7 @@
     {
       "t": 1.5,
       "label": "Roll back",
-      "cue": "Reverse before the roller reaches the knee. Move the hips back toward the hands.",
+      "cue": "Slide back toward your hands.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -50,
@@ -115,7 +120,7 @@
     {
       "t": 3,
       "label": "Roll forward",
-      "cue": "Keep both palms and the left sole down. Shift the hips toward the feet with the right heel lifted.",
+      "cue": "Slide your hips toward your feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -50,

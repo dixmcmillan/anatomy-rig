@@ -37,6 +37,11 @@
       "forearm_flexors_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand tall with a dumbbell in each hand.",
+    "watch_for": ["Both heels rise together and the weights stay by your sides."]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -108,8 +113,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Stand tall with a weight in each hand.",
+      "label": "Lift",
+      "cue": "Press through both forefeet with the knees long.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

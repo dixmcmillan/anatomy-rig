@@ -1,7 +1,7 @@
 {
   "id": "seated-heel-and-toe-rock",
   "name": "Seated Heel and Toe Rock",
-  "description": "Keep the heel down and raise the forefoot. Roll onto the ball of the foot and raise the heel.",
+  "description": "Rock the right foot from heel to forefoot and back, passing through flat each way.",
   "fps": 24,
   "duration_s": 3.0,
   "loop": true,
@@ -62,11 +62,16 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your left foot flat. Rest your right heel on the floor and lift the front of that foot.",
+    "watch_for": ["Your right foot passes through flat each time you change direction."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Flat foot",
-      "cue": "Set the whole foot down.",
+      "label": "Toes down",
+      "cue": "Lower your toes.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -96,8 +101,8 @@
     },
     {
       "t": 0.75,
-      "label": "Forefoot",
-      "cue": "Roll onto the ball of the foot and raise the heel.",
+      "label": "Heel up",
+      "cue": "Lift your heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -127,8 +132,8 @@
     },
     {
       "t": 1.5,
-      "label": "Flat foot",
-      "cue": "Lower the heel until the whole foot rests on the floor.",
+      "label": "Heel down",
+      "cue": "Lower your heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -159,8 +164,8 @@
     },
     {
       "t": 2.25,
-      "label": "Heel",
-      "cue": "Rock back onto the heel and lift the toes.",
+      "label": "Toes up",
+      "cue": "Lift your toes.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -190,8 +195,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Keep the heel down and raise the forefoot.",
+      "label": "Toes down",
+      "cue": "Lower your toes.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

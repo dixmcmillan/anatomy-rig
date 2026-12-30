@@ -16,11 +16,16 @@
     "secondary": ["calves_R", "foot_intrinsics_R", "gluteus_medius_L"]
   },
   "duration_s": 5.0,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your left foot. Lift your right foot slightly and keep your right knee facing forward.",
+    "watch_for": ["Your knee stays still as the sole turns both ways."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Unweight",
-      "cue": "Shift onto the left leg and lighten the right foot.",
+      "label": "Turn in",
+      "cue": "Turn your right sole inward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -42,8 +47,8 @@
     },
     {
       "t": 1.4,
-      "label": "Inversion",
-      "cue": "Tip the right sole inward with the knee facing forward.",
+      "label": "Turn out",
+      "cue": "Pass through center and turn the sole outward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -66,8 +71,8 @@
     },
     {
       "t": 3.8,
-      "label": "Eversion",
-      "cue": "Pass through neutral and turn the sole outward.",
+      "label": "Return",
+      "cue": "Bring it to center.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -90,8 +95,8 @@
     },
     {
       "t": 5.0,
-      "label": "Reset",
-      "cue": "Center the foot before changing sides.",
+      "label": "Turn in",
+      "cue": "Turn your right sole inward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

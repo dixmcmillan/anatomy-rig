@@ -73,11 +73,16 @@
     "ankle_foot"
   ],
   "difficulty": "foundational",
+  "teaching": {
+    "status": "draft",
+    "setup": "Place both hands on the wall and step your right foot back. Point both feet forward.",
+    "watch_for": ["Your back heel stays down as your back knee bends."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Bend",
-      "cue": "Bend both knees and let the hips lower as you lean toward the wall.",
+      "cue": "Bend both knees as you lean in.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -109,7 +114,7 @@
     {
       "t": 1.75,
       "label": "Hold",
-      "cue": "Keep the right knee bent and the back heel on the floor.",
+      "cue": "Keep the right knee bent and the heel down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -141,7 +146,7 @@
     {
       "t": 4.5,
       "label": "Return",
-      "cue": "Rise slowly and ease the bend in the back knee.",
+      "cue": "Rise and ease the bend.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -173,7 +178,7 @@
     {
       "t": 6.25,
       "label": "Reset",
-      "cue": "Keep both feet flat in the staggered stance.",
+      "cue": "Feet flat.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -205,7 +210,7 @@
     {
       "t": 6.75,
       "label": "Bend",
-      "cue": "Bend both knees and let the hips lower as you lean toward the wall.",
+      "cue": "Bend both knees as you lean in.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,

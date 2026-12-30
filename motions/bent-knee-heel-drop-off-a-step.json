@@ -55,11 +55,16 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with the balls of both feet on the step and your heels free. Start with your heels raised.",
+    "watch_for": ["Both heels drop below the edge while your knees stay bent."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Keep the same bend in both knees as the heels descend.",
+      "cue": "Lower both heels with your knees bent.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -100,7 +105,7 @@
     {
       "t": 1,
       "label": "Lower",
-      "cue": "Keep the same bend in both knees as the heels descend.",
+      "cue": "Lower both heels with your knees bent.",
       "easing": "ease_in",
       "pelvis_offset_m": [
         0,
@@ -141,7 +146,7 @@
     {
       "t": 1.75,
       "label": "Lower",
-      "cue": "Keep the same bend in both knees as the heels descend.",
+      "cue": "Lower both heels with your knees bent.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -182,7 +187,7 @@
     {
       "t": 2.375,
       "label": "Drop",
-      "cue": "Lower both heels below the edge with the balls of the feet still.",
+      "cue": "Let your heels sink below the step.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -221,7 +226,7 @@
     {
       "t": 3.125,
       "label": "Drop",
-      "cue": "Lower both heels below the edge with the balls of the feet still.",
+      "cue": "Let your heels sink below the step.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -264,7 +269,7 @@
     {
       "t": 4.5,
       "label": "Pause",
-      "cue": "Pause with the heels below the step.",
+      "cue": "Pause low.",
       "easing": "ease_out",
       "pelvis_offset_m": [
         0,
@@ -307,7 +312,7 @@
     {
       "t": 5,
       "label": "Rise",
-      "cue": "Press through both forefeet to lift the heels together.",
+      "cue": "Lift both heels together.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -350,7 +355,7 @@
     {
       "t": 5.5,
       "label": "Rise",
-      "cue": "Press through both forefeet to lift the heels together.",
+      "cue": "Lift both heels together.",
       "easing": "ease_in",
       "pelvis_offset_m": [
         0,
@@ -393,7 +398,7 @@
     {
       "t": 5.75,
       "label": "Rise",
-      "cue": "Press through both forefeet to lift the heels together.",
+      "cue": "Lift both heels together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -432,7 +437,7 @@
     {
       "t": 6,
       "label": "Rise",
-      "cue": "Press through both forefeet to lift the heels together.",
+      "cue": "Lift both heels together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -472,8 +477,8 @@
     },
     {
       "t": 6.75,
-      "label": "High",
-      "cue": "Finish high on the balls of both feet.",
+      "label": "Lower",
+      "cue": "Lower both heels with your knees bent.",
       "easing": "ease_out",
       "pelvis_offset_m": [
         0,

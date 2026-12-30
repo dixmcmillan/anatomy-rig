@@ -61,11 +61,16 @@
       "tibialis_anterior_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your right foot flat beneath your knee.",
+    "watch_for": ["Your knee faces forward as the toes spread."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Fan",
-      "cue": "Spread all five toes without turning the knee.",
+      "cue": "Spread all five right toes.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -95,7 +100,7 @@
     {
       "t": 1.5,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Keep them apart.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -156,8 +161,8 @@
     },
     {
       "t": 4.0,
-      "label": "Reset",
-      "cue": "Rest the right foot flat beneath the knee.",
+      "label": "Fan",
+      "cue": "Spread all five right toes.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

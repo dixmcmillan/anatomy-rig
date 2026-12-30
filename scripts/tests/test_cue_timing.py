@@ -7,6 +7,50 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_alternating_calf_colors_follow_the_heel_on_the_way_up_and_down(self):
+        motion = json.loads((MOTIONS_DIR / "alternating-loaded-seated-calf-raise.json").read_text())
+        phases = build_runtime_manifest_entry(motion)["phases"]
+        for phase, side, action in zip(phases[:-1], "RRLL", ["Lift", "Lower"] * 2, strict=True):
+            name = "right" if side == "R" else "left"
+            self.assertIn(name, phase["label"].lower())
+            self.assertIn(f"{action} your {name} heel", phase["cue"])
+            self.assertEqual(phase["active_muscles"]["primary"], ["calves_" + side])
+            feet = [m for m in phase["active_muscles"]["secondary"] if m.startswith("foot_intrinsics_")]
+            self.assertEqual(feet, ["foot_intrinsics_" + side])
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(phases[-1][field], phases[0][field])
+
+    def test_floor_toe_press_keeps_the_effort_on_the_still_interval(self):
+        motion = json.loads((MOTIONS_DIR / "isometric-hallux-press.json").read_text())
+        lower, press, release, end = motion["keyframes"]
+        self.assertEqual(press["dofs"], release["dofs"])
+        self.assertGreater(lower["dofs"]["toe_1_01_extension_R"], press["dofs"].get("toe_1_01_extension_R", 0))
+        self.assertEqual(lower["dofs"], end["dofs"])
+        self.assertEqual([k["label"] for k in motion["keyframes"]], ["Lower", "Press", "Release", "Lower"])
+        for key in (lower, press, end):
+            self.assertEqual(key["active_muscles"]["primary"], ["foot_intrinsics_R"])
+        self.assertEqual(release["active_muscles"]["primary"], ["tibialis_anterior_R"])
+
+    def test_seated_raises_light_both_calves_before_the_pause(self):
+        for slug in ("seated-banded-calf-raise", "seated-block-calf-raise"):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                lift, hold, lower, end = motion["keyframes"]
+                self.assertEqual(hold["dofs"], lower["dofs"])
+                self.assertEqual([k["label"] for k in (lift, hold, lower)], ["Raise both heels", "Hold", "Lower"])
+                for key in (lift, hold, lower, end):
+                    self.assertEqual(key["active_muscles"]["primary"], ["calves_L", "calves_R"])
+                self.assertEqual(timing_warnings(motion), [])
+
+    def test_rear_foot_press_releases_when_the_front_knee_straightens(self):
+        motion = json.loads((MOTIONS_DIR / "rear-foot-plantarflexion-press.json").read_text())
+        bend, press, rise, end = motion["keyframes"]
+        self.assertEqual(press["dofs"], rise["dofs"])
+        self.assertLess(end["dofs"]["knee_flexion_L"], rise["dofs"]["knee_flexion_L"])
+        self.assertEqual([k["label"] for k in (bend, press, rise)], ["Bend", "Press", "Rise"])
+        self.assertNotIn("calves_R", press["active_muscles"]["secondary"])
+        self.assertIn("calves_R", rise["active_muscles"]["secondary"])
+
     def test_suitcase_march_highlights_the_lift_before_the_still_balance(self):
         motion = json.loads((MOTIONS_DIR / "suitcase-step-and-balance.json").read_text())
         lift, hold, lower, reach, end = motion["keyframes"]

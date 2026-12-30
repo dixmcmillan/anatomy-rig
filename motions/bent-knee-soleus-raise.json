@@ -36,6 +36,11 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with both feet flat and both knees bent.",
+    "watch_for": ["Your knees stay bent as your heels lift and lower."]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -76,7 +81,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Hold both heels up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -147,8 +152,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Soften both knees and keep the heels heavy.",
+      "label": "Lift",
+      "cue": "Lift both heels while keeping the knees bent.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

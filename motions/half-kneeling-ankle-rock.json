@@ -37,11 +37,17 @@
       "calves_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel on your right knee with your left foot forward.",
+    "watch_for": ["Your left heel stays down as your knee moves forward."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Rock forward",
-      "cue": "Move the left knee toward the toes while keeping the heel heavy.",
+      "cue": "Move your left knee over your toes.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -72,6 +78,7 @@
       "t": 2,
       "label": "Return",
       "cue": "Rock back until the shin is upright.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 89,
@@ -100,8 +107,9 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Kneel with the left foot forward.",
+      "label": "Rock forward",
+      "cue": "Move your left knee over your toes.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

@@ -61,11 +61,16 @@
       "tibialis_anterior_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your right foot flat under your knee.",
+    "watch_for": ["Your heel stays down and your toes stay long."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Dome",
-      "cue": "Gently lift the arch without curling the toes.",
+      "cue": "Lift your arch, toes relaxed.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -126,7 +131,7 @@
     {
       "t": 3.5,
       "label": "Relax",
-      "cue": "Let the arch settle while keeping the heel still.",
+      "cue": "Let the arch settle.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -156,8 +161,8 @@
     },
     {
       "t": 5.0,
-      "label": "Reset",
-      "cue": "Set the heel and ball of the right foot down.",
+      "label": "Dome",
+      "cue": "Lift your arch, toes relaxed.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

@@ -38,11 +38,16 @@
     "secondary": ["calves_L", "calves_R"]
   },
   "duration_s": 4.7,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your feet apart and a light band around both big toes. Let it pull them toward each other.",
+    "watch_for": ["The big toes move while your heels stay put."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Spread",
-      "cue": "Separate the feet to draw both big toes toward the space between the feet.",
+      "label": "Resist the band",
+      "cue": "Draw big toes toward second toes.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -67,8 +72,8 @@
     },
     {
       "t": 1.6,
-      "label": "Adduct",
-      "cue": "Bring each big toe toward its neighboring toe against the band.",
+      "label": "Hold",
+      "cue": "Keep your toes long and still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -93,8 +98,8 @@
     },
     {
       "t": 3.2,
-      "label": "Sustain",
-      "cue": "Keep the toes long and hold the tension.",
+      "label": "Release",
+      "cue": "Let the band draw them together.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -119,8 +124,8 @@
     },
     {
       "t": 4.7,
-      "label": "Reset",
-      "cue": "Let the loop guide the big toes apart from their neighbors.",
+      "label": "Resist the band",
+      "cue": "Draw big toes toward second toes.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

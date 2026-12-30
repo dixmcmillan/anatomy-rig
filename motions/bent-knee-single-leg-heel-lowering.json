@@ -33,11 +33,16 @@
       "gluteus_medius_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance on your bent right leg with your left foot off the floor.",
+    "watch_for": ["Your knee stays bent on the way up and during the slow descent."]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Lift the right heel without straightening the knee.",
+      "cue": "Raise your right heel.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_R": -4,
@@ -96,8 +101,8 @@
     },
     {
       "t": 5.5,
-      "label": "Reset",
-      "cue": "Balance on a bent right leg with the left knee relaxed.",
+      "label": "Lift",
+      "cue": "Raise your right heel.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_R": -4,

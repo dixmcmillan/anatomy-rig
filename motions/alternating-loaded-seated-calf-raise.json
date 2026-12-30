@@ -42,11 +42,16 @@
     "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L", "foot_intrinsics_R"]
   },
   "duration_s": 4,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit on the bench with a band around your thighs. Hold a dumbbell over each knee and press out gently against the band.",
+    "watch_for": ["One heel comes down before the other rises, with the band still taut."]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Load the thighs",
-      "cue": "Sit with a weight above each knee and press out against the loop.",
+      "label": "Right heel up",
+      "cue": "Lift your right heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 99,
@@ -66,14 +71,14 @@
         "hand_grip_R": 80
       },
       "active_muscles": {
-        "primary": ["calves_L", "calves_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L", "foot_intrinsics_R"]
+        "primary": ["calves_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_R"]
       }
     },
     {
       "t": 1,
-      "label": "Right heel",
-      "cue": "Lift the right heel under its weight as the left foot stays flat.",
+      "label": "Right heel down",
+      "cue": "Lower your right heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 99,
@@ -100,8 +105,8 @@
     },
     {
       "t": 2,
-      "label": "Lower",
-      "cue": "Settle the right heel while maintaining outward pressure.",
+      "label": "Left heel up",
+      "cue": "Lift your left heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 99,
@@ -121,14 +126,14 @@
         "hand_grip_R": 80
       },
       "active_muscles": {
-        "primary": ["calves_L", "calves_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L", "foot_intrinsics_R"]
+        "primary": ["calves_L"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L"]
       }
     },
     {
       "t": 3,
-      "label": "Left heel",
-      "cue": "Press through the left forefoot and lift the left weight with the thigh.",
+      "label": "Left heel down",
+      "cue": "Lower your left heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 99,
@@ -155,8 +160,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Lower the left heel and keep the band taut.",
+      "label": "Right heel up",
+      "cue": "Lift your right heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 99,
@@ -176,8 +181,8 @@
         "hand_grip_R": 80
       },
       "active_muscles": {
-        "primary": ["calves_L", "calves_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_L", "foot_intrinsics_R"]
+        "primary": ["calves_R"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R", "foot_intrinsics_R"]
       }
     }
   ]
