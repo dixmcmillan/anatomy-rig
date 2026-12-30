@@ -26,11 +26,18 @@
     "secondary": ["hamstrings_R", "gluteus_medius_R", "abdominals"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot with a band above your knees and a weight in each hand. Hinge forward with your left foot lifted behind you.",
+    "watch_for": [
+      "Your left thigh presses back against the band and your left foot stays up as you hinge back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Balance on the right foot with the weights hanging and a band above the knees.",
+      "label": "Extend",
+      "cue": "Drive your right hip forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -58,8 +65,8 @@
     },
     {
       "t": 1.4,
-      "label": "Extend",
-      "cue": "Drive the right hip forward while pushing the left thigh back into the loop.",
+      "label": "Hold",
+      "cue": "Hips level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -87,8 +94,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the pelvis level.",
+      "label": "Hinge",
+      "cue": "Hinge back on your right leg.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -116,8 +123,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Hinge on the supporting leg without setting the left foot down.",
+      "label": "Extend",
+      "cue": "Drive your right hip forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

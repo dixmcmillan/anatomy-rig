@@ -16,11 +16,18 @@
     "secondary": ["obliques_L", "obliques_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your right side with your right knee bent and your left leg long. Point your toes forward.",
+    "watch_for": [
+      "Your left heel leads the lift. Your hips stay stacked and your waist stays long."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Lie on the right side with the lower leg bent and the upper leg long.",
+      "label": "Lift",
+      "cue": "Lead with your left heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -48,8 +55,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Lead with the upper heel and keep the toes facing ahead.",
+      "label": "Hold",
+      "cue": "Pause.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -77,8 +84,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the waist long on both sides.",
+      "label": "Lower",
+      "cue": "Lower your left leg with control.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -106,8 +113,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower to the starting height with the hips stacked.",
+      "label": "Lift",
+      "cue": "Lead with your left heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,

@@ -39,3 +39,38 @@ class CueTimingTests(unittest.TestCase):
             for muscle in ("quadriceps_", "gluteus_maximus_"):
                 lit = {m[-1] for m in start["active_muscles"]["primary"] if m.startswith(muscle)}
                 self.assertEqual(lit, working, start["t"])
+
+    def test_bridge_effort_starts_with_the_lift(self):
+        for slug, muscle in (("banded-glute-bridge", "gluteus_maximus"),
+                             ("supine-hamstring-activation", "hamstrings")):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                keys = motion["keyframes"]
+                for start, end in zip(keys, keys[1:]):
+                    bend = end["dofs"]["hip_flexion_L"] - start["dofs"]["hip_flexion_L"]
+                    expected = "Lift" if bend < 0 else "Lower" if bend > 0 else "Hold"
+                    self.assertEqual(start["label"], expected, start["t"])
+                for side in ("L", "R"):
+                    self.assertIn(f"{muscle}_{side}", keys[0]["active_muscles"]["primary"])
+                for field in ("label", "cue", "active_muscles"):
+                    self.assertEqual(keys[-1][field], keys[0][field])
+                self.assertEqual(timing_warnings(motion), [])
+
+    def test_hip_thrust_changes_direction_without_a_top_hold(self):
+        motion = json.loads((MOTIONS_DIR / "hip-thrust.json").read_text())
+        keys = motion["keyframes"]
+        for start, end in zip(keys, keys[1:]):
+            start_angle = start["dofs"].get("hip_flexion_R", 0)
+            end_angle = end["dofs"].get("hip_flexion_R", 0)
+            extending = start_angle > end_angle
+            self.assertEqual(start["label"], "Lift" if extending else "Lower", start["t"])
+            primary = start.get("active_muscles", motion["muscles"])["primary"]
+            self.assertEqual("abdominals" in primary, end_angle == 0, start["t"])
+
+    def test_wall_thrust_returns_to_the_sit_before_rising(self):
+        motion = json.loads((MOTIONS_DIR / "sumo-wall-sit-hip-thrust.json").read_text())
+        keys = motion["keyframes"]
+        self.assertEqual([k["label"] for k in keys], ["Slide down", "Thrust", "Sit back", "Slide up", "Slide down"])
+        self.assertEqual(keys[1]["dofs"], keys[3]["dofs"])
+        self.assertLess(keys[2]["dofs"]["hip_flexion_L"], keys[1]["dofs"]["hip_flexion_L"])
+        self.assertLess(keys[4]["dofs"]["knee_flexion_L"], keys[3]["dofs"]["knee_flexion_L"])

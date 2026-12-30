@@ -1,5 +1,7 @@
 # Cue timing in 635 movements
 
+> This is the [#251](https://github.com/dixmcmillan/anatomy-rig/pull/251) baseline at `9358e74`. See [Bridges and hip strength](cue-timing-bridges.md) for the second batch, support decisions and current queue.
+
 **13 corrections in squats, lunges and steps.** Nine clips had late labels or cues across 31 intervals. Three of those also had late muscle highlights. Four more clips needed shorter cues or setup instructions moved off the loop endpoint. The family now has 54 warnings in 14 clips, down from 119 in 27. Three remaining clips name a supporting foot that the figure lifts.
 
 [Original 620-motion review](cue-timing.md) · [First batch](#first-batch) · [Remaining work by family](#remaining-work-by-family) · [Repeat the audit](#repeat-the-audit) · [Issue #222](https://github.com/dixmcmillan/anatomy-rig/issues/222)
@@ -173,8 +175,8 @@ mkdir -p dist
 python3 scripts/validate.py --warnings
 python3 scripts/audit_cue_timing.py --ref 5def111 > dist/cue-original.csv
 python3 scripts/audit_cue_timing.py --ref 20042e2 > dist/cue-before.csv
-python3 scripts/audit_cue_timing.py > dist/cue-after.csv
-python3 scripts/audit_cue_timing.py --families > dist/cue-families.csv
+python3 scripts/audit_cue_timing.py --ref 9358e74 > dist/cue-after.csv
+python3 scripts/audit_cue_timing.py --ref 9358e74 --families > dist/cue-families.csv
 ```
 
 The [script](../../scripts/audit_cue_timing.py) checks that the historical table covers the original IDs exactly once and that each old start matches an original key. The `old_*` columns always refer to that table. Keep only rows with an old start and a change of `same` or `other` when carrying findings forward.
@@ -191,7 +193,7 @@ The following comparison covers all 6,836 keys. It permits only descriptions, te
 python3 - <<'PY'
 from scripts.audit_cue_timing import sources
 
-before, after = sources("20042e2"), sources(None)
+before, after = sources("20042e2"), sources("9358e74")
 assert before.keys() == after.keys()
 assert sum(len(m["keyframes"]) for m in after.values()) == 6836
 for slug in ("hip-car", "bodyweight-squat"):

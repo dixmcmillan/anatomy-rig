@@ -30,11 +30,18 @@
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Settle into a wall sit with the block between your knees. Squeeze the block gently. Try to pull your heels back without moving your feet.",
+    "watch_for": [
+      "Your hips stay at the same height as you tuck and release."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Settle against the wall and hold the block between the knees.",
+      "label": "Tuck",
+      "cue": "Curl your pelvis under.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 3,
@@ -60,8 +67,8 @@
     },
     {
       "t": 1.4,
-      "label": "Tuck",
-      "cue": "Pull the heels back without sliding and tuck the pelvis under.",
+      "label": "Hold",
+      "cue": "Breathe out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -8,
@@ -89,8 +96,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep squeezing the block and breathe out.",
+      "label": "Release",
+      "cue": "Release the tuck. Stay low.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -8,
@@ -118,8 +125,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Release the tuck while keeping the squat height.",
+      "label": "Tuck",
+      "cue": "Curl your pelvis under.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 3,

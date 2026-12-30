@@ -54,11 +54,18 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right leg with your left side toward the wall. Raise your bent left knee.",
+    "watch_for": [
+      "You stay over the right foot and finish with the left knee still raised."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Move the raised left knee sideways toward the wall.",
+      "cue": "Move your knee toward the wall.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 4,
@@ -138,7 +145,7 @@
     {
       "t": 5.5,
       "label": "Release",
-      "cue": "Ease the knee away while staying over the right foot.",
+      "cue": "Ease away. Keep your knee up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 4,
@@ -177,8 +184,8 @@
     },
     {
       "t": 7,
-      "label": "Balance",
-      "cue": "Finish with the left knee still raised.",
+      "label": "Reach",
+      "cue": "Move your knee toward the wall.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 4,

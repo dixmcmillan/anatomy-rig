@@ -39,11 +39,18 @@
       "hamstrings_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both feet flat and a loop above your knees. Reach your arms up.",
+    "watch_for": [
+      "Your knees move apart without your feet rolling onto their outer edges."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Raise the hips and separate the knees against the band.",
+      "cue": "Lift your hips and spread your knees.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -83,7 +90,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Maintain outward pressure without rolling onto the outside edges of the feet.",
+      "cue": "Keep pressing out with both feet flat.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -166,8 +173,8 @@
     },
     {
       "t": 7,
-      "label": "Reset",
-      "cue": "Set a loop above the knees and lie with both feet flat.",
+      "label": "Lift",
+      "cue": "Lift your hips and spread your knees.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

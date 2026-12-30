@@ -39,11 +39,18 @@
     "secondary": ["quadriceps_L", "gluteus_medius_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the pole in your left hand. Stand on your left leg with your right foot on the slider.",
+    "watch_for": [
+      "Your right leg stays straight as your left knee bends and straightens."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Stand on the left leg and set the other foot on a slider.",
+      "label": "Slide out",
+      "cue": "Slide your right foot sideways.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -67,8 +74,8 @@
     },
     {
       "t": 1.4,
-      "label": "Slide out",
-      "cue": "Slide the right leg wide as the left knee bends.",
+      "label": "Hold",
+      "cue": "Toes forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -93,8 +100,8 @@
     },
     {
       "t": 2,
-      "label": "Hold",
-      "cue": "Keep the sliding toes facing forward.",
+      "label": "Slide in",
+      "cue": "Draw your right foot in and rise.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -119,8 +126,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Draw the straight leg in and stand tall.",
+      "label": "Slide out",
+      "cue": "Slide your right foot sideways.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

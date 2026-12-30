@@ -64,6 +64,13 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with a loop above the knees and both feet planted.",
+    "watch_for": [
+      "Both knees move out together and return slowly as the band draws them in."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -173,8 +180,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Sit tall with a loop above the knees and both feet planted.",
+      "label": "Press out",
+      "cue": "Press both knees outward against the band.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
