@@ -179,6 +179,9 @@ export class SpineCutaway extends THREE.Group {
     }
     if (this.detail === "interspinous") return Math.max(0.25, 0.24 / aspect);
     if (this.discIndex >= 0) return Math.max(0.165, 0.155 / aspect);
+    if (id === "wall-reach-hip-hinge") {
+      return this.layer === "bones" ? Math.max(1.23, 0.98 / aspect) : Math.max(0.99, 0.82 / aspect);
+    }
     if (this.layer !== "bones") return Math.max(id === "barbell-romanian-deadlift" ? 0.94 : 0.55, 0.82 / aspect);
     return id === "barbell-romanian-deadlift" ? Math.max(1.17, 0.98 / aspect) : Math.max(0.73, 1.02 / aspect);
   }
@@ -210,6 +213,8 @@ export class SpineCutaway extends THREE.Group {
       const hingeOverview = id === "barbell-romanian-deadlift" && this.discIndex < 0;
       return new THREE.Vector3(-1, 0.06, hingeOverview ? -0.14 : 0.1).normalize();
     }
+    // Keep the front edge of the wall close to profile at the tap.
+    if (id === "wall-reach-hip-hinge") return new THREE.Vector3(-1, 0.04, -0.25).normalize();
     return new THREE.Vector3(-1, id === "lumbar-roll-up" ? 0.25 : 0.11, -0.22).normalize();
   }
 

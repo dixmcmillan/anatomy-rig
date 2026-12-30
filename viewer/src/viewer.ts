@@ -2967,7 +2967,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   /** Degrees from the displayed pose. Positive flexion approaches the shin,
-   * positive hindfoot pitch points up. Shin inclination is unsigned. */
+   * positive roll turns the sole inward relative to the shin and positive
+   * hindfoot pitch points up. Shin inclination is unsigned. */
   public getAnkleAngles() {
     return this.cutaway?.region === "ankle" ? this.cutaway.angles() : null;
   }

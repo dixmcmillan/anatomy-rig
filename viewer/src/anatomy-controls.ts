@@ -50,10 +50,12 @@ function spineNote(id: string | undefined, layer: SpineView["layer"]) {
   if (layer === "discs") {
     if (id === "cat-cow") return "Pick a blue disc. Its front narrows in Cat and its back narrows in Cow.";
     if (id === "lumbar-roll-up") return "Select L5–S1 above the sacrum. Which edge opens as the pelvis lifts?";
+    if (id === "wall-reach-hip-hinge") return "Select L5–S1. Compare both gaps at the start and at the wall. Do they change?";
     return "Select a blue disc. How much do its edges change as the pelvis tips forward?";
   }
   if (id === "cat-cow") return "Watch the pelvis tip as the gold and coral curves round (+) and extend (−).";
   if (id === "lumbar-roll-up") return "Watch the pelvis lift. Does the gold lower back round (+) or extend (−)?";
+  if (id === "wall-reach-hip-hinge") return "At 2.5 s the hips reach the wall. The blue pelvis tips forward while the gold lower back keeps its curve.";
   return "Compare the forward tip of the pelvis with the small bends in gold and coral.";
 }
 
@@ -121,6 +123,11 @@ const ankleLayers = {
 } satisfies Record<NonNullable<AnkleView["layer"]>, Partial<Record<AnkleStructure, string[]>>>;
 
 function ankleNote(id: string | undefined, side: AnkleView["side"], layer: AnkleView["layer"]) {
+  if (id === "seated-ankle-cars") {
+    if (side === "left") return "This foot stays on the floor. Switch to the right ankle to see the circle.";
+    if (layer === "bones") return "Watch the big toe. Sole in, point, sole out. At 5 s it reverses. The talus and heel turn together.";
+    if (layer === "fascia") return "Watch the green fan turn with the whole foot. Compare 2 s with 4 s, then 6 s with 8 s.";
+  }
   if (id?.endsWith("-heel-drop-off-a-step")) {
     if (layer === "achilles") return "Watch the heel carry the tendon’s lower end below the step and back up.";
     if (layer === "fascia") return "Watch the five green slips turn under the ball of the foot as the heel rises.";
@@ -223,7 +230,7 @@ export function mountAnatomyControls(viewer: MovementViewer) {
   const spineAngles = document.getElementById("spine-angles")!;
   const [pelvis, lumbar, thoracic] = spineAngles.querySelectorAll("b");
   const ankleAngles = document.getElementById("ankle-angles")!;
-  const [flexion, pitch, incline] = ankleAngles.querySelectorAll("b");
+  const [flexion, pitch, sole, incline] = ankleAngles.querySelectorAll("b");
   const [bend, femur, shin] = kneeAngles.querySelectorAll("b");
   const [tilt, thigh] = angles.querySelectorAll("b");
   const latToggle = document.getElementById("shoulder-lat")!;
@@ -269,6 +276,9 @@ export function mountAnatomyControls(viewer: MovementViewer) {
     const isKnee = region === "knee";
     const isAnkle = region === "ankle";
     ankleSelect.hidden = ankleAngles.hidden = !isAnkle;
+    const circle = previous === "seated-ankle-cars";
+    pitch.parentElement!.hidden = circle;
+    sole.parentElement!.hidden = !isAnkle || !circle;
     ankleSelect.value = ankleLayer;
     const isSpine = region === "spine";
     spineSelect.hidden = spineAngles.hidden = !isSpine;
@@ -456,7 +466,11 @@ export function mountAnatomyControls(viewer: MovementViewer) {
         const values = viewer.getAnkleAngles();
         if (!values) return;
         degrees(flexion, values.flexion, true);
-        degrees(pitch, values.pitch, true);
+        if (previous === "seated-ankle-cars") {
+          const roll = Math.round(values.roll);
+          const text = (roll > 0 ? "in " : roll < 0 ? "out " : "") + Math.abs(roll) + "°";
+          if (sole.textContent !== text) sole.textContent = text;
+        } else degrees(pitch, values.pitch, true);
         degrees(incline, values.shin);
       } else if (region === "knee") {
         const values = viewer.getKneeAngles();

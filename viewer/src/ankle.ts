@@ -89,6 +89,10 @@ export class AnkleCutaway extends THREE.Group {
   private readonly shinUp = new THREE.Vector3();
   private readonly forward = new THREE.Vector3();
   private readonly foot = new THREE.Vector3();
+  private readonly shinLeft = new THREE.Vector3();
+  private readonly footLeft = new THREE.Vector3();
+  private readonly footUp = new THREE.Vector3();
+  private circleFit = false;
   private rig!: THREE.Skeleton;
   private shinIndex!: number;
   private footIndex!: number;
@@ -115,7 +119,32 @@ export class AnkleCutaway extends THREE.Group {
     this.tissues?.bindFigure(rig, suffix);
   }
 
+  // The rigid talus travels with the heel through the entire roll. Round
+  // the dome's shoulders inside the socket for this wider sweep. Fit once
+  // in bind space, keeping the ligament footprints and the pivot fixed.
+  private fitTalus(circle: boolean) {
+    this.circleFit = circle;
+    const { geometry } = this.parts.find(mesh => mesh.part === "talus")!;
+    const { position } = geometry.attributes;
+    const { positions } = atlas.talus;
+    for (let i = 0; i < position.count; i++) {
+      // Atlas tenths of a millimeter. Center the taper on the ankle pivot.
+      const x = positions[3 * i] / 10, y = positions[3 * i + 1] / 10;
+      const dx = x + 115.3;
+      const dome = circle ? smoothstep(y, 81, 93) : 0;
+      const outer = dome * smoothstep(-dx, 0, 10);
+      const inner = dome * smoothstep(dx, 3, 14);
+      const rim = circle ? 0.6 * smoothstep(-dx, 10, 14) * smoothstep(y, 62, 70) : 0;
+      position.setXY(i, -this.sign * (x + rim + 4.8 * outer - 2 * inner) / 1000,
+        (y - 2.8 * outer - 1.8 * inner) / 1000);
+    }
+    position.needsUpdate = true;
+    geometry.computeVertexNormals();
+  }
+
   update(motionId?: string) {
+    const circle = motionId === "seated-ankle-cars";
+    if (this.circleFit !== circle) this.fitTalus(circle);
     const { bones, boneInverses } = this.rig;
     bones[this.footIndex].updateWorldMatrix(true, true);
     this.shin.multiplyMatrices(bones[this.shinIndex].matrixWorld, boneInverses[this.shinIndex]);
@@ -125,7 +154,7 @@ export class AnkleCutaway extends THREE.Group {
     this.forward.setFromMatrixColumn(this.shin, 2).normalize();
     this.foot.setFromMatrixColumn(this.hindfoot, 2).normalize();
     // Keep the moving end free to travel across the frame. The step
-    // supports the ball of the foot. The seated pump has a steady ankle.
+    // supports the ball of the foot. Both seated clips have a steady ankle.
     if (this.layer === "lateral" || this.layer === "medial") {
       this.center.setFromMatrixPosition(bones[this.footIndex].matrixWorld).addScaledVector(this.shinUp, -0.007);
     } else if (this.layer === "achilles") {
@@ -138,8 +167,9 @@ export class AnkleCutaway extends THREE.Group {
       this.center.z -= 0.055;
     } else {
       this.center.setFromMatrixPosition(bones[this.footIndex].matrixWorld);
-      if (motionId === "ankle-pump" && this.side === "right") {
+      if ((circle || motionId === "ankle-pump") && this.side === "right") {
         this.center.z += 0.065;
+        if (circle) this.center.y += 0.009;
       } else {
         this.center.addScaledVector(this.foot, 0.065);
         this.center.y -= 0.013;
@@ -149,21 +179,32 @@ export class AnkleCutaway extends THREE.Group {
   }
 
   angles() {
+    // Project the shin's transverse axis onto the plane across the foot.
+    // Positive rolls the sole inward on either side, even while pointing.
+    this.shinLeft.setFromMatrixColumn(this.shin, 0);
+    this.footLeft.setFromMatrixColumn(this.hindfoot, 0);
+    this.footUp.setFromMatrixColumn(this.hindfoot, 1);
     return {
       flexion: radToDeg(Math.atan2(this.foot.dot(this.shinUp), this.foot.dot(this.forward))),
+      roll: radToDeg(Math.atan2(this.sign * this.footUp.dot(this.shinLeft), this.footLeft.dot(this.shinLeft))),
       pitch: radToDeg(Math.atan2(this.foot.y, Math.hypot(this.foot.x, this.foot.z))),
       shin: radToDeg(this.shinUp.angleTo(THREE.Object3D.DEFAULT_UP)),
     };
   }
 
   distance(aspect: number) {
-    if (this.layer === "lateral" || this.layer === "medial") return Math.max(0.19, 0.195 / aspect);
+    if (this.layer === "lateral" || this.layer === "medial") return Math.max(this.circleFit ? 0.215 : 0.19, 0.195 / aspect);
     if (this.layer === "achilles") return Math.max(0.41, 0.31 / aspect);
     if (this.layer === "fascia") return Math.max(0.37, 0.42 / aspect);
     return Math.max(0.44, 0.49 / aspect);
   }
 
   viewDirection(motionId?: string) {
+    // Look down the foot to separate its edges. Keep the same view on the return.
+    if (motionId === "seated-ankle-cars" && this.side === "right") {
+      if (this.layer === "bones") return new THREE.Vector3(-0.16, 0.07, 1).normalize();
+      if (this.layer === "fascia") return new THREE.Vector3(0.68, -1, 0.35).normalize();
+    }
     // The kneeling foot points back with its sole facing up.
     const trailing = motionId === "knee-to-wall-ankle-rock" && this.side === "left";
     if (this.layer === "achilles") return trailing
