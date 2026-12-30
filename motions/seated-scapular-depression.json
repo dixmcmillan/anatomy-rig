@@ -1,7 +1,7 @@
 {
   "id": "seated-scapular-depression",
   "name": "Scapular Depression with Forward Reach",
-  "description": "Balance the block on the open left palm with the arm extended in front. Glide the shoulder blade down without dropping the arm.",
+  "description": "Balance a block on the open left palm. Glide the shoulder blade down and back up with the arm outstretched.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -38,11 +38,19 @@
     "secondary": ["serratus_L", "deltoid_L"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall. Balance the block on your open left palm with your arm reaching forward.",
+    "watch_for": [
+      "Keep your elbow long and your palm level. Your hand and shoulder move down and back up together."
+    ],
+    "other_side": "Balance the block on your right palm and repeat."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Balance the block on the open left palm with the arm extended in front.",
+      "label": "Depress",
+      "cue": "Glide your left shoulder down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -64,12 +72,13 @@
       "active_muscles": {
         "primary": ["latissimus_L"],
         "secondary": ["serratus_L", "deltoid_L"]
-      }
+      },
+      "best_view": "front"
     },
     {
       "t": 1.4,
-      "label": "Depress",
-      "cue": "Glide the shoulder blade down without dropping the arm.",
+      "label": "Hold",
+      "cue": "Stay long.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -92,12 +101,13 @@
       "active_muscles": {
         "primary": ["latissimus_L"],
         "secondary": ["serratus_L", "deltoid_L"]
-      }
+      },
+      "best_view": "front"
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the neck tall and the elbow long.",
+      "label": "Release",
+      "cue": "Let your left shoulder rise again.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -120,12 +130,13 @@
       "active_muscles": {
         "primary": ["latissimus_L"],
         "secondary": ["serratus_L", "deltoid_L"]
-      }
+      },
+      "best_view": "front"
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Let the shoulder blade rise again.",
+      "label": "Depress",
+      "cue": "Glide your left shoulder down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -147,7 +158,8 @@
       "active_muscles": {
         "primary": ["latissimus_L"],
         "secondary": ["serratus_L", "deltoid_L"]
-      }
+      },
+      "best_view": "front"
     }
   ]
 }

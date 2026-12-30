@@ -22,11 +22,18 @@
     "secondary": ["serratus_L", "serratus_R", "trapezius_upper_L", "trapezius_upper_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with the weights beside your thighs and your thumbs angled out.",
+    "watch_for": [
+      "Keep a slight bend in both elbows and your ribs over your pelvis. Lower along the same arc."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Start with the weights by the thighs and thumbs angled outward.",
+      "label": "Lift",
+      "cue": "Lift sideways to shoulder height.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -51,8 +58,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Open both arms out to shoulder height, keeping a small elbow bend.",
+      "label": "Hold",
+      "cue": "Reach wide.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -81,8 +88,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the ribs stacked as the arms reach wide.",
+      "label": "Lower",
+      "cue": "Lower both weights together.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -111,8 +118,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower the weights together along the same arc.",
+      "label": "Lift",
+      "cue": "Lift sideways to shoulder height.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

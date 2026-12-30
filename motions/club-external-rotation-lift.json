@@ -22,11 +22,19 @@
     "secondary": ["biceps_R", "forearm_flexors_R"]
   },
   "duration_s": 5.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with the club upright in your right hand and your bent elbow beside your ribs.",
+    "watch_for": [
+      "Turn out before you lift. Bring your elbow back to your side before turning your forearm forward."
+    ],
+    "other_side": "Repeat with the club in your left hand."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Balance",
-      "cue": "Set the right elbow beside the ribs with the club upright.",
+      "label": "Open",
+      "cue": "Turn your right forearm out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -50,8 +58,8 @@
     },
     {
       "t": 1.3,
-      "label": "Open",
-      "cue": "Turn the forearm outward without moving the elbow.",
+      "label": "Lift",
+      "cue": "Raise your bent elbow sideways.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -76,8 +84,8 @@
     },
     {
       "t": 2.8,
-      "label": "Lift",
-      "cue": "Raise the elbow out to the side while maintaining the bend.",
+      "label": "Lower",
+      "cue": "Bring your elbow back in.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -103,8 +111,8 @@
     },
     {
       "t": 4.2,
-      "label": "Lower",
-      "cue": "Bring the elbow back beside the ribs.",
+      "label": "Turn back",
+      "cue": "Point your forearm forward again.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -129,8 +137,8 @@
     },
     {
       "t": 5.6,
-      "label": "Reset",
-      "cue": "Rotate the club back toward the front.",
+      "label": "Open",
+      "cue": "Turn your right forearm out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

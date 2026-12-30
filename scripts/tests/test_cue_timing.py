@@ -7,6 +7,59 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_rotation_curls_keep_the_outward_turn_during_the_lower(self):
+        for slug, seated in (("seated-external-rotation-curl", True), ("zero-curl-external-rotation", False)):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                curl, turn, open_arms, lower, reset, end = motion["keyframes"]
+                self.assertEqual([k["label"] for k in motion["keyframes"]], [
+                    "Curl", "Open", "Lower slowly" if seated else "Hold outward",
+                    "Lower slowly", "Turn back", "Curl",
+                ])
+                for side in "LR":
+                    elbow = f"elbow_flexion_{side}"
+                    rotation = f"shoulder_external_rotation_{side}"
+                    initial_drop = open_arms["dofs"][elbow] - lower["dofs"][elbow]
+                    if seated:
+                        self.assertGreater(initial_drop, 20)
+                    else:
+                        self.assertLess(abs(initial_drop), 5)
+                    self.assertGreater(lower["dofs"][elbow] - reset["dofs"][elbow], 30)
+                    self.assertGreaterEqual(reset["dofs"][rotation], 50)
+                    self.assertEqual(end["dofs"].get(rotation, 0), 0)
+                    for key in (curl, turn, open_arms, lower):
+                        primary = key["active_muscles"]["primary"]
+                        self.assertEqual(f"biceps_{side}" in primary, key["label"] in ("Curl", "Lower slowly"))
+                        self.assertEqual(f"deltoid_{side}" in primary, key is not curl)
+                self.assertIn("turned out", lower["cue"])
+                for field in ("label", "cue", "active_muscles"):
+                    self.assertEqual(end[field], curl[field])
+                self.assertEqual(timing_warnings(motion), [])
+
+    def test_shoulder_pause_is_between_the_effort_and_release(self):
+        for slug, labels, muscle in (
+            ("seated-scapular-depression", ["Depress", "Hold", "Release"], "latissimus_L"),
+            ("one-arm-kneeling-scapular-push-up", ["Press", "Hold", "Release"], "serratus_L"),
+            ("quadruped-overhead-band-row", ["Row", "Pause", "Reach"], "latissimus_R"),
+        ):
+            with self.subTest(slug=slug):
+                motion = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())
+                keys = motion["keyframes"]
+                self.assertEqual(keys[1]["dofs"], keys[2]["dofs"])
+                self.assertEqual([k["label"] for k in keys], labels + labels[:1])
+                self.assertEqual(keys[0]["active_muscles"]["primary"], [muscle])
+                self.assertEqual(timing_warnings(motion), [])
+
+    def test_prone_pulse_precedes_extension_and_the_straight_arm_hold(self):
+        motion = json.loads((MOTIONS_DIR / "prone-triceps-pulse-extension.json").read_text())
+        keys = motion["keyframes"]
+        self.assertEqual(keys[0]["dofs"], keys[2]["dofs"])
+        self.assertEqual(keys[3]["dofs"], keys[4]["dofs"])
+        self.assertLess(keys[3]["dofs"]["elbow_flexion_R"], keys[2]["dofs"]["elbow_flexion_R"])
+        self.assertEqual([k["label"] for k in keys],
+                         ["Pulse up", "Pulse down", "Extend", "Hold", "Bend", "Pulse up"])
+        self.assertEqual(timing_warnings(motion), [])
+
     def test_push_and_pull_highlights_begin_on_the_first_moving_frame(self):
         for slug, starts, primary, secondary in (
             ("double-push-up",

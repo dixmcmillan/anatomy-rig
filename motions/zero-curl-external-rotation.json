@@ -22,11 +22,18 @@
     "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
   },
   "duration_s": 6.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand tall with a dumbbell in each hand. Keep your upper arms near your ribs.",
+    "watch_for": [
+      "Curl until your forearms are level. Turn out at the shoulders and keep that rotation as your elbows straighten. Turn back only after lowering."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Set",
-      "cue": "Keep the upper arms close to the ribs.",
+      "label": "Curl",
+      "cue": "Curl to elbow height.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -49,14 +56,14 @@
         "forearm_pronation_R": -64
       },
       "active_muscles": {
-        "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
+        "primary": ["biceps_L", "biceps_R"],
         "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
       }
     },
     {
       "t": 1.2,
-      "label": "Curl",
-      "cue": "Curl until the forearms are level.",
+      "label": "Open",
+      "cue": "Turn both forearms out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -79,14 +86,14 @@
         "forearm_pronation_R": -64
       },
       "active_muscles": {
-        "primary": ["biceps_L", "biceps_R"],
-        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["biceps_L", "biceps_R", "forearm_flexors_L", "forearm_flexors_R"]
       }
     },
     {
       "t": 2.7,
-      "label": "Open",
-      "cue": "Rotate both forearms away from each other without moving the elbows.",
+      "label": "Hold outward",
+      "cue": "Keep your forearms turned out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -112,13 +119,13 @@
       },
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
-        "secondary": ["biceps_L", "biceps_R"]
+        "secondary": ["biceps_L", "biceps_R", "forearm_flexors_L", "forearm_flexors_R"]
       }
     },
     {
       "t": 4.0,
-      "label": "Hold outward",
-      "cue": "Maintain outward rotation as the elbows start to extend.",
+      "label": "Lower slowly",
+      "cue": "Lower slowly. Stay turned out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -149,8 +156,8 @@
     },
     {
       "t": 5.6,
-      "label": "Lower",
-      "cue": "Lower the weights slowly with the shoulders still turned out.",
+      "label": "Turn back",
+      "cue": "Return to starting grip.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -175,14 +182,14 @@
         "shoulder_external_rotation_R": 51
       },
       "active_muscles": {
-        "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
-        "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["biceps_L", "biceps_R", "forearm_flexors_L", "forearm_flexors_R"]
       }
     },
     {
       "t": 6.6,
-      "label": "Reset",
-      "cue": "Turn back to the starting grip.",
+      "label": "Curl",
+      "cue": "Curl to elbow height.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -205,7 +212,7 @@
         "forearm_pronation_R": -64
       },
       "active_muscles": {
-        "primary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"],
+        "primary": ["biceps_L", "biceps_R"],
         "secondary": ["forearm_flexors_L", "forearm_flexors_R"]
       }
     }

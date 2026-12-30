@@ -44,6 +44,14 @@
     "secondary": ["deltoid_R", "forearm_flexors_R"]
   },
   "duration_s": 11.4,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with the kettlebell in your right hand. Brace your left hand on the support and lean slightly toward the weight.",
+    "watch_for": [
+      "Keep your grip as the arm turns back out. Pause with the arm hanging before the shrug and again after it."
+    ],
+    "other_side": "Switch the weight and brace to the opposite sides."
+  },
   "keyframes": [
     {
       "t": 0,
@@ -119,8 +127,8 @@
     },
     {
       "t": 3.8,
-      "label": "Let go",
-      "cue": "Let the weight spin it out.",
+      "label": "Unwind",
+      "cue": "Keep your grip. Let the arm turn out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 0,
@@ -227,8 +235,8 @@
     },
     {
       "t": 8.6,
-      "label": "Drop",
-      "cue": "Relax down. Let everything hang.",
+      "label": "Lower",
+      "cue": "Let your shoulder drop.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 0,
@@ -264,8 +272,8 @@
     },
     {
       "t": 10.2,
-      "label": "Drop",
-      "cue": "Relax down. Let everything hang.",
+      "label": "Hang",
+      "cue": "Let your arm hang.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 0,

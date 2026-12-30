@@ -37,7 +37,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "neck_flexion": -7.5,
         "shoulder_flexion_L": 82,
         "shoulder_flexion_R": 82,
         "shoulder_abduction_L": -10,
@@ -46,8 +46,8 @@
         "elbow_flexion_R": 8,
         "forearm_pronation_L": 65,
         "forearm_pronation_R": 65,
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 10,
+        "hip_flexion_L": 4.71,
+        "hip_flexion_R": 4.71,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 12,
@@ -55,7 +55,8 @@
         "ankle_dorsiflexion_L": -10,
         "ankle_dorsiflexion_R": -10,
         "hand_grip_L": 78,
-        "hand_grip_R": 78
+        "hand_grip_R": 78,
+        "lumbar_flexion": -1.55
       },
       "active_muscles": {
         "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
@@ -69,7 +70,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "neck_flexion": -7.5,
         "shoulder_flexion_L": 18,
         "shoulder_flexion_R": 18,
         "shoulder_abduction_L": 65,
@@ -78,8 +79,8 @@
         "elbow_flexion_R": 12,
         "forearm_pronation_L": 70,
         "forearm_pronation_R": 70,
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 10,
+        "hip_flexion_L": 4.71,
+        "hip_flexion_R": 4.71,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 12,
@@ -87,7 +88,8 @@
         "ankle_dorsiflexion_L": -10,
         "ankle_dorsiflexion_R": -10,
         "hand_grip_L": 78,
-        "hand_grip_R": 78
+        "hand_grip_R": 78,
+        "lumbar_flexion": -1.55
       },
       "active_muscles": {
         "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
@@ -101,7 +103,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "neck_flexion": -7.5,
         "shoulder_flexion_L": 11,
         "shoulder_flexion_R": 11,
         "shoulder_abduction_L": 8,
@@ -110,8 +112,8 @@
         "elbow_flexion_R": 12,
         "forearm_pronation_L": 70,
         "forearm_pronation_R": 70,
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 10,
+        "hip_flexion_L": 4.71,
+        "hip_flexion_R": 4.71,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 12,
@@ -119,7 +121,8 @@
         "ankle_dorsiflexion_L": -10,
         "ankle_dorsiflexion_R": -10,
         "hand_grip_L": 78,
-        "hand_grip_R": 78
+        "hand_grip_R": 78,
+        "lumbar_flexion": -1.55
       },
       "active_muscles": {
         "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
@@ -133,7 +136,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "neck_flexion": -7.5,
         "shoulder_flexion_L": 18,
         "shoulder_flexion_R": 18,
         "shoulder_abduction_L": 65,
@@ -142,8 +145,8 @@
         "elbow_flexion_R": 12,
         "forearm_pronation_L": 70,
         "forearm_pronation_R": 70,
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 10,
+        "hip_flexion_L": 4.71,
+        "hip_flexion_R": 4.71,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 12,
@@ -151,7 +154,8 @@
         "ankle_dorsiflexion_L": -10,
         "ankle_dorsiflexion_R": -10,
         "hand_grip_L": 78,
-        "hand_grip_R": 78
+        "hand_grip_R": 78,
+        "lumbar_flexion": -1.55
       },
       "active_muscles": {
         "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],
@@ -165,7 +169,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "neck_flexion": 6,
+        "neck_flexion": -7.5,
         "shoulder_flexion_L": 82,
         "shoulder_flexion_R": 82,
         "shoulder_abduction_L": -10,
@@ -174,8 +178,8 @@
         "elbow_flexion_R": 8,
         "forearm_pronation_L": 65,
         "forearm_pronation_R": 65,
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 10,
+        "hip_flexion_L": 4.71,
+        "hip_flexion_R": 4.71,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
         "knee_flexion_L": 12,
@@ -183,7 +187,8 @@
         "ankle_dorsiflexion_L": -10,
         "ankle_dorsiflexion_R": -10,
         "hand_grip_L": 78,
-        "hand_grip_R": 78
+        "hand_grip_R": 78,
+        "lumbar_flexion": -1.55
       },
       "active_muscles": {
         "primary": ["pectoralis_L", "pectoralis_R", "deltoid_L", "deltoid_R"],

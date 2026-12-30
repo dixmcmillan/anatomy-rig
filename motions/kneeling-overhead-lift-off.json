@@ -25,11 +25,19 @@
     "secondary": ["trapezius_upper_R", "serratus_L", "abdominals"]
   },
   "duration_s": 5.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on hands and knees. Reach your right hand forward onto the block. Keep your left palm on the floor.",
+    "watch_for": [
+      "Keep reaching with your right elbow straight. Your chest stays facing the floor as your hand floats up and returns."
+    ],
+    "other_side": "Move the block across and lift your left hand."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Reach the right hand across the top of the block from all fours.",
+      "label": "Lift",
+      "cue": "Lift your right hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -60,8 +68,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Float the right hand above the block without rolling the chest.",
+      "label": "Hold",
+      "cue": "Keep reaching forward above the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -92,8 +100,8 @@
     },
     {
       "t": 3.4,
-      "label": "Hold",
-      "cue": "Keep reaching long with the elbow straight.",
+      "label": "Lower",
+      "cue": "Return your hand to the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -124,8 +132,8 @@
     },
     {
       "t": 5.2,
-      "label": "Reset",
-      "cue": "Touch down lightly.",
+      "label": "Lift",
+      "cue": "Lift your right hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

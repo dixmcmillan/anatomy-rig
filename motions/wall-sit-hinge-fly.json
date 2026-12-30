@@ -34,11 +34,18 @@
     "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold a wall sit with the band around your thighs and the weights out in front.",
+    "watch_for": [
+      "Keep pressing out against the band as you hinge forward. Bring your back to the wall as the weights come together."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Hold a wall sit with a band around the thighs and weights out front.",
+      "label": "Open",
+      "cue": "Hinge forward and open wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 3,
@@ -66,8 +73,8 @@
     },
     {
       "t": 1.4,
-      "label": "Open",
-      "cue": "Hinge forward and open the arms into a wide fly.",
+      "label": "Hold",
+      "cue": "Keep pressing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -96,8 +103,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Maintain the outward pressure above the knees.",
+      "label": "Close",
+      "cue": "Close your arms and sit back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -126,8 +133,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Close the arms as the back returns to the wall.",
+      "label": "Open",
+      "cue": "Hinge forward and open wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 3,

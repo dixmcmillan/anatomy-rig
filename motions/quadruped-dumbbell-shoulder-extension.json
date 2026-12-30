@@ -23,11 +23,19 @@
     "secondary": ["triceps_R", "latissimus_R", "abdominals"]
   },
   "duration_s": 1.9,
+  "teaching": {
+    "status": "draft",
+    "setup": "Support yourself on both knees and your left hand. Hold the dumbbell in your right hand with your arm reaching back alongside your hip.",
+    "watch_for": [
+      "Keep the right arm long and your chest facing down. Return only as far as the starting height."
+    ],
+    "other_side": "Switch hands and lift the left arm."
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Support the body on both knees and the left hand with the right arm behind the hip.",
+      "label": "Lift",
+      "cue": "Lift your arm.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,
@@ -57,8 +65,8 @@
     },
     {
       "t": 0.9,
-      "label": "Lift",
-      "cue": "Lift the straight arm in a short arc toward the ceiling.",
+      "label": "Lower",
+      "cue": "Lower with control.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,
@@ -89,8 +97,8 @@
     },
     {
       "t": 1.9,
-      "label": "Reset",
-      "cue": "Lower the weight to hip height.",
+      "label": "Lift",
+      "cue": "Lift your arm.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 85,
