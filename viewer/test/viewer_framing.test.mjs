@@ -904,7 +904,7 @@ test("both disc faces and ligament insertions follow independent turns, selectio
 
 for (const [id, poses] of [
   ["cat-cow", [[0, 90, 4, 4], [1.5, 54, 18, 36], [2.8, 90, 4, 4], [4.2, 105, -10, -22], [5.6, 90, 4, 4]]],
-  ["lumbar-roll-up", [[0, -90, 0, 0], [1.4, -95, -8, 4], [2, -95, -8, 4], [3.8, -90, 0, 0]]],
+  ["lumbar-roll-up", [[0, -90, 0, 0], [1.4, -95, 3, 0], [2, -95, 3, 0], [3.8, -90, 0, 0]]],
   ["barbell-romanian-deadlift", [[0, 4, 0, 0], [2, 64, 2, 2], [2.45, 64, 2, 2], [4.2, 4, 0, 0]]],
 ]) {
   test(id + " keeps the spine seated in View and Studio", {
@@ -943,6 +943,8 @@ for (const [id, poses] of [
       const cow = baked.get(4.2).gaps;
       assert.ok(peak.front < start.front && start.front < cow.front);
       assert.ok(peak.back > start.back && start.back > cow.back);
+    } else if (id === "lumbar-roll-up") {
+      assert.ok(peak.front < start.front && peak.back > start.back, "lumbar curl above the sacrum");
     } else if (id === "barbell-romanian-deadlift") {
       assert.ok(Math.abs(peak.front - start.front) < 0.2 && Math.abs(peak.back - start.back) < 0.2);
     }

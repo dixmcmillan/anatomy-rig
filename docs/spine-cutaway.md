@@ -6,9 +6,9 @@ How much of a forward bend comes from the pelvis? Open **All builds & tools → 
 | --- | --- |
 | [Cat-Cow, five frames](spine-cat-cow.jpg) | Tabletop 8.6 / 13.5, Cat 7.8 / 14.6, tabletop, Cow 9.5 / 12.5, tabletop |
 | [Barbell Romanian Deadlift, four frames](spine-hinge.jpg) | Standing 8.9 / 13.2, both ends of the pause 8.8 / 13.4, standing |
-| [Lumbar Roll-Up, four frames](spine-roll-up.jpg) | Setup 8.9 / 13.2, both ends of the hold 9.4 / 12.6, setup |
+| [Lumbar Roll-Up, before and after](spine-roll-up.jpg) | Setup 8.9 / 13.2, both ends of the hold 8.7 / 13.4, setup |
 
-Each gallery pairs the same moment in Discs, Ligaments and a close-up. The [Studio comparison](#does-the-roll-up-stay-curled) tests a different hold.
+The [roll-up comparison](#does-the-roll-up-stay-curled) shows the revised curl. The overview below records the original v0.5.0 movements.
 
 ![Matched side views of Cat and Cow, the start and hold of Lumbar Roll-Up, and standing and lowered positions of Barbell Romanian Deadlift](spine-cutaway.jpg)
 
@@ -19,7 +19,7 @@ Run `make viewer-build`, then `cd viewer && npm run preview -- --port 4173 --str
 | Movement | Replay times | Pelvis / lumbar / thoracic |
 | --- | --- | --- |
 | [Cat-Cow](../motions/cat-cow.json) | [Setup](http://localhost:4173/?motion=cat-cow&t=0), [1.5 s](http://localhost:4173/?motion=cat-cow&t=1.5), [2.8 s](http://localhost:4173/?motion=cat-cow&t=2.8), [4.2 s](http://localhost:4173/?motion=cat-cow&t=4.2), [5.6 s](http://localhost:4173/?motion=cat-cow&t=5.6) | Tabletop +90° / +4° / +4°. Cat +54° / +18° / +36°. Back through tabletop to Cow +105° / −10° / −22°, then tabletop again. |
-| [Lumbar Roll-Up](../motions/lumbar-roll-up.json) | [Setup](http://localhost:4173/?motion=lumbar-roll-up&t=0), [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4), [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2), [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8) | Start and finish −90° / 0° / 0°. Hold −95° / −8° / +4°. |
+| [Lumbar Roll-Up](../motions/lumbar-roll-up.json) | [Setup](http://localhost:4173/?motion=lumbar-roll-up&t=0), [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4), [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2), [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8) | Start and finish −90° / 0° / 0°. Hold −95° / +3° / 0°. |
 | [Barbell Romanian Deadlift](../motions/barbell-romanian-deadlift.json) | [Setup](http://localhost:4173/?motion=barbell-romanian-deadlift&t=0), [2 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2), [2.45 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2.45), [4.2 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=4.2) | Start and finish +4° / 0° / 0°. Pause +64° / +2° / +2°. |
 
 ## Follow a structure
@@ -36,23 +36,26 @@ Tap the blue hip bones, teal sacrum, gold lumbar spine or coral thoracic spine. 
 
 ## Does the roll-up stay curled?
 
-The shipped hold lifts the pelvis while the lower back **extends 8°** relative to it. The front of L5–S1 opens. If “Stay curled” is meant to cue lumbar flexion, I would use the **gentler lift** on the right as a starting point. It trades away about **49 mm of pelvic lift** and extends the upper back. It does not show the whole spine rounding. If the high lift is the goal, keep the motion and consider “Keep your hips lifted and knees in.”
+At [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4&view=side_right) and [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2&view=side_right) the lower back now flexes **3°** as the pelvis tips back **5°** and rises **19 mm**. The upper back keeps its resting curve. Watch the back edge of L5–S1 open a little. At [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8&view=side_right) both feet settle into the starting pose.
 
-![Studio hold at 1.4 seconds, shipped motion beside a temporary draft with gentle lumbar flexion. Each row uses identical cameras.](spine-studio-hold.jpg)
+![Matched right views of the original and revised setup, hold, spine and L5–S1 at the hold](spine-roll-up.jpg)
 
-To reproduce, import a temporary copy of the roll-up in Studio. At **both 1.4 and 2 s** change only `lumbar_flexion` to **+4°** and `thoracic_flexion` to **−8°**. Pelvis stays at −95°. This preserves the combined torso pitch. Changing the lumbar angle alone left the upper back **50 mm** and head **126 mm** above the mat at the hold. The comparison uses identical camera positions and targets for each pair at 0, 1.4, 2 and 3.8 s. Only the 1.4 s pair is pictured. The shipped file is unchanged.
+The [v0.5.0 clip](https://github.com/dixmcmillan/anatomy-rig/blob/c7e8840e94f74f0bd8878f006a6d6432b0d52efe/motions/lumbar-roll-up.json) lifted the hips high but extended the lumbar spine. The [first Studio draft](spine-studio-hold.jpg) changed just the two regional angles at both hold keys, keeping total torso pitch by extending the thoracic spine 8°. With the same arm positions, +4° lumbar and 0° thoracic lifted the upper back about 34 mm. Bringing the shoulders and clavicles closer to their setup positions lets the back settle. At +4° / 0° the pelvic skin barely rose. +3° / 0° gives a clearer lift while retaining a small curl.
 
-| Studio measurement | Setup and return | Shipped hold | Temporary hold |
+| Hold measurement | v0.5.0 | Studio draft | Revised |
 | --- | ---: | ---: | ---: |
-| L5–S1 front / back (mm) | 8.9 / 13.2 | 9.4 / 12.6 | 8.6 / 13.5 |
-| Pelvis pivot height (mm) | 107.9 | 185.4 | 136.2 |
-| Pelvic skin (mm) | 2.5 | 77.0 | 26.4 |
-| Feet, each (mm) | 0.1 | 302.0 | 252.9 |
-| Mid / upper back (mm) | 2.7 / 3.2 | 4.2 / 0.7 | 3.7 / 0.7 |
-| Head (mm) | 49.5 | 19.8 | 19.8 |
-| Upper arm / forearm / hand (mm) | 0.3 / 10.8 / 0.0 | 0.0 / 11.0 / 1.3 | 0.0 / 11.0 / 1.3 |
+| Lumbar / thoracic | −8° / +4° | +4° / −8° | +3° / 0° |
+| L5–S1 front / back (mm) | 9.4 / 12.6 | 8.6 / 13.5 | 8.7 / 13.4 |
+| Pelvis pivot height (mm) | 185.4 | 136.2 | 127.1 |
+| Pelvic skin (mm) | 77.0 | 26.4 | 16.5 |
+| Feet, each (mm) | 302.0 | 252.9 | 281.3 |
+| Mid / upper back (mm) | 4.2 / 0.7 | 3.7 / 0.7 | 2.5 / 2.5 |
+| Head (mm) | 19.8 | 19.8 | 0.3 |
+| Upper arm / forearm / hand (mm) | 0.0 / 11.0 / 1.3 | 0.0 / 11.0 / 1.3 | 0.0 / 10.7 / 0.2 |
 
-Except for the pivot and disc measurements, these are lowest skin vertices above the floor, grouped by strongest bone weight. At 30 samples per second, both feet rose and returned together, with no dips on the way up or rebounds on the way down. The upper arms reached the mat at the hold. The head and forearms stayed clear in both versions. Floor placement grounds the lowest point of the figure and does not guarantee contact along the whole back or arms.
+Skin values are lowest vertices above the floor grouped by strongest bone weight. The revised neck angles seat the head throughout. The upper arms and hands support the pose while the forearms stay about 11 mm clear. The thighs flex to 82° and open from 6° to 11° each to clear the trunk. The surface highlights still identify the intended abdominal and oblique emphasis.
+
+A local check at 60 Hz covered 229 baked poses including the loop seam. The three displayed angles followed the eased targets within 0.003°. The head stayed within 0.5 mm of the floor, mid and upper back within 3.2 mm, and the arm and hand contact patches slid at most 3.1 mm. Both feet rose and returned together without reversals. At both ends the soles were within 0.1 mm and heels within 0.9 mm. Blender found no crossings between leg and trunk triangles, excluding faces sharing a vertex across a mesh seam. This check excludes the pelvic fold itself. The [support checks](../scripts/audit/support-intent.test.mjs) and [baked and live angle checks](../viewer/test/viewer_framing.test.mjs) cover the revised motion.
 
 ## Read the angles
 
@@ -108,7 +111,7 @@ await viewer.setSpineCutaway(null);
 
 Run `make viewer-test` after building the clips. The [tests](../viewer/test/viewer_framing.test.mjs) check readings, rigid transforms, joint centers, seating on both bones, attachment continuity, picking, camera restoration and rebinding in View and Studio.
 
-A separate local sweep sampled every 30 fps frame plus authored times, including both ends. The **941 poses** included 826 across the three pilots in both modes and 115 for the Studio alternative.
+A separate local sweep for v0.5.0 sampled every 30 fps frame plus authored times, including both ends. The **941 poses** included 826 across the three pilots in both modes and 115 for the Studio alternative.
 
 - All sampled cap vertices were within **0.001 mm** of the matching endplate triangles. Drift of rigid attachment points in their local frames and separation at the shared disc and band points also stayed below **0.001 mm**. The closest corresponding rim pair was **1.77 mm** apart. Every pair retained at least **1.72 mm** along the lower bone’s up axis. All tissue triangles exceeded **0.009 mm²**.
 - Blender 5.3.1 triangle checks covered 20 bone meshes, 17 discs, seven ligament meshes and the skinned shell, including nonadjacent faces within each tissue. No unintended crossings appeared. Tissue vertices cleared the skin by at least **0.64 mm**. The lowest bone and tissue vertices cleared the floor by **32.5 mm** and **49.8 mm** respectively.
