@@ -44,11 +44,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your knees bent and a disc under each heel. Press your heels into the discs with your toes up. Reach toward the ceiling.",
+    "watch_for": [
+      "Take four seconds to slide out. Keep a slight bend in both knees and lower your hips before your heels come back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
       "label": "Bridge",
-      "cue": "Press the heels into the discs and lift the hips.",
+      "cue": "Press down and lift your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
@@ -90,7 +97,7 @@
     {
       "t": 0.25,
       "label": "Bridge",
-      "cue": "Press the heels into the discs and lift the hips.",
+      "cue": "Press down and lift your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.37,
@@ -132,7 +139,7 @@
     {
       "t": 0.5,
       "label": "Bridge",
-      "cue": "Press the heels into the discs and lift the hips.",
+      "cue": "Press down and lift your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.296,
@@ -174,7 +181,7 @@
     {
       "t": 0.75,
       "label": "Bridge",
-      "cue": "Press the heels into the discs and lift the hips.",
+      "cue": "Press down and lift your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -92.5,
@@ -216,7 +223,7 @@
     {
       "t": 1.0,
       "label": "Bridge",
-      "cue": "Press the heels into the discs and lift the hips.",
+      "cue": "Press down and lift your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -93.704,
@@ -258,7 +265,7 @@
     {
       "t": 1.25,
       "label": "Bridge",
-      "cue": "Press the heels into the discs and lift the hips.",
+      "cue": "Press down and lift your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.63,
@@ -300,7 +307,7 @@
     {
       "t": 1.5,
       "label": "Steady",
-      "cue": "Hold the bridge with the toes up.",
+      "cue": "Toes up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -95.0,
@@ -342,7 +349,7 @@
     {
       "t": 2.0,
       "label": "Slide out",
-      "cue": "Slide both heels away slowly. Keep the hips lifted.",
+      "cue": "Slide slowly away, keeping your hips up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95.0,
@@ -384,7 +391,7 @@
     {
       "t": 2.4,
       "label": "Slide out",
-      "cue": "Slide both heels away slowly. Keep the hips lifted.",
+      "cue": "Slide slowly away, keeping your hips up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.998,
@@ -426,7 +433,7 @@
     {
       "t": 2.8,
       "label": "Slide out",
-      "cue": "Slide both heels away slowly. Keep the hips lifted.",
+      "cue": "Slide slowly away, keeping your hips up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.974,
@@ -468,7 +475,7 @@
     {
       "t": 3.2,
       "label": "Slide out",
-      "cue": "Slide both heels away slowly. Keep the hips lifted.",
+      "cue": "Slide slowly away, keeping your hips up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.888,
@@ -510,7 +517,7 @@
     {
       "t": 3.6,
       "label": "Slide out",
-      "cue": "Slide both heels away slowly. Keep the hips lifted.",
+      "cue": "Slide slowly away, keeping your hips up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.703,
@@ -552,7 +559,7 @@
     {
       "t": 4.0,
       "label": "Lengthen",
-      "cue": "Take two more seconds to reach a soft bend in the knees.",
+      "cue": "Keep sliding until your knees are slightly bent.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.4,
@@ -594,7 +601,7 @@
     {
       "t": 4.4,
       "label": "Lengthen",
-      "cue": "Take two more seconds to reach a soft bend in the knees.",
+      "cue": "Keep sliding until your knees are slightly bent.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -93.992,
@@ -636,7 +643,7 @@
     {
       "t": 4.8,
       "label": "Lengthen",
-      "cue": "Take two more seconds to reach a soft bend in the knees.",
+      "cue": "Keep sliding until your knees are slightly bent.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -93.525,
@@ -678,7 +685,7 @@
     {
       "t": 5.2,
       "label": "Lengthen",
-      "cue": "Take two more seconds to reach a soft bend in the knees.",
+      "cue": "Keep sliding until your knees are slightly bent.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -93.073,
@@ -720,7 +727,7 @@
     {
       "t": 5.6,
       "label": "Lengthen",
-      "cue": "Take two more seconds to reach a soft bend in the knees.",
+      "cue": "Keep sliding until your knees are slightly bent.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -92.733,
@@ -762,7 +769,7 @@
     {
       "t": 6.0,
       "label": "Lower",
-      "cue": "Set the hips down before bringing the heels back.",
+      "cue": "Lower your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -92.6,
@@ -804,7 +811,7 @@
     {
       "t": 6.225,
       "label": "Lower",
-      "cue": "Set the hips down before bringing the heels back.",
+      "cue": "Lower your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -92.194,
@@ -846,7 +853,7 @@
     {
       "t": 6.45,
       "label": "Lower",
-      "cue": "Set the hips down before bringing the heels back.",
+      "cue": "Lower your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.3,
@@ -888,7 +895,7 @@
     {
       "t": 6.675,
       "label": "Lower",
-      "cue": "Set the hips down before bringing the heels back.",
+      "cue": "Lower your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.406,
@@ -930,7 +937,7 @@
     {
       "t": 6.9,
       "label": "Rest",
-      "cue": "Leave the hips on the floor.",
+      "cue": "Rest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
@@ -958,19 +965,14 @@
         0
       ],
       "active_muscles": {
-        "primary": [
-          "hamstrings_L",
-          "hamstrings_R"
-        ],
-        "secondary": [
-          "abdominals"
-        ]
+        "primary": [],
+        "secondary": []
       }
     },
     {
       "t": 7.25,
-      "label": "Reset",
-      "cue": "Slide the heels back in with the hips resting on the floor.",
+      "label": "Slide in",
+      "cue": "Slide both heels back with hips low.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
@@ -1009,8 +1011,8 @@
     },
     {
       "t": 7.5417,
-      "label": "Reset",
-      "cue": "Slide the heels back in with the hips resting on the floor.",
+      "label": "Slide in",
+      "cue": "Slide both heels back with hips low.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
@@ -1049,8 +1051,8 @@
     },
     {
       "t": 7.8333,
-      "label": "Reset",
-      "cue": "Slide the heels back in with the hips resting on the floor.",
+      "label": "Slide in",
+      "cue": "Slide both heels back with hips low.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
@@ -1089,8 +1091,8 @@
     },
     {
       "t": 8.125,
-      "label": "Reset",
-      "cue": "Slide the heels back in with the hips resting on the floor.",
+      "label": "Slide in",
+      "cue": "Slide both heels back with hips low.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
@@ -1129,8 +1131,8 @@
     },
     {
       "t": 8.4167,
-      "label": "Reset",
-      "cue": "Slide the heels back in with the hips resting on the floor.",
+      "label": "Slide in",
+      "cue": "Slide both heels back with hips low.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
@@ -1169,8 +1171,8 @@
     },
     {
       "t": 8.7083,
-      "label": "Reset",
-      "cue": "Slide the heels back in with the hips resting on the floor.",
+      "label": "Slide in",
+      "cue": "Slide both heels back with hips low.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,
@@ -1210,7 +1212,7 @@
     {
       "t": 9.0,
       "label": "Bridge",
-      "cue": "Press the heels into the discs and lift the hips.",
+      "cue": "Press down and lift your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90.0,

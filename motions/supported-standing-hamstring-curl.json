@@ -24,11 +24,18 @@
     "secondary": ["gluteus_maximus_L", "gluteus_medius_L"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold the bar with both hands. Lean slightly forward over your left foot and lift your right foot behind you.",
+    "watch_for": [
+      "Your right thigh stays steady and your ankle stays flexed. Finish with your knee slightly bent and your foot still off the floor."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Lean slightly forward over the left leg with hands on the support.",
+      "label": "Curl",
+      "cue": "Curl your right heel up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -52,8 +59,8 @@
     },
     {
       "t": 1.4,
-      "label": "Curl",
-      "cue": "Draw the right heel toward the seat while keeping the thigh quiet.",
+      "label": "Hold",
+      "cue": "Hold high.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -77,8 +84,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the ankle flexed at the top.",
+      "label": "Lower",
+      "cue": "Lower your heel slowly without rocking.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -102,8 +109,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Slowly straighten the knee without shifting the trunk.",
+      "label": "Curl",
+      "cue": "Curl your right heel up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,

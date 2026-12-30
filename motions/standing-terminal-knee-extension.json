@@ -34,11 +34,18 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with both knees slightly bent and both heels down.",
+    "watch_for": [
+      "Your thighs tighten as the knees straighten. Stay upright as you soften both knees again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Straighten",
-      "cue": "Tighten the thighs and straighten the knees without leaning back.",
+      "cue": "Straighten both knees without leaning back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -127,8 +134,8 @@
     },
     {
       "t": 7,
-      "label": "Reset",
-      "cue": "Stand with both knees slightly bent and heels down.",
+      "label": "Straighten",
+      "cue": "Straighten both knees without leaning back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

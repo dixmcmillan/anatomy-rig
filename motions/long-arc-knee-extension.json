@@ -64,11 +64,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on the bench with both thighs supported. Plant your left foot and let your right leg hang.",
+    "watch_for": [
+      "Your right thigh stays down as the knee straightens. The foot finishes below the knee."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Extend",
-      "cue": "Straighten the right knee while keeping the thigh on the bench.",
+      "cue": "Straighten your right knee. Keep your thigh down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -98,7 +105,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Hold and breathe.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -157,8 +164,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Sit tall with the thighs supported.",
+      "label": "Extend",
+      "cue": "Straighten your right knee. Keep your thigh down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

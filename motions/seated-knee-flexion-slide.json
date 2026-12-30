@@ -1,7 +1,7 @@
 {
   "id": "seated-knee-flexion-slide",
   "name": "Seated Knee Flexion Slide",
-  "description": "Sit toward the front of the bench with both feet flat. Slide the right foot back under the bench while keeping the toes down.",
+  "description": "Sit near the front of the bench and slide the right foot back, letting the heel rise. Return the foot beneath the knee.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -61,11 +61,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit near the front of the bench with both feet flat and your right foot below your knee.",
+    "watch_for": [
+      "Your right heel rises as the foot moves back and settles as the foot comes forward. Keep your toes low."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Draw back",
-      "cue": "Let the heel start to rise as the toes slide back.",
+      "cue": "Draw your foot back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -95,7 +102,7 @@
     {
       "t": 1.0,
       "label": "Slide back",
-      "cue": "Slide the right foot back under the bench while keeping the toes down.",
+      "cue": "Slide farther back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -125,7 +132,7 @@
     {
       "t": 2,
       "label": "Ease forward",
-      "cue": "Let the heel settle as the knee opens.",
+      "cue": "Bring your foot forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -155,7 +162,7 @@
     {
       "t": 3.5,
       "label": "Return",
-      "cue": "Glide the foot back beneath the knee.",
+      "cue": "Let your heel settle.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -184,8 +191,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Sit toward the front of the bench with both feet flat.",
+      "label": "Draw back",
+      "cue": "Draw your foot back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

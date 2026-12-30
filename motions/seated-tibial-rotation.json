@@ -32,11 +32,22 @@
     "secondary": []
   },
   "duration_s": 14,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit near the edge of a bench with your right knee bent to a right angle and your right foot clear of the floor. Cup your right thigh just above the kneecap with both hands.",
+    "watch_for": [
+      "Your thigh stays steady between your hands. Your foot follows the turn without rolling or reaching with your toes."
+    ],
+    "other_side": "Relax your right leg and repeat on the left.",
+    "goal": "Turn your right shin while your thigh stays still.",
+    "deeper": "You may feel the inner hamstrings during the inward turn and the outer hamstrings during the outward turn."
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Sit near the edge. Let your right lower leg hang freely with the knee bent about 90 degrees.",
+      "cue": "Let your right lower leg hang freely.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -77,7 +88,7 @@
     {
       "t": 2,
       "label": "Steady the thigh",
-      "cue": "Cup your thigh just above the kneecap with both hands. Find the bump on the upper shin just below it.",
+      "cue": "Find the bump just below your kneecap.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -118,7 +129,7 @@
     {
       "t": 4,
       "label": "Turn inward",
-      "cue": "Turn that bump toward the other leg. Keep your thigh steady between your hands. Let the foot follow.",
+      "cue": "Turn the bump toward your other leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -159,7 +170,7 @@
     {
       "t": 6,
       "label": "Inside check",
-      "cue": "You may feel your inner hamstrings working. Keep your ankle quiet and toes soft.",
+      "cue": "Hold. Relax your toes.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -200,7 +211,7 @@
     {
       "t": 7.5,
       "label": "Turn outward",
-      "cue": "Turn the bump away from the other leg. Keep your kneecap facing ahead and your thigh still.",
+      "cue": "Turn the bump away from your other leg. Keep your thigh still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -241,7 +252,7 @@
     {
       "t": 10.5,
       "label": "Outside check",
-      "cue": "You may feel your outer hamstrings working. Stop before your foot rolls or your toes reach.",
+      "cue": "Hold. Keep your ankle quiet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -282,7 +293,7 @@
     {
       "t": 12,
       "label": "Recenter",
-      "cue": "Return the bump to center. Relax the leg and repeat on the other side.",
+      "cue": "Turn the bump back to center.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -323,7 +334,8 @@
     {
       "t": 14,
       "label": "Set up",
-      "cue": "Sit near the edge. Let your right lower leg hang freely with the knee bent about 90 degrees.",
+      "cue": "Let your right lower leg hang freely.",
+      "best_view": "three_quarter",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 18,
