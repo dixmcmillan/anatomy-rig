@@ -63,7 +63,17 @@
         "knee_flexion_L": 45,
         "ankle_dorsiflexion_L": 11,
         "shoulder_flexion_L": 54,
-        "shoulder_flexion_R": 54
+        "shoulder_flexion_R": 54,
+        "hand_grip_L": 25.5,
+        "hand_grip_R": 25.5,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "palm_pinky_cup_L": 7,
+        "palm_pinky_cup_R": 7,
+        "index_mcp_flexion_L": 28,
+        "index_mcp_flexion_R": 28,
+        "ring_mcp_flexion_L": 25.5,
+        "ring_mcp_flexion_R": 25.5
       },
       "active_muscles": {
         "primary": [
@@ -95,7 +105,17 @@
         "knee_flexion_L": 45,
         "ankle_dorsiflexion_L": 11,
         "shoulder_flexion_L": 142,
-        "shoulder_flexion_R": 142
+        "shoulder_flexion_R": 142,
+        "hand_grip_L": 25.5,
+        "hand_grip_R": 25.5,
+        "thumb_cmc_abduction_L": 14,
+        "thumb_cmc_abduction_R": 14,
+        "palm_pinky_cup_L": 8.5,
+        "palm_pinky_cup_R": 8.5,
+        "index_mcp_flexion_L": 25,
+        "index_mcp_flexion_R": 25,
+        "ring_mcp_flexion_L": 26,
+        "ring_mcp_flexion_R": 26
       },
       "active_muscles": {
         "primary": [
@@ -127,7 +147,17 @@
         "knee_flexion_L": 45,
         "ankle_dorsiflexion_L": 11,
         "shoulder_flexion_L": 142,
-        "shoulder_flexion_R": 142
+        "shoulder_flexion_R": 142,
+        "hand_grip_L": 25.5,
+        "hand_grip_R": 25.5,
+        "thumb_cmc_abduction_L": 14,
+        "thumb_cmc_abduction_R": 14,
+        "palm_pinky_cup_L": 8.5,
+        "palm_pinky_cup_R": 8.5,
+        "index_mcp_flexion_L": 25,
+        "index_mcp_flexion_R": 25,
+        "ring_mcp_flexion_L": 26,
+        "ring_mcp_flexion_R": 26
       },
       "active_muscles": {
         "primary": [
@@ -159,7 +189,17 @@
         "knee_flexion_L": 45,
         "ankle_dorsiflexion_L": 11,
         "shoulder_flexion_L": 54,
-        "shoulder_flexion_R": 54
+        "shoulder_flexion_R": 54,
+        "hand_grip_L": 25.5,
+        "hand_grip_R": 25.5,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "palm_pinky_cup_L": 7,
+        "palm_pinky_cup_R": 7,
+        "index_mcp_flexion_L": 28,
+        "index_mcp_flexion_R": 28,
+        "ring_mcp_flexion_L": 25.5,
+        "ring_mcp_flexion_R": 25.5
       },
       "active_muscles": {
         "primary": [
