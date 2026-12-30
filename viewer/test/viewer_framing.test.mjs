@@ -495,14 +495,102 @@ test("switching hip and shoulder preserves the original orbit, playhead and inde
   assert.equal(viewer.cutaway, null);
 });
 
+// Bind-space samples on the actual atlas footprints, in mm. Use landmarks
+// independent of the skin weights so a change to the weights can fail here.
+const footprints = {
+  gluteusMaximus: [[5.7, 913.8, -51.3], [141, 841, 4]],
+  gluteusMedius: [[102, 996, -15], [152, 898, -1]],
+  gluteusMinimus: [[101.5, 961.4, -11.9], [149, 896, 19]],
+  piriformis: [[62.3, 956.3, -31.2], [144, 910, 1]],
+  superiorGemellus: [[76, 920, -25], [138, 906, 8]],
+  obturatorInternus: [[35, 887, 24], [138, 901, 5]],
+  inferiorGemellus: [[92, 896, -26], [138, 903, 6]],
+  quadratusFemoris: [[98, 870, -17], [141, 877, -10]],
+};
+
+function distanceToSurface(point, { geometry }) {
+  const triangle = new THREE.Triangle();
+  const nearest = new THREE.Vector3();
+  const indices = geometry.index.array;
+  let distance = Infinity;
+  for (let i = 0; i < indices.length; i += 3) {
+    triangle.setFromAttributeAndIndices(geometry.attributes.position, indices[i], indices[i + 1], indices[i + 2]);
+    distance = Math.min(distance, triangle.closestPointToPoint(point, nearest).distanceTo(point));
+  }
+  return distance;
+}
+
+function hipFootprints(hip) {
+  return Object.entries(footprints).flatMap(([name, ends]) => {
+    const mesh = hip.getObjectByName(name);
+    const { position } = mesh.geometry.attributes;
+    return ends.map(([x, y, z], end) => {
+      const target = new THREE.Vector3(hip.sign * x, y, z).multiplyScalar(0.001);
+      const point = new THREE.Vector3();
+      let index = -1, nearest = Infinity;
+      for (let i = 0; i < position.count; i++) {
+        const distance = point.fromBufferAttribute(position, i).distanceTo(target);
+        if (distance < nearest) {
+          index = i;
+          nearest = distance;
+        }
+      }
+      assert.ok(nearest < 0.002, name + " missing footprint " + end);
+      const origin = name === "piriformis" || name === "gluteusMaximus" ? "sacrum" : "pelvis";
+      const bone = hip.getObjectByName(end ? "femur" : origin);
+      const rest = point.fromBufferAttribute(position, index);
+      assert.ok(distanceToSurface(rest, bone) < 0.0005, name + " detached from " + bone.name);
+      return { mesh, index, end, rest };
+    });
+  });
+}
+
+test("hip layers pick through the glutes, isolate a rotator and follow pure distal roll", async () => {
+  const viewer = await shoulderViewer();
+  for (const side of ["left", "right"]) {
+    await viewer.setHipCutaway({ side });
+    const hip = viewer.cutaway;
+    assert.equal(hip.getObjectByName("piriformis"), undefined);
+    const before = cameraState(viewer);
+    const angles = viewer.getHipAngles();
+    const ray = new THREE.Raycaster(new THREE.Vector3(hip.sign * 0.103, 0.93, -0.25), new THREE.Vector3(0, 0, 1));
+    await viewer.setHipCutaway({ side, layer: "glutes" });
+    assert.equal(hip.pick(ray), "gluteusMaximus");
+    assert.equal(hip.getObjectByName("piriformis").visible, false);
+    await viewer.setHipCutaway({ side, layer: "deep" });
+    assert.equal(hip.pick(ray), "piriformis");
+    await viewer.setHipCutaway({ side, layer: "deep", focus: "piriformis" });
+    assert.ok(hip.getObjectByName("superiorGemellus").material.transparent);
+    assert.ok(!hip.getObjectByName("piriformis").material.transparent);
+    assert.deepEqual(cameraState(viewer), before);
+    const suffix = side === "left" ? "_L" : "_R";
+    const pivot = viewer.currentRoot.getObjectByName("thigh" + suffix).position;
+    const twist = viewer.currentRoot.getObjectByName("thigh_twist" + suffix);
+    twist.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), hip.sign * Math.PI / 2);
+    hip.update();
+    assert.deepEqual(viewer.getHipAngles(), angles);
+    for (const { mesh, index, end, rest } of hipFootprints(hip)) {
+      if (end) rest.sub(pivot).applyQuaternion(twist.quaternion).add(pivot);
+      assert.ok(mesh.getVertexPosition(index, new THREE.Vector3()).distanceTo(rest) < 1e-6, side + mesh.name);
+    }
+    await viewer.setHipCutaway({ side, layer: "bones" });
+    assert.ok(!hip.getObjectByName("gluteusMaximus").visible);
+    assert.ok(!hip.getObjectByName("piriformis").visible);
+  }
+  const stale = viewer.setHipCutaway({ side: "left", layer: "deep" });
+  await viewer.setHipCutaway(null);
+  await stale;
+  assert.equal(viewer.cutaway, null);
+});
+
 for (const id of ["hip-car", "bodyweight-squat"]) {
-  test(id + " keeps both fitted heads seated through turns, return and draft rebinding", {
+  test(id + " keeps both heads seated and muscle attachments fixed through turns, return and draft rebinding", {
     skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
   }, async () => {
     const viewer = await loadEquipmentMotion(id);
     const draft = JSON.parse(fs.readFileSync(new URL("../motions/" + id + ".json", assets)));
     if (id === "bodyweight-squat") assert.ok(viewer.setFigureBuild("legs"));
-    const times = [...draft.keyframes.map(k => k.t), 0.7, 1.9, 0];
+    const times = [...draft.keyframes.map(k => k.t), 0.7, 1.85, 1.9, 0];
     const baked = {};
     for (const live of [false, true]) {
       if (live) {
@@ -515,7 +603,8 @@ for (const id of ["hip-car", "bodyweight-squat"]) {
       const inverse = bone => rig.boneInverses[rig.bones.indexOf(bone)];
       // Start the draft on the same side so it has to reuse the bound meshes.
       for (const side of live ? ["left", "right"] : ["right", "left"]) {
-        await viewer.setHipCutaway({ side });
+        await viewer.setHipCutaway({ side, layer: "deep" });
+        const attachments = hipFootprints(viewer.cutaway);
         assert.equal(viewer.getFigureBuild(), "original");
         assert.deepEqual(viewer.getFigureBuilds(), ["original"]);
         const suffix = side === "left" ? "_L" : "_R";
@@ -542,6 +631,13 @@ for (const id of ["hip-car", "bodyweight-squat"]) {
             assert.ok(joint.clone().applyMatrix4(mesh.matrixWorld).distanceTo(pivot) < 0.0001, where);
           }
           const fullTurn = twist.matrixWorld.clone().multiply(inverse(twist));
+          const pelvis = rig.getBoneByName("pelvis");
+          const ring = pelvis.matrixWorld.clone().multiply(inverse(pelvis));
+          for (const { mesh, index, end, rest } of attachments) {
+            const expected = rest.clone().applyMatrix4(end ? fullTurn : ring);
+            const rendered = mesh.getVertexPosition(index, point).applyMatrix4(mesh.matrixWorld);
+            assert.ok(rendered.distanceTo(expected) < 0.0001, where + " " + mesh.name + " end " + end);
+          }
           const neck = joint.clone().add(new THREE.Vector3(side === "left" ? 0.02 : -0.02, -0.016, -0.005));
           const actual = neck.clone().applyMatrix4(femur.matrixWorld);
           assert.ok(actual.distanceTo(neck.applyMatrix4(fullTurn)) < 0.0001, where);

@@ -6,6 +6,19 @@ Now try **Bodyweight Squat**. As you lower, watch the top of the pelvis tip forw
 
 ![Matched rear oblique views of the right hip during a hip CAR and a bodyweight squat](hip-cutaway.jpg)
 
+## Follow the muscle attachments
+
+Start with **Bones**. On narrow screens the layer menu sits beside **All structures**. Changing the layer keeps your camera and playhead.
+
+1. At **1 s** in Hip CAR, choose **Glutes**. Gluteus maximus covers the back of the hip in red. The orange fan above it is gluteus medius. Isolate **Gluteus minimus** to see the smaller fan underneath. Orbit toward the front to see its pale end.
+2. Choose **Deep rotators**. The glutes become transparent so you can tap through them. From top to bottom, look for piriformis, superior gemellus, obturator internus in teal, inferior gemellus and quadratus femoris in plum. The menu can reach muscles hidden by bone.
+3. Isolate **Piriformis**. Scrub through the wide sweep at **1.9 s** to the inward turn at **2.8 s**. Follow its pale tip on the greater trochanter, the prominence beside the femoral neck. Its other end stays on the sacrum. Tap it again or select **All structures** to clear.
+4. At **1.85 s** in Bodyweight Squat, repeat on the left. This time the sacral end moves with the tipping pelvis too. Follow both ends as the figure stands.
+
+![Matched hip layers at high flexion and inward rotation of the right hip, then at the bottom of a squat on the left](hip-muscles.jpg)
+
+Colors distinguish structures. The descriptions give general actions, which vary with hip position. They draw on the [Texas Tech hip and posterior thigh anatomy tables](https://anatomy.ttuhscep.edu/schemes/gluteal_tables.html), [TeachMeAnatomy’s gluteal region guide](https://teachmeanatomy.info/Lower-limb/Muscles/Gluteal-region/) and the [StatPearls entry on piriformis](https://www.ncbi.nlm.nih.gov/sites/books/NBK519497/). The view does not estimate muscle activity.
+
 ## Read the view
 
 - **Pelvis tilt** measures the angle between the pelvis’s neutral up axis, carried with the pelvis, and room vertical.
@@ -31,9 +44,24 @@ The [hip joint](https://www.ncbi.nlm.nih.gov/books/NBK470555/) and [femoral land
 
 The [preparation script](../scripts/prepare_hip.py) uses the right hip bone (FJ3152), sacrum (FJ3393) and right femur (FJ3365). It registers the source head center at (−87, −78.78, 811.46) mm to the right hip pivot at (−115.3, 913.9, 12.8) mm in glTF space. It fits the cup and head together, widens the inner ring, tapers the outer crests and trochanter to the shell, and aligns the shaft toward the knee. The shaft fades inside the thigh. The mesh stops above the knee. The script welds seams, simplifies the sacrum, rounds sparse edges and bakes shading separately for the ring and thigh.
 
-The [viewer](../viewer/src/hip.ts) mirrors the right hip bone and femur for the left side. It draws both hip bones and the sacrum as a single rigid ring with the selected femur. The cup, head and neck are softly marked regions on those surfaces. There is no separate cartilage, capsule, muscle layer, sacroiliac motion or collision response. The small space between head and socket is illustrative.
+The [viewer](../viewer/src/hip.ts) mirrors the right hip bone and femur for the left side. It draws both hip bones and the sacrum as a single rigid ring with the selected femur. The cup, head and neck are softly marked regions on those surfaces. The view omits cartilage, capsule and independent sacroiliac motion. The small space between head and socket is illustrative.
 
 The ring follows `pelvis` relative to bind pose. The full turn of `thigh_twist_L` or `thigh_twist_R` includes both parts of the rig’s distributed thigh roll. The viewer applies that rotation to the whole femur about the corresponding moving socket. Live solver and baked playback use the same transforms. The skin window follows bind coordinates.
+
+The [muscle preparation script](../scripts/prepare_hip_muscles.py) fits eight right-side surfaces from the same archive. It removes disconnected fragments, rounds sparse edges, tapers the outer layers to the figure and shifts the minimus tendon toward the anterior facet. It bakes soft shading and an 8-bit weight along each muscle. The [muscle layer](../viewer/src/hip-muscles.ts) mirrors the result for the left side.
+
+| Surface | BodyParts3D element | Attachment shown |
+| --- | --- | --- |
+| Gluteus maximus | FJ1418 | Posterior ilium and sacrum to the gluteal tuberosity |
+| Gluteus medius | FJ1419 | Outer ilium to lateral greater trochanter |
+| Gluteus minimus | FJ1420 | Outer ilium to anterior greater trochanter |
+| Piriformis | FJ1428 | Front of sacrum to upper greater trochanter |
+| Superior gemellus | FJ1417 | Ischial spine to the obturator internus tendon region |
+| Obturator internus | FJ1426 | Inner pelvic wall around the lesser sciatic notch to medial greater trochanter |
+| Inferior gemellus | FJ1416 | Ischial tuberosity to the obturator internus tendon region |
+| Quadratus femoris | FJ1432 | Ischial tuberosity to the posterior intertrochanteric ridge |
+
+Weights 0 and 255 use the exact ring and femur transforms. In between, four sets of guides curve the surfaces around the joint. The gemelli share a bend with obturator internus and converge on its insertion region. The pale tips and fine surface stripes are illustrative. The model omits a separate common tendon, the iliotibial tract contribution of maximus, obturator externus, tensor fasciae latae and other nearby tissues. It does not simulate fibre lengths or collisions. Surfaces may cross or obscure each other at end range, particularly around the greater trochanter.
 
 ## Source and regeneration
 
@@ -41,11 +69,13 @@ BodyParts3D, © The Database Center for Life Science licensed under CC Attributi
 
 Retain this credit with the adapted meshes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [archive license](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). Viewer code remains MIT licensed.
 
-The viewer builds directly from the checked-in atlas. To regenerate it, download [BodyParts3D IS-A 4.0 OBJ, 99% reduction](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) and run the following from the repository root.
+The viewer builds directly from the two checked-in atlases. To regenerate them, download [BodyParts3D IS-A 4.0 OBJ, 99% reduction](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) and run the following from the repository root.
 
 ```sh
 blender --background --factory-startup --python-exit-code 1 \
   --python scripts/prepare_hip.py -- /path/to/isa_BP3D_4.0_obj_99.zip
+blender --background --factory-startup --python-exit-code 1 \
+  --python scripts/prepare_hip_muscles.py -- /path/to/isa_BP3D_4.0_obj_99.zip
 ```
 
 The source ZIP used here has SHA-256 `ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793`. Positions use tenths of a millimeter. Blender 5.3.1 produced identical output on repeat generation.
@@ -57,13 +87,24 @@ After loading a pilot clip, keep the generated dynamic chunks alongside the view
 ```ts
 await viewer.setHipCutaway({ side: "right" });
 await viewer.setHipCutaway({ side: "left", focus: "acetabulum" });
+await viewer.setHipCutaway({ side: "left", layer: "glutes", focus: "gluteusMedius" });
+await viewer.setHipCutaway({ side: "left", layer: "deep", focus: "piriformis" });
 const angles = viewer.getHipAngles();
 viewer.frameHip();
 await viewer.setHipCutaway(null);
 ```
 
-Use `pickHipStructure(clientX, clientY)` and the exported `HipView` and `HipStructure` types for custom controls. Run `make viewer-test` with the compiled clips present for both sides, draft rebinding, angle and pivot checks, and shoulder regressions.
+Use `pickHipStructure(clientX, clientY)` and the exported `HipView` and `HipStructure` types for custom controls. Omit `layer` for bones. Pass a focus from the active layer or one of the five bone structures. Omit `focus` to clear it.
 
-In a local production preview, headless Chromium 153 on an Apple M3 Pro requested **zero** regional chunks at startup and one **119 kB gzip** hip chunk on first open. The shoulder atlas stayed unloaded. With a 1440 × 960 viewport and 872 × 688 canvas at device scale 1, first open took 74 ms for the CAR and 82 ms for the squat. Reopening took 35 and 40 ms respectively. Timings run from the click to the animation frame after controls appear, with a fresh browser context per clip.
+Run `make viewer-test` with the compiled clips present. The [framing tests](../viewer/test/viewer_framing.test.mjs) check both sides, surface picking, draft rebinding, a pure 90° distal roll and shoulder switching. They locate one vertex at each end of each muscle, check its bind distance to the bone triangles (under 0.5 mm) and compare its skinned position with the corresponding rig transform. A separate local sweep at every exported frame plus the reference times sampled 194 CAR and 122 squat poses per side and playback mode. The largest discrepancy over 20,224 comparisons was below 0.001 mm. That figure measures attachment drift within the model. It says nothing about the anatomical accuracy of the fit.
 
-Both clips averaged **60 fps** on the surface and in the cutaway. The 95th percentile frame interval was 16.7 to 16.8 ms. Each sample measured 150 animation frame intervals after 24 warmup frames during playback. These are local desktop observations. Phone checks used a touch viewport in the same browser.
+### Local playback cost
+
+In a production preview, headless Chromium 153 on an Apple M3 Pro requested no regional detail on the surface. First opening the hip fetched **119 kB gzip**. The first muscle layer added **156 kB gzip** for all eight muscles. Changing layers or sides reused those downloads. The shoulder atlas loaded only when switching to the shoulder.
+
+| Movement | First Bones | First Glutes after Bones | Reopen with muscles |
+| --- | ---: | ---: | ---: |
+| Hip CAR | 96 ms | 49 ms | 53 ms |
+| Bodyweight Squat | 79 ms | 46 ms | 63 ms |
+
+Each clip used a fresh browser context at 1440 × 960 with a canvas measuring 872 × 688 pixels at device scale 1. Timings run from the click to the frame after the controls became available. Both clips averaged **60 fps** on the surface and in all three layers. The 95th percentile frame interval was 16.7 to 16.8 ms over 150 intervals after 24 warmup frames per sample. These are local desktop observations. Mobile checks used touch viewports in the same browser.

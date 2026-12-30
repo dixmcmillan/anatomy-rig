@@ -1,9 +1,11 @@
 import * as THREE from "three";
 import atlas from "./hip-atlas.json";
+import type { HipMuscle, HipMuscles } from "./hip-muscles.js";
 
-export type HipStructure = "pelvis" | "acetabulum" | "femur" | "head" | "neck";
+export type HipStructure = HipMuscle | "pelvis" | "acetabulum" | "femur" | "head" | "neck";
 export interface HipView {
   side: "left" | "right";
+  layer?: "bones" | "glutes" | "deep";
   focus?: HipStructure;
 }
 
@@ -46,6 +48,7 @@ class BoneSurface extends THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMat
     const along = offset.dot(this.axis);
     const ball = 1 - smoothstep(along, 0.012, 0.018);
     if (name === "head") return ball * (1 - smoothstep(radius, 0.020, 0.024));
+    if (name !== "neck") return 0;
     return (1 - ball) * (1 - smoothstep(along, 0.030, 0.037))
       * (1 - smoothstep(radius * radius - along * along, 0.014 ** 2, 0.021 ** 2));
   }
@@ -58,7 +61,7 @@ class BoneSurface extends THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMat
     return this.source === "femur" ? "femur" : "pelvis";
   }
 
-  show(focus?: HipStructure) {
+  show(focus?: HipStructure, muscle = false) {
     const leg = this.source === "femur";
     const { position, color } = this.geometry.attributes;
     const tint = new THREE.Color();
@@ -71,7 +74,7 @@ class BoneSurface extends THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMat
       // At high flexion the viewer can see along the inside of the thigh.
       // Fade the shaft before the end of the regional mesh enters view.
       const end = leg ? smoothstep(position.getY(i), 0.64, 0.765) : 1;
-      color.setXYZW(i, tint.r, tint.g, tint.b, end * (0.15 + strength * 0.85));
+      color.setXYZW(i, tint.r, tint.g, tint.b, end * (muscle ? 0.49 : 0.15 + strength * 0.85));
     }
     color.needsUpdate = true;
     this.material.transparent = leg || !!focus;
@@ -90,6 +93,7 @@ export class HipCutaway extends THREE.Group {
   private readonly ring = new THREE.Group();
   private readonly thigh = new THREE.Group();
   private readonly parts: BoneSurface[];
+  private muscles?: HipMuscles;
   private pelvis!: THREE.Bone;
   private twist!: THREE.Bone;
   private inversePelvis!: THREE.Matrix4;
@@ -133,6 +137,7 @@ export class HipCutaway extends THREE.Group {
     this.thigh.matrix.setPosition(0, 0, 0);
     this.thigh.position.copy(this.restJoint).applyMatrix4(this.thigh.matrix).negate().add(this.center);
     this.thigh.matrix.setPosition(this.thigh.position);
+    this.muscles?.update(this.ring.matrix, this.thigh.matrix, this.restJoint);
     this.center.x -= this.sign * 0.035;
     this.center.y -= 0.026;
     this.updateMatrixWorld(true);
@@ -150,17 +155,28 @@ export class HipCutaway extends THREE.Group {
     return new THREE.Vector3(this.sign * 1.35, 0.24, -1).normalize();
   }
 
-  show({ focus }: HipView): void {
-    for (const mesh of this.parts) mesh.show(focus);
+  show(view: HipView, Layer?: typeof HipMuscles): void {
+    if (Layer && !this.muscles) {
+      this.muscles = new Layer(this.sign > 0);
+      this.add(this.muscles);
+    }
+    const muscleFocus = this.muscles?.show(view);
+    this.muscles?.update(this.ring.matrix, this.thigh.matrix, this.restJoint);
+    for (const mesh of this.parts) mesh.show(view.focus, muscleFocus);
   }
 
   pick(ray: THREE.Raycaster): HipStructure | null {
     const hit = ray.intersectObjects<BoneSurface>(this.parts, false)[0];
+    const muscle = this.muscles?.pick(ray);
+    if (muscle && (!hit || muscle.distance < hit.distance || !hit.object.material.depthWrite)) {
+      return muscle.object.name as HipMuscle;
+    }
     return hit ? hit.object.structure(hit.point) : null;
   }
 
   dispose(): void {
     this.removeFromParent();
+    this.muscles?.dispose();
     for (const mesh of this.parts) {
       mesh.geometry.dispose();
       mesh.material.dispose();

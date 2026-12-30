@@ -2745,13 +2745,16 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public async setHipCutaway(view: HipView | null): Promise<void> {
     const request = ++this.cutawayRequest;
     if (!view) return this.closeCutaway();
+    const [{ HipCutaway }, muscles] = await Promise.all([
+      import("./hip.js"),
+      view.layer && view.layer !== "bones" ? import("./hip-muscles.js") : undefined,
+    ]);
+    if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
     if (this.cutaway?.region === "hip" && this.cutaway.side === view.side) {
-      this.cutaway.show(view);
+      this.cutaway.show(view, muscles?.HipMuscles);
     } else {
-      const { HipCutaway } = await import("./hip.js");
-      if (this.disposed || !this.currentRoot || request !== this.cutawayRequest) return;
       const next = new HipCutaway(this.currentRoot, view.side);
-      next.show(view);
+      next.show(view, muscles?.HipMuscles);
       this.openCutaway(next);
     }
     this.cutawayFocus.value = !!view.focus;
