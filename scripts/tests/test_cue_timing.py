@@ -7,6 +7,53 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_cat_cow_highlights_follow_the_wave_through_tabletop(self):
+        motion = json.loads((MOTIONS_DIR / "cat-cow.json").read_text())
+        start, cat, middle, cow, end = motion["keyframes"]
+        self.assertEqual(start["dofs"], middle["dofs"])
+        self.assertGreater(cat["dofs"]["thoracic_flexion"], middle["dofs"]["thoracic_flexion"])
+        self.assertLess(cow["dofs"]["thoracic_flexion"], middle["dofs"]["thoracic_flexion"])
+        self.assertEqual([k["label"] for k in (start, cat, middle, cow)],
+                         ["Cat", "Return to tabletop", "Cow", "Return to tabletop"])
+        self.assertIn("pectoralis_R", start["active_muscles"]["secondary"])
+        self.assertIn("erector_spinae", cat["active_muscles"]["primary"])
+        self.assertIn("trapezius_upper_R", middle["active_muscles"]["primary"])
+        self.assertIn("abdominals", cow["active_muscles"]["primary"])
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(start[field], end[field])
+
+    def test_bench_cat_holds_the_curve_before_cow(self):
+        motion = json.loads((MOTIONS_DIR / "bench-braced-cat-cow.json").read_text())
+        start, hold, release, end = motion["keyframes"]
+        self.assertEqual(hold["dofs"], release["dofs"])
+        self.assertGreater(hold["dofs"]["lumbar_flexion"], 0)
+        self.assertLess(end["dofs"]["lumbar_flexion"], 0)
+        self.assertEqual([k["label"] for k in (start, hold, release, end)], ["Cat", "Hold", "Cow", "Cat"])
+
+    def test_shin_grab_turn_precedes_the_hand_transfer(self):
+        motion = json.loads((MOTIONS_DIR / "seated-shin-grab-stretch.json").read_text())
+        keys = motion["keyframes"]
+        peak = max(range(len(keys)), key=lambda i: keys[i]["dofs"].get("thoracic_rotation_left", 0))
+        turn, unwind = keys[peak - 1:peak + 1]
+        self.assertEqual(turn["label"], "Turn left")
+        self.assertIn("obliques_L", turn["active_muscles"]["primary"])
+        self.assertEqual(unwind["label"], "Unwind")
+        self.assertLess(keys[peak + 1]["dofs"]["thoracic_rotation_left"], unwind["dofs"]["thoracic_rotation_left"])
+        foot = next(k for k in keys if any(p["target"] == "foot_L" for p in k["self_pins"]))
+        self.assertEqual(foot["label"], "Lift hands")
+        self.assertIn("right hand", keys[-2]["cue"].lower())
+
+    def test_pelvic_clock_finishes_the_left_arc_before_restarting_on_the_right(self):
+        motion = json.loads((MOTIONS_DIR / "supine-pelvic-clock.json").read_text())
+        keys = motion["keyframes"]
+        start, returning, end = keys[0], keys[-2], keys[-1]
+        self.assertEqual(start["dofs"], end["dofs"])
+        self.assertEqual(returning["label"], "9 to 12")
+        self.assertIn("obliques_L", returning["active_muscles"]["primary"])
+        self.assertIn("obliques_R", start["active_muscles"]["primary"])
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(end[field], start[field])
+
     def test_neck_isometrics_separate_the_right_hand_approach_from_still_effort(self):
         for slug, approach, effort_start, direction in (
             ("neutral-cervical-rotation-isometric", "Set up", 1.5, "turn right"),

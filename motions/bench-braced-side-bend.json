@@ -45,11 +45,18 @@
     "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Place your left foot and both hands on the bench. Keep your right foot on the floor.",
+    "watch_for": [
+      "Keep your shoulder blades wide as you press into both hands. Bring your ribs back between your arms."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Brace the left leg and both hands on the bench with the right foot grounded.",
+      "label": "Bend right",
+      "cue": "Bow your ribs right.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67,
@@ -75,8 +82,8 @@
     },
     {
       "t": 1.4,
-      "label": "Bend",
-      "cue": "Bow the ribs to the right while pressing through both hands.",
+      "label": "Hold",
+      "cue": "Keep pressing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67,
@@ -105,8 +112,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Stay broad across the shoulder blades.",
+      "label": "Return",
+      "cue": "Bring your ribs back to center.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67,
@@ -135,8 +142,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Bring the rib cage back between the arms.",
+      "label": "Bend right",
+      "cue": "Bow your ribs right.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 67,

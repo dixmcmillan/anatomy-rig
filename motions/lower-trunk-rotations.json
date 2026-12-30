@@ -37,6 +37,13 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with knees bent, both feet on the floor and arms out to the sides.",
+    "watch_for": [
+      "Keep your shoulders down as your knees travel together. Finish in the middle with both feet resting on the floor."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -80,7 +87,7 @@
     {
       "t": 2,
       "label": "Center",
-      "cue": "Keep the shoulders down and draw the knees back to center.",
+      "cue": "Draw your knees back over your feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -208,8 +215,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Settle with both feet resting on the floor.",
+      "label": "Roll right",
+      "cue": "Let both knees travel together to the right.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -236,10 +243,12 @@
         "tibial_external_rotation_R": -8
       },
       "active_muscles": {
-        "primary": [],
+        "primary": [
+          "obliques_L"
+        ],
         "secondary": [
-          "obliques_L",
-          "obliques_R"
+          "obliques_R",
+          "abdominals"
         ]
       }
     }

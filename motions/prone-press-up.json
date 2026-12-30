@@ -42,11 +42,18 @@
       "serratus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face down with your palms beside your shoulders and elbows pointing back.",
+    "watch_for": [
+      "Keep your hips low and your neck long. Lower with control until your hands are beside your shoulders again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Press",
-      "cue": "Push into both palms and let the elbows open.",
+      "cue": "Press through both palms. Lift your chest.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -80,8 +87,8 @@
     },
     {
       "t": 0.75,
-      "label": "Lift",
-      "cue": "Keep the hips down as the chest rises.",
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -115,8 +122,8 @@
     },
     {
       "t": 1.5,
-      "label": "Open",
-      "cue": "Keep the hips down as the chest rises.",
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -151,7 +158,7 @@
     {
       "t": 2.25,
       "label": "Pause",
-      "cue": "Keep the elbows pointing back and the neck long.",
+      "cue": "Keep hips low.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -185,8 +192,8 @@
     },
     {
       "t": 3,
-      "label": "Return",
-      "cue": "Bend the elbows and lower the chest with control.",
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -221,7 +228,7 @@
     {
       "t": 3.75,
       "label": "Lower",
-      "cue": "Keep the palms in place as the chest comes down.",
+      "cue": "Bend your elbows. Lower your chest slowly.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -255,8 +262,8 @@
     },
     {
       "t": 4.5,
-      "label": "Settle",
-      "cue": "Keep the palms in place as the chest comes down.",
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -290,8 +297,8 @@
     },
     {
       "t": 5.25,
-      "label": "Reset",
-      "cue": "Rest with the palms beside the shoulders.",
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -312,10 +319,14 @@
         "elbow_flexion_R": 144.73
       },
       "active_muscles": {
-        "primary": [],
-        "secondary": [
+        "primary": [
           "triceps_L",
           "triceps_R"
+        ],
+        "secondary": [
+          "erector_spinae",
+          "serratus_L",
+          "serratus_R"
         ]
       }
     }

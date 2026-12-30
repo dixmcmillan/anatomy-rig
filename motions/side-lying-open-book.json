@@ -65,11 +65,18 @@
       ]
     }
   ],
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your right side. Support your head on one block and place another between your bent knees. Reach both arms forward.",
+    "watch_for": [
+      "Keep your knees stacked and your lower arm down. Follow your left hand with your eyes until your fingertips meet again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Open",
-      "cue": "Lift your left hand away from your right. Keep both knees against the block.",
+      "cue": "Lift your left hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -111,7 +118,7 @@
     {
       "t": 1,
       "label": "Turn",
-      "cue": "Let the chest turn with the arm as it rises.",
+      "cue": "Turn your ribs.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -156,7 +163,7 @@
     {
       "t": 1.75,
       "label": "Follow",
-      "cue": "Follow the left hand with your eyes as it passes above you.",
+      "cue": "Watch your hand.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -201,7 +208,7 @@
     {
       "t": 2.5,
       "label": "Reach back",
-      "cue": "Turn the palm up and let the arm reach back as far as the ribs turn.",
+      "cue": "Reach back with your palm up.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -246,7 +253,7 @@
     {
       "t": 4,
       "label": "Pause",
-      "cue": "Keep the knees stacked and the lower arm resting on the floor.",
+      "cue": "Keep your knees stacked.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -287,7 +294,7 @@
     {
       "t": 5,
       "label": "Return",
-      "cue": "Lead the left hand back toward the ceiling.",
+      "cue": "Lift your hand toward the ceiling.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -327,8 +334,8 @@
     },
     {
       "t": 6.5,
-      "label": "Roll back",
-      "cue": "Turn the ribs back toward the right arm as the hand comes forward.",
+      "label": "Close",
+      "cue": "Roll onto your right side.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -373,7 +380,7 @@
     {
       "t": 7.25,
       "label": "Close",
-      "cue": "Keep the head on its support as you roll onto your side.",
+      "cue": "Roll onto your right side.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -418,7 +425,7 @@
     {
       "t": 8,
       "label": "Meet",
-      "cue": "Bring the left fingertips back to the right hand.",
+      "cue": "Bring your fingertips together.",
       "easing": "linear",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -463,7 +470,7 @@
     {
       "t": 9,
       "label": "Open",
-      "cue": "Lift your left hand away from your right. Keep both knees against the block.",
+      "cue": "Lift your left hand.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_lateral_tilt": 90,

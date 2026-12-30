@@ -34,11 +34,18 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with knees bent and both feet on the floor.",
+    "watch_for": [
+      "Tip your pelvis without lifting your hips. Keep breathing and finish with both feet where they started."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Tuck",
-      "cue": "Tip the belt buckle toward the ribs without lifting the hips.",
+      "cue": "Tip your belt buckle toward your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -75,7 +82,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Stay still. Breathe freely.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -94,
@@ -148,8 +155,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Bend both knees and place the feet flat.",
+      "label": "Tuck",
+      "cue": "Tip your belt buckle toward your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

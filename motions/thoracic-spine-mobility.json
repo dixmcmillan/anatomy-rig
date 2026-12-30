@@ -23,11 +23,18 @@
       "trapezius_upper_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your ribs over your hips and arms relaxed. Keep your pelvis facing forward.",
+    "watch_for": [
+      "Let your shoulders spread as you round and draw back as you open. Bend toward each turn, let your head turn less than your ribs and finish facing forward."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Neutral Stacked",
-      "cue": "Athletic stance with pelvis square, ribcage stacked over hips, and arms relaxed at sides.",
+      "label": "Round",
+      "cue": "Curl forward. Shoulders wide.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -38,14 +45,14 @@
         "hand_grip_R": 12
       },
       "active_muscles": {
-        "primary": ["abdominals", "erector_spinae"],
-        "secondary": ["obliques_L", "obliques_R"]
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["obliques_L", "obliques_R", "erector_spinae"]
       }
     },
     {
       "t": 1.2,
-      "label": "Segmental Spinal Flexion",
-      "cue": "Articulate segment by segment from neck through thoracic and lumbar spine while scapulae protract.",
+      "label": "Open",
+      "cue": "Lift your chest.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -66,14 +73,14 @@
         "hand_grip_R": 12
       },
       "active_muscles": {
-        "primary": ["abdominals", "serratus_L", "serratus_R"],
-        "secondary": ["obliques_L", "obliques_R", "erector_spinae"]
+        "primary": ["erector_spinae", "trapezius_upper_L", "trapezius_upper_R"],
+        "secondary": ["latissimus_L", "latissimus_R", "abdominals"]
       }
     },
     {
       "t": 2.4,
-      "label": "Thoracic Extension & Chest Open",
-      "cue": "Lift the sternum into thoracic extension, retract scapulae, and externally rotate arms without overarching the low back.",
+      "label": "Turn left",
+      "cue": "Turn and bend left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -94,14 +101,14 @@
         "hand_grip_R": 8
       },
       "active_muscles": {
-        "primary": ["erector_spinae", "trapezius_upper_L", "trapezius_upper_R"],
-        "secondary": ["latissimus_L", "latissimus_R", "abdominals"]
+        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
+        "secondary": ["latissimus_L", "serratus_R", "abdominals"]
       }
     },
     {
       "t": 3.7,
-      "label": "Left Thoracic Rotation & Side-Bend",
-      "cue": "Keep pelvis square and rotate ribcage smoothly to the left with coupled side-bend while neck counter-rotates to hold gaze forward.",
+      "label": "Turn right",
+      "cue": "Sweep through center. Bend right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -118,14 +125,14 @@
         "hand_grip_R": 12
       },
       "active_muscles": {
-        "primary": ["obliques_L", "obliques_R", "erector_spinae"],
-        "secondary": ["latissimus_L", "serratus_R", "abdominals"]
+        "primary": ["obliques_R", "obliques_L", "erector_spinae"],
+        "secondary": ["latissimus_R", "serratus_L", "abdominals"]
       }
     },
     {
       "t": 5.1,
-      "label": "Right Thoracic Rotation & Side-Bend",
-      "cue": "Sweep smoothly through center into right thoracic rotation and side-bend with a quiet pelvis.",
+      "label": "Return",
+      "cue": "Face forward. Relax your arms.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -142,14 +149,14 @@
         "hand_grip_R": 12
       },
       "active_muscles": {
-        "primary": ["obliques_R", "obliques_L", "erector_spinae"],
-        "secondary": ["latissimus_R", "serratus_L", "abdominals"]
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
       "t": 6.4,
-      "label": "Return to Neutral",
-      "cue": "Unwind thoracic spine back to tall stacked neutral alignment.",
+      "label": "Round",
+      "cue": "Curl forward. Shoulders wide.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -160,8 +167,8 @@
         "hand_grip_R": 12
       },
       "active_muscles": {
-        "primary": ["abdominals", "erector_spinae"],
-        "secondary": ["obliques_L", "obliques_R"]
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["obliques_L", "obliques_R", "erector_spinae"]
       }
     }
   ]

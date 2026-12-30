@@ -37,11 +37,18 @@
       "erector_spinae"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with knees bent and feet planted. Picture a clock behind your pelvis with 12 at your waist and 3 at your right hip.",
+    "watch_for": [
+      "Trace a small circle with your pelvis. Keep both feet down as you return to 12."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "12 to 3",
-      "cue": "Roll from the low back toward the back of the right hip.",
+      "cue": "Roll toward the back of your right hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -84,7 +91,7 @@
     {
       "t": 0.75,
       "label": "12 to 3",
-      "cue": "Roll from the low back toward the back of the right hip.",
+      "cue": "Roll toward the back of your right hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.33,
@@ -129,7 +136,7 @@
     {
       "t": 1.5,
       "label": "12 to 3",
-      "cue": "Roll from the low back toward the back of the right hip.",
+      "cue": "Roll toward the back of your right hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -92.5,
@@ -174,7 +181,7 @@
     {
       "t": 2.25,
       "label": "3 to 6",
-      "cue": "Follow the right side of the clock down toward the tailbone.",
+      "cue": "Roll down toward your tailbone.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -219,7 +226,7 @@
     {
       "t": 3,
       "label": "3 to 6",
-      "cue": "Follow the right side of the clock down toward the tailbone.",
+      "cue": "Roll down toward your tailbone.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -87.5,
@@ -264,7 +271,7 @@
     {
       "t": 3.75,
       "label": "3 to 6",
-      "cue": "Follow the right side of the clock down toward the tailbone.",
+      "cue": "Roll down toward your tailbone.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -85.67,
@@ -309,7 +316,7 @@
     {
       "t": 4.5,
       "label": "6 to 9",
-      "cue": "Let the pressure travel from the tailbone toward the left hip.",
+      "cue": "Roll toward the back of your left hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -85,
@@ -352,7 +359,7 @@
     {
       "t": 5.25,
       "label": "6 to 9",
-      "cue": "Let the pressure travel from the tailbone toward the left hip.",
+      "cue": "Roll toward the back of your left hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -85.67,
@@ -397,7 +404,7 @@
     {
       "t": 6,
       "label": "6 to 9",
-      "cue": "Let the pressure travel from the tailbone toward the left hip.",
+      "cue": "Roll toward the back of your left hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -87.5,
@@ -442,7 +449,7 @@
     {
       "t": 6.75,
       "label": "9 to 12",
-      "cue": "Roll up the left side toward the low back, keeping both feet down.",
+      "cue": "Roll up toward your waist.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -487,7 +494,7 @@
     {
       "t": 7.5,
       "label": "9 to 12",
-      "cue": "Roll up the left side toward the low back, keeping both feet down.",
+      "cue": "Roll up toward your waist.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -92.5,
@@ -532,7 +539,7 @@
     {
       "t": 8.25,
       "label": "9 to 12",
-      "cue": "Roll up the left side toward the low back, keeping both feet down.",
+      "cue": "Roll up toward your waist.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -94.33,
@@ -576,8 +583,8 @@
     },
     {
       "t": 9,
-      "label": "9 to 12",
-      "cue": "Roll up the left side toward the low back, keeping both feet down.",
+      "label": "12 to 3",
+      "cue": "Roll toward the back of your right hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -609,11 +616,11 @@
       },
       "active_muscles": {
         "primary": [
-          "obliques_L",
-          "abdominals"
+          "abdominals",
+          "obliques_R"
         ],
         "secondary": [
-          "obliques_R"
+          "obliques_L"
         ]
       }
     }

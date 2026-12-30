@@ -42,11 +42,18 @@
       "serratus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel with your hips back toward your heels. Reach forward and plant both palms.",
+    "watch_for": [
+      "Keep your hips and lower back still. Round from the bottom ribs up, open from the top down, then return to a long spine."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Anchor",
-      "cue": "Set the hips back toward the heels and reach forward.",
+      "label": "Lower ribs",
+      "cue": "Curl above your waist.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 78,
@@ -73,15 +80,15 @@
           "abdominals"
         ],
         "secondary": [
-          "serratus_L",
-          "serratus_R"
+          "obliques_L",
+          "obliques_R"
         ]
       }
     },
     {
       "t": 1,
-      "label": "Lower ribs",
-      "cue": "Curl just above the waist.",
+      "label": "Middle ribs",
+      "cue": "Round your middle back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 78,
@@ -109,15 +116,15 @@
           "abdominals"
         ],
         "secondary": [
-          "obliques_L",
-          "obliques_R"
+          "serratus_L",
+          "serratus_R"
         ]
       }
     },
     {
       "t": 2,
-      "label": "Middle ribs",
-      "cue": "Spread the back of the middle ribs.",
+      "label": "Upper ribs",
+      "cue": "Round your upper back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 78,
@@ -143,18 +150,18 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
-        ],
-        "secondary": [
           "serratus_L",
           "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
         ]
       }
     },
     {
       "t": 3,
-      "label": "Upper ribs",
-      "cue": "Round between the shoulder blades.",
+      "label": "Uncurl",
+      "cue": "Open your upper chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 78,
@@ -181,18 +188,18 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_L",
-          "serratus_R"
+          "erector_spinae"
         ],
         "secondary": [
-          "abdominals"
+          "serratus_L",
+          "serratus_R"
         ]
       }
     },
     {
       "t": 4,
-      "label": "Uncurl",
-      "cue": "Open the upper chest first.",
+      "label": "Open middle ribs",
+      "cue": "Let your ribs lift.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 78,
@@ -222,15 +229,14 @@
           "erector_spinae"
         ],
         "secondary": [
-          "serratus_L",
-          "serratus_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 5,
-      "label": "Lengthen",
-      "cue": "Let the middle ribs follow.",
+      "label": "Open lower ribs",
+      "cue": "Keep your hips still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 78,
@@ -266,8 +272,8 @@
     },
     {
       "t": 6,
-      "label": "Release",
-      "cue": "Extend through the lower ribs without moving the pelvis.",
+      "label": "Return",
+      "cue": "Release the arch.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 78,
@@ -291,17 +297,18 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "abdominals"
         ],
         "secondary": [
-          "abdominals"
+          "serratus_L",
+          "serratus_R"
         ]
       }
     },
     {
       "t": 7,
-      "label": "Settle",
-      "cue": "Find a long line through the back.",
+      "label": "Lower ribs",
+      "cue": "Curl above your waist.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 78,
@@ -328,8 +335,8 @@
           "abdominals"
         ],
         "secondary": [
-          "serratus_L",
-          "serratus_R"
+          "obliques_L",
+          "obliques_R"
         ]
       }
     }
