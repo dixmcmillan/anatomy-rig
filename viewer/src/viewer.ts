@@ -2927,7 +2927,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   private cutawayDistance(): number {
     if (this.cutaway?.region === "spine") return this.cutaway.distance(this.camera.aspect, this.currentMotion?.id);
     if (this.cutaway?.region === "ankle") return this.cutaway.distance(this.camera.aspect);
-    if (this.cutaway?.region === "knee") return Math.max(0.345, 0.30 / this.camera.aspect);
+    if (this.cutaway?.region === "knee") return this.cutaway.distance(this.camera.aspect, this.currentMotion?.id);
     if (this.cutaway?.region === "hip") return Math.max(0.66, 0.52 / this.camera.aspect);
     return Math.max(this.cutaway?.latVisible ? 1.23 : 0.72, 0.55 / this.camera.aspect);
   }

@@ -110,7 +110,7 @@ export class KneeCutaway extends THREE.Group {
     for (const part of this.parts) part.bind(rig, suffix);
   }
 
-  update() {
+  update(motionId?: string) {
     // The patella track already contains glide, lateral offset and pitch.
     // Keep each complete bind delta, including distal roll on the femur.
     for (const part of this.parts) part.pose();
@@ -126,6 +126,8 @@ export class KneeCutaway extends THREE.Group {
     this.position.setFromMatrixColumn(femur.matrix, 2).applyAxisAngle(this.axis, 0.9 * bend)
       .multiplyScalar(-0.044 - 0.013 * Math.sin(bend / 2) ** 2);
     this.center.setFromMatrixPosition(this.kneeJoint.matrixWorld).addScaledVector(this.position, 0.8);
+    // Leave room above the rear kneecap for the upright quadriceps tendon.
+    if (motionId === "reverse-lunge") this.center.y += 0.021;
     this.updateMatrixWorld(true);
   }
 
@@ -137,7 +139,13 @@ export class KneeCutaway extends THREE.Group {
     };
   }
 
-  viewDirection() {
+  distance(aspect: number, motionId?: string) {
+    return Math.max(motionId === "reverse-lunge" ? 0.39 : 0.345, 0.30 / aspect);
+  }
+
+  viewDirection(motionId?: string) {
+    // Match both sides near level to see the ligament below the rear shin.
+    if (motionId === "reverse-lunge") return new THREE.Vector3(this.sign * 1.54, 0.07, 0.8).normalize();
     return new THREE.Vector3(this.sign * 1.54, 0.46, 1).normalize();
   }
 
