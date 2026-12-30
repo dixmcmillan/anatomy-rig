@@ -993,9 +993,40 @@ test("spine builds only the requested muscles and picks both sides on independen
   cameraState(viewer).forEach((n, i) => assert.ok(Math.abs(n - before[i]) < 1e-8));
 });
 
+test("wall-reach-hip-hinge frames the upright spine and the hip meeting the wall", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("wall-reach-hip-hinge");
+  await viewer.setSpineCutaway({});
+  const wall = viewer.apparatusGroup.children[0].children[0];
+  viewer.propGroup.updateMatrixWorld(true);
+  const panel = new THREE.Box3().setFromObject(wall);
+  const body = viewer.currentRoot.getObjectByName("AnatomyFigure");
+  const point = new THREE.Vector3();
+  for (const t of [0, 2.5]) {
+    viewer.seek(t);
+    viewer.camera.updateMatrixWorld();
+    for (const part of viewer.cutaway.parts) {
+      for (let i = 0; i < part.geometry.attributes.position.count; i += 10) {
+        part.getVertexPosition(i, point).applyMatrix4(part.matrixWorld).project(viewer.camera);
+        assert.ok(Math.abs(point.x) < 1 && Math.abs(point.y) < 0.8, part.name + " at " + t);
+      }
+    }
+  }
+  viewer.currentRoot.updateMatrixWorld(true);
+  const rear = new THREE.Vector3(0, 0, Infinity);
+  for (let i = 0; i < body.geometry.attributes.position.count; i++) {
+    body.getVertexPosition(i, point).applyMatrix4(body.matrixWorld);
+    if (point.z < rear.z) rear.copy(point);
+  }
+  assert.ok(rear.y > 0.8 && rear.y < 1 && Math.abs(rear.z - panel.max.z) < 0.001);
+  assert.ok(Math.abs(rear.project(viewer.camera).x) < 0.9);
+});
+
 for (const [id, poses] of [
   ["cat-cow", [[0, 90, 4, 4], [1.5, 54, 18, 36], [2.8, 90, 4, 4], [4.2, 105, -10, -22], [5.6, 90, 4, 4]]],
   ["lumbar-roll-up", [[0, -90, 0, 0], [1.4, -95, 3, 0], [2, -95, 3, 0], [3.8, -90, 0, 0]]],
+  ["wall-reach-hip-hinge", [[0, 0, 0, 0], [2.5, 56, 0, 0], [3.5, 56, 0, 0], [4.75, 28, 0, 0], [6, 0, 0, 0]]],
   ["barbell-romanian-deadlift", [[0, 4, 0, 0], [2, 64, 2, 2], [2.45, 64, 2, 2], [4.2, 4, 0, 0]]],
 ]) {
   test(id + " keeps the spine seated in View and Studio", {
@@ -1047,6 +1078,8 @@ for (const [id, poses] of [
       assert.ok(peak.back > start.back && start.back > cow.back);
     } else if (id === "lumbar-roll-up") {
       assert.ok(peak.front < start.front && peak.back > start.back, "lumbar curl above the sacrum");
+    } else if (id === "wall-reach-hip-hinge") {
+      assert.ok(Math.abs(peak.front - start.front) < 0.001 && Math.abs(peak.back - start.back) < 0.001);
     } else if (id === "barbell-romanian-deadlift") {
       assert.ok(Math.abs(peak.front - start.front) < 0.2 && Math.abs(peak.back - start.back) < 0.2);
     }
@@ -1296,7 +1329,64 @@ test("ankle fibres keep moving footprints, open sections and space under the met
   }
 });
 
+test("sole roll follows the foot relative to either shin and the circle fit stays local", async () => {
+  const viewer = await shoulderViewer();
+  const rig = viewer.currentRoot.skeleton;
+  for (const side of ["right", "left"]) {
+    await viewer.setAnkleCutaway({ side });
+    const ankle = viewer.cutaway;
+    const positions = ankle.getObjectByName("talus").geometry.attributes.position.array;
+    const original = positions.slice();
+    const suffix = side === "right" ? "_R" : "_L";
+    const shin = rig.getBoneByName("shin" + suffix);
+    const foot = rig.getBoneByName("hindfoot" + suffix);
+    shin.attach(foot);
+    shin.rotation.set(0.6, 0.4, 0.2);
+    foot.rotation.set(0.3, 0, THREE.MathUtils.degToRad(side === "right" ? 13 : -13));
+    ankle.update("seated-ankle-cars");
+    assert.ok(Math.abs(viewer.getAnkleAngles().roll - 13) < 0.001);
+    assert.notDeepEqual(positions, original);
+    ankle.update("ankle-pump");
+    assert.deepEqual(positions, original);
+  }
+});
+
+test("seated-ankle-cars clears both ankle bumps and reverses the sole turn about a steady shin", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("seated-ankle-cars");
+  await viewer.setAnkleCutaway({ side: "right" });
+  const ankle = viewer.cutaway;
+  const talus = ankle.getObjectByName("talus");
+  const socket = ["tibia", "fibula"].map(name => new THREE.Mesh(ankle.getObjectByName(name).geometry));
+  const ray = new THREE.Raycaster();
+  const point = new THREE.Vector3();
+  const pivot = new THREE.Vector3(-0.1153, 0.0752, 0.0128);
+  const start = ankle.shin.clone();
+  for (const [t, roll] of [[2, 26], [2.5, 13], [3, 0], [4, -19], [5, 0], [6, -19], [7, 0], [8, 26]]) {
+    viewer.seek(t);
+    // In shin bind space, a ray from inside the dome to its moving rim
+    // must reach the rim before it meets either wall of the socket.
+    const toShin = ankle.shin.clone().invert();
+    for (let i = 0; i < talus.geometry.attributes.position.count; i += 8) {
+      talus.getVertexPosition(i, point).applyMatrix4(toShin);
+      if (point.y < 0.065) continue;
+      ray.far = point.distanceTo(pivot);
+      ray.set(pivot, point.sub(pivot).normalize());
+      assert.equal(ray.intersectObjects(socket, false).length, 0, "dome crosses shin at " + t);
+    }
+    assert.ok(ankle.shin.elements.every((x, i) => Math.abs(x - start.elements[i]) < 1e-5));
+    assert.ok(Math.abs(viewer.getAnkleAngles().roll - roll) < 0.01);
+    viewer.camera.updateMatrixWorld();
+    const toeHeight = n => viewer.currentRoot.getObjectByName("toe_" + n + "_01_R")
+      .getWorldPosition(point).project(viewer.camera).y;
+    const difference = toeHeight(1) - toeHeight(5);
+    if (Math.abs(roll) > 15) assert.ok(difference * Math.sign(roll) > 0.1, "sole direction at " + t);
+  }
+});
+
 for (const [id, end, flexion, inclination] of [
+  ["seated-ankle-cars", 3, -40, 35],
   ["ankle-pump", 1.5, 17, 35], ["knee-to-wall-ankle-rock", 1.75, 28, 28],
   ["straight-knee-heel-drop-off-a-step", 4.5, 26, 9], ["bent-knee-heel-drop-off-a-step", 4.5, 37, 20],
 ]) {
@@ -1319,7 +1409,8 @@ for (const [id, end, flexion, inclination] of [
         const talus = viewer.cutaway.getObjectByName("talus");
         const tibia = viewer.cutaway.getObjectByName("tibia");
         const shin = rig.getBoneByName(side === "right" ? "shin_R" : "shin_L");
-        for (const time of [0, end, end / 2, 0]) {
+        const times = id === "seated-ankle-cars" ? [0, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 0] : [0, end, end / 2, 0];
+        for (const time of times) {
           viewer.seek(time);
           const posed = points.map(check => check(rig));
           if (live) posed.forEach((p, i) => assert.ok(p.distanceTo(baked.get(side + time)[i]) < 0.00025, side + " at " + time));
@@ -1345,7 +1436,7 @@ for (const [id, end, flexion, inclination] of [
         for (const layer of ["achilles", "lateral", "medial", "fascia"]) {
           await viewer.setAnkleCutaway({ side, layer });
           const check = ankleAttachments(viewer.cutaway, rig);
-          for (const time of [end, end / 2, 0]) {
+          for (const time of times.slice(1)) {
             viewer.seek(time);
             check();
           }

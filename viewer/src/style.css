@@ -3315,8 +3315,9 @@ body.resizing-sidebar {
   font-variant-numeric: tabular-nums;
   color: #ffda98;
 }
-:is(#knee-angles, #ankle-angles, #spine-angles) span { display: flex; justify-content: space-between; gap: 4px; }
+:is(#knee-angles, #ankle-angles, #spine-angles) span:not([hidden]) { display: flex; justify-content: space-between; gap: 4px; }
 :is(#knee-angles, #ankle-angles, #spine-angles) b { min-width: 4ch; text-align: right; }
+#ankle-angles #ankle-sole b { min-width: 6ch; }
 :is(#knee-angles, #ankle-angles, #spine-angles) span:first-child { grid-row: span 2; align-self: center; color: #ffae97; }
 :is(#knee-angles, #ankle-angles, #spine-angles) span:last-child { color: #ade5f4; }
 #spine-angles:not([hidden]) span:first-child { color: #ade5f4; }
@@ -3392,16 +3393,16 @@ body.resizing-sidebar {
 @container (max-height: 410px) and (max-width: 630px) {
   #anatomy-tools:not([hidden]):has(:is(#knee-angles, #ankle-angles):not([hidden])) { flex: 0 0 54px; }
 }
-/* The upright spine uses the full height. Keep both ends clear of the
+/* The upright spine and the sweeping foot use the full height. Keep both ends clear of the
    controls on compact stages, including after switching to Studio. */
 @container (max-height: 540px) or (max-width: 630px) {
-  #anatomy-tools:not([hidden]):has(#spine-angles:not([hidden])) { display: contents; }
-  #anatomy-tools:has(#spine-angles:not([hidden])) :is(.anatomy-bar, .anatomy-info) {
+  #anatomy-tools:not([hidden]):has(:is(#spine-angles, #ankle-sole):not([hidden])) { display: contents; }
+  #anatomy-tools:has(:is(#spine-angles, #ankle-sole):not([hidden])) :is(.anatomy-bar, .anatomy-info) {
     position: static;
     align-self: center;
     margin-block: 3px;
   }
-  .anatomy-bar:has(#spine-angles:not([hidden])) { order: -1; }
+  .anatomy-bar:has(:is(#spine-angles, #ankle-sole):not([hidden])) { order: -1; }
 }
 #app:has(#anatomy-tools:not([hidden])) .surface-hint,
 #app:has(#anatomy-tools[hidden]) .anatomy-hint { display: none; }

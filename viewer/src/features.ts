@@ -34,12 +34,13 @@ export function hasKneeCutaway(id: string) {
 }
 
 export function hasAnkleCutaway(id: string) {
-  return id === "ankle-pump" || id === "knee-to-wall-ankle-rock"
+  return id === "ankle-pump" || id === "seated-ankle-cars" || id === "knee-to-wall-ankle-rock"
     || id === "straight-knee-heel-drop-off-a-step" || id === "bent-knee-heel-drop-off-a-step";
 }
 
 export function hasSpineCutaway(id: string) {
-  return id === "cat-cow" || id === "lumbar-roll-up" || id === "barbell-romanian-deadlift";
+  return id === "cat-cow" || id === "lumbar-roll-up"
+    || id === "barbell-romanian-deadlift" || id === "wall-reach-hip-hinge";
 }
 
 // Describe the movement independently of the active view. The shoulder

@@ -5,6 +5,7 @@ How much of a forward bend comes from the pelvis? Open **All builds & tools → 
 | Matched views | Front / back at L5–S1 in model mm |
 | --- | --- |
 | [Cat-Cow, five frames](spine-cat-cow.jpg) | Tabletop 8.6 / 13.5, Cat 7.8 / 14.6, tabletop, Cow 9.5 / 12.5, tabletop |
+| [Wall-Reach Hip Hinge](#reach-the-wall) | Standing, halfway and at the wall all read 8.9 / 13.2 |
 | [Barbell Romanian Deadlift, four frames](spine-hinge.jpg) | Standing 8.9 / 13.2, both ends of the pause 8.8 / 13.4, standing |
 | [Lumbar Roll-Up, before and after](spine-roll-up.jpg) | Setup 8.9 / 13.2, both ends of the hold 8.7 / 13.4, setup |
 
@@ -21,6 +22,17 @@ Run `make viewer-build`, then `cd viewer && npm run preview -- --port 4173 --str
 | [Cat-Cow](../motions/cat-cow.json) | [Setup](http://localhost:4173/?motion=cat-cow&t=0), [1.5 s](http://localhost:4173/?motion=cat-cow&t=1.5), [2.8 s](http://localhost:4173/?motion=cat-cow&t=2.8), [4.2 s](http://localhost:4173/?motion=cat-cow&t=4.2), [5.6 s](http://localhost:4173/?motion=cat-cow&t=5.6) | Tabletop +90° / +4° / +4°. Cat +54° / +18° / +36°. Back through tabletop to Cow +105° / −10° / −22°, then tabletop again. |
 | [Lumbar Roll-Up](../motions/lumbar-roll-up.json) | [Setup](http://localhost:4173/?motion=lumbar-roll-up&t=0), [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4), [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2), [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8) | Start and finish −90° / 0° / 0°. Hold −95° / +3° / 0°. |
 | [Barbell Romanian Deadlift](../motions/barbell-romanian-deadlift.json) | [Setup](http://localhost:4173/?motion=barbell-romanian-deadlift&t=0), [2 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2), [2.45 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2.45), [4.2 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=4.2) | Start and finish +4° / 0° / 0°. Pause +64° / +2° / +2°. |
+| [Wall-Reach Hip Hinge](../motions/wall-reach-hip-hinge.json) | [Setup](http://localhost:4173/?motion=wall-reach-hip-hinge&t=0&view=side_right), [1.25 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=1.25&view=side_right), [2.5 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=2.5&view=side_right), [3.5 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=3.5&view=side_right), [4.75 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=4.75&view=side_right), [6 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=6&view=side_right) | Pelvis 0°, +28°, +56°, +56°, +28°, 0°. Lumbar and thoracic stay at 0°. |
+
+## Reach the wall
+
+Open **Wall-Reach Hip Hinge**. In View, use **What if? → See gap** to see where the shorter reach stops. Choose **Close**, leave the wall visible and open **Spine anatomy → Bones** at **2.5 s**. The cutaway follows the source movement. Scrub back to standing, then forward to the tap.
+
+Watch the blue pelvis in relation to the wall. It tips forward **56°**. Now watch the gold lower back in relation to the pelvis. The whole column leans forward with the pelvis, keeping its fitted curves. **Lumbar 0°** means the lower back has stayed at its starting angle relative to the pelvis.
+
+Choose **Discs → L5–S1**. The blue disc turns with the sacrum. The matching front and back points stay **8.9 mm** and **13.2 mm** apart in this model. Try **Ligaments**, **Erector spinae** and **Multifidus** at the same instant. Use **Props** to hide the wall when looking from behind, and restore it for the side view.
+
+![Wall reach from standing through halfway to the tap, the same three poses at L5–S1 and three soft tissue layers at 2.5 seconds](spine-wall-reach.jpg)
 
 ## Follow a structure
 
@@ -128,7 +140,9 @@ await viewer.setSpineCutaway(null);
 
 Run `make viewer-test` after building the clips. The [tests](../viewer/test/viewer_framing.test.mjs) check readings, rigid transforms, joint centers, seating on both bones, attachment continuity, picking, camera restoration and rebinding in View and Studio.
 
-A local sweep of the three clips including the revised roll-up covered **826 poses** in View and Studio at 30 Hz plus authored times. All 864 muscle footprint vertices stayed within **0.001 mm** of their initial positions relative to the attached bone. The lowest muscle vertex cleared the floor by **28.9 mm**. The closest vertex to the skin was **1.81 mm** away.
+For the wall reach, a local sweep sampled all **362 poses** at 30 fps including both endpoints in View and Studio. At the tap the surface came within **0.01 mm** of the front face of the wall. The illustrated spine and pelvis stayed at least **51 mm** clear. L5–S1 rim distances and sampled disc, ligament and muscle attachments varied by less than **0.001 mm** in their local frames. Blender triangle checks found no crossings with the skin or wall and no crossings between neighboring bones. These are model fit checks. They cannot establish pressure at the wall or loading in the spine.
+
+A local sweep of the other three clips including the revised roll-up covered **826 poses** in View and Studio at 30 Hz plus authored times. All 864 muscle footprint vertices stayed within **0.001 mm** of their initial positions relative to the attached bone. The lowest muscle vertex cleared the floor by **28.9 mm**. The closest vertex to the skin was **1.81 mm** away.
 
 Blender 5.3.1 found no unintended muscle triangle crossings against the other muscles, 20 bones, 17 discs, seven ligament meshes or skinned shell. The test allows the cap and first strip at either end to meet their own attachment bone. It skips faces sharing a vertex within a muscle and excludes props. Clearance between samples and in arbitrary Studio edits remains unverified.
 
@@ -140,7 +154,7 @@ A separate local sweep for v0.5.0 sampled every 30 fps frame plus authored times
 
 ## Loading and playback cost
 
-The surface fetched none of these chunks. Opening Spine loaded **165.05 kB** of gzipped JavaScript plus **116.64 kB** for the shared hip atlas on a cold visit. Discs and Ligaments share another **3.06 kB**. The first muscle selection adds **2.43 kB** for both muscle layers. Each builds its own geometry on first use. Switching layers reuses the geometry and updates only the visible paths.
+The surface fetched none of these chunks. Opening Spine loaded **165.10 kB** of gzipped JavaScript plus **116.64 kB** for the shared hip atlas on a cold visit. Discs and Ligaments share another **3.06 kB**. The first muscle selection adds **2.43 kB** for both muscle layers. Each builds its own geometry on first use. Switching layers reuses the geometry and updates only the visible paths.
 
 | Layer | Vertices | Triangles |
 | --- | ---: | ---: |
@@ -149,6 +163,17 @@ The surface fetched none of these chunks. Opening Spine loaded **165.05 kB** of 
 | Ligaments | 5,000 | 9,972 |
 | Erector spinae | 5,856 | 11,696 |
 | Multifidus | 6,384 | 12,712 |
+
+### Wall-Reach Hip Hinge
+
+| Viewport | First Bones with hip atlas | First Discs | First Erector spinae | Full loops | Mean fps | 95th percentile frame interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1440 × 960 | 114.9 ms | 89.3 ms | 72.7 ms | 12 | 60 | 16.7–16.8 ms |
+| 390 × 844 with touch | 99.7 ms | 91.9 ms | 60.5 ms | 12 | 60 | 16.7–16.8 ms |
+
+Each viewport started in a fresh headless Chromium 153 context on an M3 Pro with Metal at pixel ratio 1. The local production build used a nine-clip library. First reveal runs from input to the frame after the structure selector became available. After 18 warmup frames, each run crossed one loop boundary at normal speed. View and Studio each covered the surface and all five layers. These are 60 Hz desktop measurements with phone emulation. Physical phone and network costs remain unmeasured.
+
+### Original three movements
 
 With Bones open, the first local selection of Erector spinae took **90.5–139.6 ms** at 1440 × 960 and **62.7–105.8 ms** at 390 × 844 with touch emulation. Switching to Multifidus took **78.6–94.7 ms** and **80.0–98.1 ms** respectively. Timing ran from the layer input through two animation frames after the structure selector became available. Each clip started in a fresh headless Chromium 153 context at pixel ratio 1 on an M3 Pro with Metal.
 
