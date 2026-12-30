@@ -17,11 +17,18 @@
     "secondary": ["erector_spinae"]
   },
   "duration_s": 4.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on hands and knees with your hands under your shoulders.",
+    "watch_for": [
+      "Most of the curve is in your lower back. Ease out only as far as your starting position."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Start on all fours with hands beneath the shoulders.",
+      "label": "Round",
+      "cue": "Tuck your tailbone under.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -50,8 +57,8 @@
     },
     {
       "t": 1.4,
-      "label": "Round",
-      "cue": "Tuck the tailbone toward the ribs to round the low back.",
+      "label": "Hold",
+      "cue": "Keep breathing. Chest stays steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 61,
@@ -80,8 +87,8 @@
     },
     {
       "t": 3.0,
-      "label": "Hold",
-      "cue": "Hold the curve low in the back with the upper chest steady.",
+      "label": "Return",
+      "cue": "Uncurl just to neutral.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 61,
@@ -110,8 +117,8 @@
     },
     {
       "t": 4.8,
-      "label": "Reset",
-      "cue": "Uncurl just to neutral.",
+      "label": "Round",
+      "cue": "Tuck your tailbone under.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

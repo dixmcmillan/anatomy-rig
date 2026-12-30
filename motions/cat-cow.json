@@ -17,11 +17,18 @@
     "primary": ["abdominals", "erector_spinae", "serratus_L", "serratus_R"],
     "secondary": ["trapezius_upper_L", "trapezius_upper_R", "pectoralis_L", "pectoralis_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on all fours with hands under shoulders and knees under hips. Keep your palms and shins down.",
+    "watch_for": [
+      "Press the floor away as you round. Breathe in from Cat through tabletop into Cow. Breathe out as you come back through tabletop."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Quadruped Neutral",
-      "cue": "Stack shoulders directly over planted palms and hips over shins with a long neutral spine.",
+      "label": "Cat",
+      "cue": "Exhale. Tuck and round.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -45,13 +52,13 @@
       },
       "active_muscles": {
         "primary": ["abdominals", "serratus_L", "serratus_R"],
-        "secondary": ["erector_spinae"]
+        "secondary": ["pectoralis_L", "pectoralis_R"]
       }
     },
     {
       "t": 1.5,
-      "label": "Cat Spinal Dome",
-      "cue": "Tuck pelvis posteriorly, push the floor away through protracted shoulder blades, and round each vertebra toward the ceiling.",
+      "label": "Return to tabletop",
+      "cue": "Inhale as you unroll.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 54,
@@ -78,14 +85,14 @@
         "elbow_flexion_R": 10
       },
       "active_muscles": {
-        "primary": ["abdominals", "serratus_L", "serratus_R"],
-        "secondary": ["pectoralis_L", "pectoralis_R"]
+        "primary": ["erector_spinae", "abdominals"],
+        "secondary": ["serratus_L", "serratus_R"]
       }
     },
     {
       "t": 2.8,
-      "label": "Neutral Transition",
-      "cue": "Glide evenly back through neutral tabletop while keeping elbows straight and hands glued.",
+      "label": "Cow",
+      "cue": "Lift your chest and tailbone.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -108,14 +115,14 @@
         "elbow_flexion_R": 12
       },
       "active_muscles": {
-        "primary": ["erector_spinae", "abdominals"],
+        "primary": ["erector_spinae", "trapezius_upper_L", "trapezius_upper_R"],
         "secondary": ["serratus_L", "serratus_R"]
       }
     },
     {
       "t": 4.2,
-      "label": "Cow Thoracic Extension",
-      "cue": "Tip tailbone upward, soften sternum through retracted shoulder blades, and lift the gaze forward.",
+      "label": "Return to tabletop",
+      "cue": "Exhale back to tabletop.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 105,
@@ -142,14 +149,14 @@
         "elbow_flexion_R": 10
       },
       "active_muscles": {
-        "primary": ["erector_spinae", "trapezius_upper_L", "trapezius_upper_R"],
-        "secondary": ["serratus_L", "serratus_R"]
+        "primary": ["abdominals", "serratus_L", "serratus_R"],
+        "secondary": ["erector_spinae"]
       }
     },
     {
       "t": 5.6,
-      "label": "Return to Neutral",
-      "cue": "Reset smoothly to neutral quadruped posture ready for the next flexion wave.",
+      "label": "Cat",
+      "cue": "Exhale. Tuck and round.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -173,7 +180,7 @@
       },
       "active_muscles": {
         "primary": ["abdominals", "serratus_L", "serratus_R"],
-        "secondary": ["erector_spinae"]
+        "secondary": ["pectoralis_L", "pectoralis_R"]
       }
     }
   ]

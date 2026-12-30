@@ -61,6 +61,13 @@
       ]
     }
   ],
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face up with the roller across your upper back. Plant your feet, lift your hips and reach both arms up.",
+    "watch_for": [
+      "Keep your head and hips lifted. Bend your knees to roll back to the starting point."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,

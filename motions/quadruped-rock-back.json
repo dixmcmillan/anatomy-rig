@@ -43,11 +43,18 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on all fours with your hands beneath your shoulders.",
+    "watch_for": [
+      "Keep your spine long as your hips move back. Finish with your shoulders over your hands."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Rock back",
-      "cue": "Send the hips back toward the heels with a long spine.",
+      "cue": "Send your hips toward your heels.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -118,8 +125,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Set both hands beneath the shoulders.",
+      "label": "Rock back",
+      "cue": "Send your hips toward your heels.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

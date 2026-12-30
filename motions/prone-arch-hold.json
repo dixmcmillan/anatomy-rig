@@ -16,11 +16,18 @@
     "primary": ["erector_spinae", "gluteus_maximus_L", "gluteus_maximus_R"],
     "secondary": ["deltoid_L", "deltoid_R", "hamstrings_L", "hamstrings_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face down with your arms overhead and legs long.",
+    "watch_for": [
+      "Reach in opposite directions through your fingertips and toes. Keep looking down as your hands and feet settle together."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Lengthen from the fingertips to the toes with the face toward the floor.",
+      "cue": "Lengthen.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 88,
@@ -52,7 +59,7 @@
     {
       "t": 0.5,
       "label": "Lift",
-      "cue": "Raise both arms, the chest and both legs at the same time.",
+      "cue": "Raise arms, chest and legs together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 88,
@@ -80,7 +87,7 @@
     {
       "t": 2,
       "label": "Hold the arch",
-      "cue": "Keep the gaze down and reach in opposite directions through the fingers and toes.",
+      "cue": "Look down. Keep reaching both ways.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 88,
@@ -108,7 +115,7 @@
     {
       "t": 4,
       "label": "Lower",
-      "cue": "Bring the arms, chest and legs down together.",
+      "cue": "Lower arms, chest and legs together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 88,
@@ -136,7 +143,7 @@
     {
       "t": 5.5,
       "label": "Reach",
-      "cue": "Settle the hands and feet with the arms still overhead.",
+      "cue": "Lengthen.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 88,

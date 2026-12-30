@@ -1,7 +1,7 @@
 {
   "id": "supine-lumbar-rolls",
   "name": "Lumbar Rocking Rolls",
-  "description": "A tucked seated position rolls back onto the upper back and returns to balance.",
+  "description": "Rock back from a rounded tuck, then roll forward to balance with both heels down.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -16,11 +16,18 @@
     "secondary": ["obliques_L", "obliques_R"]
   },
   "duration_s": 4.3,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start tucked with your knees close, back rounded and arms reaching forward beside your legs.",
+    "watch_for": [
+      "Keep your head clear of the floor. Reverse smoothly and regain your balance with both heels down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Tuck",
-      "cue": "Sit with the knees close and round the back.",
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 127,
@@ -50,7 +57,7 @@
     {
       "t": 1.1,
       "label": "Rock back",
-      "cue": "Keep the legs close as the low back rolls onto the mat.",
+      "cue": "Stay round. Head clear.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 127,
@@ -79,8 +86,8 @@
     },
     {
       "t": 2.1,
-      "label": "Balance",
-      "cue": "Roll onto the shoulder blades with the head clear of the floor.",
+      "label": "Rock forward",
+      "cue": "Roll forward smoothly.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 128,
@@ -110,7 +117,7 @@
     {
       "t": 3.1,
       "label": "Rock forward",
-      "cue": "Follow the arc of the spine back toward sitting.",
+      "cue": "Bring both heels down.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 127,
@@ -139,8 +146,8 @@
     },
     {
       "t": 4.3,
-      "label": "Reset",
-      "cue": "Balance on the sitting bones again.",
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 127,

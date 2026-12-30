@@ -39,11 +39,18 @@
     "secondary": ["serratus_L", "serratus_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Brace both hands on the bench. Bend your knees, send your hips back and start with a gentle arch.",
+    "watch_for": [
+      "Your head drops as your ribs rise away from the bench. Keep both hands in place as you return to the arch."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Cow",
-      "cue": "Brace both hands on a bench with the knees soft and the hips back.",
+      "label": "Cat",
+      "cue": "Exhale and tuck your tailbone.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 76,
@@ -72,8 +79,8 @@
     },
     {
       "t": 1.4,
-      "label": "Cat",
-      "cue": "Round the spine and draw the ribs away from the bench.",
+      "label": "Hold",
+      "cue": "Stay rounded.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 51,
@@ -102,8 +109,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Turn the tailbone under as the head drops.",
+      "label": "Cow",
+      "cue": "Inhale. Lift your chest into an arch.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 51,
@@ -132,8 +139,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lift the chest through neutral into a gentle arch.",
+      "label": "Cat",
+      "cue": "Exhale and tuck your tailbone.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 76,

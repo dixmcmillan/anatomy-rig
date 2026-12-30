@@ -36,11 +36,18 @@
       "hamstrings_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with soft knees, arms relaxed and hands empty. Keep both feet planted.",
+    "watch_for": [
+      "Let your arms hang. Start down with your head and lead the return with your pelvis. Your head comes up last."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Stand",
-      "cue": "Stand tall with soft knees and empty hands.",
+      "label": "Nod",
+      "cue": "Tuck your chin.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -65,8 +72,8 @@
     },
     {
       "t": 1,
-      "label": "Nod",
-      "cue": "Tuck the chin and let the head lead.",
+      "label": "Upper back",
+      "cue": "Round your upper back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -92,8 +99,8 @@
     },
     {
       "t": 2,
-      "label": "Upper back",
-      "cue": "Let the upper ribs curl over the breastbone.",
+      "label": "Middle back",
+      "cue": "Curl your lower ribs.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -123,8 +130,8 @@
     },
     {
       "t": 3,
-      "label": "Middle back",
-      "cue": "Round through the lower ribs and let the hands hang.",
+      "label": "Low back",
+      "cue": "Curl above your hips.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -149,14 +156,15 @@
           "erector_spinae"
         ],
         "secondary": [
-          "abdominals"
+          "hamstrings_L",
+          "hamstrings_R"
         ]
       }
     },
     {
       "t": 4,
-      "label": "Low back",
-      "cue": "Curl the lumbar spine as the pelvis begins to tip.",
+      "label": "Fold",
+      "cue": "Hinge at your hips.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -189,8 +197,8 @@
     },
     {
       "t": 5,
-      "label": "Fold",
-      "cue": "Finish the hinge at the hips with the feet heavy.",
+      "label": "Rise",
+      "cue": "Lead with your pelvis.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -215,15 +223,15 @@
           "erector_spinae"
         ],
         "secondary": [
-          "hamstrings_L",
-          "hamstrings_R"
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
         ]
       }
     },
     {
       "t": 6.25,
-      "label": "Unhinge",
-      "cue": "Bring the pelvis upright with the ribs still rounded.",
+      "label": "Stack the waist",
+      "cue": "Uncurl your lower back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -256,8 +264,8 @@
     },
     {
       "t": 7.5,
-      "label": "Stack the waist",
-      "cue": "Uncurl the low back first.",
+      "label": "Stack the ribs",
+      "cue": "Straighten through the middle.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -282,15 +290,14 @@
           "erector_spinae"
         ],
         "secondary": [
-          "gluteus_maximus_L",
-          "gluteus_maximus_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 8.75,
-      "label": "Stack the ribs",
-      "cue": "Build height through the middle back.",
+      "label": "Raise the chest",
+      "cue": "Shoulders over hips. Chin tucked.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -320,8 +327,8 @@
     },
     {
       "t": 10.0,
-      "label": "Raise the chest",
-      "cue": "Let the shoulders settle above the hips.",
+      "label": "Lift the head",
+      "cue": "Bring your head up last.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -347,8 +354,8 @@
     },
     {
       "t": 11.25,
-      "label": "Finish",
-      "cue": "Bring the head up last.",
+      "label": "Nod",
+      "cue": "Tuck your chin.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

@@ -52,11 +52,18 @@
       "pectoralis_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel on your right knee with your left foot forward. Start with both hands high on your left, palms down.",
+    "watch_for": [
+      "Keep your hips and chest facing forward. Pass both hands in front of your chest and retrace the diagonal to finish high on the left."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Start high",
-      "cue": "Plant the left foot forward. Reach high to the left with palms down.",
+      "cue": "Stay facing forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -93,7 +100,7 @@
     {
       "t": 0.75,
       "label": "Draw down",
-      "cue": "Lead with the right elbow and bring both hands toward the chest.",
+      "cue": "Lead with your right elbow.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -134,7 +141,7 @@
     {
       "t": 1.5,
       "label": "Draw down",
-      "cue": "Lead with the right elbow and bring both hands toward the chest.",
+      "cue": "Lead with your right elbow.",
       "easing": "ease_in",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -175,7 +182,7 @@
     {
       "t": 2,
       "label": "Chop",
-      "cue": "Reach down and right with both hands. Keep the trunk tall.",
+      "cue": "Reach toward your right hip.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -216,7 +223,7 @@
     {
       "t": 2.5,
       "label": "Chop",
-      "cue": "Reach down and right with both hands. Keep the trunk tall.",
+      "cue": "Reach toward your right hip.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -257,7 +264,7 @@
     {
       "t": 3.25,
       "label": "Low reach",
-      "cue": "Pause beside the right hip with the left foot flat.",
+      "cue": "Pause here.",
       "easing": "ease_out",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -291,8 +298,8 @@
     },
     {
       "t": 4,
-      "label": "Return",
-      "cue": "Draw both hands back toward the chest without turning the hips.",
+      "label": "Draw up",
+      "cue": "Lead with your left elbow.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -330,8 +337,8 @@
     },
     {
       "t": 4.75,
-      "label": "Return",
-      "cue": "Draw both hands back toward the chest without turning the hips.",
+      "label": "Draw up",
+      "cue": "Lead with your left elbow.",
       "easing": "ease_in",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -372,7 +379,7 @@
     {
       "t": 5.25,
       "label": "Reach high",
-      "cue": "Extend both arms up to the left with palms down.",
+      "cue": "Reach up and left.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -416,7 +423,7 @@
     {
       "t": 5.75,
       "label": "Reach high",
-      "cue": "Extend both arms up to the left with palms down.",
+      "cue": "Reach up and left.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 92.19,
@@ -460,7 +467,7 @@
     {
       "t": 6.5,
       "label": "Start high",
-      "cue": "Plant the left foot forward. Reach high to the left with palms down.",
+      "cue": "Stay facing forward.",
       "easing": "ease_out",
       "dofs": {
         "hip_flexion_L": 92.19,
