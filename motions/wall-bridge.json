@@ -25,11 +25,18 @@
     "secondary": ["abdominals"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your knees bent and both feet on the floor close to the wall.",
+    "watch_for": [
+      "Your hips rise together while your heels stay down and your ribs stay quiet."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Set both heels close to the wall with the knees bent.",
+      "label": "Lift",
+      "cue": "Push through both feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -62,8 +69,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Press down and lift the hips toward a line with the thighs.",
+      "label": "Hold",
+      "cue": "Heels heavy.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -96,8 +103,8 @@
     },
     {
       "t": 2,
-      "label": "Hold",
-      "cue": "Keep the heels heavy and the ribs quiet.",
+      "label": "Lower",
+      "cue": "Set the spine down gradually.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -130,8 +137,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Set the spine down gradually.",
+      "label": "Lift",
+      "cue": "Push through both feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

@@ -37,11 +37,18 @@
       "hamstrings_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Begin in a bridge with both feet down and your hands pointing up.",
+    "watch_for": [
+      "Your left foot stays down and both hips stay high as the right foot lifts and returns."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Lift the right foot while keeping both sides of the pelvis high.",
+      "cue": "Lift your right foot. Keep both hips high.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -80,7 +87,7 @@
     {
       "t": 2,
       "label": "Hold",
-      "cue": "Keep the position steady and breathe freely.",
+      "cue": "Stay steady. Breathe.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -157,8 +164,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Begin in a bridge with the hands pointing up.",
+      "label": "Lift",
+      "cue": "Lift your right foot. Keep both hips high.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,

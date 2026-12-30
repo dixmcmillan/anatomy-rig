@@ -31,11 +31,18 @@
     "secondary": ["hamstrings_L", "hamstrings_R", "gluteus_medius_L", "gluteus_medius_R"]
   },
   "duration_s": 6.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start in a wide, shallow wall sit. Hold a dumbbell in each hand in front of you.",
+    "watch_for": [
+      "Your hips move forward and back before you slide up. Your knees stay bent at the finish."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Set",
-      "cue": "Stand wide against the wall and hold the dumbbells in front of you.",
+      "label": "Slide down",
+      "cue": "Track your knees over your toes.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 26.2,
@@ -67,8 +74,8 @@
     },
     {
       "t": 1.8,
-      "label": "Slide down",
-      "cue": "Lower along the wall with the knees over the toes.",
+      "label": "Thrust",
+      "cue": "Drive your hips forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 38.9,
@@ -100,8 +107,8 @@
     },
     {
       "t": 3.1,
-      "label": "Thrust",
-      "cue": "Drive the pelvis forward as the shoulders stay against the wall.",
+      "label": "Sit back",
+      "cue": "Bring your hips back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 35.8,
@@ -133,8 +140,8 @@
     },
     {
       "t": 4.3,
-      "label": "Reset hips",
-      "cue": "Settle back into the wall sit.",
+      "label": "Slide up",
+      "cue": "Rise to the shallow wall sit.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 38.9,
@@ -166,8 +173,8 @@
     },
     {
       "t": 6.2,
-      "label": "Reset",
-      "cue": "Slide up the wall to stand.",
+      "label": "Slide down",
+      "cue": "Track your knees over your toes.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 26.2,

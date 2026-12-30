@@ -1,7 +1,7 @@
 {
   "id": "seated-loaded-hip-flexion",
   "name": "Seated Dumbbell Hip Flexion Lift",
-  "description": "Support a dumbbell above the right knee while sitting tall. Lift the thigh against the weight without leaning backward.",
+  "description": "Sit tall with a dumbbell in your right hand. Raise and lower your right thigh without leaning back.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -38,11 +38,18 @@
     "secondary": ["abdominals"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with your left foot planted. Hold a dumbbell in your right hand beside your right knee.",
+    "watch_for": [
+      "You lift and lower your right thigh without leaning back. Your right foot finishes above the floor."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Support a dumbbell above the right knee while sitting tall.",
+      "label": "Lift",
+      "cue": "Lift your right thigh.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -66,8 +73,8 @@
     },
     {
       "t": 1.4,
-      "label": "Flex",
-      "cue": "Lift the thigh against the weight without leaning backward.",
+      "label": "Hold",
+      "cue": "Stay tall.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -91,8 +98,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Pause with the thigh elevated.",
+      "label": "Lower",
+      "cue": "Lower your right thigh slowly.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -116,8 +123,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower the foot lightly.",
+      "label": "Lift",
+      "cue": "Lift your right thigh.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

@@ -30,11 +30,18 @@
     "secondary": ["gluteus_maximus_L", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with a block between your knees. Rest your left heel on the bench and lift your right heel clear.",
+    "watch_for": [
+      "The block stays steady and only your left heel presses on the bench."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Rest the left heel on the bench and float the right heel above it.",
+      "label": "Lift",
+      "cue": "Press your left heel down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -64,8 +71,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Pull down through the left heel to roll the pelvis off the mat.",
+      "label": "Hold",
+      "cue": "Hips level.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -94,
@@ -96,8 +103,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep both knees level against the block.",
+      "label": "Lower",
+      "cue": "Lower without letting the block shift.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -94,
@@ -128,8 +135,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower without letting the block shift.",
+      "label": "Lift",
+      "cue": "Press your left heel down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

@@ -30,11 +30,18 @@
     "secondary": []
   },
   "duration_s": 13,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both feet flat on the wall, knees over your hips and a block between your knees. Gently squeeze the block.",
+    "watch_for": [
+      "You feel the backs of your thighs tighten before your pelvis rolls up. Your upper back stays heavy."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Settle",
-      "cue": "Relax your head and shoulders. Place both feet flat on the wall, knees over hips. Lightly squeeze the block between your knees.",
+      "cue": "Relax your head and shoulders.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -84,
@@ -66,7 +73,7 @@
     {
       "t": 1.8,
       "label": "Heel press",
-      "cue": "Press gently into the wall. Draw your heels down without sliding. Feel the backs of your thighs tighten.",
+      "cue": "Pull your heels down without sliding them.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -84,
@@ -98,7 +105,7 @@
     {
       "t": 4,
       "label": "Pelvic roll",
-      "cue": "Keep your belly soft. Let that tension roll your pelvis up while the rest of your back stays heavy on the floor.",
+      "cue": "Keep pressing. Roll your pelvis up slightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -84,
@@ -130,7 +137,7 @@
     {
       "t": 6,
       "label": "Hold and breathe",
-      "cue": "Maintain that connection and breathe comfortably. For short reps, roll back down now.",
+      "cue": "Keep the pressure steady and breathe comfortably.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.002997, 0],
       "dofs": {
@@ -164,7 +171,7 @@
     {
       "t": 10,
       "label": "Roll down",
-      "cue": "Slowly roll your pelvis back down. Keep your feet in the same spot on the wall.",
+      "cue": "Roll down slowly with your heels still.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0.002997, 0],
       "dofs": {
@@ -198,7 +205,7 @@
     {
       "t": 12,
       "label": "Release",
-      "cue": "Relax the backs of your thighs, then begin again.",
+      "cue": "Relax your thighs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -84,
@@ -230,7 +237,7 @@
     {
       "t": 13,
       "label": "Settle",
-      "cue": "Relax your head and shoulders. Place both feet flat on the wall, knees over hips. Lightly squeeze the block between your knees.",
+      "cue": "Relax your head and shoulders.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -84,

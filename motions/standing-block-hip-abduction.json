@@ -1,7 +1,7 @@
 {
   "id": "standing-block-hip-abduction",
   "name": "Standing Block Hip Abduction",
-  "description": "Lightly rest the right foot on the block. Lift the right leg outward while keeping the pelvis level.",
+  "description": "Balance on the left leg. Lift the right leg out to the side and lower it toward the block.",
   "fps": 30,
   "loop": true,
   "ground_contact": "left_foot",
@@ -24,11 +24,18 @@
     "secondary": ["gluteus_medius_L", "abdominals"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance on your left leg with your right foot just above the block and your toes forward.",
+    "watch_for": [
+      "Your pelvis stays level as your right foot moves away from the block and back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Lightly rest the right foot on the block.",
+      "label": "Lift",
+      "cue": "Lift your right leg sideways.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -51,8 +58,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Lift the right leg outward while keeping the pelvis level.",
+      "label": "Hold",
+      "cue": "Stand tall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -75,8 +82,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the toes forward and the trunk tall.",
+      "label": "Lower",
+      "cue": "Lower your foot toward the block.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -99,8 +106,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Touch the foot down on the block without shifting weight.",
+      "label": "Lift",
+      "cue": "Lift your right leg sideways.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

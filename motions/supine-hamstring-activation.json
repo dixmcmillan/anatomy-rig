@@ -30,11 +30,18 @@
     "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
   },
   "duration_s": 5.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both heels on the bench and a block between your knees.",
+    "watch_for": [
+      "Both heels stay on the bench as your pelvis rolls up and back down. Your ribs stay low."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Support the heels on a bench and draw the knees toward a block.",
+      "label": "Lift",
+      "cue": "Press through both heels.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -58,14 +65,14 @@
         "ankle_dorsiflexion_R": 8.9
       },
       "active_muscles": {
-        "primary": ["abdominals"],
-        "secondary": ["hamstrings_L", "hamstrings_R"]
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
       }
     },
     {
       "t": 1.4,
-      "label": "Heel pressure",
-      "cue": "Press the heels down and curl the pelvis up while the ribs stay low.",
+      "label": "Hold",
+      "cue": "Keep pressing. Relax the fronts of your thighs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -96,8 +103,8 @@
     },
     {
       "t": 3.4,
-      "label": "Hold",
-      "cue": "Keep the heels heavy and the front of the thighs relaxed.",
+      "label": "Lower",
+      "cue": "Ease the pressure. Roll your pelvis down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -122,14 +129,14 @@
         "thoracic_flexion": 1
       },
       "active_muscles": {
-        "primary": ["hamstrings_L", "hamstrings_R"],
-        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
+        "primary": ["abdominals"],
+        "secondary": ["hamstrings_L", "hamstrings_R"]
       }
     },
     {
       "t": 5.2,
-      "label": "Reset",
-      "cue": "Soften the pressure and roll the pelvis down.",
+      "label": "Lift",
+      "cue": "Press through both heels.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -153,8 +160,8 @@
         "ankle_dorsiflexion_R": 8.9
       },
       "active_muscles": {
-        "primary": ["abdominals"],
-        "secondary": ["hamstrings_L", "hamstrings_R"]
+        "primary": ["hamstrings_L", "hamstrings_R"],
+        "secondary": ["abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
       }
     }
   ]

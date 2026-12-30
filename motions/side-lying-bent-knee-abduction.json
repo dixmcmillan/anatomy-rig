@@ -16,11 +16,18 @@
     "secondary": ["gluteus_maximus_L", "abdominals"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your right side with your right leg long. Bend your left knee and stack your hips.",
+    "watch_for": [
+      "Your left knee stays bent as the knee and foot move together. Your hips stay stacked."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Stack the hips with the lower leg long and the upper knee bent.",
+      "label": "Lift",
+      "cue": "Lift your bent left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -49,8 +56,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Lift the bent leg as one unit without rolling the hips back.",
+      "label": "Hold",
+      "cue": "Stay stacked.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -79,8 +86,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the knee angle unchanged.",
+      "label": "Lower",
+      "cue": "Lower both knee and foot together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -109,8 +116,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower both knee and foot together.",
+      "label": "Lift",
+      "cue": "Lift your bent left leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,

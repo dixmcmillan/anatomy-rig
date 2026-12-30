@@ -24,11 +24,18 @@
     "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
   },
   "duration_s": 4.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Rest your upper back across the bench. Start with both feet down and your hips raised.",
+    "watch_for": [
+      "Your hips stay high as you press through one foot to lift the opposite knee."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Rest the upper back across the bench and raise the hips.",
+      "label": "Lift right",
+      "cue": "Raise your right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -55,8 +62,8 @@
     },
     {
       "t": 1.2,
-      "label": "Right",
-      "cue": "Lift the right knee while driving down through the left foot.",
+      "label": "Lower right",
+      "cue": "Return your right foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -84,8 +91,8 @@
     },
     {
       "t": 2.3,
-      "label": "Center",
-      "cue": "Replace the foot without dropping the pelvis.",
+      "label": "Lift left",
+      "cue": "Raise your left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -112,8 +119,8 @@
     },
     {
       "t": 3.5,
-      "label": "Left",
-      "cue": "Lift the left knee while driving down through the right foot.",
+      "label": "Lower left",
+      "cue": "Return your left foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -141,8 +148,8 @@
     },
     {
       "t": 4.6,
-      "label": "Reset",
-      "cue": "Replace the foot without dropping the pelvis.",
+      "label": "Lift right",
+      "cue": "Raise your right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

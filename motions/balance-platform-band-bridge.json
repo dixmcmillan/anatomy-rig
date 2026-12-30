@@ -30,11 +30,18 @@
     "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both feet on the flat side of the platform. Place the band above your knees and press out gently.",
+    "watch_for": [
+      "Your knees stay in line with your feet and the platform stays level."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Place the feet on the flat side and spread the band above the knees.",
+      "label": "Lift",
+      "cue": "Press both heels down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -63,8 +70,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Press down through both heels and extend the hips.",
+      "label": "Hold",
+      "cue": "Stay steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -95,8 +102,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Hold the knees in line with the feet.",
+      "label": "Lower",
+      "cue": "Lower your hips without tipping the platform.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -95,
@@ -127,8 +134,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower the hips while keeping the platform steady.",
+      "label": "Lift",
+      "cue": "Press both heels down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

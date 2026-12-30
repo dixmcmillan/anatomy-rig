@@ -34,11 +34,18 @@
       "obliques_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance over the right foot with the left toes clear.",
+    "watch_for": [
+      "Your hips stay level as your left leg moves out and returns."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Move the left leg out without hiking the hip.",
+      "cue": "Move your left leg out. Hips level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,
@@ -124,8 +131,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Balance over the right foot with the left toes clear.",
+      "label": "Lift",
+      "cue": "Move your left leg out. Hips level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 9,

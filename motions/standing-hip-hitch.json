@@ -66,11 +66,18 @@
       "foot_intrinsics_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your right foot at the edge of a step. Keep your left foot clear and your right knee slightly bent.",
+    "watch_for": [
+      "Your right knee keeps the same bend as your left hip drops and rises."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Dip",
-      "cue": "Let the left hip drop without bending the right knee farther.",
+      "cue": "Let your left hip drop.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 4,
@@ -103,7 +110,7 @@
     {
       "t": 2,
       "label": "Hitch",
-      "cue": "Lift the left side of the pelvis past level. Keep the right knee still.",
+      "cue": "Raise your left hip above your right. Shoulders level.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": -9,
@@ -139,7 +146,7 @@
     {
       "t": 4.5,
       "label": "Hold",
-      "cue": "Hold the left hip high with the shoulders level.",
+      "cue": "Left hip high.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 9,
@@ -175,7 +182,7 @@
     {
       "t": 5.25,
       "label": "Level",
-      "cue": "Lower the left side of the pelvis back to level.",
+      "cue": "Return your hips to level.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 9,
@@ -210,8 +217,8 @@
     },
     {
       "t": 6.75,
-      "label": "Balance",
-      "cue": "Keep the left foot clear of the step.",
+      "label": "Dip",
+      "cue": "Let your left hip drop.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 4,
