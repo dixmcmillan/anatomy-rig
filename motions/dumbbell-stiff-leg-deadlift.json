@@ -80,12 +80,12 @@
       "dofs": {
         "hip_abduction_L": 4,
         "hip_abduction_R": 4,
-        "hip_flexion_L": 82,
-        "hip_flexion_R": 82,
+        "hip_flexion_L": 98,
+        "hip_flexion_R": 98,
         "knee_flexion_L": 12,
         "knee_flexion_R": 12,
-        "ankle_dorsiflexion_L": 2,
-        "ankle_dorsiflexion_R": 2,
+        "ankle_dorsiflexion_L": -14,
+        "ankle_dorsiflexion_R": -14,
         "shoulder_abduction_L": 7,
         "shoulder_abduction_R": 7,
         "elbow_flexion_L": 6,
@@ -93,8 +93,8 @@
         "hand_grip_L": 80,
         "hand_grip_R": 80,
         "pelvis_anterior_tilt": 72,
-        "shoulder_flexion_L": 75,
-        "shoulder_flexion_R": 75,
+        "shoulder_flexion_L": 60,
+        "shoulder_flexion_R": 60,
         "neck_flexion": -24
       },
       "active_muscles": {
