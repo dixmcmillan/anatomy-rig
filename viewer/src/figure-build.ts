@@ -1,4 +1,4 @@
-import { BufferAttribute, SkinnedMesh, Vector3 } from "three";
+import { BufferAttribute, Mesh, SkinnedMesh, Vector3 } from "three";
 import checked from "./figure-builds/motions.json";
 
 export type FigureBuild = "original" | "waist" | "legs" | "fuller" | "female" | "soft_torso";
@@ -86,6 +86,44 @@ function section(build: FigureBuild, point: Vector3, normal: Vector3) {
   normal.normalize();
 }
 
+// A larger build would sink into the floor where Original rests on it, because
+// both share one skeleton. Lay the added surface flat on the floor instead,
+// like soft tissue under load. Vertices a build leaves alone never move, and
+// none is held higher than Original has it.
+export const pressMorphed = `
+vec3 restMorphed = transformed + restPosition - position;`;
+export const pressSkinned = `
+#ifdef USE_SKINNING
+if (restPosition != position) {
+  vec4 restVertex = bindMatrix * vec4(restMorphed, 1.0);
+  restVertex = bindMatrixInverse * (boneMatX * restVertex * skinWeight.x + boneMatY * restVertex * skinWeight.y
+    + boneMatZ * restVertex * skinWeight.z + boneMatW * restVertex * skinWeight.w);
+  vec4 worldUp = vec4(modelMatrix[0].y, modelMatrix[1].y, modelMatrix[2].y, modelMatrix[3].y);
+  float sunk = min(0.0, dot(worldUp, restVertex)) - dot(worldUp, vec4(transformed, 1.0));
+  if (sunk > 0.0) transformed += worldUp.xyz * sunk / dot(worldUp.xyz, worldUp.xyz);
+}
+#endif`;
+
+/** Match the shader for everything that reads the surface: guides, framing, picking and the contact check. */
+function pressOnRead(body: SkinnedMesh, base: BufferAttribute) {
+  const { position } = body.geometry.attributes;
+  const rest = new Vector3(), moved = new Vector3(), up = new Vector3();
+  body.getVertexPosition = (i, target) => {
+    Mesh.prototype.getVertexPosition.call(body, i, target);
+    moved.fromBufferAttribute(position, i);
+    rest.fromBufferAttribute(base, i);
+    const same = rest.equals(moved);
+    rest.add(target).sub(moved);
+    body.applyBoneTransform(i, target);
+    if (same) return target;
+    body.applyBoneTransform(i, rest);
+    const e = body.matrixWorld.elements;
+    up.set(e[1], e[5], e[9]);
+    const sunk = Math.min(0, up.dot(rest) + e[13]) - up.dot(target) - e[13];
+    return sunk > 0 ? target.addScaledVector(up, sunk / up.lengthSq()) : target;
+  };
+}
+
 // Snapshot once, on first use. Always start from the original bind pose, so
 // switching builds never compounds edits or changes the skeleton or UVs.
 // A whole-body build loads first. It resolves false when it does not belong
@@ -96,6 +134,7 @@ export function buildControl(body: SkinnedMesh) {
   const normals = normal.clone();
   // Clothing, joint bands and muscle regions stay where the original skin has them.
   body.geometry.setAttribute("restPosition", base);
+  pressOnRead(body, base);
   const p = new Vector3(), n = new Vector3();
   let latest = 0;
   function apply(build: FigureBuild, whole?: Offsets) {

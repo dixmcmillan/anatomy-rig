@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // Measure what each whole-body figure build changes against the original
-// through a whole rep: how far the surface goes under the floor, how far it
-// pushes into equipment, and how close each hand comes to the rest of the body.
+// through a whole rep: how far the drawn surface goes under the floor, how much
+// of it is pressed flat there, how far it pushes into equipment, and how close
+// each hand comes to the rest of the body. It selects each build in the viewer
+// and reads the surface back, then renders the figure from the side to confirm
+// that the shader draws the same depth.
 // The skeleton, hands and feet are shared, so grips, fingertips and foot
 // contacts cannot differ. See docs/figure-builds.md.
 //
@@ -20,20 +23,22 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BUILDS = path.join(ROOT, "viewer", "src", "figure-builds");
 // Added depth under the floor or into equipment, and added depth of a hand in
 // the body, that a listed movement may not exceed.
-export const LIMITS_MM = { floor: 5, equipment: 5, hand: 5 };
+// "Pressed" is how much added surface the viewer lays flat on the floor. Nothing
+// deeper than its limit has been reviewed by eye. "Drawn" is how far the
+// rendered depth may differ from the measured one.
+export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, hand: 5, drawn: 1 };
 
 const args = process.argv.slice(2);
 const at = args.indexOf("--samples");
 const samples = at < 0 ? 32 : Number(args.splice(at, 2)[1]);
 const listed = JSON.parse(fs.readFileSync(path.join(BUILDS, "motions.json"), "utf8"));
 const ids = args.length ? args : Object.keys(listed);
-const builds = Object.fromEntries(fs.readdirSync(BUILDS).filter(name => name !== "motions.json")
-  .map(name => [path.basename(name, ".json"), JSON.parse(fs.readFileSync(path.join(BUILDS, name), "utf8"))]));
+const builds = fs.readdirSync(BUILDS).filter(name => name !== "motions.json").map(name => path.basename(name, ".json"));
 
 const TYPES = { ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".glb": "model/gltf-binary" };
 const PAGE = `<!doctype html><script type="importmap">${JSON.stringify({
   imports: { three: "/three/build/three.module.js", "three/": "/three/" },
-})}</script><div id="stage" style="width:400px;height:400px"></div>`;
+})}</script><div id="stage" style="width:64px;height:64px"></div>`;
 const folders = { lib: "viewer/dist-lib", three: "viewer/node_modules/three", assets: "dist" };
 const server = http.createServer((request, response) => {
   const [, folder, ...rest] = decodeURIComponent(new URL(request.url, "http://localhost").pathname).split("/");
@@ -45,34 +50,39 @@ const server = http.createServer((request, response) => {
 });
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 
-const browser = await chromium.launch();
-const page = await browser.newPage();
-page.on("pageerror", error => console.error(String(error)));
-await page.goto(`http://127.0.0.1:${server.address().port}`);
-
-const rows = [];
-for (const id of ids) {
-  const wanted = args.length ? builds : Object.fromEntries(listed[id].map(name => [name, builds[name]]));
-  rows.push(...await page.evaluate(measure, { id, builds: wanted, samples }));
-  console.error("checked", id);
+// Each browser renders in software on its own core.
+const queue = [...ids.entries()], results = [];
+async function work() {
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  page.on("pageerror", error => console.error(String(error)));
+  await page.goto(`http://127.0.0.1:${server.address().port}`);
+  for (let next; (next = queue.shift());) {
+    const [index, id] = next;
+    results[index] = await page.evaluate(measure, { id, builds: args.length ? builds : listed[id], samples });
+    console.error("checked", id);
+  }
+  await browser.close();
 }
-await browser.close();
+await Promise.all(Array.from({ length: Math.min(3, ids.length) }, work));
 server.close();
+const rows = results.flat();
 
 async function measure({ id, builds, samples }) {
   const THREE = await import("three");
   const { MovementViewer } = await import("/lib/index.js");
   const viewer = window.viewer ??= new MovementViewer(document.getElementById("stage"), { autoPlay: false });
-  if (!viewer.getManifest?.() && !window.ready) {
+  if (!window.ready) {
     await viewer.loadManifest("/assets/motions/manifest.json", "/assets");
     window.ready = true;
   }
+  // Qualify a build before motions.json offers it.
+  viewer.getFigureBuilds = () => ["original", ...builds];
   await viewer.loadMotion(id);
   viewer.pause();
   const body = viewer.currentRoot.getObjectByName("AnatomyFigure");
   const { position, normal, skinIndex, skinWeight } = body.geometry.attributes;
   const count = position.count;
-  const morphs = body.geometry.morphAttributes.position ?? [];
   const bones = body.skeleton.bones.map(bone => bone.name);
   const lead = Array.from({ length: count }, (_, i) => {
     let best = 0;
@@ -81,69 +91,138 @@ async function measure({ id, builds, samples }) {
   });
   const HAND = /^(hand|palm|thumb|index|middle|ring|pinky)/, ARM = /^(clavicle|scapula|upper_arm|forearm)/;
   const hands = [...lead.keys()].filter(i => HAND.test(lead[i])).filter((_, k) => k % 3 === 0);
-  const bytes = text => Uint8Array.from(atob(text), char => char.charCodeAt(0));
+  // Neighbouring bones of one region: a slimmer build can rest on either.
+  const region = lead.map(name => name.replace(/_(twist|lower|mid|upper)(?=_|$)/g, ""));
   const groups = [viewer.propGroup, viewer.apparatusGroup, viewer.accessoryGroup, viewer.barbellGroup, viewer.trxGroup].filter(Boolean);
   const ray = new THREE.Raycaster();
   const p = new THREE.Vector3(), q = new THREE.Vector3(), toward = new THREE.Vector3();
 
-  // World positions and a point a millimetre along each normal, at the current pose.
-  function pose(rest, normals) {
-    const out = new Float32Array(count * 3), up = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      p.fromArray(rest, i * 3);
-      morphs.forEach((morph, k) => {
-        const weight = body.morphTargetInfluences[k];
-        if (weight) p.addScaledVector(q.fromBufferAttribute(morph, i), weight);
-      });
-      q.fromArray(normals, i * 3).multiplyScalar(0.001).add(p);
-      body.applyBoneTransform(i, p).applyMatrix4(body.matrixWorld).toArray(out, i * 3);
-      body.applyBoneTransform(i, q).applyMatrix4(body.matrixWorld).toArray(up, i * 3);
-    }
-    return { out, up };
+  // World positions the viewer draws at the current pose.
+  function pose() {
+    const out = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) body.getVertexPosition(i, p).applyMatrix4(body.matrixWorld).toArray(out, i * 3);
+    return out;
+  }
+  // The same vertex before the floor presses it flat.
+  const free = (i, target) => THREE.SkinnedMesh.prototype.getVertexPosition.call(body, i, target).applyMatrix4(body.matrixWorld);
+  // How far vertex i has moved out along its normal to reach a point.
+  function along(i, out, point) {
+    THREE.Mesh.prototype.getVertexPosition.call(body, i, p);
+    q.fromBufferAttribute(normal, i).multiplyScalar(0.001).add(p);
+    body.applyBoneTransform(i, p).applyMatrix4(body.matrixWorld);
+    body.applyBoneTransform(i, q).applyMatrix4(body.matrixWorld).sub(p);
+    return ((out[point * 3] - out[i * 3]) * q.x + (out[point * 3 + 1] - out[i * 3 + 1]) * q.y + (out[point * 3 + 2] - out[i * 3 + 2]) * q.z) * 1000;
   }
 
   // Each hand against the changed surface elsewhere on the body: the distance
   // to its nearest vertex, and how deep the hand sits under that surface.
-  function hand(surface, { out, up }) {
+  // Search outward along one axis and stop once it alone exceeds the best.
+  function hand(surface, out) {
     let gap = Infinity, depth = 0;
-    for (const h of hands) {
-      const side = lead[h].slice(-2);
-      let best = Infinity, nearest = -1;
-      for (const s of surface) {
-        if (lead[s].endsWith(side) && (HAND.test(lead[s]) || ARM.test(lead[s]))) continue;
-        const d = (out[h * 3] - out[s * 3]) ** 2 + (out[h * 3 + 1] - out[s * 3 + 1]) ** 2 + (out[h * 3 + 2] - out[s * 3 + 2]) ** 2;
-        if (d < best) { best = d; nearest = s; }
+    for (const side of ["_L", "_R"]) {
+      const others = surface.filter(s => !(lead[s].endsWith(side) && (HAND.test(lead[s]) || ARM.test(lead[s]))))
+        .sort((a, b) => out[a * 3] - out[b * 3]);
+      const xs = Float32Array.from(others, s => out[s * 3]);
+      for (const h of hands) {
+        if (!lead[h].endsWith(side) || !others.length) continue;
+        const x = out[h * 3], y = out[h * 3 + 1], z = out[h * 3 + 2];
+        let start = 0, end = xs.length;
+        while (start < end) { const middle = (start + end) >> 1; if (xs[middle] < x) start = middle + 1; else end = middle; }
+        let best = Infinity, nearest = -1;
+        for (const step of [-1, 1]) {
+          for (let k = step < 0 ? start - 1 : start; k >= 0 && k < xs.length && (xs[k] - x) ** 2 < best; k += step) {
+            const s = others[k];
+            const d = (x - out[s * 3]) ** 2 + (y - out[s * 3 + 1]) ** 2 + (z - out[s * 3 + 2]) ** 2;
+            if (d < best) { best = d; nearest = s; }
+          }
+        }
+        gap = Math.min(gap, Math.sqrt(best));
+        if (best < 0.03 ** 2) depth = Math.max(depth, -along(nearest, out, h));
       }
-      if (nearest < 0) continue;
-      const along = ((out[h * 3] - out[nearest * 3]) * (up[nearest * 3] - out[nearest * 3])
-        + (out[h * 3 + 1] - out[nearest * 3 + 1]) * (up[nearest * 3 + 1] - out[nearest * 3 + 1])
-        + (out[h * 3 + 2] - out[nearest * 3 + 2]) * (up[nearest * 3 + 2] - out[nearest * 3 + 2])) * 1000;
-      gap = Math.min(gap, Math.sqrt(best));
-      if (best < 0.03 ** 2) depth = Math.max(depth, -along);
     }
     return { gap, depth };
   }
 
-  const base = Float32Array.from(position.array), baseNormals = Float32Array.from(normal.array);
+  // Render only the figure, from the side, in the 60 mm below the floor.
+  const WIDTH = 1024, HEIGHT = 120, BELOW = 0.06;
+  const target = new THREE.WebGLRenderTarget(WIDTH, HEIGHT), pixels = new Uint8Array(WIDTH * HEIGHT * 4);
+  const camera = new THREE.OrthographicCamera(-2, 2, 0, -BELOW, 0.1, 20);
+  camera.layers.set(5);
+  body.layers.enable(5);
+  function drawn() {
+    const { renderer, scene } = viewer;
+    const background = scene.background, alpha = renderer.getClearAlpha();
+    viewer.pelvisBone.getWorldPosition(p);
+    camera.position.set(p.x, 0, p.z + 10);
+    camera.updateMatrixWorld();
+    scene.background = null;
+    renderer.setClearAlpha(0);
+    renderer.shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(target);
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.readRenderTargetPixels(target, 0, 0, WIDTH, HEIGHT, pixels);
+    renderer.setRenderTarget(null);
+    renderer.shadowMap.autoUpdate = true;
+    renderer.setClearAlpha(alpha);
+    scene.background = background;
+    for (let i = 0; i < WIDTH * HEIGHT; i++) {
+      if (pixels[i * 4 + 3]) return BELOW * (1 - Math.floor(i / WIDTH) / HEIGHT);
+    }
+    return 0;
+  }
+  async function select(name) {
+    const { version } = position;
+    if (!viewer.setFigureBuild(name)) throw new Error(`${id} refused ${name}`);
+    for (let k = 0; k < 1000 && position.version === version; k++) await new Promise(resolve => setTimeout(resolve, 5));
+    if (viewer.getFigureBuild() !== name || position.version === version) throw new Error(`${name} did not load for ${id}`);
+  }
+  function seek(k) {
+    const time = viewer.getCurrentMotion().duration_s * k / samples;
+    viewer.seek(time);
+    viewer.scene.updateMatrixWorld(true);
+    return time;
+  }
+
+  const base = Float32Array.from(position.array);
+  const neutral = [];
+  for (let k = 0; k <= samples; k++) { seek(k); neutral.push(pose()); }
   const rows = [];
-  for (const [name, data] of Object.entries(builds)) {
-    if (data.vertices !== count) throw new Error(`${name} was prepared for another mesh`);
-    const moved = new Int16Array(bytes(data.position).buffer), turned = new Int8Array(bytes(data.normal).buffer);
-    const rest = base.map((value, i) => value + moved[i] * data.scale);
-    const normals = baseNormals.map((value, i) => value + turned[i] * 2 / 127);
-    const surface = [...lead.keys()].filter(i => Math.hypot(moved[i * 3], moved[i * 3 + 1], moved[i * 3 + 2]) * data.scale > 0.001);
-    const row = { id, build: name, floor: [0, 0], hand: [0, 0], gap: [Infinity, Infinity], equipment: 0, equipmentAt: null };
+  for (const name of builds) {
+    await select(name);
+    const shift = i => Math.hypot(...[0, 1, 2].map(k => position.array[i * 3 + k] - base[i * 3 + k]));
+    const surface = [...lead.keys()].filter(i => shift(i) > 0.001);
+    const row = {
+      id, build: name, floor: [0, 0], hand: [0, 0], gap: [Infinity, Infinity], drawn: 0,
+      pressed: 0, pressedAt: "", lifted: 0, liftedAt: "", equipment: 0, equipmentAt: null,
+    };
     for (let k = 0; k <= samples; k++) {
-      const time = viewer.getCurrentMotion().duration_s * k / samples;
-      viewer.seek(time);
-      viewer.scene.updateMatrixWorld(true);
-      const poses = [pose(base, baseNormals), pose(rest, normals)];
-      poses.forEach((posed, which) => {
-        for (const i of surface) row.floor[which] = Math.max(row.floor[which], -posed.out[i * 3 + 1]);
-        const { gap, depth } = hand(surface, posed);
+      const time = seek(k), poses = [neutral[k], pose()];
+      const at = name => `${name} at ${time.toFixed(2)} s`;
+      poses.forEach((out, which) => {
+        for (const i of surface) row.floor[which] = Math.max(row.floor[which], -out[i * 3 + 1]);
+        const { gap, depth } = hand(surface, out);
         row.gap[which] = Math.min(row.gap[which], gap);
         row.hand[which] = Math.max(row.hand[which], depth);
       });
+      const lows = [{}, {}];
+      let deepest = 0;
+      for (let i = 0; i < count; i++) {
+        const y = poses[1][i * 3 + 1];
+        deepest = Math.max(deepest, -y);
+        lows.forEach((low, which) => { low[region[i]] = Math.min(low[region[i]] ?? Infinity, poses[which][i * 3 + 1]); });
+        if (y > 0.0001) continue;
+        const pressed = y - free(i, p).y;
+        if (pressed > row.pressed) { row.pressed = pressed; row.pressedAt = at(lead[i]); }
+      }
+      // A slimmer build can leave the floor where Original rests on it.
+      for (const [part, low] of Object.entries(lows[0])) {
+        if (low < 0.002 && lows[1][part] - Math.max(0, low) > row.lifted) {
+          row.lifted = lows[1][part] - Math.max(0, low);
+          row.liftedAt = at(part);
+        }
+      }
+      row.drawn = Math.max(row.drawn, Math.abs(drawn() - deepest));
       // Equipment is fitted to the original. Follow each vertex from there to the build.
       const props = [];
       for (const group of groups) {
@@ -155,34 +234,38 @@ async function measure({ id, builds, samples }) {
           props.push(object);
         });
       }
-      for (const i of surface) {
-        p.fromArray(poses[0].out, i * 3);
-        const length = toward.fromArray(poses[1].out, i * 3).sub(p).length();
+      for (const i of props.length ? surface : []) {
+        p.fromArray(poses[0], i * 3);
+        const length = toward.fromArray(poses[1], i * 3).sub(p).length();
         ray.set(p, toward.normalize());
         ray.far = length;
         const [hit] = ray.intersectObjects(props, false);
         if (hit && length - hit.distance > row.equipment) {
           row.equipment = length - hit.distance;
-          row.equipmentAt = `${lead[i]} at ${time.toFixed(2)} s`;
+          row.equipmentAt = at(lead[i]);
         }
       }
     }
     rows.push(row);
   }
+  target.dispose();
   return rows;
 }
 
 const mm = metres => (metres * 1000).toFixed(1);
+const where = (metres, at) => mm(metres) + (metres > 0.001 ? ` (${at})` : "");
 let failed = false;
-console.log("| Movement | Build | Under floor, mm | Into equipment, mm | Nearest hand, mm | Hand in body, mm | Result |");
-console.log("| --- | --- | --- | --- | --- | --- | --- |");
+console.log("| Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Nearest hand, mm | Hand in body, mm | Result |");
+console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
 for (const row of rows) {
   const over = [];
   if ((row.floor[1] - row.floor[0]) * 1000 > LIMITS_MM.floor) over.push("floor");
+  if (row.pressed * 1000 > LIMITS_MM.pressed) over.push("pressed");
+  if (row.drawn * 1000 > LIMITS_MM.drawn) over.push(`drawn depth differs by ${mm(row.drawn)}`);
   if (row.equipment * 1000 > LIMITS_MM.equipment) over.push(`equipment (${row.equipmentAt})`);
   if (row.hand[1] - row.hand[0] > LIMITS_MM.hand) over.push("hand");
   if (over.length && listed[row.id]?.includes(row.build)) failed = true;
-  console.log(`| ${row.id} | ${row.build} | ${mm(row.floor[0])} to ${mm(row.floor[1])} | ${mm(row.equipment)} | `
+  console.log(`| ${row.id} | ${row.build} | ${mm(row.floor[0])} to ${mm(row.floor[1])} | ${where(row.pressed, row.pressedAt)} | ${where(row.lifted, row.liftedAt)} | ${mm(row.equipment)} | `
     + `${mm(row.gap[0])} to ${mm(row.gap[1])} | ${row.hand[0].toFixed(1)} to ${row.hand[1].toFixed(1)} | `
     + `${over.length ? "Over: " + over.join(", ") : "Pass"} |`);
 }

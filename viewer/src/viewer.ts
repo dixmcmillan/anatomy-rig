@@ -2,7 +2,7 @@ import { addBenchPart, inclineBench } from "./incline-bench.js";
 import { addChairFrame, addThighPad, romanChair } from "./roman-chair.js";
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
-import { buildControl, buildsFor, type FigureBuild } from "./figure-build.js";
+import { buildControl, buildsFor, pressMorphed, pressSkinned, type FigureBuild } from "./figure-build.js";
 import type { SpineCutaway, SpineStructure, SpineView } from "./spine.js";
 import type { AnkleCutaway, AnkleStructure, AnkleView } from "./ankle.js";
 import type { KneeCutaway, KneeStructure, KneeView } from "./knee.js";
@@ -727,7 +727,7 @@ export class MovementViewer {
     }
     mat.userData.__anatomyShaderAttached = true;
 
-    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v4";
+    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v5";
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uFinish = this.surface.finish;
       shader.uniforms.uSkin = this.surface.skin;
@@ -754,7 +754,9 @@ export class MovementViewer {
       shader.vertexShader = shader.vertexShader
         .replace("#include <common>", "#include <common>\nattribute vec3 restPosition;\nvarying vec2 vMuscleUv;\nvarying vec3 vRestPos;")
         .replace("#include <uv_vertex>", "#include <uv_vertex>\nvMuscleUv = uv;")
-        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRestPos = restPosition;");
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRestPos = restPosition;")
+        .replace("#include <morphtarget_vertex>", "#include <morphtarget_vertex>" + pressMorphed)
+        .replace("#include <skinning_vertex>", "#include <skinning_vertex>" + pressSkinned);
 
       const fragHeader = `
 #include <common>

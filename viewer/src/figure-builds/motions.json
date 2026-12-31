@@ -8,5 +8,7 @@
   "straight-knee-heel-drop-off-a-step": ["fuller", "female", "soft_torso"],
   "bent-knee-heel-drop-off-a-step": ["fuller", "female", "soft_torso"],
   "standing-overhead-shelf-reach": ["fuller", "female", "soft_torso"],
-  "bench-supported-kettlebell-row": ["fuller", "female", "soft_torso"]
+  "bench-supported-kettlebell-row": ["fuller", "female", "soft_torso"],
+  "floor-get-up": ["fuller", "female", "soft_torso"],
+  "prone-press-up": ["fuller", "female", "soft_torso"]
 }

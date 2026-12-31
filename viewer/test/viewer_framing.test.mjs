@@ -2325,6 +2325,40 @@ test("whole-body builds reshape the figure around the original hands, feet and j
   assert.deepEqual(position.array, initial.array);
 });
 
+test("a whole-body build lies flat on the floor where Original rests on it", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  // The hips press at the first time, the lower abdomen at the second.
+  for (const [id, build, time, least] of [["floor-get-up", "female", 1.5, 0.012], ["prone-press-up", "soft_torso", 0.2, 0.018]]) {
+    const viewer = await loadEquipmentMotion(id);
+    assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "female", "soft_torso"]);
+    const body = viewer.currentRoot.getObjectByName("AnatomyFigure");
+    const { position } = body.geometry.attributes;
+    const read = (get = body.getVertexPosition) => Array.from({ length: position.count }, (_, i) =>
+      get.call(body, i, new THREE.Vector3()).applyMatrix4(body.matrixWorld));
+    viewer.seek(time);
+    viewer.currentRoot.updateMatrixWorld(true);
+    const rest = position.clone(), before = read();
+    const { version } = position;
+    assert.ok(viewer.setFigureBuild(build));
+    for (let i = 0; i < 200 && position.version === version; i++) await new Promise(resolve => setTimeout(resolve, 5));
+    const drawn = read(), free = read(THREE.SkinnedMesh.prototype.getVertexPosition);
+    let pressed = 0;
+    for (let i = 0; i < position.count; i++) {
+      const floor = Math.min(0, before[i].y);
+      assert.ok(drawn[i].y > floor - 1e-6, `${id} ${build} sinks ${-drawn[i].y}`);
+      // Straight up, and only as far as the floor.
+      assert.ok(Math.hypot(drawn[i].x - free[i].x, drawn[i].z - free[i].z) < 1e-6);
+      assert.ok(Math.abs(drawn[i].y - Math.max(free[i].y, floor)) < 1e-6);
+      if ([0, 1, 2].every(k => position.array[i * 3 + k] === rest.array[i * 3 + k])) assert.ok(drawn[i].equals(before[i]));
+      pressed = Math.max(pressed, drawn[i].y - free[i].y);
+    }
+    assert.ok(pressed > least && pressed < 0.025, `${id} ${build} pressed ${pressed}`);
+    assert.ok(viewer.setFigureBuild("original"));
+    assert.deepEqual(read(), before);
+  }
+});
+
 test("both gaze views keep the marker clear and the pupils readable after a workspace resize", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {
