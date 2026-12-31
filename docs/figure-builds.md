@@ -14,7 +14,7 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Prone Press-Up | Yes | Yes | Yes | No | No | Abdomen and pelvis on the floor as the trunk lifts |
 | Standing Overhead Shelf Reach, Bench-Supported Kettlebell Row | Yes | Yes | Yes | No | No | Shoulder and trunk outline with the same hand on the shelf, bell and bench |
 | Glute Bridge, Supine Pelvic Tilt, Dead Bug | Yes | Yes | Yes | No | No | Back and hips resting on the floor, then lifting off it |
-| Side Lying Clamshell | Yes | No | No | No | No | Hip and thigh outline. The other two leave the supporting arm above the floor |
+| Side Lying Clamshell | Yes | Yes | Yes | No | No | Hip and thigh outline with the head on the same forearm |
 | Bird Dog, Cat-Cow, Full Forearm Plank | Yes | Yes | Yes | No | No | Trunk outline from the side over the same hands and knees or forearms |
 | Push-Up, Incline Push-Up on a Bench | Yes | Yes | Yes | No | No | Chest and abdomen above the floor or bench at the bottom |
 | Pull-Up, Scapular Pull-Up, TRX Suspension Row, Single-Arm Dumbbell Row | Yes | Yes | Yes | No | No | Shoulders, back and trunk with the same grip |
@@ -107,7 +107,9 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `supine-pelvic-tilt` | Fuller figure | 0.0 to 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 219.8 to 209.4 | Pass |
 | `supine-pelvic-tilt` | Female frame | 0.0 to 0.0 | 1.9, lower back at 2.0 s | 0.0 | 0.0 | 0.0 | 219.8 to 194.4 | Pass |
 | `supine-pelvic-tilt` | Softer torso | 0.0 to 0.0 | 6.2, upper back at 1.7 s | 2.2, head at 0.3 s | 0.0 | 0.0 | 219.8 to 205.7 | Pass |
-| `side-lying-clamshell` | Fuller figure | 0.0 to 0.0 | 15.5, right upper arm at 0.0 s | 0.0 | 0.0 | 0.0 | 2.9 to 2.2 | Pass |
+| `side-lying-clamshell` | Fuller figure | 0.0 to 0.0 | 11.5, right thigh at 0.0 s | 0.0 | 0.0 | 0.0 | 93.1 to 93.2 | Pass |
+| `side-lying-clamshell` | Female frame | 0.0 to 0.0 | 15.1, right thigh at 0.0 s | 0.8 | 0.0 | 0.0 | 93.1 to 91.6 | Pass |
+| `side-lying-clamshell` | Softer torso | 0.0 to 0.0 | 8.8, right thigh at 0.0 s | 5.3, right forearm at 0.0 s | 0.0 | 0.0 | 93.1 to 94.7 | Pass |
 | `dead-bug` | Fuller figure | 0.0 to 0.0 | 3.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 326.1 | Pass |
 | `dead-bug` | Female frame | 0.0 to 0.0 | 8.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 323.1 | Pass |
 | `dead-bug` | Softer torso | 0.0 to 0.0 | 6.1, upper back at 0.0 s | 2.2, head at 0.0 s | 0.0 | 0.0 | 324.5 to 323.9 | Pass |
@@ -171,13 +173,13 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `standing-calf-raise` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 252.5 | Pass |
 | `standing-calf-raise` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 242.7 | Pass |
 
-Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. In `side-lying-clamshell` the wrist under the head already sits 7.9 mm inside it on Original, and 8.8 mm on Fuller figure. No hand entered the body in any other row. "Pressed flat" is the most added surface the floor holds up at any instant. "Lifted off floor" is the largest gap where Original rests and a slimmer build does not. The check reports it without a limit.
+Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. No hand entered the body in any row. "Pressed flat" is the most added surface the floor holds up at any instant. "Lifted off floor" is the largest gap where Original rests and a slimmer build does not. The check reports it without a limit.
 
 **Equipment gap** shows the largest increase in clearance over the rep. At each sample, the check finds each body region's nearest skin vertex to each visible equipment mesh. If Original is less than 5 mm from the mesh, it subtracts Original's distance from the build's distance at that instant. The nearest vertex can change within the region. A hand still gripping the bar cannot hide a gap at the upper back.
 
 The check fails if the added gap exceeds 10 mm. The largest increase among listed builds is 8.7 mm. Female frame loses upper-back support in Barbell Back Squat and Hip Thrust, adding 12.3 and 14.2 mm respectively.
 
-**Hand depth.** The check reads hand depth within 30 mm of the surface. The two clips below with hands on the hips sit about that deep on Original, so the check fails them as too deep to compare. Their figures come from testing which points of the hand lie inside the body.
+**Hand depth.** The check reads hand depth within 30 mm of the surface, along the normal of the nearest skin vertex. Where the skin is coarse or folds, such as a bent hip, that reads deeper than the hand really sits. In `seated-shin-grab-stretch` it reads 13 to 14 mm on Original, while the distance to the skin triangles is at most 4 mm. In `kickstand-hip-hinge` it reads about 5 mm and the triangles give at most 2 mm. Compare a build with Original rather than reading the depth alone.
 
 ### Checked and not offered
 
@@ -185,9 +187,9 @@ The check fails if the added gap exceeds 10 mm. The largest increase among liste
 
 | Movement | Build | Reason |
 | --- | --- | --- |
-| `side-lying-clamshell` | Female frame, Softer torso | The supporting arm leaves the floor by 15.2 and 13.1 mm |
-| `seated-shin-grab-stretch` | All three | Fingers already sink into the hip on Original. Parts of the hand go 20.0, 21.9 and 21.6 mm deeper |
-| `kickstand-hip-hinge` | All three | The palms are set on Original's hips. Parts of the hand go 20.4, 30.2 and 22.7 mm deeper, and most of the fingers disappear on Female frame |
+| `seated-shin-grab-stretch` | Female frame | Fails: the left hand goes 9.9 mm deeper into the hip |
+| `seated-shin-grab-stretch` | Fuller figure, Softer torso | Pass, with the left hand 3.0 and 4.1 mm deeper. Left out until the whole clip is reviewed on both |
+| `kickstand-hip-hinge` | All three | Fails: the hands rest on Original's hips and go 6.8, 21.4 and 13.8 mm deeper. The fingertips disappear on Female frame |
 | `wall-reach-hip-hinge` | All three | Fails: hips enter the wall by 7.9, 15.5 and 6.7 mm. The hands also rest on the hips |
 | `hip-thrust` | Fuller figure, Softer torso | Fails: upper back enters the bench by 7.5 and 24.5 mm |
 | `hip-thrust` | Female frame | Fails. The upper back stays at least 10.5 mm above the bench. The largest increase over Original is 14.2 mm at 2.56 s |

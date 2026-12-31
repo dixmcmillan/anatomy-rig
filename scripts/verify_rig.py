@@ -1024,9 +1024,11 @@ def _verify_self_pin_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads:
         assert err_hr < 0.015, f"seated-shin-grab-stretch t={t_s}: hand_R->shin_L err={err_hr:.4f}m >= 0.015m"
         max_pin_err = max(max_pin_err, err_hr)
 
-    for t_s in (1.2, 2.6):
+    # A touch pin puts the palm centre, not the palm skin, on the target.
+    for t_s, hip_offset in ((1.2, (-0.0008, 0.0362, 0.0261)), (2.6, (0.0023, 0.018, 0.0678))):
         _eval_at(fps, t_s)
-        err_hl = (_palm_surface_world(arm_ss, "L") - _self_pin_landmark_world(arm_ss, "hip_L", Vector((0.0, 0.0, 0.0)))).length
+        palm_l = _bone_head_world(arm_ss, "hand_L") * 0.6 + _bone_head_world(arm_ss, "middle_01_L") * 0.4
+        err_hl = (palm_l - _self_pin_landmark_world(arm_ss, "hip_L", Vector(hip_offset))).length
         assert err_hl < 0.015, f"seated-shin-grab-stretch t={t_s}: hand_L->hip_L err={err_hl:.4f}m >= 0.015m"
         max_pin_err = max(max_pin_err, err_hl)
 
