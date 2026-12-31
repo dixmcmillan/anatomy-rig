@@ -16,14 +16,6 @@
       "attach": "between_knees"
     }
   ],
-  "self_pins": [
-    {
-      "effector": "hand_R",
-      "target": "hip_R",
-      "mode": "palm",
-      "offset_m": [0, 0, 0]
-    }
-  ],
   "category": "strength",
   "equipment": ["dumbbell", "stability_ball"],
   "focus": ["hip", "posterior_chain", "core"],
@@ -40,6 +32,14 @@
       "label": "Push back",
       "cue": "Push your hips back and let your chest drop.",
       "easing": "ease_in",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0093, 0.0267, 0.0521]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 1,
         "neck_flexion": 0,
@@ -57,8 +57,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -66,7 +64,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -57.1,
+        "wrist_flexion_R": -53.8,
+        "wrist_radial_deviation_R": -10,
+        "hand_grip_R": -10
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],
@@ -78,6 +84,14 @@
       "label": "Push back",
       "cue": "Push your hips back and let your chest drop.",
       "easing": "ease_in",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0094, 0.0318, 0.0519]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 16,
         "neck_flexion": -5,
@@ -95,8 +109,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -104,7 +116,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -56.1,
+        "wrist_flexion_R": -52.1,
+        "wrist_radial_deviation_R": -10.1,
+        "hand_grip_R": -9.9
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],
@@ -116,6 +136,14 @@
       "label": "Push back",
       "cue": "Push your hips back and let your chest drop.",
       "easing": "linear",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0097, 0.04, 0.0516]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 40,
         "neck_flexion": -14,
@@ -133,8 +161,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -142,7 +168,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -54.6,
+        "wrist_flexion_R": -49.4,
+        "wrist_radial_deviation_R": -10.3,
+        "hand_grip_R": -9.6
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],
@@ -154,6 +188,14 @@
       "label": "Squeeze",
       "cue": "Squeeze gently.",
       "easing": "ease_out",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0099, 0.0462, 0.0514]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 58,
         "neck_flexion": -21,
@@ -171,8 +213,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -180,7 +220,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -53.4,
+        "wrist_flexion_R": -47.4,
+        "wrist_radial_deviation_R": -10.4,
+        "hand_grip_R": -9.5
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],
@@ -192,6 +240,14 @@
       "label": "Stand",
       "cue": "Push through the left foot and bring the hips forward.",
       "easing": "ease_in",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0099, 0.0462, 0.0514]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 58,
         "neck_flexion": -21,
@@ -209,8 +265,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -218,7 +272,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -53.4,
+        "wrist_flexion_R": -47.4,
+        "wrist_radial_deviation_R": -10.4,
+        "hand_grip_R": -9.5
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "hamstrings_L"],
@@ -230,6 +292,14 @@
       "label": "Stand",
       "cue": "Push through the left foot and bring the hips forward.",
       "easing": "ease_in",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0097, 0.0394, 0.0517]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 38,
         "neck_flexion": -14,
@@ -247,8 +317,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -256,7 +324,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -54.7,
+        "wrist_flexion_R": -49.6,
+        "wrist_radial_deviation_R": -10.3,
+        "hand_grip_R": -9.7
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "hamstrings_L"],
@@ -268,6 +344,14 @@
       "label": "Stand",
       "cue": "Push through the left foot and bring the hips forward.",
       "easing": "linear",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0094, 0.0311, 0.0519]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 14,
         "neck_flexion": -5,
@@ -285,8 +369,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -294,7 +376,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -56.3,
+        "wrist_flexion_R": -52.4,
+        "wrist_radial_deviation_R": -10.1,
+        "hand_grip_R": -9.9
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "hamstrings_L"],
@@ -306,6 +396,14 @@
       "label": "Stand",
       "cue": "Push through the left foot and bring the hips forward.",
       "easing": "ease_out",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0093, 0.0267, 0.0521]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 1,
         "neck_flexion": 0,
@@ -323,8 +421,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -332,7 +428,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -57.1,
+        "wrist_flexion_R": -53.8,
+        "wrist_radial_deviation_R": -10,
+        "hand_grip_R": -10
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L"],
@@ -344,6 +448,14 @@
       "label": "Push back",
       "cue": "Push your hips back and let your chest drop.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0093, 0.0267, 0.0521]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 1,
         "neck_flexion": 0,
@@ -361,8 +473,6 @@
         "shoulder_abduction_L": 10,
         "elbow_flexion_L": 4,
         "hand_grip_L": 66,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64,
         "index_mcp_flexion_L": 32.5,
         "middle_mcp_flexion_L": 55,
         "ring_mcp_flexion_L": 50,
@@ -370,7 +480,15 @@
         "palm_pinky_cup_L": 0,
         "pinky_convergence_L": 14,
         "thumb_cmc_abduction_L": 5,
-        "thumb_cmc_opposition_L": 30
+        "thumb_cmc_opposition_L": 30,
+        "shoulder_flexion_R": -42,
+        "shoulder_abduction_R": 11.4,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 92.7,
+        "forearm_pronation_R": -57.1,
+        "wrist_flexion_R": -53.8,
+        "wrist_radial_deviation_R": -10,
+        "hand_grip_R": -10
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],

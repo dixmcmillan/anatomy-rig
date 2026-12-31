@@ -111,6 +111,11 @@ for (const id of ["side-lying-sciatic-knee-glide", "side-lying-clamshell"]) test
 for (const [id, sides, start, end] of [
   ["kickstand-hip-hinge", ["L", "R"], 0, 3.8],
   ["seated-shin-grab-stretch", ["L"], 1.2, 2.6],
+  ["kickstand-ball-squeeze-hinge", ["R"], 0, 6.133],
+  ["kickstand-dumbbell-hinge", ["R"], 0, 6.133],
+  ["wall-reach-hip-hinge", ["L", "R"], 0, 6],
+  ["kneeling-side-bridge", ["L"], 0, 5.5],
+  ["standing-lumbar-extension", ["L", "R"], 0, 5],
 ]) {
   test(id + " rests the hand on the hip without sinking in", async () => {
     const { vertices, mesh, frames } = await clip(id);
