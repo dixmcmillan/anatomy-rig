@@ -3950,6 +3950,11 @@
       "open_chain_internal_deg": 8.0,
       "closed_chain_femoral_deg": 6.0
     },
+    "floor_palm": {
+      "pitch_deg": -5,
+      "roll_deg": 6.5,
+      "mcp_flexion_deg": { "index": -20, "middle": -20, "ring": -19, "pinky": -25 }
+    },
     "foot_contact_geometry": {
       "heel_offset_y": 0.053,
       "ball_offset_y": -0.127,

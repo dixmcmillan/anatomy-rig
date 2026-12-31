@@ -100,6 +100,11 @@ export interface RigBiomechanicsSpec {
     open_chain_internal_deg?: number;
     closed_chain_femoral_deg?: number;
   };
+  floor_palm?: {
+    pitch_deg: number;
+    roll_deg: number;
+    mcp_flexion_deg: Record<string, number>;
+  };
   foot_contact_geometry?: {
     heel_offset_y?: number;
     ball_offset_y?: number;
@@ -190,6 +195,7 @@ export interface StanceLockSide {
 }
 
 export interface QuadLockHandSide {
+  normal?: THREE.Vector3;
   wrist: THREE.Vector3;
   fwd: THREE.Vector3;
 }
@@ -599,7 +605,7 @@ export class RigSolver {
     const shinKneeRIdxs: number[] = [];
     const shinAnkleLIdxs: number[] = [];
     const shinAnkleRIdxs: number[] = [];
-    const handPrefixes = ["hand_", "thumb_", "index_", "middle_", "ring_", "pinky_"];
+    const handPrefixes = ["hand_", "palm_", "thumb_", "index_", "middle_", "ring_", "pinky_"];
     const footPrefixes = ["hindfoot_", "midfoot_", "forefoot_", "toe_"];
 
     for (let i = 0; i < n; i++) {
@@ -897,6 +903,41 @@ export class RigSolver {
     }
   }
 
+  private floorPalm(kf: MotionKeyframe, side: "L" | "R") {
+    // Keep a deliberate grasp or finger curl. Spread can coexist with a flat palm.
+    for (const name of Object.keys(kf.dofs ?? {})) {
+      if (name.endsWith("_" + side) && /^(hand_grip|hand_fist|hand_pinch|palm|index|middle|ring|pinky)_/.test(name))
+        return undefined;
+    }
+    return this.schema.biomechanics?.floor_palm;
+  }
+
+  private motionDofs(motion: MotionDocument, kf: MotionKeyframe) {
+    const expanded = this.expandKeyframeDofs(kf.dofs ?? {});
+    const pins = kf.floor_pins ?? motion.floor_pins ?? [];
+    for (const side of ["L", "R"] as const) {
+      if (motion.ground_contact !== "hands_and_feet" && !pins.includes(`hand_${side}`)) continue;
+      const palm = this.floorPalm(kf, side);
+      if (palm) {
+        for (const [digit, angle] of Object.entries(palm.mcp_flexion_deg))
+          expanded.microDofs[`${digit}_mcp_flexion_${side}`] = angle;
+      }
+    }
+    return expanded;
+  }
+
+  private floorHandAxes(kf: MotionKeyframe, side: "L" | "R") {
+    // Match the skin contact plane used by the Blender floor solve.
+    const palm = this.floorPalm(kf, side);
+    const sx = side === "L" ? 1 : -1;
+    const pitch = THREE.MathUtils.degToRad(palm?.pitch_deg ?? 0);
+    const roll = THREE.MathUtils.degToRad(palm?.roll_deg ?? 0);
+    return {
+      fwd: new THREE.Vector3(sx * 0.08, -0.997, Math.tan(pitch)).normalize(),
+      normal: new THREE.Vector3(sx * Math.tan(roll), 0, 1).normalize(),
+    };
+  }
+
   public sampleMotionAt(motion: MotionDocument, t: number): SampledPose {
     const kfs = motion.keyframes;
     if (kfs.length === 0) {
@@ -944,8 +985,8 @@ export class RigSolver {
       w = easeT((t - a.t) / span, b.easing ?? "smooth");
     }
 
-    const ea = this.expandKeyframeDofs(a.dofs ?? {});
-    const eb = this.expandKeyframeDofs(b.dofs ?? {});
+    const ea = this.motionDofs(motion, a);
+    const eb = this.motionDofs(motion, b);
 
     const allMicroKeys = new Set<string>([...Object.keys(ea.microDofs), ...Object.keys(eb.microDofs)]);
     const microVals: Record<string, number> = {};
@@ -1910,7 +1951,7 @@ export class RigSolver {
       const kf = kfs[kIdx];
       const pins = pinSets[kIdx];
       const surfs = surfSets[kIdx];
-      const expanded = this.expandKeyframeDofs(kf.dofs ?? {});
+      const expanded = this.motionDofs(motion, kf);
       const microVals: Record<string, number> = { ...expanded.microDofs };
       this.applyCoupledRhythms(microVals, new Set(Object.keys(microVals)));
       const openTibRad: Record<"L" | "R", number> = { L: 0, R: 0 };
@@ -2254,8 +2295,8 @@ export class RigSolver {
             };
           } else {
             const hPt = this.getBoneHeadBl(`hand_${side}`);
-            const fwd = new THREE.Vector3(sx * 0.08, -0.997, 0).normalize();
-            this.solveArmIK(side, new THREE.Vector3(hPt.x, hPt.y, 0.032), fwd, new THREE.Vector3(sx * 0.12, 1, 0.1).normalize());
+            const { fwd, normal } = this.floorHandAxes(kf, side);
+            this.solveArmIK(side, new THREE.Vector3(hPt.x, hPt.y, 0.032), fwd, new THREE.Vector3(sx * 0.12, 1, 0.1).normalize(), normal);
             this.root.updateMatrixWorld(true);
             const minHandZ = this.computeMinZ(side === "L" ? this.handVertIdxsL : this.handVertIdxsR);
             hands[side] = {
@@ -2265,7 +2306,7 @@ export class RigSolver {
               glide: false,
               wrist: new THREE.Vector3(hPt.x, hPt.y, 0.032 - minHandZ),
               fwd,
-              normal: new THREE.Vector3(0, 0, 1),
+              normal,
               flattenThumb: true,
               poleMode: "floor",
               weight: 1,
@@ -3167,38 +3208,25 @@ export class RigSolver {
       this.setPoseLocLocal("pelvis", shiftCal.clone().applyMatrix3(pelvisInfo.restWorldRotBlInv));
       this.root.updateMatrixWorld(true);
 
-      const handXy: Record<"L" | "R", { x: number; y: number; fwd: THREE.Vector3 }> = {
-        L: { x: 0, y: 0, fwd: new THREE.Vector3() },
-        R: { x: 0, y: 0, fwd: new THREE.Vector3() },
-      };
+      const hands = {} as Record<"L" | "R", QuadLockHandSide>;
       for (const [side, sx] of [
         ["L", 1],
         ["R", -1],
       ] as const) {
         const hPt = this.getBoneHeadBl(`hand_${side}`);
-        const fwd = new THREE.Vector3(sx * 0.08, -0.997, 0).normalize();
-        handXy[side] = { x: hPt.x, y: hPt.y, fwd };
-        this.solveArmIK(
-          side,
-          new THREE.Vector3(hPt.x, hPt.y, 0.032),
-          fwd,
-          new THREE.Vector3(sx * 0.12, 1, 0.1).normalize()
-        );
+        const { fwd, normal } = this.floorHandAxes(motion.keyframes[0], side);
+        const wrist = new THREE.Vector3(hPt.x, hPt.y, 0.032);
+        hands[side] = { wrist, fwd, normal };
+        this.solveArmIK(side, wrist, fwd, new THREE.Vector3(sx * 0.12, 1, 0.1).normalize(), normal);
       }
       this.root.updateMatrixWorld(true);
 
-      const minHandZL = this.computeMinZ(this.handVertIdxsL);
-      const minHandZR = this.computeMinZ(this.handVertIdxsR);
+      hands.L.wrist.z -= this.computeMinZ(this.handVertIdxsL);
+      hands.R.wrist.z -= this.computeMinZ(this.handVertIdxsR);
       return {
         groundContact,
         stanceLock: null,
-        quadLock: {
-          forefootMid: forefootTarget,
-          hands: {
-            L: { wrist: new THREE.Vector3(handXy.L.x, handXy.L.y, 0.032 - minHandZL), fwd: handXy.L.fwd },
-            R: { wrist: new THREE.Vector3(handXy.R.x, handXy.R.y, 0.032 - minHandZR), fwd: handXy.R.fwd },
-          },
-        },
+        quadLock: { forefootMid: forefootTarget, hands },
         selfPinKfs,
       };
     }
@@ -3979,7 +4007,8 @@ export class RigSolver {
           side,
           quadLock.hands[side].wrist,
           quadLock.hands[side].fwd,
-          elbowPole
+          elbowPole,
+          quadLock.hands[side].normal
         );
       }
     }

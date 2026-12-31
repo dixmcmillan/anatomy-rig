@@ -87,8 +87,7 @@
         "hip_abduction_L": -3.823,
         "hip_abduction_R": 7,
         "shoulder_external_rotation_L": -6,
-        "forearm_pronation_L": 64,
-        "hand_grip_R": -6
+        "forearm_pronation_L": 64
       },
       "active_muscles": {
         "primary": [],
@@ -120,8 +119,7 @@
         "hip_abduction_L": -4.942,
         "hip_abduction_R": 7,
         "shoulder_external_rotation_L": -6,
-        "forearm_pronation_L": 64,
-        "hand_grip_R": -6
+        "forearm_pronation_L": 64
       },
       "active_muscles": {
         "primary": [],
@@ -153,8 +151,7 @@
         "hip_abduction_L": -3.823,
         "hip_abduction_R": 7,
         "shoulder_external_rotation_L": -6,
-        "forearm_pronation_L": 64,
-        "hand_grip_R": -6
+        "forearm_pronation_L": 64
       },
       "active_muscles": {
         "primary": [],

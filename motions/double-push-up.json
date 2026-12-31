@@ -32,7 +32,7 @@
       "dofs": {
         "pelvis_anterior_tilt": 66.9,
         "lumbar_flexion": 10,
-        "thoracic_flexion": 4,
+        "thoracic_flexion": 5.0,
         "neck_flexion": 2,
         "hip_flexion_L": -6,
         "hip_flexion_R": -6,
@@ -64,7 +64,7 @@
       "dofs": {
         "pelvis_anterior_tilt": 79.3,
         "lumbar_flexion": 10,
-        "thoracic_flexion": 4,
+        "thoracic_flexion": 5.0,
         "neck_flexion": 2,
         "hip_flexion_L": -6,
         "hip_flexion_R": -6,
@@ -94,7 +94,7 @@
       "dofs": {
         "pelvis_anterior_tilt": 66.9,
         "lumbar_flexion": 10,
-        "thoracic_flexion": 4,
+        "thoracic_flexion": 5.0,
         "neck_flexion": 2,
         "hip_flexion_L": -6,
         "hip_flexion_R": -6,
@@ -126,7 +126,7 @@
       "dofs": {
         "pelvis_anterior_tilt": 79.3,
         "lumbar_flexion": 10,
-        "thoracic_flexion": 4,
+        "thoracic_flexion": 5.0,
         "neck_flexion": 2,
         "hip_flexion_L": -6,
         "hip_flexion_R": -6,
@@ -156,7 +156,7 @@
       "dofs": {
         "pelvis_anterior_tilt": 66.9,
         "lumbar_flexion": 10,
-        "thoracic_flexion": 4,
+        "thoracic_flexion": 5.0,
         "neck_flexion": 2,
         "hip_flexion_L": -6,
         "hip_flexion_R": -6,
