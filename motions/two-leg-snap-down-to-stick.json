@@ -47,7 +47,7 @@
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Reach overhead and rise onto the balls of both feet.",
+      "cue": "Arms overhead, heels up.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -98,7 +98,7 @@
     {
       "t": 0.375,
       "label": "Reach",
-      "cue": "Reach overhead and rise onto the balls of both feet.",
+      "cue": "Arms overhead, heels up.",
       "easing": "ease_in",
       "pelvis_offset_m": [
         0.0,
@@ -151,7 +151,7 @@
     {
       "t": 0.75,
       "label": "Reach",
-      "cue": "Reach overhead and rise onto the balls of both feet.",
+      "cue": "Arms overhead, heels up.",
       "easing": "ease_out",
       "pelvis_offset_m": [
         0.0,
@@ -204,7 +204,7 @@
     {
       "t": 1,
       "label": "Snap down",
-      "cue": "Arms down, hips back, heels down.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -257,7 +257,7 @@
     {
       "t": 1.125,
       "label": "Snap down",
-      "cue": "Arms down, hips back, heels down.",
+      "cue": "Hips back.",
       "easing": "ease_in",
       "pelvis_offset_m": [
         0.0,
@@ -310,7 +310,7 @@
     {
       "t": 1.166667,
       "label": "Snap down",
-      "cue": "Arms down, hips back, heels down.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -363,7 +363,7 @@
     {
       "t": 1.25,
       "label": "Snap down",
-      "cue": "Arms down, hips back, heels down.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -414,7 +414,7 @@
     {
       "t": 1.375,
       "label": "Stick",
-      "cue": "Hold still with both knees bent and both heels down.",
+      "cue": "Keep both knees bent and heels down.",
       "easing": "ease_out",
       "pelvis_offset_m": [
         0.0,
@@ -464,7 +464,7 @@
     {
       "t": 3.375,
       "label": "Stand",
-      "cue": "Push through both feet and bring the hips back over the ankles.",
+      "cue": "Press through both feet.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -515,7 +515,7 @@
     {
       "t": 3.666667,
       "label": "Stand",
-      "cue": "Push through both feet and bring the hips back over the ankles.",
+      "cue": "Press through both feet.",
       "easing": "ease_in",
       "pelvis_offset_m": [
         0.0,
@@ -566,7 +566,7 @@
     {
       "t": 3.916667,
       "label": "Stand",
-      "cue": "Push through both feet and bring the hips back over the ankles.",
+      "cue": "Press through both feet.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -616,8 +616,8 @@
     },
     {
       "t": 4.5,
-      "label": "Stand",
-      "cue": "Push through both feet and bring the hips back over the ankles.",
+      "label": "Reach",
+      "cue": "Arms overhead, heels up.",
       "easing": "ease_out",
       "pelvis_offset_m": [
         0.0,
@@ -652,16 +652,16 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_maximus_L",
-          "gluteus_maximus_R",
-          "quadriceps_L",
-          "quadriceps_R"
-        ],
-        "secondary": [
           "calves_L",
           "calves_R",
-          "hamstrings_L",
-          "hamstrings_R"
+          "deltoid_L",
+          "deltoid_R"
+        ],
+        "secondary": [
+          "foot_intrinsics_L",
+          "foot_intrinsics_R",
+          "quadriceps_L",
+          "quadriceps_R"
         ]
       }
     }

@@ -53,7 +53,7 @@
     {
       "t": 0,
       "label": "Left lead",
-      "cue": "Left foot forward, left fist ahead, right fist by the cheek.",
+      "cue": "Guard.",
       "pelvis_offset_m": [
         0.0,
         0.0151,
@@ -114,8 +114,8 @@
     },
     {
       "t": 0.32,
-      "label": "Hip turn",
-      "cue": "Lift the right heel and turn the hips left over the right forefoot.",
+      "label": "Right cross",
+      "cue": "Hips first.",
       "pelvis_offset_m": [
         0.0,
         0.0151,
@@ -164,20 +164,20 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_L",
-          "deltoid_R"
+          "calves_R",
+          "obliques_L",
+          "obliques_R"
         ],
         "secondary": [
-          "quadriceps_L",
-          "quadriceps_R",
-          "calves_R"
+          "gluteus_maximus_R",
+          "quadriceps_L"
         ]
       }
     },
     {
       "t": 0.44,
-      "label": "Hip turn",
-      "cue": "Lift the right heel and turn the hips left over the right forefoot.",
+      "label": "Right cross",
+      "cue": "Hips first.",
       "pelvis_offset_m": [
         0.0024,
         0.0091,
@@ -238,8 +238,8 @@
     },
     {
       "t": 0.52,
-      "label": "Hip turn",
-      "cue": "Lift the right heel and turn the hips left over the right forefoot.",
+      "label": "Right cross",
+      "cue": "Hips first.",
       "pelvis_offset_m": [
         0.0064,
         -0.0009,
@@ -300,8 +300,8 @@
     },
     {
       "t": 0.6,
-      "label": "Cross",
-      "cue": "Bring the right shoulder and fist forward as the left fist draws in.",
+      "label": "Right cross",
+      "cue": "Hips first.",
       "pelvis_offset_m": [
         0.0116,
         -0.0139,
@@ -364,8 +364,8 @@
     },
     {
       "t": 0.68,
-      "label": "Cross",
-      "cue": "Bring the right shoulder and fist forward as the left fist draws in.",
+      "label": "Right cross",
+      "cue": "Hips first.",
       "pelvis_offset_m": [
         0.0172,
         -0.0279,
@@ -428,8 +428,8 @@
     },
     {
       "t": 0.76,
-      "label": "Cross",
-      "cue": "Bring the right shoulder and fist forward as the left fist draws in.",
+      "label": "Right cross",
+      "cue": "Hips first.",
       "pelvis_offset_m": [
         0.0204,
         -0.0359,
@@ -492,8 +492,8 @@
     },
     {
       "t": 0.84,
-      "label": "Reach",
-      "cue": "Turn the right palm down and keep the left fist by the cheek.",
+      "label": "Right cross",
+      "cue": "Hips first.",
       "pelvis_offset_m": [
         0.0216,
         -0.0389,
@@ -556,8 +556,8 @@
     },
     {
       "t": 0.92,
-      "label": "Reach",
-      "cue": "Turn the right palm down and keep the left fist by the cheek.",
+      "label": "Retract",
+      "cue": "Unwind.",
       "pelvis_offset_m": [
         0.022,
         -0.0399,
@@ -606,14 +606,12 @@
       },
       "active_muscles": {
         "primary": [
-          "triceps_R",
-          "pectoralis_R",
-          "serratus_R"
+          "biceps_R",
+          "deltoid_R"
         ],
         "secondary": [
-          "obliques_L",
+          "deltoid_L",
           "obliques_R",
-          "deltoid_R",
           "calves_R"
         ]
       }
@@ -621,7 +619,7 @@
     {
       "t": 1.04,
       "label": "Retract",
-      "cue": "Draw the right fist back as the hips unwind and the heel lowers.",
+      "cue": "Unwind.",
       "pelvis_offset_m": [
         0.0208,
         -0.0369,
@@ -683,7 +681,7 @@
     {
       "t": 1.12,
       "label": "Retract",
-      "cue": "Draw the right fist back as the hips unwind and the heel lowers.",
+      "cue": "Unwind.",
       "pelvis_offset_m": [
         0.0172,
         -0.0279,
@@ -745,7 +743,7 @@
     {
       "t": 1.2,
       "label": "Retract",
-      "cue": "Draw the right fist back as the hips unwind and the heel lowers.",
+      "cue": "Unwind.",
       "pelvis_offset_m": [
         0.012,
         -0.0149,
@@ -807,7 +805,7 @@
     {
       "t": 1.28,
       "label": "Retract",
-      "cue": "Draw the right fist back as the hips unwind and the heel lowers.",
+      "cue": "Unwind.",
       "pelvis_offset_m": [
         0.0064,
         -0.0009,
@@ -868,8 +866,8 @@
     },
     {
       "t": 1.44,
-      "label": "Guard",
-      "cue": "Bring the right elbow in and reset the left fist ahead.",
+      "label": "Left lead",
+      "cue": "Guard.",
       "pelvis_offset_m": [
         0.0,
         0.0151,
@@ -930,8 +928,8 @@
     },
     {
       "t": 1.88,
-      "label": "Guard",
-      "cue": "Bring the right elbow in and reset the left fist ahead.",
+      "label": "Left lead",
+      "cue": "Guard.",
       "pelvis_offset_m": [
         0.0,
         0.0151,

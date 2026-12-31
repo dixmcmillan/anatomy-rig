@@ -50,7 +50,7 @@
     {
       "t": 0,
       "label": "Left lead",
-      "cue": "Left foot forward, left fist ahead, right fist by the cheek.",
+      "cue": "Guard.",
       "heading_deg": 0,
       "pelvis_offset_m": [
         0.0,
@@ -112,8 +112,8 @@
     },
     {
       "t": 0.36,
-      "label": "Transfer",
-      "cue": "Shift toward the left forefoot and raise the left heel.",
+      "label": "Lift left heel",
+      "cue": "Shift left.",
       "heading_deg": 0,
       "pelvis_offset_m": [
         0.0,
@@ -163,20 +163,20 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_L",
-          "deltoid_R"
+          "calves_L",
+          "gluteus_medius_L"
         ],
         "secondary": [
-          "quadriceps_L",
-          "quadriceps_R",
-          "calves_R"
+          "obliques_R",
+          "obliques_L",
+          "quadriceps_L"
         ]
       }
     },
     {
       "t": 0.56,
-      "label": "Transfer",
-      "cue": "Shift toward the left forefoot and raise the left heel.",
+      "label": "Lift left heel",
+      "cue": "Shift left.",
       "heading_deg": 0,
       "pelvis_offset_m": [
         0.036,
@@ -239,8 +239,8 @@
     },
     {
       "t": 0.68,
-      "label": "Pivot",
-      "cue": "Turn right on the ball of the left foot as the right foot sweeps around.",
+      "label": "Pivot right",
+      "cue": "Sweep around.",
       "heading_deg": 0,
       "pelvis_offset_m": [
         0.068,
@@ -303,8 +303,8 @@
     },
     {
       "t": 0.8,
-      "label": "Pivot",
-      "cue": "Turn right on the ball of the left foot as the right foot sweeps around.",
+      "label": "Pivot right",
+      "cue": "Sweep around.",
       "heading_deg": -5,
       "pelvis_offset_m": [
         0.0998,
@@ -367,8 +367,8 @@
     },
     {
       "t": 0.88,
-      "label": "Pivot",
-      "cue": "Turn right on the ball of the left foot as the right foot sweeps around.",
+      "label": "Pivot right",
+      "cue": "Sweep around.",
       "heading_deg": -12,
       "pelvis_offset_m": [
         0.12247,
@@ -431,8 +431,8 @@
     },
     {
       "t": 0.96,
-      "label": "Pivot",
-      "cue": "Turn right on the ball of the left foot as the right foot sweeps around.",
+      "label": "Pivot right",
+      "cue": "Sweep around.",
       "heading_deg": -21,
       "pelvis_offset_m": [
         0.14833,
@@ -495,8 +495,8 @@
     },
     {
       "t": 1.04,
-      "label": "Pivot",
-      "cue": "Turn right on the ball of the left foot as the right foot sweeps around.",
+      "label": "Pivot right",
+      "cue": "Sweep around.",
       "heading_deg": -30,
       "pelvis_offset_m": [
         0.16988,
@@ -559,8 +559,8 @@
     },
     {
       "t": 1.12,
-      "label": "Land",
-      "cue": "Set the right forefoot down behind the left and lower the left heel.",
+      "label": "Pivot right",
+      "cue": "Sweep around.",
       "heading_deg": -38,
       "pelvis_offset_m": [
         0.19259,
@@ -623,8 +623,8 @@
     },
     {
       "t": 1.24,
-      "label": "Land",
-      "cue": "Set the right forefoot down behind the left and lower the left heel.",
+      "label": "Lower left heel",
+      "cue": "Settle.",
       "heading_deg": -45,
       "pelvis_offset_m": [
         0.21994,
@@ -687,8 +687,8 @@
     },
     {
       "t": 1.36,
-      "label": "Land",
-      "cue": "Set the right forefoot down behind the left and lower the left heel.",
+      "label": "Lower left heel",
+      "cue": "Settle.",
       "heading_deg": -45,
       "pelvis_offset_m": [
         0.23691,
@@ -752,7 +752,7 @@
     {
       "t": 1.56,
       "label": "Guard",
-      "cue": "Hold guard facing the new direction with the left foot forward.",
+      "cue": "Keep the left foot forward.",
       "heading_deg": -45,
       "pelvis_offset_m": [
         0.24963,
@@ -815,7 +815,7 @@
     {
       "t": 2,
       "label": "Guard",
-      "cue": "Hold guard facing the new direction with the left foot forward.",
+      "cue": "Keep the left foot forward.",
       "heading_deg": -45,
       "pelvis_offset_m": [
         0.24963,
