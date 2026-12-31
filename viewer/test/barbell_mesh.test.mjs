@@ -8,6 +8,7 @@ import { MovementViewer, RigSolver } from "../dist-lib/index.js";
 const root = new URL("../../", import.meta.url);
 const read = path => JSON.parse(readFileSync(new URL(path, root)));
 const pull = "conventional-barbell-deadlift";
+const incline = "incline-barbell-bench-press";
 const bench = "barbell-bench-press";
 const press = "overhead-press";
 
@@ -39,7 +40,7 @@ test("switching from a floor pull restores the original barbell size and grip", 
   }
 });
 
-for (const id of [pull, "barbell-back-squat", "barbell-front-squat", bench, press]) {
+for (const id of [pull, "barbell-back-squat", "barbell-front-squat", bench, incline, press]) {
   const motion = read("motions/" + id + ".json");
   for (const baked of [false, true]) {
     const file = new URL(baked ? "dist/motions/" + id + ".glb" : "dist/base-figure.glb", root);
@@ -106,6 +107,8 @@ for (const id of [pull, "barbell-back-squat", "barbell-front-squat", bench, pres
             assert.ok(center.y - start.y > 0.45, where + " overhead lockout");
             assert.ok(center.y - Math.max(...face.map(p => p.y)) > 0.15, where + " above head");
           }
+        } else if (id === incline) {
+          if (f === end / 2) assert.ok(gap(torso) < 0.004, where + " chest pause");
         } else if (id === bench) {
           const { size_m: [w, length, h], position_m: [, y] } = motion.apparatus[0];
           for (const area of supports) {
@@ -124,3 +127,18 @@ for (const id of [pull, "barbell-back-squat", "barbell-front-squat", bench, pres
     });
   }
 }
+
+test("the incline seat and backrest toggle separately and disconnect when moved apart", () => {
+  const viewer = setup();
+  const motion = read("motions/" + incline + ".json");
+  viewer.setMotionProps(motion);
+  const [, seat, back] = viewer.getProps();
+  assert.deepEqual([seat.label, back.label], ["Seat and frame", "Backrest"]);
+  viewer.setPropVisible(back.id, false);
+  assert.deepEqual(viewer.apparatusGroup.children.map(group => group.visible), [true, false]);
+  motion.apparatus[1].position_m[1] += 0.1;
+  viewer.setMotionProps(motion);
+  viewer.setPropVisible(back.id, true);
+  assert.deepEqual(viewer.getProps().map(item => item.label), ["Barbell", "Bench", "Slant board"]);
+  assert.equal(viewer.apparatusGroup.children[1].children[0].geometry.type, "ExtrudeGeometry");
+});
