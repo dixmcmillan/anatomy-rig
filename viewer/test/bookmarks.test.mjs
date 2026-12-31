@@ -91,7 +91,8 @@ test("a local bookmark survives reload without becoming a review or part of a co
   await page.locator("#bookmark-list button").filter({ hasText: note }).click();
   const line = overlay.locator("line");
   assert.ok(await line.isVisible());
-  const y = await line.getAttribute("y2");
+  const elbowY = () => line.evaluate(el => el.y2.baseVal.value);
+  const y = await elbowY();
   await page.locator("#btn-copy-link").click();
   assert.equal(await page.evaluate(() => window.copied), url + "&t=1.4&view=back");
   assert.equal(posts, 0);
@@ -116,10 +117,12 @@ test("a local bookmark survives reload without becoming a review or part of a co
     el.value = "2.2";
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  assert.notEqual(await line.getAttribute("y2"), y);
+  // Frame-by-frame reprojection can round differently. Allow a hundredth of a CSS pixel.
+  const tolerance = 0.01;
+  assert.ok(Math.abs(await elbowY() - y) > tolerance);
   await open.click();
   await jump();
-  assert.equal(await line.getAttribute("y2"), y);
+  assert.ok(Math.abs(await elbowY() - y) <= tolerance);
   await open.click();
   await page.locator("#return-to-pose").click();
   assert.equal(await page.locator("#scrubber").inputValue(), "2.2");
