@@ -33,11 +33,19 @@
     "secondary": ["deltoid_R", "latissimus_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your feet wide. Hold the upright pole in your right hand at about shoulder height.",
+    "watch_for": [
+      "Your right elbow bends as you turn your chest away from the pole.",
+      "You finish standing tall with the same grip."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Hold an upright pole at shoulder height in a wide stance.",
+      "label": "Hinge and turn",
+      "cue": "Hinge back and turn left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 16,
@@ -63,8 +71,8 @@
     },
     {
       "t": 1.4,
-      "label": "Hinge and turn",
-      "cue": "Hinge back and turn the rib cage away from the hand.",
+      "label": "Pause",
+      "cue": "Grip steady.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 16,
@@ -92,8 +100,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the supporting arm long.",
+      "label": "Rise",
+      "cue": "Unwind and return to standing.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 16,
@@ -121,8 +129,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Return to a tall stance.",
+      "label": "Hinge and turn",
+      "cue": "Hinge back and turn left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 16,

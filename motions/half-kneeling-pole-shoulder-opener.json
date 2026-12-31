@@ -1,7 +1,7 @@
 {
   "id": "half-kneeling-pole-shoulder-opener",
   "name": "Half-Kneeling Stick Shoulder Stretch",
-  "description": "Kneel on the right knee and hold the stick out to the right. Turn the trunk away and lengthen the right arm against the stick.",
+  "description": "From half kneeling, turn the chest away from the right hand while keeping the same grip on the pole.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -33,11 +33,19 @@
     "secondary": ["pectoralis_R", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start in half kneeling with your left foot forward and right knee down. Grip the pole out to your right at shoulder height.",
+    "watch_for": [
+      "Your chest turns away from your right hand.",
+      "The hand stays at the same height as you turn back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Kneel on the right knee and hold the stick out to the right.",
+      "label": "Open",
+      "cue": "Turn your chest left.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -63,8 +71,8 @@
     },
     {
       "t": 1.4,
-      "label": "Open",
-      "cue": "Turn the trunk away and lengthen the right arm against the stick.",
+      "label": "Pause",
+      "cue": "Grip steady.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -92,8 +100,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the hand at shoulder height.",
+      "label": "Return",
+      "cue": "Unwind to face forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -121,8 +129,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Unwind the chest.",
+      "label": "Open",
+      "cue": "Turn your chest left.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

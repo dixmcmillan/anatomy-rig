@@ -22,11 +22,19 @@
     "primary": ["deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R"],
     "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R", "biceps_L", "biceps_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold both clubs upright in front of you with your elbows bent. Stand tall and keep your neck relaxed.",
+    "watch_for": [
+      "Both hands sweep wide before they come in low.",
+      "Both clubs finish upright with your elbows bent."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Order Position Setup",
-      "cue": "Elbows softly tucked in front of hips with both weighted clubs upright in neutral grip.",
+      "label": "Lift",
+      "cue": "Raise both hands overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -43,14 +51,14 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["forearm_flexors_L", "forearm_flexors_R", "biceps_L", "biceps_R"],
-        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "forearm_flexors_L", "forearm_flexors_R"]
       }
     },
     {
       "t": 1.1,
-      "label": "Inward Sweep to Overhead",
-      "cue": "Cast clubs up beside the ears as ribcage gently lifts and shoulders externally rotate.",
+      "label": "Sweep wide",
+      "cue": "Open to shoulder height.",
       "easing": "smooth",
       "dofs": {
         "thoracic_flexion": -4,
@@ -74,14 +82,14 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
-        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "forearm_flexors_L", "forearm_flexors_R"]
+        "primary": ["deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "abdominals"]
       }
     },
     {
       "t": 2.3,
-      "label": "Wide Lateral Pendulum",
-      "cue": "Arc both clubs wide to the sides through shoulder abduction with long relaxed neck.",
+      "label": "Swing down",
+      "cue": "Sweep down and in.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -102,14 +110,14 @@
         "hand_grip_R": 76
       },
       "active_muscles": {
-        "primary": ["deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R"],
-        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "abdominals"]
+        "primary": ["forearm_flexors_L", "forearm_flexors_R", "biceps_L", "biceps_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R"]
       }
     },
     {
       "t": 3.5,
-      "label": "Bottom Cast & Supinate",
-      "cue": "Let pendulum carry clubs smoothly across front body before catching back upright.",
+      "label": "Catch",
+      "cue": "Bring both clubs upright.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -127,13 +135,13 @@
       },
       "active_muscles": {
         "primary": ["forearm_flexors_L", "forearm_flexors_R", "biceps_L", "biceps_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "pectoralis_L", "pectoralis_R"]
+        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 4.8,
-      "label": "Return Upright Order",
-      "cue": "Finish poised in upright front order position.",
+      "label": "Lift",
+      "cue": "Raise both hands overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -150,8 +158,8 @@
         "hand_grip_R": 78
       },
       "active_muscles": {
-        "primary": ["forearm_flexors_L", "forearm_flexors_R", "biceps_L", "biceps_R"],
-        "secondary": ["abdominals", "deltoid_L", "deltoid_R"]
+        "primary": ["deltoid_L", "deltoid_R", "serratus_L", "serratus_R"],
+        "secondary": ["trapezius_upper_L", "trapezius_upper_R", "forearm_flexors_L", "forearm_flexors_R"]
       }
     }
   ]

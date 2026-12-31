@@ -33,11 +33,19 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Hinge forward and let your right arm hang loose.",
+    "watch_for": [
+      "The swing stays small.",
+      "Your hand comes back under your shoulder."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Swing forward",
-      "cue": "Let the hand swing forward in a small arc.",
+      "cue": "Let your hand swing forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -70,7 +78,7 @@
     {
       "t": 1.25,
       "label": "Swing back",
-      "cue": "Allow the arm to drift back under its own weight.",
+      "cue": "Let it drift back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -102,8 +110,8 @@
     },
     {
       "t": 2.5,
-      "label": "Reset",
-      "cue": "Hinge forward and let the right arm hang loose.",
+      "label": "Swing forward",
+      "cue": "Let your hand swing forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

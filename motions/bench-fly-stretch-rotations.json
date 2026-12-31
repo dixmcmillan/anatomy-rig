@@ -41,11 +41,19 @@
     ]
   },
   "duration_s": 4.9,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie back on the bench with a light weight in each hand. Open your arms wide with a slight bend in both elbows.",
+    "watch_for": [
+      "Your shoulder blades stay heavy on the bench.",
+      "Your elbows keep their slight bend as the weights turn back to the starting angle."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Open",
-      "cue": "Lie back on the bench and open the arms with a slight bend.",
+      "label": "Rotate out",
+      "cue": "Turn both upper arms outward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -86,8 +94,8 @@
     },
     {
       "t": 1.6,
-      "label": "Rotate out",
-      "cue": "Turn the arms backward while keeping the shoulder blades heavy.",
+      "label": "Rotate in",
+      "cue": "Roll the upper arms inward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -128,8 +136,8 @@
     },
     {
       "t": 3.2,
-      "label": "Turn in",
-      "cue": "Turn the upper arms inward through the same range.",
+      "label": "Return",
+      "cue": "Turn back to the starting angle.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -170,8 +178,8 @@
     },
     {
       "t": 4.9,
-      "label": "Reset",
-      "cue": "Guide the weights back up over the elbows.",
+      "label": "Rotate out",
+      "cue": "Turn both upper arms outward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

@@ -56,6 +56,14 @@
       "trapezius_upper_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Face the wall with both forearms upright against it, shoulder-width apart.",
+    "watch_for": [
+      "Both forearms lift away together without your chest tipping back.",
+      "The forearms touch the wall again before sliding down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
@@ -230,7 +238,7 @@
     {
       "t": 2.5,
       "label": "Lift off",
-      "cue": "Lift both forearms clear of the wall without leaning back.",
+      "cue": "Lift both forearms away.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -266,7 +274,7 @@
     {
       "t": 3.5,
       "label": "Hold",
-      "cue": "Hold the gap between the wall and both forearms.",
+      "cue": "Keep the gap.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -302,7 +310,7 @@
     {
       "t": 4.5,
       "label": "Replace",
-      "cue": "Return both forearms gently to the wall.",
+      "cue": "Return to the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -337,8 +345,8 @@
     },
     {
       "t": 5.5,
-      "label": "Replace",
-      "cue": "Return both forearms gently to the wall.",
+      "label": "Pause",
+      "cue": "Stay here.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -541,8 +549,8 @@
     },
     {
       "t": 8.5,
-      "label": "Reset",
-      "cue": "Rest both forearms against the wall.",
+      "label": "Slide",
+      "cue": "Slide both forearms up the wall, shoulder-width apart.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -563,10 +571,11 @@
         "wrist_radial_deviation_R": 11
       },
       "active_muscles": {
-        "primary": [],
-        "secondary": [
+        "primary": [
           "serratus_L",
-          "serratus_R",
+          "serratus_R"
+        ],
+        "secondary": [
           "deltoid_L",
           "deltoid_R"
         ]

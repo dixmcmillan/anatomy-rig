@@ -35,11 +35,19 @@
       "deltoid_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your right upper arm out to the side at shoulder height. Bend your elbow to a right angle with your forearm pointing up.",
+    "watch_for": [
+      "Your elbow stays bent at a right angle throughout.",
+      "Your forearm returns upright without a shrug."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Rotate",
-      "cue": "Turn the forearm forward with the elbow at shoulder height.",
+      "cue": "Turn your forearm forward and down.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 5,
@@ -66,7 +74,7 @@
     {
       "t": 1,
       "label": "Rotate",
-      "cue": "Turn the forearm forward with the elbow at shoulder height.",
+      "cue": "Turn your forearm forward and down.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 5,
@@ -93,7 +101,7 @@
     {
       "t": 2,
       "label": "Pause",
-      "cue": "Keep the upper arm level and the trunk still.",
+      "cue": "Keep your elbow level.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -173,8 +181,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Keep a right angle at the elbow.",
+      "label": "Rotate",
+      "cue": "Turn your forearm forward and down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -190,7 +198,9 @@
         "forearm_pronation_R": 12
       },
       "active_muscles": {
-        "primary": [],
+        "primary": [
+          "pectoralis_R"
+        ],
         "secondary": [
           "deltoid_R"
         ]

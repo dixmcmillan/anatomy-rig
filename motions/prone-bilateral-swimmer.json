@@ -40,11 +40,19 @@
       "trapezius_upper_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face down with your arms reaching overhead and your hands just off the floor. Keep the front of your ribs down.",
+    "watch_for": [
+      "Both hands hover over your waist as the elbows bend.",
+      "You retrace the arc to finish overhead without lifting your chest."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Reach",
-      "cue": "Reach overhead with both arms just off the mat.",
+      "label": "Open",
+      "cue": "Sweep out to a wide diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -68,19 +76,19 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
           "deltoid_L",
           "deltoid_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Open",
-      "cue": "Sweep out to a wide diagonal.",
+      "label": "Spread",
+      "cue": "Reach out to either side.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -108,15 +116,14 @@
           "deltoid_R"
         ],
         "secondary": [
-          "trapezius_upper_L",
-          "trapezius_upper_R"
+          "erector_spinae"
         ]
       }
     },
     {
       "t": 3.0,
-      "label": "T position",
-      "cue": "Lengthen across both arms and begin turning the thumbs down.",
+      "label": "Turn in",
+      "cue": "Roll both arms until your palms face up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -148,8 +155,8 @@
     },
     {
       "t": 5.0,
-      "label": "Roll",
-      "cue": "Turn the upper arms inward while reaching out to both sides.",
+      "label": "Sweep back",
+      "cue": "Sweep toward your hips, palms up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -184,8 +191,8 @@
     },
     {
       "t": 6.5,
-      "label": "Turn in",
-      "cue": "Sweep past the ribs with palms turning up.",
+      "label": "Fold",
+      "cue": "Bring your hands over your waist.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -213,15 +220,15 @@
           "latissimus_R"
         ],
         "secondary": [
-          "deltoid_L",
-          "deltoid_R"
+          "biceps_L",
+          "biceps_R"
         ]
       }
     },
     {
       "t": 8.0,
-      "label": "Fold",
-      "cue": "Bend the elbows and hover the hands over the waist.",
+      "label": "Unfold",
+      "cue": "Straighten your elbows, palms still up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -245,19 +252,19 @@
       },
       "active_muscles": {
         "primary": [
-          "latissimus_L",
-          "latissimus_R"
+          "triceps_L",
+          "triceps_R"
         ],
         "secondary": [
-          "biceps_L",
-          "biceps_R"
+          "latissimus_L",
+          "latissimus_R"
         ]
       }
     },
     {
       "t": 9.5,
-      "label": "Unfold",
-      "cue": "Straighten the elbows as the arms leave the waist.",
+      "label": "Spread",
+      "cue": "Sweep back out to the sides.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -281,8 +288,8 @@
       },
       "active_muscles": {
         "primary": [
-          "triceps_L",
-          "triceps_R"
+          "deltoid_L",
+          "deltoid_R"
         ],
         "secondary": [
           "latissimus_L",
@@ -292,8 +299,8 @@
     },
     {
       "t": 11.0,
-      "label": "Spread",
-      "cue": "Open the arms to shoulder height with the palms still up.",
+      "label": "Turn out",
+      "cue": "Roll your arms back, thumbs up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -321,15 +328,14 @@
           "deltoid_R"
         ],
         "secondary": [
-          "latissimus_L",
-          "latissimus_R"
+          "erector_spinae"
         ]
       }
     },
     {
       "t": 13.0,
-      "label": "Reach wide",
-      "cue": "Travel through a wide T without shrugging.",
+      "label": "Reach forward",
+      "cue": "Sweep forward on a wide diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -355,14 +361,15 @@
           "deltoid_R"
         ],
         "secondary": [
-          "erector_spinae"
+          "serratus_L",
+          "serratus_R"
         ]
       }
     },
     {
       "t": 14.5,
-      "label": "Rotate out",
-      "cue": "Turn the thumbs up on the way forward.",
+      "label": "Reach overhead",
+      "cue": "Return overhead with your ribs down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -386,19 +393,19 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_L",
-          "deltoid_R"
-        ],
-        "secondary": [
           "serratus_L",
           "serratus_R"
+        ],
+        "secondary": [
+          "deltoid_L",
+          "deltoid_R"
         ]
       }
     },
     {
       "t": 16.0,
-      "label": "Finish",
-      "cue": "Return overhead with the front ribs grounded.",
+      "label": "Open",
+      "cue": "Sweep out to a wide diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -422,12 +429,12 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
           "deltoid_L",
           "deltoid_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R"
         ]
       }
     }

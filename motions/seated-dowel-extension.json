@@ -38,11 +38,19 @@
     "secondary": ["deltoid_L", "deltoid_R"]
   },
   "duration_s": 5.4,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit near the edge of the bench with both feet down. Hold the dowel behind your hips with both hands.",
+    "watch_for": [
+      "The dowel rises a little farther once your elbows straighten.",
+      "You lower it behind your hips with a slight bend in your elbows."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Behind the back",
-      "cue": "Sit near the edge with the dowel behind the hips.",
+      "label": "Bend",
+      "cue": "Bend both elbows.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -69,8 +77,8 @@
     },
     {
       "t": 1.1,
-      "label": "Bend",
-      "cue": "Draw the elbows together and pull the dowel toward the waist.",
+      "label": "Extend",
+      "cue": "Straighten both elbows and reach back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -97,8 +105,8 @@
     },
     {
       "t": 2.7,
-      "label": "Extend",
-      "cue": "Straighten the elbows with the hands reaching backward.",
+      "label": "Lift",
+      "cue": "Lift a little higher.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -125,8 +133,8 @@
     },
     {
       "t": 3.7,
-      "label": "Lift",
-      "cue": "Keep the shoulder blades set as the dowel floats up.",
+      "label": "Lower",
+      "cue": "Lower the dowel behind your hips.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -153,8 +161,8 @@
     },
     {
       "t": 5.4,
-      "label": "Reset",
-      "cue": "Lower the dowel behind the hips.",
+      "label": "Bend",
+      "cue": "Bend both elbows.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

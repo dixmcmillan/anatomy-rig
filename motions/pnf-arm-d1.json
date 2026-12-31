@@ -40,11 +40,19 @@
       "latissimus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your right arm low and out to the side. Open your fingers and bend your wrist back.",
+    "watch_for": [
+      "Your fingers start to close before your arm lifts. At the top your wrist bends toward your thumb.",
+      "The hand opens again as you reach past your right hip."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Flexion",
-      "cue": "Curl the fingers and turn the palm up as you reach up and across.",
+      "cue": "Close your hand, palm up. Reach up and across.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -83,7 +91,7 @@
     {
       "t": 0.5,
       "label": "Flexion",
-      "cue": "Curl the fingers and turn the palm up as you reach up and across.",
+      "cue": "Close your hand, palm up. Reach up and across.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -125,7 +133,7 @@
     {
       "t": 3,
       "label": "High reach",
-      "cue": "Keep the hand closed and the wrist bent toward the thumb.",
+      "cue": "Keep your hand closed.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -164,7 +172,7 @@
     {
       "t": 4,
       "label": "Extension",
-      "cue": "Open the hand and turn the arm inward as you sweep down and out.",
+      "cue": "Open your hand. Turn inward and sweep down and out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -202,7 +210,7 @@
     {
       "t": 4.5,
       "label": "Extension",
-      "cue": "Open the hand and turn the arm inward as you sweep down and out.",
+      "cue": "Open your hand. Turn inward and sweep down and out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -242,7 +250,7 @@
     {
       "t": 7,
       "label": "Low reach",
-      "cue": "Reach past the right hip with the wrist bent back.",
+      "cue": "Keep your wrist back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -279,8 +287,8 @@
     },
     {
       "t": 8,
-      "label": "Low reach",
-      "cue": "Reach past the right hip with the wrist bent back.",
+      "label": "Flexion",
+      "cue": "Close your hand, palm up. Reach up and across.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -308,10 +316,11 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_R"
+          "forearm_flexors_R"
         ],
         "secondary": [
-          "triceps_R"
+          "biceps_R",
+          "deltoid_R"
         ]
       }
     }

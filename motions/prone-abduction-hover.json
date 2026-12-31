@@ -1,7 +1,7 @@
 {
   "id": "prone-abduction-hover",
   "name": "Prone Shoulder Abduction Hovers",
-  "description": "Lie face down with straight arms hovering alongside the body. Sweep the hovering arms outward into a wide T.",
+  "description": "Sweep both arms out from your sides, pause with them wide and return without touching down.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -16,11 +16,19 @@
     "secondary": ["trapezius_upper_L", "trapezius_upper_R", "triceps_L", "triceps_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie face down. Hover both arms alongside your body with your elbows straight.",
+    "watch_for": [
+      "Both arms stay off the floor as you sweep out and back.",
+      "Your hands finish beside your hips."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Lie face down with straight arms hovering alongside the body.",
+      "label": "Sweep out",
+      "cue": "Spread both arms wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -47,8 +55,8 @@
     },
     {
       "t": 1.4,
-      "label": "Sweep out",
-      "cue": "Sweep the hovering arms outward into a wide T.",
+      "label": "Hover",
+      "cue": "Stay lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -75,8 +83,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the upper arms off the floor.",
+      "label": "Return",
+      "cue": "Draw both hands toward your hips.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -103,8 +111,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Draw both hands back toward the hips.",
+      "label": "Sweep out",
+      "cue": "Spread both arms wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

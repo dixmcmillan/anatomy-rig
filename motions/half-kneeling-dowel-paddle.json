@@ -31,11 +31,19 @@
     "secondary": ["deltoid_L", "deltoid_R", "latissimus_L", "latissimus_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel with your right knee on the pad and your left foot forward. Hold the dowel in both hands with the left end high.",
+    "watch_for": [
+      "The right end comes toward your hip as your left arm opens.",
+      "Your hips stay steady over the kneeling leg as your left hand rises again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Rest the right knee on the pad and start with the left end of the dowel high.",
+      "label": "Paddle",
+      "cue": "Draw toward your right hip.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -62,8 +70,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Draw the right end toward the hip in a paddle stroke while opening the left arm.",
+      "label": "Pause",
+      "cue": "Hips steady.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -92,8 +100,8 @@
     },
     {
       "t": 2,
-      "label": "Hold",
-      "cue": "Keep the pelvis centered over the kneeling leg.",
+      "label": "Return",
+      "cue": "Guide your left hand back up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -122,8 +130,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Guide the left hand back up.",
+      "label": "Paddle",
+      "cue": "Draw toward your right hip.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

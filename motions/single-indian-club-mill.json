@@ -22,11 +22,19 @@
     "primary": ["deltoid_R", "forearm_flexors_R", "trapezius_upper_R"],
     "secondary": ["triceps_R", "biceps_R", "serratus_R", "obliques_L", "obliques_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand tall with the club upright in front of your right shoulder. Keep your left hand in a fist.",
+    "watch_for": [
+      "Your right elbow bends high as the club tips behind the shoulder.",
+      "You sweep across the front and catch the club upright."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Order Position",
-      "cue": "Stand tall with left fist tight for tension and hold the club upright in front of the right shoulder.",
+      "label": "Cast out",
+      "cue": "Reach to your right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -43,14 +51,14 @@
         "hand_grip_R": 82
       },
       "active_muscles": {
-        "primary": ["biceps_R", "forearm_flexors_R"],
-        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+        "primary": ["deltoid_R", "forearm_flexors_R"],
+        "secondary": ["trapezius_upper_R", "serratus_R", "obliques_L"]
       }
     },
     {
       "t": 1.1,
-      "label": "Outside Cast",
-      "cue": "Tip the club laterally into an outer arc as the elbow extends and the right shoulder guides cleanly.",
+      "label": "Circle back",
+      "cue": "Bend your elbow high.",
       "easing": "smooth",
       "dofs": {
         "thoracic_rotation_left": 8,
@@ -68,14 +76,14 @@
         "hand_grip_R": 82
       },
       "active_muscles": {
-        "primary": ["deltoid_R", "forearm_flexors_R"],
-        "secondary": ["trapezius_upper_R", "serratus_R", "obliques_L"]
+        "primary": ["deltoid_R", "trapezius_upper_R", "triceps_R"],
+        "secondary": ["serratus_R", "forearm_flexors_R", "obliques_L"]
       }
     },
     {
       "t": 2.3,
-      "label": "Rear Pendulum Halo",
-      "cue": "Float the club behind the shoulder into full external rotation and upward scapular rotation while keeping ribs stacked.",
+      "label": "Sweep across",
+      "cue": "Swing down across your body.",
       "easing": "smooth",
       "dofs": {
         "thoracic_flexion": -4,
@@ -96,14 +104,14 @@
         "hand_grip_R": 82
       },
       "active_muscles": {
-        "primary": ["deltoid_R", "trapezius_upper_R", "triceps_R"],
-        "secondary": ["serratus_R", "forearm_flexors_R", "obliques_L"]
+        "primary": ["deltoid_R", "forearm_flexors_R"],
+        "secondary": ["biceps_R", "obliques_R"]
       }
     },
     {
       "t": 3.6,
-      "label": "Inside Front Sweep",
-      "cue": "Sweep the club down across your midline with a long forearm lever before folding up to the order start.",
+      "label": "Catch",
+      "cue": "Catch the club upright.",
       "easing": "smooth",
       "dofs": {
         "thoracic_rotation_left": 10,
@@ -121,14 +129,14 @@
         "hand_grip_R": 82
       },
       "active_muscles": {
-        "primary": ["deltoid_R", "forearm_flexors_R"],
-        "secondary": ["biceps_R", "obliques_R"]
+        "primary": ["biceps_R", "forearm_flexors_R"],
+        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 4.8,
-      "label": "Return to Order",
-      "cue": "Catch smoothly back upright in order position ready for the next seamless revolution.",
+      "label": "Cast out",
+      "cue": "Reach to your right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -145,8 +153,8 @@
         "hand_grip_R": 82
       },
       "active_muscles": {
-        "primary": ["biceps_R", "forearm_flexors_R"],
-        "secondary": ["deltoid_R", "obliques_L", "obliques_R"]
+        "primary": ["deltoid_R", "forearm_flexors_R"],
+        "secondary": ["trapezius_upper_R", "serratus_R", "obliques_L"]
       }
     }
   ]

@@ -30,11 +30,19 @@
     "secondary": ["obliques_R", "latissimus_R"]
   },
   "duration_s": 6.3,
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand wide with the anchor on your left. Hold the band in your right hand and reach across your chest toward the anchor.",
+    "watch_for": [
+      "Your right arm stays long through the side bend.",
+      "You finish with the hand back across your chest."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Across",
-      "cue": "Stand wide and reach the right arm across the chest toward the band.",
+      "label": "Arc overhead",
+      "cue": "Face forward and lift overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 23,
@@ -60,8 +68,8 @@
     },
     {
       "t": 1.6,
-      "label": "Arc overhead",
-      "cue": "Turn the chest forward as the right arm lifts.",
+      "label": "Side bend",
+      "cue": "Reach high and bend left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 23,
@@ -87,8 +95,8 @@
     },
     {
       "t": 3.3,
-      "label": "Side bend",
-      "cue": "Reach over the head toward the left as the right side lengthens.",
+      "label": "Straighten",
+      "cue": "Rise with your hand high.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 23,
@@ -114,8 +122,8 @@
     },
     {
       "t": 4.6,
-      "label": "Stand tall",
-      "cue": "Unbend the waist with the hand high.",
+      "label": "Reach across",
+      "cue": "Reach across toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 23,
@@ -141,8 +149,8 @@
     },
     {
       "t": 6.3,
-      "label": "Reset",
-      "cue": "Return across the chest.",
+      "label": "Arc overhead",
+      "cue": "Face forward and lift overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 23,

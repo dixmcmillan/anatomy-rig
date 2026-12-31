@@ -1,7 +1,7 @@
 {
   "id": "bench-prayer-stretch",
   "name": "Bench Prayer Shoulder Stretch",
-  "description": "The elbows stay on a bench as the hips sit back and the hands reach behind the head.",
+  "description": "From kneeling, sit back with the elbows over a low bench. Reach forward, bend the elbows again and rise.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -39,11 +39,19 @@
     "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
   },
   "duration_s": 6.3,
+  "teaching": {
+    "status": "draft",
+    "setup": "Kneel facing a low bench. Set your elbows on the bench and point your forearms up.",
+    "watch_for": [
+      "Your chest stays low as you straighten and bend your elbows.",
+      "Your hips come forward as your chest rises."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Brace elbows",
-      "cue": "Set the elbows on a low bench and raise the forearms.",
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 71,
@@ -72,8 +80,8 @@
     },
     {
       "t": 1.7,
-      "label": "Sink",
-      "cue": "Lower the sternum between the arms as the hips sit back.",
+      "label": "Straighten",
+      "cue": "Straighten your elbows and reach forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -102,8 +110,8 @@
     },
     {
       "t": 3.2,
-      "label": "Open elbows",
-      "cue": "Reach the hands away while the upper arms stay down.",
+      "label": "Bend",
+      "cue": "Bend your elbows again.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -132,8 +140,8 @@
     },
     {
       "t": 4.6,
-      "label": "Bend",
-      "cue": "Fold the forearms back overhead.",
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -162,8 +170,8 @@
     },
     {
       "t": 6.3,
-      "label": "Reset",
-      "cue": "Lift the ribs and bring the hips forward.",
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 71,
