@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { chromium } from "playwright";
 import { createServer } from "vite";
 
 const vite = await createServer({
   configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
 });
 const { learnSteps } = await vite.ssrLoadModule("/src/learn.ts");
+const { motionGuideFor } = await vite.ssrLoadModule("/src/motion-guides.ts");
 await vite.close();
 
 const steps = (phases, loop = true) => learnSteps({
@@ -28,4 +31,68 @@ test("a loop's final keyframe is a step only when its text appears nowhere else"
   assert.deepEqual(steps([...curl, [3, "Lower", "Stand tall."]]).at(-1), ["Lower", "Lower slowly. / Stand tall.", 1, 3]);
   // Without a loop the final text stays on screen.
   assert.deepEqual(steps([...curl, [3, "Curl", "Bend."]], false).at(-1), ["Curl", "Bend.", 3, 3]);
+});
+
+test("pull-up explanations follow the authored steps and select the figure's right-side guides", () => {
+  function lesson(id) {
+    const motion = JSON.parse(readFileSync(new URL(`../../motions/${id}.json`, import.meta.url)));
+    const steps = learnSteps({ ...motion, phases: motion.keyframes });
+    const guide = motionGuideFor(id);
+    const names = new Map([guide, ...guide.alternatives].map(point => [point.moving, point.path]));
+    return steps.map(({ start, end, cues, detail }) => [start, end, cues.join(" "), names.get(detail?.landmark)]);
+  }
+  assert.deepEqual(lesson("scapular-pull-up"), [
+    [0, 0.5, "Arms long.", "Right elbow"],
+    [0.5, 1.83, "Draw your shoulder blades down.", "Right blade tip"],
+    [1.83, 2.67, "Keep still.", "Right blade tip"],
+    [2.67, 4.25, "Let your shoulders rise slowly.", "Right blade tip"],
+  ]);
+  assert.deepEqual(lesson("pull-up"), [
+    [0, 0.6, "Shoulders down.", "Right blade tip"],
+    [0.6, 1.8, "Drive your elbows down.", "Right elbow"],
+    [1.8, 2.5, "Pause.", "Right elbow"],
+    [2.5, 4.4, "Straighten your arms. Let your shoulders rise.", "Right elbow"],
+  ]);
+  const [other] = learnSteps({ id: "push-up", duration_s: 2, phases: [{ t: 0, label: "Lower" }] });
+  assert.equal(other.detail, undefined);
+});
+
+const clip = new URL("../public/assets/motions/pull-up.glb", import.meta.url);
+
+test("guided replay stays in Pull and Escape restores the paused loop and camera", {
+  skip: (!existsSync(clip) || !existsSync(chromium.executablePath())) && "requires make build and Playwright Chromium",
+}, async t => {
+  const server = await createServer({ server: { host: "127.0.0.1", port: 0 }, logLevel: "error" });
+  t.after(() => server.close());
+  await server.listen();
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.route("**/api/reviews", route => route.fulfill({ json: { comments: [], reviewed: [] } }));
+  await page.goto(server.resolvedUrls.local[0] + "?motion=pull-up&t=1.4&view=front");
+  await page.waitForFunction(() => document.querySelector("#scrubber").value === "1.4");
+  const loop = page.locator("#btn-loop-phase");
+  await loop.click();
+  await page.locator("#btn-play").click();
+  const time = await page.locator("#scrubber").inputValue();
+  await page.locator("#btn-learn").click();
+  await page.locator('[data-part="Step"]').click();
+  await page.locator("#learn-steps button").nth(1).click();
+  const notice = page.getByText("What to notice", { exact: true });
+  const guide = page.locator("#learn-guide");
+  assert.ok(await guide.isHidden());
+  await notice.press("Enter");
+  await guide.press("Space");
+  assert.equal(await guide.textContent(), "Hide guide");
+  await page.getByRole("button", { name: "Replay step" }).click();
+  await page.waitForFunction(() => document.querySelector("#learn-replay").textContent === "Pause");
+  await page.waitForFunction(() => document.querySelector("#learn-replay").textContent === "Replay");
+  assert.equal(await page.locator("#scrubber").inputValue(), "1.8");
+  assert.equal(await page.locator("#cue-phase").textContent(), "Pull");
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.querySelector("#camera-select").value === "front");
+  assert.equal(await page.locator("#scrubber").inputValue(), time);
+  assert.equal(await loop.getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator("#btn-play").textContent(), "Play");
+  assert.ok(await page.locator("#open-guides").isVisible());
 });

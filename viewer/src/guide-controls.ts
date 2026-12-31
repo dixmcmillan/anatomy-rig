@@ -20,6 +20,7 @@ export function mountGuideControls(viewer: MovementViewer) {
   let previous: string | undefined;
   let originalView: ReturnType<MovementViewer["getCameraView"]> | null = null;
   let priorView: ReturnType<MovementViewer["getCameraView"]> | null = null;
+  let previewing = false;
 
   function clearFocus() {
     priorView = null;
@@ -41,7 +42,7 @@ export function mountGuideControls(viewer: MovementViewer) {
     clearFocus();
   };
   new ResizeObserver(() => {
-    if (priorView && !viewer.getCameraView().preset) viewer.frameMotionGuides();
+    if ((previewing || priorView) && !viewer.getCameraView().preset) viewer.frameMotionGuides();
   }).observe(document.getElementById("canvas-host")!);
 
   function update(refit = false) {
@@ -80,6 +81,23 @@ export function mountGuideControls(viewer: MovementViewer) {
     tools.hidden = true;
     open.hidden = false;
   }
+
+  // Borrow the guide layers for one Learn step without changing the manual controls.
+  function preview(point: string) {
+    const motion = viewer.getCurrentMotion();
+    const view = viewer.getCameraView();
+    previewing = true;
+    viewer.setMotionGuides({ path: true, steady: true, start: false, landmark: point, frame: "chest" });
+    viewer.setCameraPreset("back", true);
+    viewer.frameMotionGuides();
+    return () => {
+      previewing = false;
+      if (viewer.getCurrentMotion() !== motion) return;
+      if (tools.hidden) viewer.setMotionGuides(null);
+      else update();
+      viewer.restoreCameraView(view, true);
+    };
+  }
   open.onclick = show;
   close.onclick = () => { hide(); open.focus(); };
   for (const button of [path, steady, resistance, support, start, fade]) {
@@ -91,7 +109,7 @@ export function mountGuideControls(viewer: MovementViewer) {
 
   viewer.onFrame(state => {
     const id = viewer.getCurrentMotion()?.id;
-    if (priorView && (previous !== id || viewer.getCameraView().preset)) clearFocus();
+    if (!previewing && priorView && (previous !== id || viewer.getCameraView().preset)) clearFocus();
     if (!id) return;
     const guide = motionGuideFor(id);
     const detail = !guide?.resistance && guide?.cue?.(state.phaseLabel);
@@ -124,5 +142,5 @@ export function mountGuideControls(viewer: MovementViewer) {
       }
     }
   });
-  return { show, hide };
+  return { show, hide, preview };
 }

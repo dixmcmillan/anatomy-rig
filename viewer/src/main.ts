@@ -900,7 +900,7 @@ async function init(): Promise<void> {
 
   // Give the lesson the library's space, then put the library back.
   let libraryWasOpen = false;
-  const learn = mountLearn(viewer, open => {
+  const learn = mountLearn(viewer, guides.preview, open => {
     if (open) libraryWasOpen = !workspaceEl.classList.contains("library-collapsed");
     if (!libraryWasOpen) return;
     workspaceEl.classList.toggle("library-collapsed", open);
