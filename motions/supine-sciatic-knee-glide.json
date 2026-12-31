@@ -41,7 +41,7 @@
     {
       "t": 0,
       "label": "Open knee",
-      "cue": "Keep the thigh in place as the lower leg swings up.",
+      "cue": "Lift the right shin. Keep the thigh still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -77,7 +77,7 @@
     {
       "t": 2,
       "label": "Fold knee",
-      "cue": "Let the knee fold without pulling the thigh closer.",
+      "cue": "Bend the knee without drawing the thigh closer.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -112,8 +112,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Lie on your back and lift the right thigh toward vertical.",
+      "label": "Open knee",
+      "cue": "Lift the right shin. Keep the thigh still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

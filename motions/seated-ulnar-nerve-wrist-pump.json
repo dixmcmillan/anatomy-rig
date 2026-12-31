@@ -72,7 +72,7 @@
     {
       "t": 0,
       "label": "Extend wrist",
-      "cue": "Keeping the forearm still, lower the fingers by extending the wrist.",
+      "cue": "Lower your right fingertips. Keep the forearm still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -93,10 +93,9 @@
         "wrist_flexion_R": 25
       },
       "active_muscles": {
-        "primary": [
-          "biceps_R"
-        ],
+        "primary": [],
         "secondary": [
+          "biceps_R",
           "deltoid_R"
         ]
       }
@@ -135,8 +134,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Sit with the right elbow bent and the palm up.",
+      "label": "Extend wrist",
+      "cue": "Lower your right fingertips. Keep the forearm still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -157,10 +156,9 @@
         "wrist_flexion_R": 25
       },
       "active_muscles": {
-        "primary": [
-          "biceps_R"
-        ],
+        "primary": [],
         "secondary": [
+          "biceps_R",
           "deltoid_R"
         ]
       }

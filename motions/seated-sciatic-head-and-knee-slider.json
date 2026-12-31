@@ -72,7 +72,7 @@
     {
       "t": 0,
       "label": "Lift gaze",
-      "cue": "Lift the gaze as the right knee opens, keeping the ankle quiet.",
+      "cue": "Unfold your right knee. Keep the ankle still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -133,8 +133,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Sit near the edge and let the chin dip.",
+      "label": "Lift gaze",
+      "cue": "Unfold your right knee. Keep the ankle still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

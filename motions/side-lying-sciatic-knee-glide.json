@@ -41,7 +41,7 @@
     {
       "t": 0,
       "label": "Unfold",
-      "cue": "Unfold the top knee without rolling the pelvis back.",
+      "cue": "Unfold the left knee. Keep the pelvis steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -77,7 +77,7 @@
     {
       "t": 2,
       "label": "Fold",
-      "cue": "Fold the left knee back over the lower leg.",
+      "cue": "Bend the left knee over the lower leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -112,8 +112,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Lie on the right side with the knees drawn forward.",
+      "label": "Unfold",
+      "cue": "Unfold the left knee. Keep the pelvis steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,

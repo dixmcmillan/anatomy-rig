@@ -41,7 +41,7 @@
     {
       "t": 0,
       "label": "Bend knee",
-      "cue": "Bring the right heel up without lifting the thigh.",
+      "cue": "Lift the right heel without lifting the thigh.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -72,7 +72,7 @@
     {
       "t": 2,
       "label": "Lower shin",
-      "cue": "Lower the shin smoothly and let the foot settle.",
+      "cue": "Lower the shin gently. Let the foot settle.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -102,8 +102,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Lie face down with the pelvis level.",
+      "label": "Bend knee",
+      "cue": "Lift the right heel without lifting the thigh.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

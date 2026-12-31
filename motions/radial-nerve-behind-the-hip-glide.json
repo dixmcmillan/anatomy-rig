@@ -39,8 +39,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Glide",
-      "cue": "Sweep the hand behind the hip and turn the palm as if dropping the coin.",
+      "label": "Sweep behind hip",
+      "cue": "Turn your right palm as you sweep back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -63,8 +63,8 @@
     },
     {
       "t": 2,
-      "label": "Reverse",
-      "cue": "Bring the hand forward and turn the palm up.",
+      "label": "Sweep forward",
+      "cue": "Bring the hand forward, palm up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -89,8 +89,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Start with the right palm up as if holding a coin.",
+      "label": "Sweep behind hip",
+      "cue": "Turn your right palm as you sweep back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
