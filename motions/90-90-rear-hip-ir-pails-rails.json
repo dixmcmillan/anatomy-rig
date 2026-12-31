@@ -43,8 +43,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Sit with the left shin in front and the right shin trailing.",
+      "label": "Turn right",
+      "cue": "Turn your ribs toward the trailing right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -78,8 +78,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Turn the ribs toward the right knee until the back hip takes up the stretch.",
+      "label": "Hold",
+      "cue": "Keep the left shin in front.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -117,7 +117,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Press the right ankle down as if turning the thigh outward.",
+      "cue": "Gently press the right ankle down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -155,7 +155,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Try to lift the ankle while keeping the knee heavy.",
+      "cue": "Try lifting the ankle, keeping the knee heavy.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -230,8 +230,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Sit with the left shin in front and the right shin trailing.",
+      "label": "Turn right",
+      "cue": "Turn your ribs toward the trailing right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,

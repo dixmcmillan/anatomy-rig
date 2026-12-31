@@ -41,8 +41,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Set the right foot forward and rest the left shin on the mat.",
+      "label": "Rock forward",
+      "cue": "Guide the right knee toward the second toe.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -70,8 +70,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Move the knee toward the second toe without lifting the heel.",
+      "label": "Hold",
+      "cue": "Keep the right heel down, left knee low.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -102,7 +102,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Drive the ball of the foot into the floor.",
+      "cue": "Lightly press the right forefoot down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -133,7 +133,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Try to lift the whole forefoot toward the shin while keeping the heel heavy.",
+      "cue": "Heel heavy, try lifting the whole forefoot.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -194,8 +194,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Set the right foot forward and rest the left shin on the mat.",
+      "label": "Rock forward",
+      "cue": "Guide the right knee toward the second toe.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,

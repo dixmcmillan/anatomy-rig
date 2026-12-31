@@ -55,8 +55,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Sit on the floor with the right knee bent, heel down and toes up.",
+      "label": "Turn shin out",
+      "cue": "Guide the right shin outward with your hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -87,8 +87,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Guide the shin outward below the knee. Keep the thigh facing ahead.",
+      "label": "Hold",
+      "cue": "Heel down. Keep thigh and ankle steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -120,7 +120,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Turn the shin inward against the hand without rolling the ankle.",
+      "cue": "Gently press inward against your hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -152,7 +152,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Try to rotate outward as the grip lightens.",
+      "cue": "Loosen your grip. Try turning the shin out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -215,8 +215,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Sit on the floor with the right knee bent, heel down and toes up.",
+      "label": "Turn shin out",
+      "cue": "Guide the right shin outward with your hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,

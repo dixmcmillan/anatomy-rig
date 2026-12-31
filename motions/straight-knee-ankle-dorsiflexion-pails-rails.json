@@ -81,8 +81,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Step the right foot back with both palms against the wall.",
+      "label": "Lean forward",
+      "cue": "Lean toward the wall, right leg behind.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 7,
@@ -113,8 +113,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Bring the body forward in one line until the calf lengthens.",
+      "label": "Hold",
+      "cue": "Keep the back knee straight and heel down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 15,
@@ -146,7 +146,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Press the back forefoot down as if starting a heel raise.",
+      "cue": "Lightly press the back forefoot down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 15,
@@ -177,7 +177,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Keep the heel planted and try to draw the toes and forefoot upward.",
+      "cue": "Heel down, try lifting the right forefoot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 15,
@@ -209,7 +209,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Ease the pressure and straighten the front leg slightly.",
+      "cue": "Ease off and straighten the front leg slightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 15,
@@ -240,8 +240,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Step the right foot back with both palms against the wall.",
+      "label": "Lean forward",
+      "cue": "Lean toward the wall, right leg behind.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 7,

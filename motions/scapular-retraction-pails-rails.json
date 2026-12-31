@@ -83,8 +83,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Stand with the back to the wall and elbows bent.",
+      "label": "Draw blades together",
+      "cue": "Draw your shoulder blades together against the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -108,8 +108,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Bring the shoulder blades together while the elbows stay on the wall.",
+      "label": "Hold",
+      "cue": "Keep both elbows braced against the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -138,7 +138,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Try to spread the shoulder blades without losing elbow contact.",
+      "cue": "Gently try spreading the blades, elbows braced.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -167,7 +167,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Press the elbows backward and draw the blades together.",
+      "cue": "Press elbows back. Try squeezing the blades together.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -225,8 +225,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Stand with the back to the wall and elbows bent.",
+      "label": "Draw blades together",
+      "cue": "Draw your shoulder blades together against the wall.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

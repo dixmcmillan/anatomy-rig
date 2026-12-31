@@ -62,8 +62,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Seated Block & Dowel Setup",
-      "cue": "Sit tall with knees bent 90° squeezing the yoga block and stack both hands atop the vertical dowel in front of the right shin.",
+      "label": "Lift right foot",
+      "cue": "Press the dowel down. Swing outward.",
       "easing": "smooth",
       "floor_pins": ["foot_L", "foot_R"],
       "dofs": {
@@ -87,14 +87,14 @@
         "elbow_flexion_R": 20
       },
       "active_muscles": {
-        "primary": ["abdominals"],
-        "secondary": ["triceps_L", "triceps_R", "obliques_L", "obliques_R"]
+        "primary": ["gluteus_medius_R", "quadriceps_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "obliques_L", "obliques_R", "triceps_L", "triceps_R"]
       }
     },
     {
       "t": 1.6,
-      "label": "Right Hip IR Lift-Off",
-      "cue": "Pin the knee inward against the block and press down into the dowel as the right shin swings outward and lifts cleanly off the floor.",
+      "label": "Hold",
+      "cue": "Squeeze the block between your knees. Stay tall.",
       "easing": "ease_out",
       "floor_pins": ["foot_L"],
       "dofs": {
@@ -118,14 +118,14 @@
         "elbow_flexion_R": 20
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R", "quadriceps_R", "abdominals"],
-        "secondary": ["gluteus_medius_L", "obliques_L", "obliques_R", "triceps_L", "triceps_R"]
+        "primary": ["gluteus_medius_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "quadriceps_R", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 3.8,
-      "label": "End-Range Block Squeeze Hold",
-      "cue": "Hold the foot elevated for 3–4 seconds while squeezing the block tighter with zero torso twist or hip hike.",
+      "label": "Lower",
+      "cue": "Maintain pressure on dowel and block.",
       "easing": "smooth",
       "floor_pins": ["foot_L"],
       "dofs": {
@@ -155,8 +155,8 @@
     },
     {
       "t": 5.6,
-      "label": "Controlled Floor Return",
-      "cue": "Float the right foot slowly back down to the floor while keeping pressure on the dowel and block.",
+      "label": "Lift right foot",
+      "cue": "Press the dowel down. Swing outward.",
       "easing": "smooth",
       "floor_pins": ["foot_L", "foot_R"],
       "dofs": {
@@ -180,8 +180,8 @@
         "elbow_flexion_R": 20
       },
       "active_muscles": {
-        "primary": ["abdominals"],
-        "secondary": ["gluteus_medius_R", "triceps_L", "triceps_R"]
+        "primary": ["gluteus_medius_R", "quadriceps_R", "abdominals"],
+        "secondary": ["gluteus_medius_L", "obliques_L", "obliques_R", "triceps_L", "triceps_R"]
       }
     }
   ]

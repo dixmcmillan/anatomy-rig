@@ -53,8 +53,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Lie face down with the right elbow on a block and both hands pointing forward.",
+      "label": "Lift right hand",
+      "cue": "Rotate with elbow on the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -80,17 +80,17 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "deltoid_R"
         ],
         "secondary": [
-          "deltoid_L"
+          "trapezius_upper_R"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Lift off",
-      "cue": "Rotate the right upper arm to lift the forearm.",
+      "label": "Hold",
+      "cue": "Wrist straight, elbow low.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -125,8 +125,8 @@
     },
     {
       "t": 3.0,
-      "label": "Hold",
-      "cue": "Keep the elbow low and the wrist straight.",
+      "label": "Lower",
+      "cue": "Lower your hand beside your head.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -161,8 +161,8 @@
     },
     {
       "t": 5.0,
-      "label": "Lower",
-      "cue": "Lower until the hand returns beside the head.",
+      "label": "Lift right hand",
+      "cue": "Rotate with elbow on the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -188,10 +188,10 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "deltoid_R"
         ],
         "secondary": [
-          "deltoid_L"
+          "trapezius_upper_R"
         ]
       }
     }

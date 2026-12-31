@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Start with the tops of the feet down and the hips above the heels.",
+      "label": "Sit back",
+      "cue": "Ease back, tops of your feet down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -75,8 +75,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Ease the hips back and lengthen the ankles.",
+      "label": "Hold",
+      "cue": "Let the insteps take weight. Keep toes long.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -111,7 +111,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Press the tops of the feet down as if pulling them toward the shins.",
+      "cue": "Press the tops of both feet down lightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -146,7 +146,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Point the feet away from the shins as the pressure eases.",
+      "cue": "Ease off. Try pointing both feet farther.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -216,8 +216,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Start with the tops of the feet down and the hips above the heels.",
+      "label": "Sit back",
+      "cue": "Ease back, tops of your feet down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,

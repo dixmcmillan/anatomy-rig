@@ -45,8 +45,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Set the hands beneath the shoulders.",
+      "label": "Spread shoulder blades",
+      "cue": "Press the floor away through both hands.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -79,8 +79,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Spread the shoulder blades while keeping the elbows steady.",
+      "label": "Hold",
+      "cue": "Keep your shoulder blades wide and elbows steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -118,7 +118,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Try to draw the shoulder blades together against the floor support.",
+      "cue": "Gently try drawing the shoulder blades together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -156,7 +156,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Press both palms down and reach the upper back away from the floor.",
+      "cue": "Press down as if widening them again.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -232,8 +232,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Set the hands beneath the shoulders.",
+      "label": "Spread shoulder blades",
+      "cue": "Press the floor away through both hands.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

@@ -49,8 +49,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Keep the right elbow beside the ribs and take the right hand in the left.",
+      "label": "Turn palm down",
+      "cue": "Guide your right palm down with your left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -75,8 +75,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Use the left hand to guide the right palm toward the floor.",
+      "label": "Hold",
+      "cue": "Keep the right elbow beside your ribs.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -102,7 +102,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Try to turn the palm up against the left hand.",
+      "cue": "Gently try turning up against your left hand.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -128,7 +128,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Turn the palm down under its own power.",
+      "cue": "Ease off. Try turning the palm down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -154,7 +154,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Keep the wrist long as the left hand guides the forearm back.",
+      "cue": "Guide the forearm back, keeping the wrist long.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -179,8 +179,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Keep the right elbow beside the ribs and take the right hand in the left.",
+      "label": "Turn palm down",
+      "cue": "Guide your right palm down with your left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
