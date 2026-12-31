@@ -3649,7 +3649,7 @@ body.resizing-sidebar {
 
 /* Save ordinary playback views only. Detail tools manage their own camera. */
 #app.reviewing #btn-bookmarks,
-.stage-wrap:has(#anatomy-tools:not([hidden]), #guide-tools:not([hidden])) #btn-bookmarks {
+.stage-wrap:has(#anatomy-tools:not([hidden]), #guide-tools:not([hidden]), #open-shoulder:disabled) #btn-bookmarks {
   display: none;
 }
 

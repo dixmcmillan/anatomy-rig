@@ -1394,6 +1394,7 @@ async function init(): Promise<void> {
     showLoadStatus();
     const seq = ++selectMotionSeq;
     showWorkspace(true);
+    bookmarks.button.disabled = false;
     reviews?.setLoading(false);
     try {
       const s = await ensureStudio();

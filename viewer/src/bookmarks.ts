@@ -25,18 +25,19 @@ export function readBookmarks(raw: string | null, duration: number): Bookmark[] 
   });
 }
 
-/** A bookmark always recalls the captured coordinates, even midway through a preset transition. */
+function sameCamera(a: CameraView, b: CameraView) {
+  return a.position.every((n, i) => Math.abs(n - b.position[i]) <= 1e-6 &&
+    Math.abs(a.target[i] - b.target[i]) <= 1e-6);
+}
+
+/** A preset may fit differently after a viewport or prop change. */
 export function restorePose(viewer: MovementViewer, { time, view }: Pose) {
   viewer.pause();
   viewer.setLoopRange(null);
   viewer.seek(time);
   viewer.restoreCameraView(view, true);
-  if (view.preset) {
-    const fitted = viewer.getCameraView();
-    if (view.position.some((n, i) => Math.abs(n - fitted.position[i]) > 1e-6 ||
-        Math.abs(view.target[i] - fitted.target[i]) > 1e-6)) {
-      viewer.restoreCameraView({ ...view, preset: null }, true);
-    }
+  if (view.preset && !sameCamera(view, viewer.getCameraView())) {
+    viewer.restoreCameraView({ ...view, preset: null }, true);
   }
 }
 
@@ -53,16 +54,18 @@ export function mountBookmarks(
   const status = dialog.querySelector<HTMLElement>("#bookmark-status")!;
   const back = dialog.querySelector<HTMLButtonElement>("#return-to-pose")!;
   const reset = dialog.querySelector<HTMLButtonElement>("#reset-bookmarks")!;
-  let original: Original | null = null;
+  let visit: { original: Original; last: Pose } | null = null;
 
   document.getElementById("close-bookmarks")!.onclick = () => dialog.close();
 
   button.onclick = () => {
     const motion = viewer.getCurrentMotion()!;
     const key = "anatomy-rig.poses.v1." + motion.id;
-    const current = { time: viewer.getFrameState()!.time, view: viewer.getCameraView() };
     let resume = viewer.isPlaying();
     viewer.pause();
+    // Finish a preset transition or freeze orbit damping before showing the saved view.
+    viewer.restoreCameraView(viewer.getCameraView(), true);
+    const current = { time: viewer.getFrameState()!.time, view: viewer.getCameraView() };
 
     function describe({ time, view }: Pose) {
       const phase = [...motion.phases].reverse().find(p => p.t <= time + 1e-4);
@@ -73,6 +76,7 @@ export function mountBookmarks(
 
     let raw: string | null = null;
     let items: Bookmark[] = [];
+    let unavailable: Bookmark[] = [];
     let editing: Bookmark | undefined;
     function edit(item?: Bookmark) {
       editing = item;
@@ -88,7 +92,8 @@ export function mountBookmarks(
           status.textContent = "Bookmarks changed in another tab. Reopen to refresh.";
           return;
         }
-        if (next.length) localStorage.setItem(key, JSON.stringify(next));
+        const all = next.concat(unavailable);
+        if (all.length) localStorage.setItem(key, JSON.stringify(all));
         else localStorage.removeItem(key);
       } catch {
         status.textContent = "Could not save changes. Check browser storage and try again.";
@@ -107,14 +112,16 @@ export function mountBookmarks(
     document.getElementById("cancel-bookmark-edit")!.onclick = () => { edit(); note.focus(); };
     document.getElementById("remove-bookmark")!.onclick = () => write(items.filter(b => b !== editing), "Bookmark removed");
 
-    back.hidden = !original;
+    back.hidden = !visit;
     back.onclick = () => {
-      if (!original) return;
+      if (!visit) return;
+      const { original } = visit;
       restorePose(viewer, original);
       viewer.setLoopRange(original.loop);
       resume = original.playing;
-      original = null;
+      visit = null;
       dialog.close();
+      toast("Original view restored");
     };
 
     status.textContent = "";
@@ -123,7 +130,11 @@ export function mountBookmarks(
     save.disabled = note.disabled = false;
     try {
       raw = localStorage.getItem(key);
-      items = readBookmarks(raw, motion.duration_s);
+      // A later revision can shorten a clip. Keep its out-of-range notes intact.
+      const saved = readBookmarks(raw, Number.MAX_VALUE);
+      items = saved.filter(b => b.time <= motion.duration_s);
+      unavailable = saved.filter(b => b.time > motion.duration_s);
+      if (unavailable.length) status.textContent = "Some saved poses are past the end of this clip and are hidden.";
     } catch {
       save.disabled = note.disabled = true;
       reset.hidden = raw === null;
@@ -135,6 +146,7 @@ export function mountBookmarks(
     for (const item of items) {
       const row = document.createElement("li");
       const jump = document.createElement("button");
+      jump.type = "button";
       jump.className = "btn";
       jump.textContent = "Go to " + describe(item);
       if (item.note) {
@@ -143,13 +155,19 @@ export function mountBookmarks(
         jump.append(text);
       }
       jump.onclick = () => {
-        original ??= { ...current, playing: resume, loop: viewer.getLoopRange() };
+        // Consecutive jumps share an origin. A new playback position starts a new visit.
+        const loop = viewer.getLoopRange();
+        const original = visit && !resume && !loop && current.time === visit.last.time &&
+          sameCamera(current.view, visit.last.view)
+          ? visit.original : { ...current, playing: resume, loop };
         resume = false;
         restorePose(viewer, item);
+        visit = { original, last: item };
         dialog.close();
         toast("Pose restored. Open Bookmarks to return to the original view.");
       };
       const change = document.createElement("button");
+      change.type = "button";
       change.className = "btn";
       change.textContent = "Edit";
       change.setAttribute("aria-label", "Edit bookmark at " + describe(item));
@@ -168,7 +186,7 @@ export function mountBookmarks(
   return {
     button,
     loaded(motion: MotionEntry) {
-      original = null;
+      visit = null;
       button.hidden = motion.id !== "pull-up" && motion.id !== "scapular-pull-up";
     },
   };

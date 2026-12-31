@@ -71,6 +71,8 @@ test("a local bookmark survives reload without becoming a review or part of a co
   await page.goto(url + "&t=1.4&view=back");
   await open.click();
   await page.locator("#bookmark-note").fill(note);
+  await page.mouse.click(2, 2);
+  assert.ok(await page.locator("#bookmarks").isVisible());
   await page.locator("#save-bookmark").click();
   await page.goto(url + "&t=3&view=front");
   await open.click();
@@ -82,4 +84,25 @@ test("a local bookmark survives reload without becoming a review or part of a co
   await page.locator("#return-to-pose").click();
   await page.locator("#btn-copy-link").click();
   assert.equal(await page.evaluate(() => window.copied), url + "&t=3&view=front");
+
+  // Open during the preset transition, then jump again after a manual seek.
+  await page.evaluate(() => {
+    document.querySelector('[data-preset="back"]').click();
+    document.querySelector('#btn-bookmarks').click();
+  });
+  await page.locator("#save-bookmark").click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("anatomy-rig.poses.v1.pull-up")));
+  assert.deepEqual(saved[0].view, saved[1].view);
+  const jump = () => page.locator("#bookmark-list button").filter({ hasText: note }).click();
+  await open.click();
+  await jump();
+  await page.locator("#scrubber").evaluate(el => {
+    el.value = "2.2";
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await open.click();
+  await jump();
+  await open.click();
+  await page.locator("#return-to-pose").click();
+  assert.equal(await page.locator("#scrubber").inputValue(), "2.2");
 });
