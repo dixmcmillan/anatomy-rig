@@ -1,0 +1,362 @@
+{
+  "id": "wall-ball-slider-hinge",
+  "name": "Wall Ball Slider Hinge with Dowel Support",
+  "description": "Stand with the right side toward a wall and a small ball between the wall and the outer thigh just above the knee. Steady yourself with a dowel in the left hand. Slide the left foot back as the hips fold, then stand on the right leg and draw the slider in.",
+  "fps": 30,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_R"],
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [-0.406, 0, 0],
+      "size_m": [1.4, 0.05, 1.6],
+      "yaw_deg": 90
+    },
+    {
+      "id": "ball",
+      "kind": "stability_ball",
+      "position_m": [-0.285, -0.045, 0.439],
+      "size_m": [0.192, 0.192, 0.192]
+    },
+    {
+      "id": "dowel",
+      "kind": "pole",
+      "position_m": [0.44, -0.4, 0],
+      "size_m": [0.028, 0.028, 1.36]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "dowel",
+      "contact": "grip",
+      "offset_m": [0, 0, 1.18]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "slider",
+      "attach": "foot_L"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["wall", "stability_ball", "slider", "pole"],
+  "focus": ["hip", "posterior_chain", "core"],
+  "difficulty": "intermediate",
+  "tags": ["hip-hinge", "supported", "slider"],
+  "recommended_views": ["front", "side_left", "three_quarter"],
+  "muscles": {
+    "primary": ["gluteus_maximus_R", "hamstrings_R"],
+    "secondary": ["gluteus_medius_R", "abdominals"]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Place the ball just above the right knee. Rest the left forefoot on a slider and hold the dowel in the left hand.",
+    "watch_for": ["The ball stays in place with light pressure.", "The right knee tracks over the foot while the left foot slides straight back."]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Slide back",
+      "cue": "Send the hips back. Keep light pressure on the ball.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_R": 15,
+        "knee_flexion_R": 13,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 4,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 17.8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 46,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": 8,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.625,
+      "label": "Slide back",
+      "cue": "Send the hips back. Keep light pressure on the ball.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 12.84375,
+        "hip_flexion_R": 24.6875,
+        "knee_flexion_R": 17.84375,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 6.65625,
+        "knee_flexion_L": 17.46875,
+        "ankle_dorsiflexion_L": 19.7091796875,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 50.0625,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": 4.875,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": -2.1875
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.25,
+      "label": "Slide back",
+      "cue": "Send the hips back. Keep light pressure on the ball.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 23.5,
+        "hip_flexion_R": 46,
+        "knee_flexion_R": 28.5,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 12.5,
+        "knee_flexion_L": 18.5,
+        "ankle_dorsiflexion_L": 25.8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 59,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": -2,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": -7
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 1.875,
+      "label": "Slide back",
+      "cue": "Send the hips back. Keep light pressure on the ball.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 34.15625,
+        "hip_flexion_R": 67.3125,
+        "knee_flexion_R": 39.15625,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 18.34375,
+        "knee_flexion_L": 19.53125,
+        "ankle_dorsiflexion_L": 34.4904296875,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 67.9375,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": -8.875,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": -11.8125
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Pause",
+      "cue": "Keep the knee steady.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 39,
+        "hip_flexion_R": 77,
+        "knee_flexion_R": 44,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 21,
+        "knee_flexion_L": 20,
+        "ankle_dorsiflexion_L": 39.3,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 72,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": -12,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": -14
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Stand",
+      "cue": "Drive through the right foot. Let the slider come forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 39,
+        "hip_flexion_R": 77,
+        "knee_flexion_R": 44,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 21,
+        "knee_flexion_L": 20,
+        "ankle_dorsiflexion_L": 39.3,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 72,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": -12,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": -14
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.125,
+      "label": "Stand",
+      "cue": "Drive through the right foot. Let the slider come forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 34.15625,
+        "hip_flexion_R": 67.3125,
+        "knee_flexion_R": 39.15625,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 18.34375,
+        "knee_flexion_L": 19.53125,
+        "ankle_dorsiflexion_L": 34.4904296875,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 67.9375,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": -8.875,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": -11.8125
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 4.75,
+      "label": "Stand",
+      "cue": "Drive through the right foot. Let the slider come forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 23.5,
+        "hip_flexion_R": 46,
+        "knee_flexion_R": 28.5,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 12.5,
+        "knee_flexion_L": 18.5,
+        "ankle_dorsiflexion_L": 25.8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 59,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": -2,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": -7
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.375,
+      "label": "Stand",
+      "cue": "Drive through the right foot. Let the slider come forward.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 12.84375,
+        "hip_flexion_R": 24.6875,
+        "knee_flexion_R": 17.84375,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 6.65625,
+        "knee_flexion_L": 17.46875,
+        "ankle_dorsiflexion_L": 19.7091796875,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 50.0625,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": 4.875,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": -2.1875
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Slide back",
+      "cue": "Send the hips back. Keep light pressure on the ball.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 8,
+        "hip_flexion_R": 15,
+        "knee_flexion_R": 13,
+        "ankle_dorsiflexion_R": 6,
+        "hip_abduction_R": 5,
+        "hip_abduction_L": 5,
+        "hip_flexion_L": 4,
+        "knee_flexion_L": 17,
+        "ankle_dorsiflexion_L": 17.8,
+        "tibial_external_rotation_L": 0,
+        "shoulder_flexion_L": 46,
+        "shoulder_abduction_L": 16,
+        "elbow_flexion_L": 45,
+        "hand_grip_L": 75,
+        "shoulder_flexion_R": 8,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 14,
+        "neck_flexion": 0
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["gluteus_medius_R", "abdominals"]
+      }
+    }
+  ]
+}
