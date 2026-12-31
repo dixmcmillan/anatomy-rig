@@ -41,8 +41,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Shift slightly over the front left thigh and stay there.",
+      "label": "Lift left ankle",
+      "cue": "Turn the front thigh outward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -69,17 +69,18 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "gluteus_maximus_L"
         ],
         "secondary": [
+          "hamstrings_L",
           "abdominals"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Lift off",
-      "cue": "Rotate the thigh outward to peel the left ankle up.",
+      "label": "Hold",
+      "cue": "Knee low, hips steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -116,8 +117,8 @@
     },
     {
       "t": 3.0,
-      "label": "Hold",
-      "cue": "Hold the ankle clear without rocking onto the right hip.",
+      "label": "Lower",
+      "cue": "Lower the ankle slowly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -154,8 +155,8 @@
     },
     {
       "t": 5.0,
-      "label": "Lower",
-      "cue": "Place the outside edge of the foot down softly.",
+      "label": "Lift left ankle",
+      "cue": "Turn the front thigh outward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -182,9 +183,10 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "gluteus_maximus_L"
         ],
         "secondary": [
+          "hamstrings_L",
           "abdominals"
         ]
       }

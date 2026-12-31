@@ -42,8 +42,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Brace the elbow",
-      "cue": "Kneel with the right elbow on the support and hold the stick.",
+      "label": "Hinge forward",
+      "cue": "Lower chest, right elbow low.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 45,
@@ -69,35 +69,8 @@
     },
     {
       "t": 1.4,
-      "label": "Sink",
-      "cue": "Hinge from the hips and lower the chest toward the floor.",
-      "easing": "smooth",
-      "dofs": {
-        "pelvis_anterior_tilt": 49,
-        "hip_flexion_L": 56,
-        "hip_flexion_R": 56,
-        "knee_flexion_L": 128,
-        "knee_flexion_R": 128,
-        "ankle_dorsiflexion_L": -39,
-        "ankle_dorsiflexion_R": -39,
-        "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
-        "shoulder_abduction_L": 4,
-        "shoulder_abduction_R": 76,
-        "elbow_flexion_L": 8,
-        "elbow_flexion_R": 91,
-        "shoulder_external_rotation_R": 81,
-        "hand_grip_R": 75
-      },
-      "active_muscles": {
-        "primary": ["deltoid_R"],
-        "secondary": ["pectoralis_R", "trapezius_upper_L", "trapezius_upper_R"]
-      }
-    },
-    {
-      "t": 3.4,
       "label": "PAILs",
-      "cue": "Press forward into the stick without moving the hand.",
+      "cue": "Press forward into the stick without moving it.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 49,
@@ -122,9 +95,36 @@
       }
     },
     {
-      "t": 5.4,
+      "t": 3.4,
       "label": "RAILs",
-      "cue": "Try to pull the hand back through external rotation.",
+      "cue": "Try pulling the right hand back.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 49,
+        "hip_flexion_L": 56,
+        "hip_flexion_R": 56,
+        "knee_flexion_L": 128,
+        "knee_flexion_R": 128,
+        "ankle_dorsiflexion_L": -39,
+        "ankle_dorsiflexion_R": -39,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 76,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 91,
+        "shoulder_external_rotation_R": 81,
+        "hand_grip_R": 75
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R"],
+        "secondary": ["trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Release",
+      "cue": "Ease off and raise your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 49,
@@ -145,13 +145,13 @@
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
-        "secondary": ["trapezius_upper_R"]
+        "secondary": ["pectoralis_R", "trapezius_upper_L", "trapezius_upper_R"]
       }
     },
     {
       "t": 7.1,
-      "label": "Reset",
-      "cue": "Reduce the effort and bring the chest upright.",
+      "label": "Hinge forward",
+      "cue": "Lower chest, right elbow low.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 45,

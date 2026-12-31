@@ -84,8 +84,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Sit on the bench with the right heel forward on the box.",
+      "label": "Straighten and hinge",
+      "cue": "Straighten the right knee and hinge forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -114,8 +114,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Lengthen the knee and hinge toward the thigh.",
+      "label": "Hold",
+      "cue": "Rest the right heel on the box.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 99,
@@ -147,7 +147,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Try to drag the heel back without sliding it.",
+      "cue": "Gently try pulling the heel back without sliding.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 99,
@@ -179,7 +179,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Tighten the front thigh as if lifting the heel off the box.",
+      "cue": "Tighten your thigh as if lifting the heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 99,
@@ -242,8 +242,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Sit on the bench with the right heel forward on the box.",
+      "label": "Straighten and hinge",
+      "cue": "Straighten the right knee and hinge forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

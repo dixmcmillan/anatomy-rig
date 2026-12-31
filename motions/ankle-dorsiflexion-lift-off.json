@@ -84,8 +84,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Rest the forefoot on the block with the heel below it.",
+      "label": "Lift right forefoot",
+      "cue": "Peel away from the block.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -105,17 +105,17 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "tibialis_anterior_R"
         ],
         "secondary": [
-          "quadriceps_R"
+          "foot_intrinsics_R"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Lift off",
-      "cue": "Draw the whole forefoot upward with the toes relaxed.",
+      "label": "Hold",
+      "cue": "Heel still, toes relaxed.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -144,8 +144,8 @@
     },
     {
       "t": 3.0,
-      "label": "Hold",
-      "cue": "Keep the heel and knee still as the foot clears the support.",
+      "label": "Lower",
+      "cue": "Lower toward the block without moving the heel.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -174,8 +174,8 @@
     },
     {
       "t": 5.0,
-      "label": "Lower",
-      "cue": "Set the ball of the foot back on the block.",
+      "label": "Lift right forefoot",
+      "cue": "Peel away from the block.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -195,10 +195,10 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "tibialis_anterior_R"
         ],
         "secondary": [
-          "quadriceps_R"
+          "foot_intrinsics_R"
         ]
       }
     }

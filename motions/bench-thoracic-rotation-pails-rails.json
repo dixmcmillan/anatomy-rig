@@ -41,8 +41,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Sit sideways and turn right with the rear hand braced on the bench.",
+      "label": "PAILs",
+      "cue": "Brace right hand. Try turning toward center.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -72,8 +72,8 @@
     },
     {
       "t": 2,
-      "label": "PAILs",
-      "cue": "Try to rotate the sternum back toward center against the bracing hand.",
+      "label": "RAILs",
+      "cue": "Turn farther right toward your bracing hand.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -103,8 +103,8 @@
     },
     {
       "t": 4.5,
-      "label": "RAILs",
-      "cue": "Reverse the effort and actively turn farther toward the rear hand.",
+      "label": "Release",
+      "cue": "Ease back to the starting twist.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -134,8 +134,8 @@
     },
     {
       "t": 6.3,
-      "label": "Reset",
-      "cue": "Ease the effort and return to the starting rotation.",
+      "label": "PAILs",
+      "cue": "Brace right hand. Try turning toward center.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

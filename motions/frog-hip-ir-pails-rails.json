@@ -47,8 +47,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Spread the knees and place the feet wider than the knees.",
+      "label": "Rock back",
+      "cue": "Shift your hips back with knees wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -83,8 +83,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Shift the hips back a little with both insteps heavy.",
+      "label": "Hold",
+      "cue": "Keep your knees still, feet wider apart.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 82,
@@ -121,7 +121,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Try to drag the ankles toward each other without moving the knees.",
+      "cue": "Gently try to drag both ankles together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 82,
@@ -159,7 +159,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Try to slide the feet apart while keeping the thighs still.",
+      "cue": "Ease off. Try to spread your feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 82,
@@ -196,7 +196,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Soften the hips and move the chest forward again.",
+      "cue": "Relax the hips and bring the chest forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 82,
@@ -232,8 +232,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Spread the knees and place the feet wider than the knees.",
+      "label": "Rock back",
+      "cue": "Shift your hips back with knees wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

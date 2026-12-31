@@ -41,8 +41,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set extension",
-      "cue": "Use the loop to raise the right big toe while keeping the ball of the foot down.",
+      "label": "PAILs",
+      "cue": "Press right big toe into loop.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 102,
@@ -62,14 +62,14 @@
         "toe_1_01_extension_R": 38
       },
       "active_muscles": {
-        "primary": ["tibialis_anterior_R"],
-        "secondary": ["foot_intrinsics_R"]
+        "primary": ["foot_intrinsics_R"],
+        "secondary": ["calves_R"]
       }
     },
     {
       "t": 1.6,
-      "label": "PAILs",
-      "cue": "Press the toe pad down into the loop without lowering it.",
+      "label": "RAILs",
+      "cue": "Lift the big toe, keeping smaller toes quiet.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 102,
@@ -90,14 +90,14 @@
         "toe_1_02_extension_R": -5
       },
       "active_muscles": {
-        "primary": ["foot_intrinsics_R"],
-        "secondary": ["calves_R"]
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["foot_intrinsics_R"]
       }
     },
     {
       "t": 3.8,
-      "label": "RAILs",
-      "cue": "Reverse the effort and lift the toe away from the loop.",
+      "label": "Hold",
+      "cue": "Keep the big toe high.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 102,
@@ -124,8 +124,8 @@
     },
     {
       "t": 5.1,
-      "label": "Hold the lift",
-      "cue": "Keep the smaller toes quiet as the big toe stays high.",
+      "label": "Lower",
+      "cue": "Let the loop support it again.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 102,
@@ -152,8 +152,8 @@
     },
     {
       "t": 6.6,
-      "label": "Reset",
-      "cue": "Let the loop take the weight again.",
+      "label": "PAILs",
+      "cue": "Press right big toe into loop.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 102,
@@ -173,8 +173,8 @@
         "toe_1_01_extension_R": 38
       },
       "active_muscles": {
-        "primary": ["tibialis_anterior_R"],
-        "secondary": ["foot_intrinsics_R"]
+        "primary": ["foot_intrinsics_R"],
+        "secondary": ["calves_R"]
       }
     }
   ]

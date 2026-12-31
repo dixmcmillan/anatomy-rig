@@ -84,8 +84,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Sit upright with the right hand at the temple. Keep the effort very light.",
+      "label": "Turn left",
+      "cue": "Turn slightly left with your chin level.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -116,8 +116,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Turn the nose slightly left with the chin level.",
+      "label": "Hold",
+      "cue": "Right fingertips at temple. Keep effort very light.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -150,7 +150,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Gently try to turn back toward the right hand.",
+      "cue": "Gently try turning toward your right hand.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -185,7 +185,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Soften the hand and lightly engage toward the left without pushing farther.",
+      "cue": "Soften your hand. Engage lightly left without moving.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -219,7 +219,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Relax and let the head return slowly to center.",
+      "cue": "Relax and return slowly to center.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -251,8 +251,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Sit upright with the right hand at the temple. Keep the effort very light.",
+      "label": "Turn left",
+      "cue": "Turn slightly left with your chin level.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

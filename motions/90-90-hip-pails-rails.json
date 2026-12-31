@@ -20,8 +20,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Upright 90/90 Base",
-      "cue": "Front left shin square across chest, trail right leg bent 90 degrees to the side, spine tall.",
+      "label": "Hinge forward",
+      "cue": "Hinge over the left shin.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -53,8 +53,8 @@
     },
     {
       "t": 1.6,
-      "label": "Passive End-Range Stretch",
-      "cue": "Hinge cleanly forward over the left shin with a flat back until deep lateral glute stretch is found.",
+      "label": "Stay forward",
+      "cue": "Back flat. Brace gently.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 32,
@@ -87,8 +87,8 @@
     },
     {
       "t": 3.0,
-      "label": "PAILs Effort (Press Shin Down)",
-      "cue": "Brace core and progressively drive the left knee and ankle downward into the floor like an immovable scale.",
+      "label": "PAILs",
+      "cue": "Gradually press left shin down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 32,
@@ -121,8 +121,8 @@
     },
     {
       "t": 4.4,
-      "label": "RAILs Effort (Pull Into Deeper Hinge)",
-      "cue": "Reverse immediately: try to pull your chest closer to your left knee and make the front shin feel weightless.",
+      "label": "RAILs (lighten the shin)",
+      "cue": "Try to hinge deeper.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 38,
@@ -155,8 +155,8 @@
     },
     {
       "t": 5.4,
-      "label": "Settle into New Range",
-      "cue": "Exhale slowly and absorb the newly earned hip external rotation end-range.",
+      "label": "Rise",
+      "cue": "Exhale and sit tall.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 38,
@@ -183,14 +183,14 @@
         "hand_fist_R": 45
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "abdominals"],
-        "secondary": ["gluteus_medius_L", "quadriceps_L"]
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["gluteus_medius_L"]
       }
     },
     {
       "t": 7.0,
-      "label": "Return Upright",
-      "cue": "Press back tall onto sit-bones cleanly before repeating.",
+      "label": "Hinge forward",
+      "cue": "Hinge over the left shin.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,

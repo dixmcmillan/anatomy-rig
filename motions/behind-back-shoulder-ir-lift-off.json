@@ -36,8 +36,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Rest the back of the right hand at the waist.",
+      "label": "Lift right hand",
+      "cue": "Rotate inward, away from your waist.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -52,17 +52,18 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "latissimus_R",
+          "deltoid_R"
         ],
         "secondary": [
-          "deltoid_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Lift off",
-      "cue": "Rotate inward and lift the hand behind you.",
+      "label": "Hold",
+      "cue": "Elbow bent, chest facing forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -87,8 +88,8 @@
     },
     {
       "t": 3.0,
-      "label": "Hold",
-      "cue": "Keep the elbow bent and the chest facing ahead.",
+      "label": "Lower",
+      "cue": "Bring the hand back toward your waist.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -113,8 +114,8 @@
     },
     {
       "t": 5.0,
-      "label": "Lower",
-      "cue": "Bring the hand back to the waist quietly.",
+      "label": "Lift right hand",
+      "cue": "Rotate inward, away from your waist.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -129,10 +130,11 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "latissimus_R",
+          "deltoid_R"
         ],
         "secondary": [
-          "deltoid_R"
+          "abdominals"
         ]
       }
     }

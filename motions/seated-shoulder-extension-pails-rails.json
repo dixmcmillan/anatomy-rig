@@ -28,8 +28,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Elevate",
-      "cue": "Sit in front of the bench with both arms reaching back onto it.",
+      "label": "PAILs",
+      "cue": "Press downward without shrugging.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 20,
@@ -50,14 +50,14 @@
         "forearm_pronation_R": 77
       },
       "active_muscles": {
-        "primary": ["deltoid_L", "deltoid_R"],
-        "secondary": ["triceps_L", "triceps_R", "pectoralis_L", "pectoralis_R"]
+        "primary": ["pectoralis_L", "pectoralis_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 1.5,
-      "label": "PAILs",
-      "cue": "Push the hands down without shrugging.",
+      "label": "RAILs",
+      "cue": "Raise both arms behind you.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 20,
@@ -80,14 +80,14 @@
         "clavicle_elevation_R": -4
       },
       "active_muscles": {
-        "primary": ["pectoralis_L", "pectoralis_R"],
-        "secondary": ["deltoid_L", "deltoid_R"]
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["triceps_L", "triceps_R"]
       }
     },
     {
       "t": 3.5,
-      "label": "RAILs",
-      "cue": "Lift the backs of the arms slightly clear of the support.",
+      "label": "Lower",
+      "cue": "Return both hands toward the bench.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 20,
@@ -118,8 +118,8 @@
     },
     {
       "t": 5.0,
-      "label": "Reset",
-      "cue": "Settle back onto the bench.",
+      "label": "PAILs",
+      "cue": "Press downward without shrugging.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 20,
@@ -140,8 +140,8 @@
         "forearm_pronation_R": 77
       },
       "active_muscles": {
-        "primary": ["deltoid_L", "deltoid_R"],
-        "secondary": ["triceps_L", "triceps_R", "pectoralis_L", "pectoralis_R"]
+        "primary": ["pectoralis_L", "pectoralis_R"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     }
   ]

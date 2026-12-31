@@ -65,8 +65,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Sit wide with the knees bent and hands inside the knees.",
+      "label": "Open the knees",
+      "cue": "Guide both knees apart with your hands.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -12,
@@ -98,8 +98,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Sit taller and guide the knees apart until the inner thighs lengthen.",
+      "label": "Hold",
+      "cue": "Hands inside the knees, heels still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -12,
@@ -133,7 +133,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Try to close the knees into the hands.",
+      "cue": "Gently press both knees into your hands.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -12,
@@ -167,7 +167,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Draw the knees away from the hands without sliding the heels.",
+      "cue": "Ease off. Try to spread your knees.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -12,
@@ -203,7 +203,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Let the thighs soften and ease the knees inward.",
+      "cue": "Relax and ease the knees inward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -12,
@@ -236,8 +236,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Sit wide with the knees bent and hands inside the knees.",
+      "label": "Open the knees",
+      "cue": "Guide both knees apart with your hands.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -12,

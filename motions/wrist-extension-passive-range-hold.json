@@ -36,8 +36,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Support",
-      "cue": "Place the left hand under the right palm.",
+      "label": "Guide up",
+      "cue": "Lift right knuckles with left hand.",
       "easing": "smooth",
       "self_pins": [
         {
@@ -75,8 +75,8 @@
     },
     {
       "t": 1.5,
-      "label": "Guide",
-      "cue": "Lift the right knuckles with help from below.",
+      "label": "Withdraw",
+      "cue": "Move left hand away.",
       "easing": "smooth",
       "self_pins": [
         {
@@ -105,18 +105,17 @@
         "wrist_flexion_R": -54
       },
       "active_muscles": {
-        "primary": [
-          "forearm_flexors_L"
-        ],
+        "primary": [],
         "secondary": [
-          "biceps_R"
+          "biceps_R",
+          "abdominals"
         ]
       }
     },
     {
       "t": 2.5,
-      "label": "Withdraw",
-      "cue": "Move the left hand away while the right wrist stays extended.",
+      "label": "Hold",
+      "cue": "Keep your knuckles high and fingers long.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -142,8 +141,8 @@
     },
     {
       "t": 4.5,
-      "label": "Hold",
-      "cue": "Keep the right elbow at the ribs and the fingers long.",
+      "label": "Lower",
+      "cue": "Slowly straighten the right wrist.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -169,8 +168,8 @@
     },
     {
       "t": 6.0,
-      "label": "Lower",
-      "cue": "Lower the hand slowly until the wrist is straight.",
+      "label": "Rejoin",
+      "cue": "Slide left hand underneath.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -186,17 +185,18 @@
         "hand_grip_R": 7
       },
       "active_muscles": {
-        "primary": [],
+        "primary": [
+          "forearm_flexors_L"
+        ],
         "secondary": [
-          "biceps_R",
-          "abdominals"
+          "biceps_R"
         ]
       }
     },
     {
       "t": 7.0,
-      "label": "Rejoin",
-      "cue": "Bring the supporting palm back under the hand.",
+      "label": "Guide up",
+      "cue": "Lift right knuckles with left hand.",
       "easing": "smooth",
       "self_pins": [
         {

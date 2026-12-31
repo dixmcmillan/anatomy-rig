@@ -100,8 +100,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Set both palms on the bench and kneel on a thin pad with the hips behind the knees.",
+      "label": "Lower the chest",
+      "cue": "Kneel on the pad. Lower between your arms.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 72,
@@ -134,8 +134,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Lower the chest between the upper arms while keeping the ribs in.",
+      "label": "Hold",
+      "cue": "Keep your ribs in, palms on the bench.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -169,7 +169,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Press the palms down into the bench.",
+      "cue": "Press both palms down lightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -204,7 +204,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Try to lift both hands while the chest stays low.",
+      "cue": "Stay low. Try lifting both hands.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -239,7 +239,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Rest the palms and bring the chest back up.",
+      "cue": "Rest your palms and raise your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -272,8 +272,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Set both palms on the bench and kneel on a thin pad with the hips behind the knees.",
+      "label": "Lower the chest",
+      "cue": "Kneel on the pad. Lower between your arms.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 72,

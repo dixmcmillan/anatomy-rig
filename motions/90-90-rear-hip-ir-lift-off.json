@@ -41,8 +41,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Set the right knee out to the side with the foot behind you.",
+      "label": "Lift right foot",
+      "cue": "Turn the rear thigh inward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -67,18 +67,18 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "gluteus_medius_R"
         ],
         "secondary": [
-          "obliques_L",
-          "obliques_R"
+          "abdominals",
+          "hamstrings_R"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Lift off",
-      "cue": "Turn the right thigh inward to raise the foot.",
+      "label": "Hold",
+      "cue": "Knee low, shoulders level.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -113,8 +113,8 @@
     },
     {
       "t": 3.0,
-      "label": "Hold",
-      "cue": "Keep the knee close to the floor and both shoulders level.",
+      "label": "Lower",
+      "cue": "Lower the right foot slowly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -149,8 +149,8 @@
     },
     {
       "t": 5.0,
-      "label": "Lower",
-      "cue": "Return the right ankle slowly to the mat.",
+      "label": "Lift right foot",
+      "cue": "Turn the rear thigh inward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 8,
@@ -175,11 +175,11 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "gluteus_medius_R"
         ],
         "secondary": [
-          "obliques_L",
-          "obliques_R"
+          "abdominals",
+          "hamstrings_R"
         ]
       }
     }

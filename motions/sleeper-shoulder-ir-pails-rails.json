@@ -67,8 +67,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Lie on the right side with the head supported and place the left palm near the right wrist.",
+      "label": "Guide toward feet",
+      "cue": "Guide the right forearm toward your feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 86,
@@ -98,8 +98,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Guide the forearm toward the mat with the shoulder staying back.",
+      "label": "Hold",
+      "cue": "Head supported, left palm near the right wrist.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 86,
@@ -130,7 +130,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Press the right wrist back toward upright into the left palm.",
+      "cue": "Press gently toward upright against your left hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 86,
@@ -161,7 +161,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Try to turn the forearm farther toward the feet as the guiding hand softens.",
+      "cue": "Lighten contact. Try turning toward your feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 86,
@@ -193,7 +193,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Release the pressure and guide the forearm upright.",
+      "cue": "Ease off and guide the forearm back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 86,
@@ -223,8 +223,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Lie on the right side with the head supported and place the left palm near the right wrist.",
+      "label": "Guide toward feet",
+      "cue": "Guide the right forearm toward your feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 86,

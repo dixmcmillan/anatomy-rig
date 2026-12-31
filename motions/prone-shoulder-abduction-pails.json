@@ -27,8 +27,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set the arm",
-      "cue": "Rest the upper arm out to the right with a right angle at the elbow.",
+      "label": "Build pressure",
+      "cue": "Press right arm down toward your waist.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -53,46 +53,13 @@
       },
       "active_muscles": {
         "primary": ["pectoralis_R"],
-        "secondary": ["deltoid_R", "serratus_R"]
-      }
-    },
-    {
-      "t": 1.8,
-      "label": "Build pressure",
-      "cue": "Press the arm down as if to draw the elbow toward the waist.",
-      "easing": "smooth",
-      "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
-        "shoulder_abduction_L": 9,
-        "shoulder_abduction_R": 87,
-        "elbow_flexion_L": 5,
-        "elbow_flexion_R": 85,
-        "forearm_pronation_L": 70,
-        "forearm_pronation_R": -6,
-        "shoulder_flexion_L": -12,
-        "shoulder_flexion_R": -16.5,
-        "shoulder_external_rotation_L": 12,
-        "shoulder_external_rotation_R": 80,
-        "clavicle_protraction_R": 4,
-        "scapula_protraction_R": 3,
-        "wrist_flexion_R": -18,
-        "thumb_cmc_flexion_R": -25,
-        "wrist_radial_deviation_R": 12
-      },
-      "active_muscles": {
-        "primary": ["pectoralis_R"],
         "secondary": ["latissimus_R"]
       }
     },
     {
-      "t": 4.0,
+      "t": 1.8,
       "label": "Sustain",
-      "cue": "Maintain the effort without twisting the ribs.",
+      "cue": "Keep pressing the pad without twisting your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -123,9 +90,42 @@
       }
     },
     {
+      "t": 4.0,
+      "label": "Release",
+      "cue": "Ease the pressure on the pad gradually.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "neck_flexion": 4,
+        "knee_flexion_L": 5,
+        "knee_flexion_R": 5,
+        "ankle_dorsiflexion_L": -44,
+        "ankle_dorsiflexion_R": -44,
+        "shoulder_abduction_L": 9,
+        "shoulder_abduction_R": 87,
+        "elbow_flexion_L": 5,
+        "elbow_flexion_R": 85,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": -6,
+        "shoulder_flexion_L": -12,
+        "shoulder_flexion_R": -16.5,
+        "shoulder_external_rotation_L": 12,
+        "shoulder_external_rotation_R": 80,
+        "clavicle_protraction_R": 4,
+        "scapula_protraction_R": 3,
+        "wrist_flexion_R": -18,
+        "thumb_cmc_flexion_R": -25,
+        "wrist_radial_deviation_R": 12
+      },
+      "active_muscles": {
+        "primary": ["pectoralis_R"],
+        "secondary": ["deltoid_R", "serratus_R"]
+      }
+    },
+    {
       "t": 5.8,
-      "label": "Reset",
-      "cue": "Fade the effort gradually.",
+      "label": "Build pressure",
+      "cue": "Press right arm down toward your waist.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -150,7 +150,7 @@
       },
       "active_muscles": {
         "primary": ["pectoralis_R"],
-        "secondary": ["deltoid_R", "serratus_R"]
+        "secondary": ["latissimus_R"]
       }
     }
   ]

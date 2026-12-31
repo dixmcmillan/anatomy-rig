@@ -51,8 +51,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Keep the shoulder blades slightly raised and grip the outside of the bent thigh.",
+      "label": "Draw closer",
+      "cue": "Draw the bent right knee toward your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -85,8 +85,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Draw the knee toward the ribs while the pelvis stays heavy.",
+      "label": "Hold",
+      "cue": "Support the outer thigh. Keep your pelvis heavy.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -120,7 +120,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Try to push the knee away from the chest against the supporting palm.",
+      "cue": "Gently press the thigh away into your hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -155,7 +155,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Draw the thigh toward the chest under its own power.",
+      "cue": "Ease off. Try drawing the thigh closer.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -189,7 +189,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Let the arm take the weight and guide the leg back.",
+      "cue": "Support the thigh and guide it back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -222,8 +222,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Keep the shoulder blades slightly raised and grip the outside of the bent thigh.",
+      "label": "Draw closer",
+      "cue": "Draw the bent right knee toward your ribs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

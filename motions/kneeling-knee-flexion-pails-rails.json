@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Kneel with the shins parallel and arms reaching forward.",
+      "label": "Sit back",
+      "cue": "Reach forward and sit toward your heels.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -77,8 +77,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Sit back until the front of the thighs lengthens.",
+      "label": "Hold",
+      "cue": "Keep the shins parallel and arms forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -116,7 +116,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Push the shins down as if rising into tall kneeling.",
+      "cue": "Press shins down lightly as if rising.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -155,7 +155,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Try to pull the heels closer to the hips while keeping the feet down.",
+      "cue": "Feet down. Try drawing your heels closer.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -230,8 +230,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Kneel with the shins parallel and arms reaching forward.",
+      "label": "Sit back",
+      "cue": "Reach forward and sit toward your heels.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 14,

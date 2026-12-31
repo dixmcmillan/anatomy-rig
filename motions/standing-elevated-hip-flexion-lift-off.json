@@ -54,8 +54,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Rest the right sole on the box with the left leg tall.",
+      "label": "Lift right knee",
+      "cue": "Stay tall on your left leg.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -70,17 +70,18 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_L"
+          "quadriceps_R"
         ],
         "secondary": [
-          "foot_intrinsics_L"
+          "abdominals",
+          "gluteus_medius_L"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Lift off",
-      "cue": "Draw the right knee straight up.",
+      "label": "Hold",
+      "cue": "Foot level, torso upright.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -105,8 +106,8 @@
     },
     {
       "t": 3.0,
-      "label": "Hold",
-      "cue": "Keep the sole level and avoid leaning back.",
+      "label": "Lower",
+      "cue": "Lower the right foot toward the box.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -131,8 +132,8 @@
     },
     {
       "t": 5.0,
-      "label": "Lower",
-      "cue": "Set the whole foot down together.",
+      "label": "Lift right knee",
+      "cue": "Stay tall on your left leg.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -147,10 +148,11 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_L"
+          "quadriceps_R"
         ],
         "secondary": [
-          "foot_intrinsics_L"
+          "abdominals",
+          "gluteus_medius_L"
         ]
       }
     }

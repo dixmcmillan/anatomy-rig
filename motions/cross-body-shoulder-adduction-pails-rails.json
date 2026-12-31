@@ -48,8 +48,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Cup the right forearm near the elbow with the left hand.",
+      "label": "Reach across",
+      "cue": "Guide your right arm across your chest.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -73,8 +73,8 @@
     },
     {
       "t": 2,
-      "label": "Settle",
-      "cue": "Guide the upper arm across the chest until the back of the shoulder lengthens.",
+      "label": "Hold",
+      "cue": "Support the forearm with your left hand.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -101,7 +101,7 @@
     {
       "t": 4,
       "label": "PAILs",
-      "cue": "Build light pressure. Try to move the right arm outward against the left hand.",
+      "cue": "Press outward lightly against your left hand.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -128,7 +128,7 @@
     {
       "t": 6,
       "label": "RAILs",
-      "cue": "Ease off and reverse the effort. Draw the arm across the chest as the left hand yields.",
+      "cue": "Soften your grip. Try drawing farther across.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -155,7 +155,7 @@
     {
       "t": 8,
       "label": "Release",
-      "cue": "Soften the grip and guide the arm away from the chest.",
+      "cue": "Guide the arm away from your chest.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -181,8 +181,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Cup the right forearm near the elbow with the left hand.",
+      "label": "Reach across",
+      "cue": "Guide your right arm across your chest.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
