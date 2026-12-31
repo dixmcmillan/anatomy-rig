@@ -13,6 +13,21 @@ Pause the shoulder CAR at **5.6 seconds** and open **Shoulder anatomy**. The vie
 
 The controls work in View, Learn and Studio. The cutaway is local to the viewer. Saved motion files, shared links and exported GLBs do not store this display setting.
 
+## Follow the lat in Learn
+
+Open **Learn → Steps → 2 → Explore latissimus dorsi** in either pull-up. Choose **Right lat** or **Left lat** to isolate that side of the figure in gold. Trace the broad fan on the back to its narrow end on the same upper arm. **Replay step** runs the current interval once. **Hide** restores the previous camera at the current time. **Return** or Escape restores the pose, camera, play or pause state and phase loop from before Learn.
+
+- In [Pull-up](../motions/pull-up.json), replay **Pull** from 0.6 to 1.8 s. The upper arm sweeps down toward the trunk while the hands stay on the bar.
+- In [Scapular pull-up](../motions/scapular-pull-up.json), replay **Draw down** from 0.5 to 1.83 s. The torso rises a little with both arms still overhead. Use this as a comparison with the larger arm movement in Pull-up.
+
+The link below the explanation opens the other movement in a new tab, paused at the start of that step from Back. The text and replay work without a close-up. Close manual anatomy or motion guides to use the side buttons. A Learn guide and the lat close-up replace each other.
+
+### What the illustration represents
+
+The broad attachment includes the lower thoracic spine, thoracolumbar fascia, iliac crest and lower ribs. The tendon attaches to the floor of the intertubercular groove of the humerus. The lat can bring the upper arm toward the body (adduction), move it back (extension) and turn it inward (medial rotation). See Jeno and Varacallo, [Anatomy, Back, Latissimus Dorsi, “Structure and Function”](https://www.ncbi.nlm.nih.gov/books/NBK448120/), and the University of Hawaiʻi John A. Burns School of Medicine, [Superficial Back, “Structures to Identify”, Latissimus Dorsi](https://xrcore.jabsom.hawaii.edu/back/2-1-superficial-back.html).
+
+The gold surface shows simplified attachment regions. It does not resolve the groove or the path of the tendon. The clips illustrate how the arm moves relative to the trunk. The poses and surface highlights are authored cues and cannot tell us which muscles produced the movement or how active they were.
+
 ## Embedding
 
 Load a movement first. The first call loads a separate atlas chunk. Ship the generated chunks alongside the viewer entry point.

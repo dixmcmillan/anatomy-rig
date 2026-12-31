@@ -37,6 +37,7 @@ test("pull-up explanations follow the authored steps and select the figure's rig
   function lesson(id) {
     const motion = JSON.parse(readFileSync(new URL(`../../motions/${id}.json`, import.meta.url)));
     const steps = learnSteps({ ...motion, phases: motion.keyframes });
+    assert.deepEqual(steps.filter(step => step.detail?.lat).map(step => step.label), [id === "pull-up" ? "Pull" : "Draw down"]);
     const guide = motionGuideFor(id);
     const names = new Map([guide, ...guide.alternatives].map(point => [point.moving, point.path]));
     return steps.map(({ start, end, cues, detail }) => [start, end, cues.join(" "), names.get(detail?.landmark)]);
@@ -59,20 +60,27 @@ test("pull-up explanations follow the authored steps and select the figure's rig
 
 const clip = new URL("../public/assets/motions/pull-up.glb", import.meta.url);
 
-test("pull-up lessons restore the original loop on Escape and keep the visible pose for comments", {
+const needsPlayback = {
   skip: (!existsSync(clip) || !existsSync(chromium.executablePath())) && "requires make build and Playwright Chromium",
-}, async t => {
+};
+
+async function lessonPage(t) {
   const server = await createServer({ server: { host: "127.0.0.1", port: 0 }, logLevel: "error" });
   t.after(() => server.close());
   await server.listen();
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage();
-  await page.route("**/api/reviews", route => route.fulfill({ json: { comments: [], reviewed: [] } }));
+  await page.route("**/api/reviews**", route => route.fulfill({ json: { comments: [], reviewed: [] } }));
+  return { page, url: server.resolvedUrls.local[0] };
+}
+
+test("pull-up lessons restore the original loop on Escape and keep the visible pose for comments", needsPlayback, async t => {
+  const { page, url } = await lessonPage(t);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", { value: { writeText: url => { window.copied = url; } } });
   });
-  await page.goto(server.resolvedUrls.local[0] + "?motion=pull-up&t=1.4&view=front");
+  await page.goto(url + "?motion=pull-up&t=1.4&view=front");
   await page.waitForFunction(() => document.querySelector("#scrubber").value === "1.4");
   const loop = page.locator("#btn-loop-phase");
   await loop.click();
@@ -149,4 +157,39 @@ test("pull-up lessons restore the original loop on Escape and keep the visible p
   assert.equal(await share(), pose);
   assert.equal(await focus.getAttribute("aria-pressed"), "false");
   assert.equal(await page.locator("#guide-landmark").inputValue(), "inferior_angle_R");
+});
+
+test("the lat close-up switches sides, yields to the step guide and returns to the saved pose", needsPlayback, async t => {
+  const { page, url } = await lessonPage(t);
+  await page.goto(url + "?motion=pull-up&t=2.3&view=front");
+  const time = page.locator("#scrubber");
+  await page.waitForFunction(() => document.querySelector("#scrubber").value === "2.3");
+  await page.locator("#btn-learn").click();
+  await page.locator('[data-part="Step"]').click();
+  assert.equal(await page.locator("#learn-lat").count(), 0);
+  await page.locator("#learn-steps button").nth(1).click();
+  await page.waitForFunction(() => document.querySelector("#learn-replay").textContent === "Replay");
+  const lat = page.locator("#learn-lat");
+  assert.equal(await lat.count(), 1);
+  await lat.locator("summary").press("Enter");
+  const right = lat.getByRole("button", { name: "Right lat" });
+  const left = lat.getByRole("button", { name: "Left lat" });
+  await right.press("Space");
+  await lat.locator('[aria-pressed="true"]').waitFor();
+  assert.equal(await right.getAttribute("aria-pressed"), "true");
+  await left.press("Enter");
+  await page.waitForFunction(() => document.querySelector("#learn-lat [aria-pressed=true]")?.textContent === "Left lat");
+  assert.equal(await right.getAttribute("aria-pressed"), "false");
+  assert.equal(await time.inputValue(), "1.8");
+  await page.getByText("What to notice", { exact: true }).click();
+  await page.locator("#learn-guide").click();
+  assert.equal(await left.getAttribute("aria-pressed"), "false");
+  assert.ok(await page.locator(".learn-key").isVisible());
+  await left.click();
+  await lat.locator('[aria-pressed="true"]').waitFor();
+  assert.ok(await page.locator(".learn-key").isHidden());
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.querySelector("#camera-select").value === "front");
+  assert.equal(await time.inputValue(), "2.3");
+  assert.ok(await page.locator("#open-shoulder").isVisible());
 });
