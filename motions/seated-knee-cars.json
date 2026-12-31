@@ -68,8 +68,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Hang",
-      "cue": "Let the right lower leg hang free.",
+      "label": "Turn in",
+      "cue": "Right shin turns inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -89,17 +89,17 @@
       },
       "active_muscles": {
         "primary": [
-          "tibialis_anterior_R"
+          "hamstrings_R"
         ],
         "secondary": [
-          "abdominals"
+          "tibialis_anterior_R"
         ]
       }
     },
     {
       "t": 1,
-      "label": "Turn in",
-      "cue": "Aim the shin inward without moving the kneecap sideways.",
+      "label": "Reach",
+      "cue": "Straighten your knee.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -120,7 +120,7 @@
       },
       "active_muscles": {
         "primary": [
-          "hamstrings_R"
+          "quadriceps_R"
         ],
         "secondary": [
           "tibialis_anterior_R"
@@ -129,8 +129,8 @@
     },
     {
       "t": 2,
-      "label": "Reach",
-      "cue": "Lengthen the knee and unwind the shin near the top.",
+      "label": "Turn out",
+      "cue": "Bend and turn out.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -151,17 +151,17 @@
       },
       "active_muscles": {
         "primary": [
-          "quadriceps_R"
+          "hamstrings_R"
         ],
         "secondary": [
-          "tibialis_anterior_R"
+          "quadriceps_R"
         ]
       }
     },
     {
       "t": 3,
-      "label": "Turn out",
-      "cue": "Soften the knee and turn the shin outward.",
+      "label": "Fold",
+      "cue": "Draw your heel back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -185,14 +185,14 @@
           "hamstrings_R"
         ],
         "secondary": [
-          "quadriceps_R"
+          "tibialis_anterior_R"
         ]
       }
     },
     {
       "t": 4,
-      "label": "Fold",
-      "cue": "Bring the heel back under the bench edge.",
+      "label": "Reverse",
+      "cue": "Reach with toes out.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -213,7 +213,7 @@
       },
       "active_muscles": {
         "primary": [
-          "hamstrings_R"
+          "quadriceps_R"
         ],
         "secondary": [
           "tibialis_anterior_R"
@@ -222,8 +222,8 @@
     },
     {
       "t": 5,
-      "label": "Reverse turn out",
-      "cue": "Lead the reach with the shin turned out.",
+      "label": "Straighten",
+      "cue": "Unwind as you straighten.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -244,17 +244,17 @@
       },
       "active_muscles": {
         "primary": [
-          "hamstrings_R"
+          "quadriceps_R"
         ],
         "secondary": [
-          "quadriceps_R"
+          "tibialis_anterior_R"
         ]
       }
     },
     {
       "t": 6,
-      "label": "Reverse reach",
-      "cue": "Ease the rotation as the knee straightens.",
+      "label": "Fold inward",
+      "cue": "Bend and turn in.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -275,7 +275,7 @@
       },
       "active_muscles": {
         "primary": [
-          "quadriceps_R"
+          "hamstrings_R"
         ],
         "secondary": [
           "tibialis_anterior_R"
@@ -284,8 +284,8 @@
     },
     {
       "t": 7,
-      "label": "Reverse turn in",
-      "cue": "Fold with the shin turning inward.",
+      "label": "Center",
+      "cue": "Turn the shin forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -309,14 +309,14 @@
           "hamstrings_R"
         ],
         "secondary": [
-          "tibialis_anterior_R"
+          "quadriceps_R"
         ]
       }
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Let the foot hang straight ahead.",
+      "label": "Turn in",
+      "cue": "Right shin turns inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -336,10 +336,10 @@
       },
       "active_muscles": {
         "primary": [
-          "tibialis_anterior_R"
+          "hamstrings_R"
         ],
         "secondary": [
-          "abdominals"
+          "tibialis_anterior_R"
         ]
       }
     }

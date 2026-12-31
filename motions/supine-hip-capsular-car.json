@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set the axis",
-      "cue": "Lie on the back and raise the right thigh above the hip.",
+      "label": "Turn in",
+      "cue": "Swing your right foot out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -42,14 +42,14 @@
         "ankle_dorsiflexion_L": -34
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"]
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["abdominals"]
       }
     },
     {
       "t": 1.7,
-      "label": "Internal rotation",
-      "cue": "Arc the foot away from the midline without moving the knee.",
+      "label": "Turn out",
+      "cue": "Sweep your foot inward. Keep the knee still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -72,14 +72,14 @@
         "hip_external_rotation_R": -34
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R"],
-        "secondary": ["abdominals"]
+        "primary": ["gluteus_maximus_R"],
+        "secondary": ["gluteus_medius_R"]
       }
     },
     {
       "t": 4.7,
-      "label": "External rotation",
-      "cue": "Reverse and carry the foot across the midline while the pelvis stays still.",
+      "label": "Center",
+      "cue": "Bring your foot back in line.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -102,14 +102,14 @@
         "hip_external_rotation_R": 27
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["abdominals"]
       }
     },
     {
       "t": 6.3,
-      "label": "Reset",
-      "cue": "Return the shin to neutral.",
+      "label": "Turn in",
+      "cue": "Swing your right foot out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -131,8 +131,8 @@
         "ankle_dorsiflexion_L": -34
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "obliques_L", "obliques_R"]
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["abdominals"]
       }
     }
   ]

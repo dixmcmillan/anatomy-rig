@@ -44,8 +44,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Float",
-      "cue": "Press through both palms and the left shin. Float the bent right knee.",
+      "label": "Tuck",
+      "cue": "Draw your right knee forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -68,7 +68,7 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R"
+          "quadriceps_R"
         ],
         "secondary": [
           "abdominals"
@@ -77,8 +77,8 @@
     },
     {
       "t": 1.5,
-      "label": "Tuck",
-      "cue": "Draw the knee forward toward the right elbow.",
+      "label": "Open",
+      "cue": "Sweep the knee wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -102,17 +102,17 @@
       },
       "active_muscles": {
         "primary": [
-          "quadriceps_R"
+          "gluteus_medius_R"
         ],
         "secondary": [
-          "abdominals"
+          "gluteus_maximus_R"
         ]
       }
     },
     {
       "t": 3.0,
-      "label": "Open",
-      "cue": "Take the knee out wide while the pelvis stays square.",
+      "label": "Turn in",
+      "cue": "Roll inward, lifting the heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -139,14 +139,14 @@
           "gluteus_medius_R"
         ],
         "secondary": [
-          "gluteus_maximus_R"
+          "hamstrings_R"
         ]
       }
     },
     {
       "t": 4.5,
-      "label": "Turn",
-      "cue": "Roll the thigh inward as the heel sweeps up.",
+      "label": "Reach back",
+      "cue": "Drive the bent thigh back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -170,7 +170,7 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R"
+          "gluteus_maximus_R"
         ],
         "secondary": [
           "hamstrings_R"
@@ -179,8 +179,8 @@
     },
     {
       "t": 6.0,
-      "label": "Reach back",
-      "cue": "Bring the thigh behind the hip without arching the back.",
+      "label": "Return",
+      "cue": "Fold the knee under you.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -203,17 +203,17 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_maximus_R"
+          "quadriceps_R"
         ],
         "secondary": [
-          "hamstrings_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 7.5,
-      "label": "Return",
-      "cue": "Fold the knee back below the hip.",
+      "label": "Reverse",
+      "cue": "Reach back first.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -236,17 +236,17 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "gluteus_maximus_R"
         ],
         "secondary": [
-          "gluteus_medius_R"
+          "hamstrings_R"
         ]
       }
     },
     {
       "t": 9.0,
-      "label": "Reverse reach back",
-      "cue": "Drive the thigh back first.",
+      "label": "Sweep out",
+      "cue": "Arc the bent leg wide.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -269,7 +269,7 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_maximus_R"
+          "gluteus_medius_R"
         ],
         "secondary": [
           "hamstrings_R"
@@ -278,8 +278,8 @@
     },
     {
       "t": 10.5,
-      "label": "Reverse turn",
-      "cue": "Carry the heel outward with the knee bent.",
+      "label": "Circle forward",
+      "cue": "Bring your knee around in front.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -306,14 +306,14 @@
           "gluteus_medius_R"
         ],
         "secondary": [
-          "hamstrings_R"
+          "gluteus_maximus_R"
         ]
       }
     },
     {
       "t": 12.0,
-      "label": "Reverse open",
-      "cue": "Open the knee to the side.",
+      "label": "Tuck",
+      "cue": "Draw closer to your right elbow.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -337,17 +337,17 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R"
+          "quadriceps_R"
         ],
         "secondary": [
-          "gluteus_maximus_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 13.5,
-      "label": "Reverse tuck",
-      "cue": "Guide the knee toward the right elbow.",
+      "label": "Return",
+      "cue": "Ease the knee back under you.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -371,17 +371,17 @@
       },
       "active_muscles": {
         "primary": [
-          "quadriceps_R"
+          "abdominals"
         ],
         "secondary": [
-          "abdominals"
+          "gluteus_medius_R"
         ]
       }
     },
     {
       "t": 15.0,
-      "label": "Reset",
-      "cue": "Reset on the left shin.",
+      "label": "Tuck",
+      "cue": "Draw your right knee forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -404,7 +404,7 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R"
+          "quadriceps_R"
         ],
         "secondary": [
           "abdominals"

@@ -41,7 +41,7 @@
     {
       "t": 0.0,
       "label": "Inward loop",
-      "cue": "Lift the forefoot toward the midline.",
+      "cue": "Lift up and in.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -73,7 +73,7 @@
     {
       "t": 0.5,
       "label": "Inward loop",
-      "cue": "Lift the forefoot toward the midline.",
+      "cue": "Lift up and in.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -105,7 +105,7 @@
     {
       "t": 1.0,
       "label": "Round the top",
-      "cue": "Turn the sole in as the forefoot starts down.",
+      "cue": "Roll the sole inward.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -137,7 +137,7 @@
     {
       "t": 1.5,
       "label": "Round the top",
-      "cue": "Turn the sole in as the forefoot starts down.",
+      "cue": "Roll the sole inward.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -169,7 +169,7 @@
     {
       "t": 2.0,
       "label": "Point",
-      "cue": "Point the foot and ease out of the inward turn.",
+      "cue": "Point your foot.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -201,7 +201,7 @@
     {
       "t": 2.5,
       "label": "Point",
-      "cue": "Point the foot and ease out of the inward turn.",
+      "cue": "Point your foot.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -233,7 +233,7 @@
     {
       "t": 3.0,
       "label": "Cross center",
-      "cue": "Lift back through center and keep the knee still.",
+      "cue": "Lift through center.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -265,7 +265,7 @@
     {
       "t": 3.5,
       "label": "Cross center",
-      "cue": "Lift back through center and keep the knee still.",
+      "cue": "Lift through center.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -297,7 +297,7 @@
     {
       "t": 4.0,
       "label": "Outward loop",
-      "cue": "Raise the forefoot toward the outside.",
+      "cue": "Lift up and out.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -329,7 +329,7 @@
     {
       "t": 4.5,
       "label": "Outward loop",
-      "cue": "Raise the forefoot toward the outside.",
+      "cue": "Lift up and out.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -361,7 +361,7 @@
     {
       "t": 5.0,
       "label": "Round the top",
-      "cue": "Turn the sole out as the forefoot starts down.",
+      "cue": "Roll the sole outward.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -393,7 +393,7 @@
     {
       "t": 5.5,
       "label": "Round the top",
-      "cue": "Turn the sole out as the forefoot starts down.",
+      "cue": "Roll the sole outward.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -425,7 +425,7 @@
     {
       "t": 6.0,
       "label": "Point",
-      "cue": "Point the foot and ease out of the outward turn.",
+      "cue": "Point your foot.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -457,7 +457,7 @@
     {
       "t": 6.5,
       "label": "Point",
-      "cue": "Point the foot and ease out of the outward turn.",
+      "cue": "Point your foot.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -489,7 +489,7 @@
     {
       "t": 7.0,
       "label": "Cross center",
-      "cue": "Return through the middle without moving the thigh.",
+      "cue": "Lift through center.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -521,7 +521,7 @@
     {
       "t": 7.5,
       "label": "Cross center",
-      "cue": "Return through the middle without moving the thigh.",
+      "cue": "Lift through center.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,
@@ -553,7 +553,7 @@
     {
       "t": 8,
       "label": "Inward loop",
-      "cue": "Lift the forefoot toward the midline.",
+      "cue": "Lift up and in.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 90,

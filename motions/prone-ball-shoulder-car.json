@@ -29,7 +29,7 @@
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Sweep your fist down and forward.",
+      "cue": "Sweep your right fist down and forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -68,7 +68,7 @@
     {
       "t": 1.167,
       "label": "Reach",
-      "cue": "Sweep your fist down and forward.",
+      "cue": "Sweep your right fist down and forward.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -107,7 +107,7 @@
     {
       "t": 2.133,
       "label": "Reach",
-      "cue": "Sweep your fist down and forward.",
+      "cue": "Sweep your right fist down and forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -233,7 +233,7 @@
     {
       "t": 4.6,
       "label": "Overhead",
-      "cue": "Reach long overhead.",
+      "cue": "Reach past your head.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -277,7 +277,7 @@
     {
       "t": 5.233,
       "label": "Overhead",
-      "cue": "Reach long overhead.",
+      "cue": "Reach past your head.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -321,7 +321,7 @@
     {
       "t": 5.767,
       "label": "Overhead",
-      "cue": "Reach long overhead.",
+      "cue": "Reach past your head.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -365,7 +365,7 @@
     {
       "t": 5.8,
       "label": "Overhead",
-      "cue": "Reach long overhead.",
+      "cue": "Reach past your head.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -408,8 +408,8 @@
     },
     {
       "t": 6.8,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep back",
+      "cue": "Arc wide and back. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -452,8 +452,8 @@
     },
     {
       "t": 7.467,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep back",
+      "cue": "Arc wide and back. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -496,8 +496,8 @@
     },
     {
       "t": 8.1,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep back",
+      "cue": "Arc wide and back. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -540,8 +540,8 @@
     },
     {
       "t": 8.667,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep back",
+      "cue": "Arc wide and back. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -584,8 +584,8 @@
     },
     {
       "t": 9.233,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep back",
+      "cue": "Arc wide and back. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -629,7 +629,7 @@
     {
       "t": 9.767,
       "label": "Reach back",
-      "cue": "Thumb down. Reach back.",
+      "cue": "Reach toward your hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -673,7 +673,7 @@
     {
       "t": 10.2,
       "label": "Reach back",
-      "cue": "Thumb down. Reach back.",
+      "cue": "Reach toward your hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -717,7 +717,7 @@
     {
       "t": 10.567,
       "label": "Reach back",
-      "cue": "Thumb down. Reach back.",
+      "cue": "Reach toward your hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -980,8 +980,8 @@
     },
     {
       "t": 13.433,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep forward",
+      "cue": "Arc wide and forward. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1024,8 +1024,8 @@
     },
     {
       "t": 14,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep forward",
+      "cue": "Arc wide and forward. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1068,8 +1068,8 @@
     },
     {
       "t": 14.567,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep forward",
+      "cue": "Arc wide and forward. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1112,8 +1112,8 @@
     },
     {
       "t": 15.2,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep forward",
+      "cue": "Arc wide and forward. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1156,8 +1156,8 @@
     },
     {
       "t": 15.867,
-      "label": "Open",
-      "cue": "Lift up and out. Keep your chest still.",
+      "label": "Sweep forward",
+      "cue": "Arc wide and forward. Keep your chest still.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1201,7 +1201,7 @@
     {
       "t": 16.867,
       "label": "Overhead",
-      "cue": "Reach long overhead.",
+      "cue": "Reach past your head.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1245,7 +1245,7 @@
     {
       "t": 16.9,
       "label": "Overhead",
-      "cue": "Reach long overhead.",
+      "cue": "Reach past your head.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1289,7 +1289,7 @@
     {
       "t": 17.433,
       "label": "Overhead",
-      "cue": "Reach long overhead.",
+      "cue": "Reach past your head.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1333,7 +1333,7 @@
     {
       "t": 18.067,
       "label": "Cross",
-      "cue": "Reach across in front.",
+      "cue": "Sweep down in front.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1377,7 +1377,7 @@
     {
       "t": 18.767,
       "label": "Cross",
-      "cue": "Reach across in front.",
+      "cue": "Sweep down in front.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1541,8 +1541,8 @@
     },
     {
       "t": 22.667,
-      "label": "Reach",
-      "cue": "Sweep your fist down and forward.",
+      "label": "Pause",
+      "cue": "Stay still.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 68,
@@ -1574,14 +1574,14 @@
         "upper_arm_twist_external_R": 0
       },
       "active_muscles": {
-        "primary": ["deltoid_R"],
-        "secondary": ["pectoralis_R", "serratus_R"]
+        "primary": [],
+        "secondary": []
       }
     },
     {
       "t": 23.367,
       "label": "Reach",
-      "cue": "Sweep your fist down and forward.",
+      "cue": "Sweep your right fist down and forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 68,

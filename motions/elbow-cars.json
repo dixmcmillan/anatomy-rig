@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Long arms",
-      "cue": "Keep the upper arms beside the ribs and the thumbs forward.",
+      "label": "Palms forward",
+      "cue": "Turn both palms forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -55,18 +55,19 @@
       },
       "active_muscles": {
         "primary": [
-          "triceps_L",
-          "triceps_R"
+          "biceps_L",
+          "biceps_R"
         ],
         "secondary": [
-          "abdominals"
+          "forearm_flexors_L",
+          "forearm_flexors_R"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Supinate",
-      "cue": "Turn the palms forward with the wrists long.",
+      "label": "Curl",
+      "cue": "Bend both elbows.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -93,8 +94,8 @@
     },
     {
       "t": 3.0,
-      "label": "Curl",
-      "cue": "Fold the elbows with the palms facing the shoulders.",
+      "label": "Turn away",
+      "cue": "Keep your elbows bent.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -121,8 +122,8 @@
     },
     {
       "t": 4.5,
-      "label": "Pronate",
-      "cue": "Keep the elbows bent as the palms turn away.",
+      "label": "Straighten",
+      "cue": "Lower with palms facing back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -149,8 +150,8 @@
     },
     {
       "t": 6.0,
-      "label": "Lengthen",
-      "cue": "Extend the elbows with the palms back.",
+      "label": "Reverse curl",
+      "cue": "Bend with palms facing away.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -166,8 +167,8 @@
       },
       "active_muscles": {
         "primary": [
-          "triceps_L",
-          "triceps_R"
+          "biceps_L",
+          "biceps_R"
         ],
         "secondary": [
           "forearm_flexors_L",
@@ -177,8 +178,8 @@
     },
     {
       "t": 7.5,
-      "label": "Reverse pronate",
-      "cue": "Bend with the palms facing away.",
+      "label": "Turn back",
+      "cue": "Turn palms toward your shoulders.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -194,19 +195,19 @@
       },
       "active_muscles": {
         "primary": [
-          "forearm_flexors_L",
-          "forearm_flexors_R"
-        ],
-        "secondary": [
           "biceps_L",
           "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
         ]
       }
     },
     {
       "t": 9.0,
-      "label": "Reverse curl",
-      "cue": "Turn the palms toward the upper arms.",
+      "label": "Straighten",
+      "cue": "Lower with palms facing forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -222,19 +223,19 @@
       },
       "active_muscles": {
         "primary": [
-          "biceps_L",
-          "biceps_R"
-        ],
-        "secondary": [
           "forearm_flexors_L",
           "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
         ]
       }
     },
     {
       "t": 10.5,
-      "label": "Reverse supinate",
-      "cue": "Straighten with the palms forward.",
+      "label": "Thumbs forward",
+      "cue": "Turn both thumbs forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -261,8 +262,8 @@
     },
     {
       "t": 12.0,
-      "label": "Reset",
-      "cue": "Return the thumbs to the front.",
+      "label": "Palms forward",
+      "cue": "Turn both palms forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -276,11 +277,12 @@
       },
       "active_muscles": {
         "primary": [
-          "triceps_L",
-          "triceps_R"
+          "biceps_L",
+          "biceps_R"
         ],
         "secondary": [
-          "abdominals"
+          "forearm_flexors_L",
+          "forearm_flexors_R"
         ]
       }
     }

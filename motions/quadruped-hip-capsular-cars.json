@@ -42,8 +42,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Suspend",
-      "cue": "Support the trunk on the palms and left shin. Bend the raised leg to a square corner.",
+      "label": "Turn in",
+      "cue": "Right heel swings out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -66,7 +66,7 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_maximus_R"
+          "gluteus_medius_R"
         ],
         "secondary": [
           "abdominals"
@@ -75,8 +75,8 @@
     },
     {
       "t": 1,
-      "label": "Internal rotation",
-      "cue": "Sweep the heel to the right without shifting the knee.",
+      "label": "Turn out",
+      "cue": "Sweep the heel inward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -100,17 +100,17 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R"
+          "gluteus_maximus_R"
         ],
         "secondary": [
-          "abdominals"
+          "hamstrings_R"
         ]
       }
     },
     {
       "t": 2,
-      "label": "External rotation",
-      "cue": "Bring the foot back across the line of the thigh.",
+      "label": "Turn in",
+      "cue": "Heel out again.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -134,17 +134,17 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_maximus_R"
+          "gluteus_medius_R"
         ],
         "secondary": [
-          "hamstrings_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 3,
-      "label": "Reverse internal rotation",
-      "cue": "Sweep the foot out again while the belt line stays level.",
+      "label": "Center",
+      "cue": "Bring the heel back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -168,17 +168,17 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R"
+          "gluteus_maximus_R"
         ],
         "secondary": [
-          "abdominals"
+          "hamstrings_R"
         ]
       }
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Center the heel over the thigh.",
+      "label": "Turn in",
+      "cue": "Right heel swings out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -201,7 +201,7 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_maximus_R"
+          "gluteus_medius_R"
         ],
         "secondary": [
           "abdominals"

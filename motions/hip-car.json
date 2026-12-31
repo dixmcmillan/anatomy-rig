@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Left-Leg Rooted Irradiation",
-      "cue": "Screw the left tripod foot into the ground, lock both fists out cleanly, and stabilize the pelvis.",
+      "label": "Lift right",
+      "cue": "Raise your right knee.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -32,14 +32,14 @@
         "hand_fist_R": 85
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "abdominals"],
-        "secondary": ["foot_intrinsics_L", "obliques_L", "obliques_R"]
+        "primary": ["quadriceps_R", "gluteus_medius_L"],
+        "secondary": ["abdominals", "gluteus_medius_R", "foot_intrinsics_L"]
       }
     },
     {
       "t": 1.0,
-      "label": "High Hip Flexion & ER",
-      "cue": "Pull the right knee high across midline into external rotation without rounding the lower back.",
+      "label": "Open",
+      "cue": "Sweep it wide.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -56,14 +56,14 @@
         "hand_fist_R": 85
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "gluteus_medius_L"],
-        "secondary": ["abdominals", "gluteus_medius_R", "foot_intrinsics_L"]
+        "primary": ["gluteus_medius_R", "gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "obliques_L", "obliques_R", "abdominals"]
       }
     },
     {
       "t": 1.9,
-      "label": "Open into Max Abduction",
-      "cue": "Open the knee wide toward your elbow while keeping both hip bones square forward.",
+      "label": "Turn in",
+      "cue": "Lift your heel.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -81,13 +81,13 @@
       },
       "active_muscles": {
         "primary": ["gluteus_medius_R", "gluteus_medius_L"],
-        "secondary": ["quadriceps_R", "obliques_L", "obliques_R", "abdominals"]
+        "secondary": ["hamstrings_R", "obliques_L", "obliques_R", "abdominals"]
       }
     },
     {
       "t": 2.8,
-      "label": "Internal Rotation Pivot",
-      "cue": "Keep thigh height lifted as the heel sweeps up higher than the knee into pure hip internal rotation.",
+      "label": "Thigh back",
+      "cue": "Sweep behind you.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -104,14 +104,14 @@
         "hand_fist_R": 85
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R", "gluteus_medius_L"],
-        "secondary": ["hamstrings_R", "obliques_L", "obliques_R", "abdominals"]
+        "primary": ["gluteus_maximus_R", "hamstrings_R", "gluteus_medius_L"],
+        "secondary": ["abdominals", "erector_spinae", "foot_intrinsics_L"]
       }
     },
     {
       "t": 3.7,
-      "label": "Sweep Behind into Extension",
-      "cue": "Draw the thigh back behind the pelvis using glute and hamstring without overarching the lumbar spine.",
+      "label": "Reverse",
+      "cue": "Circle wide and forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -128,14 +128,14 @@
         "hand_fist_R": 85
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_R", "hamstrings_R", "gluteus_medius_L"],
-        "secondary": ["abdominals", "erector_spinae", "foot_intrinsics_L"]
+        "primary": ["gluteus_medius_R", "quadriceps_R", "gluteus_medius_L"],
+        "secondary": ["abdominals", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 4.9,
-      "label": "Reverse Abduction & Flexion",
-      "cue": "Rewind cleanly back out into side-abduction and sweep the knee high forward.",
+      "label": "Lower",
+      "cue": "Lower your right foot gently.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -152,14 +152,14 @@
         "hand_fist_R": 85
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R", "quadriceps_R", "gluteus_medius_L"],
-        "secondary": ["abdominals", "obliques_L", "obliques_R"]
+        "primary": ["quadriceps_R", "gluteus_medius_L"],
+        "secondary": ["abdominals", "gluteus_medius_R", "foot_intrinsics_L"]
       }
     },
     {
       "t": 6.4,
-      "label": "Return to Irradiated Stance",
-      "cue": "Lower the right foot softly back to neutral standing posture.",
+      "label": "Lift right",
+      "cue": "Raise your right knee.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -171,8 +171,8 @@
         "hand_fist_R": 85
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "abdominals"],
-        "secondary": ["foot_intrinsics_L"]
+        "primary": ["quadriceps_R", "gluteus_medius_L"],
+        "secondary": ["abdominals", "gluteus_medius_R", "foot_intrinsics_L"]
       }
     }
   ]
