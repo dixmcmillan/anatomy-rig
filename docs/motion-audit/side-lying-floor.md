@@ -41,12 +41,12 @@ The hip now hangs a few millimetres more than it did with the bent trunk. That i
 
 In the isometric the knee block tilts at most 2.7°, both knees stay within 2 mm of it and the top knee does not move.
 
-The deepest hand or forearm contact in any of these clips is 4.9 mm, where the top hand rests on the thigh. With `--distal-trunk` the upper arm lies up to 11.2 mm into the side of the chest in every clip but the shoulder clock, much like an ordinary arm at rest. It was 40 to 49 mm in most of the leg clips.
+The deepest hand or forearm contact in any of these clips is 4.9 mm, where the top hand rests on the thigh. Counting the upper arm from mid-arm down (`distalTrunk` with `midArm`), it lies up to 11.2 mm into the side of the chest in every clip but the shoulder clock, much like an ordinary arm at rest. It was 40 to 49 mm in most of the leg clips.
 
 ## Differences by exercise
 
 - **Side kick.** The top hand stays on the mat, because the exercise uses it as a brace. It now sits in front of the ribs.
-- **External rotation, clock, open book and sleeper.** The working arm and its path are the exercise, so they stay. The clips take the head support and straight trunk. The clock still brings the upper arm 48.2 mm into the side of the chest with `--distal-trunk`, close to the earlier 44.8. Its lower arm is straighter and points toward the feet, clear of the moving hand.
+- **External rotation, clock, open book and sleeper.** The working arm and its path are the exercise, so they stay. The clips take the head support and straight trunk. The clock still brings the upper arm 48.2 mm into the side of the chest by the same measure, close to the earlier 44.8. Its lower arm is straighter and points toward the feet, clear of the moving hand.
 - **Sleeper.** The hand placement that keeps the [two arms apart](self-contact.md#one-arm-through-the-other) stays, now 3.2 mm at its deepest.
 - **Open book.** The spine is straight at the start and end. It side-bends while the ribs turn, which is part of the rotation.
 - **Side-supported clips.** The lower leg lifts, so the pelvis settles about 1° with 2.5° of lumbar side bend. The steps under the top ankle rise from 123 to 135 mm. In adduction into extension the step rises from 120 to 143 mm.
