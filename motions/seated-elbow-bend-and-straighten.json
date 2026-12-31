@@ -69,7 +69,7 @@
     {
       "t": 0,
       "label": "Bend",
-      "cue": "Bring the thumb toward the shoulder without moving the elbow forward.",
+      "cue": "Bring right thumb toward your shoulder.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -99,7 +99,7 @@
     {
       "t": 1.5,
       "label": "Straighten",
-      "cue": "Lower the hand to straighten the arm.",
+      "cue": "Lower your hand alongside the bench.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -128,8 +128,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Let the right arm hang beside the bench.",
+      "label": "Bend",
+      "cue": "Bring right thumb toward your shoulder.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

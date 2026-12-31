@@ -68,7 +68,7 @@
     {
       "t": 0,
       "label": "Hook",
-      "cue": "Straighten only the large knuckles and keep the fingers hooked.",
+      "cue": "Straighten knuckles. Keep fingers hooked.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -110,7 +110,7 @@
     {
       "t": 1.5,
       "label": "Fist",
-      "cue": "Fold the knuckles back into a loose fist.",
+      "cue": "Fold into a loose fist.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -151,8 +151,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Begin with a relaxed fist.",
+      "label": "Hook",
+      "cue": "Straighten knuckles. Keep fingers hooked.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

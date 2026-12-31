@@ -70,7 +70,7 @@
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Raise the back of the hand without lifting the elbow.",
+      "cue": "Palm down, lift your knuckles.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -102,7 +102,7 @@
     {
       "t": 1.5,
       "label": "Lower",
-      "cue": "Resist the drop into flexion while keeping the forearm still.",
+      "cue": "Lower slowly with the right forearm still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -133,8 +133,8 @@
     },
     {
       "t": 5.5,
-      "label": "Reset",
-      "cue": "Hold the weight palm down with the elbow bent.",
+      "label": "Lift",
+      "cue": "Palm down, lift your knuckles.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

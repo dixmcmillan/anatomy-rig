@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Relaxed Neutral Rest",
-      "cue": "Elbows bent cleanly in front of torso with gentle resting finger flexion and relaxed neutral wrist.",
+      "label": "Spread",
+      "cue": "Fan both hands open.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -37,14 +37,14 @@
         "hand_grip_R": 18
       },
       "active_muscles": {
-        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
-        "secondary": ["biceps_L", "biceps_R"]
+        "primary": [],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "biceps_L", "biceps_R", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 1.1,
-      "label": "Wide Finger Splay",
-      "cue": "Digits abduct symmetrically while thumbs open laterally and fingers extend fully.",
+      "label": "Pinch",
+      "cue": "Thumbs toward index fingers.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -69,8 +69,8 @@
     },
     {
       "t": 2.2,
-      "label": "Precision Pad-to-Pad Pinch",
-      "cue": "Thumb pronates and opposes smoothly to bring the thumb pad cleanly against the index fingertip.",
+      "label": "Round grip",
+      "cue": "Imagine gripping a bar.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -88,13 +88,13 @@
       },
       "active_muscles": {
         "primary": ["forearm_flexors_L", "forearm_flexors_R"],
-        "secondary": ["biceps_L", "biceps_R"]
+        "secondary": ["biceps_L", "biceps_R", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 3.3,
-      "label": "Cylindrical Bar Grip",
-      "cue": "MCP and PIP joints flex uniformly around a hollow cylinder while the thumb opposes across the index side.",
+      "label": "Make fists",
+      "cue": "Curl wrists and fingers.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -119,8 +119,8 @@
     },
     {
       "t": 4.4,
-      "label": "Full Clenched Fist & Wrist Flexion",
-      "cue": "All four fingers curl tightly into the palmar crease with the 5th metacarpal cupped and thumb locked across the index and middle phalanges.",
+      "label": "Open fists",
+      "cue": "Bend back toward thumbs.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -139,14 +139,14 @@
         "hand_fist_R": 100
       },
       "active_muscles": {
-        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
-        "secondary": ["biceps_L", "biceps_R"]
+        "primary": [],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "biceps_L", "biceps_R", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 5.4,
-      "label": "Wrist Extension & Radial Deviation",
-      "cue": "Fingers open smoothly as the wrist dorsiflexes and tilts radially toward the thumb side.",
+      "label": "Center wrists",
+      "cue": "Let both wrists straighten.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -167,14 +167,14 @@
         "hand_grip_R": 25
       },
       "active_muscles": {
-        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
-        "secondary": ["deltoid_L", "deltoid_R"]
+        "primary": [],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "biceps_L", "biceps_R", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 6.4,
-      "label": "Return to Rest",
-      "cue": "Wrists re-center into relaxed neutral alignment for a seamless loop.",
+      "label": "Spread",
+      "cue": "Fan both hands open.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -191,8 +191,8 @@
         "hand_grip_R": 18
       },
       "active_muscles": {
-        "primary": ["forearm_flexors_L", "forearm_flexors_R"],
-        "secondary": ["biceps_L", "biceps_R"]
+        "primary": [],
+        "secondary": ["forearm_flexors_L", "forearm_flexors_R", "biceps_L", "biceps_R", "deltoid_L", "deltoid_R"]
       }
     }
   ]

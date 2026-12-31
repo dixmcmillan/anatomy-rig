@@ -90,7 +90,7 @@
     {
       "t": 0,
       "label": "Lift",
-      "cue": "With the palm down, raise the knuckles and the dumbbell.",
+      "cue": "Palm down, raise the knuckles.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -178,7 +178,7 @@
     {
       "t": 5.5,
       "label": "Lower",
-      "cue": "Lower the weight by moving just the wrist.",
+      "cue": "Lower with just the wrist.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -221,8 +221,8 @@
     },
     {
       "t": 7,
-      "label": "Reset",
-      "cue": "Keep the wrist clear of the edge of the pad.",
+      "label": "Lift",
+      "cue": "Palm down, raise the knuckles.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

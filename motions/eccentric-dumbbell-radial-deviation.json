@@ -70,7 +70,7 @@
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Lift the thumb side toward the forearm without lifting the elbow.",
+      "cue": "Lift the thumb side.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -102,7 +102,7 @@
     {
       "t": 1.5,
       "label": "Lower",
-      "cue": "Lower the little finger side under control while keeping the forearm still.",
+      "cue": "Lower slowly toward the little finger. Keep the forearm still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -133,8 +133,8 @@
     },
     {
       "t": 5.5,
-      "label": "Reset",
-      "cue": "Hold the weight thumb up with the elbow bent.",
+      "label": "Lift",
+      "cue": "Lift the thumb side.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

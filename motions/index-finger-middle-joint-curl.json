@@ -69,7 +69,7 @@
     {
       "t": 0,
       "label": "Bend",
-      "cue": "Bend the middle joint of the index finger while the other fingers stay quiet.",
+      "cue": "Bend the index finger’s middle joint.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -130,8 +130,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Rest the wrist in neutral and keep the fingers long.",
+      "label": "Bend",
+      "cue": "Bend the index finger’s middle joint.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

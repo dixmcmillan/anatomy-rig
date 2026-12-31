@@ -67,8 +67,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Curl",
-      "cue": "Extend the wrist and allow the fingers to curl loosely.",
+      "label": "Wrist back",
+      "cue": "Bend wrist back. Let fingers curl.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -98,8 +98,8 @@
     },
     {
       "t": 1.5,
-      "label": "Lengthen",
-      "cue": "Let the fingers open as the wrist bends forward.",
+      "label": "Wrist forward",
+      "cue": "Bend wrist forward. Let fingers open.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -130,8 +130,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Let the fingers lengthen as the wrist bends forward.",
+      "label": "Wrist back",
+      "cue": "Bend wrist back. Let fingers curl.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

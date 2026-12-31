@@ -71,7 +71,7 @@
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Curl the palm toward the elbow without lifting the elbow.",
+      "cue": "Curl your palm toward your elbow.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -136,8 +136,8 @@
     },
     {
       "t": 5.5,
-      "label": "Reset",
-      "cue": "Hold the weight palm up with the elbow bent.",
+      "label": "Lift",
+      "cue": "Curl your palm toward your elbow.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

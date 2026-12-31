@@ -38,8 +38,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Index finger",
-      "cue": "Lift just the index finger. Keep the palm down.",
+      "label": "Lift index finger",
+      "cue": "Palm down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -79,7 +79,7 @@
     {
       "t": 0.875,
       "label": "Lower",
-      "cue": "Lower the index finger to the support.",
+      "cue": "Lower index finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -119,7 +119,7 @@
     {
       "t": 1.75,
       "label": "Rest",
-      "cue": "Let all four fingers rest on the surface.",
+      "cue": "Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -158,8 +158,8 @@
     },
     {
       "t": 2,
-      "label": "Middle finger",
-      "cue": "Lift just the middle finger. Keep the palm down.",
+      "label": "Lift middle finger",
+      "cue": "Palm down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -199,7 +199,7 @@
     {
       "t": 2.875,
       "label": "Lower",
-      "cue": "Lower the middle finger to the support.",
+      "cue": "Lower middle finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -239,7 +239,7 @@
     {
       "t": 3.75,
       "label": "Rest",
-      "cue": "Let all four fingers rest on the surface.",
+      "cue": "Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -278,8 +278,8 @@
     },
     {
       "t": 4,
-      "label": "Ring finger",
-      "cue": "Lift just the ring finger. Keep the palm down.",
+      "label": "Lift ring finger",
+      "cue": "Palm down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -319,7 +319,7 @@
     {
       "t": 4.875,
       "label": "Lower",
-      "cue": "Lower the ring finger to the support.",
+      "cue": "Lower ring finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -359,7 +359,7 @@
     {
       "t": 5.75,
       "label": "Rest",
-      "cue": "Let all four fingers rest on the surface.",
+      "cue": "Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -398,8 +398,8 @@
     },
     {
       "t": 6,
-      "label": "Little finger",
-      "cue": "Lift just the little finger. Keep the palm down.",
+      "label": "Lift little finger",
+      "cue": "Palm down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -439,7 +439,7 @@
     {
       "t": 6.875,
       "label": "Lower",
-      "cue": "Lower the little finger to the support.",
+      "cue": "Lower little finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -479,7 +479,7 @@
     {
       "t": 7.75,
       "label": "Rest",
-      "cue": "Let all four fingers rest on the surface.",
+      "cue": "Rest.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -518,8 +518,8 @@
     },
     {
       "t": 8,
-      "label": "Index finger",
-      "cue": "Lift just the index finger. Keep the palm down.",
+      "label": "Lift index finger",
+      "cue": "Palm down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

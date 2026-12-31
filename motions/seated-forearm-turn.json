@@ -70,7 +70,7 @@
     {
       "t": 0,
       "label": "Palm up",
-      "cue": "Turn the forearm until the palm faces up.",
+      "cue": "Turn the right palm up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -101,7 +101,7 @@
     {
       "t": 1.5,
       "label": "Palm down",
-      "cue": "Roll back to palm down with the wrist straight.",
+      "cue": "Roll back to palm down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -129,8 +129,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Keep the right elbow beside the ribs and start palm down.",
+      "label": "Palm up",
+      "cue": "Turn the right palm up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

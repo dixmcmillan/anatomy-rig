@@ -69,7 +69,7 @@
     {
       "t": 0,
       "label": "Pinch",
-      "cue": "Bring the thumb and index pads toward each other.",
+      "cue": "Bring thumb and index finger together.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -101,7 +101,7 @@
     {
       "t": 1.5,
       "label": "Release",
-      "cue": "Release the pinch without closing the other fingers.",
+      "cue": "Ease apart. Keep wrist still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -122,18 +122,17 @@
         "hand_pinch_R": 83
       },
       "active_muscles": {
-        "primary": [
-          "forearm_flexors_R"
-        ],
+        "primary": [],
         "secondary": [
+          "forearm_flexors_R",
           "biceps_R"
         ]
       }
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Keep the palm open and the wrist steady.",
+      "label": "Pinch",
+      "cue": "Bring thumb and index finger together.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
