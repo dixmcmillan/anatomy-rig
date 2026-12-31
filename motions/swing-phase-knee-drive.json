@@ -43,8 +43,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Drive",
-      "cue": "Swing the right knee forward with the heel tucked behind.",
+      "label": "Right knee forward",
+      "cue": "Keep the heel tucked.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": -3,
@@ -88,8 +88,8 @@
     },
     {
       "t": 0.625,
-      "label": "Drive",
-      "cue": "Swing the right knee forward with the heel tucked behind.",
+      "label": "Right knee forward",
+      "cue": "Keep the heel tucked.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": -2,
@@ -134,7 +134,7 @@
     {
       "t": 1.125,
       "label": "Clear",
-      "cue": "Draw the toes up as the right foot passes the left.",
+      "cue": "Toes up.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 1,
@@ -178,7 +178,7 @@
     {
       "t": 1.625,
       "label": "Extend",
-      "cue": "Let the lower leg swing forward with the heel still clear.",
+      "cue": "Swing the lower leg forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 3,
@@ -222,7 +222,7 @@
     {
       "t": 2.125,
       "label": "Extend",
-      "cue": "Let the lower leg swing forward with the heel still clear.",
+      "cue": "Swing the lower leg forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 5,
@@ -266,7 +266,7 @@
     {
       "t": 2.875,
       "label": "Hover",
-      "cue": "Keep the right heel just above the floor.",
+      "cue": "Heel clear.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": 6,
@@ -310,7 +310,7 @@
     {
       "t": 3.5,
       "label": "Bend",
-      "cue": "Bend the right knee and bring the foot back under the hip.",
+      "cue": "Bring the foot under the hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": 6,
@@ -354,7 +354,7 @@
     {
       "t": 4.125,
       "label": "Bend",
-      "cue": "Bend the right knee and bring the foot back under the hip.",
+      "cue": "Bring the foot under the hip.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": 5,
@@ -398,7 +398,7 @@
     {
       "t": 4.625,
       "label": "Bend",
-      "cue": "Bend the right knee and bring the foot back under the hip.",
+      "cue": "Bring the foot under the hip.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 3,
@@ -442,7 +442,7 @@
     {
       "t": 5.125,
       "label": "Return",
-      "cue": "Swing the thigh back with the right foot off the floor.",
+      "cue": "Swing the thigh back.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 1,
@@ -486,7 +486,7 @@
     {
       "t": 5.625,
       "label": "Return",
-      "cue": "Swing the thigh back with the right foot off the floor.",
+      "cue": "Swing the thigh back.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -2,
@@ -530,8 +530,8 @@
     },
     {
       "t": 6.375,
-      "label": "Reset",
-      "cue": "Balance on the left leg with the right foot behind you.",
+      "label": "Right knee forward",
+      "cue": "Keep the heel tucked.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": -3,
@@ -565,7 +565,6 @@
       "active_muscles": {
         "primary": [
           "hamstrings_R",
-          "quadriceps_R",
           "tibialis_anterior_R"
         ],
         "secondary": [

@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Unload",
-      "cue": "Move onto the left foot and bend the right knee.",
+      "label": "Unload right",
+      "cue": "Bend the right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -85,8 +85,8 @@
     },
     {
       "t": 0.5,
-      "label": "Unload",
-      "cue": "Move onto the left foot and bend the right knee.",
+      "label": "Unload right",
+      "cue": "Bend the right knee.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -130,8 +130,8 @@
     },
     {
       "t": 0.875,
-      "label": "Unload",
-      "cue": "Move onto the left foot and bend the right knee.",
+      "label": "Unload right",
+      "cue": "Bend the right knee.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -175,8 +175,8 @@
     },
     {
       "t": 1.25,
-      "label": "Unload",
-      "cue": "Move onto the left foot and bend the right knee.",
+      "label": "Unload right",
+      "cue": "Bend the right knee.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -4.5,
@@ -221,7 +221,7 @@
     {
       "t": 1.625,
       "label": "Toe-off",
-      "cue": "Let the right toes leave the floor as the heel comes forward.",
+      "cue": "Lift the right toes clear.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -4,
@@ -266,7 +266,7 @@
     {
       "t": 2.125,
       "label": "Toe-off",
-      "cue": "Let the right toes leave the floor as the heel comes forward.",
+      "cue": "Lift the right toes clear.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -4,
@@ -310,8 +310,8 @@
     },
     {
       "t": 2.875,
-      "label": "Clear",
-      "cue": "Keep the toes clear and the weight on the left foot.",
+      "label": "Pause",
+      "cue": "Balance on the left.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": -3,
@@ -355,8 +355,8 @@
     },
     {
       "t": 3.875,
-      "label": "Touch",
-      "cue": "Reach the right toes back to the floor.",
+      "label": "Touch down",
+      "cue": "Reach the toes back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": -3,
@@ -400,8 +400,8 @@
     },
     {
       "t": 4.5,
-      "label": "Touch",
-      "cue": "Reach the right toes back to the floor.",
+      "label": "Touch down",
+      "cue": "Reach the toes back.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": -4,
@@ -446,7 +446,7 @@
     {
       "t": 5,
       "label": "Return",
-      "cue": "Lengthen the right leg with the heel still raised.",
+      "cue": "Lengthen the leg, heel still high.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -4,
@@ -491,7 +491,7 @@
     {
       "t": 5.375,
       "label": "Return",
-      "cue": "Lengthen the right leg with the heel still raised.",
+      "cue": "Lengthen the leg, heel still high.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -4.5,
@@ -536,7 +536,7 @@
     {
       "t": 5.75,
       "label": "Return",
-      "cue": "Lengthen the right leg with the heel still raised.",
+      "cue": "Lengthen the leg, heel still high.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -581,7 +581,7 @@
     {
       "t": 6.125,
       "label": "Return",
-      "cue": "Lengthen the right leg with the heel still raised.",
+      "cue": "Lengthen the leg, heel still high.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -625,8 +625,8 @@
     },
     {
       "t": 6.75,
-      "label": "Reset",
-      "cue": "Rest the right forefoot behind the planted left foot.",
+      "label": "Unload right",
+      "cue": "Bend the right knee.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -660,7 +660,7 @@
       "active_muscles": {
         "primary": [
           "calves_R",
-          "hamstrings_R"
+          "quadriceps_L"
         ],
         "secondary": [
           "foot_intrinsics_R",

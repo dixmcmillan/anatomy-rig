@@ -42,8 +42,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Right hip",
-      "cue": "Bring the right hip forward while the chest faces ahead.",
+      "label": "Right hip forward",
+      "cue": "Keep the chest facing ahead.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -81,8 +81,8 @@
     },
     {
       "t": 1.5,
-      "label": "Left shoulder",
-      "cue": "Keep the pelvis turned and bring the left shoulder forward.",
+      "label": "Left shoulder forward",
+      "cue": "Keep the pelvis turned.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -122,7 +122,7 @@
     {
       "t": 3,
       "label": "Hold",
-      "cue": "Keep the right hip and left shoulder forward.",
+      "cue": "Stay turned.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -162,7 +162,7 @@
     {
       "t": 4,
       "label": "Center",
-      "cue": "Bring the hips and shoulders back to face forward.",
+      "cue": "Face forward again.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -201,8 +201,8 @@
     },
     {
       "t": 5.5,
-      "label": "Left hip",
-      "cue": "Bring the left hip forward while the chest faces ahead.",
+      "label": "Left hip forward",
+      "cue": "Keep the chest facing ahead.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -240,8 +240,8 @@
     },
     {
       "t": 7,
-      "label": "Right shoulder",
-      "cue": "Keep the pelvis turned and bring the right shoulder forward.",
+      "label": "Right shoulder forward",
+      "cue": "Keep the pelvis turned.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -281,7 +281,7 @@
     {
       "t": 8.5,
       "label": "Hold",
-      "cue": "Keep the left hip and right shoulder forward.",
+      "cue": "Stay turned.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -321,7 +321,7 @@
     {
       "t": 9.5,
       "label": "Center",
-      "cue": "Bring the hips and shoulders back to face forward.",
+      "cue": "Face forward again.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -360,8 +360,8 @@
     },
     {
       "t": 11,
-      "label": "Reset",
-      "cue": "Face forward with both feet planted.",
+      "label": "Right hip forward",
+      "cue": "Keep the chest facing ahead.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -388,13 +388,12 @@
       },
       "active_muscles": {
         "primary": [
-          "obliques_L",
-          "obliques_R"
+          "gluteus_medius_L",
+          "gluteus_medius_R"
         ],
         "secondary": [
-          "gluteus_medius_L",
-          "gluteus_medius_R",
-          "erector_spinae"
+          "obliques_L",
+          "obliques_R"
         ]
       }
     }

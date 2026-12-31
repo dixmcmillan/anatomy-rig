@@ -40,7 +40,7 @@
     {
       "t": 0,
       "label": "Advance",
-      "cue": "Move the hips forward and let the back heel rise.",
+      "cue": "Glide the hips forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -83,7 +83,7 @@
     {
       "t": 0.75,
       "label": "Advance",
-      "cue": "Move the hips forward and let the back heel rise.",
+      "cue": "Glide the hips forward.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -126,8 +126,8 @@
     },
     {
       "t": 1.25,
-      "label": "Rise",
-      "cue": "Keep the right leg long as the heel lifts higher.",
+      "label": "Right heel rises",
+      "cue": "Keep the leg long.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -171,8 +171,8 @@
     },
     {
       "t": 1.75,
-      "label": "Rise",
-      "cue": "Keep the right leg long as the heel lifts higher.",
+      "label": "Right heel rises",
+      "cue": "Keep the leg long.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -217,7 +217,7 @@
     {
       "t": 2.5,
       "label": "Hold",
-      "cue": "Keep the ball of the right foot down and the heel high.",
+      "cue": "Keep the heel high.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -437,8 +437,8 @@
     },
     {
       "t": 6.25,
-      "label": "Reset",
-      "cue": "Rest both heels on the floor.",
+      "label": "Advance",
+      "cue": "Glide the hips forward.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": -5,

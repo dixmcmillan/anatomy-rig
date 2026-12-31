@@ -45,7 +45,7 @@
     {
       "t": 0,
       "label": "Shift left",
-      "cue": "Shift onto the left foot.",
+      "cue": "Balance.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -86,8 +86,8 @@
     },
     {
       "t": 0.25,
-      "label": "Right knee",
-      "cue": "Bring the left arm forward as the right knee rises.",
+      "label": "Right knee up",
+      "cue": "Left arm forward.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -128,8 +128,8 @@
     },
     {
       "t": 0.5,
-      "label": "Right knee",
-      "cue": "Bring the left arm forward as the right knee rises.",
+      "label": "Right knee up",
+      "cue": "Left arm forward.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -170,8 +170,8 @@
     },
     {
       "t": 0.75,
-      "label": "Right knee",
-      "cue": "Bring the left arm forward as the right knee rises.",
+      "label": "Right knee up",
+      "cue": "Left arm forward.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -213,7 +213,7 @@
     {
       "t": 1,
       "label": "Lower right",
-      "cue": "Bring the hands back to the sides as the right foot lands.",
+      "cue": "Arms to sides.",
       "easing": "ease_out",
       "floor_pins": [
         "foot_L"
@@ -255,7 +255,7 @@
     {
       "t": 1.25,
       "label": "Lower right",
-      "cue": "Bring the hands back to the sides as the right foot lands.",
+      "cue": "Arms to sides.",
       "easing": "ease_in",
       "floor_pins": [
         "foot_L"
@@ -297,7 +297,7 @@
     {
       "t": 1.5,
       "label": "Lower right",
-      "cue": "Bring the hands back to the sides as the right foot lands.",
+      "cue": "Arms to sides.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -339,7 +339,7 @@
     {
       "t": 1.75,
       "label": "Center",
-      "cue": "Settle evenly over both feet.",
+      "cue": "Steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -385,7 +385,7 @@
     {
       "t": 2,
       "label": "Shift right",
-      "cue": "Shift onto the right foot.",
+      "cue": "Balance.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -426,8 +426,8 @@
     },
     {
       "t": 2.25,
-      "label": "Left knee",
-      "cue": "Bring the right arm forward as the left knee rises.",
+      "label": "Left knee up",
+      "cue": "Right arm forward.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -468,8 +468,8 @@
     },
     {
       "t": 2.5,
-      "label": "Left knee",
-      "cue": "Bring the right arm forward as the left knee rises.",
+      "label": "Left knee up",
+      "cue": "Right arm forward.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -510,8 +510,8 @@
     },
     {
       "t": 2.75,
-      "label": "Left knee",
-      "cue": "Bring the right arm forward as the left knee rises.",
+      "label": "Left knee up",
+      "cue": "Right arm forward.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -553,7 +553,7 @@
     {
       "t": 3,
       "label": "Lower left",
-      "cue": "Bring the hands back to the sides as the left foot lands.",
+      "cue": "Arms to sides.",
       "easing": "ease_out",
       "floor_pins": [
         "foot_R"
@@ -595,7 +595,7 @@
     {
       "t": 3.25,
       "label": "Lower left",
-      "cue": "Bring the hands back to the sides as the left foot lands.",
+      "cue": "Arms to sides.",
       "easing": "ease_in",
       "floor_pins": [
         "foot_R"
@@ -637,7 +637,7 @@
     {
       "t": 3.5,
       "label": "Lower left",
-      "cue": "Bring the hands back to the sides as the left foot lands.",
+      "cue": "Arms to sides.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -679,7 +679,7 @@
     {
       "t": 3.75,
       "label": "Center",
-      "cue": "Settle evenly over both feet.",
+      "cue": "Steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -724,8 +724,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Return both hands beside the hips.",
+      "label": "Shift left",
+      "cue": "Balance.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -756,15 +756,11 @@
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
-          "gluteus_medius_R",
-          "deltoid_L",
-          "deltoid_R"
+          "quadriceps_L"
         ],
         "secondary": [
-          "tibialis_anterior_L",
-          "tibialis_anterior_R",
-          "latissimus_L",
-          "latissimus_R"
+          "foot_intrinsics_L",
+          "calves_L"
         ]
       }
     }

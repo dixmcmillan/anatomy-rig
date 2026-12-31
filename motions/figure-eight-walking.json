@@ -47,7 +47,7 @@
     {
       "t": 0,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -96,7 +96,7 @@
     {
       "t": 0.12,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -145,7 +145,7 @@
     {
       "t": 0.16,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -194,7 +194,7 @@
     {
       "t": 0.24,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -243,7 +243,7 @@
     {
       "t": 0.36,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -289,7 +289,7 @@
     {
       "t": 0.48,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -338,7 +338,7 @@
     {
       "t": 0.56,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -387,7 +387,7 @@
     {
       "t": 0.6,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -436,7 +436,7 @@
     {
       "t": 0.72,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -485,7 +485,7 @@
     {
       "t": 0.76,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -534,7 +534,7 @@
     {
       "t": 0.84,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -583,7 +583,7 @@
     {
       "t": 0.96,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -631,7 +631,7 @@
     {
       "t": 1.08,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 86.614,
       "floor_pins": [
@@ -680,7 +680,7 @@
     {
       "t": 1.16,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 90.458,
       "floor_pins": [
@@ -729,7 +729,7 @@
     {
       "t": 1.2,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 92.38,
       "floor_pins": [
@@ -778,7 +778,7 @@
     {
       "t": 1.32,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 98.147,
       "floor_pins": [
@@ -827,7 +827,7 @@
     {
       "t": 1.36,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 100.069,
       "floor_pins": [
@@ -876,7 +876,7 @@
     {
       "t": 1.44,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 103.913,
       "floor_pins": [
@@ -925,7 +925,7 @@
     {
       "t": 1.56,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 109.679,
       "floor_pins": [
@@ -973,7 +973,7 @@
     {
       "t": 1.68,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 115.445,
       "floor_pins": [
@@ -1022,7 +1022,7 @@
     {
       "t": 1.76,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 119.289,
       "floor_pins": [
@@ -1071,7 +1071,7 @@
     {
       "t": 1.8,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 121.211,
       "floor_pins": [
@@ -1120,7 +1120,7 @@
     {
       "t": 1.92,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 126.977,
       "floor_pins": [
@@ -1169,7 +1169,7 @@
     {
       "t": 1.96,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 128.899,
       "floor_pins": [
@@ -1218,7 +1218,7 @@
     {
       "t": 2.04,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 132.743,
       "floor_pins": [
@@ -1267,7 +1267,7 @@
     {
       "t": 2.16,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 138.509,
       "floor_pins": [
@@ -1315,7 +1315,7 @@
     {
       "t": 2.28,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 144.275,
       "floor_pins": [
@@ -1364,7 +1364,7 @@
     {
       "t": 2.36,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 148.119,
       "floor_pins": [
@@ -1413,7 +1413,7 @@
     {
       "t": 2.4,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 150.041,
       "floor_pins": [
@@ -1462,7 +1462,7 @@
     {
       "t": 2.52,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 155.807,
       "floor_pins": [
@@ -1511,7 +1511,7 @@
     {
       "t": 2.56,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 157.729,
       "floor_pins": [
@@ -1560,7 +1560,7 @@
     {
       "t": 2.64,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 161.573,
       "floor_pins": [
@@ -1609,7 +1609,7 @@
     {
       "t": 2.76,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 167.339,
       "floor_pins": [
@@ -1657,7 +1657,7 @@
     {
       "t": 2.88,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 173.105,
       "floor_pins": [
@@ -1706,7 +1706,7 @@
     {
       "t": 2.96,
       "label": "Turn left",
-      "cue": "Take shorter steps with the left foot on the inside.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 176.949,
       "floor_pins": [
@@ -1755,7 +1755,7 @@
     {
       "t": 3,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 178.871,
       "floor_pins": [
@@ -1804,7 +1804,7 @@
     {
       "t": 3.12,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 184.638,
       "floor_pins": [
@@ -1853,7 +1853,7 @@
     {
       "t": 3.16,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 186.56,
       "floor_pins": [
@@ -1902,7 +1902,7 @@
     {
       "t": 3.24,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 190.404,
       "floor_pins": [
@@ -1951,7 +1951,7 @@
     {
       "t": 3.36,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 196.17,
       "floor_pins": [
@@ -1999,7 +1999,7 @@
     {
       "t": 3.48,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 201.936,
       "floor_pins": [
@@ -2048,7 +2048,7 @@
     {
       "t": 3.56,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 205.78,
       "floor_pins": [
@@ -2097,7 +2097,7 @@
     {
       "t": 3.6,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 207.702,
       "floor_pins": [
@@ -2146,7 +2146,7 @@
     {
       "t": 3.72,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 213.468,
       "floor_pins": [
@@ -2195,7 +2195,7 @@
     {
       "t": 3.76,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 215.39,
       "floor_pins": [
@@ -2244,7 +2244,7 @@
     {
       "t": 3.84,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 219.234,
       "floor_pins": [
@@ -2293,7 +2293,7 @@
     {
       "t": 3.96,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 225,
       "floor_pins": [
@@ -2341,7 +2341,7 @@
     {
       "t": 4.08,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 230.766,
       "floor_pins": [
@@ -2390,7 +2390,7 @@
     {
       "t": 4.16,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 234.61,
       "floor_pins": [
@@ -2439,7 +2439,7 @@
     {
       "t": 4.2,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 236.532,
       "floor_pins": [
@@ -2488,7 +2488,7 @@
     {
       "t": 4.32,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 242.298,
       "floor_pins": [
@@ -2537,7 +2537,7 @@
     {
       "t": 4.36,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 244.22,
       "floor_pins": [
@@ -2586,7 +2586,7 @@
     {
       "t": 4.44,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 248.064,
       "floor_pins": [
@@ -2635,7 +2635,7 @@
     {
       "t": 4.56,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 253.83,
       "floor_pins": [
@@ -2683,7 +2683,7 @@
     {
       "t": 4.68,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 259.596,
       "floor_pins": [
@@ -2732,7 +2732,7 @@
     {
       "t": 4.76,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 263.44,
       "floor_pins": [
@@ -2781,7 +2781,7 @@
     {
       "t": 4.8,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 265.362,
       "floor_pins": [
@@ -2830,7 +2830,7 @@
     {
       "t": 4.92,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 271.129,
       "floor_pins": [
@@ -2879,7 +2879,7 @@
     {
       "t": 4.96,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 273.051,
       "floor_pins": [
@@ -2928,7 +2928,7 @@
     {
       "t": 5.04,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 276.895,
       "floor_pins": [
@@ -2977,7 +2977,7 @@
     {
       "t": 5.16,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 282.661,
       "floor_pins": [
@@ -3025,7 +3025,7 @@
     {
       "t": 5.28,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 288.427,
       "floor_pins": [
@@ -3074,7 +3074,7 @@
     {
       "t": 5.36,
       "label": "Round the curve",
-      "cue": "Let the opposite arm swing forward with each step.",
+      "cue": "Swing each arm with the opposite leg.",
       "easing": "linear",
       "heading_deg": 292.271,
       "floor_pins": [
@@ -3123,7 +3123,7 @@
     {
       "t": 5.4,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 294.193,
       "floor_pins": [
@@ -3172,7 +3172,7 @@
     {
       "t": 5.52,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 299.959,
       "floor_pins": [
@@ -3221,7 +3221,7 @@
     {
       "t": 5.56,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 301.881,
       "floor_pins": [
@@ -3270,7 +3270,7 @@
     {
       "t": 5.64,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 305.725,
       "floor_pins": [
@@ -3319,7 +3319,7 @@
     {
       "t": 5.76,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 311.491,
       "floor_pins": [
@@ -3367,7 +3367,7 @@
     {
       "t": 5.88,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 317.257,
       "floor_pins": [
@@ -3416,7 +3416,7 @@
     {
       "t": 5.96,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 321.101,
       "floor_pins": [
@@ -3465,7 +3465,7 @@
     {
       "t": 6,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 323.023,
       "floor_pins": [
@@ -3514,7 +3514,7 @@
     {
       "t": 6.12,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 328.789,
       "floor_pins": [
@@ -3563,7 +3563,7 @@
     {
       "t": 6.16,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 330.711,
       "floor_pins": [
@@ -3612,7 +3612,7 @@
     {
       "t": 6.24,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 334.555,
       "floor_pins": [
@@ -3661,7 +3661,7 @@
     {
       "t": 6.36,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 340.321,
       "floor_pins": [
@@ -3709,7 +3709,7 @@
     {
       "t": 6.48,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 346.087,
       "floor_pins": [
@@ -3758,7 +3758,7 @@
     {
       "t": 6.56,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 349.931,
       "floor_pins": [
@@ -3807,7 +3807,7 @@
     {
       "t": 6.6,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 351.853,
       "floor_pins": [
@@ -3856,7 +3856,7 @@
     {
       "t": 6.72,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 357.62,
       "floor_pins": [
@@ -3905,7 +3905,7 @@
     {
       "t": 6.76,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 359.542,
       "floor_pins": [
@@ -3954,7 +3954,7 @@
     {
       "t": 6.84,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 363.386,
       "floor_pins": [
@@ -4003,7 +4003,7 @@
     {
       "t": 6.96,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4051,7 +4051,7 @@
     {
       "t": 7.08,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4100,7 +4100,7 @@
     {
       "t": 7.16,
       "label": "Aim for center",
-      "cue": "Look across the middle and keep an even rhythm.",
+      "cue": "Keep an even rhythm.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4149,7 +4149,7 @@
     {
       "t": 7.2,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4198,7 +4198,7 @@
     {
       "t": 7.32,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4247,7 +4247,7 @@
     {
       "t": 7.36,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4296,7 +4296,7 @@
     {
       "t": 7.44,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4345,7 +4345,7 @@
     {
       "t": 7.56,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4391,7 +4391,7 @@
     {
       "t": 7.68,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4440,7 +4440,7 @@
     {
       "t": 7.76,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4489,7 +4489,7 @@
     {
       "t": 7.8,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4538,7 +4538,7 @@
     {
       "t": 7.92,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4587,7 +4587,7 @@
     {
       "t": 7.96,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4636,7 +4636,7 @@
     {
       "t": 8.04,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4685,7 +4685,7 @@
     {
       "t": 8.16,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4731,7 +4731,7 @@
     {
       "t": 8.28,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4780,7 +4780,7 @@
     {
       "t": 8.36,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4829,7 +4829,7 @@
     {
       "t": 8.4,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4878,7 +4878,7 @@
     {
       "t": 8.52,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4927,7 +4927,7 @@
     {
       "t": 8.56,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -4976,7 +4976,7 @@
     {
       "t": 8.64,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -5025,7 +5025,7 @@
     {
       "t": 8.76,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 366,
       "floor_pins": [
@@ -5073,7 +5073,7 @@
     {
       "t": 8.88,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 363.386,
       "floor_pins": [
@@ -5122,7 +5122,7 @@
     {
       "t": 8.96,
       "label": "Cross the center",
-      "cue": "Walk straight through the middle, then turn right.",
+      "cue": "Walk through and turn right.",
       "easing": "linear",
       "heading_deg": 359.542,
       "floor_pins": [
@@ -5171,7 +5171,7 @@
     {
       "t": 9,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 357.62,
       "floor_pins": [
@@ -5220,7 +5220,7 @@
     {
       "t": 9.12,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 351.853,
       "floor_pins": [
@@ -5269,7 +5269,7 @@
     {
       "t": 9.16,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 349.931,
       "floor_pins": [
@@ -5318,7 +5318,7 @@
     {
       "t": 9.24,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 346.087,
       "floor_pins": [
@@ -5367,7 +5367,7 @@
     {
       "t": 9.36,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 340.321,
       "floor_pins": [
@@ -5415,7 +5415,7 @@
     {
       "t": 9.48,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 334.555,
       "floor_pins": [
@@ -5464,7 +5464,7 @@
     {
       "t": 9.56,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 330.711,
       "floor_pins": [
@@ -5513,7 +5513,7 @@
     {
       "t": 9.6,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 328.789,
       "floor_pins": [
@@ -5562,7 +5562,7 @@
     {
       "t": 9.72,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 323.023,
       "floor_pins": [
@@ -5611,7 +5611,7 @@
     {
       "t": 9.76,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 321.101,
       "floor_pins": [
@@ -5660,7 +5660,7 @@
     {
       "t": 9.84,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 317.257,
       "floor_pins": [
@@ -5709,7 +5709,7 @@
     {
       "t": 9.96,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 311.491,
       "floor_pins": [
@@ -5757,7 +5757,7 @@
     {
       "t": 10.08,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 305.725,
       "floor_pins": [
@@ -5806,7 +5806,7 @@
     {
       "t": 10.16,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 301.881,
       "floor_pins": [
@@ -5855,7 +5855,7 @@
     {
       "t": 10.2,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 299.959,
       "floor_pins": [
@@ -5904,7 +5904,7 @@
     {
       "t": 10.32,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 294.193,
       "floor_pins": [
@@ -5953,7 +5953,7 @@
     {
       "t": 10.36,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 292.271,
       "floor_pins": [
@@ -6002,7 +6002,7 @@
     {
       "t": 10.44,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 288.427,
       "floor_pins": [
@@ -6051,7 +6051,7 @@
     {
       "t": 10.56,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 282.661,
       "floor_pins": [
@@ -6099,7 +6099,7 @@
     {
       "t": 10.68,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 276.895,
       "floor_pins": [
@@ -6148,7 +6148,7 @@
     {
       "t": 10.76,
       "label": "Turn right",
-      "cue": "Shorten the right step and let the left foot travel farther.",
+      "cue": "Shorten the inside step.",
       "easing": "linear",
       "heading_deg": 273.051,
       "floor_pins": [
@@ -6197,7 +6197,7 @@
     {
       "t": 10.8,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 271.129,
       "floor_pins": [
@@ -6246,7 +6246,7 @@
     {
       "t": 10.92,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 265.362,
       "floor_pins": [
@@ -6295,7 +6295,7 @@
     {
       "t": 10.96,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 263.44,
       "floor_pins": [
@@ -6344,7 +6344,7 @@
     {
       "t": 11.04,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 259.596,
       "floor_pins": [
@@ -6393,7 +6393,7 @@
     {
       "t": 11.16,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 253.83,
       "floor_pins": [
@@ -6441,7 +6441,7 @@
     {
       "t": 11.28,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 248.064,
       "floor_pins": [
@@ -6490,7 +6490,7 @@
     {
       "t": 11.36,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 244.22,
       "floor_pins": [
@@ -6539,7 +6539,7 @@
     {
       "t": 11.4,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 242.298,
       "floor_pins": [
@@ -6588,7 +6588,7 @@
     {
       "t": 11.52,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 236.532,
       "floor_pins": [
@@ -6637,7 +6637,7 @@
     {
       "t": 11.56,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 234.61,
       "floor_pins": [
@@ -6686,7 +6686,7 @@
     {
       "t": 11.64,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 230.766,
       "floor_pins": [
@@ -6735,7 +6735,7 @@
     {
       "t": 11.76,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 225,
       "floor_pins": [
@@ -6783,7 +6783,7 @@
     {
       "t": 11.88,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 219.234,
       "floor_pins": [
@@ -6832,7 +6832,7 @@
     {
       "t": 11.96,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 215.39,
       "floor_pins": [
@@ -6881,7 +6881,7 @@
     {
       "t": 12,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 213.468,
       "floor_pins": [
@@ -6930,7 +6930,7 @@
     {
       "t": 12.12,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 207.702,
       "floor_pins": [
@@ -6979,7 +6979,7 @@
     {
       "t": 12.16,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 205.78,
       "floor_pins": [
@@ -7028,7 +7028,7 @@
     {
       "t": 12.24,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 201.936,
       "floor_pins": [
@@ -7077,7 +7077,7 @@
     {
       "t": 12.36,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 196.17,
       "floor_pins": [
@@ -7125,7 +7125,7 @@
     {
       "t": 12.48,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 190.404,
       "floor_pins": [
@@ -7174,7 +7174,7 @@
     {
       "t": 12.56,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 186.56,
       "floor_pins": [
@@ -7223,7 +7223,7 @@
     {
       "t": 12.6,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 184.638,
       "floor_pins": [
@@ -7272,7 +7272,7 @@
     {
       "t": 12.72,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 178.871,
       "floor_pins": [
@@ -7321,7 +7321,7 @@
     {
       "t": 12.76,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 176.949,
       "floor_pins": [
@@ -7370,7 +7370,7 @@
     {
       "t": 12.84,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 173.105,
       "floor_pins": [
@@ -7419,7 +7419,7 @@
     {
       "t": 12.96,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 167.339,
       "floor_pins": [
@@ -7467,7 +7467,7 @@
     {
       "t": 13.08,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 161.573,
       "floor_pins": [
@@ -7516,7 +7516,7 @@
     {
       "t": 13.16,
       "label": "Round the curve",
-      "cue": "Pick up each foot and set it down along the curve.",
+      "cue": "Let the left foot travel farther.",
       "easing": "linear",
       "heading_deg": 157.729,
       "floor_pins": [
@@ -7565,7 +7565,7 @@
     {
       "t": 13.2,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 155.807,
       "floor_pins": [
@@ -7614,7 +7614,7 @@
     {
       "t": 13.32,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 150.041,
       "floor_pins": [
@@ -7663,7 +7663,7 @@
     {
       "t": 13.36,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 148.119,
       "floor_pins": [
@@ -7712,7 +7712,7 @@
     {
       "t": 13.44,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 144.275,
       "floor_pins": [
@@ -7761,7 +7761,7 @@
     {
       "t": 13.56,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 138.509,
       "floor_pins": [
@@ -7809,7 +7809,7 @@
     {
       "t": 13.68,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 132.743,
       "floor_pins": [
@@ -7858,7 +7858,7 @@
     {
       "t": 13.76,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 128.899,
       "floor_pins": [
@@ -7907,7 +7907,7 @@
     {
       "t": 13.8,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 126.977,
       "floor_pins": [
@@ -7956,7 +7956,7 @@
     {
       "t": 13.92,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 121.211,
       "floor_pins": [
@@ -8005,7 +8005,7 @@
     {
       "t": 13.96,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 119.289,
       "floor_pins": [
@@ -8054,7 +8054,7 @@
     {
       "t": 14.04,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 115.445,
       "floor_pins": [
@@ -8103,7 +8103,7 @@
     {
       "t": 14.16,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 109.679,
       "floor_pins": [
@@ -8151,7 +8151,7 @@
     {
       "t": 14.28,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 103.913,
       "floor_pins": [
@@ -8200,7 +8200,7 @@
     {
       "t": 14.36,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 100.069,
       "floor_pins": [
@@ -8249,7 +8249,7 @@
     {
       "t": 14.4,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 98.147,
       "floor_pins": [
@@ -8298,7 +8298,7 @@
     {
       "t": 14.52,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 92.38,
       "floor_pins": [
@@ -8347,7 +8347,7 @@
     {
       "t": 14.56,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 90.458,
       "floor_pins": [
@@ -8396,7 +8396,7 @@
     {
       "t": 14.64,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 86.614,
       "floor_pins": [
@@ -8445,7 +8445,7 @@
     {
       "t": 14.76,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8493,7 +8493,7 @@
     {
       "t": 14.88,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8542,7 +8542,7 @@
     {
       "t": 14.96,
       "label": "Return to center",
-      "cue": "Aim back through the middle to complete the eight.",
+      "cue": "Head back through the middle.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8591,7 +8591,7 @@
     {
       "t": 15,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8640,7 +8640,7 @@
     {
       "t": 15.12,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8689,7 +8689,7 @@
     {
       "t": 15.16,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8738,7 +8738,7 @@
     {
       "t": 15.24,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8787,7 +8787,7 @@
     {
       "t": 15.36,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8833,7 +8833,7 @@
     {
       "t": 15.48,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8882,7 +8882,7 @@
     {
       "t": 15.56,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [
@@ -8931,7 +8931,7 @@
     {
       "t": 15.6,
       "label": "Cross the center",
-      "cue": "Step through the middle and look into the left turn.",
+      "cue": "Look left.",
       "easing": "linear",
       "heading_deg": 84,
       "floor_pins": [

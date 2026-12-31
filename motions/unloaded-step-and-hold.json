@@ -42,8 +42,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Shift",
-      "cue": "Shift onto the right foot.",
+      "label": "Shift right",
+      "cue": "Balance over the foot.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -78,8 +78,8 @@
     },
     {
       "t": 1,
-      "label": "Step",
-      "cue": "Step forward with the left foot.",
+      "label": "Step left",
+      "cue": "Reach forward.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -114,8 +114,8 @@
     },
     {
       "t": 1.625,
-      "label": "Step",
-      "cue": "Step forward with the left foot.",
+      "label": "Step left",
+      "cue": "Reach forward.",
       "easing": "ease_in",
       "floor_pins": [
         "foot_R"
@@ -149,8 +149,8 @@
     },
     {
       "t": 2.25,
-      "label": "Transfer",
-      "cue": "Move the hips over the left foot.",
+      "label": "Load left",
+      "cue": "Shift forward.",
       "easing": "ease_out",
       "floor_pins": [
         "foot_R",
@@ -185,8 +185,8 @@
     },
     {
       "t": 3,
-      "label": "Lift",
-      "cue": "Lift the right knee as the left leg straightens.",
+      "label": "Right knee up",
+      "cue": "Straighten the left leg.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -221,8 +221,8 @@
     },
     {
       "t": 3.625,
-      "label": "Lift",
-      "cue": "Lift the right knee as the left leg straightens.",
+      "label": "Right knee up",
+      "cue": "Straighten the left leg.",
       "easing": "ease_in",
       "floor_pins": [
         "foot_L"
@@ -257,7 +257,7 @@
     {
       "t": 4.25,
       "label": "Hold",
-      "cue": "Balance on the left foot with the right knee raised.",
+      "cue": "Balance with the right knee raised.",
       "easing": "ease_out",
       "floor_pins": [
         "foot_L"
@@ -291,8 +291,8 @@
     },
     {
       "t": 6.5,
-      "label": "Lower",
-      "cue": "Lower the right foot behind the left.",
+      "label": "Lower right",
+      "cue": "Land behind the left.",
       "easing": "smooth",
       "floor_pins": [
         "foot_L"
@@ -326,8 +326,8 @@
     },
     {
       "t": 7,
-      "label": "Lower",
-      "cue": "Lower the right foot behind the left.",
+      "label": "Lower right",
+      "cue": "Land behind the left.",
       "easing": "ease_in",
       "floor_pins": [
         "foot_L"
@@ -361,8 +361,8 @@
     },
     {
       "t": 7.75,
-      "label": "Shift back",
-      "cue": "Shift back onto the right foot.",
+      "label": "Load right",
+      "cue": "Shift back.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -397,8 +397,8 @@
     },
     {
       "t": 8.5,
-      "label": "Return",
-      "cue": "Step the left foot back beside the right.",
+      "label": "Left foot back",
+      "cue": "Land beside the right.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -433,8 +433,8 @@
     },
     {
       "t": 9.125,
-      "label": "Return",
-      "cue": "Step the left foot back beside the right.",
+      "label": "Left foot back",
+      "cue": "Land beside the right.",
       "easing": "ease_in",
       "floor_pins": [
         "foot_R"
@@ -469,7 +469,7 @@
     {
       "t": 9.875,
       "label": "Center",
-      "cue": "Settle evenly over both feet.",
+      "cue": "Share the weight.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -506,8 +506,8 @@
     },
     {
       "t": 10.875,
-      "label": "Reset",
-      "cue": "Stand evenly on both feet.",
+      "label": "Shift right",
+      "cue": "Balance over the foot.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -531,14 +531,12 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_L",
           "gluteus_medius_R",
-          "quadriceps_L",
           "quadriceps_R"
         ],
         "secondary": [
-          "foot_intrinsics_L",
-          "foot_intrinsics_R"
+          "foot_intrinsics_R",
+          "calves_R"
         ]
       }
     }

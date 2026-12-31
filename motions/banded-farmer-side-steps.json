@@ -29,8 +29,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set",
-      "cue": "Stand with a loop above the knees and weights at both sides.",
+      "label": "Step right",
+      "cue": "Stretch the band.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -54,8 +54,8 @@
     },
     {
       "t": 0.85,
-      "label": "Step right",
-      "cue": "Open the right foot to the side.",
+      "label": "Lower",
+      "cue": "Sink into the step.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_R": 20,
@@ -81,8 +81,8 @@
     },
     {
       "t": 2.05,
-      "label": "Load",
-      "cue": "Sit the hips back and keep the knees tracking over the feet.",
+      "label": "Left follows",
+      "cue": "Narrow the stance.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 12,
@@ -111,8 +111,8 @@
     },
     {
       "t": 3.05,
-      "label": "Gather",
-      "cue": "Bring the left foot toward the right without losing balance.",
+      "label": "Step left",
+      "cue": "Stretch the band.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,
@@ -137,8 +137,8 @@
     },
     {
       "t": 3.95,
-      "label": "Step left",
-      "cue": "Reverse the path with the left foot.",
+      "label": "Lower",
+      "cue": "Sink into the step.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 20,
@@ -164,8 +164,8 @@
     },
     {
       "t": 5.1,
-      "label": "Load left",
-      "cue": "Shift the weight into the left leg.",
+      "label": "Right follows",
+      "cue": "Narrow the stance.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 12,
@@ -194,8 +194,8 @@
     },
     {
       "t": 6.1,
-      "label": "Reset",
-      "cue": "Bring the right foot back to center.",
+      "label": "Step right",
+      "cue": "Stretch the band.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 10,

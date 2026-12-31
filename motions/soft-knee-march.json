@@ -33,8 +33,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Find balance",
-      "cue": "Hold the poles and soften both knees.",
+      "label": "Lift right",
+      "cue": "Soft knees.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 21,
@@ -55,14 +55,14 @@
         "hand_grip_R": 70
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "tibialis_anterior_R", "abdominals"]
       }
     },
     {
       "t": 0.7,
-      "label": "Right step",
-      "cue": "Drive the right knee forward and draw the toes up.",
+      "label": "Lower right",
+      "cue": "Land softly.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 21,
@@ -84,13 +84,13 @@
       },
       "active_muscles": {
         "primary": ["gluteus_medius_L"],
-        "secondary": ["quadriceps_R", "tibialis_anterior_R", "abdominals"]
+        "secondary": ["quadriceps_L", "tibialis_anterior_R", "abdominals"]
       }
     },
     {
       "t": 1.4,
-      "label": "Transfer",
-      "cue": "Set the right foot back under the hip.",
+      "label": "Lift left",
+      "cue": "Soft knees.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 21,
@@ -111,14 +111,14 @@
         "hand_grip_R": 70
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+        "primary": ["gluteus_medius_R"],
+        "secondary": ["quadriceps_L", "tibialis_anterior_L", "abdominals"]
       }
     },
     {
       "t": 2.1,
-      "label": "Left step",
-      "cue": "Lift the left knee without leaning to either side.",
+      "label": "Lower left",
+      "cue": "Land softly.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 60,
@@ -140,13 +140,13 @@
       },
       "active_muscles": {
         "primary": ["gluteus_medius_R"],
-        "secondary": ["quadriceps_L", "tibialis_anterior_L", "abdominals"]
+        "secondary": ["quadriceps_R", "tibialis_anterior_L", "abdominals"]
       }
     },
     {
       "t": 2.8,
-      "label": "Reset",
-      "cue": "Return the left foot to the starting line.",
+      "label": "Lift right",
+      "cue": "Soft knees.",
       "easing": "smooth",
       "dofs": {
         "knee_flexion_L": 21,
@@ -167,8 +167,8 @@
         "hand_grip_R": 70
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["calves_L", "calves_R", "tibialis_anterior_L", "tibialis_anterior_R", "abdominals"]
+        "primary": ["gluteus_medius_L"],
+        "secondary": ["quadriceps_R", "tibialis_anterior_R", "abdominals"]
       }
     }
   ]

@@ -54,8 +54,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Hold both weights low",
-      "cue": "Stand with a dumbbell beside each thigh and the palms facing in.",
+      "label": "Weights by thighs",
+      "cue": "Grip.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -119,8 +119,8 @@
     },
     {
       "t": 0.32,
-      "label": "Lead with the left foot",
-      "cue": "Shift onto the right foot and step forward with both arms long.",
+      "label": "Left step",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -184,8 +184,8 @@
     },
     {
       "t": 0.6,
-      "label": "Lead with the left foot",
-      "cue": "Shift onto the right foot and step forward with both arms long.",
+      "label": "Left step",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.04,
@@ -249,8 +249,8 @@
     },
     {
       "t": 0.64,
-      "label": "Lead with the left foot",
-      "cue": "Shift onto the right foot and step forward with both arms long.",
+      "label": "Left step",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.047,
@@ -315,8 +315,8 @@
     },
     {
       "t": 0.68,
-      "label": "Lead with the left foot",
-      "cue": "Shift onto the right foot and step forward with both arms long.",
+      "label": "Left step",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.054,
@@ -381,8 +381,8 @@
     },
     {
       "t": 0.76,
-      "label": "Lead with the left foot",
-      "cue": "Shift onto the right foot and step forward with both arms long.",
+      "label": "Left step",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.06331,
@@ -447,8 +447,8 @@
     },
     {
       "t": 0.84,
-      "label": "Lead with the left foot",
-      "cue": "Shift onto the right foot and step forward with both arms long.",
+      "label": "Left step",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0645,
@@ -513,8 +513,8 @@
     },
     {
       "t": 0.96,
-      "label": "Lead with the left foot",
-      "cue": "Shift onto the right foot and step forward with both arms long.",
+      "label": "Left step",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.049,
@@ -579,8 +579,8 @@
     },
     {
       "t": 1.04,
-      "label": "Lead with the left foot",
-      "cue": "Shift onto the right foot and step forward with both arms long.",
+      "label": "Left step",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02981,
@@ -645,8 +645,8 @@
     },
     {
       "t": 1.08,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.019,
@@ -712,8 +712,8 @@
     },
     {
       "t": 1.16,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -779,8 +779,8 @@
     },
     {
       "t": 1.24,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.019,
@@ -846,8 +846,8 @@
     },
     {
       "t": 1.28,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02775,
@@ -912,8 +912,8 @@
     },
     {
       "t": 1.32,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0365,
@@ -978,8 +978,8 @@
     },
     {
       "t": 1.4,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.04931,
@@ -1044,8 +1044,8 @@
     },
     {
       "t": 1.48,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.054,
@@ -1108,8 +1108,8 @@
     },
     {
       "t": 1.6,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.04375,
@@ -1174,8 +1174,8 @@
     },
     {
       "t": 1.68,
-      "label": "Pass with the right",
-      "cue": "Move onto the left foot. Keep the right dumbbell clear of the passing knee.",
+      "label": "Right step",
+      "cue": "Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02806,
@@ -1240,8 +1240,8 @@
     },
     {
       "t": 1.72,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.019,
@@ -1307,8 +1307,8 @@
     },
     {
       "t": 1.8,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -1374,8 +1374,8 @@
     },
     {
       "t": 1.88,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.019,
@@ -1441,8 +1441,8 @@
     },
     {
       "t": 1.92,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02775,
@@ -1507,8 +1507,8 @@
     },
     {
       "t": 1.96,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0365,
@@ -1573,8 +1573,8 @@
     },
     {
       "t": 2.04,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.04931,
@@ -1639,8 +1639,8 @@
     },
     {
       "t": 2.12,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.054,
@@ -1703,8 +1703,8 @@
     },
     {
       "t": 2.24,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.04375,
@@ -1769,8 +1769,8 @@
     },
     {
       "t": 2.32,
-      "label": "Step through on the left",
-      "cue": "Step past the right foot with both handles level.",
+      "label": "Left step",
+      "cue": "Hands level.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02806,
@@ -1835,8 +1835,8 @@
     },
     {
       "t": 2.36,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.019,
@@ -1902,8 +1902,8 @@
     },
     {
       "t": 2.44,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -1969,8 +1969,8 @@
     },
     {
       "t": 2.52,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.019,
@@ -2036,8 +2036,8 @@
     },
     {
       "t": 2.56,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02775,
@@ -2102,8 +2102,8 @@
     },
     {
       "t": 2.6,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0365,
@@ -2168,8 +2168,8 @@
     },
     {
       "t": 2.68,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.04931,
@@ -2234,8 +2234,8 @@
     },
     {
       "t": 2.76,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.054,
@@ -2298,8 +2298,8 @@
     },
     {
       "t": 2.88,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.04375,
@@ -2364,8 +2364,8 @@
     },
     {
       "t": 2.96,
-      "label": "Step through on the right",
-      "cue": "Let the right leg swing through while the dumbbells stay close to the hips.",
+      "label": "Right step",
+      "cue": "Walk smoothly.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02806,
@@ -2430,8 +2430,8 @@
     },
     {
       "t": 3.0,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.019,
@@ -2497,8 +2497,8 @@
     },
     {
       "t": 3.08,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -2564,8 +2564,8 @@
     },
     {
       "t": 3.16,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.019,
@@ -2631,8 +2631,8 @@
     },
     {
       "t": 3.2,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02775,
@@ -2697,8 +2697,8 @@
     },
     {
       "t": 3.24,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0365,
@@ -2763,8 +2763,8 @@
     },
     {
       "t": 3.32,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.04931,
@@ -2829,8 +2829,8 @@
     },
     {
       "t": 3.4,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.054,
@@ -2895,8 +2895,8 @@
     },
     {
       "t": 3.52,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.04375,
@@ -2961,8 +2961,8 @@
     },
     {
       "t": 3.6,
-      "label": "Bring the feet level",
-      "cue": "Shorten the left step to bring the feet side by side.",
+      "label": "Left foot in",
+      "cue": "Arms long.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02806,
@@ -3027,8 +3027,8 @@
     },
     {
       "t": 3.64,
-      "label": "Stand still",
-      "cue": "Settle over both feet with the weights still beside the thighs.",
+      "label": "Settle",
+      "cue": "Steady both weights.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.019,
@@ -3092,8 +3092,8 @@
     },
     {
       "t": 4.0,
-      "label": "Stand still",
-      "cue": "Settle over both feet with the weights still beside the thighs.",
+      "label": "Settle",
+      "cue": "Steady both weights.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -3157,8 +3157,8 @@
     },
     {
       "t": 4.48,
-      "label": "Stand still",
-      "cue": "Settle over both feet with the weights still beside the thighs.",
+      "label": "Settle",
+      "cue": "Steady both weights.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
