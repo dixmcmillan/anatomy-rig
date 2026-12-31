@@ -95,7 +95,8 @@ export function mountGuideControls(viewer: MovementViewer) {
       if (viewer.getCurrentMotion() !== motion) return;
       if (tools.hidden) viewer.setMotionGuides(null);
       else update();
-      if (!keepCamera) viewer.restoreCameraView(view, true);
+      if (keepCamera) clearFocus(); // A resize on exit would refit the old manual guide.
+      else viewer.restoreCameraView(view, true);
     };
   }
   open.onclick = show;

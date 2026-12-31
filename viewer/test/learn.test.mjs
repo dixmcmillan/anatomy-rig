@@ -125,6 +125,9 @@ test("pull-up lessons restore the original loop on Escape and keep the visible p
 
   // A comment should pin the visible step, even if the lesson interrupted playback.
   await page.setViewportSize({ width: 600, height: 800 });
+  await page.locator("#open-guides").click();
+  const focus = page.locator("#frame-guides");
+  assert.equal(await focus.getAttribute("aria-pressed"), "true");
   await page.locator("#btn-play").click();
   await page.locator("#btn-learn").click();
   await page.locator('[data-part="Step"]').click();
@@ -141,5 +144,9 @@ test("pull-up lessons restore the original loop on Escape and keep the visible p
   await page.locator("#review-text").waitFor();
   assert.equal(await page.locator("#review-context").textContent(), "1.80s · Pull · custom view");
   assert.equal(await page.locator("#btn-play").textContent(), "Play");
+  // Restoring the manual blade guide must not reframe the elbow after Learn resizes.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   assert.equal(await share(), pose);
+  assert.equal(await focus.getAttribute("aria-pressed"), "false");
+  assert.equal(await page.locator("#guide-landmark").inputValue(), "inferior_angle_R");
 });
