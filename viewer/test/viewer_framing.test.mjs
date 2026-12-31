@@ -167,6 +167,15 @@ test("comparison fits both clips and keeps the second pose and lines in sync thr
       assert.ok(bounds.min.x > -1 && bounds.max.x < 1);
     }
   }
+  // A direction in place of a preset fits both whole movements when no landmarks are named.
+  first.frameComparison([-1, 1, 1]);
+  const direction = first.camera.position.clone().sub(first.controls.target).normalize();
+  assert.ok(direction.distanceTo(new THREE.Vector3(-1, 1, 1).normalize()) < 1e-6);
+  first.renderComparison();
+  for (const viewer of [first, other]) {
+    const bounds = projectedBounds(viewer);
+    assert.ok(bounds.min.x > -1 && bounds.max.x < 1);
+  }
   const lines = first.comparison.lines;
   first.setComparisonLines([]);
   assert.ok(lines.every(line => !line.parent));

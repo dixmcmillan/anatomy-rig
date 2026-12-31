@@ -2,6 +2,18 @@
 
 Two of the [five candidates](comparison-candidates.md#4-push-up-incline) in [#226](https://github.com/dixmcmillan/anatomy-rig/issues/226) benefit from synchronized playback. In the hinge and squat, watch the path to the pause. In the push-ups, watch the change in slope. Matched stills show the rear knee and step setups more clearly. A single wrist marker is enough for the supported mini squat.
 
+## Decisions
+
+| Pair | Decision | Reason | What would unblock it |
+| --- | --- | --- | --- |
+| Wall hinge and bodyweight squat | **Shipped**, synchronized | One line from pelvis to ankle answers the question at the matched pause. It opens from a second button, so What if? and the hip-led squat stay the defaults. | |
+| Forward and lateral step-ups | **Shipped**, synchronized, with a jump to the still at 0 | See start pauses on the starting position, which is the lesson. The clips share their timing, so playback needs no time map. The lift differs too and the caption says so. | |
+| Backward reach and reverse lunge | **Not built.** Matched stills | The reach holds a toe tap from 1.8 to 2.4. The lunge turns at an instant, 2.4, after a lowering phase the reach lacks. No reversible time map joins an interval to an instant, and the same clock time catches the lunge knee partway down. | A paired still view that pins one labeled event per figure and hides shared playback. |
+| Floor and incline push-ups | **Not built yet.** Synchronized playback is suitable | The events match and the floor ankle now travels 37 mm, down from 181 mm. The floor foot still rocks about 16° while the incline foot stays still, which competes with the body slope. At 320 px the square view clips the floor figure's head and the incline figure's foot. | A reviewed decision that the remaining toe roll is acceptable to show, and a shared fit that keeps the head, toes and bench top in view at 320 px. |
+| Ordinary and hand-supported mini squats | **Not built.** Single guide | The ordinary wrist moves about 9 px in a phone split view, and only the supported clip pauses. One dot on the supported wrist shows the level hand with less clutter. | Support for a steady marker without a moving path in [motion guides](../../viewer/src/motion-guides.ts), then a review of the hand and pole contact. What if? on the ordinary squat stays as it is. |
+
+The sections below record the evidence for these decisions. They describe the viewer before the first two pairs were added.
+
 Run `make build`, then `cd viewer && npm ci && npm run dev` on port 5173. Open the two motion links in each section separately with equal, roughly square canvases. Read paired times in heading order. The links set `motion`, `t` in seconds and `view` (camera XYZ followed by target XYZ in meters). Keep props visible and switch off muscle colors. In an active comparison, the [viewer](../motion-comparisons.md) shares the first clip’s selection across both panes.
 
 ## Wall hinge and bodyweight squat

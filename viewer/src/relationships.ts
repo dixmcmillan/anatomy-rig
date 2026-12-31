@@ -454,7 +454,7 @@ alternatives("Active hip flexion", "long-sitting-block-hover", "seated-loaded-hi
 alternatives("Hip flexion mobility", "quadruped-rock-back", "supine-bent-knee-hip-flexion-pails-rails", "supine-straight-knee-hip-flexion-pails-rails");
 alternatives("Hip rotation with balance", "single-leg-hip-airplane", "single-leg-hip-opening-balance", "supported-hinge-rotation-reach", "two-pole-single-leg-hip-opener");
 alternatives("Lateral band steps", "banded-farmer-side-steps", "banded-v-steps");
-alternatives("Hip hinges", "alternating-loaded-hip-hinges", "barbell-romanian-deadlift", "dumbbell-stiff-leg-deadlift", "kettlebell-swing", "kickstand-dumbbell-hinge", "kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "single-leg-romanian-deadlift", "suitcase-hip-hinge", "supported-single-leg-dumbbell-rdl", "tall-kneeling-hip-hinge");
+alternatives("Hip hinges", "alternating-loaded-hip-hinges", "barbell-romanian-deadlift", "dumbbell-stiff-leg-deadlift", "kettlebell-swing", "kickstand-ball-squeeze-hinge", "kickstand-dumbbell-hinge", "kickstand-hip-hinge", "kickstand-kettlebell-deadlift", "single-leg-romanian-deadlift", "suitcase-hip-hinge", "supported-single-leg-dumbbell-rdl", "tall-kneeling-hip-hinge", "wall-ball-slider-hinge");
 alternatives("Bridges with a band", "balance-platform-band-bridge", "banded-glute-bridge", "banded-hip-abduction-bridge");
 alternatives("Bridges with a march", "bench-bridge-march", "bridge-march", "elevated-bridge-march", "hip-flexion-twist-bridge");
 alternatives("Hip extension", "banded-single-leg-carry-hip-thrust", "glute-bridge", "single-hip-step-bridge", "sumo-wall-sit-hip-thrust", "wall-bridge");
@@ -503,7 +503,7 @@ alternatives("Shoulder external rotation", "band-shoulder-external-rotation-at-s
 alternatives("Shoulder internal rotation", "behind-back-shoulder-ir-lift-off", "prone-shoulder-er-lift-off", "shoulder-internal-rotation-at-90-abduction", "sleeper-shoulder-ir-pails-rails", "standing-band-internal-rotation");
 alternatives("Shoulder extension", "band-shoulder-extension", "quadruped-dumbbell-shoulder-extension", "seated-dowel-extension", "seated-shoulder-extension-pails-rails");
 alternatives("Shoulder abduction", "banded-horizontal-abduction-rails", "dumbbell-lateral-raise", "dumbbell-scaption-hold", "prone-abduction-hover", "prone-shoulder-abduction-pails", "standing-half-angel-lift");
-alternatives("Shoulder stretches", "bench-fly-stretch-rotations", "cross-body-shoulder-adduction-pails-rails", "half-kneeling-pole-shoulder-opener", "standing-banded-shoulder-distraction", "suspension-lunge-shoulder-stretch");
+alternatives("Shoulder stretches", "bench-fly-stretch-rotations", "cross-body-shoulder-adduction-pails-rails", "half-kneeling-pole-shoulder-opener", "kneeling-dowel-shoulder-stretch", "standing-banded-shoulder-distraction", "suspension-lunge-shoulder-stretch");
 alternatives("Prone shoulder control", "prone-bilateral-swimmer", "prone-block-swimmer", "prone-i-raise", "prone-t-raise", "prone-w-raise", "prone-y-raise", "weighted-prone-shoulder-hover");
 alternatives("Scapular circles", "head-tilt-shoulder-roll", "quadruped-scapular-cars", "standing-ball-scapular-cars", "standing-scapular-cars");
 alternatives("Shoulder blade retraction", "band-pull-apart", "scapular-retraction-pails-rails", "standing-low-scapular-set");

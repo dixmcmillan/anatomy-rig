@@ -31,7 +31,7 @@
   "equipment": ["bench", "dumbbell"],
   "focus": ["hip", "core"],
   "difficulty": "foundational",
-  "tags": ["seated-loaded-hip-flexion"],
+  "tags": ["seated-loaded-hip-flexion", "dumbbell-grip"],
   "recommended_views": ["three_quarter", "side_right", "front"],
   "muscles": {
     "primary": ["quadriceps_R"],
@@ -64,7 +64,15 @@
         "shoulder_abduction_R": 1,
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 30,
-        "hand_grip_R": 73
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["quadriceps_R"],
@@ -89,7 +97,15 @@
         "shoulder_abduction_R": 5.3,
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 71,
-        "hand_grip_R": 73
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["quadriceps_R"],
@@ -114,7 +130,15 @@
         "shoulder_abduction_R": 5.3,
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 71,
-        "hand_grip_R": 73
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["quadriceps_R"],
@@ -139,7 +163,15 @@
         "shoulder_abduction_R": 1,
         "elbow_flexion_L": 35,
         "elbow_flexion_R": 30,
-        "hand_grip_R": 73
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["quadriceps_R"],

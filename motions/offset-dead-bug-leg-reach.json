@@ -18,7 +18,8 @@
   "difficulty": "intermediate",
   "tags": [
     "anti-extension",
-    "trunk-control"
+    "trunk-control",
+    "dumbbell-grip"
   ],
   "prop": "none",
   "recommended_views": [
@@ -71,7 +72,15 @@
         "neck_flexion": -11,
         "lumbar_flexion": -2,
         "thoracic_flexion": 1,
-        "hand_grip_R": 78
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": [
@@ -111,7 +120,15 @@
         "neck_flexion": -11,
         "lumbar_flexion": -2,
         "thoracic_flexion": 1,
-        "hand_grip_R": 78
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": [
@@ -151,7 +168,15 @@
         "neck_flexion": -11,
         "lumbar_flexion": -2,
         "thoracic_flexion": 1,
-        "hand_grip_R": 78
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": [
@@ -191,7 +216,15 @@
         "neck_flexion": -11,
         "lumbar_flexion": -2,
         "thoracic_flexion": 1,
-        "hand_grip_R": 78
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": [

@@ -57,7 +57,9 @@ test("paired exercises, illustrated reaches and What if? lead to different examp
   const limits = ids(find("", { feature: "limit" }));
   assert.deepEqual(reaches, ["shoulder-car", "staggered-stance-arm-raise"]);
   assert.deepEqual(limits, ["knee-to-wall-ankle-rock", "mini-squat", "wall-reach-hip-hinge"]);
-  assert.ok([...reaches, ...limits].every(id => !pairs.includes(id)));
+  assert.ok(pairs.includes("forward-step-up") && pairs.includes("lateral-step-up"));
+  // The wall hinge offers its What if? and a second exercise.
+  assert.deepEqual([...reaches, ...limits].filter(id => pairs.includes(id)), ["wall-reach-hip-hinge"]);
 });
 
 test("option counts keep the query and other filters when switching even from no matches", () => {
@@ -704,6 +706,9 @@ test("the timing note covers holds, and share links carry only the moment", () =
   const whatIf = { ...comparison, id: "wall-reach-hip-hinge", whatIf: "reach-10" };
   assert.deepEqual(readShare(new URL(shareUrl(url, whatIf)).search), whatIf);
   assert.equal(readShare("?motion=wall-reach-hip-hinge&whatif=reach-10").whatIf, undefined);
+  const second = { ...comparison, id: "wall-reach-hip-hinge", pairWith: "bodyweight-squat" };
+  assert.deepEqual(readShare(new URL(shareUrl(url, second)).search), second);
+  assert.equal(readShare("?motion=wall-reach-hip-hinge&with=bodyweight-squat").pairWith, undefined);
   assert.equal(readShare("?motion=push-up&t=1&view=back").view.preset, "back");
   assert.deepEqual(readShare("?motion=push-up&t=x&view=1_2_3"), { id: "push-up", time: 0, view: null });
   assert.equal(readShare("?motion=push-up&view=0_1_0_0_1_0").view, null);

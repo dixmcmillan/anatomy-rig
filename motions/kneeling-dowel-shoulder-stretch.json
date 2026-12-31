@@ -1,0 +1,169 @@
+{
+  "id": "kneeling-dowel-shoulder-stretch",
+  "name": "Kneeling Dowel Shoulder Stretch",
+  "description": "Kneel on the right knee and reach high up a vertical dowel with the right hand. Keep a gentle pelvic tuck and tip forward from the hips under the arm. Pause and return.",
+  "fps": 30,
+  "duration_s": 8,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": ["foot_L"],
+  "apparatus": [
+    {
+      "id": "knee_pad",
+      "kind": "box",
+      "size_m": [0.28, 0.24, 0.053],
+      "position_m": [-0.21, 0.05, 0]
+    },
+    {
+      "id": "dowel",
+      "kind": "pole",
+      "position_m": [-0.395, -0.31, 0],
+      "size_m": [0.028, 0.028, 1.52]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_R",
+      "surface": "dowel",
+      "contact": "grip",
+      "offset_m": [0, 0, 1.37]
+    }
+  ],
+  "category": "mobility",
+  "equipment": ["pole", "knee_pad"],
+  "focus": ["shoulder", "upper_back"],
+  "difficulty": "foundational",
+  "tags": ["half-kneeling", "dowel", "overhead"],
+  "recommended_views": ["side_right", "three_quarter", "front"],
+  "muscles": {
+    "primary": ["latissimus_R"],
+    "secondary": ["serratus_R", "abdominals"]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Rest the right knee on a pad. Plant the left foot ahead and hold the dowel high in the right hand.",
+    "watch_for": ["The hand stays high as the chest moves under the arm.", "The hips stay back and the lower ribs stay tucked."]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Keep the tuck and gently lean under the right arm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42,
+        "knee_flexion_R": 85.64,
+        "ankle_dorsiflexion_R": -36,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 12.16,
+        "pelvis_anterior_tilt": 0,
+        "lumbar_flexion": 3,
+        "neck_flexion": 0,
+        "shoulder_flexion_R": 141,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_R": 18,
+        "hand_grip_R": 76,
+        "shoulder_flexion_L": 18,
+        "shoulder_abduction_L": 15,
+        "elbow_flexion_L": 57
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R"],
+        "secondary": ["serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Hold",
+      "cue": "Keep your grip still and breathe.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 105,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": 9.58,
+        "knee_flexion_R": 85.64,
+        "ankle_dorsiflexion_R": -36,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 12.16,
+        "pelvis_anterior_tilt": 18,
+        "lumbar_flexion": 3,
+        "neck_flexion": -3,
+        "shoulder_flexion_R": 167,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 76,
+        "shoulder_flexion_L": 18,
+        "shoulder_abduction_L": 15,
+        "elbow_flexion_L": 57
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R"],
+        "secondary": ["serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 5.3,
+      "label": "Return",
+      "cue": "Bring the chest back up slowly.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 105,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": 9.58,
+        "knee_flexion_R": 85.64,
+        "ankle_dorsiflexion_R": -36,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 12.16,
+        "pelvis_anterior_tilt": 18,
+        "lumbar_flexion": 3,
+        "neck_flexion": -3,
+        "shoulder_flexion_R": 167,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_R": 6,
+        "hand_grip_R": 76,
+        "shoulder_flexion_L": 18,
+        "shoulder_abduction_L": 15,
+        "elbow_flexion_L": 57
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R"],
+        "secondary": ["serratus_R", "abdominals"]
+      }
+    },
+    {
+      "t": 8,
+      "label": "Reach",
+      "cue": "Keep the tuck and gently lean under the right arm.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 87,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_flexion_R": -8.42,
+        "knee_flexion_R": 85.64,
+        "ankle_dorsiflexion_R": -36,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 12.16,
+        "pelvis_anterior_tilt": 0,
+        "lumbar_flexion": 3,
+        "neck_flexion": 0,
+        "shoulder_flexion_R": 141,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_R": 18,
+        "hand_grip_R": 76,
+        "shoulder_flexion_L": 18,
+        "shoulder_abduction_L": 15,
+        "elbow_flexion_L": 57
+      },
+      "active_muscles": {
+        "primary": ["latissimus_R"],
+        "secondary": ["serratus_R", "abdominals"]
+      }
+    }
+  ]
+}
