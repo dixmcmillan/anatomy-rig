@@ -1,21 +1,84 @@
 # Figure builds
 
-Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switch **Figure build** between **Original**, **Fuller waist** and **Fuller legs**. The camera and playhead stay put. Try a side view with **Start pose** on, then switch to a front view. The starting figure follows the build too.
+Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switch **Figure build** between **Original**, **Fuller figure**, **Wider hips**, **Fuller waist** and **Fuller legs**. The camera and playhead stay put. Try a side view with **Start pose** on, then switch to a front view. The starting figure follows the build too.
 
-| Compiled demonstrations | Waist | Legs | What to compare |
-| --- | --- | --- | --- |
-| Bodyweight Squat, Hip-led Squat | Yes | Yes | Trunk, thighs and calves in the descent and rise |
-| Kettlebell Goblet Squat (Banded) | Yes | No | Bell grip and thigh loop. The band fits the original thighs |
-| Standing Overhead Press, Wall Slide, Shoulder CAR | Yes | Yes | Bar, wall contact and reach from the same skeleton |
-| Straight and bent knee heel drops off a step | Yes | Yes | Calf outline and the forefoot on the step |
+**Fuller figure** and **Wider hips** change the whole body. **Fuller waist** and **Fuller legs** change one section.
 
-**Original** restores the exact mesh. Loading a movement, opening a comparison, entering Studio or opening either anatomy cutaway uses the original build. The lat attachment and pelvic ring are fitted to that surface. Material and outfit choices are separate. Builds are local to the current view and do not change exported clips or shared links.
+| Compiled demonstrations | Fuller figure | Wider hips | Waist | Legs | What to compare |
+| --- | --- | --- | --- | --- | --- |
+| Bodyweight Squat, Hip-led Squat | Yes | Yes | Yes | Yes | Trunk, thighs and calves in the descent and rise |
+| Kettlebell Goblet Squat (Banded) | Yes | Yes | Yes | No | Bell grip and thigh loop. The band fits the original thighs, which Fuller legs widen |
+| Standing Overhead Press, Wall Slide, Shoulder CAR | Yes | Yes | Yes | Yes | Bar, wall contact and reach from the same skeleton |
+| Straight and bent knee heel drops off a step | Yes | Yes | Yes | Yes | Calf outline and the forefoot on the step |
+| Standing Overhead Shelf Reach, Bench-Supported Kettlebell Row | Yes | Yes | No | No | Shoulder and trunk outline with the same hand on the shelf, bell and bench |
+
+**Original** restores the exact mesh. Loading a movement, opening a comparison, entering Studio or opening an anatomy cutaway uses the original build. The lat attachment and pelvic ring are fitted to that surface. Material and outfit choices are separate: clothing, joint bands and muscle regions keep the place they have on the original skin. Builds are local to the current view and do not change exported clips or shared links.
 
 ## What changes
 
-The viewer widens the rest mesh around the waist or the middle of the thighs and calves. Each change tapers smoothly to zero before the adjoining joints. The new surface follows the existing skin weights and shape corrections, with the same UV coordinates and muscle regions. Hands, feet, height, reach and joint paths stay unchanged. This illustrates differences in outline. It does not simulate different limb lengths, segment mass, strength, age or movement capacity.
+Every build keeps the original skeleton, skin weights, shape corrections and UV coordinates. Hands, feet, height, reach and joint paths stay unchanged. A build illustrates a different outline. It does not simulate different limb lengths, segment mass, strength, age or movement capacity.
 
-The dimensions were informed by comparing the neutral and fuller adult targets in the CC0 MPFB source at the same height. The full target also changed the hands and reduced hand-to-thigh clearance, so these options use local sections instead. An older adult target failed the neutral source's neck loop check. It needs a separate head fit and a full contact and anatomy review. Neither full-body target ships here.
+### Whole-body builds
+
+Each whole-body build comes from the same CC0 MPFB source as the original figure. A [recipe](../rig/builds) lists the source targets, and the [preparation script](../scripts/prepare_figure_builds.mjs) rigs it beside a freshly prepared neutral figure. The build is the difference between the two at each vertex, added to the original surface. Target names identify source geometry only.
+
+- **Fuller figure** mixes the source's heavier and more muscular targets: average muscle at maximum weight (0.55), maximum muscle at maximum weight (0.25) and average muscle at average weight (0.20). The surface moves up to 19 mm.
+- **Wider hips** swaps each `-male-` target in the original recipe for its `-female-` counterpart at the same weights and adds the smallest chest target (`mincup`, `maxfirmness`). Shoulders and waist are narrower and the hips wider. The surface moves up to 44 mm.
+
+Two steps keep a build on the shared skeleton.
+
+1. **Fit to the joints.** A source shape can also move where its knees, elbows and shoulders sit. Left alone, Wider hips put the knee surface 45 mm from the knee joint. The script measures how far the surface around each joint drifted and removes that along the limb and trunk. It also holds each level of a limb at its own height. Hip and shoulder width stay with the shape. After fitting, the surface sits within 2 mm of every joint.
+2. **Keep the hands and feet.** Vertices on the hand, finger, foot and toe bones do not move. The change eases in over 80 mm of forearm and shin. Grips, fingertips, palms and soles are therefore identical to Original at every instant.
+
+The viewer loads a whole-body build the first time it is chosen, about 140 KB each. It refuses a build whose vertex count or UV layout differs from the loaded figure.
+
+### Waist and legs
+
+The viewer widens the rest mesh around the waist or the middle of the thighs and calves. Each change tapers smoothly to zero before the adjoining joints.
+
+## Coverage
+
+`node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body.
+
+| Movement | Build | Under floor, mm | Into equipment, mm | Nearest hand to body, mm | Result |
+| --- | --- | --- | --- | --- | --- |
+| `bodyweight-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 89.3 to 77.0 | Pass |
+| `bodyweight-squat` | Wider hips | 0.0 to 0.0 | 0.0 | 89.3 to 88.5 | Pass |
+| `hip-led-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 89.3 to 77.0 | Pass |
+| `hip-led-squat` | Wider hips | 0.0 to 0.0 | 0.0 | 89.3 to 88.5 | Pass |
+| `kettlebell-goblet-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 171.7 to 163.6 | Pass |
+| `kettlebell-goblet-squat` | Wider hips | 0.0 to 0.0 | 0.0 | 171.7 to 182.2 | Pass |
+| `overhead-press` | Fuller figure | 0.0 to 0.0 | 0.0 | 150.2 to 144.5 | Pass |
+| `overhead-press` | Wider hips | 0.0 to 0.0 | 0.0 | 150.2 to 167.4 | Pass |
+| `wall-slide` | Fuller figure | 0.0 to 0.0 | 0.0 | 248.9 to 241.4 | Pass |
+| `wall-slide` | Wider hips | 0.0 to 0.0 | 0.0 | 248.9 to 261.8 | Pass |
+| `shoulder-car` | Fuller figure | 0.0 to 0.0 | 0.0 | 41.6 to 33.6 | Pass |
+| `shoulder-car` | Wider hips | 0.0 to 0.0 | 0.0 | 41.6 to 18.8 | Pass |
+| `straight-knee-heel-drop-off-a-step` | Fuller figure | 0.0 to 0.0 | 0.0 | 232.9 to 223.7 | Pass |
+| `straight-knee-heel-drop-off-a-step` | Wider hips | 0.0 to 0.0 | 0.0 | 232.9 to 218.6 | Pass |
+| `bent-knee-heel-drop-off-a-step` | Fuller figure | 0.0 to 0.0 | 0.0 | 231.0 to 219.3 | Pass |
+| `bent-knee-heel-drop-off-a-step` | Wider hips | 0.0 to 0.0 | 0.0 | 231.0 to 219.6 | Pass |
+| `standing-overhead-shelf-reach` | Fuller figure | 0.0 to 0.0 | 0.0 | 153.8 to 142.7 | Pass |
+| `standing-overhead-shelf-reach` | Wider hips | 0.0 to 0.0 | 0.0 | 153.8 to 141.5 | Pass |
+| `bench-supported-kettlebell-row` | Fuller figure | 0.0 to 0.0 | 0.0 | 123.2 to 108.2 | Pass |
+| `bench-supported-kettlebell-row` | Wider hips | 0.0 to 0.0 | 0.0 | 123.2 to 131.6 | Pass |
+
+Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. No hand entered the body in any row.
+
+Checked and not offered:
+
+| Movement | Build | Finding |
+| --- | --- | --- |
+| `floor-get-up` | Fuller figure | 7.8 mm under the floor where Original rests on it |
+| `floor-get-up` | Wider hips | 15.4 mm under the floor |
+
+## Still needs work
+
+- **Floor work.** Lying and kneeling poses rest the original surface on the floor, so a larger body sinks into it. These need the pose solved again for the build.
+- **Other movements.** Only the movements above were measured. Run the script with a movement ID to qualify another: `node scripts/check_figure_builds.mjs barbell-back-squat`.
+- **Body against body.** The check covers hands. Thigh against trunk and upper arm against chest were reviewed by eye in the squat, press, reach and row, not measured.
+- **Different proportions.** Longer or shorter limbs and a different reach need a refitted skeleton and clips solved again. [The feasibility study](research/full-body-feasibility.md) lists those gates.
+- **Other source targets.** The older adult target now [passes the neck join](research/full-body-feasibility.md#addendum-tracking-the-neck-cut-across-recipes) and is not offered yet.
 
 ## Embedding
 
@@ -23,9 +86,13 @@ After loading a clip, use the supported values for that viewer.
 
 ```ts
 const available = viewer.getFigureBuilds();
-if (available.includes("legs")) viewer.setFigureBuild("legs");
+if (available.includes("fuller")) viewer.setFigureBuild("fuller");
 const active = viewer.getFigureBuild();
 viewer.setFigureBuild("original");
 ```
 
-An unsupported selection returns `false` and leaves the current figure intact. Before adding or changing a [supported demonstration](../viewer/src/figure-build.ts), check the sampled movement, hand and foot contacts, equipment fit and any cutaways through the whole range.
+An unsupported selection returns `false` and leaves the current figure intact. A whole-body build reports as active at once and appears when it has loaded. If it cannot load, the figure and `getFigureBuild()` return to the previous build.
+
+## Adding a build or movement
+
+Add a recipe to `rig/builds/` and run `node scripts/prepare_figure_builds.mjs`. It needs Blender and the MPFB data described in [the rig notes](../rig/README.md). Then list the movements that pass `scripts/check_figure_builds.mjs` in [`motions.json`](../viewer/src/figure-builds/motions.json), and review hand and foot contacts, equipment fit and clothing through the whole range.

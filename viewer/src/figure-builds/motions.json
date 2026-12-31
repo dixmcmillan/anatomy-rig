@@ -1,0 +1,12 @@
+{
+  "bodyweight-squat": ["fuller", "wide_hip"],
+  "hip-led-squat": ["fuller", "wide_hip"],
+  "kettlebell-goblet-squat": ["fuller", "wide_hip"],
+  "overhead-press": ["fuller", "wide_hip"],
+  "wall-slide": ["fuller", "wide_hip"],
+  "shoulder-car": ["fuller", "wide_hip"],
+  "straight-knee-heel-drop-off-a-step": ["fuller", "wide_hip"],
+  "bent-knee-heel-drop-off-a-step": ["fuller", "wide_hip"],
+  "standing-overhead-shelf-reach": ["fuller", "wide_hip"],
+  "bench-supported-kettlebell-row": ["fuller", "wide_hip"]
+}

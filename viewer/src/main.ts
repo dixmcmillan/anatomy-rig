@@ -1114,6 +1114,8 @@ async function init(): Promise<void> {
     switch (feature) {
       case "waist":
       case "legs":
+      case "fuller":
+      case "wide_hip":
         viewer.setFigureBuild(feature);
         figure.open();
         break;

@@ -25,7 +25,7 @@ export function mountFigureControls(viewer: MovementViewer, singleFigure: () => 
       select.disabled = available.length < 2;
       select.replaceChildren(...available.map(id => new Option(buildLabels[id], id)));
       single.hidden = supported.length === available.length;
-      const alternates = supported.slice(1).map(id => buildLabels[id]).join(" and ");
+      const alternates = new Intl.ListFormat("en").format(supported.slice(1).map(id => buildLabels[id]));
       buildNote.textContent = !alternates ? "Only Original is available for this movement."
         : single.hidden ? "Compare, Studio and cutaways use Original."
         : `Switch to a single figure in View for ${alternates}.`;

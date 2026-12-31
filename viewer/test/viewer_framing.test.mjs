@@ -2172,7 +2172,7 @@ test("figure builds preserve contact geometry and restore the exact neutral mesh
     const initial = position.clone(), normals = normal.clone(), mask = uv.clone();
     const triplet = (a, i) => new THREE.Vector3().fromBufferAttribute(a, i);
     const builds = id === "kettlebell-goblet-squat" ? ["original", "waist"] : ["original", "waist", "legs"];
-    assert.deepEqual(viewer.getFigureBuilds(), builds);
+    assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "wide_hip", ...builds.slice(1)]);
     assert.equal(viewer.getFigureBuild(), "original");
     const landmark = motionGuideFor(id).alternatives?.[0].moving ?? motionGuideFor(id).moving;
     viewer.setMotionGuides({ path: true, steady: true, start: true, landmark });
@@ -2203,6 +2203,66 @@ test("figure builds preserve contact geometry and restore the exact neutral mesh
     assert.deepEqual(normal.array, normals.array);
     assert.deepEqual(viewer.guides.start.geometry.attributes.position.array, pose.array);
   }
+});
+
+test("whole-body builds reshape the figure around the original hands, feet and joints", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("bodyweight-squat");
+  const body = viewer.currentRoot.getObjectByName("AnatomyFigure");
+  const { position, normal, skinIndex, skinWeight, uv } = body.geometry.attributes;
+  const initial = position.clone(), normals = normal.clone();
+  const point = (a, i) => new THREE.Vector3().fromBufferAttribute(a, i);
+  // A whole-body build loads before it applies.
+  const settled = async version => {
+    for (let i = 0; i < 200 && position.version === version; i++) await new Promise(resolve => setTimeout(resolve, 5));
+  };
+  for (const [build, least, most] of [["fuller", 0.015, 0.022], ["wide_hip", 0.035, 0.05]]) {
+    const version = position.version;
+    assert.ok(viewer.setFigureBuild(build));
+    assert.equal(viewer.getFigureBuild(), build);
+    await settled(version);
+    let peak = 0;
+    const knee = new THREE.Vector3();
+    let ring = 0;
+    for (let i = 0; i < position.count; i++) {
+      const delta = point(position, i).sub(point(initial, i));
+      const bone = body.skeleton.bones[skinIndex.getX(i)].name;
+      if (/^(hand|palm|thumb|index|middle|ring|pinky|hindfoot|midfoot|forefoot|toe)/.test(bone) && skinWeight.getX(i) > 0.99) {
+        assert.equal(delta.length(), 0, build + " moved " + bone);
+      }
+      if (/^(shin|patella|thigh)/.test(bone) && Math.abs(initial.getY(i) - 0.474) < 0.03) { knee.add(delta); ring++; }
+      assert.ok(Math.abs(point(normal, i).length() - 1) < 1e-5);
+      peak = Math.max(peak, delta.length());
+    }
+    assert.ok(peak > least && peak < most, build + " displacement " + peak);
+    // Vertices doubled along a UV seam move together, so the surface stays closed.
+    const seams = new Map();
+    for (let i = 0; i < position.count; i++) {
+      const key = point(initial, i).toArray().join();
+      const twin = seams.get(key);
+      if (twin === undefined) seams.set(key, i);
+      else assert.ok(point(position, i).distanceTo(point(position, twin)) < 1e-6, build + " opened a seam");
+    }
+    assert.ok(seams.size < position.count);
+    // The surface stays centred on the shared knee joint.
+    assert.ok(knee.divideScalar(ring).length() < 0.004, build + " knee drift " + knee.length());
+    assert.deepEqual(body.geometry.attributes.restPosition.array, initial.array);
+  }
+  // A choice made while a build loads wins.
+  assert.ok(viewer.setFigureBuild("original"));
+  assert.ok(viewer.setFigureBuild("fuller"));
+  assert.ok(viewer.setFigureBuild("original"));
+  await new Promise(resolve => setTimeout(resolve, 50));
+  assert.equal(viewer.getFigureBuild(), "original");
+  assert.deepEqual(position.array, initial.array);
+  assert.deepEqual(normal.array, normals.array);
+  // A figure with another vertex layout keeps its own surface.
+  uv.setX(0, uv.getX(0) + 0.25);
+  assert.ok(viewer.setFigureBuild("wide_hip"));
+  await new Promise(resolve => setTimeout(resolve, 50));
+  assert.equal(viewer.getFigureBuild(), "original");
+  assert.deepEqual(position.array, initial.array);
 });
 
 test("both gaze views keep the marker clear and the pupils readable after a workspace resize", {

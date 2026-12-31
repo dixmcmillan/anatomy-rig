@@ -725,7 +725,7 @@ export class MovementViewer {
     }
     mat.userData.__anatomyShaderAttached = true;
 
-    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v3";
+    mat.customProgramCacheKey = () => "anatomy-muscle-mask-v4";
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uFinish = this.surface.finish;
       shader.uniforms.uSkin = this.surface.skin;
@@ -750,9 +750,9 @@ export class MovementViewer {
       shader.uniforms.uEmissiveScale = this.emissiveScaleUniform;
 
       shader.vertexShader = shader.vertexShader
-        .replace("#include <common>", "#include <common>\nvarying vec2 vMuscleUv;\nvarying vec3 vRestPos;")
+        .replace("#include <common>", "#include <common>\nattribute vec3 restPosition;\nvarying vec2 vMuscleUv;\nvarying vec3 vRestPos;")
         .replace("#include <uv_vertex>", "#include <uv_vertex>\nvMuscleUv = uv;")
-        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRestPos = position;");
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRestPos = restPosition;");
 
       const fragHeader = `
 #include <common>
@@ -1003,6 +1003,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         for (const mat of mats) {
           if (mat instanceof THREE.MeshStandardMaterial) {
             if (mat.name === "mat_body_shell") {
+              // Clothing, joint bands and cutaways follow the original skin under any build.
+              if (!mesh.geometry.hasAttribute("restPosition")) {
+                mesh.geometry.setAttribute("restPosition", mesh.geometry.getAttribute("position"));
+              }
               this.attachBodySurfaceShader(mat);
             } else if (mat.name.startsWith("mat_muscle_")) {
               const muscleId = mat.name.replace(/^mat_muscle_/, "");
@@ -3140,11 +3144,22 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (build === this.getFigureBuild()) return true;
     const body = this.currentRoot?.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh | undefined;
     if (!body?.isSkinnedMesh || !body.geometry.morphTargetsRelative) return false;
-    this.changeBuild ??= buildControl(body);
-    this.changeBuild(build);
+    const change = this.changeBuild ??= buildControl(body);
+    const previous = this.figureBuild;
     this.figureBuild = build;
-    this.framingPoints = null;
-    this.refreshMotionGuides();
+    const done = (applied: boolean) => {
+      if (this.changeBuild !== change) return;
+      if (applied) {
+        this.framingPoints = null;
+        this.refreshMotionGuides();
+      } else if (this.figureBuild === build) {
+        this.figureBuild = previous;
+      }
+    };
+    // A whole-body build loads on first use. A later choice or movement replaces it.
+    const applied = change(build);
+    if (typeof applied === "boolean") done(applied);
+    else void applied.catch(() => false).then(done);
     return true;
   }
 
