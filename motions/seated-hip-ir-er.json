@@ -18,7 +18,8 @@
     {
       "effector": "sit_bones",
       "surface": "bench",
-      "contact": "sit"
+      "contact": "sit",
+      "offset_m": [0, 0, -0.0015]
     }
   ],
   "category": "mobility",
@@ -52,12 +53,14 @@
         "hip_abduction_R": 13,
         "knee_flexion_L": 90,
         "knee_flexion_R": 92,
-        "shoulder_flexion_L": -6,
-        "shoulder_flexion_R": -6,
-        "shoulder_abduction_L": 7,
-        "shoulder_abduction_R": 7,
-        "elbow_flexion_L": 8,
-        "elbow_flexion_R": 8
+        "shoulder_flexion_L": -29,
+        "shoulder_flexion_R": -29,
+        "shoulder_abduction_L": -2.5,
+        "shoulder_abduction_R": -2.5,
+        "elbow_flexion_L": 47,
+        "elbow_flexion_R": 47,
+        "wrist_radial_deviation_L": 1,
+        "wrist_radial_deviation_R": 1
       },
       "active_muscles": {
         "primary": ["gluteus_medius_R"],
@@ -76,13 +79,15 @@
         "hip_abduction_R": 13,
         "knee_flexion_L": 90,
         "knee_flexion_R": 92,
-        "shoulder_flexion_L": -6,
-        "shoulder_flexion_R": -6,
-        "shoulder_abduction_L": 7,
-        "shoulder_abduction_R": 7,
-        "elbow_flexion_L": 8,
-        "elbow_flexion_R": 8,
-        "hip_external_rotation_R": 34
+        "shoulder_flexion_L": -29,
+        "shoulder_flexion_R": -29,
+        "shoulder_abduction_L": -2.5,
+        "shoulder_abduction_R": -2.5,
+        "elbow_flexion_L": 47,
+        "elbow_flexion_R": 47,
+        "hip_external_rotation_R": 34,
+        "wrist_radial_deviation_L": 1,
+        "wrist_radial_deviation_R": 1
       },
       "active_muscles": {
         "primary": ["gluteus_medius_R"],
@@ -101,13 +106,15 @@
         "hip_abduction_R": 13,
         "knee_flexion_L": 90,
         "knee_flexion_R": 92,
-        "shoulder_flexion_L": -6,
-        "shoulder_flexion_R": -6,
-        "shoulder_abduction_L": 7,
-        "shoulder_abduction_R": 7,
-        "elbow_flexion_L": 8,
-        "elbow_flexion_R": 8,
-        "hip_external_rotation_R": -30
+        "shoulder_flexion_L": -29,
+        "shoulder_flexion_R": -29,
+        "shoulder_abduction_L": -2.5,
+        "shoulder_abduction_R": -2.5,
+        "elbow_flexion_L": 47,
+        "elbow_flexion_R": 47,
+        "hip_external_rotation_R": -30,
+        "wrist_radial_deviation_L": 1,
+        "wrist_radial_deviation_R": 1
       },
       "active_muscles": {
         "primary": ["gluteus_medius_R"],
@@ -126,12 +133,14 @@
         "hip_abduction_R": 13,
         "knee_flexion_L": 90,
         "knee_flexion_R": 92,
-        "shoulder_flexion_L": -6,
-        "shoulder_flexion_R": -6,
-        "shoulder_abduction_L": 7,
-        "shoulder_abduction_R": 7,
-        "elbow_flexion_L": 8,
-        "elbow_flexion_R": 8
+        "shoulder_flexion_L": -29,
+        "shoulder_flexion_R": -29,
+        "shoulder_abduction_L": -2.5,
+        "shoulder_abduction_R": -2.5,
+        "elbow_flexion_L": 47,
+        "elbow_flexion_R": 47,
+        "wrist_radial_deviation_L": 1,
+        "wrist_radial_deviation_R": 1
       },
       "active_muscles": {
         "primary": ["gluteus_medius_R"],
