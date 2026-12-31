@@ -58,11 +58,18 @@
       "gluteus_maximus_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand on your left foot on a low step. Hold your right foot in the air.",
+    "watch_for": [
+      "Your whole left foot stays on the step."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Bend the left knee and reach the right heel forward toward the floor.",
+      "cue": "Bend your left knee. Reach your right heel forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -5,
@@ -123,8 +130,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Stand on the left leg on a low step.",
+      "label": "Lower",
+      "cue": "Bend your left knee. Reach your right heel forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -5,

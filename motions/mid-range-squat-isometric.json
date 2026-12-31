@@ -37,11 +37,18 @@
       "calves_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Set your feet just outside hip width.",
+    "watch_for": [
+      "Your heels stay down and your knees stay at the same angle during the hold."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Descend",
-      "cue": "Sit into a partial squat as the arms reach forward.",
+      "cue": "Sit partway down and reach forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 8,
@@ -154,8 +161,8 @@
     },
     {
       "t": 9,
-      "label": "Reset",
-      "cue": "Set the feet just outside hip width.",
+      "label": "Descend",
+      "cue": "Sit partway down and reach forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 8,

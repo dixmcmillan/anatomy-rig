@@ -60,11 +60,19 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Face a fixed post. Set the strap behind both upper shins, just below your knees. Step back until it is taut.",
+    "watch_for": [
+      "You stay back against the strap at the top.",
+      "Your shins stay upright and your heels stay down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Sit back",
-      "cue": "Lean into the strap and sit back with both heels down.",
+      "cue": "Lean into the strap. Sit back, heels down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,
@@ -134,7 +142,7 @@
     {
       "t": 4.5,
       "label": "Stand",
-      "cue": "Press through both feet and rise against the strap.",
+      "cue": "Press through both feet against the strap.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 85,
@@ -169,7 +177,7 @@
     {
       "t": 6.5,
       "label": "Reset",
-      "cue": "Stay back against the strap with the knees soft.",
+      "cue": "Knees soft.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,
@@ -204,7 +212,7 @@
     {
       "t": 7,
       "label": "Sit back",
-      "cue": "Lean into the strap and sit back with both heels down.",
+      "cue": "Lean into the strap. Sit back, heels down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,

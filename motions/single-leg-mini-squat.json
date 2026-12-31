@@ -34,11 +34,18 @@
       "gluteus_maximus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Balance on your right foot with your left knee bent.",
+    "watch_for": [
+      "Your whole right foot stays down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Bend",
-      "cue": "Bend the right knee a little as the hips move back.",
+      "cue": "Bend your right knee a little. Hips back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_R": -4,
@@ -103,8 +110,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Balance on the right foot with the left knee bent.",
+      "label": "Bend",
+      "cue": "Bend your right knee a little. Hips back.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_R": -4,

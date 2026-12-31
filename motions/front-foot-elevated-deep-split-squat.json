@@ -31,11 +31,19 @@
     "primary": ["quadriceps_L", "gluteus_maximus_L"],
     "secondary": ["gluteus_medius_L", "calves_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Place your whole left foot on a low step. Reach your right leg back with the toes on the floor.",
+    "watch_for": [
+      "Your left knee moves forward while the heel stays down.",
+      "Your right heel stays up and your right knee stays off the floor."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Keep the whole left foot on the step as the knee moves forward.",
+      "cue": "Keep your left foot flat.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -67,7 +75,7 @@
     {
       "t": 0.5,
       "label": "Lower",
-      "cue": "Keep the whole left foot on the step as the knee moves forward.",
+      "cue": "Keep your left foot flat.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -99,7 +107,7 @@
     {
       "t": 0.625,
       "label": "Lower",
-      "cue": "Keep the whole left foot on the step as the knee moves forward.",
+      "cue": "Keep your left foot flat.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13.3,
@@ -131,7 +139,7 @@
     {
       "t": 0.875,
       "label": "Lower",
-      "cue": "Keep the whole left foot on the step as the knee moves forward.",
+      "cue": "Keep your left foot flat.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -163,7 +171,7 @@
     {
       "t": 1.125,
       "label": "Lower",
-      "cue": "Keep the whole left foot on the step as the knee moves forward.",
+      "cue": "Keep your left foot flat.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 15.3,
@@ -195,7 +203,7 @@
     {
       "t": 1.25,
       "label": "Move forward",
-      "cue": "Let the hips travel toward the left heel. Keep the right heel up.",
+      "cue": "Hips toward your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 16,
@@ -227,7 +235,7 @@
     {
       "t": 1.625,
       "label": "Move forward",
-      "cue": "Let the hips travel toward the left heel. Keep the right heel up.",
+      "cue": "Hips toward your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 17,
@@ -259,7 +267,7 @@
     {
       "t": 2,
       "label": "Move forward",
-      "cue": "Let the hips travel toward the left heel. Keep the right heel up.",
+      "cue": "Hips toward your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -291,7 +299,7 @@
     {
       "t": 2.25,
       "label": "Move forward",
-      "cue": "Let the hips travel toward the left heel. Keep the right heel up.",
+      "cue": "Hips toward your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 19,
@@ -323,7 +331,7 @@
     {
       "t": 2.625,
       "label": "Pause",
-      "cue": "Keep the right knee off the floor and the left heel down.",
+      "cue": "Left heel down.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 20,
@@ -643,7 +651,7 @@
     {
       "t": 6,
       "label": "Reset",
-      "cue": "Stay in the split stance with the right toes on the floor.",
+      "cue": "Hold steady.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 12,
@@ -675,7 +683,7 @@
     {
       "t": 6.5,
       "label": "Reset",
-      "cue": "Stay in the split stance with the right toes on the floor.",
+      "cue": "Hold steady.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 12,

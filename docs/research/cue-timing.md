@@ -1,6 +1,6 @@
 # Cue timing across the motion library
 
-> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work.
+> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work. The [638-motion addendum](#addendum-638-motions) has the current status and the last squat and step corrections.
 
 **Correct 249 of the 620 motions, starting with squats, bridges and hinges.** In 175 the text is late whenever the body moves. In 74 it is late for part of the clip. 370 are fine and 1 is unclear. The highlights are late too in 87 of the 249.
 
@@ -868,3 +868,107 @@ Late keyframes are the times, in seconds, whose text is late. "Read twice" marks
 | [low-two-foot-jump-to-stick](../../motions/low-two-foot-jump-to-stick.json) | Fine |  |  |  | Read | `jumps.test.mjs` looks up labels. |
 | [squat-jump-to-stick](../../motions/squat-jump-to-stick.json) | Fine |  |  |  | Read | `jumps.test.mjs` looks up labels. |
 | [two-leg-snap-down-to-stick](../../motions/two-leg-snap-down-to-stick.json) | Fine |  |  |  | Read |  |
+
+## Addendum: 638 motions
+
+**All 249 late findings above have been superseded. The last 11 clips with unreviewed warnings, all squats and steps, are corrected here.** The library now has 19 timing warnings in 18 clips. A person needs to read those, and they are unedited. This addendum compares the tables above with `main` at [`30f2f5d`](https://github.com/dixmcmillan/anatomy-rig/tree/30f2f5d) for [#222](https://github.com/dixmcmillan/anatomy-rig/issues/222).
+
+### Reconciled counts
+
+All 620 original IDs survive, and 18 motions were added. Each cell gives warnings / distinct clips. One clip can have several kinds, so the last row counts each clip once.
+
+| Group | Original 620 | Before this batch | After | What is left |
+| --- | ---: | ---: | ---: | --- |
+| Moving hold | 93 / 90 | 0 / 0 | 0 / 0 | None |
+| Moving setup | 155 / 154 | 4 / 4 | 4 / 4 | Intentional, listed below |
+| Final text skipped by a loop | 483 / 483 | 9 / 9 | 0 / 0 | None |
+| Cue too long to read | 2,406 / 588 | 42 / 25 | 15 / 14 | Needs a human reading |
+| **Any** | **3,137 / 596** | **55 / 29** | **19 / 18** | |
+
+**Late instructions** have no reliable warning, so they need a separate check.
+
+- None of the 249 clips marked late or partly late still has the phases described in the table. Each family report covers its replacements in playback.
+- After their family review, 125 clips had keyframes edited, mostly for contact and grip repairs. I compared the main movement and any stillness in each step with the reviewed version. Nine also had new text, which I read against the movement. No step had become late.
+- The three clips added in [#327](https://github.com/dixmcmillan/anatomy-rig/pull/327) name the movement that starts at each key. They are now in the [audit script](../../scripts/audit_cue_timing.py) under families 3 and 12.
+- One late clause turned up in this batch, in `reverse-step-up`.
+
+### Confirmed problems by interval
+
+Squats, lunges and steps went first because these 11 clips held 36 of the 55 warnings and were the only ones without a playback review. The [first batch](cue-timing-635.md#other-squat-family-warnings) set them aside for that reason. Every label already named the movement that starts at its key, so the labels, order and highlights stay. Times are source seconds. The limit is four words a second.
+
+| Clip | Interval | Problem | Now reads |
+| --- | --- | --- | --- |
+| `forward-step-down` | 0 to 3 | 13 words in 3 s. | Bend your left knee. Reach your right heel forward. |
+| | 5 | The starting stance shows only at the loop end. | Opening text. Stance moved to setup. |
+| `front-foot-elevated-deep-split-squat` | 0 to 1.25 | 13 words in 1.25 s. | Keep your left foot flat. |
+| | 1.25 to 2.625 | 13 words in 1.375 s. | Hips toward your left heel. |
+| | 2.625 to 3.375 | 12 words over a 0.75 s pause. | Left heel down. |
+| | 6 to 6.5 | 12 words in 0.5 s. | Hold steady. |
+| `hand-supported-mini-squat` | 0 to 1.625 | 11 words in 1.625 s. | Bend both knees a little. |
+| | 1.625 to 2.375 | 10 words over a 0.75 s pause. | Both heels down. |
+| | 2.375 to 3.75 | 9 words in 1.375 s. | Straighten both legs. |
+| | 3.75 to 4.25 | 10 words in 0.5 s. | Stand tall. |
+| | 4.25 | The grip and foot position show only at the loop end. | Opening text. Both moved to setup. |
+| `lateral-step-down` | 0 to 2 | 12 words in 2 s. | Bend your left knee. Lower your right heel. |
+| | 2 to 2.375 | 11 words during a 0.375 s tap. | Touch. |
+| | 2.375 to 3.875 | 13 words in 1.5 s. | Straighten your left leg. |
+| | 3.875 to 4.5 | 9 words in 0.625 s. | Stay steady. |
+| | 4.5 | The free foot position shows only at the loop end. | Opening text. Foot position moved to setup. |
+| `lateral-step-up` | 0 to 2 | 10 words in 2 s. | Stand up and lift your right knee. |
+| | 5 | The foot placement shows only at the loop end. | Opening text. Placement moved to setup. |
+| `mid-range-squat-isometric` | 0 to 2 | 10 words in 2 s. | Sit partway down and reach forward. |
+| | 9 | The stance width shows only at the loop end. | Opening text. Width moved to setup. |
+| `reverse-step-up` | 0 to 1.25 | 10 words in 1.25 s. | Press through your right foot. |
+| | 1.25 to 3.25 | **Late clause.** "Lift the left heel clear" appears when the foot is already about 95 mm up. Also 13 words in 2 s. | Bring your left foot back onto the step. |
+| | 3.25 to 4 | 8 words in 0.75 s. | Stay tall. |
+| | 4 to 6 | 13 words in 2 s. The pelvis does shift right here, so that part stays. | Shift right. Reach your left foot forward. |
+| | 6 to 7.25 | 12 words in 1.25 s. | Bend your right knee. |
+| | 7.25 | The right foot position shows only at the loop end. | Opening text. Foot position moved to setup. |
+| `single-leg-mini-squat` | 0 to 2 | 11 words in 2 s. | Bend your right knee a little. Hips back. |
+| | 5 | The balance position shows only at the loop end. | Opening text. Position moved to setup. |
+| `slow-eccentric-squat` | 4 to 5.5 | 12 words in 1.5 s. | Stand with both heels down. |
+| | 5.5 to 6 | 7 words in 0.5 s. | Pause tall. |
+| | 6 | The foot and arm position shows only at the loop end. | Opening text. Position moved to setup. |
+| `spanish-squat` | 0 to 2.5 | 11 words in 2.5 s. | Lean into the strap. Sit back, heels down. |
+| | 4.5 to 6.5 | 9 words in 2 s. | Press through both feet against the strap. |
+| | 6.5 to 7 | 9 words in 0.5 s. | Knees soft. |
+| `wall-squat` | 3.25 to 4.75 | 11 words in 1.5 s. | Keep your back on the wall. |
+| | 7.375 | The knee position shows only at the loop end. | Opening text. Knee position moved to setup. |
+
+**What moved to Learn.** Each clip gains a setup and one or two finish checks, which hold the longer form points. All 11 are **drafts** and need a coach's review. No motion in the library is marked reviewed.
+
+**What was checked before editing**
+
+- **Highlights.** They match each interval and are unchanged.
+- **Cameras.** The first recommended view shows the movement in every clip. None changed.
+- **Guides and comparisons.** None of the 11 has a motion guide. `lateral-step-up` has a [side-by-side comparison](../motion-comparisons.md) with the forward step-up, whose test looks up the labels Step up and Lower. Both labels stay.
+- **End poses.** `front-foot-elevated-deep-split-squat` keeps Reset on its last key because the pose is held from 6 s. The text is not lost.
+
+### Remaining work by family
+
+Nothing here has been edited. A person should watch each at normal speed before changing it.
+
+| Family | Clips and intervals (s) | What to decide |
+| --- | --- | --- |
+| 1. Squats, lunges and steps | The cues of half a second or less above: `lateral-step-down` 2, `front-foot-elevated-deep-split-squat` 6, `hand-supported-mini-squat` 3.75, `slow-eccentric-squat` 5.5, `spanish-squat` 6.5 | Whether one or two words with a label can be read in time. |
+| 3. Hinges and deadlifts | `seated-good-morning` 3.125 to 5.5 | Intentional. Sit tall names the rise. Confirm it does not read as a setup. |
+| 4. Pushing and pulling | `pull-up`, `single-arm-dumbbell-row` | The [highlight choices](cue-timing-pushing-pulling.md) still need a coach. Timing is fine. |
+| 10. Neck | `neutral-cervical-rotation-isometric` 0 to 1.5 | Intentional. Set up covers the hand reaching the face. |
+| 11. Spine mobility | `seated-shin-grab-stretch` 5.2 to 6.4 | Intentional. Sit tall covers the rise and the hand release. |
+| 20. Band and self traction | 3.5 to 4.5 in `elevated-foot-hip-flexion-posterior-pull`, `elevated-foot-lateral-hip-distraction`, `half-kneeling-hip-flexor-anterior-pull`, `half-kneeling-lateral-hip-distraction`, `posterior-hip-capsule-stretch-lateral-pull`, `quadruped-internal-rotation-bias-lateral-hip-distraction`, `quadruped-rock-back-inferior-posterior-pull`, `quadruped-rock-back-lateral-hip-distraction`, `squat-lateral-hip-distraction`, `standing-hip-extension-anterior-pull`, `supine-knee-to-chest-inferior-pull` | Five to nine words in one second. They carry [safety wording](cue-timing-band-traction.md), so choose between shorter text and a longer pause. |
+| 21. Pilates, yoga and ballet | `pilates-spine-stretch-forward` 4.75 to 6 | Intentional. Sit tall names the last of the rise. |
+| 23. Boxing and jumping | `boxing-jab` 0.32 to 0.76 and 0.76 to 1.2, `boxing-lead-foot-pivot` 0.36 to 0.68, `two-leg-snap-down-to-stick` 1 to 1.375 | Two words each in under half a second. Each [names a direction](cue-timing-boxing-jumping.md) the label can miss. |
+
+Two groups have no warning but still need eyes:
+
+- **Very short cues.** Across the library, 107 captions in 49 clips last under half a second. Most are in walking and carries (36 in 13 clips), floor transitions (22 in 7) and boxing and jumping (20 in 8). The screen counts only cue words, so it can pass a cue that flashes by with its label.
+- **Loop ends that repeat the last action.** `split-squat`, `hip-hinge-reverse-lunge`, `suspension-lunge-fly`, `wall-slider-hamstring-lunge` and `braced-slider-lunge-head-turn` keep the return text on the final key instead of the opening text. No text is lost. Decide whether a paused end should show the finish or the next start.
+
+The other families have no timing warnings and no open late findings. Contact and pose questions from the family reports are tracked separately.
+
+### Verification
+
+- **Poses.** All 11 clips were exported with Blender 5.3.1 before and after the edits, and the files match byte for byte. The sources of all 638 clips differ from `30f2f5d` only in labels, cues and `teaching` on these 11. The live solver matches the exports on all 638, with a maximum difference of 0.189 mm and 0.166 degrees.
+- **Contacts named in the text.** The [support text check](../../scripts/audit/support-intent.mjs) flags none of its 53 checks. It skips contacts on equipment, so those were measured separately. In `reverse-step-up` the left foot never drops below the step top while over the step. In `wall-squat` the back stays within 0.6 mm of the wall. In `lateral-step-down` the heel reaches the floor with the toes about 43 mm up.
+- **Playback.** Headless Chromium checked the label and cue against the source during one full loop at 1x, at both paused ends, at every key and midpoint forward and in reverse, for single-frame steps across each change, and while looping each of the 37 phases across its boundary. It also played each step in Learn to its stop and read the setup and finish checks. The step-up comparison shows matching labels from either side.
+- **Limits.** Rendering used software WebGL at reduced resolution. It confirms which text shows and when, but cannot say whether a person can read it in time.

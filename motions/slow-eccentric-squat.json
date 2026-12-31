@@ -40,6 +40,14 @@
       "calves_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with both feet flat and your arms reaching forward.",
+    "watch_for": [
+      "Lowering takes longer than standing up.",
+      "Your arms stay in front of you."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -86,7 +94,7 @@
     {
       "t": 4,
       "label": "Rise",
-      "cue": "Stand up in one and a half seconds with both heels down.",
+      "cue": "Stand with both heels down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 36,
@@ -130,7 +138,7 @@
     {
       "t": 5.5,
       "label": "Stand",
-      "cue": "Pause tall with both arms reaching forward.",
+      "cue": "Pause tall.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 4,
@@ -168,8 +176,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Keep both feet flat and the arms forward.",
+      "label": "Slow descent",
+      "cue": "Bend both knees over four seconds and reach forward as the hips lower.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 4,

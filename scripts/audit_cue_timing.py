@@ -27,8 +27,9 @@ REPORT = ROOT / "docs/research/cue-timing.md"
 # Keep the original family numbers. Two new groups have no close equivalent.
 ADDITIONS = {
     1: ["hip-hinge-reverse-lunge", "hip-led-squat"],
-    3: ["kickstand-dumbbell-hinge", "wall-reach-hip-hinge"],
+    3: ["kickstand-ball-squeeze-hinge", "kickstand-dumbbell-hinge", "wall-ball-slider-hinge", "wall-reach-hip-hinge"],
     4: ["half-kneeling-landmine-press"],
+    12: ["kneeling-dowel-shoulder-stretch"],
     15: ["a-skip", "forward-sled-drag"],
     23: ["lateral-bound-to-single-leg-stick"],
     24: ["30-second-chair-stand", "four-stage-balance-test", "timed-up-and-go"],
