@@ -1032,7 +1032,53 @@ test("wall-reach-hip-hinge frames the upright spine and the hip meeting the wall
   assert.ok(Math.abs(rear.project(viewer.camera).x) < 0.9);
 });
 
+test("prone-press-up holds the pelvis in frame and keeps neighboring processes apart", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("prone-press-up");
+  await viewer.setSpineCutaway({});
+  const spine = viewer.cutaway;
+  const point = new THREE.Vector3();
+  const onScreen = (name, y) => {
+    const { matrixWorld } = spine.getObjectByName(name);
+    return point.set(0, y, 0).applyMatrix4(matrixWorld).project(viewer.camera).clone();
+  };
+  const [upper, lower] = ["L3", "L4"].map(name => spine.getObjectByName(name));
+  const solid = new THREE.Mesh(lower.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  const ray = new THREE.Raycaster();
+  let start;
+  for (const t of [0, 1.1, 2.25, 3.4, 5.25]) {
+    viewer.seek(t);
+    viewer.camera.updateMatrixWorld();
+    for (const part of spine.parts) {
+      for (let i = 0; i < part.geometry.attributes.position.count; i += 10) {
+        part.getVertexPosition(i, point).applyMatrix4(part.matrixWorld).project(viewer.camera);
+        assert.ok(Math.abs(point.x) < 1 && Math.abs(point.y) < 0.8, part.name + " at " + t);
+      }
+    }
+    const pelvis = onScreen("sacrum", 0.95), chest = onScreen("T1", 1.45);
+    start ??= { pelvis, chest };
+    assert.ok(pelvis.distanceTo(start.pelvis) < 0.01, "pelvis drifts at " + t);
+    if (t === 2.25) assert.ok(chest.y - start.chest.y > 0.4, "chest lift");
+    // An odd number of surfaces ahead places a vertex inside the bone below.
+    const toLower = lower.matrixWorld.clone().invert().multiply(upper.matrixWorld);
+    for (let i = 0; i < upper.geometry.attributes.position.count; i++) {
+      upper.getVertexPosition(i, point).applyMatrix4(toLower);
+      ray.set(point, new THREE.Vector3(1, 0.17, 0.31).normalize());
+      assert.equal(ray.intersectObject(solid).length % 2, 0, "L3 enters L4 at " + t);
+    }
+  }
+  // The camera must not hide a lift by following the pelvis.
+  const { y } = viewer.controls.target;
+  viewer.pelvisBone.position.y += 0.05;
+  viewer.pelvisBone.position.z += 0.05;
+  viewer.currentRoot.updateMatrixWorld(true);
+  viewer.frameSpine();
+  assert.equal(viewer.controls.target.y, y);
+});
+
 for (const [id, poses] of [
+  ["prone-press-up", [[0, 90, -5, -1], [2.25, 90, -29, -19], [1.1, 90, -19.58, -11.93], [3, 90, -29, -19], [5.25, 90, -5, -1]]],
   ["cat-cow", [[0, 90, 4, 4], [1.5, 54, 18, 36], [2.8, 90, 4, 4], [4.2, 105, -10, -22], [5.6, 90, 4, 4]]],
   ["lumbar-roll-up", [[0, -90, 0, 0], [1.4, -95, 3, 0], [2, -95, 3, 0], [3.8, -90, 0, 0]]],
   ["wall-reach-hip-hinge", [[0, 0, 0, 0], [2.5, 56, 0, 0], [3.5, 56, 0, 0], [4.75, 28, 0, 0], [6, 0, 0, 0]]],
@@ -1087,6 +1133,8 @@ for (const [id, poses] of [
       assert.ok(peak.back > start.back && start.back > cow.back);
     } else if (id === "lumbar-roll-up") {
       assert.ok(peak.front < start.front && peak.back > start.back, "lumbar curl above the sacrum");
+    } else if (id === "prone-press-up") {
+      assert.ok(peak.front > start.front + 0.5 && peak.back < start.back - 0.5, "lumbar extension above the sacrum");
     } else if (id === "wall-reach-hip-hinge") {
       assert.ok(Math.abs(peak.front - start.front) < 0.001 && Math.abs(peak.back - start.back) < 0.001);
     } else if (id === "barbell-romanian-deadlift") {
@@ -1394,7 +1442,36 @@ test("seated-ankle-cars clears both ankle bumps and reverses the sole turn about
   }
 });
 
+test("standing-calf-raise lifts either heel around a ball and shin that stay put in frame", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const viewer = await loadEquipmentMotion("standing-calf-raise");
+  for (const side of ["right", "left"]) {
+    await viewer.setAnkleCutaway({ side });
+    const suffix = side === "right" ? "_R" : "_L";
+    const onScreen = (name, x, y, z) => {
+      const rig = viewer.currentRoot.getObjectByName("AnatomyFigure").skeleton;
+      const bone = rig.getBoneByName(name + suffix);
+      viewer.camera.updateMatrixWorld();
+      return new THREE.Vector3(viewer.cutaway.sign * x, y, z).applyMatrix4(rig.boneInverses[rig.bones.indexOf(bone)])
+        .applyMatrix4(bone.matrixWorld).project(viewer.camera);
+    };
+    let ball, heel;
+    for (const t of [6, 7.5, 9, 10, 12.1, 14]) {
+      viewer.seek(t);
+      const a = viewer.getAnkleAngles();
+      assert.ok(Math.abs(a.shin - 4.8) < 0.05, side + " shin at " + t);
+      const b = onScreen("forefoot", 0.115, 0.02, 0.14), h = onScreen("hindfoot", 0.115, 0.03, -0.04);
+      ball ??= b;
+      heel ??= h;
+      assert.ok(b.distanceTo(ball) < 0.03, side + " ball at " + t);
+      if (t === 9 || t === 10) assert.ok(h.y - heel.y > 0.35 && Math.round(a.flexion) === -31, side + " heel at " + t);
+    }
+  }
+});
+
 for (const [id, end, flexion, inclination] of [
+  ["standing-calf-raise", 9, -31, 5],
   ["seated-ankle-cars", 3, -40, 35],
   ["ankle-pump", 1.5, 17, 35], ["knee-to-wall-ankle-rock", 1.75, 28, 28],
   ["straight-knee-heel-drop-off-a-step", 4.5, 26, 9], ["bent-knee-heel-drop-off-a-step", 4.5, 37, 20],
@@ -1418,7 +1495,8 @@ for (const [id, end, flexion, inclination] of [
         const talus = viewer.cutaway.getObjectByName("talus");
         const tibia = viewer.cutaway.getObjectByName("tibia");
         const shin = rig.getBoneByName(side === "right" ? "shin_R" : "shin_L");
-        const times = id === "seated-ankle-cars" ? [0, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 0] : [0, end, end / 2, 0];
+        const times = id === "seated-ankle-cars" ? [0, 2, 2.5, 3, 4, 5, 6, 7, 8, 10, 0]
+          : id === "standing-calf-raise" ? [0, 7.5, end, 10, 12.1, 15, 0] : [0, end, end / 2, 0];
         for (const time of times) {
           viewer.seek(time);
           const posed = points.map(check => check(rig));

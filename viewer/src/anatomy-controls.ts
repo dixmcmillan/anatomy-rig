@@ -51,11 +51,13 @@ function spineNote(id: string | undefined, layer: SpineView["layer"]) {
     if (id === "cat-cow") return "Pick a blue disc. Its front narrows in Cat and its back narrows in Cow.";
     if (id === "lumbar-roll-up") return "Select L5–S1 above the sacrum. Which edge opens as the pelvis lifts?";
     if (id === "wall-reach-hip-hinge") return "Select L5–S1. Compare both gaps at the start and at the wall. Do they change?";
+    if (id === "prone-press-up") return "Select L5–S1. Its front opens and its back narrows as the chest lifts.";
     return "Select a blue disc. How much do its edges change as the pelvis tips forward?";
   }
   if (id === "cat-cow") return "Watch the pelvis tip as the gold and coral curves round (+) and extend (−).";
   if (id === "lumbar-roll-up") return "Watch the pelvis lift. Does the gold lower back round (+) or extend (−)?";
   if (id === "wall-reach-hip-hinge") return "At 2.5 s the hips reach the wall. The blue pelvis tips forward while the gold lower back keeps its curve.";
+  if (id === "prone-press-up") return "Does the pelvis lift? Watch the blue bones stay down while the gold and coral curves extend (−).";
   return "Compare the forward tip of the pelvis with the small bends in gold and coral.";
 }
 
@@ -128,7 +130,10 @@ function ankleNote(id: string | undefined, side: AnkleView["side"], layer: Ankle
     if (layer === "bones") return "Watch the big toe. Sole in, point, sole out. At 5 s it reverses. The talus and heel turn together.";
     if (layer === "fascia") return "Watch the green fan turn with the whole foot. Compare 2 s with 4 s, then 6 s with 8 s.";
   }
-  if (id?.endsWith("-heel-drop-off-a-step")) {
+  const raise = id === "standing-calf-raise";
+  if (raise && layer === "achilles") return "Watch the heel carry the tendon’s lower end up behind the steady shin.";
+  if (raise && layer === "bones") return "Does the shin tip? Watch it hold still while the gold heel rises around the ball of the foot.";
+  if (raise || id?.endsWith("-heel-drop-off-a-step")) {
     if (layer === "achilles") return "Watch the heel carry the tendon’s lower end below the step and back up.";
     if (layer === "fascia") return "Watch the five green slips turn under the ball of the foot as the heel rises.";
   }

@@ -88,11 +88,10 @@ export class SpineCutaway extends THREE.Group {
     new Surface("pelvis_L", "pelvis", hip.pelvis, true),
     new Surface("sacrum", "sacrum", hip.sacrum),
   ];
-  // Bias the interpolation toward the base where each rig pivot lies.
   private readonly levels = groups.flatMap(([, names], i) => names.map((name, j) => ({
     mesh: new Surface(name, i < 2 ? "lumbar" : "thoracic", atlas[name]),
     pivot: new THREE.Vector3().fromArray(atlas[name].pivot).multiplyScalar(0.0001),
-    from: i, fraction: Math.sqrt((j + 1) / names.length),
+    from: i, step: (j + 1) / names.length,
   })));
   private readonly parts = [...this.ring, ...this.levels.map(level => level.mesh)];
   private controls!: { bone: THREE.Bone; inverse: THREE.Matrix4; delta: THREE.Matrix4; turn: THREE.Quaternion }[];
@@ -124,11 +123,14 @@ export class SpineCutaway extends THREE.Group {
     let below = this.controls[0].delta;
     for (const bone of this.ring) bone.matrix.copy(below);
     this.center.set(0, 0.921, 0).applyMatrix4(below);
-    for (const { mesh, pivot, from, fraction } of this.levels) {
+    const pressUp = id === "prone-press-up";
+    for (const { mesh, pivot, from, step } of this.levels) {
       // Place the same disc center in both frames. Interpolating the two
       // world translations instead would open gaps as the spine bends.
       this.joint.copy(pivot).applyMatrix4(below);
-      this.turn.slerpQuaternions(this.controls[from].turn, this.controls[from + 1].turn, fraction);
+      // Bias the turn toward the base where each rig pivot lies. The deep
+      // press-up shares it evenly to keep the L3 and L4 processes apart.
+      this.turn.slerpQuaternions(this.controls[from].turn, this.controls[from + 1].turn, pressUp ? step : Math.sqrt(step));
       mesh.position.copy(pivot).applyQuaternion(this.turn).negate().add(this.joint);
       mesh.matrix.makeRotationFromQuaternion(this.turn).setPosition(mesh.position);
       below = mesh.matrix;
@@ -158,6 +160,13 @@ export class SpineCutaway extends THREE.Group {
         this.center.copy(this.levels[0].pivot).applyMatrix4(this.ring[2].matrix).lerp(this.joint, 0.5);
       }
     }
+    // Hold the view above the floor beside the resting pelvis, so a lift of
+    // either the chest or the pelvis would travel across the frame.
+    if (pressUp && !this.detail) {
+      this.center.set(0, 0.921, 0).applyMatrix4(this.ring[2].matrix);
+      this.center.y = 0.2;
+      this.center.z += 0.24;
+    }
     this.updateMatrixWorld(true);
   }
 
@@ -182,7 +191,7 @@ export class SpineCutaway extends THREE.Group {
     if (id === "wall-reach-hip-hinge") {
       return this.layer === "bones" ? Math.max(1.23, 0.98 / aspect) : Math.max(0.99, 0.82 / aspect);
     }
-    if (this.layer !== "bones") return Math.max(id === "barbell-romanian-deadlift" ? 0.94 : 0.55, 0.82 / aspect);
+    if (this.layer !== "bones" && (this.detail || id !== "prone-press-up")) return Math.max(id === "barbell-romanian-deadlift" ? 0.94 : 0.55, 0.82 / aspect);
     return id === "barbell-romanian-deadlift" ? Math.max(1.17, 0.98 / aspect) : Math.max(0.73, 1.02 / aspect);
   }
 
@@ -191,7 +200,9 @@ export class SpineCutaway extends THREE.Group {
       // Look at the dorsal surface, including from under the supine trunk.
       const x = this.detail?.endsWith("Left") ? 0.42 : this.detail ? -0.42 : -0.025;
       if (id === "lumbar-roll-up") return new THREE.Vector3(x, -1, -0.13).normalize();
-      if (id === "cat-cow") {
+      // Split the difference between the flat and the lifted upper back.
+      if (id === "prone-press-up" && this.detail) return new THREE.Vector3(x, 1, -0.45).normalize();
+      if (id === "cat-cow" || id === "prone-press-up") {
         // The oblique overview keeps both columns and the change in curvature legible.
         return (this.detail ? new THREE.Vector3(x, 1, -0.13) : new THREE.Vector3(-0.65, 1, -0.44)).normalize();
       }
