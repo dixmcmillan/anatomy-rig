@@ -3,8 +3,17 @@ import type { CameraView } from "./share";
 import type { MovementViewer } from "./viewer";
 
 type Pose = { time: number; view: CameraView };
-type Bookmark = Pose & { note: string };
+type Bookmark = Pose & { note: string; annotation?: string };
 type Original = Pose & { playing: boolean; loop: ReturnType<MovementViewer["getLoopRange"]> };
+
+type Landmark = Parameters<MovementViewer["projectPullLandmark"]>[0];
+const marks = new Map<string, { label: string; from: Landmark; to?: Landmark }>([
+  ["blade", { label: "Point · Right blade tip", from: "blade" }],
+  ["elbow", { label: "Point · Right elbow", from: "elbow" }],
+  ["hand", { label: "Point · Right hand on bar", from: "hand" }],
+  ["blade-elbow", { label: "Line · Right blade tip to elbow", from: "blade", to: "elbow" }],
+  ["elbow-hand", { label: "Line · Right elbow to hand", from: "elbow", to: "hand" }],
+]);
 
 function vector(value: unknown): value is number[] {
   return Array.isArray(value) && value.length === 3 &&
@@ -16,6 +25,7 @@ export function readBookmarks(raw: string | null, duration: number): Bookmark[] 
   const items = JSON.parse(raw);
   if (!Array.isArray(items)) throw new Error("Invalid bookmark list");
   return items.filter(item => {
+    if (item && typeof item === "object" && !marks.has(item.annotation)) delete item.annotation;
     const view = item?.view;
     return typeof item?.note === "string" && item.note.length <= 160 &&
       typeof item.time === "number" && item.time >= 0 && item.time <= duration &&
@@ -23,6 +33,50 @@ export function readBookmarks(raw: string | null, duration: number): Bookmark[] 
       vector(view.position) && vector(view.target) &&
       Math.hypot(...view.position.map((n: number, i: number) => n - view.target[i])) > 0.1;
   });
+}
+
+// Keep the mark outside the WebGL scene so snapshots never capture it.
+function mountMark(viewer: MovementViewer, button: HTMLButtonElement) {
+  const overlay = document.getElementById("bookmark-overlay")!;
+  const svg = overlay.querySelector("svg")!;
+  const line = svg.querySelector("line")!;
+  const [start, end] = svg.querySelectorAll("circle");
+  let stop: (() => void) | undefined;
+
+  function show(id?: string) {
+    stop?.();
+    stop = undefined;
+    const mark = marks.get(id ?? "");
+    overlay.hidden = !mark;
+    if (!mark) return;
+    overlay.querySelector("span")!.textContent = " " + mark.label;
+    line.style.display = end.style.display = mark.to ? "" : "none";
+    stop = viewer.onFrame(() => {
+      const a = viewer.projectPullLandmark(mark.from);
+      const b = mark.to && viewer.projectPullLandmark(mark.to);
+      svg.style.visibility = !a || (mark.to && !b) ? "hidden" : "visible";
+      if (!a) return;
+      start.setAttribute("cx", a.x * 100 + "%");
+      start.setAttribute("cy", a.y * 100 + "%");
+      if (b) {
+        end.setAttribute("cx", b.x * 100 + "%");
+        end.setAttribute("cy", b.y * 100 + "%");
+        line.setAttribute("x1", a.x * 100 + "%");
+        line.setAttribute("y1", a.y * 100 + "%");
+        line.setAttribute("x2", b.x * 100 + "%");
+        line.setAttribute("y2", b.y * 100 + "%");
+      }
+    });
+  }
+  // Keep OrbitControls on the parent pane from capturing the button's pointer.
+  const hide = overlay.querySelector("button")!;
+  hide.onpointerdown = event => event.stopPropagation();
+  hide.onclick = event => {
+    event.stopPropagation();
+    show();
+    button.focus();
+  };
+  return show;
 }
 
 function sameCamera(a: CameraView, b: CameraView) {
@@ -48,6 +102,9 @@ export function mountBookmarks(
   const dialog = document.querySelector<HTMLDialogElement>("#bookmarks")!;
   const form = dialog.querySelector("form")!;
   const note = dialog.querySelector<HTMLInputElement>("#bookmark-note")!;
+  const mark = dialog.querySelector<HTMLSelectElement>("#bookmark-mark")!;
+  for (const [id, { label }] of marks) mark.add(new Option(label, id));
+  const showMark = mountMark(viewer, button);
   const save = dialog.querySelector<HTMLButtonElement>("#save-bookmark")!;
   const actions = dialog.querySelector<HTMLElement>("#bookmark-actions")!;
   const list = dialog.querySelector("ul")!;
@@ -82,11 +139,12 @@ export function mountBookmarks(
       editing = item;
       document.getElementById("bookmark-pose")!.textContent = describe(item ?? current);
       note.value = item?.note ?? "";
-      save.textContent = item ? "Save note" : "Save pose";
+      mark.value = item?.annotation ?? "";
+      save.textContent = item ? "Save changes" : "Save pose";
       actions.hidden = !item;
     }
 
-    function write(next: Bookmark[], message: string) {
+    function write(next: Bookmark[], message: string, annotation?: string) {
       try {
         if (localStorage.getItem(key) !== raw) {
           status.textContent = "Bookmarks changed in another tab. Reopen to refresh.";
@@ -99,15 +157,16 @@ export function mountBookmarks(
         status.textContent = "Could not save changes. Check browser storage and try again.";
         return;
       }
+      showMark(annotation);
       dialog.close();
       toast(message);
     }
 
     form.onsubmit = event => {
       event.preventDefault();
-      const text = note.value.trim();
-      if (editing) write(items.map(b => b === editing ? { ...b, note: text } : b), "Note saved");
-      else write([{ ...current, note: text }, ...items], "Pose saved");
+      const saved = { ...(editing ?? current), note: note.value.trim(), annotation: mark.value || undefined };
+      if (editing) write(items.map(b => b === editing ? saved : b), "Bookmark updated");
+      else write([saved, ...items], "Pose saved", saved.annotation);
     };
     document.getElementById("cancel-bookmark-edit")!.onclick = () => { edit(); note.focus(); };
     document.getElementById("remove-bookmark")!.onclick = () => write(items.filter(b => b !== editing), "Bookmark removed");
@@ -116,6 +175,7 @@ export function mountBookmarks(
     back.onclick = () => {
       if (!visit) return;
       const { original } = visit;
+      showMark();
       restorePose(viewer, original);
       viewer.setLoopRange(original.loop);
       resume = original.playing;
@@ -127,7 +187,7 @@ export function mountBookmarks(
     status.textContent = "";
     reset.hidden = true;
     reset.onclick = () => write([], "Unreadable bookmarks cleared");
-    save.disabled = note.disabled = false;
+    save.disabled = note.disabled = mark.disabled = false;
     try {
       raw = localStorage.getItem(key);
       // A later revision can shorten a clip. Keep its out-of-range notes intact.
@@ -136,7 +196,7 @@ export function mountBookmarks(
       unavailable = saved.filter(b => b.time > motion.duration_s);
       if (unavailable.length) status.textContent = "Some saved poses are past the end of this clip and are hidden.";
     } catch {
-      save.disabled = note.disabled = true;
+      save.disabled = note.disabled = mark.disabled = true;
       reset.hidden = raw === null;
       status.textContent = reset.hidden
         ? "Cannot read bookmarks. Check this site's browser storage."
@@ -149,9 +209,10 @@ export function mountBookmarks(
       jump.type = "button";
       jump.className = "btn";
       jump.textContent = "Go to " + describe(item);
-      if (item.note) {
+      for (const label of [marks.get(item.annotation ?? "")?.label, item.note]) {
+        if (!label) continue;
         const text = document.createElement("span");
-        text.textContent = item.note;
+        text.textContent = label;
         jump.append(text);
       }
       jump.onclick = () => {
@@ -162,6 +223,7 @@ export function mountBookmarks(
           ? visit.original : { ...current, playing: resume, loop };
         resume = false;
         restorePose(viewer, item);
+        showMark(item.annotation);
         visit = { original, last: item };
         dialog.close();
         toast("Pose restored. Open Bookmarks to return to the original view.");
@@ -177,6 +239,7 @@ export function mountBookmarks(
     }
     dialog.onclose = () => {
       note.value = "";
+      mark.value = "";
       list.replaceChildren();
       if (resume && viewer.getCurrentMotion() === motion) viewer.play();
     };
@@ -186,6 +249,7 @@ export function mountBookmarks(
   return {
     button,
     loaded(motion: MotionEntry) {
+      showMark();
       visit = null;
       button.hidden = motion.id !== "pull-up" && motion.id !== "scapular-pull-up";
     },

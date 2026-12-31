@@ -5,8 +5,8 @@ import type { SpineCutaway, SpineStructure, SpineView } from "./spine.js";
 import type { AnkleCutaway, AnkleStructure, AnkleView } from "./ankle.js";
 import type { KneeCutaway, KneeStructure, KneeView } from "./knee.js";
 import type { HipCutaway, HipStructure, HipView } from "./hip.js";
-import { ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
-import { ComparisonLines, MotionGuides, motionGuideFor, type MotionGuideLayers } from "./motion-guides.js";
+import { ScapulaPose, ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
+import { ComparisonLines, MotionGuides, motionGuideFor, rightBladeTip, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
 import { GazeOverlay } from "./gaze.js";
 import { Examiner, examinerAt } from "./examiner.js";
@@ -290,6 +290,7 @@ export class MovementViewer {
   private guides: MotionGuides | null = null;
   private guideLayers: MotionGuideLayers | null = null;
   private readonly guidePoint = { value: new THREE.Vector3() };
+  private rightBlade?: ScapulaPose;
   private cutawayRequest = 0;
   private cutawaySide = { value: 0 };
   private cutawayFocus = { value: false };
@@ -931,6 +932,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private clearCurrentFigure(): void {
+    this.rightBlade = undefined;
     this.figureBuild = undefined;
     this.changeBuild = undefined;
     this.clearComparison();
@@ -2720,6 +2722,30 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.manifest.motions.sort((a, b) => a.id.localeCompare(b.id));
     }
     this.motionVersion.set(entry.id, Date.now());
+  }
+
+  /** Project a right-side pull guide into canvas fractions, measured from the top left. */
+  public projectPullLandmark(name: "blade" | "elbow" | "hand") {
+    const id = this.currentMotion?.id;
+    if (!this.action || (id !== "pull-up" && id !== "scapular-pull-up")) return null;
+    const point = new THREE.Vector3();
+    if (name === "blade") {
+      if (!this.rightBlade) {
+        const body = this.currentRoot?.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh | undefined;
+        if (!body?.skeleton) return null;
+        this.rightBlade = new ScapulaPose(body.skeleton, -1);
+      }
+      rightBladeTip(this.rightBlade, point);
+    } else {
+      const bone = name === "elbow" ? this.forearmBoneR : this.middleBoneR;
+      if (!bone) return null;
+      bone.getWorldPosition(point);
+    }
+    // Frame callbacks run before the renderer updates the camera matrices.
+    this.camera.updateMatrixWorld();
+    point.project(this.camera);
+    if (Math.abs(point.z) > 1) return null;
+    return { x: (1 + point.x) / 2, y: (1 - point.y) / 2 };
   }
 
   /** Display the current demonstration's guides. Unsupported motions clear the layers. */

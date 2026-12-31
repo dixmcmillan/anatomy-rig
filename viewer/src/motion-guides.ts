@@ -134,6 +134,12 @@ export function motionGuideFor(id: string): Readonly<Guide> | undefined {
   return guides.get(id);
 }
 
+export function rightBladeTip(blade: ScapulaPose, point: THREE.Vector3) {
+  blade.update();
+  // First lowest vertex of the right blade in the bind atlas (metres).
+  return point.set(-0.1014, 1.294, -0.0442).applyMatrix4(blade.plate.matrixWorld);
+}
+
 // The breath demonstrations deform the surface while the spine stays still.
 // Find the largest displacement on the right half of the named GLB target.
 // Track that same skinned vertex throughout the clip, even on reverse seeks.
@@ -303,11 +309,7 @@ export class MotionGuides extends GuideGroup {
     const selected = guide.alternatives?.find(p => p.moving === layers.landmark) ?? guide;
     if (selected.moving === "inferior_angle_R") {
       const blade = new ScapulaPose(body.skeleton, -1);
-      this.moving = point => {
-        blade.update();
-        // First lowest vertex of the right blade in the bind atlas (metres).
-        return point.set(-0.1014, 1.294, -0.0442).applyMatrix4(blade.plate.matrixWorld);
-      };
+      this.moving = point => rightBladeTip(blade, point);
       void addGuideBlade(this.path, blade).catch(error => console.warn("Could not load the blade illustration", error));
     } else {
       this.moving = landmark(root, body, { ...guide, ...selected });
