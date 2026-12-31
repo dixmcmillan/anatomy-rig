@@ -398,6 +398,7 @@ export const catalog: Record<string, Classification> = {
   "seated-knee-traction": ["Knee", "Seated", "Knee traction", "Mobility"],
   "seated-knee-flexion-slide": ["Knee", "Seated", "Knee bend & extend", "Mobility"],
   "seated-loaded-hip-flexion": ["Hip", "Seated", "Hip flexion & extension", "Strength"],
+  "seated-long-axis-hip-traction-with-ankle-pumps": ["Hip", "Seated", "Hip traction", "Mobility"],
   "seated-mid-range-knee-extension-hold": ["Knee", "Seated", "Knee bend & extend", "Strength", "Isometric"],
   "seated-neck-extension": ["Neck", "Seated", "Neck control", "Mobility"],
   "seated-neck-flexion": ["Neck", "Seated", "Neck control", "Mobility"],

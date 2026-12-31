@@ -268,10 +268,11 @@ Search **Hip traction** in Mobility. Separate clips keep each setup searchable a
 - For [internal](../motions/supine-hip-distraction-internal-rotation.json) and [external rotation](../motions/supine-hip-distraction-external-rotation.json), turn the thigh before taking up slack. Keep the knee and toes turning together and return to neutral after releasing the pull.
 - In the [bent-knee setup](../motions/supported-supine-hip-distraction.json), pin the opposite foot and open that knee to move the pelvis. In [standing](../motions/supported-standing-hip-traction.json), pin the stance foot to the step and both hands to the supports. Check the hanging foot clears the step edge and floor.
 - In [foam roller banded hip traction](../motions/foam-roller-banded-hip-traction.json), the left foot stays planted while the right thigh rests across a `foam_roller` and the heel stays in the air. Place the first pole beyond the right foot. Raise the tie to follow the line of the leg and keep the band clear of the heel.
+- In [seated traction with ankle pumps](../motions/seated-long-axis-hip-traction-with-ankle-pumps.json), the pull stays constant while the ankle moves. The cuff sits above the ankle, so the band leaves the foot free. A forefoot loop would resist the foot instead. Support the calf just below the knee on a block, clear of the cuff and heel, and keep the band 3 mm or more outside the heel at full plantarflexion. Highlight only the muscles moving the ankle. See the [side and oblique views at each step](research/seated-hip-traction.jpg).
 
 The roller’s `position_m` marks the center of its footprint. Its local X axis runs along the cylinder. Set `size_m` to length, depth and height, using the same diameter for the last two values. The default is `[0.45, 0.12, 0.12]` in meters. The thigh contact is posed. When changing the roller or the slide distance, check the underside of the thigh through the full loop.
 
-The arrows show direction only. Leave muscle highlights empty for these passive holds. Keep bone lengths and joint spacing unchanged.
+The arrows show direction only. Leave muscle highlights empty for the passive holds. Keep bone lengths and joint spacing unchanged.
 
 The positions follow [Reiman and Matheson, Figure 15](https://pmc.ncbi.nlm.nih.gov/articles/PMC3811738/), the [PhysioPrint band setup](https://www.physioprint.org/en/exercise/supine-hip-self-traction-with-band) and [Physitrack standing setup](https://us.physitrack.com/home-exercise-video/hip-traction-in-standing).
 
