@@ -3157,8 +3157,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     if (!this.getFigureBuilds().includes(build)) return false;
     if (build === this.getFigureBuild()) return true;
     const body = this.currentRoot?.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh | undefined;
-    if (!body?.isSkinnedMesh || !body.geometry.morphTargetsRelative) return false;
-    const change = this.changeBuild ??= buildControl(body);
+    if (!this.action || !body?.isSkinnedMesh || !body.geometry.morphTargetsRelative) return false;
+    const change = this.changeBuild ??= buildControl(body, this.action);
     const previous = this.figureBuild;
     this.figureBuild = build;
     const done = (applied: boolean) => {

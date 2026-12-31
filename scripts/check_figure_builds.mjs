@@ -6,7 +6,8 @@
 // and reads the surface back, then renders the figure from the side to confirm
 // that the shader draws the same depth.
 // The skeleton, hands and feet are shared, so grips, fingertips and foot
-// contacts cannot differ. See docs/figure-builds.md.
+// contacts cannot differ, except that the viewer carries a hand resting on the
+// body with the build's skin. The check reports how far. See docs/figure-builds.md.
 //
 // Usage: node scripts/check_figure_builds.mjs [--samples 32] [movement-id ...]
 // Without IDs it checks the movements and builds offered in
@@ -28,7 +29,9 @@ const BUILDS = path.join(ROOT, "viewer", "src", "figure-builds");
 // rendered depth may differ from the measured one.
 // Listed builds add at most 8.7 mm of clearance. The two known losses of
 // upper-back support add at least 12.3 mm.
-export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, equipmentGap: 10, hand: 5, drawn: 1 };
+// "Carried" is how far a resting hand's wrist moves with the skin. Further, or
+// faster in mm/s, and the hand slides over the body instead of resting on it.
+export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, equipmentGap: 10, hand: 5, carried: 30, carriedSpeed: 60, drawn: 1 };
 // A hand's depth is read against surface vertices within this distance of it.
 const HAND_REACH_M = 0.03;
 
@@ -227,8 +230,9 @@ async function measure({ id, builds, samples, reach }) {
   }
 
   const base = Float32Array.from(position.array);
-  const neutral = [];
-  for (let k = 0; k <= samples; k++) { seek(k); neutral.push(pose()); }
+  const wrists = () => ["hand_L", "hand_R"].map(name => viewer.currentRoot.getObjectByName(name).getWorldPosition(new THREE.Vector3()));
+  const neutral = [], held = [];
+  for (let k = 0; k <= samples; k++) { seek(k); neutral.push(pose()); held.push(wrists()); }
   const rows = [];
   for (const name of builds) {
     await select(name);
@@ -237,8 +241,9 @@ async function measure({ id, builds, samples, reach }) {
     const row = {
       id, build: name, floor: [0, 0], hand: [0, 0], gap: [Infinity, Infinity], drawn: 0,
       pressed: 0, pressedAt: "", lifted: 0, liftedAt: "", equipment: 0, equipmentAt: null,
-      equipmentGap: 0, equipmentGapAt: "",
+      equipmentGap: 0, equipmentGapAt: "", carried: 0, carriedSpeed: 0,
     };
+    let last;
     for (let k = 0; k <= samples; k++) {
       const time = seek(k), poses = [neutral[k], pose()];
       const at = name => `${name} at ${time.toFixed(2)} s`;
@@ -248,6 +253,12 @@ async function measure({ id, builds, samples, reach }) {
         row.gap[which] = Math.min(row.gap[which], gap);
         row.hand[which] = Math.max(row.hand[which], depth);
       });
+      const carried = wrists().map((wrist, i) => wrist.sub(held[k][i]));
+      carried.forEach((by, i) => {
+        row.carried = Math.max(row.carried, by.length());
+        if (last) row.carriedSpeed = Math.max(row.carriedSpeed, by.distanceTo(last[i]) * samples / viewer.getCurrentMotion().duration_s);
+      });
+      last = carried;
       const lows = [{}, {}];
       let deepest = 0;
       for (let i = 0; i < count; i++) {
@@ -299,8 +310,8 @@ async function measure({ id, builds, samples, reach }) {
 const mm = metres => (metres * 1000).toFixed(1);
 const where = (metres, at) => mm(metres) + (metres > 0.001 ? ` (${at})` : "");
 let failed = false;
-console.log("| Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Equipment gap, mm | Nearest hand, mm | Hand in body, mm | Result |");
-console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+console.log("| Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Equipment gap, mm | Nearest hand, mm | Hand in body, mm | Hand carried, mm | Result |");
+console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
 for (const row of rows) {
   const over = [];
   if ((row.floor[1] - row.floor[0]) * 1000 > LIMITS_MM.floor) over.push("floor");
@@ -311,9 +322,11 @@ for (const row of rows) {
   if ((row.hand[1] - row.hand[0]) * 1000 > LIMITS_MM.hand) over.push("hand");
   // Depth is only read near the surface, so a hand this deep cannot be compared.
   else if (row.hand[1] > HAND_REACH_M * 0.9) over.push("hand too deep to compare");
+  if (row.carried * 1000 > LIMITS_MM.carried) over.push("hand carried too far");
+  if (row.carriedSpeed * 1000 > LIMITS_MM.carriedSpeed) over.push(`hand slides at ${Math.round(row.carriedSpeed * 1000)} mm/s`);
   if (over.length && listed[row.id]?.includes(row.build)) failed = true;
   console.log(`| ${row.id} | ${row.build} | ${mm(row.floor[0])} to ${mm(row.floor[1])} | ${where(row.pressed, row.pressedAt)} | ${where(row.lifted, row.liftedAt)} | ${mm(row.equipment)} | `
-    + `${where(row.equipmentGap, row.equipmentGapAt)} | ${mm(row.gap[0])} to ${mm(row.gap[1])} | ${mm(row.hand[0])} to ${mm(row.hand[1])} | `
+    + `${where(row.equipmentGap, row.equipmentGapAt)} | ${mm(row.gap[0])} to ${mm(row.gap[1])} | ${mm(row.hand[0])} to ${mm(row.hand[1])} | ${mm(row.carried)} | `
     + `${over.length ? "Over: " + over.join(", ") : "Pass"} |`);
 }
 process.exit(failed ? 1 : 0);

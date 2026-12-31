@@ -34,5 +34,13 @@
   "dumbbell-stiff-leg-deadlift": ["fuller", "female", "soft_torso"],
   "farmers-walk": ["fuller", "female", "soft_torso"],
   "hip-car": ["fuller", "female", "soft_torso"],
-  "standing-calf-raise": ["fuller", "female", "soft_torso"]
+  "standing-calf-raise": ["fuller", "female", "soft_torso"],
+  "kickstand-hip-hinge": ["fuller", "female", "soft_torso"],
+  "side-lying-clamshell": ["fuller", "female", "soft_torso"],
+  "side-lying-lateral-leg-raise": ["fuller", "female", "soft_torso"],
+  "side-lying-bent-knee-abduction": ["fuller", "female", "soft_torso"],
+  "side-lying-adduction-extension": ["fuller", "female"],
+  "side-lying-hip-internal-rotation": ["fuller", "female", "soft_torso"],
+  "side-lying-hip-capsular-car": ["fuller", "female"],
+  "side-lying-sciatic-knee-glide": ["fuller", "female", "soft_torso"]
 }

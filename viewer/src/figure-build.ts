@@ -1,5 +1,6 @@
-import { BufferAttribute, Mesh, SkinnedMesh, Vector3 } from "three";
+import { type AnimationAction, BufferAttribute, Mesh, SkinnedMesh, Vector3 } from "three";
 import checked from "./figure-builds/motions.json";
+import { restingHands } from "./resting-hands.js";
 
 export type FigureBuild = "original" | "waist" | "legs" | "fuller" | "female" | "soft_torso";
 
@@ -128,13 +129,14 @@ function pressOnRead(body: SkinnedMesh, base: BufferAttribute) {
 // switching builds never compounds edits or changes the skeleton or UVs.
 // A whole-body build loads first. It resolves false when it does not belong
 // to this mesh, or a later choice replaced it meanwhile.
-export function buildControl(body: SkinnedMesh) {
+export function buildControl(body: SkinnedMesh, action: AnimationAction) {
   const { position, normal } = body.geometry.attributes;
   const base = position.clone() as BufferAttribute;
   const normals = normal.clone();
   // Clothing, joint bands and muscle regions stay where the original skin has them.
   body.geometry.setAttribute("restPosition", base);
   pressOnRead(body, base);
+  const fitHands = restingHands(body, action, base, normals);
   const p = new Vector3(), n = new Vector3();
   let latest = 0;
   function apply(build: FigureBuild, whole?: Offsets) {
@@ -150,6 +152,7 @@ export function buildControl(body: SkinnedMesh) {
       normal.setXYZ(i, n.x, n.y, n.z);
     }
     position.needsUpdate = normal.needsUpdate = true;
+    fitHands(!!whole);
     body.geometry.computeBoundingBox();
     body.geometry.computeBoundingSphere();
     if (body.boundingBox) body.computeBoundingBox();
