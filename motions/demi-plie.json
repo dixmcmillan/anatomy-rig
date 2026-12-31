@@ -20,8 +20,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "First position",
-      "cue": "Stand tall with the heels close. Turn both legs out from the hips and open the arms.",
+      "label": "Bend",
+      "cue": "Knees follow toes. Heels stay down.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0, 0],
       "dofs": {
@@ -54,7 +54,7 @@
     {
       "t": 0.5,
       "label": "Bend",
-      "cue": "Guide each knee along the line of the second toe. Keep both heels down.",
+      "cue": "Knees follow toes. Heels stay down.",
       "easing": "ease_in",
       "pelvis_offset_m": [0, -0.00364, 0],
       "dofs": {
@@ -87,7 +87,7 @@
     {
       "t": 1,
       "label": "Bend",
-      "cue": "Guide each knee along the line of the second toe. Keep both heels down.",
+      "cue": "Knees follow toes. Heels stay down.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.01196, 0],
       "dofs": {
@@ -120,7 +120,7 @@
     {
       "t": 1.5,
       "label": "Bend",
-      "cue": "Guide each knee along the line of the second toe. Keep both heels down.",
+      "cue": "Knees follow toes. Heels stay down.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.02132, 0],
       "dofs": {
@@ -152,8 +152,8 @@
     },
     {
       "t": 2,
-      "label": "Demi-plié",
-      "cue": "Keep the pelvis under the ribs and begin to straighten both knees.",
+      "label": "Straighten",
+      "cue": "Press through both feet. Stay tall.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, -0.026, 0],
       "dofs": {
@@ -186,7 +186,7 @@
     {
       "t": 2.5,
       "label": "Straighten",
-      "cue": "Press through both feet and lengthen the legs together.",
+      "cue": "Press through both feet. Stay tall.",
       "easing": "ease_in",
       "pelvis_offset_m": [0, -0.02132, 0],
       "dofs": {
@@ -219,7 +219,7 @@
     {
       "t": 3,
       "label": "Straighten",
-      "cue": "Press through both feet and lengthen the legs together.",
+      "cue": "Press through both feet. Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.01196, 0],
       "dofs": {
@@ -252,7 +252,7 @@
     {
       "t": 3.5,
       "label": "Straighten",
-      "cue": "Press through both feet and lengthen the legs together.",
+      "cue": "Press through both feet. Stay tall.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.00364, 0],
       "dofs": {
@@ -284,8 +284,8 @@
     },
     {
       "t": 4,
-      "label": "First position",
-      "cue": "Finish with both soles down and the weight even between the feet.",
+      "label": "Bend",
+      "cue": "Knees follow toes. Heels stay down.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, 0, 0],
       "dofs": {

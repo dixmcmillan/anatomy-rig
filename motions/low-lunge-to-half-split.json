@@ -20,7 +20,7 @@
     {
       "t": 0.0,
       "label": "Low lunge",
-      "cue": "Keep the left knee down and reach both arms overhead.",
+      "cue": "Left knee down.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.140996, -0.579839],
       "dofs": {
@@ -51,7 +51,7 @@
     {
       "t": 0.75,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.140996, -0.579839],
       "dofs": {
@@ -82,7 +82,7 @@
     {
       "t": 1.1695,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.0, -0.10075, -0.545489],
       "dofs": {
@@ -113,7 +113,7 @@
     {
       "t": 1.3524,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.05899, -0.517898],
       "dofs": {
@@ -144,7 +144,7 @@
     {
       "t": 1.5,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.016677, -0.496549],
       "dofs": {
@@ -175,7 +175,7 @@
     {
       "t": 1.6316,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.025498, -0.480851],
       "dofs": {
@@ -206,7 +206,7 @@
     {
       "t": 1.7551,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.066757, -0.470281],
       "dofs": {
@@ -237,7 +237,7 @@
     {
       "t": 1.875,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.10663, -0.46423],
       "dofs": {
@@ -268,7 +268,7 @@
     {
       "t": 1.9949,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.144158, -0.462127],
       "dofs": {
@@ -299,7 +299,7 @@
     {
       "t": 2.1184,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.178572, -0.463237],
       "dofs": {
@@ -330,7 +330,7 @@
     {
       "t": 2.25,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.209372, -0.466746],
       "dofs": {
@@ -361,7 +361,7 @@
     {
       "t": 2.3976,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.236438, -0.471879],
       "dofs": {
@@ -392,7 +392,7 @@
     {
       "t": 2.5805,
       "label": "Rock back",
-      "cue": "Move the hips back and draw the right toes toward the shin.",
+      "cue": "Shift back and lift the right toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.258803, -0.477714],
       "dofs": {
@@ -423,7 +423,7 @@
     {
       "t": 3.0,
       "label": "Half split",
-      "cue": "Reach forward over the long right leg with the heel down.",
+      "cue": "Keep the right heel down.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.0, 0.276017, -0.483371],
       "dofs": {
@@ -454,7 +454,7 @@
     {
       "t": 4.25,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.276017, -0.483371],
       "dofs": {
@@ -485,7 +485,7 @@
     {
       "t": 4.6695,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.0, 0.258803, -0.477714],
       "dofs": {
@@ -516,7 +516,7 @@
     {
       "t": 4.8524,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.236438, -0.471879],
       "dofs": {
@@ -547,7 +547,7 @@
     {
       "t": 5.0,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.209372, -0.466746],
       "dofs": {
@@ -578,7 +578,7 @@
     {
       "t": 5.1316,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.178572, -0.463237],
       "dofs": {
@@ -609,7 +609,7 @@
     {
       "t": 5.2551,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.144158, -0.462127],
       "dofs": {
@@ -640,7 +640,7 @@
     {
       "t": 5.375,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.10663, -0.46423],
       "dofs": {
@@ -671,7 +671,7 @@
     {
       "t": 5.4949,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.066757, -0.470281],
       "dofs": {
@@ -702,7 +702,7 @@
     {
       "t": 5.6184,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.025498, -0.480851],
       "dofs": {
@@ -733,7 +733,7 @@
     {
       "t": 5.75,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.016677, -0.496549],
       "dofs": {
@@ -764,7 +764,7 @@
     {
       "t": 5.8976,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.05899, -0.517898],
       "dofs": {
@@ -795,7 +795,7 @@
     {
       "t": 6.0805,
       "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "cue": "Lower toes, bend right knee and reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.10075, -0.545489],
       "dofs": {
@@ -825,8 +825,8 @@
     },
     {
       "t": 6.5,
-      "label": "Return",
-      "cue": "Lower the toes and bend the right knee as the arms rise.",
+      "label": "Low lunge",
+      "cue": "Left knee down.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.0, -0.140996, -0.579839],
       "dofs": {
@@ -850,8 +850,8 @@
         "shoulder_abduction_R": -2
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_R", "deltoid_L", "deltoid_R"],
-        "secondary": ["quadriceps_R", "abdominals"]
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "abdominals"]
       }
     }
   ]

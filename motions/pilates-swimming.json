@@ -46,7 +46,7 @@
     {
       "t": 0,
       "label": "Flutter",
-      "cue": "Lift one arm and the opposite leg as the other pair lowers.",
+      "cue": "Lift one arm and the opposite leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -81,7 +81,7 @@
     {
       "t": 0.5,
       "label": "Flutter",
-      "cue": "Lift one arm and the opposite leg as the other pair lowers.",
+      "cue": "Lift one arm and the opposite leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -116,7 +116,7 @@
     {
       "t": 1,
       "label": "Flutter",
-      "cue": "Lift one arm and the opposite leg as the other pair lowers.",
+      "cue": "Lift one arm and the opposite leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -151,7 +151,7 @@
     {
       "t": 1.5,
       "label": "Flutter",
-      "cue": "Lift one arm and the opposite leg as the other pair lowers.",
+      "cue": "Lift one arm and the opposite leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -186,7 +186,7 @@
     {
       "t": 2,
       "label": "Keep reaching",
-      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "cue": "Reach long. Keep your pelvis still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -221,7 +221,7 @@
     {
       "t": 2.5,
       "label": "Keep reaching",
-      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "cue": "Reach long. Keep your pelvis still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -256,7 +256,7 @@
     {
       "t": 3,
       "label": "Keep reaching",
-      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "cue": "Reach long. Keep your pelvis still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -291,7 +291,7 @@
     {
       "t": 3.5,
       "label": "Keep reaching",
-      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "cue": "Reach long. Keep your pelvis still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -325,8 +325,8 @@
     },
     {
       "t": 4,
-      "label": "Keep reaching",
-      "cue": "Keep alternating. Reach long and keep the pelvis still.",
+      "label": "Flutter",
+      "cue": "Lift one arm and the opposite leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,

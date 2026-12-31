@@ -45,7 +45,7 @@
     {
       "t": 0,
       "label": "Reach",
-      "cue": "Inhale and reach the arms overhead as both legs lengthen away.",
+      "cue": "Inhale. Reach overhead and lengthen both legs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -95,7 +95,7 @@
     {
       "t": 0.5,
       "label": "Reach",
-      "cue": "Inhale and reach the arms overhead as both legs lengthen away.",
+      "cue": "Inhale. Reach overhead and lengthen both legs.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -141,7 +141,7 @@
     {
       "t": 1,
       "label": "Reach",
-      "cue": "Inhale and reach the arms overhead as both legs lengthen away.",
+      "cue": "Inhale. Reach overhead and lengthen both legs.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -187,7 +187,7 @@
     {
       "t": 1.75,
       "label": "Reach",
-      "cue": "Inhale and reach the arms overhead as both legs lengthen away.",
+      "cue": "Inhale. Reach overhead and lengthen both legs.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -233,7 +233,7 @@
     {
       "t": 2,
       "label": "Circle",
-      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "cue": "Exhale. Sweep arms wide, knees in.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -277,7 +277,7 @@
     {
       "t": 2.5,
       "label": "Circle",
-      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "cue": "Exhale. Sweep arms wide, knees in.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -321,7 +321,7 @@
     {
       "t": 2.75,
       "label": "Circle",
-      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "cue": "Exhale. Sweep arms wide, knees in.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -365,7 +365,7 @@
     {
       "t": 3,
       "label": "Circle",
-      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "cue": "Exhale. Sweep arms wide, knees in.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -409,7 +409,7 @@
     {
       "t": 3.25,
       "label": "Circle",
-      "cue": "Exhale and sweep both arms wide as the knees fold in.",
+      "cue": "Exhale. Sweep arms wide, knees in.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -452,8 +452,8 @@
     },
     {
       "t": 3.5,
-      "label": "Gather",
-      "cue": "Bring the hands back to the shins. Keep the shoulder blades lifted.",
+      "label": "Hands toward shins",
+      "cue": "Stay curled.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -496,8 +496,8 @@
     },
     {
       "t": 4,
-      "label": "Gather",
-      "cue": "Bring the hands back to the shins. Keep the shoulder blades lifted.",
+      "label": "Hands toward shins",
+      "cue": "Stay curled.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -544,8 +544,8 @@
     },
     {
       "t": 4.5,
-      "label": "Gather",
-      "cue": "Bring the hands back to the shins. Keep the shoulder blades lifted.",
+      "label": "Reach",
+      "cue": "Inhale. Reach overhead and lengthen both legs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -583,10 +583,12 @@
         "secondary": [
           "obliques_L",
           "obliques_R",
+          "quadriceps_L",
+          "quadriceps_R",
           "deltoid_L",
           "deltoid_R",
-          "biceps_L",
-          "biceps_R"
+          "serratus_L",
+          "serratus_R"
         ]
       }
     }

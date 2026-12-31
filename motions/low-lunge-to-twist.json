@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Low lunge",
-      "cue": "Reach up with the left foot flat and the right knee down.",
+      "label": "Left foot forward",
+      "cue": "Reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -50,7 +50,7 @@
     {
       "t": 0.66667,
       "label": "Open the arms",
-      "cue": "Sweep the arms out as the ribs begin to turn left.",
+      "cue": "Start turning left.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -80,7 +80,7 @@
     {
       "t": 1,
       "label": "Open the arms",
-      "cue": "Sweep the arms out as the ribs begin to turn left.",
+      "cue": "Start turning left.",
       "easing": "ease_in",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -114,7 +114,7 @@
     {
       "t": 1.33333,
       "label": "Open the arms",
-      "cue": "Sweep the arms out as the ribs begin to turn left.",
+      "cue": "Start turning left.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -148,7 +148,7 @@
     {
       "t": 1.58333,
       "label": "Open the arms",
-      "cue": "Sweep the arms out as the ribs begin to turn left.",
+      "cue": "Start turning left.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -182,7 +182,7 @@
     {
       "t": 1.875,
       "label": "Turn left",
-      "cue": "Reach the left arm back and the right arm forward.",
+      "cue": "Reach left arm back.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -216,7 +216,7 @@
     {
       "t": 2.125,
       "label": "Turn left",
-      "cue": "Reach the left arm back and the right arm forward.",
+      "cue": "Reach left arm back.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -250,7 +250,7 @@
     {
       "t": 2.375,
       "label": "Turn left",
-      "cue": "Reach the left arm back and the right arm forward.",
+      "cue": "Reach left arm back.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -284,7 +284,7 @@
     {
       "t": 2.66667,
       "label": "Turn left",
-      "cue": "Reach the left arm back and the right arm forward.",
+      "cue": "Reach left arm back.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -318,7 +318,7 @@
     {
       "t": 3,
       "label": "Lunge twist",
-      "cue": "Keep the arms wide and the hips facing forward.",
+      "cue": "Keep hips facing forward.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -350,7 +350,7 @@
     {
       "t": 4,
       "label": "Unwind",
-      "cue": "Turn the chest forward over the same base.",
+      "cue": "Turn your chest forward.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -382,7 +382,7 @@
     {
       "t": 4.33333,
       "label": "Unwind",
-      "cue": "Turn the chest forward over the same base.",
+      "cue": "Turn your chest forward.",
       "easing": "ease_in",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -416,7 +416,7 @@
     {
       "t": 4.625,
       "label": "Unwind",
-      "cue": "Turn the chest forward over the same base.",
+      "cue": "Turn your chest forward.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -450,7 +450,7 @@
     {
       "t": 4.875,
       "label": "Unwind",
-      "cue": "Turn the chest forward over the same base.",
+      "cue": "Turn your chest forward.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -484,7 +484,7 @@
     {
       "t": 5.125,
       "label": "Reach up",
-      "cue": "Lift both arms overhead with the front heel down.",
+      "cue": "Lift both arms overhead.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -518,7 +518,7 @@
     {
       "t": 5.41667,
       "label": "Reach up",
-      "cue": "Lift both arms overhead with the front heel down.",
+      "cue": "Lift both arms overhead.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -552,7 +552,7 @@
     {
       "t": 5.66667,
       "label": "Reach up",
-      "cue": "Lift both arms overhead with the front heel down.",
+      "cue": "Lift both arms overhead.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -586,7 +586,7 @@
     {
       "t": 6,
       "label": "Reach up",
-      "cue": "Lift both arms overhead with the front heel down.",
+      "cue": "Lift both arms overhead.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -619,8 +619,8 @@
     },
     {
       "t": 6.33333,
-      "label": "Low lunge",
-      "cue": "Reach up with the left foot flat and the right knee down.",
+      "label": "Left foot forward",
+      "cue": "Reach up.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {
@@ -649,8 +649,8 @@
     },
     {
       "t": 7,
-      "label": "Low lunge",
-      "cue": "Reach up with the left foot flat and the right knee down.",
+      "label": "Left foot forward",
+      "cue": "Reach up.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.085, -0.497478],
       "dofs": {

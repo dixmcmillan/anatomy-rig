@@ -46,7 +46,7 @@
     {
       "t": 0,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -84,7 +84,7 @@
     {
       "t": 0.25,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -122,7 +122,7 @@
     {
       "t": 0.5,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -160,7 +160,7 @@
     {
       "t": 0.75,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -198,7 +198,7 @@
     {
       "t": 1,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -236,7 +236,7 @@
     {
       "t": 1.25,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -274,7 +274,7 @@
     {
       "t": 1.5,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -312,7 +312,7 @@
     {
       "t": 1.75,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -350,7 +350,7 @@
     {
       "t": 2,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -388,7 +388,7 @@
     {
       "t": 2.25,
       "label": "Inhale",
-      "cue": "Inhale for five arm pumps. Hold both legs on the diagonal.",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -426,7 +426,7 @@
     {
       "t": 2.5,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -464,7 +464,7 @@
     {
       "t": 2.75,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -502,7 +502,7 @@
     {
       "t": 3,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -540,7 +540,7 @@
     {
       "t": 3.25,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -578,7 +578,7 @@
     {
       "t": 3.5,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -616,7 +616,7 @@
     {
       "t": 3.75,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -654,7 +654,7 @@
     {
       "t": 4,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -692,7 +692,7 @@
     {
       "t": 4.25,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -730,7 +730,7 @@
     {
       "t": 4.5,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -768,7 +768,7 @@
     {
       "t": 4.75,
       "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "cue": "Pump five more times. Keep the chest lifted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -805,8 +805,8 @@
     },
     {
       "t": 5,
-      "label": "Exhale",
-      "cue": "Exhale for five arm pumps. Keep the shoulders lifted.",
+      "label": "Inhale",
+      "cue": "Pump five times. Keep legs on the diagonal.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

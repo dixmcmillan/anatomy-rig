@@ -44,7 +44,7 @@
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Keep the left fingertips down and sweep the right arm up.",
+      "cue": "Raise your right arm.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -92,7 +92,7 @@
     {
       "t": 0.625,
       "label": "Lift",
-      "cue": "Keep the left fingertips down and sweep the right arm up.",
+      "cue": "Raise your right arm.",
       "easing": "ease_in",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -142,7 +142,7 @@
     {
       "t": 1,
       "label": "Bend left",
-      "cue": "Bend the left elbow as the ribs arc to the left. Keep the seat down.",
+      "cue": "Bend the left elbow.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -192,7 +192,7 @@
     {
       "t": 1.375,
       "label": "Bend left",
-      "cue": "Bend the left elbow as the ribs arc to the left. Keep the seat down.",
+      "cue": "Bend the left elbow.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -242,7 +242,7 @@
     {
       "t": 1.75,
       "label": "Bend left",
-      "cue": "Bend the left elbow as the ribs arc to the left. Keep the seat down.",
+      "cue": "Bend the left elbow.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -292,7 +292,7 @@
     {
       "t": 2.125,
       "label": "Reach",
-      "cue": "Reach over the head through the right fingertips without turning the chest.",
+      "cue": "Stretch overhead. Stay seated.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -342,7 +342,7 @@
     {
       "t": 2.75,
       "label": "Reach",
-      "cue": "Reach over the head through the right fingertips without turning the chest.",
+      "cue": "Stretch overhead. Stay seated.",
       "easing": "ease_out",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -392,7 +392,7 @@
     {
       "t": 3.25,
       "label": "Rise",
-      "cue": "Lift the ribs back over the hips as the left elbow opens.",
+      "cue": "Lift your ribs over your hips.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -441,7 +441,7 @@
     {
       "t": 3.875,
       "label": "Rise",
-      "cue": "Lift the ribs back over the hips as the left elbow opens.",
+      "cue": "Lift your ribs over your hips.",
       "easing": "ease_in",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -490,7 +490,7 @@
     {
       "t": 4.25,
       "label": "Rise",
-      "cue": "Lift the ribs back over the hips as the left elbow opens.",
+      "cue": "Lift your ribs over your hips.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -539,7 +539,7 @@
     {
       "t": 4.625,
       "label": "Rise",
-      "cue": "Lift the ribs back over the hips as the left elbow opens.",
+      "cue": "Lift your ribs over your hips.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -588,7 +588,7 @@
     {
       "t": 5,
       "label": "Open",
-      "cue": "Lower the right arm out to the side and return to a tall seat.",
+      "cue": "Lower the right arm.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -637,7 +637,7 @@
     {
       "t": 5.375,
       "label": "Open",
-      "cue": "Lower the right arm out to the side and return to a tall seat.",
+      "cue": "Lower the right arm.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91.28,
@@ -686,7 +686,7 @@
     {
       "t": 6,
       "label": "Lift",
-      "cue": "Keep the left fingertips down and sweep the right arm up.",
+      "cue": "Raise your right arm.",
       "easing": "ease_out",
       "dofs": {
         "hip_flexion_L": 91.28,

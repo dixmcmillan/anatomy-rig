@@ -20,8 +20,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "First position",
-      "cue": "Stand tall with the heels close. Turn both legs out from the hips and open the arms.",
+      "label": "Brush right",
+      "cue": "Shift onto left foot.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0, 0],
       "dofs": {
@@ -53,8 +53,8 @@
     },
     {
       "t": 0.4,
-      "label": "Brush to the side",
-      "cue": "Shift onto the left foot. Slide the right foot sideways, letting the heel peel up.",
+      "label": "Brush right",
+      "cue": "Shift onto left foot.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.01881, -0.0048, 0],
       "dofs": {
@@ -91,8 +91,8 @@
     },
     {
       "t": 0.7,
-      "label": "Brush to the side",
-      "cue": "Shift onto the left foot. Slide the right foot sideways, letting the heel peel up.",
+      "label": "Brush right",
+      "cue": "Shift onto left foot.",
       "easing": "linear",
       "pelvis_offset_m": [0.04406, -0.01139, 0],
       "dofs": {
@@ -127,8 +127,8 @@
     },
     {
       "t": 0.9,
-      "label": "Brush to the side",
-      "cue": "Shift onto the left foot. Slide the right foot sideways, letting the heel peel up.",
+      "label": "Brush right",
+      "cue": "Shift onto left foot.",
       "easing": "linear",
       "pelvis_offset_m": [0.06068, -0.01569, 0],
       "dofs": {
@@ -164,7 +164,7 @@
     {
       "t": 1.1,
       "label": "Point",
-      "cue": "Stretch through the ankle and lengthen the toes along the floor.",
+      "cue": "Lengthen your toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.07692, -0.01989, 0],
       "dofs": {
@@ -200,7 +200,7 @@
     {
       "t": 1.3,
       "label": "Point",
-      "cue": "Stretch through the ankle and lengthen the toes along the floor.",
+      "cue": "Lengthen your toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.09046, -0.02339, 0],
       "dofs": {
@@ -236,7 +236,7 @@
     {
       "t": 1.6,
       "label": "Point",
-      "cue": "Stretch through the ankle and lengthen the toes along the floor.",
+      "cue": "Lengthen your toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.10591, -0.02739, 0],
       "dofs": {
@@ -271,7 +271,7 @@
     {
       "t": 1.8,
       "label": "Point",
-      "cue": "Stretch through the ankle and lengthen the toes along the floor.",
+      "cue": "Lengthen your toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.11305, -0.02924, 0],
       "dofs": {
@@ -306,7 +306,7 @@
     {
       "t": 2,
       "label": "À la seconde",
-      "cue": "Reach the toes to the side with the left heel grounded.",
+      "cue": "Stay long.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -341,7 +341,7 @@
     {
       "t": 2.6,
       "label": "Draw in",
-      "cue": "Slide the right toes inward, then bring the ball of the foot down.",
+      "cue": "Brush the toes inward.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -376,7 +376,7 @@
     {
       "t": 2.8,
       "label": "Draw in",
-      "cue": "Slide the right toes inward, then bring the ball of the foot down.",
+      "cue": "Brush the toes inward.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.11305, -0.02924, 0],
       "dofs": {
@@ -411,7 +411,7 @@
     {
       "t": 3,
       "label": "Draw in",
-      "cue": "Slide the right toes inward, then bring the ball of the foot down.",
+      "cue": "Brush the toes inward.",
       "easing": "linear",
       "pelvis_offset_m": [0.10591, -0.02739, 0],
       "dofs": {
@@ -446,7 +446,7 @@
     {
       "t": 3.3,
       "label": "Draw in",
-      "cue": "Slide the right toes inward, then bring the ball of the foot down.",
+      "cue": "Brush the toes inward.",
       "easing": "linear",
       "pelvis_offset_m": [0.09046, -0.02339, 0],
       "dofs": {
@@ -482,7 +482,7 @@
     {
       "t": 3.5,
       "label": "Draw in",
-      "cue": "Slide the right toes inward, then bring the ball of the foot down.",
+      "cue": "Brush the toes inward.",
       "easing": "linear",
       "pelvis_offset_m": [0.07692, -0.01989, 0],
       "dofs": {
@@ -518,7 +518,7 @@
     {
       "t": 3.7,
       "label": "Close",
-      "cue": "Set the right heel down and share the weight between both feet.",
+      "cue": "Lower the heel.",
       "easing": "linear",
       "pelvis_offset_m": [0.06068, -0.01569, 0],
       "dofs": {
@@ -554,7 +554,7 @@
     {
       "t": 3.9,
       "label": "Close",
-      "cue": "Set the right heel down and share the weight between both feet.",
+      "cue": "Lower the heel.",
       "easing": "linear",
       "pelvis_offset_m": [0.04406, -0.01139, 0],
       "dofs": {
@@ -590,7 +590,7 @@
     {
       "t": 4.2,
       "label": "Close",
-      "cue": "Set the right heel down and share the weight between both feet.",
+      "cue": "Lower the heel.",
       "easing": "linear",
       "pelvis_offset_m": [0.01881, -0.0048, 0],
       "dofs": {
@@ -627,8 +627,8 @@
     },
     {
       "t": 4.6,
-      "label": "First position",
-      "cue": "Finish with both soles down and the weight even between the feet.",
+      "label": "Brush right",
+      "cue": "Shift onto left foot.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, 0, 0],
       "dofs": {

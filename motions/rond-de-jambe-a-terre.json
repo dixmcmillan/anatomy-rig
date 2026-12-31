@@ -20,8 +20,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "First position",
-      "cue": "Stand tall with the heels close. Turn both legs out from the hips and open the arms.",
+      "label": "Brush forward",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0, 0],
       "dofs": {
@@ -54,7 +54,7 @@
     {
       "t": 0.4,
       "label": "Brush forward",
-      "cue": "Shift onto the left foot and lead the brush forward with the right heel.",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.01868, -0.0048, 0],
       "dofs": {
@@ -92,7 +92,7 @@
     {
       "t": 0.7,
       "label": "Brush forward",
-      "cue": "Shift onto the left foot and lead the brush forward with the right heel.",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.04406, -0.01139, 0],
       "dofs": {
@@ -128,7 +128,7 @@
     {
       "t": 0.9,
       "label": "Brush forward",
-      "cue": "Shift onto the left foot and lead the brush forward with the right heel.",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.06068, -0.01569, 0],
       "dofs": {
@@ -163,8 +163,8 @@
     },
     {
       "t": 1.1,
-      "label": "Point",
-      "cue": "Stretch through the ankle and lengthen the toes along the floor.",
+      "label": "Brush forward",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.07692, -0.01989, 0],
       "dofs": {
@@ -199,8 +199,8 @@
     },
     {
       "t": 1.3,
-      "label": "Point",
-      "cue": "Stretch through the ankle and lengthen the toes along the floor.",
+      "label": "Brush forward",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.09046, -0.02339, 0],
       "dofs": {
@@ -235,8 +235,8 @@
     },
     {
       "t": 1.6,
-      "label": "Point",
-      "cue": "Stretch through the ankle and lengthen the toes along the floor.",
+      "label": "Brush forward",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.10591, -0.02739, 0],
       "dofs": {
@@ -271,8 +271,8 @@
     },
     {
       "t": 1.8,
-      "label": "Point",
-      "cue": "Stretch through the ankle and lengthen the toes along the floor.",
+      "label": "Brush forward",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.11305, -0.02924, 0],
       "dofs": {
@@ -307,8 +307,8 @@
     },
     {
       "t": 2,
-      "label": "Devant",
-      "cue": "Carry the pointed foot from the front toward the side.",
+      "label": "Open to the side",
+      "cue": "Trace the arc with pointed toes.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -344,7 +344,7 @@
     {
       "t": 2.4,
       "label": "Open to the side",
-      "cue": "Trace the curve with the right toes while the left foot stays flat.",
+      "cue": "Trace the arc with pointed toes.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -380,7 +380,7 @@
     {
       "t": 2.7,
       "label": "Open to the side",
-      "cue": "Trace the curve with the right toes while the left foot stays flat.",
+      "cue": "Trace the arc with pointed toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -416,7 +416,7 @@
     {
       "t": 3,
       "label": "Open to the side",
-      "cue": "Trace the curve with the right toes while the left foot stays flat.",
+      "cue": "Trace the arc with pointed toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -452,7 +452,7 @@
     {
       "t": 3.3,
       "label": "Open to the side",
-      "cue": "Trace the curve with the right toes while the left foot stays flat.",
+      "cue": "Trace the arc with pointed toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -488,7 +488,7 @@
     {
       "t": 3.6,
       "label": "Open to the side",
-      "cue": "Trace the curve with the right toes while the left foot stays flat.",
+      "cue": "Trace the arc with pointed toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -523,8 +523,8 @@
     },
     {
       "t": 3.9,
-      "label": "À la seconde",
-      "cue": "Pass through the side with both legs long and the hips facing forward.",
+      "label": "Sweep back",
+      "cue": "Keep hips forward as the right foot circles behind.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -559,8 +559,8 @@
     },
     {
       "t": 4.2,
-      "label": "À la seconde",
-      "cue": "Pass through the side with both legs long and the hips facing forward.",
+      "label": "Sweep back",
+      "cue": "Keep hips forward as the right foot circles behind.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -594,8 +594,8 @@
     },
     {
       "t": 4.5,
-      "label": "À la seconde",
-      "cue": "Pass through the side with both legs long and the hips facing forward.",
+      "label": "Sweep back",
+      "cue": "Keep hips forward as the right foot circles behind.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -630,7 +630,7 @@
     {
       "t": 4.8,
       "label": "Sweep back",
-      "cue": "Continue the arc behind you without turning the shoulders.",
+      "cue": "Keep hips forward as the right foot circles behind.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -665,7 +665,7 @@
     {
       "t": 5.1,
       "label": "Sweep back",
-      "cue": "Continue the arc behind you without turning the shoulders.",
+      "cue": "Keep hips forward as the right foot circles behind.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -700,7 +700,7 @@
     {
       "t": 5.4,
       "label": "Sweep back",
-      "cue": "Continue the arc behind you without turning the shoulders.",
+      "cue": "Keep hips forward as the right foot circles behind.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -735,7 +735,7 @@
     {
       "t": 5.7,
       "label": "Sweep back",
-      "cue": "Continue the arc behind you without turning the shoulders.",
+      "cue": "Keep hips forward as the right foot circles behind.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -770,7 +770,7 @@
     {
       "t": 6,
       "label": "Sweep back",
-      "cue": "Continue the arc behind you without turning the shoulders.",
+      "cue": "Keep hips forward as the right foot circles behind.",
       "easing": "linear",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -804,8 +804,8 @@
     },
     {
       "t": 6.4,
-      "label": "Derrière",
-      "cue": "Finish the curve behind you and start the return along the floor.",
+      "label": "Brush forward",
+      "cue": "Roll through the right foot.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.116, -0.03, 0],
       "dofs": {
@@ -840,7 +840,7 @@
     {
       "t": 6.7,
       "label": "Brush forward",
-      "cue": "Guide the right heel forward. Roll through the ball of the foot.",
+      "cue": "Roll through the right foot.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.10917, -0.02823, 0],
       "dofs": {
@@ -875,7 +875,7 @@
     {
       "t": 6.9,
       "label": "Brush forward",
-      "cue": "Guide the right heel forward. Roll through the ball of the foot.",
+      "cue": "Roll through the right foot.",
       "easing": "linear",
       "pelvis_offset_m": [0.10074, -0.02605, 0],
       "dofs": {
@@ -910,7 +910,7 @@
     {
       "t": 7.1,
       "label": "Brush forward",
-      "cue": "Guide the right heel forward. Roll through the ball of the foot.",
+      "cue": "Roll through the right foot.",
       "easing": "linear",
       "pelvis_offset_m": [0.09046, -0.02339, 0],
       "dofs": {
@@ -946,7 +946,7 @@
     {
       "t": 7.3,
       "label": "Brush forward",
-      "cue": "Guide the right heel forward. Roll through the ball of the foot.",
+      "cue": "Roll through the right foot.",
       "easing": "linear",
       "pelvis_offset_m": [0.07802, -0.02018, 0],
       "dofs": {
@@ -982,7 +982,7 @@
     {
       "t": 7.5,
       "label": "Brush forward",
-      "cue": "Guide the right heel forward. Roll through the ball of the foot.",
+      "cue": "Roll through the right foot.",
       "easing": "linear",
       "pelvis_offset_m": [0.06431, -0.01663, 0],
       "dofs": {
@@ -1018,7 +1018,7 @@
     {
       "t": 7.7,
       "label": "Close",
-      "cue": "Set the right heel down and share the weight between both feet.",
+      "cue": "Lower heel.",
       "easing": "linear",
       "pelvis_offset_m": [0.04671, -0.01208, 0],
       "dofs": {
@@ -1054,7 +1054,7 @@
     {
       "t": 7.9,
       "label": "Close",
-      "cue": "Set the right heel down and share the weight between both feet.",
+      "cue": "Lower heel.",
       "easing": "linear",
       "pelvis_offset_m": [0.03025, -0.00782, 0],
       "dofs": {
@@ -1090,7 +1090,7 @@
     {
       "t": 8.1,
       "label": "Close",
-      "cue": "Set the right heel down and share the weight between both feet.",
+      "cue": "Lower heel.",
       "easing": "linear",
       "pelvis_offset_m": [0.01252, -0.00324, 0],
       "dofs": {
@@ -1125,8 +1125,8 @@
     },
     {
       "t": 8.4,
-      "label": "First position",
-      "cue": "Finish with both soles down and the weight even between the feet.",
+      "label": "Brush forward",
+      "cue": "Shift left. Point the right foot forward.",
       "easing": "ease_out",
       "pelvis_offset_m": [0, 0, 0],
       "dofs": {
