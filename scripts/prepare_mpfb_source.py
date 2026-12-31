@@ -2,9 +2,9 @@
 """Headless Blender script: convert CC0 MPFB2 base mesh + weights into canonical neutral standing body source.
 
 Reads MakeHuman / MPFB2 CC0 data (base.obj, basemesh_vertex_groups.json, rig.default.json,
-weights.default.json, and neutral flat-chested athletic young-adult targets), poses the 163-bone
+weights.default.json, and macro targets), poses the 163-bone
 MPFB armature into exact anatomical neutral standing matching schemas/rig-schema.json v2.0,
-replaces the detailed human head above the mid-neck (Z > 1.510m) with a watertight sculpted
+replaces the detailed human head above the tracked mid-neck ring with a watertight sculpted
 featureless mannequin head, remaps all 163 bone weights onto the 90 canonical bones (top-4 per
 vertex, normalized to 1.0), and writes a compact gzipped JSON source bundle (rig/mpfb_body_cc0.json.gz).
 
@@ -32,6 +32,9 @@ from mathutils import Matrix, Vector
 
 DEFAULT_MPFB_DATA = "/Users/dixon/Library/Application Support/Blender/5.2/extensions/user_default/mpfb/data"
 REPO_ROOT = Path(__file__).resolve().parent.parent
+
+sys.path.insert(0, str(REPO_ROOT))
+from scripts.mpfb_neck import NEUTRAL_FRONT, NEUTRAL_PERIMETER, track_neck_ring
 
 MACRO_TARGETS: tuple[tuple[str, float], ...] = (
     ("macrodetails/african-male-young.target.gz", 1.0 / 3.0),
@@ -65,6 +68,12 @@ def parse_args() -> argparse.Namespace:
         "--out",
         default=str(REPO_ROOT / "rig" / "mpfb_body_cc0.json.gz"),
         help="Output path for mpfb_body_cc0.json.gz",
+    )
+    parser.add_argument(
+        "--targets", type=Path, help="JSON array of [target path, coefficient] pairs replacing MACRO_TARGETS"
+    )
+    parser.add_argument(
+        "--report-clearance", action="store_true", help="Write diagnostic bundles even if hand clearance fails"
     )
     return parser.parse_args(argv)
 
@@ -113,9 +122,9 @@ def parse_obj(obj_path: Path) -> tuple[list[list[float]], list[tuple[float, floa
     return verts, vts, faces
 
 
-def apply_macro_targets(mpfb_data: Path, verts: list[list[float]]) -> None:
+def apply_macro_targets(mpfb_data: Path, verts: list[list[float]], targets) -> None:
     targets_dir = mpfb_data / "targets"
-    for fname, weight in MACRO_TARGETS:
+    for fname, weight in targets:
         tpath = targets_dir / fname
         if not tpath.exists():
             raise FileNotFoundError(f"Missing MPFB target: {tpath}")
@@ -523,6 +532,7 @@ def replace_head_with_mannequin_head(
     body_verts: list[Vector],
     body_faces: list[list[int]],
     body_face_uvs: list[list[tuple[float, float]]],
+    old_to_new: dict[int, int],
     remapped_weights: list[dict[str, float]],
     target_h: float,
 ) -> tuple[list[Vector], list[list[int]], list[list[float]], list[list[int]], list[dict[str, float]]]:
@@ -541,48 +551,11 @@ def replace_head_with_mannequin_head(
         for loop, uv in zip(face.loops, body_face_uvs[fi]):
             loop[uv_layer].uv = uv
 
-    # Cut cleanly along the exact 42-vertex anatomical mid-neck quad ring (anterior midline Z ~ 1.503m)
-    front_cands = sorted(
-        (v for v in bm.verts if abs(v.co.x) < 0.004 and v.co.y < -0.05 and 1.495 <= v.co.z <= 1.515),
-        key=lambda v: v.co.z,
-    )
-    assert front_cands, "Failed to find anterior midline mid-neck ring candidate"
-    chosen_ring: tuple[list[bmesh.types.BMEdge], list[bmesh.types.BMVert]] | None = None
-    for cand_v in front_cands:
-        if cand_v.co.z < 1.500:
-            continue
-        es = [
-            e
-            for e in cand_v.link_edges
-            if e.other_vert(cand_v).co.x > cand_v.co.x + 0.002 and abs(e.other_vert(cand_v).co.z - cand_v.co.z) < 0.015
-        ]
-        if not es:
-            continue
-        be = min(es, key=lambda e: abs(e.other_vert(cand_v).co.z - cand_v.co.z))
-        re = [be]
-        rv = [cand_v, be.other_vert(cand_v)]
-        ce = be
-        ok = True
-        for _ in range(60):
-            cv = rv[-1]
-            if cv == rv[0]:
-                rv.pop()
-                break
-            shared_fs = set(ce.link_faces)
-            cands = [e for e in cv.link_edges if e != ce and not (set(e.link_faces) & shared_fs)]
-            if len(cands) != 1:
-                ok = False
-                break
-            ce = cands[0]
-            re.append(ce)
-            rv.append(ce.other_vert(cv))
-        if ok and len(rv) == 42:
-            chosen_ring = (re, rv)
-            break
-
-    assert chosen_ring is not None, "Failed to trace 42-vertex anatomical mid-neck quad ring"
-    ring_edges, ring_vs = chosen_ring
-    ring_edge_set = set(ring_edges)
+    ring, perimeter = track_neck_ring(old_to_new, body_verts, body_faces)
+    loop_verts = [bm.verts[i] for i in ring]
+    n_loop = len(loop_verts)
+    pairs = list(zip(loop_verts, loop_verts[1:] + loop_verts[:1]))
+    ring_edge_set = {bm.edges.get((a, b)) for a, b in pairs}
 
     # Flood-fill kept body faces from lowest foot face stopping at ring_edge_set (drops head + mouth tube)
     foot_face = min(bm.faces, key=lambda f: f.calc_center_median().z)
@@ -605,53 +578,33 @@ def replace_head_with_mannequin_head(
     if loose_verts:
         bmesh.ops.delete(bm, geom=loose_verts, context="VERTS")
 
-    # Trace the single outward-winding boundary loop around the neck cut
-    b_edges = [e for e in bm.edges if len(e.link_faces) == 1]
-    assert len(b_edges) == len(ring_vs), f"Neck boundary edge mismatch: {len(b_edges)} vs {len(ring_vs)}"
-    v_to_be: dict[bmesh.types.BMVert, list[bmesh.types.BMEdge]] = defaultdict(list)
-    for e in b_edges:
-        v_to_be[e.verts[0]].append(e)
-        v_to_be[e.verts[1]].append(e)
-
-    start_e = b_edges[0]
-    f_adj = start_e.link_faces[0]
-    v0, v1 = start_e.verts[0], start_e.verts[1]
-    for loop in f_adj.loops:
-        if loop.edge == start_e:
-            v0 = loop.link_loop_next.vert
-            v1 = loop.vert
-            break
-
-    loop_verts = [v0, v1]
-    prev_e = start_e
-    while True:
-        cur = loop_verts[-1]
-        next_es = [e for e in v_to_be[cur] if e != prev_e]
-        if not next_es:
-            break
-        ne = next_es[0]
-        nv = ne.other_vert(cur)
-        if nv == loop_verts[0]:
-            break
-        loop_verts.append(nv)
-        prev_e = ne
-
-    n_loop = len(loop_verts)
-    assert n_loop == len(b_edges), f"Expected 1 closed neck loop ({len(b_edges)} edges), traced {n_loop}"
+    boundary = {e for e in bm.edges if e.is_boundary}
+    if boundary != ring_edge_set:
+        raise ValueError("Cut did not expose exactly the tracked neck ring")
+    for a, b in pairs:
+        if bm.edges.get((a, b)).link_loops[0].vert != b:
+            raise ValueError("Reversed neck boundary winding")
 
     ncy = sum(v.co.y for v in loop_verts) / n_loop
-    ncz_front = min(v.co.z for v in loop_verts)
+    ncz_front = body_verts[old_to_new[791]].z
+    print(f"Closed {n_loop}-vertex neck ring, perimeter={perimeter * 1000:.2f} mm, front={ncz_front * 1000:.2f} mm")
+    # Keep the neutral sculpt exact within floating-point noise. Move the
+    # jaw and weight transitions with the cut, leaving the skull cap fixed.
+    offset = ncz_front - NEUTRAL_FRONT
+    width = perimeter / NEUTRAL_PERIMETER
+    if abs(width - 1.0) < 1e-6:
+        width = 1.0
 
     # Upward neck tangents along kept MPFB surface so lofted rings join with C1 continuity
     loop_set = set(loop_verts)
     loop_tangents: list[Vector] = []
     for v in loop_verts:
         down_vs = [e.other_vert(v) for e in v.link_edges if e.other_vert(v) not in loop_set]
-        if down_vs:
-            avg_down = sum((dv.co for dv in down_vs), Vector()) / len(down_vs)
-            t_up = (v.co - avg_down).normalized()
-        else:
-            t_up = Vector((0.0, 0.0, 1.0))
+        if len(down_vs) != 1:
+            raise ValueError("Expected one retained longitudinal edge per neck vertex")
+        t_up = (v.co - down_vs[0].co).normalized()
+        if not t_up.z > 0:
+            raise ValueError("Invalid upward neck tangent")
         loop_tangents.append(t_up)
 
     def smin(a: float, b: float, k: float) -> float:
@@ -678,8 +631,8 @@ def replace_head_with_mannequin_head(
             math.sqrt(((x - cx2) / rx2) ** 2 + ((y - cy2) / ry2) ** 2 + ((z - cz2) / rz2) ** 2) - 1.0
         ) * min(rx2, ry2, rz2)
 
-        cx3, cy3, cz3 = 0.0, ncy - 0.022, 1.572
-        t_m = clamp01((1.590 - z) / 0.068)
+        cx3, cy3, cz3 = 0.0, ncy - 0.022, 1.572 + offset
+        t_m = clamp01((1.590 + offset - z) / 0.068)
         rx3 = 0.063 - 0.024 * t_m
         ry3 = 0.064
         rz3 = 0.048
@@ -689,15 +642,15 @@ def replace_head_with_mannequin_head(
 
         d = smin(d_cran, d_face, 0.020)
         d = smin(d, d_jaw, 0.016)
-        jaw_z_floor = 1.523 + 0.36 * max(0.0, y - (ncy - 0.078))
+        jaw_z_floor = 1.523 + offset + 0.36 * max(0.0, y - (ncy - 0.078))
         return smax(d, jaw_z_floor - z, 0.014)
 
     def sdf_neck_head(p: Vector) -> float:
         d_head = sdf_head(p)
         t_n = clamp01((p.z - ncz_front) / 0.045)
         s_n = t_n * t_n * (3.0 - 2.0 * t_n)
-        rxn = 0.0550 * (1.0 - s_n) + 0.0495 * s_n
-        ryn = 0.0525 * (1.0 - s_n) + 0.0480 * s_n
+        rxn = 0.0550 * width * (1.0 - s_n) + 0.0495 * s_n
+        ryn = 0.0525 * width * (1.0 - s_n) + 0.0480 * s_n
         cyn = (ncy + 0.001) * (1.0 - s_n) + (ncy + 0.010) * s_n
         dn_rad = (math.sqrt((p.x / rxn) ** 2 + ((p.y - cyn) / ryn) ** 2) - 1.0) * min(rxn, ryn)
         dn = max(dn_rad, p.z - 1.615)
@@ -794,6 +747,8 @@ def replace_head_with_mannequin_head(
     boundary_edges = sum(1 for e in bm.edges if len(e.link_faces) != 2)
     assert boundary_edges == 0, f"Expected 0 boundary edges after head swap, got {boundary_edges}"
 
+    print(f"Crown={max(v.co.z for v in bm.verts) * 1000:.2f} mm, loft apex={apex_v.co.z * 1000:.2f} mm")
+
     # Assign continuous skinning weights across rings[0..5] so flexion never pinches
     ring_pos_of_vert: dict[bmesh.types.BMVert, tuple[int, int]] = {}
     for ri, rlist in enumerate(rings):
@@ -809,7 +764,7 @@ def replace_head_with_mannequin_head(
             raw_vert_weights[v.index] = {"head": 1.0}
         else:
             ri, k = ring_pos_of_vert[v]
-            z = v.co.z
+            z = v.co.z - offset
             t_nu = clamp01((z - 1.502) / 0.032)
             t_hd = clamp01((z - 1.525) / 0.038)
             target_w: dict[str, float] = {}
@@ -904,7 +859,9 @@ def verify_watertight_manifold(faces: list[list[int]]) -> int:
     return boundary
 
 
-def verify_hand_thigh_clearance(body_verts: list[Vector], weights: list[dict[str, float]]) -> float:
+def verify_hand_thigh_clearance(
+    body_verts: list[Vector], weights: list[dict[str, float]], *, report_only: bool = False
+) -> float:
     hand_prefix = ("hand_", "palm_pinky_", "thumb_", "index_", "middle_", "ring_", "pinky_")
     thigh_bones = {"thigh_L", "thigh_twist_L", "thigh_R", "thigh_twist_R", "pelvis"}
     dom_bones = [max(w.items(), key=lambda kv: kv[1])[0] for w in weights]
@@ -928,7 +885,9 @@ def verify_hand_thigh_clearance(body_verts: list[Vector], weights: list[dict[str
             if b in thigh_bones and z_lo <= body_verts[i].z <= z_hi and sx * body_verts[i].x > 0.0
         ]
         clearance = min(hand_xs) - max(thigh_xs)
-        assert clearance > 0.025, f"{side} hand-to-thigh X clearance {clearance:.4f}m <= 0.025m"
+        print(f"{side} clearance={clearance * 1000:.3f} mm {'PASS' if clearance > 0.025 else 'FAIL'}")
+        if not report_only:
+            assert clearance > 0.025, f"{side} hand-to-thigh X clearance {clearance:.4f}m <= 0.025m"
         min_clearance = min(min_clearance, clearance)
     return min_clearance
 
@@ -950,7 +909,8 @@ def main() -> None:
     raw_verts, raw_vts, raw_faces = parse_obj(mpfb_data / "3dobjs" / "base.obj")
     assert len(raw_verts) == 19158, f"Expected 19158 MPFB verts, got {len(raw_verts)}"
 
-    apply_macro_targets(mpfb_data, raw_verts)
+    targets = json.loads(args.targets.read_text()) if args.targets else MACRO_TARGETS
+    apply_macro_targets(mpfb_data, raw_verts, targets)
 
     body_old_indices = expand_vertex_group_ranges(vg_def["body"])
     assert len(body_old_indices) == 13380, f"Expected 13380 body verts, got {len(body_old_indices)}"
@@ -1010,6 +970,7 @@ def main() -> None:
         body_verts=body_verts,
         body_faces=body_faces,
         body_face_uvs=body_face_uvs,
+        old_to_new=old_to_new,
         remapped_weights=remapped_orig,
         target_h=target_h,
     )
@@ -1017,7 +978,7 @@ def main() -> None:
     assert all(len(fv) in (3, 4) for fv in body_faces), "Unexpected non-tri/quad face in mannequin mesh"
     boundary_edges = verify_watertight_manifold(body_faces)
     assert boundary_edges == 0, f"Expected 0 boundary edges, got {boundary_edges}"
-    clearance_m = verify_hand_thigh_clearance(body_verts, remapped_weights)
+    clearance_m = verify_hand_thigh_clearance(body_verts, remapped_weights, report_only=args.report_clearance)
 
     z_min = min(v.z for v in body_verts)
     z_max = max(v.z for v in body_verts)
@@ -1058,6 +1019,10 @@ def main() -> None:
             "max_weights_per_vertex": max(len(w) for w in compact_weights),
         },
     }
+
+    if args.targets:
+        bundle["source"] = "MPFB2 / MakeHuman CC0 (custom targets + procedural mannequin head)"
+        bundle["targets"] = targets
 
     with gzip.open(out_path, "wt", encoding="utf-8") as gz:
         json.dump(bundle, gz, separators=(",", ":"))
