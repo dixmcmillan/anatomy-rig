@@ -24,6 +24,9 @@
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": 5,
         "shoulder_abduction_L": 28,
         "shoulder_abduction_R": 28,
         "elbow_flexion_L": 22,
@@ -163,6 +166,9 @@
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_R": 5,
         "shoulder_abduction_L": 28,
         "shoulder_abduction_R": 28,
         "elbow_flexion_L": 22,
