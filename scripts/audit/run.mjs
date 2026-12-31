@@ -119,11 +119,14 @@ for (const m of sources) {
     r.phases.filter(p => p.uncertain && p.end > p.start).length,intervals.join(" | "),r.sha256]);
   for (const e of r.events) {
     const phase = r.phases[e.phaseIndex];
-    const view = ["floor","hover","slide","equipmentFloor","support"].includes(e.kind) ? "side_right" : "three_quarter";
+    const hint = e.kind === "palm" ? e.intent + ", fingertip " + e.tipMm.toFixed(2) + " mm" :
+      phase.uncertain ? supportHint(m) : "";
+    const view = e.kind === "palm" ? (e.name === "hand_L" ? "side_left" : "side_right") :
+      ["floor","hover","slide","equipmentFloor","support"].includes(e.kind) ? "side_right" : "three_quarter";
     const pose = new URLSearchParams({motion:m.id, t:String(+e.t.toFixed(3)), view});
     flags.push([m.id,e.kind,e.name,e.landmark,e.t,e.value,e.kind === "body" ? "vertices" : e.kind === "velocity" ? "mm/s" : "mm",
       limits[e.kind],e.start,e.end,e.since,phase.label,phase.start,phase.end,phase.floor.join(" "),pins(phase.surfaces),
-      phase.release.join(" "),phase.acquire.join(" "),phase.uncertain ? supportHint(m) : "",view,"?"+pose]);
+      phase.release.join(" "),phase.acquire.join(" "),hint,view,"?"+pose]);
   }
 }
 summary.glbIndexSha256 = auditHash.digest("hex");

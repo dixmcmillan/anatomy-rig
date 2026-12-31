@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 import { insideCount, loadClip, skinReader } from "./geometry.mjs";
 import { propReader } from "./equipment.mjs";
+import { palmReader } from "./palms.mjs";
 import { inventory } from "./inventory.mjs";
 
 export function timeline(entry) {
@@ -15,7 +16,7 @@ export function timeline(entry) {
 // Unit for distances is mm. A body overlap is a count, a velocity
 // discontinuity is in mm/s. These are review thresholds, not ROM limits.
 export const limits = {
-  floor: 4, hover: 30, support: 20, slide: 25, jump: 100, velocity: 2000,
+  floor: 4, hover: 30, support: 20, palm: 8, slide: 25, jump: 100, velocity: 2000,
   seam: 20, body: 8, box: 12, equipmentFloor: 5, surface: 20,
   grip: 12, axial: 25, barTravel: 25, strap: 50, shaft: 5, attachment: 30, ball: 30,
 };
@@ -62,13 +63,43 @@ export function sliding(group, t, active) {
   return Math.sqrt(distance);
 }
 
-export async function scan(entry, phases) {
+export function measurements(id) {
+  const peaks = {}, events = [], active = new Map();
+  let previous;
+  function at(t, phaseIndex) {
+    for (const [key, event] of active) if (event.end !== previous) active.delete(key);
+    previous = t;
+    return (kind, name, value, landmark = name, details) => {
+      const key = kind + ":" + name;
+      const amount = kind === "body" ? value : value*1000;
+      if (!Number.isFinite(amount)) throw Error(id + ": invalid " + key);
+      if (!peaks[key] || amount > peaks[key].value)
+        peaks[key] = { kind, name, value: amount, t, landmark, ...details, phaseIndex };
+      if (amount <= limits[kind]) return;
+      let event = active.get(key);
+      if (!event) {
+        event = { kind, name, start: t, value: -Infinity };
+        events.push(event);
+        active.set(key, event);
+      }
+      event.end = t;
+      if (amount > event.value) Object.assign(event, { value: amount, t, landmark, ...details, phaseIndex });
+    };
+  }
+  function result() {
+    return { peaks, events: events.filter(e => e.kind !== "palm" || e.end - e.start >= 0.25) };
+  }
+  return { at, result };
+}
+
+export async function scan(entry, phases, source = { ...entry, keyframes: entry.phases }) {
   const clip = await loadClip(entry);
   const skin = skinReader(clip.mesh);
+  const palms = palmReader(source, phases, skin.vertices);
   const props = propReader(entry, clip, skin);
   const motion = motionReader(skin.vertices, entry.fps);
   const samples = timeline(entry);
-  const peaks = {}, events = [], active = new Map(), trace = [];
+  const readings = measurements(entry.id), trace = [];
   const pairs = [];
   for (const source of ["hand_L", "hand_R"])
     for (const target of ["foot_L", "foot_R", "shin_L", "shin_R", "head", "trunk"])
@@ -85,22 +116,7 @@ export async function scan(entry, phases) {
     clip.mixer.update(0);
     clip.scene.updateMatrixWorld(true);
     skin.read();
-    const record = (kind, name, value, landmark = name, since) => {
-      const key = kind + ":" + name;
-      const amount = kind === "body" ? value : value*1000;
-      if (!Number.isFinite(amount)) throw Error(entry.id + ": invalid " + key);
-      if (!peaks[key] || amount > peaks[key].value)
-        peaks[key] = { kind, name, value: amount, t, landmark, since, phaseIndex };
-      if (amount <= limits[kind]) return;
-      let event = active.get(key);
-      if (!event) {
-        event = { kind, name, start: t, value: -Infinity };
-        events.push(event);
-        active.set(key, event);
-      }
-      event.end = t;
-      if (amount > event.value) Object.assign(event, { value: amount, t, landmark, since, phaseIndex });
-    };
+    const record = readings.at(t, phaseIndex);
     if (frame !== null) motion(frame, entry.loop && t === entry.duration_s, record);
     const row = [t];
     let low = Infinity, bottom;
@@ -111,29 +127,29 @@ export async function scan(entry, phases) {
       const planted = phase.floor.includes(group.name);
       if (planted) record("support", group.name, group.low, group.bottom.bone);
       const slide = sliding(group, t, planted);
-      if (slide !== undefined) record("slide", group.name, slide, group.name, group.since);
+      if (slide !== undefined) record("slide", group.name, slide, group.name, { since: group.since });
     }
     for (const name of phase.floor) {
       if (heel[name]) record("support", name, Math.min(...heel[name].map(v => v.p.y)));
     }
     if (entry.ground_contact === "floor" || phase.floor.length || (!entry.apparatus?.length && !phase.surfaces.length)) record("hover", "whole", low, bottom.bone);
+    palms.sample(phaseIndex, row, record);
     trace.push(row);
     for (const [a,b] of pairs) {
       const count = insideCount(skin.groups[a], skin.groups[b]);
       record("body", a + "/" + b, count);
     }
     props?.sample(phase, record);
-    for (const [key, event] of active) if (event.end !== t) active.delete(key);
   }
-  return { id: entry.id, phases, peaks, events, checked: [...(props?.checked ?? [])],
-    unknown: [...(props?.unknown ?? [])], columns: ["s", ...skin.parts.map(g => g.name)], trace };
+  return { id: entry.id, phases, ...readings.result(), checked: [...palms.checked, ...(props?.checked ?? [])],
+    unknown: [...(props?.unknown ?? [])], columns: ["s", ...skin.parts.map(g => g.name), ...palms.columns], trace };
 }
 
 let entries;
 export function scanMotion(id) {
   entries ??= JSON.parse(readFileSync("dist/motions/manifest.json")).motions;
   const source = JSON.parse(readFileSync("motions/" + id + ".json"));
-  return scan(entries.find(m => m.id === id), inventory(source));
+  return scan(entries.find(m => m.id === id), inventory(source), source);
 }
 
 if (process.argv[1] === import.meta.filename) {
