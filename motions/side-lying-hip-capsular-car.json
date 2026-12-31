@@ -6,7 +6,7 @@
   "loop": true,
   "ground_contact": "floor",
   "category": "cars",
-  "equipment": ["floor", "yoga_block"],
+  "equipment": ["floor"],
   "focus": ["hip"],
   "difficulty": "foundational",
   "tags": ["side-lying-hip-capsular-car"],

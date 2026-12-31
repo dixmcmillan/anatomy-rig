@@ -6,7 +6,7 @@ All 15 side-lying floor clips share one start position. It should look like a pe
 
 ## The setup
 
-- **Head** on two stacked yoga blocks (152 mm), with the neck near neutral.
+- **Head** on two stacked yoga blocks (152 mm), with the neck near neutral. A pillow or folded towel does the same job, so the blocks are drawn but are not listed as equipment.
 - **Spine** in one straight line. The whole body slopes about 5.5° from the shoulder down to the hip, because the shoulder is wider.
 - **Lower shoulder** resting on the floor, and the **lower hip** within about 10 mm of it.
 - **Bottom arm** relaxed and bent on the floor in front of the chest.

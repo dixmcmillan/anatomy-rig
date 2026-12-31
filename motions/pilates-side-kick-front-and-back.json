@@ -1,7 +1,7 @@
 {
   "id": "pilates-side-kick-front-and-back",
   "name": "Pilates Side Kick Front and Back",
-  "description": "Lie on the right side with the head on two blocks and the left fingertips on the mat. Kick forward with a small second reach, then sweep back without turning the hips.",
+  "description": "Lie on the right side with the head level, the lower arm in front and the left fingertips on the mat. Kick forward with a small second reach, then sweep back without turning the hips.",
   "fps": 24,
   "duration_s": 5,
   "loop": true,
@@ -9,8 +9,7 @@
   "category": "strength",
   "equipment": [
     "bodyweight",
-    "floor",
-    "yoga_block"
+    "floor"
   ],
   "focus": [
     "hip",

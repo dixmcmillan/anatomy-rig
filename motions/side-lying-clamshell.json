@@ -9,8 +9,7 @@
   "category": "strength",
   "equipment": [
     "bodyweight",
-    "floor",
-    "yoga_block"
+    "floor"
   ],
   "focus": [
     "hip"
@@ -37,7 +36,7 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Lie on your right side with your knees bent and your left leg resting on your right. Rest your head on two stacked blocks, your right arm on the floor in front of you and your left hand on your hip.",
+    "setup": "Lie on your right side with your knees bent and your left leg resting on your right. Rest your head on two stacked blocks or a firm pillow, your right arm on the floor in front of you and your left hand on your hip.",
     "watch_for": [
       "Your heels stay together.",
       "Your left hip stays above your right hip.",
@@ -54,7 +53,7 @@
       }
     ],
     "other_side": "Lie on your left side and lift your right knee.",
-    "support": "Lie with your back against a wall to help keep your hips still. A firm pillow can replace the blocks under your head."
+    "support": "Lie with your back against a wall to help keep your hips still. Place a pillow under your head for comfort."
   },
   "apparatus": [
     {"id": "head_block_1", "kind": "yoga_block", "position_m": [-0.714, -0.045, 0], "size_m": [0.15, 0.23, 0.076]},

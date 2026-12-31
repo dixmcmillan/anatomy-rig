@@ -629,6 +629,16 @@ test("step turns and transfers are discoverable by angle, task and support", () 
   assert.ok(ids(find("", { equipment: "chair" })).includes("chair-assisted-floor-rise"));
 });
 
+test("a drawn head support does not count as equipment", () => {
+  const clamshell = entries.find(e => e.motion.id === "side-lying-clamshell").motion;
+  assert.ok(clamshell.apparatus.length && clamshell.apparatus.every(a => a.id.startsWith("head_block")));
+  assert.ok(ids(find("", { equipment: "none" })).includes(clamshell.id));
+  assert.ok(ids(find("clamshell without blocks")).includes(clamshell.id));
+  assert.ok(!ids(find("", { equipment: "yoga_block" })).includes(clamshell.id));
+  // Its own block sits between the knees.
+  assert.ok(!ids(find("", { equipment: "none" })).includes("side-lying-hip-ir-isometric"));
+});
+
 test("exclusions cover every equipment name and alias", () => {
   const everything = new Set(entries.flatMap(e => [...e.gear]));
   const names = [...everything].map(id => [id, id.replaceAll("_", " ")]);

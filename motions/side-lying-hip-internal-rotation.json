@@ -6,7 +6,7 @@
   "loop": true,
   "ground_contact": "floor",
   "category": "mobility",
-  "equipment": ["floor", "yoga_block"],
+  "equipment": ["floor"],
   "focus": ["hip"],
   "difficulty": "foundational",
   "tags": ["side-lying-hip-internal-rotation"],
@@ -18,7 +18,7 @@
   "duration_s": 3.8,
   "teaching": {
     "status": "draft",
-    "setup": "Lie on your right side with both knees bent. Stack your hips and keep the left knee above the right. Rest your head on two stacked blocks, your right arm on the floor in front of you and your left hand on your hip.",
+    "setup": "Lie on your right side with both knees bent. Stack your hips and keep the left knee above the right. Rest your head on two stacked blocks or a firm pillow, your right arm on the floor in front of you and your left hand on your hip.",
     "watch_for": [
       "Your left knee stays still as the foot rises, pauses and lowers along the same arc."
     ]

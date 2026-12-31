@@ -1,7 +1,7 @@
 {
   "id": "side-lying-shoulder-clock",
   "name": "Side-Lying Shoulder Clock",
-  "description": "Lie on the right side with knees bent and the head on two blocks. Imagine a clock on the left shoulder. Trace a circle toward the ear, forward, down toward the hip and back.",
+  "description": "Lie on the right side with knees bent and the right arm along the floor. Imagine a clock on the left shoulder. Trace a circle toward the ear, forward, down toward the hip and back.",
   "fps": 24,
   "duration_s": 9,
   "loop": true,
@@ -9,8 +9,7 @@
   "category": "articulation",
   "equipment": [
     "bodyweight",
-    "floor",
-    "yoga_block"
+    "floor"
   ],
   "focus": [
     "shoulder"
@@ -40,7 +39,7 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Lie on your right side with knees bent and stacked. Rest your head on two stacked blocks and your right arm on the floor in front of you. Start with your left shoulder near your ear.",
+    "setup": "Lie on your right side with knees bent and stacked. Rest your head on two stacked blocks or a firm pillow and your right arm on the floor in front of you. Start with your left shoulder near your ear.",
     "watch_for": [
       "Your left shoulder traces a circle while your knees stay stacked.",
       "The shoulder finishes back by your ear."

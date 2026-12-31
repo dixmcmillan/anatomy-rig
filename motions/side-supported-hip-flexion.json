@@ -11,7 +11,7 @@
     {"id": "head_block_2", "kind": "yoga_block", "position_m": [-0.714, -0.045, 0.076], "size_m": [0.15, 0.23, 0.076]}
   ],
   "category": "strength",
-  "equipment": ["floor", "step", "yoga_block"],
+  "equipment": ["floor", "step"],
   "focus": ["hip", "core"],
   "difficulty": "foundational",
   "tags": ["side-supported-hip-flexion"],
@@ -23,7 +23,7 @@
   "duration_s": 5.6,
   "teaching": {
     "status": "draft",
-    "setup": "Lie on your right side. Rest the inside of your left ankle on the step with your top leg long and your lower knee bent. Rest your head on two stacked blocks, your right arm on the floor in front of you and your left hand on your hip.",
+    "setup": "Lie on your right side. Rest the inside of your left ankle on the step with your top leg long and your lower knee bent. Rest your head on two stacked blocks or a firm pillow, your right arm on the floor in front of you and your left hand on your hip.",
     "watch_for": ["Your left ankle stays on the step as your right knee straightens partway and bends again."],
     "other_side": "Lie on your left side with the right ankle on the step."
   },

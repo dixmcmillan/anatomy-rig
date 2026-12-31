@@ -9,8 +9,7 @@
   "category": "strength",
   "equipment": [
     "bodyweight",
-    "floor",
-    "yoga_block"
+    "floor"
   ],
   "focus": [
     "shoulder"
@@ -36,7 +35,7 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Lie on your right side with your head on two stacked blocks and your right arm on the floor in front of you. Bend your left elbow beside your ribs.",
+    "setup": "Lie on your right side with your head on two stacked blocks or a firm pillow and your right arm on the floor in front of you. Bend your left elbow beside your ribs.",
     "watch_for": [
       "Keep your chest facing forward as the left forearm turns up and back down."
     ],

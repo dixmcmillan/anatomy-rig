@@ -12,7 +12,7 @@
     {"id": "head_block_2", "kind": "yoga_block", "position_m": [-0.714, -0.045, 0.076], "size_m": [0.15, 0.23, 0.076]}
   ],
   "category": "mobility",
-  "equipment": ["step", "floor", "yoga_block"],
+  "equipment": ["step", "floor"],
   "focus": ["hip", "core"],
   "difficulty": "intermediate",
   "tags": ["side-lying", "adduction", "hip-extension", "step"],
@@ -23,7 +23,7 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Lie on your right side with your right knee bent in front. Keep your hips stacked and rest your left inner ankle on the step with your leg straight. Rest your head on two stacked blocks, your right arm on the floor in front of you and your left hand on your hip.",
+    "setup": "Lie on your right side with your right knee bent in front. Keep your hips stacked and rest your left inner ankle on the step with your leg straight. Rest your head on two stacked blocks or a firm pillow, your right arm on the floor in front of you and your left hand on your hip.",
     "watch_for": [
       "Your ankle stays on the step as you ease back to the start. Your hips stay stacked."
     ],
