@@ -255,10 +255,27 @@ for (const id of [
   "inferior-shoulder-self-mobilization",
   "behind-back-shoulder-ir-lift-off",
   "worlds-greatest-stretch",
+  "side-lying-shoulder-clock",
+  "shoulder-car",
+  "brush-knee",
+  "part-the-wild-horses-mane",
 ]) test(id + " keeps both arms out of the trunk and legs", async () => {
   const entry = entries.find(m => m.id === id);
   const { source, target, mm, t } = await scan(entry, { distalTrunk: true, times: timeline(entry).map(([t]) => t) });
-  assert.ok(mm < 5, `${source} ${mm} mm inside ${target} at ${t} s`);
+  // The raised pressing arm in brush-knee folds the skin at the front of the armpit.
+  const limit = id === "brush-knee" ? 10 : 5;
+  assert.ok(mm < limit, `${source} ${mm} mm inside ${target} at ${t} s`);
+});
+
+test("the shoulder clock keeps the top fingertips resting in one place on the floor", async () => {
+  const { groups, scene, frames } = await clip("side-lying-shoulder-clock");
+  const wrist = () => scene.getObjectByName("hand_L").getWorldPosition(new Vector3());
+  let start;
+  for (const t of frames()) {
+    start ??= wrist();
+    assert.ok(Math.abs(groups.hand_L.low) < 0.007, `fingertips ${groups.hand_L.low * 1000} mm from the floor at ${t} s`);
+    assert.ok(wrist().distanceTo(start) < 0.04, `hand moved at ${t} s`);
+  }
 });
 
 test("the lunge drops and lifts the elbow inside the lead leg, touching the instep", async () => {

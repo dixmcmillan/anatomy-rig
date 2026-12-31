@@ -168,14 +168,14 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 With `--distal-trunk`, the scanner also tests upper-arm vertices assigned to the twist bone against the trunk. The following **40** clips have a new maximum above 10 mm on that pair. Nine already appear in the main table, so the wider screen flags **57 distinct clips**. The ranks here are separate. This pass only reports an upper-arm contact if it exceeds the main peak for that clip.
 
-Treat these as lower-confidence measurements. The twist region starts near mid-arm and can still include the axillary fold. In renders of the five highest rows, the bench brace drives the arm into the side well toward the elbow. The other four peaks sit near the armpit and are ambiguous. The clamshell shows the same fold on the **left** as the side-supported hip exercise. This explains why seven of the 15 controls gain 40 to 44 mm peaks in this pass even though the repaired right-side head supports stay clear. Review arm position and skin deformation together before changing those poses. The side-lying rows describe the clips at the time of the survey. In the current [side-lying setup](side-lying-floor.md) only the shoulder clock still exceeds 12 mm.
+Treat these as lower-confidence measurements. The twist region starts near mid-arm and can still include the axillary fold. In renders of the five highest rows, the bench brace drives the arm into the side well toward the elbow. The other four peaks sit near the armpit and are ambiguous. The clamshell shows the same fold on the **left** as the side-supported hip exercise. This explains why seven of the 15 controls gain 40 to 44 mm peaks in this pass even though the repaired right-side head supports stay clear. Review arm position and skin deformation together before changing those poses. The side-lying rows describe the clips at the time of the survey. In the current [side-lying setup](side-lying-floor.md) none of them exceeds 12 mm.
 
 | Rank | Clip | Upper arm | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | ---: | ---: | --- |
 | 1 | `bench-braced-side-bend` | L | 53.92 | 1.52 | **Fixed**, see [below](#arms-clear-of-the-trunk). Bench support brings the upper arm into the bending trunk. |
 | 2 | `pilates-side-kick-front-and-back` | L | 49.33 | 0 | The top arm reaches across the ribs to brace on the floor. |
-| 3 | `shoulder-car` | R | 47.85 | 2.7 | The arm crosses the chest during the circle. |
-| 4 | `side-lying-shoulder-clock` | L | 44.82 | 6.3 | The reaching arm sweeps across the ribs. |
+| 3 | `shoulder-car` | R | 47.85 | 2.7 | **Fixed**, see [below](#arms-clear-of-the-chest). The arm crosses the chest during the circle. |
+| 4 | `side-lying-shoulder-clock` | L | 44.82 | 6.3 | **Fixed**, see [below](#arms-clear-of-the-chest). The reaching arm sweeps across the ribs. |
 | 5 | `side-supported-hip-extension-adduction` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
 | 6 | `side-supported-hip-flexion` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
 | 7 | `side-lying-bent-knee-abduction` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
@@ -188,7 +188,7 @@ Treat these as lower-confidence measurements. The twist region starts near mid-a
 | 14 | `side-lying-sciatic-knee-glide` | L | 40.15 | 0 | The top arm reaches forward over the chest. |
 | 15 | `side-lying-clamshell` | L | 40.15 | 0 | The top arm reaches forward over the chest. |
 | 16 | `single-leg-cross-body-reach` | L | 34.42 | 2 | The reaching arm crosses the body. |
-| 17 | `brush-knee` | R | 33.89 | 7.56 | The sweeping arm passes close to the turning trunk. |
+| 17 | `brush-knee` | R | 33.89 | 7.56 | **Fixed**, see [below](#arms-clear-of-the-chest). The sweeping arm passes close to the turning trunk. |
 | 18 | `suspension-single-arm-lat-pull` | L | 33.66 | 1.52 | **Fixed**, see [below](#arms-clear-of-the-trunk). The free upper arm presses inward during the pull. |
 | 19 | `bench-thoracic-rotation-pails-rails` | L | 32.71 | 4.41 | The trunk rotates against the braced arm. |
 | 20 | `quadruped-knee-to-elbow` | R | 32.47 | 2 | The elbow folds inward during the tuck. |
@@ -200,7 +200,7 @@ Treat these as lower-confidence measurements. The twist region starts near mid-a
 | 26 | `wrist-extension-passive-range-hold` | L | 24.55 | 2.8 | The guiding arm reaches inward to set the wrist. |
 | 27 | `club-eccentric-pronation` | L | 22.78 | 0 | The elbow stays tucked during the club rotation. |
 | 28 | `neutral-cervical-rotation-isometric` | R | 21.54 | 1.625 | The elbow turns inward as the hand braces the cheek. |
-| 29 | `part-the-wild-horses-mane` | L | 21.28 | 1.08 | The arms round inward before separating. |
+| 29 | `part-the-wild-horses-mane` | L | 21.28 | 1.08 | **Fixed**, see [below](#arms-clear-of-the-chest). The arms round inward before separating. |
 | 30 | `supine-cross-body-reach` | R | 20.00 | 2 | The right arm reaches across the rotating chest. |
 | 31 | `single-leg-diagonal-arm-sweep` | L | 19.58 | 5 | The arm sweeps across the waist. |
 | 32 | `boxing-lead-foot-pivot` | R | 17.13 | 1.2 | The rear elbow stays tucked in guard. |
@@ -251,3 +251,20 @@ Nine clips from the survey where a bent arm pressed into the trunk, or the upper
 In the lunge the trunk now rises before it turns, which lifts the elbow clear. The elbow still touches the instep, which is the 3.4 mm, and never passes around the outside of the lead knee. In the swing the hips, legs and free arm are unchanged. The bell travels up to 5 cm lower through the backswing and reaches the same height at the top.
 
 The [tests](../../scripts/audit/self-contact.test.mjs) scan all nine clips at every half frame. They also check that the lunge elbow stays inside the lead knee and reaches the instep, and that the lift-off starts with the back of the hand on the low back.
+
+## Arms clear of the chest
+
+Four clips from the [arm and trunk triage](arm-trunk-triage.md) where the upper arm passed through the front or side of the chest. Depth is the scanner's largest reading at **every half frame** of the baked clip, with `--distal-trunk`. Phases, cues and timing are unchanged, and so are the trunk, legs and the other arm.
+
+| Movement | Before (mm) | After (mm) | Change |
+| --- | ---: | ---: | --- |
+| [Shoulder clock](arms-clear-chest-shoulder-clock.jpg) | 48.2 | 4.9 | The left elbow rides up with the shoulder, by up to 5 cm and 10 cm toward the head, so the upper arm lies over the ribs as the shoulder blade draws back. The shoulder blade keeps its full circle. The fingertips stay at the same place on the floor. |
+| [Shoulder CAR](arms-clear-chest-shoulder-car.jpg) | 48.4 | 3.9 | The shoulder reaches 5 cm further forward as the arm crosses, then settles back overhead. The arm lifts a little before it crosses, and goes 3° further across at chest height. The return follows the same path. |
+| [Brush knee](arms-clear-chest-brush-knee.jpg) | 34.0 | 8.3 | The gathering shoulder rounds forward by 5 cm. The elbow moves 7 cm forward and 2.5 cm up, and the hand 3 cm forward. Both sides match. |
+| [Wild horse's mane](arms-clear-chest-wild-horses-mane.jpg) | 21.6 | 0 | A smaller version of the same change for the lower arm. The shoulder and elbow move 4 cm forward and the hand 2 cm. |
+
+The 8.3 mm left in brush knee is the raised arm pressing forward, a pose that did not change. It sits in the fold at the front of the armpit. Nothing past the middle of the upper arm enters the chest.
+
+In the clock the left wrist bends back up to 33° to keep the hand in place under the higher elbow. It was 5° before.
+
+The [tests](../../scripts/audit/self-contact.test.mjs) scan all four clips at every half frame and check that the clock's fingertips stay on the floor.
