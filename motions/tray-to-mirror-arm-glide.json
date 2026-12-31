@@ -39,8 +39,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Glide",
-      "cue": "Open the elbow and turn toward the rising hand as the wrist curls in.",
+      "label": "Look right",
+      "cue": "Open the right elbow and curl the wrist.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -58,14 +58,15 @@
           "triceps_R"
         ],
         "secondary": [
-          "deltoid_R"
+          "deltoid_R",
+          "forearm_flexors_R"
         ]
       }
     },
     {
       "t": 2,
-      "label": "Reverse",
-      "cue": "Return the gaze forward and bring the palm back to the tray position.",
+      "label": "Face forward",
+      "cue": "Bend the elbow. Turn the palm up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -91,8 +92,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Balance an imaginary tray on the right palm.",
+      "label": "Look right",
+      "cue": "Open the right elbow and curl the wrist.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -110,7 +111,8 @@
           "triceps_R"
         ],
         "secondary": [
-          "deltoid_R"
+          "deltoid_R",
+          "forearm_flexors_R"
         ]
       }
     }

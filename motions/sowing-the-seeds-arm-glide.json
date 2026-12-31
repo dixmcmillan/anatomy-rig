@@ -39,8 +39,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Glide",
-      "cue": "Sweep the arm down and out, turning the palm upward.",
+      "label": "Sweep out",
+      "cue": "Sweep down and out, turning the palm up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -64,8 +64,8 @@
     },
     {
       "t": 2,
-      "label": "Reverse",
-      "cue": "Fold the forearm back across the body without turning the trunk.",
+      "label": "Fold back",
+      "cue": "Fold your right arm back without twisting.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -89,8 +89,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Rest the right forearm across the front of the body.",
+      "label": "Sweep out",
+      "cue": "Sweep down and out, turning the palm up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

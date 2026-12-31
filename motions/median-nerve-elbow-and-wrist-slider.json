@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Glide",
-      "cue": "Open the elbow as the palm curls toward the forearm.",
+      "label": "Open elbow",
+      "cue": "Open the right elbow and curl the wrist.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -67,8 +67,8 @@
     },
     {
       "t": 2,
-      "label": "Reverse",
-      "cue": "Bend the elbow and let the wrist extend again.",
+      "label": "Bend elbow",
+      "cue": "Bend the elbow as the wrist extends.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -93,8 +93,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Turn the right palm up with the elbow bent and wrist extended.",
+      "label": "Open elbow",
+      "cue": "Open the right elbow and curl the wrist.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

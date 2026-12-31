@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Glide",
-      "cue": "Keep the arm quiet and gently tip the head to the left.",
+      "label": "Tilt head left",
+      "cue": "Tilt gently. Keep the right arm still.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -67,7 +67,7 @@
     },
     {
       "t": 2,
-      "label": "Reverse",
+      "label": "Tilt head right",
       "cue": "Bring the ear back toward the raised hand.",
       "easing": "smooth",
       "dofs": {
@@ -94,8 +94,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Bring the right hand beside the head and tilt toward it.",
+      "label": "Tilt head left",
+      "cue": "Tilt gently. Keep the right arm still.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

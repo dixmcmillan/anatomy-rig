@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Glide",
-      "cue": "Open the elbow toward an imaginary target to the side.",
+      "label": "Reach out",
+      "cue": "Open the right elbow with a light pinch.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -66,7 +66,7 @@
     },
     {
       "t": 2,
-      "label": "Reverse",
+      "label": "Bend elbow",
       "cue": "Bend the elbow and keep the pinch light.",
       "easing": "smooth",
       "dofs": {
@@ -92,8 +92,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Form a loose pinch with the right thumb and index finger.",
+      "label": "Reach out",
+      "cue": "Open the right elbow with a light pinch.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,

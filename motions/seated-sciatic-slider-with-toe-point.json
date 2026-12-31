@@ -74,7 +74,7 @@
     {
       "t": 0,
       "label": "Lift gaze",
-      "cue": "Look up slightly as the knee opens and the foot points away.",
+      "cue": "Open the right knee and point the foot.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -105,7 +105,7 @@
     {
       "t": 2,
       "label": "Lower gaze",
-      "cue": "Bend the knee and lift the toes as the head nods forward.",
+      "cue": "Bend the knee. Draw your toes back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -129,14 +129,14 @@
           "hamstrings_R"
         ],
         "secondary": [
-          "abdominals"
+          "tibialis_anterior_R"
         ]
       }
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Sit tall with the gaze lowered and the right toes lifted.",
+      "label": "Lift gaze",
+      "cue": "Open the right knee and point the foot.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

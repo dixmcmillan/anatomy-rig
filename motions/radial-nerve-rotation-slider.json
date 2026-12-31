@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Glide",
-      "cue": "Roll the arm inward while tipping the head right.",
+      "label": "Tilt head right",
+      "cue": "Roll your right arm inward as you tilt.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -66,8 +66,8 @@
     },
     {
       "t": 2,
-      "label": "Reverse",
-      "cue": "Roll the arm outward as the head tips left.",
+      "label": "Tilt head left",
+      "cue": "Roll your right arm back out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -92,8 +92,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Let the right arm hang slightly away from the body with the head tilted left.",
+      "label": "Tilt head right",
+      "cue": "Roll your right arm inward as you tilt.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
