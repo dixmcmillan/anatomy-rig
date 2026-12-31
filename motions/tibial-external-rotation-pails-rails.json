@@ -11,18 +11,6 @@
     "heel_R",
     "heel_L"
   ],
-  "self_pins": [
-    {
-      "effector": "hand_R",
-      "target": "shin_R",
-      "mode": "palm",
-      "offset_m": [
-        -0.04,
-        0,
-        0.09
-      ]
-    }
-  ],
   "category": "pails_rails",
   "equipment": [
     "bodyweight",
@@ -58,6 +46,14 @@
       "label": "Turn shin out",
       "cue": "Guide the right shin outward with your hand.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_R",
+          "mode": "touch",
+          "offset_m": [-0.0761, 0.0973, 0.1153]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 8,
         "lumbar_flexion": 14,
@@ -73,8 +69,13 @@
         "shoulder_abduction_L": 24,
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
-        "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65
+        "shoulder_flexion_R": -13.8,
+        "elbow_flexion_R": 60.9,
+        "shoulder_abduction_R": 22.6,
+        "shoulder_external_rotation_R": 40.6,
+        "forearm_pronation_R": -23.4,
+        "wrist_flexion_R": 58.8,
+        "wrist_radial_deviation_R": -13.7
       },
       "active_muscles": {
         "primary": [
@@ -90,6 +91,14 @@
       "label": "Hold",
       "cue": "Heel down. Keep thigh and ankle steady.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_R",
+          "mode": "touch",
+          "offset_m": [-0.0756, 0.0915, 0.1085]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 8,
         "lumbar_flexion": 14,
@@ -105,8 +114,13 @@
         "shoulder_abduction_L": 24,
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
-        "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65
+        "shoulder_flexion_R": -6.3,
+        "elbow_flexion_R": 41.3,
+        "shoulder_abduction_R": 15.6,
+        "shoulder_external_rotation_R": 40.5,
+        "forearm_pronation_R": -32,
+        "wrist_flexion_R": 58.3,
+        "wrist_radial_deviation_R": -17.9
       },
       "active_muscles": {
         "primary": [
@@ -122,6 +136,14 @@
       "label": "PAILs",
       "cue": "Gently press inward against your hand.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_R",
+          "mode": "touch",
+          "offset_m": [-0.0756, 0.0915, 0.1085]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 8,
         "lumbar_flexion": 14,
@@ -137,8 +159,13 @@
         "shoulder_abduction_L": 24,
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
-        "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65
+        "shoulder_flexion_R": -6.3,
+        "elbow_flexion_R": 41.3,
+        "shoulder_abduction_R": 15.6,
+        "shoulder_external_rotation_R": 40.5,
+        "forearm_pronation_R": -32,
+        "wrist_flexion_R": 58.3,
+        "wrist_radial_deviation_R": -17.9
       },
       "active_muscles": {
         "primary": [
@@ -154,6 +181,14 @@
       "label": "RAILs",
       "cue": "Loosen your grip. Try turning the shin out.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_R",
+          "mode": "touch",
+          "offset_m": [-0.0756, 0.0915, 0.1085]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 8,
         "lumbar_flexion": 14,
@@ -169,8 +204,13 @@
         "shoulder_abduction_L": 24,
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
-        "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65
+        "shoulder_flexion_R": -6.3,
+        "elbow_flexion_R": 41.3,
+        "shoulder_abduction_R": 15.6,
+        "shoulder_external_rotation_R": 40.5,
+        "forearm_pronation_R": -32,
+        "wrist_flexion_R": 58.3,
+        "wrist_radial_deviation_R": -17.9
       },
       "active_muscles": {
         "primary": [
@@ -186,6 +226,14 @@
       "label": "Release",
       "cue": "Let the lower leg unwind over the heel.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_R",
+          "mode": "touch",
+          "offset_m": [-0.0756, 0.0915, 0.1085]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 8,
         "lumbar_flexion": 14,
@@ -201,8 +249,13 @@
         "shoulder_abduction_L": 24,
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
-        "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65
+        "shoulder_flexion_R": -6.3,
+        "elbow_flexion_R": 41.3,
+        "shoulder_abduction_R": 15.6,
+        "shoulder_external_rotation_R": 40.5,
+        "forearm_pronation_R": -32,
+        "wrist_flexion_R": 58.3,
+        "wrist_radial_deviation_R": -17.9
       },
       "active_muscles": {
         "primary": [
@@ -218,6 +271,14 @@
       "label": "Turn shin out",
       "cue": "Guide the right shin outward with your hand.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_R",
+          "mode": "touch",
+          "offset_m": [-0.0761, 0.0973, 0.1153]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 8,
         "lumbar_flexion": 14,
@@ -233,8 +294,13 @@
         "shoulder_abduction_L": 24,
         "shoulder_flexion_L": 12,
         "elbow_flexion_L": 44,
-        "shoulder_flexion_R": 32,
-        "elbow_flexion_R": 65
+        "shoulder_flexion_R": -13.8,
+        "elbow_flexion_R": 60.9,
+        "shoulder_abduction_R": 22.6,
+        "shoulder_external_rotation_R": 40.6,
+        "forearm_pronation_R": -23.4,
+        "wrist_flexion_R": 58.8,
+        "wrist_radial_deviation_R": -13.7
       },
       "active_muscles": {
         "primary": [
