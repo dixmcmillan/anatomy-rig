@@ -24,7 +24,7 @@ Eight more clips held a hand or forearm inside the skin. Depth is the largest di
 
 | Movement | Before | After | Change |
 | --- | --- | --- | --- |
-| [Clamshell](hands-on-skin-clamshell.jpg) | The right forearm passes through the head (57 mm) and the wrist sits 9 mm inside it. | The head rests on the forearm, which lies on the floor. The hand is clear of the head. | The arm and neck angles of the [side-lying sciatic glide](../../motions/side-lying-sciatic-knee-glide.json). |
+| [Clamshell](hands-on-skin-clamshell.jpg) | The right forearm passes through the head (57 mm) and the wrist sits 9 mm inside it. | The head rests on the forearm, which lies on the floor. The hand is clear of the head. | The arm and neck angles of the [side-lying sciatic glide](../../motions/side-lying-sciatic-knee-glide.json). Since replaced by [the upper-arm support](#head-support-in-side-lying). |
 | [Shin grab](hands-on-skin-shin-grab.jpg) | The left hand sinks 43 mm into the hip and thigh. | At most 4 mm, on the way in and through the turn. | `touch` pins with fitted arm and wrist angles. The hand approaches from further out. |
 | [Kickstand hinge](hands-on-skin-kickstand.jpg) | Both hands sink into the hips, 42 mm on the left and 44 mm on the right. | At most 2 mm, with palm and fingers on the skin through the hinge. | `touch` pins with separate offsets for standing and the bottom of the hinge. |
 | [Ball-squeeze hinge](hands-on-skin-ball-squeeze.jpg) | The free right hand sinks 50 mm into the hip. | At most 3 mm. | A `touch` pin whose offset and wrist angles follow the pelvis from standing to the bottom. |
@@ -32,6 +32,29 @@ Eight more clips held a hand or forearm inside the skin. Depth is the largest di
 | [Wall hinge](hands-on-skin-wall-reach.jpg) | Both hands sink 41 mm into the hips. | At most 3 mm. Hands and elbows stay at least 50 mm from the wall. | `touch` pins with separate offsets for standing and the tap. |
 | [Side bridge](hands-on-skin-side-bridge.jpg) | The top hand sinks 36 mm into the hip. | At most 1 mm. | A `touch` pin with separate offsets for the start and the hold. |
 | [Standing extension](hands-on-skin-lumbar-extension.jpg) | Both hands sink 36 mm into the hips. | At most 2 mm. | `touch` pins with separate offsets for upright and leaning back. |
+
+## Head support in side lying
+
+Six more side-lying clips ran the lower forearm through the head. [Two supports were compared](head-support-options.jpg) on the clamshell, with the same trunk and legs:
+
+| Support | Neck side bend | Contact |
+| --- | --- | --- |
+| (a) Head on the bent forearm | 33.8° | The forearm lies on the floor and points behind the head. |
+| **(b) Head on the upper arm, used in all seven clips** | 25.9° | The arm reaches overhead along the floor, palm up. The head rests just above the elbow. |
+
+Depth is the largest distance inside the skin triangles over the whole forearm and hand, at every half frame. After the change neither enters the body in any clip. The nearest forearm skin is at least 12 mm away.
+
+| Movement | Forearm in the head before | Neck side bend toward the floor, before to after |
+| --- | --- | --- |
+| [Clamshell](head-support-clamshell.jpg) | 0 mm | 33.8° to 25.9° |
+| [External rotation](head-support-external-rotation.jpg) | 70 mm, and the hand 9 mm | 23° to 25.9° |
+| [Adduction into extension](head-support-adduction-extension.jpg) | 25 mm | 0° to 22.6° |
+| [Bent-knee abduction](head-support-bent-knee-abduction.jpg) | 25 mm | 0° to 16.1° |
+| [Hip internal rotation](head-support-hip-internal-rotation.jpg) | 25 mm | 0° to 22.5° |
+| [Hip internal rotation isometric](head-support-hip-ir-isometric.jpg) | 25 mm | 0° to 24.5° |
+| [Lateral leg raise](head-support-lateral-leg-raise.jpg) | 25 mm | 0° to 16.9° |
+
+In the five clips that started at 0°, only the forearm inside the head held it up, so the neck now bends to bring the head down to the arm. In bent-knee abduction only the lower foot touched the floor, and the arm hovered 22 mm above it. The lower leg now sits 2.5° closer to the trunk line, which brings the shoulder and arm down too. In four clips the lower hip still sits 35 to 53 mm above the floor, as it did before (35 to 77 mm).
 
 ## Reproduce
 
