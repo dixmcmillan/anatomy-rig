@@ -52,7 +52,7 @@
     {
       "t": 0.0,
       "label": "Shift right",
-      "cue": "Settle over the right foot as the right arm opens to the side.",
+      "cue": "Open your right arm.",
       "easing": "linear",
       "heading_deg": 0,
       "pelvis_offset_m": [
@@ -112,7 +112,7 @@
     {
       "t": 0.28,
       "label": "Shift right",
-      "cue": "Settle over the right foot as the right arm opens to the side.",
+      "cue": "Open your right arm.",
       "easing": "linear",
       "heading_deg": -3.26,
       "pelvis_offset_m": [
@@ -172,7 +172,7 @@
     {
       "t": 0.56,
       "label": "Shift right",
-      "cue": "Settle over the right foot as the right arm opens to the side.",
+      "cue": "Open your right arm.",
       "easing": "linear",
       "heading_deg": -7.0,
       "pelvis_offset_m": [
@@ -232,7 +232,7 @@
     {
       "t": 0.6,
       "label": "Shift right",
-      "cue": "Settle over the right foot as the right arm opens to the side.",
+      "cue": "Open your right arm.",
       "easing": "linear",
       "heading_deg": -7.63,
       "pelvis_offset_m": [
@@ -292,7 +292,7 @@
     {
       "t": 1.0,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -14.0,
       "pelvis_offset_m": [
@@ -352,7 +352,7 @@
     {
       "t": 1.04,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -14.0,
       "pelvis_offset_m": [
@@ -412,7 +412,7 @@
     {
       "t": 1.2,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -14.0,
       "pelvis_offset_m": [
@@ -472,7 +472,7 @@
     {
       "t": 1.4,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -14.0,
       "pelvis_offset_m": [
@@ -532,7 +532,7 @@
     {
       "t": 1.52,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -14.0,
       "pelvis_offset_m": [
@@ -592,7 +592,7 @@
     {
       "t": 1.6,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -14.0,
       "pelvis_offset_m": [
@@ -652,7 +652,7 @@
     {
       "t": 1.8,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -12.89,
       "pelvis_offset_m": [
@@ -712,7 +712,7 @@
     {
       "t": 2.0,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -10.44,
       "pelvis_offset_m": [
@@ -772,7 +772,7 @@
     {
       "t": 2.12,
       "label": "Step left",
-      "cue": "Carry the left heel forward and bring the right hand beside the ear.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -8.89,
       "pelvis_offset_m": [
@@ -832,7 +832,7 @@
     {
       "t": 2.2,
       "label": "Brush left",
-      "cue": "Set the sole down. Sweep past the left knee as the right palm presses forward.",
+      "cue": "Sweep low. Press right palm forward.",
       "easing": "linear",
       "heading_deg": -8.0,
       "pelvis_offset_m": [
@@ -878,8 +878,8 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_L",
-          "quadriceps_L"
+          "gluteus_medius_R",
+          "quadriceps_R"
         ],
         "secondary": [
           "deltoid_L",
@@ -892,7 +892,7 @@
     {
       "t": 2.4,
       "label": "Brush left",
-      "cue": "Set the sole down. Sweep past the left knee as the right palm presses forward.",
+      "cue": "Sweep low. Press right palm forward.",
       "easing": "linear",
       "heading_deg": -6.0,
       "pelvis_offset_m": [
@@ -952,7 +952,7 @@
     {
       "t": 2.56,
       "label": "Brush left",
-      "cue": "Set the sole down. Sweep past the left knee as the right palm presses forward.",
+      "cue": "Sweep low. Press right palm forward.",
       "easing": "linear",
       "heading_deg": -4.19,
       "pelvis_offset_m": [
@@ -1012,7 +1012,7 @@
     {
       "t": 2.8,
       "label": "Brush left",
-      "cue": "Set the sole down. Sweep past the left knee as the right palm presses forward.",
+      "cue": "Sweep low. Press right palm forward.",
       "easing": "linear",
       "heading_deg": -1.3,
       "pelvis_offset_m": [
@@ -1072,7 +1072,7 @@
     {
       "t": 3.04,
       "label": "Brush left",
-      "cue": "Set the sole down. Sweep past the left knee as the right palm presses forward.",
+      "cue": "Sweep low. Press right palm forward.",
       "easing": "linear",
       "heading_deg": 1.0,
       "pelvis_offset_m": [
@@ -1132,7 +1132,7 @@
     {
       "t": 3.12,
       "label": "Brush left",
-      "cue": "Set the sole down. Sweep past the left knee as the right palm presses forward.",
+      "cue": "Sweep low. Press right palm forward.",
       "easing": "linear",
       "heading_deg": 1.58,
       "pelvis_offset_m": [
@@ -1192,7 +1192,7 @@
     {
       "t": 3.44,
       "label": "Brush left",
-      "cue": "Set the sole down. Sweep past the left knee as the right palm presses forward.",
+      "cue": "Sweep low. Press right palm forward.",
       "easing": "linear",
       "heading_deg": 3.8,
       "pelvis_offset_m": [
@@ -1252,7 +1252,7 @@
     {
       "t": 3.8,
       "label": "Rock back",
-      "cue": "Shift back onto the right leg and let the elbows soften.",
+      "cue": "Shift onto right foot.",
       "easing": "linear",
       "heading_deg": 5.0,
       "pelvis_offset_m": [
@@ -1312,7 +1312,7 @@
     {
       "t": 4.0,
       "label": "Rock back",
-      "cue": "Shift back onto the right leg and let the elbows soften.",
+      "cue": "Shift onto right foot.",
       "easing": "linear",
       "heading_deg": 4.16,
       "pelvis_offset_m": [
@@ -1372,7 +1372,7 @@
     {
       "t": 4.24,
       "label": "Rock back",
-      "cue": "Shift back onto the right leg and let the elbows soften.",
+      "cue": "Shift onto right foot.",
       "easing": "linear",
       "heading_deg": 2.0,
       "pelvis_offset_m": [
@@ -1432,7 +1432,7 @@
     {
       "t": 4.4,
       "label": "Rock back",
-      "cue": "Shift back onto the right leg and let the elbows soften.",
+      "cue": "Shift onto right foot.",
       "easing": "linear",
       "heading_deg": -0.33,
       "pelvis_offset_m": [
@@ -1491,8 +1491,8 @@
     },
     {
       "t": 4.8,
-      "label": "Turn on the heel",
-      "cue": "Lift the left toes and turn them out with the knee.",
+      "label": "Pivot on left heel",
+      "cue": "Turn toes out.",
       "easing": "linear",
       "heading_deg": -6.0,
       "pelvis_offset_m": [
@@ -1551,8 +1551,8 @@
     },
     {
       "t": 4.88,
-      "label": "Turn on the heel",
-      "cue": "Lift the left toes and turn them out with the knee.",
+      "label": "Pivot on left heel",
+      "cue": "Turn toes out.",
       "easing": "linear",
       "heading_deg": -5.57,
       "pelvis_offset_m": [
@@ -1611,8 +1611,8 @@
     },
     {
       "t": 5.0,
-      "label": "Turn on the heel",
-      "cue": "Lift the left toes and turn them out with the knee.",
+      "label": "Pivot on left heel",
+      "cue": "Turn toes out.",
       "easing": "linear",
       "heading_deg": -3.75,
       "pelvis_offset_m": [
@@ -1671,8 +1671,8 @@
     },
     {
       "t": 5.2,
-      "label": "Turn on the heel",
-      "cue": "Lift the left toes and turn them out with the knee.",
+      "label": "Pivot on left heel",
+      "cue": "Turn toes out.",
       "easing": "linear",
       "heading_deg": 0,
       "pelvis_offset_m": [
@@ -1731,8 +1731,8 @@
     },
     {
       "t": 5.4,
-      "label": "Turn on the heel",
-      "cue": "Lift the left toes and turn them out with the knee.",
+      "label": "Pivot on left heel",
+      "cue": "Turn toes out.",
       "easing": "linear",
       "heading_deg": 3.18,
       "pelvis_offset_m": [
@@ -1792,7 +1792,7 @@
     {
       "t": 5.6,
       "label": "Shift left",
-      "cue": "Load the left foot as the left palm turns up and out.",
+      "cue": "Open your left arm.",
       "easing": "linear",
       "heading_deg": 6.0,
       "pelvis_offset_m": [
@@ -1852,7 +1852,7 @@
     {
       "t": 5.72,
       "label": "Shift left",
-      "cue": "Load the left foot as the left palm turns up and out.",
+      "cue": "Open your left arm.",
       "easing": "linear",
       "heading_deg": 7.32,
       "pelvis_offset_m": [
@@ -1912,7 +1912,7 @@
     {
       "t": 6.0,
       "label": "Shift left",
-      "cue": "Load the left foot as the left palm turns up and out.",
+      "cue": "Open your left arm.",
       "easing": "linear",
       "heading_deg": 10.01,
       "pelvis_offset_m": [
@@ -1972,7 +1972,7 @@
     {
       "t": 6.28,
       "label": "Shift left",
-      "cue": "Load the left foot as the left palm turns up and out.",
+      "cue": "Open your left arm.",
       "easing": "linear",
       "heading_deg": 12.0,
       "pelvis_offset_m": [
@@ -2032,7 +2032,7 @@
     {
       "t": 6.6,
       "label": "Shift left",
-      "cue": "Load the left foot as the left palm turns up and out.",
+      "cue": "Open your left arm.",
       "easing": "linear",
       "heading_deg": 13.81,
       "pelvis_offset_m": [
@@ -2092,7 +2092,7 @@
     {
       "t": 7.0,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 15.0,
       "pelvis_offset_m": [
@@ -2152,7 +2152,7 @@
     {
       "t": 7.16,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 15.0,
       "pelvis_offset_m": [
@@ -2212,7 +2212,7 @@
     {
       "t": 7.2,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 15.0,
       "pelvis_offset_m": [
@@ -2272,7 +2272,7 @@
     {
       "t": 7.4,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 15.0,
       "pelvis_offset_m": [
@@ -2332,7 +2332,7 @@
     {
       "t": 7.6,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 15.0,
       "pelvis_offset_m": [
@@ -2392,7 +2392,7 @@
     {
       "t": 7.64,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 15.0,
       "pelvis_offset_m": [
@@ -2452,7 +2452,7 @@
     {
       "t": 7.8,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 14.63,
       "pelvis_offset_m": [
@@ -2512,7 +2512,7 @@
     {
       "t": 8.0,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 13.45,
       "pelvis_offset_m": [
@@ -2572,7 +2572,7 @@
     {
       "t": 8.2,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 12.0,
       "pelvis_offset_m": [
@@ -2632,7 +2632,7 @@
     {
       "t": 8.4,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 10.29,
       "pelvis_offset_m": [
@@ -2692,7 +2692,7 @@
     {
       "t": 8.48,
       "label": "Step right",
-      "cue": "Bring the right foot through and fold the left arm toward the ear.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 9.47,
       "pelvis_offset_m": [
@@ -2752,7 +2752,7 @@
     {
       "t": 8.6,
       "label": "Brush right",
-      "cue": "Bend the right knee as the right hand sweeps past it and the left palm presses.",
+      "cue": "Sweep low. Press left palm forward.",
       "easing": "linear",
       "heading_deg": 8.17,
       "pelvis_offset_m": [
@@ -2798,8 +2798,8 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R",
-          "quadriceps_R"
+          "gluteus_medius_L",
+          "quadriceps_L"
         ],
         "secondary": [
           "deltoid_L",
@@ -2812,7 +2812,7 @@
     {
       "t": 8.8,
       "label": "Brush right",
-      "cue": "Bend the right knee as the right hand sweeps past it and the left palm presses.",
+      "cue": "Sweep low. Press left palm forward.",
       "easing": "linear",
       "heading_deg": 6.0,
       "pelvis_offset_m": [
@@ -2872,7 +2872,7 @@
     {
       "t": 8.96,
       "label": "Brush right",
-      "cue": "Bend the right knee as the right hand sweeps past it and the left palm presses.",
+      "cue": "Sweep low. Press left palm forward.",
       "easing": "linear",
       "heading_deg": 4.18,
       "pelvis_offset_m": [
@@ -2932,7 +2932,7 @@
     {
       "t": 9.2,
       "label": "Brush right",
-      "cue": "Bend the right knee as the right hand sweeps past it and the left palm presses.",
+      "cue": "Sweep low. Press left palm forward.",
       "easing": "linear",
       "heading_deg": 1.3,
       "pelvis_offset_m": [
@@ -2992,7 +2992,7 @@
     {
       "t": 9.44,
       "label": "Brush right",
-      "cue": "Bend the right knee as the right hand sweeps past it and the left palm presses.",
+      "cue": "Sweep low. Press left palm forward.",
       "easing": "linear",
       "heading_deg": -1.0,
       "pelvis_offset_m": [
@@ -3052,7 +3052,7 @@
     {
       "t": 9.52,
       "label": "Brush right",
-      "cue": "Bend the right knee as the right hand sweeps past it and the left palm presses.",
+      "cue": "Sweep low. Press left palm forward.",
       "easing": "linear",
       "heading_deg": -1.57,
       "pelvis_offset_m": [
@@ -3112,7 +3112,7 @@
     {
       "t": 9.84,
       "label": "Brush right",
-      "cue": "Bend the right knee as the right hand sweeps past it and the left palm presses.",
+      "cue": "Sweep low. Press left palm forward.",
       "easing": "linear",
       "heading_deg": -3.58,
       "pelvis_offset_m": [
@@ -3172,7 +3172,7 @@
     {
       "t": 10.2,
       "label": "Right bow stance",
-      "cue": "Rest the right hand beside the hip and keep the left elbow soft.",
+      "cue": "Right hand low, left elbow soft.",
       "easing": "linear",
       "heading_deg": -5.0,
       "pelvis_offset_m": [
@@ -3232,7 +3232,7 @@
     {
       "t": 10.8,
       "label": "Right bow stance",
-      "cue": "Rest the right hand beside the hip and keep the left elbow soft.",
+      "cue": "Right hand low, left elbow soft.",
       "easing": "linear",
       "heading_deg": -5.0,
       "pelvis_offset_m": [

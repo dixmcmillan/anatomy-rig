@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Gather",
-      "cue": "Cup both hands in front of the waist with the palms up.",
+      "label": "Lift",
+      "cue": "Raise both hands together.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -51,8 +51,8 @@
     },
     {
       "t": 1,
-      "label": "Lift",
-      "cue": "Bring the hands up together in front of the chest.",
+      "label": "Turn",
+      "cue": "Roll both palms forward.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 6,
@@ -84,7 +84,7 @@
     {
       "t": 1.5,
       "label": "Turn",
-      "cue": "Roll both palms away from the chest.",
+      "cue": "Roll both palms forward.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -115,8 +115,8 @@
     },
     {
       "t": 2,
-      "label": "Press out",
-      "cue": "Let the elbows open as the palms turn forward.",
+      "label": "Look up",
+      "cue": "Follow your hands.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -148,8 +148,8 @@
     },
     {
       "t": 2.5,
-      "label": "Pass the face",
-      "cue": "Follow the hands up with the head.",
+      "label": "Look up",
+      "cue": "Follow your hands.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -179,8 +179,8 @@
     },
     {
       "t": 3,
-      "label": "Reach",
-      "cue": "Turn the palms up as the elbows straighten.",
+      "label": "Reach overhead",
+      "cue": "Turn palms up.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -210,8 +210,8 @@
     },
     {
       "t": 4,
-      "label": "Lift the sky",
-      "cue": "Bring the fingertips near each other above the head.",
+      "label": "Arms high",
+      "cue": "Face forward.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 6,
@@ -242,7 +242,7 @@
     {
       "t": 4.625,
       "label": "Open",
-      "cue": "Face forward and let the hands part.",
+      "cue": "Part your hands.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -271,8 +271,8 @@
     },
     {
       "t": 5.5,
-      "label": "Sweep out",
-      "cue": "Open the arms to either side in a wide arc.",
+      "label": "Sweep down",
+      "cue": "Lower both arms in wide arcs.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 6,
@@ -301,8 +301,8 @@
     },
     {
       "t": 6.25,
-      "label": "Lower",
-      "cue": "Turn the palms down as the hands pass shoulder height.",
+      "label": "Sweep down",
+      "cue": "Lower both arms in wide arcs.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -332,7 +332,7 @@
     {
       "t": 7,
       "label": "Round",
-      "cue": "Bend the elbows as the hands come toward the hips.",
+      "cue": "Soften elbows.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -362,7 +362,7 @@
     {
       "t": 7.5,
       "label": "Scoop",
-      "cue": "Bring both hands forward and turn the palms up.",
+      "cue": "Turn palms up again.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -393,8 +393,8 @@
     },
     {
       "t": 8.5,
-      "label": "Return",
-      "cue": "Settle the hands in front of the waist.",
+      "label": "Lift",
+      "cue": "Raise both hands together.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 6,

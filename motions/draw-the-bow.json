@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Wide stance",
-      "cue": "Keep the feet wide and bring the left hand up on the outside.",
+      "label": "Lift and cross",
+      "cue": "Bring your left hand in front.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 22.3,
@@ -53,8 +53,8 @@
     },
     {
       "t": 0.75,
-      "label": "Lift",
-      "cue": "Raise the left hand slightly ahead of the right.",
+      "label": "Lift and cross",
+      "cue": "Bring your left hand in front.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 22.3,
@@ -87,8 +87,8 @@
     },
     {
       "t": 1.625,
-      "label": "Cross",
-      "cue": "Cross the hands in front of the chest, left hand farther forward.",
+      "label": "Draw left",
+      "cue": "Bend knees. Pull right elbow back.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 22.3,
@@ -121,8 +121,8 @@
     },
     {
       "t": 2.625,
-      "label": "Open",
-      "cue": "Bend the knees and draw the right elbow out to the side.",
+      "label": "Draw left",
+      "cue": "Bend knees. Pull right elbow back.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 26,
@@ -158,8 +158,8 @@
     },
     {
       "t": 3.375,
-      "label": "Extend",
-      "cue": "Open the left palm and point the index finger up.",
+      "label": "Extend left arm",
+      "cue": "Index finger up.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 29,
@@ -205,8 +205,8 @@
     },
     {
       "t": 4.25,
-      "label": "Draw left",
-      "cue": "Spread the left thumb and index finger. Curl the right hand near the shoulder.",
+      "label": "Aim left",
+      "cue": "Stay low.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 31,
@@ -249,8 +249,8 @@
     },
     {
       "t": 4.875,
-      "label": "Aim",
-      "cue": "Face along the left arm, then open the right hand.",
+      "label": "Release",
+      "cue": "Open right hand.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 31,
@@ -293,8 +293,8 @@
     },
     {
       "t": 5.75,
-      "label": "Release",
-      "cue": "Open the fingers and sweep both arms out as the knees straighten.",
+      "label": "Lower arms",
+      "cue": "Round them as you rise.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 26,
@@ -327,8 +327,8 @@
     },
     {
       "t": 6.25,
-      "label": "Lower",
-      "cue": "Lower the arms in a curve and face forward.",
+      "label": "Lower arms",
+      "cue": "Round them as you rise.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 23,
@@ -359,8 +359,8 @@
     },
     {
       "t": 7,
-      "label": "Change sides",
-      "cue": "Keep the feet wide and bring the right hand up on the outside.",
+      "label": "Lift and cross",
+      "cue": "Bring your right hand in front.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 22.3,
@@ -393,8 +393,8 @@
     },
     {
       "t": 7.75,
-      "label": "Lift",
-      "cue": "Raise the right hand slightly ahead of the left.",
+      "label": "Lift and cross",
+      "cue": "Bring your right hand in front.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 22.3,
@@ -427,8 +427,8 @@
     },
     {
       "t": 8.625,
-      "label": "Cross",
-      "cue": "Cross the hands in front of the chest, right hand farther forward.",
+      "label": "Draw right",
+      "cue": "Bend knees. Pull left elbow back.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 22.3,
@@ -461,8 +461,8 @@
     },
     {
       "t": 9.625,
-      "label": "Open",
-      "cue": "Bend the knees and draw the left elbow out to the side.",
+      "label": "Draw right",
+      "cue": "Bend knees. Pull left elbow back.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 26,
@@ -498,8 +498,8 @@
     },
     {
       "t": 10.375,
-      "label": "Extend",
-      "cue": "Open the right palm and point the index finger up.",
+      "label": "Extend right arm",
+      "cue": "Index finger up.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 29,
@@ -545,8 +545,8 @@
     },
     {
       "t": 11.25,
-      "label": "Draw right",
-      "cue": "Spread the right thumb and index finger. Curl the left hand near the shoulder.",
+      "label": "Aim right",
+      "cue": "Stay low.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 31,
@@ -589,8 +589,8 @@
     },
     {
       "t": 11.875,
-      "label": "Aim",
-      "cue": "Face along the right arm, then open the left hand.",
+      "label": "Release",
+      "cue": "Open left hand.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 31,
@@ -633,8 +633,8 @@
     },
     {
       "t": 12.75,
-      "label": "Release",
-      "cue": "Open the fingers and sweep both arms out as the knees straighten.",
+      "label": "Lower arms",
+      "cue": "Round them as you rise.",
       "easing": "ease_in",
       "dofs": {
         "hip_abduction_L": 26,
@@ -667,8 +667,8 @@
     },
     {
       "t": 13.25,
-      "label": "Lower",
-      "cue": "Lower the arms in a curve and face forward.",
+      "label": "Lower arms",
+      "cue": "Round them as you rise.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 23,
@@ -699,8 +699,8 @@
     },
     {
       "t": 14,
-      "label": "Gather",
-      "cue": "Bring the palms up in front of the waist.",
+      "label": "Lift and cross",
+      "cue": "Bring your left hand in front.",
       "easing": "ease_out",
       "dofs": {
         "hip_abduction_L": 22.3,

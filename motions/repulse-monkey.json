@@ -52,8 +52,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Open right",
-      "cue": "Move over the right foot. Circle the right arm back and turn the left palm up.",
+      "label": "Shift right",
+      "cue": "Circle your right arm back.",
       "easing": "linear",
       "heading_deg": 0,
       "pelvis_offset_m": [
@@ -112,8 +112,8 @@
     },
     {
       "t": 0.36,
-      "label": "Open right",
-      "cue": "Move over the right foot. Circle the right arm back and turn the left palm up.",
+      "label": "Shift right",
+      "cue": "Circle your right arm back.",
       "easing": "linear",
       "heading_deg": -5.69,
       "pelvis_offset_m": [
@@ -172,8 +172,8 @@
     },
     {
       "t": 0.72,
-      "label": "Open right",
-      "cue": "Move over the right foot. Circle the right arm back and turn the left palm up.",
+      "label": "Shift right",
+      "cue": "Circle your right arm back.",
       "easing": "linear",
       "heading_deg": -10.0,
       "pelvis_offset_m": [
@@ -232,8 +232,8 @@
     },
     {
       "t": 0.8,
-      "label": "Open right",
-      "cue": "Move over the right foot. Circle the right arm back and turn the left palm up.",
+      "label": "Shift right",
+      "cue": "Circle your right arm back.",
       "easing": "linear",
       "heading_deg": -10.79,
       "pelvis_offset_m": [
@@ -292,8 +292,8 @@
     },
     {
       "t": 1.12,
-      "label": "Open right",
-      "cue": "Move over the right foot. Circle the right arm back and turn the left palm up.",
+      "label": "Shift right",
+      "cue": "Circle your right arm back.",
       "easing": "linear",
       "heading_deg": -13.81,
       "pelvis_offset_m": [
@@ -353,7 +353,7 @@
     {
       "t": 1.4,
       "label": "Step back left",
-      "cue": "Keep the right sole down and draw the right hand toward the ear as the left foot passes back.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -15.0,
       "pelvis_offset_m": [
@@ -413,7 +413,7 @@
     {
       "t": 1.6,
       "label": "Step back left",
-      "cue": "Keep the right sole down and draw the right hand toward the ear as the left foot passes back.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -14.71,
       "pelvis_offset_m": [
@@ -473,7 +473,7 @@
     {
       "t": 1.8,
       "label": "Step back left",
-      "cue": "Keep the right sole down and draw the right hand toward the ear as the left foot passes back.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -13.98,
       "pelvis_offset_m": [
@@ -533,7 +533,7 @@
     {
       "t": 2.0,
       "label": "Step back left",
-      "cue": "Keep the right sole down and draw the right hand toward the ear as the left foot passes back.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -13.0,
       "pelvis_offset_m": [
@@ -593,7 +593,7 @@
     {
       "t": 2.04,
       "label": "Step back left",
-      "cue": "Keep the right sole down and draw the right hand toward the ear as the left foot passes back.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -12.76,
       "pelvis_offset_m": [
@@ -653,7 +653,7 @@
     {
       "t": 2.2,
       "label": "Step back left",
-      "cue": "Keep the right sole down and draw the right hand toward the ear as the left foot passes back.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -11.2,
       "pelvis_offset_m": [
@@ -713,7 +713,7 @@
     {
       "t": 2.4,
       "label": "Step back left",
-      "cue": "Keep the right sole down and draw the right hand toward the ear as the left foot passes back.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -8.54,
       "pelvis_offset_m": [
@@ -773,7 +773,7 @@
     {
       "t": 2.6,
       "label": "Step back left",
-      "cue": "Keep the right sole down and draw the right hand toward the ear as the left foot passes back.",
+      "cue": "Fold your right elbow.",
       "easing": "linear",
       "heading_deg": -6.0,
       "pelvis_offset_m": [
@@ -832,8 +832,8 @@
     },
     {
       "t": 2.8,
-      "label": "Receive on the left",
-      "cue": "Lower the left heel and shift back. Press the right palm forward as the left hand returns.",
+      "label": "Press right palm",
+      "cue": "Lower left heel. Shift back.",
       "easing": "linear",
       "heading_deg": -4.03,
       "pelvis_offset_m": [
@@ -879,8 +879,8 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_L",
-          "quadriceps_L"
+          "gluteus_medius_R",
+          "quadriceps_R"
         ],
         "secondary": [
           "deltoid_L",
@@ -892,8 +892,8 @@
     },
     {
       "t": 2.92,
-      "label": "Receive on the left",
-      "cue": "Lower the left heel and shift back. Press the right palm forward as the left hand returns.",
+      "label": "Press right palm",
+      "cue": "Lower left heel. Shift back.",
       "easing": "linear",
       "heading_deg": -2.86,
       "pelvis_offset_m": [
@@ -939,8 +939,8 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_L",
-          "quadriceps_L"
+          "gluteus_medius_R",
+          "quadriceps_R"
         ],
         "secondary": [
           "deltoid_L",
@@ -952,8 +952,8 @@
     },
     {
       "t": 3.0,
-      "label": "Receive on the left",
-      "cue": "Lower the left heel and shift back. Press the right palm forward as the left hand returns.",
+      "label": "Press right palm",
+      "cue": "Lower left heel. Shift back.",
       "easing": "linear",
       "heading_deg": -2.0,
       "pelvis_offset_m": [
@@ -1012,8 +1012,8 @@
     },
     {
       "t": 3.08,
-      "label": "Receive on the left",
-      "cue": "Lower the left heel and shift back. Press the right palm forward as the left hand returns.",
+      "label": "Press right palm",
+      "cue": "Lower left heel. Shift back.",
       "easing": "linear",
       "heading_deg": -1.0,
       "pelvis_offset_m": [
@@ -1072,8 +1072,8 @@
     },
     {
       "t": 3.32,
-      "label": "Receive on the left",
-      "cue": "Lower the left heel and shift back. Press the right palm forward as the left hand returns.",
+      "label": "Press right palm",
+      "cue": "Lower left heel. Shift back.",
       "easing": "linear",
       "heading_deg": 2.61,
       "pelvis_offset_m": [
@@ -1132,8 +1132,8 @@
     },
     {
       "t": 3.56,
-      "label": "Receive on the left",
-      "cue": "Lower the left heel and shift back. Press the right palm forward as the left hand returns.",
+      "label": "Press right palm",
+      "cue": "Lower left heel. Shift back.",
       "easing": "linear",
       "heading_deg": 5.67,
       "pelvis_offset_m": [
@@ -1192,8 +1192,8 @@
     },
     {
       "t": 3.6,
-      "label": "Receive on the left",
-      "cue": "Lower the left heel and shift back. Press the right palm forward as the left hand returns.",
+      "label": "Press right palm",
+      "cue": "Lower left heel. Shift back.",
       "easing": "linear",
       "heading_deg": 6.0,
       "pelvis_offset_m": [
@@ -1252,8 +1252,8 @@
     },
     {
       "t": 3.92,
-      "label": "Receive on the left",
-      "cue": "Lower the left heel and shift back. Press the right palm forward as the left hand returns.",
+      "label": "Press right palm",
+      "cue": "Lower left heel. Shift back.",
       "easing": "linear",
       "heading_deg": 7.98,
       "pelvis_offset_m": [
@@ -1313,7 +1313,7 @@
     {
       "t": 4.2,
       "label": "Open left",
-      "cue": "Settle over the left leg and sweep the left arm back. Turn the right palm up.",
+      "cue": "Circle your left arm back.",
       "easing": "linear",
       "heading_deg": 9.0,
       "pelvis_offset_m": [
@@ -1373,7 +1373,7 @@
     {
       "t": 4.56,
       "label": "Open left",
-      "cue": "Settle over the left leg and sweep the left arm back. Turn the right palm up.",
+      "cue": "Circle your left arm back.",
       "easing": "linear",
       "heading_deg": 9.49,
       "pelvis_offset_m": [
@@ -1433,7 +1433,7 @@
     {
       "t": 4.92,
       "label": "Open left",
-      "cue": "Settle over the left leg and sweep the left arm back. Turn the right palm up.",
+      "cue": "Circle your left arm back.",
       "easing": "linear",
       "heading_deg": 10.0,
       "pelvis_offset_m": [
@@ -1493,7 +1493,7 @@
     {
       "t": 5.0,
       "label": "Open left",
-      "cue": "Settle over the left leg and sweep the left arm back. Turn the right palm up.",
+      "cue": "Circle your left arm back.",
       "easing": "linear",
       "heading_deg": 10.34,
       "pelvis_offset_m": [
@@ -1553,7 +1553,7 @@
     {
       "t": 5.28,
       "label": "Open left",
-      "cue": "Settle over the left leg and sweep the left arm back. Turn the right palm up.",
+      "cue": "Circle your left arm back.",
       "easing": "linear",
       "heading_deg": 12.91,
       "pelvis_offset_m": [
@@ -1613,7 +1613,7 @@
     {
       "t": 5.6,
       "label": "Step back right",
-      "cue": "Pass the left ankle and reach the right toes back while folding the left elbow.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 15.0,
       "pelvis_offset_m": [
@@ -1673,7 +1673,7 @@
     {
       "t": 5.8,
       "label": "Step back right",
-      "cue": "Pass the left ankle and reach the right toes back while folding the left elbow.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 14.71,
       "pelvis_offset_m": [
@@ -1733,7 +1733,7 @@
     {
       "t": 6.0,
       "label": "Step back right",
-      "cue": "Pass the left ankle and reach the right toes back while folding the left elbow.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 13.98,
       "pelvis_offset_m": [
@@ -1793,7 +1793,7 @@
     {
       "t": 6.2,
       "label": "Step back right",
-      "cue": "Pass the left ankle and reach the right toes back while folding the left elbow.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 13.0,
       "pelvis_offset_m": [
@@ -1853,7 +1853,7 @@
     {
       "t": 6.24,
       "label": "Step back right",
-      "cue": "Pass the left ankle and reach the right toes back while folding the left elbow.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 12.76,
       "pelvis_offset_m": [
@@ -1913,7 +1913,7 @@
     {
       "t": 6.4,
       "label": "Step back right",
-      "cue": "Pass the left ankle and reach the right toes back while folding the left elbow.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 11.2,
       "pelvis_offset_m": [
@@ -1973,7 +1973,7 @@
     {
       "t": 6.6,
       "label": "Step back right",
-      "cue": "Pass the left ankle and reach the right toes back while folding the left elbow.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 8.54,
       "pelvis_offset_m": [
@@ -2033,7 +2033,7 @@
     {
       "t": 6.8,
       "label": "Step back right",
-      "cue": "Pass the left ankle and reach the right toes back while folding the left elbow.",
+      "cue": "Fold your left elbow.",
       "easing": "linear",
       "heading_deg": 6.0,
       "pelvis_offset_m": [
@@ -2092,8 +2092,8 @@
     },
     {
       "t": 7.0,
-      "label": "Receive on the right",
-      "cue": "Set down the right heel. Shift back as the left palm presses and the right hand draws in.",
+      "label": "Press left palm",
+      "cue": "Lower right heel. Shift back.",
       "easing": "linear",
       "heading_deg": 4.03,
       "pelvis_offset_m": [
@@ -2139,8 +2139,8 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R",
-          "quadriceps_R"
+          "gluteus_medius_L",
+          "quadriceps_L"
         ],
         "secondary": [
           "deltoid_L",
@@ -2152,8 +2152,8 @@
     },
     {
       "t": 7.12,
-      "label": "Receive on the right",
-      "cue": "Set down the right heel. Shift back as the left palm presses and the right hand draws in.",
+      "label": "Press left palm",
+      "cue": "Lower right heel. Shift back.",
       "easing": "linear",
       "heading_deg": 2.86,
       "pelvis_offset_m": [
@@ -2199,8 +2199,8 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R",
-          "quadriceps_R"
+          "gluteus_medius_L",
+          "quadriceps_L"
         ],
         "secondary": [
           "deltoid_L",
@@ -2212,8 +2212,8 @@
     },
     {
       "t": 7.2,
-      "label": "Receive on the right",
-      "cue": "Set down the right heel. Shift back as the left palm presses and the right hand draws in.",
+      "label": "Press left palm",
+      "cue": "Lower right heel. Shift back.",
       "easing": "linear",
       "heading_deg": 2.0,
       "pelvis_offset_m": [
@@ -2272,8 +2272,8 @@
     },
     {
       "t": 7.28,
-      "label": "Receive on the right",
-      "cue": "Set down the right heel. Shift back as the left palm presses and the right hand draws in.",
+      "label": "Press left palm",
+      "cue": "Lower right heel. Shift back.",
       "easing": "linear",
       "heading_deg": 1.0,
       "pelvis_offset_m": [
@@ -2332,8 +2332,8 @@
     },
     {
       "t": 7.52,
-      "label": "Receive on the right",
-      "cue": "Set down the right heel. Shift back as the left palm presses and the right hand draws in.",
+      "label": "Press left palm",
+      "cue": "Lower right heel. Shift back.",
       "easing": "linear",
       "heading_deg": -2.61,
       "pelvis_offset_m": [
@@ -2392,8 +2392,8 @@
     },
     {
       "t": 7.76,
-      "label": "Receive on the right",
-      "cue": "Set down the right heel. Shift back as the left palm presses and the right hand draws in.",
+      "label": "Press left palm",
+      "cue": "Lower right heel. Shift back.",
       "easing": "linear",
       "heading_deg": -5.67,
       "pelvis_offset_m": [
@@ -2452,8 +2452,8 @@
     },
     {
       "t": 7.8,
-      "label": "Receive on the right",
-      "cue": "Set down the right heel. Shift back as the left palm presses and the right hand draws in.",
+      "label": "Press left palm",
+      "cue": "Lower right heel. Shift back.",
       "easing": "linear",
       "heading_deg": -6.0,
       "pelvis_offset_m": [
@@ -2512,8 +2512,8 @@
     },
     {
       "t": 8.08,
-      "label": "Receive on the right",
-      "cue": "Set down the right heel. Shift back as the left palm presses and the right hand draws in.",
+      "label": "Press left palm",
+      "cue": "Lower right heel. Shift back.",
       "easing": "linear",
       "heading_deg": -7.87,
       "pelvis_offset_m": [
@@ -2572,8 +2572,8 @@
     },
     {
       "t": 8.4,
-      "label": "Finish over the rear leg",
-      "cue": "Keep the front foot light and the left palm facing forward.",
+      "label": "Weight on right",
+      "cue": "Keep the left palm forward.",
       "easing": "linear",
       "heading_deg": -9.0,
       "pelvis_offset_m": [
@@ -2632,8 +2632,8 @@
     },
     {
       "t": 9.0,
-      "label": "Finish over the rear leg",
-      "cue": "Keep the front foot light and the left palm facing forward.",
+      "label": "Weight on right",
+      "cue": "Keep the left palm forward.",
       "easing": "linear",
       "heading_deg": -9.0,
       "pelvis_offset_m": [
