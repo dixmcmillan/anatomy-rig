@@ -10,6 +10,8 @@ const vite = await createServer({
   configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
 });
 const { comparisonFor, trunkVariation } = await vite.ssrLoadModule("/src/comparisons.ts");
+const { kneeLimit, kneeLimitedHinge, readHinge, solveReach, stopFraction, TAP_M } = await vite.ssrLoadModule("/src/knee-limit.ts");
+const { stopSooner } = await vite.ssrLoadModule("/src/travel-limits.ts");
 await vite.close();
 
 const root = new URL("../../", import.meta.url);
@@ -159,4 +161,77 @@ test("the shorter reaches change knee travel, wall clearance and depth while the
       }
     }
   }
+});
+
+test("a knee limit stops the wall hinge short or reaches the wall another way on planted feet", {
+  skip: !existsSync(base) && "run make build to generate the base figure",
+}, async () => {
+  const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+  const solver = new RigSolver(read("schemas/rig-schema.json"), scene);
+  const point = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+  const source = motion("wall-reach-hip-hinge");
+  const { explore: { arrival, departure, reset }, timeAt } = comparisonFor(source.id);
+  const [setup, tap] = source.keyframes.map(k => k.dofs.knee_flexion_R);
+  assert.deepEqual([kneeLimit.max, kneeLimit.min > setup], [tap, true]);
+
+  function pose(doc, anchors, t) {
+    const { selfPinErrorM } = solver.applyMotionAt(doc, anchors, t);
+    return {
+      ...readHinge(scene, source), pin: selfPinErrorM,
+      feet: ["hindfoot_L", "hindfoot_R", "toe_1_02_L", "toe_1_02_R"].map(point),
+    };
+  }
+  const sourceAnchors = solver.captureAnchors(source);
+  const a = pose(source, sourceAnchors, arrival);
+  assert.ok(a.gapM >= 0 && a.gapM < TAP_M);
+  const planted = pose(source, sourceAnchors, 0).feet;
+  const times = Array.from({ length: source.duration_s * 10 + 1 }, (_, i) => i / 10);
+
+  let wider = Infinity;
+  for (const limit of [6, 10, kneeLimit.initial, 18, kneeLimit.max]) {
+    // Stopping sooner follows the source until its own knee setting meets the limit.
+    const map = stopSooner(arrival, departure, reset, stopFraction(source, limit));
+    const u = map(arrival) / arrival;
+    assert.ok(Math.abs(setup + u * u * (3 - 2 * u) * (tap - setup) - limit) < 1e-9, "stop at " + limit);
+    if (limit === kneeLimit.initial) for (const t of times) assert.equal(map(t), timeAt(t));
+    const b = pose(source, sourceAnchors, map(arrival));
+    assert.ok(b.gapM < wider && (limit === tap ? b.gapM < TAP_M : b.gapM > 0.02), "gap at " + limit);
+    wider = b.gapM;
+
+    // The other way keeps the knees at that bend and searches for the hip bend that taps.
+    const draft = hip => kneeLimitedHinge(source, limit, hip);
+    const { hip, gap } = solveReach(bend => {
+      const doc = draft(bend);
+      return pose(doc, solver.captureAnchors(doc), arrival).gapM;
+    }, source.keyframes[1].dofs.hip_flexion_R);
+    assert.ok(gap >= 0 && gap < TAP_M, "tap at " + limit);
+    const c = draft(hip), anchors = solver.captureAnchors(c);
+    if (limit === tap) assert.deepEqual(c, source);
+    assert.deepEqual([c.keyframes[0], c.keyframes.at(-1)], [source.keyframes[0], source.keyframes.at(-1)]);
+    assert.deepEqual(c.keyframes.map(k => k.dofs.pelvis_anterior_tilt), source.keyframes.map(k => k.dofs.pelvis_anterior_tilt));
+    const hold = pose(c, anchors, arrival);
+    assert.ok(Math.abs(hold.kneeDeg - b.kneeDeg) < 0.1, "same bend as the stop at " + limit);
+    if (limit <= kneeLimit.initial) assert.ok(b.kneeAheadM > 0.01 && hold.kneeAheadM < -0.02, "knee behind ankle at " + limit);
+
+    // Scrub out and back. The solver holds no state between poses.
+    const forward = times.map(t => pose(c, anchors, t));
+    const backward = times.toReversed().map(t => pose(c, anchors, t)).reverse();
+    for (const [i, t] of times.entries()) {
+      const now = forward[i], where = limit + "° at " + t;
+      assert.ok(Math.abs(now.gapM - backward[i].gapM) < 1e-9 && Math.abs(now.kneeDeg - backward[i].kneeDeg) < 1e-9, where);
+      assert.ok(now.gapM > -0.002, where + " hips pass through the wall");
+      assert.ok(now.kneeDeg < hold.kneeDeg + 0.1, where + " knee bend");
+      assert.ok(now.pin < 0.003, where + " palms on hips");
+      for (const [j, foot] of now.feet.entries()) assert.ok(foot.distanceTo(planted[j]) < 0.003, where + " foot drift");
+      if (t >= arrival && t <= departure) assert.ok(now.gapM < TAP_M, where + " tap through the hold");
+    }
+  }
+});
+
+test("the search for another way reports a miss as a gap", () => {
+  // The hips cannot reach: keep the source pose and its gap.
+  assert.deepEqual(solveReach(() => 0.05, 77), { hip: 77, gap: 0.05 });
+  // A millimeter of travel per degree, touching at 70°.
+  const found = solveReach(hip => (70 - hip) / 1000, 77);
+  assert.ok(found.gap >= 0 && found.gap < TAP_M / 3 && found.hip <= 70 && found.hip > 69);
 });

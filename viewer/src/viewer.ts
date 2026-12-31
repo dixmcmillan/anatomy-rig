@@ -3663,6 +3663,32 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
   }
 
+  /** Swap the draft in the second pane, and how it follows the playhead, without rebuilding the pane. */
+  public updateComparison(motion: MotionDocument, timeAt = (t: number) => t): void {
+    const other = this.comparison?.other;
+    if (!this.comparison || !other?.isDraftMode()) return;
+    this.comparison.timeAt = timeAt;
+    other.updateMotionDraft(motion);
+    this.emitFrameState();
+  }
+
+  /** Solve one pose of a candidate draft on the second figure, measure it, then restore the pose on show. */
+  public probeComparison<T>(motion: MotionDocument, time: number, measure: (figure: THREE.Object3D) => T): T | undefined {
+    const other = this.comparison?.other;
+    if (!other?.solver || !other.currentRoot || !other.draftMotion || !other.draftAnchors) return;
+    other.solver.applyMotionAt(motion, other.solver.captureAnchors(motion), time);
+    const result = measure(other.currentRoot);
+    other.solver.applyMotionAt(other.draftMotion, other.draftAnchors, other.draftTime);
+    return result;
+  }
+
+  /** Measure both figures as posed at the playhead: the first pane, then the second. */
+  public measureComparison<T>(measure: (figure: THREE.Object3D) => T): [T, T] | undefined {
+    const other = this.syncComparisonPose();
+    if (!this.currentRoot || !other?.currentRoot) return;
+    return [measure(this.currentRoot), measure(other.currentRoot)];
+  }
+
   public clearComparison(): void {
     if (!this.comparison) return;
     this.setComparisonLines([]);

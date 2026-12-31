@@ -5,16 +5,17 @@ export type CameraView = {
   position: [number, number, number];
   target: [number, number, number];
 };
-export type SharedMoment = { id: string; time: number; view: CameraView | null; compare?: boolean };
+export type SharedMoment = { id: string; time: number; view: CameraView | null; compare?: boolean; whatIf?: string };
 
 /** Build a link from the page address, leaving out its other parameters. */
-export function shareUrl(page: string, { id, time, view, compare }: SharedMoment): string {
+export function shareUrl(page: string, { id, time, view, compare, whatIf }: SharedMoment): string {
   const url = new URL(page);
   url.hash = "";
   url.search = new URLSearchParams({
     motion: id,
     t: String(+time.toFixed(3)),
     ...(compare && { compare: "1" }),
+    ...(compare && whatIf && { whatif: whatIf }),
     ...(view && { view: view.preset ?? [...view.position, ...view.target].map(n => +n.toFixed(3)).join("_") }),
   }).toString();
   return url.href;
@@ -37,5 +38,9 @@ export function readShare(search: string): SharedMoment | null {
       view = { preset: null, position: [n[0], n[1], n[2]], target: [n[3], n[4], n[5]] };
     }
   }
-  return { id, time: Number.isFinite(time) ? Math.max(0, time) : 0, view, ...(params.get("compare") === "1" && { compare: true }) };
+  const whatIf = params.get("whatif");
+  return {
+    id, time: Number.isFinite(time) ? Math.max(0, time) : 0, view,
+    ...(params.get("compare") === "1" && { compare: true, ...(whatIf && { whatIf }) }),
+  };
 }
