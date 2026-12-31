@@ -46,13 +46,14 @@ export function supportIntents(motion) {
       const tops = motion.apparatus?.filter(a => ["box", "bench"].includes(a.kind) && a.size_m);
       if (tops?.length === 1) add("thoracic", tops[0].id);
     }
-    // Resolve "upper" only in an unchanging, fully side-lying pose.
+    // Resolve "upper" only in an unchanging side-lying pose. A trunk that
+    // slopes down toward the hips sits a few degrees short of 90.
     const ankle = line.match(/\b(left|right|upper) (?:inner )?ankle (?:resting |downward |stays )?(?:on|atop|onto) (?:the|a) (?:low )?step\b/);
     const boxes = motion.apparatus?.filter(a => a.kind === "box" && a.size_m);
     if (ankle && boxes?.length === 1) {
       const tilt = motion.keyframes[0].dofs.pelvis_lateral_tilt;
       if (ankle[1] !== "upper") add(ankle[1] === "left" ? "ankle_L" : "ankle_R", boxes[0].id);
-      else if (Math.abs(tilt) === 90 && motion.keyframes.every(k => k.dofs.pelvis_lateral_tilt === tilt))
+      else if (Math.abs(tilt) >= 80 && motion.keyframes.every(k => k.dofs.pelvis_lateral_tilt === tilt))
         add(tilt > 0 ? "ankle_L" : "ankle_R", boxes[0].id);
     }
     // Split off "with both feet flat" even if the upper body is on a bench.

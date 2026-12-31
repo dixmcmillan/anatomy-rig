@@ -2,6 +2,8 @@
 
 [Issue #221](https://github.com/dixmcmillan/anatomy-rig/issues/221) · [Original observations](cue-timing-nerve-glides.md#physical-review) · [Compiled tests](../../scripts/audit/self-contact.test.mjs)
 
+> The side-lying pose described here has since been replaced by the shared [side-lying setup](../motion-audit/side-lying-floor.md), with the head on blocks.
+
 The right forearm now rests under the head in the side-lying glide. The still left heel now rests on the mat in the supine glide. The prone setup is unchanged. All three retain the same instructions, highlights and four-second loop with a reversal at 2 s.
 
 ![Matched viewer frames. From behind and from the head end the right hand used to emerge above the head. It now lies beside it on the floor. The bottom pair shows the left heel settling onto the mat.](nerve-glide-support.jpg)

@@ -1517,7 +1517,7 @@ def _verify_phase8_hip_brief_motions(
         "seated-hip-ir-liftoff": ["bench", "pole"],
         "two-pole-single-leg-hip-opener": ["pole", "pole"],
         "single-hip-step-bridge": ["box"],
-        "side-lying-adduction-extension": ["box"],
+        "side-lying-adduction-extension": ["box", "yoga_block", "yoga_block"],
     }
     phase8_ids = [
         "seated-hip-ir-liftoff",

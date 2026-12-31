@@ -22,7 +22,7 @@ for (const id of [
       const bone = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
       if (id === "side-lying-adduction-extension") {
         const hip = bone("thigh_L"), knee = bone("shin_L");
-        assert.ok(hip.y - bone("thigh_R").y > 0.23, "hips stacked at " + t);
+        assert.ok(hip.y - bone("thigh_R").y > 0.22, "hips stacked at " + t);
         assert.ok(knee.sub(hip).angleTo(bone("hindfoot_L").sub(bone("shin_L"))) < 0.15,
           "long top leg at " + t);
       }

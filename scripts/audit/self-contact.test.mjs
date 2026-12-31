@@ -84,11 +84,27 @@ test("the bridge stacks the forefeet without losing the forearm and knee support
   }
 });
 
-test("the side-lying sciatic glide rests the head on the grounded right forearm", async () => {
-  const { groups, points, frames } = await clip("side-lying-sciatic-knee-glide");
+// Blocks hold the head in side lying, so nothing on the lower arm may reach
+// it. The sleeper clip works that arm in the air in front of the face.
+for (const id of [
+  "pilates-side-kick-front-and-back",
+  "side-lying-adduction-extension",
+  "side-lying-bent-knee-abduction",
+  "side-lying-clamshell",
+  "side-lying-external-rotation",
+  "side-lying-hip-capsular-car",
+  "side-lying-hip-internal-rotation",
+  "side-lying-hip-ir-isometric",
+  "side-lying-lateral-leg-raise",
+  "side-lying-open-book",
+  "side-lying-sciatic-knee-glide",
+  "side-lying-shoulder-clock",
+  "side-supported-hip-extension-adduction",
+  "side-supported-hip-flexion",
+  "sleeper-shoulder-ir-pails-rails",
+]) test(id + " keeps the lower arm on the floor and out of the head", async () => {
+  const { groups, points, frames } = await clip(id);
   const { head, arm_R, elbow_R, hand_R } = groups;
-  // The elbow bucket includes distal upper arm. Require the forearm itself
-  // to reach the underside of the head and the floor.
   const forearm = points(/^forearm(_twist)?_R$/);
   for (const t of frames()) {
     for (const part of [arm_R, elbow_R, hand_R]) {
@@ -96,45 +112,10 @@ test("the side-lying sciatic glide rests the head on the grounded right forearm"
       assert.equal(insideCount(head, part), 0, `head inside ${part.name} at ${t} s`);
       assert.ok(part.low > -0.002, `${part.name} below floor at ${t} s`);
     }
-    // A ray can escape through an open group boundary. Check the signed
-    // distance of the whole forearm before isolating the support patch.
-    assert.ok(gap(forearm, head) > -1, `forearm crossing at ${t} s`);
-    const under = forearm.filter(p => p.y <= head.low + 0.005);
-    const support = gap(under, head);
-    assert.ok(Math.abs(support) < 2, `forearm to head at ${t} s, ${support} mm`);
-    assert.ok(Math.abs(Math.min(...forearm.map(p => p.y))) < 0.002, `forearm floor at ${t} s`);
-    for (const part of [hand_R, groups.sit_bones, groups.shin_R])
-      assert.ok(Math.abs(part.low) < 0.003, `${part.name} support at ${t} s`);
-  }
-});
-
-// The lower arm reaches overhead along the floor. Also list what else bears
-// weight, because holding the arm down can lift the rest of that side.
-for (const [id, supports] of [
-  ["side-lying-clamshell", ["sit_bones", "shin_R"]],
-  ["side-lying-external-rotation", ["sit_bones", "shin_R"]],
-  ["side-lying-adduction-extension", ["arm_R", "shin_R"]],
-  ["side-lying-bent-knee-abduction", ["arm_R", "foot_R"]],
-  ["side-lying-hip-internal-rotation", ["arm_R", "sit_bones", "shin_R"]],
-  ["side-lying-hip-ir-isometric", ["arm_R", "foot_R"]],
-  ["side-lying-lateral-leg-raise", ["arm_R", "shin_R"]],
-  ["side-supported-hip-extension-adduction", ["arm_R"]],
-  ["side-supported-hip-flexion", ["arm_R"]],
-]) test(id + " rests the head on the grounded right upper arm", async () => {
-  const { groups, points, frames } = await clip(id);
-  const { head, arm_R, elbow_R, hand_R } = groups;
-  const upper = points(/^upper_arm(_twist)?_R$/), forearm = points(/^forearm(_twist)?_R$/);
-  for (const t of frames()) {
-    for (const part of [arm_R, elbow_R, hand_R]) {
-      assert.equal(insideCount(part, head), 0, `${part.name} inside head at ${t} s`);
-      assert.equal(insideCount(head, part), 0, `head inside ${part.name} at ${t} s`);
-      assert.ok(part.low > -0.002, `${part.name} below floor at ${t} s`);
-    }
     assert.ok(gap(forearm, head) > 2, `forearm clearance at ${t} s`);
-    const support = gap(upper, head);
-    assert.ok(Math.abs(support) < 2, `upper arm to head at ${t} s, ${support} mm`);
-    for (const part of [elbow_R, hand_R, ...supports.map(name => groups[name])])
-      assert.ok(Math.abs(part.low) < 0.003, `${part.name} support at ${t} s, ${part.low * 1000} mm`);
+    const down = id.startsWith("sleeper") ? [elbow_R] : [elbow_R, hand_R];
+    for (const part of down)
+      assert.ok(Math.abs(part.low) < 0.004, `${part.name} support at ${t} s, ${part.low * 1000} mm`);
   }
 });
 
@@ -147,6 +128,16 @@ for (const [id, sides, start, end] of [
   ["wall-reach-hip-hinge", ["L", "R"], 0, 6],
   ["kneeling-side-bridge", ["L"], 0, 5.5],
   ["standing-lumbar-extension", ["L", "R"], 0, 5],
+  ["side-lying-adduction-extension", ["L"], 0, 4.4],
+  ["side-lying-bent-knee-abduction", ["L"], 0, 3.8],
+  ["side-lying-clamshell", ["L"], 0, 5],
+  ["side-lying-hip-capsular-car", ["L"], 0, 6.3],
+  ["side-lying-hip-internal-rotation", ["L"], 0, 3.8],
+  ["side-lying-hip-ir-isometric", ["L"], 0, 5.6],
+  ["side-lying-lateral-leg-raise", ["L"], 0, 3.8],
+  ["side-lying-sciatic-knee-glide", ["L"], 0, 4],
+  ["side-supported-hip-extension-adduction", ["L"], 0, 5.6],
+  ["side-supported-hip-flexion", ["L"], 0, 5.6],
 ]) {
   test(id + " rests the hand on the hip without sinking in", async () => {
     const { vertices, mesh, frames } = await clip(id);

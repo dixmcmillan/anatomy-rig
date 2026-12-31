@@ -47,7 +47,9 @@ test("Pilates mat supports stay grounded through the roll, exchange, kick and si
           fixed.push({ point, start: point.clone() });
         }
       }
-      assert.ok(Math.abs(lowest(points).y) < 0.001 && lowest(seat).y < 0.003, where + " mat");
+      // In side lying the trunk slopes down from the shoulder, so the hip settles a little higher.
+      const seatGap = slug.startsWith("side-kick") ? 0.0125 : 0.003;
+      assert.ok(Math.abs(lowest(points).y) < 0.001 && lowest(seat).y < seatGap, where + " mat");
       for (const { point, start } of fixed) {
         assert.ok(point.y < 0.004 && point.distanceTo(start) < 0.004, where + " support");
       }
@@ -80,7 +82,8 @@ test("Pilates mat supports stay grounded through the roll, exchange, kick and si
   const lowerFoot = patch(/^(.*foot|toe.*)_R$/);
   let hips, forward = false, back = false;
   sample("side-kick-front-and-back", [shins[1], lowerFoot, lowerArm, ...hands], (phase, where) => {
-    if (!phase) assert.ok(touching(head, lowerArm), where + " head support");
+    const headBlock = read("motions/pilates-side-kick-front-and-back.json").apparatus.at(-1);
+    assert.ok(Math.abs(lowest(head).y - headBlock.position_m[2] - headBlock.size_m[2]) < 0.003, where + " head support");
     hips ??= [at("thigh_L"), at("thigh_R")];
     assert.ok(at("thigh_L").distanceTo(hips[0]) < 0.002 && at("thigh_R").distanceTo(hips[1]) < 0.002, where + " hips");
     assert.ok(lowest(shins[0]).y > 0.18 && shins[1].every(p => p.y < 0.13), where);

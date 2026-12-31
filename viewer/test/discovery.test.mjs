@@ -32,7 +32,8 @@ test("movement options distinguish supported builds, teaching text and the share
   const whole = id => options(id).filter(option => ["fuller", "female", "soft_torso"].includes(option));
   assert.deepEqual(whole("glute-bridge"), ["fuller", "female", "soft_torso"]);
   assert.deepEqual(whole("barbell-back-squat"), ["soft_torso"]);
-  assert.deepEqual(whole("side-lying-clamshell"), ["fuller", "female", "soft_torso"]);
+  // Its top hand rests on the hip, which sits further out on every build.
+  assert.deepEqual(whole("side-lying-clamshell"), []);
   assert.deepEqual(whole("hip-thrust"), []);
   assert.deepEqual(options("a-skip"), ["anatomy"]);
   assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car", "hip-led-squat"]);
@@ -626,6 +627,16 @@ test("step turns and transfers are discoverable by angle, task and support", () 
   }
   assert.deepEqual(ids(find("", { equipment: "bed" })), ["side-lying-to-sitting-at-bed-edge"]);
   assert.ok(ids(find("", { equipment: "chair" })).includes("chair-assisted-floor-rise"));
+});
+
+test("a drawn head support does not count as equipment", () => {
+  const clamshell = entries.find(e => e.motion.id === "side-lying-clamshell").motion;
+  assert.ok(clamshell.apparatus.length && clamshell.apparatus.every(a => a.id.startsWith("head_block")));
+  assert.ok(ids(find("", { equipment: "none" })).includes(clamshell.id));
+  assert.ok(ids(find("clamshell without blocks")).includes(clamshell.id));
+  assert.ok(!ids(find("", { equipment: "yoga_block" })).includes(clamshell.id));
+  // Its own block sits between the knees.
+  assert.ok(!ids(find("", { equipment: "none" })).includes("side-lying-hip-ir-isometric"));
 });
 
 test("exclusions cover every equipment name and alias", () => {

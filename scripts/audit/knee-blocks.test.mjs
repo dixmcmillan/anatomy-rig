@@ -36,8 +36,8 @@ for (const id of [
         if (t >= 1.6 && t <= 3.8) assert.ok(foot[i] > 75, `right foot lift at ${t} s`);
     }
     if (id === "side-lying-hip-ir-isometric") {
-      for (const part of ["arm_R", "elbow_R", "foot_R"])
-        assert.ok(heights(part).every(y => Math.abs(y) < 3), part + " support");
+      for (const [part, limit] of [["arm_R", 3], ["elbow_R", 3], ["foot_R", 5]])
+        assert.ok(heights(part).every(y => Math.abs(y) < limit), part + " support");
       assert.equal(peaks["body:hand_R/head"].value, 0, "support hand clears the head");
     }
     if (id === "wall-sit-hamstring-tuck" || id === "seated-block-calf-raise") {

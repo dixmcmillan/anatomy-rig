@@ -14,7 +14,6 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Prone Press-Up | Yes | Yes | Yes | No | No | Abdomen and pelvis on the floor as the trunk lifts |
 | Standing Overhead Shelf Reach, Bench-Supported Kettlebell Row | Yes | Yes | Yes | No | No | Shoulder and trunk outline with the same hand on the shelf, bell and bench |
 | Glute Bridge, Supine Pelvic Tilt, Dead Bug | Yes | Yes | Yes | No | No | Back and hips resting on the floor, then lifting off it |
-| Side Lying Clamshell | Yes | Yes | Yes | No | No | Hip and thigh outline with the head on the same upper arm |
 | Bird Dog, Cat-Cow, Full Forearm Plank | Yes | Yes | Yes | No | No | Trunk outline from the side over the same hands and knees or forearms |
 | Push-Up, Incline Push-Up on a Bench | Yes | Yes | Yes | No | No | Chest and abdomen above the floor or bench at the bottom |
 | Pull-Up, Scapular Pull-Up, TRX Suspension Row, Single-Arm Dumbbell Row | Yes | Yes | Yes | No | No | Shoulders, back and trunk with the same grip |
@@ -107,9 +106,6 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `supine-pelvic-tilt` | Fuller figure | 0.0 to 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 219.8 to 209.4 | Pass |
 | `supine-pelvic-tilt` | Female frame | 0.0 to 0.0 | 1.9, lower back at 2.0 s | 0.0 | 0.0 | 0.0 | 219.8 to 194.4 | Pass |
 | `supine-pelvic-tilt` | Softer torso | 0.0 to 0.0 | 6.2, upper back at 1.7 s | 2.2, head at 0.3 s | 0.0 | 0.0 | 219.8 to 205.7 | Pass |
-| `side-lying-clamshell` | Fuller figure | 0.0 to 0.0 | 11.5, right thigh at 0.0 s | 0.0 | 0.0 | 0.0 | 217.3 to 219.5 | Pass |
-| `side-lying-clamshell` | Female frame | 0.0 to 0.0 | 15.1, right thigh at 0.0 s | 4.1, right forearm at 0.0 s | 0.0 | 0.0 | 217.3 to 214.1 | Pass |
-| `side-lying-clamshell` | Softer torso | 0.0 to 0.0 | 8.8, right thigh at 0.0 s | 8.0, right forearm at 0.0 s | 0.0 | 0.0 | 217.3 to 217.4 | Pass |
 | `dead-bug` | Fuller figure | 0.0 to 0.0 | 3.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 326.1 | Pass |
 | `dead-bug` | Female frame | 0.0 to 0.0 | 8.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 323.1 | Pass |
 | `dead-bug` | Softer torso | 0.0 to 0.0 | 6.1, upper back at 0.0 s | 2.2, head at 0.0 s | 0.0 | 0.0 | 324.5 to 323.9 | Pass |
@@ -190,6 +186,7 @@ The check fails if the added gap exceeds 10 mm. The largest increase among liste
 | `seated-shin-grab-stretch` | Female frame | Fails: the left hand goes 9.9 mm deeper into the hip |
 | `seated-shin-grab-stretch` | Fuller figure, Softer torso | Pass, with the left hand 3.0 and 4.1 mm deeper. Left out until the whole clip is reviewed on both |
 | `kickstand-hip-hinge` | All three | Fails: the hands rest on Original's hips and go 6.8, 21.4 and 13.8 mm deeper. The fingertips disappear on Female frame |
+| `side-lying-clamshell` | All three | Fails: the top hand rests on Original's hip and goes 11.3, 9.1 and 17.3 mm deeper |
 | `wall-reach-hip-hinge` | All three | Fails: hips enter the wall by 7.9, 15.5 and 6.7 mm. The hands also rest on the hips |
 | `hip-thrust` | Fuller figure, Softer torso | Fails: upper back enters the bench by 7.5 and 24.5 mm |
 | `hip-thrust` | Female frame | Fails. The upper back stays at least 10.5 mm above the bench. The largest increase over Original is 14.2 mm at 2.56 s |
