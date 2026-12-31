@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { Vector3 } from "three";
+import { chromium } from "playwright";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { createServer } from "vite";
 import { RigSolver } from "../dist-lib/index.js";
@@ -180,6 +181,69 @@ test("the line from ankle to shoulder stays steeper on the bench while both feet
   const low = [sample(floor, moment), sample(bench, timeAt(moment))];
   assert.ok(Math.abs(low[0].slope) < 3, "the floor line is close to level at the bottom");
   assert.ok(low.every(({ slope }, i) => slope < start[i].slope - 10), "both lines flatten on the way down");
+});
+
+test("the paired stills hold the toe tap and the lowest point, with the rear knee high and then near the floor", {
+  skip: !existsSync(base) && "run make build to generate the base figure",
+}, async () => {
+  const reach = motion("hip-hinge-reverse-lunge"), lunge = motion("reverse-lunge");
+  const forward = comparisonFor(reach.id), reverse = comparisonFor(lunge.id);
+  assert.deepEqual([forward.clip, reverse.clip], [lunge.id, reach.id]);
+  assert.deepEqual(forward.still, reverse.still.toReversed());
+  // Whatever the playhead does, the other figure stays at its own event.
+  for (const t of [0, 1.8, 2.1, 4.2]) {
+    assert.equal(forward.timeAt(t), reverse.moment);
+    assert.equal(reverse.timeAt(t), forward.moment);
+  }
+  const at = (doc, label) => doc.keyframes.find(k => k.label === label).t;
+  assert.ok(forward.moment > at(reach, "Toe tap") && forward.moment < at(reach, "Stand"));
+  assert.equal(reverse.moment, at(lunge, "Rise"));
+
+  const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+  const solver = new RigSolver(read("schemas/rig-schema.json"), scene);
+  const height = (doc, t) => {
+    solver.applyMotionAt(doc, solver.captureAnchors(doc), t);
+    return scene.getObjectByName("shin_R").getWorldPosition(new Vector3()).y;
+  };
+  const tap = height(reach, forward.moment), low = height(lunge, reverse.moment);
+  assert.ok(tap > 0.4 && low < 0.11, `knees at ${tap} and ${low}`);
+  for (const t of [at(reach, "Toe tap"), at(reach, "Stand")]) assert.ok(Math.abs(height(reach, t) - tap) < 0.001);
+  for (const t of [2.2, 2.6]) assert.ok(height(lunge, t) > low);
+});
+
+const clip = new URL("viewer/public/assets/motions/hip-hinge-reverse-lunge.glb", root);
+test("paired stills hide playback, ignore its shortcuts and give it back on close", {
+  skip: (!existsSync(clip) || !existsSync(chromium.executablePath())) && "requires make build and Playwright Chromium",
+}, async t => {
+  const server = await createServer({ server: { host: "127.0.0.1", port: 0 }, logLevel: "error" });
+  t.after(() => server.close());
+  await server.listen();
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  // Only the controls matter here, so skip the slow software drawing.
+  await page.addInitScript(() => { WebGL2RenderingContext.prototype.drawElements = () => {}; });
+  const time = () => page.locator("#scrubber").inputValue();
+  const compare = page.locator("#btn-compare"), jump = page.locator("#compare-jump"), bar = page.locator(".playback-bar");
+  // A link made at another moment still opens on the pinned pose.
+  await page.goto(server.resolvedUrls.local[0] + "?motion=hip-hinge-reverse-lunge&t=0.5&compare=1");
+  await jump.waitFor();
+  assert.ok(await bar.isHidden());
+  assert.deepEqual(await page.locator("#compare-notes small").allTextContents(), ["Toe tap", "Lowest point"]);
+  await page.locator("#canvas-host").focus();
+  for (const key of [" ", ".", ",", "l"]) await page.keyboard.press(key);
+  assert.equal(await time(), "2.1");
+  assert.ok(await jump.isVisible(), "the shortcuts leave the stills open");
+  await compare.click();
+  assert.ok(await bar.isVisible());
+  assert.ok(await page.locator("#compare-notes").isHidden());
+  assert.equal(await time(), "2.1");
+  assert.equal(await page.locator("#btn-play").textContent(), "Play");
+  // Opening from a playing clip stops it at the same pose.
+  await page.locator("#btn-play").click();
+  await compare.click();
+  await jump.waitFor();
+  assert.equal(await time(), "2.1");
 });
 
 test("hypothetical stops stay on the source excursion and retrace it around the hold", () => {

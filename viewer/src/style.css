@@ -3688,6 +3688,7 @@ body.resizing-sidebar {
 .stage-wrap:has(#guide-tools:not([hidden]), #anatomy-tools:not([hidden]), #open-shoulder:disabled, #motion-load-status:not([hidden])) :is(#btn-compare, #btn-compare-other) {
   display: none;
 }
+#app:has(#compare-labels[data-still]:not([hidden])) :is(.skip-playback, .playback-bar, .panel-footer .comparison-hint) { display: none; }
 @container (max-width: 480px) {
   #compare-labels:not([hidden]) { font-size: 12px; }
   #compare-labels > div { gap: 5px; padding-top: 8px; }

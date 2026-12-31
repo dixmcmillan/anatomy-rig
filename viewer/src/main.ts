@@ -1517,6 +1517,8 @@ async function init(): Promise<void> {
     if (!viewer.getCurrentMotion() && ev.key !== "?") return;
     // These would play or step past the end of the current step.
     if (learn.isOpen && ["ArrowLeft", "ArrowRight", ",", ".", "l", "L"].includes(ev.key)) return;
+    // Paired stills have no playback to control.
+    if (comparison.active?.still && ["ArrowLeft", "ArrowRight", ",", ".", "l", "L", " "].includes(ev.key)) return;
     if (ev.key.toLowerCase() === "p" && !btnToggleProps.hidden) {
       ev.preventDefault();
       if (!ev.repeat) toggleAllProps();
@@ -1606,7 +1608,8 @@ async function init(): Promise<void> {
     const pair = comparison.active;
     let phase = state.phaseLabel;
     if (pair && !pair.clip) phase += " · Illustrated variation";
-    if (pair?.limit) phase = "Hypothetical · A " + phase;
+    if (pair?.still) phase = "Paired stills";
+    else if (pair?.limit) phase = "Hypothetical · A " + phase;
     else if (pair?.clip && state.comparison) phase = `A · ${phase}  /  B · ${state.comparison.phaseLabel}`;
     if (pair?.profile && state.comparison && toggleAuto.checked &&
         (state.primaryMuscles.length || state.secondaryMuscles.length)) {

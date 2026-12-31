@@ -12,6 +12,8 @@ export interface Comparison {
   // The pause events of a limit the learner can adjust. See knee-limit.ts.
   explore?: { arrival: number; departure: number; reset: number };
   jump: string;
+  // Hold one named event on each figure, with no shared playback.
+  still?: [left: string, right: string];
   // Omit the second clip for an illustrative variation of the first.
   clip?: string;
   timeAt?: (seconds: number) => number;
@@ -142,6 +144,23 @@ pair(
     },
   },
 );
+
+// The reach holds its toe tap while the lunge turns at an instant, so no
+// shared playhead fits both. Pin the middle of the tap and the lowest point.
+const tap = { id: "hip-hinge-reverse-lunge", label: "Backward reach", event: "Toe tap", moment: 2.1 };
+const turn = { id: "reverse-lunge", label: "Reverse lunge", event: "Lowest point", moment: 2.4 };
+for (const [first, second] of [[tap, turn], [turn, tap]]) {
+  comparisons.set(first.id, {
+    left: first.label, right: second.label, still: [first.event, second.event],
+    clip: second.id, moment: first.moment, timeAt: () => second.moment,
+    jump: "See rear knee",
+    cue: "Where does the rear knee go? In the reach it stays high and nearly straight. In the lunge it bends and drops near the floor. Step length, trunk lean and hip height differ too.",
+    profile: {
+      lines: [["thigh_R", "shin_R"], ["shin_R", "hindfoot_R"]],
+      focus: ["thigh_R", "shin_R", "hindfoot_R", "toe_1_02_R"],
+    },
+  });
+}
 
 // A second example for a movement that already opens another one.
 const alternates = new Map<string, Comparison>();
