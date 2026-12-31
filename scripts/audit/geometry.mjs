@@ -79,8 +79,9 @@ export function skinReader(mesh) {
 
 // Shoot a line parallel to X through each candidate vertex. Require the
 // closest triangles on BOTH sides to face out. Open group edges and points
-// merely touching a surface don't count. Report vertex counts, not depth.
-export function insideCount(source, target) {
+// merely touching a surface don't count. The optional callback receives each enclosed
+// point and its shorter ray exit distance (an upper bound on depth).
+export function insideCount(source, target, onInside) {
   if (!source.box.intersectsBox(target.box)) return 0;
   const possible = source.points.filter(p => target.box.containsPoint(p));
   if (!possible.length) return 0;
@@ -114,6 +115,9 @@ export function insideCount(source, target) {
   }
   let count = 0;
   for (let i = 0; i < possible.length; i++)
-    if (exits[i] === 3 && left[i] < -0.001 && right[i] > 0.001) count++;
+    if (exits[i] === 3 && left[i] < -0.001 && right[i] > 0.001) {
+      count++;
+      onInside?.(possible[i], Math.min(-left[i], right[i]));
+    }
   return count;
 }

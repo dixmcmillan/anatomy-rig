@@ -75,3 +75,137 @@ The [skin reader](../../scripts/audit/geometry.mjs) sampled the default compiled
 **The five clips went from 10 audit events to zero.** Skin positions at each loop seam match within 0.001 mm. The inventory still marks two supports as unclear because the bridge and hover specify only `floor`. The tests check the actual support points in those clips. The audit does not cover the full solids of the kettlebell, dumbbell or blocks.
 
 The bridge still reaches one enclosed vertex in each direction at separate samples. A grazing ray can travel farther through a foot than the distance to its nearest surface. Open region boundaries, triangle edges and contacts between samples limit precision. These checks do not measure pressure or cover alternate figure builds.
+
+## Library survey of arm and hand penetration
+
+At [48c12e1](https://github.com/dixmcmillan/anatomy-rig/commit/48c12e11c1096250ca12cac709832b8929f15988), **26 of 639 Original clips exceeded 10 mm** across non-neighbouring regions. The most common patterns were contact between the two arms (9 clips) and a forearm against the trunk (8). Two tibial rotations share a palm pin on the shin. Three band exercises share the same free-arm depth. Both groups are candidates for a shared pose correction.
+
+Run from the repository root with matching compiled assets and viewer dependencies. Each line of JSON gives the deepest sampled contact for one clip, or zero if none qualified. Append exact clip IDs to narrow the scan.
+
+```sh
+node scripts/audit/arm-depth.mjs
+node scripts/audit/arm-depth.mjs --distal-trunk
+```
+
+### Method and controls
+
+- Sample the baked skin at 5% intervals including both endpoints (21 samples per clip, 13,419 total). Probe every hand, finger, forearm and upper-arm vertex on both sides. Assign twist bones to their anatomical segments.
+- Exclude all triangles touching the probing arm to avoid the wrist, elbow and shoulder seams. This also excludes a hand touching its own upper arm. Keep the other arm, head, neck, trunk, pelvis, legs and feet, including triangles spanning regions. Omit upper arm against trunk in the main ranking because of the shared armpit. The second pass below checks sensitivity to this choice.
+- Screen by target region bounds. Use the [audit ray check](../../scripts/audit/geometry.mjs) to require outward exits more than 1 mm away in both X directions. Find the nearest target triangle and require its normal to point away from the probe, as in the [contact tests](../../scripts/audit/self-contact.test.mjs). Label that face by majority vertex region, using its first vertex for a three-way tie.
+- Depth here is **positive inward** in mm. Rank clips by their largest sampled depth, grouped below by suspected cause. Times are seconds from the start. A repeated pose can have several equal peaks. Sampling, open shoulder seams, region boundaries and folded skin can hide crossings or change the nearest label. The scan measures mesh overlap. It cannot estimate tissue compression.
+
+The three repair PRs changed **14 distinct clips** because clamshell appears in both #345 and #347. Including the guarded side-lying sciatic glide gives 15 controls. The main scan peaked at 3.18 mm on the shin grab and found no enclosed vertices meeting the criteria in the eight side-lying controls. Three pre-repair sources from [1a7b0fe](https://github.com/dixmcmillan/anatomy-rig/commit/1a7b0feaa2a9b727d200566e219cc885b05dbb4d) were compiled separately with the same rig and Blender 5.3.1.
+
+| Control | Earlier peak (mm) | Current peak (mm) |
+| --- | ---: | ---: |
+| `kickstand-hip-hinge` | 43.84 | 1.72 |
+| `standing-lumbar-extension` | 36.02 | 2.30 |
+| `side-lying-external-rotation` | 69.76 | 0 |
+
+### Non-neighbouring contacts above 10 mm
+
+**All five deepest crossings were visible.** In both tibial rotations the hand sits on the far side of the shin while the forearm goes through it. The seated lift-off brings the face down onto the forearm. The lunge buries the upper arm in the lead thigh. In the cross-body stretch the guiding wrist emerges through the opposite forearm.
+
+[![Five peak poses with close-ups and skin cross-sections](arm-survey.jpg)](arm-survey.jpg)
+
+Rows follow global ranks 1 to 5. The probing arm is orange. The right column cuts the posed skin parallel to the world XY plane through the deepest vertex (black dot). The other blue outlines include any nearby anatomy in the same slice. Equipment is hidden.
+
+#### Guiding a leg or holding a tuck
+
+| Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
+| ---: | --- | --- | --- | ---: | ---: | --- |
+| 1 | `tibial-internal-rotation-pails-rails` | R forearm | R shin | 40.67 | 8 | The palm pin draws the forearm across the shin during inward rotation. |
+| 3 | `tibial-external-rotation-pails-rails` | R forearm | R shin | 38.44 | 0 | The same upper-shin palm pin crowds the forearm at setup. |
+| 19 | `seated-hip-adduction-abduction` | R hand | R thigh | 19.18 | 4.275 | The opening thigh meets the resting hand. |
+| 23 | `shin-box-switch` | R forearm | R thigh | 12.60 | 5.94 | The returning thigh passes under the low arm during the switch. |
+| 26 | `supine-lumbar-rolls` | R forearm | R shin | 10.97 | 0 | The tucked shin presses into the forearm at the start of the roll. |
+
+#### Arm and head support
+
+| Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
+| ---: | --- | --- | --- | ---: | ---: | --- |
+| 2 | `seated-hip-ir-liftoff` | R forearm | head | 39.41 | 4.76 | The head drops into the forearm while both hands press on the dowel. |
+| 13 | `side-supported-hip-extension-adduction` | R forearm | head | 24.53 | 0 | The lower arm bends under the head during the ankle press. |
+| 14 | `side-supported-hip-flexion` | R forearm | head | 24.53 | 0 | The same lower-arm support runs through the head. |
+
+#### Elbow toward the floor
+
+| Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
+| ---: | --- | --- | --- | ---: | ---: | --- |
+| 4 | `worlds-greatest-stretch` | L upper arm | L thigh | 35.28 | 2.88 | The upper arm follows the elbow down inside the lead thigh. |
+
+#### Opposite arms meeting
+
+| Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
+| ---: | --- | --- | --- | ---: | ---: | --- |
+| 5 | `cross-body-shoulder-adduction-pails-rails` | L forearm | R forearm | 33.84 | 1.5 | The left palm pin pulls the guiding forearm across the other forearm. |
+| 8 | `single-hip-step-bridge` | L forearm | R forearm | 27.90 | 0 | Both arms converge over the sandbag at setup. |
+| 9 | `wrist-deviation-lift-offs` | R hand | L forearm | 27.22 | 0.35 | The moving hand runs into the opposite forearm used as a stop. |
+| 17 | `sleeper-shoulder-ir-pails-rails` | R hand | L forearm | 21.34 | 8 | The hands stay linked as the guiding forearm rotates over the wrist. |
+| 20 | `wrist-flexion-pails-rails` | L forearm | R hand | 18.83 | 0.5 | The guiding wrist crosses the knuckles while the hands stay linked. |
+| 21 | `wrist-extension-passive-range-hold` | L hand | R hand | 18.43 | 7 | The supporting hand overlaps the wrist-extension hold on return. |
+| 22 | `forearm-pronation-pails-rails` | L hand | R hand | 18.27 | 1.5 | The touch pin crowds the hands as the palm turns down. |
+| 24 | `single-knee-to-chest` | L hand | R forearm | 12.53 | 1.25 | Both palms target the same knee and the arms converge. |
+| 25 | `forearm-supination-pails-rails` | L hand | R hand | 12.26 | 10 | The touch pin crowds the hands as the palm turns up. |
+
+#### Bent arm beside the trunk
+
+| Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
+| ---: | --- | --- | --- | ---: | ---: | --- |
+| 6 | `suspension-single-arm-lat-pull` | L forearm | trunk | 32.10 | 1.52 | The free arm folds against the ribs as the working arm pulls. |
+| 7 | `one-arm-kettlebell-swing` | R forearm | trunk | 29.61 | 1.8 | The loaded arm comes tight to the trunk at the backswing. |
+| 10 | `banded-horizontal-abduction-rails` | R forearm | trunk | 25.43 | 5.5 | The free elbow draws inward as the other hand tensions the band. |
+| 11 | `split-stance-lateral-band-row` | R forearm | trunk | 25.43 | 0 | The free elbow rests against the waist at the start of the row. |
+| 12 | `standing-banded-shoulder-distraction` | R forearm | trunk | 25.43 | 5.5 | The same bent free arm meets the waist during the band setup. |
+| 15 | `bench-braced-side-bend` | L forearm | trunk | 23.39 | 1.52 | Bench support keeps the forearm in the path of the bending trunk. |
+| 16 | `inferior-shoulder-self-mobilization` | R forearm | trunk | 21.74 | 3 | The guiding arm draws the band down close to the side. |
+| 18 | `behind-back-shoulder-ir-lift-off` | R forearm | trunk | 19.36 | 5 | The forearm meets the back as the hand returns. |
+
+### Sensitivity to the armpit exclusion
+
+With `--distal-trunk`, the scanner also tests upper-arm vertices assigned to the twist bone against the trunk. The following **40** clips have a new maximum above 10 mm on that pair. Nine already appear in the main table, so the wider screen flags **57 distinct clips**. The ranks here are separate. This pass only reports an upper-arm contact if it exceeds the main peak for that clip.
+
+Treat these as lower-confidence measurements. The twist region starts near mid-arm and can still include the axillary fold. In renders of the five highest rows, the bench brace drives the arm into the side well toward the elbow. The other four peaks sit near the armpit and are ambiguous. The clamshell shows the same fold on the **left** as the side-supported hip exercise. This explains why seven of the 15 controls gain 40 to 44 mm peaks in this pass even though the repaired right-side head supports stay clear. Review arm position and skin deformation together before changing those poses.
+
+| Rank | Clip | Upper arm | Depth (mm) | Time (s) | Likely cause |
+| ---: | --- | --- | ---: | ---: | --- |
+| 1 | `bench-braced-side-bend` | L | 53.92 | 1.52 | Bench support brings the upper arm into the bending trunk. |
+| 2 | `pilates-side-kick-front-and-back` | L | 49.33 | 0 | The top arm reaches across the ribs to brace on the floor. |
+| 3 | `shoulder-car` | R | 47.85 | 2.7 | The arm crosses the chest during the circle. |
+| 4 | `side-lying-shoulder-clock` | L | 44.82 | 6.3 | The reaching arm sweeps across the ribs. |
+| 5 | `side-supported-hip-extension-adduction` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
+| 6 | `side-supported-hip-flexion` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
+| 7 | `side-lying-bent-knee-abduction` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
+| 8 | `side-lying-lateral-leg-raise` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
+| 9 | `side-lying-hip-ir-isometric` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
+| 10 | `side-lying-adduction-extension` | L | 43.95 | 1.76 | The top arm reaches forward over the chest. |
+| 11 | `one-arm-kettlebell-swing` | R | 42.85 | 1.8 | The loaded arm returns close to the trunk. |
+| 12 | `pilates-single-straight-leg-stretch` | L | 42.69 | 0 | The arms reach inward to cradle the raised calf. |
+| 13 | `side-lying-hip-internal-rotation` | L | 41.31 | 0 | The top arm reaches forward over the chest. |
+| 14 | `side-lying-sciatic-knee-glide` | L | 40.15 | 0 | The top arm reaches forward over the chest. |
+| 15 | `side-lying-clamshell` | L | 40.15 | 0 | The top arm reaches forward over the chest. |
+| 16 | `single-leg-cross-body-reach` | L | 34.42 | 2 | The reaching arm crosses the body. |
+| 17 | `brush-knee` | R | 33.89 | 7.56 | The sweeping arm passes close to the turning trunk. |
+| 18 | `suspension-single-arm-lat-pull` | L | 33.66 | 1.52 | The free upper arm presses inward during the pull. |
+| 19 | `bench-thoracic-rotation-pails-rails` | L | 32.71 | 4.41 | The trunk rotates against the braced arm. |
+| 20 | `quadruped-knee-to-elbow` | R | 32.47 | 2 | The elbow folds inward during the tuck. |
+| 21 | `inferior-shoulder-self-mobilization` | R | 31.85 | 3 | The band draw brings the elbow against the side. |
+| 22 | `wrist-deviation-lift-offs` | L | 29.12 | 6.65 | The stop hand reaches across to the moving wrist. |
+| 23 | `supported-hinge-rotation-reach` | L | 28.96 | 1.71 | The trunk turns under the reaching arm. |
+| 24 | `boxing-jab` | R | 26.64 | 0.738 | The rear arm stays tucked during the jab. |
+| 25 | `standing-stick-thoracic-opener` | L | 26.61 | 3.8 | The fixed grip draws the arm across the ribs. |
+| 26 | `wrist-extension-passive-range-hold` | L | 24.55 | 2.8 | The guiding arm reaches inward to set the wrist. |
+| 27 | `club-eccentric-pronation` | L | 22.78 | 0 | The elbow stays tucked during the club rotation. |
+| 28 | `neutral-cervical-rotation-isometric` | R | 21.54 | 1.625 | The elbow turns inward as the hand braces the cheek. |
+| 29 | `part-the-wild-horses-mane` | L | 21.28 | 1.08 | The arms round inward before separating. |
+| 30 | `supine-cross-body-reach` | R | 20.00 | 2 | The right arm reaches across the rotating chest. |
+| 31 | `single-leg-diagonal-arm-sweep` | L | 19.58 | 5 | The arm sweeps across the waist. |
+| 32 | `boxing-lead-foot-pivot` | R | 17.13 | 1.2 | The rear elbow stays tucked in guard. |
+| 33 | `boxing-step-and-drag` | R | 17.13 | 2.04 | The rear elbow stays tucked in guard. |
+| 34 | `boxing-rear-cross` | R | 17.13 | 0 | The rear elbow starts tucked in guard. |
+| 35 | `forearm-supination-pails-rails` | L | 16.58 | 2 | The supporting arm crosses inward to cradle the hand. |
+| 36 | `single-indian-club-mill` | R | 16.51 | 3.6 | The elbow comes inward during the mill. |
+| 37 | `knees-up-cross-crunch` | L | 14.06 | 1.15 | The diagonal curl brings the arm across the trunk. |
+| 38 | `prone-ball-shoulder-car` | R | 12.17 | 11.6835 | The shoulder circle brings the arm close to the ribs. |
+| 39 | `adductor-twist-squat` | R | 11.70 | 4.65 | The turning trunk meets the tucked arm. |
+| 40 | `banded-twist-squat` | R | 11.70 | 4.65 | The turning trunk meets the tucked arm. |
