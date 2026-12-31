@@ -21,6 +21,9 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Barbell Back Squat, Bench Sit to Stand | No | No | Yes | No | No | Upper back under the bar, thighs on the bench. The other two enter the support or, under the bar, leave it |
 | Split Squat, Reverse Lunge, Forward Step Up, Lateral Step Up | Yes | Yes | Yes | No | No | Thighs and hips on each side as one leg takes the load |
 | Barbell Romanian Deadlift, Dumbbell Stiff-Leg Deadlift, Farmer’s Walk | Yes | Yes | Yes | No | No | Hips and thighs beside the bar or dumbbells |
+| Kickstand Hip Hinges | Yes | Yes | Yes | No | No | Both hands on the hips through the hinge |
+| Side Lying Clamshell, Side-Lying Lateral Leg Raise, Side-Lying Bent-Knee Hip Abduction, Side-Lying Hip Internal Rotation, Side-Lying Sciatic Knee Glide | Yes | Yes | Yes | No | No | Top hand on the hip as the leg moves |
+| Side-Lying Adduction into Extension, Side-Lying Hip Capsular Rotation | Yes | Yes | No | No | No | Top hand on the hip. Softer torso enters the head block in the first and the thumb sinks in the second |
 | Hip CAR, Standing Calf Raise | Yes | Yes | Yes | No | No | Lifted thigh and hip, or calf outline |
 
 A movement offers only the builds that passed on it, so **Figure build** can list one, all three or only **Original**.
@@ -29,7 +32,7 @@ A movement offers only the builds that passed on it, so **Figure build** can lis
 
 ## What changes
 
-Every build keeps the original skeleton, skin weights, shape corrections and UV coordinates. Hands, feet, height, reach and joint paths stay unchanged. A build illustrates a different outline. It does not simulate different limb lengths, segment mass, strength, age or movement capacity.
+Every build keeps the original skeleton, skin weights, shape corrections and UV coordinates. Hands, feet, height, reach and joint paths stay unchanged, except that [a hand resting on the body](#hands-resting-on-the-body) moves with the skin below it. A build illustrates a different outline. It does not simulate different limb lengths, segment mass, strength, age or movement capacity.
 
 ### Whole-body builds
 
@@ -42,7 +45,7 @@ Each whole-body build comes from the same CC0 MPFB source as the original figure
 Two steps keep a build on the shared skeleton.
 
 1. **Fit to the joints.** A source shape can also move where its knees, elbows and shoulders sit. Left alone, Female frame had the knee surface 45 mm from the knee joint, and Softer torso was up to 59 mm off the skeleton. The script measures how far the surface around each joint drifted and removes that along the limb and trunk. It also holds each level of a limb at its own height. Hip and shoulder width stay with the shape. After fitting, the surface sits within 2 mm of every joint.
-2. **Keep the hands and feet.** Vertices on the hand, finger, foot and toe bones do not move. The change eases in over 80 mm of forearm and shin. Grips, fingertips, palms and soles are therefore identical to Original at every instant.
+2. **Keep the hands and feet.** Vertices on the hand, finger, foot and toe bones do not move. The change eases in over 80 mm of forearm and shin. Grips, fingertips, palms and soles are therefore identical to Original at every instant, apart from a hand resting on the body.
 
 The viewer loads a whole-body build the first time it is chosen, about 140 KB each. It refuses a build whose vertex count or UV layout differs from the loaded figure.
 
@@ -54,13 +57,27 @@ Shading, clothing edges and joint bands keep their usual place. Guides, framing 
 
 The alternative was to trim each build where it bears on the floor. One trimmed shape has to serve the whole clip, so clearing the floor in Floor Get-Up took up to 20 mm off Female frame's shape while standing too.
 
+### Hands resting on the body
+
+A hand on the hip is posed for Original's skin. Under a build with a fuller hip it would sink in. The viewer carries the whole hand with the skin below it instead. The wrist moves and tilts with the surface, and the elbow and shoulder turn to reach it. Finger joints and bone lengths do not change, so the hand keeps its shape. Original and hands clear of the body are untouched.
+
+![Close views of a hand on the hip on Original and each whole-body build, before and after](figure-builds-resting-hands.jpg)
+
+- **Finding the contact.** A hand within 30 mm of Original's skin is resting on it, and the change eases in from there. Clips cannot say so themselves. The published manifest leaves out `self_pins`, and the side-lying clips rest the hand with joint angles and have no pin. Measuring the skin needs no new data, so it works with assets already published.
+- **When a build is chosen.** The viewer samples the clip six times a second, up to 90 intervals. At each sample it finds the small move and tilt that give about 150 points on each hand the same height above the build that they have above Original.
+- **While it plays.** Each resting hand needs one interpolation and one two-joint arm solve per frame. No vertices are read. Original, and a movement with no resting hand, add none of this.
+
+Moving only the skin of the hand and forearm would stretch the forearm, and everything that reads the wrist joint would disagree with the picture. Baking a clip for each build would add three clips to every movement.
+
+Among listed movements the wrist moves by up to 23 mm.
+
 ### Waist and legs
 
 The viewer widens the rest mesh around the waist or the middle of the thighs and calves. Each change tapers smoothly to zero before the adjoining joints.
 
 ## Coverage
 
-`node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body. It also fails if more than 25 mm is pressed flat, since nothing deeper has been reviewed by eye, or if the rendered depth below the floor differs from the measured one by more than 1 mm. Hand depth is read within 30 mm of the surface. A hand that Original already holds about that deep, as in some hands-on-hips poses, cannot be compared, so the check fails that movement too.
+`node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body. It fails if a resting hand is carried more than 30 mm or its change moves faster than 60 mm/s, since it would then slide over the skin. It also fails if more than 25 mm is pressed flat, since nothing deeper has been reviewed by eye, or if the rendered depth below the floor differs from the measured one by more than 1 mm. Hand depth is read within 30 mm of the surface. A hand that Original already holds about that deep, as in some hands-on-hips poses, cannot be compared, so the check fails that movement too.
 
 | Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Equipment gap, mm | Nearest hand to body, mm | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -168,8 +185,30 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `standing-calf-raise` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 234.5 | Pass |
 | `standing-calf-raise` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 252.5 | Pass |
 | `standing-calf-raise` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 242.7 | Pass |
+| `kickstand-hip-hinge` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.3 | Pass |
+| `kickstand-hip-hinge` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.6 | Pass |
+| `kickstand-hip-hinge` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.9 | Pass |
+| `side-lying-clamshell` | Fuller figure | 0.0 to 0.0 | 11.9, lower right thigh at 0.0 s | 0.0 | 3.9 | 0.0 | 0.6 to 2.0 | Pass |
+| `side-lying-clamshell` | Female frame | 0.0 to 0.0 | 8.9, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 0.6 to 2.0 | Pass |
+| `side-lying-clamshell` | Softer torso | 0.0 to 0.0 | 0.8 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 0.6 to 2.6 | Pass |
+| `side-lying-lateral-leg-raise` | Fuller figure | 0.0 to 0.0 | 10.5, right upper arm at 0.0 s | 0.0 | 3.9 | 0.0 | 0.3 to 0.9 | Pass |
+| `side-lying-lateral-leg-raise` | Female frame | 0.0 to 0.0 | 7.7, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 0.3 to 1.0 | Pass |
+| `side-lying-lateral-leg-raise` | Softer torso | 0.0 to 0.0 | 0.6 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 0.3 to 1.0 | Pass |
+| `side-lying-bent-knee-abduction` | Fuller figure | 0.0 to 0.0 | 13.1, lower right thigh at 0.0 s | 0.0 | 3.9 | 0.0 | 1.0 to 1.0 | Pass |
+| `side-lying-bent-knee-abduction` | Female frame | 0.0 to 0.0 | 6.3, right shin at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 1.0 to 0.9 | Pass |
+| `side-lying-bent-knee-abduction` | Softer torso | 0.0 to 0.0 | 2.1, right thigh at 0.0 s | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 1.0 to 1.7 | Pass |
+| `side-lying-adduction-extension` | Fuller figure | 0.0 to 0.0 | 11.6, lower right thigh at 4.0 s | 0.0 | 4.0 | 0.1 | 3.3 to 2.2 | Pass |
+| `side-lying-adduction-extension` | Female frame | 0.0 to 0.0 | 7.1, right shin at 3.4 s | 9.5, right upper arm at 4.0 s | 4.4 | 0.2 | 3.3 to 1.1 | Pass |
+| `side-lying-hip-internal-rotation` | Fuller figure | 0.0 to 0.0 | 10.5, right upper arm at 0.0 s | 0.0 | 3.9 | 0.0 | 3.0 to 2.5 | Pass |
+| `side-lying-hip-internal-rotation` | Female frame | 0.0 to 0.0 | 7.0, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 3.0 to 0.2 | Pass |
+| `side-lying-hip-internal-rotation` | Softer torso | 0.0 to 0.0 | 0.0 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 3.0 to 1.5 | Pass |
+| `side-lying-hip-capsular-car` | Fuller figure | 0.0 to 0.0 | 10.5, right upper arm at 0.0 s | 0.0 | 3.9 | 0.0 | 0.9 to 1.2 | Pass |
+| `side-lying-hip-capsular-car` | Female frame | 0.0 to 0.0 | 7.6, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 0.9 to 0.8 | Pass |
+| `side-lying-sciatic-knee-glide` | Fuller figure | 0.0 to 0.0 | 10.5, right upper arm at 0.0 s | 0.0 | 3.9 | 0.0 | 3.8 to 2.9 | Pass |
+| `side-lying-sciatic-knee-glide` | Female frame | 0.0 to 0.0 | 7.7, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 3.8 to 1.8 | Pass |
+| `side-lying-sciatic-knee-glide` | Softer torso | 0.0 to 0.0 | 0.0 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 3.8 to 3.3 | Pass |
 
-Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. No hand entered the body in any row. "Pressed flat" is the most added surface the floor holds up at any instant. "Lifted off floor" is the largest gap where Original rests and a slimmer build does not. The check reports it without a limit.
+Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. Hands that rest on the body are listed under **Hand depth**. No other hand entered the body. "Pressed flat" is the most added surface the floor holds up at any instant. "Lifted off floor" is the largest gap where Original rests and a slimmer build does not. The check reports it without a limit.
 
 **Equipment gap** shows the largest increase in clearance over the rep. At each sample, the check finds each body region's nearest skin vertex to each visible equipment mesh. If Original is less than 5 mm from the mesh, it subtracts Original's distance from the build's distance at that instant. The nearest vertex can change within the region. A hand still gripping the bar cannot hide a gap at the upper back.
 
@@ -177,17 +216,44 @@ The check fails if the added gap exceeds 10 mm. The largest increase among liste
 
 **Hand depth.** The check reads hand depth within 30 mm of the surface, along the normal of the nearest skin vertex. Where the skin is coarse or folds, such as a bent hip, that reads deeper than the hand really sits. In `seated-shin-grab-stretch` it reads 13 to 14 mm on Original, while the distance to the skin triangles is at most 4 mm. In `kickstand-hip-hinge` it reads about 5 mm and the triangles give at most 2 mm. Compare a build with Original rather than reading the depth alone.
 
+Depth of the resting hand, with the hand left where Original has it and then carried with the build:
+
+| Movement | Build | Original, mm | Build, hand left in place, mm | Build, hand carried, mm | Wrist moves, mm |
+| --- | --- | --- | --- | --- | --- |
+| `kickstand-hip-hinge` | Fuller figure | 4.5 | 11.3 | 4.4 | 9.2 |
+| `kickstand-hip-hinge` | Female frame | 5.4 | 26.8 | 4.4 | 19.1 |
+| `kickstand-hip-hinge` | Softer torso | 4.7 | 18.5 | 5.0 | 14.7 |
+| `side-lying-clamshell` | Fuller figure | 3.2 | 14.5 | 4.9 | 8.3 |
+| `side-lying-clamshell` | Female frame | 5.4 | 14.5 | 2.9 | 23.2 |
+| `side-lying-clamshell` | Softer torso | 3.5 | 20.8 | 8.0 | 22.1 |
+| `side-lying-lateral-leg-raise` | Fuller figure | 5.5 | 14.0 | 6.0 | 9.1 |
+| `side-lying-lateral-leg-raise` | Female frame | 6.0 | 23.2 | 5.8 | 21.1 |
+| `side-lying-lateral-leg-raise` | Softer torso | 6.0 | 21.9 | 5.9 | 16.6 |
+| `side-lying-bent-knee-abduction` | Fuller figure | 4.4 | 20.9 | 5.3 | 14.9 |
+| `side-lying-bent-knee-abduction` | Female frame | 6.4 | 16.9 | 6.0 | 20.6 |
+| `side-lying-bent-knee-abduction` | Softer torso | 5.8 | 17.9 | 4.9 | 16.1 |
+| `side-lying-adduction-extension` | Fuller figure | 3.6 | 13.2 | 5.0 | 7.9 |
+| `side-lying-adduction-extension` | Female frame | 5.3 | 14.5 | 4.8 | 21.2 |
+| `side-lying-hip-internal-rotation` | Fuller figure | 4.0 | 13.2 | 4.8 | 9.5 |
+| `side-lying-hip-internal-rotation` | Female frame | 4.5 | 15.1 | 4.0 | 20.6 |
+| `side-lying-hip-internal-rotation` | Softer torso | 4.1 | 20.7 | 7.6 | 17.6 |
+| `side-lying-hip-capsular-car` | Fuller figure | 4.7 | 13.8 | 5.7 | 10.8 |
+| `side-lying-hip-capsular-car` | Female frame | 6.3 | 25.1 | 5.8 | 22.6 |
+| `side-lying-sciatic-knee-glide` | Fuller figure | 4.9 | 14.2 | 5.7 | 8.9 |
+| `side-lying-sciatic-knee-glide` | Female frame | 4.0 | 14.5 | 4.1 | 18.4 |
+| `side-lying-sciatic-knee-glide` | Softer torso | 4.7 | 21.0 | 7.7 | 16.7 |
+
 ### Checked and not offered
 
 "Fails" means the contact check reports it. The rest pass the check. They were rendered against Original at the same locked cameras and left out because the renders or a direct measurement showed the contact was wrong.
 
 | Movement | Build | Reason |
 | --- | --- | --- |
-| `seated-shin-grab-stretch` | Female frame | Fails: the left hand goes 9.9 mm deeper into the hip |
-| `seated-shin-grab-stretch` | Fuller figure, Softer torso | Pass, with the left hand 3.0 and 4.1 mm deeper. Left out until the whole clip is reviewed on both |
-| `kickstand-hip-hinge` | All three | Fails: the hands rest on Original's hips and go 6.8, 21.4 and 13.8 mm deeper. The fingertips disappear on Female frame |
-| `side-lying-clamshell` | All three | Fails: the top hand rests on Original's hip and goes 11.3, 9.1 and 17.3 mm deeper |
-| `wall-reach-hip-hinge` | All three | Fails: hips enter the wall by 7.9, 15.5 and 6.7 mm. The hands also rest on the hips |
+| `seated-shin-grab-stretch` | All three | Fails: the left hand slides between the trunk and the thigh as the figure turns. Following the skin there carries it 28.8, 45.7 and 57.5 mm, at 97 to 229 mm/s |
+| `side-lying-hip-capsular-car` | Softer torso | Fails: the thumb goes 5.1 mm deeper into the crease of the hip |
+| `side-lying-adduction-extension` | Softer torso | Fails: the head enters the block by 6.5 mm |
+| `side-lying-hip-ir-isometric` | All three | Fails: the lower thigh enters the yoga block by 11.8, 25.4 and 10.9 mm |
+| `wall-reach-hip-hinge` | All three | Fails: hips enter the wall by 7.9, 15.5 and 6.7 mm. The hands on the hips pass |
 | `hip-thrust` | Fuller figure, Softer torso | Fails: upper back enters the bench by 7.5 and 24.5 mm |
 | `hip-thrust` | Female frame | Fails. The upper back stays at least 10.5 mm above the bench. The largest increase over Original is 14.2 mm at 2.56 s |
 | `barbell-back-squat` | Fuller figure | Fails: upper back enters the bar by 7.7 mm |
@@ -202,7 +268,7 @@ A neighbouring region can still support a bar when one region moves away. For ex
 
 - **Slimmer regions.** Female frame's upper back sits up to 9.4 mm above the floor when lying in Floor Get-Up, and its knees up to 7.1 mm above it in Bird Dog and Cat-Cow. Closing those gaps, and the larger ones that keep a build unlisted, needs the pose solved again for the build.
 - **Benches and other supports.** Only the floor presses a build flat. A build that enters a bench, bar or wall by more than 5 mm still fails the check. This limits the builds available for Hip Thrust, Bench Sit to Stand and Barbell Back Squat.
-- **Hands resting on the body.** Hands follow Original's surface. Where they rest on the hips or legs, a larger build covers the fingers. Those clips need the hand solved again for the build.
+- **Hands in a fold.** A hand is carried as one piece. Where it sits deep between two parts of the body, as in Seated Shin Grab, the whole arm needs to be solved again for the build.
 - **Equipment contact.** The check measures separation but cannot tell which regions carry load. Review the reported region and time to see whether the build has lost support or shifted contact to a nearby region.
 - **Other movements.** To check another movement, run the script with its ID. `node scripts/check_figure_builds.mjs bulgarian-split-squat`.
 - **Body against body.** The check covers hands. Thigh against trunk and upper arm against chest were reviewed by eye, not measured.

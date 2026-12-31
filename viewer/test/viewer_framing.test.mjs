@@ -2437,6 +2437,85 @@ test("a whole-body build lies flat on the floor where Original rests on it", {
   }
 });
 
+test("a hand resting on the body moves with a whole-body build and returns exactly", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const joints = viewer => {
+    viewer.currentRoot.updateMatrixWorld(true);
+    const { bones } = viewer.currentRoot.getObjectByName("AnatomyFigure").skeleton;
+    return new Map(bones.map(bone => [bone.name, { turn: bone.quaternion.toArray(), at: bone.getWorldPosition(new THREE.Vector3()) }]));
+  };
+  const select = async (viewer, build) => {
+    const { position } = viewer.currentRoot.getObjectByName("AnatomyFigure").geometry.attributes;
+    const { version } = position;
+    assert.ok(viewer.setFigureBuild(build));
+    for (let i = 0; i < 400 && position.version === version; i++) await new Promise(resolve => setTimeout(resolve, 5));
+    assert.notEqual(position.version, version);
+  };
+  const viewer = await loadEquipmentMotion("kickstand-hip-hinge");
+  const body = viewer.currentRoot.getObjectByName("AnatomyFigure");
+  const { skinIndex, skinWeight } = body.geometry.attributes;
+  const led = pattern => Array.from({ length: skinIndex.count }, (_, i) => i).filter(i => {
+    const lead = [0, 1, 2, 3].reduce((best, k) => skinWeight.getComponent(i, k) > skinWeight.getComponent(i, best) ? k : best);
+    return pattern.test(body.skeleton.bones[skinIndex.getComponent(i, lead)].name);
+  });
+  const fingers = led(/^(index|middle|ring)_0[23]_L$/), skin = led(/^(pelvis|spine|thigh)/);
+  // Height of each finger vertex along the normal of the nearest hip skin, whichever skin it has.
+  const heights = () => {
+    const { normal } = body.geometry.attributes;
+    const read = i => body.getVertexPosition(i, new THREE.Vector3()).applyMatrix4(body.matrixWorld);
+    const hip = skin.map(read);
+    return fingers.map(read).map(p => {
+      const near = hip.reduce((best, q, k) => p.distanceTo(q) < p.distanceTo(hip[best]) ? k : best, 0);
+      const base = new THREE.Vector3().fromBufferAttribute(body.geometry.attributes.position, skin[near]);
+      const tip = base.clone().addScaledVector(new THREE.Vector3().fromBufferAttribute(normal, skin[near]), 0.001);
+      const out = body.applyBoneTransform(skin[near], tip).sub(body.applyBoneTransform(skin[near], base)).transformDirection(body.matrixWorld);
+      return p.sub(hip[near]).dot(out);
+    });
+  };
+  const summary = () => {
+    const all = heights();
+    return { deepest: Math.min(...all), mean: all.reduce((a, b) => a + b) / all.length };
+  };
+  viewer.seek(1.9);
+  const before = joints(viewer), rest = summary();
+  await select(viewer, "female");
+  assert.equal(viewer.getCurrentPlaybackTime(), 1.9);
+  const after = joints(viewer);
+  // Left where Original has them, the fingers sit about 20 mm deeper.
+  const now = summary();
+  assert.ok(now.deepest > rest.deepest - 0.003, `fingers sink from ${rest.deepest} to ${now.deepest}`);
+  assert.ok(Math.abs(now.mean - rest.mean) < 0.005, `fingers move from ${rest.mean} to ${now.mean} off the hip`);
+  for (const side of ["L", "R"]) {
+    const moved = after.get("hand_" + side).at.distanceTo(before.get("hand_" + side).at);
+    assert.ok(moved > 0.01 && moved < 0.03, `hand ${side} moved ${moved}`);
+    // The arm bends to follow. No bone stretches.
+    for (const [a, b] of [["upper_arm", "forearm"], ["forearm", "hand"]]) {
+      const length = pose => pose.get(`${a}_${side}`).at.distanceTo(pose.get(`${b}_${side}`).at);
+      assert.ok(Math.abs(length(after) - length(before)) < 1e-6);
+    }
+  }
+  // Only those three joints of each arm turn, and never by much.
+  for (const [name, { turn }] of before) {
+    const now = after.get(name).turn;
+    if (!/^(upper_arm|forearm|hand)_[LR]$/.test(name)) assert.deepEqual(now, turn, name);
+    else assert.ok(new THREE.Quaternion(...now).angleTo(new THREE.Quaternion(...turn)) < 0.15, name);
+  }
+  // Seeking the same moment again does not add the change twice.
+  viewer.seek(1.9);
+  viewer.seek(1.9);
+  assert.deepEqual(joints(viewer), after);
+  assert.ok(viewer.setFigureBuild("original"));
+  assert.deepEqual(joints(viewer), before);
+
+  // A hand clear of the body stays where the movement puts it.
+  const squat = await loadEquipmentMotion("bodyweight-squat");
+  squat.seek(1.2);
+  const free = joints(squat);
+  await select(squat, "female");
+  assert.deepEqual(joints(squat), free);
+});
+
 test("both gaze views keep the marker clear and the pupils readable after a workspace resize", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {
