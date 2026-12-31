@@ -33,8 +33,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set tension",
-      "cue": "Stand side-on to the anchor and take up the slack.",
+      "label": "Turn right",
+      "cue": "Rotate away from the left anchor.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -63,8 +63,8 @@
     },
     {
       "t": 1.7,
-      "label": "Turn away",
-      "cue": "Rotate the chest right with the arm long.",
+      "label": "Stay turned",
+      "cue": "Breathe. Keep the left arm long.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -95,8 +95,8 @@
     },
     {
       "t": 3.7,
-      "label": "Stay long",
-      "cue": "Let the band draw the hand away as you breathe.",
+      "label": "Turn back",
+      "cue": "Ease your chest back to center.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {
@@ -128,8 +128,8 @@
     },
     {
       "t": 5.5,
-      "label": "Reset",
-      "cue": "Release the effort and turn back toward center.",
+      "label": "Turn right",
+      "cue": "Rotate away from the left anchor.",
       "easing": "smooth",
       "pelvis_offset_m": [0, 0, -0.034],
       "dofs": {

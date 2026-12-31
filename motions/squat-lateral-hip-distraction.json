@@ -61,8 +61,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Take up slack",
-      "cue": "Shift a little to the right until the band pulls gently to the left.",
+      "label": "Shift right",
+      "cue": "Move gently against the leftward pull.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -99,7 +99,7 @@
     {
       "t": 1.5,
       "label": "Squat",
-      "cue": "Bend both knees and sit back with the heels down.",
+      "cue": "Sit back with both heels down.",
       "easing": "smooth",
       "pelvis_offset_m": [
         -0.042,
@@ -177,8 +177,8 @@
     },
     {
       "t": 4.5,
-      "label": "Return",
-      "cue": "Press through both feet and straighten the legs together.",
+      "label": "Rise",
+      "cue": "Press through both feet to rise.",
       "easing": "smooth",
       "pelvis_offset_m": [
         -0.042,
@@ -220,7 +220,7 @@
     {
       "t": 6.5,
       "label": "Release",
-      "cue": "Ease left toward the anchor until the pull softens.",
+      "cue": "Ease left toward the anchor.",
       "easing": "smooth",
       "pelvis_offset_m": [
         -0.042,
@@ -256,8 +256,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Check that the cuff sits below the left hip crease.",
+      "label": "Shift right",
+      "cue": "Move gently against the leftward pull.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,

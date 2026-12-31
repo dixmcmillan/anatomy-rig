@@ -58,8 +58,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Roll the right thigh slightly in. Let the knee and toes turn together.",
+      "label": "Roll right thigh in",
+      "cue": "Turn knee and toes together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -98,7 +98,7 @@
     {
       "t": 1.5,
       "label": "Take up slack",
-      "cue": "Slide a little toward your head until the band draws gently toward the anchor.",
+      "cue": "Slide gently toward your head.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -137,7 +137,7 @@
     {
       "t": 3.5,
       "label": "Rest",
-      "cue": "Rest with the thigh turned in and the pull along the leg. Stop for worsening discomfort, numbness or tingling.",
+      "cue": "Stop for worsening discomfort, numbness or tingling.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -181,7 +181,7 @@
     {
       "t": 5.5,
       "label": "Release",
-      "cue": "Slide slowly back toward the anchor until the pull eases.",
+      "cue": "Slide slowly back toward the anchor.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -225,7 +225,7 @@
     {
       "t": 7,
       "label": "Return",
-      "cue": "Roll the whole leg back to neutral.",
+      "cue": "Roll back to neutral.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -263,8 +263,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Roll the right thigh slightly in. Let the knee and toes turn together.",
+      "label": "Roll right thigh in",
+      "cue": "Turn knee and toes together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

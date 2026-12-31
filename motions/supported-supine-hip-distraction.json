@@ -63,7 +63,7 @@
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Bend the left knee and plant the foot. Keep the right heel down.",
+      "cue": "Left foot flat, right heel down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -100,8 +100,8 @@
     },
     {
       "t": 1.5,
-      "label": "Take up slack",
-      "cue": "Press lightly through the left foot to slide toward your head until the pull is gentle.",
+      "label": "Slide toward your head",
+      "cue": "Press lightly through your left foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -139,7 +139,7 @@
     {
       "t": 3.5,
       "label": "Rest",
-      "cue": "Keep the left sole still. Let the band draw the right leg lengthwise. Stop for worsening discomfort, numbness or tingling.",
+      "cue": "Stop for worsening discomfort, numbness or tingling.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -177,7 +177,7 @@
     {
       "t": 5.5,
       "label": "Release",
-      "cue": "Slide slowly back toward the anchor until the pull eases.",
+      "cue": "Slide slowly back toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -214,8 +214,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Bend the left knee and plant the foot. Keep the right heel down.",
+      "label": "Set up",
+      "cue": "Left foot flat, right heel down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

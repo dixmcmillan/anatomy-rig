@@ -60,8 +60,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Rest the left knee down. Set the band low across the right ankle.",
+      "label": "Right ankle",
+      "cue": "Fit the band low.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -93,7 +93,7 @@
     {
       "t": 1,
       "label": "Rock forward",
-      "cue": "Shift forward over the right foot. Keep the knee in line with the toes.",
+      "cue": "Guide the right knee over the toes.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -125,7 +125,7 @@
     {
       "t": 2.75,
       "label": "Pause",
-      "cue": "Keep the heel down as the band draws the ankle back.",
+      "cue": "Heel down. The band pulls back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -157,7 +157,7 @@
     {
       "t": 4.25,
       "label": "Rock back",
-      "cue": "Ease the knee back over the heel without lifting the toes.",
+      "cue": "Keep toes down. Slacken before stepping out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -188,8 +188,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Shift toward the anchor to slacken the band before stepping out.",
+      "label": "Right ankle",
+      "cue": "Fit the band low.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,

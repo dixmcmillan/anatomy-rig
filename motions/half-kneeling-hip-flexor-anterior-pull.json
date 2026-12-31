@@ -62,7 +62,7 @@
     {
       "t": 0,
       "label": "Take up slack",
-      "cue": "Move the hips back a little until the band pulls forward on the rear thigh.",
+      "cue": "Shift back against the forward pull.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -89,8 +89,8 @@
     },
     {
       "t": 1.5,
-      "label": "Shift forward",
-      "cue": "Keep the right knee down and glide the pelvis forward. Keep ribs over hips.",
+      "label": "Glide forward",
+      "cue": "Stay tall with your right knee down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -118,7 +118,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Stay tall without arching the back. Stop for pinching or discomfort.",
+      "cue": "Stop for pinching or discomfort.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -146,7 +146,7 @@
     {
       "t": 4.5,
       "label": "Return",
-      "cue": "Ease the hips back over the right knee with the front heel down.",
+      "cue": "Ease your hips back, left heel down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -174,7 +174,7 @@
     {
       "t": 6.5,
       "label": "Release",
-      "cue": "Move slightly toward the anchor to ease the pull.",
+      "cue": "Glide forward toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
@@ -202,7 +202,7 @@
     {
       "t": 8,
       "label": "Take up slack",
-      "cue": "Move the hips back a little until the band pulls forward on the rear thigh.",
+      "cue": "Shift back against the forward pull.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,

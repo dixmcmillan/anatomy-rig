@@ -114,7 +114,7 @@
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Hold both supports. Keep the left sole flat on the step and the right foot clear.",
+      "cue": "Hold both supports. Left foot flat.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,
@@ -150,7 +150,7 @@
     {
       "t": 1.5,
       "label": "Lower",
-      "cue": "Let the right knee straighten gently. Keep the pelvis level.",
+      "cue": "Let the right knee straighten gently.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,
@@ -186,7 +186,7 @@
     {
       "t": 3.5,
       "label": "Hang",
-      "cue": "Let the weight pull down on the relaxed leg. Stop for worsening discomfort, numbness or tingling.",
+      "cue": "Stop for worsening discomfort, numbness or tingling.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,
@@ -221,8 +221,8 @@
     },
     {
       "t": 5.5,
-      "label": "Release",
-      "cue": "Keep both grips. Bend the right knee to lift the weight under control.",
+      "label": "Lift",
+      "cue": "Keep both grips. Bend the right knee under control.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,
@@ -257,8 +257,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Hold both supports. Keep the left sole flat on the step and the right foot clear.",
+      "label": "Set up",
+      "cue": "Hold both supports. Left foot flat.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,
