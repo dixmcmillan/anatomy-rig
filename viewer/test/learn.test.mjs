@@ -142,6 +142,15 @@ test("pull-up lessons restore the original loop on Escape and keep the visible p
   await page.locator("#learn-steps button").nth(1).click();
   await notice.click();
   await guide.click();
+  await page.locator("#learn-lat summary").press("Enter");
+  const help = page.locator(".lat-help");
+  assert.ok(await page.locator("#close-guides").isHidden());
+  assert.ok(await help.isVisible());
+  assert.match(await help.innerText(), /Hide guide.*What to notice.*Motion guides/);
+  await guide.press("Enter");
+  assert.ok(await page.locator("#close-guides").isVisible());
+  assert.doesNotMatch(await help.innerText(), /Hide guide/);
+  await guide.press("Enter");
   await page.waitForFunction(() => document.querySelector("#learn-replay").textContent === "Replay");
   const share = () => page.evaluate(() => {
     document.querySelector("#btn-copy-link").click();
@@ -161,6 +170,7 @@ test("pull-up lessons restore the original loop on Escape and keep the visible p
 
 test("the lat close-up switches sides, yields to the step guide and returns to the saved pose", needsPlayback, async t => {
   const { page, url } = await lessonPage(t);
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(url + "?motion=pull-up&t=2.3&view=front");
   const time = page.locator("#scrubber");
   await page.waitForFunction(() => document.querySelector("#scrubber").value === "2.3");
@@ -177,6 +187,13 @@ test("the lat close-up switches sides, yields to the step guide and returns to t
   await right.press("Space");
   await lat.locator('[aria-pressed="true"]').waitFor();
   assert.equal(await right.getAttribute("aria-pressed"), "true");
+  const header = await page.locator(".learn-head").boundingBox();
+  assert.ok((await page.locator("#learn-heading").boundingBox()).y >= header.y + header.height);
+  const replay = await lat.getByRole("button", { name: /Replay step/ }).boundingBox();
+  assert.ok(replay.y + replay.height <= (await page.locator(".learn-controls").boundingBox()).y);
+  const link = lat.getByRole("link", { name: "Scapular pull-up at 0.5 s (new tab)" });
+  assert.equal(await link.count(), 1);
+  assert.ok((await link.boundingBox()).height >= 44);
   await left.press("Enter");
   await page.waitForFunction(() => document.querySelector("#learn-lat [aria-pressed=true]")?.textContent === "Left lat");
   assert.equal(await right.getAttribute("aria-pressed"), "false");
