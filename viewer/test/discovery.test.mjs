@@ -23,8 +23,11 @@ const ids = result => result.results.map(row => row.entry.motion.id);
 
 test("movement options distinguish supported builds, teaching text and the shared cutaway", () => {
   const options = id => entries.find(e => e.motion.id === id).features;
-  assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["waist", "legs", "guides", "anatomy", "hip", "knee", "learn", "pair"]));
-  assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["waist", "guides", "anatomy", "learn"]));
+  assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["fuller", "female", "waist", "legs", "guides", "anatomy", "hip", "knee", "learn", "pair"]));
+  assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["fuller", "female", "waist", "guides", "anatomy", "learn"]));
+  // A whole-body build can suit a movement the waist and leg sections were never checked on.
+  assert.deepEqual(new Set(options("bench-supported-kettlebell-row")), new Set(["fuller", "female", "anatomy", "learn"]));
+  assert.ok(!options("floor-get-up").includes("fuller"));
   assert.deepEqual(options("a-skip"), ["anatomy"]);
   assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car", "hip-led-squat"]);
   assert.deepEqual(ids(find("", { feature: "knee" })).sort(), [

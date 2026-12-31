@@ -4,10 +4,13 @@ import { motionGuideFor } from "./motion-guides";
 import type { MotionEntry } from "./registry";
 
 export const buildLabels = {
-  original: "Original", waist: "Fuller waist", legs: "Fuller legs",
+  original: "Original", fuller: "Fuller figure", female: "Female frame",
+  waist: "Fuller waist", legs: "Fuller legs",
 } satisfies Record<FigureBuild, string>;
 
 export const featureLabels = {
+  fuller: buildLabels.fuller,
+  female: buildLabels.female,
   waist: buildLabels.waist,
   legs: buildLabels.legs,
   guides: "Motion guides",

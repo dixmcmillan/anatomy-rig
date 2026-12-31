@@ -1,0 +1,12 @@
+{
+  "bodyweight-squat": ["fuller", "female"],
+  "hip-led-squat": ["fuller", "female"],
+  "kettlebell-goblet-squat": ["fuller", "female"],
+  "overhead-press": ["fuller", "female"],
+  "wall-slide": ["fuller", "female"],
+  "shoulder-car": ["fuller", "female"],
+  "straight-knee-heel-drop-off-a-step": ["fuller", "female"],
+  "bent-knee-heel-drop-off-a-step": ["fuller", "female"],
+  "standing-overhead-shelf-reach": ["fuller", "female"],
+  "bench-supported-kettlebell-row": ["fuller", "female"]
+}
