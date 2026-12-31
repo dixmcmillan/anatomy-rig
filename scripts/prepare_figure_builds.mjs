@@ -8,6 +8,8 @@
 // Usage: node scripts/prepare_figure_builds.mjs [--mpfb-data <dir>] [--work <dir>]
 // Needs Blender, the MPFB2 data named in rig/README.md and a finished
 // `make build-rig` for the original figure.
+// Another machine can round a few values differently, by a few thousandths of
+// a millimetre. Commit only the builds you mean to change.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -199,6 +201,8 @@ for (const file of fs.readdirSync(path.join(ROOT, "rig", "builds")).filter(name 
   };
   fs.writeFileSync(path.join(OUT, id + ".json"), JSON.stringify(build) + "\n");
   const changed = amount.reduce((n, a, i) => n + (a > 0 && Math.hypot(moved[i * 3], moved[i * 3 + 1], moved[i * 3 + 2]) > 1e-5), 0);
-  console.log(`${id}: ${changed} of ${count} vertices move, up to ${(reach * 1000).toFixed(1)} mm. `
+  let farthest = 0;
+  for (let i = 0; i < moved.length; i += 3) farthest = Math.max(farthest, Math.hypot(moved[i], moved[i + 1], moved[i + 2]));
+  console.log(`${id}: ${changed} of ${count} vertices move, up to ${(farthest * 1000).toFixed(1)} mm. `
     + `Joints were up to ${(worst * 1000).toFixed(1)} mm off the skeleton, now ${(left * 1000).toFixed(1)} mm`);
 }

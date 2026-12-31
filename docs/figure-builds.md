@@ -22,7 +22,7 @@ Every build keeps the original skeleton, skin weights, shape corrections and UV 
 
 Each whole-body build comes from the same CC0 MPFB source as the original figure. A [recipe](../rig/builds) lists the source targets, and the [preparation script](../scripts/prepare_figure_builds.mjs) rigs it beside a freshly prepared neutral figure. The build is the difference between the two at each vertex, added to the original surface. Target names identify source geometry only.
 
-- **Fuller figure** mixes the source's heavier and more muscular targets: average muscle at maximum weight (0.55), maximum muscle at maximum weight (0.25) and average muscle at average weight (0.20). The surface moves up to 19 mm.
+- **Fuller figure** mixes the source's heavier and more muscular targets: average muscle at maximum weight (0.55), maximum muscle at maximum weight (0.25) and average muscle at average weight (0.20). The surface moves up to 22 mm.
 - **Female frame** swaps each `-male-` target in the original recipe for its `-female-` counterpart at the same weights and adds the smallest chest target (`mincup`, `maxfirmness`). Shoulders and waist are narrower and the hips wider. The surface moves up to 44 mm.
 
 Two steps keep a build on the shared skeleton.
@@ -95,4 +95,4 @@ An unsupported selection returns `false` and leaves the current figure intact. A
 
 ## Adding a build or movement
 
-Add a recipe to `rig/builds/` and run `node scripts/prepare_figure_builds.mjs`. It needs Blender and the MPFB data described in [the rig notes](../rig/README.md). Then list the movements that pass `scripts/check_figure_builds.mjs` in [`motions.json`](../viewer/src/figure-builds/motions.json), and review hand and foot contacts, equipment fit and clothing through the whole range.
+Add a recipe to `rig/builds/` and run `node scripts/prepare_figure_builds.mjs`. It needs Blender and the MPFB data described in [the rig notes](../rig/README.md). On another machine the existing builds can come out a few thousandths of a millimetre different. Commit only the build you added. Then list the movements that pass `scripts/check_figure_builds.mjs` in [`motions.json`](../viewer/src/figure-builds/motions.json), and review hand and foot contacts, equipment fit and clothing through the whole range.

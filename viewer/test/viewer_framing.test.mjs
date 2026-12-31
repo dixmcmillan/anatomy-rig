@@ -2226,7 +2226,7 @@ test("whole-body builds reshape the figure around the original hands, feet and j
   const settled = async version => {
     for (let i = 0; i < 200 && position.version === version; i++) await new Promise(resolve => setTimeout(resolve, 5));
   };
-  for (const [build, least, most] of [["fuller", 0.015, 0.022], ["female", 0.035, 0.05]]) {
+  for (const [build, least, most] of [["fuller", 0.018, 0.026], ["female", 0.035, 0.05]]) {
     const version = position.version;
     assert.ok(viewer.setFigureBuild(build));
     assert.equal(viewer.getFigureBuild(), build);
