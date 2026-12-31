@@ -34,11 +34,18 @@
       "serratus_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Start on both hands and your right knee. Extend your left leg to the side with the heel down.",
+    "watch_for": [
+      "Your left leg stays long. Your hands and left heel stay in place as your hips come forward over the right knee."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Rock back",
-      "cue": "Keep the left leg long as you send the hips back.",
+      "cue": "Send your hips toward your right heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 88,
@@ -76,7 +83,7 @@
     {
       "t": 2.5,
       "label": "Pause",
-      "cue": "Rest the left heel on the floor and keep both palms planted.",
+      "cue": "Keep both palms down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 87.5,
@@ -117,7 +124,7 @@
     {
       "t": 3.5,
       "label": "Rock forward",
-      "cue": "Bring the hips forward over the right knee without sliding the left heel.",
+      "cue": "Bring your hips back over your right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 87.5,
@@ -158,7 +165,7 @@
     {
       "t": 6,
       "label": "Rock back",
-      "cue": "Keep the left leg long as you send the hips back.",
+      "cue": "Send your hips toward your right heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 88,

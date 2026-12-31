@@ -1,7 +1,7 @@
 {
   "id": "seated-hip-ir-er",
   "name": "Seated Hip Internal and External Rotation",
-  "description": "A seated single-leg drill with the hands braced beside the hips and one foot lifted.",
+  "description": "Sit on a bench with the right foot lifted. Rotate the right thigh to swing the foot inward and outward while the knee stays in place.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -32,11 +32,18 @@
     "secondary": ["gluteus_maximus_R", "abdominals"]
   },
   "duration_s": 5.7,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on a bench with your left foot planted. Lift your bent right leg and keep the knee facing forward.",
+    "watch_for": [
+      "Your right foot swings under the knee and out the other way. It finishes below the knee."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Brace",
-      "cue": "Sit tall and float the right foot while keeping the left foot planted.",
+      "label": "Turn hip out",
+      "cue": "Swing your right foot inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -59,8 +66,8 @@
     },
     {
       "t": 1.6,
-      "label": "Turn out",
-      "cue": "Swing the foot inward with the knee still.",
+      "label": "Turn hip in",
+      "cue": "Swing the foot outward. Keep the knee still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -84,8 +91,8 @@
     },
     {
       "t": 4.3,
-      "label": "Turn in",
-      "cue": "Turn the foot away from the midline.",
+      "label": "Center",
+      "cue": "Center the foot again.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -109,8 +116,8 @@
     },
     {
       "t": 5.7,
-      "label": "Reset",
-      "cue": "Center the leg and keep the pelvis level.",
+      "label": "Turn hip out",
+      "cue": "Swing your right foot inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

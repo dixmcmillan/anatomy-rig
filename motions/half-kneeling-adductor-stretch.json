@@ -1,7 +1,7 @@
 {
   "id": "half-kneeling-adductor-stretch",
   "name": "Half-Kneeling Adductor Stretch",
-  "description": "Turn the front leg out and keep the back knee under the hip. Tuck the pelvis and shift toward the bent knee.",
+  "description": "With the left leg turned out, tuck the pelvis and lower the hips slightly. Hold, then ease back up.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -17,11 +17,18 @@
     "secondary": ["gluteus_medius_R", "abdominals"]
   },
   "duration_s": 5.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start in half kneeling with your right knee back. Plant your left foot wide and turn the left knee and toes out.",
+    "watch_for": [
+      "Your left heel stays down as your hips lower slightly. Your chest stays tall as you come back up."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Turn the front leg out and keep the back knee under the hip.",
+      "label": "Tuck",
+      "cue": "Tuck your pelvis slightly.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -45,8 +52,8 @@
     },
     {
       "t": 1.4,
-      "label": "Shift",
-      "cue": "Tuck the pelvis and shift toward the bent knee.",
+      "label": "Hold",
+      "cue": "Keep your left heel down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83,
@@ -72,8 +79,8 @@
     },
     {
       "t": 3.4,
-      "label": "Hold",
-      "cue": "Keep the chest tall and the front heel grounded.",
+      "label": "Return",
+      "cue": "Ease out of the tuck.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83,
@@ -99,8 +106,8 @@
     },
     {
       "t": 5.2,
-      "label": "Reset",
-      "cue": "Move back over the supporting knee.",
+      "label": "Tuck",
+      "cue": "Tuck your pelvis slightly.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

@@ -31,11 +31,18 @@
     "secondary": ["abdominals"]
   },
   "duration_s": 5.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Start in half kneeling with your right knee back and your left foot wide in front. Face the wall with the ball in both hands.",
+    "watch_for": [
+      "Your elbows open as the ball moves forward. They bend again as you bring the ball back and release the tuck."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Kneel on the right knee with the ball ahead and the left foot wide.",
+      "label": "Press",
+      "cue": "Tuck and press forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,
@@ -60,8 +67,8 @@
     },
     {
       "t": 1.4,
-      "label": "Shift",
-      "cue": "Tuck the pelvis and press the ball forward while shifting onto the front foot.",
+      "label": "Hold",
+      "cue": "Stay tall. Keep the ball steady.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 82,
@@ -88,8 +95,8 @@
     },
     {
       "t": 3.4,
-      "label": "Hold",
-      "cue": "Keep the back hip extended and the ribs stacked.",
+      "label": "Return",
+      "cue": "Draw the ball back and untuck.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 82,
@@ -116,8 +123,8 @@
     },
     {
       "t": 5.2,
-      "label": "Reset",
-      "cue": "Move the hips back over the right knee.",
+      "label": "Press",
+      "cue": "Tuck and press forward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 87,

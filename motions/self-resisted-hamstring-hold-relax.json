@@ -40,11 +40,18 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your shoulders slightly raised and your left heel down. Cup the back of your right thigh with both hands.",
+    "watch_for": [
+      "Your leg stays still when you stop pressing. Your hands support the thigh through the second stretch and the return to a bent knee."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Support",
-      "cue": "Cup the back of the right thigh with both hands. Keep the left heel down.",
+      "cue": "Keep both hands underneath.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -94,7 +101,7 @@
     {
       "t": 1,
       "label": "Lengthen",
-      "cue": "Keep the thigh steady as you straighten the right knee.",
+      "cue": "Straighten your right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -145,8 +152,8 @@
     },
     {
       "t": 2.5,
-      "label": "Hold",
-      "cue": "Press the thigh away into both hands. Match the pressure so the leg stays still.",
+      "label": "Press",
+      "cue": "Press your thigh into both hands without moving it.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -198,7 +205,7 @@
     {
       "t": 5,
       "label": "Release",
-      "cue": "Stop pressing. Support the thigh without moving it.",
+      "cue": "Stop pressing. Stay still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -248,7 +255,7 @@
     {
       "t": 6.25,
       "label": "Soften",
-      "cue": "Let the knee bend while the thigh rests in your hands.",
+      "cue": "Bend the knee slightly.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -297,8 +304,8 @@
     },
     {
       "t": 7.25,
-      "label": "Reposition",
-      "cue": "Straighten the knee again with the thigh in the same place.",
+      "label": "Lengthen again",
+      "cue": "Straighten a little further.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -350,7 +357,7 @@
     {
       "t": 8.75,
       "label": "Pause",
-      "cue": "Keep the leg long and let the hands support the thigh.",
+      "cue": "Keep the leg long.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -400,7 +407,7 @@
     {
       "t": 9.75,
       "label": "Return",
-      "cue": "Bend the right knee back to the starting position.",
+      "cue": "Bend back to the starting angle.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -450,7 +457,7 @@
     {
       "t": 11.25,
       "label": "Support",
-      "cue": "Cup the back of the right thigh with both hands. Keep the left heel down.",
+      "cue": "Keep both hands underneath.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

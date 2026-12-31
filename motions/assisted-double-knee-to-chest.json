@@ -60,11 +60,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your head resting on the floor. Bend both knees toward you and place one hand on each knee.",
+    "watch_for": [
+      "Both knees move together. Your hands stay on your knees and both feet stay lifted as you ease back."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Draw in",
-      "cue": "Bend both elbows to draw the knees toward the chest.",
+      "cue": "Draw both knees toward your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -109,7 +116,7 @@
     {
       "t": 1.75,
       "label": "Hold",
-      "cue": "Rest the head on the floor and hold one knee in each hand.",
+      "cue": "Keep your head relaxed.",
       "easing": "smooth",
       "self_pins": [
         {
@@ -175,7 +182,7 @@
     {
       "t": 3.25,
       "label": "Ease out",
-      "cue": "Let the elbows open as both knees move away from the chest.",
+      "cue": "Let both elbows open slowly.",
       "easing": "smooth",
       "self_pins": [
         {
@@ -242,7 +249,7 @@
     {
       "t": 4.75,
       "label": "Settle",
-      "cue": "Keep both feet lifted and the hands on the knees.",
+      "cue": "Feet up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -285,8 +292,8 @@
     },
     {
       "t": 5.25,
-      "label": "Reset",
-      "cue": "Keep one hand on each knee.",
+      "label": "Draw in",
+      "cue": "Draw both knees toward your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

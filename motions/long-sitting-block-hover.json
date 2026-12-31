@@ -56,11 +56,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with both legs straight and a low block just outside your right ankle. Keep your left heel down.",
+    "watch_for": [
+      "Your right foot clears the block in both directions and lowers beside it. Your trunk stays steady."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Long sit",
-      "cue": "Start with the right ankle just inside the block.",
+      "label": "Lift",
+      "cue": "Raise your right leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -9,
@@ -82,17 +89,17 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "quadriceps_R"
         ],
         "secondary": [
-          "erector_spinae"
+          "abdominals"
         ]
       }
     },
     {
       "t": 1,
-      "label": "Clear",
-      "cue": "Lift the straight leg before moving sideways.",
+      "label": "Sweep out",
+      "cue": "Cross over the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -9,
@@ -114,17 +121,17 @@
       },
       "active_muscles": {
         "primary": [
-          "quadriceps_R"
+          "gluteus_medius_R"
         ],
         "secondary": [
-          "abdominals"
+          "quadriceps_R"
         ]
       }
     },
     {
       "t": 2,
-      "label": "Cross",
-      "cue": "Carry the heel over the center of the block.",
+      "label": "Lower outside",
+      "cue": "Lower past the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -9,
@@ -146,17 +153,18 @@
       },
       "active_muscles": {
         "primary": [
-          "gluteus_medius_R"
+          "quadriceps_R"
         ],
         "secondary": [
-          "quadriceps_R"
+          "gluteus_medius_R",
+          "abdominals"
         ]
       }
     },
     {
       "t": 3,
-      "label": "Land",
-      "cue": "Touch the heel down outside the block.",
+      "label": "Lift again",
+      "cue": "Raise your leg again.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -9,
@@ -178,7 +186,7 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "quadriceps_R"
         ],
         "secondary": [
           "gluteus_medius_R"
@@ -187,8 +195,8 @@
     },
     {
       "t": 4,
-      "label": "Lift again",
-      "cue": "Raise the heel without tipping the trunk.",
+      "label": "Sweep in",
+      "cue": "Bring your leg back over the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -9,
@@ -213,14 +221,14 @@
           "quadriceps_R"
         ],
         "secondary": [
-          "gluteus_medius_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 5,
-      "label": "Return arc",
-      "cue": "Draw the leg inward above the block.",
+      "label": "Sweep in",
+      "cue": "Bring your leg back over the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -9,
@@ -251,8 +259,8 @@
     },
     {
       "t": 6,
-      "label": "Clear inside",
-      "cue": "Stop the sideways sweep before lowering.",
+      "label": "Lower",
+      "cue": "Lower beside the block.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -9,
@@ -283,8 +291,8 @@
     },
     {
       "t": 7,
-      "label": "Rest",
-      "cue": "Set the heel down beside the block.",
+      "label": "Lift",
+      "cue": "Raise your right leg.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -9,
@@ -306,10 +314,10 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "quadriceps_R"
         ],
         "secondary": [
-          "erector_spinae"
+          "abdominals"
         ]
       }
     }

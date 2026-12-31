@@ -16,11 +16,18 @@
     "secondary": ["gluteus_maximus_R", "abdominals"]
   },
   "duration_s": 5.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with your left leg long. Lean back slightly and lift your bent right knee. Keep your right foot off the floor.",
+    "watch_for": [
+      "Your knee stays in place as the foot swings both ways and returns in line with the knee."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Sit",
-      "cue": "Lean back on the hands with the right knee raised.",
+      "label": "Turn hip out",
+      "cue": "Swing your right foot inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 85,
@@ -46,8 +53,8 @@
     },
     {
       "t": 1.5,
-      "label": "Rotate out",
-      "cue": "Sweep the right foot inward over the opposite leg.",
+      "label": "Center",
+      "cue": "Bring the foot back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 85,
@@ -74,8 +81,8 @@
     },
     {
       "t": 2.9,
-      "label": "Center",
-      "cue": "Bring the foot underneath the knee.",
+      "label": "Turn hip in",
+      "cue": "Swing your right foot outward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 85,
@@ -101,8 +108,8 @@
     },
     {
       "t": 4.4,
-      "label": "Rotate in",
-      "cue": "Move the right foot outward without shifting the thigh.",
+      "label": "Center",
+      "cue": "Bring the foot back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 85,
@@ -129,8 +136,8 @@
     },
     {
       "t": 5.8,
-      "label": "Reset",
-      "cue": "Center the foot again.",
+      "label": "Turn hip out",
+      "cue": "Swing your right foot inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 85,
