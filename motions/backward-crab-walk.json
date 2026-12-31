@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Low crab",
-      "cue": "Lift the hips clear with the hands behind you and both soles down.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.2369, -0.745],
       "dofs": {
@@ -73,8 +73,8 @@
     },
     {
       "t": 0.16667,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.007, -0.23223, -0.745],
       "dofs": {
@@ -133,8 +133,8 @@
     },
     {
       "t": 0.33333,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01212, -0.22057, -0.74264],
       "dofs": {
@@ -193,8 +193,8 @@
     },
     {
       "t": 0.5,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.014, -0.2054, -0.74],
       "dofs": {
@@ -253,8 +253,8 @@
     },
     {
       "t": 0.66667,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01212, -0.19023, -0.74264],
       "dofs": {
@@ -314,7 +314,7 @@
     {
       "t": 0.83333,
       "label": "Transfer",
-      "cue": "Load the left palm and right foot before changing sides.",
+      "cue": "Shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.007, -0.17857, -0.745],
       "dofs": {
@@ -369,7 +369,7 @@
     {
       "t": 1.0,
       "label": "Transfer",
-      "cue": "Load the left palm and right foot before changing sides.",
+      "cue": "Shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.1739, -0.745],
       "dofs": {
@@ -422,8 +422,8 @@
     },
     {
       "t": 1.16667,
-      "label": "Right hand",
-      "cue": "Move the right hand and left foot back together, keeping the chest up.",
+      "label": "Right hand + left foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0.007, -0.16457, -0.745],
       "dofs": {
@@ -481,8 +481,8 @@
     },
     {
       "t": 1.33333,
-      "label": "Right hand",
-      "cue": "Move the right hand and left foot back together, keeping the chest up.",
+      "label": "Right hand + left foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0.01212, -0.14123, -0.74264],
       "dofs": {
@@ -541,8 +541,8 @@
     },
     {
       "t": 1.5,
-      "label": "Right hand",
-      "cue": "Move the right hand and left foot back together, keeping the chest up.",
+      "label": "Right hand + left foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0.014, -0.1109, -0.74],
       "dofs": {
@@ -601,8 +601,8 @@
     },
     {
       "t": 1.66667,
-      "label": "Right hand",
-      "cue": "Move the right hand and left foot back together, keeping the chest up.",
+      "label": "Right hand + left foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0.01212, -0.08057, -0.74264],
       "dofs": {
@@ -662,7 +662,7 @@
     {
       "t": 1.83333,
       "label": "Transfer",
-      "cue": "Load the right palm and left foot before changing sides.",
+      "cue": "Shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.007, -0.05723, -0.745],
       "dofs": {
@@ -717,7 +717,7 @@
     {
       "t": 2.0,
       "label": "Transfer",
-      "cue": "Load the right palm and left foot before changing sides.",
+      "cue": "Shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.0479, -0.745],
       "dofs": {
@@ -770,8 +770,8 @@
     },
     {
       "t": 2.16667,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.007, -0.03857, -0.745],
       "dofs": {
@@ -829,8 +829,8 @@
     },
     {
       "t": 2.33333,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01212, -0.01523, -0.74264],
       "dofs": {
@@ -889,8 +889,8 @@
     },
     {
       "t": 2.5,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.014, 0.0151, -0.74],
       "dofs": {
@@ -949,8 +949,8 @@
     },
     {
       "t": 2.66667,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01212, 0.04543, -0.74264],
       "dofs": {
@@ -1010,7 +1010,7 @@
     {
       "t": 2.83333,
       "label": "Transfer",
-      "cue": "Load the left palm and right foot before changing sides.",
+      "cue": "Shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.007, 0.06877, -0.745],
       "dofs": {
@@ -1065,7 +1065,7 @@
     {
       "t": 3.0,
       "label": "Transfer",
-      "cue": "Load the left palm and right foot before changing sides.",
+      "cue": "Shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.0781, -0.745],
       "dofs": {
@@ -1118,8 +1118,8 @@
     },
     {
       "t": 3.16667,
-      "label": "Right hand",
-      "cue": "Move the right hand and left foot back together, keeping the chest up.",
+      "label": "Right hand + left foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0.007, 0.08743, -0.745],
       "dofs": {
@@ -1177,8 +1177,8 @@
     },
     {
       "t": 3.33333,
-      "label": "Right hand",
-      "cue": "Move the right hand and left foot back together, keeping the chest up.",
+      "label": "Right hand + left foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0.01212, 0.11077, -0.74264],
       "dofs": {
@@ -1237,8 +1237,8 @@
     },
     {
       "t": 3.5,
-      "label": "Right hand",
-      "cue": "Move the right hand and left foot back together, keeping the chest up.",
+      "label": "Right hand + left foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0.014, 0.1411, -0.74],
       "dofs": {
@@ -1297,8 +1297,8 @@
     },
     {
       "t": 3.66667,
-      "label": "Right hand",
-      "cue": "Move the right hand and left foot back together, keeping the chest up.",
+      "label": "Right hand + left foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [0.01212, 0.17143, -0.74264],
       "dofs": {
@@ -1358,7 +1358,7 @@
     {
       "t": 3.83333,
       "label": "Transfer",
-      "cue": "Load the right palm and left foot before changing sides.",
+      "cue": "Shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.007, 0.19477, -0.745],
       "dofs": {
@@ -1413,7 +1413,7 @@
     {
       "t": 4.0,
       "label": "Transfer",
-      "cue": "Load the right palm and left foot before changing sides.",
+      "cue": "Shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.2041, -0.745],
       "dofs": {
@@ -1466,8 +1466,8 @@
     },
     {
       "t": 4.16667,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.007, 0.20877, -0.745],
       "dofs": {
@@ -1526,8 +1526,8 @@
     },
     {
       "t": 4.33333,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01212, 0.22043, -0.74264],
       "dofs": {
@@ -1586,8 +1586,8 @@
     },
     {
       "t": 4.5,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.014, 0.2356, -0.74],
       "dofs": {
@@ -1646,8 +1646,8 @@
     },
     {
       "t": 4.66667,
-      "label": "Left hand",
-      "cue": "Move the left hand and right foot back together, keeping the chest up.",
+      "label": "Left hand + right foot",
+      "cue": "Step back.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01212, 0.25077, -0.74264],
       "dofs": {

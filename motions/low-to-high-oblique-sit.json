@@ -44,8 +44,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Low support",
-      "cue": "Rest on the right forearm with the fingers pointing forward.",
+      "label": "Press through right hand",
+      "cue": "Push.",
       "easing": "smooth",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -97,7 +97,7 @@
     {
       "t": 0.45833,
       "label": "Lift the elbow",
-      "cue": "Press through the palm as the right elbow leaves the floor.",
+      "cue": "Raise right elbow.",
       "easing": "ease_in",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -150,7 +150,7 @@
     {
       "t": 0.70833,
       "label": "Lift the elbow",
-      "cue": "Press through the palm as the right elbow leaves the floor.",
+      "cue": "Raise right elbow.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -203,7 +203,7 @@
     {
       "t": 0.95833,
       "label": "Lift the elbow",
-      "cue": "Press through the palm as the right elbow leaves the floor.",
+      "cue": "Raise right elbow.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -256,7 +256,7 @@
     {
       "t": 1.20833,
       "label": "Lift the elbow",
-      "cue": "Press through the palm as the right elbow leaves the floor.",
+      "cue": "Raise right elbow.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -309,7 +309,7 @@
     {
       "t": 1.45833,
       "label": "Rise over the hand",
-      "cue": "Lengthen the right arm and bring the ribs higher.",
+      "cue": "Straighten the right arm.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -362,7 +362,7 @@
     {
       "t": 1.70833,
       "label": "Rise over the hand",
-      "cue": "Lengthen the right arm and bring the ribs higher.",
+      "cue": "Straighten the right arm.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -415,7 +415,7 @@
     {
       "t": 1.95833,
       "label": "Rise over the hand",
-      "cue": "Lengthen the right arm and bring the ribs higher.",
+      "cue": "Straighten the right arm.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -468,7 +468,7 @@
     {
       "t": 2.20833,
       "label": "Rise over the hand",
-      "cue": "Lengthen the right arm and bring the ribs higher.",
+      "cue": "Straighten the right arm.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -521,7 +521,7 @@
     {
       "t": 2.66667,
       "label": "High support",
-      "cue": "Stay over the right hand with the left arm reaching forward.",
+      "cue": "Stay tall.",
       "easing": "ease_out",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -573,7 +573,7 @@
     {
       "t": 3.33333,
       "label": "Bend the elbow",
-      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "cue": "Lower your ribs to the right.",
       "easing": "smooth",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -626,7 +626,7 @@
     {
       "t": 3.79167,
       "label": "Bend the elbow",
-      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "cue": "Lower your ribs to the right.",
       "easing": "ease_in",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -679,7 +679,7 @@
     {
       "t": 4.04167,
       "label": "Bend the elbow",
-      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "cue": "Lower your ribs to the right.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -732,7 +732,7 @@
     {
       "t": 4.29167,
       "label": "Bend the elbow",
-      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "cue": "Lower your ribs to the right.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -785,7 +785,7 @@
     {
       "t": 4.54167,
       "label": "Bend the elbow",
-      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "cue": "Lower your ribs to the right.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -838,7 +838,7 @@
     {
       "t": 4.79167,
       "label": "Bend the elbow",
-      "cue": "Bend the right arm and lower the ribs toward the right side.",
+      "cue": "Lower your ribs to the right.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -891,7 +891,7 @@
     {
       "t": 5.04167,
       "label": "Settle the forearm",
-      "cue": "Keep the palm in place as the forearm meets the floor.",
+      "cue": "Ease down slowly.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -943,7 +943,7 @@
     {
       "t": 5.29167,
       "label": "Settle the forearm",
-      "cue": "Keep the palm in place as the forearm meets the floor.",
+      "cue": "Ease down slowly.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -995,7 +995,7 @@
     {
       "t": 5.54167,
       "label": "Settle the forearm",
-      "cue": "Keep the palm in place as the forearm meets the floor.",
+      "cue": "Ease down slowly.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -1046,8 +1046,8 @@
     },
     {
       "t": 6.0,
-      "label": "Low support",
-      "cue": "Rest on the right forearm with the fingers pointing forward.",
+      "label": "Press through right hand",
+      "cue": "Push.",
       "easing": "ease_out",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,

@@ -20,7 +20,7 @@
     {
       "t": 0,
       "label": "Rock back",
-      "cue": "Push the floor away and send the hips toward the heels.",
+      "cue": "Hips back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86.558,
@@ -50,7 +50,7 @@
     {
       "t": 0.67,
       "label": "Rock back",
-      "cue": "Let the knees open as the arms reach forward.",
+      "cue": "Let your knees widen.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 86.158,
@@ -85,7 +85,7 @@
     {
       "t": 1.08,
       "label": "Rock back",
-      "cue": "Let the knees open as the arms reach forward.",
+      "cue": "Let your knees widen.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 85.925,
@@ -121,7 +121,7 @@
     {
       "t": 1.5,
       "label": "Rock back",
-      "cue": "Let the knees open as the arms reach forward.",
+      "cue": "Let your knees widen.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 86.013,
@@ -157,7 +157,7 @@
     {
       "t": 2,
       "label": "Loaded hover",
-      "cue": "Keep both knees clear of the floor and the toes tucked.",
+      "cue": "Keep knees lifted.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 86.458,
@@ -193,7 +193,7 @@
     {
       "t": 2.75,
       "label": "Return",
-      "cue": "Bring the shoulders back over the hands.",
+      "cue": "Bring your shoulders back over your hands.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 86.458,
@@ -229,7 +229,7 @@
     {
       "t": 3.33,
       "label": "Return",
-      "cue": "Bring the shoulders back over the hands.",
+      "cue": "Bring your shoulders back over your hands.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 86.013,
@@ -265,7 +265,7 @@
     {
       "t": 3.71,
       "label": "Return",
-      "cue": "Bring the shoulders back over the hands.",
+      "cue": "Bring your shoulders back over your hands.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 85.925,
@@ -301,7 +301,7 @@
     {
       "t": 4.08,
       "label": "Return",
-      "cue": "Bring the shoulders back over the hands.",
+      "cue": "Bring your shoulders back over your hands.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 86.158,
@@ -335,8 +335,8 @@
     },
     {
       "t": 4.75,
-      "label": "Beast",
-      "cue": "Hover with the knees below the hips.",
+      "label": "Rock back",
+      "cue": "Hips back.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 86.558,
@@ -359,8 +359,8 @@
         "scapula_protraction_R": 6.0
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R", "abdominals"],
-        "secondary": ["serratus_L", "serratus_R", "triceps_L", "triceps_R", "obliques_L", "obliques_R"]
+        "primary": ["serratus_L", "serratus_R", "abdominals"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "triceps_L", "triceps_R", "deltoid_L", "deltoid_R"]
       }
     }
   ]

@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Left 90/90 Seated",
-      "cue": "Keep arms counterbalanced forward without touching the ground; shins and sit bones stay anchored.",
+      "label": "Open",
+      "cue": "Open both knees.",
       "easing": "smooth",
       "floor_pins": ["sit_bones", "shin_L", "shin_R"],
       "dofs": {
@@ -50,14 +50,14 @@
         "tibial_external_rotation_R": -8
       },
       "active_muscles": {
-        "primary": ["abdominals", "gluteus_medius_L", "gluteus_medius_R"],
-        "secondary": ["obliques_L", "obliques_R"]
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 1.3,
-      "label": "Open Bear Sit Switch",
-      "cue": "Lead with the trail right knee opening as wide as possible before the lead left knee follows.",
+      "label": "Right shin forward",
+      "cue": "Fold both legs.",
       "easing": "smooth",
       "floor_pins": ["sit_bones", "heel_L", "heel_R"],
       "dofs": {
@@ -85,13 +85,13 @@
       },
       "active_muscles": {
         "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
-        "secondary": ["quadriceps_L", "quadriceps_R", "obliques_L", "obliques_R"]
+        "secondary": ["erector_spinae", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 2.4,
-      "label": "Right 90/90 Seated",
-      "cue": "Control the knees smoothly onto the right side without collapsing the chest.",
+      "label": "Rise",
+      "cue": "Press both shins down.",
       "easing": "smooth",
       "floor_pins": ["sit_bones", "shin_L", "shin_R"],
       "dofs": {
@@ -121,14 +121,14 @@
         "tibial_external_rotation_L": -8
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
-        "secondary": ["erector_spinae", "obliques_L", "obliques_R"]
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "gluteus_medius_L", "gluteus_medius_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "abdominals", "erector_spinae"]
       }
     },
     {
       "t": 3.4,
-      "label": "Shin-Box Hip Extension Rise",
-      "cue": "Push shins down and drive hips forward & up to full extension at the top.",
+      "label": "Sit back",
+      "cue": "Lower your hips slowly.",
       "easing": "smooth",
       "floor_pins": ["shin_L", "shin_R"],
       "dofs": {
@@ -169,8 +169,8 @@
     },
     {
       "t": 4.4,
-      "label": "Controlled Sit-Back to Right 90/90",
-      "cue": "Hinge slowly down onto sit-bones without plopping.",
+      "label": "Open",
+      "cue": "Open both knees.",
       "easing": "smooth",
       "floor_pins": ["sit_bones", "shin_L", "shin_R"],
       "dofs": {
@@ -200,14 +200,14 @@
         "tibial_external_rotation_L": -8
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_R", "gluteus_medius_R"],
-        "secondary": ["abdominals", "quadriceps_L"]
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 5.5,
-      "label": "Return Bear Sit Sweep",
-      "cue": "Open knees back through center bear sit with chest lifted.",
+      "label": "Left shin forward",
+      "cue": "Fold both legs.",
       "easing": "smooth",
       "floor_pins": ["sit_bones", "heel_L", "heel_R"],
       "dofs": {
@@ -235,13 +235,13 @@
       },
       "active_muscles": {
         "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
-        "secondary": ["obliques_L", "obliques_R"]
+        "secondary": ["erector_spinae", "obliques_L", "obliques_R"]
       }
     },
     {
       "t": 6.6,
-      "label": "Settle Left 90/90",
-      "cue": "Finish balanced and upright in left 90/90.",
+      "label": "Open",
+      "cue": "Open both knees.",
       "easing": "smooth",
       "floor_pins": ["sit_bones", "shin_L", "shin_R"],
       "dofs": {
@@ -271,8 +271,8 @@
         "tibial_external_rotation_R": -8
       },
       "active_muscles": {
-        "primary": ["abdominals", "gluteus_medius_L"],
-        "secondary": ["gluteus_medius_R"]
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "abdominals"],
+        "secondary": ["quadriceps_L", "quadriceps_R", "obliques_L", "obliques_R"]
       }
     }
   ]

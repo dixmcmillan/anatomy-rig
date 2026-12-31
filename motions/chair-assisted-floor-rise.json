@@ -89,7 +89,7 @@
         0
       ],
       "label": "Half kneel",
-      "cue": "Start on the right knee with the left foot flat and the right hand on the seat.",
+      "cue": "Lean forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -157,8 +157,8 @@
         0.235,
         0
       ],
-      "label": "Load the hand",
-      "cue": "Lean forward and press through the right palm.",
+      "label": "Press on chair",
+      "cue": "Push.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -226,8 +226,8 @@
         0.235,
         0
       ],
-      "label": "Lift the knee",
-      "cue": "Push through the left foot and the seat as the right knee lifts.",
+      "label": "Lift right knee",
+      "cue": "Drive up.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -307,8 +307,8 @@
           ]
         }
       ],
-      "label": "Lift the knee",
-      "cue": "Push through the left foot and the seat as the right knee lifts.",
+      "label": "Lift right knee",
+      "cue": "Drive up.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -381,8 +381,8 @@
           ]
         }
       ],
-      "label": "Lift the knee",
-      "cue": "Push through the left foot and the seat as the right knee lifts.",
+      "label": "Lift right knee",
+      "cue": "Drive up.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -455,8 +455,8 @@
           ]
         }
       ],
-      "label": "Lift the knee",
-      "cue": "Push through the left foot and the seat as the right knee lifts.",
+      "label": "Lift right knee",
+      "cue": "Drive up.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -519,17 +519,15 @@
         0.235,
         0
       ],
-      "label": "Release the seat",
-      "cue": "Transfer onto the left foot and lift the right hand clear.",
+      "label": "Lift right hand",
+      "cue": "Release.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
-          "gluteus_maximus_L",
-          "triceps_R"
+          "gluteus_maximus_L"
         ],
         "secondary": [
           "gluteus_medius_L",
-          "calves_R",
           "abdominals"
         ]
       },
@@ -595,17 +593,15 @@
         0.235,
         0
       ],
-      "label": "Release the seat",
-      "cue": "Transfer onto the left foot and lift the right hand clear.",
+      "label": "Lift right hand",
+      "cue": "Release.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
-          "gluteus_maximus_L",
-          "triceps_R"
+          "gluteus_maximus_L"
         ],
         "secondary": [
           "gluteus_medius_L",
-          "calves_R",
           "abdominals"
         ]
       }
@@ -657,17 +653,15 @@
         0.235,
         0
       ],
-      "label": "Release the seat",
-      "cue": "Transfer onto the left foot and lift the right hand clear.",
+      "label": "Lift right hand",
+      "cue": "Release.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
-          "gluteus_maximus_L",
-          "triceps_R"
+          "gluteus_maximus_L"
         ],
         "secondary": [
           "gluteus_medius_L",
-          "calves_R",
           "abdominals"
         ]
       }
@@ -720,7 +714,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward as the left leg straightens.",
+      "cue": "Bring the right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -780,7 +774,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward as the left leg straightens.",
+      "cue": "Bring the right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -839,7 +833,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward as the left leg straightens.",
+      "cue": "Bring the right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -898,7 +892,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward as the left leg straightens.",
+      "cue": "Bring the right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -957,7 +951,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward as the left leg straightens.",
+      "cue": "Bring the right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -1016,7 +1010,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward as the left leg straightens.",
+      "cue": "Bring the right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",

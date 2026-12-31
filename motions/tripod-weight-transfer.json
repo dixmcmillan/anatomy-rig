@@ -49,7 +49,7 @@
     {
       "t": 0,
       "label": "Three supports",
-      "cue": "Feel the right palm, right knee and left foot on the floor.",
+      "cue": "Brace on right hand.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 61.05,
@@ -93,7 +93,7 @@
     {
       "t": 1,
       "label": "Shift forward",
-      "cue": "Move the pelvis toward the left foot as the left arm reaches.",
+      "cue": "Reach forward. Shift toward your left foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 61.05,
@@ -138,7 +138,7 @@
     {
       "t": 2,
       "label": "Shift forward",
-      "cue": "Move the pelvis toward the left foot as the left arm reaches.",
+      "cue": "Reach forward. Shift toward your left foot.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 56.56,
@@ -183,7 +183,7 @@
     {
       "t": 3,
       "label": "Front foot",
-      "cue": "Keep the left heel down and let the lower ribs expand.",
+      "cue": "Keep your heel down.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 51.78,
@@ -228,7 +228,7 @@
     {
       "t": 4,
       "label": "Shift back",
-      "cue": "Press the left foot down to bring weight back over the right knee.",
+      "cue": "Shift back toward your right knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 51.78,
@@ -272,7 +272,7 @@
     {
       "t": 5,
       "label": "Shift back",
-      "cue": "Press the left foot down to bring weight back over the right knee.",
+      "cue": "Shift back toward your right knee.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 56.56,
@@ -315,8 +315,8 @@
     },
     {
       "t": 6,
-      "label": "Shift back",
-      "cue": "Feel the right palm, right knee and left foot on the floor.",
+      "label": "Three supports",
+      "cue": "Brace on right hand.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 61.05,

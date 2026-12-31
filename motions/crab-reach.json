@@ -21,7 +21,7 @@
     {
       "t": 0,
       "label": "Bridge",
-      "cue": "Push through both feet and the right palm to lift the hips.",
+      "cue": "Drive through both feet.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -47.541,
@@ -64,7 +64,7 @@
     {
       "t": 0.58,
       "label": "Bridge",
-      "cue": "Push through both feet and the right palm to lift the hips.",
+      "cue": "Drive through both feet.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -52.435,
@@ -109,7 +109,7 @@
     {
       "t": 0.92,
       "label": "Bridge",
-      "cue": "Push through both feet and the right palm to lift the hips.",
+      "cue": "Drive through both feet.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -57.284,
@@ -152,8 +152,8 @@
     },
     {
       "t": 1.21,
-      "label": "Reach",
-      "cue": "Turn the chest to the right and arc the left arm overhead.",
+      "label": "Turn right",
+      "cue": "Reach left arm overhead.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -61.66,
@@ -196,8 +196,8 @@
     },
     {
       "t": 1.5,
-      "label": "Reach",
-      "cue": "Turn the chest to the right and arc the left arm overhead.",
+      "label": "Turn right",
+      "cue": "Reach left arm overhead.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -66.18,
@@ -241,8 +241,8 @@
     },
     {
       "t": 1.83,
-      "label": "Reach",
-      "cue": "Turn the chest to the right and arc the left arm overhead.",
+      "label": "Turn right",
+      "cue": "Reach left arm overhead.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -71.85,
@@ -287,7 +287,7 @@
     {
       "t": 2.42,
       "label": "Hold",
-      "cue": "Keep the hips high and the right arm long.",
+      "cue": "Hips high.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -77.093,
@@ -332,7 +332,7 @@
     {
       "t": 3.08,
       "label": "Unwind",
-      "cue": "Bring the left hand back in front of the chest.",
+      "cue": "Draw the left arm back in.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -77.093,
@@ -377,7 +377,7 @@
     {
       "t": 3.67,
       "label": "Unwind",
-      "cue": "Bring the left hand back in front of the chest.",
+      "cue": "Draw the left arm back in.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -71.85,
@@ -422,7 +422,7 @@
     {
       "t": 4,
       "label": "Unwind",
-      "cue": "Bring the left hand back in front of the chest.",
+      "cue": "Draw the left arm back in.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -66.18,
@@ -467,7 +467,7 @@
     {
       "t": 4.29,
       "label": "Unwind",
-      "cue": "Bring the left hand back in front of the chest.",
+      "cue": "Draw the left arm back in.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -61.66,
@@ -511,7 +511,7 @@
     {
       "t": 4.58,
       "label": "Lower",
-      "cue": "Lower the hips with both feet planted.",
+      "cue": "Lower your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -57.284,
@@ -555,7 +555,7 @@
     {
       "t": 4.92,
       "label": "Lower",
-      "cue": "Lower the hips with both feet planted.",
+      "cue": "Lower your hips.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -52.435,
@@ -599,8 +599,8 @@
     },
     {
       "t": 5.5,
-      "label": "Crab",
-      "cue": "Hover above the floor on the right hand and both feet.",
+      "label": "Bridge",
+      "cue": "Drive through both feet.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -47.541,

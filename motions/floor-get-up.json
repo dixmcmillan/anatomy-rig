@@ -38,7 +38,7 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01164, 0.04416, -0.82872],
@@ -55,7 +55,7 @@
     },
     {
       "t": 0.066667,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.01164, 0.04416, -0.82872],
@@ -72,7 +72,7 @@
     },
     {
       "t": 0.232429,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.01088, 0.04401, -0.82833],
@@ -89,7 +89,7 @@
     },
     {
       "t": 0.351109,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01138, 0.04297, -0.82689],
@@ -106,7 +106,7 @@
     },
     {
       "t": 0.484523,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01144, 0.04218, -0.82485],
@@ -123,7 +123,7 @@
     },
     {
       "t": 0.632644,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00955, 0.04263, -0.82207],
@@ -140,7 +140,7 @@
     },
     {
       "t": 0.78901,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00729, 0.04318, -0.81887],
@@ -157,7 +157,7 @@
     },
     {
       "t": 0.932243,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00504, 0.04348, -0.8163],
@@ -174,7 +174,7 @@
     },
     {
       "t": 1.0652,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00342, 0.04304, -0.81461],
@@ -191,7 +191,7 @@
     },
     {
       "t": 1.184854,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00196, 0.04259, -0.81343],
@@ -208,7 +208,7 @@
     },
     {
       "t": 1.281866,
-      "label": "On the back",
+      "label": "Roll",
       "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00097, 0.04232, -0.81272],
@@ -225,8 +225,8 @@
     },
     {
       "t": 1.4,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -242,8 +242,8 @@
     },
     {
       "t": 1.466667,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -259,8 +259,8 @@
     },
     {
       "t": 1.661972,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.00117, 0.04253, -0.8142],
       "dofs": {
@@ -276,8 +276,8 @@
     },
     {
       "t": 1.752141,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00305, 0.04137, -0.81661],
       "dofs": {
@@ -293,8 +293,8 @@
     },
     {
       "t": 1.864051,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00483, 0.04102, -0.81299],
       "dofs": {
@@ -310,8 +310,8 @@
     },
     {
       "t": 1.95414,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00634, 0.04028, -0.81033],
       "dofs": {
@@ -327,8 +327,8 @@
     },
     {
       "t": 2.033212,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00711, 0.03953, -0.8089],
       "dofs": {
@@ -344,8 +344,8 @@
     },
     {
       "t": 2.175145,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00734, 0.03751, -0.80954],
       "dofs": {
@@ -361,8 +361,8 @@
     },
     {
       "t": 2.34524,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00619, 0.03407, -0.81172],
       "dofs": {
@@ -378,8 +378,8 @@
     },
     {
       "t": 2.479943,
-      "label": "Roll",
-      "cue": "Press through the palm.",
+      "label": "Press to sit",
+      "cue": "Press through left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00375, 0.03174, -0.8041],
       "dofs": {
@@ -395,8 +395,8 @@
     },
     {
       "t": 2.6,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.00278, 0.03053, -0.80151],
       "dofs": {
@@ -408,12 +408,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 46, "shoulder_abduction_R": 8, "elbow_flexion_R": 14, "forearm_pronation_R": 32
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 2.666667,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.00278, 0.03053, -0.80151],
       "dofs": {
@@ -425,12 +425,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 46, "shoulder_abduction_R": 8, "elbow_flexion_R": 14, "forearm_pronation_R": 32
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 2.739288,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.00443, 0.02932, -0.78957],
       "dofs": {
@@ -442,12 +442,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 47.667, "shoulder_abduction_R": 10.667, "elbow_flexion_R": 14.5, "forearm_pronation_R": 31.833
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 2.813764,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00827, 0.02554, -0.76011],
       "dofs": {
@@ -459,12 +459,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 49.333, "shoulder_abduction_R": 13.333, "elbow_flexion_R": 15, "forearm_pronation_R": 31.667
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 2.90261,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01264, 0.01927, -0.72178],
       "dofs": {
@@ -476,12 +476,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 51, "shoulder_abduction_R": 16, "elbow_flexion_R": 15.5, "forearm_pronation_R": 31.5
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 2.990416,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01639, 0.01165, -0.68366],
       "dofs": {
@@ -493,12 +493,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 52.667, "shoulder_abduction_R": 18.667, "elbow_flexion_R": 16, "forearm_pronation_R": 31.333
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.063145,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01902, 0.0052, -0.6546],
       "dofs": {
@@ -510,12 +510,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 54.333, "shoulder_abduction_R": 21.333, "elbow_flexion_R": 16.5, "forearm_pronation_R": 31.167
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.108581,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01998, 0.00244, -0.64307],
       "dofs": {
@@ -527,12 +527,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56, "shoulder_abduction_R": 24, "elbow_flexion_R": 17, "forearm_pronation_R": 31
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.133333,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01998, 0.00244, -0.64307],
       "dofs": {
@@ -544,12 +544,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56, "shoulder_abduction_R": 24, "elbow_flexion_R": 17, "forearm_pronation_R": 31
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.166714,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.02003, -1e-05, -0.63524],
       "dofs": {
@@ -561,12 +561,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.111, "shoulder_abduction_R": 25.222, "elbow_flexion_R": 17.667, "forearm_pronation_R": 31.111
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.230073,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02115, -0.00587, -0.60747],
       "dofs": {
@@ -578,12 +578,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.296, "shoulder_abduction_R": 27.259, "elbow_flexion_R": 18.778, "forearm_pronation_R": 31.296, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.259438,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02151, -0.00744, -0.59905],
       "dofs": {
@@ -595,12 +595,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.333, "shoulder_abduction_R": 27.667, "elbow_flexion_R": 19, "forearm_pronation_R": 31.333, "elbow_flexion_L": 0.01
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.288441,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02189, -0.0089, -0.59052],
       "dofs": {
@@ -612,12 +612,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.37, "shoulder_abduction_R": 28.074, "elbow_flexion_R": 19.222, "forearm_pronation_R": 31.37, "elbow_flexion_L": 0.023
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.319275,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02229, -0.01017, -0.58211],
       "dofs": {
@@ -629,12 +629,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.407, "shoulder_abduction_R": 28.481, "elbow_flexion_R": 19.444, "forearm_pronation_R": 31.407, "elbow_flexion_L": 0.034
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.41393,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02358, -0.01205, -0.55986],
       "dofs": {
@@ -646,12 +646,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.556, "shoulder_abduction_R": 30.111, "elbow_flexion_R": 20.333, "forearm_pronation_R": 31.556, "elbow_flexion_L": 0.034
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.481274,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02465, -0.01154, -0.54731],
       "dofs": {
@@ -663,12 +663,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.704, "shoulder_abduction_R": 31.741, "elbow_flexion_R": 21.222, "forearm_pronation_R": 31.704, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.564791,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02608, -0.01036, -0.53454],
       "dofs": {
@@ -680,12 +680,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.815, "shoulder_abduction_R": 32.963, "elbow_flexion_R": 21.889, "forearm_pronation_R": 31.815, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.613431,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02694, -0.00962, -0.5281],
       "dofs": {
@@ -697,12 +697,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.889, "shoulder_abduction_R": 33.778, "elbow_flexion_R": 22.333, "forearm_pronation_R": 31.889, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.668103,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02788, -0.00885, -0.52166],
       "dofs": {
@@ -714,12 +714,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.963, "shoulder_abduction_R": 34.593, "elbow_flexion_R": 22.778, "forearm_pronation_R": 31.963, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.716835,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02891, -0.00808, -0.5153],
       "dofs": {
@@ -731,12 +731,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 57, "shoulder_abduction_R": 35, "elbow_flexion_R": 23, "forearm_pronation_R": 32
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.752864,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03003, -0.00736, -0.50882],
       "dofs": {
@@ -748,12 +748,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.688, "shoulder_abduction_R": 34.313, "elbow_flexion_R": 23.25, "forearm_pronation_R": 32.187
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.788881,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03124, -0.00674, -0.50272],
       "dofs": {
@@ -765,12 +765,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.375, "shoulder_abduction_R": 33.625, "elbow_flexion_R": 23.5, "forearm_pronation_R": 32.375
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.832479,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03262, -0.00624, -0.49697],
       "dofs": {
@@ -782,12 +782,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.219, "shoulder_abduction_R": 33.281, "elbow_flexion_R": 23.625, "forearm_pronation_R": 32.469
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.878105,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03551, -0.00585, -0.48523],
       "dofs": {
@@ -799,12 +799,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 55.75, "shoulder_abduction_R": 32.25, "elbow_flexion_R": 24, "forearm_pronation_R": 32.75, "elbow_flexion_L": 0.004
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 3.932548,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04611, -0.00705, -0.46217],
       "dofs": {
@@ -816,12 +816,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 55.281, "shoulder_abduction_R": 31.219, "elbow_flexion_R": 24.375, "forearm_pronation_R": 33.031
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 4.022796,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06675, -0.01017, -0.4301],
       "dofs": {
@@ -833,12 +833,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 54.656, "shoulder_abduction_R": 29.844, "elbow_flexion_R": 24.875, "forearm_pronation_R": 33.406
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 4.073691,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07411, -0.01145, -0.41944],
       "dofs": {
@@ -850,12 +850,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 54.187, "shoulder_abduction_R": 28.812, "elbow_flexion_R": 25.25, "forearm_pronation_R": 33.688
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 4.115845,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06847, -0.01072, -0.42017],
       "dofs": {
@@ -867,12 +867,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 53.563, "shoulder_abduction_R": 27.438, "elbow_flexion_R": 25.75, "forearm_pronation_R": 34.062
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 4.146052,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05995, -0.00949, -0.42183],
       "dofs": {
@@ -884,12 +884,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 53.094, "shoulder_abduction_R": 26.406, "elbow_flexion_R": 26.125, "forearm_pronation_R": 34.344
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 4.170428,
-      "label": "Sit",
-      "cue": "Lift hips. Sweep the leg under.",
+      "label": "Sweep under",
+      "cue": "Lift hips. Sweep left leg under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05146, -0.00821, -0.42367],
       "dofs": {
@@ -901,12 +901,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 52.625, "shoulder_abduction_R": 25.375, "elbow_flexion_R": 26.5, "forearm_pronation_R": 34.625
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 4.2,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04613, -0.00741, -0.42419],
       "dofs": {
@@ -922,8 +922,8 @@
     },
     {
       "t": 4.233333,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04613, -0.00741, -0.42419],
       "dofs": {
@@ -939,8 +939,8 @@
     },
     {
       "t": 4.279975,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.04608, -0.0077, -0.42499],
       "dofs": {
@@ -956,8 +956,8 @@
     },
     {
       "t": 4.344249,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04578, -0.00849, -0.4274],
       "dofs": {
@@ -973,8 +973,8 @@
     },
     {
       "t": 4.408893,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04521, -0.00936, -0.43055],
       "dofs": {
@@ -990,8 +990,8 @@
     },
     {
       "t": 4.507125,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04385, -0.01079, -0.43661],
       "dofs": {
@@ -1007,8 +1007,8 @@
     },
     {
       "t": 4.607736,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04167, -0.01229, -0.44441],
       "dofs": {
@@ -1024,8 +1024,8 @@
     },
     {
       "t": 4.699973,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03899, -0.01371, -0.45285],
       "dofs": {
@@ -1041,8 +1041,8 @@
     },
     {
       "t": 4.758287,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03686, -0.01463, -0.45867],
       "dofs": {
@@ -1058,8 +1058,8 @@
     },
     {
       "t": 4.815441,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03412, -0.0155, -0.46445],
       "dofs": {
@@ -1075,8 +1075,8 @@
     },
     {
       "t": 4.866667,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03178, -0.01583, -0.46658],
       "dofs": {
@@ -1091,8 +1091,8 @@
     },
     {
       "t": 4.913607,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.02908, -0.01531, -0.46619],
       "dofs": {
@@ -1107,8 +1107,8 @@
     },
     {
       "t": 4.961814,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02647, -0.01444, -0.46576],
       "dofs": {
@@ -1123,8 +1123,8 @@
     },
     {
       "t": 5.041624,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02289, -0.01286, -0.46508],
       "dofs": {
@@ -1139,8 +1139,8 @@
     },
     {
       "t": 5.118207,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01984, -0.01105, -0.46427],
       "dofs": {
@@ -1155,8 +1155,8 @@
     },
     {
       "t": 5.162031,
-      "label": "Sweep",
-      "cue": "Rise to half kneeling.",
+      "label": "Rise to half kneeling",
+      "cue": "Lift your left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01819, -0.00986, -0.46369],
       "dofs": {
@@ -1171,8 +1171,8 @@
     },
     {
       "t": 5.2,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01727, -0.00916, -0.46334],
       "dofs": {
@@ -1187,8 +1187,8 @@
     },
     {
       "t": 5.233333,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01727, -0.00916, -0.46334],
       "dofs": {
@@ -1203,8 +1203,8 @@
     },
     {
       "t": 5.299121,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.02939, -0.02953, -0.43397],
       "dofs": {
@@ -1219,8 +1219,8 @@
     },
     {
       "t": 5.373448,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05523, -0.07595, -0.36928],
       "dofs": {
@@ -1235,8 +1235,8 @@
     },
     {
       "t": 5.456396,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07937, -0.12584, -0.30175],
       "dofs": {
@@ -1251,8 +1251,8 @@
     },
     {
       "t": 5.517264,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09315, -0.16534, -0.25051],
       "dofs": {
@@ -1267,8 +1267,8 @@
     },
     {
       "t": 5.561958,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10202, -0.19512, -0.21304],
       "dofs": {
@@ -1283,8 +1283,8 @@
     },
     {
       "t": 5.611003,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.11034, -0.22483, -0.1771],
       "dofs": {
@@ -1299,8 +1299,8 @@
     },
     {
       "t": 5.674734,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12106, -0.26327, -0.1342],
       "dofs": {
@@ -1315,8 +1315,8 @@
     },
     {
       "t": 5.713889,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12865, -0.29008, -0.11033],
       "dofs": {
@@ -1331,8 +1331,8 @@
     },
     {
       "t": 5.77922,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.13691, -0.3183, -0.08631],
       "dofs": {
@@ -1347,8 +1347,8 @@
     },
     {
       "t": 5.818431,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14092, -0.33207, -0.07502],
       "dofs": {
@@ -1363,8 +1363,8 @@
     },
     {
       "t": 5.902961,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14802, -0.35698, -0.05499],
       "dofs": {
@@ -1379,8 +1379,8 @@
     },
     {
       "t": 5.985517,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15307, -0.37623, -0.03927],
       "dofs": {
@@ -1395,8 +1395,8 @@
     },
     {
       "t": 6.054462,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15515, -0.38722, -0.02856],
       "dofs": {
@@ -1411,8 +1411,8 @@
     },
     {
       "t": 6.14389,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15139, -0.3921, -0.02176],
       "dofs": {
@@ -1427,8 +1427,8 @@
     },
     {
       "t": 6.280634,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14171, -0.39486, -0.016],
       "dofs": {
@@ -1443,8 +1443,8 @@
     },
     {
       "t": 6.387136,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12851, -0.39668, -0.01255],
       "dofs": {
@@ -1459,8 +1459,8 @@
     },
     {
       "t": 6.442616,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.11508, -0.39846, -0.01008],
       "dofs": {
@@ -1475,8 +1475,8 @@
     },
     {
       "t": 6.472706,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09797, -0.40043, -0.00549],
       "dofs": {
@@ -1491,8 +1491,8 @@
     },
     {
       "t": 6.505422,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07652, -0.40242, -0.00042],
       "dofs": {
@@ -1507,8 +1507,8 @@
     },
     {
       "t": 6.543984,
-      "label": "Half kneel",
-      "cue": "Stand and step in.",
+      "label": "Stand",
+      "cue": "Step your left foot in.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05806, -0.40392, 0.00144],
       "dofs": {
@@ -1523,8 +1523,8 @@
     },
     {
       "t": 6.6,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05001, -0.40444, -0.00043],
       "dofs": {
@@ -1539,8 +1539,8 @@
     },
     {
       "t": 6.7,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.05001, -0.40444, -0.00043],
       "dofs": {
@@ -1555,8 +1555,8 @@
     },
     {
       "t": 6.756016,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.05806, -0.40392, 0.00144],
       "dofs": {
@@ -1571,8 +1571,8 @@
     },
     {
       "t": 6.794578,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07652, -0.40242, -0.00042],
       "dofs": {
@@ -1587,8 +1587,8 @@
     },
     {
       "t": 6.827294,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09797, -0.40043, -0.00549],
       "dofs": {
@@ -1603,8 +1603,8 @@
     },
     {
       "t": 6.857384,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.11508, -0.39846, -0.01008],
       "dofs": {
@@ -1619,8 +1619,8 @@
     },
     {
       "t": 6.912864,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12851, -0.39668, -0.01255],
       "dofs": {
@@ -1635,8 +1635,8 @@
     },
     {
       "t": 7.019366,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14171, -0.39486, -0.016],
       "dofs": {
@@ -1651,8 +1651,8 @@
     },
     {
       "t": 7.15611,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15139, -0.3921, -0.02176],
       "dofs": {
@@ -1667,8 +1667,8 @@
     },
     {
       "t": 7.245538,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15515, -0.38722, -0.02856],
       "dofs": {
@@ -1683,8 +1683,8 @@
     },
     {
       "t": 7.314483,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15307, -0.37623, -0.03927],
       "dofs": {
@@ -1699,8 +1699,8 @@
     },
     {
       "t": 7.397039,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14802, -0.35698, -0.05499],
       "dofs": {
@@ -1715,8 +1715,8 @@
     },
     {
       "t": 7.481569,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14092, -0.33207, -0.07502],
       "dofs": {
@@ -1731,8 +1731,8 @@
     },
     {
       "t": 7.52078,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.13691, -0.3183, -0.08631],
       "dofs": {
@@ -1747,8 +1747,8 @@
     },
     {
       "t": 7.586111,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12865, -0.29008, -0.11033],
       "dofs": {
@@ -1763,8 +1763,8 @@
     },
     {
       "t": 7.625266,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12106, -0.26327, -0.1342],
       "dofs": {
@@ -1779,8 +1779,8 @@
     },
     {
       "t": 7.688997,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.11034, -0.22483, -0.1771],
       "dofs": {
@@ -1795,8 +1795,8 @@
     },
     {
       "t": 7.738042,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10202, -0.19512, -0.21304],
       "dofs": {
@@ -1811,8 +1811,8 @@
     },
     {
       "t": 7.782736,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09315, -0.16534, -0.25051],
       "dofs": {
@@ -1827,8 +1827,8 @@
     },
     {
       "t": 7.843604,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07937, -0.12584, -0.30175],
       "dofs": {
@@ -1843,8 +1843,8 @@
     },
     {
       "t": 7.926552,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05523, -0.07595, -0.36928],
       "dofs": {
@@ -1859,8 +1859,8 @@
     },
     {
       "t": 8.000879,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02939, -0.02953, -0.43397],
       "dofs": {
@@ -1875,8 +1875,8 @@
     },
     {
       "t": 8.066667,
-      "label": "Stand",
-      "cue": "Step back onto one knee.",
+      "label": "Step back",
+      "cue": "Lower onto your left knee.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.01727, -0.00916, -0.46334],
       "dofs": {
@@ -1891,8 +1891,8 @@
     },
     {
       "t": 8.1,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01727, -0.00916, -0.46334],
       "dofs": {
@@ -1907,8 +1907,8 @@
     },
     {
       "t": 8.133333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01802, -0.00973, -0.46363],
       "dofs": {
@@ -1923,8 +1923,8 @@
     },
     {
       "t": 8.166667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01954, -0.01083, -0.46416],
       "dofs": {
@@ -1939,8 +1939,8 @@
     },
     {
       "t": 8.2,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02192, -0.01228, -0.46482],
       "dofs": {
@@ -1955,8 +1955,8 @@
     },
     {
       "t": 8.233333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02459, -0.01361, -0.4654],
       "dofs": {
@@ -1971,8 +1971,8 @@
     },
     {
       "t": 8.266667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02746, -0.01477, -0.46592],
       "dofs": {
@@ -1987,8 +1987,8 @@
     },
     {
       "t": 8.3,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02999, -0.01549, -0.46632],
       "dofs": {
@@ -2003,8 +2003,8 @@
     },
     {
       "t": 8.333333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03178, -0.01583, -0.46658],
       "dofs": {
@@ -2020,8 +2020,8 @@
     },
     {
       "t": 8.366667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03302, -0.01565, -0.46545],
       "dofs": {
@@ -2037,8 +2037,8 @@
     },
     {
       "t": 8.4,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03506, -0.0152, -0.46246],
       "dofs": {
@@ -2054,8 +2054,8 @@
     },
     {
       "t": 8.433333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03741, -0.01439, -0.45715],
       "dofs": {
@@ -2071,8 +2071,8 @@
     },
     {
       "t": 8.466667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03933, -0.01353, -0.45178],
       "dofs": {
@@ -2088,8 +2088,8 @@
     },
     {
       "t": 8.5,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04092, -0.01269, -0.44677],
       "dofs": {
@@ -2105,8 +2105,8 @@
     },
     {
       "t": 8.533333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0423, -0.01186, -0.44216],
       "dofs": {
@@ -2122,8 +2122,8 @@
     },
     {
       "t": 8.566667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04349, -0.01104, -0.43791],
       "dofs": {
@@ -2139,8 +2139,8 @@
     },
     {
       "t": 8.6,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04438, -0.01024, -0.43426],
       "dofs": {
@@ -2156,8 +2156,8 @@
     },
     {
       "t": 8.633333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04514, -0.00944, -0.43088],
       "dofs": {
@@ -2173,8 +2173,8 @@
     },
     {
       "t": 8.666667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04565, -0.0087, -0.42814],
       "dofs": {
@@ -2190,8 +2190,8 @@
     },
     {
       "t": 8.7,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04596, -0.008, -0.42592],
       "dofs": {
@@ -2207,8 +2207,8 @@
     },
     {
       "t": 8.733333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Plant the left hand",
+      "cue": "Reach down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0461, -0.00759, -0.42468],
       "dofs": {
@@ -2224,8 +2224,8 @@
     },
     {
       "t": 8.766667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04613, -0.00741, -0.42419],
       "dofs": {
@@ -2237,12 +2237,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 51.868, "shoulder_abduction_R": 24.138, "elbow_flexion_R": 27.1, "forearm_pronation_R": 34.611, "neck_flexion": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 8.8,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05214, -0.00831, -0.42352],
       "dofs": {
@@ -2254,12 +2254,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 52.637, "shoulder_abduction_R": 25.46, "elbow_flexion_R": 26.49, "forearm_pronation_R": 34.554
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 8.833333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06327, -0.00997, -0.42118],
       "dofs": {
@@ -2271,12 +2271,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 53.321, "shoulder_abduction_R": 26.904, "elbow_flexion_R": 25.944, "forearm_pronation_R": 34.208
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 8.866667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07287, -0.01129, -0.4196],
       "dofs": {
@@ -2288,12 +2288,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 53.988, "shoulder_abduction_R": 28.372, "elbow_flexion_R": 25.41, "forearm_pronation_R": 33.807
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 8.9,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06692, -0.0102, -0.42985],
       "dofs": {
@@ -2305,12 +2305,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 54.576, "shoulder_abduction_R": 29.666, "elbow_flexion_R": 24.94, "forearm_pronation_R": 33.454
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 8.933333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05352, -0.00817, -0.45065],
       "dofs": {
@@ -2322,12 +2322,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 55.068, "shoulder_abduction_R": 30.748, "elbow_flexion_R": 24.546, "forearm_pronation_R": 33.159
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 8.966667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04093, -0.00646, -0.47343],
       "dofs": {
@@ -2339,12 +2339,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 55.537, "shoulder_abduction_R": 31.781, "elbow_flexion_R": 24.171, "forearm_pronation_R": 32.878
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03354, -0.00612, -0.49325],
       "dofs": {
@@ -2356,12 +2356,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56, "shoulder_abduction_R": 32.8, "elbow_flexion_R": 23.8, "forearm_pronation_R": 32.6, "elbow_flexion_L": 0.078, "ankle_inversion_L": 0.36, "toe_extension_L": -0.046
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.033333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03121, -0.00676, -0.50288],
       "dofs": {
@@ -2373,12 +2373,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.418, "shoulder_abduction_R": 33.704, "elbow_flexion_R": 23.453, "forearm_pronation_R": 32.347
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.066667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02929, -0.00784, -0.51312],
       "dofs": {
@@ -2390,12 +2390,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.746, "shoulder_abduction_R": 34.314, "elbow_flexion_R": 23.106, "forearm_pronation_R": 32.13
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.1,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02792, -0.00882, -0.52142],
       "dofs": {
@@ -2407,12 +2407,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.891, "shoulder_abduction_R": 34.298, "elbow_flexion_R": 22.728, "forearm_pronation_R": 31.98
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.133333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0269, -0.00966, -0.52843],
       "dofs": {
@@ -2424,12 +2424,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.875, "shoulder_abduction_R": 33.676, "elbow_flexion_R": 22.287, "forearm_pronation_R": 31.883, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.166667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02586, -0.01054, -0.53651],
       "dofs": {
@@ -2441,12 +2441,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.798, "shoulder_abduction_R": 32.782, "elbow_flexion_R": 21.79, "forearm_pronation_R": 31.798, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.2,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02485, -0.01138, -0.54553],
       "dofs": {
@@ -2458,12 +2458,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.706, "shoulder_abduction_R": 31.768, "elbow_flexion_R": 21.237, "forearm_pronation_R": 31.706, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.233333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.0239, -0.0119, -0.55614],
       "dofs": {
@@ -2475,12 +2475,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.603, "shoulder_abduction_R": 30.635, "elbow_flexion_R": 20.619, "forearm_pronation_R": 31.603, "elbow_flexion_L": 0.024
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.266667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02305, -0.01127, -0.56904],
       "dofs": {
@@ -2492,12 +2492,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.501, "shoulder_abduction_R": 29.509, "elbow_flexion_R": 20.005, "forearm_pronation_R": 31.501, "elbow_flexion_L": 0.034
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.3,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02225, -0.01003, -0.58303],
       "dofs": {
@@ -2509,12 +2509,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.408, "shoulder_abduction_R": 28.491, "elbow_flexion_R": 19.45, "forearm_pronation_R": 31.408, "elbow_flexion_L": 0.033
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.333333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02148, -0.0073, -0.59978],
       "dofs": {
@@ -2526,12 +2526,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.318, "shoulder_abduction_R": 27.497, "elbow_flexion_R": 18.908, "forearm_pronation_R": 31.318, "elbow_flexion_L": 0.009
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.366667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02068, -0.00339, -0.61923],
       "dofs": {
@@ -2543,12 +2543,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.218, "shoulder_abduction_R": 26.4, "elbow_flexion_R": 18.309, "forearm_pronation_R": 31.218, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.4,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02004, -8e-05, -0.63491],
       "dofs": {
@@ -2560,12 +2560,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 56.066, "shoulder_abduction_R": 25.198, "elbow_flexion_R": 17.682, "forearm_pronation_R": 31.121, "elbow_flexion_L": 0
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.433333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01998, 0.00244, -0.64307],
       "dofs": {
@@ -2577,12 +2577,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 55.659, "shoulder_abduction_R": 23.816, "elbow_flexion_R": 17.117, "forearm_pronation_R": 31.077
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.466667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01939, 0.00415, -0.6502],
       "dofs": {
@@ -2594,12 +2594,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 54.737, "shoulder_abduction_R": 22.031, "elbow_flexion_R": 16.653, "forearm_pronation_R": 31.132
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.5,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01756, 0.00879, -0.67078],
       "dofs": {
@@ -2611,12 +2611,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 53.352, "shoulder_abduction_R": 19.763, "elbow_flexion_R": 16.206, "forearm_pronation_R": 31.265
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.533333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01431, 0.01588, -0.70481],
       "dofs": {
@@ -2628,12 +2628,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 51.778, "shoulder_abduction_R": 17.245, "elbow_flexion_R": 15.734, "forearm_pronation_R": 31.422
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.566667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01058, 0.02222, -0.73984],
       "dofs": {
@@ -2645,12 +2645,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 50.187, "shoulder_abduction_R": 14.699, "elbow_flexion_R": 15.256, "forearm_pronation_R": 31.581
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.6,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00652, 0.02726, -0.77355],
       "dofs": {
@@ -2662,12 +2662,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 48.627, "shoulder_abduction_R": 12.204, "elbow_flexion_R": 14.788, "forearm_pronation_R": 31.737
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.633333,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00381, 0.02978, -0.79409],
       "dofs": {
@@ -2679,12 +2679,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 47.263, "shoulder_abduction_R": 10.021, "elbow_flexion_R": 14.379, "forearm_pronation_R": 31.874
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.666667,
-      "label": "Step back",
-      "cue": "Plant palm. Sweep through.",
+      "label": "Sweep through",
+      "cue": "Left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00278, 0.03053, -0.80151],
       "dofs": {
@@ -2696,12 +2696,12 @@
         "thumb_cmc_flexion_L": -15, "thumb_cmc_opposition_L": -20, "thumb_mcp_flexion_L": -10,
         "shoulder_flexion_R": 46.38, "shoulder_abduction_R": 8.608, "elbow_flexion_R": 14.114, "forearm_pronation_R": 31.962
       },
-      "active_muscles": {"primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"], "secondary": ["abdominals", "serratus_L", "serratus_R"]}
+      "active_muscles": {"primary": ["gluteus_maximus_R", "triceps_L"], "secondary": ["quadriceps_R", "serratus_L", "abdominals", "obliques_L", "obliques_R"]}
     },
     {
       "t": 9.7,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00278, 0.03053, -0.80151],
       "dofs": {
@@ -2717,8 +2717,8 @@
     },
     {
       "t": 9.809464,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.00375, 0.03174, -0.8041],
       "dofs": {
@@ -2734,8 +2734,8 @@
     },
     {
       "t": 9.932282,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00619, 0.03407, -0.81172],
       "dofs": {
@@ -2751,8 +2751,8 @@
     },
     {
       "t": 10.087368,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00734, 0.03751, -0.80954],
       "dofs": {
@@ -2768,8 +2768,8 @@
     },
     {
       "t": 10.216778,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00711, 0.03953, -0.8089],
       "dofs": {
@@ -2785,8 +2785,8 @@
     },
     {
       "t": 10.288873,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00634, 0.04028, -0.81033],
       "dofs": {
@@ -2802,8 +2802,8 @@
     },
     {
       "t": 10.371013,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00483, 0.04102, -0.81299],
       "dofs": {
@@ -2819,8 +2819,8 @@
     },
     {
       "t": 10.473048,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00305, 0.04137, -0.81661],
       "dofs": {
@@ -2836,8 +2836,8 @@
     },
     {
       "t": 10.555261,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00117, 0.04253, -0.8142],
       "dofs": {
@@ -2853,8 +2853,8 @@
     },
     {
       "t": 10.733333,
-      "label": "Sit through",
-      "cue": "Lower to the forearm.",
+      "label": "Lower to forearm",
+      "cue": "Bend your left elbow.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -2870,8 +2870,8 @@
     },
     {
       "t": 10.8,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -2887,8 +2887,8 @@
     },
     {
       "t": 10.926994,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.00097, 0.04232, -0.81272],
       "dofs": {
@@ -2904,8 +2904,8 @@
     },
     {
       "t": 11.031282,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00196, 0.04259, -0.81343],
       "dofs": {
@@ -2921,8 +2921,8 @@
     },
     {
       "t": 11.15991,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00342, 0.04304, -0.81461],
       "dofs": {
@@ -2938,8 +2938,8 @@
     },
     {
       "t": 11.302838,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00504, 0.04348, -0.8163],
       "dofs": {
@@ -2955,8 +2955,8 @@
     },
     {
       "t": 11.456814,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00729, 0.04318, -0.81887],
       "dofs": {
@@ -2972,8 +2972,8 @@
     },
     {
       "t": 11.624907,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00955, 0.04263, -0.82207],
       "dofs": {
@@ -2989,8 +2989,8 @@
     },
     {
       "t": 11.784138,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01144, 0.04218, -0.82485],
       "dofs": {
@@ -3006,8 +3006,8 @@
     },
     {
       "t": 11.927558,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01138, 0.04297, -0.82689],
       "dofs": {
@@ -3023,8 +3023,8 @@
     },
     {
       "t": 12.055139,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01088, 0.04401, -0.82833],
       "dofs": {
@@ -3040,8 +3040,8 @@
     },
     {
       "t": 12.233333,
-      "label": "Lower",
-      "cue": "Roll onto the back.",
+      "label": "Roll back",
+      "cue": "Lower your shoulders and head.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.01164, 0.04416, -0.82872],
       "dofs": {
@@ -3057,8 +3057,8 @@
     },
     {
       "t": 12.3,
-      "label": "Reset",
-      "cue": "Rest the shoulders and head back on the floor.",
+      "label": "Roll",
+      "cue": "Roll onto the left forearm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01164, 0.04416, -0.82872],
       "dofs": {
