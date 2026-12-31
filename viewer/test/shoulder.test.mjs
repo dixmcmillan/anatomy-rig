@@ -102,16 +102,28 @@ for (const id of ["scapular-pull-up", "pull-up"]) {
   });
 }
 
-checkPlayback("push-up", "keeps the forefeet planted without rolling far over the toes", (_, motion, pose, position) => {
+checkPlayback("push-up", "keeps the forefeet planted with a small pivot over the toes", (_, motion, pose, position) => {
   pose(0);
+  const { min_deg, max_deg } = rig.macro_dofs.toe_extension_R;
   const anchors = ["L", "R"].map(side => ({
     side, foot: position("forefoot_" + side), ankle: position("hindfoot_" + side),
   }));
   for (let frame = 0; frame <= motion.duration_s * motion.fps; frame++) {
     pose(frame / motion.fps);
     for (const { side, foot, ankle } of anchors) {
-      assert.ok(position("forefoot_" + side).distanceTo(foot) < 0.003, "toe drift at " + frame);
-      assert.ok(position("hindfoot_" + side).distanceTo(ankle) < 0.05, "ankle travel at " + frame);
+      const ball = position("forefoot_" + side), heel = position("hindfoot_" + side);
+      assert.ok(ball.distanceTo(foot) < 0.003, "toe drift at " + frame);
+      assert.ok(heel.distanceTo(ankle) < 0.02, "ankle travel at " + frame);
+      // The ankle passes over the ball of the foot. It should not tip far to either side.
+      const tilt = Math.atan2(heel.z - ball.z, heel.y - ball.y) * 180 / Math.PI;
+      assert.ok(Math.abs(tilt) < 5, side + " foot tilt " + tilt + " at " + frame);
+    }
+  }
+  // The toes stay flat, so they extend by the full angle between the sole and the floor.
+  for (const { t, dofs } of motion.keyframes) {
+    for (const side of ["L", "R"]) {
+      const sole = dofs.pelvis_anterior_tilt - dofs["hip_flexion_" + side] - dofs["ankle_dorsiflexion_" + side];
+      assert.ok(sole >= min_deg && sole <= max_deg, side + " toe extension " + sole + " at " + t);
     }
   }
 });

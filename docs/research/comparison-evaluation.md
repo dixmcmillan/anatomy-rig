@@ -9,10 +9,10 @@ Two of the [five candidates](comparison-candidates.md#4-push-up-incline) in [#22
 | Wall hinge and bodyweight squat | **Shipped**, synchronized | One line from pelvis to ankle answers the question at the matched pause. It opens from a second button, so What if? and the hip-led squat stay the defaults. | |
 | Forward and lateral step-ups | **Shipped**, synchronized, with a jump to the still at 0 | See start pauses on the starting position, which is the lesson. The clips share their timing, so playback needs no time map. The lift differs too and the caption says so. | |
 | Backward reach and reverse lunge | **Not built.** Matched stills | The reach holds a toe tap from 1.8 to 2.4. The lunge turns at an instant, 2.4, after a lowering phase the reach lacks. No reversible time map joins an interval to an instant, and the same clock time catches the lunge knee partway down. | A paired still view that pins one labeled event per figure and hides shared playback. |
-| Floor and incline push-ups | **Not built yet.** Synchronized playback is suitable | The events match and the floor ankle now travels 37 mm, down from 181 mm. The floor foot still rocks about 16° while the incline foot stays still, which competes with the body slope. At 320 px the square view clips the floor figure's head and the incline figure's foot. | A reviewed decision that the remaining toe roll is acceptable to show, and a shared fit that keeps the head, toes and bench top in view at 320 px. |
+| Floor and incline push-ups | **Shipped**, synchronized | One line from ankle to shoulder answers the question at every matched time. The floor foot rocked 15° because its ankle angle barely changed. A corrected clip pivots 7° over the planted toes, with 17 mm of ankle travel. The shared side view keeps the heads, toes and bench top in view at 320 and 390 px. | |
 | Ordinary and hand-supported mini squats | **Not built.** Single guide | The ordinary wrist moves about 9 px in a phone split view, and only the supported clip pauses. One dot on the supported wrist shows the level hand with less clutter. | Support for a steady marker without a moving path in [motion guides](../../viewer/src/motion-guides.ts), then a review of the hand and pole contact. What if? on the ordinary squat stays as it is. |
 
-The sections below record the evidence for these decisions. They describe the viewer before the first two pairs were added.
+The sections below record the evidence for these decisions. They describe the viewer before any of these pairs were added. The push-up section also covers the later foot correction.
 
 Run `make build`, then `cd viewer && npm ci && npm run dev` on port 5173. Open the two motion links in each section separately with equal, roughly square canvases. Read paired times in heading order. The links set `motion`, `t` in seconds and `view` (camera XYZ followed by target XYZ in meters). Keep props visible and switch off muscle colors. In an active comparison, the [viewer](../motion-comparisons.md) shares the first clip’s selection across both panes.
 
@@ -39,11 +39,21 @@ The reach holds the toe tap from **1.8 to 2.4** and returns by 4.2. The lowest r
 
 ## Floor and incline push-ups
 
-**How steep is the line from ankle to shoulder?** Synchronize start **0 / 0**, bottom **1.65 / 2.3**, press **2.15 / 2.7** and finish **4 / 4.6**. The right-side line starts at 13.7° / 36.3° above horizontal and flattens to **[1.2° on the floor](http://localhost:5173/?motion=push-up&t=1.65&view=-3.25_0.73_0.17_0_0.6_0.17) / [24.1° on the bench](http://localhost:5173/?motion=incline-push-up&t=2.3&view=-3.25_0.73_0.17_0_0.6_0.17)**. The 460 mm bench, wrist spacing, stance, elbows and trunk shape all vary. Keep each clip’s own cues, including the incline changes at 1.1 and 3.54.
+**How steep is the line from ankle to shoulder?** Synchronize start **0 / 0**, bottom **1.65 / 2.3**, press **2.15 / 2.7** and finish **4 / 4.6**. The right-side line starts at 13.2° / 36.3° above horizontal and flattens to **[1.2° on the floor](http://localhost:5173/?motion=push-up&t=1.65&view=-3.25_0.73_0.17_0_0.6_0.17) / [24.1° on the bench](http://localhost:5173/?motion=incline-push-up&t=2.3&view=-3.25_0.73_0.17_0_0.6_0.17)**. The 460 mm bench, wrist spacing, stance, elbows and trunk shape all vary. Keep each clip’s own cues, including the incline changes at 1.1 and 3.54.
 
-I rebuilt the [earlier floor source](https://github.com/dixmcmillan/anatomy-rig/blob/633adc6/motions/push-up.json) on the same rig to check [#216](https://github.com/dixmcmillan/anatomy-rig/issues/216). From 0 to 1.65 the right ankle moved forward 181 mm in the earlier clip and **37 mm** after [the revision](https://github.com/dixmcmillan/anatomy-rig/pull/228). The foot still rocks. The forefoot-to-ankle line turns about 16° toward the hands, down from 86°. Across the current loop the forefoot origin stays within 0.5 mm of its start and the lowest right toe skin within 0.5 mm of the floor. On the incline the right ankle moves at most 2.2 mm in 3D.
+**Toe roll.** The [earliest floor source](https://github.com/dixmcmillan/anatomy-rig/blob/633adc6/motions/push-up.json) moved the right ankle forward 181 mm from 0 to 1.65, and [#228](https://github.com/dixmcmillan/anatomy-rig/pull/228) cut that to 37 mm. The rest was a defect in the clip. The legs drop 13° but the ankle angle stayed within 3°, so the foot had to turn with the leg. The sole reached 88° from the floor with the toes flat. The rig allows 70° of toe extension. These are the baked clips at every half frame:
 
-Use `view=-0.86_0.215_-0.61_-0.07_0.12_-0.61` at the start and bottom for the toe roll. With lines off, check the elbows and hands at `view=-1.52_0.52_0.69_-0.22_0.32_0.57`. The lowest points on both hands are 0.5 to 0.6 mm below the floor in the floor push-up and about 0.1 mm above the bench in the incline push-up. Those points are on fingers or thumbs. Avoid describing the whole palm as flush.
+| Right foot | Before | Now | Incline |
+| --- | ---: | ---: | ---: |
+| Ball of foot to ankle, from vertical, start / bottom | 6° / 21° forward | 4° back / 3° forward | 21° back throughout |
+| Toe extension, start / bottom | 73° / 88° | 63° / 70° | 58° throughout |
+| Most ankle travel | 36.7 mm | 17.0 mm | 2.1 mm |
+| Most travel at the ball of the foot | 0.5 mm | 1.0 mm | 2.1 mm |
+| Lowest toe skin, against the floor | 0.4 mm below | 0.9 mm below | 0.1 mm above |
+
+The ankle now bends from 12° to 18° as the leg drops and passes over the ball of the foot. Holding the foot completely still would leave the shoulders 35 mm farther back over the fixed hands at the bottom. That tips the forearms up to 18° from vertical, past the 14° limit in the [rig check](../../scripts/verify_rig.py). The 7° pivot keeps them within about 13°. The slope at each matched time, the cues, labels and key times are unchanged. The hands start about 4 mm closer to the feet and stay planted.
+
+Use `view=-0.86_0.215_-0.61_-0.07_0.12_-0.61` at the start and bottom for the foot. With lines off, check the elbows and hands at `view=-1.52_0.52_0.69_-0.22_0.32_0.57`. The lowest points on both hands stay within 0.1 mm of the floor in the floor push-up and about 0.1 mm above the bench in the incline push-up.
 
 ## Forward and lateral step-ups
 
@@ -65,7 +75,7 @@ The current squat comparison gave panes of 160 × 224 at 320 × 700 and 195 × 3
 | --- | --- | --- |
 | Hinge | `-3.6_1.092_0.2_0_0.9_0.2` | The near heel in each pane and the wall face stay visible. The hand overlaps the hip, so keep a pelvis trace visible through the surface. |
 | Reach | `-4.55_1.143_-0.2_0_0.9_-0.2` | Rear knees differ by about 39 screen pixels. At 320 the reaching heel nearly touches the edge. Allow margin before adding labels. |
-| Push-up | `-6.1_0.844_0.17_0_0.6_0.17` | At 320 the square view clips the floor figure’s head and the incline figure’s foot. Use `-4.45_0.778_0.17_0_0.6_0.17` for both. The lines span about 94 px each. Keep the toes and bench top visible with lines off. |
+| Push-up | `-6.1_0.844_0.17_0_0.6_0.17` | At 320 the square view clips the floor figure’s head and the incline figure’s foot. Use `-4.45_0.778_0.17_0_0.6_0.17` for both. The lines span about 94 px each. Keep the toes and bench top visible with lines off. The shipped pair uses the viewer’s own Right Side fit, which covers both whole movements at any pane size. |
 | Step | `-2.3_1.808_2.007_0_0.46_0.04` | Crop to knees, feet and box. The lateral shin hides part of the corner. The forward toe gap projects to about half a pixel, too small to judge contact. |
 | Mini squat | `-3.2_1.172_0.925_0_0.9_0.12` | The ordinary wrist moves only about 9 px in the 320 split view. A dot on the single supported figure leaves the pole and moving elbow easy to follow. |
 
