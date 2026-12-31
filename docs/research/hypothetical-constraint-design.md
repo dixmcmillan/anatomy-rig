@@ -16,38 +16,50 @@ All paths start in the same stance. Both feet stay planted and the palms follow 
 
 B and C stayed within the limit on both sides. Halfway out and halfway back, A and C had similar wall gaps but different knee positions. A wall close-up alone would hide that difference.
 
+### At the wall
+
+The assumed ceiling is **13°**. At 2.5 s, B stops **96.12 mm short**. C gets within **0.69 mm** while the right knee moves about 43 mm farther back than in B. These are sampled distances on the rig. The ceiling is a teaching choice with no clinical significance.
+
+| Baked path at 2.5 s | Hip gap to wall | Right knee bend | Right knee relative to ankle |
+| --- | ---: | ---: | ---: |
+| A · Library | 0.01 mm | 21.27° | 3.92 mm ahead |
+| B · Earlier stop | 96.12 mm | 12.38° | 14.90 mm ahead |
+| C · Alternative | 0.69 mm | 12.39° | 28.38 mm behind |
+
 ## Reproduce the choices
 
-**Limit.** Take B’s authored knee flexion at its stop as the ceiling for each knee throughout C. For this smooth hinge that is the midpoint between the setup and tap knee keys. Apply the same ceiling to the measured bend below. A has no added limit. B limits travel along the whole path.
+**Limit.** Take B’s authored knee flexion at its stop as the ceiling for each knee throughout C. For this smooth hinge that is the midpoint between the 4° setup and 22° tap knee keys. Apply the same ceiling to the measured bend below. A has no added limit. B limits travel along the whole path.
 
 **Alternative.** Copy A outside the library. At both ends of the hold, set both knee keys to the ceiling. Reduce both hip flexion keys equally. Set ankle dorsiflexion on each side to pelvis anterior tilt plus knee flexion minus hip flexion, following the [flat-foot authoring rule](../authoring-motions.md). Keep the original pelvis tilt, stance, hand pins, wall, timing and easing. Leave the setup and reset keys unchanged.
 
-To reproduce the hip choice, try whole degrees of hip flexion below A’s tap value within the [rig limits](../../schemas/rig-schema.json). Find adjacent settings where the seat goes from short of the wall to crossing it. Bisect that interval, keeping the half that brackets the wall and updating the ankles as above. Take the first midpoint with a nonnegative gap inside the [hinge test’s tap tolerance](../../viewer/test/strength_demos.test.mjs). Discard crossing poses. If no supported pose meets both tests, show the remaining gap. That path fell short. Keep the supports and target fixed. Never stretch the figure to force a tap.
+To reproduce the hip choice, try whole degrees of hip flexion below A’s tap value within the [rig limits](../../schemas/rig-schema.json). Find adjacent settings where the seat goes from short of the wall to crossing it. Bisect that interval, keeping the half that brackets the wall and updating the ankles as above. Take the first midpoint with a nonnegative gap inside the [hinge test’s tap tolerance](../../viewer/test/strength_demos.test.mjs). Discard crossing poses. If no supported pose meets both tests, show the remaining gap. Label any miss. Keep the supports and target fixed. Never stretch the figure to force a tap.
+
+For C, the live solver gave 11.88 mm short at 72° hip flexion and 3.04 mm of overlap at 73°. The first midpoint (72.5°) left 4.41 mm. The second (72.75°) met the chosen 0 to under 3 mm criterion. At both hold keys, set pelvis tilt to 56°, hip flexion to 72.75°, knee flexion to 13° and ankle dorsiflexion to −3.75°. Multiple inputs change, so this cannot isolate the effect of a single joint.
 
 **Timing.** Build the base rig and [compile](../../scripts/compile_motion.py) A and the copy in a separate output directory. Play A and C on A’s clock. For B, sample A with the [existing time map](../../viewer/src/travel-limits.ts).
 
 | Shared event | A and C | B’s source pose |
 | --- | --- | --- |
-| Reach back | Setup | Setup |
-| Tap | Arrive | Halfway through A’s approach in source time |
-| Stand | Leave the hold | Still at that stop |
-| End | Reset | Setup |
+| Reach back · 0 s | Setup | Setup |
+| Tap · 2.5 s | Arrive | 1.25 s, halfway through A’s approach in source time |
+| Stand · 3.5 s | Leave the hold | Still at 1.25 s |
+| End · 6 s | Reset | Setup |
 
 The compiler solves stance and hand contacts. The [viewer](../../viewer/src/viewer.ts) plays baked poses, maps comparison time and copies the camera. The path and limit are author choices. The following measurements are separate checks.
 
 ## Check the result in both directions
 
-Sample every frame on A’s clock through the end. Add the exact midpoints of approach and return. Seek in increasing and decreasing order. Update world matrices after each seek. In glTF world coordinates Y is up and Z is forward.
+Sample every frame on A’s clock through the end. At 30 fps this gives 181 samples including both endpoints. Add the exact midpoints of approach and return (1.25 and 4.75 s) for 183 times. Testing three paths in both orders with the live solver and the baked clips gave 2,196 measurements. Seek in increasing and decreasing order. Update world matrices after each seek. In glTF world coordinates Y is up and Z is forward.
 
 - **Knees.** Measure the angle between the vectors from thigh origin to shin origin and from shin origin to hindfoot origin. Straight segments give zero bend. The posed angle can differ from the authored key. Subtract hindfoot Z from shin Z for the signed knee position. Positive means forward.
 - **Target.** Select skin vertices whose first bone influence starts with `pelvis` or `thigh`. Subtract the near wall face’s Z from their minimum deformed world Z. Positive means space, negative means overlap. Check clearance throughout and the tap across the full hold.
-- **Contacts.** Measure displacement from setup at each `hindfoot` and `toe_1_02` origin. Measure minimum foot skin height behind the ankle and under the forefoot separately. Track horizontal drift of the same near-floor vertices. Compare each [palm contact point to its hip target](../../viewer/src/solver.ts).
+- **Contacts.** Measure displacement from setup at each `hindfoot` and `toe_1_02` origin. Use foot vertices led by hindfoot, midfoot, forefoot or toe bones. At setup, select heel vertices behind each ankle and forefoot vertices more than 90 mm ahead. Measure each patch’s minimum height. Separately track horizontal drift of the same vertices less than 3 mm above the floor at setup. Compare each [palm contact point to its hip target](../../viewer/src/solver.ts).
 
-I used the strength demo’s foot tolerance for these contact checks. All stayed within it in both seek orders. Forward and reverse seeks agreed to measurement precision. The live solver and the baked clips agreed on which paths met the limit and target. Sampling cannot establish pressure, balance or continuous contact between frames.
+I used the strength demo’s 3 mm foot tolerance for these checks. Across the baked paths, ankle and toe drift stayed below 0.50 mm, sole slide below 0.06 mm and palm pin error below 1.92 mm. The heel and forefoot patches stayed within 1.60 and 0.49 mm of the floor respectively. All stayed within it in both seek orders. Forward and reverse seeks agreed to measurement precision. The live solver and the baked clips agreed on which paths met the limit and target. Sampling cannot establish pressure, balance or continuous contact between frames.
 
 ## Proposed view
 
-Keep **What if?** for B and offer C separately beside A. Share a right-side camera and scale from setup through reset. Keep the wall, pelvis, knees and soles visible. Toggle thigh and shin guides together and mark the ankle vertical. Show the assumed ceiling, measured bend and remaining gap separately. Turn muscle highlights off because both panes follow A.
+Keep **What if?** for B and offer C separately beside A. Share a right-side camera and scale from setup through reset. Keep the wall, pelvis, knees and soles visible. Toggle thigh and shin guides together and mark the ankle vertical. Show the assumed ceiling, measured bend and remaining gap separately. Turn muscle highlights off because both panes follow A’s highlight selection. Use event labels instead of replaying A’s tap cue over a missed target.
 
 **What this means.** A shorter hinge can be an ordinary preference. For a wall tap, the gap shows a missed target. It cannot explain why. C shows one way this figure can approach the wall under an invented rule. A person could move differently. A pose cannot diagnose a condition, estimate injury risk or tell someone what treatment to choose.
 
