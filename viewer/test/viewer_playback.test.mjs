@@ -8,21 +8,23 @@ import { MovementViewer } from "../dist-lib/index.js";
 const motion = JSON.parse(readFileSync(new URL("../../motions/90-90-hip-pails-rails.json", import.meta.url), "utf8"));
 const entry = { ...motion, glb: `motions/${motion.id}.glb`, phases: motion.keyframes };
 
-async function loadPausedViewer(loop = entry.loop) {
+async function loadPausedViewer(loop = entry.loop, duration = entry.duration_s) {
   // The authored start and end have identical poses. Use a distinct pose at
   // each end so a mixer reset is detectable even without Blender or WebGL.
   const scene = new THREE.Group();
-  const clip = new THREE.AnimationClip(entry.id, entry.duration_s, [
-    new THREE.NumberKeyframeTrack(".position[x]", [0, entry.duration_s], [0, 1]),
+  const clip = new THREE.AnimationClip(entry.id, -1, [
+    new THREE.NumberKeyframeTrack(".position[x]", [0, duration], [0, 1]),
   ]);
+  const phases = [...entry.phases.slice(0, -1), { ...entry.phases.at(-1), t: duration }];
   const viewer = Object.assign(Object.create(MovementViewer.prototype), {
-    manifest: { motions: [{ ...entry, loop }] },
+    manifest: { motions: [{ ...entry, loop, duration_s: duration, phases }] },
     assetBaseUrl: "/assets",
     motionVersion: new Map(),
     motionLoadSeq: 0,
     loader: { loadAsync: async () => ({ scene, animations: [clip] }) },
     scene: new THREE.Scene(),
     playing: false,
+    speed: 1,
     frameListeners: new Set(),
     autoMuscleHighlight: true,
     muscleMaterials: new Map(),
@@ -77,6 +79,27 @@ test("a one-way GLB stops in the final pose and replays only on request", async 
   viewer.mixer.update(0.1);
   assert.ok(Math.abs(viewer.action.time - 0.1) < 1e-6);
 });
+
+// Like a GLB, the clip derives its duration from Float32 track times.
+for (const end of [7.2, 7]) {
+  test(`a one-way GLB keeps looping its final range through ${end}s`, async () => {
+    const viewer = await loadPausedViewer(false, end);
+    const phase = entry.phases.at(-2);
+    const start = phase.t;
+    const beforeEnd = end - 1e-6;
+    viewer.setLoopRange({ start, end });
+    viewer.play();
+    for (let i = 0; i < 2; i++) {
+      viewer.advancePlayback(beforeEnd - start);
+      assert.equal(viewer.action.time, beforeEnd, "must not wrap early");
+      viewer.advancePlayback(1 / 60);
+      assert.equal(viewer.action.time, start);
+      assert.ok(Math.abs(viewer.currentRoot.position.x - start / end) < 1e-6);
+      viewer.emitFrameState();
+      assertPhase(viewer, phase);
+    }
+  });
+}
 
 test("resuming a looping GLB at its endpoint advances into the first phase", async () => {
   const viewer = await loadPausedViewer();

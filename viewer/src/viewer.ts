@@ -3680,10 +3680,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     other.renderer.render(other.scene, other.camera);
   }
 
-  private tick = (): void => {
-    this.rafId = requestAnimationFrame(this.tick);
-    const dt = Math.min(0.05, this.clock.getDelta());
-
+  private advancePlayback(dt: number): void {
     if (this.solver && this.draftMotion && this.draftAnchors && this.playing) {
       const dur = Math.max(1e-4, this.draftMotion.duration_s);
       const next = this.draftTime + dt * this.speed;
@@ -3705,16 +3702,22 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       this.lastDiagnostics = this.solver.applyMotionAt(this.draftMotion, this.draftAnchors, this.draftTime);
     } else if (this.mixer && this.playing) {
       this.mixer.update(dt * this.speed);
-      if (this.loopRange && this.action && this.currentMotion) {
-        const dur = Math.max(1e-4, this.currentMotion.duration_s);
-        const cur = ((this.action.time % dur) + dur) % dur;
-        if (cur < this.loopRange.start - 1e-4 || cur >= this.loopRange.end) {
+      if (this.loopRange && this.action) {
+        // LoopOnce clamps at the last Float32 sample, which can fall just
+        // short of the manifest end. LoopRepeat already wraps in the mixer.
+        const end = Math.min(this.loopRange.end, this.action.getClip().duration);
+        if (this.action.time < this.loopRange.start - 1e-4 || this.action.time >= end) {
           this.action.paused = false;
           this.action.time = this.loopRange.start;
           this.mixer.update(0);
         }
       }
     }
+  }
+
+  private tick = (): void => {
+    this.rafId = requestAnimationFrame(this.tick);
+    this.advancePlayback(Math.min(0.05, this.clock.getDelta()));
 
     if (this.targetCamPos && this.targetLookAt) {
       this.camera.position.lerp(this.targetCamPos, 0.12);
