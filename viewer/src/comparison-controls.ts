@@ -90,6 +90,11 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     });
   });
 
+  // Stills have no playhead of their own. Anything that moves the clip, such as a timed comment, leaves them.
+  viewer.onFrame(state => {
+    if (active?.still && (state.playing || Math.abs(state.time - active.moment) > 1e-3)) close();
+  });
+
   function updateLines() {
     const show = lines.getAttribute("aria-pressed") === "true";
     viewer.setComparisonLines(!show ? [] : active?.profile ? active.profile.lines : active?.clip
@@ -110,6 +115,13 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     else viewer.setCameraPreset("side_right", true);
   }
 
+  function pin(moment: number) {
+    const loop = viewer.getLoopRange();
+    if (loop && (moment < loop.start || moment >= loop.end)) viewer.setLoopRange(null);
+    viewer.pause();
+    viewer.seek(moment);
+  }
+
   function close() {
     if (!active) return;
     ++request;
@@ -128,6 +140,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     const motion = viewer.getCurrentMotion();
     if (!motion || !pair || viewer.isDraftMode()) return;
     const seq = ++request;
+    if (pair.still) pin(pair.moment);
     active = { ...pair };
     showingAlternate = pair === alternate;
     otherButton.hidden = true;
@@ -135,6 +148,8 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     toggle.textContent = "Close";
     toggle.setAttribute("aria-label", "Close comparison");
     toggle.setAttribute("aria-expanded", "true");
+    labels.toggleAttribute("data-still", !!pair.still);
+    notes.forEach((note, i) => { note.textContent = pair.still?.[i] ?? ""; });
     left.textContent = pair.left;
     right.textContent = "Loading…";
     labels.hidden = host.hidden = false;
@@ -157,7 +172,8 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
       right.textContent = pair.right;
       jump.textContent = pair.jump;
       jump.hidden = lines.hidden = false;
-      tools.hidden = noteBox.hidden = !source;
+      tools.hidden = !source;
+      noteBox.hidden = !source && !pair.still;
       applyLimit();
       updateLines();
     } catch {
@@ -178,10 +194,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
   };
   jump.onclick = () => {
     if (!active) return;
-    const loop = viewer.getLoopRange();
-    if (loop && (active.moment < loop.start || active.moment >= loop.end)) viewer.setLoopRange(null);
-    viewer.pause();
-    viewer.seek(active.moment);
+    pin(active.moment);
     if (active.profile) {
       frame(active.profile.focus);
       return;

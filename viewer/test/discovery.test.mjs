@@ -42,7 +42,8 @@ test("movement options distinguish supported builds, teaching text and the share
   ]);
   const guided = ids(find("", { feature: "guides" }));
   for (const id of ["scapular-pull-up", "pull-up", "single-arm-dumbbell-row",
-    "bench-sit-to-stand", "half-kneel-to-stand", "single-leg-romanian-deadlift"]) {
+    "bench-sit-to-stand", "half-kneel-to-stand", "single-leg-romanian-deadlift",
+    "hand-supported-mini-squat"]) {
     assert.ok(guided.includes(id), id);
   }
   assert.deepEqual(ids(find("", { feature: "learn" })), entries.filter(e => e.motion.teaching).map(e => e.motion.id));
@@ -59,6 +60,7 @@ test("paired exercises, illustrated reaches and What if? lead to different examp
   assert.deepEqual(limits, ["knee-to-wall-ankle-rock", "mini-squat", "wall-reach-hip-hinge"]);
   assert.ok(pairs.includes("forward-step-up") && pairs.includes("lateral-step-up"));
   assert.ok(pairs.includes("push-up") && pairs.includes("incline-push-up"));
+  assert.ok(pairs.includes("hip-hinge-reverse-lunge") && pairs.includes("reverse-lunge"));
   // The wall hinge offers its What if? and a second exercise.
   assert.deepEqual([...reaches, ...limits].filter(id => pairs.includes(id)), ["wall-reach-hip-hinge"]);
 });

@@ -2982,7 +2982,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.showHip.value = this.cutaway?.region === "hip";
     this.showLat.value = this.cutaway?.region === "shoulder" && this.cutaway.latVisible;
     this.cutawaySide.value = this.cutaway?.region === "spine" ? 0 : this.cutaway?.sign ?? 0;
-    const fade = !this.cutaway && this.guideLayers?.fade && this.guideLayers.path;
+    const fade = !this.cutaway && this.guideLayers?.fade && this.guideLayers.path && this.guides?.hasPath;
     for (const { material } of this.bodyShellMaterials) {
       material.opacity = fade ? 0.2 : 1;
       const transparent = !!this.cutaway || !!fade;

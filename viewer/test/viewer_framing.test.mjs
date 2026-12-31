@@ -2007,6 +2007,28 @@ test("gravity stays on the actual weight through both holds, backward seeks, orb
   }
 });
 
+test("the supported wrist gets a steady marker with no path while the hips drop and return", compiledGuides, async () => {
+  const viewer = await loadEquipmentMotion("hand-supported-mini-squat");
+  const { duration_s } = viewer.currentMotion;
+  // Path and Fade need a moving point, so asking for them changes nothing.
+  viewer.setMotionGuides({ path: true, steady: true, start: false, fade: true });
+  const { path, steady, anchor, referencePoint } = viewer.guides;
+  assert.ok(!path.visible && steady.visible);
+  assert.ok(viewer.bodyShellMaterials.every(({ material }) => material.opacity === 1));
+  const at = name => viewer.currentRoot.getObjectByName(name).getWorldPosition(new THREE.Vector3());
+  let drop = 0;
+  viewer.seek(0);
+  const hips = at("pelvis").y;
+  for (const t of [0, 0.8125, 1.625, 2, 2.375, 3.0625, 3.75, duration_s, 2, 0.4]) {
+    viewer.seek(t);
+    assert.ok(referencePoint.position.distanceTo(at("hand_R")) < 1e-6, "dot at " + t);
+    assert.ok(referencePoint.position.distanceTo(anchor.position) < 0.0005, "wrist drift at " + t);
+    drop = Math.max(drop, hips - at("pelvis").y);
+  }
+  assert.ok(drop > 0.045, "hips drop " + drop);
+  assert.equal(motionGuideFor("mini-squat"), undefined);
+});
+
 test("one switchable pull follows the real strap edge toward the pole in both ankle rocks", compiledGuides, async () => {
   for (const id of ["banded-ankle-dorsiflexion-mobilization", "elevated-foot-banded-ankle-rock"]) {
     const viewer = await loadEquipmentMotion(id);

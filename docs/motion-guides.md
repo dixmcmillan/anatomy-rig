@@ -11,6 +11,7 @@ In the library, select **Motion guides** under **All builds & tools**. Open **Pu
 - **Gravity** or **Band pull** draws an arrow from the equipment. **Support** places diamonds at intended contacts. Toggle these independently of Path, the gold reference and Start pose. Only the examples below offer these switches.
 - **Relative to chest** carries the whole path, including the starting ring, with the upper chest as it turns and travels. **In room** keeps the route fixed. The three pulls offer both views. All other examples use the room.
 - The **gold ring** stays where the reference started in the room. The gold dot follows the actual hand, ankle or other named reference. Watch for separation. The hand marker follows the base of the middle finger, above the contact surface.
+- On the **Hand-Supported Mini Squat** the wrist hardly moves, so there is no path to draw. **Right wrist** switches the gold ring and dot, and Path and Fade are left out.
 - **Start pose** adds a translucent blue copy of the figure at time zero in the room. Equipment stays with the moving figure. **Fade** softens the surface away from the tracked point while Path is on. Both work with muscle highlights off.
 - The **magnifier** fits the path, visible reference and selected guides. Hide the reference for a closer look. Tap the magnifier again to return or pick a camera preset. On the three pulls, opening guides from a preset starts focused. The row switches from its default three-quarter view to Right Side to expose the working arm. Manual orbits stay put on entry.
 - **×** restores the camera from before opening guides and removes the overlays. Playback keeps its current time and play state. Close guides to open **Shoulder anatomy** or compare two figures. Loading a different movement clears the guide. Choosing another result with the Motion guides filter active opens that movement’s own guide.
@@ -47,11 +48,14 @@ The other skeletal markers follow bone origins. The elbow uses `forearm_R`, the 
 | Wall Slide | Right wrist | Rib cage | Right Side at 3 s with the wall visible |
 | Overhead Shoulder Axial Rotation | Base of right middle finger | Right elbow | Focus from the three-quarter view. Scrub from 1 to 2 s and back. |
 | Quadruped Scapular Push-Up | Upper chest | Right wrist | Right Side at 2 s with Start pose |
+| Hand-Supported Mini Squat | None, steady marker only | Right wrist | Right Side with Start pose. Play from 0 to the pause at 1.625 s. The hips drop while the dot stays in its ring. |
 | Knee-to-wall, banded and elevated-foot ankle rocks | Right knee | Right ankle | Keep heel and wall or pole in view |
 | Both heel drops off a step | Right ankle | Base of right big toe | Right Side at 4.5 s, check the forefoot on the step |
 | Seated ankle circles | Base of right big toe | Right knee | Three-quarter view, watch the reversal |
 | Abdominal Excursion | Abdominal surface | Lower spine | Right Side, focus at 1.5 s |
 | Lateral Rib Expansion | Right rib outline | Mid-spine | Front, focus at 1.5 s |
+
+In the supported mini squat the right wrist stays within 0.02 mm of its start while the pelvis drops 52 mm. The dot shows where the wrist is, not how hard the hand holds. The closest point of the hand sits 0.7 mm off the pole through the whole rep. Near the thumb the skin dips up to 0.5 mm into the shaft, too little to see. See the [measurements](research/comparison-evaluation.md#ordinary-and-hand-supported-mini-squats).
 
 The rib cage reference uses `spine_thoracic_mid`. Each breathing example follows the right-side vertex with the greatest displacement in its named shape target, `abdominal_excursion` or `lateral_rib_expansion`. Compare it against `spine_lumbar_upper` or `spine_thoracic_lower` respectively. The illustrative breath cues follow expansion (1 to 2 s), pause (2 to 3 s) and return (3 to 4 s). They illustrate one rhythm and do not measure breathing.
 
@@ -102,7 +106,7 @@ if (guide) {
 }
 ```
 
-Check `guide.resistance` and `guide.support` for availability. `onFrame` supplies the current `guideCue` when a direction or support is enabled. Use `guide.alternatives` for additional choices. Pass a choice’s `moving` value as `landmark`. An omitted or unsupported landmark uses the default point. The API defaults to room coordinates and an unfaded figure. Guide settings stay local to the viewer.
+Check `guide.resistance` and `guide.support` for availability. `onFrame` supplies the current `guideCue` when a direction or support is enabled. Use `guide.alternatives` for additional choices. A guide without a `path` offers only its steady marker. The viewer then ignores `path` and `fade`. Pass a choice’s `moving` value as `landmark`. An omitted or unsupported landmark uses the default point. The API defaults to room coordinates and an unfaded figure. Guide settings stay local to the viewer.
 
 The [guide map](../viewer/src/motion-guides.ts) also supplies the library filter, questions and illustrative phase cues. Check the full motion and return in two views before choosing a reference. Paths use up to 180 intervals per clip. Studio edits and build changes rebuild the path and setup mesh.
 

@@ -24,7 +24,10 @@ interface Landmark {
   path: string;
 }
 
-interface Guide extends Landmark {
+interface Guide {
+  moving: string;
+  /** Omit when the lesson is that the landmark stays put. Only the steady marker is offered. */
+  path?: string;
   alternatives?: readonly Landmark[];
   chestFrame?: boolean;
   question?: (phase: string) => string;
@@ -86,6 +89,10 @@ const guides = new Map<string, Guide>([
   ["single-leg-romanian-deadlift", {
     moving: "hindfoot_L", path: "Left ankle", ...stance, alternatives: [upperChest],
     question: () => "Where does the ankle go as the chest tips forward?",
+  }],
+  ["hand-supported-mini-squat", {
+    moving: "hand_R", reference: "hand_R", steady: "Right wrist",
+    question: () => "Does the wrist stay level on the pole as the hips move?",
   }],
   ["bodyweight-squat", hips],
   ["hip-led-squat", hips],
@@ -275,6 +282,7 @@ export class ComparisonLines extends GuideGroup {
 export class MotionGuides extends GuideGroup {
   readonly worldPoint = new THREE.Vector3();
   private readonly path = new THREE.Group();
+  readonly hasPath: boolean;
   private readonly route = new THREE.Group();
   private readonly chest?: THREE.Object3D;
   private readonly sweep = new THREE.Box3();
@@ -305,6 +313,7 @@ export class MotionGuides extends GuideGroup {
     duration: number, pose: (time: number) => void, equipment: GuideEquipment,
   ) {
     super();
+    this.hasPath = !!guide.path;
     const body = root.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh;
     const selected = guide.alternatives?.find(p => p.moving === layers.landmark) ?? guide;
     if (selected.moving === "inferior_angle_R") {
@@ -375,7 +384,7 @@ export class MotionGuides extends GuideGroup {
   }
 
   show(layers: MotionGuideLayers) {
-    this.path.visible = layers.path;
+    this.path.visible = layers.path && this.hasPath;
     this.steady.visible = !!this.reference && layers.steady;
     this.resistance = layers.resistance;
     this.support = !!layers.support;
