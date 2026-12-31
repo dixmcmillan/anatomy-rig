@@ -26,6 +26,10 @@ const colors = {
 };
 const { smoothstep, radToDeg } = THREE.MathUtils;
 
+function risesOnBall(id?: string) {
+  return id === "standing-calf-raise" || !!id?.endsWith("-heel-drop-off-a-step");
+}
+
 function segment(part: AnkleBone, bone: Bone) {
   if (part === "tibia" || part === "fibula") return "shin";
   if (part === "talus" || part === "calcaneus") return "hindfoot";
@@ -153,15 +157,15 @@ export class AnkleCutaway extends THREE.Group {
     this.shinUp.setFromMatrixColumn(this.shin, 1).normalize();
     this.forward.setFromMatrixColumn(this.shin, 2).normalize();
     this.foot.setFromMatrixColumn(this.hindfoot, 2).normalize();
-    // Keep the moving end free to travel across the frame. The step
-    // supports the ball of the foot. Both seated clips have a steady ankle.
+    // Keep the moving end free to travel across the frame. The ball of the
+    // foot stays down on the step or floor. Both seated clips have a steady ankle.
     if (this.layer === "lateral" || this.layer === "medial") {
       this.center.setFromMatrixPosition(bones[this.footIndex].matrixWorld).addScaledVector(this.shinUp, -0.007);
     } else if (this.layer === "achilles") {
       this.center.set(this.sign * 0.112, 0.079, -0.026).applyMatrix4(this.shin);
     } else if (this.layer === "fascia") {
       this.center.set(this.sign * 0.115, 0.025, 0.068).applyMatrix4(this.hindfoot);
-    } else if (motionId?.endsWith("-heel-drop-off-a-step")) {
+    } else if (risesOnBall(motionId)) {
       this.center.setFromMatrixPosition(this.ball.matrixWorld);
       this.center.y += 0.045;
       this.center.z -= 0.055;
@@ -216,7 +220,7 @@ export class AnkleCutaway extends THREE.Group {
       ? new THREE.Vector3(this.sign * 0.42, -1, 0).transformDirection(this.hindfoot)
       : new THREE.Vector3(-this.sign * 0.49, -1, motionId === "ankle-pump" && this.side === "right" ? 0.37 : 0).normalize();
     if (motionId === "knee-to-wall-ankle-rock") return new THREE.Vector3(this.sign, 0.26, 0.1).normalize();
-    if (motionId?.endsWith("-heel-drop-off-a-step")) return new THREE.Vector3(this.sign, 0.11, 0.18).normalize();
+    if (risesOnBall(motionId)) return new THREE.Vector3(this.sign, 0.11, 0.18).normalize();
     return new THREE.Vector3(this.sign, 0.28, 0.33).normalize();
   }
 
