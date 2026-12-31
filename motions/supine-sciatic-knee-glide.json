@@ -45,7 +45,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 1.42,
         "hip_flexion_R": 86,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -81,7 +81,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 1.42,
         "hip_flexion_R": 86,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -117,7 +117,7 @@
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 1.42,
         "hip_flexion_R": 86,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,

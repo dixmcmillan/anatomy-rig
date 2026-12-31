@@ -83,6 +83,40 @@ test("the bridge stacks the forefeet without losing the forearm and knee support
   }
 });
 
+test("the side-lying sciatic glide rests the head on the grounded right forearm", async () => {
+  const { groups, points, frames } = await clip("side-lying-sciatic-knee-glide");
+  const { head, arm_R, elbow_R, hand_R } = groups;
+  // The elbow bucket includes distal upper arm. Require the forearm itself
+  // to reach the underside of the head and the floor.
+  const forearm = points(/^forearm(_twist)?_R$/);
+  for (const t of frames()) {
+    for (const part of [arm_R, elbow_R, hand_R]) {
+      assert.equal(insideCount(part, head), 0, `${part.name} inside head at ${t} s`);
+      assert.equal(insideCount(head, part), 0, `head inside ${part.name} at ${t} s`);
+      assert.ok(part.low > -0.002, `${part.name} below floor at ${t} s`);
+    }
+    // A ray can escape through an open group boundary. Check the signed
+    // distance of the whole forearm before isolating the support patch.
+    assert.ok(gap(forearm, head) > -1, `forearm crossing at ${t} s`);
+    const under = forearm.filter(p => p.y <= head.low + 0.005);
+    const support = gap(under, head);
+    assert.ok(Math.abs(support) < 2, `forearm to head at ${t} s, ${support} mm`);
+    assert.ok(Math.abs(Math.min(...forearm.map(p => p.y))) < 0.002, `forearm floor at ${t} s`);
+    for (const part of [hand_R, groups.sit_bones, groups.shin_R])
+      assert.ok(Math.abs(part.low) < 0.003, `${part.name} support at ${t} s`);
+  }
+});
+
+test("the supine sciatic glide keeps the left heel down while the right knee moves", async () => {
+  const { groups, points, frames } = await clip("supine-sciatic-knee-glide");
+  const heel = points(/^hindfoot_L$/);
+  for (const t of frames()) {
+    assert.ok(Math.abs(Math.min(...heel.map(p => p.y))) < 0.002, `left heel at ${t} s`);
+    for (const part of [groups.head, groups.hand_L, groups.hand_R])
+      assert.ok(Math.abs(part.low) < 0.002, `${part.name} support at ${t} s`);
+  }
+});
+
 test("the forehead rests on the left hand while the loaded arm sweeps clear", async () => {
   const { groups, points, frames } = await clip("weighted-prone-shoulder-hover");
   const { hand_L, head, hand_R, elbow_R } = groups;
