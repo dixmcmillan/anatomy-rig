@@ -1,3 +1,4 @@
+import { inclineBench } from "./incline-bench.js";
 import { romanChair } from "./roman-chair.js";
 import type { MotionEntry } from "./registry.js";
 
@@ -24,8 +25,11 @@ export function propItems(motion: MotionEntry) {
   const builtIn = prop && prop !== "none" ? add("prop:" + prop, prop === "trx" ? "TRX straps" : title(prop)) : null;
   const supports = motion.apparatus ?? [];
   const chair = romanChair(motion);
+  const bench = inclineBench(motion);
   const apparatus = supports.map(item => {
     const { id, kind } = item;
+    if (item === bench?.seat) return add("apparatus:" + id, "Seat and frame");
+    if (item === bench?.back) return add("apparatus:" + id, "Backrest");
     if (item === chair?.base) return add("apparatus:" + id, "Chair frame");
     if (item === chair?.pad) return add("apparatus:" + id, "Thigh pad");
     if (item === chair?.bar) return add("apparatus:" + id, "Leg restraint");

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { Box3, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 import { equipment } from "./equipment.mjs";
 import { insideCount, loadClip, skinReader } from "./geometry.mjs";
 import { timeline } from "./scan.mjs";
@@ -216,5 +216,50 @@ test("climbers drive each disc while palms and the opposite disc stay planted", 
       if (s === "L" ? t <= 1.5 : t >= 1.5) assert.ok(travel < 0.001, at);
       if (t === (s === "L" ? 2.25 : 0.75)) assert.ok(travel > 0.5, at);
     }
+  });
+});
+
+test("incline bench supports the press and clears the bar and forearms", async () => {
+  let head, hips, chest, shoulders, arms, width;
+  await sample("incline-barbell-bench-press", ({ apparatus, points, g, down, at, t, viewer }) => {
+    const { seat, backrest } = apparatus;
+    const bar = viewer.barbellGroup;
+    const span = viewer.getHandBasis("L").palmCenter.x - viewer.getHandBasis("R").palmCenter.x;
+    if (!t) {
+      head = points(/^head/);
+      hips = points(/^pelvis/);
+      chest = points(/^spine_thoracic/);
+      shoulders = [-1, 1].map(sign => chest.filter(p => sign * p.x > 0.06));
+      arms = points(/^forearm/);
+      width = span;
+      assert.deepEqual(viewer.getProps().map(p => p.label), ["Barbell", "Seat and frame", "Backrest"]);
+      const cushion = viewer.apparatusGroup.children[1].children[1];
+      const edge = cushion.geometry.boundingBox.max.clone().setX(0).applyMatrix4(cushion.matrixWorld);
+      assert.ok(seat[0].distance([edge], true) < 0.005, "open seat seam");
+      const mount = seat.at(-1).bounds;
+      assert.ok(backrest[0].distance([mount.getCenter(new Vector3()).setY(mount.max.y)]) < 0, "loose backing");
+    }
+    const pad = backrest[1];
+    const radius = bar.children[0].geometry.parameters.radiusTop;
+    const gap = skin => Math.min(...skin.map(p => Math.hypot(p.y - bar.position.y, p.z - bar.position.z))) - radius;
+    const frame = [...seat, ...backrest];
+    // The shaft clears vertically. Plates and collars pass outside the frame and head.
+    for (const piece of [...bar.children.slice(1, 3), ...viewer.barbellPlates.children]) {
+      const box = new Box3().setFromObject(piece);
+      for (const obstacle of [g.head.box, ...frame.map(piece => piece.bounds)])
+        assert.ok(box.max.x < obstacle.min.x || box.min.x > obstacle.max.x, "bar end " + at);
+    }
+    const elbow = Math.min(...frame.map(piece => piece.distance(arms)));
+    const lateral = Math.min(...arms.map(p => Math.abs(p.x))) - Math.max(g.head.box.max.x, -g.head.box.min.x);
+    const overhead = bar.position.y - radius - Math.max(...frame.map(piece => piece.bounds.max.y));
+    down("foot_L", "foot_R");
+    assert.ok(seat[0].distance(hips, true) < 0.002, "seat " + at);
+    for (const area of [head, ...shoulders]) assert.ok(pad.distance(area, true) < 0.004, "backrest " + at);
+    assert.ok(elbow > 0.04 && lateral > 0.04, "forearm clearance " + at);
+    assert.ok(overhead > 0.05 && gap(g.head.points) > 0.09, "shaft clearance " + at);
+    assert.ok(gap(chest) > 0, "shaft through chest " + at);
+    if (t >= 2.1 && t <= 2.433333) assert.ok(gap(chest) < 0.004, "chest pause " + at);
+    assert.ok(Math.abs(span - width) < 0.004, "grip width " + at);
+    for (const side of sides) assert.ok(Math.abs(gap(g["hand_" + side].points)) < 0.002, "grip " + at);
   });
 });

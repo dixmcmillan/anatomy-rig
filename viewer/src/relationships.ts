@@ -318,6 +318,7 @@ pair("padded-bar-box-squat", "barbell-back-squat", "Compare sitting to a box wit
 pair("barbell-back-squat", "barbell-front-squat", "Compare the bar position, elbow angle and trunk lean through each squat.");
 pair("offset-dumbbell-front-squat", "barbell-front-squat", "Compare a one-sided load with a bar across both shoulders.");
 pair("barbell-bench-press", "dumbbell-bench-press", "Compare the fixed grip width of the bar with two independent dumbbells.");
+pair("barbell-bench-press", "incline-barbell-bench-press", "Compare the bar path and upper back support on flat and inclined pads.");
 pair("barbell-bench-press", "single-arm-floor-press", "Compare the elbow path on the bench with the shorter range of a floor press.");
 pair("kickstand-kettlebell-deadlift", "two-handed-floor-to-waist-kettlebell-lift", "Compare a staggered one-hand lift with a two-hand lift from an even stance.");
 pair("dumbbell-arm-bar-roll", "kettlebell-get-up-to-elbow", "Compare rolling under a dumbbell with rising to the elbow under a kettlebell.");

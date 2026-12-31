@@ -207,6 +207,7 @@ export const catalog: Record<string, Classification> = {
   "hip-thrust": ["Hip", "Supine", "Bridge", "Strength"],
   "hollow-ankle-taps": ["Core", "Supine", "Trunk stability", "Stability"],
   "hollow-rock": ["Core", "Supine", "Trunk stability", "Stability"],
+  "incline-barbell-bench-press": ["Chest", "Supine", "Push", "Strength"],
   "incline-roman-chair-side-bend": ["Core", "Side lying", "Side bend", "Strength"],
   "index-finger-middle-joint-curl": ["Hand", "Seated", "Hand & grip", "Motor control"],
   "index-finger-side-glide": ["Hand", "Seated", "Hand & grip", "Motor control"],
