@@ -6,12 +6,12 @@
 
 **55 timing warnings in 29 of 635 clips.** Four describe intentional movement. Fifteen flag short directions or instructions about when to stop. The remaining 36 warrant a reading or loop review in 11 squats and steps. None of the warnings alone establishes a late instruction. No edits to playback or movement data. All real-time cadence decisions remain open.
 
-## Physical review on Mac
+## Physical review in the viewer
 
 Start the [local viewer](#reproduce) with props visible. Links pause at seconds from the start. Left and right belong to the figure. Distances are in mm. Positive clearance means a gap, negative means penetration. The ranking weighs certainty of a mismatch, persistence and the role of the support. It does not estimate load or risk.
 
 1. [Floor supports](#palms-and-fingertips) with explicit palm intent first. Decide whether the other hand supports should also be flat.
-2. [Dumbbell fit](#dumbbells) at the little finger. Compare a clear collar with the same camera angle.
+2. [Dumbbell fit](#dumbbells) at the little finger. Start with the suitcase march and radial deviation. Compare the three wrist extensions from below, looking at the collar beside the little finger. Use the measurements for small gaps or crossings hidden by the fingers.
 3. [Stick, poles and clubs](#stick-poles-and-clubs). Inspect the standing grip through the turn, then the two constant fits.
 4. [Finger paths](#finger-paths). Check whether the thumb visibly cuts through the index during release.
 5. [Seat and foot transfers](#seat-and-foot-transfers). Inspect local skin travel and near-floor settling before considering any new constraint.
@@ -19,7 +19,7 @@ Start the [local viewer](#reproduce) with props visible. Links pause at seconds 
 
 ### Palms and fingertips
 
-In the [floor report from #292](cue-timing-floor-transitions.md#physical-review), grouping a whole hand together could hide a palm gap. Here the palm column uses only vertices led by `hand` or `palm` bones. The range spans the whole clip. At **each pose in the table**, only distal index and middle finger vertices come within 2 mm. A tip stays within 2 mm throughout each support. The thumb also comes close elsewhere in the crab reach.
+The standard scan groups the whole hand, so fingertip contact can hide a palm gap. The [floor report from #292](cue-timing-floor-transitions.md#physical-review) already measured palm gaps at these five poses. Here the palm column extends that check across each clip using only vertices led by `hand` or `palm` bones. At **each pose in the table**, only distal index and middle finger vertices come within 2 mm. A tip stays within 2 mm throughout each support. The thumb also comes close elsewhere in the crab reach.
 
 | Low view and pose | Palm at pose (range) | Lowest finger | Decision from source |
 | --- | ---: | ---: | --- |
@@ -37,11 +37,11 @@ For the last three, hand support is explicit but palm area is unspecified. The [
 
 | Grip and close view | Samples | Collar / head | Evidence |
 | --- | ---: | ---: | --- |
-| [Dumbbell suitcase march, 0.8](http://localhost:5173/?motion=dumbbell-suitcase-march&t=0.8&view=-0.98_0.98_-0.23_-0.3_0.88_-0.02) | 193 | −6.81 / −1.81 | Right grip 80. 63 / 20 vertices inside. The ring finger also reaches 14.51 into the handle. |
-| [Banded farmer side steps, 0.85](http://localhost:5173/?motion=banded-farmer-side-steps&t=0.85&view=-1.08_0.96_-0.22_-0.39_0.86_-0.01) | 370 | −6.16 / −1.16 | Both grips 76. 53 / 13 vertices on each hand. Recheck both, even after the [foot repairs](../motion-audit/gait-contacts.md). |
-| [Radial deviation](http://localhost:5173/?motion=eccentric-dumbbell-radial-deviation&t=1.5&view=-0.62_1.14_0.92_-0.31_0.92_0.32), [wrist extension](http://localhost:5173/?motion=eccentric-dumbbell-wrist-extension&t=1.5&view=-0.61_1.16_0.96_-0.31_0.96_0.32) and [wrist flexion](http://localhost:5173/?motion=eccentric-dumbbell-wrist-flexion&t=1.5&view=0.05_1.18_0.92_-0.3_0.92_0.32), each at 1.5 | 265 each | −6.16 / −1.16 | Right grip 76, 53 / 13 vertices. Same fit thumb up, palm down and palm up, through lift and lowering. As in the farmer steps, thumb depth in the handle is 11.09. |
+| [Dumbbell suitcase march, 0.8](http://localhost:5173/?motion=dumbbell-suitcase-march&t=0.8&view=-0.84_1.09_0.12_-0.29_0.88_-0.02) | 193 | −6.81 / −1.81 | Right grip 80. 63 / 20 vertices inside. The ring finger also reaches 14.51 into the handle. |
+| [Banded farmer side steps, 0.85](http://localhost:5173/?motion=banded-farmer-side-steps&t=0.85&view=-0.88_0.66_0.27_-0.39_0.87_-0.01) | 370 | −6.16 / −1.16 | Both grips 76. 53 / 13 vertices on each hand. Recheck both, even after the [foot repairs](../motion-audit/gait-contacts.md). |
+| [Radial deviation](http://localhost:5173/?motion=eccentric-dumbbell-radial-deviation&t=1.5&view=-0.62_1.14_0.92_-0.31_0.92_0.32), [wrist extension](http://localhost:5173/?motion=eccentric-dumbbell-wrist-extension&t=1.5&view=-0.19_0.65_0.84_-0.35_0.94_0.33) and [wrist flexion](http://localhost:5173/?motion=eccentric-dumbbell-wrist-flexion&t=1.5&view=0.05_1.18_0.92_-0.3_0.92_0.32), each at 1.5 | 265 each | −6.16 / −1.16 | Right grip 76, 53 / 13 vertices. Same fit thumb up, palm down and palm up, through lift and lowering. As in the farmer steps, thumb depth in the handle is 11.09. |
 
-The [even-tempo extension at 2](http://localhost:5173/?motion=even-tempo-dumbbell-wrist-extension&t=2&view=-0.61_1.16_0.96_-0.31_0.96_0.32) and [isometric at 3.5](http://localhost:5173/?motion=resisted-wrist-extension-isometric&t=3.5&view=-0.61_1.16_0.96_-0.31_0.96_0.32) clear the closest collar by 1.35. Neither shows a collar or head crossing. The [seated pickup at 3.3](http://localhost:5173/?motion=seated-pick-up-to-stand&t=3.3&view=-0.979_0.896_0.099_-0.33_0.876_0.075) clears by 1.68. Its seat now clears the pad by only 1.73 at 1.6 and 1.18 at 5.1. Retire those earlier pickup leads.
+The [even-tempo extension at 2](http://localhost:5173/?motion=even-tempo-dumbbell-wrist-extension&t=2&view=-0.19_0.65_0.84_-0.35_0.94_0.33) and [isometric at 3.5](http://localhost:5173/?motion=resisted-wrist-extension-isometric&t=3.5&view=-0.19_0.65_0.84_-0.35_0.94_0.33) clear the closest collar by 1.35. Neither shows a collar or head crossing. The [seated pickup at 3.3](http://localhost:5173/?motion=seated-pick-up-to-stand&t=3.3&view=-0.979_0.896_0.099_-0.33_0.876_0.075) clears by 1.68. Its seat now clears the pad by only 1.73 at 1.6 and 1.18 at 5.1. Retire those earlier pickup leads.
 
 ### Stick, poles and clubs
 
@@ -73,13 +73,13 @@ The [slide detector](../../scripts/audit/scan.mjs) keeps the same vertices withi
 
 Horizontal pelvis travel stays below 0.01 through the seated portions of both clips. No three-point patch survives the tighter band across any listed interval. Keep the [pelvis and shin checks](../../scripts/audit/transition-contacts.test.mjs). Inspect visible dragging before constraining the seat further.
 
-**Side-lying to sitting at bed edge.** Compare [4](http://localhost:5173/?motion=side-lying-to-sitting-at-bed-edge&t=4&view=0_0.18_1.32_0_0.09_0.51), [4.25](http://localhost:5173/?motion=side-lying-to-sitting-at-bed-edge&t=4.25&view=0_0.18_1.32_0_0.09_0.51) and [4.5](http://localhost:5173/?motion=side-lying-to-sitting-at-bed-edge&t=4.5&view=0_0.18_1.32_0_0.09_0.51). The seat stays within 0.12 of the 372 mm bed top. Only the seat is pinned. *Lower feet* runs until 4.5. Right foot clearance falls 9.45 → 3.21 → 0.01, left 47.66 → 22.81 → 0.01. The right ankle moves 78.18 outward. Forcing a plant from 4 reproduces the old 61.76 slide, but the first four-point patch starts at 4.167 with the foot still 4.88 up. At ±2 the patch starts at 4.417 and moves only 15.56 through the stop. The current support text check measures less than 0.001 travel on each foot from 4.5 to 5. **Likely intentional repositioning while lowering.** Review the last fraction for a visible skim.
+**Side-lying to sitting at bed edge.** Compare [4](http://localhost:5173/?motion=side-lying-to-sitting-at-bed-edge&t=4&view=0_0.18_1.32_0_0.09_0.51), [4.25](http://localhost:5173/?motion=side-lying-to-sitting-at-bed-edge&t=4.25&view=0_0.18_1.32_0_0.09_0.51) and [4.5](http://localhost:5173/?motion=side-lying-to-sitting-at-bed-edge&t=4.5&view=0_0.18_1.32_0_0.09_0.51). From 4 to 5 s the seat stays within 0.12 of the 372 mm bed top. Only the seat is pinned. *Lower feet* runs until 4.5. Right foot clearance falls 9.45 → 3.21 → 0.01, left 47.66 → 22.81 → 0.01. The right ankle moves 78.18 outward. Forcing a plant from 4 reproduces the old 61.76 slide, but the first four-point patch starts at 4.167 with the foot still 4.88 up. At ±2 the patch starts at 4.417 and moves only 15.56 through the stop. The current support text check measures less than 0.001 travel on each foot from 4.5 to 5. **Likely intentional repositioning while lowering.** Review the last fraction for a visible skim.
 
 For comparison, [suitcase carry at 0.167](http://localhost:5173/?motion=suitcase-carry&t=0.167&view=-1.53_0.29_0.17_0_0.24_0.07) deliberately moves the stance foot backward to walk in place. The [gait tests](../../scripts/audit/gait-contacts.test.mjs) distinguish that motion from forward toe drag and require the [farmer gather at 2.55](http://localhost:5173/?motion=banded-farmer-side-steps&t=2.55&view=front) to lift the moving foot. Both pass on this revision.
 
 ### Toe brushes
 
-In the bear sit-through the free right little toe dips to −0.45 at [1.17](http://localhost:5173/?motion=bear-sit-through&t=1.17&view=0.94_0.1_-0.36_0.24_0.05_-0.11) and −0.64 at [4.4](http://localhost:5173/?motion=bear-sit-through&t=4.4&view=0.94_0.1_-0.36_0.24_0.05_-0.11). The toe clears the floor at 1.146 and 1.208, then at 4.375 and 4.438. At the [2.78 hover](http://localhost:5173/?motion=bear-sit-through&t=2.78&view=front) the lowest right foot point is the heel at +62.45. The left foot stays within 1.54 of the floor throughout. These are brief crossings under the 4 mm screen, with no evidence of sustained right foot support during the sweep.
+In the bear sit-through the free right little toe is at −0.45 at [1.17](http://localhost:5173/?motion=bear-sit-through&t=1.17&view=0.94_0.1_-0.36_0.24_0.05_-0.11), reaches −0.50 at 1.1875 and dips to −0.64 at [4.4](http://localhost:5173/?motion=bear-sit-through&t=4.4&view=0.94_0.1_-0.36_0.24_0.05_-0.11). The toe clears the floor at 1.146 and 1.208, then at 4.375 and 4.438. At the [2.78 hover](http://localhost:5173/?motion=bear-sit-through&t=2.78&view=front) the lowest right foot point is the heel at +62.45. The left foot stays within 1.54 of the floor throughout. These are brief crossings under the 4 mm screen, with no evidence of sustained right foot support during the sweep.
 
 ## Timing decisions
 
@@ -96,7 +96,7 @@ The [validator](../../scripts/validate.py) reports **0 moving holds, 4 moving se
 
 ### Preserve direction and stop conditions in 15 brief windows
 
-[Four directional cues](cue-timing-boxing-jumping.md) each use two words. Keep the distinction during the Mac reading check.
+[Four directional cues](cue-timing-boxing-jumping.md) each use two words. Keep the distinction during the playback reading check.
 
 | Clip and window | Direction and measured movement |
 | --- | --- |
@@ -124,7 +124,7 @@ The [other eleven cues](cue-timing-band-traction.md) are each *Pause* at **3.5�
 
 These 11 clips account for the [remaining squat and step warnings](cue-timing-635.md). Each **label start–end (words)** is one reading warning. Each timed Reset in the last column adds one endpoint warning. All nine have a unique *Reset* label and cue at duration. In these nine loops the opening and closing poses match within 0.001 across all vertices. Ordinary looping gives that text no interval. A paused endpoint is a different case.
 
-On Mac, begin with the lateral heel tap (11 words in 0.375 s), the elevated split squat reset (12 in 0.5 s) and the supported squat settle (10 in 0.5 s). Watch the wrap with labels on at 1×. Check whether the lost setup is already clear before deciding where it belongs. The elevated split squat and Spanish squat each have a **visible** reset with a reading warning only.
+At normal speed, begin with the lateral heel tap (11 words in 0.375 s), the elevated split squat reset (12 in 0.5 s) and the supported squat settle (10 in 0.5 s). Watch the wrap with labels on at 1×. Check whether the lost setup is already clear before deciding where it belongs. The elevated split squat and Spanish squat each have a **visible** reset with a reading warning only.
 
 | Clip at a flagged start | Reading windows | Pose evidence | Hidden Reset at duration |
 | --- | --- | --- | --- |
@@ -142,9 +142,9 @@ On Mac, begin with the lateral heel tap (11 words in 0.375 s), the elevated spli
 
 ## Reproduce
 
-Use a matching [build](../../Makefile) and viewer library. Both cache source trees matched the tracked motions, rig, schemas and compilation scripts. Rebuilding the runtime manifest from source matched all 635 entries. SHA-256 matched for every GLB between the two caches and the copies sampled here. This checks reuse, without an independent Blender rebuild. A matching slim manifest alone cannot verify pose inputs.
+Use a matching [build](../../Makefile) and viewer library. This study reused two locally cached builds. Both source trees matched the tracked motions, rig, schemas and compilation scripts. Rebuilding the runtime manifest from source matched all 635 entries. SHA-256 matched for every GLB between the two caches and the copies sampled here. This checks reuse, without an independent Blender rebuild. A matching slim manifest alone cannot verify pose inputs.
 
-From the repository root, the [standard scan](../../scripts/audit/README.md) below replaces local audit summaries with the selected subset. It sampled 4,597 poses. For the links, run `npm --prefix viewer run dev -- --port 5173 --strictPort` with matching assets synced.
+From the repository root, the [standard scan](../../scripts/audit/README.md) below replaces local audit summaries with the selected subset. It sampled 4,597 poses. For the links, run `make sync-viewer-assets` after building, then `npm --prefix viewer run dev -- --port 5173 --strictPort`.
 
 ```sh
 python3 scripts/validate.py --warnings
