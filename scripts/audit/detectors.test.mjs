@@ -4,7 +4,8 @@ import { Box3, Group, Vector3 } from "../../viewer/node_modules/three/build/thre
 import { boxDistance, propReader } from "./equipment.mjs";
 import { insideCount } from "./geometry.mjs";
 import { inventory } from "./inventory.mjs";
-import { limits, sliding, timeline } from "./scan.mjs";
+import { palmReader } from "./palms.mjs";
+import { limits, measurements, sliding, timeline } from "./scan.mjs";
 import { supportIntents } from "./support-intent.mjs";
 
 test("an empty override releases the contact until the next plant", () => {
@@ -40,6 +41,69 @@ test("a fixed pivot, roll off the patch and release do not count as sliding", ()
   for (const p of points) p.y = 0;
   assert.equal(sliding(group, 0.7, true), undefined);
   assert.equal(sliding(group, 0.9, true), 0);
+});
+
+// Synthetic skin, including a lower palm cup and a non-distal finger.
+// Both sides touch by default, so the free hand is a negative control.
+function palmScan(source, samples = [[0], [0.25]]) {
+  source = { keyframes: [{ t: 0 }, { t: 1 }], ...source };
+  const phases = inventory(source);
+  const vertices = ["L", "R"].flatMap(side => {
+    const group = { name: "hand_" + side };
+    return ["hand", "palm_pinky", "index_03", "middle_02"].map(bone =>
+      ({ group, bone: bone + "_" + side, p: new Vector3() }));
+  });
+  const palms = palmReader(source, phases, vertices);
+  const readings = measurements("fixture");
+  for (const [t, gap = 16, tip = 1, finger = 7] of samples) {
+    const i = phases.findLastIndex(p => p.start <= t);
+    for (const [j, v] of vertices.entries()) v.p.y = [20, gap, tip, finger][j % 4] / 1000;
+    palms.sample(i, [], readings.at(t, i));
+  }
+  return readings.result().events;
+}
+
+test("a sustained fingertip plant retains the full interval, peak palm gap and supporting side", () => {
+  const source = { floor_pins: ["hand_R"], description: "Brace on the right palm." };
+  const events = palmScan(source, [[0, 16, -1], [0.125, 12], [0.25, 10]]);
+  assert.deepEqual(events, [{
+    kind: "palm", name: "hand_R", landmark: "index_03_R", start: 0, end: 0.25,
+    value: 16, t: 0, phaseIndex: 0, intent: "palm specified", tipMm: -1,
+  }]);
+  assert.deepEqual(palmScan({ ground_contact: "hands_and_feet" }).map(e => e.name), ["hand_L", "hand_R"]);
+  assert.match(palmScan({ floor_pins: ["hand_L"] })[0].intent, /unspecified/);
+});
+
+test("grounding, a lifted tip, other finger contact and a release break the interval", () => {
+  const source = { floor_pins: ["hand_R"] };
+  for (const middle of [[0.15, 0.4], [0.15, 16, 4], [0.15, 16, 0, 1]]) {
+    assert.deepEqual(palmScan(source, [[0], [0.1], middle, [0.2], [0.3]]), []);
+  }
+  assert.deepEqual(palmScan({ ...source, keyframes: [
+    { t: 0 }, { t: 0.1 }, { t: 0.2, floor_pins: [] }, { t: 0.3 }, { t: 0.4 },
+  ] }, [[0], [0.1], [0.2], [0.3], [0.4]]), []);
+});
+
+test("a deliberate fingertip or fist plant, held prop and wall contact are excluded", () => {
+  for (const spec of [
+    { description: "Rest the right fingertips on the mat." },
+    { description: "Balance on both fists." },
+    { keyframes: [{ t: 0 }, { t: 1, dofs: { hand_fist_R: 90 } }] },
+    { accessories: [{ kind: "dumbbell", attach: "hand_R" }] },
+    { surface_pins: [{ effector: "hand_R", surface: "wall", contact: "palm" }] },
+  ]) assert.deepEqual(palmScan({ floor_pins: ["hand_R"], ...spec }), []);
+});
+
+test("an unpinned brace needs a described support and one consistently extended wrist", () => {
+  const dofs = { wrist_flexion_L: -80 };
+  const source = { floor_pins: ["foot_R"], keyframes: [{ t: 0, dofs }, { t: 1, dofs }] };
+  assert.deepEqual(palmScan(source), []);
+  source.description = "Turn away from the supporting hand.";
+  const [event] = palmScan(source);
+  assert.equal(event.name, "hand_L");
+  assert.match(event.intent, /inferred/);
+  dofs.wrist_flexion_R = -80;
+  assert.deepEqual(palmScan(source), []);
 });
 
 test("bench distance includes edges and distinguishes penetration from a gap", () => {

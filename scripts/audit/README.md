@@ -88,6 +88,7 @@ The scan reads the first compiled animation, including its true end before wrapp
 | Class | Review condition |
 | --- | --- |
 | floor, hover, support | Any group's low point >4 mm below world Y = 0, whole figure >30 mm up during floor mode, a named ground plant or an unsupported scene without apparatus, or a planted group's low point >20 mm up. Flight and deliberate lifts need context. |
+| palm | For at least 250 ms of expected floor support, the lowest palm vertex stays >8 mm up, the lowest fingertip stays within ±2 mm and all non-distal finger segments stay >2 mm up. A break restarts the interval. |
 | slide | The least-travelled of at least three identical vertices that remain within ±6 mm moves >25 mm horizontally after at least 150 ms of plant. Reset on release or turnover. A fixed pivot suppresses a flag. Individual heel pins and sliding along apparatus are outside this test. |
 | jump, velocity, seam | Any skin vertex moves >100 mm in a half frame, changes velocity by >2,000 mm/s between half steps, or ends a looping clip >20 mm from its start. Fast drills can cross the speed thresholds. A pose-continuous loop can still change speed. |
 | body | More than eight hand vertices inside a foot, shin, trunk or head, or foot vertices inside the opposite foot. The nearest triangle on each side along world X must face outwards with >1 mm clearance. Only triangles wholly in the target group count. Seams, folds and open boundaries make this a proxy. Counts measure neither penetration depth nor unique anatomical points. |
@@ -95,6 +96,12 @@ The scan reads the first compiled animation, including its true end before wrapp
 | shaft, grip, axial, barTravel | A non-hand vertex >5 mm inside a pole, dowel shaft, modelled barbell shaft, landmine shaft or suspension strap. For supported grips, >12 mm clearance from the nearest hand skin to the pole, handle capsule, kettlebell tube or band grasp. Also check >25 mm palm travel along a straight moving grip or in world space at a fixed pull-up bar. A single touching finger can hide a poor grasp. |
 | strap, attachment | Suspension strap length differs from its initial length by >50 mm, or a slider, wrap, band end, tube joint, carried block or ball is >30 mm from its assigned contact. |
 | ball | Skin >30 mm inside a spherical stability ball. This uses the attachment distance as a review scale for a soft prop. A squeeze or cradle can legitimately compress the ball. |
+
+### Palm grounding
+
+In `flags.csv`, filter for `palm`. Each row gives the hand, lowest fingertip bone, peak **palm gap** in mm, time and interval. The review hint gives the signed tip height at the peak and distinguishes [flat-palm stance](../../docs/authoring-motions.md) or palm wording from a hand pin with unspecified contact area. The hand must be pinned at both ends of the interval. For an unpinned “supporting hand” the scan requires a continuous foot plant, exactly one wrist extended at least 45° throughout and no equipment. The review hint marks this case as inferred. Check the intended contact before changing a pose.
+
+The scan skips surface and self contacts, held props, closed grips and likely fist or fingertip instructions. Wording is a heuristic and unpinned transfers can go unclassified. Even for unclassified hands, clip traces include `palm_L/R` (hand and palm bones) and `tip_L/R` (distal digits, including thumb). Skin heights cannot establish contact area or load. See the [original measurements](../../docs/research/residual-contact-triage.md#palms-and-fingertips).
 
 ### Equipment contacts
 
