@@ -20,7 +20,7 @@
     {
       "t": 0.0,
       "label": "Downward dog",
-      "cue": "Press through both palms and reach the hips up and back.",
+      "cue": "Press back.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.102404, -0.274365],
       "dofs": {
@@ -70,7 +70,7 @@
     {
       "t": 0.75,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.102404, -0.274365],
       "dofs": {
@@ -120,7 +120,7 @@
     {
       "t": 1.1229,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.0, 0.087027, -0.280678],
       "dofs": {
@@ -170,7 +170,7 @@
     {
       "t": 1.2854,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.068152, -0.291617],
       "dofs": {
@@ -220,7 +220,7 @@
     {
       "t": 1.4167,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.046481, -0.307025],
       "dofs": {
@@ -270,7 +270,7 @@
     {
       "t": 1.5337,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.022821, -0.326638],
       "dofs": {
@@ -320,7 +320,7 @@
     {
       "t": 1.6434,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.001967, -0.350064],
       "dofs": {
@@ -370,7 +370,7 @@
     {
       "t": 1.75,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.027032, -0.376773],
       "dofs": {
@@ -420,7 +420,7 @@
     {
       "t": 1.8566,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.051603, -0.406126],
       "dofs": {
@@ -470,7 +470,7 @@
     {
       "t": 1.9663,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.075045, -0.437421],
       "dofs": {
@@ -520,7 +520,7 @@
     {
       "t": 2.0833,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.096891, -0.469946],
       "dofs": {
@@ -570,7 +570,7 @@
     {
       "t": 2.2146,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.116852, -0.503038],
       "dofs": {
@@ -620,7 +620,7 @@
     {
       "t": 2.3771,
       "label": "Shift forward",
-      "cue": "Bring the shoulders toward the wrists as the heels rise.",
+      "cue": "Bring shoulders toward wrists as heels rise.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.134794, -0.536122],
       "dofs": {
@@ -670,7 +670,7 @@
     {
       "t": 2.75,
       "label": "High plank",
-      "cue": "Keep the shoulders over the wrists and the legs long.",
+      "cue": "Keep both legs long.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.0, -0.150715, -0.568738],
       "dofs": {
@@ -720,7 +720,7 @@
     {
       "t": 4.0,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.150715, -0.568738],
       "dofs": {
@@ -770,7 +770,7 @@
     {
       "t": 4.3729,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.0, -0.134794, -0.536122],
       "dofs": {
@@ -820,7 +820,7 @@
     {
       "t": 4.5354,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.116852, -0.503038],
       "dofs": {
@@ -870,7 +870,7 @@
     {
       "t": 4.6667,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.096891, -0.469946],
       "dofs": {
@@ -920,7 +920,7 @@
     {
       "t": 4.7837,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.075045, -0.437421],
       "dofs": {
@@ -970,7 +970,7 @@
     {
       "t": 4.8934,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.051603, -0.406126],
       "dofs": {
@@ -1020,7 +1020,7 @@
     {
       "t": 5.0,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.027032, -0.376773],
       "dofs": {
@@ -1070,7 +1070,7 @@
     {
       "t": 5.1066,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, -0.001967, -0.350064],
       "dofs": {
@@ -1120,7 +1120,7 @@
     {
       "t": 5.2163,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.022821, -0.326638],
       "dofs": {
@@ -1170,7 +1170,7 @@
     {
       "t": 5.3333,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.046481, -0.307025],
       "dofs": {
@@ -1220,7 +1220,7 @@
     {
       "t": 5.4646,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.068152, -0.291617],
       "dofs": {
@@ -1270,7 +1270,7 @@
     {
       "t": 5.6271,
       "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "cue": "Lift hips and lower heels.",
       "easing": "linear",
       "pelvis_offset_m": [0.0, 0.087027, -0.280678],
       "dofs": {
@@ -1319,8 +1319,8 @@
     },
     {
       "t": 6.0,
-      "label": "Press back",
-      "cue": "Lift the hips as the chest moves back toward the thighs.",
+      "label": "Downward dog",
+      "cue": "Press back.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.0, 0.102404, -0.274365],
       "dofs": {
@@ -1364,7 +1364,7 @@
       },
       "active_muscles": {
         "primary": ["serratus_L", "serratus_R", "deltoid_L", "deltoid_R"],
-        "secondary": ["triceps_L", "triceps_R", "abdominals"]
+        "secondary": ["triceps_L", "triceps_R", "quadriceps_L", "quadriceps_R"]
       }
     }
   ]

@@ -45,7 +45,7 @@
     {
       "t": 0,
       "label": "Right leg up",
-      "cue": "Cup the right calf with both hands and reach the left toes away.",
+      "cue": "Pause.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -90,8 +90,8 @@
     },
     {
       "t": 0.25,
-      "label": "Release",
-      "cue": "Open the hands as the right leg starts to lower.",
+      "label": "Switch legs",
+      "cue": "Release. Scissor left leg up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -136,8 +136,8 @@
     },
     {
       "t": 0.5,
-      "label": "Scissor",
-      "cue": "Keep both knees long and the chest lifted as the left leg rises.",
+      "label": "Switch legs",
+      "cue": "Release. Scissor left leg up.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -182,8 +182,8 @@
     },
     {
       "t": 0.75,
-      "label": "Scissor",
-      "cue": "Keep both knees long and the chest lifted as the left leg rises.",
+      "label": "Switch legs",
+      "cue": "Release. Scissor left leg up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -228,8 +228,8 @@
     },
     {
       "t": 1.125,
-      "label": "Scissor",
-      "cue": "Keep both knees long and the chest lifted as the left leg rises.",
+      "label": "Switch legs",
+      "cue": "Release. Scissor left leg up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -274,8 +274,8 @@
     },
     {
       "t": 1.5,
-      "label": "Gather",
-      "cue": "Bring both hands to the sides of the left calf.",
+      "label": "Gather left",
+      "cue": "Cup the left calf.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -320,8 +320,8 @@
     },
     {
       "t": 1.75,
-      "label": "Gather",
-      "cue": "Bring both hands to the sides of the left calf.",
+      "label": "Gather left",
+      "cue": "Cup the left calf.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -366,8 +366,8 @@
     },
     {
       "t": 2,
-      "label": "Left leg up",
-      "cue": "Cup the left calf with both hands and reach the right toes away.",
+      "label": "Gather left",
+      "cue": "Cup the left calf.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -412,8 +412,8 @@
     },
     {
       "t": 2.5,
-      "label": "Release",
-      "cue": "Open the hands as the left leg starts to lower.",
+      "label": "Switch legs",
+      "cue": "Release. Scissor right leg up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -458,8 +458,8 @@
     },
     {
       "t": 2.75,
-      "label": "Scissor",
-      "cue": "Keep both knees long and the chest lifted as the right leg rises.",
+      "label": "Switch legs",
+      "cue": "Release. Scissor right leg up.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -504,8 +504,8 @@
     },
     {
       "t": 3.0,
-      "label": "Scissor",
-      "cue": "Keep both knees long and the chest lifted as the right leg rises.",
+      "label": "Switch legs",
+      "cue": "Release. Scissor right leg up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -550,8 +550,8 @@
     },
     {
       "t": 3.375,
-      "label": "Scissor",
-      "cue": "Keep both knees long and the chest lifted as the right leg rises.",
+      "label": "Switch legs",
+      "cue": "Release. Scissor right leg up.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -596,8 +596,8 @@
     },
     {
       "t": 3.75,
-      "label": "Gather",
-      "cue": "Bring both hands to the sides of the right calf.",
+      "label": "Gather right",
+      "cue": "Cup calf.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -642,8 +642,8 @@
     },
     {
       "t": 4.0,
-      "label": "Gather",
-      "cue": "Bring both hands to the sides of the right calf.",
+      "label": "Gather right",
+      "cue": "Cup calf.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -689,7 +689,7 @@
     {
       "t": 4.25,
       "label": "Right leg up",
-      "cue": "Cup the right calf with both hands and reach the left toes away.",
+      "cue": "Pause.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -735,7 +735,7 @@
     {
       "t": 4.5,
       "label": "Right leg up",
-      "cue": "Cup the right calf with both hands and reach the left toes away.",
+      "cue": "Pause.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -90,

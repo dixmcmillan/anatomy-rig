@@ -20,7 +20,7 @@
     {
       "t": 0.0,
       "label": "Wide stance",
-      "cue": "Turn the right foot out and extend both arms to the sides.",
+      "cue": "Arms wide.",
       "easing": "linear",
       "pelvis_offset_m": [-0.004566, 0.0001, -0.093608],
       "dofs": {
@@ -57,7 +57,7 @@
     {
       "t": 0.75,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [-0.004566, 0.0001, -0.093608],
       "dofs": {
@@ -94,7 +94,7 @@
     {
       "t": 1.1229,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.005384, 0.0001, -0.093812],
       "dofs": {
@@ -136,7 +136,7 @@
     {
       "t": 1.2854,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.015272, 0.0001, -0.094447],
       "dofs": {
@@ -178,7 +178,7 @@
     {
       "t": 1.4167,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.025029, 0.0001, -0.095508],
       "dofs": {
@@ -220,7 +220,7 @@
     {
       "t": 1.5337,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.034588, 0.0001, -0.096984],
       "dofs": {
@@ -262,7 +262,7 @@
     {
       "t": 1.6434,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.043885, 0.0001, -0.098859],
       "dofs": {
@@ -304,7 +304,7 @@
     {
       "t": 1.75,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.052861, 0.0001, -0.101116],
       "dofs": {
@@ -346,7 +346,7 @@
     {
       "t": 1.8566,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.061463, 0.0001, -0.103733],
       "dofs": {
@@ -388,7 +388,7 @@
     {
       "t": 1.9663,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.069644, 0.0001, -0.106686],
       "dofs": {
@@ -430,7 +430,7 @@
     {
       "t": 2.0833,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.077361, 0.0001, -0.10995],
       "dofs": {
@@ -472,7 +472,7 @@
     {
       "t": 2.2146,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.08458, 0.0001, -0.113498],
       "dofs": {
@@ -514,7 +514,7 @@
     {
       "t": 2.3771,
       "label": "Reach right",
-      "cue": "Move the hips left as the right hand reaches over the right leg.",
+      "cue": "Shift hips left. Reach over the right leg.",
       "easing": "linear",
       "pelvis_offset_m": [0.091274, 0.0001, -0.117304],
       "dofs": {
@@ -556,7 +556,7 @@
     {
       "t": 2.75,
       "label": "Triangle",
-      "cue": "Reach the right hand toward the shin and the left hand up.",
+      "cue": "Right hand toward shin, left arm up.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.09742, 0.0001, -0.12134],
       "dofs": {
@@ -598,7 +598,7 @@
     {
       "t": 4.5,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.09742, 0.0001, -0.12134],
       "dofs": {
@@ -640,7 +640,7 @@
     {
       "t": 4.8729,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.091274, 0.0001, -0.117304],
       "dofs": {
@@ -682,7 +682,7 @@
     {
       "t": 5.0354,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.08458, 0.0001, -0.113498],
       "dofs": {
@@ -724,7 +724,7 @@
     {
       "t": 5.1667,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.077361, 0.0001, -0.10995],
       "dofs": {
@@ -766,7 +766,7 @@
     {
       "t": 5.2837,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.069644, 0.0001, -0.106686],
       "dofs": {
@@ -808,7 +808,7 @@
     {
       "t": 5.3934,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.061463, 0.0001, -0.103733],
       "dofs": {
@@ -850,7 +850,7 @@
     {
       "t": 5.5,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.052861, 0.0001, -0.101116],
       "dofs": {
@@ -892,7 +892,7 @@
     {
       "t": 5.6066,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.043885, 0.0001, -0.098859],
       "dofs": {
@@ -934,7 +934,7 @@
     {
       "t": 5.7163,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.034588, 0.0001, -0.096984],
       "dofs": {
@@ -976,7 +976,7 @@
     {
       "t": 5.8333,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.025029, 0.0001, -0.095508],
       "dofs": {
@@ -1018,7 +1018,7 @@
     {
       "t": 5.9646,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.015272, 0.0001, -0.094447],
       "dofs": {
@@ -1060,7 +1060,7 @@
     {
       "t": 6.1271,
       "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "cue": "Lift through the left arm to return.",
       "easing": "linear",
       "pelvis_offset_m": [0.005384, 0.0001, -0.093812],
       "dofs": {
@@ -1101,8 +1101,8 @@
     },
     {
       "t": 6.5,
-      "label": "Rise",
-      "cue": "Lift through the left arm to return to the wide stance.",
+      "label": "Wide stance",
+      "cue": "Arms wide.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.004566, 0.0001, -0.093608],
       "dofs": {
@@ -1132,8 +1132,8 @@
         "elbow_flexion_R": 3
       },
       "active_muscles": {
-        "primary": ["obliques_L", "gluteus_medius_L"],
-        "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
+        "primary": ["gluteus_medius_L", "gluteus_medius_R", "deltoid_L", "deltoid_R"],
+        "secondary": ["quadriceps_L", "quadriceps_R"]
       }
     }
   ]

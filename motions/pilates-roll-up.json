@@ -46,7 +46,7 @@
     {
       "t": 0,
       "label": "Lift the arms",
-      "cue": "Bring both arms toward the ceiling with the heels heavy.",
+      "cue": "Reach up.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -89,7 +89,7 @@
     {
       "t": 0.25,
       "label": "Lift the arms",
-      "cue": "Bring both arms toward the ceiling with the heels heavy.",
+      "cue": "Reach up.",
       "easing": "ease_in",
       "pelvis_offset_m": [
         0,
@@ -131,8 +131,8 @@
     },
     {
       "t": 0.75,
-      "label": "Nod",
-      "cue": "Nod the chin as the hands pass above the shoulders.",
+      "label": "Curl",
+      "cue": "Nod, then lift shoulders.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -176,7 +176,7 @@
     {
       "t": 1,
       "label": "Curl",
-      "cue": "Peel the head and shoulders off the mat and reach toward the feet.",
+      "cue": "Nod, then lift shoulders.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -221,7 +221,7 @@
     {
       "t": 1.25,
       "label": "Curl",
-      "cue": "Peel the head and shoulders off the mat and reach toward the feet.",
+      "cue": "Nod, then lift shoulders.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -266,7 +266,7 @@
     {
       "t": 1.5,
       "label": "Curl",
-      "cue": "Peel the head and shoulders off the mat and reach toward the feet.",
+      "cue": "Nod, then lift shoulders.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -311,7 +311,7 @@
     {
       "t": 1.75,
       "label": "Roll to sitting",
-      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "cue": "Round through your lower back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -356,7 +356,7 @@
     {
       "t": 2,
       "label": "Roll to sitting",
-      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "cue": "Round through your lower back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -401,7 +401,7 @@
     {
       "t": 2.25,
       "label": "Roll to sitting",
-      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "cue": "Round through your lower back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -446,7 +446,7 @@
     {
       "t": 2.5,
       "label": "Roll to sitting",
-      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "cue": "Round through your lower back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -491,7 +491,7 @@
     {
       "t": 2.75,
       "label": "Roll to sitting",
-      "cue": "Round through the low back as the pelvis rolls onto the seat.",
+      "cue": "Round through your lower back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -536,7 +536,7 @@
     {
       "t": 3,
       "label": "Reach",
-      "cue": "Reach past the shins with the back rounded and both heels down.",
+      "cue": "Stay rounded, heels down.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -581,7 +581,7 @@
     {
       "t": 3.25,
       "label": "Reach",
-      "cue": "Reach past the shins with the back rounded and both heels down.",
+      "cue": "Stay rounded, heels down.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -626,7 +626,7 @@
     {
       "t": 3.625,
       "label": "Reach",
-      "cue": "Reach past the shins with the back rounded and both heels down.",
+      "cue": "Stay rounded, heels down.",
       "easing": "ease_out",
       "pelvis_offset_m": [
         0,
@@ -671,7 +671,7 @@
     {
       "t": 4.125,
       "label": "Roll back",
-      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "cue": "Tip your pelvis back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -716,7 +716,7 @@
     {
       "t": 4.5,
       "label": "Roll back",
-      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "cue": "Tip your pelvis back.",
       "easing": "ease_in",
       "pelvis_offset_m": [
         0,
@@ -761,7 +761,7 @@
     {
       "t": 4.75,
       "label": "Roll back",
-      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "cue": "Tip your pelvis back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -806,7 +806,7 @@
     {
       "t": 5.0,
       "label": "Roll back",
-      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "cue": "Tip your pelvis back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -851,7 +851,7 @@
     {
       "t": 5.25,
       "label": "Roll back",
-      "cue": "Tip the pelvis back and let the low back lead the descent.",
+      "cue": "Tip your pelvis back.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -896,7 +896,7 @@
     {
       "t": 5.5,
       "label": "Lower the ribs",
-      "cue": "Keep reaching forward as the ribs settle onto the mat.",
+      "cue": "Keep reaching forward.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -941,7 +941,7 @@
     {
       "t": 5.75,
       "label": "Lower the ribs",
-      "cue": "Keep reaching forward as the ribs settle onto the mat.",
+      "cue": "Keep reaching forward.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -986,7 +986,7 @@
     {
       "t": 6.0,
       "label": "Lower the ribs",
-      "cue": "Keep reaching forward as the ribs settle onto the mat.",
+      "cue": "Keep reaching forward.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1031,7 +1031,7 @@
     {
       "t": 6.25,
       "label": "Lower the ribs",
-      "cue": "Keep reaching forward as the ribs settle onto the mat.",
+      "cue": "Keep reaching forward.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1076,7 +1076,7 @@
     {
       "t": 6.5,
       "label": "Lower the head",
-      "cue": "Let the head settle as the hands return above the shoulders.",
+      "cue": "Settle gently.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1121,7 +1121,7 @@
     {
       "t": 6.75,
       "label": "Lower the head",
-      "cue": "Let the head settle as the hands return above the shoulders.",
+      "cue": "Settle gently.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1166,7 +1166,7 @@
     {
       "t": 7.0,
       "label": "Return overhead",
-      "cue": "Take the arms overhead with the ribs resting on the mat.",
+      "cue": "Ribs down.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1209,7 +1209,7 @@
     {
       "t": 7.5,
       "label": "Return overhead",
-      "cue": "Take the arms overhead with the ribs resting on the mat.",
+      "cue": "Ribs down.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1252,7 +1252,7 @@
     {
       "t": 7.75,
       "label": "Lift the arms",
-      "cue": "Bring both arms toward the ceiling with the heels heavy.",
+      "cue": "Reach up.",
       "easing": "ease_out",
       "pelvis_offset_m": [
         0,

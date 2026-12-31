@@ -20,7 +20,7 @@
     {
       "t": 0.0,
       "label": "Warrior II",
-      "cue": "Bend the right knee toward the toes and reach both arms wide.",
+      "cue": "Keep both arms wide.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -56,7 +56,7 @@
     {
       "t": 1.0,
       "label": "Reach up",
-      "cue": "Turn the right palm up and trace an arc above the head.",
+      "cue": "Turn right palm up and arc overhead.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -92,7 +92,7 @@
     {
       "t": 1.5833,
       "label": "Reach up",
-      "cue": "Turn the right palm up and trace an arc above the head.",
+      "cue": "Turn right palm up and arc overhead.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -135,7 +135,7 @@
     {
       "t": 2.125,
       "label": "Reach up",
-      "cue": "Turn the right palm up and trace an arc above the head.",
+      "cue": "Turn right palm up and arc overhead.",
       "easing": "linear",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -178,7 +178,7 @@
     {
       "t": 2.6667,
       "label": "Reach up",
-      "cue": "Turn the right palm up and trace an arc above the head.",
+      "cue": "Turn right palm up and arc overhead.",
       "easing": "linear",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -221,7 +221,7 @@
     {
       "t": 3.1667,
       "label": "Reverse warrior",
-      "cue": "Keep the knee bent as the left hand lowers along the back leg.",
+      "cue": "Keep the right knee bent.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -264,7 +264,7 @@
     {
       "t": 4.5,
       "label": "Open wide",
-      "cue": "Bring the ribs over the hips and return the arms to shoulder height.",
+      "cue": "Lift the ribs. Return arms to shoulder height.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -307,7 +307,7 @@
     {
       "t": 5.0,
       "label": "Open wide",
-      "cue": "Bring the ribs over the hips and return the arms to shoulder height.",
+      "cue": "Lift the ribs. Return arms to shoulder height.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -350,7 +350,7 @@
     {
       "t": 5.5417,
       "label": "Open wide",
-      "cue": "Bring the ribs over the hips and return the arms to shoulder height.",
+      "cue": "Lift the ribs. Return arms to shoulder height.",
       "easing": "linear",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -393,7 +393,7 @@
     {
       "t": 6.1667,
       "label": "Open wide",
-      "cue": "Bring the ribs over the hips and return the arms to shoulder height.",
+      "cue": "Lift the ribs. Return arms to shoulder height.",
       "easing": "linear",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -435,8 +435,8 @@
     },
     {
       "t": 6.75,
-      "label": "Open wide",
-      "cue": "Bring the ribs over the hips and return the arms to shoulder height.",
+      "label": "Warrior II",
+      "cue": "Keep both arms wide.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
@@ -465,8 +465,8 @@
         "elbow_flexion_R": 3
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "obliques_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "gluteus_medius_L"]
+        "primary": ["quadriceps_R", "gluteus_medius_L"],
+        "secondary": ["deltoid_L", "deltoid_R", "gluteus_maximus_R"]
       }
     }
   ]

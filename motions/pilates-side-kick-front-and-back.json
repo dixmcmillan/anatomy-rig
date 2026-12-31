@@ -46,7 +46,7 @@
     {
       "t": 0,
       "label": "Kick forward",
-      "cue": "Sweep the left heel forward with the hips stacked.",
+      "cue": "Lead with the left heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 87.82,
@@ -92,8 +92,8 @@
     },
     {
       "t": 1.25,
-      "label": "Small return",
-      "cue": "Let the leg drift back slightly without rolling the pelvis.",
+      "label": "Small pulse",
+      "cue": "Back, then forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 87.82,
@@ -139,8 +139,8 @@
     },
     {
       "t": 1.625,
-      "label": "Reach again",
-      "cue": "Reach the flexed foot forward again at hip height.",
+      "label": "Small pulse",
+      "cue": "Back, then forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 87.82,
@@ -187,7 +187,7 @@
     {
       "t": 2,
       "label": "Sweep back",
-      "cue": "Point the toes and sweep the leg behind you with the waist still.",
+      "cue": "Point the toes. Keep hips stacked.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 87.82,
@@ -235,7 +235,7 @@
     {
       "t": 3.875,
       "label": "Return",
-      "cue": "Bring the left leg above the right leg and steady it there.",
+      "cue": "Stack the legs.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 87.82,
@@ -282,7 +282,7 @@
     {
       "t": 5,
       "label": "Kick forward",
-      "cue": "Sweep the left heel forward with the hips stacked.",
+      "cue": "Lead with the left heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 87.82,

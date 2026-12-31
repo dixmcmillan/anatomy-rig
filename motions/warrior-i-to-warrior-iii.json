@@ -20,7 +20,7 @@
     {
       "t": 0,
       "label": "Warrior I",
-      "cue": "Bend the right knee and reach up with both heels down.",
+      "cue": "Right knee bent.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -52,7 +52,7 @@
     {
       "t": 0.75,
       "label": "Shift forward",
-      "cue": "Bring the chest forward over the right thigh.",
+      "cue": "Lean forward. Lift your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -84,7 +84,7 @@
     {
       "t": 1.04167,
       "label": "Shift forward",
-      "cue": "Bring the chest forward over the right thigh.",
+      "cue": "Lean forward. Lift your left heel.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 11.381,
@@ -111,14 +111,14 @@
         "thoracic_flexion": -5.817
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "gluteus_maximus_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "gluteus_medius_R"]
+        "primary": ["quadriceps_R", "gluteus_medius_R"],
+        "secondary": ["calves_L", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 1.25,
       "label": "Shift forward",
-      "cue": "Bring the chest forward over the right thigh.",
+      "cue": "Lean forward. Lift your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -145,14 +145,14 @@
         "thoracic_flexion": -5.615
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "gluteus_maximus_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "gluteus_medius_R"]
+        "primary": ["quadriceps_R", "gluteus_medius_R"],
+        "secondary": ["calves_L", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 1.45833,
-      "label": "Lift the heel",
-      "cue": "Roll onto the ball of the left foot as the weight moves right.",
+      "label": "Shift forward",
+      "cue": "Lean forward. Lift your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 16.874,
@@ -185,8 +185,8 @@
     },
     {
       "t": 1.66667,
-      "label": "Lift the heel",
-      "cue": "Roll onto the ball of the left foot as the weight moves right.",
+      "label": "Shift forward",
+      "cue": "Lean forward. Lift your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 20,
@@ -219,8 +219,8 @@
     },
     {
       "t": 1.875,
-      "label": "Lift the heel",
-      "cue": "Roll onto the ball of the left foot as the weight moves right.",
+      "label": "Shift forward",
+      "cue": "Lean forward. Lift your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 23.433,
@@ -253,8 +253,8 @@
     },
     {
       "t": 2.08333,
-      "label": "Lift the heel",
-      "cue": "Roll onto the ball of the left foot as the weight moves right.",
+      "label": "Shift forward",
+      "cue": "Lean forward. Lift your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 27,
@@ -287,8 +287,8 @@
     },
     {
       "t": 2.29167,
-      "label": "Lift the heel",
-      "cue": "Roll onto the ball of the left foot as the weight moves right.",
+      "label": "Shift forward",
+      "cue": "Lean forward. Lift your left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 30.5,
@@ -322,7 +322,7 @@
     {
       "t": 2.5,
       "label": "Lift off",
-      "cue": "Float the left toes up and reach the left leg back.",
+      "cue": "Float left toes.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -356,7 +356,7 @@
     {
       "t": 2.75,
       "label": "Lift off",
-      "cue": "Float the left toes up and reach the left leg back.",
+      "cue": "Float left toes.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 38,
@@ -390,7 +390,7 @@
     {
       "t": 3.04167,
       "label": "Lift off",
-      "cue": "Float the left toes up and reach the left leg back.",
+      "cue": "Float left toes.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 45,
@@ -424,7 +424,7 @@
     {
       "t": 3.41667,
       "label": "Hinge",
-      "cue": "Ease out of the right knee bend as the fingertips reach forward.",
+      "cue": "Reach forward, left leg back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 56,
@@ -458,7 +458,7 @@
     {
       "t": 3.83333,
       "label": "Hinge",
-      "cue": "Ease out of the right knee bend as the fingertips reach forward.",
+      "cue": "Reach forward, left leg back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 69,
@@ -492,7 +492,7 @@
     {
       "t": 4.20833,
       "label": "Hinge",
-      "cue": "Ease out of the right knee bend as the fingertips reach forward.",
+      "cue": "Reach forward, left leg back.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 80,
@@ -522,7 +522,7 @@
     {
       "t": 4.75,
       "label": "Warrior III",
-      "cue": "Balance on the right foot with the arms and left leg long.",
+      "cue": "Balance on the right foot.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 87,
@@ -550,7 +550,7 @@
     {
       "t": 6,
       "label": "Step back",
-      "cue": "Bend the right knee and lower the left toes behind you.",
+      "cue": "Bend the right knee. Lower left toes behind.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 87,
@@ -578,7 +578,7 @@
     {
       "t": 6.54167,
       "label": "Step back",
-      "cue": "Bend the right knee and lower the left toes behind you.",
+      "cue": "Bend the right knee. Lower left toes behind.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 80,
@@ -608,7 +608,7 @@
     {
       "t": 6.91667,
       "label": "Step back",
-      "cue": "Bend the right knee and lower the left toes behind you.",
+      "cue": "Bend the right knee. Lower left toes behind.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 69,
@@ -642,7 +642,7 @@
     {
       "t": 7.33333,
       "label": "Step back",
-      "cue": "Bend the right knee and lower the left toes behind you.",
+      "cue": "Bend the right knee. Lower left toes behind.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 56,
@@ -676,7 +676,7 @@
     {
       "t": 7.70833,
       "label": "Step back",
-      "cue": "Bend the right knee and lower the left toes behind you.",
+      "cue": "Bend the right knee. Lower left toes behind.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 45,
@@ -710,7 +710,7 @@
     {
       "t": 8,
       "label": "Step back",
-      "cue": "Bend the right knee and lower the left toes behind you.",
+      "cue": "Bend the right knee. Lower left toes behind.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 38,
@@ -744,7 +744,7 @@
     {
       "t": 8.25,
       "label": "Lower the heel",
-      "cue": "Set the left toes down and ease the heel to the floor.",
+      "cue": "Lower left heel as chest rises.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -778,7 +778,7 @@
     {
       "t": 8.45833,
       "label": "Lower the heel",
-      "cue": "Set the left toes down and ease the heel to the floor.",
+      "cue": "Lower left heel as chest rises.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 30.5,
@@ -812,7 +812,7 @@
     {
       "t": 8.66667,
       "label": "Lower the heel",
-      "cue": "Set the left toes down and ease the heel to the floor.",
+      "cue": "Lower left heel as chest rises.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 27,
@@ -846,7 +846,7 @@
     {
       "t": 8.875,
       "label": "Lower the heel",
-      "cue": "Set the left toes down and ease the heel to the floor.",
+      "cue": "Lower left heel as chest rises.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 23.433,
@@ -879,8 +879,8 @@
     },
     {
       "t": 9.08333,
-      "label": "Rise",
-      "cue": "Lift the chest and reach the arms up.",
+      "label": "Lower the heel",
+      "cue": "Lower left heel as chest rises.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 20,
@@ -907,14 +907,14 @@
         "thoracic_flexion": -5.154
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "gluteus_maximus_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "gluteus_medius_R"]
+        "primary": ["quadriceps_R", "gluteus_medius_R"],
+        "secondary": ["calves_L", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 9.29167,
-      "label": "Rise",
-      "cue": "Lift the chest and reach the arms up.",
+      "label": "Lower the heel",
+      "cue": "Lower left heel as chest rises.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 16.874,
@@ -941,14 +941,14 @@
         "thoracic_flexion": -5.394
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "gluteus_maximus_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "gluteus_medius_R"]
+        "primary": ["quadriceps_R", "gluteus_medius_R"],
+        "secondary": ["calves_L", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 9.5,
-      "label": "Rise",
-      "cue": "Lift the chest and reach the arms up.",
+      "label": "Lower the heel",
+      "cue": "Lower left heel as chest rises.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -975,14 +975,14 @@
         "thoracic_flexion": -5.615
       },
       "active_muscles": {
-        "primary": ["quadriceps_R", "gluteus_maximus_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "gluteus_medius_R"]
+        "primary": ["quadriceps_R", "gluteus_medius_R"],
+        "secondary": ["calves_L", "deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 9.70833,
-      "label": "Rise",
-      "cue": "Lift the chest and reach the arms up.",
+      "label": "Lower the heel",
+      "cue": "Lower left heel as chest rises.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 11.381,
@@ -1016,7 +1016,7 @@
     {
       "t": 10,
       "label": "Warrior I",
-      "cue": "Bend the right knee and reach up with both heels down.",
+      "cue": "Right knee bent.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -1048,7 +1048,7 @@
     {
       "t": 10.75,
       "label": "Warrior I",
-      "cue": "Bend the right knee and reach up with both heels down.",
+      "cue": "Right knee bent.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 9,
