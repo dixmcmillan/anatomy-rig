@@ -52,7 +52,7 @@
     {
       "t": 0,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -81,7 +81,7 @@
     {
       "t": 0.041666667,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 2.1369,
@@ -105,7 +105,7 @@
     {
       "t": 0.083333333,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 2.5452,
@@ -129,7 +129,7 @@
     {
       "t": 0.125,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 3.2179,
@@ -153,7 +153,7 @@
     {
       "t": 0.166666667,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 4.1436,
@@ -177,7 +177,7 @@
     {
       "t": 0.208333333,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 5.3063,
@@ -201,7 +201,7 @@
     {
       "t": 0.25,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 6.6863,
@@ -225,7 +225,7 @@
     {
       "t": 0.291666667,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 8.2598,
@@ -249,7 +249,7 @@
     {
       "t": 0.333333333,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 10,
@@ -273,7 +273,7 @@
     {
       "t": 0.375,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 11.8771,
@@ -297,7 +297,7 @@
     {
       "t": 0.416666667,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13.8589,
@@ -321,7 +321,7 @@
     {
       "t": 0.458333333,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 15.9116,
@@ -345,7 +345,7 @@
     {
       "t": 0.5,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -369,7 +369,7 @@
     {
       "t": 0.541666667,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 20.0884,
@@ -393,7 +393,7 @@
     {
       "t": 0.583333333,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 22.1411,
@@ -417,7 +417,7 @@
     {
       "t": 0.625,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 24.1229,
@@ -441,7 +441,7 @@
     {
       "t": 0.666666667,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 26,
@@ -465,7 +465,7 @@
     {
       "t": 0.708333333,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 27.7402,
@@ -489,7 +489,7 @@
     {
       "t": 0.75,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 29.3137,
@@ -513,7 +513,7 @@
     {
       "t": 0.791666667,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 30.6937,
@@ -537,7 +537,7 @@
     {
       "t": 0.833333333,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 31.8564,
@@ -561,7 +561,7 @@
     {
       "t": 0.875,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 32.7821,
@@ -585,7 +585,7 @@
     {
       "t": 0.916666667,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 33.4548,
@@ -609,7 +609,7 @@
     {
       "t": 0.958333333,
       "label": "Squat",
-      "cue": "Sit the hips back and bend both knees with the heels down.",
+      "cue": "Hips back, heels down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 33.8631,
@@ -633,7 +633,7 @@
     {
       "t": 1,
       "label": "Pause",
-      "cue": "Stay still at the bottom with both arms back.",
+      "cue": "Stay low.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -657,7 +657,7 @@
     {
       "t": 1.5,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -696,7 +696,7 @@
     {
       "t": 1.541666667,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -735,7 +735,7 @@
     {
       "t": 1.583333333,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 33,
@@ -774,7 +774,7 @@
     {
       "t": 1.625,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 32,
@@ -813,7 +813,7 @@
     {
       "t": 1.666666667,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 30,
@@ -852,7 +852,7 @@
     {
       "t": 1.708333333,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 27,
@@ -891,7 +891,7 @@
     {
       "t": 1.75,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -930,7 +930,7 @@
     {
       "t": 1.791666667,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -969,7 +969,7 @@
     {
       "t": 1.833333333,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -1008,7 +1008,7 @@
     {
       "t": 1.875,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1052,7 +1052,7 @@
     {
       "t": 1.916666667,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1099,7 +1099,7 @@
     {
       "t": 1.958333333,
       "label": "Push off",
-      "cue": "Swing the arms forward and push through both forefeet.",
+      "cue": "Swing forward.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1146,7 +1146,7 @@
     {
       "t": 2,
       "label": "Flight",
-      "cue": "Keep both legs long as the feet clear the floor.",
+      "cue": "Float.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1186,7 +1186,7 @@
     {
       "t": 2.041666667,
       "label": "Flight",
-      "cue": "Keep both legs long as the feet clear the floor.",
+      "cue": "Float.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1226,7 +1226,7 @@
     {
       "t": 2.083333333,
       "label": "Flight",
-      "cue": "Keep both legs long as the feet clear the floor.",
+      "cue": "Float.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1266,7 +1266,7 @@
     {
       "t": 2.125,
       "label": "Flight",
-      "cue": "Keep both legs long as the feet clear the floor.",
+      "cue": "Float.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1306,7 +1306,7 @@
     {
       "t": 2.166666667,
       "label": "Flight",
-      "cue": "Keep both legs long as the feet clear the floor.",
+      "cue": "Float.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1346,7 +1346,7 @@
     {
       "t": 2.208333333,
       "label": "Flight",
-      "cue": "Keep both legs long as the feet clear the floor.",
+      "cue": "Float.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1386,7 +1386,7 @@
     {
       "t": 2.25,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1418,7 +1418,7 @@
     {
       "t": 2.291666667,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1450,7 +1450,7 @@
     {
       "t": 2.333333333,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1482,7 +1482,7 @@
     {
       "t": 2.375,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1511,7 +1511,7 @@
     {
       "t": 2.416666667,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -1535,7 +1535,7 @@
     {
       "t": 2.458333333,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -1559,7 +1559,7 @@
     {
       "t": 2.5,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 21,
@@ -1583,7 +1583,7 @@
     {
       "t": 2.541666667,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 24,
@@ -1607,7 +1607,7 @@
     {
       "t": 2.583333333,
       "label": "Land",
-      "cue": "Touch down on both forefeet. Lower the heels as the hips and knees bend.",
+      "cue": "Soften.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 26,
@@ -1631,7 +1631,7 @@
     {
       "t": 2.625,
       "label": "Stick",
-      "cue": "Hold the squat with both heels down and the arms forward.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 27,
@@ -1655,7 +1655,7 @@
     {
       "t": 4.625,
       "label": "Stick",
-      "cue": "Hold the squat with both heels down and the arms forward.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 27,
