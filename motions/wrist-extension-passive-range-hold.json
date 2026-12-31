@@ -45,24 +45,30 @@
           "target": "hand_R",
           "mode": "touch",
           "offset_m": [
-            0.026,
-            0,
-            0
+            0.014,
+            -0.0429,
+            -0.1197
           ]
         }
       ],
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": -14,
+        "shoulder_abduction_L": -5.4,
         "shoulder_abduction_R": -5,
-        "elbow_flexion_L": 98,
+        "elbow_flexion_L": 78.6,
         "elbow_flexion_R": 88,
         "shoulder_external_rotation_R": -48,
         "shoulder_flexion_R": 13,
-        "shoulder_flexion_L": 28,
+        "shoulder_flexion_L": 3.5,
         "forearm_pronation_R": 78,
-        "hand_grip_R": 7
+        "hand_grip_R": 7,
+        "shoulder_external_rotation_L": -27.1,
+        "forearm_pronation_L": -74.5,
+        "wrist_flexion_L": 15.9,
+        "wrist_radial_deviation_L": 4,
+        "hand_grip_L": 15,
+        "hand_spread_L": -11.9
       },
       "active_muscles": {
         "primary": [
@@ -84,25 +90,31 @@
           "target": "hand_R",
           "mode": "touch",
           "offset_m": [
-            0.026,
-            0,
-            0
+            0.0126,
+            -0.0487,
+            -0.1057
           ]
         }
       ],
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": -14,
+        "shoulder_abduction_L": 13.2,
         "shoulder_abduction_R": -5,
-        "elbow_flexion_L": 98,
+        "elbow_flexion_L": 106.1,
         "elbow_flexion_R": 88,
         "shoulder_external_rotation_R": -48,
         "shoulder_flexion_R": 13,
-        "shoulder_flexion_L": 28,
+        "shoulder_flexion_L": 25.8,
         "forearm_pronation_R": 78,
         "hand_grip_R": 7,
-        "wrist_flexion_R": -54
+        "wrist_flexion_R": -54,
+        "shoulder_external_rotation_L": -41.2,
+        "forearm_pronation_L": -74,
+        "wrist_flexion_L": -10.2,
+        "wrist_radial_deviation_L": -5.5,
+        "hand_grip_L": -5,
+        "hand_spread_L": -13.6
       },
       "active_muscles": {
         "primary": [],
@@ -120,16 +132,20 @@
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": -14,
+        "shoulder_abduction_L": -8,
         "shoulder_abduction_R": -5,
-        "elbow_flexion_L": 98,
+        "elbow_flexion_L": 94,
         "elbow_flexion_R": 88,
         "shoulder_external_rotation_R": -48,
         "shoulder_flexion_R": 13,
-        "shoulder_flexion_L": 28,
+        "shoulder_flexion_L": 22.5,
         "forearm_pronation_R": 78,
         "hand_grip_R": 7,
-        "wrist_flexion_R": -54
+        "wrist_flexion_R": -54,
+        "shoulder_external_rotation_L": 8.1,
+        "forearm_pronation_L": -21.5,
+        "wrist_flexion_L": -0.7,
+        "hand_grip_L": 8
       },
       "active_muscles": {
         "primary": [],
@@ -147,16 +163,20 @@
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": -14,
+        "shoulder_abduction_L": -8,
         "shoulder_abduction_R": -5,
-        "elbow_flexion_L": 98,
+        "elbow_flexion_L": 94,
         "elbow_flexion_R": 88,
         "shoulder_external_rotation_R": -48,
         "shoulder_flexion_R": 13,
-        "shoulder_flexion_L": 28,
+        "shoulder_flexion_L": 22.5,
         "forearm_pronation_R": 78,
         "hand_grip_R": 7,
-        "wrist_flexion_R": -54
+        "wrist_flexion_R": -54,
+        "shoulder_external_rotation_L": 8.1,
+        "forearm_pronation_L": -21.5,
+        "wrist_flexion_L": -0.7,
+        "hand_grip_L": 8
       },
       "active_muscles": {
         "primary": [],
@@ -174,15 +194,19 @@
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": -14,
+        "shoulder_abduction_L": -8,
         "shoulder_abduction_R": -5,
-        "elbow_flexion_L": 98,
+        "elbow_flexion_L": 94,
         "elbow_flexion_R": 88,
         "shoulder_external_rotation_R": -48,
         "shoulder_flexion_R": 13,
-        "shoulder_flexion_L": 28,
+        "shoulder_flexion_L": 22.5,
         "forearm_pronation_R": 78,
-        "hand_grip_R": 7
+        "hand_grip_R": 7,
+        "shoulder_external_rotation_L": 8.1,
+        "forearm_pronation_L": -21.5,
+        "wrist_flexion_L": -0.7,
+        "hand_grip_L": 8
       },
       "active_muscles": {
         "primary": [
@@ -204,24 +228,30 @@
           "target": "hand_R",
           "mode": "touch",
           "offset_m": [
-            0.026,
-            0,
-            0
+            0.014,
+            -0.0429,
+            -0.1197
           ]
         }
       ],
       "dofs": {
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": -14,
+        "shoulder_abduction_L": -5.4,
         "shoulder_abduction_R": -5,
-        "elbow_flexion_L": 98,
+        "elbow_flexion_L": 78.6,
         "elbow_flexion_R": 88,
         "shoulder_external_rotation_R": -48,
         "shoulder_flexion_R": 13,
-        "shoulder_flexion_L": 28,
+        "shoulder_flexion_L": 3.5,
         "forearm_pronation_R": 78,
-        "hand_grip_R": 7
+        "hand_grip_R": 7,
+        "shoulder_external_rotation_L": -27.1,
+        "forearm_pronation_L": -74.5,
+        "wrist_flexion_L": 15.9,
+        "wrist_radial_deviation_L": 4,
+        "hand_grip_L": 15,
+        "hand_spread_L": -11.9
       },
       "active_muscles": {
         "primary": [

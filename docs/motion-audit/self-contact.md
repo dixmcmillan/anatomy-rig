@@ -56,6 +56,26 @@ Depth is the largest distance inside the skin triangles over the whole forearm a
 
 In the five clips that started at 0°, only the forearm inside the head held it up, so the neck now bends to bring the head down to the arm. In bent-knee abduction only the lower foot touched the floor, and the arm hovered 22 mm above it. The lower leg now sits 2.5° closer to the trunk line, which brings the shoulder and arm down too. In four clips the lower hip still sat 35 to 53 mm above the floor. It now [rests on the floor](side-lying-floor.md), which moved the neck side bend in those clips to 21.4 to 26.5°.
 
+## One arm through the other
+
+Nine clips ran a hand or forearm through the other arm. Depth is the largest distance of either hand or forearm inside the other arm, at every half frame. Each guiding hand still touches the skin while it holds, stops or guides.
+
+| Movement | Before (mm) | After (mm) | Where the hand goes now |
+| --- | ---: | ---: | --- |
+| [Cross-body adduction](arms-apart-cross-body.jpg) | 33.9 | 4.1 | The left forearm passes under the right arm and the palm hooks the outer side near the elbow. |
+| [Single-hip step bridge](arms-apart-step-bridge.jpg) | 27.9 | 3.4 | Arms crossed, left over right, each hand on the opposite upper arm. |
+| [Wrist deviation](arms-apart-wrist-deviation.jpg) | 31.6 | 2.6 | The left hand cups the little finger side from underneath, then stops the thumb side. It drops low between the two. |
+| [Sleeper](arms-apart-sleeper.jpg) | 18.5 | 4.4 | The left palm lies on the back of the right wrist and presses toward the feet. |
+| [Wrist flexion](arms-apart-wrist-flexion.jpg) | 19.4 | 3.2 | The left palm lies over the back of the right hand. |
+| [Wrist extension](arms-apart-wrist-extension.jpg) | 24.4 | 4.5 | The left palm lifts the right fingers from underneath, then withdraws to the side. |
+| [Forearm pronation](arms-apart-pronation.jpg) | 18.6 | 3.9 | The left hand supports the right palm from underneath and turns with it. |
+| [Single knee to chest](arms-apart-knee-to-chest.jpg) | 12.7 | 2.5 | The hands overlap on the front of the knee. |
+| [Forearm supination](arms-apart-supination.jpg) | 12.3 | 3.0 | The left palm faces up and cradles the back of the right hand. |
+
+The sleeper baseline is the clip after its [floor rest](side-lying-floor.md) was fixed. The survey below measured 21.3 mm on the earlier version.
+
+Clearing the mesh is not enough. A first pass cleared four of these clips by lifting the left elbow, up to 106° from the trunk line in the cross-body clip. The final poses keep it at or below 75° there, 62° in the sleeper, 57° in the bridge and 36° in the wrist deviation.
+
 ## Reproduce
 
 With [the audit prerequisites](../../scripts/audit/README.md#run), run from the repository root.
@@ -138,15 +158,15 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 | Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | --- | ---: | ---: | --- |
-| 5 | `cross-body-shoulder-adduction-pails-rails` | L forearm | R forearm | 33.84 | 1.5 | The left palm pin pulls the guiding forearm across the other forearm. |
-| 8 | `single-hip-step-bridge` | L forearm | R forearm | 27.90 | 0 | Both arms converge over the sandbag at setup. |
-| 9 | `wrist-deviation-lift-offs` | R hand | L forearm | 27.22 | 0.35 | The moving hand runs into the opposite forearm used as a stop. |
-| 17 | `sleeper-shoulder-ir-pails-rails` | R hand | L forearm | 21.34 | 8 | The hands stay linked as the guiding forearm rotates over the wrist. |
-| 20 | `wrist-flexion-pails-rails` | L forearm | R hand | 18.83 | 0.5 | The guiding wrist crosses the knuckles while the hands stay linked. |
-| 21 | `wrist-extension-passive-range-hold` | L hand | R hand | 18.43 | 7 | The supporting hand overlaps the wrist-extension hold on return. |
-| 22 | `forearm-pronation-pails-rails` | L hand | R hand | 18.27 | 1.5 | The touch pin crowds the hands as the palm turns down. |
-| 24 | `single-knee-to-chest` | L hand | R forearm | 12.53 | 1.25 | Both palms target the same knee and the arms converge. |
-| 25 | `forearm-supination-pails-rails` | L hand | R hand | 12.26 | 10 | The touch pin crowds the hands as the palm turns up. |
+| 5 | `cross-body-shoulder-adduction-pails-rails` | L forearm | R forearm | 33.84 | 1.5 | The left palm pin pulls the guiding forearm across the other forearm. [Fixed](#one-arm-through-the-other). |
+| 8 | `single-hip-step-bridge` | L forearm | R forearm | 27.90 | 0 | Both arms converge over the sandbag at setup. [Fixed](#one-arm-through-the-other). |
+| 9 | `wrist-deviation-lift-offs` | R hand | L forearm | 27.22 | 0.35 | The moving hand runs into the opposite forearm used as a stop. [Fixed](#one-arm-through-the-other). |
+| 17 | `sleeper-shoulder-ir-pails-rails` | R hand | L forearm | 21.34 | 8 | The hands stay linked as the guiding forearm rotates over the wrist. [Fixed](#one-arm-through-the-other). |
+| 20 | `wrist-flexion-pails-rails` | L forearm | R hand | 18.83 | 0.5 | The guiding wrist crosses the knuckles while the hands stay linked. [Fixed](#one-arm-through-the-other). |
+| 21 | `wrist-extension-passive-range-hold` | L hand | R hand | 18.43 | 7 | The supporting hand overlaps the wrist-extension hold on return. [Fixed](#one-arm-through-the-other). |
+| 22 | `forearm-pronation-pails-rails` | L hand | R hand | 18.27 | 1.5 | The touch pin crowds the hands as the palm turns down. [Fixed](#one-arm-through-the-other). |
+| 24 | `single-knee-to-chest` | L hand | R forearm | 12.53 | 1.25 | Both palms target the same knee and the arms converge. [Fixed](#one-arm-through-the-other). |
+| 25 | `forearm-supination-pails-rails` | L hand | R hand | 12.26 | 10 | The touch pin crowds the hands as the palm turns up. [Fixed](#one-arm-through-the-other). |
 
 #### Bent arm beside the trunk
 

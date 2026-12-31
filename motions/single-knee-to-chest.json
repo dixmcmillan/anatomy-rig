@@ -12,9 +12,9 @@
       "target": "knee_R",
       "mode": "palm",
       "offset_m": [
-        0.037,
-        0.029,
-        0
+        0.047,
+        0.034,
+        -0.0451
       ]
     },
     {
@@ -22,9 +22,9 @@
       "target": "knee_R",
       "mode": "palm",
       "offset_m": [
-        -0.037,
-        -0.012,
-        0
+        0.0121,
+        -0.0058,
+        0.0224
       ]
     }
   ],
@@ -86,8 +86,8 @@
         "knee_flexion_R": 128,
         "ankle_dorsiflexion_L": -32,
         "ankle_dorsiflexion_R": -13,
-        "shoulder_abduction_L": 20,
-        "shoulder_abduction_R": 20,
+        "shoulder_abduction_L": 18.9,
+        "shoulder_abduction_R": 21.7,
         "shoulder_flexion_L": 40,
         "shoulder_flexion_R": 40,
         "elbow_flexion_L": 65,
@@ -129,8 +129,8 @@
         "knee_flexion_R": 139,
         "ankle_dorsiflexion_L": -32,
         "ankle_dorsiflexion_R": -13,
-        "shoulder_abduction_L": 20,
-        "shoulder_abduction_R": 20,
+        "shoulder_abduction_L": 18.9,
+        "shoulder_abduction_R": 21.7,
         "shoulder_flexion_L": 40,
         "shoulder_flexion_R": 40,
         "elbow_flexion_L": 65,
@@ -172,8 +172,8 @@
         "knee_flexion_R": 139,
         "ankle_dorsiflexion_L": -32,
         "ankle_dorsiflexion_R": -13,
-        "shoulder_abduction_L": 20,
-        "shoulder_abduction_R": 20,
+        "shoulder_abduction_L": 18.9,
+        "shoulder_abduction_R": 21.7,
         "shoulder_flexion_L": 40,
         "shoulder_flexion_R": 40,
         "elbow_flexion_L": 65,
@@ -215,8 +215,8 @@
         "knee_flexion_R": 128,
         "ankle_dorsiflexion_L": -32,
         "ankle_dorsiflexion_R": -13,
-        "shoulder_abduction_L": 20,
-        "shoulder_abduction_R": 20,
+        "shoulder_abduction_L": 18.9,
+        "shoulder_abduction_R": 21.7,
         "shoulder_flexion_L": 40,
         "shoulder_flexion_R": 40,
         "elbow_flexion_L": 65,
