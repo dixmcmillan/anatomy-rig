@@ -3646,3 +3646,35 @@ body.resizing-sidebar {
 #figure-options input:checked { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px #94e5ff; }
 #figure-options input:focus-visible { outline: 2px solid white; outline-offset: 6px; }
 #figure-note { font-weight: 400; margin: 12px 0 0; }
+
+/* Save ordinary playback views only. Detail tools manage their own camera. */
+#app.reviewing #btn-bookmarks,
+.stage-wrap:has(#anatomy-tools:not([hidden]), #guide-tools:not([hidden]), #open-shoulder:disabled) #btn-bookmarks {
+  display: none;
+}
+
+#bookmarks { padding: 16px; }
+#bookmarks p { margin: 8px 0 14px; color: #bac9de; line-height: 1.45; }
+#bookmarks .btn { min-height: 44px; font-size: 14px; }
+#return-to-pose { width: 100%; margin-bottom: 14px; }
+#bookmarks form { padding: 0; gap: 8px; max-height: none; }
+#bookmark-note {
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid #40516b;
+  border-radius: 7px;
+  font-size: 16px;
+}
+#bookmark-actions:not([hidden]), #bookmark-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#bookmark-status:not(:empty) { margin-top: 10px; color: #ffca86; }
+#reset-bookmarks { margin-top: 8px; }
+#bookmark-list { margin: 0; padding: 0; }
+#bookmark-list li { border-top: 1px solid #36455e; margin-top: 12px; padding-top: 12px; }
+#bookmark-list button:first-child { flex: 1; text-align: left; overflow-wrap: anywhere; }
+#bookmark-list span { display: block; margin-top: 5px; color: #bac9de; }

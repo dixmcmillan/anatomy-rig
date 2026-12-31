@@ -124,6 +124,28 @@
         </div>
       </header>
 
+      <dialog id="bookmarks" class="picker-dialog" aria-labelledby="bookmarks-title" aria-describedby="bookmark-status" closedby="closerequest">
+        <header>
+          <h2 id="bookmarks-title">Pose bookmarks</h2>
+          <button class="btn" id="close-bookmarks" type="button">Close</button>
+        </header>
+        <p>Saved only in this browser. Notes stay out of links, exports and shared reviews.</p>
+        <button class="btn" id="return-to-pose" type="button" hidden>Return to original view</button>
+        <form method="dialog" autocomplete="off">
+          <strong id="bookmark-pose"></strong>
+          <label for="bookmark-note">Private note (optional, 160 characters)</label>
+          <input id="bookmark-note" maxlength="160" spellcheck="false" autocorrect="off" />
+          <button class="btn primary" id="save-bookmark" type="submit">Save pose</button>
+          <div id="bookmark-actions" hidden>
+            <button class="btn" id="cancel-bookmark-edit" type="button">Cancel</button>
+            <button class="btn" id="remove-bookmark" type="button">Remove bookmark</button>
+          </div>
+        </form>
+        <div id="bookmark-status" role="status"></div>
+        <button class="btn" id="reset-bookmarks" type="button" hidden>Clear unreadable bookmarks for this movement</button>
+        <ul id="bookmark-list" aria-label="Saved poses"></ul>
+      </dialog>
+
       <dialog id="review-picker" class="picker-dialog" aria-labelledby="review-title" closedby="any">
         <form method="dialog">
           <header>
@@ -399,6 +421,7 @@
             <button id="btn-easier" class="btn" type="button" hidden>Easier</button>
             <button id="btn-harder" class="btn" type="button" hidden>Harder</button>
             <button id="btn-swap" class="btn" type="button" hidden>Swap</button>
+            <button id="btn-bookmarks" class="btn" type="button" aria-haspopup="dialog" title="Save and revisit poses in this browser" hidden>Bookmarks</button>
             <button id="btn-copy-link" class="btn" type="button" title="Copy a link to this movement, time and camera view">Copy link</button>
             <span id="timing-note" class="timing-note" hidden>Clip timing is illustrative. Actual holds may last longer.</span>
           </div>

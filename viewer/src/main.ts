@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import "./style.css";
+import { mountBookmarks } from "./bookmarks";
 import { mountFigureControls } from "./figure-controls";
 import { featureLabels, featuresFor, type Feature } from "./features";
 import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
@@ -907,6 +908,8 @@ async function init(): Promise<void> {
     syncLibraryToggle();
   });
 
+  const bookmarks = mountBookmarks(viewer, showToast, PRESETS);
+
   btnCopyLink.addEventListener("click", async () => {
     const motion = viewer.getCurrentMotion();
     if (!motion) return;
@@ -1326,6 +1329,7 @@ async function init(): Promise<void> {
     const seq = ++selectMotionSeq;
     const stale = () => seq !== selectMotionSeq;
     showWorkspace(studioMode);
+    bookmarks.button.disabled = true;
     reviews?.setLoading(true);
     showLoadStatus(`Loading ${entry.name}…`);
     try {
@@ -1352,6 +1356,7 @@ async function init(): Promise<void> {
         renderHeaderSummary(loaded);
         renderPhaseMarkerButtons(loaded.phases, loaded.duration_s);
         movementOptions.hidden = false;
+        bookmarks.loaded(loaded);
         if (moment) {
           viewer.pause();
           viewer.seek(moment.time);
@@ -1376,7 +1381,10 @@ async function init(): Promise<void> {
       }
       showLoadStatus(`Could not load ${entry.name}.`, () => void selectMotion(entry, { studioMode, preserveCamera, moment, feature, onLoaded }));
     } finally {
-      if (!stale()) reviews?.setLoading(false);
+      if (!stale()) {
+        bookmarks.button.disabled = false;
+        reviews?.setLoading(false);
+      }
     }
   }
 
@@ -1386,6 +1394,7 @@ async function init(): Promise<void> {
     showLoadStatus();
     const seq = ++selectMotionSeq;
     showWorkspace(true);
+    bookmarks.button.disabled = false;
     reviews?.setLoading(false);
     try {
       const s = await ensureStudio();
