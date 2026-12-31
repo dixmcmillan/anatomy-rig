@@ -27,7 +27,8 @@ test("movement options distinguish supported builds, teaching text and the share
   assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["fuller", "female", "soft_torso", "waist", "guides", "anatomy", "learn"]));
   // A whole-body build can suit a movement the waist and leg sections were never checked on.
   assert.deepEqual(new Set(options("bench-supported-kettlebell-row")), new Set(["fuller", "female", "soft_torso", "anatomy", "learn"]));
-  assert.ok(!options("floor-get-up").includes("fuller"));
+  assert.ok(options("floor-get-up").includes("fuller"));
+  assert.ok(!options("glute-bridge").includes("fuller"));
   assert.deepEqual(options("a-skip"), ["anatomy"]);
   assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car", "hip-led-squat"]);
   assert.deepEqual(ids(find("", { feature: "knee" })).sort(), [
