@@ -34,7 +34,7 @@
   "equipment": ["dumbbell", "bench"],
   "focus": ["upper_pull", "core", "posterior_chain"],
   "difficulty": "intermediate",
-  "tags": ["dumbbell", "row", "unilateral", "bench", "lats", "single"],
+  "tags": ["dumbbell", "row", "unilateral", "bench", "lats", "single", "dumbbell-grip"],
   "recommended_views": ["three_quarter", "side_right", "front"],
   "muscles": {
     "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
@@ -95,7 +95,15 @@
         "shoulder_flexion_R": 68,
         "shoulder_abduction_R": 6,
         "elbow_flexion_R": 12,
-        "hand_grip_R": 82
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
@@ -132,7 +140,15 @@
         "shoulder_flexion_R": -26,
         "shoulder_abduction_R": 14,
         "elbow_flexion_R": 108,
-        "hand_grip_R": 84
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
@@ -169,7 +185,15 @@
         "shoulder_flexion_R": -26,
         "shoulder_abduction_R": 14,
         "elbow_flexion_R": 108,
-        "hand_grip_R": 84
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],
@@ -204,7 +228,15 @@
         "shoulder_flexion_R": 68,
         "shoulder_abduction_R": 6,
         "elbow_flexion_R": 12,
-        "hand_grip_R": 82
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["latissimus_R", "biceps_R", "trapezius_upper_R"],

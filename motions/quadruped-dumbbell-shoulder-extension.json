@@ -16,7 +16,7 @@
   "equipment": ["dumbbell"],
   "focus": ["shoulder", "upper_pull"],
   "difficulty": "foundational",
-  "tags": ["quadruped-dumbbell-shoulder-extension"],
+  "tags": ["quadruped-dumbbell-shoulder-extension", "dumbbell-grip"],
   "recommended_views": ["side_right", "three_quarter", "front"],
   "muscles": {
     "primary": ["deltoid_R"],
@@ -56,7 +56,15 @@
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 9,
-        "hand_grip_R": 82
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -87,7 +95,15 @@
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 9,
-        "hand_grip_R": 82,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
         "clavicle_protraction_R": -6
       },
       "active_muscles": {
@@ -119,7 +135,15 @@
         "shoulder_abduction_R": 4,
         "elbow_flexion_L": 12,
         "elbow_flexion_R": 9,
-        "hand_grip_R": 82
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
