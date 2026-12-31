@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Face forward",
-      "cue": "Keep the chest forward and begin turning the head to the left.",
+      "label": "Turn head left",
+      "cue": "Keep shoulders square as palms turn out.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -50,7 +50,7 @@
     {
       "t": 2,
       "label": "Look left",
-      "cue": "Look over the left shoulder as the arms turn out and the palms open.",
+      "cue": "Keep palms open.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -83,7 +83,7 @@
     {
       "t": 2.875,
       "label": "Unwind",
-      "cue": "Turn the head back toward center and roll the arms in.",
+      "cue": "Face forward. Roll arms in and soften knees.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -115,8 +115,8 @@
     },
     {
       "t": 5,
-      "label": "Center",
-      "cue": "Keep the chest forward and begin turning the head to the right.",
+      "label": "Turn head right",
+      "cue": "Keep shoulders square as palms turn out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -146,7 +146,7 @@
     {
       "t": 7,
       "label": "Look right",
-      "cue": "Look over the right shoulder as the arms turn out and the palms open.",
+      "cue": "Keep palms open.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -179,7 +179,7 @@
     {
       "t": 7.875,
       "label": "Unwind",
-      "cue": "Turn the head back toward center and roll the arms in.",
+      "cue": "Face forward. Roll arms in and soften knees.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
@@ -211,8 +211,8 @@
     },
     {
       "t": 10,
-      "label": "Face forward",
-      "cue": "Bend the knees slightly and lower the hands beside the hips.",
+      "label": "Turn head left",
+      "cue": "Keep shoulders square as palms turn out.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
