@@ -117,6 +117,8 @@ for (const [id, supports] of [
   ["side-lying-hip-internal-rotation", ["arm_R", "sit_bones", "shin_R"]],
   ["side-lying-hip-ir-isometric", ["arm_R", "foot_R"]],
   ["side-lying-lateral-leg-raise", ["arm_R", "shin_R"]],
+  ["side-supported-hip-extension-adduction", ["arm_R"]],
+  ["side-supported-hip-flexion", ["arm_R"]],
 ]) test(id + " rests the head on the grounded right upper arm", async () => {
   const { groups, points, frames } = await clip(id);
   const { head, arm_R, elbow_R, hand_R } = groups;

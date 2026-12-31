@@ -54,7 +54,7 @@ Depth is the largest distance inside the skin triangles over the whole forearm a
 | [Hip internal rotation isometric](head-support-hip-ir-isometric.jpg) | 25 mm | 0° to 24.5° |
 | [Lateral leg raise](head-support-lateral-leg-raise.jpg) | 25 mm | 0° to 16.9° |
 
-In the five clips that started at 0°, only the forearm inside the head held it up, so the neck now bends to bring the head down to the arm. In bent-knee abduction only the lower foot touched the floor, and the arm hovered 22 mm above it. The lower leg now sits 2.5° closer to the trunk line, which brings the shoulder and arm down too. In four clips the lower hip still sits 35 to 53 mm above the floor, as it did before (35 to 77 mm).
+In the five clips that started at 0°, only the forearm inside the head held it up, so the neck now bends to bring the head down to the arm. In bent-knee abduction only the lower foot touched the floor, and the arm hovered 22 mm above it. The lower leg now sits 2.5° closer to the trunk line, which brings the shoulder and arm down too. In four clips the lower hip still sat 35 to 53 mm above the floor. It now [rests on the floor](side-lying-floor.md), which moved the neck side bend in those clips to 21.4 to 26.5°.
 
 ## Reproduce
 
