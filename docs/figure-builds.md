@@ -14,7 +14,7 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Prone Press-Up | Yes | Yes | Yes | No | No | Abdomen and pelvis on the floor as the trunk lifts |
 | Standing Overhead Shelf Reach, Bench-Supported Kettlebell Row | Yes | Yes | Yes | No | No | Shoulder and trunk outline with the same hand on the shelf, bell and bench |
 | Glute Bridge, Supine Pelvic Tilt, Dead Bug | Yes | Yes | Yes | No | No | Back and hips resting on the floor, then lifting off it |
-| Side Lying Clamshell | Yes | Yes | Yes | No | No | Hip and thigh outline with the head on the same forearm |
+| Side Lying Clamshell | Yes | Yes | Yes | No | No | Hip and thigh outline with the head on the same upper arm |
 | Bird Dog, Cat-Cow, Full Forearm Plank | Yes | Yes | Yes | No | No | Trunk outline from the side over the same hands and knees or forearms |
 | Push-Up, Incline Push-Up on a Bench | Yes | Yes | Yes | No | No | Chest and abdomen above the floor or bench at the bottom |
 | Pull-Up, Scapular Pull-Up, TRX Suspension Row, Single-Arm Dumbbell Row | Yes | Yes | Yes | No | No | Shoulders, back and trunk with the same grip |
@@ -107,9 +107,9 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `supine-pelvic-tilt` | Fuller figure | 0.0 to 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 219.8 to 209.4 | Pass |
 | `supine-pelvic-tilt` | Female frame | 0.0 to 0.0 | 1.9, lower back at 2.0 s | 0.0 | 0.0 | 0.0 | 219.8 to 194.4 | Pass |
 | `supine-pelvic-tilt` | Softer torso | 0.0 to 0.0 | 6.2, upper back at 1.7 s | 2.2, head at 0.3 s | 0.0 | 0.0 | 219.8 to 205.7 | Pass |
-| `side-lying-clamshell` | Fuller figure | 0.0 to 0.0 | 11.5, right thigh at 0.0 s | 0.0 | 0.0 | 0.0 | 93.1 to 93.2 | Pass |
-| `side-lying-clamshell` | Female frame | 0.0 to 0.0 | 15.1, right thigh at 0.0 s | 0.8 | 0.0 | 0.0 | 93.1 to 91.6 | Pass |
-| `side-lying-clamshell` | Softer torso | 0.0 to 0.0 | 8.8, right thigh at 0.0 s | 5.3, right forearm at 0.0 s | 0.0 | 0.0 | 93.1 to 94.7 | Pass |
+| `side-lying-clamshell` | Fuller figure | 0.0 to 0.0 | 11.5, right thigh at 0.0 s | 0.0 | 0.0 | 0.0 | 217.3 to 219.5 | Pass |
+| `side-lying-clamshell` | Female frame | 0.0 to 0.0 | 15.1, right thigh at 0.0 s | 4.1, right forearm at 0.0 s | 0.0 | 0.0 | 217.3 to 214.1 | Pass |
+| `side-lying-clamshell` | Softer torso | 0.0 to 0.0 | 8.8, right thigh at 0.0 s | 8.0, right forearm at 0.0 s | 0.0 | 0.0 | 217.3 to 217.4 | Pass |
 | `dead-bug` | Fuller figure | 0.0 to 0.0 | 3.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 326.1 | Pass |
 | `dead-bug` | Female frame | 0.0 to 0.0 | 8.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 323.1 | Pass |
 | `dead-bug` | Softer torso | 0.0 to 0.0 | 6.1, upper back at 0.0 s | 2.2, head at 0.0 s | 0.0 | 0.0 | 324.5 to 323.9 | Pass |
