@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Tabletop",
-      "cue": "Spread the fingers and keep the knees under the hips.",
+      "label": "Right hand and left knee",
+      "cue": "Lift together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 80,
@@ -51,8 +51,8 @@
     },
     {
       "t": 0.8,
-      "label": "Right hand and left knee",
-      "cue": "Float the right palm and the left knee together.",
+      "label": "Return",
+      "cue": "Lower together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 80,
@@ -83,8 +83,8 @@
     },
     {
       "t": 1.6,
-      "label": "Set down",
-      "cue": "Place the hand and the knee back in their original positions.",
+      "label": "Left hand and right knee",
+      "cue": "Lift together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 80,
@@ -115,8 +115,8 @@
     },
     {
       "t": 2.4,
-      "label": "Left hand and right knee",
-      "cue": "Lift the opposite diagonal while keeping the ribs still.",
+      "label": "Return",
+      "cue": "Lower together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 80,
@@ -147,8 +147,8 @@
     },
     {
       "t": 3.2,
-      "label": "Reset",
-      "cue": "Return to four points of contact.",
+      "label": "Right hand and left knee",
+      "cue": "Lift together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 80,

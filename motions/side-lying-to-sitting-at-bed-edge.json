@@ -112,8 +112,8 @@
           ]
         }
       ],
-      "label": "Side lying",
-      "cue": "Face the edge with the knees bent and the right palm beside the ribs.",
+      "label": "Right side",
+      "cue": "Knees forward.",
       "active_muscles": {
         "primary": [
           "obliques_L",
@@ -172,8 +172,8 @@
           ]
         }
       ],
-      "label": "Bring the legs forward",
-      "cue": "Draw the knees forward and move the feet past the edge.",
+      "label": "Legs over edge",
+      "cue": "Bring both feet forward.",
       "active_muscles": {
         "primary": [
           "obliques_L",
@@ -242,8 +242,8 @@
           "serratus_R"
         ]
       },
-      "label": "Bring the legs forward",
-      "cue": "Draw the knees forward and move the feet past the edge."
+      "label": "Legs over edge",
+      "cue": "Bring both feet forward."
     },
     {
       "t": 1.5,
@@ -291,7 +291,7 @@
         }
       ],
       "label": "Press up",
-      "cue": "Press the right hand into the bed as the lower legs swing down.",
+      "cue": "Press through the right hand.",
       "active_muscles": {
         "primary": [
           "obliques_L",
@@ -359,7 +359,7 @@
         ]
       },
       "label": "Press up",
-      "cue": "Press the right hand into the bed as the lower legs swing down."
+      "cue": "Press through the right hand."
     },
     {
       "t": 2.5,
@@ -417,7 +417,7 @@
         ]
       },
       "label": "Press up",
-      "cue": "Press the right hand into the bed as the lower legs swing down."
+      "cue": "Press through the right hand."
     },
     {
       "t": 3,
@@ -468,8 +468,8 @@
           ]
         }
       ],
-      "label": "Shift onto the seat",
-      "cue": "Lift the right hand as the trunk comes upright.",
+      "label": "Sit upright",
+      "cue": "Lift your right hand.",
       "active_muscles": {
         "primary": [
           "obliques_L"
@@ -525,8 +525,8 @@
           "erector_spinae"
         ]
       },
-      "label": "Shift onto the seat",
-      "cue": "Lift the right hand as the trunk comes upright."
+      "label": "Sit upright",
+      "cue": "Lift your right hand."
     },
     {
       "t": 4,
@@ -563,7 +563,7 @@
         "shoulder_external_rotation_R": -14
       },
       "label": "Settle the feet",
-      "cue": "Lower both feet to the floor and sit tall.",
+      "cue": "Lower feet.",
       "active_muscles": {
         "primary": [
           "obliques_L"

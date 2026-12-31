@@ -25,8 +25,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Set the arm",
-      "cue": "Lie on your back with the right foot flat. Hold the bell above the right shoulder and reach the left leg long.",
+      "label": "Bell over right shoulder",
+      "cue": "Steady.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01164, 0.04416, -0.82872],
       "dofs": {
@@ -79,8 +79,8 @@
     },
     {
       "t": 0.333333,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01164, 0.04416, -0.82872],
       "dofs": {
@@ -133,8 +133,8 @@
     },
     {
       "t": 0.5,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01088, 0.04401, -0.82833],
       "dofs": {
@@ -190,8 +190,8 @@
     },
     {
       "t": 0.666667,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01138, 0.04297, -0.82689],
       "dofs": {
@@ -247,8 +247,8 @@
     },
     {
       "t": 0.833333,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01144, 0.04218, -0.82485],
       "dofs": {
@@ -304,8 +304,8 @@
     },
     {
       "t": 1.0,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00955, 0.04263, -0.82207],
       "dofs": {
@@ -361,8 +361,8 @@
     },
     {
       "t": 1.166667,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00729, 0.04318, -0.81887],
       "dofs": {
@@ -418,8 +418,8 @@
     },
     {
       "t": 1.333333,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00504, 0.04348, -0.8163],
       "dofs": {
@@ -475,8 +475,8 @@
     },
     {
       "t": 1.5,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00342, 0.04304, -0.81461],
       "dofs": {
@@ -532,8 +532,8 @@
     },
     {
       "t": 1.666667,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00196, 0.04259, -0.81343],
       "dofs": {
@@ -589,8 +589,8 @@
     },
     {
       "t": 1.833333,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00097, 0.04232, -0.81272],
       "dofs": {
@@ -646,8 +646,8 @@
     },
     {
       "t": 2.0,
-      "label": "Elbow support",
-      "cue": "Press the forearm into the floor and lift the chest away from the left shoulder.",
+      "label": "Left forearm",
+      "cue": "Keep the bell high.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -704,7 +704,7 @@
     {
       "t": 3.0,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -761,7 +761,7 @@
     {
       "t": 3.166667,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00097, 0.04232, -0.81272],
       "dofs": {
@@ -818,7 +818,7 @@
     {
       "t": 3.333333,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00196, 0.04259, -0.81343],
       "dofs": {
@@ -875,7 +875,7 @@
     {
       "t": 3.5,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00342, 0.04304, -0.81461],
       "dofs": {
@@ -932,7 +932,7 @@
     {
       "t": 3.666667,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00504, 0.04348, -0.8163],
       "dofs": {
@@ -989,7 +989,7 @@
     {
       "t": 3.833333,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00729, 0.04318, -0.81887],
       "dofs": {
@@ -1046,7 +1046,7 @@
     {
       "t": 4.0,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00955, 0.04263, -0.82207],
       "dofs": {
@@ -1103,7 +1103,7 @@
     {
       "t": 4.166667,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01144, 0.04218, -0.82485],
       "dofs": {
@@ -1160,7 +1160,7 @@
     {
       "t": 4.333333,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01138, 0.04297, -0.82689],
       "dofs": {
@@ -1217,7 +1217,7 @@
     {
       "t": 4.5,
       "label": "Roll back",
-      "cue": "Keep the left elbow down as the back of the right shoulder returns to the floor.",
+      "cue": "Lower your right shoulder slowly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01088, 0.04401, -0.82833],
       "dofs": {

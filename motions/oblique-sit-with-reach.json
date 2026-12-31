@@ -49,8 +49,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Side support",
-      "cue": "Press through the right palm, folded right leg and left foot.",
+      "label": "Right hand support",
+      "cue": "Stay tall.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 45,
@@ -88,7 +88,7 @@
     {
       "t": 0.875,
       "label": "Reach",
-      "cue": "Reach the left hand forward as the ribs turn to the right.",
+      "cue": "Reach left hand forward. Turn right.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 45,
@@ -128,7 +128,7 @@
     {
       "t": 3,
       "label": "Stay tall",
-      "cue": "Keep the neck long as pressure moves toward the right knee.",
+      "cue": "Keep reaching.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 45,
@@ -173,7 +173,7 @@
     {
       "t": 3.875,
       "label": "Return",
-      "cue": "Draw the left arm in and settle back onto the right hip.",
+      "cue": "Draw your left arm back in.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 45,
@@ -215,8 +215,8 @@
     },
     {
       "t": 6,
-      "label": "Return",
-      "cue": "Settle back onto the right hip with the left foot planted.",
+      "label": "Right hand support",
+      "cue": "Stay tall.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 45,

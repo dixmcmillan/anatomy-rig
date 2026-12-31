@@ -25,8 +25,8 @@
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Set the arm",
-      "cue": "Lie on your back with the right foot flat. Hold the bell above the right shoulder and reach the left leg long.",
+      "label": "Bell over right shoulder",
+      "cue": "Steady.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01164, 0.04416, -0.82872],
       "dofs": {
@@ -79,8 +79,8 @@
     },
     {
       "t": 0.333333,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01164, 0.04416, -0.82872],
       "dofs": {
@@ -133,8 +133,8 @@
     },
     {
       "t": 0.5,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01088, 0.04401, -0.82833],
       "dofs": {
@@ -190,8 +190,8 @@
     },
     {
       "t": 0.666667,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01138, 0.04297, -0.82689],
       "dofs": {
@@ -247,8 +247,8 @@
     },
     {
       "t": 0.833333,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01144, 0.04218, -0.82485],
       "dofs": {
@@ -304,8 +304,8 @@
     },
     {
       "t": 1.0,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00955, 0.04263, -0.82207],
       "dofs": {
@@ -361,8 +361,8 @@
     },
     {
       "t": 1.166667,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00729, 0.04318, -0.81887],
       "dofs": {
@@ -418,8 +418,8 @@
     },
     {
       "t": 1.333333,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00504, 0.04348, -0.8163],
       "dofs": {
@@ -475,8 +475,8 @@
     },
     {
       "t": 1.5,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00342, 0.04304, -0.81461],
       "dofs": {
@@ -532,8 +532,8 @@
     },
     {
       "t": 1.666667,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00196, 0.04259, -0.81343],
       "dofs": {
@@ -589,8 +589,8 @@
     },
     {
       "t": 1.833333,
-      "label": "Roll to elbow",
-      "cue": "Press the right foot down and roll toward the left elbow. Keep the right wrist above the shoulder.",
+      "label": "Roll to left elbow",
+      "cue": "Press through your right foot.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00097, 0.04232, -0.81272],
       "dofs": {
@@ -646,8 +646,8 @@
     },
     {
       "t": 2.0,
-      "label": "Elbow support",
-      "cue": "Press the forearm into the floor and lift the chest away from the left shoulder.",
+      "label": "Left forearm",
+      "cue": "Pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -703,8 +703,8 @@
     },
     {
       "t": 2.333333,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -760,8 +760,8 @@
     },
     {
       "t": 2.5,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00117, 0.04253, -0.8142],
       "dofs": {
@@ -817,8 +817,8 @@
     },
     {
       "t": 2.583333,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00305, 0.04137, -0.81661],
       "dofs": {
@@ -874,8 +874,8 @@
     },
     {
       "t": 2.666667,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00483, 0.04102, -0.81299],
       "dofs": {
@@ -931,8 +931,8 @@
     },
     {
       "t": 2.75,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00634, 0.04028, -0.81033],
       "dofs": {
@@ -988,8 +988,8 @@
     },
     {
       "t": 2.833333,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00711, 0.03953, -0.8089],
       "dofs": {
@@ -1045,8 +1045,8 @@
     },
     {
       "t": 3.0,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00734, 0.03751, -0.80954],
       "dofs": {
@@ -1102,8 +1102,8 @@
     },
     {
       "t": 3.166667,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00619, 0.03407, -0.81172],
       "dofs": {
@@ -1159,8 +1159,8 @@
     },
     {
       "t": 3.333333,
-      "label": "Post on the palm",
-      "cue": "Press through the heel of the left hand and straighten the elbow as the chest rises.",
+      "label": "Press to sit",
+      "cue": "Straighten your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00375, 0.03174, -0.8041],
       "dofs": {
@@ -1217,7 +1217,7 @@
     {
       "t": 3.5,
       "label": "Tall sit",
-      "cue": "Keep the left heel down and settle the weight into the left palm and right foot.",
+      "cue": "Pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00278, 0.03053, -0.80151],
       "dofs": {
@@ -1273,7 +1273,7 @@
     {
       "t": 3.833333,
       "label": "Lift the hips",
-      "cue": "Push through the right foot to lift the hips. Keep the left arm long.",
+      "cue": "Lift hips, then pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00278, 0.03053, -0.80151],
       "dofs": {
@@ -1329,7 +1329,7 @@
     {
       "t": 4.0,
       "label": "Lift the hips",
-      "cue": "Push through the right foot to lift the hips. Keep the left arm long.",
+      "cue": "Lift hips, then pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00443, 0.02932, -0.78957],
       "dofs": {
@@ -1386,7 +1386,7 @@
     {
       "t": 4.166667,
       "label": "Lift the hips",
-      "cue": "Push through the right foot to lift the hips. Keep the left arm long.",
+      "cue": "Lift hips, then pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00827, 0.02554, -0.76011],
       "dofs": {
@@ -1443,7 +1443,7 @@
     {
       "t": 4.333333,
       "label": "Lift the hips",
-      "cue": "Push through the right foot to lift the hips. Keep the left arm long.",
+      "cue": "Lift hips, then pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01264, 0.01927, -0.72178],
       "dofs": {
@@ -1500,7 +1500,7 @@
     {
       "t": 4.5,
       "label": "Lift the hips",
-      "cue": "Push through the right foot to lift the hips. Keep the left arm long.",
+      "cue": "Lift hips, then pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01639, 0.01165, -0.68366],
       "dofs": {
@@ -1557,7 +1557,7 @@
     {
       "t": 4.666667,
       "label": "Lift the hips",
-      "cue": "Push through the right foot to lift the hips. Keep the left arm long.",
+      "cue": "Lift hips, then pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01902, 0.0052, -0.6546],
       "dofs": {
@@ -1614,7 +1614,7 @@
     {
       "t": 4.833333,
       "label": "Lift the hips",
-      "cue": "Push through the right foot to lift the hips. Keep the left arm long.",
+      "cue": "Lift hips, then pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01998, 0.00244, -0.64307],
       "dofs": {
@@ -1671,7 +1671,7 @@
     {
       "t": 5.041667,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01998, 0.00244, -0.64307],
       "dofs": {
@@ -1728,7 +1728,7 @@
     {
       "t": 5.166667,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02003, -1e-05, -0.63524],
       "dofs": {
@@ -1786,7 +1786,7 @@
     {
       "t": 5.375,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02115, -0.00587, -0.60747],
       "dofs": {
@@ -1843,7 +1843,7 @@
     {
       "t": 5.416667,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02151, -0.00744, -0.59905],
       "dofs": {
@@ -1900,7 +1900,7 @@
     {
       "t": 5.458333,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02189, -0.0089, -0.59052],
       "dofs": {
@@ -1957,7 +1957,7 @@
     {
       "t": 5.5,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02229, -0.01017, -0.58211],
       "dofs": {
@@ -2014,7 +2014,7 @@
     {
       "t": 5.666667,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02358, -0.01205, -0.55986],
       "dofs": {
@@ -2071,7 +2071,7 @@
     {
       "t": 5.833333,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02465, -0.01154, -0.54731],
       "dofs": {
@@ -2128,7 +2128,7 @@
     {
       "t": 5.958333,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02608, -0.01036, -0.53454],
       "dofs": {
@@ -2185,7 +2185,7 @@
     {
       "t": 6.041667,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02694, -0.00962, -0.5281],
       "dofs": {
@@ -2242,7 +2242,7 @@
     {
       "t": 6.125,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02788, -0.00885, -0.52166],
       "dofs": {
@@ -2299,7 +2299,7 @@
     {
       "t": 6.166667,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02891, -0.00808, -0.5153],
       "dofs": {
@@ -2357,7 +2357,7 @@
     {
       "t": 6.25,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03003, -0.00736, -0.50882],
       "dofs": {
@@ -2415,7 +2415,7 @@
     {
       "t": 6.333333,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03124, -0.00674, -0.50272],
       "dofs": {
@@ -2473,7 +2473,7 @@
     {
       "t": 6.375,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03262, -0.00624, -0.49697],
       "dofs": {
@@ -2531,7 +2531,7 @@
     {
       "t": 6.5,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03551, -0.00585, -0.48523],
       "dofs": {
@@ -2586,7 +2586,7 @@
     {
       "t": 6.625,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04611, -0.00705, -0.46217],
       "dofs": {
@@ -2642,7 +2642,7 @@
     {
       "t": 6.791667,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06675, -0.01017, -0.4301],
       "dofs": {
@@ -2698,7 +2698,7 @@
     {
       "t": 6.916667,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07411, -0.01145, -0.41944],
       "dofs": {
@@ -2754,7 +2754,7 @@
     {
       "t": 7.083333,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06847, -0.01072, -0.42017],
       "dofs": {
@@ -2812,7 +2812,7 @@
     {
       "t": 7.208333,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05995, -0.00949, -0.42183],
       "dofs": {
@@ -2870,7 +2870,7 @@
     {
       "t": 7.333333,
       "label": "Sweep under",
-      "cue": "Draw the left foot beneath the hips, then set the left knee down beside the hand.",
+      "cue": "Sweep left leg under. Land on your knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05146, -0.00821, -0.42367],
       "dofs": {
@@ -2928,7 +2928,7 @@
     {
       "t": 7.5,
       "label": "Three points",
-      "cue": "Balance on the right foot, left knee and left hand with the right arm vertical.",
+      "cue": "Balance.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04613, -0.00741, -0.42419],
       "dofs": {
@@ -2985,7 +2985,7 @@
     {
       "t": 7.833333,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04613, -0.00741, -0.42419],
       "dofs": {
@@ -3042,7 +3042,7 @@
     {
       "t": 8.0,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04608, -0.0077, -0.42499],
       "dofs": {
@@ -3100,7 +3100,7 @@
     {
       "t": 8.166667,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04578, -0.00849, -0.4274],
       "dofs": {
@@ -3158,7 +3158,7 @@
     {
       "t": 8.291667,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04521, -0.00936, -0.43055],
       "dofs": {
@@ -3216,7 +3216,7 @@
     {
       "t": 8.458333,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04385, -0.01079, -0.43661],
       "dofs": {
@@ -3274,7 +3274,7 @@
     {
       "t": 8.625,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04167, -0.01229, -0.44441],
       "dofs": {
@@ -3332,7 +3332,7 @@
     {
       "t": 8.791667,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03899, -0.01371, -0.45285],
       "dofs": {
@@ -3390,7 +3390,7 @@
     {
       "t": 8.916667,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03686, -0.01463, -0.45867],
       "dofs": {
@@ -3448,7 +3448,7 @@
     {
       "t": 9.083333,
       "label": "Lift the hand",
-      "cue": "Shift the hips over the left knee and bring the trunk upright.",
+      "cue": "Bring your chest upright.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03412, -0.0155, -0.46445],
       "dofs": {
@@ -3505,8 +3505,8 @@
     },
     {
       "t": 9.25,
-      "label": "Align the lunge",
-      "cue": "Pivot the left shin back and tuck the toes under. Keep the right foot still.",
+      "label": "Pivot left shin",
+      "cue": "Tuck toes under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03178, -0.01583, -0.46658],
       "dofs": {
@@ -3556,8 +3556,8 @@
     },
     {
       "t": 9.416667,
-      "label": "Align the lunge",
-      "cue": "Pivot the left shin back and tuck the toes under. Keep the right foot still.",
+      "label": "Pivot left shin",
+      "cue": "Tuck toes under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02908, -0.01531, -0.46619],
       "dofs": {
@@ -3607,8 +3607,8 @@
     },
     {
       "t": 9.541667,
-      "label": "Align the lunge",
-      "cue": "Pivot the left shin back and tuck the toes under. Keep the right foot still.",
+      "label": "Pivot left shin",
+      "cue": "Tuck toes under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02647, -0.01444, -0.46576],
       "dofs": {
@@ -3658,8 +3658,8 @@
     },
     {
       "t": 9.708333,
-      "label": "Align the lunge",
-      "cue": "Pivot the left shin back and tuck the toes under. Keep the right foot still.",
+      "label": "Pivot left shin",
+      "cue": "Tuck toes under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02289, -0.01286, -0.46508],
       "dofs": {
@@ -3709,8 +3709,8 @@
     },
     {
       "t": 9.875,
-      "label": "Align the lunge",
-      "cue": "Pivot the left shin back and tuck the toes under. Keep the right foot still.",
+      "label": "Pivot left shin",
+      "cue": "Tuck toes under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01984, -0.01105, -0.46427],
       "dofs": {
@@ -3760,8 +3760,8 @@
     },
     {
       "t": 10.0,
-      "label": "Align the lunge",
-      "cue": "Pivot the left shin back and tuck the toes under. Keep the right foot still.",
+      "label": "Pivot left shin",
+      "cue": "Tuck toes under.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01819, -0.00986, -0.46369],
       "dofs": {
@@ -3812,7 +3812,7 @@
     {
       "t": 10.166667,
       "label": "Half kneel",
-      "cue": "Face forward with the left knee under the hip and the right wrist above the shoulder.",
+      "cue": "Balance.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01727, -0.00916, -0.46334],
       "dofs": {
@@ -3861,7 +3861,7 @@
     {
       "t": 10.541667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01727, -0.00916, -0.46334],
       "dofs": {
@@ -3910,7 +3910,7 @@
     {
       "t": 10.708333,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02939, -0.02953, -0.43397],
       "dofs": {
@@ -3959,7 +3959,7 @@
     {
       "t": 10.875,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05523, -0.07595, -0.36928],
       "dofs": {
@@ -4008,7 +4008,7 @@
     {
       "t": 11.041667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07937, -0.12584, -0.30175],
       "dofs": {
@@ -4057,7 +4057,7 @@
     {
       "t": 11.166667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09315, -0.16534, -0.25051],
       "dofs": {
@@ -4106,7 +4106,7 @@
     {
       "t": 11.25,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10202, -0.19512, -0.21304],
       "dofs": {
@@ -4155,7 +4155,7 @@
     {
       "t": 11.333333,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.11034, -0.22483, -0.1771],
       "dofs": {
@@ -4204,7 +4204,7 @@
     {
       "t": 11.458333,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12106, -0.26327, -0.1342],
       "dofs": {
@@ -4252,7 +4252,7 @@
     {
       "t": 11.541667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12865, -0.29008, -0.11033],
       "dofs": {
@@ -4300,7 +4300,7 @@
     {
       "t": 11.625,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.13691, -0.3183, -0.08631],
       "dofs": {
@@ -4348,7 +4348,7 @@
     {
       "t": 11.666667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14092, -0.33207, -0.07502],
       "dofs": {
@@ -4396,7 +4396,7 @@
     {
       "t": 11.75,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14802, -0.35698, -0.05499],
       "dofs": {
@@ -4444,7 +4444,7 @@
     {
       "t": 11.833333,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15307, -0.37623, -0.03927],
       "dofs": {
@@ -4492,7 +4492,7 @@
     {
       "t": 11.916667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15515, -0.38722, -0.02856],
       "dofs": {
@@ -4540,7 +4540,7 @@
     {
       "t": 12.083333,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15139, -0.3921, -0.02176],
       "dofs": {
@@ -4589,7 +4589,7 @@
     {
       "t": 12.166667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14171, -0.39486, -0.016],
       "dofs": {
@@ -4638,7 +4638,7 @@
     {
       "t": 12.333333,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12851, -0.39668, -0.01255],
       "dofs": {
@@ -4687,7 +4687,7 @@
     {
       "t": 12.416667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.11508, -0.39846, -0.01008],
       "dofs": {
@@ -4736,7 +4736,7 @@
     {
       "t": 12.5,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09797, -0.40043, -0.00549],
       "dofs": {
@@ -4785,7 +4785,7 @@
     {
       "t": 12.583333,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07652, -0.40242, -0.00042],
       "dofs": {
@@ -4833,7 +4833,7 @@
     {
       "t": 12.666667,
       "label": "Stand",
-      "cue": "Press through the right foot. Lift the back knee and step the left foot forward.",
+      "cue": "Press through right foot. Bring left foot forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05806, -0.40392, 0.00144],
       "dofs": {
@@ -4880,7 +4880,7 @@
     {
       "t": 12.75,
       "label": "Stand tall",
-      "cue": "Settle on both feet with the right elbow straight and the bell overhead.",
+      "cue": "Keep reaching up.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05001, -0.40444, -0.00043],
       "dofs": {
@@ -4926,7 +4926,7 @@
     {
       "t": 13.5,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05001, -0.40444, -0.00043],
       "dofs": {
@@ -4972,7 +4972,7 @@
     {
       "t": 13.583333,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05806, -0.40392, 0.00144],
       "dofs": {
@@ -5019,7 +5019,7 @@
     {
       "t": 13.666667,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07652, -0.40242, -0.00042],
       "dofs": {
@@ -5067,7 +5067,7 @@
     {
       "t": 13.75,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09797, -0.40043, -0.00549],
       "dofs": {
@@ -5116,7 +5116,7 @@
     {
       "t": 13.833333,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.11508, -0.39846, -0.01008],
       "dofs": {
@@ -5165,7 +5165,7 @@
     {
       "t": 13.916667,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12851, -0.39668, -0.01255],
       "dofs": {
@@ -5214,7 +5214,7 @@
     {
       "t": 14.083333,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14171, -0.39486, -0.016],
       "dofs": {
@@ -5263,7 +5263,7 @@
     {
       "t": 14.166667,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15139, -0.3921, -0.02176],
       "dofs": {
@@ -5312,7 +5312,7 @@
     {
       "t": 14.333333,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15515, -0.38722, -0.02856],
       "dofs": {
@@ -5360,7 +5360,7 @@
     {
       "t": 14.416667,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.15307, -0.37623, -0.03927],
       "dofs": {
@@ -5408,7 +5408,7 @@
     {
       "t": 14.5,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14802, -0.35698, -0.05499],
       "dofs": {
@@ -5456,7 +5456,7 @@
     {
       "t": 14.583333,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.14092, -0.33207, -0.07502],
       "dofs": {
@@ -5504,7 +5504,7 @@
     {
       "t": 14.625,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.13691, -0.3183, -0.08631],
       "dofs": {
@@ -5552,7 +5552,7 @@
     {
       "t": 14.708333,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12865, -0.29008, -0.11033],
       "dofs": {
@@ -5600,7 +5600,7 @@
     {
       "t": 14.791667,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.12106, -0.26327, -0.1342],
       "dofs": {
@@ -5648,7 +5648,7 @@
     {
       "t": 14.916667,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.11034, -0.22483, -0.1771],
       "dofs": {
@@ -5697,7 +5697,7 @@
     {
       "t": 15.0,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.10202, -0.19512, -0.21304],
       "dofs": {
@@ -5746,7 +5746,7 @@
     {
       "t": 15.083333,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.09315, -0.16534, -0.25051],
       "dofs": {
@@ -5795,7 +5795,7 @@
     {
       "t": 15.208333,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07937, -0.12584, -0.30175],
       "dofs": {
@@ -5844,7 +5844,7 @@
     {
       "t": 15.375,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05523, -0.07595, -0.36928],
       "dofs": {
@@ -5893,7 +5893,7 @@
     {
       "t": 15.541667,
       "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "cue": "Reach left foot back. Lower left knee.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02939, -0.02953, -0.43397],
       "dofs": {
@@ -5941,8 +5941,8 @@
     },
     {
       "t": 15.708333,
-      "label": "Step back",
-      "cue": "Shift onto the right foot. Reach the left foot back and lower the knee with control.",
+      "label": "Half kneel",
+      "cue": "Balance.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01727, -0.00916, -0.46334],
       "dofs": {
@@ -5984,14 +5984,14 @@
         "hand_grip_L": 12.0
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_R", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "quadriceps_L", "deltoid_R", "triceps_R"]
+        "primary": ["deltoid_R", "triceps_R"],
+        "secondary": ["serratus_R", "forearm_flexors_R", "abdominals"]
       }
     },
     {
       "t": 16.083333,
-      "label": "Turn the shin",
-      "cue": "Keep the left knee down and turn the lower leg inward to make room for the hand.",
+      "label": "Turn left shin",
+      "cue": "Pivot foot inward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01727, -0.00916, -0.46334],
       "dofs": {
@@ -6039,8 +6039,8 @@
     },
     {
       "t": 16.25,
-      "label": "Turn the shin",
-      "cue": "Keep the left knee down and turn the lower leg inward to make room for the hand.",
+      "label": "Turn left shin",
+      "cue": "Pivot foot inward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01819, -0.00986, -0.46369],
       "dofs": {
@@ -6090,8 +6090,8 @@
     },
     {
       "t": 16.375,
-      "label": "Turn the shin",
-      "cue": "Keep the left knee down and turn the lower leg inward to make room for the hand.",
+      "label": "Turn left shin",
+      "cue": "Pivot foot inward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01984, -0.01105, -0.46427],
       "dofs": {
@@ -6141,8 +6141,8 @@
     },
     {
       "t": 16.541667,
-      "label": "Turn the shin",
-      "cue": "Keep the left knee down and turn the lower leg inward to make room for the hand.",
+      "label": "Turn left shin",
+      "cue": "Pivot foot inward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02289, -0.01286, -0.46508],
       "dofs": {
@@ -6192,8 +6192,8 @@
     },
     {
       "t": 16.708333,
-      "label": "Turn the shin",
-      "cue": "Keep the left knee down and turn the lower leg inward to make room for the hand.",
+      "label": "Turn left shin",
+      "cue": "Pivot foot inward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02647, -0.01444, -0.46576],
       "dofs": {
@@ -6243,8 +6243,8 @@
     },
     {
       "t": 16.833333,
-      "label": "Turn the shin",
-      "cue": "Keep the left knee down and turn the lower leg inward to make room for the hand.",
+      "label": "Turn left shin",
+      "cue": "Pivot foot inward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02908, -0.01531, -0.46619],
       "dofs": {
@@ -6295,7 +6295,7 @@
     {
       "t": 17.0,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03178, -0.01583, -0.46658],
       "dofs": {
@@ -6346,7 +6346,7 @@
     {
       "t": 17.166667,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03412, -0.0155, -0.46445],
       "dofs": {
@@ -6404,7 +6404,7 @@
     {
       "t": 17.333333,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03686, -0.01463, -0.45867],
       "dofs": {
@@ -6462,7 +6462,7 @@
     {
       "t": 17.458333,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03899, -0.01371, -0.45285],
       "dofs": {
@@ -6520,7 +6520,7 @@
     {
       "t": 17.625,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04167, -0.01229, -0.44441],
       "dofs": {
@@ -6578,7 +6578,7 @@
     {
       "t": 17.791667,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04385, -0.01079, -0.43661],
       "dofs": {
@@ -6636,7 +6636,7 @@
     {
       "t": 17.958333,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04521, -0.00936, -0.43055],
       "dofs": {
@@ -6694,7 +6694,7 @@
     {
       "t": 18.083333,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04578, -0.00849, -0.4274],
       "dofs": {
@@ -6752,7 +6752,7 @@
     {
       "t": 18.25,
       "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "cue": "Reach down with left hand.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04608, -0.0077, -0.42499],
       "dofs": {
@@ -6809,8 +6809,8 @@
     },
     {
       "t": 18.416667,
-      "label": "Find the floor",
-      "cue": "Shift at the hips and reach the left palm down beyond the left knee.",
+      "label": "Three points",
+      "cue": "Balance.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04613, -0.00741, -0.42419],
       "dofs": {
@@ -6860,14 +6860,14 @@
         "thumb_mcp_flexion_L": -10.0
       },
       "active_muscles": {
-        "primary": ["obliques_L", "obliques_R", "gluteus_medius_R"],
-        "secondary": ["triceps_R", "deltoid_R", "serratus_R"]
+        "primary": ["triceps_L", "serratus_L"],
+        "secondary": ["obliques_R", "deltoid_R", "triceps_R"]
       }
     },
     {
       "t": 18.75,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04613, -0.00741, -0.42419],
       "dofs": {
@@ -6924,7 +6924,7 @@
     {
       "t": 18.916667,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05146, -0.00821, -0.42367],
       "dofs": {
@@ -6982,7 +6982,7 @@
     {
       "t": 19.041667,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.05995, -0.00949, -0.42183],
       "dofs": {
@@ -7040,7 +7040,7 @@
     {
       "t": 19.166667,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06847, -0.01072, -0.42017],
       "dofs": {
@@ -7098,7 +7098,7 @@
     {
       "t": 19.333333,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.07411, -0.01145, -0.41944],
       "dofs": {
@@ -7154,7 +7154,7 @@
     {
       "t": 19.458333,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.06675, -0.01017, -0.4301],
       "dofs": {
@@ -7210,7 +7210,7 @@
     {
       "t": 19.625,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.04611, -0.00705, -0.46217],
       "dofs": {
@@ -7266,7 +7266,7 @@
     {
       "t": 19.75,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03551, -0.00585, -0.48523],
       "dofs": {
@@ -7321,7 +7321,7 @@
     {
       "t": 19.875,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03262, -0.00624, -0.49697],
       "dofs": {
@@ -7379,7 +7379,7 @@
     {
       "t": 19.916667,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03124, -0.00674, -0.50272],
       "dofs": {
@@ -7437,7 +7437,7 @@
     {
       "t": 20.0,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.03003, -0.00736, -0.50882],
       "dofs": {
@@ -7495,7 +7495,7 @@
     {
       "t": 20.083333,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02891, -0.00808, -0.5153],
       "dofs": {
@@ -7553,7 +7553,7 @@
     {
       "t": 20.125,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02788, -0.00885, -0.52166],
       "dofs": {
@@ -7610,7 +7610,7 @@
     {
       "t": 20.208333,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02694, -0.00962, -0.5281],
       "dofs": {
@@ -7667,7 +7667,7 @@
     {
       "t": 20.291667,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02608, -0.01036, -0.53454],
       "dofs": {
@@ -7724,7 +7724,7 @@
     {
       "t": 20.416667,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02465, -0.01154, -0.54731],
       "dofs": {
@@ -7781,7 +7781,7 @@
     {
       "t": 20.583333,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02358, -0.01205, -0.55986],
       "dofs": {
@@ -7838,7 +7838,7 @@
     {
       "t": 20.75,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02229, -0.01017, -0.58211],
       "dofs": {
@@ -7895,7 +7895,7 @@
     {
       "t": 20.791667,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02189, -0.0089, -0.59052],
       "dofs": {
@@ -7952,7 +7952,7 @@
     {
       "t": 20.833333,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02151, -0.00744, -0.59905],
       "dofs": {
@@ -8009,7 +8009,7 @@
     {
       "t": 20.875,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02115, -0.00587, -0.60747],
       "dofs": {
@@ -8066,7 +8066,7 @@
     {
       "t": 21.083333,
       "label": "Sweep through",
-      "cue": "Press into the left palm. Lift the left knee and sweep the foot forward until the heel lands.",
+      "cue": "Press through your hand. Sweep the left leg forward.",
       "easing": "linear",
       "pelvis_offset_m": [-0.02003, -1e-05, -0.63524],
       "dofs": {
@@ -8124,7 +8124,7 @@
     {
       "t": 21.208333,
       "label": "Lower the hips",
-      "cue": "Keep the left arm long as you lower to a supported seat.",
+      "cue": "Pause, then sit down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01998, 0.00244, -0.64307],
       "dofs": {
@@ -8181,7 +8181,7 @@
     {
       "t": 21.416667,
       "label": "Lower the hips",
-      "cue": "Keep the left arm long as you lower to a supported seat.",
+      "cue": "Pause, then sit down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01998, 0.00244, -0.64307],
       "dofs": {
@@ -8238,7 +8238,7 @@
     {
       "t": 21.583333,
       "label": "Lower the hips",
-      "cue": "Keep the left arm long as you lower to a supported seat.",
+      "cue": "Pause, then sit down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01902, 0.0052, -0.6546],
       "dofs": {
@@ -8295,7 +8295,7 @@
     {
       "t": 21.75,
       "label": "Lower the hips",
-      "cue": "Keep the left arm long as you lower to a supported seat.",
+      "cue": "Pause, then sit down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01639, 0.01165, -0.68366],
       "dofs": {
@@ -8352,7 +8352,7 @@
     {
       "t": 21.916667,
       "label": "Lower the hips",
-      "cue": "Keep the left arm long as you lower to a supported seat.",
+      "cue": "Pause, then sit down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01264, 0.01927, -0.72178],
       "dofs": {
@@ -8409,7 +8409,7 @@
     {
       "t": 22.083333,
       "label": "Lower the hips",
-      "cue": "Keep the left arm long as you lower to a supported seat.",
+      "cue": "Pause, then sit down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00827, 0.02554, -0.76011],
       "dofs": {
@@ -8466,7 +8466,7 @@
     {
       "t": 22.25,
       "label": "Lower the hips",
-      "cue": "Keep the left arm long as you lower to a supported seat.",
+      "cue": "Pause, then sit down.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00443, 0.02932, -0.78957],
       "dofs": {
@@ -8522,8 +8522,8 @@
     },
     {
       "t": 22.416667,
-      "label": "Lower the hips",
-      "cue": "Keep the left arm long as you lower to a supported seat.",
+      "label": "Tall sit",
+      "cue": "Pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00278, 0.03053, -0.80151],
       "dofs": {
@@ -8572,14 +8572,14 @@
         "thumb_mcp_flexion_L": -10.0
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_R", "triceps_L"],
-        "secondary": ["deltoid_R", "serratus_L", "obliques_L", "hamstrings_R"]
+        "primary": ["triceps_L", "serratus_L"],
+        "secondary": ["obliques_R", "deltoid_R", "triceps_R"]
       }
     },
     {
       "t": 22.75,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00278, 0.03053, -0.80151],
       "dofs": {
@@ -8635,7 +8635,7 @@
     {
       "t": 22.916667,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00375, 0.03174, -0.8041],
       "dofs": {
@@ -8692,7 +8692,7 @@
     {
       "t": 23.083333,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00619, 0.03407, -0.81172],
       "dofs": {
@@ -8749,7 +8749,7 @@
     {
       "t": 23.25,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00734, 0.03751, -0.80954],
       "dofs": {
@@ -8806,7 +8806,7 @@
     {
       "t": 23.416667,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00711, 0.03953, -0.8089],
       "dofs": {
@@ -8863,7 +8863,7 @@
     {
       "t": 23.5,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00634, 0.04028, -0.81033],
       "dofs": {
@@ -8920,7 +8920,7 @@
     {
       "t": 23.583333,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00483, 0.04102, -0.81299],
       "dofs": {
@@ -8977,7 +8977,7 @@
     {
       "t": 23.666667,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00305, 0.04137, -0.81661],
       "dofs": {
@@ -9034,7 +9034,7 @@
     {
       "t": 23.75,
       "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "cue": "Bend your left arm.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00117, 0.04253, -0.8142],
       "dofs": {
@@ -9090,8 +9090,8 @@
     },
     {
       "t": 23.916667,
-      "label": "Return to elbow",
-      "cue": "Bend the left arm and lower onto the forearm. Keep the right wrist over the shoulder.",
+      "label": "Left forearm",
+      "cue": "Pause.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -9148,7 +9148,7 @@
     {
       "t": 24.25,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00059, 0.04222, -0.81249],
       "dofs": {
@@ -9205,7 +9205,7 @@
     {
       "t": 24.416667,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00097, 0.04232, -0.81272],
       "dofs": {
@@ -9262,7 +9262,7 @@
     {
       "t": 24.583333,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00196, 0.04259, -0.81343],
       "dofs": {
@@ -9319,7 +9319,7 @@
     {
       "t": 24.75,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00342, 0.04304, -0.81461],
       "dofs": {
@@ -9376,7 +9376,7 @@
     {
       "t": 24.916667,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00504, 0.04348, -0.8163],
       "dofs": {
@@ -9433,7 +9433,7 @@
     {
       "t": 25.083333,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00729, 0.04318, -0.81887],
       "dofs": {
@@ -9490,7 +9490,7 @@
     {
       "t": 25.25,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.00955, 0.04263, -0.82207],
       "dofs": {
@@ -9547,7 +9547,7 @@
     {
       "t": 25.416667,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01144, 0.04218, -0.82485],
       "dofs": {
@@ -9604,7 +9604,7 @@
     {
       "t": 25.583333,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01138, 0.04297, -0.82689],
       "dofs": {
@@ -9661,7 +9661,7 @@
     {
       "t": 25.75,
       "label": "Roll back",
-      "cue": "Roll the shoulders down in sequence and let the head settle last.",
+      "cue": "Roll back. Lower your head last.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01088, 0.04401, -0.82833],
       "dofs": {
