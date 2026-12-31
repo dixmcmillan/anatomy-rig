@@ -900,7 +900,20 @@ async function init(): Promise<void> {
 
   // Give the lesson the library's space, then put the library back.
   let libraryWasOpen = false;
-  const learn = mountLearn(viewer, guides.preview, open => {
+  function captureLessonView() {
+    const guideTools = document.getElementById("guide-tools")!;
+    const hadGuides = !guideTools.hidden;
+    const hadAnatomy = !document.getElementById("anatomy-tools")!.hidden ||
+      document.querySelector<HTMLButtonElement>("#open-shoulder")!.disabled;
+    const restore = viewer.captureCameraRestore();
+    return () => {
+      // Close tools opened for the lesson, but respect an explicit close of an earlier close-up.
+      if (!hadAnatomy) anatomy.hide();
+      if (!hadGuides) guides.hide();
+      if (!hadGuides || !guideTools.hidden) restore();
+    };
+  }
+  const learn = mountLearn(viewer, { preview: guides.preview, capture: captureLessonView }, open => {
     if (open) libraryWasOpen = !workspaceEl.classList.contains("library-collapsed");
     if (!libraryWasOpen) return;
     workspaceEl.classList.toggle("library-collapsed", open);

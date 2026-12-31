@@ -100,7 +100,11 @@ function list(items: Array<string | HTMLElement[]>) {
 }
 
 /** Step-by-step view: the goal, setup, one step at a time, then what to check. */
-export function mountLearn(viewer: MovementViewer, previewGuide: (landmark: string) => () => void, onToggle: (open: boolean) => void) {
+export function mountLearn(
+  viewer: MovementViewer,
+  camera: { preview: (landmark: string) => () => void; capture: () => () => void },
+  onToggle: (open: boolean) => void,
+) {
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const app = el("app");
   const opener = el<HTMLButtonElement>("btn-learn");
@@ -130,7 +134,7 @@ export function mountLearn(viewer: MovementViewer, previewGuide: (landmark: stri
   let viewPicked = false;
   let loadedView = viewer.getCameraView();
   let unsubscribe = () => {};
-  let original: { time: number; view: typeof loadedView; loop: ReturnType<MovementViewer["getLoopRange"]>; picked: boolean } | null = null;
+  let original: { time: number; restoreView: () => void; loop: ReturnType<MovementViewer["getLoopRange"]>; picked: boolean } | null = null;
   let hideGuide: (() => void) | undefined;
 
   const firstPage = () => {
@@ -265,7 +269,7 @@ export function mountLearn(viewer: MovementViewer, previewGuide: (landmark: stri
     key.hidden = true;
     guide.onclick = () => {
       if (hideGuide) return hideGuide();
-      const restore = previewGuide(landmark);
+      const restore = camera.preview(landmark);
       key.hidden = false;
       guide.textContent = "Hide guide";
       observation.scrollIntoView({ block: "nearest" });
@@ -350,7 +354,7 @@ export function mountLearn(viewer: MovementViewer, previewGuide: (landmark: stri
     wasPlaying = viewer.isPlaying();
     if (lessons.has(motion.id)) {
       original = {
-        time: viewer.getFrameState()!.time, view: viewer.getCameraView(),
+        time: viewer.getFrameState()!.time, restoreView: camera.capture(),
         loop: viewer.getLoopRange(), picked: viewPicked,
       };
     }
@@ -388,7 +392,7 @@ export function mountLearn(viewer: MovementViewer, previewGuide: (landmark: stri
       if (original) {
         viewer.seek(original.time);
         viewer.setLoopRange(original.loop);
-        viewer.restoreCameraView(original.view, true);
+        original.restoreView();
         viewPicked = original.picked;
       }
       if ((original || resume) && wasPlaying) viewer.play();

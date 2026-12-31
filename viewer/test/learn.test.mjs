@@ -69,6 +69,9 @@ test("guided replay stays in Pull and Escape restores the paused loop and camera
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.route("**/api/reviews", route => route.fulfill({ json: { comments: [], reviewed: [] } }));
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: url => { window.copied = url; } } });
+  });
   await page.goto(server.resolvedUrls.local[0] + "?motion=pull-up&t=1.4&view=front");
   await page.waitForFunction(() => document.querySelector("#scrubber").value === "1.4");
   const loop = page.locator("#btn-loop-phase");
@@ -95,4 +98,21 @@ test("guided replay stays in Pull and Escape restores the paused loop and camera
   assert.equal(await loop.getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator("#btn-play").textContent(), "Play");
   assert.ok(await page.locator("#open-guides").isVisible());
+
+  // A cutaway opened before Learn should still follow the moving shoulder on return.
+  await page.locator("#open-shoulder").click();
+  await page.locator("#close-anatomy").waitFor();
+  await page.locator("#btn-learn").click();
+  await page.locator("#learn-close").click();
+  async function targetAt(t) {
+    return page.evaluate(async time => {
+      const slider = document.querySelector("#scrubber");
+      slider.value = String(time);
+      slider.dispatchEvent(new Event("input", { bubbles: true }));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      document.querySelector("#btn-copy-link").click();
+      return new URL(window.copied).searchParams.get("view").split("_").slice(3);
+    }, t);
+  }
+  assert.notDeepEqual(await targetAt(0.15), await targetAt(2));
 });

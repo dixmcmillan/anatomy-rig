@@ -2658,6 +2658,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     };
   }
 
+  /** Restore a temporary view at the saved playhead, including a moving cutaway target. */
+  public captureCameraRestore(): () => void {
+    const view = this.getCameraView();
+    const motion = this.currentMotion;
+    const cutaway = this.cutaway;
+    const following = !!this.cutawayTarget;
+    return () => {
+      if (this.currentMotion !== motion || this.cutaway !== cutaway) return;
+      this.restoreCameraView(view, true);
+      if (following && cutaway) this.cutawayTarget = cutaway.center.clone();
+    };
+  }
+
   /** Refit a named view to the current viewport, or restore a manually framed shot. */
   public restoreCameraView(view: ReturnType<MovementViewer["getCameraView"]>, extendZoom = false): void {
     if (view.preset) {
