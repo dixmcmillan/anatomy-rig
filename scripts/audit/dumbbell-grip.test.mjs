@@ -31,9 +31,51 @@ function grip(skin, side) {
 }
 
 for (const id of [
-  "dumbbell-suitcase-march", "banded-farmer-side-steps",
-  "eccentric-dumbbell-radial-deviation", "eccentric-dumbbell-wrist-extension",
+  "alternating-loaded-hip-hinges",
+  "banded-farmer-side-steps",
+  "banded-single-leg-carry-hip-thrust",
+  "bench-fly-stretch-rotations",
+  "bench-passive-external-rotation",
+  "dumbbell-calf-raise",
+  "dumbbell-hammer-curl",
+  "dumbbell-lateral-raise",
+  "dumbbell-scaption-hold",
+  "dumbbell-split-squat-slow-lowering",
+  "dumbbell-stiff-leg-deadlift",
+  "dumbbell-suitcase-march",
+  "eccentric-dumbbell-radial-deviation",
+  "eccentric-dumbbell-wrist-extension",
   "eccentric-dumbbell-wrist-flexion",
+  "floor-half-angel-fly",
+  "floor-press-hover",
+  "floor-press-hover-abduction",
+  "hammer-curl-midpoint-hold",
+  "head-tilt-shoulder-roll",
+  "heel-supported-dumbbell-pullover",
+  "kickstand-dumbbell-hinge",
+  "knees-up-cross-crunch",
+  "lateral-kickstand-squat",
+  "offset-dead-bug-leg-reach",
+  "offset-dumbbell-front-squat",
+  "pelvic-roll-up-fly",
+  "prone-triceps-pulse-extension",
+  "quadruped-dumbbell-shoulder-extension",
+  "seated-dumbbell-triceps-extension",
+  "seated-loaded-hip-flexion",
+  "seated-upright-shoulder-rotation",
+  "side-step-squat",
+  "single-arm-dumbbell-row",
+  "single-arm-floor-fly",
+  "slow-dumbbell-triceps-kickback",
+  "split-stance-row-to-high-abduction",
+  "standing-half-angel-lift",
+  "suitcase-hip-hinge",
+  "sumo-wall-sit-hip-thrust",
+  "supported-single-leg-dumbbell-rdl",
+  "tall-kneeling-dumbbell-overhead-raise",
+  "wall-sit-hinge-fly",
+  "weighted-prone-shoulder-hover",
+  "wide-to-supinated-floor-press",
 ]) {
   test(id + " wraps each handle without crossing the collars or heads", async () => {
     const entry = motions.find(m => m.id === id);
@@ -41,7 +83,8 @@ for (const id of [
     const skin = skinReader(clip.mesh);
     const readWeights = freeWeightReader(entry, clip);
     const crosses = dumbbellIntersection(clip.mesh, skin);
-    const hands = id === "banded-farmer-side-steps" ? ["L", "R"] : ["R"];
+    const { attach } = entry.accessories.find(a => a.kind === "dumbbell");
+    const hands = attach === "both_hands" ? ["L", "R"] : [attach.slice(-1)];
     const checks = hands.map(side => grip(skin, side));
     for (const [t] of timeline(entry)) {
       clip.action.time = t;
@@ -50,6 +93,14 @@ for (const id of [
       skin.read();
       const weights = readWeights();
       assert.equal(weights.length, hands.length);
+      const bounds = weights.map(({ pieces }) => {
+        const box = new Box3();
+        for (const piece of pieces) box.expandByObject(piece, true);
+        return box;
+      });
+      for (const box of bounds) assert.ok(box.min.y > 0, "weight through floor at " + t);
+      if (bounds.length === 2)
+        assert.ok(!bounds[0].intersectsBox(bounds[1]), "weights meet at " + t);
       for (const [i, weight] of weights.entries()) {
         assert.deepEqual(weight.hands, [hands[i]]);
         const pieces = weight.pieces.map(convex);
