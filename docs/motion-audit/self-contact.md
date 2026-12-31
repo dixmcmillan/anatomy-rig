@@ -18,6 +18,16 @@ Open either sheet at full size. Rows follow the table below. Signed distances ar
 
 Both seated clips keep the hand pinned relative to the head. A new offset places the fingertips at the right temple. The shoulder, forearm and wrist angles now follow the head. The figure stays seated on the bench with both feet on the floor.
 
+## Hands and forearm resting on the body
+
+Three more clips held a hand or forearm inside the skin. Depth is the largest distance to the skin triangles at every half frame of the clip.
+
+| Movement | Before | After | Change |
+| --- | --- | --- | --- |
+| [Clamshell](hands-on-skin-clamshell.jpg) | The right forearm passes through the head (57 mm) and the wrist sits 9 mm inside it. | The head rests on the forearm, which lies on the floor. The hand is clear of the head. | The arm and neck angles of the [side-lying sciatic glide](../../motions/side-lying-sciatic-knee-glide.json). |
+| [Shin grab](hands-on-skin-shin-grab.jpg) | The left hand sinks 43 mm into the hip and thigh. | At most 4 mm, on the way in and through the turn. | `touch` pins with fitted arm and wrist angles. The hand approaches from further out. |
+| [Kickstand hinge](hands-on-skin-kickstand.jpg) | Both hands sink into the hips, 42 mm on the left and 44 mm on the right. | At most 2 mm, with palm and fingers on the skin through the hinge. | `touch` pins with separate offsets for standing and the bottom of the hinge. |
+
 ## Reproduce
 
 With [the audit prerequisites](../../scripts/audit/README.md#run), run from the repository root.

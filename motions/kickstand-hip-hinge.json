@@ -6,20 +6,6 @@
   "duration_s": 3.8,
   "loop": true,
   "ground_contact": "both_feet",
-  "self_pins": [
-    {
-      "effector": "hand_L",
-      "target": "hip_L",
-      "mode": "palm",
-      "offset_m": [0.0, 0.0, 0.0]
-    },
-    {
-      "effector": "hand_R",
-      "target": "hip_R",
-      "mode": "palm",
-      "offset_m": [0.0, 0.0, 0.0]
-    }
-  ],
   "category": "mobility",
   "equipment": ["bodyweight"],
   "focus": ["hip", "posterior_chain", "core"],
@@ -44,6 +30,20 @@
       "label": "Hinge",
       "cue": "Fold at your left hip.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "touch",
+          "offset_m": [-0.0048, 0.0239, 0.0445]
+        },
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0041, 0.0228, 0.0431]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 2,
         "hip_flexion_L": 4,
@@ -56,10 +56,22 @@
         "ankle_dorsiflexion_R": 18,
         "foot_roll_R": 48,
         "midfoot_arch_flexion_R": -5.7,
-        "shoulder_abduction_L": 24,
-        "elbow_flexion_L": 64,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64
+        "shoulder_flexion_L": -38.6,
+        "shoulder_abduction_L": 27.3,
+        "shoulder_external_rotation_L": -33,
+        "elbow_flexion_L": 94.4,
+        "forearm_pronation_L": -68.1,
+        "wrist_flexion_L": -44.9,
+        "wrist_radial_deviation_L": -22.8,
+        "hand_grip_L": -9.8,
+        "shoulder_flexion_R": -35.2,
+        "shoulder_abduction_R": 25.3,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 94.1,
+        "forearm_pronation_R": -75.3,
+        "wrist_flexion_R": -51.2,
+        "wrist_radial_deviation_R": -14.7,
+        "hand_grip_R": -10
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],
@@ -71,6 +83,20 @@
       "label": "Pause",
       "cue": "Pause here.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "touch",
+          "offset_m": [-0.0055, 0.0286, 0.0509]
+        },
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.005, 0.0279, 0.0459]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 56,
         "lumbar_flexion": 0,
@@ -86,10 +112,22 @@
         "ankle_dorsiflexion_R": 22,
         "foot_roll_R": 48,
         "midfoot_arch_flexion_R": -5.7,
-        "shoulder_abduction_L": 24,
-        "elbow_flexion_L": 64,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64
+        "shoulder_flexion_L": -38.6,
+        "shoulder_abduction_L": 27.3,
+        "shoulder_external_rotation_L": -33,
+        "elbow_flexion_L": 94.4,
+        "forearm_pronation_L": -68.1,
+        "wrist_flexion_L": -42.2,
+        "wrist_radial_deviation_L": -22.8,
+        "hand_grip_L": -7.6,
+        "shoulder_flexion_R": -35.2,
+        "shoulder_abduction_R": 25.3,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 94.1,
+        "forearm_pronation_R": -75.3,
+        "wrist_flexion_R": -47.8,
+        "wrist_radial_deviation_R": -14.7,
+        "hand_grip_R": -7.5
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],
@@ -101,6 +139,20 @@
       "label": "Stand",
       "cue": "Straighten your left hip to stand.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "touch",
+          "offset_m": [-0.0055, 0.0286, 0.0509]
+        },
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.005, 0.0279, 0.0459]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 56,
         "lumbar_flexion": 0,
@@ -116,10 +168,22 @@
         "ankle_dorsiflexion_R": 22,
         "foot_roll_R": 48,
         "midfoot_arch_flexion_R": -5.7,
-        "shoulder_abduction_L": 24,
-        "elbow_flexion_L": 64,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64
+        "shoulder_flexion_L": -38.6,
+        "shoulder_abduction_L": 27.3,
+        "shoulder_external_rotation_L": -33,
+        "elbow_flexion_L": 94.4,
+        "forearm_pronation_L": -68.1,
+        "wrist_flexion_L": -42.2,
+        "wrist_radial_deviation_L": -22.8,
+        "hand_grip_L": -7.6,
+        "shoulder_flexion_R": -35.2,
+        "shoulder_abduction_R": 25.3,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 94.1,
+        "forearm_pronation_R": -75.3,
+        "wrist_flexion_R": -47.8,
+        "wrist_radial_deviation_R": -14.7,
+        "hand_grip_R": -7.5
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L"],
@@ -131,6 +195,20 @@
       "label": "Hinge",
       "cue": "Fold at your left hip.",
       "easing": "ease_out",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "touch",
+          "offset_m": [-0.0048, 0.0239, 0.0445]
+        },
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0041, 0.0228, 0.0431]
+        }
+      ],
       "dofs": {
         "pelvis_anterior_tilt": 2,
         "hip_flexion_L": 4,
@@ -143,10 +221,22 @@
         "ankle_dorsiflexion_R": 18,
         "foot_roll_R": 48,
         "midfoot_arch_flexion_R": -5.7,
-        "shoulder_abduction_L": 24,
-        "elbow_flexion_L": 64,
-        "shoulder_abduction_R": 24,
-        "elbow_flexion_R": 64
+        "shoulder_flexion_L": -38.6,
+        "shoulder_abduction_L": 27.3,
+        "shoulder_external_rotation_L": -33,
+        "elbow_flexion_L": 94.4,
+        "forearm_pronation_L": -68.1,
+        "wrist_flexion_L": -44.9,
+        "wrist_radial_deviation_L": -22.8,
+        "hand_grip_L": -9.8,
+        "shoulder_flexion_R": -35.2,
+        "shoulder_abduction_R": 25.3,
+        "shoulder_external_rotation_R": -41.5,
+        "elbow_flexion_R": 94.1,
+        "forearm_pronation_R": -75.3,
+        "wrist_flexion_R": -51.2,
+        "wrist_radial_deviation_R": -14.7,
+        "hand_grip_R": -10
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L"],

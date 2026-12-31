@@ -32,7 +32,7 @@ test("movement options distinguish supported builds, teaching text and the share
   const whole = id => options(id).filter(option => ["fuller", "female", "soft_torso"].includes(option));
   assert.deepEqual(whole("glute-bridge"), ["fuller", "female", "soft_torso"]);
   assert.deepEqual(whole("barbell-back-squat"), ["soft_torso"]);
-  assert.deepEqual(whole("side-lying-clamshell"), ["fuller"]);
+  assert.deepEqual(whole("side-lying-clamshell"), ["fuller", "female", "soft_torso"]);
   assert.deepEqual(whole("hip-thrust"), []);
   assert.deepEqual(options("a-skip"), ["anatomy"]);
   assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car", "hip-led-squat"]);
