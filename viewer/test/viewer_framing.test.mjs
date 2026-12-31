@@ -2172,7 +2172,7 @@ test("figure builds preserve contact geometry and restore the exact neutral mesh
     const initial = position.clone(), normals = normal.clone(), mask = uv.clone();
     const triplet = (a, i) => new THREE.Vector3().fromBufferAttribute(a, i);
     const builds = id === "kettlebell-goblet-squat" ? ["original", "waist"] : ["original", "waist", "legs"];
-    assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "wide_hip", ...builds.slice(1)]);
+    assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "female", ...builds.slice(1)]);
     assert.equal(viewer.getFigureBuild(), "original");
     const landmark = motionGuideFor(id).alternatives?.[0].moving ?? motionGuideFor(id).moving;
     viewer.setMotionGuides({ path: true, steady: true, start: true, landmark });
@@ -2217,7 +2217,7 @@ test("whole-body builds reshape the figure around the original hands, feet and j
   const settled = async version => {
     for (let i = 0; i < 200 && position.version === version; i++) await new Promise(resolve => setTimeout(resolve, 5));
   };
-  for (const [build, least, most] of [["fuller", 0.015, 0.022], ["wide_hip", 0.035, 0.05]]) {
+  for (const [build, least, most] of [["fuller", 0.015, 0.022], ["female", 0.035, 0.05]]) {
     const version = position.version;
     assert.ok(viewer.setFigureBuild(build));
     assert.equal(viewer.getFigureBuild(), build);
@@ -2259,7 +2259,7 @@ test("whole-body builds reshape the figure around the original hands, feet and j
   assert.deepEqual(normal.array, normals.array);
   // A figure with another vertex layout keeps its own surface.
   uv.setX(0, uv.getX(0) + 0.25);
-  assert.ok(viewer.setFigureBuild("wide_hip"));
+  assert.ok(viewer.setFigureBuild("female"));
   await new Promise(resolve => setTimeout(resolve, 50));
   assert.equal(viewer.getFigureBuild(), "original");
   assert.deepEqual(position.array, initial.array);

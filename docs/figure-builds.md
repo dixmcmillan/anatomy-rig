@@ -1,10 +1,10 @@
 # Figure builds
 
-Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switch **Figure build** between **Original**, **Fuller figure**, **Wider hips**, **Fuller waist** and **Fuller legs**. The camera and playhead stay put. Try a side view with **Start pose** on, then switch to a front view. The starting figure follows the build too.
+Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switch **Figure build** between **Original**, **Fuller figure**, **Female frame**, **Fuller waist** and **Fuller legs**. The camera and playhead stay put. Try a side view with **Start pose** on, then switch to a front view. The starting figure follows the build too.
 
-**Fuller figure** and **Wider hips** change the whole body. **Fuller waist** and **Fuller legs** change one section.
+**Fuller figure** and **Female frame** change the whole body. **Fuller waist** and **Fuller legs** change one section.
 
-| Compiled demonstrations | Fuller figure | Wider hips | Waist | Legs | What to compare |
+| Compiled demonstrations | Fuller figure | Female frame | Waist | Legs | What to compare |
 | --- | --- | --- | --- | --- | --- |
 | Bodyweight Squat, Hip-led Squat | Yes | Yes | Yes | Yes | Trunk, thighs and calves in the descent and rise |
 | Kettlebell Goblet Squat (Banded) | Yes | Yes | Yes | No | Bell grip and thigh loop. The band fits the original thighs, which Fuller legs widen |
@@ -23,11 +23,11 @@ Every build keeps the original skeleton, skin weights, shape corrections and UV 
 Each whole-body build comes from the same CC0 MPFB source as the original figure. A [recipe](../rig/builds) lists the source targets, and the [preparation script](../scripts/prepare_figure_builds.mjs) rigs it beside a freshly prepared neutral figure. The build is the difference between the two at each vertex, added to the original surface. Target names identify source geometry only.
 
 - **Fuller figure** mixes the source's heavier and more muscular targets: average muscle at maximum weight (0.55), maximum muscle at maximum weight (0.25) and average muscle at average weight (0.20). The surface moves up to 19 mm.
-- **Wider hips** swaps each `-male-` target in the original recipe for its `-female-` counterpart at the same weights and adds the smallest chest target (`mincup`, `maxfirmness`). Shoulders and waist are narrower and the hips wider. The surface moves up to 44 mm.
+- **Female frame** swaps each `-male-` target in the original recipe for its `-female-` counterpart at the same weights and adds the smallest chest target (`mincup`, `maxfirmness`). Shoulders and waist are narrower and the hips wider. The surface moves up to 44 mm.
 
 Two steps keep a build on the shared skeleton.
 
-1. **Fit to the joints.** A source shape can also move where its knees, elbows and shoulders sit. Left alone, Wider hips put the knee surface 45 mm from the knee joint. The script measures how far the surface around each joint drifted and removes that along the limb and trunk. It also holds each level of a limb at its own height. Hip and shoulder width stay with the shape. After fitting, the surface sits within 2 mm of every joint.
+1. **Fit to the joints.** A source shape can also move where its knees, elbows and shoulders sit. Left alone, Female frame had the knee surface 45 mm from the knee joint. The script measures how far the surface around each joint drifted and removes that along the limb and trunk. It also holds each level of a limb at its own height. Hip and shoulder width stay with the shape. After fitting, the surface sits within 2 mm of every joint.
 2. **Keep the hands and feet.** Vertices on the hand, finger, foot and toe bones do not move. The change eases in over 80 mm of forearm and shin. Grips, fingertips, palms and soles are therefore identical to Original at every instant.
 
 The viewer loads a whole-body build the first time it is chosen, about 140 KB each. It refuses a build whose vertex count or UV layout differs from the loaded figure.
@@ -43,25 +43,25 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | Movement | Build | Under floor, mm | Into equipment, mm | Nearest hand to body, mm | Result |
 | --- | --- | --- | --- | --- | --- |
 | `bodyweight-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 89.3 to 77.0 | Pass |
-| `bodyweight-squat` | Wider hips | 0.0 to 0.0 | 0.0 | 89.3 to 88.5 | Pass |
+| `bodyweight-squat` | Female frame | 0.0 to 0.0 | 0.0 | 89.3 to 88.5 | Pass |
 | `hip-led-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 89.3 to 77.0 | Pass |
-| `hip-led-squat` | Wider hips | 0.0 to 0.0 | 0.0 | 89.3 to 88.5 | Pass |
+| `hip-led-squat` | Female frame | 0.0 to 0.0 | 0.0 | 89.3 to 88.5 | Pass |
 | `kettlebell-goblet-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 171.7 to 163.6 | Pass |
-| `kettlebell-goblet-squat` | Wider hips | 0.0 to 0.0 | 0.0 | 171.7 to 182.2 | Pass |
+| `kettlebell-goblet-squat` | Female frame | 0.0 to 0.0 | 0.0 | 171.7 to 182.2 | Pass |
 | `overhead-press` | Fuller figure | 0.0 to 0.0 | 0.0 | 150.2 to 144.5 | Pass |
-| `overhead-press` | Wider hips | 0.0 to 0.0 | 0.0 | 150.2 to 167.4 | Pass |
+| `overhead-press` | Female frame | 0.0 to 0.0 | 0.0 | 150.2 to 167.4 | Pass |
 | `wall-slide` | Fuller figure | 0.0 to 0.0 | 0.0 | 248.9 to 241.4 | Pass |
-| `wall-slide` | Wider hips | 0.0 to 0.0 | 0.0 | 248.9 to 261.8 | Pass |
+| `wall-slide` | Female frame | 0.0 to 0.0 | 0.0 | 248.9 to 261.8 | Pass |
 | `shoulder-car` | Fuller figure | 0.0 to 0.0 | 0.0 | 41.6 to 33.6 | Pass |
-| `shoulder-car` | Wider hips | 0.0 to 0.0 | 0.0 | 41.6 to 18.8 | Pass |
+| `shoulder-car` | Female frame | 0.0 to 0.0 | 0.0 | 41.6 to 18.8 | Pass |
 | `straight-knee-heel-drop-off-a-step` | Fuller figure | 0.0 to 0.0 | 0.0 | 232.9 to 223.7 | Pass |
-| `straight-knee-heel-drop-off-a-step` | Wider hips | 0.0 to 0.0 | 0.0 | 232.9 to 218.6 | Pass |
+| `straight-knee-heel-drop-off-a-step` | Female frame | 0.0 to 0.0 | 0.0 | 232.9 to 218.6 | Pass |
 | `bent-knee-heel-drop-off-a-step` | Fuller figure | 0.0 to 0.0 | 0.0 | 231.0 to 219.3 | Pass |
-| `bent-knee-heel-drop-off-a-step` | Wider hips | 0.0 to 0.0 | 0.0 | 231.0 to 219.6 | Pass |
+| `bent-knee-heel-drop-off-a-step` | Female frame | 0.0 to 0.0 | 0.0 | 231.0 to 219.6 | Pass |
 | `standing-overhead-shelf-reach` | Fuller figure | 0.0 to 0.0 | 0.0 | 153.8 to 142.7 | Pass |
-| `standing-overhead-shelf-reach` | Wider hips | 0.0 to 0.0 | 0.0 | 153.8 to 141.5 | Pass |
+| `standing-overhead-shelf-reach` | Female frame | 0.0 to 0.0 | 0.0 | 153.8 to 141.5 | Pass |
 | `bench-supported-kettlebell-row` | Fuller figure | 0.0 to 0.0 | 0.0 | 123.2 to 108.2 | Pass |
-| `bench-supported-kettlebell-row` | Wider hips | 0.0 to 0.0 | 0.0 | 123.2 to 131.6 | Pass |
+| `bench-supported-kettlebell-row` | Female frame | 0.0 to 0.0 | 0.0 | 123.2 to 131.6 | Pass |
 
 Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. No hand entered the body in any row.
 
@@ -70,7 +70,7 @@ Checked and not offered:
 | Movement | Build | Finding |
 | --- | --- | --- |
 | `floor-get-up` | Fuller figure | 7.8 mm under the floor where Original rests on it |
-| `floor-get-up` | Wider hips | 15.4 mm under the floor |
+| `floor-get-up` | Female frame | 15.4 mm under the floor |
 
 ## Still needs work
 

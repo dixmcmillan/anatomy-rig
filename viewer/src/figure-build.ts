@@ -1,13 +1,13 @@
 import { BufferAttribute, SkinnedMesh, Vector3 } from "three";
 import checked from "./figure-builds/motions.json";
 
-export type FigureBuild = "original" | "waist" | "legs" | "fuller" | "wide_hip";
+export type FigureBuild = "original" | "waist" | "legs" | "fuller" | "female";
 
 // Whole-body shapes prepared from the same CC0 source as the original figure.
 // See scripts/prepare_figure_builds.mjs. Each loads on first use.
 const wholeBody = {
   fuller: () => import("./figure-builds/fuller.json"),
-  wide_hip: () => import("./figure-builds/wide_hip.json"),
+  female: () => import("./figure-builds/female.json"),
 } satisfies Partial<Record<FigureBuild, unknown>>;
 type WholeBody = keyof typeof wholeBody;
 type Offsets = { position: Float32Array; normal: Float32Array };
