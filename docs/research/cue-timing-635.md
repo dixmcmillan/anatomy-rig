@@ -131,6 +131,8 @@ The two twists and the dip still have late instructions. Moving the old words ea
 
 ### Other squat family warnings
 
+**Follow-up** · [All 11 checked in playback and corrected](cue-timing.md#addendum-638-motions). The text below describes the earlier build.
+
 The other 11 clips have the same phases the original readers rated fine. Nine have both long cues and text lost at the loop boundary. These are `forward-step-down`, `hand-supported-mini-squat`, `lateral-step-down`, `lateral-step-up`, `mid-range-squat-isometric`, `reverse-step-up`, `single-leg-mini-squat`, `slow-eccentric-squat` and `wall-squat`. Only reading time triggered warnings for `front-foot-elevated-deep-split-squat` and `spanish-squat`. Verify these in playback before rewriting.
 
 ## Remaining work by family

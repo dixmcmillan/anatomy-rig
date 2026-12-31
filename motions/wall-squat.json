@@ -54,6 +54,14 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your back against the wall and both feet in front of it. Keep a slight bend in both knees.",
+    "watch_for": [
+      "Both heels stay on the floor.",
+      "Your knees keep a slight bend at the top."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
@@ -228,7 +236,7 @@
     {
       "t": 3.25,
       "label": "Hold",
-      "cue": "Pause with the knees bent and the back against the wall.",
+      "cue": "Keep your back on the wall.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -1,
@@ -431,8 +439,8 @@
     },
     {
       "t": 7.375,
-      "label": "Reset",
-      "cue": "Keep a slight bend in both knees.",
+      "label": "Slide",
+      "cue": "Slide the back down the wall with both heels on the floor.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -1,

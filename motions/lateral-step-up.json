@@ -58,11 +58,18 @@
       "gluteus_medius_L"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Place your left foot on the step with your right foot beside it on the floor.",
+    "watch_for": [
+      "You push through your left leg to stand."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Step up",
-      "cue": "Push through the left leg and lift the right knee.",
+      "cue": "Stand up and lift your right knee.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -5,
@@ -123,8 +130,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Place the left foot on the step with the right beside it.",
+      "label": "Step up",
+      "cue": "Stand up and lift your right knee.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": -5,
