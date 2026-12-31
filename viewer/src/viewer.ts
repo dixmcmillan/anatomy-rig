@@ -2744,7 +2744,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     // Frame callbacks run before the renderer updates the camera matrices.
     this.camera.updateMatrixWorld();
     point.project(this.camera);
-    if (Math.abs(point.z) > 1) return null;
+    if (!Number.isFinite(point.x) || !Number.isFinite(point.y) || !(Math.abs(point.z) <= 1)) return null;
     return { x: (1 + point.x) / 2, y: (1 - point.y) / 2 };
   }
 

@@ -3655,7 +3655,6 @@ body.resizing-sidebar {
 
 #bookmark-overlay { position: absolute; inset: 0; pointer-events: none; }
 #bookmark-overlay svg { fill: #5df5ed; stroke: #102437; stroke-width: 2; }
-#bookmark-overlay line { stroke: #5df5ed; stroke-width: 3; filter: drop-shadow(0 1px 1px #102437); }
 #bookmark-overlay button {
   position: absolute;
   bottom: 12px;

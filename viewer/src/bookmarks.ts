@@ -4,7 +4,7 @@ import type { MovementViewer } from "./viewer";
 
 type Pose = { time: number; view: CameraView };
 type Bookmark = Pose & { note: string; annotation?: string };
-type Original = Pose & { playing: boolean; loop: ReturnType<MovementViewer["getLoopRange"]> };
+type Original = Pose & { bookmark?: Bookmark; playing: boolean; loop: ReturnType<MovementViewer["getLoopRange"]> };
 
 type Landmark = Parameters<MovementViewer["projectPullLandmark"]>[0];
 const marks = new Map<string, { label: string; from: Landmark; to?: Landmark }>([
@@ -43,15 +43,18 @@ function mountMark(viewer: MovementViewer, button: HTMLButtonElement) {
   const [start, end] = svg.querySelectorAll("circle");
   let stop: (() => void) | undefined;
 
-  function show(id?: string) {
+  let current: Bookmark | undefined;
+  function show(item?: Bookmark) {
+    current = item;
     stop?.();
     stop = undefined;
-    const mark = marks.get(id ?? "");
+    const mark = marks.get(item?.annotation ?? "");
     overlay.hidden = !mark;
     if (!mark) return;
     overlay.querySelector("span")!.textContent = " " + mark.label;
     line.style.display = end.style.display = mark.to ? "" : "none";
     stop = viewer.onFrame(() => {
+      if (!overlay.offsetParent) return;
       const a = viewer.projectPullLandmark(mark.from);
       const b = mark.to && viewer.projectPullLandmark(mark.to);
       svg.style.visibility = !a || (mark.to && !b) ? "hidden" : "visible";
@@ -76,7 +79,7 @@ function mountMark(viewer: MovementViewer, button: HTMLButtonElement) {
     show();
     button.focus();
   };
-  return show;
+  return { show, get current() { return current; } };
 }
 
 function sameCamera(a: CameraView, b: CameraView) {
@@ -104,7 +107,9 @@ export function mountBookmarks(
   const note = dialog.querySelector<HTMLInputElement>("#bookmark-note")!;
   const mark = dialog.querySelector<HTMLSelectElement>("#bookmark-mark")!;
   for (const [id, { label }] of marks) mark.add(new Option(label, id));
-  const showMark = mountMark(viewer, button);
+  const overlay = mountMark(viewer, button);
+  // Keep object identity across opens, even for duplicate poses in the v1 list.
+  let snapshot: { raw: string | null; items: Bookmark[] } | undefined;
   const save = dialog.querySelector<HTMLButtonElement>("#save-bookmark")!;
   const actions = dialog.querySelector<HTMLElement>("#bookmark-actions")!;
   const list = dialog.querySelector("ul")!;
@@ -144,20 +149,23 @@ export function mountBookmarks(
       actions.hidden = !item;
     }
 
-    function write(next: Bookmark[], message: string, annotation?: string) {
+    function write(next: Bookmark[], message: string, saved?: Bookmark) {
       try {
         if (localStorage.getItem(key) !== raw) {
           status.textContent = "Bookmarks changed in another tab. Reopen to refresh.";
           return;
         }
         const all = next.concat(unavailable);
-        if (all.length) localStorage.setItem(key, JSON.stringify(all));
-        else localStorage.removeItem(key);
+        const data = all.length ? JSON.stringify(all) : null;
+        if (data === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, data);
+        snapshot = { raw: data, items: all };
       } catch {
         status.textContent = "Could not save changes. Check browser storage and try again.";
         return;
       }
-      showMark(annotation);
+      if (editing && visit?.original.bookmark === editing) visit.original.bookmark = saved;
+      if (!editing || overlay.current === editing) overlay.show(saved);
       dialog.close();
       toast(message);
     }
@@ -165,8 +173,8 @@ export function mountBookmarks(
     form.onsubmit = event => {
       event.preventDefault();
       const saved = { ...(editing ?? current), note: note.value.trim(), annotation: mark.value || undefined };
-      if (editing) write(items.map(b => b === editing ? saved : b), "Bookmark updated");
-      else write([saved, ...items], "Pose saved", saved.annotation);
+      if (editing) write(items.map(b => b === editing ? saved : b), "Bookmark updated", saved);
+      else write([saved, ...items], "Pose saved", saved);
     };
     document.getElementById("cancel-bookmark-edit")!.onclick = () => { edit(); note.focus(); };
     document.getElementById("remove-bookmark")!.onclick = () => write(items.filter(b => b !== editing), "Bookmark removed");
@@ -175,8 +183,8 @@ export function mountBookmarks(
     back.onclick = () => {
       if (!visit) return;
       const { original } = visit;
-      showMark();
       restorePose(viewer, original);
+      overlay.show(original.bookmark);
       viewer.setLoopRange(original.loop);
       resume = original.playing;
       visit = null;
@@ -191,7 +199,13 @@ export function mountBookmarks(
     try {
       raw = localStorage.getItem(key);
       // A later revision can shorten a clip. Keep its out-of-range notes intact.
-      const saved = readBookmarks(raw, Number.MAX_VALUE);
+      if (!snapshot || snapshot.raw !== raw) {
+        // Another tab may have removed or reordered the saved poses.
+        overlay.show();
+        if (visit) visit.original.bookmark = undefined;
+        snapshot = { raw, items: readBookmarks(raw, Number.MAX_VALUE) };
+      }
+      const saved = snapshot.items;
       items = saved.filter(b => b.time <= motion.duration_s);
       unavailable = saved.filter(b => b.time > motion.duration_s);
       if (unavailable.length) status.textContent = "Some saved poses are past the end of this clip and are hidden.";
@@ -220,10 +234,10 @@ export function mountBookmarks(
         const loop = viewer.getLoopRange();
         const original = visit && !resume && !loop && current.time === visit.last.time &&
           sameCamera(current.view, visit.last.view)
-          ? visit.original : { ...current, playing: resume, loop };
+          ? visit.original : { ...current, playing: resume, loop, bookmark: overlay.current };
         resume = false;
         restorePose(viewer, item);
-        showMark(item.annotation);
+        overlay.show(item);
         visit = { original, last: item };
         dialog.close();
         toast("Pose restored. Open Bookmarks to return to the original view.");
@@ -249,7 +263,8 @@ export function mountBookmarks(
   return {
     button,
     loaded(motion: MotionEntry) {
-      showMark();
+      overlay.show();
+      snapshot = undefined;
       visit = null;
       button.hidden = motion.id !== "pull-up" && motion.id !== "scapular-pull-up";
     },

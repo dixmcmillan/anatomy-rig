@@ -123,4 +123,19 @@ test("a local bookmark survives reload without becoming a review or part of a co
   await open.click();
   await page.locator("#return-to-pose").click();
   assert.equal(await page.locator("#scrubber").inputValue(), "2.2");
+  assert.ok(await line.isVisible(), "return restores the original mark");
+
+  const edit = async (index, mark) => {
+    await open.click();
+    await page.getByRole("button", { name: /Edit bookmark/ }).nth(index).click();
+    await page.locator("#bookmark-mark").selectOption(mark);
+    await page.locator("#save-bookmark").click();
+  };
+  await edit(0, "hand");
+  assert.ok(await line.isVisible(), "editing another pose leaves the active mark alone");
+  await edit(1, "elbow");
+  assert.equal(await overlay.locator("circle:visible").count(), 1);
+  assert.ok(await line.isHidden());
+  await edit(1, "");
+  assert.ok(await overlay.isHidden());
 });
