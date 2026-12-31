@@ -114,5 +114,8 @@ test("guided replay stays in Pull and Escape restores the paused loop and camera
       return new URL(window.copied).searchParams.get("view").split("_").slice(3);
     }, t);
   }
-  assert.notDeepEqual(await targetAt(0.15), await targetAt(2));
+  const hang = await targetAt(0.15);
+  const hold = await targetAt(2);
+  assert.ok(Number(hold[1]) > Number(hang[1]) + 0.3, "camera follows the shoulder above standing height");
+  assert.deepEqual(await targetAt(0.15), hang, "no drift after seeking back");
 });

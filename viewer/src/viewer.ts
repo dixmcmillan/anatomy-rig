@@ -3773,8 +3773,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     this.controls.update();
-    // A fitted wrist-to-anchor view can be centred above standing height.
-    const overhead = this.guides || this.currentMotion?.tags?.includes("wrist-cuff");
+    // The tracked shoulder rises above standing height during the pull-up hold.
+    const overhead = this.guides || this.currentMotion?.tags?.includes("wrist-cuff") ||
+      (this.cutawayTarget && this.currentMotion?.id === "pull-up");
     const clampedTargetY = THREE.MathUtils.clamp(this.controls.target.y, 0.05, overhead ? 2.5 : 1.75);
     if (clampedTargetY !== this.controls.target.y) {
       this.camera.position.y += clampedTargetY - this.controls.target.y;
