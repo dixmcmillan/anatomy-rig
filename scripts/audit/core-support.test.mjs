@@ -75,14 +75,29 @@ async function sample(id, check) {
 }
 
 test("Roman chair supports the lower thigh and restrains the upper shin", async () => {
-  let thigh, shin;
-  await sample("incline-roman-chair-side-bend", ({ apparatus, points, g, down, at }) => {
+  let thigh, shin, shins;
+  await sample("incline-roman-chair-side-bend", ({ apparatus, points, g, down, at, t, viewer }) => {
     thigh ??= points(/^thigh_twist_R$/);
     shin ??= points(/^shin_L$/);
+    shins ??= points(/^shin_[LR]$/);
+    const posts = apparatus.bar.slice(3);
+    if (!t) {
+      assert.deepEqual(viewer.getProps().map(p => p.label), ["Chair frame", "Thigh pad", "Leg restraint"]);
+      assert.equal(posts.length, 2);
+      // Each post centre at rail height must sit inside a longitudinal tube.
+      for (const post of posts) {
+        const joint = post.bounds.getCenter(new Vector3()).setY(0.02);
+        assert.ok(apparatus.bench.some(piece => piece.distance([joint]) < 0), "detached post");
+      }
+      const upright = apparatus.bench.at(-1).bounds;
+      const mount = upright.getCenter(new Vector3()).setY(upright.max.y);
+      assert.ok(apparatus.thigh_pad[0].distance([mount]) < 0, "detached pad backing");
+    }
+    for (const post of posts) assert.ok(post.distance(shins) > 0.12, "shin near post " + at);
     down("foot_R");
     assert.ok(apparatus.thigh_pad?.[1].distance(thigh, true) < 0.002, "inclined deck " + at);
-    // Only the transverse bar and sleeves count, never the posts or feet.
-    assert.ok(apparatus.bar.slice(0, 3).some(s => s.distance(shin) < 0.003), "restraint " + at);
+    // Only the padded sleeves count, never the axle or posts.
+    assert.ok(apparatus.bar.slice(1, 3).some(s => s.distance(shin) < 0.003), "restraint " + at);
     assert.equal(insideCount(g.hand_L, g.hand_R) + insideCount(g.hand_R, g.hand_L), 0, at);
   });
 });
