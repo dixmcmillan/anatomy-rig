@@ -166,7 +166,9 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 ### Sensitivity to the armpit exclusion
 
-With `--distal-trunk`, the scanner also tests upper-arm vertices assigned to the twist bone against the trunk. The following **40** clips have a new maximum above 10 mm on that pair. Nine already appear in the main table, so the wider screen flags **57 distinct clips**. The ranks here are separate. This pass only reports an upper-arm contact if it exceeds the main peak for that clip.
+**The flag has changed since this survey.** `--distal-trunk` now tests the upper arm against the trunk only past 60% of the way from shoulder to elbow. Mid-arm skin more than 30 mm deep is listed separately under `look`. That leaves 13 clips over 10 mm. The [triage](arm-trunk-triage.md#scan-change) has the list and the reasons. The table below used the earlier rule, which `scan()` still applies with `midArm: true`.
+
+In the survey, `--distal-trunk` tested all upper-arm vertices assigned to the twist bone against the trunk. The following **40** clips have a new maximum above 10 mm on that pair. Nine already appear in the main table, so the wider screen flags **57 distinct clips**. The ranks here are separate. This pass only reports an upper-arm contact if it exceeds the main peak for that clip.
 
 Treat these as lower-confidence measurements. The twist region starts near mid-arm and can still include the axillary fold. In renders of the five highest rows, the bench brace drives the arm into the side well toward the elbow. The other four peaks sit near the armpit and are ambiguous. The clamshell shows the same fold on the **left** as the side-supported hip exercise. This explains why seven of the 15 controls gain 40 to 44 mm peaks in this pass even though the repaired right-side head supports stay clear. Review arm position and skin deformation together before changing those poses. The side-lying rows describe the clips at the time of the survey. In the current [side-lying setup](side-lying-floor.md) only the shoulder clock still exceeds 12 mm.
 
@@ -232,7 +234,7 @@ The [tests](../../scripts/audit/self-contact.test.mjs) run the scanner on all si
 
 ## Arms clear of the trunk
 
-Nine clips from the survey where a bent arm pressed into the trunk, or the upper arm into the lead leg. Depth is the scanner's largest reading at **every half frame** of the baked clip, with `--distal-trunk` so the upper arm below the armpit counts too. Phases, cues and timing are unchanged.
+Nine clips from the survey where a bent arm pressed into the trunk, or the upper arm into the lead leg. Depth is the scanner's largest reading at **every half frame** of the baked clip, with `distalTrunk` and `midArm` set so the upper arm from mid-arm down counts too. Phases, cues and timing are unchanged.
 
 [![The pose after the fix in each of the nine movements](arms-off-trunk.jpg)](arms-off-trunk.jpg)
 

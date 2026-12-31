@@ -23,6 +23,15 @@ With matching exports and viewer library already built, run `node --test scripts
 
 After this check, run `node scripts/audit/support-intent.mjs` to compare a subset of explicit support instructions with the baked skin. Optional motion IDs narrow the run. It replaces `dist/audit/support-intent.json` with per-side intervals, skipped claims, samples, peaks and travel. Rows marked `review` use manually chosen windows for the [first seven repairs](../../docs/research/support-intent.md) and the [two follow-ups](../../docs/research/support-follow-up.md). Other rows are text matches. Inspect the wording and adjacent phases before acting on either. Recreate the playback sheets with `node scripts/audit/evidence.mjs --triage support-intent support-checks`.
 
+Run `node scripts/audit/arm-depth.mjs` to list how deep each clip's hands and arms sit inside the rest of the body. It prints one JSON line per clip with the deepest contact, and exact IDs narrow the run. Review anything over 10 mm.
+
+- By default it leaves out the upper arm against the trunk, because every arm folds into the chest at the armpit.
+- `--distal-trunk` adds the upper arm past 60% of the way from shoulder to elbow, measured in the rest pose.
+- With that flag, a line gains a `look` field when the skipped mid-arm skin is more than 30 mm inside the trunk. It can be an ordinary fold, so look at the pose before changing it. Between 10 and 30 mm it prints nothing.
+- In a test for a pose that should clear the whole arm, call `scan(entry, { distalTrunk: true, midArm: true })` to count the mid-arm skin in the peak.
+
+The [survey](../../docs/motion-audit/self-contact.md#library-survey-of-arm-and-hand-penetration) and [triage](../../docs/motion-audit/arm-trunk-triage.md) hold reviewed results.
+
 On a memory-limited machine, a slower equivalent in a clean checkout is `make validate build-rig`, then for each input invoke the compiler with `--only` so Blender exits between clips. Keep existing exports out of the output directory when doing this.
 
 ```sh

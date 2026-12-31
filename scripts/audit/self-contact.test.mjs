@@ -244,7 +244,8 @@ for (const id of [
 });
 
 // These arms rest or swing beside the trunk, so include the upper arm below
-// the armpit as well.
+// the armpit as well. Count the mid-arm too: without it the swing could sink
+// 29 mm there before failing.
 for (const id of [
   "suspension-single-arm-lat-pull",
   "one-arm-kettlebell-swing",
@@ -257,7 +258,7 @@ for (const id of [
   "worlds-greatest-stretch",
 ]) test(id + " keeps both arms out of the trunk and legs", async () => {
   const entry = entries.find(m => m.id === id);
-  const { source, target, mm, t } = await scan(entry, { distalTrunk: true, times: timeline(entry).map(([t]) => t) });
+  const { source, target, mm, t } = await scan(entry, { distalTrunk: true, midArm: true, times: timeline(entry).map(([t]) => t) });
   assert.ok(mm < 5, `${source} ${mm} mm inside ${target} at ${t} s`);
 });
 

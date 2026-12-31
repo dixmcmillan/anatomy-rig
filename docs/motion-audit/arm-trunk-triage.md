@@ -109,11 +109,24 @@ At 65% of the upper arm, at most 3% of its cross-section is inside the trunk in 
 
 Some show a small, sharp skin crease behind the armpit, clearest in the boxing guard. It comes from how the skin bends at the shoulder. It would need a rig fix, not a pose fix.
 
-## Proposed scan change
+## Scan change
 
-Not implemented. With `--distal-trunk`, the scan skips only skin attached to the first upper-arm bone. The second bone starts at mid-arm, and its skin still includes the armpit fold.
+**Implemented** in [arm-depth.mjs](../../scripts/audit/arm-depth.mjs). With `--distal-trunk`, the scan used to skip only skin attached to the first upper-arm bone. The second bone starts at mid-arm, and its skin still includes the armpit fold.
 
-**Skip upper-arm skin less than 60% of the way from shoulder to elbow, measured once in the rest pose.** Keep the 10 mm limit. A trial over all 639 clips gave:
+The scan now skips upper-arm skin less than 60% of the way from shoulder to elbow, measured once in the rest pose. The 10 mm limit and the scan without the flag are unchanged. Skipped mid-arm skin more than 30 mm inside the trunk is listed under a separate `look` field, so deep contact there is not lost.
+
+Over all 639 clips at [2e34716](https://github.com/dixmcmillan/anatomy-rig/commit/2e34716), which includes the nine repairs from #355:
+
+| | Clips over 10 mm | Which |
+| --- | ---: | --- |
+| Before | 28 | Every clip in the results table. |
+| After | 13 | The 9 posture and 4 unsure clips. |
+
+All 15 armpit clips dropped out. The highest of them now reads 7.7 mm, and the lowest clip kept reads 13.1 mm.
+
+**`look` lists eight clips.** Seven are already over 10 mm: `side-lying-shoulder-clock`, `shoulder-car`, `pilates-single-straight-leg-stretch`, `brush-knee`, `bench-thoracic-rotation-pails-rails`, `quadruped-knee-to-elbow` and `single-hip-step-bridge`. The eighth is `single-leg-cross-body-reach` at 34.4 mm, judged armpit skin above.
+
+A trial before #355 compared other cutoffs. Its counts include four clips that #355 has since repaired.
 
 | Skip the first | Clips over 10 mm | Of these 28 | Effect |
 | ---: | ---: | ---: | --- |
@@ -122,8 +135,8 @@ Not implemented. With `--distal-trunk`, the scan skips only skin attached to the
 | **60%** | **17** | **13** | Drops all 15 armpit clips and keeps every posture and unsure clip. |
 | 65% | 12 | 8 | Misses two posture clips, `club-eccentric-pronation` and `pilates-single-straight-leg-stretch`, and three unsure ones. |
 
-At 60%, the other four are clips already in #355. The next highest clip reads 7.7 mm, and the lowest one kept reads 13.1 mm.
+**What it can miss:** an arm 10 to 30 mm into the chest at mid-arm only. The scan prints nothing for that. The 60% line was also chosen from these same clips, so recheck it after a rig or skin change.
 
-**What it could miss:** an arm pushed into the chest only near the shoulder. The Pilates clip shows the risk, dropping from 42.7 to 15.5 mm. To limit this, keep measuring the skipped part of the second bone and list any clip over 30 mm there as "look once". Among the armpit clips here, that would list only `single-leg-cross-body-reach`. The 60% line was also chosen from these same clips, so recheck it after a rig or skin change.
+The nine repaired clips in #355 are held to a stricter standard. Their [tests](../../scripts/audit/self-contact.test.mjs) pass `midArm: true`, which counts the mid-arm skin as before. When each arm was turned toward the chest as a check, the new rule alone let the one-arm swing reach 29 mm at mid-arm, and the lunge 39 mm, before it failed.
 
-The scan reports one peak per clip. A deeper hand or forearm contact can still hide an upper-arm one, with or without this change.
+The scan reports one peak per clip. A deeper hand or forearm contact can still hide an upper-arm one.

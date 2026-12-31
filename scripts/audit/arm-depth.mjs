@@ -9,13 +9,46 @@ function region({ bone, group }) {
   return group.name;
 }
 
+// Every arm folds into the chest near the armpit. Judge the upper arm against
+// the trunk only past this share of the way from shoulder to elbow.
+const ARMPIT = 0.6;
+// Deep contact on the skipped mid-arm skin still deserves a look.
+const LOOK_MM = 30;
+
+// Upper-arm vertices still inside the armpit share, measured in the rest pose.
+function armpitSkin({ geometry, skeleton }, vertices) {
+  const joint = name => {
+    const i = skeleton.bones.findIndex(b => b.name === name);
+    return new Vector3().setFromMatrixPosition(skeleton.boneInverses[i].clone().invert());
+  };
+  const axes = Object.fromEntries(["L", "R"].map(side => {
+    const shoulder = joint("upper_arm_" + side);
+    return [side, { shoulder, arm: joint("forearm_" + side).sub(shoulder) }];
+  }));
+  const rest = new Vector3();
+  return vertices.filter(v => {
+    if (!v.bone.startsWith("upper_arm")) return false;
+    const { shoulder, arm } = axes[v.bone.slice(-1)];
+    rest.fromBufferAttribute(geometry.attributes.position, v.i).sub(shoulder);
+    return rest.dot(arm) < ARMPIT * arm.lengthSq();
+  });
+}
+
 // Deepest arm or hand contact over the given times, by default at 5% intervals.
-export async function scan(entry, { distalTrunk = false, times } = {}) {
+// With distalTrunk, `look` holds any deep mid-arm contact that the peak skips.
+// Add midArm to count that skin in the peak, for poses that should clear it.
+export async function scan(entry, { distalTrunk = false, midArm = false, times } = {}) {
   times ??= Array.from({ length: 21 }, (_, step) => entry.duration_s * step / 20);
   const { mesh, scene, action, mixer } = await loadClip(entry);
   const skin = skinReader(mesh);
   const labels = new Map(skin.vertices.map(v => [v.p, region(v)]));
-  const proximal = new Set(skin.vertices.filter(v => /^upper_arm_[LR]$/.test(v.bone)).map(v => v.p));
+  const armpit = new Set(), middle = new Set();
+  if (distalTrunk) for (const { p, bone } of armpitSkin(mesh, skin.vertices)) {
+    const mid = bone.startsWith("upper_arm_twist");
+    if (mid && midArm) continue;
+    armpit.add(p);
+    if (mid) middle.add(p);
+  }
   const index = mesh.geometry.index.array;
   const triangle = new Triangle(), closest = new Vector3(), normal = new Vector3();
 
@@ -39,7 +72,7 @@ export async function scan(entry, { distalTrunk = false, times } = {}) {
     return { distance, inside, target };
   }
 
-  let peak = { id: entry.id, mm: 0 };
+  let peak = { id: entry.id, mm: 0 }, look = { mm: LOOK_MM };
 
   // Keep triangles across group boundaries, especially the hip crease.
   const sides = ["L", "R"].map(side => {
@@ -73,7 +106,7 @@ export async function scan(entry, { distalTrunk = false, times } = {}) {
         if (!points.length) continue;
         insideCount({ ...source, points }, { faces, box: source.box }, (p, exit) => {
           // A ray exit bounds the nearest surface distance from above.
-          if (exit * 1000 <= peak.mm) return;
+          if (exit * 1000 <= (middle.has(p) ? Math.min(peak.mm, look.mm) : peak.mm)) return;
           if (!ready) {
             for (const block of blocks) {
               block.box.makeEmpty();
@@ -84,16 +117,20 @@ export async function scan(entry, { distalTrunk = false, times } = {}) {
           const { distance, inside, target } = nearest(p, exit, blocks);
           if (!inside) return;
           // The upper arm and chest share the armpit. Optionally include
-          // the twist segment to review how far contact extends toward the elbow.
+          // the arm past it to review how far contact extends toward the elbow.
           if (target === "trunk" && source.name.startsWith("upper_arm") &&
-              (!distalTrunk || proximal.has(p))) return;
+              (!distalTrunk || armpit.has(p))) {
+            if (middle.has(p) && distance * 1000 > look.mm)
+              look = { source: source.name, mm: distance * 1000, t };
+            return;
+          }
           if (distance * 1000 > peak.mm)
             peak = { id: entry.id, source: source.name, target, mm: distance * 1000, t };
         });
       }
     }
   }
-  return peak;
+  return look.source ? { ...peak, look } : peak;
 }
 
 if (import.meta.main) {
