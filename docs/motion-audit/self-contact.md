@@ -114,17 +114,17 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 | Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | --- | ---: | ---: | --- |
-| 1 | `tibial-internal-rotation-pails-rails` | R forearm | R shin | 40.67 | 8 | The palm pin draws the forearm across the shin during inward rotation. |
-| 3 | `tibial-external-rotation-pails-rails` | R forearm | R shin | 38.44 | 0 | The same upper-shin palm pin crowds the forearm at setup. |
-| 19 | `seated-hip-adduction-abduction` | R hand | R thigh | 19.18 | 4.275 | The opening thigh meets the resting hand. |
-| 23 | `shin-box-switch` | R forearm | R thigh | 12.60 | 5.94 | The returning thigh passes under the low arm during the switch. |
-| 26 | `supine-lumbar-rolls` | R forearm | R shin | 10.97 | 0 | The tucked shin presses into the forearm at the start of the roll. |
+| 1 | `tibial-internal-rotation-pails-rails` | R forearm | R shin | 40.67 | 8 | **Fixed**, see [below](#arms-clear-of-the-legs-and-head). The palm pin draws the forearm across the shin during inward rotation. |
+| 3 | `tibial-external-rotation-pails-rails` | R forearm | R shin | 38.44 | 0 | **Fixed**, see [below](#arms-clear-of-the-legs-and-head). The same upper-shin palm pin crowds the forearm at setup. |
+| 19 | `seated-hip-adduction-abduction` | R hand | R thigh | 19.18 | 4.275 | **Fixed**, see [below](#arms-clear-of-the-legs-and-head). The opening thigh meets the resting hand. |
+| 23 | `shin-box-switch` | R forearm | R thigh | 12.60 | 5.94 | **Fixed**, see [below](#arms-clear-of-the-legs-and-head). The returning thigh passes under the low arm during the switch. |
+| 26 | `supine-lumbar-rolls` | R forearm | R shin | 10.97 | 0 | **Fixed**, see [below](#arms-clear-of-the-legs-and-head). The tucked shin presses into the forearm at the start of the roll. |
 
 #### Arm and head support
 
 | Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | --- | ---: | ---: | --- |
-| 2 | `seated-hip-ir-liftoff` | R forearm | head | 39.41 | 4.76 | The head drops into the forearm while both hands press on the dowel. |
+| 2 | `seated-hip-ir-liftoff` | R forearm | head | 39.41 | 4.76 | **Fixed**, see [below](#arms-clear-of-the-legs-and-head). The head drops into the forearm while both hands press on the dowel. |
 | 13 | `side-supported-hip-extension-adduction` | R forearm | head | 24.53 | 0 | The lower arm bends under the head during the ankle press. |
 | 14 | `side-supported-hip-flexion` | R forearm | head | 24.53 | 0 | The same lower-arm support runs through the head. |
 
@@ -132,7 +132,7 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 | Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | --- | ---: | ---: | --- |
-| 4 | `worlds-greatest-stretch` | L upper arm | L thigh | 35.28 | 2.88 | The upper arm follows the elbow down inside the lead thigh. |
+| 4 | `worlds-greatest-stretch` | L upper arm | L thigh | 35.28 | 2.88 | The upper arm follows the elbow down inside the lead thigh. Not fixed: the upper arm and inner thigh genuinely press together here, so a fix has to move the trunk or lead leg, or accept shallow contact, not reroute the arm. |
 
 #### Opposite arms meeting
 
@@ -209,3 +209,20 @@ Treat these as lower-confidence measurements. The twist region starts near mid-a
 | 38 | `prone-ball-shoulder-car` | R | 12.17 | 11.6835 | The shoulder circle brings the arm close to the ribs. |
 | 39 | `adductor-twist-squat` | R | 11.70 | 4.65 | The turning trunk meets the tucked arm. |
 | 40 | `banded-twist-squat` | R | 11.70 | 4.65 | The turning trunk meets the tucked arm. |
+
+## Arms clear of the legs and head
+
+Six clips from the survey, repaired after it was taken. Its figures stay as measured. Depth here is the scanner's largest reading at **every half frame** of the baked clip, so some peaks are higher than in the 21-pose survey. Each clip keeps its legs, trunk, head, phases, cues and timing.
+
+| Movement | Before (mm) | After (mm) | Change |
+| --- | --- | ---: | --- |
+| [Tibial internal rotation](arms-clear-tibial-internal.jpg) | Right forearm 41.2 into the shin and 36.6 into the thigh. | 2.0 | The arm goes around the outside of the knee, with the elbow back beside the ribs. A `touch` pin rests the palm and fingers on the outer upper shin, with separate offsets for the start and the hold. |
+| [Tibial external rotation](arms-clear-tibial-external.jpg) | Right forearm 38.4 into the shin and 28.2 into the thigh. | 2.2 | As above, fitted to the outward turn. |
+| [Seated lift-off](arms-clear-dowel.jpg) | Right forearm 39.4 into the head. The forearms also cross 26.0 into each other. | 0 | Both elbows open out to the sides, clear of the face. The hands stay stacked on the dowel. The collarbones sit 4 to 8° lower, with the left one 8° further forward. |
+| [Seated hip sweep](arms-clear-bench.jpg) | Right hand 19.2 into the thigh. | 0 | The right arm turns out by 3°, which moves the hand toward the edge of the bench. The fingertips stay on the pad. |
+| [Shin-box switch](arms-clear-shin-box.jpg) | Forearms 17.1 into the left leg and 15.8 into the right. | 0 | Both arms reach 6° higher while seated. |
+| [Rocking rolls](arms-clear-rolls.jpg) | Both forearms 11.0 into the shins. | 0 | Both arms open 3° wider. |
+
+In the seated lift-off both elbows stay about 16 cm above the shoulders, level with the hands. The original pose had them there too: the hands rest on top of a tall dowel, and no arm angles tried in the search brought the elbows lower. A lower elbow probably needs a shorter dowel. In both tibial rotations the elbow sits about 12 cm below the shoulder.
+
+The [tests](../../scripts/audit/self-contact.test.mjs) run the scanner on all six clips at every half frame and check that the palm and fingers stay on the shin in both tibial rotations.
