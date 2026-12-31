@@ -1,6 +1,6 @@
 # Can a fuller figure use the same motion clips?
 
-**Pilot a fuller silhouette on the existing skeleton, starting with the shelf reach. Keep both whole-body targets unavailable.** The earlier fuller mesh moved the hands. Even a smaller experiment that held the hands and feet fixed changed the fit of a thigh band and put a calf through the floor. A successful reach would qualify only that demonstration.
+**Pilot a fuller silhouette on the existing skeleton, starting with the shelf reach. Keep both whole-body targets unavailable.** Regenerating the fuller mesh moved the hands relative to a freshly prepared neutral figure. Even a smaller experiment that held the hands and feet fixed changed the fit of a thigh band and put a calf through the floor. A successful reach would qualify only that demonstration.
 
 This is a feasibility study for [#217](https://github.com/dixmcmillan/anatomy-rig/issues/217) at `cbcbbfc`. It adds no selectable build. Target names identify source geometry only. Appearance says nothing about age, ability or health.
 
@@ -9,17 +9,31 @@ This is a feasibility study for [#217](https://github.com/dixmcmillan/anatomy-ri
 | Surface | Evidence | Decision |
 | --- | --- | --- |
 | Original | Measured from the prepared [MakeHuman / MPFB2 source](../../rig/README.md), CC0 1.0. The local bundle contains one 1.75 m figure with the replacement head, UVs and weights. | Reference for every comparison. |
-| Fuller adult | [PR #214](https://github.com/dixmcmillan/anatomy-rig/pull/214) reports up to 4.9 mm displacement on parts of the hands. The [earlier comparison](../figure-builds.md#what-changes) also found less hand-to-thigh clearance at matched height. | Refit wrists, palms and digits before testing grips. The report does not identify the 4.9 mm as fingertip movement or clearance loss. |
-| Older adult | The earlier comparison reports failure at the neck loop used to attach the head. | Recover the corresponding ring and fit the head before attempting playback. The cause and displacement remain unknown. |
+| Fuller adult | Repeated the [earlier comparison](../figure-builds.md#what-changes) at rest. Maximum displacement was 4.87 mm on hand vertices relative to the regenerated neutral mesh, consistent with [PR #214](https://github.com/dixmcmillan/anatomy-rig/pull/214). | Refit wrists, palms and digits before testing grips. |
+| Older adult | Reproduced the neck loop failure. The corresponding front vertex falls below the search window. | Locate the ring by topology and fit the head before attempting playback. |
 | Wider waist and legs together | Measured here by combining the two existing local edits offline. This leaves the upper limbs and head alone. | A sensitivity test only. It cannot estimate either target's dimensions or qualify a viewer option. |
 
-The raw MPFB base, joint helpers, target files and exact candidate blends were unavailable locally. Neither full target could be rebuilt or measured in any of the six clips. The [documented CC0 1.0 provenance](../../rig/README.md#provenance--licensing) includes the standard MPFB2 data and targets. Record the originating data version, license, target names, coefficients and hashes before repeating the full comparison.
+### Regenerating the whole-body candidates
+
+The [CC0 1.0 source](../../rig/README.md#provenance--licensing) used MPFB 2.0.18 data and Blender 5.3.1. Run the [preparation script](../../scripts/prepare_mpfb_source.py) in separate temporary directories at the same 1.75 m height. Start each run from the unchanged `MACRO_TARGETS` list. Keep every coefficient and all local corrections.
+
+- **Neutral** uses that list unchanged.
+- **Fuller** replaces `-averageweight` with `-maxweight` and then `-minweight` with `-averageweight` in the original filenames. The three universal targets are therefore average muscle at maximum weight (0.55), maximum muscle at maximum weight (0.25) and average muscle at average weight (0.20).
+- **Older** replaces `-young` with `-old` throughout the original list. This run stops during the head replacement.
+
+The neutral and fuller runs reproduced the previously prepared comparison meshes vertex for vertex. Both have 10,525 positions and the same faces. To identify these outputs, hash the UTF-8 bytes of Python's `json.dumps(data["vertices"], separators=(",", ":"))` with SHA-256. The first 16 hex digits are `3d402709494af8ce` for neutral and `95132799beb950ed` for fuller.
+
+**Regenerated neutral is different from the checked-in Original.** The largest distance between corresponding vertices is 7.48 mm, on a digit. Compare fuller to regenerated neutral to isolate the recipe change. Use Original for the compiled clips. Neither whole-body candidate was tested in motion.
 
 ### Fit at rest
 
-The [preparation script](../../scripts/prepare_mpfb_source.py) compares the innermost hand with the outermost thigh or pelvis within the hand's height range. Original had **42.15 mm** of lateral clearance on both sides, above the script's strict 25 mm minimum. The combined waist and leg edits (the proxy) left **41.25 mm** on the left. This projection does not measure a posed grip.
+The preparation script compares the innermost hand with the outermost thigh or pelvis within the hand's height range. Original had **42.15 mm** of lateral clearance on both sides, above the script's strict 25 mm minimum. The combined waist and leg edits (the proxy) left **41.25 mm** on the left. Regenerated neutral had 38.49 mm and fuller had 25.04 mm on each side, just 0.04 mm above the minimum for fuller. This projection does not measure a posed grip.
 
-On Original, the head UV boundary at V = 0.04, U = 0.785 to 0.975 traces 42 unique vertices and one closed ring. Its height spans 1,502.99 to 1,557.63 mm. The anterior point is at 1,502.99 mm. The search requires a point less than 4 mm from the midline, more than 50 mm forward and effectively 1,500 to 1,515 mm high. Lowering the ring 3 mm in a synthetic check excluded that seed. This tests the coordinate filter alone. It does not explain the older target's failure.
+Group the prepared vertices by their largest weight on regenerated neutral and measure the distance to the same index on fuller. The maximum was 4.87 mm among 390 vertices led by `hand_` bones and 2.16 mm among 2,728 led by thumb or finger bones. Even the hindfoot group moved up to 1.87 mm. These are positional differences, not changes in segment length.
+
+On Original, the head UV boundary at V = 0.04, U = 0.785 to 0.975 traces 42 unique vertices and one closed ring. Its height spans 1,502.99 to 1,557.63 mm. The anterior point is at 1,502.99 mm. The search requires a point less than 4 mm from the midline, more than 50 mm forward and effectively 1,500 to 1,515 mm high. Lowering the ring 3 mm in a synthetic check excluded that seed. This tests the coordinate filter alone.
+
+Before replacing the head, match the 42 Original ring vertices to their nearest regenerated neutral source vertices within 0.1 mm. Follow those same indices on the other inputs. The anterior vertex is at 1,502.99 mm on neutral and fuller but 1,491.27 mm on older, below even the initial 1,495 mm cutoff. The perimeter changes from 357.07 mm on neutral to 382.32 mm on fuller and 374.20 mm on older. The older run failed to trace the required 42-vertex ring. The height check excludes the expected start, but passing it would still leave the full loop and head fit to verify.
 
 With matching topology, track the neutral ring by source vertex IDs before removing the head. Check the order, closure, perimeter and tangents, then fit the loft, jaw and neck weights to that loop. Widening the search alone risks picking another loop. Recheck the UV join, crown height and neck flexion, extension and rotation.
 
@@ -47,7 +61,7 @@ The thigh and calf moved closer together. At 2.283 s in the squat, the nearest s
 
 ## Pilot and release gates
 
-1. **Separate silhouette from reach.** Regenerate neutral alongside the fuller target at equal height. Compare corresponding joint centers and segment lengths before binding. For a silhouette pilot retain the 90 original bones, blend back to Original across the wrists and ankles and preserve the hands, soles and head join. If the intended difference includes longer segments or changed reach, refit rest joints, weights and correctives, retarget the clips and solve contacts again. Equal standing height cannot guarantee equal reach.
+1. **Separate silhouette from reach.** Reconcile the difference between regenerated neutral and Original before transferring any shape changes. Compare corresponding joint centers and segment lengths before binding. For a silhouette pilot retain the 90 original bones, blend back to Original across the wrists and ankles and preserve the hands, soles and head join. If the intended difference includes longer segments or changed reach, refit rest joints, weights and correctives, retarget the clips and solve contacts again. Equal standing height cannot guarantee equal reach.
 2. **Prove one reach.** Require a closed mesh, normalized top-four weights, the original neck join, more than 25 mm clearance on each side and unchanged fingertip and heel paths for the protected regions. Repeat the shelf test through lift and return. Reject new surface crossings, lost supports or reduced shelf clearance. Review the shoulder and neck from both sides at 60 fps before enabling even this clip.
 3. **Qualify each additional clip separately.** Inspect grips and finger wrap, refit the loop against both moving thighs, check heel support and resolve calf contact through both transfers. Require signed contact checks and review the folds through the full rep. A closer band alone does not establish fit.
 4. **Keep appearance independent.** [Training clothes](../../viewer/src/appearance.ts) use bind coordinates. A vertex check of the training shader’s fabric boundary found no switches between skin and clothing before antialiasing. Check the rendered collar, cuffs, waistband and hems across tones and kits. Verify both clays, joint bands and all 34 muscle zones with highlights on and off. Unchanged UVs cannot establish correct anatomical placement. Review shoulder, hip, knee, ankle and spine cutaways separately.
