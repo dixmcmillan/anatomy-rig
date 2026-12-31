@@ -17,11 +17,18 @@
     "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
   },
   "duration_s": 5.2,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold both handles and balance on your left foot with the knee soft. Lean forward slightly. Keep the right knee bent and the foot clear.",
+    "watch_for": [
+      "Your pelvis stays square through both swings. The right foot comes forward again without stepping down."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Balance",
-      "cue": "Use both handles for balance and soften the left knee.",
+      "label": "Swing back",
+      "cue": "Right leg back.",
       "easing": "smooth",
       "dofs": {
         "hand_grip_L": 79,
@@ -47,8 +54,8 @@
     },
     {
       "t": 1,
-      "label": "Back",
-      "cue": "Swing the right leg behind the hip.",
+      "label": "Swing forward",
+      "cue": "Bring your right knee forward.",
       "easing": "smooth",
       "dofs": {
         "hand_grip_L": 79,
@@ -74,8 +81,8 @@
     },
     {
       "t": 2.6,
-      "label": "Forward",
-      "cue": "Draw the knee ahead while keeping the pelvis square.",
+      "label": "Swing back",
+      "cue": "Swing back without arching.",
       "easing": "smooth",
       "dofs": {
         "hand_grip_L": 79,
@@ -101,8 +108,8 @@
     },
     {
       "t": 4.2,
-      "label": "Extend",
-      "cue": "Let the leg sweep back without arching the lower back.",
+      "label": "Return",
+      "cue": "Swing partway forward.",
       "easing": "smooth",
       "dofs": {
         "hand_grip_L": 79,
@@ -128,8 +135,8 @@
     },
     {
       "t": 5.2,
-      "label": "Reset",
-      "cue": "Settle the foot under the pelvis.",
+      "label": "Swing back",
+      "cue": "Right leg back.",
       "easing": "smooth",
       "dofs": {
         "hand_grip_L": 79,

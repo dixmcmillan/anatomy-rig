@@ -1,7 +1,7 @@
 {
   "id": "side-lying-hip-internal-rotation",
   "name": "Side-Lying Hip Internal Rotation",
-  "description": "Rest the upper knee against the lower leg with the hip bent. Keep the top thigh still as the foot arcs toward the ceiling.",
+  "description": "Lie on the right side. Keep the left thigh still as the left foot arcs up and back down.",
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
@@ -16,11 +16,18 @@
     "secondary": ["gluteus_maximus_L", "obliques_L", "obliques_R"]
   },
   "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your right side with both knees bent. Stack your hips and keep the left knee above the right.",
+    "watch_for": [
+      "Your left knee stays still as the foot rises, pauses and lowers along the same arc."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Setup",
-      "cue": "Rest the upper knee against the lower leg with the hip bent.",
+      "label": "Lift",
+      "cue": "Raise your left foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -49,8 +56,8 @@
     },
     {
       "t": 1.4,
-      "label": "Lift",
-      "cue": "Keep the top thigh still as the foot arcs toward the ceiling.",
+      "label": "Pause",
+      "cue": "Stay stacked.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -79,8 +86,8 @@
     },
     {
       "t": 2.0,
-      "label": "Hold",
-      "cue": "Keep the upper hip stacked over the lower hip.",
+      "label": "Lower",
+      "cue": "Lower your foot. Keep the knee still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,
@@ -109,8 +116,8 @@
     },
     {
       "t": 3.8,
-      "label": "Reset",
-      "cue": "Lower the heel slowly around the same axis.",
+      "label": "Lift",
+      "cue": "Raise your left foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_lateral_tilt": 90,

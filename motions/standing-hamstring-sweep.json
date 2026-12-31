@@ -16,11 +16,19 @@
     "primary": ["hamstrings_R", "gluteus_maximus_L"],
     "secondary": ["deltoid_L", "deltoid_R", "tibialis_anterior_R", "quadriceps_L"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with your right heel ahead and your right toes raised. Keep the right leg long. Bend the left knee as you hinge.",
+    "watch_for": [
+      "Your hands sweep past the right shin. Your hips come forward as the arms rise. Finish with both arms at your sides and the right toes still up."
+    ],
+    "other_side": "Repeat with your left heel ahead."
+  },
   "keyframes": [
     {
       "t": 0.0,
       "label": "Heel forward",
-      "cue": "Set the right heel ahead of the left foot with the toes up.",
+      "cue": "Steady.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.0401, -0.028342],
       "dofs": {
@@ -52,7 +60,7 @@
     {
       "t": 0.3333,
       "label": "Hinge",
-      "cue": "Bend the left knee and send the hips back as the arms trail.",
+      "cue": "Hips back.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.0401, -0.028342],
       "dofs": {
@@ -84,7 +92,7 @@
     {
       "t": 0.625,
       "label": "Hinge",
-      "cue": "Bend the left knee and send the hips back as the arms trail.",
+      "cue": "Hips back.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.035, 0.0551, -0.037936],
       "dofs": {
@@ -117,8 +125,8 @@
     },
     {
       "t": 0.8333,
-      "label": "Hinge",
-      "cue": "Bend the left knee and send the hips back as the arms trail.",
+      "label": "Sweep",
+      "cue": "Scoop forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.0731, -0.05193],
       "dofs": {
@@ -147,14 +155,14 @@
         "elbow_flexion_R": 5
       },
       "active_muscles": {
-        "primary": ["hamstrings_R", "gluteus_maximus_L"],
-        "secondary": ["quadriceps_L", "erector_spinae"]
+        "primary": ["deltoid_L", "deltoid_R", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L"]
       }
     },
     {
       "t": 1.0417,
-      "label": "Hinge",
-      "cue": "Bend the left knee and send the hips back as the arms trail.",
+      "label": "Sweep",
+      "cue": "Scoop forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.0911, -0.067896],
       "dofs": {
@@ -183,14 +191,14 @@
         "elbow_flexion_R": 5
       },
       "active_muscles": {
-        "primary": ["hamstrings_R", "gluteus_maximus_L"],
-        "secondary": ["quadriceps_L", "erector_spinae"]
+        "primary": ["deltoid_L", "deltoid_R", "hamstrings_R"],
+        "secondary": ["erector_spinae", "quadriceps_L"]
       }
     },
     {
       "t": 1.25,
       "label": "Sweep",
-      "cue": "Scoop both hands past the shin toward the raised toes.",
+      "cue": "Scoop forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.1076, -0.083465],
       "dofs": {
@@ -224,7 +232,7 @@
     {
       "t": 1.4167,
       "label": "Sweep",
-      "cue": "Scoop both hands past the shin toward the raised toes.",
+      "cue": "Scoop forward.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.1151, -0.09062],
       "dofs": {
@@ -259,8 +267,8 @@
     },
     {
       "t": 1.5417,
-      "label": "Sweep",
-      "cue": "Scoop both hands past the shin toward the raised toes.",
+      "label": "Rise",
+      "cue": "Swing both arms up.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.1151, -0.09062],
       "dofs": {
@@ -289,14 +297,14 @@
         "elbow_flexion_R": 5
       },
       "active_muscles": {
-        "primary": ["deltoid_L", "deltoid_R", "hamstrings_R"],
-        "secondary": ["erector_spinae", "quadriceps_L"]
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_R"],
+        "secondary": ["deltoid_L", "deltoid_R", "erector_spinae"]
       }
     },
     {
       "t": 1.7083,
-      "label": "Stand tall",
-      "cue": "Bring the hips forward as the arms swing up, then lower the arms.",
+      "label": "Rise",
+      "cue": "Swing both arms up.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.1061, -0.082034],
       "dofs": {
@@ -331,8 +339,8 @@
     },
     {
       "t": 1.9167,
-      "label": "Stand tall",
-      "cue": "Bring the hips forward as the arms swing up, then lower the arms.",
+      "label": "Rise",
+      "cue": "Swing both arms up.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.08885, -0.065823],
       "dofs": {
@@ -367,8 +375,8 @@
     },
     {
       "t": 2.125,
-      "label": "Stand tall",
-      "cue": "Bring the hips forward as the arms swing up, then lower the arms.",
+      "label": "Rise",
+      "cue": "Swing both arms up.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.0701, -0.049437],
       "dofs": {
@@ -403,8 +411,8 @@
     },
     {
       "t": 2.3333,
-      "label": "Stand tall",
-      "cue": "Bring the hips forward as the arms swing up, then lower the arms.",
+      "label": "Rise",
+      "cue": "Swing both arms up.",
       "easing": "linear",
       "pelvis_offset_m": [0.035, 0.05285, -0.036367],
       "dofs": {
@@ -439,8 +447,8 @@
     },
     {
       "t": 2.625,
-      "label": "Stand tall",
-      "cue": "Bring the hips forward as the arms swing up, then lower the arms.",
+      "label": "Lower",
+      "cue": "Lower both arms.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.035, 0.0401, -0.028342],
       "dofs": {
@@ -467,14 +475,14 @@
         "elbow_flexion_R": 5
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "erector_spinae"]
+        "primary": ["deltoid_L", "deltoid_R"],
+        "secondary": ["tibialis_anterior_R", "quadriceps_L"]
       }
     },
     {
       "t": 3.75,
-      "label": "Stand tall",
-      "cue": "Bring the hips forward as the arms swing up, then lower the arms.",
+      "label": "Heel forward",
+      "cue": "Steady.",
       "easing": "smooth",
       "pelvis_offset_m": [0.035, 0.0401, -0.028342],
       "dofs": {
@@ -499,8 +507,8 @@
         "elbow_flexion_R": 5
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_R"],
-        "secondary": ["deltoid_L", "deltoid_R", "erector_spinae"]
+        "primary": ["tibialis_anterior_R"],
+        "secondary": ["quadriceps_L"]
       }
     }
   ]

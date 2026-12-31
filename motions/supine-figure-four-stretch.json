@@ -31,11 +31,18 @@
     "primary": [],
     "secondary": []
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your left foot flat. Rest your right ankle across your left thigh just above the knee. Rest your arms on the floor.",
+    "watch_for": [
+      "Your right ankle stays on the left thigh as both legs lower together. Your left foot returns to the floor."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Lift",
-      "cue": "Lift the left foot and bring the left thigh toward the chest.",
+      "cue": "Lift your left thigh toward your chest.",
       "easing": "smooth",
       "heading_deg": 40,
       "dofs": {
@@ -71,7 +78,7 @@
     {
       "t": 2.5,
       "label": "Pause",
-      "cue": "Let the right knee point out to the side. Keep the ankle resting on the thigh.",
+      "cue": "Let your right knee point out.",
       "easing": "smooth",
       "heading_deg": 40,
       "dofs": {
@@ -107,7 +114,7 @@
     {
       "t": 4.5,
       "label": "Lower",
-      "cue": "Lower both legs together until the left foot rests flat again.",
+      "cue": "Lower both legs until your left foot lands.",
       "easing": "smooth",
       "heading_deg": 40,
       "dofs": {
@@ -143,7 +150,7 @@
     {
       "t": 7,
       "label": "Lift",
-      "cue": "Lift the left foot and bring the left thigh toward the chest.",
+      "cue": "Lift your left thigh toward your chest.",
       "easing": "smooth",
       "heading_deg": 40,
       "dofs": {

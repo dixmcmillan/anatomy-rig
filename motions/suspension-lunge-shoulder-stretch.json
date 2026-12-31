@@ -1,7 +1,7 @@
 {
   "id": "suspension-lunge-shoulder-stretch",
   "name": "Suspension Lunge Shoulder Stretch",
-  "description": "Hold a left-foot-forward lunge with both straps behind you. Open the chest and rotate the upper arms outward.",
+  "description": "Hold a left-foot-forward lunge with the straps behind you. Keep your upper arms turned outward as you breathe in and out.",
   "fps": 30,
   "loop": true,
   "ground_contact": "both_feet",
@@ -17,11 +17,18 @@
     "secondary": ["quadriceps_L", "quadriceps_R", "deltoid_L", "deltoid_R"]
   },
   "duration_s": 6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Hold a handle in each hand with the straps behind you. Lunge with your left foot forward and right heel lifted. Open your arms wide and turn your upper arms outward.",
+    "watch_for": [
+      "Your ribs widen and settle while your hands stay wide and your lunge stays steady."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Hold",
-      "cue": "Keep the chest lifted and the arms wide. Turn the upper arms outward and breathe.",
+      "label": "Breathe in",
+      "cue": "Keep your chest lifted as your ribs widen.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -55,8 +62,8 @@
     },
     {
       "t": 3,
-      "label": "Hold",
-      "cue": "Keep the chest lifted and the arms wide. Turn the upper arms outward and breathe.",
+      "label": "Breathe out",
+      "cue": "Keep your arms turned out as your ribs settle.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -90,8 +97,8 @@
     },
     {
       "t": 6,
-      "label": "Hold",
-      "cue": "Keep the chest lifted and the arms wide. Turn the upper arms outward and breathe.",
+      "label": "Breathe in",
+      "cue": "Keep your chest lifted as your ribs widen.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,

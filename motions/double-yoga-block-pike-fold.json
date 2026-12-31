@@ -1,7 +1,7 @@
 {
   "id": "double-yoga-block-pike-fold",
   "name": "Double Yoga Block Supported Pike Fold",
-  "description": "Standing overhead reach flowing down into a double yoga-block supported hamstring pike fold where both palms anchor onto twin upright blocks to lengthen the posterior chain cleanly.",
+  "description": "Fold forward from an overhead reach, bringing both hands toward the blocks. Pause, then stand and reach up again.",
   "fps": 30,
   "duration_s": 5.2,
   "loop": true,
@@ -34,11 +34,18 @@
     "primary": ["hamstrings_L", "hamstrings_R", "erector_spinae"],
     "secondary": ["calves_L", "calves_R", "gluteus_maximus_L", "gluteus_maximus_R", "deltoid_L", "deltoid_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Stand with feet hip-width apart and arms overhead. Place two upright blocks in front of your feet, one for each hand.",
+    "watch_for": [
+      "Your knees soften as you fold. Both arms reach overhead again as you stand."
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,
-      "label": "Overhead Tall Reach",
-      "cue": "Stand tall with feet hip-width apart and lengthen both arms overhead before hinging at the hips.",
+      "label": "Fold",
+      "cue": "Hinge and reach toward both blocks.",
       "easing": "smooth",
       "surface_pins": [],
       "dofs": {
@@ -54,14 +61,14 @@
         "elbow_flexion_R": 4
       },
       "active_muscles": {
-        "primary": ["deltoid_L", "deltoid_R"],
-        "secondary": ["erector_spinae"]
+        "primary": ["hamstrings_L", "hamstrings_R", "erector_spinae"],
+        "secondary": ["calves_L", "calves_R", "gluteus_maximus_L", "gluteus_maximus_R"]
       }
     },
     {
       "t": 2.0,
-      "label": "Double-Block Pike Fold",
-      "cue": "Hinge from the pelvis with soft straight knees and place both palms solidly onto the pair of yoga blocks.",
+      "label": "Hold",
+      "cue": "Breathe in the fold.",
       "easing": "ease_out",
       "surface_pins": [
         {
@@ -108,8 +115,8 @@
     },
     {
       "t": 3.2,
-      "label": "Supported Pike Lengthen",
-      "cue": "Breathe smoothly in the fold, pressing gently into the blocks to lengthen both hamstrings and spine.",
+      "label": "Return",
+      "cue": "Stand and sweep both arms overhead.",
       "easing": "smooth",
       "surface_pins": [
         {
@@ -150,14 +157,14 @@
         "elbow_flexion_R": 12
       },
       "active_muscles": {
-        "primary": ["hamstrings_L", "hamstrings_R", "erector_spinae"],
-        "secondary": ["calves_L", "calves_R", "gluteus_maximus_L", "gluteus_maximus_R"]
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"],
+        "secondary": ["deltoid_L", "deltoid_R"]
       }
     },
     {
       "t": 5.2,
-      "label": "Sweep Overhead",
-      "cue": "Drive hips forward smoothly to stand tall and sweep both arms back overhead.",
+      "label": "Fold",
+      "cue": "Hinge and reach toward both blocks.",
       "easing": "smooth",
       "surface_pins": [],
       "dofs": {
@@ -173,8 +180,8 @@
         "elbow_flexion_R": 4
       },
       "active_muscles": {
-        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "erector_spinae"],
-        "secondary": ["deltoid_L", "deltoid_R"]
+        "primary": ["hamstrings_L", "hamstrings_R", "erector_spinae"],
+        "secondary": ["calves_L", "calves_R", "gluteus_maximus_L", "gluteus_maximus_R"]
       }
     }
   ]

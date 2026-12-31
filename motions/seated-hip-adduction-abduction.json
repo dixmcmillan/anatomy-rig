@@ -1,7 +1,7 @@
 {
   "id": "seated-hip-adduction-abduction",
   "name": "Seated Hip Adduction and Abduction",
-  "description": "A seated single-leg drill with the hands braced beside the hips and one foot lifted.",
+  "description": "Sit on a bench with the right foot lifted. Move the right thigh in and out, then return to the starting position.",
   "fps": 30,
   "loop": true,
   "ground_contact": "none",
@@ -32,11 +32,18 @@
     "secondary": ["gluteus_maximus_R", "abdominals"]
   },
   "duration_s": 5.7,
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall on a bench with your left foot planted. Lift your bent right leg slightly and keep your hands beside your hips.",
+    "watch_for": [
+      "Your right knee and foot travel together. Finish with the knee back where it started and your pelvis level."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
-      "label": "Brace",
-      "cue": "Sit tall and float the right foot while keeping the left foot planted.",
+      "label": "Draw in",
+      "cue": "Bring your right knee inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -59,8 +66,8 @@
     },
     {
       "t": 1.6,
-      "label": "Draw in",
-      "cue": "Bring the right thigh toward the other knee.",
+      "label": "Open",
+      "cue": "Sweep the knee out without leaning.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -84,8 +91,8 @@
     },
     {
       "t": 4.3,
-      "label": "Open",
-      "cue": "Carry the knee outward without leaning.",
+      "label": "Return",
+      "cue": "Bring the knee back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -109,8 +116,8 @@
     },
     {
       "t": 5.7,
-      "label": "Reset",
-      "cue": "Center the leg and keep the pelvis level.",
+      "label": "Draw in",
+      "cue": "Bring your right knee inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

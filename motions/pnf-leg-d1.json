@@ -44,11 +44,18 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with both legs long and apart. Keep your left heel down. Start each direction with your right foot, then follow with your knee.",
+    "watch_for": [
+      "The right thigh turns out as the knee crosses and turns in as you reach back out. Pause with your toes curled."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Flexion",
-      "cue": "Lift the toes and tip the sole inward as the knee rises across the body.",
+      "cue": "Lift toes and tip the sole inward. Draw the knee across.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -91,7 +98,7 @@
     {
       "t": 0.5,
       "label": "Flexion",
-      "cue": "Lift the toes and tip the sole inward as the knee rises across the body.",
+      "cue": "Lift toes and tip the sole inward. Draw the knee across.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -137,7 +144,7 @@
     {
       "t": 3,
       "label": "Knee bent",
-      "cue": "Keep the thigh turned out and the left heel down.",
+      "cue": "Thigh turned out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -182,7 +189,7 @@
     {
       "t": 4,
       "label": "Extension",
-      "cue": "Point the foot and tip the sole outward as you reach down and out.",
+      "cue": "Point your foot, sole outward. Reach down and out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -230,7 +237,7 @@
     {
       "t": 4.5,
       "label": "Extension",
-      "cue": "Point the foot and tip the sole outward as you reach down and out.",
+      "cue": "Point your foot, sole outward. Reach down and out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -279,7 +286,7 @@
     {
       "t": 7,
       "label": "Leg long",
-      "cue": "Keep the right thigh turned in and the toes curled.",
+      "cue": "Keep the toes curled.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -322,8 +329,8 @@
     },
     {
       "t": 8,
-      "label": "Leg long",
-      "cue": "Keep the right thigh turned in and the toes curled.",
+      "label": "Flexion",
+      "cue": "Lift toes and tip the sole inward. Draw the knee across.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -356,10 +363,9 @@
       },
       "active_muscles": {
         "primary": [
-          "calves_R"
+          "tibialis_anterior_R"
         ],
         "secondary": [
-          "foot_intrinsics_R",
           "quadriceps_R"
         ]
       }

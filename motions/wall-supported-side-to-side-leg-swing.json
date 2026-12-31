@@ -24,11 +24,19 @@
     "primary": ["gluteus_medius_L", "gluteus_medius_R"],
     "secondary": ["abdominals", "quadriceps_L"]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Face the wall with both palms against it. Balance on your left foot with the right leg out to the side.",
+    "watch_for": [
+      "Your right leg crosses in front and swings back out while your trunk stays steady."
+    ],
+    "other_side": "Balance on your right foot and swing your left leg."
+  },
   "keyframes": [
     {
       "t": 0.0,
       "label": "Swing across",
-      "cue": "Keep both palms on the wall as the right leg crosses in front.",
+      "cue": "Cross in front.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 5,
@@ -72,7 +80,7 @@
     {
       "t": 1.0,
       "label": "Swing out",
-      "cue": "Swing the right leg out to the side with the trunk steady.",
+      "cue": "Swing back out.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 5,
@@ -116,8 +124,8 @@
     },
     {
       "t": 2.0,
-      "label": "Swing out",
-      "cue": "Swing the right leg out to the side with the trunk steady.",
+      "label": "Swing across",
+      "cue": "Cross in front.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 5,
@@ -154,8 +162,8 @@
         "hand_grip_R": -4
       },
       "active_muscles": {
-        "primary": ["gluteus_medius_R", "gluteus_medius_L"],
-        "secondary": ["abdominals", "quadriceps_L"]
+        "primary": ["gluteus_medius_L", "abdominals"],
+        "secondary": ["quadriceps_L"]
       }
     }
   ]

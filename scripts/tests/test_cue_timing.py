@@ -7,6 +7,67 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 
 
 class CueTimingTests(unittest.TestCase):
+    def test_instep_release_precedes_left_arm_opening_and_return(self):
+        motion = json.loads((MOTIONS_DIR / "worlds-greatest-stretch.json").read_text())
+        drop, pause, clear, turn, reach, lower, end = motion["keyframes"]
+        self.assertEqual(pause["dofs"], clear["dofs"])
+        self.assertEqual(clear["self_pins"][0]["effector"], "elbow_L")
+        self.assertFalse(turn["self_pins"])
+        self.assertGreater(turn["dofs"]["elbow_flexion_L"], reach["dofs"]["elbow_flexion_L"])
+        self.assertEqual([k["label"] for k in (pause, clear, turn, reach, lower)],
+                         ["Pause", "Lift elbow", "Open left", "Reach up", "Return"])
+        self.assertNotIn("deltoid_L", clear["active_muscles"]["primary"])
+        self.assertIn("deltoid_L", turn["active_muscles"]["primary"])
+        self.assertIn("Lower", lower["cue"])
+        for field in ("label", "cue", "active_muscles"):
+            self.assertEqual(drop[field], end[field])
+
+    def test_fold_and_pole_turn_highlight_the_action_before_the_pause(self):
+        for slug, action, muscle, returning in (
+            ("double-yoga-block-pike-fold", "Fold", "hamstrings_R", "gluteus_maximus_R"),
+            ("two-pole-single-leg-hip-opener", "Open right", "gluteus_maximus_L", "gluteus_medius_L"),
+        ):
+            with self.subTest(slug=slug):
+                keys = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())["keyframes"]
+                start, pause, reverse, end = keys
+                self.assertEqual(pause["dofs"], reverse["dofs"])
+                self.assertEqual([k["label"] for k in keys], [action, "Hold", "Return", action])
+                self.assertIn(muscle, start["active_muscles"]["primary"])
+                self.assertIn(returning, reverse["active_muscles"]["primary"])
+                self.assertEqual(start["active_muscles"], end["active_muscles"])
+
+    def test_block_crossing_has_two_lifts_and_a_separate_final_lower(self):
+        motion = json.loads((MOTIONS_DIR / "long-sitting-block-hover.json").read_text())
+        keys = motion["keyframes"]
+        for index in (0, 3):
+            lift, sweep = keys[index:index + 2]
+            self.assertLess(lift["dofs"]["hip_flexion_R"], sweep["dofs"]["hip_flexion_R"])
+            self.assertIn("Lift", lift["label"])
+            self.assertIn("quadriceps_R", lift["active_muscles"]["primary"])
+        self.assertIn("gluteus_medius_R", keys[1]["active_muscles"]["primary"])
+        self.assertEqual(keys[6]["dofs"]["hip_abduction_R"], keys[7]["dofs"]["hip_abduction_R"])
+        self.assertEqual(keys[6]["label"], "Lower")
+
+    def test_suspension_lunge_breath_follows_rib_shape_during_static_stretch(self):
+        motion = json.loads((MOTIONS_DIR / "suspension-lunge-shoulder-stretch.json").read_text())
+        inhale, exhale, end = motion["keyframes"]
+        self.assertEqual(inhale["dofs"], exhale["dofs"])
+        self.assertEqual([k["shape_weights"]["lateral_rib_expansion"] for k in motion["keyframes"]],
+                         [0, 0.5, 0])
+        self.assertEqual([inhale["label"], exhale["label"]], ["Breathe in", "Breathe out"])
+        self.assertEqual(inhale["cue"], end["cue"])
+
+    def test_hamstring_effort_ends_before_the_knee_bends(self):
+        motion = json.loads((MOTIONS_DIR / "self-resisted-hamstring-hold-relax.json").read_text())
+        press, release, bend, straighten = motion["keyframes"][2:6]
+        self.assertEqual(press["dofs"], release["dofs"])
+        self.assertEqual(release["dofs"], bend["dofs"])
+        self.assertGreater(straighten["dofs"]["knee_flexion_R"], bend["dofs"]["knee_flexion_R"])
+        self.assertIn("hamstrings_R", press["active_muscles"]["primary"])
+        self.assertEqual(release["active_muscles"]["primary"], [])
+        self.assertIn("Stop pressing", release["cue"])
+        self.assertFalse(timing_warnings(motion))
+
     def test_dowel_paddle_pauses_between_the_stroke_and_left_hand_return(self):
         motion = json.loads((MOTIONS_DIR / "half-kneeling-dowel-paddle.json").read_text())
         stroke, pause, lift, end = motion["keyframes"]

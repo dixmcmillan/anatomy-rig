@@ -60,11 +60,18 @@
       "forearm_flexors_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your head resting on the floor and your left foot planted. Hold your bent right knee with both hands.",
+    "watch_for": [
+      "Your left foot stays down. Both hands stay with the right knee as your elbows straighten again."
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
       "label": "Draw in",
-      "cue": "Guide the right knee toward the chest with both hands.",
+      "cue": "Guide your right knee toward your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -107,7 +114,7 @@
     {
       "t": 2,
       "label": "Pause",
-      "cue": "Keep the left foot down and the head resting on the floor.",
+      "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -150,7 +157,7 @@
     {
       "t": 3,
       "label": "Release",
-      "cue": "Let the thigh move away as the elbows open.",
+      "cue": "Ease the knee away without letting go.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -192,8 +199,8 @@
     },
     {
       "t": 5,
-      "label": "Reset",
-      "cue": "Keep a light hold on the right knee.",
+      "label": "Draw in",
+      "cue": "Guide your right knee toward your chest.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -223,12 +230,13 @@
       },
       "active_muscles": {
         "primary": [
-          "forearm_flexors_L",
-          "forearm_flexors_R"
+          "biceps_L",
+          "biceps_R",
+          "abdominals"
         ],
         "secondary": [
-          "biceps_L",
-          "biceps_R"
+          "forearm_flexors_L",
+          "forearm_flexors_R"
         ]
       }
     }
