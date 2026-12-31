@@ -2181,7 +2181,7 @@ test("figure builds preserve contact geometry and restore the exact neutral mesh
     const initial = position.clone(), normals = normal.clone(), mask = uv.clone();
     const triplet = (a, i) => new THREE.Vector3().fromBufferAttribute(a, i);
     const builds = id === "kettlebell-goblet-squat" ? ["original", "waist"] : ["original", "waist", "legs"];
-    assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "female", ...builds.slice(1)]);
+    assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "female", "soft_torso", ...builds.slice(1)]);
     assert.equal(viewer.getFigureBuild(), "original");
     const landmark = motionGuideFor(id).alternatives?.[0].moving ?? motionGuideFor(id).moving;
     viewer.setMotionGuides({ path: true, steady: true, start: true, landmark });
@@ -2226,7 +2226,7 @@ test("whole-body builds reshape the figure around the original hands, feet and j
   const settled = async version => {
     for (let i = 0; i < 200 && position.version === version; i++) await new Promise(resolve => setTimeout(resolve, 5));
   };
-  for (const [build, least, most] of [["fuller", 0.018, 0.026], ["female", 0.035, 0.05]]) {
+  for (const [build, least, most] of [["fuller", 0.018, 0.026], ["female", 0.035, 0.05], ["soft_torso", 0.035, 0.05]]) {
     const version = position.version;
     assert.ok(viewer.setFigureBuild(build));
     assert.equal(viewer.getFigureBuild(), build);
