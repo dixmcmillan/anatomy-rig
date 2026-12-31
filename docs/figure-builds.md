@@ -1,16 +1,16 @@
 # Figure builds
 
-Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switch **Figure build** between **Original**, **Fuller figure**, **Female frame**, **Fuller waist** and **Fuller legs**. The camera and playhead stay put. Try a side view with **Start pose** on, then switch to a front view. The starting figure follows the build too.
+Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switch **Figure build** between **Original**, **Fuller figure**, **Female frame**, **Softer torso**, **Fuller waist** and **Fuller legs**. The camera and playhead stay put. Try a side view with **Start pose** on, then switch to a front view. The starting figure follows the build too.
 
-**Fuller figure** and **Female frame** change the whole body. **Fuller waist** and **Fuller legs** change one section.
+**Fuller figure**, **Female frame** and **Softer torso** change the whole body. **Fuller waist** and **Fuller legs** change one section.
 
-| Compiled demonstrations | Fuller figure | Female frame | Waist | Legs | What to compare |
-| --- | --- | --- | --- | --- | --- |
-| Bodyweight Squat, Hip-led Squat | Yes | Yes | Yes | Yes | Trunk, thighs and calves in the descent and rise |
-| Kettlebell Goblet Squat (Banded) | Yes | Yes | Yes | No | Bell grip and thigh loop. The band fits the original thighs, which Fuller legs widen |
-| Standing Overhead Press, Wall Slide, Shoulder CAR | Yes | Yes | Yes | Yes | Bar, wall contact and reach from the same skeleton |
-| Straight and bent knee heel drops off a step | Yes | Yes | Yes | Yes | Calf outline and the forefoot on the step |
-| Standing Overhead Shelf Reach, Bench-Supported Kettlebell Row | Yes | Yes | No | No | Shoulder and trunk outline with the same hand on the shelf, bell and bench |
+| Compiled demonstrations | Fuller figure | Female frame | Softer torso | Waist | Legs | What to compare |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bodyweight Squat, Hip-led Squat | Yes | Yes | Yes | Yes | Yes | Trunk, thighs and calves in the descent and rise |
+| Kettlebell Goblet Squat (Banded) | Yes | Yes | Yes | Yes | No | Bell grip and thigh loop. The band fits the original thighs, which Fuller legs widen |
+| Standing Overhead Press, Wall Slide, Shoulder CAR | Yes | Yes | Yes | Yes | Yes | Bar, wall contact and reach from the same skeleton |
+| Straight and bent knee heel drops off a step | Yes | Yes | Yes | Yes | Yes | Calf outline and the forefoot on the step |
+| Standing Overhead Shelf Reach, Bench-Supported Kettlebell Row | Yes | Yes | Yes | No | No | Shoulder and trunk outline with the same hand on the shelf, bell and bench |
 
 **Original** restores the exact mesh. Loading a movement, opening a comparison, entering Studio or opening an anatomy cutaway uses the original build. The lat attachment and pelvic ring are fitted to that surface. Material and outfit choices are separate: clothing, joint bands and muscle regions keep the place they have on the original skin. Builds are local to the current view and do not change exported clips or shared links.
 
@@ -24,10 +24,11 @@ Each whole-body build comes from the same CC0 MPFB source as the original figure
 
 - **Fuller figure** mixes the source's heavier and more muscular targets: average muscle at maximum weight (0.55), maximum muscle at maximum weight (0.25) and average muscle at average weight (0.20). The surface moves up to 22 mm.
 - **Female frame** swaps each `-male-` target in the original recipe for its `-female-` counterpart at the same weights and adds the smallest chest target (`mincup`, `maxfirmness`). Shoulders and waist are narrower and the hips wider. The surface moves up to 44 mm.
+- **Softer torso** swaps each `-young` target in the original recipe for its `-old` counterpart at the same weights. The chest is softer, the lower abdomen and upper back are rounder and the thighs slimmer. The surface moves up to 42 mm. The fit below removes this source shape's different posture.
 
 Two steps keep a build on the shared skeleton.
 
-1. **Fit to the joints.** A source shape can also move where its knees, elbows and shoulders sit. Left alone, Female frame had the knee surface 45 mm from the knee joint. The script measures how far the surface around each joint drifted and removes that along the limb and trunk. It also holds each level of a limb at its own height. Hip and shoulder width stay with the shape. After fitting, the surface sits within 2 mm of every joint.
+1. **Fit to the joints.** A source shape can also move where its knees, elbows and shoulders sit. Left alone, Female frame had the knee surface 45 mm from the knee joint, and Softer torso was up to 59 mm off the skeleton. The script measures how far the surface around each joint drifted and removes that along the limb and trunk. It also holds each level of a limb at its own height. Hip and shoulder width stay with the shape. After fitting, the surface sits within 2 mm of every joint.
 2. **Keep the hands and feet.** Vertices on the hand, finger, foot and toe bones do not move. The change eases in over 80 mm of forearm and shin. Grips, fingertips, palms and soles are therefore identical to Original at every instant.
 
 The viewer loads a whole-body build the first time it is chosen, about 140 KB each. It refuses a build whose vertex count or UV layout differs from the loaded figure.
@@ -44,24 +45,34 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | --- | --- | --- | --- | --- | --- |
 | `bodyweight-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 89.3 to 77.0 | Pass |
 | `bodyweight-squat` | Female frame | 0.0 to 0.0 | 0.0 | 89.3 to 88.5 | Pass |
+| `bodyweight-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 89.3 to 90.4 | Pass |
 | `hip-led-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 89.3 to 77.0 | Pass |
 | `hip-led-squat` | Female frame | 0.0 to 0.0 | 0.0 | 89.3 to 88.5 | Pass |
+| `hip-led-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 89.3 to 90.4 | Pass |
 | `kettlebell-goblet-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 171.7 to 163.6 | Pass |
 | `kettlebell-goblet-squat` | Female frame | 0.0 to 0.0 | 0.0 | 171.7 to 182.2 | Pass |
+| `kettlebell-goblet-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 171.7 to 175.4 | Pass |
 | `overhead-press` | Fuller figure | 0.0 to 0.0 | 0.0 | 150.2 to 144.5 | Pass |
 | `overhead-press` | Female frame | 0.0 to 0.0 | 0.0 | 150.2 to 167.4 | Pass |
+| `overhead-press` | Softer torso | 0.0 to 0.0 | 0.0 | 150.2 to 159.9 | Pass |
 | `wall-slide` | Fuller figure | 0.0 to 0.0 | 0.0 | 248.9 to 241.4 | Pass |
 | `wall-slide` | Female frame | 0.0 to 0.0 | 0.0 | 248.9 to 261.8 | Pass |
+| `wall-slide` | Softer torso | 0.0 to 0.0 | 0.0 | 248.9 to 251.7 | Pass |
 | `shoulder-car` | Fuller figure | 0.0 to 0.0 | 0.0 | 41.6 to 33.6 | Pass |
 | `shoulder-car` | Female frame | 0.0 to 0.0 | 0.0 | 41.6 to 18.8 | Pass |
+| `shoulder-car` | Softer torso | 0.0 to 0.0 | 0.0 | 41.6 to 31.3 | Pass |
 | `straight-knee-heel-drop-off-a-step` | Fuller figure | 0.0 to 0.0 | 0.0 | 232.9 to 223.7 | Pass |
 | `straight-knee-heel-drop-off-a-step` | Female frame | 0.0 to 0.0 | 0.0 | 232.9 to 218.6 | Pass |
+| `straight-knee-heel-drop-off-a-step` | Softer torso | 0.0 to 0.0 | 0.0 | 232.9 to 216.3 | Pass |
 | `bent-knee-heel-drop-off-a-step` | Fuller figure | 0.0 to 0.0 | 0.0 | 231.0 to 219.3 | Pass |
 | `bent-knee-heel-drop-off-a-step` | Female frame | 0.0 to 0.0 | 0.0 | 231.0 to 219.6 | Pass |
+| `bent-knee-heel-drop-off-a-step` | Softer torso | 0.0 to 0.0 | 0.0 | 231.0 to 216.5 | Pass |
 | `standing-overhead-shelf-reach` | Fuller figure | 0.0 to 0.0 | 0.0 | 153.8 to 142.7 | Pass |
 | `standing-overhead-shelf-reach` | Female frame | 0.0 to 0.0 | 0.0 | 153.8 to 141.5 | Pass |
+| `standing-overhead-shelf-reach` | Softer torso | 0.0 to 0.0 | 0.0 | 153.8 to 138.1 | Pass |
 | `bench-supported-kettlebell-row` | Fuller figure | 0.0 to 0.0 | 0.0 | 123.2 to 108.2 | Pass |
 | `bench-supported-kettlebell-row` | Female frame | 0.0 to 0.0 | 0.0 | 123.2 to 131.6 | Pass |
+| `bench-supported-kettlebell-row` | Softer torso | 0.0 to 0.0 | 0.0 | 123.2 to 119.3 | Pass |
 
 Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. No hand entered the body in any row.
 
@@ -71,6 +82,7 @@ Checked and not offered:
 | --- | --- | --- |
 | `floor-get-up` | Fuller figure | 7.8 mm under the floor where Original rests on it |
 | `floor-get-up` | Female frame | 15.4 mm under the floor |
+| `floor-get-up` | Softer torso | 10.2 mm under the floor |
 
 ## Still needs work
 
@@ -78,7 +90,7 @@ Checked and not offered:
 - **Other movements.** Only the movements above were measured. Run the script with a movement ID to qualify another: `node scripts/check_figure_builds.mjs barbell-back-squat`.
 - **Body against body.** The check covers hands. Thigh against trunk and upper arm against chest were reviewed by eye in the squat, press, reach and row, not measured.
 - **Different proportions.** Longer or shorter limbs and a different reach need a refitted skeleton and clips solved again. [The feasibility study](research/full-body-feasibility.md) lists those gates.
-- **Other source targets.** The older adult target now [passes the neck join](research/full-body-feasibility.md#addendum-tracking-the-neck-cut-across-recipes) and is not offered yet.
+- **Other source targets.** Three recipes are prepared. Another needs the same fit, contact check and review of the neck, armpits and folds before it is offered.
 
 ## Embedding
 

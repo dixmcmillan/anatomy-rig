@@ -1116,6 +1116,7 @@ async function init(): Promise<void> {
       case "legs":
       case "fuller":
       case "female":
+      case "soft_torso":
         viewer.setFigureBuild(feature);
         figure.open();
         break;

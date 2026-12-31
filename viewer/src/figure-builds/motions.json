@@ -1,12 +1,12 @@
 {
-  "bodyweight-squat": ["fuller", "female"],
-  "hip-led-squat": ["fuller", "female"],
-  "kettlebell-goblet-squat": ["fuller", "female"],
-  "overhead-press": ["fuller", "female"],
-  "wall-slide": ["fuller", "female"],
-  "shoulder-car": ["fuller", "female"],
-  "straight-knee-heel-drop-off-a-step": ["fuller", "female"],
-  "bent-knee-heel-drop-off-a-step": ["fuller", "female"],
-  "standing-overhead-shelf-reach": ["fuller", "female"],
-  "bench-supported-kettlebell-row": ["fuller", "female"]
+  "bodyweight-squat": ["fuller", "female", "soft_torso"],
+  "hip-led-squat": ["fuller", "female", "soft_torso"],
+  "kettlebell-goblet-squat": ["fuller", "female", "soft_torso"],
+  "overhead-press": ["fuller", "female", "soft_torso"],
+  "wall-slide": ["fuller", "female", "soft_torso"],
+  "shoulder-car": ["fuller", "female", "soft_torso"],
+  "straight-knee-heel-drop-off-a-step": ["fuller", "female", "soft_torso"],
+  "bent-knee-heel-drop-off-a-step": ["fuller", "female", "soft_torso"],
+  "standing-overhead-shelf-reach": ["fuller", "female", "soft_torso"],
+  "bench-supported-kettlebell-row": ["fuller", "female", "soft_torso"]
 }

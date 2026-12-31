@@ -14,6 +14,7 @@ const featureHints: Record<Feature, string> = {
   legs: "Open a result in View with Fuller legs.",
   fuller: "Open a result in View with Fuller figure.",
   female: "Open a result in View with Female frame.",
+  soft_torso: "Open a result in View with Softer torso.",
   guides: "Choose a movement to trace a point. Try Pull-Up to switch between the blade tip and elbow.",
   anatomy: "Open any movement to inspect either shoulder.",
   hip: "Inspect either hip during a hip CAR or a bodyweight squat.",
