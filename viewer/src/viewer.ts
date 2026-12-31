@@ -10,6 +10,7 @@ import type { HipCutaway, HipStructure, HipView } from "./hip.js";
 import { ScapulaPose, ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
 import { ComparisonLines, MotionGuides, motionGuideFor, rightBladeTip, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
+import { Cane } from "./cane.js";
 import { GazeOverlay } from "./gaze.js";
 import { Examiner, examinerAt } from "./examiner.js";
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
@@ -1868,6 +1869,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           binding = this.createThighBandBinding(spec);
         } else if (spec.kind === "sled") {
           binding = { spec, objs: [new Sled()] };
+        } else if (spec.kind === "cane") {
+          binding = { spec, objs: [new Cane()] };
         } else if (spec.kind === "sandbag") {
           binding = { spec, objs: [this.createSandbagMesh()] };
         } else {
@@ -2100,6 +2103,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         this.updateThighBandGeometry(b.bandMesh);
       } else if (objs[0] instanceof Sled && this.pelvisBone) {
         objs[0].place(this.pelvisBone.getWorldPosition(new THREE.Vector3()), this.sledTrack, this.getCurrentPlaybackTime());
+      } else if (objs[0] instanceof Cane && spec.tip_track) {
+        const hand = spec.attach === "hand_L" ? basisL : basisR;
+        if (hand) objs[0].place(spec.tip_track, this.getCurrentPlaybackTime(), hand);
       } else if (spec.kind === "sandbag" && b.objs[0]) {
         const obj = b.objs[0];
         if (!this.thighBoneL || !this.thighBoneR || !this.pelvisBone || !this.spineLumbarBone) continue;

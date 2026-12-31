@@ -1,4 +1,4 @@
-import { CATEGORY_LABELS, formatEquipment, indexMovement, muscleKey, muscleLabels, search, type Filters, type Guide, type Related } from "./discovery";
+import { CATEGORY_LABELS, formatEquipment, indexMovement, isPrototype, muscleKey, muscleLabels, search, type Filters, type Guide, type Related } from "./discovery";
 import { relationships, type Relation } from "./relationships";
 import { trainingMethods } from "./methods";
 import { buildLabels, featureLabels, type Feature } from "./features";
@@ -43,7 +43,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
   const relatedButton = el("related-exercises") as HTMLButtonElement;
   const kind = el("relationship-filter") as HTMLSelectElement;
   const examples = el("examples");
-  const index = motions.map(m => indexMovement(m));
+  const index = motions.filter(m => !isPrototype(m)).map(m => indexMovement(m));
   const facets = new Map<Facet, HTMLSelectElement>();
   const feature = el("feature-filter") as HTMLSelectElement;
   const groups = feature.querySelectorAll("optgroup");
@@ -269,6 +269,7 @@ export function mountDiscovery(motions: MotionEntry[], refresh: () => void, open
   }
 
   function upsert(entry: MotionEntry) {
+    if (isPrototype(entry)) return;
     const at = index.findIndex(e => e.motion.id === entry.id);
     index[at < 0 ? index.length : at] = indexMovement(entry);
   }

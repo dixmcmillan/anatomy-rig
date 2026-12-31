@@ -93,6 +93,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
     - `"thigh_band"` (`"thighs"` — dynamic fabric loop stretched around the distal thighs)
     - `"dowel"` (`"both_hands"`, `"hand_L"`, `"hand_R"`)
     - `"sled"` (`"pelvis"`) tows a load from a waist belt on a [straight forward pass](#forward-sled-drag).
+    - `"cane"` (`"hand_R"` or `"hand_L"`) is one rigid piece planted from a [timed tip track](#cane-with-a-planted-tip).
     - `"sandbag"` (`"hip_L"`, `"hip_R"`, `"pelvis"` — draped across the hip crease or anterior pelvis)
   - Fixed `balance_dome` supports have the curved side up. Use `balance_platform` for the flat side up. The optional `tilting-platform` tag rolls the platform with the hands. Author contact with the actual rounded surface in mind. The surface solver uses a planar approximation.
   - For `standing-hallux-press`, the `side_right` preset shows the inside of the right foot, `front` frames both feet and `three_quarter` shows the full stance. Use a fixed `yoga_block` named `toe_support` under the pad. The arrow moves down during the first phase with `foot_intrinsics_R` as primary, stays down during the hold and recedes when the muscle becomes secondary. Keep the toe and arch still.
@@ -308,6 +309,33 @@ Search **Sled pull** or open [Forward Sled Drag](../motions/forward-sled-drag.js
 For a straight pass along Blender −Y, add `"accessories": [{ "kind": "sled", "attach": "pelvis" }]` and set `"loop": false`. Keep the pelvis near X = 0. The [R6 hitch](research/r6-equipment.md#forward-sled-drag) sits 102 mm behind and 60 mm above the pelvis. The two-metre line runs to the eye at X = 0 and Z = 100 mm. Allow another 600 mm behind the eye for the runners. This example moves the [farmer’s walk](../motions/farmers-walk.json) route 400 mm forward to keep the rear corners on the floor.
 
 The viewer computes the furthest pull from the solved poses in Studio or the baked clip in View. The sled slides without rolling and stays parked when the belt moves back. Edit the walk to change its travel. Check both ends of the line and the runner corners after edits. The standalone GLB contains only the figure. The viewer draws the equipment from the manifest.
+
+### Cane with a planted tip
+
+[Cane-Assisted Walking](../motions/cane-assisted-walking.json) is a prototype. Its timing awaits clinical review, so the `prototype` tag keeps it out of the library and the search. Open it with `?motion=cane-assisted-walking` or through **Reviews**. After that review, remove the tag and add the clip to the [catalog](../viewer/src/catalog.ts) and [relationships](../viewer/src/relationships.ts).
+
+![Two gait cycles from the right side and the front, labeled with each phase](cane-assisted-walking.jpg)
+
+Add `"accessories": [{ "kind": "cane", "attach": "hand_R", "tip_track": [...] }]`. Each key gives the lowest point of the rounded tip in Blender world metres, with the same timing and easing rules as a [gaze target](#gaze-targets).
+
+```json
+"tip_track": [
+  { "t": 0, "position_m": [-0.3, 0.5, 0] },
+  { "t": 1, "position_m": [-0.3, 0.5, 0] },
+  { "t": 1.4, "position_m": [-0.3, 0.35, 0.035], "easing": "linear" },
+  { "t": 1.8, "position_m": [-0.3, 0.2, 0], "easing": "linear" }
+]
+```
+
+- Repeat a position to plant the tip. The last position holds to the end of the clip. Height is clearance above the floor.
+- The cane never stretches and never follows the hand. The viewer stands it on the tip and points it at the grip, so an arm that misses shows a gap at the handle. No solver moves the arm to the cane. Fit shoulder, elbow, forearm and wrist keys until the grip stays 865.5 mm from the center of the cap, which is 18 mm above the contact point.
+- Reuse the hand keys in the example. They close around the 28 mm handle with the palm on top. The hand sits 78 mm behind the shaft.
+- Add keys one frame after a foot lifts and one frame before it lands. The hips dip while a pin blends, and a long blend pulls the hand off the handle.
+- In Studio, add a **Cane** under **Accessories** to stand one beside the foot, and use ↔ to mirror the hand and the track. Edit tip keys in the motion file.
+
+![The tip before landing, at plant, at mid-support, at the end of support and after lifting, from a fixed camera](cane-tip.jpg)
+
+The [contact test](../scripts/audit/cane.test.mjs) checks the grip, tip, soles and leg clearance in Studio and the baked clip.
 
 ### Seated knee traction and ankle mobilization
 

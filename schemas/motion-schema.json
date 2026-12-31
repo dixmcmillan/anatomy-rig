@@ -157,7 +157,7 @@
       "properties": {
         "kind": {
           "type": "string",
-          "enum": ["dumbbell", "kettlebell", "yoga_block", "indian_club", "thigh_band", "dowel", "sandbag", "sled", "stability_ball", "slider", "ankle_weight", "resistance_band"]
+          "enum": ["dumbbell", "kettlebell", "yoga_block", "indian_club", "thigh_band", "dowel", "sandbag", "sled", "cane", "stability_ball", "slider", "ankle_weight", "resistance_band"]
         },
         "attach": {
           "type": "string",
@@ -166,12 +166,24 @@
             "ankle_R", "ankle_L", "ankle_to_pole_R", "ankle_to_pole_L", "ankle_glide_to_pole_R", "ankle_glide_to_pole_L",
             "wrist_to_pole_R", "wrist_to_pole_L", "foot_over_shoulder_R", "foot_over_shoulder_L",
             "forefoot_to_pole_R", "forefoot_to_pole_L", "forefoot_to_hands_R", "forefoot_to_hands_L", "between_forefeet", "behind_shins", "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L"]
+        },
+        "tip_track": {
+          "description": "World positions of the lowest point of a cane's rounded tip in Blender metres. Start at zero and increase time through at most duration_s. Repeat a position to keep the tip planted.",
+          "type": "array",
+          "minItems": 1,
+          "prefixItems": [{ "properties": { "t": { "const": 0 } }, "$ref": "#/$defs/gazeKey" }],
+          "items": { "$ref": "#/$defs/gazeKey" }
         }
       },
       "allOf": [
         {
           "if": { "properties": { "kind": { "const": "sled" } } },
           "then": { "properties": { "attach": { "const": "pelvis" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "cane" } } },
+          "then": { "required": ["tip_track"], "properties": { "attach": { "enum": ["hand_R", "hand_L"] } } },
+          "else": { "not": { "required": ["tip_track"] } }
         },
         {
           "if": { "properties": { "attach": { "enum": ["heel_R", "heel_L", "both_heels"] } } },

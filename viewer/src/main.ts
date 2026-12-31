@@ -3,7 +3,7 @@ import "./style.css";
 import { mountBookmarks } from "./bookmarks";
 import { mountFigureControls } from "./figure-controls";
 import { featureLabels, featuresFor, type Feature } from "./features";
-import { CATEGORY_LABELS, formatEquipment, isHeldEffort } from "./discovery";
+import { CATEGORY_LABELS, formatEquipment, isHeldEffort, isPrototype } from "./discovery";
 import { mountLearn } from "./learn";
 import { mountAnatomyControls } from "./anatomy-controls";
 import { mountGuideControls } from "./guide-controls";
@@ -1260,7 +1260,7 @@ async function init(): Promise<void> {
     const matches = isStudioMode || !reviews || batch ? result.matches : reviews.library(result.matches);
     const customMatches = result.custom;
     const count = matches.length + customMatches.length;
-    const total = manifest.motions.length + drafts.length;
+    const total = manifest.motions.filter(m => !isPrototype(m)).length + drafts.length;
     libraryCountEl.textContent = batch || count === total ? String(count) : `${count}/${total}`;
 
     document.getElementById("show-matches")!.textContent = count === 1 ? "Show 1 exercise" : `Show ${count} exercises`;

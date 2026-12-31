@@ -115,6 +115,9 @@ const focusAreas: Record<string, string> = {
   thoracic_spine: "Thoracic spine", posterior_chain: "Posterior chain", full_body: "Full body",
 };
 
+/** Clips awaiting review open from their link or a review batch, not from the library. */
+export const isPrototype = ({ tags }: Movement) => tags?.includes("prototype") ?? false;
+
 // Use whole-exercise targets, never an incidental highlight from a setup phase.
 export function indexMovement<T extends Movement>(motion: T, { customDraft = false } = {}) {
   const { id, name, category = "mobility", tags = [], equipment = ["bodyweight"], focus = [] } = motion;
