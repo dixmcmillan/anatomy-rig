@@ -1987,6 +1987,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           const obj = objs[idx];
           if (!obj || !hb) return;
           obj.position.copy(hb.palmCenter);
+          // Place the 31 mm handle inside the authored curl, clear of the palm.
+          if (this.currentMotion?.tags?.includes("dumbbell-grip")) {
+            obj.position.addScaledVector(hb.palmNormal, 0.007).addScaledVector(hb.fingerDir, 0.006);
+          }
           obj.quaternion.copy(makeBasisQuatXFirst(hb.radialDir, hb.palmNormal));
         });
       } else if (spec.kind === "indian_club") {

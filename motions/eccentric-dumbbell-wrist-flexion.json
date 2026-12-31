@@ -51,7 +51,8 @@
   "tags": [
     "eccentric",
     "forearm",
-    "seated"
+    "seated",
+    "dumbbell-grip"
   ],
   "prop": "none",
   "recommended_views": [
@@ -89,7 +90,15 @@
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 86,
         "forearm_pronation_R": -78,
-        "hand_grip_R": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
         "wrist_flexion_R": -27
       },
       "active_muscles": {
@@ -122,7 +131,15 @@
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 86,
         "forearm_pronation_R": -78,
-        "hand_grip_R": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
         "wrist_flexion_R": 32
       },
       "active_muscles": {
@@ -155,7 +172,15 @@
         "elbow_flexion_L": 20,
         "elbow_flexion_R": 86,
         "forearm_pronation_R": -78,
-        "hand_grip_R": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
         "wrist_flexion_R": -27
       },
       "active_muscles": {
