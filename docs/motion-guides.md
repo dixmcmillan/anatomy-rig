@@ -8,10 +8,11 @@ In the library, select **Motion guides** under **All builds & tools**. Open **Pu
 
 - **Track** selects one point where a movement offers a choice. Change points at the same instant or loop a phase and compare successive passes.
 - **Path** shows the full route. The solid cyan dot follows the live pose. The bright section leads into it. A hollow cyan ring marks the start on the pulling and breathing examples. Seeking backward reconstructs the trail at that time.
+- **Gravity** or **Band pull** draws an arrow from the equipment. **Support** places diamonds at intended contacts. Toggle these independently of Path, the gold reference and Start pose. Only the examples below offer these switches.
 - **Relative to chest** carries the whole path, including the starting ring, with the upper chest as it turns and travels. **In room** keeps the route fixed. The three pulls offer both views. All other examples use the room.
 - The **gold ring** stays where the reference started in the room. The gold dot follows the actual hand, ankle or other named reference. Watch for separation. The hand marker follows the base of the middle finger, above the contact surface.
 - **Start pose** adds a translucent blue copy of the figure at time zero in the room. Equipment stays with the moving figure. **Fade** softens the surface away from the tracked point while Path is on. Both work with muscle highlights off.
-- The **magnifier** fits the path and visible reference. Hide the reference for a closer look. Tap the magnifier again to return or pick a camera preset. On the three pulls, opening guides from a preset starts focused. The row switches from its default three-quarter view to Right Side to expose the working arm. Manual orbits stay put on entry.
+- The **magnifier** fits the path, visible reference and selected guides. Hide the reference for a closer look. Tap the magnifier again to return or pick a camera preset. On the three pulls, opening guides from a preset starts focused. The row switches from its default three-quarter view to Right Side to expose the working arm. Manual orbits stay put on entry.
 - **×** restores the camera from before opening guides and removes the overlays. Playback keeps its current time and play state. Close guides to open **Shoulder anatomy** or compare two figures. Loading a different movement clears the guide. Choosing another result with the Motion guides filter active opens that movement’s own guide.
 
 ## Points and phases to compare
@@ -54,9 +55,28 @@ The other skeletal markers follow bone origins. The elbow uses `forearm_R`, the 
 
 The rib cage reference uses `spine_thoracic_mid`. Each breathing example follows the right-side vertex with the greatest displacement in its named shape target, `abdominal_excursion` or `lateral_rib_expansion`. Compare it against `spine_lumbar_upper` or `spine_thoracic_lower` respectively. The illustrative breath cues follow expansion (1 to 2 s), pause (2 to 3 s) and return (3 to 4 s). They illustrate one rhythm and do not measure breathing.
 
-The goblet squat’s bell and thigh loop and the two banded rocks’ ankle-to-pole attachments supply the resistance illustrations. In the rocks, compare Rock forward (1 to 2.75 s) and Rock back (4.25 to 6 s). The arrow shows the line toward the tie. Its length does not indicate tension. Hiding equipment leaves the authored movement unchanged.
+## Where does the load pull?
 
-Guides remain visible through the figure. Orbit to check depth. A short projected path can hide motion toward the camera. These examples do not measure forces, contact pressure or muscle activity, diagnose conditions or score form.
+| Replay | What to compare |
+| --- | --- |
+| [Dumbbell arm bar roll](../motions/dumbbell-arm-bar-roll.json) · Three-quarter | Follow the right shoulder dot up to **1.4 s**. Orbit during the hold at **1.7 s**. The arrow starts at the right dumbbell handle and points toward the floor through the unwind from **2 s** and the wrap at **3.8 s**. |
+| [Floor](../motions/banded-ankle-dorsiflexion-mobilization.json) and [elevated](../motions/elevated-foot-banded-ankle-rock.json) ankle rocks · Right Side | Compare **2.75 s** with **1 s** and the return from **4.25 s**. The knee advances over a planted foot. Follow the outside edge of the strap toward the low pole. The elevated band slopes more steeply. |
+| [Goblet squat](../motions/kettlebell-goblet-squat.json) · Three-quarter | At **1.65 s**, compare the bell's downward arrow with the thigh loop's inward pull. Watch the bell rise from **2.3 s**. |
+
+Hiding the weight, band or pole hides its arrow. In the ankle rocks, Band pull takes over the equipment arrow. Closing guides restores ordinary playback.
+
+![Arm bar at 1.7 s, floor and elevated rocks at 2.75 s and goblet squat at 1.65 s in both themes on desktop and phone](guide-pull.jpg)
+
+## Which points support the figure?
+
+- [Loaded bird dog](../motions/loaded-bird-dog.json) switches from Right Side to Three-quarter on entry to separate the knees. Step from **0.13 to 0.17 s** and **6.13 to 6.17 s**. The left knee diamond disappears and returns. The left palm and right knee stay marked through the reach at **2.6 s** and reset at **6.3 s**. The knee passes near the floor around **1.5 s** without settling back at its starting spot.
+- [Incline Roman chair side bend](../motions/incline-roman-chair-side-bend.json) in Front view shows the right thigh against the inclined deck and the left shin at the restraint. Compare **0 s**, the **1.4 to 2 s** hold and **3.8 s**. Hide either piece in Props to remove just its diamond.
+
+![Bird dog at setup and reach, then the chair at 1.4 s in both themes on desktop and phone](guide-support.jpg)
+
+These are selected [audited contacts](research/core-support-repairs.md). The guide tracks the same skin point from setup. A floor point must stay within 2.5 mm of the floor and 10 mm of its setup spot. The chair points must stay within 3 mm of the corresponding deck or sleeve surface point. Other possible contacts are left unmarked.
+
+Orbit to check depth. Guides remain visible through the figure and a path or arrow viewed end-on can look short. These illustrations do not estimate force, tension, pressure, weight distribution or muscle activity.
 
 ## Embedding and extending
 
@@ -71,6 +91,7 @@ if (guide) {
   const previous = viewer.getCameraView();
   viewer.setMotionGuides({
     path: true, steady: true, start: false, fade: true,
+    resistance: true, support: true,
     landmark: guide.moving, frame: guide.chestFrame ? "chest" : "room",
   });
   viewer.frameMotionGuides();
@@ -81,7 +102,7 @@ if (guide) {
 }
 ```
 
-Use `guide.alternatives` for additional choices. Pass a choice’s `moving` value as `landmark`. An omitted or unsupported landmark uses the default point. The API defaults to room coordinates and an unfaded figure. Guide settings stay local to the viewer.
+Check `guide.resistance` and `guide.support` for availability. `onFrame` supplies the current `guideCue` when a direction or support is enabled. Use `guide.alternatives` for additional choices. Pass a choice’s `moving` value as `landmark`. An omitted or unsupported landmark uses the default point. The API defaults to room coordinates and an unfaded figure. Guide settings stay local to the viewer.
 
 The [guide map](../viewer/src/motion-guides.ts) also supplies the library filter, questions and illustrative phase cues. Check the full motion and return in two views before choosing a reference. Paths use up to 180 intervals per clip. Studio edits and build changes rebuild the path and setup mesh.
 

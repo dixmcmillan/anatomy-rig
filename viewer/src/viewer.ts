@@ -70,6 +70,7 @@ export interface CaptureSnapshotOptions {
 }
 
 export interface FrameState {
+  guideCue?: string;
   comparison?: { time: number; phaseLabel: string };
   examiner?: NonNullable<ReturnType<typeof examinerAt>>;
   time: number;
@@ -2210,7 +2211,6 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   }
 
   private updateProps(): void {
-    this.guides?.update(this.getCurrentPlaybackTime());
     if (this.cutaway) {
       this.cutaway.update(this.currentMotion?.id);
       if (this.cutawayTarget) {
@@ -2265,6 +2265,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       updateWristArrow(this.wristArrow, this.handBoneR, this.forearmBoneR, this.currentMotion.phases, this.getCurrentPlaybackTime());
     }
     this.updateAccessories();
+    this.guides?.update(this.getCurrentPlaybackTime());
     const propKind: MotionProp = this.currentMotion?.prop ?? "none";
     if (this.landmine) this.landmine.station.visible = false;
     const showBuiltIn = this.showProps && this.props?.builtIn?.visible !== false;
@@ -2751,15 +2752,27 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const guide = motion && motionGuideFor(motion.id);
     if (!this.guideLayers || !motion || !guide || !this.currentRoot) {
       this.guideLayers = null;
+      // Restore any ordinary equipment arrow taken over by the guide.
+      if (guide?.resistance === "band") this.updateAccessories();
       this.updateBodyShell();
       return;
     }
     const time = this.getCurrentPlaybackTime();
     try {
-      this.guides = new MotionGuides(this.currentRoot, guide, this.guideLayers, motion.duration_s, t => this.applyFigurePose(t));
+      this.syncApparatusProps();
+      this.syncAccessories();
+      const sample = (t: number) => {
+        this.applyFigurePose(t);
+        if (guide.resistance) this.updateAccessories();
+      };
+      this.guides = new MotionGuides(this.currentRoot, guide, this.guideLayers, motion.duration_s, sample, {
+        accessories: this.accessoryBindings,
+        apparatus: motion.apparatus?.map(({ id, kind }, i) => ({ id, kind, group: this.apparatusGroup.children[i] })) ?? [],
+      });
     } finally {
       this.applyFigurePose(time);
       this.currentRoot.updateMatrixWorld(true);
+      if (guide.resistance) this.updateAccessories();
     }
     this.guides.show(this.guideLayers);
     this.guides.update(time);
@@ -3532,6 +3545,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const examiner = this.examiner && examinerAt(this.currentMotion.phases, t);
     const state: FrameState = {
       ...(examiner && { examiner }),
+      ...(this.guides?.cue && { guideCue: this.guides.cue }),
       time: t,
       duration: this.currentMotion.duration_s,
       playing: this.playing,
