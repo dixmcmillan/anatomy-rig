@@ -3468,6 +3468,7 @@ body.resizing-sidebar {
 .figure-tools:has(#open-shoulder:disabled) #open-guides,
 .figure-tools:has(#guide-tools:not([hidden])) #anatomy-entry,
 #app:has(#guide-tools:not([hidden])) .surface-hint,
+#app:has(#guide-path[hidden]) .path-hint,
 #app:has(#guide-tools[hidden]) .guide-hint { display: none; }
 
 #open-guides:not([hidden]) {

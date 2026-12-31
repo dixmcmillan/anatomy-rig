@@ -61,7 +61,7 @@ export function mountGuideControls(viewer: MovementViewer) {
 
   function show() {
     originalView = viewer.getCameraView();
-    if (![path, steady, start, resistance, support].some(active)) path.setAttribute("aria-pressed", "true");
+    if (![path, steady, start, resistance, support].some(active)) (path.hidden ? steady : path).setAttribute("aria-pressed", "true");
     update();
     tools.hidden = false;
     open.hidden = true;
@@ -70,7 +70,7 @@ export function mountGuideControls(viewer: MovementViewer) {
       viewer.setCameraPreset("three_quarter", true);
     }
     if (!coordinates.hidden && originalView.preset) focus();
-    (tracking.hidden ? path : landmark).focus();
+    (!tracking.hidden ? landmark : path.hidden ? steady : path).focus();
   }
   function hide() {
     if (tools.hidden) return;
@@ -128,10 +128,11 @@ export function mountGuideControls(viewer: MovementViewer) {
     open.hidden = !guide;
     if (guide) {
       tracking.hidden = !guide.alternatives;
-      landmark.replaceChildren(...[guide, ...(guide.alternatives ?? [])].map(p => new Option(p.path, p.moving)));
+      landmark.replaceChildren(...[guide, ...(guide.alternatives ?? [])].map(p => new Option(p.path ?? "", p.moving)));
       coordinates.hidden = !guide.chestFrame;
       coordinates.value = guide.chestFrame ? "chest" : "room";
-      path.textContent = guide.alternatives ? "Path" : guide.path;
+      path.hidden = fade.hidden = !guide.path;
+      path.textContent = guide.alternatives ? "Path" : guide.path ?? "";
       steady.hidden = !guide.steady;
       steady.textContent = guide.steady ?? "";
       resistance.hidden = !guide.resistance;

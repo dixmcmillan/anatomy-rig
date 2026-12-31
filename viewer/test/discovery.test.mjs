@@ -42,7 +42,8 @@ test("movement options distinguish supported builds, teaching text and the share
   ]);
   const guided = ids(find("", { feature: "guides" }));
   for (const id of ["scapular-pull-up", "pull-up", "single-arm-dumbbell-row",
-    "bench-sit-to-stand", "half-kneel-to-stand", "single-leg-romanian-deadlift"]) {
+    "bench-sit-to-stand", "half-kneel-to-stand", "single-leg-romanian-deadlift",
+    "hand-supported-mini-squat"]) {
     assert.ok(guided.includes(id), id);
   }
   assert.deepEqual(ids(find("", { feature: "learn" })), entries.filter(e => e.motion.teaching).map(e => e.motion.id));
