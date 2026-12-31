@@ -244,6 +244,7 @@ export function propReader(entry, clip, skin) {
         }
         continue;
       }
+      if (spec.kind === "dowel") checkShaft(name, v.accessoryBindings[i].shaftMesh, "x");
       if (!sides.length) unknown.add("attachment:" + name);
       for (const [j, side] of sides.entries()) {
         const obj = objs[j] ?? objs[0];

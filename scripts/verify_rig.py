@@ -30,6 +30,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.compile_motion import compile_single_motion, ease_t  # noqa: E402
 from scripts.manifest_utils import validate_slim_manifest  # noqa: E402
+from scripts.prop_contacts import intersecting_bones  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
@@ -1827,17 +1828,6 @@ def _bvh_cylinder(p0: Vector, p1: Vector, radius: float, segments: int = 12) -> 
     return bvh
 
 
-def _poly_dominant_bones(eval_fig: bpy.types.Object, poly_indices: set[int]) -> list[tuple[str, int]]:
-    counts: dict[str, int] = {}
-    mesh = eval_fig.data
-    vgs = eval_fig.vertex_groups
-    for pi in poly_indices:
-        v = mesh.vertices[mesh.polygons[pi].vertices[0]]
-        bn = vgs[max(v.groups, key=lambda g: g.weight).group].name if v.groups else "none"
-        counts[bn] = counts.get(bn, 0) + 1
-    return sorted(counts.items(), key=lambda kv: -kv[1])[:4]
-
-
 def _roller_distance(track: list[dict], t: float) -> float:
     for a, b in zip(track, track[1:]):
         if t <= b["t"]:
@@ -1848,7 +1838,6 @@ def _roller_distance(track: list[dict], t: float) -> float:
 
 def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir: Path) -> None:
     """Check props at 6 Hz, sampling traveling rollers at frames and half-frames."""
-    hand_prefixes = ("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_", "palm_")
 
     def _b2t(v: Vector) -> Vector:
         return Vector((v.x, v.z, -v.y))
@@ -1880,10 +1869,8 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
         pairs = fig_bvh.overlap(prop_bvh)
         if not pairs:
             return
-        bcounts = _poly_dominant_bones(eval_fig, {p[0] for p in pairs})
-        if ignore_hands:
-            bcounts = [(b, c) for b, c in bcounts if not b.startswith(hand_prefixes)]
-        assert not bcounts, f"{clip_id} t={t_s:.2f}s intersects {prop_name}: faces={bcounts}"
+        hits = intersecting_bones(eval_fig, {p[0] for p in pairs}, ignore_hands=ignore_hands)
+        assert not hits, f"{clip_id} t={t_s:.2f}s intersects {prop_name}: faces={hits.most_common(4)}"
 
     checked_clips = 0
     for mid, m in sorted(by_id.items()):
@@ -1968,6 +1955,8 @@ def _verify_prop_clearances(dist_dir: Path, by_id: dict[str, dict], motions_dir:
             else:
                 t_s = (k / max(1, steps)) * dur
                 _eval_at(m["fps"], t_s)
+                # Report the frame Blender evaluated, including rounding to whole frames.
+                t_s = bpy.context.scene.frame_current / m["fps"]
             deps = bpy.context.evaluated_depsgraph_get()
             eval_fig = fig_obj.evaluated_get(deps)
             mw = eval_fig.matrix_world
