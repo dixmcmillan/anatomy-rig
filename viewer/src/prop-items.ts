@@ -1,3 +1,4 @@
+import { romanChair } from "./roman-chair.js";
 import type { MotionEntry } from "./registry.js";
 
 export interface PropItem {
@@ -22,7 +23,12 @@ export function propItems(motion: MotionEntry) {
   const prop = motion.prop;
   const builtIn = prop && prop !== "none" ? add("prop:" + prop, prop === "trx" ? "TRX straps" : title(prop)) : null;
   const supports = motion.apparatus ?? [];
-  const apparatus = supports.map(({ id, kind }) => {
+  const chair = romanChair(motion);
+  const apparatus = supports.map(item => {
+    const { id, kind } = item;
+    if (item === chair?.base) return add("apparatus:" + id, "Chair frame");
+    if (item === chair?.pad) return add("apparatus:" + id, "Thigh pad");
+    if (item === chair?.bar) return add("apparatus:" + id, "Leg restraint");
     const side = id.match(/^(.*[_-]|)(left|right|l|r)$/);
     const opposite = { left: "right", right: "left", l: "r", r: "l" };
     const mate = side && side[1] + opposite[side[2] as keyof typeof opposite];
