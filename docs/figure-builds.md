@@ -61,7 +61,7 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 
 ## Coverage
 
-`node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body (see the note on hand depth below). It also fails if more than 25 mm is pressed flat, since nothing deeper has been reviewed by eye, or if the rendered depth below the floor differs from the measured one by more than 1 mm.
+`node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body. It also fails if more than 25 mm is pressed flat, since nothing deeper has been reviewed by eye, or if the rendered depth below the floor differs from the measured one by more than 1 mm. Hand depth is read within 30 mm of the surface. A hand that Original already holds about that deep, as in some hands-on-hips poses, cannot be compared, so the check fails that movement too.
 
 | Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Nearest hand to body, mm | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -173,7 +173,7 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 
 Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. In `side-lying-clamshell` the wrist under the head already sits 7.9 mm inside it on Original, and 8.8 mm on Fuller figure. No hand entered the body in any other row. "Pressed flat" is the most added surface the floor holds up at any instant. "Lifted off floor" is the largest gap where Original rests and a slimmer build does not. The check reports it without a limit.
 
-**Hand depth.** The check prints its "Hand in body" column in metres and compares it with a limit in millimetres, so that column always reads 0.0 and cannot fail. The depths quoted for `side-lying-clamshell` come from a corrected copy of the same measurement. It stops at 30 mm, so the two clips below with hands on the hips were measured by testing which points of the hand lie inside the body. Until the script is fixed, check any clip where a hand touches the body by eye.
+**Hand depth.** The check reads hand depth within 30 mm of the surface. The two clips below with hands on the hips sit about that deep on Original, so the check fails them as too deep to compare. Their figures come from testing which points of the hand lie inside the body.
 
 ### Checked and not offered
 
@@ -200,7 +200,7 @@ The check does not measure a gap between a slimmer build and equipment. Measured
 - **Slimmer regions.** Female frame's upper back sits up to 9.4 mm above the floor when lying in Floor Get-Up, and its knees up to 7.1 mm above it in Bird Dog and Cat-Cow. Closing those gaps, and the larger ones that keep a build unlisted, needs the pose solved again for the build.
 - **Benches and other supports.** Only the floor presses a build flat. A build that enters a bench, bar or wall by more than 5 mm still fails the check, which is why Hip Thrust, Bench Sit to Stand and Barbell Back Squat are limited.
 - **Hands resting on the body.** Hands follow Original's surface. Where they rest on the hips or legs, a larger build covers the fingers. Those clips need the hand solved again for the build.
-- **Hand depth and equipment gaps in the check.** Fix the unit of the hand depth, and report gaps to equipment as it does for the floor.
+- **Equipment gaps in the check.** Report a slimmer build leaving a bar or bench, as it does for the floor.
 - **Other movements.** Only the movements above were measured. Run the script with a movement ID to qualify another: `node scripts/check_figure_builds.mjs bulgarian-split-squat`.
 - **Body against body.** The check covers hands. Thigh against trunk and upper arm against chest were reviewed by eye, not measured.
 - **Different proportions.** Longer or shorter limbs and a different reach need a refitted skeleton and clips solved again. [The feasibility study](research/full-body-feasibility.md) lists those gates.

@@ -27,6 +27,8 @@ const BUILDS = path.join(ROOT, "viewer", "src", "figure-builds");
 // deeper than its limit has been reviewed by eye. "Drawn" is how far the
 // rendered depth may differ from the measured one.
 export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, hand: 5, drawn: 1 };
+// A hand's depth is read against surface vertices within this distance of it.
+const HAND_REACH_M = 0.03;
 
 const args = process.argv.slice(2);
 const at = args.indexOf("--samples");
@@ -59,7 +61,7 @@ async function work() {
   await page.goto(`http://127.0.0.1:${server.address().port}`);
   for (let next; (next = queue.shift());) {
     const [index, id] = next;
-    results[index] = await page.evaluate(measure, { id, builds: args.length ? builds : listed[id], samples });
+    results[index] = await page.evaluate(measure, { id, builds: args.length ? builds : listed[id], samples, reach: HAND_REACH_M });
     console.error("checked", id);
   }
   await browser.close();
@@ -68,7 +70,7 @@ await Promise.all(Array.from({ length: Math.min(3, ids.length) }, work));
 server.close();
 const rows = results.flat();
 
-async function measure({ id, builds, samples }) {
+async function measure({ id, builds, samples, reach }) {
   const THREE = await import("three");
   const { MovementViewer } = await import("/lib/index.js");
   const viewer = window.viewer ??= new MovementViewer(document.getElementById("stage"), { autoPlay: false });
@@ -105,13 +107,13 @@ async function measure({ id, builds, samples }) {
   }
   // The same vertex before the floor presses it flat.
   const free = (i, target) => THREE.SkinnedMesh.prototype.getVertexPosition.call(body, i, target).applyMatrix4(body.matrixWorld);
-  // How far vertex i has moved out along its normal to reach a point.
+  // How far a point sits out along the posed normal of vertex i, in metres.
   function along(i, out, point) {
     THREE.Mesh.prototype.getVertexPosition.call(body, i, p);
     q.fromBufferAttribute(normal, i).multiplyScalar(0.001).add(p);
     body.applyBoneTransform(i, p).applyMatrix4(body.matrixWorld);
-    body.applyBoneTransform(i, q).applyMatrix4(body.matrixWorld).sub(p);
-    return ((out[point * 3] - out[i * 3]) * q.x + (out[point * 3 + 1] - out[i * 3 + 1]) * q.y + (out[point * 3 + 2] - out[i * 3 + 2]) * q.z) * 1000;
+    body.applyBoneTransform(i, q).applyMatrix4(body.matrixWorld).sub(p).normalize();
+    return (out[point * 3] - out[i * 3]) * q.x + (out[point * 3 + 1] - out[i * 3 + 1]) * q.y + (out[point * 3 + 2] - out[i * 3 + 2]) * q.z;
   }
 
   // Each hand against the changed surface elsewhere on the body: the distance
@@ -137,7 +139,7 @@ async function measure({ id, builds, samples }) {
           }
         }
         gap = Math.min(gap, Math.sqrt(best));
-        if (best < 0.03 ** 2) depth = Math.max(depth, -along(nearest, out, h));
+        if (best < reach ** 2) depth = Math.max(depth, -along(nearest, out, h));
       }
     }
     return { gap, depth };
@@ -263,10 +265,12 @@ for (const row of rows) {
   if (row.pressed * 1000 > LIMITS_MM.pressed) over.push("pressed");
   if (row.drawn * 1000 > LIMITS_MM.drawn) over.push(`drawn depth differs by ${mm(row.drawn)}`);
   if (row.equipment * 1000 > LIMITS_MM.equipment) over.push(`equipment (${row.equipmentAt})`);
-  if (row.hand[1] - row.hand[0] > LIMITS_MM.hand) over.push("hand");
+  if ((row.hand[1] - row.hand[0]) * 1000 > LIMITS_MM.hand) over.push("hand");
+  // Depth is only read near the surface, so a hand this deep cannot be compared.
+  else if (row.hand[1] > HAND_REACH_M * 0.9) over.push("hand too deep to compare");
   if (over.length && listed[row.id]?.includes(row.build)) failed = true;
   console.log(`| ${row.id} | ${row.build} | ${mm(row.floor[0])} to ${mm(row.floor[1])} | ${where(row.pressed, row.pressedAt)} | ${where(row.lifted, row.liftedAt)} | ${mm(row.equipment)} | `
-    + `${mm(row.gap[0])} to ${mm(row.gap[1])} | ${row.hand[0].toFixed(1)} to ${row.hand[1].toFixed(1)} | `
+    + `${mm(row.gap[0])} to ${mm(row.gap[1])} | ${mm(row.hand[0])} to ${mm(row.hand[1])} | `
     + `${over.length ? "Over: " + over.join(", ") : "Pass"} |`);
 }
 process.exit(failed ? 1 : 0);
