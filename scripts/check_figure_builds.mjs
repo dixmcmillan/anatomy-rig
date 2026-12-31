@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Measure what each whole-body figure build changes against the original
 // through a whole rep: how far the drawn surface goes under the floor, how much
-// of it is pressed flat there, how far it pushes into equipment, and how close
+// of it is pressed flat there, how far it enters or leaves equipment, and how close
 // each hand comes to the rest of the body. It selects each build in the viewer
 // and reads the surface back, then renders the figure from the side to confirm
 // that the shader draws the same depth.
@@ -26,7 +26,9 @@ const BUILDS = path.join(ROOT, "viewer", "src", "figure-builds");
 // "Pressed" is how much added surface the viewer lays flat on the floor. Nothing
 // deeper than its limit has been reviewed by eye. "Drawn" is how far the
 // rendered depth may differ from the measured one.
-export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, hand: 5, drawn: 1 };
+// Listed builds add at most 8.7 mm of clearance. The two known losses of
+// upper-back support add at least 12.3 mm.
+export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, equipmentGap: 10, hand: 5, drawn: 1 };
 // A hand's depth is read against surface vertices within this distance of it.
 const HAND_REACH_M = 0.03;
 
@@ -116,6 +118,44 @@ async function measure({ id, builds, samples, reach }) {
     return (out[point * 3] - out[i * 3]) * q.x + (out[point * 3 + 1] - out[i * 3 + 1]) * q.y + (out[point * 3 + 2] - out[i * 3 + 2]) * q.z;
   }
 
+  function worldTriangles(mesh) {
+    const { index, attributes } = mesh.geometry;
+    const points = attributes.position.clone().applyMatrix4(mesh.matrixWorld);
+    const vertex = k => index ? index.getX(k) : k;
+    const triangles = [];
+    for (let k = 0; k < (index ?? points).count; k += 3) {
+      triangles.push(new THREE.Triangle().setFromAttributeAndIndices(points, vertex(k), vertex(k + 1), vertex(k + 2)));
+    }
+    return triangles;
+  }
+
+  // Compare the nearest points of each region to the same equipment mesh.
+  // The point of contact can move to a neighbouring vertex on the build.
+  const parts = Object.entries(Object.groupBy(lead.keys(), i => region[i]));
+  function equipmentGaps(mesh, poses, row, at) {
+    const near = 0.005;
+    const box = new THREE.Box3().setFromObject(mesh);
+    let triangles;
+    function closest(vertices, out, best) {
+      for (const i of vertices) {
+        p.fromArray(out, i * 3);
+        if (box.distanceToPoint(p) >= best) continue;
+        triangles ??= worldTriangles(mesh);
+        for (const tri of triangles) best = Math.min(best, tri.closestPointToPoint(p, q).distanceTo(p));
+      }
+      return best;
+    }
+    for (const [part, vertices] of parts) {
+      const original = closest(vertices, poses[0], near);
+      if (original >= near) continue;
+      const gap = closest(vertices, poses[1], Infinity) - original;
+      if (gap > row.equipmentGap) {
+        row.equipmentGap = gap;
+        row.equipmentGapAt = at(part);
+      }
+    }
+  }
+
   // Each hand against the changed surface elsewhere on the body: the distance
   // to its nearest vertex, and how deep the hand sits under that surface.
   // Search outward along one axis and stop once it alone exceeds the best.
@@ -197,6 +237,7 @@ async function measure({ id, builds, samples, reach }) {
     const row = {
       id, build: name, floor: [0, 0], hand: [0, 0], gap: [Infinity, Infinity], drawn: 0,
       pressed: 0, pressedAt: "", lifted: 0, liftedAt: "", equipment: 0, equipmentAt: null,
+      equipmentGap: 0, equipmentGapAt: "",
     };
     for (let k = 0; k <= samples; k++) {
       const time = seek(k), poses = [neutral[k], pose()];
@@ -234,6 +275,7 @@ async function measure({ id, builds, samples, reach }) {
           // A band or strap is one sheet. Count a crossing from either side.
           for (const material of [object.material].flat()) material.side = THREE.DoubleSide;
           props.push(object);
+          equipmentGaps(object, poses, row, at);
         });
       }
       for (const i of props.length ? surface : []) {
@@ -257,20 +299,21 @@ async function measure({ id, builds, samples, reach }) {
 const mm = metres => (metres * 1000).toFixed(1);
 const where = (metres, at) => mm(metres) + (metres > 0.001 ? ` (${at})` : "");
 let failed = false;
-console.log("| Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Nearest hand, mm | Hand in body, mm | Result |");
-console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+console.log("| Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Equipment gap, mm | Nearest hand, mm | Hand in body, mm | Result |");
+console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
 for (const row of rows) {
   const over = [];
   if ((row.floor[1] - row.floor[0]) * 1000 > LIMITS_MM.floor) over.push("floor");
   if (row.pressed * 1000 > LIMITS_MM.pressed) over.push("pressed");
   if (row.drawn * 1000 > LIMITS_MM.drawn) over.push(`drawn depth differs by ${mm(row.drawn)}`);
   if (row.equipment * 1000 > LIMITS_MM.equipment) over.push(`equipment (${row.equipmentAt})`);
+  if (row.equipmentGap * 1000 > LIMITS_MM.equipmentGap) over.push(`equipment gap (${row.equipmentGapAt})`);
   if ((row.hand[1] - row.hand[0]) * 1000 > LIMITS_MM.hand) over.push("hand");
   // Depth is only read near the surface, so a hand this deep cannot be compared.
   else if (row.hand[1] > HAND_REACH_M * 0.9) over.push("hand too deep to compare");
   if (over.length && listed[row.id]?.includes(row.build)) failed = true;
   console.log(`| ${row.id} | ${row.build} | ${mm(row.floor[0])} to ${mm(row.floor[1])} | ${where(row.pressed, row.pressedAt)} | ${where(row.lifted, row.liftedAt)} | ${mm(row.equipment)} | `
-    + `${mm(row.gap[0])} to ${mm(row.gap[1])} | ${mm(row.hand[0])} to ${mm(row.hand[1])} | `
+    + `${where(row.equipmentGap, row.equipmentGapAt)} | ${mm(row.gap[0])} to ${mm(row.gap[1])} | ${mm(row.hand[0])} to ${mm(row.hand[1])} | `
     + `${over.length ? "Over: " + over.join(", ") : "Pass"} |`);
 }
 process.exit(failed ? 1 : 0);
