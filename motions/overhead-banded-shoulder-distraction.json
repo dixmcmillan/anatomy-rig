@@ -30,8 +30,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Wrist loop",
-      "cue": "Loop the high band around the left wrist. Relax the hand.",
+      "label": "Left wrist loop",
+      "cue": "Keep your hand loose.",
       "easing": "smooth",
       "dofs": {
         "shoulder_flexion_L": 146,
@@ -57,7 +57,7 @@
     {
       "t": 1.2,
       "label": "Sit back",
-      "cue": "Bend the knees and send the hips back to take up slack.",
+      "cue": "Bend both knees. Send the hips back.",
       "easing": "smooth",
       "dofs": {
         "shoulder_flexion_L": 146,
@@ -83,7 +83,7 @@
     {
       "t": 3,
       "label": "Pause",
-      "cue": "Let the band draw the arm up. Keep the elbow soft.",
+      "cue": "Keep the elbow soft.",
       "easing": "smooth",
       "dofs": {
         "shoulder_flexion_L": 156,
@@ -109,7 +109,7 @@
     {
       "t": 4,
       "label": "Release",
-      "cue": "Bring the hips forward to ease the pull.",
+      "cue": "Bring your hips forward to ease the pull.",
       "easing": "smooth",
       "dofs": {
         "shoulder_flexion_L": 156,
@@ -134,8 +134,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Keep both feet planted and the hand loose.",
+      "label": "Left wrist loop",
+      "cue": "Keep your hand loose.",
       "easing": "smooth",
       "dofs": {
         "shoulder_flexion_L": 146,

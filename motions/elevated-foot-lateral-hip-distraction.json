@@ -86,8 +86,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Take up slack",
-      "cue": "Shift a little to the right until the band pulls gently to the left.",
+      "label": "Shift right",
+      "cue": "Move gently against the leftward pull.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -116,7 +116,7 @@
     {
       "t": 1.5,
       "label": "Hinge forward",
-      "cue": "Fold toward the raised thigh and let the left knee move forward.",
+      "cue": "Fold toward the raised left thigh.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -145,7 +145,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Keep both heels settled. Come up if the hip pinches.",
+      "cue": "Come up if the hip pinches.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 21,
@@ -173,8 +173,8 @@
     },
     {
       "t": 4.5,
-      "label": "Return",
-      "cue": "Unfold at the hips without stepping off the box.",
+      "label": "Rise",
+      "cue": "Keep your left foot on the box.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 21,
@@ -203,7 +203,7 @@
     {
       "t": 6.5,
       "label": "Release",
-      "cue": "Ease left toward the anchor until the pull softens.",
+      "cue": "Ease left toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -231,8 +231,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Check that the cuff sits below the left hip crease.",
+      "label": "Shift right",
+      "cue": "Move gently against the leftward pull.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,

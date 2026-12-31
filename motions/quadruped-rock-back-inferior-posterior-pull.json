@@ -61,8 +61,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Take up slack",
-      "cue": "Keep palms and knees planted. Shift forward until the band draws back and up.",
+      "label": "Shift forward",
+      "cue": "The band pulls back and up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -93,7 +93,7 @@
     {
       "t": 1.5,
       "label": "Rock back",
-      "cue": "Bend at the hips and send the seat toward the heels. Keep the back long.",
+      "cue": "Send your hips toward your heels.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -124,7 +124,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Stay short of any pinching. Keep both shins still.",
+      "cue": "Stay short of any pinching.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -155,7 +155,7 @@
     {
       "t": 4.5,
       "label": "Return",
-      "cue": "Shift forward until the shoulders are over the wrists.",
+      "cue": "Shift forward over your wrists.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -186,7 +186,7 @@
     {
       "t": 6.5,
       "label": "Release",
-      "cue": "Settle the hips a little toward the anchor to ease the pull.",
+      "cue": "Shift slightly back toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -216,8 +216,8 @@
     },
     {
       "t": 8,
-      "label": "Take up slack",
-      "cue": "Keep palms and knees planted. Shift forward until the band draws back and up.",
+      "label": "Shift forward",
+      "cue": "The band pulls back and up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,

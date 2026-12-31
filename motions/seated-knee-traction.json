@@ -94,7 +94,7 @@
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Sit tall with the cuff above the right ankle and the foot clear.",
+      "cue": "Keep right foot clear.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83,
@@ -124,7 +124,7 @@
     {
       "t": 1,
       "label": "Let go",
-      "cue": "Let the shin settle under the knee without swinging.",
+      "cue": "Let the right shin settle without swinging.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83,
@@ -154,7 +154,7 @@
     {
       "t": 2.75,
       "label": "Hang",
-      "cue": "Rest the thigh on the bench. Let the weight hang straight down.",
+      "cue": "The weight hangs straight down.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83,
@@ -183,8 +183,8 @@
     },
     {
       "t": 4.25,
-      "label": "Release",
-      "cue": "Ease the foot forward. Support the leg before removing the cuff.",
+      "label": "Ease foot forward",
+      "cue": "Support the leg before removing the cuff.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83,
@@ -213,8 +213,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Keep the thigh supported.",
+      "label": "Set up",
+      "cue": "Keep right foot clear.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 83,

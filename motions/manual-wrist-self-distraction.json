@@ -40,8 +40,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Support",
-      "cue": "Rest the right forearm palm down. Make a loose fist.",
+      "label": "Cup the right fist",
+      "cue": "Close your left fingers.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -77,8 +77,8 @@
     },
     {
       "t": 1.4,
-      "label": "Cup the hand",
-      "cue": "Wrap the left fingers around the fist just past the wrist.",
+      "label": "Hold the grip",
+      "cue": "Wrist straight.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -115,7 +115,7 @@
     {
       "t": 2,
       "label": "Take up slack",
-      "cue": "Draw gently toward the knuckles. Keep the wrist straight.",
+      "cue": "Draw gently toward the knuckles.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -152,7 +152,7 @@
     {
       "t": 3.3,
       "label": "Pause",
-      "cue": "Keep the forearm heavy on the pad.",
+      "cue": "Forearm supported.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -189,7 +189,7 @@
     {
       "t": 4,
       "label": "Release",
-      "cue": "Ease the pull before opening the left fingers.",
+      "cue": "Ease the pull first.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -226,7 +226,7 @@
     {
       "t": 5,
       "label": "Let go",
-      "cue": "Lift the left hand away. Keep the right forearm still.",
+      "cue": "Lift your left hand.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -262,8 +262,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Leave the forearm supported.",
+      "label": "Cup the right fist",
+      "cue": "Close your left fingers.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,

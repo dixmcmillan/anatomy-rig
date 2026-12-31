@@ -87,8 +87,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Take up slack",
-      "cue": "Shift a little to the right until the band pulls gently to the left.",
+      "label": "Shift right",
+      "cue": "Move gently against the leftward pull.",
       "easing": "smooth",
       "dofs": {
         "shoulder_external_rotation_L": -22,
@@ -112,8 +112,8 @@
     },
     {
       "t": 1.5,
-      "label": "Shift right",
-      "cue": "Move the pelvis toward the right foot. Keep both heels down.",
+      "label": "Shift farther right",
+      "cue": "Keep heels down, right fingertips on the box.",
       "easing": "smooth",
       "dofs": {
         "shoulder_external_rotation_L": -22,
@@ -138,7 +138,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Feel the outward pull without leaning into the support.",
+      "cue": "Stay tall without leaning.",
       "easing": "smooth",
       "dofs": {
         "shoulder_external_rotation_L": -22,
@@ -163,7 +163,7 @@
     {
       "t": 4.5,
       "label": "Return",
-      "cue": "Bring the pelvis back toward center with a soft bend in both knees.",
+      "cue": "Shift toward center with soft knees.",
       "easing": "smooth",
       "dofs": {
         "shoulder_external_rotation_L": -22,
@@ -188,7 +188,7 @@
     {
       "t": 6.5,
       "label": "Release",
-      "cue": "Ease left toward the anchor until the pull softens.",
+      "cue": "Ease left toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "shoulder_external_rotation_L": -22,
@@ -212,8 +212,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Check that the cuff sits below the left hip crease.",
+      "label": "Shift right",
+      "cue": "Move gently against the leftward pull.",
       "easing": "smooth",
       "dofs": {
         "shoulder_external_rotation_L": -22,

@@ -46,7 +46,7 @@
     {
       "t": 0,
       "label": "Foot anchor",
-      "cue": "Anchor the band under the left foot and over the left shoulder.",
+      "cue": "Band under the left foot.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -75,7 +75,7 @@
     {
       "t": 1.5,
       "label": "Draw down",
-      "cue": "Rest the left forearm. Guide the band down with the right hand.",
+      "cue": "Lower your right hand slowly.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -104,7 +104,7 @@
     {
       "t": 3,
       "label": "Pause",
-      "cue": "Keep the shoulder relaxed and the torso upright.",
+      "cue": "Relax your left shoulder.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -133,7 +133,7 @@
     {
       "t": 4,
       "label": "Release",
-      "cue": "Ease the right hand up to release the downward pull.",
+      "cue": "Ease your right hand back up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,
@@ -161,8 +161,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Let the forearm rest on the support.",
+      "label": "Foot anchor",
+      "cue": "Band under the left foot.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_R": 90,

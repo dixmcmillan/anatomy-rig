@@ -59,8 +59,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Center the knee",
-      "cue": "Bring the right knee over the hip. Let the band draw outward.",
+      "label": "Center right knee",
+      "cue": "Bring it over your hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -95,7 +95,7 @@
     {
       "t": 1.5,
       "label": "Move across",
-      "cue": "Move the knee toward the left shoulder. Keep both sides of the pelvis down.",
+      "cue": "Guide the knee toward your left shoulder.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -130,7 +130,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Keep the foot free. Stop before the pelvis rolls or the groin pinches.",
+      "cue": "Stop before the pelvis rolls or the groin pinches.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -165,7 +165,7 @@
     {
       "t": 4.5,
       "label": "Return",
-      "cue": "Bring the knee back above the right hip without twisting the trunk.",
+      "cue": "Bring the knee back over your right hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -200,7 +200,7 @@
     {
       "t": 6.5,
       "label": "Release",
-      "cue": "Let the knee open slightly toward the anchor to ease the pull.",
+      "cue": "Open slightly toward the right anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -234,8 +234,8 @@
     },
     {
       "t": 8,
-      "label": "Center the knee",
-      "cue": "Bring the right knee over the hip. Let the band draw outward.",
+      "label": "Center right knee",
+      "cue": "Bring it over your hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

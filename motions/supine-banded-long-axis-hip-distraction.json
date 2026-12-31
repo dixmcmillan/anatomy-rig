@@ -58,7 +58,7 @@
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Keep the right kneecap and toes facing up. Rest both heels.",
+      "cue": "Rest both heels, toes up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -96,7 +96,7 @@
     {
       "t": 1.5,
       "label": "Take up slack",
-      "cue": "Slide a little toward your head until the band draws gently toward the anchor.",
+      "cue": "Slide gently toward your head.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -134,7 +134,7 @@
     {
       "t": 3.5,
       "label": "Rest",
-      "cue": "Let the right leg rest as the band pulls lengthwise. Stop for worsening discomfort, numbness or tingling.",
+      "cue": "Stop for worsening discomfort, numbness or tingling.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -177,7 +177,7 @@
     {
       "t": 5.5,
       "label": "Release",
-      "cue": "Slide slowly back toward the anchor until the pull eases.",
+      "cue": "Slide slowly back toward the anchor.",
       "easing": "smooth",
       "pelvis_offset_m": [
         0,
@@ -219,8 +219,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Keep the right kneecap and toes facing up. Rest both heels.",
+      "label": "Set up",
+      "cue": "Rest both heels, toes up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

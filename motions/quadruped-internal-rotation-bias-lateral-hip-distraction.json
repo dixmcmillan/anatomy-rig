@@ -62,8 +62,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Take up slack",
-      "cue": "Shift a little to the right until the band pulls gently to the left.",
+      "label": "Shift right",
+      "cue": "Move gently against the leftward pull.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -93,8 +93,8 @@
     },
     {
       "t": 1.5,
-      "label": "Keep the bias",
-      "cue": "Rock back a short way without swinging the left foot.",
+      "label": "Rock back",
+      "cue": "Keep the left foot wide and still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -126,7 +126,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Keep the knee down. Ease forward if the groin pinches.",
+      "cue": "Ease forward if the groin pinches.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -157,8 +157,8 @@
     },
     {
       "t": 4.5,
-      "label": "Return",
-      "cue": "Bring the hips forward while the foot stays wide.",
+      "label": "Rock forward",
+      "cue": "Keep the foot outside the left knee.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -190,7 +190,7 @@
     {
       "t": 6.5,
       "label": "Release",
-      "cue": "Ease left toward the anchor until the pull softens.",
+      "cue": "Ease left toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,
@@ -221,8 +221,8 @@
     },
     {
       "t": 8,
-      "label": "Reset",
-      "cue": "Check that the cuff sits below the left hip crease.",
+      "label": "Shift right",
+      "cue": "Move gently against the leftward pull.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,

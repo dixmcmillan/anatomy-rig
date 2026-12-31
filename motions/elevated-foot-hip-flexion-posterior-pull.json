@@ -88,7 +88,7 @@
     {
       "t": 0,
       "label": "Take up slack",
-      "cue": "Shift toward the box until the band pulls back. Keep both heels down.",
+      "cue": "Shift toward the box, heels down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -117,7 +117,7 @@
     {
       "t": 1.5,
       "label": "Fold forward",
-      "cue": "Bring the chest toward the left thigh from the hip. Let the knee follow the toes.",
+      "cue": "Bring your chest toward your left thigh.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -146,7 +146,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Keep the spine long and stop before the hip pinches.",
+      "cue": "Stop before the hip pinches.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 21,
@@ -175,7 +175,7 @@
     {
       "t": 4.5,
       "label": "Rise",
-      "cue": "Lift the trunk as you ease the knee back. Keep the whole foot on the box.",
+      "cue": "Lift your chest and ease the knee back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 21,
@@ -204,7 +204,7 @@
     {
       "t": 6.5,
       "label": "Release",
-      "cue": "Move the hips back toward the anchor until the pull eases.",
+      "cue": "Move back toward the rear anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 9,
@@ -233,7 +233,7 @@
     {
       "t": 8,
       "label": "Take up slack",
-      "cue": "Shift toward the box until the band pulls back. Keep both heels down.",
+      "cue": "Shift toward the box, heels down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,

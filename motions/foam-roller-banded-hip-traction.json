@@ -77,8 +77,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set up",
-      "cue": "Support the right thigh above the knee. Keep the heel off the floor.",
+      "label": "Right thigh",
+      "cue": "Rest on the roller.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -115,8 +115,8 @@
     },
     {
       "t": 1,
-      "label": "Take up slack",
-      "cue": "Press through the left foot and slide slightly toward your head.",
+      "label": "Slide toward your head",
+      "cue": "Push gently through your left foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -154,7 +154,7 @@
     {
       "t": 2.75,
       "label": "Rest",
-      "cue": "Relax the right leg as the band pulls lengthwise away from the hip.",
+      "cue": "Relax the right leg, heel clear.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -192,7 +192,7 @@
     {
       "t": 4.25,
       "label": "Release",
-      "cue": "Slide back toward the anchor to ease the pull.",
+      "cue": "Slide back toward the anchor.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -229,8 +229,8 @@
     },
     {
       "t": 6,
-      "label": "Reset",
-      "cue": "Keep the thigh on the roller as the band slackens.",
+      "label": "Right thigh",
+      "cue": "Rest on the roller.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

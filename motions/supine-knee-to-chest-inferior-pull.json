@@ -61,8 +61,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set the band",
-      "cue": "Rest the arms down. Bring the bent right knee over the hip to take up slack.",
+      "label": "Lift right knee",
+      "cue": "Bring it over your hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -95,8 +95,8 @@
     },
     {
       "t": 1.5,
-      "label": "Draw in",
-      "cue": "Lift the knee toward the chest as the band pulls toward the feet.",
+      "label": "Draw toward chest",
+      "cue": "The band pulls toward your feet.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -130,7 +130,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Keep the pelvis heavy. Stop if the front of the hip pinches.",
+      "cue": "Stop if the front of the hip pinches.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -164,7 +164,7 @@
     {
       "t": 4.5,
       "label": "Return",
-      "cue": "Lower the thigh slowly until the knee is over the hip.",
+      "cue": "Ease the knee back over your right hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -197,8 +197,8 @@
     },
     {
       "t": 6.5,
-      "label": "Release",
-      "cue": "Let the knee drift toward the anchor to ease the pull. Keep the left foot down.",
+      "label": "Ease toward anchor",
+      "cue": "Keep your left foot planted.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -231,8 +231,8 @@
     },
     {
       "t": 8,
-      "label": "Set the band",
-      "cue": "Rest the arms down. Bring the bent right knee over the hip to take up slack.",
+      "label": "Lift right knee",
+      "cue": "Bring it over your hip.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
