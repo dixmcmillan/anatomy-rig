@@ -45,10 +45,11 @@
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": 12,
         "elbow_flexion_L": 8,
-        "elbow_flexion_R": 91,
+        "elbow_flexion_R": 76,
         "shoulder_flexion_R": -30,
-        "shoulder_external_rotation_R": -100,
-        "forearm_pronation_R": 50
+        "shoulder_external_rotation_R": -92,
+        "forearm_pronation_R": 40,
+        "wrist_flexion_R": -17
       },
       "active_muscles": {
         "primary": [
@@ -71,10 +72,11 @@
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": 12,
         "elbow_flexion_L": 8,
-        "elbow_flexion_R": 91,
+        "elbow_flexion_R": 76,
         "shoulder_flexion_R": -39,
-        "shoulder_external_rotation_R": -117,
-        "forearm_pronation_R": 50
+        "shoulder_external_rotation_R": -109,
+        "forearm_pronation_R": 40,
+        "wrist_flexion_R": -5
       },
       "active_muscles": {
         "primary": [
@@ -97,10 +99,11 @@
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": 12,
         "elbow_flexion_L": 8,
-        "elbow_flexion_R": 91,
+        "elbow_flexion_R": 76,
         "shoulder_flexion_R": -39,
-        "shoulder_external_rotation_R": -117,
-        "forearm_pronation_R": 50
+        "shoulder_external_rotation_R": -109,
+        "forearm_pronation_R": 40,
+        "wrist_flexion_R": -5
       },
       "active_muscles": {
         "primary": [
@@ -123,10 +126,11 @@
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": 12,
         "elbow_flexion_L": 8,
-        "elbow_flexion_R": 91,
+        "elbow_flexion_R": 76,
         "shoulder_flexion_R": -30,
-        "shoulder_external_rotation_R": -100,
-        "forearm_pronation_R": 50
+        "shoulder_external_rotation_R": -92,
+        "forearm_pronation_R": 40,
+        "wrist_flexion_R": -17
       },
       "active_muscles": {
         "primary": [
