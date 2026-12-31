@@ -70,8 +70,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Float",
-      "cue": "Lift the right foot clear and hold the knee angle.",
+      "label": "Lift",
+      "cue": "Lift the right forefoot.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -91,17 +91,17 @@
       },
       "active_muscles": {
         "primary": [
-          "quadriceps_R"
+          "tibialis_anterior_R"
         ],
         "secondary": [
-          "abdominals"
+          "quadriceps_R"
         ]
       }
     },
     {
       "t": 1,
-      "label": "Pull up",
-      "cue": "Draw the top of the foot toward the shin.",
+      "label": "Sole in",
+      "cue": "Turn the sole inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -124,14 +124,14 @@
           "tibialis_anterior_R"
         ],
         "secondary": [
-          "quadriceps_R"
+          "foot_intrinsics_R"
         ]
       }
     },
     {
       "t": 2,
-      "label": "Turn in",
-      "cue": "Show the sole toward the other foot.",
+      "label": "Point",
+      "cue": "Point your foot.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -152,7 +152,7 @@
       },
       "active_muscles": {
         "primary": [
-          "tibialis_anterior_R"
+          "calves_R"
         ],
         "secondary": [
           "foot_intrinsics_R"
@@ -161,8 +161,8 @@
     },
     {
       "t": 3,
-      "label": "Point",
-      "cue": "Reach through the ball of the foot with the toes long.",
+      "label": "Sole out",
+      "cue": "Turn the sole outward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -182,17 +182,17 @@
       },
       "active_muscles": {
         "primary": [
-          "calves_R"
+          "foot_intrinsics_R"
         ],
         "secondary": [
-          "foot_intrinsics_R"
+          "calves_R"
         ]
       }
     },
     {
       "t": 4,
-      "label": "Turn out",
-      "cue": "Sweep the sole away from the midline.",
+      "label": "Lift",
+      "cue": "Pull toward your shin.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -213,17 +213,17 @@
       },
       "active_muscles": {
         "primary": [
-          "foot_intrinsics_R"
+          "tibialis_anterior_R"
         ],
         "secondary": [
-          "calves_R"
+          "quadriceps_R"
         ]
       }
     },
     {
       "t": 5,
-      "label": "Lift",
-      "cue": "Complete the circle at the top.",
+      "label": "Reverse out",
+      "cue": "Turn the sole outward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -243,17 +243,17 @@
       },
       "active_muscles": {
         "primary": [
-          "tibialis_anterior_R"
+          "foot_intrinsics_R"
         ],
         "secondary": [
-          "quadriceps_R"
+          "calves_R"
         ]
       }
     },
     {
       "t": 6,
-      "label": "Reverse turn out",
-      "cue": "Start outward without turning the thigh.",
+      "label": "Point",
+      "cue": "Point your foot again.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -274,17 +274,17 @@
       },
       "active_muscles": {
         "primary": [
-          "foot_intrinsics_R"
+          "calves_R"
         ],
         "secondary": [
-          "calves_R"
+          "foot_intrinsics_R"
         ]
       }
     },
     {
       "t": 7,
-      "label": "Reverse point",
-      "cue": "Point through the forefoot.",
+      "label": "Sole in",
+      "cue": "Turn the sole inward.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -304,7 +304,7 @@
       },
       "active_muscles": {
         "primary": [
-          "calves_R"
+          "tibialis_anterior_R"
         ],
         "secondary": [
           "foot_intrinsics_R"
@@ -313,8 +313,8 @@
     },
     {
       "t": 8,
-      "label": "Reverse turn in",
-      "cue": "Draw the inside edge upward.",
+      "label": "Lift",
+      "cue": "Pull toward your shin.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -338,14 +338,14 @@
           "tibialis_anterior_R"
         ],
         "secondary": [
-          "foot_intrinsics_R"
+          "quadriceps_R"
         ]
       }
     },
     {
       "t": 9,
-      "label": "Reverse pull up",
-      "cue": "Bring the toes toward the shin.",
+      "label": "Center",
+      "cue": "Lower to neutral.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -365,17 +365,17 @@
       },
       "active_muscles": {
         "primary": [
-          "tibialis_anterior_R"
+          "quadriceps_R"
         ],
         "secondary": [
-          "quadriceps_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 10,
-      "label": "Reset",
-      "cue": "Rest the ankle in line.",
+      "label": "Lift",
+      "cue": "Lift the right forefoot.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -395,10 +395,10 @@
       },
       "active_muscles": {
         "primary": [
-          "quadriceps_R"
+          "tibialis_anterior_R"
         ],
         "secondary": [
-          "abdominals"
+          "quadriceps_R"
         ]
       }
     }

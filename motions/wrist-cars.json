@@ -37,8 +37,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Level",
-      "cue": "Hold both forearms level with palms down.",
+      "label": "Flex",
+      "cue": "Point both hands down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -54,19 +54,19 @@
       },
       "active_muscles": {
         "primary": [
-          "biceps_L",
-          "biceps_R"
-        ],
-        "secondary": [
           "forearm_flexors_L",
           "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
         ]
       }
     },
     {
       "t": 1,
-      "label": "Flex",
-      "cue": "Point the fingers toward the floor.",
+      "label": "Thumb side",
+      "cue": "Sweep toward your thumbs.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -84,19 +84,19 @@
       },
       "active_muscles": {
         "primary": [
-          "forearm_flexors_L",
-          "forearm_flexors_R"
-        ],
-        "secondary": [
           "biceps_L",
           "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
         ]
       }
     },
     {
       "t": 2,
-      "label": "Thumb side",
-      "cue": "Sweep toward the thumbs without rolling the forearms.",
+      "label": "Extend",
+      "cue": "Lift both hands.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -113,20 +113,18 @@
         "wrist_radial_deviation_R": 21
       },
       "active_muscles": {
-        "primary": [
-          "forearm_flexors_L",
-          "forearm_flexors_R"
-        ],
+        "primary": [],
         "secondary": [
           "biceps_L",
-          "biceps_R"
+          "biceps_R",
+          "abdominals"
         ]
       }
     },
     {
       "t": 3,
-      "label": "Extend",
-      "cue": "Lift the knuckles toward the ceiling.",
+      "label": "Little finger side",
+      "cue": "Sweep both hands outward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -143,18 +141,17 @@
         "wrist_flexion_R": -58
       },
       "active_muscles": {
-        "primary": [],
+        "primary": ["biceps_L", "biceps_R"],
         "secondary": [
-          "biceps_L",
-          "biceps_R",
-          "abdominals"
+          "forearm_flexors_L",
+          "forearm_flexors_R"
         ]
       }
     },
     {
       "t": 4,
-      "label": "Little finger side",
-      "cue": "Sweep outward toward the little fingers.",
+      "label": "Flex",
+      "cue": "Curl both hands down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -183,8 +180,8 @@
     },
     {
       "t": 5,
-      "label": "Close",
-      "cue": "Curl the hands down again.",
+      "label": "Reverse",
+      "cue": "Little fingers lead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -202,19 +199,19 @@
       },
       "active_muscles": {
         "primary": [
-          "forearm_flexors_L",
-          "forearm_flexors_R"
-        ],
-        "secondary": [
           "biceps_L",
           "biceps_R"
+        ],
+        "secondary": [
+          "forearm_flexors_L",
+          "forearm_flexors_R"
         ]
       }
     },
     {
       "t": 6,
-      "label": "Reverse little finger side",
-      "cue": "Lead out with the little fingers.",
+      "label": "Extend",
+      "cue": "Raise both hands again.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -231,20 +228,18 @@
         "wrist_radial_deviation_R": -29
       },
       "active_muscles": {
-        "primary": [
-          "forearm_flexors_L",
-          "forearm_flexors_R"
-        ],
+        "primary": [],
         "secondary": [
           "biceps_L",
-          "biceps_R"
+          "biceps_R",
+          "abdominals"
         ]
       }
     },
     {
       "t": 7,
-      "label": "Reverse extend",
-      "cue": "Raise both hands.",
+      "label": "Thumb side",
+      "cue": "Sweep toward your thumbs.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -261,18 +256,17 @@
         "wrist_flexion_R": -58
       },
       "active_muscles": {
-        "primary": [],
+        "primary": ["biceps_L", "biceps_R"],
         "secondary": [
-          "biceps_L",
-          "biceps_R",
-          "abdominals"
+          "forearm_flexors_L",
+          "forearm_flexors_R"
         ]
       }
     },
     {
       "t": 8,
-      "label": "Reverse thumb side",
-      "cue": "Move toward the thumbs.",
+      "label": "Flex",
+      "cue": "Point both hands down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -301,8 +295,8 @@
     },
     {
       "t": 9,
-      "label": "Reverse flex",
-      "cue": "Finish with fingertips down.",
+      "label": "Level",
+      "cue": "Straighten your wrists.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -319,20 +313,18 @@
         "wrist_flexion_R": 60
       },
       "active_muscles": {
-        "primary": [
-          "forearm_flexors_L",
-          "forearm_flexors_R"
-        ],
+        "primary": [],
         "secondary": [
           "biceps_L",
-          "biceps_R"
+          "biceps_R",
+          "abdominals"
         ]
       }
     },
     {
       "t": 10,
-      "label": "Reset",
-      "cue": "Align the hands with the forearms.",
+      "label": "Flex",
+      "cue": "Point both hands down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -348,12 +340,12 @@
       },
       "active_muscles": {
         "primary": [
-          "biceps_L",
-          "biceps_R"
-        ],
-        "secondary": [
           "forearm_flexors_L",
           "forearm_flexors_R"
+        ],
+        "secondary": [
+          "biceps_L",
+          "biceps_R"
         ]
       }
     }

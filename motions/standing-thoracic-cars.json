@@ -38,8 +38,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Stack",
-      "cue": "Stand tall with both elbows tucked beside the ribs.",
+      "label": "Round",
+      "cue": "Curl your chest down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -56,14 +56,15 @@
           "abdominals"
         ],
         "secondary": [
-          "erector_spinae"
+          "obliques_L",
+          "obliques_R"
         ]
       }
     },
     {
       "t": 1,
-      "label": "Round",
-      "cue": "Curl the breastbone down toward the navel.",
+      "label": "Turn left",
+      "cue": "Turn your chest left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -78,18 +79,18 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
-        ],
-        "secondary": [
           "obliques_L",
           "obliques_R"
+        ],
+        "secondary": [
+          "abdominals"
         ]
       }
     },
     {
       "t": 2,
-      "label": "Turn left",
-      "cue": "Keep the chin aligned with the sternum as you turn left.",
+      "label": "Lift left",
+      "cue": "Lift your chest.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -106,18 +107,17 @@
       },
       "active_muscles": {
         "primary": [
-          "obliques_L",
-          "obliques_R"
+          "erector_spinae"
         ],
         "secondary": [
-          "abdominals"
+          "obliques_L"
         ]
       }
     },
     {
       "t": 3,
-      "label": "Open",
-      "cue": "Lift the chest over the left ribs without pushing the hips forward.",
+      "label": "Arc to center",
+      "cue": "Lift through center.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -137,14 +137,14 @@
           "erector_spinae"
         ],
         "secondary": [
-          "obliques_L"
+          "abdominals"
         ]
       }
     },
     {
       "t": 4,
-      "label": "Extend",
-      "cue": "Move across the top of the circle with the low back quiet.",
+      "label": "Tilt right",
+      "cue": "Turn and tilt right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -159,17 +159,17 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "obliques_R"
         ],
         "secondary": [
-          "abdominals"
+          "erector_spinae"
         ]
       }
     },
     {
       "t": 5,
-      "label": "Arc right",
-      "cue": "Bring the right ribs closer to the right hip.",
+      "label": "Round right",
+      "cue": "Curl down, facing right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -186,17 +186,18 @@
       },
       "active_muscles": {
         "primary": [
+          "obliques_L",
           "obliques_R"
         ],
         "secondary": [
-          "erector_spinae"
+          "abdominals"
         ]
       }
     },
     {
       "t": 6,
-      "label": "Close",
-      "cue": "Turn down over the right side.",
+      "label": "Center",
+      "cue": "Stay rounded. Face forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -213,18 +214,18 @@
       },
       "active_muscles": {
         "primary": [
-          "obliques_L",
-          "obliques_R"
+          "abdominals"
         ],
         "secondary": [
-          "abdominals"
+          "obliques_L",
+          "obliques_R"
         ]
       }
     },
     {
       "t": 7,
-      "label": "Round again",
-      "cue": "Meet the center of the lower arc.",
+      "label": "Reverse",
+      "cue": "Turn right again.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -239,18 +240,18 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
-        ],
-        "secondary": [
           "obliques_L",
           "obliques_R"
+        ],
+        "secondary": [
+          "abdominals"
         ]
       }
     },
     {
       "t": 8,
-      "label": "Reverse close",
-      "cue": "Lead back toward the right ribs.",
+      "label": "Lift right",
+      "cue": "Lift your chest.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -267,18 +268,17 @@
       },
       "active_muscles": {
         "primary": [
-          "obliques_L",
-          "obliques_R"
+          "erector_spinae"
         ],
         "secondary": [
-          "abdominals"
+          "obliques_R"
         ]
       }
     },
     {
       "t": 9,
-      "label": "Reverse arc right",
-      "cue": "Lift through the right side.",
+      "label": "Arc to center",
+      "cue": "Lift through center.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -295,17 +295,17 @@
       },
       "active_muscles": {
         "primary": [
-          "obliques_R"
+          "erector_spinae"
         ],
         "secondary": [
-          "erector_spinae"
+          "abdominals"
         ]
       }
     },
     {
       "t": 10,
-      "label": "Reverse extend",
-      "cue": "Cross the top with the pelvis still.",
+      "label": "Tilt left",
+      "cue": "Turn and tilt left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -320,17 +320,17 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "obliques_L"
         ],
         "secondary": [
-          "abdominals"
+          "erector_spinae"
         ]
       }
     },
     {
       "t": 11,
-      "label": "Reverse open",
-      "cue": "Travel down the left side.",
+      "label": "Round left",
+      "cue": "Curl down, facing left.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -347,17 +347,18 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "obliques_L",
+          "obliques_R"
         ],
         "secondary": [
-          "obliques_L"
+          "abdominals"
         ]
       }
     },
     {
       "t": 12,
-      "label": "Reverse turn left",
-      "cue": "Turn the breastbone toward the left pocket.",
+      "label": "Center",
+      "cue": "Stay rounded. Face forward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -374,18 +375,18 @@
       },
       "active_muscles": {
         "primary": [
-          "obliques_L",
-          "obliques_R"
+          "abdominals"
         ],
         "secondary": [
-          "abdominals"
+          "obliques_L",
+          "obliques_R"
         ]
       }
     },
     {
       "t": 13,
-      "label": "Reverse round",
-      "cue": "Round back to the middle.",
+      "label": "Rise",
+      "cue": "Uncurl to upright.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -400,18 +401,17 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "erector_spinae"
         ],
         "secondary": [
-          "obliques_L",
-          "obliques_R"
+          "abdominals"
         ]
       }
     },
     {
       "t": 14,
-      "label": "Reset",
-      "cue": "Uncurl to a tall stance.",
+      "label": "Round",
+      "cue": "Curl your chest down.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 6,
@@ -428,7 +428,8 @@
           "abdominals"
         ],
         "secondary": [
-          "erector_spinae"
+          "obliques_L",
+          "obliques_R"
         ]
       }
     }

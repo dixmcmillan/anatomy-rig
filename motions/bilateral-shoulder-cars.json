@@ -35,8 +35,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set",
-      "cue": "Sit tall with both arms long.",
+      "label": "Reach forward",
+      "cue": "Lift both arms in front.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -59,8 +59,8 @@
     },
     {
       "t": 1.6,
-      "label": "Flex",
-      "cue": "Reach forward, keeping the elbows long.",
+      "label": "Reach up",
+      "cue": "Reach alongside your ears.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -85,8 +85,8 @@
     },
     {
       "t": 3.0,
-      "label": "Overhead",
-      "cue": "Lift the arms beside the ears.",
+      "label": "Open",
+      "cue": "Turn inward and open wide.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -111,8 +111,8 @@
     },
     {
       "t": 4.6,
-      "label": "Rotate",
-      "cue": "Turn the thumbs inward as the arms separate.",
+      "label": "Sweep back",
+      "cue": "Reach behind your hips.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -137,8 +137,8 @@
     },
     {
       "t": 6.2,
-      "label": "Extend",
-      "cue": "Finish the circle behind the hips.",
+      "label": "Reverse",
+      "cue": "Sweep both arms wide again.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -163,8 +163,8 @@
     },
     {
       "t": 7.8,
-      "label": "Reverse",
-      "cue": "Sweep out wide and rotate outward.",
+      "label": "Reach up",
+      "cue": "Turn out as you rise.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -189,8 +189,8 @@
     },
     {
       "t": 9.4,
-      "label": "Reach up",
-      "cue": "Bring the arms back alongside the ears.",
+      "label": "Lower",
+      "cue": "Lower both arms in front of you.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -215,8 +215,8 @@
     },
     {
       "t": 11.9,
-      "label": "Reset",
-      "cue": "Lower both hands in front of the body.",
+      "label": "Reach forward",
+      "cue": "Lift both arms in front.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

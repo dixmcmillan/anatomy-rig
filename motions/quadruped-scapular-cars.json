@@ -46,8 +46,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Set",
-      "cue": "Set the hands wide enough to keep the neck long.",
+      "label": "Shrug",
+      "cue": "Lift both shoulders.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -72,7 +72,8 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "trapezius_upper_L",
+          "trapezius_upper_R"
         ],
         "secondary": [
           "serratus_L",
@@ -82,8 +83,8 @@
     },
     {
       "t": 1,
-      "label": "Elevate",
-      "cue": "Glide both shoulders toward the ears.",
+      "label": "Draw back",
+      "cue": "Bring shoulder blades together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -108,19 +109,18 @@
       },
       "active_muscles": {
         "primary": [
-          "trapezius_upper_L",
-          "trapezius_upper_R"
+          "erector_spinae"
         ],
         "secondary": [
-          "serratus_L",
-          "serratus_R"
+          "latissimus_L",
+          "latissimus_R"
         ]
       }
     },
     {
       "t": 2,
-      "label": "Retract",
-      "cue": "Let the chest sink between the arms.",
+      "label": "Glide down",
+      "cue": "Slide both shoulders down.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -149,18 +149,18 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
-        ],
-        "secondary": [
           "latissimus_L",
           "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals"
         ]
       }
     },
     {
       "t": 3,
-      "label": "Depress",
-      "cue": "Slide the shoulder blades toward the back pockets.",
+      "label": "Spread",
+      "cue": "Widen your shoulder blades.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -185,8 +185,8 @@
       },
       "active_muscles": {
         "primary": [
-          "latissimus_L",
-          "latissimus_R"
+          "serratus_L",
+          "serratus_R"
         ],
         "secondary": [
           "abdominals"
@@ -195,8 +195,8 @@
     },
     {
       "t": 4,
-      "label": "Protract",
-      "cue": "Press the floor away.",
+      "label": "Sweep up",
+      "cue": "Shrug up again.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -225,18 +225,19 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_L",
-          "serratus_R"
+          "trapezius_upper_L",
+          "trapezius_upper_R"
         ],
         "secondary": [
-          "abdominals"
+          "serratus_L",
+          "serratus_R"
         ]
       }
     },
     {
       "t": 5,
-      "label": "Sweep up",
-      "cue": "Finish the circle with a smooth shrug.",
+      "label": "Reverse",
+      "cue": "Spread your shoulder blades.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -261,19 +262,18 @@
       },
       "active_muscles": {
         "primary": [
-          "trapezius_upper_L",
-          "trapezius_upper_R"
-        ],
-        "secondary": [
           "serratus_L",
           "serratus_R"
+        ],
+        "secondary": [
+          "abdominals"
         ]
       }
     },
     {
       "t": 6,
-      "label": "Reverse protract",
-      "cue": "Spread the blades apart first.",
+      "label": "Glide down",
+      "cue": "Lower both shoulders.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -302,8 +302,8 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_L",
-          "serratus_R"
+          "latissimus_L",
+          "latissimus_R"
         ],
         "secondary": [
           "abdominals"
@@ -312,8 +312,8 @@
     },
     {
       "t": 7,
-      "label": "Reverse depress",
-      "cue": "Glide down with the elbows quiet.",
+      "label": "Draw back",
+      "cue": "Bring shoulder blades together.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -338,18 +338,18 @@
       },
       "active_muscles": {
         "primary": [
-          "latissimus_L",
-          "latissimus_R"
+          "erector_spinae"
         ],
         "secondary": [
-          "abdominals"
+          "latissimus_L",
+          "latissimus_R"
         ]
       }
     },
     {
       "t": 8,
-      "label": "Reverse retract",
-      "cue": "Draw the blades together.",
+      "label": "Sweep up",
+      "cue": "Lift toward your ears.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -378,18 +378,19 @@
       },
       "active_muscles": {
         "primary": [
-          "erector_spinae"
+          "trapezius_upper_L",
+          "trapezius_upper_R"
         ],
         "secondary": [
-          "latissimus_L",
-          "latissimus_R"
+          "serratus_L",
+          "serratus_R"
         ]
       }
     },
     {
       "t": 9,
-      "label": "Reverse elevate",
-      "cue": "Finish the backward circle high.",
+      "label": "Settle",
+      "cue": "Ease back to center.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -414,8 +415,7 @@
       },
       "active_muscles": {
         "primary": [
-          "trapezius_upper_L",
-          "trapezius_upper_R"
+          "abdominals"
         ],
         "secondary": [
           "serratus_L",
@@ -425,8 +425,8 @@
     },
     {
       "t": 10,
-      "label": "Reset",
-      "cue": "Settle the shoulders halfway down.",
+      "label": "Shrug",
+      "cue": "Lift both shoulders.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 90,
@@ -451,7 +451,8 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "trapezius_upper_L",
+          "trapezius_upper_R"
         ],
         "secondary": [
           "serratus_L",

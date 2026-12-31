@@ -71,8 +71,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Brace",
-      "cue": "Keep gentle contact with the wall and the right hand beside the hip.",
+      "label": "Lift right arm",
+      "cue": "Keep your left palm braced.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -84,17 +84,18 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_L"
+          "deltoid_R"
         ],
         "secondary": [
-          "abdominals"
+          "serratus_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 1.5,
-      "label": "Reach",
-      "cue": "Raise the straight right arm in front with the thumb leading.",
+      "label": "Reach up",
+      "cue": "Keep reaching overhead.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -108,17 +109,18 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_R"
+          "serratus_R"
         ],
         "secondary": [
-          "serratus_R"
+          "deltoid_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 3.0,
-      "label": "Overhead",
-      "cue": "Reach high while keeping the lower ribs down.",
+      "label": "Turn inward",
+      "cue": "Turn your upper arm inward.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -132,17 +134,18 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_R"
+          "deltoid_R"
         ],
         "secondary": [
-          "deltoid_R"
+          "serratus_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 4.5,
-      "label": "Turn inward",
-      "cue": "Rotate the upper arm as you start to open out to the side.",
+      "label": "Sweep wide",
+      "cue": "Open out to your right.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -159,14 +162,15 @@
           "deltoid_R"
         ],
         "secondary": [
-          "serratus_R"
+          "latissimus_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 6.0,
-      "label": "Sweep",
-      "cue": "Send the knuckles wide and back.",
+      "label": "Reach back",
+      "cue": "Sweep behind your hip.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -180,17 +184,18 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_R"
+          "latissimus_R"
         ],
         "secondary": [
-          "latissimus_R"
+          "deltoid_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 7.5,
-      "label": "Behind",
-      "cue": "Reach behind the hip without tipping forward.",
+      "label": "Return",
+      "cue": "Bring your hand to your side.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -204,17 +209,18 @@
       },
       "active_muscles": {
         "primary": [
-          "latissimus_R"
+          "deltoid_R"
         ],
         "secondary": [
-          "deltoid_R"
+          "abdominals",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 9.0,
-      "label": "Side",
-      "cue": "Bring the thumb forward at the thigh.",
+      "label": "Reverse",
+      "cue": "Reach behind you again.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -226,17 +232,18 @@
       },
       "active_muscles": {
         "primary": [
-          "abdominals"
+          "latissimus_R"
         ],
         "secondary": [
+          "deltoid_R",
           "serratus_L"
         ]
       }
     },
     {
       "t": 10.5,
-      "label": "Reverse behind",
-      "cue": "Reach back from the hip.",
+      "label": "Sweep wide",
+      "cue": "Lift out to the side.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -250,17 +257,18 @@
       },
       "active_muscles": {
         "primary": [
-          "latissimus_R"
+          "deltoid_R"
         ],
         "secondary": [
-          "deltoid_R"
+          "latissimus_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 12.0,
-      "label": "Reverse sweep",
-      "cue": "Lead out wide with the hand.",
+      "label": "Rise",
+      "cue": "Keep lifting in a wide arc.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -277,14 +285,15 @@
           "deltoid_R"
         ],
         "secondary": [
-          "latissimus_R"
+          "serratus_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 13.5,
-      "label": "Reverse turn inward",
-      "cue": "Rotate the arm as it moves overhead.",
+      "label": "Turn outward",
+      "cue": "Turn out as you reach up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -298,17 +307,18 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_R"
+          "serratus_R"
         ],
         "secondary": [
-          "serratus_R"
+          "deltoid_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 15.0,
-      "label": "Reverse overhead",
-      "cue": "Line up the upper arm with the ear.",
+      "label": "Lower",
+      "cue": "Lower in front of you.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -322,17 +332,18 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_R"
+          "deltoid_R"
         ],
         "secondary": [
-          "deltoid_R"
+          "serratus_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 16.5,
-      "label": "Reverse reach",
-      "cue": "Lower in front of the chest.",
+      "label": "Finish",
+      "cue": "Return to your side.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -349,14 +360,15 @@
           "deltoid_R"
         ],
         "secondary": [
-          "serratus_R"
+          "serratus_R",
+          "serratus_L"
         ]
       }
     },
     {
       "t": 18.0,
-      "label": "Reset",
-      "cue": "Return to the starting stance.",
+      "label": "Lift right arm",
+      "cue": "Keep your left palm braced.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -368,10 +380,11 @@
       },
       "active_muscles": {
         "primary": [
-          "serratus_L"
+          "deltoid_R"
         ],
         "secondary": [
-          "abdominals"
+          "serratus_R",
+          "serratus_L"
         ]
       }
     }

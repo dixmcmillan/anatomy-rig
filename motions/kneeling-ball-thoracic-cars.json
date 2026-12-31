@@ -26,8 +26,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Round",
-      "cue": "Sit toward the heels, hug the ball and round the upper back.",
+      "label": "Turn right",
+      "cue": "Turn right, hugging the ball.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -65,8 +65,8 @@
     },
     {
       "t": 1.6,
-      "label": "Turn",
-      "cue": "Rotate the rib cage right with the ball close.",
+      "label": "Tilt right",
+      "cue": "Lower your right shoulder.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -104,8 +104,8 @@
     },
     {
       "t": 3.0,
-      "label": "Side bend",
-      "cue": "Tilt the right shoulder down.",
+      "label": "Lift",
+      "cue": "Sweep your chest up through center.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -143,8 +143,8 @@
     },
     {
       "t": 4.8,
-      "label": "Extend",
-      "cue": "Turn the chest upward.",
+      "label": "Turn left",
+      "cue": "Turn and tilt left.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -182,8 +182,8 @@
     },
     {
       "t": 6.4,
-      "label": "Sweep left",
-      "cue": "Bring the left shoulder down as the chest turns left.",
+      "label": "Round left",
+      "cue": "Curl over the ball.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -221,8 +221,8 @@
     },
     {
       "t": 7.8,
-      "label": "Close",
-      "cue": "Curl around the ball on the left.",
+      "label": "Center",
+      "cue": "Round back to center.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,
@@ -260,8 +260,8 @@
     },
     {
       "t": 9.2,
-      "label": "Reset",
-      "cue": "Round through center.",
+      "label": "Turn right",
+      "cue": "Turn right, hugging the ball.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,

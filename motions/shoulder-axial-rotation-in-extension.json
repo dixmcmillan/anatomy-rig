@@ -76,10 +76,10 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_R"
+          "latissimus_R"
         ],
         "secondary": [
-          "abdominals"
+          "pectoralis_R"
         ]
       }
     },
@@ -101,10 +101,10 @@
       },
       "active_muscles": {
         "primary": [
-          "latissimus_R"
+          "deltoid_R"
         ],
         "secondary": [
-          "pectoralis_R"
+          "abdominals"
         ]
       }
     },
@@ -126,10 +126,10 @@
       },
       "active_muscles": {
         "primary": [
-          "deltoid_R"
+          "latissimus_R"
         ],
         "secondary": [
-          "abdominals"
+          "pectoralis_R"
         ]
       }
     },
