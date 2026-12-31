@@ -6,7 +6,8 @@ export interface Comparison {
   right: string;
   cue: string;
   moment: number;
-  profile?: { lines: [string, string][]; focus?: string[] };
+  // Compared from the right side, or looking from another direction (X left, Y up, Z forward).
+  profile?: { lines: [string, string][]; focus?: string[]; from?: [number, number, number] };
   limit?: boolean;
   // The pause events of a limit the learner can adjust. See knee-limit.ts.
   explore?: { arrival: number; departure: number; reset: number };
@@ -72,12 +73,13 @@ function phaseMap(from: Events, to: Events) {
 function pair(
   a: [id: string, label: string, events: Events],
   b: [id: string, label: string, events: Events],
-  lesson: Pick<Comparison, "profile" | "jump" | "cue">,
+  lesson: Pick<Comparison, "profile" | "jump" | "cue"> & { moment?: number },
+  examples = comparisons,
 ) {
   for (const [first, second] of [[a, b], [b, a]]) {
-    comparisons.set(first[0], {
-      ...lesson, left: first[1], right: second[1], clip: second[0],
-      moment: first[2][0], timeAt: phaseMap(first[2], second[2]),
+    examples.set(first[0], {
+      moment: first[2][0], ...lesson, left: first[1], right: second[1], clip: second[0],
+      timeAt: phaseMap(first[2], second[2]),
     });
   }
 }
@@ -115,8 +117,48 @@ pair(
   },
 );
 
+// Both step-ups turn at 2 s without a pause. The lesson is where they begin.
+const step: Events = [2, 2, 5];
+pair(
+  ["forward-step-up", "Forward step", step],
+  ["lateral-step-up", "Lateral step", step],
+  {
+    moment: 0,
+    jump: "See start",
+    cue: "Find the right foot at the start. The forward step begins behind the box, the lateral step beside it. The knee lift differs too.",
+    profile: {
+      lines: [["hindfoot_L", "hindfoot_R"]],
+      focus: ["shin_L", "shin_R", "hindfoot_L", "hindfoot_R", "toe_1_02_L", "toe_1_02_R"],
+      from: [-1.45, 0.85, 1.24],
+    },
+  },
+);
+
+// A second example for a movement that already opens another one.
+const alternates = new Map<string, Comparison>();
+pair(
+  ["wall-reach-hip-hinge", "Wall hinge", [2.5, 3.5, 6]],
+  ["bodyweight-squat", "Squat", [1.85, 2.3, 4]],
+  {
+    jump: "See hips",
+    cue: "Both send the pelvis behind the heels. The squat goes a little farther back and much lower. Stance, knee bend, arms and the wall differ too.",
+    profile: { lines: [["pelvis", "hindfoot_R"]] },
+  },
+  alternates,
+);
+
+/** The example that opens by default. */
 export function comparisonFor(id: string) {
   return comparisons.get(id) ?? travelLimits.get(id);
+}
+
+export function alternateFor(id: string) {
+  return alternates.get(id);
+}
+
+/** A shorter path reuses the same clip. A reach variation uses a live draft. */
+export function comparisonKind({ limit, clip }: Comparison) {
+  return limit ? "limit" : clip ? "pair" : "variation";
 }
 
 /** Shift part of the overhead lift to the trunk, leaving setup and stance unchanged. */

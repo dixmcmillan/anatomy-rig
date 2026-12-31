@@ -928,7 +928,7 @@ async function init(): Promise<void> {
     if (!motion) return;
     const url = shareUrl(location.href, {
       id: motion.id, time: viewer.getFrameState()?.time ?? 0, view: viewer.getCameraView(),
-      compare: !!comparison.active, whatIf: comparison.option,
+      compare: !!comparison.active, whatIf: comparison.option, pairWith: comparison.pairWith,
     });
     try {
       await navigator.clipboard.writeText(url);
@@ -1124,7 +1124,7 @@ async function init(): Promise<void> {
       case "pair":
       case "variation":
       case "limit":
-        void comparison.open();
+        void comparison.open(feature);
         document.getElementById("btn-compare")!.focus();
         break;
     }
@@ -1375,7 +1375,7 @@ async function init(): Promise<void> {
           viewer.seek(moment.time);
           if (moment.view) viewer.restoreCameraView(moment.view, true);
         }
-        comparison.loaded(loaded.id, moment?.compare, !!moment?.view, moment?.whatIf);
+        comparison.loaded(loaded.id, moment);
         learn.motionLoaded();
         onLoaded?.();
         if (reviews) reviews.setMotion(loaded);

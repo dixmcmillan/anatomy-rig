@@ -1,4 +1,4 @@
-import { comparisonFor } from "./comparisons";
+import { alternateFor, comparisonFor, comparisonKind } from "./comparisons";
 import { buildsFor, type FigureBuild } from "./figure-build";
 import { motionGuideFor } from "./motion-guides";
 import type { MotionEntry } from "./registry";
@@ -58,8 +58,9 @@ export function featuresFor(motion: Pick<MotionEntry, "id" | "teaching">, custom
   }
   if (motionGuideFor(id)) features.push("guides");
   if (teaching) features.push("learn");
-  const comparison = comparisonFor(id);
-  // A shorter path reuses the same clip. A reach variation uses a live draft.
-  if (comparison) features.push(comparison.limit ? "limit" : comparison.clip ? "pair" : "variation");
+  for (const comparison of [comparisonFor(id), alternateFor(id)]) {
+    const kind = comparison && comparisonKind(comparison);
+    if (kind && !features.includes(kind)) features.push(kind);
+  }
   return features;
 }

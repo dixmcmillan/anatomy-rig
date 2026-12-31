@@ -3685,7 +3685,7 @@ body.resizing-sidebar {
   pointer-events: none;
 }
 #app .stage-wrap:has(#compare-labels:not([hidden])) :is(.figure-tools, #btn-learn, #btn-easier, #btn-harder, #btn-swap, #timing-note),
-.stage-wrap:has(#guide-tools:not([hidden]), #anatomy-tools:not([hidden]), #open-shoulder:disabled, #motion-load-status:not([hidden])) #btn-compare {
+.stage-wrap:has(#guide-tools:not([hidden]), #anatomy-tools:not([hidden]), #open-shoulder:disabled, #motion-load-status:not([hidden])) :is(#btn-compare, #btn-compare-other) {
   display: none;
 }
 @container (max-width: 480px) {
