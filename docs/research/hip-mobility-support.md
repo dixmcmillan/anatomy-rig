@@ -2,6 +2,8 @@
 
 [Issue #221](https://github.com/dixmcmillan/anatomy-rig/issues/221) · [Original questions](cue-timing-hip-mobility.md) · [Baseline](https://github.com/dixmcmillan/anatomy-rig/tree/ca10e03414aa03ba991cc41e83a67bada869b6d8) · [Compiled checks](../../scripts/audit/hip-mobility-support.test.mjs)
 
+> The side-lying pose described here has since been replaced by the shared [side-lying setup](../motion-audit/side-lying-floor.md), with the head on blocks.
+
 The [earlier setups](https://github.com/dixmcmillan/anatomy-rig/tree/b4e2fd57990aeedf4fcfc66fae919b3b526a9e2d/motions) describe leaning back on the hands in long sitting and bracing beside the hips on the bench. All three seated clips now show light fingertip support. The right foot stays deliberately off the ground. On the right side, the lower hip, shin and foot join the arm on the mat. The knees stack without the upper knee pressing into the lower one.
 
 ![Matched full and detail views before and after at the inward turns and the side-lying pause. The straight heel and fingers settle, the bench hands move in and the lower leg rests on the mat.](hip-mobility-support.jpg)

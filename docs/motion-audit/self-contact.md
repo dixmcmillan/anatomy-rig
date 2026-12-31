@@ -24,7 +24,7 @@ Eight more clips held a hand or forearm inside the skin. Depth is the largest di
 
 | Movement | Before | After | Change |
 | --- | --- | --- | --- |
-| [Clamshell](hands-on-skin-clamshell.jpg) | The right forearm passes through the head (57 mm) and the wrist sits 9 mm inside it. | The head rests on the forearm, which lies on the floor. The hand is clear of the head. | The arm and neck angles of the [side-lying sciatic glide](../../motions/side-lying-sciatic-knee-glide.json). Since replaced by [the upper-arm support](#head-support-in-side-lying). |
+| [Clamshell](side-lying-setup-clamshell.jpg) | The right forearm passes through the head (57 mm) and the wrist sits 9 mm inside it. | The head rests on two blocks and the arm lies on the floor in front, clear of the head. | The shared [side-lying setup](side-lying-floor.md). |
 | [Shin grab](hands-on-skin-shin-grab.jpg) | The left hand sinks 43 mm into the hip and thigh. | At most 4 mm, on the way in and through the turn. | `touch` pins with fitted arm and wrist angles. The hand approaches from further out. |
 | [Kickstand hinge](hands-on-skin-kickstand.jpg) | Both hands sink into the hips, 42 mm on the left and 44 mm on the right. | At most 2 mm, with palm and fingers on the skin through the hinge. | `touch` pins with separate offsets for standing and the bottom of the hinge. |
 | [Ball-squeeze hinge](hands-on-skin-ball-squeeze.jpg) | The free right hand sinks 50 mm into the hip. | At most 3 mm. | A `touch` pin whose offset and wrist angles follow the pelvis from standing to the bottom. |
@@ -35,26 +35,9 @@ Eight more clips held a hand or forearm inside the skin. Depth is the largest di
 
 ## Head support in side lying
 
-Six more side-lying clips ran the lower forearm through the head. [Two supports were compared](head-support-options.jpg) on the clamshell, with the same trunk and legs:
+Nine side-lying clips once ran the lower forearm through the head, by 25 to 70 mm. The first repair stretched that arm overhead with the head on it. It cleared the contact but bent the neck 21 to 27° and did not look like a position a coach would set up. The head now rests on two stacked blocks and the lower arm lies bent on the floor in front of the chest. The neck bends about 10° toward the floor. The [side-lying setup](side-lying-floor.md) covers all 15 clips, with a sheet and measurements for each.
 
-| Support | Neck side bend | Contact |
-| --- | --- | --- |
-| (a) Head on the bent forearm | 33.8° | The forearm lies on the floor and points behind the head. |
-| **(b) Head on the upper arm, used in all seven clips** | 25.9° | The arm reaches overhead along the floor, palm up. The head rests just above the elbow. |
-
-Depth is the largest distance inside the skin triangles over the whole forearm and hand, at every half frame. After the change neither enters the body in any clip. The nearest forearm skin is at least 12 mm away.
-
-| Movement | Forearm in the head before | Neck side bend toward the floor, before to after |
-| --- | --- | --- |
-| [Clamshell](head-support-clamshell.jpg) | 0 mm | 33.8° to 25.9° |
-| [External rotation](head-support-external-rotation.jpg) | 70 mm, and the hand 9 mm | 23° to 25.9° |
-| [Adduction into extension](head-support-adduction-extension.jpg) | 25 mm | 0° to 22.6° |
-| [Bent-knee abduction](head-support-bent-knee-abduction.jpg) | 25 mm | 0° to 16.1° |
-| [Hip internal rotation](head-support-hip-internal-rotation.jpg) | 25 mm | 0° to 22.5° |
-| [Hip internal rotation isometric](head-support-hip-ir-isometric.jpg) | 25 mm | 0° to 24.5° |
-| [Lateral leg raise](head-support-lateral-leg-raise.jpg) | 25 mm | 0° to 16.9° |
-
-In the five clips that started at 0°, only the forearm inside the head held it up, so the neck now bends to bring the head down to the arm. In bent-knee abduction only the lower foot touched the floor, and the arm hovered 22 mm above it. The lower leg now sits 2.5° closer to the trunk line, which brings the shoulder and arm down too. In four clips the lower hip still sat 35 to 53 mm above the floor. It now [rests on the floor](side-lying-floor.md), which moved the neck side bend in those clips to 21.4 to 26.5°.
+Neither the lower forearm nor the hand enters the head in any of the 15 clips. The [contact test](../../scripts/audit/self-contact.test.mjs) still fails on the original poses.
 
 ## One arm through the other
 
@@ -72,7 +55,7 @@ Nine clips ran a hand or forearm through the other arm. Depth is the largest dis
 | [Single knee to chest](arms-apart-knee-to-chest.jpg) | 12.7 | 2.5 | The hands overlap on the front of the knee. |
 | [Forearm supination](arms-apart-supination.jpg) | 12.3 | 3.0 | The left palm faces up and cradles the back of the right hand. |
 
-The sleeper baseline is the clip after its [floor rest](side-lying-floor.md) was fixed. The survey below measured 21.3 mm on the earlier version.
+The sleeper baseline is the clip after its lower hip was brought to the floor. The sheet shows the trunk before the shared [side-lying setup](side-lying-floor.md), which keeps this hand placement and measures 3.2 mm. The survey below measured 21.3 mm on the earlier version.
 
 Clearing the mesh is not enough. A first pass cleared four of these clips by lifting the left elbow, up to 106° from the trunk line in the cross-body clip. The final poses keep it at or below 75° there, 62° in the sleeper, 57° in the bridge and 36° in the wrist deviation.
 
@@ -145,8 +128,8 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 | Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | --- | ---: | ---: | --- |
 | 2 | `seated-hip-ir-liftoff` | R forearm | head | 39.41 | 4.76 | **Fixed**, see [below](#arms-clear-of-the-legs-and-head). The head drops into the forearm while both hands press on the dowel. |
-| 13 | `side-supported-hip-extension-adduction` | R forearm | head | 24.53 | 0 | The lower arm bends under the head during the ankle press. |
-| 14 | `side-supported-hip-flexion` | R forearm | head | 24.53 | 0 | The same lower-arm support runs through the head. |
+| 13 | `side-supported-hip-extension-adduction` | R forearm | head | 24.53 | 0 | The lower arm bends under the head during the ankle press. [Fixed](#head-support-in-side-lying). |
+| 14 | `side-supported-hip-flexion` | R forearm | head | 24.53 | 0 | The same lower-arm support runs through the head. [Fixed](#head-support-in-side-lying). |
 
 #### Elbow toward the floor
 
@@ -185,7 +168,7 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 With `--distal-trunk`, the scanner also tests upper-arm vertices assigned to the twist bone against the trunk. The following **40** clips have a new maximum above 10 mm on that pair. Nine already appear in the main table, so the wider screen flags **57 distinct clips**. The ranks here are separate. This pass only reports an upper-arm contact if it exceeds the main peak for that clip.
 
-Treat these as lower-confidence measurements. The twist region starts near mid-arm and can still include the axillary fold. In renders of the five highest rows, the bench brace drives the arm into the side well toward the elbow. The other four peaks sit near the armpit and are ambiguous. The clamshell shows the same fold on the **left** as the side-supported hip exercise. This explains why seven of the 15 controls gain 40 to 44 mm peaks in this pass even though the repaired right-side head supports stay clear. Review arm position and skin deformation together before changing those poses.
+Treat these as lower-confidence measurements. The twist region starts near mid-arm and can still include the axillary fold. In renders of the five highest rows, the bench brace drives the arm into the side well toward the elbow. The other four peaks sit near the armpit and are ambiguous. The clamshell shows the same fold on the **left** as the side-supported hip exercise. This explains why seven of the 15 controls gain 40 to 44 mm peaks in this pass even though the repaired right-side head supports stay clear. Review arm position and skin deformation together before changing those poses. The side-lying rows describe the clips at the time of the survey. In the current [side-lying setup](side-lying-floor.md) only the shoulder clock still exceeds 12 mm.
 
 | Rank | Clip | Upper arm | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | ---: | ---: | --- |

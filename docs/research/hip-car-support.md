@@ -2,6 +2,8 @@
 
 [Issue #221](https://github.com/dixmcmillan/anatomy-rig/issues/221) · [Physical review](cue-timing-joint-circles.md#physical-review) · [Baseline](https://github.com/dixmcmillan/anatomy-rig/tree/3e9918644b61404f20c0d93cdd8d985b4658bc14) · [Compiled tests](../../scripts/audit/hip-car-support.test.mjs)
 
+> The side-lying pose described here has since been replaced by the shared [side-lying setup](../motion-audit/side-lying-floor.md), with the head on blocks.
+
 The side-lying figure now rests on the lower hip and leg with the head on the forearm. On the back, the still left sole, head and arms settle on the mat. In standing, the right foot comes down beside the left without going through the floor. The three loops keep the same phases, cues, highlights and working hip rotation angles.
 
 ![Matched viewer frames before and after at the two rotation limits and the standing landing. The plots track the lowest right foot vertex through the wrap.](hip-car-support.jpg)
