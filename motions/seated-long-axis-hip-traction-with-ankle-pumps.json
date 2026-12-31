@@ -1,0 +1,535 @@
+{
+  "id": "seated-long-axis-hip-traction-with-ankle-pumps",
+  "name": "Seated Long-Axis Hip Traction with Ankle Pumps",
+  "description": "Sit tall with your right calf on a block and the heel free. Fasten the cuff just above the ankle and secure the band low beyond the foot. Keep the band taut and the leg still as the ankle moves. Stop for worsening discomfort, numbness or tingling.",
+  "fps": 24,
+  "duration_s": 13.75,
+  "loop": true,
+  "ground_contact": "none",
+  "floor_pins": [
+    "sit_bones"
+  ],
+  "apparatus": [
+    {
+      "id": "anchor",
+      "kind": "pole",
+      "position_m": [
+        -0.195,
+        -1.4,
+        0
+      ],
+      "size_m": [
+        0.054,
+        0.054,
+        0.185
+      ]
+    },
+    {
+      "id": "calf_support",
+      "kind": "yoga_block",
+      "position_m": [
+        -0.12,
+        -0.575,
+        0
+      ],
+      "size_m": [
+        0.19,
+        0.11,
+        0.076
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "ankle_to_pole_R"
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "resistance_band",
+    "pole",
+    "floor",
+    "yoga_block"
+  ],
+  "focus": [
+    "hip",
+    "ankle_foot"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "hip-traction",
+    "long-axis",
+    "hip-distraction",
+    "ankle-cuff",
+    "dorsiflexion",
+    "plantarflexion",
+    "ankle-detail"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "tibialis_anterior_R",
+      "calves_R"
+    ],
+    "secondary": []
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Set up",
+      "cue": "Sit tall with your calf supported and heel free.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 0,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Dorsiflexion",
+      "cue": "Draw your foot toward your shin.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 0,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Hold",
+      "cue": "Keep your knee still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 18,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 5.25,
+      "label": "Return",
+      "cue": "Ease back to the middle.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 18,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 6.75,
+      "label": "Neutral",
+      "cue": "Pause with toes up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 0,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 7.75,
+      "label": "Plantarflexion",
+      "cue": "Point your foot toward the anchor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 0,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 9.75,
+      "label": "Hold",
+      "cue": "Keep your thigh still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": -38,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "calves_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 10.75,
+      "label": "Return",
+      "cue": "Bring your toes back up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": -38,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [
+          "tibialis_anterior_R"
+        ],
+        "secondary": []
+      }
+    },
+    {
+      "t": 12.75,
+      "label": "Neutral",
+      "cue": "Pause with toes up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 0,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    },
+    {
+      "t": 13.75,
+      "label": "Set up",
+      "cue": "Sit tall with your calf supported and heel free.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 0.0,
+        "hip_flexion_R": 100.0,
+        "hip_abduction_R": 0,
+        "hip_external_rotation_R": 0,
+        "knee_flexion_R": 12.0,
+        "tibial_external_rotation_R": 0,
+        "ankle_dorsiflexion_R": 0,
+        "ankle_inversion_R": 0,
+        "hip_flexion_L": 94.9,
+        "hip_abduction_L": 20.0,
+        "knee_flexion_L": 12.13,
+        "tibial_external_rotation_L": 0,
+        "ankle_dorsiflexion_L": -6.0,
+        "shoulder_flexion_R": 18,
+        "shoulder_abduction_R": 9.8,
+        "elbow_flexion_R": 37.4,
+        "shoulder_external_rotation_R": -59.6,
+        "forearm_pronation_R": 54.7,
+        "wrist_flexion_R": -27.7,
+        "hand_grip_R": -4.4,
+        "thumb_cmc_flexion_R": -14,
+        "thumb_cmc_opposition_R": -10,
+        "shoulder_flexion_L": 16.1,
+        "shoulder_abduction_L": 20,
+        "elbow_flexion_L": 33.6,
+        "forearm_pronation_L": 48.7,
+        "shoulder_external_rotation_L": -58.7,
+        "wrist_flexion_L": -26.2,
+        "hand_grip_L": -0.2,
+        "thumb_cmc_flexion_L": -14,
+        "thumb_cmc_opposition_L": -10,
+        "neck_flexion": 8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": []
+      }
+    }
+  ]
+}

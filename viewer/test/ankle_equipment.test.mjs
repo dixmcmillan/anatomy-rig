@@ -21,6 +21,7 @@ const motions = [
   "supine-banded-long-axis-hip-distraction", "supine-hip-distraction-slight-abduction",
   "supine-hip-distraction-internal-rotation", "supine-hip-distraction-external-rotation",
   "supported-supine-hip-distraction", "foam-roller-banded-hip-traction", "supported-standing-hip-traction",
+  "seated-long-axis-hip-traction-with-ankle-pumps",
 ].map(id => read("motions/" + id + ".json"));
 
 test("hip traction variations are linked, searchable and survive a Studio round trip", () => {
@@ -181,6 +182,35 @@ test("roller traction pulls along the lifted leg and seated traction leaves the 
       }
     }
   }
+});
+
+test("seated traction keeps the leg and band still while the ankle moves both ways", {
+  skip: !existsSync(base) && "run make build-rig for the skinned figure",
+}, async () => {
+  const { scene, solver } = await ankleRig();
+  const motion = read("motions/seated-long-axis-hip-traction-with-ankle-pumps.json");
+  const anchors = solver.captureAnchors(motion);
+  const spec = motion.accessories[0];
+  const parts = createTrainingProp(spec);
+  const bone = name => scene.getObjectByName(name).getWorldPosition(new THREE.Vector3());
+  const still = ["pelvis", "thigh_R", "shin_R", "hindfoot_R", "hand_L", "hand_R"];
+  let start, span;
+  let up = 0, down = 0;
+  for (const t of sampleTimes(motion)) {
+    solver.applyMotionAt(motion, anchors, t);
+    updateTrainingProp(spec, parts, scene, null, null, motion.apparatus);
+    const at = Object.fromEntries([...still, "forefoot_R"].map(name => [name, bone(name)]));
+    start ??= at;
+    span ??= parts[2].scale.y;
+    for (const name of still) assert.ok(at[name].distanceTo(start[name]) < 0.001, name + " at " + t);
+    assert.ok(Math.abs(parts[2].scale.y - span) < 0.001, "band at " + t);
+    const pull = new THREE.Vector3(0, 1, 0).applyQuaternion(parts[2].quaternion);
+    assert.ok(pull.dot(at.hindfoot_R.clone().sub(at.thigh_R).normalize()) > 0.99, "line of pull at " + t);
+    // Forward travel of the forefoot is plantarflexion with the leg long.
+    up = Math.min(up, at.forefoot_R.z - start.forefoot_R.z);
+    down = Math.max(down, at.forefoot_R.z - start.forefoot_R.z);
+  }
+  assert.ok(up < -0.02 && down > 0.05, "both directions");
 });
 
 test("a forward pull leaves the sole, while inversion and knee extension use the outer edge", () => {
