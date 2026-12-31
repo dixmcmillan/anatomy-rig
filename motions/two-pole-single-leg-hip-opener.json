@@ -11,16 +11,16 @@
     {
       "id": "pole_left",
       "kind": "pole",
-      "position_m": [0.42, -0.42, 0.0],
-      "size_m": [0.028, 0.028, 1.50],
-      "yaw_deg": 0.0
+      "position_m": [0.42, -0.69, 0.0],
+      "size_m": [0.02, 0.02, 1.50],
+      "yaw_deg": 15
     },
     {
       "id": "pole_right",
       "kind": "pole",
-      "position_m": [-0.18, -0.42, 0.0],
-      "size_m": [0.028, 0.028, 1.50],
-      "yaw_deg": 0.0
+      "position_m": [-0.11, -0.53, 0.0],
+      "size_m": [0.02, 0.02, 1.50],
+      "yaw_deg": 5
     }
   ],
   "surface_pins": [
@@ -28,13 +28,13 @@
       "effector": "hand_L",
       "surface": "pole_left",
       "contact": "grip",
-      "offset_m": [0.0, 0.0, 1.26]
+      "offset_m": [0.0217, 0.0265, 1.26]
     },
     {
       "effector": "hand_R",
       "surface": "pole_right",
       "contact": "grip",
-      "offset_m": [0.0, 0.0, 1.26]
+      "offset_m": [-0.0217, 0.0265, 1.26]
     }
   ],
   "category": "mobility",
@@ -79,8 +79,10 @@
         "shoulder_flexion_R": 56,
         "shoulder_abduction_R": 10,
         "elbow_flexion_R": 22,
-        "hand_grip_L": 82,
-        "hand_grip_R": 82
+        "hand_grip_L": 90,
+        "hand_grip_R": 90,
+        "thumb_cmc_flexion_L": 55,
+        "thumb_cmc_flexion_R": 55
       },
       "active_muscles": {
         "primary": ["gluteus_medius_L", "gluteus_maximus_L", "hamstrings_L"],
@@ -115,8 +117,10 @@
         "shoulder_flexion_R": 62,
         "shoulder_abduction_R": 10,
         "elbow_flexion_R": 18,
-        "hand_grip_L": 82,
-        "hand_grip_R": 82
+        "hand_grip_L": 90,
+        "hand_grip_R": 90,
+        "thumb_cmc_flexion_L": 55,
+        "thumb_cmc_flexion_R": 55
       },
       "active_muscles": {
         "primary": ["gluteus_medius_L", "gluteus_maximus_L"],
@@ -151,8 +155,10 @@
         "shoulder_flexion_R": 62,
         "shoulder_abduction_R": 10,
         "elbow_flexion_R": 18,
-        "hand_grip_L": 82,
-        "hand_grip_R": 82
+        "hand_grip_L": 90,
+        "hand_grip_R": 90,
+        "thumb_cmc_flexion_L": 55,
+        "thumb_cmc_flexion_R": 55
       },
       "active_muscles": {
         "primary": ["gluteus_medius_L", "hamstrings_L"],
@@ -183,8 +189,10 @@
         "shoulder_flexion_R": 56,
         "shoulder_abduction_R": 10,
         "elbow_flexion_R": 22,
-        "hand_grip_L": 82,
-        "hand_grip_R": 82
+        "hand_grip_L": 90,
+        "hand_grip_R": 90,
+        "thumb_cmc_flexion_L": 55,
+        "thumb_cmc_flexion_R": 55
       },
       "active_muscles": {
         "primary": ["gluteus_medius_L", "gluteus_maximus_L", "hamstrings_L"],

@@ -2,7 +2,7 @@
   "id": "double-yoga-block-pike-fold",
   "name": "Double Yoga Block Supported Pike Fold",
   "description": "Fold forward from an overhead reach, bringing both hands toward the blocks. Pause, then stand and reach up again.",
-  "fps": 30,
+  "fps": 60,
   "duration_s": 5.2,
   "loop": true,
   "ground_contact": "none",
@@ -11,16 +11,16 @@
     {
       "id": "block_left",
       "kind": "yoga_block",
-      "position_m": [0.18, -0.34, 0.0],
+      "position_m": [0.18, -0.38, 0.0],
       "size_m": [0.15, 0.09, 0.23],
-      "yaw_deg": 0.0
+      "yaw_deg": 90
     },
     {
       "id": "block_right",
       "kind": "yoga_block",
-      "position_m": [-0.18, -0.34, 0.0],
+      "position_m": [-0.18, -0.38, 0.0],
       "size_m": [0.15, 0.09, 0.23],
-      "yaw_deg": 0.0
+      "yaw_deg": 90
     }
   ],
   "surface_pins": [],
@@ -75,13 +75,13 @@
           "effector": "hand_L",
           "surface": "block_left",
           "contact": "palm",
-          "offset_m": [0.0, 0.0, 0.0]
+          "offset_m": [0.05, 0.0, -0.015]
         },
         {
           "effector": "hand_R",
           "surface": "block_right",
           "contact": "palm",
-          "offset_m": [0.0, 0.0, 0.0]
+          "offset_m": [0.05, 0.0, -0.015]
         }
       ],
       "dofs": {
@@ -123,13 +123,13 @@
           "effector": "hand_L",
           "surface": "block_left",
           "contact": "palm",
-          "offset_m": [0.0, 0.0, 0.0]
+          "offset_m": [0.05, 0.0, -0.015]
         },
         {
           "effector": "hand_R",
           "surface": "block_right",
           "contact": "palm",
-          "offset_m": [0.0, 0.0, 0.0]
+          "offset_m": [0.05, 0.0, -0.015]
         }
       ],
       "dofs": {
