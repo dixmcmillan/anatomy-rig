@@ -23,7 +23,7 @@
       "cue": "Hips back.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 86.558,
+        "pelvis_anterior_tilt": 87.058,
         "lumbar_flexion": -1.0,
         "thoracic_flexion": 5.0,
         "neck_flexion": -4.0,
@@ -53,7 +53,7 @@
       "cue": "Let your knees widen.",
       "easing": "ease_in",
       "dofs": {
-        "pelvis_anterior_tilt": 86.158,
+        "pelvis_anterior_tilt": 86.658,
         "thoracic_flexion": 5.75,
         "neck_flexion": -4.0,
         "hip_flexion_L": 95.408,
@@ -88,7 +88,7 @@
       "cue": "Let your knees widen.",
       "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 85.925,
+        "pelvis_anterior_tilt": 86.425,
         "lumbar_flexion": 1.0,
         "thoracic_flexion": 6.5,
         "neck_flexion": -4.0,
@@ -124,7 +124,7 @@
       "cue": "Let your knees widen.",
       "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 86.013,
+        "pelvis_anterior_tilt": 86.513,
         "lumbar_flexion": 2.0,
         "thoracic_flexion": 7.25,
         "neck_flexion": -4.0,
@@ -160,7 +160,7 @@
       "cue": "Keep knees lifted.",
       "easing": "ease_out",
       "dofs": {
-        "pelvis_anterior_tilt": 86.458,
+        "pelvis_anterior_tilt": 86.958,
         "lumbar_flexion": 3.0,
         "thoracic_flexion": 8.0,
         "neck_flexion": -4.0,
@@ -196,7 +196,7 @@
       "cue": "Bring your shoulders back over your hands.",
       "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 86.458,
+        "pelvis_anterior_tilt": 86.958,
         "lumbar_flexion": 3.0,
         "thoracic_flexion": 8.0,
         "neck_flexion": -4.0,
@@ -232,7 +232,7 @@
       "cue": "Bring your shoulders back over your hands.",
       "easing": "ease_in",
       "dofs": {
-        "pelvis_anterior_tilt": 86.013,
+        "pelvis_anterior_tilt": 86.513,
         "lumbar_flexion": 2.0,
         "thoracic_flexion": 7.25,
         "neck_flexion": -4.0,
@@ -268,7 +268,7 @@
       "cue": "Bring your shoulders back over your hands.",
       "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 85.925,
+        "pelvis_anterior_tilt": 86.425,
         "lumbar_flexion": 1.0,
         "thoracic_flexion": 6.5,
         "neck_flexion": -4.0,
@@ -304,7 +304,7 @@
       "cue": "Bring your shoulders back over your hands.",
       "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 86.158,
+        "pelvis_anterior_tilt": 86.658,
         "thoracic_flexion": 5.75,
         "neck_flexion": -4.0,
         "hip_flexion_L": 95.408,
@@ -339,7 +339,7 @@
       "cue": "Hips back.",
       "easing": "ease_out",
       "dofs": {
-        "pelvis_anterior_tilt": 86.558,
+        "pelvis_anterior_tilt": 87.058,
         "lumbar_flexion": -1.0,
         "thoracic_flexion": 5.0,
         "neck_flexion": -4.0,

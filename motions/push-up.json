@@ -43,7 +43,7 @@
       "cue": "Bend your elbows to lower yourself.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 68.29,
+        "pelvis_anterior_tilt": 68.77,
         "lumbar_flexion": 10,
         "thoracic_flexion": 4,
         "neck_flexion": 2,
@@ -259,7 +259,7 @@
       "cue": "Bend your elbows to lower yourself.",
       "easing": "ease_out",
       "dofs": {
-        "pelvis_anterior_tilt": 68.29,
+        "pelvis_anterior_tilt": 68.77,
         "lumbar_flexion": 10,
         "thoracic_flexion": 4,
         "neck_flexion": 2,

@@ -119,6 +119,37 @@ def _apply_coupled_rhythms(
         micro_vals[tdof] = max(spec["min_deg"], min(spec["max_deg"], val))
 
 
+def _floor_palm(rig_schema: dict, kf: dict, side: str) -> dict | None:
+    # Keep a deliberate grasp or finger curl. Spread can coexist with a flat palm.
+    overrides = ("hand_grip_", "hand_fist_", "hand_pinch_", "palm_", "index_", "middle_", "ring_", "pinky_")
+    if any(name.endswith(f"_{side}") and name.startswith(overrides) for name in kf.get("dofs", {})):
+        return None
+    return rig_schema.get("biomechanics", {}).get("floor_palm")
+
+
+def _motion_dofs(
+    motion: dict, kf: dict, rig_schema: dict,
+) -> tuple[dict[str, float], dict[str, float], set[str]]:
+    micro, ik, explicit = expand_keyframe_dofs(kf.get("dofs", {}), rig_schema)
+    pins = kf.get("floor_pins", motion.get("floor_pins")) or []
+    for side in ("L", "R"):
+        if motion.get("ground_contact") == "hands_and_feet" or f"hand_{side}" in pins:
+            palm = _floor_palm(rig_schema, kf, side)
+            if palm:
+                for digit, angle in palm["mcp_flexion_deg"].items():
+                    micro[f"{digit}_mcp_flexion_{side}"] = angle
+    return micro, ik, explicit
+
+
+def _floor_hand_axes(rig_schema: dict, kf: dict, side: str) -> tuple[Vector, Vector]:
+    # The neutral hand bone is not parallel to the contact surface of the skin.
+    palm = _floor_palm(rig_schema, kf, side) or {}
+    sx = 1.0 if side == "L" else -1.0
+    pitch = math.radians(palm.get("pitch_deg", 0))
+    roll = math.radians(palm.get("roll_deg", 0))
+    return Vector((sx * 0.08, -0.997, math.tan(pitch))).normalized(), Vector((sx * math.tan(roll), 0, 1)).normalized()
+
+
 def sample_motion_at(
     motion: dict,
     rig_schema: dict,
@@ -144,8 +175,8 @@ def sample_motion_at(
         span = max(1e-6, b["t"] - a["t"])
         w = ease_t((t - a["t"]) / span, b.get("easing", "smooth"))
 
-    micro_a, ik_a, exp_a = expand_keyframe_dofs(a.get("dofs", {}), rig_schema)
-    micro_b, ik_b, exp_b = expand_keyframe_dofs(b.get("dofs", {}), rig_schema)
+    micro_a, ik_a, exp_a = _motion_dofs(motion, a, rig_schema)
+    micro_b, ik_b, exp_b = _motion_dofs(motion, b, rig_schema)
 
     all_micro_keys = set(micro_a.keys()) | set(micro_b.keys())
     micro_vals: dict[str, float] = {}
@@ -370,7 +401,7 @@ def _build_pin_vertex_buckets(fig_obj: bpy.types.Object | None) -> dict[str, lis
     if fig_obj is None:
         return buckets
     vg_names = {vg.index: vg.name for vg in fig_obj.vertex_groups}
-    hand_prefixes = ("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_")
+    hand_prefixes = ("hand_", "palm_", "thumb_", "index_", "middle_", "ring_", "pinky_")
     foot_prefixes = ("hindfoot_", "midfoot_", "forefoot_", "toe_")
     for v in fig_obj.data.vertices:
         if not v.groups:
@@ -1669,7 +1700,7 @@ def capture_pin_keyframes(
         reset_shapes(fig_obj, kf.get("shape_weights", {}))
         pins = pin_sets[k_idx]
         surfs = surf_sets[k_idx]
-        micro_vals, ik_vals, exp_union = expand_keyframe_dofs(kf.get("dofs", {}), rig_schema)
+        micro_vals, ik_vals, exp_union = _motion_dofs(motion, kf, rig_schema)
         _apply_coupled_rhythms(micro_vals, set(micro_vals.keys()), rig_schema)
         screw_cfg = rig_schema.get("biomechanics", {}).get("screw_home", {})
         unlock_range_deg = float(screw_cfg.get("unlock_range_deg", 30.0))
@@ -1986,8 +2017,9 @@ def capture_pin_keyframes(
                     hands[side] = {k: (v.copy() if isinstance(v, Vector) else v) for k, v in prev_hand.items()}
                 else:
                     h_pt = arm_obj.pose.bones[f"hand_{side}"].head.copy()
-                    fwd = Vector((sx * 0.08, -0.997, 0.0)).normalized()
-                    solve_arm_ik(arm_obj, side, Vector((h_pt.x, h_pt.y, 0.032)), fwd, Vector((sx * 0.12, 1.0, 0.10)).normalized())
+                    fwd, normal = _floor_hand_axes(rig_schema, kf, side)
+                    solve_arm_ik(arm_obj, side, Vector((h_pt.x, h_pt.y, 0.032)), fwd,
+                                 Vector((sx * 0.12, 1.0, 0.10)).normalized(), normal)
                     bpy.context.view_layer.update()
                     min_hand_z = _min_z_verts(fig_obj, pin_verts[f"hand_{side}"])
                     hands[side] = {
@@ -1997,7 +2029,7 @@ def capture_pin_keyframes(
                         "glide": False,
                         "wrist": Vector((h_pt.x, h_pt.y, 0.032 - min_hand_z)),
                         "fwd": fwd,
-                        "normal": Vector((0.0, 0.0, 1.0)),
+                        "normal": normal,
                         "flatten_thumb": True,
                         "pole_mode": "floor",
                         "weight": 1.0,
@@ -2940,6 +2972,7 @@ def apply_pose(
                 quad_lock["hands"][side]["wrist"],
                 quad_lock["hands"][side]["fwd"],
                 elbow_pole,
+                quad_lock["hands"][side]["normal"],
             )
 
     bpy.context.view_layer.update()
@@ -3099,28 +3132,30 @@ def compile_single_motion(
         pelvis_pb.location = pelvis_rest.inverted() @ (forefoot_target - ff_mid0 + poff0)
         bpy.context.view_layer.update()
 
-        hand_xy: dict[str, tuple[float, float, Vector]] = {}
+        hand_xy: dict[str, tuple[float, float, Vector, Vector]] = {}
         for side, sx in (("L", 1.0), ("R", -1.0)):
             h_pt = arm_obj.pose.bones[f"hand_{side}"].head.copy()
-            fwd = Vector((sx * 0.08, -0.997, 0.0)).normalized()
-            hand_xy[side] = (h_pt.x, h_pt.y, fwd)
+            fwd, normal = _floor_hand_axes(rig_schema, kfs[0], side)
+            hand_xy[side] = (h_pt.x, h_pt.y, fwd, normal)
             solve_arm_ik(
                 arm_obj,
                 side,
                 Vector((h_pt.x, h_pt.y, 0.032)),
                 fwd,
                 Vector((sx * 0.12, 1.0, 0.10)).normalized(),
+                normal,
             )
         bpy.context.view_layer.update()
 
         hand_targets: dict[str, dict[str, Vector]] = {}
-        hand_prefixes = ("hand_", "thumb_", "index_", "middle_", "ring_", "pinky_")
+        hand_prefixes = ("hand_", "palm_", "thumb_", "index_", "middle_", "ring_", "pinky_")
         for side in ("L", "R"):
-            hx, hy, fwd = hand_xy[side]
+            hx, hy, fwd, normal = hand_xy[side]
             min_hand_z = _group_min_z(fig_obj, hand_prefixes, side_suffix=side)
             hand_targets[side] = {
                 "wrist": Vector((hx, hy, 0.032 - min_hand_z)),
                 "fwd": fwd,
+                "normal": normal,
             }
         quad_lock = {"forefoot_mid": forefoot_target, "hands": hand_targets}
 

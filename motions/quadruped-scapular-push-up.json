@@ -76,17 +76,7 @@
         "clavicle_protraction_L": -6,
         "clavicle_protraction_R": -6,
         "scapula_protraction_L": -11,
-        "scapula_protraction_R": -11,
-        "palm_pinky_cup_L": 14.75,
-        "hand_grip_L": -5.9,
-        "pinky_mcp_flexion_L": -28,
-        "pinky_pip_flexion_L": -10,
-        "pinky_dip_flexion_L": -8,
-        "palm_pinky_cup_R": 14.75,
-        "hand_grip_R": -5.9,
-        "pinky_mcp_flexion_R": -28,
-        "pinky_pip_flexion_R": -10,
-        "pinky_dip_flexion_R": -8
+        "scapula_protraction_R": -11
       },
       "active_muscles": {
         "primary": [
@@ -127,17 +117,7 @@
         "clavicle_protraction_R": 8,
         "scapula_protraction_L": 16,
         "scapula_protraction_R": 16,
-        "lumbar_flexion": -16,
-        "palm_pinky_cup_L": 14.75,
-        "hand_grip_L": -5.9,
-        "pinky_mcp_flexion_L": -28,
-        "pinky_pip_flexion_L": -10,
-        "pinky_dip_flexion_L": -8,
-        "palm_pinky_cup_R": 14.75,
-        "hand_grip_R": -5.9,
-        "pinky_mcp_flexion_R": -28,
-        "pinky_pip_flexion_R": -10,
-        "pinky_dip_flexion_R": -8
+        "lumbar_flexion": -16
       },
       "active_muscles": {
         "primary": [
@@ -177,17 +157,7 @@
         "clavicle_protraction_L": -6,
         "clavicle_protraction_R": -6,
         "scapula_protraction_L": -11,
-        "scapula_protraction_R": -11,
-        "palm_pinky_cup_L": 14.75,
-        "hand_grip_L": -5.9,
-        "pinky_mcp_flexion_L": -28,
-        "pinky_pip_flexion_L": -10,
-        "pinky_dip_flexion_L": -8,
-        "palm_pinky_cup_R": 14.75,
-        "hand_grip_R": -5.9,
-        "pinky_mcp_flexion_R": -28,
-        "pinky_pip_flexion_R": -10,
-        "pinky_dip_flexion_R": -8
+        "scapula_protraction_R": -11
       },
       "active_muscles": {
         "primary": [
