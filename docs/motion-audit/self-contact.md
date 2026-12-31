@@ -20,13 +20,18 @@ Both seated clips keep the hand pinned relative to the head. A new offset places
 
 ## Hands and forearm resting on the body
 
-Three more clips held a hand or forearm inside the skin. Depth is the largest distance to the skin triangles at every half frame of the clip.
+Eight more clips held a hand or forearm inside the skin. Depth is the largest distance to the skin triangles at every half frame of the clip.
 
 | Movement | Before | After | Change |
 | --- | --- | --- | --- |
 | [Clamshell](hands-on-skin-clamshell.jpg) | The right forearm passes through the head (57 mm) and the wrist sits 9 mm inside it. | The head rests on the forearm, which lies on the floor. The hand is clear of the head. | The arm and neck angles of the [side-lying sciatic glide](../../motions/side-lying-sciatic-knee-glide.json). |
 | [Shin grab](hands-on-skin-shin-grab.jpg) | The left hand sinks 43 mm into the hip and thigh. | At most 4 mm, on the way in and through the turn. | `touch` pins with fitted arm and wrist angles. The hand approaches from further out. |
 | [Kickstand hinge](hands-on-skin-kickstand.jpg) | Both hands sink into the hips, 42 mm on the left and 44 mm on the right. | At most 2 mm, with palm and fingers on the skin through the hinge. | `touch` pins with separate offsets for standing and the bottom of the hinge. |
+| [Ball-squeeze hinge](hands-on-skin-ball-squeeze.jpg) | The free right hand sinks 50 mm into the hip. | At most 3 mm. | A `touch` pin whose offset and wrist angles follow the pelvis from standing to the bottom. |
+| [Dumbbell hinge](hands-on-skin-dumbbell.jpg) | The free right hand sinks 42 mm into the hip. | At most 2 mm. | As above. The hand holding the weight was already clear. |
+| [Wall hinge](hands-on-skin-wall-reach.jpg) | Both hands sink 41 mm into the hips. | At most 3 mm. Hands and elbows stay at least 50 mm from the wall. | `touch` pins with separate offsets for standing and the tap. |
+| [Side bridge](hands-on-skin-side-bridge.jpg) | The top hand sinks 36 mm into the hip. | At most 1 mm. | A `touch` pin with separate offsets for the start and the hold. |
+| [Standing extension](hands-on-skin-lumbar-extension.jpg) | Both hands sink 36 mm into the hips. | At most 2 mm. | `touch` pins with separate offsets for upright and leaning back. |
 
 ## Reproduce
 

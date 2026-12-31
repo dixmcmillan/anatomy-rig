@@ -6,13 +6,6 @@
   "duration_s": 5.5,
   "loop": true,
   "ground_contact": "floor",
-  "self_pins": [
-    {
-      "effector": "hand_L",
-      "target": "hip_L",
-      "mode": "palm"
-    }
-  ],
   "category": "strength",
   "equipment": [
     "bodyweight",
@@ -60,6 +53,14 @@
       "label": "Lift",
       "cue": "Press down. Lift your waist.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "touch",
+          "offset_m": [-0.0023, 0.0482, 0.0163]
+        }
+      ],
       "dofs": {
         "knee_flexion_L": 88,
         "knee_flexion_R": 88,
@@ -73,10 +74,6 @@
         "forearm_pronation_R": 84,
         "wrist_flexion_R": 4.7,
         "shoulder_external_rotation_R": -1.55,
-        "shoulder_abduction_L": 16,
-        "shoulder_flexion_L": -28,
-        "elbow_flexion_L": 50,
-        "shoulder_external_rotation_L": -52,
         "pelvis_lateral_tilt": 67.59,
         "lumbar_lateral_flexion_left": 4.14,
         "thoracic_lateral_flexion_left": 3.43,
@@ -85,7 +82,15 @@
         "hip_external_rotation_L": 0.9,
         "hip_external_rotation_R": 0.67,
         "ankle_inversion_R": 0.6,
-        "shoulder_abduction_R": 49.06
+        "shoulder_abduction_R": 49.06,
+        "shoulder_flexion_L": -46.5,
+        "shoulder_abduction_L": 25.3,
+        "shoulder_external_rotation_L": -25.2,
+        "elbow_flexion_L": 103.8,
+        "forearm_pronation_L": -75.1,
+        "wrist_flexion_L": -53.3,
+        "wrist_radial_deviation_L": -20,
+        "hand_grip_L": -8.5
       },
       "active_muscles": {
         "primary": [
@@ -109,6 +114,14 @@
         0,
         0
       ],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "touch",
+          "offset_m": [0.0004, 0.0535, 0.015]
+        }
+      ],
       "dofs": {
         "knee_flexion_L": 88,
         "knee_flexion_R": 88,
@@ -122,10 +135,6 @@
         "forearm_pronation_R": 84,
         "wrist_flexion_R": 4.7,
         "shoulder_external_rotation_R": -1.55,
-        "shoulder_abduction_L": 16,
-        "shoulder_flexion_L": -28,
-        "elbow_flexion_L": 50,
-        "shoulder_external_rotation_L": -52,
         "pelvis_lateral_tilt": 72.19,
         "lumbar_lateral_flexion_left": 2.14,
         "thoracic_lateral_flexion_left": 0.38,
@@ -134,7 +143,15 @@
         "hip_external_rotation_L": -2.6,
         "hip_external_rotation_R": 3.7,
         "ankle_inversion_R": 1,
-        "shoulder_abduction_R": 58.68
+        "shoulder_abduction_R": 58.68,
+        "shoulder_flexion_L": -46.5,
+        "shoulder_abduction_L": 25.3,
+        "shoulder_external_rotation_L": -25.2,
+        "elbow_flexion_L": 103.8,
+        "forearm_pronation_L": -72.1,
+        "wrist_flexion_L": -44.6,
+        "wrist_radial_deviation_L": -22.3,
+        "hand_grip_L": -7
       },
       "active_muscles": {
         "primary": [
@@ -158,6 +175,14 @@
         0,
         0
       ],
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "touch",
+          "offset_m": [0.0004, 0.0535, 0.015]
+        }
+      ],
       "dofs": {
         "knee_flexion_L": 88,
         "knee_flexion_R": 88,
@@ -171,10 +196,6 @@
         "forearm_pronation_R": 84,
         "wrist_flexion_R": 4.7,
         "shoulder_external_rotation_R": -1.55,
-        "shoulder_abduction_L": 16,
-        "shoulder_flexion_L": -28,
-        "elbow_flexion_L": 50,
-        "shoulder_external_rotation_L": -52,
         "pelvis_lateral_tilt": 72.19,
         "lumbar_lateral_flexion_left": 2.14,
         "thoracic_lateral_flexion_left": 0.38,
@@ -183,7 +204,15 @@
         "hip_external_rotation_L": -2.6,
         "hip_external_rotation_R": 3.7,
         "ankle_inversion_R": 1,
-        "shoulder_abduction_R": 58.68
+        "shoulder_abduction_R": 58.68,
+        "shoulder_flexion_L": -46.5,
+        "shoulder_abduction_L": 25.3,
+        "shoulder_external_rotation_L": -25.2,
+        "elbow_flexion_L": 103.8,
+        "forearm_pronation_L": -72.1,
+        "wrist_flexion_L": -44.6,
+        "wrist_radial_deviation_L": -22.3,
+        "hand_grip_L": -7
       },
       "active_muscles": {
         "primary": [
@@ -202,6 +231,14 @@
       "label": "Lift",
       "cue": "Press down. Lift your waist.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "touch",
+          "offset_m": [-0.0023, 0.0482, 0.0163]
+        }
+      ],
       "dofs": {
         "knee_flexion_L": 88,
         "knee_flexion_R": 88,
@@ -215,10 +252,6 @@
         "forearm_pronation_R": 84,
         "wrist_flexion_R": 4.7,
         "shoulder_external_rotation_R": -1.55,
-        "shoulder_abduction_L": 16,
-        "shoulder_flexion_L": -28,
-        "elbow_flexion_L": 50,
-        "shoulder_external_rotation_L": -52,
         "pelvis_lateral_tilt": 67.59,
         "lumbar_lateral_flexion_left": 4.14,
         "thoracic_lateral_flexion_left": 3.43,
@@ -227,7 +260,15 @@
         "hip_external_rotation_L": 0.9,
         "hip_external_rotation_R": 0.67,
         "ankle_inversion_R": 0.6,
-        "shoulder_abduction_R": 49.06
+        "shoulder_abduction_R": 49.06,
+        "shoulder_flexion_L": -46.5,
+        "shoulder_abduction_L": 25.3,
+        "shoulder_external_rotation_L": -25.2,
+        "elbow_flexion_L": 103.8,
+        "forearm_pronation_L": -75.1,
+        "wrist_flexion_L": -53.3,
+        "wrist_radial_deviation_L": -20,
+        "hand_grip_L": -8.5
       },
       "active_muscles": {
         "primary": [
