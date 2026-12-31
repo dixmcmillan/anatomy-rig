@@ -1,7 +1,7 @@
 import { formatEquipment } from "./discovery";
 import type { CameraPreset, FrameState, MotionEntry, MovementViewer } from "./viewer";
 
-type Detail = { landmark: "inferior_angle_R" | "forearm_R"; notice: string; why: string };
+type Detail = { landmark: "inferior_angle_R" | "forearm_R"; notice: string; why: string; lat?: string };
 export type LearnStep = { label: string; cues: string[]; start: number; end: number; view?: CameraPreset; detail?: Detail };
 
 // Match the authored phase names. The manifest supplies the action cue and replay interval.
@@ -16,6 +16,7 @@ const lessons = new Map<string, Record<string, Detail>>([
       landmark: "inferior_angle_R",
       notice: "The tip of the right shoulder blade slides down the back as the body rises a little.",
       why: "That small lift is the whole pull here. In a full pull-up, the elbows then bend to lift the body higher.",
+      lat: "The broad end rises with the back. The upper arm stays overhead. Compare the full pull-up below.",
     },
     Hold: {
       landmark: "inferior_angle_R",
@@ -38,6 +39,7 @@ const lessons = new Map<string, Record<string, Detail>>([
       landmark: "forearm_R",
       notice: "The right hand stays on the bar. The elbow bends and moves down toward the ribs as the body rises.",
       why: "The body rises much higher here. The straight-arm pull stops before this elbow bend.",
+      lat: "The upper arm sweeps down toward the ribs as the body rises. The narrow end follows the arm.",
     },
     Hold: {
       landmark: "forearm_R",
@@ -136,6 +138,7 @@ export function mountLearn(
   let unsubscribe = () => {};
   let original: { time: number; restoreView: () => void; loop: ReturnType<MovementViewer["getLoopRange"]>; picked: boolean } | null = null;
   let hideGuide: ((keepCamera?: boolean) => void) | undefined;
+  let hideLat: ((keepCamera?: boolean) => void) | undefined;
 
   const firstPage = () => {
     const { goal, why, deeper } = motion!.teaching!;
@@ -242,7 +245,94 @@ export function mountLearn(
     if (!body.childElementCount) body.append(element("p", "You have seen every step."));
   }
 
-  function renderDetail({ landmark, notice, why }: Detail) {
+  function renderLat(observation: string) {
+    const { start, end } = steps[page];
+    const details = document.createElement("details");
+    details.id = "learn-lat";
+    const summary = element("summary", "Explore latissimus dorsi");
+    const prompt = "Choose the figure’s right or left side.";
+    const message = styled("p", prompt, "lat-note");
+    message.setAttribute("role", "status");
+
+    function action(label: string, run: () => void) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn";
+      button.textContent = label;
+      button.onclick = run;
+      return button;
+    }
+    const actions = styled("div", "", "learn-actions");
+    const right = action("Right lat", () => select("right"));
+    const left = action("Left lat", () => select("left"));
+    const hide = action("Hide", () => {
+      (details.dataset.side === "right" ? right : left).focus();
+      hideLat?.();
+    });
+    actions.append(right, left, hide);
+
+    function updateButtons(side?: "right" | "left") {
+      right.setAttribute("aria-pressed", String(side === "right"));
+      left.setAttribute("aria-pressed", String(side === "left"));
+      hide.disabled = !details.dataset.side;
+    }
+    updateButtons();
+
+    function clear(keepCamera = false) {
+      // Comments and Studio take the pose on screen. Hide restores the prior camera.
+      const view = keepCamera && viewer.getCameraView();
+      void viewer.setShoulderCutaway(null);
+      if (view) viewer.restoreCameraView(view, true);
+      delete details.dataset.side;
+      updateButtons();
+      message.textContent = prompt;
+      hideLat = undefined;
+    }
+
+    async function select(side: "right" | "left") {
+      hideGuide?.();
+      if (details.dataset.side === side) return clear();
+      hideLat = clear;
+      details.dataset.side = side;
+      updateButtons();
+      summary.scrollIntoView({ block: "start" });
+      message.textContent = "Loading…";
+      try {
+        await viewer.setShoulderCutaway({ side, layer: "bones", showLat: true, focus: "latissimus" });
+        if (details.dataset.side !== side) return;
+        updateButtons(side);
+        message.textContent = `The figure’s ${side} lat is shown in gold.`;
+      } catch {
+        if (details.dataset.side !== side) return;
+        clear();
+        message.textContent = "Couldn’t load the close-up. Try again or follow the text below.";
+      }
+    }
+
+    const compare = document.createElement("a");
+    const full = motion!.id === "pull-up";
+    compare.href = full ? "?motion=scapular-pull-up&t=0.5&view=back" : "?motion=pull-up&t=0.6&view=back";
+    compare.target = "_blank";
+    compare.rel = "noopener noreferrer";
+    compare.textContent = full ? "Scapular pull-up at 0.5 s" : "Pull-up at 0.6 s";
+    details.append(summary, actions, message,
+      styled("p", "Close shoulder anatomy or motion guides to use the lat close-up.", "lat-help"),
+      action(`Replay step · ${start}–${end} s`, playStep), element("p", observation),
+      element("h3", "Attachment regions"),
+      element("p", "Trace the fan from the middle and lower back, lower ribs and rim of the pelvis. Its tendon attaches in a groove on the front of the upper arm bone."),
+      element("h3", "Shoulder actions"),
+      element("p", "The lat can draw the upper arm toward the body, move it back and turn it inward."),
+      styled("p", "The model simplifies the attachments. The poses and highlights are teaching cues. They don’t measure muscle activity.", "lat-note"),
+      compare, " (new tab)");
+    details.ontoggle = () => {
+      if (!details.isConnected) return;
+      if (details.open) summary.scrollIntoView({ block: "start" });
+      else hideLat?.();
+    };
+    body.append(details);
+  }
+
+  function renderDetail({ landmark, notice, why, lat }: Detail) {
     const group = styled("div", "", "learn-detail");
     function disclose(title: string, text: string) {
       const details = document.createElement("details");
@@ -271,6 +361,7 @@ export function mountLearn(
     key.hidden = true;
     guide.onclick = () => {
       if (hideGuide) return hideGuide();
+      hideLat?.();
       const restore = camera.preview(landmark);
       key.hidden = false;
       guide.textContent = "Hide guide";
@@ -285,10 +376,12 @@ export function mountLearn(
     actions.append(guide, repeat);
     observation.append(actions, key);
     body.append(group);
+    if (lat) renderLat(lat);
   }
 
   function show(target: number) {
     hideGuide?.();
+    hideLat?.();
     page = target;
     const step = steps[page];
     const name = pageName(page);
@@ -389,6 +482,7 @@ export function mountLearn(
     if (!motion) return;
     unsubscribe();
     hideGuide?.(action === "stay");
+    hideLat?.(action === "stay");
     if (viewer.getCurrentMotion() === motion) {
       viewer.pause();
       if (original && action !== "stay") {

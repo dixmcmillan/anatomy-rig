@@ -932,8 +932,28 @@ body {
   .learn-panel:has(.learn-detail) #learn-heading { margin-top: 8px; }
   .learn-body > .learn-detail { margin-top: 8px; }
 }
-#app:has(.learn-key:not([hidden])) .figure-tools,
+#app:has(.learn-key:not([hidden]), #learn-lat[data-side]) .figure-tools,
 .stage-wrap:has(#anatomy-tools:not([hidden]), #open-shoulder:disabled) #learn-guide { display: none; }
+
+#learn-lat { margin-top: 0; border-top: 0; }
+#learn-lat[open] { padding-bottom: 14px; }
+#learn-lat .learn-actions { margin-bottom: 6px; }
+#learn-lat > .btn { margin-bottom: 8px; }
+#learn-lat [aria-pressed="true"] { background: #ffbf51; color: #182233; border-color: transparent; }
+#learn-lat p { font-size: 1rem; padding-bottom: 10px; }
+#learn-lat .lat-note, #learn-lat .lat-help { color: #c3cddb; }
+#learn-lat a { color: #a9ceff; }
+.lat-help { display: none; }
+@media (min-width: 961px) and (min-height: 40rem) {
+  .learn-panel:has(#learn-lat[open]) {
+    scroll-padding-top: 5rem;
+    .learn-head { position: sticky; top: 0; background: var(--panel); box-shadow: 0 8px 8px var(--panel); z-index: 1; }
+  }
+}
+.stage-wrap:has(#anatomy-tools:not([hidden]), #open-shoulder:disabled, #guide-tools:not([hidden])) #learn-lat {
+  .learn-actions, [role="status"] { display: none; }
+  .lat-help { display: block; }
+}
 
 .learn-body summary {
   min-height: 48px;
