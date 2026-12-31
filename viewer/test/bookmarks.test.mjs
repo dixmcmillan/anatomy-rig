@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { chromium } from "playwright";
+import { test } from "node:test";
+import { createServer } from "vite";
+
+const vite = await createServer({
+  configFile: false, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true },
+});
+const { readBookmarks, restorePose } = await vite.ssrLoadModule("/src/bookmarks.ts");
+await vite.close();
+
+const view = { preset: null, position: [0.64312, 1.4, -2.8], target: [0, 1, 0] };
+const pose = { time: 1.1702345, view, note: "" };
+
+test("reject invalid bookmarks without losing valid neighbors or rounding the pose", () => {
+  const end = { ...pose, time: 4.25 };
+  const raw = JSON.stringify([
+    null, pose, { ...pose, time: -1 }, { ...pose, time: 4.26 }, { ...pose, note: "a".repeat(161) },
+    { ...pose, view: { ...view, preset: "unknown" } }, { ...pose, view: { ...view, position: view.target } },
+    { ...pose, view: { ...view, target: [0, "1", 0] } }, { ...pose, view: { ...view, target: [0, 0] } }, end,
+  ]);
+  assert.deepEqual(readBookmarks(raw, 4.25), [pose, end]);
+  assert.deepEqual(readBookmarks(null, 4.25), []);
+  assert.throws(() => readBookmarks("{", 4.25));
+  assert.throws(() => readBookmarks("{}", 4.25));
+});
+
+test("jump outside a loop to the captured camera even if the preset now fits differently", () => {
+  let camera;
+  const calls = [];
+  const viewer = {
+    pause: () => calls.push("pause"),
+    setLoopRange: loop => calls.push(loop),
+    seek: time => calls.push(time),
+    getCameraView: () => camera,
+    restoreCameraView: (saved, extend) => {
+      assert.equal(extend, true);
+      camera = saved.preset ? { ...saved, position: [0, 1, -3] } : saved;
+    },
+  };
+  restorePose(viewer, { ...pose, view: { ...view, preset: "back" } });
+  assert.deepEqual(calls, ["pause", null, pose.time]);
+  assert.deepEqual(camera, view);
+});
+
+const clip = new URL("../public/assets/motions/pull-up.glb", import.meta.url);
+
+test("a local bookmark survives reload without becoming a review or part of a copied link", {
+  skip: (!existsSync(clip) || !existsSync(chromium.executablePath())) && "requires make build and Playwright Chromium",
+}, async t => {
+  const server = await createServer({ server: { host: "127.0.0.1", port: 0 }, logLevel: "error" });
+  t.after(() => server.close());
+  await server.listen();
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  let posts = 0;
+  await page.route("**/api/reviews", route => {
+    if (route.request().method() === "POST") posts++;
+    return route.fulfill({ json: { comments: [], reviewed: [] } });
+  });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: text => { window.copied = text; } } });
+  });
+
+  const url = server.resolvedUrls.local[0] + "?motion=pull-up";
+  const open = page.locator("#btn-bookmarks");
+  const note = randomUUID();
+  await page.goto(url + "&t=1.4&view=back");
+  await open.click();
+  await page.locator("#bookmark-note").fill(note);
+  await page.locator("#save-bookmark").click();
+  await page.goto(url + "&t=3&view=front");
+  await open.click();
+  await page.locator("#bookmark-list button").filter({ hasText: note }).click();
+  await page.locator("#btn-copy-link").click();
+  assert.equal(await page.evaluate(() => window.copied), url + "&t=1.4&view=back");
+  assert.equal(posts, 0);
+  await open.click();
+  await page.locator("#return-to-pose").click();
+  await page.locator("#btn-copy-link").click();
+  assert.equal(await page.evaluate(() => window.copied), url + "&t=3&view=front");
+});
