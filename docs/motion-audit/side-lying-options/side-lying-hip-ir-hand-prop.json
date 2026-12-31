@@ -1,0 +1,290 @@
+{
+  "id": "side-lying-hip-ir-hand-prop",
+  "name": "Side-Lying Hip Internal Rotation Isometric (Head in Hand)",
+  "description": "Bend the knees and hold a foam block between them. Keep the top thigh still as the foot arcs toward the ceiling.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "accessories": [
+    {
+      "kind": "yoga_block",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "floor",
+    "yoga_block"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "side-lying-hip-ir-hand-prop"
+  ],
+  "recommended_views": [
+    "front",
+    "three_quarter",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_medius_L"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "duration_s": 5.6,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your right side with both knees bent. Prop your head on your right hand and set your left hand on the floor in front of your chest. Keep a block between your knees.",
+    "watch_for": [
+      "Your left knee stays still against the block as your left foot rises and returns."
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Raise your left foot.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_R": 92,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_external_rotation_L": 12,
+        "thoracic_rotation_left": -8,
+        "neck_lateral_flexion_left": -5.97,
+        "hand_grip_R": 5,
+        "pelvis_lateral_tilt": 83.92,
+        "pelvis_rotation_left": 2.84,
+        "clavicle_elevation_R": 16.53,
+        "clavicle_protraction_R": 2.56,
+        "ankle_inversion_R": -10.38,
+        "hip_abduction_R": 2.78,
+        "hip_external_rotation_R": 9.79,
+        "hip_flexion_R": 68.76,
+        "hip_flexion_L": 72.75,
+        "hip_abduction_L": -0.23,
+        "tibial_external_rotation_R": 5.27,
+        "ankle_dorsiflexion_R": 1.87,
+        "shoulder_flexion_R": 102.4,
+        "shoulder_abduction_R": -5.83,
+        "shoulder_external_rotation_R": -38.78,
+        "elbow_flexion_R": 128.55,
+        "forearm_pronation_R": 11.55,
+        "wrist_flexion_R": -3.68,
+        "index_mcp_flexion_L": -20,
+        "middle_mcp_flexion_L": -20,
+        "ring_mcp_flexion_L": -19,
+        "pinky_mcp_flexion_L": -25,
+        "hand_spread_L": 6,
+        "shoulder_flexion_L": 38.08,
+        "shoulder_abduction_L": -41.52,
+        "shoulder_external_rotation_L": -79.99,
+        "elbow_flexion_L": 44.4,
+        "forearm_pronation_L": 33.45,
+        "wrist_flexion_L": -66.95,
+        "clavicle_protraction_L": 21.66,
+        "scapula_protraction_L": 18.24,
+        "wrist_radial_deviation_L": 2.1,
+        "thumb_cmc_flexion_L": -19.38,
+        "thumb_cmc_abduction_L": -1.04,
+        "thumb_cmc_opposition_L": -19.32,
+        "thumb_mcp_flexion_L": -4.11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Hold",
+      "cue": "Maintain inward rotation with steady pressure on the block.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_R": 92,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_external_rotation_L": -20,
+        "thoracic_rotation_left": -8,
+        "neck_lateral_flexion_left": -5.97,
+        "hand_grip_R": 5,
+        "pelvis_lateral_tilt": 83.92,
+        "pelvis_rotation_left": 2.84,
+        "clavicle_elevation_R": 16.53,
+        "clavicle_protraction_R": 2.56,
+        "ankle_inversion_R": -10.38,
+        "hip_abduction_R": 0.99,
+        "hip_external_rotation_R": 7.17,
+        "hip_flexion_R": 68.76,
+        "hip_flexion_L": 73.39,
+        "hip_abduction_L": -0.08,
+        "tibial_external_rotation_R": 5.27,
+        "ankle_dorsiflexion_R": 1.87,
+        "shoulder_flexion_R": 102.4,
+        "shoulder_abduction_R": -5.83,
+        "shoulder_external_rotation_R": -38.78,
+        "elbow_flexion_R": 128.55,
+        "forearm_pronation_R": 11.55,
+        "wrist_flexion_R": -3.68,
+        "index_mcp_flexion_L": -20,
+        "middle_mcp_flexion_L": -20,
+        "ring_mcp_flexion_L": -19,
+        "pinky_mcp_flexion_L": -25,
+        "hand_spread_L": 6,
+        "shoulder_flexion_L": 38.08,
+        "shoulder_abduction_L": -41.52,
+        "shoulder_external_rotation_L": -79.99,
+        "elbow_flexion_L": 44.4,
+        "forearm_pronation_L": 33.45,
+        "wrist_flexion_L": -66.95,
+        "clavicle_protraction_L": 21.66,
+        "scapula_protraction_L": 18.24,
+        "wrist_radial_deviation_L": 2.1,
+        "thumb_cmc_flexion_L": -19.38,
+        "thumb_cmc_abduction_L": -1.04,
+        "thumb_cmc_opposition_L": -19.32,
+        "thumb_mcp_flexion_L": -4.11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Lower",
+      "cue": "Ease your left foot back down.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_R": 92,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_external_rotation_L": -20,
+        "thoracic_rotation_left": -8,
+        "neck_lateral_flexion_left": -5.97,
+        "hand_grip_R": 5,
+        "pelvis_lateral_tilt": 83.92,
+        "pelvis_rotation_left": 2.84,
+        "clavicle_elevation_R": 16.53,
+        "clavicle_protraction_R": 2.56,
+        "ankle_inversion_R": -10.38,
+        "hip_abduction_R": 0.99,
+        "hip_external_rotation_R": 7.17,
+        "hip_flexion_R": 68.76,
+        "hip_flexion_L": 73.39,
+        "hip_abduction_L": -0.08,
+        "tibial_external_rotation_R": 5.27,
+        "ankle_dorsiflexion_R": 1.87,
+        "shoulder_flexion_R": 102.4,
+        "shoulder_abduction_R": -5.83,
+        "shoulder_external_rotation_R": -38.78,
+        "elbow_flexion_R": 128.55,
+        "forearm_pronation_R": 11.55,
+        "wrist_flexion_R": -3.68,
+        "index_mcp_flexion_L": -20,
+        "middle_mcp_flexion_L": -20,
+        "ring_mcp_flexion_L": -19,
+        "pinky_mcp_flexion_L": -25,
+        "hand_spread_L": 6,
+        "shoulder_flexion_L": 38.08,
+        "shoulder_abduction_L": -41.52,
+        "shoulder_external_rotation_L": -79.99,
+        "elbow_flexion_L": 44.4,
+        "forearm_pronation_L": 33.45,
+        "wrist_flexion_L": -66.95,
+        "clavicle_protraction_L": 21.66,
+        "scapula_protraction_L": 18.24,
+        "wrist_radial_deviation_L": 2.1,
+        "thumb_cmc_flexion_L": -19.38,
+        "thumb_cmc_abduction_L": -1.04,
+        "thumb_cmc_opposition_L": -19.32,
+        "thumb_mcp_flexion_L": -4.11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Lift",
+      "cue": "Raise your left foot.",
+      "easing": "smooth",
+      "dofs": {
+        "knee_flexion_R": 92,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": 5,
+        "hip_external_rotation_L": 12,
+        "thoracic_rotation_left": -8,
+        "neck_lateral_flexion_left": -5.97,
+        "hand_grip_R": 5,
+        "pelvis_lateral_tilt": 83.92,
+        "pelvis_rotation_left": 2.84,
+        "clavicle_elevation_R": 16.53,
+        "clavicle_protraction_R": 2.56,
+        "ankle_inversion_R": -10.38,
+        "hip_abduction_R": 2.78,
+        "hip_external_rotation_R": 9.79,
+        "hip_flexion_R": 68.76,
+        "hip_flexion_L": 72.75,
+        "hip_abduction_L": -0.23,
+        "tibial_external_rotation_R": 5.27,
+        "ankle_dorsiflexion_R": 1.87,
+        "shoulder_flexion_R": 102.4,
+        "shoulder_abduction_R": -5.83,
+        "shoulder_external_rotation_R": -38.78,
+        "elbow_flexion_R": 128.55,
+        "forearm_pronation_R": 11.55,
+        "wrist_flexion_R": -3.68,
+        "index_mcp_flexion_L": -20,
+        "middle_mcp_flexion_L": -20,
+        "ring_mcp_flexion_L": -19,
+        "pinky_mcp_flexion_L": -25,
+        "hand_spread_L": 6,
+        "shoulder_flexion_L": 38.08,
+        "shoulder_abduction_L": -41.52,
+        "shoulder_external_rotation_L": -79.99,
+        "elbow_flexion_L": 44.4,
+        "forearm_pronation_L": 33.45,
+        "wrist_flexion_L": -66.95,
+        "clavicle_protraction_L": 21.66,
+        "scapula_protraction_L": 18.24,
+        "wrist_radial_deviation_L": 2.1,
+        "thumb_cmc_flexion_L": -19.38,
+        "thumb_cmc_abduction_L": -1.04,
+        "thumb_cmc_opposition_L": -19.32,
+        "thumb_mcp_flexion_L": -4.11
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}
