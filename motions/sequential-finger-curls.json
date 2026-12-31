@@ -69,7 +69,7 @@
     {
       "t": 0,
       "label": "Index",
-      "cue": "Curl the index finger and keep the others long.",
+      "cue": "Curl the right index finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -100,7 +100,7 @@
     {
       "t": 1.25,
       "label": "Middle",
-      "cue": "Curl the middle finger and keep the others long.",
+      "cue": "Release index, curl middle.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -134,7 +134,7 @@
     {
       "t": 2.5,
       "label": "Ring",
-      "cue": "Curl the ring finger and keep the others long.",
+      "cue": "Release middle, curl ring.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -168,7 +168,7 @@
     {
       "t": 3.75,
       "label": "Pinky",
-      "cue": "Curl the pinky finger and keep the others long.",
+      "cue": "Release ring, curl little finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -202,7 +202,7 @@
     {
       "t": 5.0,
       "label": "Release",
-      "cue": "Let all four fingers open.",
+      "cue": "Uncurl the little finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -225,18 +225,17 @@
         "pinky_dip_flexion_R": 20
       },
       "active_muscles": {
-        "primary": [
-          "forearm_flexors_R"
-        ],
+        "primary": [],
         "secondary": [
+          "forearm_flexors_R",
           "biceps_R"
         ]
       }
     },
     {
       "t": 6.25,
-      "label": "Reset",
-      "cue": "Open the right hand.",
+      "label": "Index",
+      "cue": "Curl the right index finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

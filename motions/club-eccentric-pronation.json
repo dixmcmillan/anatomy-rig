@@ -25,8 +25,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Balance",
-      "cue": "Hold the club upright with the right forearm level.",
+      "label": "Lower",
+      "cue": "Resist the outward drop as your right palm turns up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -53,8 +53,8 @@
     },
     {
       "t": 3.3,
-      "label": "Lower",
-      "cue": "Resist as the club tips outward and the palm turns up.",
+      "label": "Pause",
+      "cue": "Elbow still.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -82,8 +82,8 @@
     },
     {
       "t": 4.0,
-      "label": "Pause",
-      "cue": "Keep the elbow next to the ribs at the bottom.",
+      "label": "Lift",
+      "cue": "Turn the club back up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,
@@ -111,8 +111,8 @@
     },
     {
       "t": 5.5,
-      "label": "Reset",
-      "cue": "Rotate the forearm back to vertical.",
+      "label": "Lower",
+      "cue": "Resist the outward drop as your right palm turns up.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 4,

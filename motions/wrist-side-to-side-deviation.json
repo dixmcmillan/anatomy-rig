@@ -69,7 +69,7 @@
     {
       "t": 0,
       "label": "Radial side",
-      "cue": "Rock the hand toward the thumb without twisting the arm.",
+      "cue": "Tilt toward the right thumb.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -130,8 +130,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Point the thumb upward and lower the little finger edge.",
+      "label": "Radial side",
+      "cue": "Tilt toward the right thumb.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

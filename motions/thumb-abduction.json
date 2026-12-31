@@ -68,7 +68,7 @@
     {
       "t": 0,
       "label": "Open",
-      "cue": "Open the space between the thumb and index finger.",
+      "cue": "Move the right thumb away.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -99,7 +99,7 @@
     {
       "t": 1.5,
       "label": "Close",
-      "cue": "Bring the thumb back alongside the hand.",
+      "cue": "Return toward the index finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -129,8 +129,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Start with the thumb near the index finger.",
+      "label": "Open",
+      "cue": "Move the right thumb away.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

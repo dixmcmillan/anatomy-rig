@@ -91,7 +91,7 @@
     {
       "t": 0,
       "label": "Extend",
-      "cue": "Lift the knuckles over two seconds with the forearm on the pad.",
+      "cue": "Lift the knuckles over two seconds.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -136,7 +136,7 @@
     {
       "t": 2,
       "label": "Lower",
-      "cue": "Lower the dumbbell over two seconds, keeping the elbow still.",
+      "cue": "Lower for two seconds. Keep the elbow still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -180,8 +180,8 @@
     },
     {
       "t": 4,
-      "label": "Reset",
-      "cue": "Keep the hand free of the pad and the palm facing down.",
+      "label": "Extend",
+      "cue": "Lift the knuckles over two seconds.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

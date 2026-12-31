@@ -69,7 +69,7 @@
     {
       "t": 0,
       "label": "Sweep",
-      "cue": "Sweep the thumb toward the base of the little finger.",
+      "cue": "Sweep thumb toward the little finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -101,7 +101,7 @@
     {
       "t": 1.5,
       "label": "Return",
-      "cue": "Open the thumb without turning the wrist.",
+      "cue": "Open your thumb. Wrist still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -136,8 +136,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Start with an open hand.",
+      "label": "Sweep",
+      "cue": "Sweep thumb toward the little finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

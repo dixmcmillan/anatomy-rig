@@ -68,7 +68,7 @@
     {
       "t": 0,
       "label": "Separate",
-      "cue": "Slide the index finger away from the middle finger.",
+      "cue": "Slide the index finger away.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -99,7 +99,7 @@
     {
       "t": 1.5,
       "label": "Return",
-      "cue": "Close the space between the fingers.",
+      "cue": "Bring the index finger back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -129,8 +129,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Keep the wrist straight and the fingers long.",
+      "label": "Separate",
+      "cue": "Slide the index finger away.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

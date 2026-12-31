@@ -138,7 +138,7 @@
     {
       "t": 2.5,
       "label": "Balance",
-      "cue": "Pause with the thumb up and the forearm on the pad.",
+      "cue": "Thumb up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -184,7 +184,7 @@
     {
       "t": 3.25,
       "label": "Return",
-      "cue": "Let the palm turn up as the club tips out to the right.",
+      "cue": "Tip right, turning your palm up.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -229,8 +229,8 @@
     },
     {
       "t": 4.75,
-      "label": "Reset",
-      "cue": "Start with the palm turned up and the club angled out.",
+      "label": "Lift the club",
+      "cue": "Turn the right forearm to bring the weighted end upright.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

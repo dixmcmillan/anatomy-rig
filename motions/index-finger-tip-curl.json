@@ -69,7 +69,7 @@
     {
       "t": 0,
       "label": "Curl",
-      "cue": "Bend the middle and end joints of the index finger into a hook.",
+      "cue": "Hook the right index finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -100,7 +100,7 @@
     {
       "t": 1.5,
       "label": "Release",
-      "cue": "Straighten the index finger without bending the wrist.",
+      "cue": "Straighten it. Keep the wrist still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -131,8 +131,8 @@
     },
     {
       "t": 3.0,
-      "label": "Reset",
-      "cue": "Keep the hand open with the index knuckle long.",
+      "label": "Curl",
+      "cue": "Hook the right index finger.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,

@@ -70,7 +70,7 @@
     {
       "t": 0,
       "label": "Hook",
-      "cue": "Curl the two outer joints and keep the knuckles straight.",
+      "cue": "Curl fingers, keeping knuckles straight.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -113,7 +113,7 @@
     {
       "t": 1.5,
       "label": "Full fist",
-      "cue": "Fold at the knuckles to bring the fingertips toward the palm.",
+      "cue": "Fold fingers into your palm.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -156,7 +156,7 @@
     {
       "t": 3.0,
       "label": "Tabletop",
-      "cue": "Straighten both finger joints while keeping the knuckles bent.",
+      "cue": "Straighten fingers, keeping knuckles bent.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -188,7 +188,7 @@
     {
       "t": 4.5,
       "label": "Straight fist",
-      "cue": "Bend the middle joints while leaving the fingertips long.",
+      "cue": "Bend middle joints. Leave tips straight.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -231,7 +231,7 @@
     {
       "t": 6.0,
       "label": "Open",
-      "cue": "Unfold the fingers without bending the wrist.",
+      "cue": "Open with the wrist still.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
@@ -263,18 +263,17 @@
         "pinky_dip_flexion_R": 0
       },
       "active_muscles": {
-        "primary": [
-          "forearm_flexors_R"
-        ],
+        "primary": [],
         "secondary": [
+          "forearm_flexors_R",
           "biceps_R"
         ]
       }
     },
     {
       "t": 7.5,
-      "label": "Reset",
-      "cue": "Hold the fingers long with the wrist straight.",
+      "label": "Hook",
+      "cue": "Curl fingers, keeping knuckles straight.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 90,
