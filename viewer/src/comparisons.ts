@@ -106,6 +106,15 @@ pair(
     profile: { lines: [["hindfoot_R", "shin_R"], ["pelvis", "spine_thoracic_upper"]] },
   },
 );
+pair(
+  ["push-up", "Hands on floor", [1.65, 2.15, 4]],
+  ["incline-push-up", "Hands on bench", [2.3, 2.7, 4.6]],
+  {
+    jump: "See bottom",
+    cue: "How steep is the line from ankle to shoulder? It starts and stays steeper with the hands on the bench. Hand spacing, stance and elbow angle differ too.",
+    profile: { lines: [["hindfoot_R", "upper_arm_R"]] },
+  },
+);
 const rock: Events = [2.75, 4.25, 6];
 pair(
   ["banded-ankle-dorsiflexion-mobilization", "On floor", rock],

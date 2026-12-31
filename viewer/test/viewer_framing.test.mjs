@@ -2135,6 +2135,35 @@ test("both ankle comparison entries keep the same band slopes, ties and step in 
   }
 });
 
+test("both push-up comparison entries keep the whole figures and the bench in view on a phone", {
+  skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
+}, async () => {
+  const floor = await loadEquipmentMotion("push-up");
+  const bench = await loadEquipmentMotion("incline-push-up");
+  // Pane sizes in the split view on phones 320 and 390 px wide.
+  for (const [width, height] of [[160, 224], [195, 387]]) {
+    for (const viewer of [floor, bench]) {
+      Object.assign(viewer.container, { clientWidth: width, clientHeight: height });
+      viewer.handleResize();
+    }
+    for (const first of [floor, bench]) {
+      first.comparison = { other: first === floor ? bench : floor, timeAt: t => t };
+      first.setCameraPreset("side_right", true);
+      first.comparison = null;
+      for (const times of [[0, 0], [1.65, 2.3], [2.15, 2.7], [4, 4.6]]) {
+        for (const [i, viewer] of [floor, bench].entries()) {
+          const time = times[i];
+          viewer.seek(time);
+          viewer.camera.copy(first.camera);
+          const { min, max } = projectedBounds(viewer);
+          const extent = Math.max(-min.x, max.x, -min.y, max.y);
+          assert.ok(extent < 0.95, `${viewer.currentMotion.id} at ${time} in ${width} × ${height}: ${extent}`);
+        }
+      }
+    }
+  }
+});
+
 test("a draft keeps its original build if the compiled clip fails to reload", {
   skip: !fs.existsSync(manifestPath) && "run make build to generate GLBs",
 }, async () => {

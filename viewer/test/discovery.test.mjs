@@ -58,6 +58,7 @@ test("paired exercises, illustrated reaches and What if? lead to different examp
   assert.deepEqual(reaches, ["shoulder-car", "staggered-stance-arm-raise"]);
   assert.deepEqual(limits, ["knee-to-wall-ankle-rock", "mini-squat", "wall-reach-hip-hinge"]);
   assert.ok(pairs.includes("forward-step-up") && pairs.includes("lateral-step-up"));
+  assert.ok(pairs.includes("push-up") && pairs.includes("incline-push-up"));
   // The wall hinge offers its What if? and a second exercise.
   assert.deepEqual([...reaches, ...limits].filter(id => pairs.includes(id)), ["wall-reach-hip-hinge"]);
 });

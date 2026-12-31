@@ -79,12 +79,13 @@ for (const id of ["shoulder-car", "staggered-stance-arm-raise"]) {
 }
 
 test("lower-body pairs match the actual pause boundaries and return in either direction", () => {
-  for (const [first, second, start, end, find = comparisonFor] of [
+  for (const [first, second, start, end, find = comparisonFor, otherStart = start, otherEnd = end] of [
     ["straight-knee-heel-drop-off-a-step", "bent-knee-heel-drop-off-a-step", "Pause", "Rise"],
-    ["hip-led-squat", "bodyweight-squat", "Pause", "Stand"],
+    ["hip-led-squat", "bodyweight-squat", "Pause", "Stand", comparisonFor, "Bottom hold"],
     ["banded-ankle-dorsiflexion-mobilization", "elevated-foot-banded-ankle-rock", "Pause", "Rock back"],
     ["forward-step-up", "lateral-step-up", "Step up", "Lower"],
-    ["wall-reach-hip-hinge", "bodyweight-squat", "Tap", "Stand", alternateFor],
+    ["push-up", "incline-push-up", "Bottom hold", "Push up", comparisonFor, "Pause", "Press"],
+    ["wall-reach-hip-hinge", "bodyweight-squat", "Tap", "Stand", alternateFor, "Bottom hold"],
   ]) {
     const a = motion(first), b = motion(second);
     const forward = find(first), reverse = find(second);
@@ -92,9 +93,9 @@ test("lower-body pairs match the actual pause boundaries and return in either di
     assert.equal(reverse.clip, first);
     const at = (doc, label) => doc.keyframes.find(k => k.label === label).t;
     assert.equal(forward.moment, at(a, start));
-    assert.equal(reverse.moment, at(b, second === "bodyweight-squat" ? "Bottom hold" : start));
+    assert.equal(reverse.moment, at(b, otherStart));
     assert.equal(forward.timeAt(forward.moment), reverse.moment);
-    assert.equal(forward.timeAt(at(a, end)), at(b, end));
+    assert.equal(forward.timeAt(at(a, end)), at(b, otherEnd));
     assert.equal(forward.timeAt(a.duration_s), b.duration_s);
     let previous = -1;
     for (let i = 0; i <= 64; i++) {
@@ -153,6 +154,32 @@ test("the matched moments show the pelvis path and the free foot starting in dif
   assert.ok(forward.behind > 0.2, "the forward step starts behind the box");
   assert.ok(lateral.behind < -0.15 && lateral.outside > 0.1, "the lateral step starts beside the box");
   assert.ok(Math.abs(forward.outside - lateral.outside) < 0.01);
+});
+
+test("the line from ankle to shoulder stays steeper on the bench while both feet stay put", {
+  skip: !existsSync(base) && "run make build to generate the base figure",
+}, async () => {
+  const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+  const solver = new RigSolver(read("schemas/rig-schema.json"), scene);
+  const point = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+  const { moment, timeAt } = comparisonFor("push-up");
+  const floor = motion("push-up"), bench = motion("incline-push-up");
+  const anchors = new Map([floor, bench].map(doc => [doc, solver.captureAnchors(doc)]));
+  function sample(doc, t) {
+    solver.applyMotionAt(doc, anchors.get(doc), t);
+    const ankle = point("hindfoot_R"), line = point("upper_arm_R").sub(ankle);
+    return { ankle, slope: Math.atan2(line.y, line.z) * 180 / Math.PI };
+  }
+  const start = [sample(floor, 0), sample(bench, 0)];
+  for (let i = 0; i <= 40; i++) {
+    const t = floor.duration_s * i / 40;
+    const pair = [sample(floor, t), sample(bench, timeAt(t))];
+    assert.ok(pair[1].slope > pair[0].slope + 20, "slopes at " + t);
+    pair.forEach(({ ankle }, j) => assert.ok(ankle.distanceTo(start[j].ankle) < 0.02, "ankle at " + t));
+  }
+  const low = [sample(floor, moment), sample(bench, timeAt(moment))];
+  assert.ok(Math.abs(low[0].slope) < 3, "the floor line is close to level at the bottom");
+  assert.ok(low.every(({ slope }, i) => slope < start[i].slope - 10), "both lines flatten on the way down");
 });
 
 test("hypothetical stops stay on the source excursion and retrace it around the hold", () => {
