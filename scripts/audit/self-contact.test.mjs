@@ -183,6 +183,61 @@ for (const [id, sides, start, end] of [
   });
 }
 
+// One hand guides, stops or rests on the other arm. List the spans where the
+// palm side of the left hand must touch that arm, or the named region.
+for (const [id, holds, support] of [
+  ["cross-body-shoulder-adduction-pails-rails", [[0, 10]]],
+  ["single-hip-step-bridge", [[0, 5.2]]],
+  ["wrist-deviation-lift-offs", [[0, 0], [3.5, 3.5], [7, 7]]],
+  ["sleeper-shoulder-ir-pails-rails", [[0, 10]]],
+  ["wrist-flexion-pails-rails", [[0, 10]]],
+  ["wrist-extension-passive-range-hold", [[0, 1.5], [7, 7]]],
+  ["forearm-pronation-pails-rails", [[0, 10]]],
+  ["single-knee-to-chest", [[0, 5]], "shin_R"],
+  ["forearm-supination-pails-rails", [[0, 10]]],
+]) test(id + " keeps each hand and forearm out of the other arm", async () => {
+  const { groups, vertices, mesh, frames } = await clip(id);
+  const index = mesh.geometry.index.array;
+  const arms = ["L", "R"].map(side => {
+    const own = new RegExp("^(upper_arm|forearm|hand|palm|thumb|index|middle|ring|pinky).*_" + side + "$");
+    const skin = vertices.filter(v => own.test(v.bone));
+    const faces = [];
+    for (let i = 0; i < index.length; i += 3) {
+      const face = [0, 1, 2].map(j => vertices[index[i + j]]);
+      if (face.every(v => own.test(v.bone))) faces.push(face.map(v => v.p));
+    }
+    return {
+      side, faces, box: new Box3(),
+      all: skin.map(v => v.p),
+      probes: skin.filter(v => !v.bone.startsWith("upper_arm")).map(v => v.p),
+    };
+  });
+  const { normal } = mesh.geometry.attributes;
+  // In the bind pose the left palm faces the body, toward -X.
+  const palm = vertices.filter(v => v.group.name === "hand_L" && normal.getX(v.i) < -0.4).map(v => v.p);
+  const near = new Box3(), face = new Box3();
+  let frame = 0, last;
+  for (const t of frames()) {
+    if (frame++ % 4) continue;
+    // Skip the still frames of a hold.
+    const pose = arms.map(arm => arm.probes[0].toArray() + "," + arm.probes.at(-1).toArray()).join();
+    if (pose === last) continue;
+    last = pose;
+    for (const arm of arms) arm.box.setFromPoints(arm.all);
+    for (const [arm, other] of [arms, arms.toReversed()]) {
+      const enclosed = [];
+      insideCount({ points: arm.probes, box: arm.box }, other, p => enclosed.push(p));
+      const depth = enclosed.length ? -gap(enclosed, other) : 0;
+      assert.ok(depth < 5, `${arm.side} hand or forearm ${depth} mm into the other arm at ${t} s`);
+    }
+    if (!holds.some(([start, end]) => t >= start && t <= end)) continue;
+    const target = groups[support] ?? arms[1];
+    near.setFromPoints(palm).expandByScalar(0.002);
+    const faces = target.faces.filter(points => face.setFromPoints(points).intersectsBox(near));
+    assert.ok(gap(palm, { box: target.box, faces }) < 2, `left hand lost contact at ${t} s`);
+  }
+});
+
 test("the supine sciatic glide keeps the left heel down while the right knee moves", async () => {
   const { groups, points, frames } = await clip("supine-sciatic-knee-glide");
   const heel = points(/^hindfoot_L$/);
