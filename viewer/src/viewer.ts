@@ -3773,9 +3773,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     this.controls.update();
-    // The tracked shoulder rises above standing height during the pull-up hold.
+    // Keep high-bar views above standing height even after orbiting or reopening a link.
     const overhead = this.guides || this.currentMotion?.tags?.includes("wrist-cuff") ||
-      (this.cutawayTarget && this.currentMotion?.id === "pull-up");
+      this.currentMotion?.equipment?.includes("pullup_bar");
     const clampedTargetY = THREE.MathUtils.clamp(this.controls.target.y, 0.05, overhead ? 2.5 : 1.75);
     if (clampedTargetY !== this.controls.target.y) {
       this.camera.position.y += clampedTargetY - this.controls.target.y;

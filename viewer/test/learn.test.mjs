@@ -59,7 +59,7 @@ test("pull-up explanations follow the authored steps and select the figure's rig
 
 const clip = new URL("../public/assets/motions/pull-up.glb", import.meta.url);
 
-test("guided replay stays in Pull and Escape restores the paused loop and camera", {
+test("pull-up lessons restore the original loop on Escape and keep the visible pose for comments", {
   skip: (!existsSync(clip) || !existsSync(chromium.executablePath())) && "requires make build and Playwright Chromium",
 }, async t => {
   const server = await createServer({ server: { host: "127.0.0.1", port: 0 }, logLevel: "error" });
@@ -118,4 +118,28 @@ test("guided replay stays in Pull and Escape restores the paused loop and camera
   const hold = await targetAt(2);
   assert.ok(Number(hold[1]) > Number(hang[1]) + 0.3, "camera follows the shoulder above standing height");
   assert.deepEqual(await targetAt(0.15), hang, "no drift after seeking back");
+  await targetAt(2);
+  await page.locator("#canvas-host").press("ArrowRight");
+  assert.deepEqual(await targetAt(2), hold, "keyboard orbit keeps the high shoulder centered");
+  await page.locator("#close-anatomy").click();
+
+  // A comment should pin the visible step, even if the lesson interrupted playback.
+  await page.setViewportSize({ width: 600, height: 800 });
+  await page.locator("#btn-play").click();
+  await page.locator("#btn-learn").click();
+  await page.locator('[data-part="Step"]').click();
+  await page.locator("#learn-steps button").nth(1).click();
+  await notice.click();
+  await guide.click();
+  await page.waitForFunction(() => document.querySelector("#learn-replay").textContent === "Replay");
+  const share = () => page.evaluate(() => {
+    document.querySelector("#btn-copy-link").click();
+    return window.copied;
+  });
+  const pose = await share();
+  await page.keyboard.press("c");
+  await page.locator("#review-text").waitFor();
+  assert.equal(await page.locator("#review-context").textContent(), "1.80s · Pull · custom view");
+  assert.equal(await page.locator("#btn-play").textContent(), "Play");
+  assert.equal(await share(), pose);
 });

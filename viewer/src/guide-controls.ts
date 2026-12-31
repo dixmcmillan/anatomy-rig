@@ -90,12 +90,12 @@ export function mountGuideControls(viewer: MovementViewer) {
     viewer.setMotionGuides({ path: true, steady: true, start: false, landmark: point, frame: "chest" });
     viewer.setCameraPreset("back", true);
     viewer.frameMotionGuides();
-    return () => {
+    return (keepCamera = false) => {
       previewing = false;
       if (viewer.getCurrentMotion() !== motion) return;
       if (tools.hidden) viewer.setMotionGuides(null);
       else update();
-      viewer.restoreCameraView(view, true);
+      if (!keepCamera) viewer.restoreCameraView(view, true);
     };
   }
   open.onclick = show;

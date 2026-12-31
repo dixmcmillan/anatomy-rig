@@ -102,7 +102,7 @@ function list(items: Array<string | HTMLElement[]>) {
 /** Step-by-step view: the goal, setup, one step at a time, then what to check. */
 export function mountLearn(
   viewer: MovementViewer,
-  camera: { preview: (landmark: string) => () => void; capture: () => () => void },
+  camera: { preview: (landmark: string) => (keepCamera?: boolean) => void; capture: () => () => void },
   onToggle: (open: boolean) => void,
 ) {
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -135,7 +135,7 @@ export function mountLearn(
   let loadedView = viewer.getCameraView();
   let unsubscribe = () => {};
   let original: { time: number; restoreView: () => void; loop: ReturnType<MovementViewer["getLoopRange"]>; picked: boolean } | null = null;
-  let hideGuide: (() => void) | undefined;
+  let hideGuide: ((keepCamera?: boolean) => void) | undefined;
 
   const firstPage = () => {
     const { goal, why, deeper } = motion!.teaching!;
@@ -263,6 +263,8 @@ export function mountLearn(
     const guide = styled("button", showLabel, "btn");
     guide.id = "learn-guide";
     const repeat = styled("button", "Replay step", "btn");
+    guide.setAttribute("type", "button");
+    repeat.setAttribute("type", "button");
     repeat.onclick = playStep;
     const key = styled("p", "", "learn-key");
     key.append(element("span", label + " relative to the chest"), element("span", "Right hand on the bar"));
@@ -273,8 +275,8 @@ export function mountLearn(
       key.hidden = false;
       guide.textContent = "Hide guide";
       observation.scrollIntoView({ block: "nearest" });
-      hideGuide = () => {
-        restore();
+      hideGuide = keepCamera => {
+        restore(keepCamera);
         key.hidden = true;
         guide.textContent = showLabel;
         hideGuide = undefined;
@@ -382,20 +384,20 @@ export function mountLearn(
     unsubscribe = viewer.onFrame(onFrame);
   }
 
-  /** The pull lessons borrow the current view. Other lessons finish on the last step. */
-  function close(resume = false) {
+  /** Comments and Studio take the visible pose. Return restores the start of a pull lesson. */
+  function close(action: "return" | "switch" | "stay" = "return") {
     if (!motion) return;
     unsubscribe();
-    hideGuide?.();
+    hideGuide?.(action === "stay");
     if (viewer.getCurrentMotion() === motion) {
       viewer.pause();
-      if (original) {
+      if (original && action !== "stay") {
         viewer.seek(original.time);
         viewer.setLoopRange(original.loop);
         original.restoreView();
         viewPicked = original.picked;
       }
-      if ((original || resume) && wasPlaying) viewer.play();
+      if (wasPlaying && (action === "switch" || (action === "return" && original))) viewer.play();
     }
     original = null;
     motion = stopAt = null;
