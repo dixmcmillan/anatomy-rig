@@ -9,7 +9,9 @@ function region({ bone, group }) {
   return group.name;
 }
 
-async function scan(entry, distalTrunk) {
+// Deepest arm or hand contact over the given times, by default at 5% intervals.
+export async function scan(entry, { distalTrunk = false, times } = {}) {
+  times ??= Array.from({ length: 21 }, (_, step) => entry.duration_s * step / 20);
   const { mesh, scene, action, mixer } = await loadClip(entry);
   const skin = skinReader(mesh);
   const labels = new Map(skin.vertices.map(v => [v.p, region(v)]));
@@ -58,8 +60,7 @@ async function scan(entry, distalTrunk) {
     return { sources, faces, blocks, parts };
   });
 
-  for (let step = 0; step <= 20; step++) {
-    const t = entry.duration_s * step / 20;
+  for (const t of times) {
     action.time = t;
     mixer.update(0);
     scene.updateMatrixWorld(true);
@@ -95,10 +96,12 @@ async function scan(entry, distalTrunk) {
   return peak;
 }
 
-const args = process.argv.slice(2);
-const ids = args.filter(arg => arg !== "--distal-trunk");
-const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
-for (const id of ids)
-  if (!motions.some(entry => entry.id === id)) throw Error("Unknown motion " + id);
-for (const entry of motions)
-  if (!ids.length || ids.includes(entry.id)) console.log(JSON.stringify(await scan(entry, args.includes("--distal-trunk"))));
+if (import.meta.main) {
+  const args = process.argv.slice(2);
+  const ids = args.filter(arg => arg !== "--distal-trunk");
+  const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
+  for (const id of ids)
+    if (!motions.some(entry => entry.id === id)) throw Error("Unknown motion " + id);
+  for (const entry of motions)
+    if (!ids.length || ids.includes(entry.id)) console.log(JSON.stringify(await scan(entry, { distalTrunk: args.includes("--distal-trunk") })));
+}

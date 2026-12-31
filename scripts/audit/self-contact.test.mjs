@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { Box3, Quaternion, Triangle, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { scan } from "./arm-depth.mjs";
 import { insideCount, loadClip, skinReader } from "./geometry.mjs";
 import { scanMotion, timeline } from "./scan.mjs";
 
@@ -237,6 +238,33 @@ for (const [id, holds, support] of [
     assert.ok(gap(palm, { box: target.box, faces }) < 2, `left hand lost contact at ${t} s`);
   }
 });
+
+for (const id of [
+  "tibial-internal-rotation-pails-rails",
+  "tibial-external-rotation-pails-rails",
+  "seated-hip-ir-liftoff",
+  "seated-hip-adduction-abduction",
+  "shin-box-switch",
+  "supine-lumbar-rolls",
+]) test(id + " keeps both arms on or outside the skin", async () => {
+  const entry = entries.find(m => m.id === id);
+  const { source, target, mm, t } = await scan(entry, { times: timeline(entry).map(([t]) => t) });
+  assert.ok(mm < 5, `${source} ${mm} mm inside ${target} at ${t} s`);
+});
+
+for (const side of ["internal", "external"]) {
+  const id = `tibial-${side}-rotation-pails-rails`;
+  test(id + " keeps the guiding palm and fingers on the turning shin", async () => {
+    const { groups, points, frames } = await clip(id);
+    const palm = points(/^(hand|palm_pinky)_R$/), fingers = points(/^(index|middle)_03_R$/);
+    for (const t of frames()) {
+      for (const [name, part] of Object.entries({ palm, fingers })) {
+        const d = gap(part, groups.shin_R);
+        assert.ok(d < 2, `${name} ${d} mm off the shin at ${t} s`);
+      }
+    }
+  });
+}
 
 test("the supine sciatic glide keeps the left heel down while the right knee moves", async () => {
   const { groups, points, frames } = await clip("supine-sciatic-knee-glide");
