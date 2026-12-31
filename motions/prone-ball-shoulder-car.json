@@ -97,7 +97,10 @@
         "shoulder_flexion_R": 34,
         "shoulder_abduction_R": 17,
         "shoulder_proximal_external_rotation_R": 7,
-        "upper_arm_twist_external_R": 7
+        "upper_arm_twist_external_R": 7,
+        "clavicle_elevation_R": 0.44,
+        "scapula_upward_rotation_R": 0.52,
+        "scapula_posterior_tilt_R": 0.96
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -138,7 +141,10 @@
         "clavicle_protraction_R": 3,
         "scapula_protraction_R": 3,
         "shoulder_proximal_external_rotation_R": 14,
-        "upper_arm_twist_external_R": 14
+        "upper_arm_twist_external_R": 14,
+        "clavicle_elevation_R": 4.62,
+        "scapula_upward_rotation_R": 5.46,
+        "scapula_posterior_tilt_R": 10.08
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -179,7 +185,10 @@
         "clavicle_protraction_R": 6,
         "scapula_protraction_R": 6,
         "shoulder_proximal_external_rotation_R": 20,
-        "upper_arm_twist_external_R": 20
+        "upper_arm_twist_external_R": 20,
+        "clavicle_elevation_R": 7.7,
+        "scapula_upward_rotation_R": 9.1,
+        "scapula_posterior_tilt_R": 16.8
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -303,10 +312,10 @@
         "scapula_protraction_L": 8,
         "hand_fist_R": 92,
         "elbow_flexion_R": 3,
-        "shoulder_flexion_R": 161,
-        "shoulder_abduction_R": -8,
-        "shoulder_proximal_external_rotation_R": 41.6,
-        "upper_arm_twist_external_R": 10.4,
+        "shoulder_flexion_R": 154.7,
+        "shoulder_abduction_R": -9.1,
+        "shoulder_proximal_external_rotation_R": 2.3,
+        "upper_arm_twist_external_R": 10.5,
         "clavicle_elevation_R": 14,
         "scapula_upward_rotation_R": 29,
         "scapula_posterior_tilt_R": 17,
@@ -347,10 +356,10 @@
         "scapula_protraction_L": 8,
         "hand_fist_R": 92,
         "elbow_flexion_R": 3,
-        "shoulder_flexion_R": 176,
-        "shoulder_abduction_R": 8,
-        "shoulder_proximal_external_rotation_R": 70,
-        "upper_arm_twist_external_R": 2,
+        "shoulder_flexion_R": 164.6,
+        "shoulder_abduction_R": 3.9,
+        "shoulder_proximal_external_rotation_R": -11.5,
+        "upper_arm_twist_external_R": 2.2,
         "clavicle_elevation_R": 15,
         "scapula_upward_rotation_R": 32,
         "scapula_posterior_tilt_R": 20,
@@ -396,10 +405,10 @@
         "scapula_posterior_tilt_R": 20,
         "clavicle_protraction_R": -3,
         "scapula_protraction_R": -2,
-        "shoulder_flexion_R": -4,
-        "shoulder_abduction_R": 172,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -38
+        "shoulder_flexion_R": 165,
+        "shoulder_abduction_R": 5,
+        "shoulder_proximal_external_rotation_R": -12.3,
+        "upper_arm_twist_external_R": 1.6
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -440,10 +449,10 @@
         "scapula_posterior_tilt_R": 22,
         "clavicle_protraction_R": -8,
         "scapula_protraction_R": -6,
-        "shoulder_flexion_R": 29,
-        "shoulder_abduction_R": 165,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -45
+        "shoulder_flexion_R": 161.4,
+        "shoulder_abduction_R": 44.4,
+        "shoulder_proximal_external_rotation_R": -40.8,
+        "upper_arm_twist_external_R": -9.8
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -484,10 +493,10 @@
         "scapula_posterior_tilt_R": 24,
         "clavicle_protraction_R": -13,
         "scapula_protraction_R": -10,
-        "shoulder_flexion_R": 48,
-        "shoulder_abduction_R": 151.5,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -50
+        "shoulder_flexion_R": 154.1,
+        "shoulder_abduction_R": 72.1,
+        "shoulder_proximal_external_rotation_R": -59.8,
+        "upper_arm_twist_external_R": -13.3
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -528,10 +537,10 @@
         "scapula_posterior_tilt_R": 22,
         "clavicle_protraction_R": -18,
         "scapula_protraction_R": -14,
-        "shoulder_flexion_R": 73,
-        "shoulder_abduction_R": 144.5,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -50
+        "shoulder_flexion_R": 129.1,
+        "shoulder_abduction_R": 97.1,
+        "shoulder_proximal_external_rotation_R": -64.2,
+        "upper_arm_twist_external_R": -10.2
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -572,10 +581,10 @@
         "scapula_posterior_tilt_R": 18,
         "clavicle_protraction_R": -20,
         "scapula_protraction_R": -15,
-        "shoulder_flexion_R": 97,
-        "shoulder_abduction_R": 143,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -50
+        "shoulder_flexion_R": 120.4,
+        "shoulder_abduction_R": 118.6,
+        "shoulder_proximal_external_rotation_R": -62.9,
+        "upper_arm_twist_external_R": -22.7
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -616,10 +625,10 @@
         "scapula_posterior_tilt_R": 12,
         "clavicle_protraction_R": -20,
         "scapula_protraction_R": -15,
-        "shoulder_flexion_R": 120,
-        "shoulder_abduction_R": 146,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -50
+        "shoulder_flexion_R": 126,
+        "shoulder_abduction_R": 138.5,
+        "shoulder_proximal_external_rotation_R": -67.3,
+        "upper_arm_twist_external_R": -37.6
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1012,10 +1021,10 @@
         "scapula_posterior_tilt_R": 12,
         "clavicle_protraction_R": -20,
         "scapula_protraction_R": -15,
-        "shoulder_flexion_R": 120,
-        "shoulder_abduction_R": 146,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -50
+        "shoulder_flexion_R": 126,
+        "shoulder_abduction_R": 138.5,
+        "shoulder_proximal_external_rotation_R": -67.3,
+        "upper_arm_twist_external_R": -37.6
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1056,10 +1065,10 @@
         "scapula_posterior_tilt_R": 18,
         "clavicle_protraction_R": -20,
         "scapula_protraction_R": -15,
-        "shoulder_flexion_R": 97,
-        "shoulder_abduction_R": 143,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -50
+        "shoulder_flexion_R": 120.4,
+        "shoulder_abduction_R": 118.6,
+        "shoulder_proximal_external_rotation_R": -62.9,
+        "upper_arm_twist_external_R": -22.7
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1100,10 +1109,10 @@
         "scapula_posterior_tilt_R": 22,
         "clavicle_protraction_R": -18,
         "scapula_protraction_R": -14,
-        "shoulder_flexion_R": 73,
-        "shoulder_abduction_R": 144.5,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -50
+        "shoulder_flexion_R": 129.1,
+        "shoulder_abduction_R": 97.1,
+        "shoulder_proximal_external_rotation_R": -64.2,
+        "upper_arm_twist_external_R": -10.2
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1144,10 +1153,10 @@
         "scapula_posterior_tilt_R": 24,
         "clavicle_protraction_R": -13,
         "scapula_protraction_R": -10,
-        "shoulder_flexion_R": 48,
-        "shoulder_abduction_R": 151.5,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -50
+        "shoulder_flexion_R": 154.1,
+        "shoulder_abduction_R": 72.1,
+        "shoulder_proximal_external_rotation_R": -59.8,
+        "upper_arm_twist_external_R": -13.3
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1188,10 +1197,10 @@
         "scapula_posterior_tilt_R": 22,
         "clavicle_protraction_R": -8,
         "scapula_protraction_R": -6,
-        "shoulder_flexion_R": 29,
-        "shoulder_abduction_R": 165,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -45
+        "shoulder_flexion_R": 161.4,
+        "shoulder_abduction_R": 44.4,
+        "shoulder_proximal_external_rotation_R": -40.8,
+        "upper_arm_twist_external_R": -9.8
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1232,10 +1241,10 @@
         "scapula_posterior_tilt_R": 20,
         "clavicle_protraction_R": -3,
         "scapula_protraction_R": -2,
-        "shoulder_flexion_R": -4,
-        "shoulder_abduction_R": 172,
-        "shoulder_proximal_external_rotation_R": -70,
-        "upper_arm_twist_external_R": -38
+        "shoulder_flexion_R": 165,
+        "shoulder_abduction_R": 5,
+        "shoulder_proximal_external_rotation_R": -12.3,
+        "upper_arm_twist_external_R": 1.6
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1271,10 +1280,10 @@
         "scapula_protraction_L": 8,
         "hand_fist_R": 92,
         "elbow_flexion_R": 3,
-        "shoulder_flexion_R": 176,
-        "shoulder_abduction_R": 8,
-        "shoulder_proximal_external_rotation_R": 70,
-        "upper_arm_twist_external_R": 2,
+        "shoulder_flexion_R": 164.6,
+        "shoulder_abduction_R": 3.9,
+        "shoulder_proximal_external_rotation_R": -11.5,
+        "upper_arm_twist_external_R": 2.2,
         "clavicle_elevation_R": 15,
         "scapula_upward_rotation_R": 32,
         "scapula_posterior_tilt_R": 20,
@@ -1315,10 +1324,10 @@
         "scapula_protraction_L": 8,
         "hand_fist_R": 92,
         "elbow_flexion_R": 3,
-        "shoulder_flexion_R": 161,
-        "shoulder_abduction_R": -8,
-        "shoulder_proximal_external_rotation_R": 41.6,
-        "upper_arm_twist_external_R": 10.4,
+        "shoulder_flexion_R": 154.7,
+        "shoulder_abduction_R": -9.1,
+        "shoulder_proximal_external_rotation_R": 2.3,
+        "upper_arm_twist_external_R": 10.5,
         "clavicle_elevation_R": 14,
         "scapula_upward_rotation_R": 29,
         "scapula_posterior_tilt_R": 17,
@@ -1452,7 +1461,10 @@
         "clavicle_protraction_R": 6,
         "scapula_protraction_R": 6,
         "shoulder_proximal_external_rotation_R": 20,
-        "upper_arm_twist_external_R": 20
+        "upper_arm_twist_external_R": 20,
+        "clavicle_elevation_R": 7.7,
+        "scapula_upward_rotation_R": 9.1,
+        "scapula_posterior_tilt_R": 16.8
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1493,7 +1505,10 @@
         "clavicle_protraction_R": 3,
         "scapula_protraction_R": 3,
         "shoulder_proximal_external_rotation_R": 14,
-        "upper_arm_twist_external_R": 14
+        "upper_arm_twist_external_R": 14,
+        "clavicle_elevation_R": 4.62,
+        "scapula_upward_rotation_R": 5.46,
+        "scapula_posterior_tilt_R": 10.08
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
@@ -1532,7 +1547,10 @@
         "shoulder_flexion_R": 34,
         "shoulder_abduction_R": 17,
         "shoulder_proximal_external_rotation_R": 7,
-        "upper_arm_twist_external_R": 7
+        "upper_arm_twist_external_R": 7,
+        "clavicle_elevation_R": 0.44,
+        "scapula_upward_rotation_R": 0.52,
+        "scapula_posterior_tilt_R": 0.96
       },
       "active_muscles": {
         "primary": ["deltoid_R"],
