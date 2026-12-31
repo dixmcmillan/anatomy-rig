@@ -941,9 +941,14 @@ body {
 #learn-lat > .btn { margin-bottom: 8px; }
 #learn-lat [aria-pressed="true"] { background: #ffbf51; color: #182233; border-color: transparent; }
 #learn-lat p { font-size: 1rem; padding-bottom: 10px; }
-#learn-lat .lat-note, #learn-lat .lat-help { color: #c3cddb; }
-#learn-lat a { color: #a9ceff; }
-.lat-help { display: none; }
+#learn-lat .lat-note, #learn-lat .lat-help, #learn-lat .lat-anatomy-help { color: #c3cddb; }
+#learn-lat a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a9ceff;
+}
+.lat-help, .lat-help span, .lat-anatomy-help { display: none; }
 @media (min-width: 961px) and (min-height: 40rem) {
   .learn-panel:has(#learn-lat[open]) {
     scroll-padding-top: 5rem;
@@ -952,8 +957,10 @@ body {
 }
 .stage-wrap:has(#anatomy-tools:not([hidden]), #open-shoulder:disabled, #guide-tools:not([hidden])) #learn-lat {
   .learn-actions, [role="status"] { display: none; }
-  .lat-help { display: block; }
 }
+.stage-wrap:has(#anatomy-tools:not([hidden]), #open-shoulder:disabled) .lat-anatomy-help,
+.stage-wrap:has(#guide-tools:not([hidden])) .lat-help { display: block; }
+.learn-body:has(.learn-key:not([hidden])) .lat-help span { display: inline; }
 
 .learn-body summary {
   min-height: 48px;

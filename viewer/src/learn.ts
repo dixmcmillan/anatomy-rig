@@ -270,6 +270,18 @@ export function mountLearn(
       hideLat?.();
     });
     actions.append(right, left, hide);
+    const replayStep = action(`Replay step · ${start}–${end} s`, playStep);
+
+    function revealControls() {
+      // Keep the step title below the sticky header when the whole group fits.
+      // On smaller screens prioritize the disclosure and its controls.
+      const style = getComputedStyle(panel);
+      const top = parseFloat(style.scrollPaddingTop) || 0; // "auto" without the sticky header
+      const room = panel.clientHeight - top - parseFloat(style.scrollPaddingBottom);
+      const height = replayStep.getBoundingClientRect().bottom - heading.getBoundingClientRect().top;
+      const first = top > 0 && height <= room ? heading : summary;
+      first.scrollIntoView({ block: "start" });
+    }
 
     function updateButtons(side?: "right" | "left") {
       right.setAttribute("aria-pressed", String(side === "right"));
@@ -279,7 +291,8 @@ export function mountLearn(
     updateButtons();
 
     function clear(keepCamera = false) {
-      // Comments and Studio take the pose on screen. Hide restores the prior camera.
+      // Comments and Studio keep the pose within normal zoom limits (0.65 m minimum
+      // instead of the cutaway's 0.22 m). Hide restores the prior camera.
       const view = keepCamera && viewer.getCameraView();
       void viewer.setShoulderCutaway(null);
       if (view) viewer.restoreCameraView(view, true);
@@ -295,7 +308,7 @@ export function mountLearn(
       hideLat = clear;
       details.dataset.side = side;
       updateButtons();
-      summary.scrollIntoView({ block: "start" });
+      revealControls();
       message.textContent = "Loading…";
       try {
         await viewer.setShoulderCutaway({ side, layer: "bones", showLat: true, focus: "latissimus" });
@@ -314,19 +327,22 @@ export function mountLearn(
     compare.href = full ? "?motion=scapular-pull-up&t=0.5&view=back" : "?motion=pull-up&t=0.6&view=back";
     compare.target = "_blank";
     compare.rel = "noopener noreferrer";
-    compare.textContent = full ? "Scapular pull-up at 0.5 s" : "Pull-up at 0.6 s";
-    details.append(summary, actions, message,
-      styled("p", "Close shoulder anatomy or motion guides to use the lat close-up.", "lat-help"),
-      action(`Replay step · ${start}–${end} s`, playStep), element("p", observation),
+    compare.textContent = full ? "Scapular pull-up at 0.5 s (new tab)" : "Pull-up at 0.6 s (new tab)";
+    const help = styled("p", "", "lat-help");
+    help.append(element("span", "First select “Hide guide” under “What to notice”. "),
+      "Close Motion guides on the model to use the lat close-up.");
+    details.append(summary, actions, message, help,
+      styled("p", "Close shoulder anatomy to use the lat close-up.", "lat-anatomy-help"),
+      replayStep, element("p", observation),
       element("h3", "Attachment regions"),
       element("p", "Trace the fan from the middle and lower back, lower ribs and rim of the pelvis. Its tendon attaches in a groove on the front of the upper arm bone."),
       element("h3", "Shoulder actions"),
       element("p", "The lat can draw the upper arm toward the body, move it back and turn it inward."),
       styled("p", "The model simplifies the attachments. The poses and highlights are teaching cues. They don’t measure muscle activity.", "lat-note"),
-      compare, " (new tab)");
+      compare);
     details.ontoggle = () => {
       if (!details.isConnected) return;
-      if (details.open) summary.scrollIntoView({ block: "start" });
+      if (details.open) revealControls();
       else hideLat?.();
     };
     body.append(details);
