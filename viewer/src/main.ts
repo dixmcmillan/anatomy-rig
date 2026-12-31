@@ -928,7 +928,7 @@ async function init(): Promise<void> {
     if (!motion) return;
     const url = shareUrl(location.href, {
       id: motion.id, time: viewer.getFrameState()?.time ?? 0, view: viewer.getCameraView(),
-      compare: !!comparison.active,
+      compare: !!comparison.active, whatIf: comparison.option,
     });
     try {
       await navigator.clipboard.writeText(url);
@@ -1375,7 +1375,7 @@ async function init(): Promise<void> {
           viewer.seek(moment.time);
           if (moment.view) viewer.restoreCameraView(moment.view, true);
         }
-        comparison.loaded(loaded.id, moment?.compare, !!moment?.view);
+        comparison.loaded(loaded.id, moment?.compare, !!moment?.view, moment?.whatIf);
         learn.motionLoaded();
         onLoaded?.();
         if (reviews) reviews.setMotion(loaded);

@@ -8,6 +8,8 @@ export interface Comparison {
   moment: number;
   profile?: { lines: [string, string][]; focus?: string[] };
   limit?: boolean;
+  // The pause events of a limit the learner can adjust. See knee-limit.ts.
+  explore?: { arrival: number; departure: number; reset: number };
   jump: string;
   // Omit the second clip for an illustrative variation of the first.
   clip?: string;

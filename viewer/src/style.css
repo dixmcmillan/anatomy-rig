@@ -3617,7 +3617,35 @@ body.resizing-sidebar {
 /* Both panes use the same projection. Keep their canvas sizes equal. */
 #model-panes { display: flex; flex: 1; min-height: 0; position: relative; }
 #canvas-host, #comparison-host { flex: 1; min-width: 0; overflow: hidden; }
-#compare-lines[aria-pressed="true"] { background: #344769; border-color: #8ebaff; }
+:is(#compare-lines, .whatif-tools .btn)[aria-pressed="true"] { background: #344769; border-color: #8ebaff; }
+.whatif-tools:not([hidden]) { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.whatif-tools label { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; white-space: nowrap; color: var(--muted); }
+.whatif-tools input { width: 120px; min-width: 48px; flex-shrink: 1; accent-color: #8ebaff; }
+.whatif-tools output { min-width: 3ch; color: var(--text); font-variant-numeric: tabular-nums; }
+/* Measurements sit over the floor of each pane and leave the figures their height. */
+#compare-notes:not([hidden]) {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+}
+#compare-notes small {
+  justify-self: center;
+  margin: 0 6px 8px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: #e6ebf2;
+  background: #0b0f16cc;
+}
+@container (max-width: 480px) {
+  /* A short pane has clear space above the figures and none below. */
+  #compare-notes:not([hidden]) { inset: 0 0 auto; }
+  #compare-notes small { margin: 2px 4px 0; padding: 2px 8px; font-size: 11px; }
+}
 #app:has(#compare-labels[hidden]) .comparison-hint,
 #app:has(#compare-labels:not([hidden])) .surface-hint { display: none; }
 #compare-labels:not([hidden]) {

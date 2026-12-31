@@ -41,7 +41,7 @@ Open either motion first. The [comparison study](research/comparison-candidates.
 
 ## What if the movement stops sooner?
 
-Use a single figure to check whether a heel stays down. To see how an earlier stop changes the gap to a wall or the depth of a squat, try the [three hypothetical examples](illustrative-limits.md). Their [time mappings](../viewer/src/travel-limits.ts) reuse part of the same clip in both panes.
+Use a single figure to check whether a heel stays down. To see how an earlier stop changes the gap to a wall or the depth of a squat, try the [three hypothetical examples](illustrative-limits.md). Their [time mappings](../viewer/src/travel-limits.ts) reuse part of the same movement in both panes. The hinge poses B live so its knee limit can move.
 
 ## Embedding a pair
 
