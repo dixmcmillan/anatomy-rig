@@ -3648,9 +3648,19 @@ body.resizing-sidebar {
 #figure-note { font-weight: 400; margin: 12px 0 0; }
 
 /* Save ordinary playback views only. Detail tools manage their own camera. */
-#app.reviewing #btn-bookmarks,
-.stage-wrap:has(#anatomy-tools:not([hidden]), #guide-tools:not([hidden]), #open-shoulder:disabled) #btn-bookmarks {
+#app:is(.reviewing, .studio-mode, [data-learn]) :is(#btn-bookmarks, #bookmark-overlay),
+.stage-wrap:has(#anatomy-tools:not([hidden]), #guide-tools:not([hidden]), #open-shoulder:disabled, #compare-labels:not([hidden])) :is(#btn-bookmarks, #bookmark-overlay) {
   display: none;
+}
+
+#bookmark-overlay { position: absolute; inset: 0; pointer-events: none; }
+#bookmark-overlay svg { fill: #5df5ed; stroke: #102437; stroke-width: 2; }
+#bookmark-overlay button {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  pointer-events: auto;
+  min-height: 44px;
 }
 
 #bookmarks { padding: 16px; }
@@ -3658,7 +3668,9 @@ body.resizing-sidebar {
 #bookmarks .btn { min-height: 44px; font-size: 14px; }
 #return-to-pose { width: 100%; margin-bottom: 14px; }
 #bookmarks form { padding: 0; gap: 8px; max-height: none; }
-#bookmark-note {
+#bookmark-note, #bookmark-mark {
+  min-width: 0;
+  min-height: 44px;
   padding: 10px;
   background: var(--bg);
   color: var(--text);

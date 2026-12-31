@@ -27,6 +27,13 @@ test("reject invalid bookmarks without losing valid neighbors or rounding the po
   assert.throws(() => readBookmarks("{}", 4.25));
 });
 
+test("unknown annotations leave v1 poses and notes usable", () => {
+  const saved = { ...pose, note: "Watch the elbow" };
+  const marked = { ...saved, annotation: "blade-elbow" };
+  const raw = JSON.stringify([pose, marked, ...["constructor", ["blade"], "other"].map(annotation => ({ ...saved, annotation }))]);
+  assert.deepEqual(readBookmarks(raw, 4.25), [pose, marked, saved, saved, saved]);
+});
+
 test("jump outside a loop to the captured camera even if the preset now fits differently", () => {
   let camera;
   const calls = [];
@@ -71,17 +78,26 @@ test("a local bookmark survives reload without becoming a review or part of a co
   await page.goto(url + "&t=1.4&view=back");
   await open.click();
   await page.locator("#bookmark-note").fill(note);
+  await page.locator("#bookmark-mark").selectOption("blade-elbow");
   await page.mouse.click(2, 2);
   assert.ok(await page.locator("#bookmarks").isVisible());
   await page.locator("#save-bookmark").click();
+  const overlay = page.locator("#bookmark-overlay");
+  await overlay.getByRole("button", { name: /Hide mark.*Right blade tip to elbow/ }).click();
+  assert.ok(await overlay.isHidden());
   await page.goto(url + "&t=3&view=front");
+  assert.ok(await overlay.isHidden());
   await open.click();
   await page.locator("#bookmark-list button").filter({ hasText: note }).click();
+  const line = overlay.locator("line");
+  assert.ok(await line.isVisible());
+  const y = await line.getAttribute("y2");
   await page.locator("#btn-copy-link").click();
   assert.equal(await page.evaluate(() => window.copied), url + "&t=1.4&view=back");
   assert.equal(posts, 0);
   await open.click();
   await page.locator("#return-to-pose").click();
+  assert.ok(await overlay.isHidden());
   await page.locator("#btn-copy-link").click();
   assert.equal(await page.evaluate(() => window.copied), url + "&t=3&view=front");
 
@@ -100,9 +116,26 @@ test("a local bookmark survives reload without becoming a review or part of a co
     el.value = "2.2";
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
+  assert.notEqual(await line.getAttribute("y2"), y);
   await open.click();
   await jump();
+  assert.equal(await line.getAttribute("y2"), y);
   await open.click();
   await page.locator("#return-to-pose").click();
   assert.equal(await page.locator("#scrubber").inputValue(), "2.2");
+  assert.ok(await line.isVisible(), "return restores the original mark");
+
+  const edit = async (index, mark) => {
+    await open.click();
+    await page.getByRole("button", { name: /Edit bookmark/ }).nth(index).click();
+    await page.locator("#bookmark-mark").selectOption(mark);
+    await page.locator("#save-bookmark").click();
+  };
+  await edit(0, "hand");
+  assert.ok(await line.isVisible(), "editing another pose leaves the active mark alone");
+  await edit(1, "elbow");
+  assert.equal(await overlay.locator("circle:visible").count(), 1);
+  assert.ok(await line.isHidden());
+  await edit(1, "");
+  assert.ok(await overlay.isHidden());
 });

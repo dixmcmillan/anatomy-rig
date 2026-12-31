@@ -129,12 +129,16 @@
           <h2 id="bookmarks-title">Pose bookmarks</h2>
           <button class="btn" id="close-bookmarks" type="button">Close</button>
         </header>
-        <p>Saved only in this browser. Notes stay out of links, exports and shared reviews.</p>
+        <p>Saved only in this browser. Notes and marks stay out of links, exports and shared reviews.</p>
         <button class="btn" id="return-to-pose" type="button" hidden>Return to original view</button>
         <form method="dialog" autocomplete="off">
           <strong id="bookmark-pose"></strong>
           <label for="bookmark-note">Private note (optional, 160 characters)</label>
           <input id="bookmark-note" maxlength="160" spellcheck="false" autocorrect="off" />
+          <label for="bookmark-mark">Follow a landmark during playback</label>
+          <select id="bookmark-mark">
+            <option value="">No mark</option>
+          </select>
           <button class="btn primary" id="save-bookmark" type="submit">Save pose</button>
           <div id="bookmark-actions" hidden>
             <button class="btn" id="cancel-bookmark-edit" type="button">Cancel</button>
@@ -257,6 +261,15 @@
               <div id="canvas-host" tabindex="0" role="group"
                 aria-label="3D model. Tap a muscle to find exercises or use the muscle list. Use arrows to orbit, Shift and arrows to pan, plus and minus to zoom, and Home to reset the view."></div>
               <div id="comparison-host" hidden></div>
+              <div id="bookmark-overlay" hidden>
+                <svg width="100%" height="100%" aria-hidden="true">
+                  <g stroke-width="7"><line id="bookmark-line" /></g>
+                  <use href="#bookmark-line" stroke="#5df5ed" stroke-width="3" />
+                  <circle r="6" />
+                  <circle r="6" />
+                </svg>
+                <button class="btn" type="button">Hide mark<span class="sr-only"></span></button>
+              </div>
             </div>
             <div class="figure-tools">
               <div id="anatomy-entry" hidden>
