@@ -84,8 +84,8 @@
         "elbow_flexion_R": 19,
         "hand_grip_R": 16
       },
-      "label": "Stand tall",
-      "cue": "Start with the feet apart and look ahead.",
+      "label": "Shift right",
+      "cue": "Balance.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -139,7 +139,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -195,7 +195,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -247,7 +247,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -299,7 +299,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -351,7 +351,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -403,7 +403,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -455,7 +455,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -511,7 +511,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -567,7 +567,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -619,7 +619,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -669,7 +669,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -721,7 +721,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -773,7 +773,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -825,7 +825,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Step forward with the left foot and let the right arm swing forward.",
+      "cue": "Lead with the left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -881,7 +881,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -937,7 +937,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -989,7 +989,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1039,7 +1039,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1091,7 +1091,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1143,7 +1143,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1195,7 +1195,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1251,7 +1251,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1307,7 +1307,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1359,7 +1359,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1411,7 +1411,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1463,7 +1463,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1515,7 +1515,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1567,7 +1567,7 @@
         "hand_grip_R": 16
       },
       "label": "Continue forward",
-      "cue": "Move over each foot before lifting the other one.",
+      "cue": "Transfer with each step.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1622,8 +1622,8 @@
         "elbow_flexion_R": 16.1,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1678,8 +1678,8 @@
         "elbow_flexion_R": 16.5,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1730,8 +1730,8 @@
         "elbow_flexion_R": 17.6,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1782,8 +1782,8 @@
         "elbow_flexion_R": 19.0,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1834,8 +1834,8 @@
         "elbow_flexion_R": 21.0,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1886,8 +1886,8 @@
         "elbow_flexion_R": 21.8,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -1938,8 +1938,8 @@
         "elbow_flexion_R": 21.9,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -1994,8 +1994,8 @@
         "elbow_flexion_R": 21.9,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2050,8 +2050,8 @@
         "elbow_flexion_R": 21.5,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2102,8 +2102,8 @@
         "elbow_flexion_R": 20.4,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2154,8 +2154,8 @@
         "elbow_flexion_R": 19.0,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2206,8 +2206,8 @@
         "elbow_flexion_R": 17.0,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2258,8 +2258,8 @@
         "elbow_flexion_R": 16.2,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2310,8 +2310,8 @@
         "elbow_flexion_R": 16.1,
         "hand_grip_R": 16
       },
-      "label": "Start the turn",
-      "cue": "Look left and shorten the steps.",
+      "label": "Turn left",
+      "cue": "Take shorter steps.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2367,7 +2367,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2423,7 +2423,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -2475,7 +2475,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -2527,7 +2527,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -2579,7 +2579,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -2631,7 +2631,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -2683,7 +2683,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2739,7 +2739,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2795,7 +2795,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2847,7 +2847,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2899,7 +2899,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -2951,7 +2951,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3003,7 +3003,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3055,7 +3055,7 @@
         "hand_grip_R": 16
       },
       "label": "Round the bend",
-      "cue": "Let the outside foot travel farther around the curve.",
+      "cue": "Right foot travels farther.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3111,7 +3111,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3167,7 +3167,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -3219,7 +3219,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -3271,7 +3271,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -3323,7 +3323,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -3375,7 +3375,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -3427,7 +3427,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3483,7 +3483,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3539,7 +3539,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3591,7 +3591,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3643,7 +3643,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3695,7 +3695,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3747,7 +3747,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3799,7 +3799,7 @@
         "hand_grip_R": 16
       },
       "label": "Finish the turn",
-      "cue": "Point each foot down the return path as it lands.",
+      "cue": "Aim down the return path.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3855,7 +3855,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -3911,7 +3911,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -3963,7 +3963,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4015,7 +4015,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4067,7 +4067,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4119,7 +4119,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4171,7 +4171,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4227,7 +4227,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4283,7 +4283,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4335,7 +4335,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4385,7 +4385,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4437,7 +4437,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4489,7 +4489,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4541,7 +4541,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4597,7 +4597,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4653,7 +4653,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4705,7 +4705,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4755,7 +4755,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4807,7 +4807,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4859,7 +4859,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -4911,7 +4911,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -4967,7 +4967,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -5023,7 +5023,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -5075,7 +5075,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -5125,7 +5125,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -5177,7 +5177,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -5229,7 +5229,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -5281,7 +5281,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk back",
-      "cue": "Lengthen the steps again as you head back.",
+      "cue": "Lengthen your steps again.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -5336,8 +5336,8 @@
         "elbow_flexion_R": 13.6,
         "hand_grip_R": 16
       },
-      "label": "Step together",
-      "cue": "Bring the left foot level with the right.",
+      "label": "Left foot in",
+      "cue": "Bring feet level.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -5392,8 +5392,8 @@
         "elbow_flexion_R": 14.0,
         "hand_grip_R": 16
       },
-      "label": "Step together",
-      "cue": "Bring the left foot level with the right.",
+      "label": "Left foot in",
+      "cue": "Bring feet level.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -5444,8 +5444,8 @@
         "elbow_flexion_R": 15.0,
         "hand_grip_R": 16
       },
-      "label": "Step together",
-      "cue": "Bring the left foot level with the right.",
+      "label": "Left foot in",
+      "cue": "Bring feet level.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -5496,8 +5496,8 @@
         "elbow_flexion_R": 16.3,
         "hand_grip_R": 16
       },
-      "label": "Step together",
-      "cue": "Bring the left foot level with the right.",
+      "label": "Left foot in",
+      "cue": "Bring feet level.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -5547,8 +5547,8 @@
         "elbow_flexion_R": 18.2,
         "hand_grip_R": 16
       },
-      "label": "Step together",
-      "cue": "Bring the left foot level with the right.",
+      "label": "Left foot in",
+      "cue": "Bring feet level.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -5599,8 +5599,8 @@
         "elbow_flexion_R": 18.9,
         "hand_grip_R": 16
       },
-      "label": "Step together",
-      "cue": "Bring the left foot level with the right.",
+      "label": "Left foot in",
+      "cue": "Bring feet level.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -5649,8 +5649,8 @@
         "elbow_flexion_R": 19.0,
         "hand_grip_R": 16
       },
-      "label": "Step together",
-      "cue": "Bring the left foot level with the right.",
+      "label": "Left foot in",
+      "cue": "Bring feet level.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",

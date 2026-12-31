@@ -45,7 +45,7 @@
     {
       "t": 0,
       "label": "Shift left",
-      "cue": "Move over the left foot with both arms out.",
+      "cue": "Balance.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -90,7 +90,7 @@
     {
       "t": 0.375,
       "label": "Pass right",
-      "cue": "Lift the right foot and pass it beside the left ankle.",
+      "cue": "Swing past the left ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -135,7 +135,7 @@
     {
       "t": 0.625,
       "label": "Pass right",
-      "cue": "Lift the right foot and pass it beside the left ankle.",
+      "cue": "Swing past the left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -180,7 +180,7 @@
     {
       "t": 0.875,
       "label": "Pass right",
-      "cue": "Lift the right foot and pass it beside the left ankle.",
+      "cue": "Swing past the left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -225,7 +225,7 @@
     {
       "t": 1.25,
       "label": "Pass right",
-      "cue": "Lift the right foot and pass it beside the left ankle.",
+      "cue": "Swing past the left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -267,7 +267,7 @@
     {
       "t": 1.625,
       "label": "Right heel",
-      "cue": "Set the right heel just ahead of the left toes.",
+      "cue": "Land ahead.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -312,7 +312,7 @@
     {
       "t": 1.875,
       "label": "Right heel",
-      "cue": "Set the right heel just ahead of the left toes.",
+      "cue": "Land ahead.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -356,8 +356,8 @@
     },
     {
       "t": 2.125,
-      "label": "Transfer",
-      "cue": "Shift toward the right heel on the same line.",
+      "label": "Transfer right",
+      "cue": "Roll forward.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -401,8 +401,8 @@
     },
     {
       "t": 2.5,
-      "label": "Shift right",
-      "cue": "Move over the right foot with both arms out.",
+      "label": "Transfer right",
+      "cue": "Roll forward.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -447,7 +447,7 @@
     {
       "t": 2.875,
       "label": "Pass left",
-      "cue": "Lift the left foot and pass it beside the right ankle.",
+      "cue": "Swing past the right ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -492,7 +492,7 @@
     {
       "t": 3.125,
       "label": "Pass left",
-      "cue": "Lift the left foot and pass it beside the right ankle.",
+      "cue": "Swing past the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -537,7 +537,7 @@
     {
       "t": 3.375,
       "label": "Pass left",
-      "cue": "Lift the left foot and pass it beside the right ankle.",
+      "cue": "Swing past the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -582,7 +582,7 @@
     {
       "t": 3.75,
       "label": "Pass left",
-      "cue": "Lift the left foot and pass it beside the right ankle.",
+      "cue": "Swing past the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -624,7 +624,7 @@
     {
       "t": 4.125,
       "label": "Left heel",
-      "cue": "Set the left heel just ahead of the right toes.",
+      "cue": "Land ahead.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -669,7 +669,7 @@
     {
       "t": 4.375,
       "label": "Left heel",
-      "cue": "Set the left heel just ahead of the right toes.",
+      "cue": "Land ahead.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -713,8 +713,8 @@
     },
     {
       "t": 4.625,
-      "label": "Transfer",
-      "cue": "Shift toward the left heel on the same line.",
+      "label": "Transfer left",
+      "cue": "Shift.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -758,8 +758,8 @@
     },
     {
       "t": 5,
-      "label": "Settle right",
-      "cue": "Shift back over the right foot.",
+      "label": "Shift right",
+      "cue": "Balance.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -803,8 +803,8 @@
     },
     {
       "t": 5.375,
-      "label": "Back left",
-      "cue": "Carry the left foot back past the right ankle.",
+      "label": "Left foot back",
+      "cue": "Pass the right ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -848,8 +848,8 @@
     },
     {
       "t": 5.625,
-      "label": "Back left",
-      "cue": "Carry the left foot back past the right ankle.",
+      "label": "Left foot back",
+      "cue": "Pass the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -893,8 +893,8 @@
     },
     {
       "t": 5.875,
-      "label": "Back left",
-      "cue": "Carry the left foot back past the right ankle.",
+      "label": "Left foot back",
+      "cue": "Pass the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -938,8 +938,8 @@
     },
     {
       "t": 6.25,
-      "label": "Back left",
-      "cue": "Carry the left foot back past the right ankle.",
+      "label": "Left foot back",
+      "cue": "Pass the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -980,8 +980,8 @@
     },
     {
       "t": 6.625,
-      "label": "Back left",
-      "cue": "Carry the left foot back past the right ankle.",
+      "label": "Left foot back",
+      "cue": "Pass the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -1026,7 +1026,7 @@
     {
       "t": 6.875,
       "label": "Left toes",
-      "cue": "Place the left toes behind the right heel.",
+      "cue": "Land.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -1070,8 +1070,8 @@
     },
     {
       "t": 7.125,
-      "label": "Settle left",
-      "cue": "Shift back over the left foot.",
+      "label": "Load left",
+      "cue": "Shift back.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -1115,8 +1115,8 @@
     },
     {
       "t": 7.5,
-      "label": "Settle left",
-      "cue": "Shift back over the left foot.",
+      "label": "Load left",
+      "cue": "Shift back.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -1160,8 +1160,8 @@
     },
     {
       "t": 7.875,
-      "label": "Back right",
-      "cue": "Carry the right foot back past the left ankle.",
+      "label": "Right foot back",
+      "cue": "Pass the left ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -1205,8 +1205,8 @@
     },
     {
       "t": 8.125,
-      "label": "Back right",
-      "cue": "Carry the right foot back past the left ankle.",
+      "label": "Right foot back",
+      "cue": "Pass the left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1250,8 +1250,8 @@
     },
     {
       "t": 8.375,
-      "label": "Back right",
-      "cue": "Carry the right foot back past the left ankle.",
+      "label": "Right foot back",
+      "cue": "Pass the left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1295,8 +1295,8 @@
     },
     {
       "t": 8.75,
-      "label": "Back right",
-      "cue": "Carry the right foot back past the left ankle.",
+      "label": "Right foot back",
+      "cue": "Pass the left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1337,8 +1337,8 @@
     },
     {
       "t": 9.125,
-      "label": "Back right",
-      "cue": "Carry the right foot back past the left ankle.",
+      "label": "Right foot back",
+      "cue": "Pass the left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1383,7 +1383,7 @@
     {
       "t": 9.375,
       "label": "Right toes",
-      "cue": "Place the right toes behind the left heel.",
+      "cue": "Land.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1428,7 +1428,7 @@
     {
       "t": 9.625,
       "label": "Center",
-      "cue": "Balance between the feet.",
+      "cue": "Steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -1476,8 +1476,8 @@
     },
     {
       "t": 10,
-      "label": "Reset",
-      "cue": "Steady the feet in the starting heel-to-toe stance.",
+      "label": "Shift left",
+      "cue": "Balance.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -1510,16 +1510,12 @@
       },
       "active_muscles": {
         "primary": [
-          "foot_intrinsics_L",
-          "foot_intrinsics_R",
           "gluteus_medius_L",
-          "gluteus_medius_R"
+          "quadriceps_L"
         ],
         "secondary": [
           "calves_L",
-          "calves_R",
-          "quadriceps_L",
-          "quadriceps_R"
+          "foot_intrinsics_L"
         ]
       }
     }

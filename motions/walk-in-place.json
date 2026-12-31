@@ -19,8 +19,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Stagger",
-      "cue": "Start with the right foot slightly ahead and your weight even on both feet.",
+      "label": "Load right",
+      "cue": "Shift onto the right foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": 4,
@@ -51,14 +51,14 @@
         "ankle_inversion_L": -1.171
       },
       "active_muscles": {
-        "primary": [],
-        "secondary": []
+        "primary": ["gluteus_medius_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_R"]
       }
     },
     {
       "t": 1.3,
-      "label": "Load right",
-      "cue": "Press through your right foot and let your right hip straighten.",
+      "label": "Left step",
+      "cue": "Swing through.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": 4,
@@ -96,8 +96,8 @@
     },
     {
       "t": 1.8,
-      "label": "Drive",
-      "cue": "Press through your right foot and let your right hip straighten.",
+      "label": "Left step",
+      "cue": "Swing through.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": 1,
@@ -135,8 +135,8 @@
     },
     {
       "t": 2.2,
-      "label": "Step through",
-      "cue": "Reach forward with your left foot. Control the landing with your right leg.",
+      "label": "Land left",
+      "cue": "Reach forward softly.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -1,
@@ -174,8 +174,8 @@
     },
     {
       "t": 2.6,
-      "label": "Reach",
-      "cue": "Reach forward with your left foot. Control the landing with your right leg.",
+      "label": "Land left",
+      "cue": "Reach forward softly.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -4,
@@ -213,8 +213,8 @@
     },
     {
       "t": 3.1,
-      "label": "Soft landing",
-      "cue": "Set the left foot down quietly. Keep your right heel heavy.",
+      "label": "Pause",
+      "cue": "Keep both feet down.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -253,7 +253,7 @@
     {
       "t": 4.3,
       "label": "Hips back",
-      "cue": "Draw your hips back over your right foot. Let the right knee soften.",
+      "cue": "Shift back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -291,8 +291,8 @@
     },
     {
       "t": 4.9,
-      "label": "Lighten left",
-      "cue": "Draw your hips back over your right foot. Let the right knee soften.",
+      "label": "Lift left",
+      "cue": "Float back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": -4,
@@ -330,8 +330,8 @@
     },
     {
       "t": 5.2,
-      "label": "Float left",
-      "cue": "Let your left foot float up without pushing off.",
+      "label": "Lift left",
+      "cue": "Float back.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": -3,
@@ -370,7 +370,7 @@
     {
       "t": 5.6,
       "label": "Step back",
-      "cue": "Let your left foot float up without pushing off.",
+      "cue": "Keep the right foot planted.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -2,
@@ -408,8 +408,8 @@
     },
     {
       "t": 6.1,
-      "label": "Pass through",
-      "cue": "Keep your right foot planted as your left leg reaches back.",
+      "label": "Step back",
+      "cue": "Keep the right foot planted.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 1,
@@ -447,8 +447,8 @@
     },
     {
       "t": 6.5,
-      "label": "Reach back",
-      "cue": "Keep your right foot planted as your left leg reaches back.",
+      "label": "Step back",
+      "cue": "Keep the right foot planted.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 3,
@@ -486,8 +486,8 @@
     },
     {
       "t": 7.0,
-      "label": "Return",
-      "cue": "Return your left foot to its starting spot. Even out the pressure under both feet.",
+      "label": "Settle",
+      "cue": "Share the weight.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": 4,
@@ -525,8 +525,8 @@
     },
     {
       "t": 8.3,
-      "label": "Reset",
-      "cue": "Repeat on this side, then switch the planted foot.",
+      "label": "Pause",
+      "cue": "Stay in the stagger.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": 4,
@@ -563,8 +563,8 @@
     },
     {
       "t": 9.5,
-      "label": "Stagger",
-      "cue": "Start with the right foot slightly ahead and your weight even on both feet.",
+      "label": "Load right",
+      "cue": "Shift onto the right foot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": 4,
@@ -595,8 +595,8 @@
         "ankle_inversion_L": -1.171
       },
       "active_muscles": {
-        "primary": [],
-        "secondary": []
+        "primary": ["gluteus_medius_R", "quadriceps_R"],
+        "secondary": ["gluteus_maximus_R"]
       }
     }
   ]

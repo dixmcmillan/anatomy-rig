@@ -43,8 +43,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Heel",
-      "cue": "Lower the right forefoot as weight moves forward.",
+      "label": "Right heel",
+      "cue": "Lower the forefoot.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": 6,
@@ -88,8 +88,8 @@
     },
     {
       "t": 0.75,
-      "label": "Ankle",
-      "cue": "Let the shin travel forward over the planted right foot.",
+      "label": "Right shin",
+      "cue": "Glide forward.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": 5,
@@ -133,8 +133,8 @@
     },
     {
       "t": 1.25,
-      "label": "Ankle",
-      "cue": "Let the shin travel forward over the planted right foot.",
+      "label": "Right shin",
+      "cue": "Glide forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 4,
@@ -178,8 +178,8 @@
     },
     {
       "t": 1.75,
-      "label": "Pass",
-      "cue": "Bring the left leg past the right as the right shin advances.",
+      "label": "Step through",
+      "cue": "Swing the left leg past the right.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 2,
@@ -222,8 +222,8 @@
     },
     {
       "t": 2.25,
-      "label": "Pass",
-      "cue": "Bring the left leg past the right as the right shin advances.",
+      "label": "Step through",
+      "cue": "Swing the left leg past the right.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 1,
@@ -266,8 +266,8 @@
     },
     {
       "t": 2.75,
-      "label": "Pass",
-      "cue": "Bring the left leg past the right as the right shin advances.",
+      "label": "Step through",
+      "cue": "Swing the left leg past the right.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_R": 1.567,
@@ -308,8 +308,8 @@
     },
     {
       "t": 3.25,
-      "label": "Pass",
-      "cue": "Bring the left leg past the right as the right shin advances.",
+      "label": "Step through",
+      "cue": "Swing the left leg past the right.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -1,
@@ -351,8 +351,8 @@
     },
     {
       "t": 3.75,
-      "label": "Forefoot",
-      "cue": "Lift the right heel as the left heel reaches the floor.",
+      "label": "Right heel rises",
+      "cue": "Reach with the left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -2,
@@ -395,8 +395,8 @@
     },
     {
       "t": 4.25,
-      "label": "Forefoot",
-      "cue": "Lift the right heel as the left heel reaches the floor.",
+      "label": "Right heel rises",
+      "cue": "Reach with the left heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -4,
@@ -439,8 +439,8 @@
     },
     {
       "t": 5,
-      "label": "Split",
-      "cue": "Keep the right heel high and the left toes raised.",
+      "label": "Split stance",
+      "cue": "Left toes up.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -485,7 +485,7 @@
     {
       "t": 5.75,
       "label": "Step back",
-      "cue": "Bring the left leg back and lower the right heel.",
+      "cue": "Lower the right heel.",
       "easing": "smooth",
       "dofs": {
         "pelvis_rotation_left": -5,
@@ -529,7 +529,7 @@
     {
       "t": 6.5,
       "label": "Step back",
-      "cue": "Bring the left leg back and lower the right heel.",
+      "cue": "Lower the right heel.",
       "easing": "ease_in",
       "dofs": {
         "pelvis_rotation_left": -4,
@@ -573,7 +573,7 @@
     {
       "t": 7,
       "label": "Step back",
-      "cue": "Bring the left leg back and lower the right heel.",
+      "cue": "Lower the right heel.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -2,
@@ -616,8 +616,8 @@
     },
     {
       "t": 7.5,
-      "label": "Toes down",
-      "cue": "Reach the left toes back to the floor.",
+      "label": "Reach left toes back",
+      "cue": "Touch the floor.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": -1,
@@ -660,8 +660,8 @@
     },
     {
       "t": 8,
-      "label": "Toes down",
-      "cue": "Reach the left toes back to the floor.",
+      "label": "Reach left toes back",
+      "cue": "Touch the floor.",
       "easing": "linear",
       "dofs": {
         "hip_flexion_R": 1.567,
@@ -703,8 +703,8 @@
     },
     {
       "t": 8.5,
-      "label": "Toes down",
-      "cue": "Reach the left toes back to the floor.",
+      "label": "Reach left toes back",
+      "cue": "Touch the floor.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 1,
@@ -748,8 +748,8 @@
     },
     {
       "t": 9,
-      "label": "Return",
-      "cue": "Shift back to the left and raise the right forefoot.",
+      "label": "Rock back",
+      "cue": "Lift the right forefoot.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 2,
@@ -792,8 +792,8 @@
     },
     {
       "t": 9.5,
-      "label": "Return",
-      "cue": "Shift back to the left and raise the right forefoot.",
+      "label": "Rock back",
+      "cue": "Lift the right forefoot.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 4,
@@ -836,8 +836,8 @@
     },
     {
       "t": 10,
-      "label": "Return",
-      "cue": "Shift back to the left and raise the right forefoot.",
+      "label": "Rock back",
+      "cue": "Lift the right forefoot.",
       "easing": "linear",
       "dofs": {
         "pelvis_rotation_left": 5,
@@ -880,8 +880,8 @@
     },
     {
       "t": 10.75,
-      "label": "Reset",
-      "cue": "Rest on the right heel and the left forefoot.",
+      "label": "Right heel",
+      "cue": "Lower the forefoot.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_rotation_left": 6,
@@ -915,13 +915,11 @@
       },
       "active_muscles": {
         "primary": [
-          "tibialis_anterior_R",
-          "calves_R"
+          "tibialis_anterior_R"
         ],
         "secondary": [
           "quadriceps_R",
-          "foot_intrinsics_R",
-          "gluteus_medius_R"
+          "gluteus_medius_L"
         ]
       }
     }

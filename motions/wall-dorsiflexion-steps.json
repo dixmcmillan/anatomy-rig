@@ -28,7 +28,7 @@
     {
       "t": 0,
       "label": "Set up",
-      "cue": "Stand hip-width with your hands on the wall. Lean in slightly from your ankles.",
+      "cue": "Rest both hands on the wall.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.086176, 0],
       "dofs": {
@@ -75,7 +75,7 @@
     {
       "t": 2,
       "label": "Left support",
-      "cue": "Settle onto your left leg. Keep it long and feel your left glute and hamstring.",
+      "cue": "Shift left and keep the leg long.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.086176, 0],
       "dofs": {
@@ -122,7 +122,7 @@
     {
       "t": 3,
       "label": "Left support",
-      "cue": "Settle onto your left leg. Keep it long and feel your left glute and hamstring.",
+      "cue": "Shift left and keep the leg long.",
       "easing": "smooth",
       "pelvis_offset_m": [0.040944, -0.086101, 0],
       "dofs": {
@@ -171,7 +171,7 @@
     {
       "t": 4.5,
       "label": "Step right",
-      "cue": "Drive through your left leg. Lean in as your right thigh lifts and your foot draws up.",
+      "cue": "Lift the knee and toes.",
       "easing": "smooth",
       "pelvis_offset_m": [0.040944, -0.086101, 0],
       "dofs": {
@@ -220,7 +220,7 @@
     {
       "t": 4.9,
       "label": "Step right",
-      "cue": "Drive through your left leg. Lean in as your right thigh lifts and your foot draws up.",
+      "cue": "Lift the knee and toes.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.043194, -0.093874, 0],
       "dofs": {
@@ -269,7 +269,7 @@
     {
       "t": 5.2,
       "label": "Step right",
-      "cue": "Drive through your left leg. Lean in as your right thigh lifts and your foot draws up.",
+      "cue": "Lift the knee and toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.047079, -0.114822, 0],
       "dofs": {
@@ -318,7 +318,7 @@
     {
       "t": 5.5,
       "label": "Step right",
-      "cue": "Drive through your left leg. Lean in as your right thigh lifts and your foot draws up.",
+      "cue": "Lift the knee and toes.",
       "easing": "linear",
       "pelvis_offset_m": [0.051168, -0.138772, 0],
       "dofs": {
@@ -367,7 +367,7 @@
     {
       "t": 6.0,
       "label": "Right foot up",
-      "cue": "Draw your right foot toward your shin. Let the toes stay relaxed.",
+      "cue": "Keep the ankle flexed.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.053212, -0.163383, 0],
       "dofs": {
@@ -416,7 +416,7 @@
     {
       "t": 7.0,
       "label": "Lower right",
-      "cue": "Stay strong on the left. Place the right foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "smooth",
       "pelvis_offset_m": [0.053212, -0.163383, 0],
       "dofs": {
@@ -465,7 +465,7 @@
     {
       "t": 7.5,
       "label": "Lower right",
-      "cue": "Stay strong on the left. Place the right foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.051168, -0.138772, 0],
       "dofs": {
@@ -514,7 +514,7 @@
     {
       "t": 7.8,
       "label": "Lower right",
-      "cue": "Stay strong on the left. Place the right foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "linear",
       "pelvis_offset_m": [0.047079, -0.114822, 0],
       "dofs": {
@@ -563,7 +563,7 @@
     {
       "t": 8.1,
       "label": "Lower right",
-      "cue": "Stay strong on the left. Place the right foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "linear",
       "pelvis_offset_m": [0.043194, -0.093874, 0],
       "dofs": {
@@ -612,7 +612,7 @@
     {
       "t": 8.5,
       "label": "Touch down",
-      "cue": "Stay over your left leg.",
+      "cue": "Stay left.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.040944, -0.086101, 0],
       "dofs": {
@@ -661,7 +661,7 @@
     {
       "t": 9.0,
       "label": "Repeat right",
-      "cue": "Keep your left heel down. Lift your right foot from the ankle as you lean in.",
+      "cue": "Lean in and lift again.",
       "easing": "smooth",
       "pelvis_offset_m": [0.040944, -0.086101, 0],
       "dofs": {
@@ -710,7 +710,7 @@
     {
       "t": 9.4,
       "label": "Repeat right",
-      "cue": "Keep your left heel down. Lift your right foot from the ankle as you lean in.",
+      "cue": "Lean in and lift again.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.043194, -0.093874, 0],
       "dofs": {
@@ -759,7 +759,7 @@
     {
       "t": 9.7,
       "label": "Repeat right",
-      "cue": "Keep your left heel down. Lift your right foot from the ankle as you lean in.",
+      "cue": "Lean in and lift again.",
       "easing": "linear",
       "pelvis_offset_m": [0.047079, -0.114822, 0],
       "dofs": {
@@ -808,7 +808,7 @@
     {
       "t": 10.0,
       "label": "Repeat right",
-      "cue": "Keep your left heel down. Lift your right foot from the ankle as you lean in.",
+      "cue": "Lean in and lift again.",
       "easing": "linear",
       "pelvis_offset_m": [0.051168, -0.138772, 0],
       "dofs": {
@@ -857,7 +857,7 @@
     {
       "t": 10.5,
       "label": "Right foot up",
-      "cue": "Draw your right foot toward your shin. Let the toes stay relaxed.",
+      "cue": "Keep the ankle flexed.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.053212, -0.163383, 0],
       "dofs": {
@@ -906,7 +906,7 @@
     {
       "t": 11.5,
       "label": "Lower right",
-      "cue": "Stay strong on the left. Place the right foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "smooth",
       "pelvis_offset_m": [0.053212, -0.163383, 0],
       "dofs": {
@@ -955,7 +955,7 @@
     {
       "t": 12.0,
       "label": "Lower right",
-      "cue": "Stay strong on the left. Place the right foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "ease_in",
       "pelvis_offset_m": [0.051168, -0.138772, 0],
       "dofs": {
@@ -1004,7 +1004,7 @@
     {
       "t": 12.3,
       "label": "Lower right",
-      "cue": "Stay strong on the left. Place the right foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "linear",
       "pelvis_offset_m": [0.047079, -0.114822, 0],
       "dofs": {
@@ -1053,7 +1053,7 @@
     {
       "t": 12.6,
       "label": "Lower right",
-      "cue": "Stay strong on the left. Place the right foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "linear",
       "pelvis_offset_m": [0.043194, -0.093874, 0],
       "dofs": {
@@ -1102,7 +1102,7 @@
     {
       "t": 13,
       "label": "Switch sides",
-      "cue": "Finish your reps, then switch your standing leg.",
+      "cue": "Return to center.",
       "easing": "ease_out",
       "pelvis_offset_m": [0.040944, -0.086101, 0],
       "dofs": {
@@ -1151,7 +1151,7 @@
     {
       "t": 14,
       "label": "Switch sides",
-      "cue": "Finish your reps, then switch your standing leg.",
+      "cue": "Return to center.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.086176, 0],
       "dofs": {
@@ -1198,7 +1198,7 @@
     {
       "t": 15,
       "label": "Right support",
-      "cue": "Settle onto your right leg. Keep it long and feel your right glute and hamstring.",
+      "cue": "Shift right and keep the leg long.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.086176, 0],
       "dofs": {
@@ -1245,7 +1245,7 @@
     {
       "t": 16,
       "label": "Right support",
-      "cue": "Settle onto your right leg. Keep it long and feel your right glute and hamstring.",
+      "cue": "Shift right and keep the leg long.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.040944, -0.086101, 0],
       "dofs": {
@@ -1294,7 +1294,7 @@
     {
       "t": 17.5,
       "label": "Step left",
-      "cue": "Drive through your right leg. Lean in as your left thigh lifts and your foot draws up.",
+      "cue": "Lift the knee and toes.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.040944, -0.086101, 0],
       "dofs": {
@@ -1343,7 +1343,7 @@
     {
       "t": 17.9,
       "label": "Step left",
-      "cue": "Drive through your right leg. Lean in as your left thigh lifts and your foot draws up.",
+      "cue": "Lift the knee and toes.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.043194, -0.093874, 0],
       "dofs": {
@@ -1392,7 +1392,7 @@
     {
       "t": 18.2,
       "label": "Step left",
-      "cue": "Drive through your right leg. Lean in as your left thigh lifts and your foot draws up.",
+      "cue": "Lift the knee and toes.",
       "easing": "linear",
       "pelvis_offset_m": [-0.047079, -0.114822, 0],
       "dofs": {
@@ -1441,7 +1441,7 @@
     {
       "t": 18.5,
       "label": "Step left",
-      "cue": "Drive through your right leg. Lean in as your left thigh lifts and your foot draws up.",
+      "cue": "Lift the knee and toes.",
       "easing": "linear",
       "pelvis_offset_m": [-0.051168, -0.138772, 0],
       "dofs": {
@@ -1490,7 +1490,7 @@
     {
       "t": 19.0,
       "label": "Left foot up",
-      "cue": "Draw your left foot toward your shin. Let the toes stay relaxed.",
+      "cue": "Keep the ankle flexed.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.053212, -0.163383, 0],
       "dofs": {
@@ -1539,7 +1539,7 @@
     {
       "t": 20.0,
       "label": "Lower left",
-      "cue": "Stay strong on the right. Place the left foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.053212, -0.163383, 0],
       "dofs": {
@@ -1588,7 +1588,7 @@
     {
       "t": 20.5,
       "label": "Lower left",
-      "cue": "Stay strong on the right. Place the left foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.051168, -0.138772, 0],
       "dofs": {
@@ -1637,7 +1637,7 @@
     {
       "t": 20.8,
       "label": "Lower left",
-      "cue": "Stay strong on the right. Place the left foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.047079, -0.114822, 0],
       "dofs": {
@@ -1686,7 +1686,7 @@
     {
       "t": 21.1,
       "label": "Lower left",
-      "cue": "Stay strong on the right. Place the left foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.043194, -0.093874, 0],
       "dofs": {
@@ -1735,7 +1735,7 @@
     {
       "t": 21.5,
       "label": "Touch down",
-      "cue": "Stay over your right leg.",
+      "cue": "Stay right.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.040944, -0.086101, 0],
       "dofs": {
@@ -1784,7 +1784,7 @@
     {
       "t": 22.0,
       "label": "Repeat left",
-      "cue": "Keep your right heel down. Lift your left foot from the ankle as you lean in.",
+      "cue": "Lean in and lift again.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.040944, -0.086101, 0],
       "dofs": {
@@ -1833,7 +1833,7 @@
     {
       "t": 22.4,
       "label": "Repeat left",
-      "cue": "Keep your right heel down. Lift your left foot from the ankle as you lean in.",
+      "cue": "Lean in and lift again.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.043194, -0.093874, 0],
       "dofs": {
@@ -1882,7 +1882,7 @@
     {
       "t": 22.7,
       "label": "Repeat left",
-      "cue": "Keep your right heel down. Lift your left foot from the ankle as you lean in.",
+      "cue": "Lean in and lift again.",
       "easing": "linear",
       "pelvis_offset_m": [-0.047079, -0.114822, 0],
       "dofs": {
@@ -1931,7 +1931,7 @@
     {
       "t": 23.0,
       "label": "Repeat left",
-      "cue": "Keep your right heel down. Lift your left foot from the ankle as you lean in.",
+      "cue": "Lean in and lift again.",
       "easing": "linear",
       "pelvis_offset_m": [-0.051168, -0.138772, 0],
       "dofs": {
@@ -1980,7 +1980,7 @@
     {
       "t": 23.5,
       "label": "Left foot up",
-      "cue": "Draw your left foot toward your shin. Let the toes stay relaxed.",
+      "cue": "Keep the ankle flexed.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.053212, -0.163383, 0],
       "dofs": {
@@ -2029,7 +2029,7 @@
     {
       "t": 24.5,
       "label": "Lower left",
-      "cue": "Stay strong on the right. Place the left foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "smooth",
       "pelvis_offset_m": [-0.053212, -0.163383, 0],
       "dofs": {
@@ -2078,7 +2078,7 @@
     {
       "t": 25.0,
       "label": "Lower left",
-      "cue": "Stay strong on the right. Place the left foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "ease_in",
       "pelvis_offset_m": [-0.051168, -0.138772, 0],
       "dofs": {
@@ -2127,7 +2127,7 @@
     {
       "t": 25.3,
       "label": "Lower left",
-      "cue": "Stay strong on the right. Place the left foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.047079, -0.114822, 0],
       "dofs": {
@@ -2176,7 +2176,7 @@
     {
       "t": 25.6,
       "label": "Lower left",
-      "cue": "Stay strong on the right. Place the left foot quietly back where it started.",
+      "cue": "Return the foot quietly.",
       "easing": "linear",
       "pelvis_offset_m": [-0.043194, -0.093874, 0],
       "dofs": {
@@ -2225,7 +2225,7 @@
     {
       "t": 26,
       "label": "Reset",
-      "cue": "Settle back onto both feet. Keep your hands light on the wall.",
+      "cue": "Share weight between both feet.",
       "easing": "ease_out",
       "pelvis_offset_m": [-0.040944, -0.086101, 0],
       "dofs": {
@@ -2274,7 +2274,7 @@
     {
       "t": 27,
       "label": "Reset",
-      "cue": "Settle back onto both feet. Keep your hands light on the wall.",
+      "cue": "Share weight between both feet.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.086176, 0],
       "dofs": {
@@ -2321,7 +2321,7 @@
     {
       "t": 28,
       "label": "Set up",
-      "cue": "Stand hip-width with your hands on the wall. Lean in slightly from your ankles.",
+      "cue": "Rest both hands on the wall.",
       "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.086176, 0],
       "dofs": {

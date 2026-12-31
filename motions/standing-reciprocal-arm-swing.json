@@ -45,7 +45,7 @@
     {
       "t": 0,
       "label": "Left arm forward",
-      "cue": "Swing the left arm forward and the right arm back with both feet still.",
+      "cue": "Swing right arm back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 9,
@@ -81,7 +81,7 @@
     {
       "t": 1,
       "label": "Right arm forward",
-      "cue": "Swing the right arm forward and the left arm back with both feet still.",
+      "cue": "Swing left arm back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 9,
@@ -116,8 +116,8 @@
     },
     {
       "t": 2,
-      "label": "Reset",
-      "cue": "Return to the right arm forward and the left arm back.",
+      "label": "Left arm forward",
+      "cue": "Swing right arm back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 9,
@@ -142,14 +142,10 @@
       "active_muscles": {
         "primary": [
           "deltoid_L",
-          "deltoid_R",
-          "latissimus_L",
           "latissimus_R"
         ],
         "secondary": [
           "biceps_L",
-          "biceps_R",
-          "obliques_L",
           "obliques_R"
         ]
       }
