@@ -11,7 +11,7 @@ function bounds({ id, columns, trace }, part, low, high) {
 
 test("#220 the moving hand clears the instep while the right hand and both feet stay down", async () => {
   const clip = await scanMotion("worlds-greatest-stretch");
-  bounds(clip, "hand_L", 5, Infinity);
+  bounds(clip, "hand_L", -1, Infinity);
   for (const part of ["hand_R", "foot_L", "foot_R"]) bounds(clip, part, -4, 4);
   assert.deepEqual(clip.events.filter(e => e.kind === "body" && e.name === "hand_L/foot_L"), []);
 });

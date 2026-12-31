@@ -274,6 +274,17 @@ test("the lunge drops and lifts the elbow inside the lead leg, touching the inst
   }
 });
 
+test("the lunge starts and ends with the left palm on the floor and never under it", async () => {
+  const { points, frames } = await clip("worlds-greatest-stretch");
+  const hand = points(/^(hand|palm_pinky|thumb_\d+|index_\d+|middle_\d+|ring_\d+|pinky_\d+)_L$/);
+  for (const t of frames()) {
+    const low = 1000 * Math.min(...hand.map(p => p.y));
+    assert.ok(low > -1, `left hand ${low} mm under the floor at ${t} s`);
+    if (t === 0 || t === 6.4) assert.ok(low < 1, `left hand ${low} mm off the floor at ${t} s`);
+    if (t >= 0.8 && t <= 5.6) assert.ok(low > 30, `left hand only ${low} mm up at ${t} s`);
+  }
+});
+
 test("the lift-off starts with the back of the hand on the low back", async () => {
   const { groups, points, frames } = await clip("behind-back-shoulder-ir-lift-off");
   const hand = points(/^(hand|palm.*)_R$/);

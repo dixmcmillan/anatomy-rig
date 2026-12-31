@@ -248,8 +248,22 @@ Nine clips from the survey where a bent arm pressed into the trunk, or the upper
 | [Bench side bend](arms-off-trunk-bench.jpg) | Left forearm 23.4 and upper arm 53.9. | 4.5 | The chest stays higher over straighter arms, with both shoulder blades wide. The left hand sits 4 cm further out. |
 | [Shoulder self-mobilization](arms-off-trunk-self-mobilization.jpg) | Right forearm 21.7 and upper arm 31.9. | 0 | The right shoulder reaches forward and the elbow sits in front of the ribs. The hand keeps its path on the band, 1 cm further from the chest. |
 | [Lift-off](arms-off-trunk-lift-off.jpg) | Right forearm 19.4 into the back. | 2.7 | The elbow opens by 15°, so the hand starts on the low back instead of the middle of the back. |
-| [Lunge](arms-off-trunk-lunge.jpg) | Left upper arm 39.2 and forearm 37.1 into the lead leg. | 3.4 | The lead foot steps slightly wider (6.5° at the hip), so the trunk leans about 3° further toward it at the bottom. The left arm starts just in front of the knee, drops inside it to the instep and lifts back out the same way. |
+| [Lunge](arms-off-trunk-lunge.jpg) | Left upper arm 39.2 and forearm 37.1 into the lead leg. | 3.4 | The lead foot steps slightly wider (6.5° at the hip), so the trunk leans about 3° further toward it at the bottom. The left arm drops inside the knee to the instep and lifts back out the same way. A [later pass](#the-lunge-starts-with-both-palms-down) plants the left palm at the start and end. |
 
 In the lunge the trunk now rises before it turns, which lifts the elbow clear. The elbow still touches the instep, which is the 3.4 mm, and never passes around the outside of the lead knee. In the swing the hips, legs and free arm are unchanged. The bell travels up to 5 cm lower through the backswing and reaches the same height at the top.
 
 The [tests](../../scripts/audit/self-contact.test.mjs) scan all nine clips at every half frame. They also check that the lunge elbow stays inside the lead knee and reaches the instep, and that the lift-off starts with the back of the hand on the low back.
+
+### The lunge starts with both palms down
+
+![World's greatest stretch before and after: the left palm starts and ends on the floor](lunge-planted-start.jpg)
+
+After the arm repair the lunge still began and ended with the left arm bent and the hand held about 280 mm above the floor. It now starts in the lunge a learner expects: both palms on the floor under the shoulders, inside the lead foot. The palm lifts about 120 mm, the arm folds, and the elbow drops to the instep on the same path as before. On the way back the arm lowers in front of the shoulder on its earlier path, the hand opens, and the palm settles onto the floor.
+
+Phase labels, cues and timing are unchanged. Three keys were added inside existing phases: the lift at 0.35 s, the fold at 0.75 s and the arm in front of the shoulder at 5.65 s.
+
+| Check | Result |
+| --- | --- |
+| Left hand, lowest point at every half frame | Never more than 0.1 mm under the floor. 0 mm at 0 s and 6.4 s. |
+| Arm against the body, every half frame, with `--distal-trunk` | 3.7 mm, the upper arm passing under the lead thigh as it folds. The forearm on the instep still reads 3.4. |
+| Elbow inside the lead knee to 3.05 s | Still at least 40 mm inside. |
