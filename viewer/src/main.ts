@@ -900,7 +900,20 @@ async function init(): Promise<void> {
 
   // Give the lesson the library's space, then put the library back.
   let libraryWasOpen = false;
-  const learn = mountLearn(viewer, open => {
+  function captureLessonView() {
+    const guideTools = document.getElementById("guide-tools")!;
+    const hadGuides = !guideTools.hidden;
+    const hadAnatomy = !document.getElementById("anatomy-tools")!.hidden ||
+      document.querySelector<HTMLButtonElement>("#open-shoulder")!.disabled;
+    const restore = viewer.captureCameraRestore();
+    return () => {
+      // Close tools opened for the lesson, but respect an explicit close of an earlier close-up.
+      if (!hadAnatomy) anatomy.hide();
+      if (!hadGuides) guides.hide();
+      if (!hadGuides || !guideTools.hidden) restore();
+    };
+  }
+  const learn = mountLearn(viewer, { preview: guides.preview, capture: captureLessonView }, open => {
     if (open) libraryWasOpen = !workspaceEl.classList.contains("library-collapsed");
     if (!libraryWasOpen) return;
     workspaceEl.classList.toggle("library-collapsed", open);
@@ -1323,7 +1336,7 @@ async function init(): Promise<void> {
   async function selectMotion(entry: MotionEntry, { studioMode = isStudioMode, preserveCamera = false, moment, feature, onLoaded }: {
     studioMode?: boolean; preserveCamera?: boolean; moment?: SharedMoment; feature?: Feature; onLoaded?: () => void;
   } = {}): Promise<void> {
-    learn.close(!studioMode);
+    learn.close(studioMode ? "stay" : "switch");
     comparison.close();
     closeLibraryDrawer();
     const seq = ++selectMotionSeq;
@@ -1389,7 +1402,7 @@ async function init(): Promise<void> {
   }
 
   async function runStudioAction(action: (s: MotionStudio) => Promise<void>): Promise<void> {
-    learn.close();
+    learn.close("stay");
     closeLibraryDrawer();
     showLoadStatus();
     const seq = ++selectMotionSeq;
@@ -1517,8 +1530,6 @@ async function init(): Promise<void> {
     if (reviews && !isStudioMode && ev.key.toLowerCase() === "c" && !ev.repeat) {
       ev.preventDefault();
       toggleShortcutsPopover(false);
-      // Learn hides the comments beside the model. The drawer still opens over it on a narrow screen.
-      if (!narrow.matches) learn.close();
       reviews.begin();
       return;
     }
@@ -1560,7 +1571,7 @@ async function init(): Promise<void> {
     : import.meta.env.VITE_SHARED_REVIEWS === "1";
   const reviews = reviewsEnabled
     ? mountReviews(viewer, renderLibrary, selectMotion, () => {
-      learn.close();
+      learn.close("stay");
       openDrawer(detailsPanel);
     })
     : null;

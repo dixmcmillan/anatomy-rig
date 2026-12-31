@@ -906,6 +906,35 @@ body {
 .learn-body details { border-block: 1px solid var(--panel-border); }
 .learn-body details p { padding-bottom: 14px; }
 
+.learn-detail details + details { border-top: 0; }
+.learn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.learn-key { font-size: 1rem; }
+.learn-key span { display: block; }
+.learn-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #44edff;
+}
+.learn-key span + span::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #ffc45b;
+}
+@media (max-width: 44.99rem) {
+  .learn-panel:has(.learn-detail) #learn-heading { margin-top: 8px; }
+  .learn-body > .learn-detail { margin-top: 8px; }
+}
+#app:has(.learn-key:not([hidden])) .figure-tools,
+.stage-wrap:has(#anatomy-tools:not([hidden]), #open-shoulder:disabled) #learn-guide { display: none; }
+
 .learn-body summary {
   min-height: 48px;
   align-content: center;

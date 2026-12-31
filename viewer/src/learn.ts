@@ -1,13 +1,62 @@
 import { formatEquipment } from "./discovery";
 import type { CameraPreset, FrameState, MotionEntry, MovementViewer } from "./viewer";
 
-export type LearnStep = { label: string; cues: string[]; start: number; end: number; view?: CameraPreset };
+type Detail = { landmark: "inferior_angle_R" | "forearm_R"; notice: string; why: string };
+export type LearnStep = { label: string; cues: string[]; start: number; end: number; view?: CameraPreset; detail?: Detail };
+
+// Match the authored phase names. The manifest supplies the action cue and replay interval.
+const lessons = new Map<string, Record<string, Detail>>([
+  ["scapular-pull-up", {
+    Hang: {
+      landmark: "forearm_R",
+      notice: "The right arm makes a long line from the shoulder to the hand on the bar.",
+      why: "Remember that line. It stays long even when the body lifts.",
+    },
+    "Draw down": {
+      landmark: "inferior_angle_R",
+      notice: "The tip of the right shoulder blade slides down the back as the body rises a little.",
+      why: "That small lift is the whole pull here. In a full pull-up, the elbows then bend to lift the body higher.",
+    },
+    Hold: {
+      landmark: "inferior_angle_R",
+      notice: "The right shoulder blade stays lower on the back. Both arms are still long.",
+      why: "The pause makes it easier to see how the body rose without bending the elbows.",
+    },
+    Lower: {
+      landmark: "inferior_angle_R",
+      notice: "The right shoulder blade slides back up as the body settles into the hang.",
+      why: "The arms stay long both ways. In a full pull-up the elbows have to straighten on the way down.",
+    },
+  }],
+  ["pull-up", {
+    "Draw down": {
+      landmark: "inferior_angle_R",
+      notice: "The tip of the right shoulder blade moves down the back. The elbows hardly change yet.",
+      why: "Both pulls start with this small lift. The full pull-up continues into an elbow bend.",
+    },
+    Pull: {
+      landmark: "forearm_R",
+      notice: "The right hand stays on the bar. The elbow bends and moves down toward the ribs as the body rises.",
+      why: "The body rises much higher here. The straight-arm pull stops before this elbow bend.",
+    },
+    Hold: {
+      landmark: "forearm_R",
+      notice: "The right elbow stays bent beside the ribs, with the shoulder close to the bar.",
+      why: "Compare the two pauses. In the straight-arm pull the shoulders stay much farther from the bar.",
+    },
+    Lower: {
+      landmark: "forearm_R",
+      notice: "The right elbow opens as the body lowers away from the bar. The hand stays in place.",
+      why: "The full pull-up ends by returning to long arms. In the straight-arm pull they stay long throughout.",
+    },
+  }],
+]);
 
 /** Stop just inside the step, so its muscles and arrows stay on instead of the next step's. */
 const STOP_GAP = 0.001;
 
 /** Turn keyframes into steps. Neighbors with the same label become one step that keeps every cue. */
-export function learnSteps({ phases, duration_s, loop }: Pick<MotionEntry, "phases" | "duration_s" | "loop">): LearnStep[] {
+export function learnSteps({ id, phases, duration_s, loop }: Pick<MotionEntry, "id" | "phases" | "duration_s" | "loop">): LearnStep[] {
   const steps: LearnStep[] = [];
   phases.forEach(({ t, label, cue, best_view }, index) => {
     const end = phases[index + 1]?.t ?? duration_s;
@@ -23,7 +72,7 @@ export function learnSteps({ phases, duration_s, loop }: Pick<MotionEntry, "phas
       previous.view ??= best_view;
       return;
     }
-    steps.push({ label, cues: cue ? [cue] : [], start: t, end, view: best_view });
+    steps.push({ label, cues: cue ? [cue] : [], start: t, end, view: best_view, detail: lessons.get(id)?.[label] });
   });
   return steps;
 }
@@ -51,7 +100,11 @@ function list(items: Array<string | HTMLElement[]>) {
 }
 
 /** Step-by-step view: the goal, setup, one step at a time, then what to check. */
-export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => void) {
+export function mountLearn(
+  viewer: MovementViewer,
+  camera: { preview: (landmark: string) => (keepCamera?: boolean) => void; capture: () => () => void },
+  onToggle: (open: boolean) => void,
+) {
   const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const app = el("app");
   const opener = el<HTMLButtonElement>("btn-learn");
@@ -81,6 +134,8 @@ export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => 
   let viewPicked = false;
   let loadedView = viewer.getCameraView();
   let unsubscribe = () => {};
+  let original: { time: number; restoreView: () => void; loop: ReturnType<MovementViewer["getLoopRange"]>; picked: boolean } | null = null;
+  let hideGuide: ((keepCamera?: boolean) => void) | undefined;
 
   const firstPage = () => {
     const { goal, why, deeper } = motion!.teaching!;
@@ -92,6 +147,7 @@ export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => 
 
   // Leave a camera the learner has moved or picked alone until they press Reset view.
   function moveCamera(view: CameraPreset) {
+    if (original) return; // Only the optional close-up moves the camera in these lessons.
     const { preset, position, target } = viewer.getCameraView();
     // A shared link or a return from Studio also has no preset, but the learner has not moved it yet.
     const loaded = [...loadedView.position, ...loadedView.target];
@@ -186,7 +242,53 @@ export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => 
     if (!body.childElementCount) body.append(element("p", "You have seen every step."));
   }
 
+  function renderDetail({ landmark, notice, why }: Detail) {
+    const group = styled("div", "", "learn-detail");
+    function disclose(title: string, text: string) {
+      const details = document.createElement("details");
+      details.append(element("summary", title), element("p", text));
+      group.append(details);
+      details.ontoggle = () => {
+        if (!details.isConnected) return;
+        if (details.open) details.scrollIntoView({ block: "nearest" });
+        else if (details === observation) hideGuide?.();
+      };
+      return details;
+    }
+    const observation = disclose("What to notice", notice);
+    disclose("Why it matters", why);
+    const actions = styled("div", "", "learn-actions");
+    const label = landmark === "forearm_R" ? "Right elbow" : "Right blade tip";
+    const showLabel = "Show " + label.toLowerCase();
+    const guide = styled("button", showLabel, "btn");
+    guide.id = "learn-guide";
+    const repeat = styled("button", "Replay step", "btn");
+    guide.setAttribute("type", "button");
+    repeat.setAttribute("type", "button");
+    repeat.onclick = playStep;
+    const key = styled("p", "", "learn-key");
+    key.append(element("span", label + " relative to the chest"), element("span", "Right hand on the bar"));
+    key.hidden = true;
+    guide.onclick = () => {
+      if (hideGuide) return hideGuide();
+      const restore = camera.preview(landmark);
+      key.hidden = false;
+      guide.textContent = "Hide guide";
+      observation.scrollIntoView({ block: "nearest" });
+      hideGuide = keepCamera => {
+        restore(keepCamera);
+        key.hidden = true;
+        guide.textContent = showLabel;
+        hideGuide = undefined;
+      };
+    };
+    actions.append(guide, repeat);
+    observation.append(actions, key);
+    body.append(group);
+  }
+
   function show(target: number) {
+    hideGuide?.();
     page = target;
     const step = steps[page];
     const name = pageName(page);
@@ -198,6 +300,7 @@ export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => 
         ? [styled("span", count, "learn-count"), styled("span", ": ", "sr-only"), element("span", step.label)]
         : [count]));
       body.append(...step.cues.map(cue => styled("p", cue, "learn-lead")));
+      if (step.detail) renderDetail(step.detail);
     } else {
       heading.textContent = name;
       if (page === -2) renderGoal();
@@ -209,7 +312,7 @@ export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => 
     goalNote.lastElementChild!.textContent = goal ?? "";
     back.hidden = page === firstPage();
     replay.hidden = !step || step.end - step.start <= STOP_GAP;
-    next.textContent = page === steps.length ? "Done" : `Next: ${nextName()}`;
+    next.textContent = page === steps.length ? (original ? "Return to original view" : "Done") : `Next: ${nextName()}`;
     parts.querySelectorAll("button").forEach(button => {
       if (button.dataset.part === name) button.setAttribute("aria-current", "true");
       else button.removeAttribute("aria-current");
@@ -251,6 +354,16 @@ export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => 
     motion = current;
     steps = learnSteps(motion);
     wasPlaying = viewer.isPlaying();
+    if (lessons.has(motion.id)) {
+      original = {
+        time: viewer.getFrameState()!.time, restoreView: camera.capture(),
+        loop: viewer.getLoopRange(), picked: viewPicked,
+      };
+    }
+    for (const button of closers) {
+      button.textContent = original ? "Return" : "Close";
+      button.setAttribute("aria-label", original ? "Return to original view" : "Close Learn");
+    }
     viewer.setLoopRange(null);
     strip.replaceChildren(...steps.map(({ label }, index) => {
       const button = element("button", label ? `${index + 1}. ${label}` : `${index + 1}`) as HTMLButtonElement;
@@ -271,13 +384,23 @@ export function mountLearn(viewer: MovementViewer, onToggle: (open: boolean) => 
     unsubscribe = viewer.onFrame(onFrame);
   }
 
-  /** Playback stays paused unless `resume` hands it to the next movement. */
-  function close(resume = false) {
+  /** Comments and Studio take the visible pose. Return restores the start of a pull lesson. */
+  function close(action: "return" | "switch" | "stay" = "return") {
     if (!motion) return;
     unsubscribe();
+    hideGuide?.(action === "stay");
+    if (viewer.getCurrentMotion() === motion) {
+      viewer.pause();
+      if (original && action !== "stay") {
+        viewer.seek(original.time);
+        viewer.setLoopRange(original.loop);
+        original.restoreView();
+        viewPicked = original.picked;
+      }
+      if (wasPlaying && (action === "switch" || (action === "return" && original))) viewer.play();
+    }
+    original = null;
     motion = stopAt = null;
-    viewer.pause();
-    if (resume && wasPlaying) viewer.play();
     const focused = [panel, replay, ...closers].some(node => node.contains(document.activeElement));
     panel.hidden = replay.hidden = true;
     skipLink.hash = "btn-play";

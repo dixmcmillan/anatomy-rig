@@ -2658,6 +2658,19 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     };
   }
 
+  /** Restore a temporary view at the saved playhead, including a moving cutaway target. */
+  public captureCameraRestore(): () => void {
+    const view = this.getCameraView();
+    const motion = this.currentMotion;
+    const cutaway = this.cutaway;
+    const following = !!this.cutawayTarget;
+    return () => {
+      if (this.currentMotion !== motion || this.cutaway !== cutaway) return;
+      this.restoreCameraView(view, true);
+      if (following && cutaway) this.cutawayTarget = cutaway.center.clone();
+    };
+  }
+
   /** Refit a named view to the current viewport, or restore a manually framed shot. */
   public restoreCameraView(view: ReturnType<MovementViewer["getCameraView"]>, extendZoom = false): void {
     if (view.preset) {
@@ -3760,8 +3773,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
 
     this.controls.update();
-    // A fitted wrist-to-anchor view can be centred above standing height.
-    const overhead = this.guides || this.currentMotion?.tags?.includes("wrist-cuff");
+    // Keep high-bar views above standing height even after orbiting or reopening a link.
+    const overhead = this.guides || this.currentMotion?.tags?.includes("wrist-cuff") ||
+      this.currentMotion?.equipment?.includes("pullup_bar");
     const clampedTargetY = THREE.MathUtils.clamp(this.controls.target.y, 0.05, overhead ? 2.5 : 1.75);
     if (clampedTargetY !== this.controls.target.y) {
       this.camera.position.y += clampedTargetY - this.controls.target.y;
