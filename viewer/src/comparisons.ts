@@ -157,7 +157,8 @@ for (const [first, second] of [[tap, turn], [turn, tap]]) {
     cue: "Where does the rear knee go? In the reach it stays high and nearly straight. In the lunge it bends and drops near the floor. Step length, trunk lean and hip height differ too.",
     profile: {
       lines: [["thigh_R", "shin_R"], ["shin_R", "hindfoot_R"]],
-      focus: ["thigh_R", "shin_R", "hindfoot_R", "toe_1_02_R"],
+      // Keep the trunk in view so the rear leg reads against the whole pose.
+      focus: ["spine_thoracic_upper", "pelvis", "thigh_R", "shin_R", "hindfoot_R", "toe_1_02_R"],
     },
   });
 }
