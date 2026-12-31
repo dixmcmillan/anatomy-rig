@@ -21,7 +21,7 @@ async function clip(id) {
       yield t;
     }
   }
-  return { groups: skin.groups, points, scene, frames };
+  return { groups: skin.groups, vertices: skin.vertices, mesh, points, scene, frames };
 }
 
 // Signed vertex-to-triangle distance for the contact patch, in millimetres.
@@ -83,8 +83,8 @@ test("the bridge stacks the forefeet without losing the forearm and knee support
   }
 });
 
-test("the side-lying sciatic glide rests the head on the grounded right forearm", async () => {
-  const { groups, points, frames } = await clip("side-lying-sciatic-knee-glide");
+for (const id of ["side-lying-sciatic-knee-glide", "side-lying-clamshell"]) test(id + " rests the head on the grounded right forearm", async () => {
+  const { groups, points, frames } = await clip(id);
   const { head, arm_R, elbow_R, hand_R } = groups;
   // The elbow bucket includes distal upper arm. Require the forearm itself
   // to reach the underside of the head and the floor.
@@ -106,6 +106,47 @@ test("the side-lying sciatic glide rests the head on the grounded right forearm"
       assert.ok(Math.abs(part.low) < 0.003, `${part.name} support at ${t} s`);
   }
 });
+
+// The hip spans two regions, so test against the whole body except that arm.
+for (const [id, sides, start, end] of [
+  ["kickstand-hip-hinge", ["L", "R"], 0, 3.8],
+  ["seated-shin-grab-stretch", ["L"], 1.2, 2.6],
+]) {
+  test(id + " rests the hand on the hip without sinking in", async () => {
+    const { vertices, mesh, frames } = await clip(id);
+    const index = mesh.geometry.index.array;
+    const hands = sides.map(side => {
+      const arm = new RegExp("^(arm|elbow|hand)_" + side);
+      const body = [];
+      for (let i = 0; i < index.length; i += 3) {
+        const face = [0, 1, 2].map(j => vertices[index[i + j]]);
+        if (!face.some(v => arm.test(v.group.name))) body.push(face.map(v => v.p));
+      }
+      const skin = vertices.filter(v => v.group.name === "hand_" + side);
+      return {
+        side, body, all: skin.map(v => v.p),
+        palm: skin.filter(v => /^(hand|palm_pinky)_/.test(v.bone)).map(v => v.p),
+        fingers: skin.filter(v => /^(index|middle|ring|pinky)_/.test(v.bone)).map(v => v.p),
+      };
+    });
+    const near = new Box3(), face = new Box3();
+    let frame = 0;
+    for (const t of frames()) {
+      if (frame++ % 4) continue;
+      for (const { side, body, all, palm, fingers } of hands) {
+        near.setFromPoints(all).expandByScalar(0.03);
+        const target = { box: near, faces: body.filter(points => face.setFromPoints(points).intersectsBox(near)) };
+        // Resting skin overlaps by a few millimetres. A sunk hand buries hundreds of vertices.
+        const hand = new Box3().setFromPoints(all);
+        const buried = insideCount({ points: all, box: hand }, { box: near, faces: body });
+        assert.ok(buried < 40, `${buried} vertices of the ${side} hand buried at ${t} s`);
+        if (t < start || t > end) continue;
+        assert.ok(gap(palm, target) < 2.5, `${side} palm off the hip at ${t} s`);
+        assert.ok(gap(fingers, target) < 2.5, `${side} fingers off the hip at ${t} s`);
+      }
+    }
+  });
+}
 
 test("the supine sciatic glide keeps the left heel down while the right knee moves", async () => {
   const { groups, points, frames } = await clip("supine-sciatic-knee-glide");

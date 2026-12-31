@@ -13,7 +13,7 @@
   "prone-press-up": ["fuller", "female", "soft_torso"],
   "glute-bridge": ["fuller", "female", "soft_torso"],
   "supine-pelvic-tilt": ["fuller", "female", "soft_torso"],
-  "side-lying-clamshell": ["fuller"],
+  "side-lying-clamshell": ["fuller", "female", "soft_torso"],
   "dead-bug": ["fuller", "female", "soft_torso"],
   "bird-dog": ["fuller", "female", "soft_torso"],
   "cat-cow": ["fuller", "female", "soft_torso"],
