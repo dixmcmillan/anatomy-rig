@@ -9,7 +9,7 @@ import { RigSolver } from "../dist-lib/index.js";
 const vite = await createServer({
   configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
 });
-const { comparisonFor, trunkVariation } = await vite.ssrLoadModule("/src/comparisons.ts");
+const { alternateFor, comparisonFor, trunkVariation } = await vite.ssrLoadModule("/src/comparisons.ts");
 const { kneeLimit, kneeLimitedHinge, readHinge, solveReach, stopFraction, TAP_M } = await vite.ssrLoadModule("/src/knee-limit.ts");
 const { stopSooner } = await vite.ssrLoadModule("/src/travel-limits.ts");
 await vite.close();
@@ -79,13 +79,15 @@ for (const id of ["shoulder-car", "staggered-stance-arm-raise"]) {
 }
 
 test("lower-body pairs match the actual pause boundaries and return in either direction", () => {
-  for (const [first, second, start, end] of [
+  for (const [first, second, start, end, find = comparisonFor] of [
     ["straight-knee-heel-drop-off-a-step", "bent-knee-heel-drop-off-a-step", "Pause", "Rise"],
     ["hip-led-squat", "bodyweight-squat", "Pause", "Stand"],
     ["banded-ankle-dorsiflexion-mobilization", "elevated-foot-banded-ankle-rock", "Pause", "Rock back"],
+    ["forward-step-up", "lateral-step-up", "Step up", "Lower"],
+    ["wall-reach-hip-hinge", "bodyweight-squat", "Tap", "Stand", alternateFor],
   ]) {
     const a = motion(first), b = motion(second);
-    const forward = comparisonFor(first), reverse = comparisonFor(second);
+    const forward = find(first), reverse = find(second);
     assert.equal(forward.clip, second);
     assert.equal(reverse.clip, first);
     const at = (doc, label) => doc.keyframes.find(k => k.label === label).t;
@@ -100,10 +102,57 @@ test("lower-body pairs match the actual pause boundaries and return in either di
       const mapped = forward.timeAt(t);
       assert.ok(mapped > previous);
       assert.ok(Math.abs(reverse.timeAt(mapped) - t) < 1e-9);
-      if (first !== "hip-led-squat") assert.ok(Math.abs(mapped - t) < 1e-9);
+      if (a.duration_s === b.duration_s) assert.ok(Math.abs(mapped - t) < 1e-9);
       previous = mapped;
     }
   }
+});
+
+test("a second example leaves the default one in place", () => {
+  assert.ok(comparisonFor("wall-reach-hip-hinge").explore);
+  assert.equal(comparisonFor("bodyweight-squat").clip, "hip-led-squat");
+  assert.equal(alternateFor("hip-led-squat"), undefined);
+});
+
+test("the matched moments show the pelvis path and the free foot starting in different places", {
+  skip: !existsSync(base) && "run make build to generate the base figure",
+}, async () => {
+  const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync(base)).buffer, "");
+  const solver = new RigSolver(read("schemas/rig-schema.json"), scene);
+  const point = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+  // Travel of the pelvis from standing, measured on a planted ankle.
+  function pelvis(id, t) {
+    const doc = motion(id), anchors = solver.captureAnchors(doc);
+    solver.applyMotionAt(doc, anchors, 0);
+    const start = point("pelvis"), ankle = point("hindfoot_R");
+    solver.applyMotionAt(doc, anchors, t);
+    assert.ok(point("hindfoot_R").distanceTo(ankle) < 0.003, id);
+    const now = point("pelvis");
+    return { back: start.z - now.z, down: start.y - now.y, behind: ankle.z - now.z };
+  }
+  const { moment, timeAt } = alternateFor("wall-reach-hip-hinge");
+  const hinge = pelvis("wall-reach-hip-hinge", moment), squat = pelvis("bodyweight-squat", timeAt(moment));
+  assert.ok(hinge.behind > 0.05 && squat.behind > hinge.behind + 0.03);
+  assert.ok(hinge.back > 3 * hinge.down, "the hinge travels mostly back");
+  assert.ok(squat.down > 1.5 * squat.back, "the squat travels mostly down");
+
+  // Distance of the right ankle from the near faces of the box.
+  function freeFoot(id, t) {
+    const doc = motion(id), [box] = doc.apparatus;
+    solver.applyMotionAt(doc, solver.captureAnchors(doc), t);
+    const foot = point("hindfoot_R");
+    return {
+      outside: box.position_m[0] - box.size_m[0] / 2 - foot.x,
+      behind: -box.position_m[1] - box.size_m[1] / 2 - foot.z,
+    };
+  }
+  const steps = comparisonFor("forward-step-up");
+  assert.deepEqual(motion("forward-step-up").apparatus, motion("lateral-step-up").apparatus);
+  const forward = freeFoot("forward-step-up", steps.moment);
+  const lateral = freeFoot("lateral-step-up", steps.timeAt(steps.moment));
+  assert.ok(forward.behind > 0.2, "the forward step starts behind the box");
+  assert.ok(lateral.behind < -0.15 && lateral.outside > 0.1, "the lateral step starts beside the box");
+  assert.ok(Math.abs(forward.outside - lateral.outside) < 0.01);
 });
 
 test("hypothetical stops stay on the source excursion and retrace it around the hold", () => {

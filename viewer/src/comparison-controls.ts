@@ -1,5 +1,6 @@
-import { comparisonFor, trunkVariation, type Comparison } from "./comparisons";
+import { alternateFor, comparisonFor, comparisonKind, trunkVariation, type Comparison } from "./comparisons";
 import { kneeLimit, kneeLimitedHinge, readHinge, solveReach, stopFraction, TAP_M, type HingeReading } from "./knee-limit";
+import type { SharedMoment } from "./share";
 import type { MotionDocument } from "./solver";
 import { stopSooner } from "./travel-limits";
 import type { MovementViewer } from "./viewer";
@@ -17,6 +18,7 @@ function describe({ gapM, kneeDeg, kneeAheadM }: HingeReading) {
 
 export function mountComparisonControls(viewer: MovementViewer, warn: (message: string) => void, refreshProps: () => void) {
   const toggle = document.getElementById("btn-compare")!;
+  const otherButton = document.getElementById("btn-compare-other")!;
   const jump = document.querySelector<HTMLButtonElement>("#compare-jump")!;
   const lines = document.getElementById("compare-lines")!;
   const labels = document.getElementById("compare-labels")!;
@@ -30,6 +32,10 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
   const noteBox = document.getElementById("compare-notes")!;
   const notes = [...noteBox.children];
   let active: Comparison | undefined;
+  // A movement can offer one more example beside its default.
+  let main: Comparison | undefined;
+  let alternate: Comparison | undefined;
+  let showingAlternate = false;
   let request = 0;
   // The adjustable knee limit. B either stops there or looks for another way to the wall.
   let source: MotionDocument | undefined;
@@ -91,11 +97,25 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
       : [["pelvis", "spine_thoracic_upper"], ["upper_arm_R", "forearm_R"]]);
   }
 
+  function offer() {
+    toggle.hidden = !main;
+    toggle.textContent = main?.limit ? "What if?" : "Compare";
+    otherButton.hidden = !alternate;
+    otherButton.textContent = alternate ? `Compare with ${alternate.right.toLowerCase()}` : "";
+  }
+
+  function frame(focus?: string[]) {
+    const from = active?.profile?.from;
+    if (from || focus) viewer.frameComparison(from ?? "side_right", focus);
+    else viewer.setCameraPreset("side_right", true);
+  }
+
   function close() {
     if (!active) return;
     ++request;
-    toggle.textContent = active.limit ? "What if?" : "Compare";
+    offer();
     active = undefined;
+    showingAlternate = false;
     source = undefined;
     viewer.clearComparison();
     refreshProps();
@@ -104,12 +124,13 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     toggle.removeAttribute("aria-label");
   }
 
-  async function open(keepView = false) {
+  async function open(pair = main, keepView = false) {
     const motion = viewer.getCurrentMotion();
-    const pair = motion && comparisonFor(motion.id);
-    if (!pair || viewer.isDraftMode()) return;
+    if (!motion || !pair || viewer.isDraftMode()) return;
     const seq = ++request;
     active = { ...pair };
+    showingAlternate = pair === alternate;
+    otherButton.hidden = true;
     stopCue = pair.cue;
     toggle.textContent = "Close";
     toggle.setAttribute("aria-label", "Close comparison");
@@ -131,7 +152,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
         if (seq === request && pair.explore) source = draft;
       }
       if (seq !== request) return;
-      if (pair.profile && !keepView) viewer.setCameraPreset("side_right", true);
+      if (pair.profile && !keepView) frame();
       refreshProps();
       right.textContent = pair.right;
       jump.textContent = pair.jump;
@@ -147,6 +168,10 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
   }
 
   toggle.onclick = () => active ? close() : void open();
+  otherButton.onclick = () => {
+    void open(alternate);
+    toggle.focus();
+  };
   lines.onclick = () => {
     lines.setAttribute("aria-pressed", String(lines.getAttribute("aria-pressed") !== "true"));
     updateLines();
@@ -158,8 +183,7 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     viewer.pause();
     viewer.seek(active.moment);
     if (active.profile) {
-      if (active.profile.focus) viewer.frameComparison("side_right", active.profile.focus);
-      else viewer.setCameraPreset("side_right", true);
+      frame(active.profile.focus);
       return;
     }
     viewer.frameComparison("side_right", [
@@ -171,16 +195,21 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
     get active() { return active; },
     /** The learner's What if? choice, for a shared link. */
     get option() { return source ? `${reaching ? "reach" : "stop"}-${limit}` : undefined; },
-    open, close,
-    loaded(id: string, compare = false, keepView = false, option = "") {
+    /** The second clip, when a shared link needs it to tell two examples apart. */
+    get pairWith() { return showingAlternate ? active?.clip : undefined; },
+    close,
+    open(feature: string) {
+      return open([main, alternate].find(pair => pair && comparisonKind(pair) === feature));
+    },
+    loaded(id: string, moment?: SharedMoment) {
       close();
-      const [, way, degrees] = /^(stop|reach)-(\d+)$/.exec(option) ?? [];
+      const [, way, degrees] = /^(stop|reach)-(\d+)$/.exec(moment?.whatIf ?? "") ?? [];
       reaching = way === "reach";
       limit = way ? Math.max(kneeLimit.min, Math.min(kneeLimit.max, Number(degrees))) : kneeLimit.initial;
-      const pair = comparisonFor(id);
-      toggle.hidden = !pair;
-      toggle.textContent = pair?.limit ? "What if?" : "Compare";
-      if (compare && !toggle.hidden) void open(keepView);
+      main = comparisonFor(id);
+      alternate = alternateFor(id);
+      offer();
+      if (moment?.compare) void open(alternate && moment.pairWith === alternate.clip ? alternate : main, !!moment.view);
     },
   };
 }

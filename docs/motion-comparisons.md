@@ -15,13 +15,17 @@ In **View**, open **Shoulder CAR**, choose **Compare** below the figure, then **
 | Wall Slide with Lift-Off | See lift-off, 4 s | The same pair with the lift-off setting the pace |
 | Straight or bent knee heel drop off a step | See low point, 4.5 s | Knee position over the step with both ankles at the same height |
 | Hip-led squat or bodyweight squat | See bottom, 2.6 or 1.85 s | Shin and trunk angle at two different depths |
+| Forward or lateral step up | See start, 0 s | Where the free foot begins relative to the box |
+| Wall-reach hip hinge (**Compare with squat**) or bodyweight squat (**Compare with wall hinge**) | See hips, 2.5 or 1.85 s | Where the pelvis travels relative to the heels |
 | Banded ankle dorsiflexion mobilization or elevated-foot banded ankle rock | See band, 2.75 s | Direction from the ankle strap toward the pole |
 
-Drag or zoom either figure to move both cameras. **Lines** connects the same landmarks on each figure. For reaches, it shows the trunk and right upper arm. For wall slides, it joins the right elbow and wrist. The lines remain visible through the surface. Choose **Right Side** to return from a close-up. For the banded ankle pair this fits the working legs, steps and anchors. Use **3/4 View** for the full setup from behind. Return to **Right Side** to compare slopes.
+Drag or zoom either figure to move both cameras. **Lines** connects the same landmarks on each figure. For reaches, it shows the trunk and right upper arm. For wall slides, it joins the right elbow and wrist. The lines remain visible through the surface. Choose **Right Side** to return from a close-up. For the banded ankle pair this fits the working legs, steps and anchors. Use **3/4 View** for the full setup from behind. Return to **Right Side** to compare slopes. The step-ups open from the front right and above so the box edges stay in view. **See start** returns to that angle.
+
+Two movements offer a second example. The wall hinge keeps **What if?** and the bodyweight squat keeps **Compare** with the hip-led squat. Each has another button that names its second partner. Close one example to choose the other.
 
 **A** is the selected movement. Play, speed, phase loops and the scrubber follow its timeline. The captions show each clip’s current phase when comparing two library movements. Try looping **Pause** on Forearm Wall Slide. Its one-second pause spans the other clip’s 3.5 seconds of lifting away, holding and returning. Both slides take 2.5 seconds up and 2.5 seconds down. The palm and forearm slides both take six seconds and retain their own timing through the top.
 
-**Copy link** reopens the comparison paused at the current time and camera. **Close** keeps the playhead and returns to a single figure. Close the comparison before using Motion guides, Shoulder anatomy or Learn. Switching exercises or entering Studio ends the comparison.
+**Copy link** reopens the same comparison paused at the current time and camera. For a second example it adds `with` and the other movement's ID. **Close** keeps the playhead and returns to a single figure. Close the comparison before using Motion guides, Shoulder anatomy or Learn. Switching exercises or entering Studio ends the comparison.
 
 ## How to interpret the figures
 
@@ -36,6 +40,8 @@ Open either motion first. The [comparison study](research/comparison-candidates.
 - **Heel drops.** The lines connect each right hip, knee and ankle. Check the near heel in each pane with Lines off. The step and descent times match. Both knee positions are legitimate choices. Hip bend, pelvis position and trunk lean change too.
 - **Squats.** The hip-led squat keeps the shins nearer vertical. That matters if vertical shins are the goal. The deeper squat also changes the arm reach and hip opening. The clips cannot isolate a single cause. Arrival, departure and finish match at 2.6, 3.5 and 6 seconds in the hip-led clip and 1.85, 2.3 and 4 in the bodyweight clip. Time between events scales separately.
 - **Ankle rocks.** A shared profile keeps both poles visible. The floor strap runs nearly level. The other drops toward its pole. The step, tie height, rear support and forward lean differ. The arrows illustrate direction only. Orbit to check depth and use See band to return to profile.
+- **Wall hinge and squat.** The line joins the pelvis and the right ankle. Both figures send the pelvis behind the heels. By the pause it has moved 158 mm back and 40 mm down in the hinge, and 187 mm back and 399 mm down in the squat. Watch the second half of the descent, where the squat adds most of its depth. The tap and the bottom match at 2.5 and 1.85 seconds, the release at 3.5 and 2.3, and the finish at 6 and 4. Stance width, knee bend, arm position and the wall behind the hinge also differ, so the path cannot be put down to any one of them.
+- **Step-ups.** The line joins the two ankles. Both left feet stand on the same 125 mm box. The right ankle starts 235 mm behind the box in the forward step and beside its middle in the lateral step. The times match throughout, with a turn at 2 seconds and no pause. The right knee also lifts higher in the forward step. In that clip the right toes start about 4 mm above the floor, so use the view for position and not for floor contact.
 
 **Props** merges matching items across the two panes. An item exclusive to one side carries its pane letter, such as **Box (B)**. The API lists these items through `getProps()` while comparing. Hidden supports still constrain the motion.
 
@@ -62,4 +68,4 @@ viewer.frameComparison("side_right", ["spine_thoracic_mid", "forearm_R", "middle
 viewer.clearComparison();
 ```
 
-`compareWith` accepts a manifest clip ID or a `MotionDocument` evaluated by the live solver. The optional function maps a time in A to seconds in B. By default it uses the same time. The second figure uses a separate WebGL context driven by the first viewer’s frame loop. Read `state.comparison` in an `onFrame` callback for B’s time and phase. The standalone example definitions live in [comparisons.ts](../viewer/src/comparisons.ts). The illustrated reaches use the source JSON included in the standalone viewer build.
+`compareWith` accepts a manifest clip ID or a `MotionDocument` evaluated by the live solver. The optional function maps a time in A to seconds in B. By default it uses the same time. The second figure uses a separate WebGL context driven by the first viewer’s frame loop. Read `state.comparison` in an `onFrame` callback for B’s time and phase. `frameComparison` also accepts a viewing direction such as `[-1.45, 0.85, 1.24]` in place of a preset, and fits both whole movements when the landmarks are left out. The standalone example definitions live in [comparisons.ts](../viewer/src/comparisons.ts). The illustrated reaches use the source JSON included in the standalone viewer build.

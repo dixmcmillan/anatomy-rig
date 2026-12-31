@@ -3712,13 +3712,17 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.comparison.lines = [left, right];
   }
 
-  /** Fit the current pose around the specified landmarks, keeping both figures at one scale. */
-  public frameComparison(preset: CameraPreset, bones: string[]): void {
+  /**
+   * Fit the current pose around the specified landmarks, keeping both figures at one scale.
+   * Without landmarks, fit both whole movements. Look from a preset or from a direction.
+   */
+  public frameComparison(from: CameraPreset | [number, number, number], bones?: string[]): void {
     const other = this.syncComparisonPose();
     if (!other) return;
-    const points: number[] = [];
+    const view = typeof from === "string" ? CAMERA_PRESETS[from] : { pos: from, target: [0, 0, 0] as [number, number, number] };
+    const points: number[] = bones ? [] : [...this.getFramingPoints("three_quarter")];
     for (const root of [this.currentRoot, other.currentRoot]) {
-      for (const name of bones) {
+      for (const name of bones ?? []) {
         const p = root?.getObjectByName(name)?.getWorldPosition(new THREE.Vector3());
         if (!p) continue;
         for (const x of [-0.1, 0.1]) for (const y of [-0.1, 0.1]) for (const z of [-0.1, 0.1]) {
@@ -3727,7 +3731,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       }
     }
     if (!points.length) return;
-    const { position, target } = fitPreset(CAMERA_PRESETS[preset], this.camera, new Float32Array(points), this.controls.minDistance);
+    const { position, target } = fitPreset(view, this.camera, new Float32Array(points), this.controls.minDistance);
     this.restoreCameraView({ preset: null, position: position.toArray(), target: target.toArray() }, true);
   }
 
