@@ -305,7 +305,7 @@ export function mountLearn(
       } catch {
         if (details.dataset.side !== side) return;
         clear();
-        message.textContent = "Couldn’t load the close-up. Try again or follow the text below.";
+        message.textContent = "Couldn’t load the close-up. You can still read and replay this step. Reload the page to try again.";
       }
     }
 
