@@ -135,7 +135,7 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 | Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | --- | ---: | ---: | --- |
-| 4 | `worlds-greatest-stretch` | L upper arm | L thigh | 35.28 | 2.88 | The upper arm follows the elbow down inside the lead thigh. Not fixed: the upper arm and inner thigh genuinely press together here, so a fix has to move the trunk or lead leg, or accept shallow contact, not reroute the arm. |
+| 4 | `worlds-greatest-stretch` | L upper arm | L thigh | 35.28 | 2.88 | **Fixed**, see [below](#arms-clear-of-the-trunk). The upper arm follows the elbow down inside the lead thigh. |
 
 #### Opposite arms meeting
 
@@ -155,14 +155,14 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 | Rank | Clip | Source | Target | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | --- | ---: | ---: | --- |
-| 6 | `suspension-single-arm-lat-pull` | L forearm | trunk | 32.10 | 1.52 | The free arm folds against the ribs as the working arm pulls. |
-| 7 | `one-arm-kettlebell-swing` | R forearm | trunk | 29.61 | 1.8 | The loaded arm comes tight to the trunk at the backswing. |
-| 10 | `banded-horizontal-abduction-rails` | R forearm | trunk | 25.43 | 5.5 | The free elbow draws inward as the other hand tensions the band. |
-| 11 | `split-stance-lateral-band-row` | R forearm | trunk | 25.43 | 0 | The free elbow rests against the waist at the start of the row. |
-| 12 | `standing-banded-shoulder-distraction` | R forearm | trunk | 25.43 | 5.5 | The same bent free arm meets the waist during the band setup. |
-| 15 | `bench-braced-side-bend` | L forearm | trunk | 23.39 | 1.52 | Bench support keeps the forearm in the path of the bending trunk. |
-| 16 | `inferior-shoulder-self-mobilization` | R forearm | trunk | 21.74 | 3 | The guiding arm draws the band down close to the side. |
-| 18 | `behind-back-shoulder-ir-lift-off` | R forearm | trunk | 19.36 | 5 | The forearm meets the back as the hand returns. |
+| 6 | `suspension-single-arm-lat-pull` | L forearm | trunk | 32.10 | 1.52 | **Fixed**, see [below](#arms-clear-of-the-trunk). The free arm folds against the ribs as the working arm pulls. |
+| 7 | `one-arm-kettlebell-swing` | R forearm | trunk | 29.61 | 1.8 | **Fixed**, see [below](#arms-clear-of-the-trunk). The loaded arm comes tight to the trunk at the backswing. |
+| 10 | `banded-horizontal-abduction-rails` | R forearm | trunk | 25.43 | 5.5 | **Fixed**, see [below](#arms-clear-of-the-trunk). The free elbow draws inward as the other hand tensions the band. |
+| 11 | `split-stance-lateral-band-row` | R forearm | trunk | 25.43 | 0 | **Fixed**, see [below](#arms-clear-of-the-trunk). The free elbow rests against the waist at the start of the row. |
+| 12 | `standing-banded-shoulder-distraction` | R forearm | trunk | 25.43 | 5.5 | **Fixed**, see [below](#arms-clear-of-the-trunk). The same bent free arm meets the waist during the band setup. |
+| 15 | `bench-braced-side-bend` | L forearm | trunk | 23.39 | 1.52 | **Fixed**, see [below](#arms-clear-of-the-trunk). Bench support keeps the forearm in the path of the bending trunk. |
+| 16 | `inferior-shoulder-self-mobilization` | R forearm | trunk | 21.74 | 3 | **Fixed**, see [below](#arms-clear-of-the-trunk). The guiding arm draws the band down close to the side. |
+| 18 | `behind-back-shoulder-ir-lift-off` | R forearm | trunk | 19.36 | 5 | **Fixed**, see [below](#arms-clear-of-the-trunk). The forearm meets the back as the hand returns. |
 
 ### Sensitivity to the armpit exclusion
 
@@ -172,7 +172,7 @@ Treat these as lower-confidence measurements. The twist region starts near mid-a
 
 | Rank | Clip | Upper arm | Depth (mm) | Time (s) | Likely cause |
 | ---: | --- | --- | ---: | ---: | --- |
-| 1 | `bench-braced-side-bend` | L | 53.92 | 1.52 | Bench support brings the upper arm into the bending trunk. |
+| 1 | `bench-braced-side-bend` | L | 53.92 | 1.52 | **Fixed**, see [below](#arms-clear-of-the-trunk). Bench support brings the upper arm into the bending trunk. |
 | 2 | `pilates-side-kick-front-and-back` | L | 49.33 | 0 | The top arm reaches across the ribs to brace on the floor. |
 | 3 | `shoulder-car` | R | 47.85 | 2.7 | The arm crosses the chest during the circle. |
 | 4 | `side-lying-shoulder-clock` | L | 44.82 | 6.3 | The reaching arm sweeps across the ribs. |
@@ -182,17 +182,17 @@ Treat these as lower-confidence measurements. The twist region starts near mid-a
 | 8 | `side-lying-lateral-leg-raise` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
 | 9 | `side-lying-hip-ir-isometric` | L | 43.95 | 0 | The top arm reaches forward over the chest. |
 | 10 | `side-lying-adduction-extension` | L | 43.95 | 1.76 | The top arm reaches forward over the chest. |
-| 11 | `one-arm-kettlebell-swing` | R | 42.85 | 1.8 | The loaded arm returns close to the trunk. |
+| 11 | `one-arm-kettlebell-swing` | R | 42.85 | 1.8 | **Fixed**, see [below](#arms-clear-of-the-trunk). The loaded arm returns close to the trunk. |
 | 12 | `pilates-single-straight-leg-stretch` | L | 42.69 | 0 | The arms reach inward to cradle the raised calf. |
 | 13 | `side-lying-hip-internal-rotation` | L | 41.31 | 0 | The top arm reaches forward over the chest. |
 | 14 | `side-lying-sciatic-knee-glide` | L | 40.15 | 0 | The top arm reaches forward over the chest. |
 | 15 | `side-lying-clamshell` | L | 40.15 | 0 | The top arm reaches forward over the chest. |
 | 16 | `single-leg-cross-body-reach` | L | 34.42 | 2 | The reaching arm crosses the body. |
 | 17 | `brush-knee` | R | 33.89 | 7.56 | The sweeping arm passes close to the turning trunk. |
-| 18 | `suspension-single-arm-lat-pull` | L | 33.66 | 1.52 | The free upper arm presses inward during the pull. |
+| 18 | `suspension-single-arm-lat-pull` | L | 33.66 | 1.52 | **Fixed**, see [below](#arms-clear-of-the-trunk). The free upper arm presses inward during the pull. |
 | 19 | `bench-thoracic-rotation-pails-rails` | L | 32.71 | 4.41 | The trunk rotates against the braced arm. |
 | 20 | `quadruped-knee-to-elbow` | R | 32.47 | 2 | The elbow folds inward during the tuck. |
-| 21 | `inferior-shoulder-self-mobilization` | R | 31.85 | 3 | The band draw brings the elbow against the side. |
+| 21 | `inferior-shoulder-self-mobilization` | R | 31.85 | 3 | **Fixed**, see [below](#arms-clear-of-the-trunk). The band draw brings the elbow against the side. |
 | 22 | `wrist-deviation-lift-offs` | L | 29.12 | 6.65 | The stop hand reaches across to the moving wrist. |
 | 23 | `supported-hinge-rotation-reach` | L | 28.96 | 1.71 | The trunk turns under the reaching arm. |
 | 24 | `boxing-jab` | R | 26.64 | 0.738 | The rear arm stays tucked during the jab. |
@@ -229,3 +229,25 @@ Six clips from the survey, repaired after it was taken. Its figures stay as meas
 In the seated lift-off both elbows stay about 16 cm above the shoulders, level with the hands. The original pose had them there too: the hands rest on top of a tall dowel, and no arm angles tried in the search brought the elbows lower. A lower elbow probably needs a shorter dowel. In both tibial rotations the elbow sits about 12 cm below the shoulder.
 
 The [tests](../../scripts/audit/self-contact.test.mjs) run the scanner on all six clips at every half frame and check that the palm and fingers stay on the shin in both tibial rotations.
+
+## Arms clear of the trunk
+
+Nine clips from the survey where a bent arm pressed into the trunk, or the upper arm into the lead leg. Depth is the scanner's largest reading at **every half frame** of the baked clip, with `--distal-trunk` so the upper arm below the armpit counts too. Phases, cues and timing are unchanged.
+
+[![The pose after the fix in each of the nine movements](arms-off-trunk.jpg)](arms-off-trunk.jpg)
+
+| Movement | Before (mm) | After (mm) | Change |
+| --- | --- | ---: | --- |
+| [Suspension lat pull](arms-off-trunk-suspension.jpg) | Left forearm 32.1 and upper arm 33.7 into the ribs. | 0 | The free arm hangs beside the ribs, 18° less adducted. The elbow stays bent with the hand in front of the waist. |
+| [One-arm swing](arms-off-trunk-swing.jpg) | Right forearm 29.6 and upper arm 42.9 into the trunk. | 4.9 | The loaded shoulder reaches forward and the arm turns in through the backswing. The elbow bends about 3° more. |
+| [Horizontal abduction](arms-off-trunk-abduction.jpg) | Right forearm 25.4. | 0 | The free elbow rests beside the waist, 15° less adducted. |
+| [Lateral band row](arms-off-trunk-row.jpg) | Right forearm 25.4. | 0 | As above. |
+| [Banded distraction](arms-off-trunk-distraction.jpg) | Right forearm 25.4. | 0 | As above. |
+| [Bench side bend](arms-off-trunk-bench.jpg) | Left forearm 23.4 and upper arm 53.9. | 4.5 | The chest stays higher over straighter arms, with both shoulder blades wide. The left hand sits 4 cm further out. |
+| [Shoulder self-mobilization](arms-off-trunk-self-mobilization.jpg) | Right forearm 21.7 and upper arm 31.9. | 0 | The right shoulder reaches forward and the elbow sits in front of the ribs. The hand keeps its path on the band, 1 cm further from the chest. |
+| [Lift-off](arms-off-trunk-lift-off.jpg) | Right forearm 19.4 into the back. | 2.7 | The elbow opens by 15°, so the hand starts on the low back instead of the middle of the back. |
+| [Lunge](arms-off-trunk-lunge.jpg) | Left upper arm 39.2 and forearm 37.1 into the lead leg. | 3.4 | The lead foot steps slightly wider (6.5° at the hip), so the trunk leans about 3° further toward it at the bottom. The left arm starts just in front of the knee, drops inside it to the instep and lifts back out the same way. |
+
+In the lunge the trunk now rises before it turns, which lifts the elbow clear. The elbow still touches the instep, which is the 3.4 mm, and never passes around the outside of the lead knee. In the swing the hips, legs and free arm are unchanged. The bell travels up to 5 cm lower through the backswing and reaches the same height at the top.
+
+The [tests](../../scripts/audit/self-contact.test.mjs) scan all nine clips at every half frame. They also check that the lunge elbow stays inside the lead knee and reaches the instep, and that the lift-off starts with the back of the hand on the low back.

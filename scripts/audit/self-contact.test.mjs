@@ -243,6 +243,46 @@ for (const id of [
   assert.ok(mm < 5, `${source} ${mm} mm inside ${target} at ${t} s`);
 });
 
+// These arms rest or swing beside the trunk, so include the upper arm below
+// the armpit as well.
+for (const id of [
+  "suspension-single-arm-lat-pull",
+  "one-arm-kettlebell-swing",
+  "banded-horizontal-abduction-rails",
+  "split-stance-lateral-band-row",
+  "standing-banded-shoulder-distraction",
+  "bench-braced-side-bend",
+  "inferior-shoulder-self-mobilization",
+  "behind-back-shoulder-ir-lift-off",
+  "worlds-greatest-stretch",
+]) test(id + " keeps both arms out of the trunk and legs", async () => {
+  const entry = entries.find(m => m.id === id);
+  const { source, target, mm, t } = await scan(entry, { distalTrunk: true, times: timeline(entry).map(([t]) => t) });
+  assert.ok(mm < 5, `${source} ${mm} mm inside ${target} at ${t} s`);
+});
+
+test("the lunge drops and lifts the elbow inside the lead leg, touching the instep", async () => {
+  const { groups, points, scene, frames } = await clip("worlds-greatest-stretch");
+  const joint = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
+  const tip = points(/^(forearm|upper_arm_twist)_L$/);
+  for (const t of frames()) {
+    // The left side is +X. The elbow must not swing around the outside of the knee.
+    if (t <= 3.05)
+      assert.ok(joint("shin_L").x - joint("forearm_L").x > 0.04, `elbow outside the lead leg at ${t} s`);
+    if (t >= 1.4 && t <= 2.4) assert.ok(gap(tip, groups.foot_L) < 2, `elbow off the instep at ${t} s`);
+  }
+});
+
+test("the lift-off starts with the back of the hand on the low back", async () => {
+  const { groups, points, frames } = await clip("behind-back-shoulder-ir-lift-off");
+  const hand = points(/^(hand|palm.*)_R$/);
+  for (const t of frames()) {
+    const d = gap(hand, groups.trunk);
+    if (t === 0 || t === 5) assert.ok(d < 2, `hand off the back at ${t} s`);
+    if (t >= 1.5 && t <= 3) assert.equal(d, Infinity, `hand still on the back at ${t} s`);
+  }
+});
+
 for (const side of ["internal", "external"]) {
   const id = `tibial-${side}-rotation-pails-rails`;
   test(id + " keeps the guiding palm and fingers on the turning shin", async () => {
