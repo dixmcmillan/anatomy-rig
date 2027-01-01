@@ -159,6 +159,69 @@ Sizes are in mm. **Pick first** has the same meaning as in the [second pass](#fi
 - **`partial-nordic-hamstring-curl` (136).** The bar holds the heels down, which is what allows the lean.
 - **`wall-sit-hinge-fly` (104).** The seat moves from 4 to just over 15 from the wall, a hair past the touch limit.
 
+## The 80 clips the balance scan cannot judge
+
+**Six of the 80 have a visible fault, one is unclear and 73 are fine.** In these clips an item carries an unknown share of the weight, or the scan finds no still pose on the floor. Each one was judged by eye instead. No motion changed.
+
+| Why the scan skips it | Clips | Confirmed | Unclear | Intended or harmless |
+| --- | ---: | ---: | ---: | ---: |
+| A band tied to a pole | 42 | 1 | 0 | 41 |
+| A roller, ball, platform, dome or tilted board | 17 | 4 | 0 | 13 |
+| Straps, landmine, sled or cane | 16 | 1 | 1 | 14 |
+| Nothing on the floor while still | 4 | 0 | 0 | 4 |
+| Never still for long enough | 1 | 0 | 0 | 1 |
+| **Total** | **80** | **6** | **1** | **73** |
+
+Each clip was rendered at the setup, the end and its hardest pose, where the centre of mass is furthest outside the floor support. If it never leaves the support, the hardest pose is the one furthest from the middle. Where that pose missed the main action, the middle of the movement was rendered too (57 clips). The question was whether a person could hold the pose with the help the item can give.
+
+[The list](library-coverage-leads.csv) has a `by eye` row for each clip. Its size is the peak distance outside the floor and flat supports alone, ignoring the item. It is blank when only the item carries the body. 23 clips are over 40 mm on that measure, and most are fine because the item holds the rest.
+
+### Fix batches for the 80
+
+Sizes are in mm. **Pick first** has the same meaning as in the [second pass](#fix-batches). `prone-ball-hip-car` is in two batches.
+
+| Batch | Clips and sizes | What shows | Likely fix |
+| --- | --- | --- | --- |
+| U1. Squat behind the heels, **pick first** | `stability-ball-hover-squat` (63 off balance, over 40 from about 0.8 to 2.8 s) | The hips sit back over the ball without touching it, 45 clear. The trunk stays fairly upright and the hands stay close to the body, so nothing stops a fall backwards. | Lean the trunk and reach the arms forward until the weight is over the feet, then move the ball to suit |
+| U2. Crunch off the dome, **pick first** | `balance-dome-myotatic-crunch` (back 30 up, pelvis 43 to 47 up) | The back leaves the dome by about 0.6 s and returns near 4.6 s. Between them only the feet touch anything. The pelvis never rests on the dome. | Seat the low back and pelvis on the dome and curl the ribs from there |
+| U3. One knee and a ball, **pick first** | `prone-ball-hip-car` (120 off balance, hands 16 up) | The right leg circles out to the side while the left knee and the ball carry everything. Both hands hang just above the floor. | Rest both palms on the floor |
+| U4. Feet hang in kneeling | `kneeling-suspension-triceps-extension` (feet 44 up), `quadruped-overhead-band-row` (42), `prone-ball-hip-car` (left foot 42), `prone-ball-shoulder-car` (41) | Only the fronts of the knees touch and the shins slope up, for the whole clip | Lay the shins and feet down, as in [I3](#fix-batches-for-these-clips). The trunk can keep its shape, so no pick is needed. |
+
+An [earlier review](prone-ball-shoulder.md#supports-reviewed-for-221) saw the hands in U3 and left them, because the text asks only for chest support. It did not measure balance, which is why this is raised again.
+
+**U1**
+
+![A squat in front of a ball with the centre of mass behind the heels](second-pass/8-hover-squat-behind-the-heels.jpg)
+
+**U2**
+
+![A crunch with a gap between the back and the dome](second-pass/9-crunch-off-the-dome.jpg)
+
+**U3**
+
+![Chest on a ball with one knee down and both hands in the air](second-pass/10-one-knee-and-a-ball.jpg)
+
+**U4**
+
+![Four kneeling clips with the feet above the floor](second-pass/11-feet-hang-in-kneeling.jpg)
+
+Blue outlines everything touching the floor or an item. The red line drops from the estimated centre of mass.
+
+### What stays unclear in the 80
+
+- **`suspension-leg-swing` (73 beside the standing foot).** The pelvis stays midway between the feet, as in P2, but each hand holds a strap. Uneven pull on the straps could hold this. The maintainer should say whether the straps are meant to carry that much or only steady the body. If they only steady it, this joins P2.
+
+### Large readings that are fine
+
+- **Straps:** in five leans and three squats the straps hold 77 to 329 of offset, which is the exercise.
+- **`spanish-squat` (258):** the strap behind the shins allows the sit back.
+- **Platforms, roller and sloped bench (90 to 899):** the body lies between the item and the floor.
+- **`gluteal-foam-roll` (74, or 36 with the roller):** skin does not squash, so the buttock touches one small patch. A real one would cover more of the roller.
+- **`low-pogo-hops` (94):** this shows only at take-off and landing. The weight is over the feet once the heels come down.
+- **`cane-assisted-walking` (57) and `forward-sled-drag` (56):** the body passes inside the standing foot in mid step.
+
+**Limits.** These are still renders of the Original figure. Nothing was judged in playback, and how hard a band or strap pulls is not modelled. The clips were built at [03cc3a4](https://github.com/dixmcmillan/anatomy-rig/commit/03cc3a4), and none of the 80 has changed since. [views.json](second-pass/views.json) holds the time and camera of every tile above.
+
 ## Top findings
 
 Ranked by how wrong the movement looks, then by size. Left and right are the figure's. All sizes are in mm.
