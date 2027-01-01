@@ -1040,3 +1040,9 @@ Two groups have no warning:
 - **Loop ends that repeat the last action.** The five lunges listed [above](#remaining-work-by-family) still need the same decision about a paused end.
 
 The other families have no timing warnings and no open late findings.
+
+### Verification at 641
+
+- **Poses.** A script compared all 7,247 keys in the 641 clips with `c1ca322`. Only 14 cues in these 11 clips differ. Every key time, joint angle, label and highlight matches. All 11 clips were also exported with Blender before and after, and the files match byte for byte.
+- **Playback.** Headless Chromium checked the label and cue against the source in `posterior-hip-capsule-stretch-lateral-pull`, `squat-lateral-hip-distraction` and `supine-knee-to-chest-inferior-pull`, where text changed in two phases. It covered a full loop at 1x, both paused ends, every key and midpoint forward and in reverse, single-frame steps across each change, and all five phase loops across their boundaries. The other eight have a one-line change in the same pause and were not played.
+- **Limits.** Rendering used software WebGL at reduced resolution and ran slower than real time. It confirms which text shows and when. It cannot say whether a person can read it in time.
