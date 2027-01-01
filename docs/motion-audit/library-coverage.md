@@ -146,7 +146,7 @@ Smaller confirmed faults:
 - `suitcase-step-and-balance`: the free foot skims 169 to 184 mm along the floor while the body hangs 143 mm off the standing foot. **Fixed**, see [before and after](suitcase-step/README.md).
 - `single-hip-step-bridge`: the sandbag floats 23 mm off the hip at 1.15 s.
 - `bench-prayer-stretch`: both elbows lift 16 mm off the bench at 1.17 s. [Since fixed](resting-contacts.md).
-- `banded-glute-bridge`: the shoulders slide 55 mm along the floor as the hips rise. `wall-bridge` and two other bridges measure 21 to 46 mm but were not rendered.
+- `banded-glute-bridge`: the shoulders slide 55 mm along the floor as the hips rise. `wall-bridge` and two other bridges measure 21 to 46 mm but were not rendered. [Since fixed](bridge-top-position.md) in all four.
 - `bear-sit-hip-abduction-pails-rails`, `frog-hip-ir-pails-rails` and `bulgarian-split-squat`: a pinned heel, shin or rear foot is 10 to 12 mm up. [Since fixed](resting-contacts.md).
 
 ## Sudden starts and stops
