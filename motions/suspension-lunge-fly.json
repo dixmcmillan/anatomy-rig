@@ -436,8 +436,8 @@
     },
     {
       "t": 4.6,
-      "label": "Close",
-      "cue": "Rise and bring the handles together.",
+      "label": "Open",
+      "cue": "Lower into the lunge. Open both arms.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 4,

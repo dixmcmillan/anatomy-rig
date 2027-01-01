@@ -657,7 +657,7 @@
     {
       "t": 1.5,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -696,7 +696,7 @@
     {
       "t": 1.541666667,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 34,
@@ -735,7 +735,7 @@
     {
       "t": 1.583333333,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 33,
@@ -774,7 +774,7 @@
     {
       "t": 1.625,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 32,
@@ -813,7 +813,7 @@
     {
       "t": 1.666666667,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 30,
@@ -852,7 +852,7 @@
     {
       "t": 1.708333333,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 27,
@@ -891,7 +891,7 @@
     {
       "t": 1.75,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 23,
@@ -930,7 +930,7 @@
     {
       "t": 1.791666667,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -969,7 +969,7 @@
     {
       "t": 1.833333333,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 13,
@@ -1008,7 +1008,7 @@
     {
       "t": 1.875,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1052,7 +1052,7 @@
     {
       "t": 1.916666667,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1099,7 +1099,7 @@
     {
       "t": 1.958333333,
       "label": "Push off",
-      "cue": "Swing forward.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1146,7 +1146,7 @@
     {
       "t": 2,
       "label": "Flight",
-      "cue": "Float.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1186,7 +1186,7 @@
     {
       "t": 2.041666667,
       "label": "Flight",
-      "cue": "Float.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1226,7 +1226,7 @@
     {
       "t": 2.083333333,
       "label": "Flight",
-      "cue": "Float.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1266,7 +1266,7 @@
     {
       "t": 2.125,
       "label": "Flight",
-      "cue": "Float.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1306,7 +1306,7 @@
     {
       "t": 2.166666667,
       "label": "Flight",
-      "cue": "Float.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1346,7 +1346,7 @@
     {
       "t": 2.208333333,
       "label": "Flight",
-      "cue": "Float.",
+      "cue": "Swing arms, jump.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1386,7 +1386,7 @@
     {
       "t": 2.25,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1418,7 +1418,7 @@
     {
       "t": 2.291666667,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1450,7 +1450,7 @@
     {
       "t": 2.333333333,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "floor_pins": [],
       "pelvis_offset_m": [
@@ -1482,7 +1482,7 @@
     {
       "t": 2.375,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -1511,7 +1511,7 @@
     {
       "t": 2.416666667,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 14,
@@ -1535,7 +1535,7 @@
     {
       "t": 2.458333333,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 18,
@@ -1559,7 +1559,7 @@
     {
       "t": 2.5,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 21,
@@ -1583,7 +1583,7 @@
     {
       "t": 2.541666667,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 24,
@@ -1607,7 +1607,7 @@
     {
       "t": 2.583333333,
       "label": "Land",
-      "cue": "Soften.",
+      "cue": "Knees bent, heels down, arms forward.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 26,

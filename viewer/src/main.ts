@@ -951,8 +951,8 @@ async function init(): Promise<void> {
   let renderedPhases: RenderedPhaseSpan[] = [];
   const previousPhase = document.getElementById("previous-phase") as HTMLButtonElement;
   const nextPhase = document.getElementById("next-phase") as HTMLButtonElement;
-  previousPhase.onclick = () => renderedPhases[findPhaseIndexAt(scrubber.valueAsNumber) - 1]?.btn.click();
-  nextPhase.onclick = () => renderedPhases[findPhaseIndexAt(scrubber.valueAsNumber) + 1]?.btn.click();
+  previousPhase.onclick = () => renderedPhases[findPhaseIndexAt(viewer.getFrameState()?.time ?? 0) - 1]?.btn.click();
+  nextPhase.onclick = () => renderedPhases[findPhaseIndexAt(viewer.getFrameState()?.time ?? 0) + 1]?.btn.click();
 
   // Scroll only the strip. Moving the entire page would hide the model on phones.
   function revealPhase() {

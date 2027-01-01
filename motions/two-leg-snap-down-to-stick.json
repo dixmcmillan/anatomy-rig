@@ -204,7 +204,7 @@
     {
       "t": 1,
       "label": "Snap down",
-      "cue": "Hips back.",
+      "cue": "Hips back, knees bent, heels down.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -257,7 +257,7 @@
     {
       "t": 1.125,
       "label": "Snap down",
-      "cue": "Hips back.",
+      "cue": "Hips back, knees bent, heels down.",
       "easing": "ease_in",
       "pelvis_offset_m": [
         0.0,
@@ -310,7 +310,7 @@
     {
       "t": 1.166667,
       "label": "Snap down",
-      "cue": "Hips back.",
+      "cue": "Hips back, knees bent, heels down.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -363,7 +363,7 @@
     {
       "t": 1.25,
       "label": "Snap down",
-      "cue": "Hips back.",
+      "cue": "Hips back, knees bent, heels down.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0,
@@ -414,7 +414,7 @@
     {
       "t": 1.375,
       "label": "Stick",
-      "cue": "Keep both knees bent and heels down.",
+      "cue": "Hips back, knees bent, heels down.",
       "easing": "ease_out",
       "pelvis_offset_m": [
         0.0,

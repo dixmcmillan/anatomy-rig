@@ -59,8 +59,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Shift left",
-      "cue": "Balance.",
+      "label": "Pass right",
+      "cue": "Shift left. Swing past left ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -105,7 +105,7 @@
     {
       "t": 0.375,
       "label": "Pass right",
-      "cue": "Swing past the left ankle.",
+      "cue": "Shift left. Swing past left ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -150,7 +150,7 @@
     {
       "t": 0.625,
       "label": "Pass right",
-      "cue": "Swing past the left ankle.",
+      "cue": "Shift left. Swing past left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -195,7 +195,7 @@
     {
       "t": 0.875,
       "label": "Pass right",
-      "cue": "Swing past the left ankle.",
+      "cue": "Shift left. Swing past left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -240,7 +240,7 @@
     {
       "t": 1.25,
       "label": "Pass right",
-      "cue": "Swing past the left ankle.",
+      "cue": "Shift left. Swing past left ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -639,7 +639,7 @@
     {
       "t": 4.125,
       "label": "Left heel",
-      "cue": "Land ahead.",
+      "cue": "Land, shift forward.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -684,7 +684,7 @@
     {
       "t": 4.375,
       "label": "Left heel",
-      "cue": "Land ahead.",
+      "cue": "Land, shift forward.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -728,8 +728,8 @@
     },
     {
       "t": 4.625,
-      "label": "Transfer left",
-      "cue": "Shift.",
+      "label": "Left heel",
+      "cue": "Land, shift forward.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -773,8 +773,8 @@
     },
     {
       "t": 5,
-      "label": "Shift right",
-      "cue": "Balance.",
+      "label": "Left foot back",
+      "cue": "Shift right. Pass the right ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -819,7 +819,7 @@
     {
       "t": 5.375,
       "label": "Left foot back",
-      "cue": "Pass the right ankle.",
+      "cue": "Shift right. Pass the right ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -864,7 +864,7 @@
     {
       "t": 5.625,
       "label": "Left foot back",
-      "cue": "Pass the right ankle.",
+      "cue": "Shift right. Pass the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -909,7 +909,7 @@
     {
       "t": 5.875,
       "label": "Left foot back",
-      "cue": "Pass the right ankle.",
+      "cue": "Shift right. Pass the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -954,7 +954,7 @@
     {
       "t": 6.25,
       "label": "Left foot back",
-      "cue": "Pass the right ankle.",
+      "cue": "Shift right. Pass the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -996,7 +996,7 @@
     {
       "t": 6.625,
       "label": "Left foot back",
-      "cue": "Pass the right ankle.",
+      "cue": "Shift right. Pass the right ankle.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -1041,7 +1041,7 @@
     {
       "t": 6.875,
       "label": "Left toes",
-      "cue": "Land.",
+      "cue": "Land, then shift back.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -1085,8 +1085,8 @@
     },
     {
       "t": 7.125,
-      "label": "Load left",
-      "cue": "Shift back.",
+      "label": "Left toes",
+      "cue": "Land, then shift back.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -1130,8 +1130,8 @@
     },
     {
       "t": 7.5,
-      "label": "Load left",
-      "cue": "Shift back.",
+      "label": "Left toes",
+      "cue": "Land, then shift back.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -1176,7 +1176,7 @@
     {
       "t": 7.875,
       "label": "Right foot back",
-      "cue": "Pass the left ankle.",
+      "cue": "Pass the left ankle. Land and stand steady.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -1221,7 +1221,7 @@
     {
       "t": 8.125,
       "label": "Right foot back",
-      "cue": "Pass the left ankle.",
+      "cue": "Pass the left ankle. Land and stand steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1266,7 +1266,7 @@
     {
       "t": 8.375,
       "label": "Right foot back",
-      "cue": "Pass the left ankle.",
+      "cue": "Pass the left ankle. Land and stand steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1311,7 +1311,7 @@
     {
       "t": 8.75,
       "label": "Right foot back",
-      "cue": "Pass the left ankle.",
+      "cue": "Pass the left ankle. Land and stand steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1353,7 +1353,7 @@
     {
       "t": 9.125,
       "label": "Right foot back",
-      "cue": "Pass the left ankle.",
+      "cue": "Pass the left ankle. Land and stand steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1397,8 +1397,8 @@
     },
     {
       "t": 9.375,
-      "label": "Right toes",
-      "cue": "Land.",
+      "label": "Right foot back",
+      "cue": "Pass the left ankle. Land and stand steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -1442,8 +1442,8 @@
     },
     {
       "t": 9.625,
-      "label": "Center",
-      "cue": "Steady.",
+      "label": "Right foot back",
+      "cue": "Pass the left ankle. Land and stand steady.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -1491,8 +1491,8 @@
     },
     {
       "t": 10,
-      "label": "Shift left",
-      "cue": "Balance.",
+      "label": "Pass right",
+      "cue": "Shift left. Swing past left ankle.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",

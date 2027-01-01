@@ -112,8 +112,8 @@
     },
     {
       "t": 0.36,
-      "label": "Lift left heel",
-      "cue": "Shift left.",
+      "label": "Pivot right",
+      "cue": "Left heel up.",
       "heading_deg": 0,
       "pelvis_offset_m": [
         0.0,
@@ -175,8 +175,8 @@
     },
     {
       "t": 0.56,
-      "label": "Lift left heel",
-      "cue": "Shift left.",
+      "label": "Pivot right",
+      "cue": "Left heel up.",
       "heading_deg": 0,
       "pelvis_offset_m": [
         0.036,
@@ -240,7 +240,7 @@
     {
       "t": 0.68,
       "label": "Pivot right",
-      "cue": "Sweep around.",
+      "cue": "Left heel up.",
       "heading_deg": 0,
       "pelvis_offset_m": [
         0.068,
@@ -304,7 +304,7 @@
     {
       "t": 0.8,
       "label": "Pivot right",
-      "cue": "Sweep around.",
+      "cue": "Left heel up.",
       "heading_deg": -5,
       "pelvis_offset_m": [
         0.0998,
@@ -368,7 +368,7 @@
     {
       "t": 0.88,
       "label": "Pivot right",
-      "cue": "Sweep around.",
+      "cue": "Left heel up.",
       "heading_deg": -12,
       "pelvis_offset_m": [
         0.12247,
@@ -432,7 +432,7 @@
     {
       "t": 0.96,
       "label": "Pivot right",
-      "cue": "Sweep around.",
+      "cue": "Left heel up.",
       "heading_deg": -21,
       "pelvis_offset_m": [
         0.14833,
@@ -496,7 +496,7 @@
     {
       "t": 1.04,
       "label": "Pivot right",
-      "cue": "Sweep around.",
+      "cue": "Left heel up.",
       "heading_deg": -30,
       "pelvis_offset_m": [
         0.16988,
@@ -560,7 +560,7 @@
     {
       "t": 1.12,
       "label": "Pivot right",
-      "cue": "Sweep around.",
+      "cue": "Left heel up.",
       "heading_deg": -38,
       "pelvis_offset_m": [
         0.19259,
@@ -623,8 +623,8 @@
     },
     {
       "t": 1.24,
-      "label": "Lower left heel",
-      "cue": "Settle.",
+      "label": "Guard",
+      "cue": "Left heel down, left foot forward.",
       "heading_deg": -45,
       "pelvis_offset_m": [
         0.21994,
@@ -687,8 +687,8 @@
     },
     {
       "t": 1.36,
-      "label": "Lower left heel",
-      "cue": "Settle.",
+      "label": "Guard",
+      "cue": "Left heel down, left foot forward.",
       "heading_deg": -45,
       "pelvis_offset_m": [
         0.23691,
@@ -752,7 +752,7 @@
     {
       "t": 1.56,
       "label": "Guard",
-      "cue": "Keep the left foot forward.",
+      "cue": "Left heel down, left foot forward.",
       "heading_deg": -45,
       "pelvis_offset_m": [
         0.24963,
@@ -815,7 +815,7 @@
     {
       "t": 2,
       "label": "Guard",
-      "cue": "Keep the left foot forward.",
+      "cue": "Left heel down, left foot forward.",
       "heading_deg": -45,
       "pelvis_offset_m": [
         0.24963,

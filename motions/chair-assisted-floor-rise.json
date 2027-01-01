@@ -88,8 +88,8 @@
         0.235,
         0
       ],
-      "label": "Half kneel",
-      "cue": "Lean forward.",
+      "label": "Press on chair",
+      "cue": "Lean forward, press down.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -158,7 +158,7 @@
         0
       ],
       "label": "Press on chair",
-      "cue": "Push.",
+      "cue": "Lean forward, press down.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -519,8 +519,8 @@
         0.235,
         0
       ],
-      "label": "Lift right hand",
-      "cue": "Release.",
+      "label": "Step in",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -593,8 +593,8 @@
         0.235,
         0
       ],
-      "label": "Lift right hand",
-      "cue": "Release.",
+      "label": "Step in",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -653,8 +653,8 @@
         0.235,
         0
       ],
-      "label": "Lift right hand",
-      "cue": "Release.",
+      "label": "Step in",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -714,7 +714,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward.",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -774,7 +774,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward.",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -833,7 +833,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward.",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -892,7 +892,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward.",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -951,7 +951,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward.",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",
@@ -1010,7 +1010,7 @@
         0
       ],
       "label": "Step in",
-      "cue": "Bring the right foot forward.",
+      "cue": "Release the chair. Bring right foot forward.",
       "active_muscles": {
         "primary": [
           "quadriceps_L",

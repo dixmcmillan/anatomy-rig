@@ -673,7 +673,7 @@
     {
       "t": 4.29,
       "label": "Return",
-      "cue": "Turn back onto both hands.",
+      "cue": "Turn back onto both hands. Hover.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 74.084,
@@ -723,7 +723,7 @@
     {
       "t": 4.54,
       "label": "Return",
-      "cue": "Turn back onto both hands.",
+      "cue": "Turn back onto both hands. Hover.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 78.019,
@@ -773,7 +773,7 @@
     {
       "t": 4.79,
       "label": "Return",
-      "cue": "Turn back onto both hands.",
+      "cue": "Turn back onto both hands. Hover.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 81.331,
@@ -824,7 +824,7 @@
     {
       "t": 5.08,
       "label": "Return",
-      "cue": "Turn back onto both hands.",
+      "cue": "Turn back onto both hands. Hover.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 83.773,
@@ -874,8 +874,8 @@
     },
     {
       "t": 5.58,
-      "label": "Bear",
-      "cue": "Hover.",
+      "label": "Return",
+      "cue": "Turn back onto both hands. Hover.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 86.469,

@@ -84,8 +84,8 @@
         "elbow_flexion_R": 19,
         "hand_grip_R": 16
       },
-      "label": "Shift right",
-      "cue": "Balance.",
+      "label": "Walk out",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -139,7 +139,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -195,7 +195,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -247,7 +247,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -299,7 +299,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -351,7 +351,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -403,7 +403,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -455,7 +455,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -511,7 +511,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -567,7 +567,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -619,7 +619,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -669,7 +669,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -721,7 +721,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -773,7 +773,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -825,7 +825,7 @@
         "hand_grip_R": 16
       },
       "label": "Walk out",
-      "cue": "Lead with the left foot.",
+      "cue": "Shift right. Lead with left foot.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",

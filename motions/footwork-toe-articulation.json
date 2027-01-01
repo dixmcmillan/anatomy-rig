@@ -64,7 +64,7 @@
     {
       "t": 2.1,
       "label": "Switch toes",
-      "cue": "Lift the smaller toes.",
+      "cue": "Lift the smaller toes, then relax.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -100,7 +100,7 @@
     {
       "t": 3.2,
       "label": "Settle toes",
-      "cue": "Relax.",
+      "cue": "Lift the smaller toes, then relax.",
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
@@ -284,7 +284,7 @@
     {
       "t": 4.92,
       "label": "Lift forefeet",
-      "cue": "Balance.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -304,7 +304,7 @@
     {
       "t": 5.02,
       "label": "Lift forefeet",
-      "cue": "Balance.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -330,7 +330,7 @@
     {
       "t": 5.12,
       "label": "Lift forefeet",
-      "cue": "Balance.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -356,7 +356,7 @@
     {
       "t": 5.25,
       "label": "Lift forefeet",
-      "cue": "Balance.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -382,7 +382,7 @@
     {
       "t": 5.4,
       "label": "Lower forefeet",
-      "cue": "Return to flat feet.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -408,7 +408,7 @@
     {
       "t": 5.6,
       "label": "Lower forefeet",
-      "cue": "Return to flat feet.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -434,7 +434,7 @@
     {
       "t": 5.76,
       "label": "Lower forefeet",
-      "cue": "Return to flat feet.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -460,7 +460,7 @@
     {
       "t": 5.92,
       "label": "Lower forefeet",
-      "cue": "Return to flat feet.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -486,7 +486,7 @@
     {
       "t": 6.08,
       "label": "Lower forefeet",
-      "cue": "Return to flat feet.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,
@@ -512,7 +512,7 @@
     {
       "t": 6.24,
       "label": "Lower forefeet",
-      "cue": "Return to flat feet.",
+      "cue": "Lift both forefeet, then lower.",
       "easing": "linear",
       "dofs": {
         "hip_abduction_L": 5,

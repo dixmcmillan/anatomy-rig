@@ -464,8 +464,8 @@
     },
     {
       "t": 4.2,
-      "label": "Stand",
-      "cue": "Press through the whole left foot.",
+      "label": "Hinge",
+      "cue": "Hips back. Keep the front shin upright.",
       "best_view": "side_left",
       "easing": "ease_out",
       "dofs": {

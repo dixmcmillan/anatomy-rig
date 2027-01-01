@@ -186,7 +186,7 @@
     {
       "t": 4.8,
       "label": "Lift left leg",
-      "cue": "Raise knee and foot together.",
+      "cue": "Raise knee and foot. Ease down.",
       "easing": "smooth",
       "floor_pins": ["sit_bones", "shin_L", "shin_R", "hand_L", "hand_R"],
       "dofs": {
@@ -228,7 +228,7 @@
     {
       "t": 6.2,
       "label": "Lower left shin",
-      "cue": "Gently.",
+      "cue": "Raise knee and foot. Ease down.",
       "easing": "smooth",
       "floor_pins": ["sit_bones", "shin_R", "hand_L", "hand_R"],
       "dofs": {

@@ -75,6 +75,19 @@ async function lessonPage(t) {
   return { page, url: server.resolvedUrls.local[0] };
 }
 
+test("phase arrows step through key times that fall between scrubber steps", needsPlayback, async t => {
+  const { page, url } = await lessonPage(t);
+  await page.addInitScript(() => { WebGL2RenderingContext.prototype.drawElements = () => {}; });
+  await page.goto(url + "?motion=backward-crab-walk&t=0");
+  const active = page.locator('#phase-markers button[aria-current="step"]');
+  const buttons = page.locator("#phase-markers button");
+  await active.waitFor();
+  const last = await buttons.count() - 1;
+  const at = i => page.waitForFunction(i => document.querySelectorAll("#phase-markers button")[i].ariaCurrent === "step", i);
+  for (let i = 1; i <= last; i++) { await page.locator("#next-phase").click(); await at(i); }
+  for (let i = last - 1; i >= 0; i--) { await page.locator("#previous-phase").click(); await at(i); }
+});
+
 test("pull-up lessons restore the original loop on Escape and keep the visible pose for comments", needsPlayback, async t => {
   const { page, url } = await lessonPage(t);
   await page.addInitScript(() => {

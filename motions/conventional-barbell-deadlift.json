@@ -87,7 +87,7 @@
     {
       "t": 0.5,
       "label": "Lift off",
-      "cue": "Push down.",
+      "cue": "Push feet down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 60.662,
@@ -150,7 +150,7 @@
     {
       "t": 0.6,
       "label": "Lift off",
-      "cue": "Push down.",
+      "cue": "Push feet down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 60.447,
@@ -213,7 +213,7 @@
     {
       "t": 0.7,
       "label": "Lift off",
-      "cue": "Push down.",
+      "cue": "Push feet down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 59.822,
@@ -276,7 +276,7 @@
     {
       "t": 0.8,
       "label": "Lift off",
-      "cue": "Push down.",
+      "cue": "Push feet down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 58.842,
@@ -339,7 +339,7 @@
     {
       "t": 0.9,
       "label": "Lift off",
-      "cue": "Push down.",
+      "cue": "Push feet down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 57.603,
@@ -401,8 +401,8 @@
     },
     {
       "t": 1.0,
-      "label": "Clear the knees",
-      "cue": "Lift.",
+      "label": "Lift off",
+      "cue": "Push feet down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 56.238,
@@ -464,8 +464,8 @@
     },
     {
       "t": 1.1,
-      "label": "Clear the knees",
-      "cue": "Lift.",
+      "label": "Lift off",
+      "cue": "Push feet down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 55.056,
@@ -527,8 +527,8 @@
     },
     {
       "t": 1.2,
-      "label": "Clear the knees",
-      "cue": "Lift.",
+      "label": "Lift off",
+      "cue": "Push feet down.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": 53.619,

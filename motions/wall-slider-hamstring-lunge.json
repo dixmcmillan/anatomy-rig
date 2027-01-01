@@ -274,8 +274,8 @@
     },
     {
       "t": 5,
-      "label": "Rise",
-      "cue": "Press the left heel down. Slide in.",
+      "label": "Slide back",
+      "cue": "Brace both palms. Slide right foot back.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 11,

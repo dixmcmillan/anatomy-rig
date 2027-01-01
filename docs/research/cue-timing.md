@@ -1,6 +1,6 @@
 # Cue timing across the motion library
 
-> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work. The [638-motion addendum](#addendum-638-motions) has the last squat and step corrections. The [641-motion addendum](#addendum-641-motions) has the current status.
+> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work. The [638-motion addendum](#addendum-638-motions) has the last squat and step corrections. The [641-motion addendum](#addendum-641-motions) corrects the thigh cuff pauses. The [last addendum](#addendum-short-captions-and-lunge-ends) has the current status.
 
 **Correct 249 of the 620 motions, starting with squats, bridges and hinges.** In 175 the text is late whenever the body moves. In 74 it is late for part of the clip. 370 are fine and 1 is unclear. The highlights are late too in 87 of the 249.
 
@@ -975,7 +975,7 @@ The other families have no timing warnings and no open late findings. Contact an
 
 ## Addendum: 641 motions
 
-**Eleven thigh cuff clips now show pause cues that fit their one-second pause.** The library is down from 19 timing warnings in 18 clips to 8 in 7. This addendum covers `main` at [`c1ca322`](https://github.com/dixmcmillan/anatomy-rig/tree/c1ca322) for [#222](https://github.com/dixmcmillan/anatomy-rig/issues/222). It replaces the remaining work list above.
+**Eleven thigh cuff clips now show pause cues that fit their one-second pause.** The library is down from 19 timing warnings in 18 clips to 8 in 7. This addendum covers `main` at [`c1ca322`](https://github.com/dixmcmillan/anatomy-rig/tree/c1ca322) for [#222](https://github.com/dixmcmillan/anatomy-rig/issues/222). It replaces the remaining work list above. Its own list is updated below to match the [last addendum](#addendum-short-captions-and-lunge-ends).
 
 ### Status at 641
 
@@ -1028,21 +1028,168 @@ Five of them were also **late**. They said when to stop a movement that had alre
 | 4. Pushing and pulling | `pull-up`, `single-arm-dumbbell-row` | The [highlight choices](cue-timing-pushing-pulling.md) need a coach. Timing is fine. |
 | 10. Neck | `neutral-cervical-rotation-isometric` 0 to 1.5 | Intentional. Set up covers the hand reaching the face. |
 | 11. Spine mobility | `seated-shin-grab-stretch` 5.2 to 6.4 | Intentional. Sit tall covers the rise and the hand release. |
-| 15. Walking, gait and carries | `cane-assisted-walking` | Poses are changing on another branch. Read its many captions under half a second once those settle. |
 | 20. Band and self traction | The 11 clips above | Read the new wording. Four pauses now name an action where the old cue gave a limit: `elevated-foot-hip-flexion-posterior-pull`, `posterior-hip-capsule-stretch-lateral-pull`, `squat-lateral-hip-distraction`, `supine-knee-to-chest-inferior-pull`. |
 | 21. Pilates, yoga and ballet | `pilates-spine-stretch-forward` 4.75 to 6 | Intentional. Sit tall names the last of the rise. |
-| 23. Boxing and jumping | `boxing-lead-foot-pivot` 0.36 to 0.68 (Shift left.), `two-leg-snap-down-to-stick` 1 to 1.375 (Hips back.) | Only one word fits, and one word loses the direction. Choose between dropping the cue, putting the direction in the label and a slower demonstration. |
-| | `boxing-jab` 0.32 to 0.76 and 0.76 to 1.2 | Same choice. Poses are changing on another branch. |
+| 23. Boxing and jumping | `boxing-jab` 0.32 to 0.76 (Straight out.) and 0.76 to 1.2 (Straight back.) | Two words each in 0.44 s. One shared cue would describe the punch during the return. Choose between these cues and a slower demonstration. |
 
-Two groups have no warning:
+Two groups had no warning. Both are now [closed](#addendum-short-captions-and-lunge-ends):
 
-- **Very short cues.** 116 captions in 51 clips last under half a second, up from 107 in 49. The nine new ones are in `cane-assisted-walking` and `incline-barbell-bench-press`.
-- **Loop ends that repeat the last action.** The five lunges listed [above](#remaining-work-by-family) still need the same decision about a paused end.
+- **Very short cues.** Every one that names a movement now stays up long enough to read, apart from the jab. Cues for still positions stay short.
+- **Loop ends that repeat the last action.** The five lunges now end on their opening text.
 
 The other families have no timing warnings and no open late findings.
 
 ### Verification at 641
 
 - **Poses.** A script compared all 7,247 keys in the 641 clips with `c1ca322`. Only 14 cues in these 11 clips differ. Every key time, joint angle, label and highlight matches. All 11 clips were also exported with Blender before and after, and the files match byte for byte.
-- **Playback.** Headless Chromium checked the label and cue against the source in `posterior-hip-capsule-stretch-lateral-pull`, `squat-lateral-hip-distraction` and `supine-knee-to-chest-inferior-pull`, where text changed in two phases. It covered a full loop at 1x, both paused ends, every key and midpoint forward and in reverse, single-frame steps across each change, and all five phase loops across their boundaries. The other eight have a one-line change in the same pause and were not played.
+- **Playback.** Headless Chromium checked the label and cue against the source in `posterior-hip-capsule-stretch-lateral-pull`, `squat-lateral-hip-distraction` and `supine-knee-to-chest-inferior-pull`, where text changed in two phases. It covered a full loop at 1x, both paused ends, every key and midpoint forward and in reverse, single-frame steps across each change, and all five phase loops across their boundaries. The other eight have a one-line change in the same pause and were [played later](#playback-of-the-other-eight-thigh-cuff-clips).
 - **Limits.** Rendering used software WebGL at reduced resolution and ran slower than real time. It confirms which text shows and when. It cannot say whether a person can read it in time.
+
+## Addendum: short captions and lunge ends
+
+**The items left open at 641 motions are done, apart from the boxing jab and the wording a coach still needs to read.** This closes the playback gap from [#366](https://github.com/dixmcmillan/anatomy-rig/pull/366), the five lunge endings, the two one-word cues and the very short captions. Only labels and cues changed, in 31 clips. Every key time, joint angle and highlight is the same.
+
+| Measure (count / clips) | Before | After |
+| --- | ---: | ---: |
+| Cue on screen for under half a second | 127 / 52 | 52 / 32 |
+| Cue too long to read | 4 / 3 | 2 / 1 |
+| Intentional moving setup | 4 / 4 | 4 / 4 |
+| Final text skipped by a loop | 0 / 0 | 0 / 0 |
+| Moving hold | 0 / 0 | 0 / 0 |
+
+The count was 116 in 51 clips at the last review. Later pose work added the rest.
+
+### Playback of the other eight thigh cuff clips
+
+| Clip | Loop at 1x | Paused ends | Phase by phase | Forward and reverse scrub | Phase loops | Pause cue matches the figure | Export before and after |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `elevated-foot-hip-flexion-posterior-pull` | Pass, all 5 cues | Pass | 5 forward, 5 back | Pass | 5/5 | Yes, still from 3.5 to 4.5 s | Identical |
+| `elevated-foot-lateral-hip-distraction` | Pass, all 5 cues | Pass | 5 forward, 5 back | Pass | 5/5 | Yes, still from 3.5 to 4.5 s | Identical |
+| `half-kneeling-hip-flexor-anterior-pull` | Pass, all 5 cues | Pass | 5 forward, 5 back | Pass | 5/5 | Yes, still from 3.5 to 4.5 s | Identical |
+| `half-kneeling-lateral-hip-distraction` | Pass, all 5 cues | Pass | 5 forward, 5 back | Pass | 5/5 | Yes, still from 3.5 to 4.5 s | Identical |
+| `quadruped-internal-rotation-bias-lateral-hip-distraction` | Pass, all 5 cues | Pass | 5 forward, 5 back | Pass | 5/5 | Yes, still from 3.5 to 4.5 s | Identical |
+| `quadruped-rock-back-inferior-posterior-pull` | Pass, all 5 cues | Pass | 5 forward, 5 back | Pass | 5/5 | Yes, still from 3.5 to 4.5 s | Identical |
+| `quadruped-rock-back-lateral-hip-distraction` | Pass, all 5 cues | Pass | 5 forward, 5 back | Pass | 5/5 | Yes, still from 3.5 to 4.5 s | Identical |
+| `standing-hip-extension-anterior-pull` | Pass, all 5 cues | Pass | 5 forward, 5 back | Pass | 5/5 | Yes, still from 3.5 to 4.5 s | Identical |
+
+Each text change was also checked one frame either side.
+
+### Five lunges
+
+The final key kept the return text, so a paused end told a standing figure to stand up. It now repeats the opening text, like every other loop. The figure is back in its starting position there and that text names what it does next. A separate finish line would be lost, because a loop never plays its final key.
+
+| Clip | Seconds | Before | After |
+| --- | --- | --- | --- |
+| `split-squat` | 4.2 (end) | **Stand**: Press through the whole left foot. | **Hinge**: Hips back. Keep the front shin upright. |
+| `hip-hinge-reverse-lunge` | 4.2 (end) | **Stand**: Push through the left foot. Step in. | **Step back**: Tip forward. Reach the right leg back. |
+| `suspension-lunge-fly` | 4.6 (end) | **Close**: Rise and bring the handles together. | **Open**: Lower into the lunge. Open both arms. |
+| `wall-slider-hamstring-lunge` | 5 (end) | **Rise**: Press the left heel down. Slide in. | **Slide back**: Brace both palms. Slide right foot back. |
+| `braced-slider-lunge-head-turn` | 5 (end) | **Rise**: Start up looking left, then face forward. | **Slide back**: Slide right foot back. Bend left knee. |
+
+### Two one-word cues
+
+Only one word fitted each interval. Each cue now covers the movement beside it too.
+
+| Clip | Seconds | Before | After |
+| --- | --- | --- | --- |
+| `boxing-lead-foot-pivot` | 0.36 to 1.24 | **Lift left heel**: Shift left.<br>**Pivot right**: Sweep around. | **Pivot right**: Left heel up. |
+|  | 1.24 to 2 | **Lower left heel**: Settle.<br>**Guard**: Keep the left foot forward. | **Guard**: Left heel down, left foot forward. |
+| `two-leg-snap-down-to-stick` | 1 to 1.375 | **Snap down**: Hips back. | **Snap down**: Hips back, knees bent, heels down. |
+|  | 1.375 to 3.375 | **Stick**: Keep both knees bent and heels down. | **Stick**: Hips back, knees bent, heels down. |
+
+### Very short captions
+
+A longer cue cannot be read in a third of a second, and the timing stays. So each short movement now shares one cue with its neighbor. Most pairs also share a label and become one phase. Where tests look up the phase names, both labels stay and only the cue is shared.
+
+| Clip | Seconds | Before | After |
+| --- | --- | --- | --- |
+| `90-degree-step-turn` | 0 to 1.12 | **Shift right**: Balance.<br>**Open left**: Step out left. | **Open left**: Shift right, step left. |
+| `backward-crab-walk` | 0 to 1.167 | **Left hand + right foot**: Step back.<br>**Transfer**: Shift. | **Left hand + right foot**: Step back, then shift. |
+|  | 1.167 to 2.167 | **Right hand + left foot**: Step back.<br>**Transfer**: Shift. | **Right hand + left foot**: Step back, then shift. |
+|  | 2.167 to 3.167 | **Left hand + right foot**: Step back.<br>**Transfer**: Shift. | **Left hand + right foot**: Step back, then shift. |
+|  | 3.167 to 4.167 | **Right hand + left foot**: Step back.<br>**Transfer**: Shift. | **Right hand + left foot**: Step back, then shift. |
+| `barbell-bench-press` | 2.433 to 4.033 | **Press**: Drive up and back.<br>**Finish**: Straighten. | **Press**: Drive up and back. Straighten elbows. |
+| `bear-sit-through` | 4.29 to 6 | **Return**: Turn back onto both hands.<br>**Bear**: Hover. | **Return**: Turn back onto both hands. Hover. |
+| `boxing-step-and-drag` | 0.36 to 1.4 | **Step forward**: Left first.<br>**Right follows**: Skim. | **Step forward**: Left first, right follows. |
+| `cane-assisted-walking` | 0 to 0.88 | **Stand**: Upright.<br>**Shift to the right foot**: Shift. | **Shift to the right foot**: Stand tall, shift. |
+|  | 0.88 to 1.68 | **Lift cane and left foot**: Lift.<br>**Swing cane and left foot**: Together.<br>**Plant cane and left foot**: Plant. | **Cane and left foot**: Move them together. |
+|  | 1.68 to 2.48 | **Cane still, right foot steps**: Right steps.<br>**Unload the cane**: Unload. | **Right foot steps**: Keep cane still. |
+|  | 2.48 to 3.28 | **Lift cane and left foot**: Lift.<br>**Swing cane and left foot**: Together.<br>**Plant cane and left foot**: Plant. | **Cane and left foot**: Move them together. |
+|  | 3.28 to 4.08 | **Cane still, right foot steps**: Right steps.<br>**Unload the cane**: Unload. | **Right foot steps**: Keep cane still. |
+|  | 4.08 to 4.6 | **Lift cane and left foot**: Lift.<br>**Swing cane and left foot**: Together. | **Cane and left foot**: Move together. |
+| `chair-assisted-floor-rise` | 0 to 1 | **Half kneel**: Lean forward.<br>**Press on chair**: Push. | **Press on chair**: Lean forward, press down. |
+|  | 1.625 to 3.5 | **Lift right hand**: Release.<br>**Step in**: Bring the right foot forward. | **Step in**: Release the chair. Bring right foot forward. |
+| `conventional-barbell-deadlift` | 0.5 to 1.3 | **Lift off**: Push down.<br>**Clear the knees**: Lift. | **Lift off**: Push feet down. |
+| `footwork-toe-articulation` | 2.1 to 3.2 | **Switch toes**: Lift the smaller toes. | **Switch toes**: Lift the smaller toes, then relax. |
+|  | 3.2 to 3.65 | **Settle toes**: Relax. | **Settle toes**: Lift the smaller toes, then relax. |
+|  | 4.92 to 5.4 | **Lift forefeet**: Balance. | **Lift forefeet**: Lift both forefeet, then lower. |
+|  | 5.4 to 6.4 | **Lower forefeet**: Return to flat feet. | **Lower forefeet**: Lift both forefeet, then lower. |
+| `forward-bear-crawl` | 0 to 1.167 | **Left hand + right foot**: Step forward.<br>**Transfer**: Shift. | **Left hand + right foot**: Step forward, then shift. |
+|  | 1.167 to 2.167 | **Right hand + left foot**: Step forward.<br>**Transfer**: Shift. | **Right hand + left foot**: Step forward, then shift. |
+|  | 2.167 to 3.167 | **Left hand + right foot**: Step forward.<br>**Transfer**: Shift. | **Left hand + right foot**: Step forward, then shift. |
+|  | 3.167 to 4.167 | **Right hand + left foot**: Step forward.<br>**Transfer**: Shift. | **Right hand + left foot**: Step forward, then shift. |
+| `heel-walking` | 0 to 1 | **Shift left**: Balance.<br>**Right step**: Toes up. | **Right step**: Shift left. Toes up. |
+|  | 4.75 to 5.5 | **Left heel**: Land.<br>**Shift left**: Transfer weight. | **Left heel**: Land, shift left. |
+|  | 5.5 to 7 | **Right return**: Toes up.<br>**Right heel**: Land.<br>**Center**: Balance. | **Right return**: Toes up. Land and stand tall. |
+|  | 7 (end) | **Shift left**: Balance. | **Right step**: Shift left. Toes up. |
+| `high-knee-march` | 0 to 1.375 | **Shift left**: Balance.<br>**Right knee**: Lift to hip height. | **Right knee**: Shift left. Lift right knee. |
+|  | 1.875 to 3.25 | **Lower right**: Land softly.<br>**Center**: Steady. | **Lower right**: Land softly, then stand steady. |
+|  | 3.25 to 4.625 | **Shift right**: Balance.<br>**Left knee**: Lift to hip height. | **Left knee**: Shift right. Lift left knee. |
+|  | 5.125 to 6.5 | **Lower left**: Land softly.<br>**Center**: Steady. | **Lower left**: Land softly, then stand steady. |
+|  | 6.5 (end) | **Shift left**: Balance. | **Right knee**: Shift left. Lift right knee. |
+| `lateral-step-to-single-leg-stick` | 0 to 0.833 | **Load right**: Bend.<br>**Step left**: Reach. | **Load right**: Bend, step left. |
+|  | 0.833 to 3.292 | **Slow down**: Sink.<br>**Stick**: Balance on the left. Right foot up. | **Stick**: Sink and balance on the left. Right foot up. |
+|  | 6.5 (end) | **Load right**: Bend. | **Load right**: Bend, step left. |
+| `low-to-high-oblique-sit` | 0 to 1.458 | **Press through right hand**: Push.<br>**Lift the elbow**: Raise right elbow. | **Press through right hand**: Push down, raise right elbow. |
+|  | 6 (end) | **Press through right hand**: Push. | **Press through right hand**: Push down, raise right elbow. |
+| `low-two-foot-jump-to-stick` | 0.625 to 1 | **Push off**: Spring. | **Push off**: Jump up. |
+|  | 1 to 1.25 | **Flight**: Float. | **Flight**: Jump up. |
+|  | 1.25 to 1.625 | **Land**: Soften. | **Land**: Bend both knees, heels down. |
+|  | 1.625 to 3.625 | **Stick**: Stay bent with both heels down. | **Stick**: Bend both knees, heels down. |
+| `march-with-opposite-arm-swing` | 0 to 1 | **Shift left**: Balance.<br>**Right knee up**: Left arm forward. | **Right knee up**: Shift. Left arm forward. |
+|  | 1 to 2 | **Lower right**: Arms to sides.<br>**Center**: Steady. | **Lower right**: Arms to sides, steady. |
+|  | 2 to 3 | **Shift right**: Balance.<br>**Left knee up**: Right arm forward. | **Left knee up**: Shift. Right arm forward. |
+|  | 3 to 4 | **Lower left**: Arms to sides.<br>**Center**: Steady. | **Lower left**: Arms to sides, steady. |
+|  | 4 (end) | **Shift left**: Balance. | **Right knee up**: Shift. Left arm forward. |
+| `modified-90-90-liftoff-rollover` | 4.8 to 6.2 | **Lift left leg**: Raise knee and foot together. | **Lift left leg**: Raise knee and foot. Ease down. |
+|  | 6.2 to 6.5 | **Lower left shin**: Gently. | **Lower left shin**: Raise knee and foot. Ease down. |
+| `seated-shin-grab-stretch` | 2.6 to 2.91 | **Unwind**: Release. | **Unwind**: Release, reach toward your instep. |
+|  | 2.91 to 4 | **Fold and reach**: Reach toward your instep. | **Fold and reach**: Release, reach toward your instep. |
+| `squat-jump-to-stick` | 1.5 to 2 | **Push off**: Swing forward. | **Push off**: Swing arms, jump. |
+|  | 2 to 2.25 | **Flight**: Float. | **Flight**: Swing arms, jump. |
+|  | 2.25 to 2.625 | **Land**: Soften. | **Land**: Knees bent, heels down, arms forward. |
+| `tandem-walking` | 0 to 1.625 | **Shift left**: Balance.<br>**Pass right**: Swing past the left ankle. | **Pass right**: Shift left. Swing past left ankle. |
+|  | 4.125 to 5 | **Left heel**: Land ahead.<br>**Transfer left**: Shift. | **Left heel**: Land, shift forward. |
+|  | 5 to 6.875 | **Shift right**: Balance.<br>**Left foot back**: Pass the right ankle. | **Left foot back**: Shift right. Pass the right ankle. |
+|  | 6.875 to 7.875 | **Left toes**: Land.<br>**Load left**: Shift back. | **Left toes**: Land, then shift back. |
+|  | 7.875 to 10 | **Right foot back**: Pass the left ankle.<br>**Right toes**: Land.<br>**Center**: Steady. | **Right foot back**: Pass the left ankle. Land and stand steady. |
+|  | 10 (end) | **Shift left**: Balance. | **Pass right**: Shift left. Swing past left ankle. |
+| `toe-walking` | 0 to 1 | **Shift left**: Balance.<br>**Right step**: Heels high. | **Right step**: Shift left, heels high. |
+|  | 4.75 to 5.5 | **Left forefoot**: Land.<br>**Shift left**: Transfer weight. | **Left forefoot**: Land, shift left. |
+|  | 5.5 to 7 | **Right return**: Heels high.<br>**Right forefoot**: Land.<br>**Center**: Balance. | **Right return**: Heels high. Land and stand tall. |
+|  | 7 (end) | **Shift left**: Balance. | **Right step**: Shift left, heels high. |
+| `unloaded-lateral-walking` | 0 to 1.375 | **Load right**: Shift.<br>**Step left**: Toes face forward. | **Step left**: Shift right. Toes face forward. |
+|  | 5.375 to 6.75 | **Right follows**: Return to hip width.<br>**Center**: Steady. | **Right follows**: Return to hip width. Steady. |
+|  | 6.75 to 8.125 | **Load left**: Shift.<br>**Step right**: Toes face forward. | **Step right**: Shift left. Toes face forward. |
+|  | 12.125 to 13.5 | **Left follows**: Return to hip width.<br>**Center**: Steady. | **Left follows**: Return to hip width. Steady. |
+|  | 13.5 (end) | **Load right**: Shift. | **Step left**: Shift right. Toes face forward. |
+| `walk-180-turn-and-walk-back` | 0 to 1.56 | **Shift right**: Balance.<br>**Walk out**: Lead with the left foot. | **Walk out**: Shift right. Lead with left foot. |
+| `walking-backward` | 0 to 1 | **Shift left**: Balance.<br>**Right step**: Reach back. | **Right step**: Shift left, reach back. |
+|  | 4.75 to 5.5 | **Left foot**: Land.<br>**Shift left**: Transfer weight. | **Left foot**: Land, shift left. |
+|  | 5.5 to 7 | **Right return**: Step forward.<br>**Right foot**: Land.<br>**Center**: Balance. | **Right return**: Step forward. Land and stand tall. |
+|  | 7 (end) | **Shift left**: Balance. | **Right step**: Shift left, reach back. |
+
+### Short cues left alone
+
+- **Holds and rests (30).** Pause, Hold, Balance, Rest, Touch and Steady over a still figure. The label and the stillness say the same thing.
+- **Opening positions (15).** Brace, Grip, Guard, Reach and Steady before the first movement, or back in guard. The figure is still and the label names the position.
+- **Final text in one-shot clips (5).** It stays on screen after the clip stops.
+- **The jab (2).** `boxing-jab` shows "Straight out." and "Straight back." for 0.44 s each. These are the two long cue warnings left. One shared cue would describe the punch while the fist comes back.
+
+### The reading check
+
+`long_cue` timed each label and cue pair. The viewer keeps the cue on screen when only the label above it changes, so the check now times the cue across those phases. On the library before these edits both versions give the same 4 warnings.
+
+### Limits
+
+Playback ran in headless Chromium with drawing turned off, so it proves which text shows and when. Still images of the eight thigh cuff clips and seven others were compared with their text by eye. Nobody has judged reading comfort at normal speed.

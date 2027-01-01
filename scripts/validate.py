@@ -9,6 +9,7 @@ import math
 import re
 import sys
 import zlib
+from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -813,8 +814,13 @@ def timing_warnings(motion: dict) -> list[tuple[str, str]]:
             for kind, pattern in (("moving_hold", HOLD_LABEL_RE), ("moving_setup", SETUP_LABEL_RE)):
                 if pattern.search(step["label"]):
                     warnings.append((kind, f"{when} shows while {dof} moves {degrees:g}°"))
-        words = len(step["cue"].split())
-        seconds = step["end"] - step["start"]
+
+    # The cue line stays up while only the label above it changes, so time it across those steps.
+    for cue, run in groupby(steps, key=lambda step: step["cue"]):
+        shown = list(run)
+        when = f"'{shown[0]['label']}' at {shown[0]['start']:g}s"
+        words = len(cue.split())
+        seconds = shown[-1]["end"] - shown[0]["start"]
         if words > seconds * READING_WORDS_PER_S:
             warnings.append(("long_cue", f"{when} has a {words}-word cue on screen for {seconds:.3g}s"))
     return warnings

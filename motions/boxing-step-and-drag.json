@@ -114,7 +114,7 @@
     {
       "t": 0.36,
       "label": "Step forward",
-      "cue": "Left first.",
+      "cue": "Left first, right follows.",
       "pelvis_offset_m": [
         0.0,
         0.0151,
@@ -175,7 +175,7 @@
     {
       "t": 0.56,
       "label": "Step forward",
-      "cue": "Left first.",
+      "cue": "Left first, right follows.",
       "pelvis_offset_m": [
         -0.035,
         0.0331,
@@ -236,7 +236,7 @@
     {
       "t": 0.68,
       "label": "Step forward",
-      "cue": "Left first.",
+      "cue": "Left first, right follows.",
       "pelvis_offset_m": [
         -0.036,
         0.0131,
@@ -297,7 +297,7 @@
     {
       "t": 0.8,
       "label": "Step forward",
-      "cue": "Left first.",
+      "cue": "Left first, right follows.",
       "pelvis_offset_m": [
         -0.015,
         -0.0259,
@@ -357,8 +357,8 @@
     },
     {
       "t": 0.92,
-      "label": "Right follows",
-      "cue": "Skim.",
+      "label": "Step forward",
+      "cue": "Left first, right follows.",
       "pelvis_offset_m": [
         0.014,
         -0.0669,
@@ -418,8 +418,8 @@
     },
     {
       "t": 1.04,
-      "label": "Right follows",
-      "cue": "Skim.",
+      "label": "Step forward",
+      "cue": "Left first, right follows.",
       "pelvis_offset_m": [
         0.042,
         -0.1039,
@@ -479,8 +479,8 @@
     },
     {
       "t": 1.16,
-      "label": "Right follows",
-      "cue": "Skim.",
+      "label": "Step forward",
+      "cue": "Left first, right follows.",
       "pelvis_offset_m": [
         0.054,
         -0.1349,
@@ -540,8 +540,8 @@
     },
     {
       "t": 1.28,
-      "label": "Right follows",
-      "cue": "Skim.",
+      "label": "Step forward",
+      "cue": "Left first, right follows.",
       "pelvis_offset_m": [
         0.034,
         -0.1529,

@@ -795,8 +795,8 @@
   "keyframes": [
     {
       "t": 0,
-      "label": "Stand",
-      "cue": "Upright.",
+      "label": "Shift to the right foot",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -863,7 +863,7 @@
     {
       "t": 0.4,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         0,
@@ -930,7 +930,7 @@
     {
       "t": 0.44,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00028,
@@ -997,7 +997,7 @@
     {
       "t": 0.48,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00108,
@@ -1064,7 +1064,7 @@
     {
       "t": 0.52,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00233,
@@ -1131,7 +1131,7 @@
     {
       "t": 0.56,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00395,
@@ -1198,7 +1198,7 @@
     {
       "t": 0.6,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00587,
@@ -1265,7 +1265,7 @@
     {
       "t": 0.62,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00692,
@@ -1332,7 +1332,7 @@
     {
       "t": 0.64,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00802,
@@ -1398,7 +1398,7 @@
     {
       "t": 0.66,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00915,
@@ -1464,7 +1464,7 @@
     {
       "t": 0.68,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01032,
@@ -1530,7 +1530,7 @@
     {
       "t": 0.7,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0115,
@@ -1596,7 +1596,7 @@
     {
       "t": 0.72,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0127,
@@ -1662,7 +1662,7 @@
     {
       "t": 0.74,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0139,
@@ -1728,7 +1728,7 @@
     {
       "t": 0.76,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01509,
@@ -1794,7 +1794,7 @@
     {
       "t": 0.78,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01627,
@@ -1860,7 +1860,7 @@
     {
       "t": 0.8,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01742,
@@ -1926,7 +1926,7 @@
     {
       "t": 0.82,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01854,
@@ -1992,7 +1992,7 @@
     {
       "t": 0.84,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01961,
@@ -2058,7 +2058,7 @@
     {
       "t": 0.86,
       "label": "Shift to the right foot",
-      "cue": "Shift.",
+      "cue": "Stand tall, shift.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02063,
@@ -2123,8 +2123,8 @@
     },
     {
       "t": 0.88,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02159,
@@ -2188,8 +2188,8 @@
     },
     {
       "t": 0.9,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02249,
@@ -2253,8 +2253,8 @@
     },
     {
       "t": 0.92,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0233,
@@ -2318,8 +2318,8 @@
     },
     {
       "t": 0.94,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02402,
@@ -2383,8 +2383,8 @@
     },
     {
       "t": 0.96,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02464,
@@ -2448,8 +2448,8 @@
     },
     {
       "t": 0.98,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02516,
@@ -2513,8 +2513,8 @@
     },
     {
       "t": 1,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02556,
@@ -2578,8 +2578,8 @@
     },
     {
       "t": 1.02,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02584,
@@ -2643,8 +2643,8 @@
     },
     {
       "t": 1.04,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02598,
@@ -2708,8 +2708,8 @@
     },
     {
       "t": 1.06,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -2773,8 +2773,8 @@
     },
     {
       "t": 1.08,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -2838,8 +2838,8 @@
     },
     {
       "t": 1.1,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -2903,8 +2903,8 @@
     },
     {
       "t": 1.12,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -2968,8 +2968,8 @@
     },
     {
       "t": 1.14,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -3033,8 +3033,8 @@
     },
     {
       "t": 1.16,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -3098,8 +3098,8 @@
     },
     {
       "t": 1.18,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02597,
@@ -3163,8 +3163,8 @@
     },
     {
       "t": 1.2,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02574,
@@ -3228,8 +3228,8 @@
     },
     {
       "t": 1.22,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02528,
@@ -3293,8 +3293,8 @@
     },
     {
       "t": 1.24,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02462,
@@ -3358,8 +3358,8 @@
     },
     {
       "t": 1.26,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02377,
@@ -3423,8 +3423,8 @@
     },
     {
       "t": 1.28,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02273,
@@ -3488,8 +3488,8 @@
     },
     {
       "t": 1.3,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02153,
@@ -3553,8 +3553,8 @@
     },
     {
       "t": 1.32,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02017,
@@ -3618,8 +3618,8 @@
     },
     {
       "t": 1.34,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01867,
@@ -3683,8 +3683,8 @@
     },
     {
       "t": 1.36,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01705,
@@ -3748,8 +3748,8 @@
     },
     {
       "t": 1.38,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01531,
@@ -3813,8 +3813,8 @@
     },
     {
       "t": 1.4,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01347,
@@ -3879,8 +3879,8 @@
     },
     {
       "t": 1.42,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01155,
@@ -3945,8 +3945,8 @@
     },
     {
       "t": 1.44,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00955,
@@ -4009,8 +4009,8 @@
     },
     {
       "t": 1.46,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00749,
@@ -4073,8 +4073,8 @@
     },
     {
       "t": 1.48,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00538,
@@ -4137,8 +4137,8 @@
     },
     {
       "t": 1.5,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00324,
@@ -4201,8 +4201,8 @@
     },
     {
       "t": 1.52,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00108,
@@ -4265,8 +4265,8 @@
     },
     {
       "t": 1.54,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00108,
@@ -4331,8 +4331,8 @@
     },
     {
       "t": 1.56,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00324,
@@ -4397,8 +4397,8 @@
     },
     {
       "t": 1.58,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00538,
@@ -4463,8 +4463,8 @@
     },
     {
       "t": 1.6,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00749,
@@ -4529,8 +4529,8 @@
     },
     {
       "t": 1.62,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00955,
@@ -4595,8 +4595,8 @@
     },
     {
       "t": 1.64,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01155,
@@ -4661,8 +4661,8 @@
     },
     {
       "t": 1.66,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01347,
@@ -4727,8 +4727,8 @@
     },
     {
       "t": 1.68,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01531,
@@ -4794,8 +4794,8 @@
     },
     {
       "t": 1.7,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01705,
@@ -4861,8 +4861,8 @@
     },
     {
       "t": 1.72,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01867,
@@ -4928,8 +4928,8 @@
     },
     {
       "t": 1.76,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02153,
@@ -4995,8 +4995,8 @@
     },
     {
       "t": 1.8,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02377,
@@ -5062,8 +5062,8 @@
     },
     {
       "t": 1.84,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02528,
@@ -5129,8 +5129,8 @@
     },
     {
       "t": 1.88,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02597,
@@ -5196,8 +5196,8 @@
     },
     {
       "t": 1.92,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.026,
@@ -5263,8 +5263,8 @@
     },
     {
       "t": 1.96,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.026,
@@ -5330,8 +5330,8 @@
     },
     {
       "t": 2,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.026,
@@ -5397,8 +5397,8 @@
     },
     {
       "t": 2.04,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02571,
@@ -5464,8 +5464,8 @@
     },
     {
       "t": 2.08,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02446,
@@ -5531,8 +5531,8 @@
     },
     {
       "t": 2.12,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02236,
@@ -5598,8 +5598,8 @@
     },
     {
       "t": 2.14,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02103,
@@ -5665,8 +5665,8 @@
     },
     {
       "t": 2.16,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01953,
@@ -5732,8 +5732,8 @@
     },
     {
       "t": 2.18,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01787,
@@ -5799,8 +5799,8 @@
     },
     {
       "t": 2.2,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01609,
@@ -5865,8 +5865,8 @@
     },
     {
       "t": 2.22,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01419,
@@ -5931,8 +5931,8 @@
     },
     {
       "t": 2.24,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01218,
@@ -5995,8 +5995,8 @@
     },
     {
       "t": 2.26,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01008,
@@ -6059,8 +6059,8 @@
     },
     {
       "t": 2.28,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00792,
@@ -6123,8 +6123,8 @@
     },
     {
       "t": 2.3,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00569,
@@ -6187,8 +6187,8 @@
     },
     {
       "t": 2.32,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00343,
@@ -6251,8 +6251,8 @@
     },
     {
       "t": 2.34,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00115,
@@ -6317,8 +6317,8 @@
     },
     {
       "t": 2.36,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00115,
@@ -6383,8 +6383,8 @@
     },
     {
       "t": 2.38,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00343,
@@ -6449,8 +6449,8 @@
     },
     {
       "t": 2.4,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00569,
@@ -6515,8 +6515,8 @@
     },
     {
       "t": 2.42,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00792,
@@ -6581,8 +6581,8 @@
     },
     {
       "t": 2.44,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01008,
@@ -6647,8 +6647,8 @@
     },
     {
       "t": 2.46,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01218,
@@ -6713,8 +6713,8 @@
     },
     {
       "t": 2.48,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01419,
@@ -6778,8 +6778,8 @@
     },
     {
       "t": 2.5,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01609,
@@ -6843,8 +6843,8 @@
     },
     {
       "t": 2.52,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01787,
@@ -6908,8 +6908,8 @@
     },
     {
       "t": 2.54,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01953,
@@ -6973,8 +6973,8 @@
     },
     {
       "t": 2.56,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02103,
@@ -7038,8 +7038,8 @@
     },
     {
       "t": 2.58,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02236,
@@ -7103,8 +7103,8 @@
     },
     {
       "t": 2.6,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02351,
@@ -7168,8 +7168,8 @@
     },
     {
       "t": 2.62,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02446,
@@ -7233,8 +7233,8 @@
     },
     {
       "t": 2.64,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0252,
@@ -7298,8 +7298,8 @@
     },
     {
       "t": 2.66,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02571,
@@ -7363,8 +7363,8 @@
     },
     {
       "t": 2.68,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02597,
@@ -7428,8 +7428,8 @@
     },
     {
       "t": 2.7,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -7493,8 +7493,8 @@
     },
     {
       "t": 2.72,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -7558,8 +7558,8 @@
     },
     {
       "t": 2.74,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -7623,8 +7623,8 @@
     },
     {
       "t": 2.76,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -7688,8 +7688,8 @@
     },
     {
       "t": 2.78,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -7753,8 +7753,8 @@
     },
     {
       "t": 2.8,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.026,
@@ -7818,8 +7818,8 @@
     },
     {
       "t": 2.82,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02597,
@@ -7883,8 +7883,8 @@
     },
     {
       "t": 2.84,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02571,
@@ -7948,8 +7948,8 @@
     },
     {
       "t": 2.86,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0252,
@@ -8013,8 +8013,8 @@
     },
     {
       "t": 2.88,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02446,
@@ -8078,8 +8078,8 @@
     },
     {
       "t": 2.9,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02351,
@@ -8143,8 +8143,8 @@
     },
     {
       "t": 2.92,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02236,
@@ -8208,8 +8208,8 @@
     },
     {
       "t": 2.94,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02103,
@@ -8273,8 +8273,8 @@
     },
     {
       "t": 2.96,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01953,
@@ -8338,8 +8338,8 @@
     },
     {
       "t": 2.98,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01787,
@@ -8403,8 +8403,8 @@
     },
     {
       "t": 3,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01609,
@@ -8469,8 +8469,8 @@
     },
     {
       "t": 3.02,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01419,
@@ -8535,8 +8535,8 @@
     },
     {
       "t": 3.04,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01218,
@@ -8599,8 +8599,8 @@
     },
     {
       "t": 3.06,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01008,
@@ -8663,8 +8663,8 @@
     },
     {
       "t": 3.08,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00792,
@@ -8727,8 +8727,8 @@
     },
     {
       "t": 3.1,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00569,
@@ -8791,8 +8791,8 @@
     },
     {
       "t": 3.12,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00343,
@@ -8855,8 +8855,8 @@
     },
     {
       "t": 3.14,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00115,
@@ -8921,8 +8921,8 @@
     },
     {
       "t": 3.16,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00115,
@@ -8987,8 +8987,8 @@
     },
     {
       "t": 3.18,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00343,
@@ -9053,8 +9053,8 @@
     },
     {
       "t": 3.2,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00569,
@@ -9119,8 +9119,8 @@
     },
     {
       "t": 3.22,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00792,
@@ -9185,8 +9185,8 @@
     },
     {
       "t": 3.24,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01008,
@@ -9251,8 +9251,8 @@
     },
     {
       "t": 3.26,
-      "label": "Plant cane and left foot",
-      "cue": "Plant.",
+      "label": "Cane and left foot",
+      "cue": "Move them together.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01218,
@@ -9317,8 +9317,8 @@
     },
     {
       "t": 3.28,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01419,
@@ -9384,8 +9384,8 @@
     },
     {
       "t": 3.3,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01609,
@@ -9451,8 +9451,8 @@
     },
     {
       "t": 3.32,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01787,
@@ -9518,8 +9518,8 @@
     },
     {
       "t": 3.36,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02103,
@@ -9585,8 +9585,8 @@
     },
     {
       "t": 3.4,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02351,
@@ -9652,8 +9652,8 @@
     },
     {
       "t": 3.44,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0252,
@@ -9719,8 +9719,8 @@
     },
     {
       "t": 3.48,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02597,
@@ -9786,8 +9786,8 @@
     },
     {
       "t": 3.52,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.026,
@@ -9853,8 +9853,8 @@
     },
     {
       "t": 3.56,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.026,
@@ -9920,8 +9920,8 @@
     },
     {
       "t": 3.6,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.026,
@@ -9987,8 +9987,8 @@
     },
     {
       "t": 3.64,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02575,
@@ -10054,8 +10054,8 @@
     },
     {
       "t": 3.68,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02469,
@@ -10121,8 +10121,8 @@
     },
     {
       "t": 3.72,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02289,
@@ -10188,8 +10188,8 @@
     },
     {
       "t": 3.74,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02175,
@@ -10255,8 +10255,8 @@
     },
     {
       "t": 3.76,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.02046,
@@ -10322,8 +10322,8 @@
     },
     {
       "t": 3.78,
-      "label": "Cane still, right foot steps",
-      "cue": "Right steps.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01904,
@@ -10389,8 +10389,8 @@
     },
     {
       "t": 3.8,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0175,
@@ -10455,8 +10455,8 @@
     },
     {
       "t": 3.82,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01584,
@@ -10521,8 +10521,8 @@
     },
     {
       "t": 3.84,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.0141,
@@ -10585,8 +10585,8 @@
     },
     {
       "t": 3.86,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01227,
@@ -10649,8 +10649,8 @@
     },
     {
       "t": 3.88,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.01037,
@@ -10713,8 +10713,8 @@
     },
     {
       "t": 3.9,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00841,
@@ -10777,8 +10777,8 @@
     },
     {
       "t": 3.92,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00641,
@@ -10841,8 +10841,8 @@
     },
     {
       "t": 3.94,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00438,
@@ -10907,8 +10907,8 @@
     },
     {
       "t": 3.96,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00233,
@@ -10973,8 +10973,8 @@
     },
     {
       "t": 3.98,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         0.00027,
@@ -11039,8 +11039,8 @@
     },
     {
       "t": 4,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00178,
@@ -11105,8 +11105,8 @@
     },
     {
       "t": 4.02,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00381,
@@ -11171,8 +11171,8 @@
     },
     {
       "t": 4.04,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00581,
@@ -11237,8 +11237,8 @@
     },
     {
       "t": 4.06,
-      "label": "Unload the cane",
-      "cue": "Unload.",
+      "label": "Right foot steps",
+      "cue": "Keep cane still.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00777,
@@ -11303,8 +11303,8 @@
     },
     {
       "t": 4.08,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.00967,
@@ -11368,8 +11368,8 @@
     },
     {
       "t": 4.1,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0115,
@@ -11433,8 +11433,8 @@
     },
     {
       "t": 4.12,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01324,
@@ -11498,8 +11498,8 @@
     },
     {
       "t": 4.14,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0149,
@@ -11563,8 +11563,8 @@
     },
     {
       "t": 4.16,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01644,
@@ -11628,8 +11628,8 @@
     },
     {
       "t": 4.18,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01786,
@@ -11693,8 +11693,8 @@
     },
     {
       "t": 4.2,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01915,
@@ -11758,8 +11758,8 @@
     },
     {
       "t": 4.22,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02029,
@@ -11823,8 +11823,8 @@
     },
     {
       "t": 4.24,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02128,
@@ -11888,8 +11888,8 @@
     },
     {
       "t": 4.26,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02209,
@@ -11953,8 +11953,8 @@
     },
     {
       "t": 4.28,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02272,
@@ -12018,8 +12018,8 @@
     },
     {
       "t": 4.3,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02315,
@@ -12083,8 +12083,8 @@
     },
     {
       "t": 4.32,
-      "label": "Lift cane and left foot",
-      "cue": "Lift.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02337,
@@ -12148,8 +12148,8 @@
     },
     {
       "t": 4.34,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02339,
@@ -12213,8 +12213,8 @@
     },
     {
       "t": 4.36,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02333,
@@ -12278,8 +12278,8 @@
     },
     {
       "t": 4.38,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0232,
@@ -12343,8 +12343,8 @@
     },
     {
       "t": 4.4,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02301,
@@ -12408,8 +12408,8 @@
     },
     {
       "t": 4.42,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02277,
@@ -12473,8 +12473,8 @@
     },
     {
       "t": 4.44,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02248,
@@ -12538,8 +12538,8 @@
     },
     {
       "t": 4.46,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02213,
@@ -12603,8 +12603,8 @@
     },
     {
       "t": 4.48,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02174,
@@ -12668,8 +12668,8 @@
     },
     {
       "t": 4.5,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0213,
@@ -12733,8 +12733,8 @@
     },
     {
       "t": 4.52,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.02082,
@@ -12798,8 +12798,8 @@
     },
     {
       "t": 4.54,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.0203,
@@ -12863,8 +12863,8 @@
     },
     {
       "t": 4.56,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01974,
@@ -12928,8 +12928,8 @@
     },
     {
       "t": 4.58,
-      "label": "Swing cane and left foot",
-      "cue": "Together.",
+      "label": "Cane and left foot",
+      "cue": "Move together.",
       "easing": "linear",
       "pelvis_offset_m": [
         -0.01916,

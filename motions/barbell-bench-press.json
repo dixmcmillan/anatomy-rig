@@ -1060,7 +1060,7 @@
     {
       "t": 2.433333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.03,
@@ -1116,7 +1116,7 @@
     {
       "t": 2.533333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.033,
@@ -1172,7 +1172,7 @@
     {
       "t": 2.633333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.043,
@@ -1228,7 +1228,7 @@
     {
       "t": 2.733333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.058,
@@ -1284,7 +1284,7 @@
     {
       "t": 2.833333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.078,
@@ -1340,7 +1340,7 @@
     {
       "t": 2.933333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.103,
@@ -1396,7 +1396,7 @@
     {
       "t": 3.033333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.132,
@@ -1452,7 +1452,7 @@
     {
       "t": 3.133333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.163,
@@ -1508,7 +1508,7 @@
     {
       "t": 3.233333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.195,
@@ -1564,7 +1564,7 @@
     {
       "t": 3.333333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.227,
@@ -1620,7 +1620,7 @@
     {
       "t": 3.433333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.258,
@@ -1676,7 +1676,7 @@
     {
       "t": 3.533333,
       "label": "Press",
-      "cue": "Drive up and back.",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.287,
@@ -1731,8 +1731,8 @@
     },
     {
       "t": 3.633333,
-      "label": "Finish",
-      "cue": "Straighten.",
+      "label": "Press",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.312,
@@ -1787,8 +1787,8 @@
     },
     {
       "t": 3.733333,
-      "label": "Finish",
-      "cue": "Straighten.",
+      "label": "Press",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.332,
@@ -1843,8 +1843,8 @@
     },
     {
       "t": 3.833333,
-      "label": "Finish",
-      "cue": "Straighten.",
+      "label": "Press",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.347,
@@ -1899,8 +1899,8 @@
     },
     {
       "t": 3.933333,
-      "label": "Finish",
-      "cue": "Straighten.",
+      "label": "Press",
+      "cue": "Drive up and back. Straighten elbows.",
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -91.357,

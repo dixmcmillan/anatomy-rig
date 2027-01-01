@@ -272,8 +272,8 @@
     },
     {
       "t": 5,
-      "label": "Rise",
-      "cue": "Start up looking left, then face forward.",
+      "label": "Slide back",
+      "cue": "Slide right foot back. Bend left knee.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 11,
