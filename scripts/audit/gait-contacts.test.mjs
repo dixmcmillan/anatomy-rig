@@ -15,16 +15,20 @@ async function sample(id, check) {
   const skin = skinReader(clip.mesh);
   const bone = name => clip.scene.getObjectByName(name).getWorldPosition(new Vector3());
   const feet = { L: skin.groups.foot_L, R: skin.groups.foot_R };
-  let start;
+  let start, origin;
   for (const [t] of timeline(entry)) {
     clip.action.time = t;
     clip.mixer.update(0);
     clip.scene.updateMatrixWorld(true);
     skin.read();
     const at = id + " at " + t;
-    if (!t) start = skin.vertices.map(v => v.p.clone());
-    if (t === entry.duration_s)
-      assert.ok(skin.vertices.every(v => v.p.distanceTo(start[v.i]) < 0.001), "loop seam " + at);
+    if (!t) { start = skin.vertices.map(v => v.p.clone()); origin = bone("pelvis"); }
+    if (t === entry.duration_s) {
+      // The carry ends in its opening pose, one stride further on.
+      const moved = bone("pelvis").sub(origin);
+      if (entry.loop) moved.set(0, 0, 0);
+      assert.ok(skin.vertices.every(v => v.p.distanceTo(start[v.i].add(moved)) < 0.001), "loop seam " + at);
+    }
     assert.ok(Math.abs(Math.min(feet.L.low, feet.R.low)) < 0.002, "floor " + at);
     check(t, feet, bone, at);
   }
@@ -90,8 +94,8 @@ test("suitcase carry transfers support before each trailing foot swings forward"
         const stance = bone(side === "R" ? "hindfoot_L" : "hindfoot_R");
         assert.ok(Math.abs(bone("pelvis").x - stance.x) < 0.06, "weight shift " + at);
       }
-      // Stance travels backwards in this in-place loop. A rolling toe
-      // may leave contact, but cannot be driven forward along the floor.
+      // A rolling toe may leave contact, but cannot be driven forward
+      // along the floor. sliding-feet.test.mjs checks the plants themselves.
       previous[side] ??= points.map(p => p.clone());
       points.forEach((p, i) => {
         const q = previous[side][i];

@@ -65,7 +65,7 @@ Each batch shares one cause. Batches 2, 3 and 5 change whole-body posture, so th
 
 | Batch | Clips | Likely fix |
 | --- | --- | --- |
-| 1. Feet that slide | `suitcase-carry`, `side-step-squat` | Pin the stance foot at each step and move the pelvis, as `farmers-walk` does |
+| 1. Feet that slide | `suitcase-carry`, `side-step-squat` | Pin the stance foot at each step and move the pelvis, as `farmers-walk` does. **Fixed**, see [before and after](sliding-feet.md) |
 | 2. Resting on the head | `reverse-crunch`, `pelvic-roll-up-fly`, `supine-lumbar-rolls` | The compiler grounds the lowest skin, so tuck the head or round the upper back until the intended part is lowest. Pin the seat in the third |
 | 3a. Face down, feet highest | `prone-abduction-hover`, `prone-triceps-pulse-extension`, `prone-block-swimmer`, `prone-shoulder-abduction-pails` (hips 41 up) | One shared face-down setup: hips, thighs and feet down |
 | 3b. Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
