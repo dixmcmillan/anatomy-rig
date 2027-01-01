@@ -7,11 +7,21 @@
   "loop": true,
   "ground_contact": "both_feet",
   "category": "strength",
-  "equipment": ["barbell"],
+  "equipment": ["barbell", "rack"],
   "focus": ["shoulder", "upper_push", "core"],
   "difficulty": "foundational",
   "tags": ["press", "overhead", "barbell", "barbell-grip"],
   "prop": "barbell",
+  "apparatus": [
+    {"id": "rack_upright_1", "kind": "box", "position_m": [0.5, -0.36, 0], "size_m": [0.05, 0.05, 1.8]},
+    {"id": "rack_upright_2", "kind": "box", "position_m": [-0.5, -0.36, 0], "size_m": [0.05, 0.05, 1.8]},
+    {"id": "rack_upright_3", "kind": "box", "position_m": [0.5, 0.42, 0], "size_m": [0.05, 0.05, 1.8]},
+    {"id": "rack_upright_4", "kind": "box", "position_m": [-0.5, 0.42, 0], "size_m": [0.05, 0.05, 1.8]},
+    {"id": "rack_safety_left", "kind": "bar", "position_m": [0.5, 0.03, 1.4666], "size_m": [0.78, 0.04, 0.04], "yaw_deg": 90},
+    {"id": "rack_safety_right", "kind": "bar", "position_m": [-0.5, 0.03, 1.4666], "size_m": [0.78, 0.04, 0.04], "yaw_deg": 90},
+    {"id": "rack_hook_left", "kind": "box", "position_m": [0.5, -0.29, 1.464], "size_m": [0.05, 0.09, 0.06]},
+    {"id": "rack_hook_right", "kind": "box", "position_m": [-0.5, -0.29, 1.464], "size_m": [0.05, 0.09, 0.06]}
+  ],
   "recommended_views": ["front", "three_quarter", "side_right", "back"],
   "muscles": {
     "primary": ["deltoid_L", "deltoid_R", "triceps_L", "triceps_R"],

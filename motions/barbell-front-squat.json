@@ -7,11 +7,21 @@
   "loop": true,
   "ground_contact": "both_feet",
   "category": "strength",
-  "equipment": ["barbell"],
+  "equipment": ["barbell", "rack"],
   "focus": ["knee", "hip", "core"],
   "difficulty": "intermediate",
   "tags": ["barbell-grip", "front-rack", "clean-grip", "loaded-squat"],
   "prop": "barbell",
+  "apparatus": [
+    {"id": "rack_upright_1", "kind": "box", "position_m": [0.5, -0.3, 0], "size_m": [0.05, 0.05, 1.8]},
+    {"id": "rack_upright_2", "kind": "box", "position_m": [-0.5, -0.3, 0], "size_m": [0.05, 0.05, 1.8]},
+    {"id": "rack_upright_3", "kind": "box", "position_m": [0.5, 0.48, 0], "size_m": [0.05, 0.05, 1.8]},
+    {"id": "rack_upright_4", "kind": "box", "position_m": [-0.5, 0.48, 0], "size_m": [0.05, 0.05, 1.8]},
+    {"id": "rack_safety_left", "kind": "bar", "position_m": [0.5, 0.09, 0.8876], "size_m": [0.78, 0.04, 0.04], "yaw_deg": 90},
+    {"id": "rack_safety_right", "kind": "bar", "position_m": [-0.5, 0.09, 0.8876], "size_m": [0.78, 0.04, 0.04], "yaw_deg": 90},
+    {"id": "rack_hook_left", "kind": "box", "position_m": [0.5, -0.23, 1.4], "size_m": [0.05, 0.09, 0.06]},
+    {"id": "rack_hook_right", "kind": "box", "position_m": [-0.5, -0.23, 1.4], "size_m": [0.05, 0.09, 0.06]}
+  ],
   "recommended_views": ["three_quarter", "front", "side_right"],
   "muscles": {
     "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],

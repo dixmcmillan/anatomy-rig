@@ -135,10 +135,24 @@ test("the incline seat and backrest toggle separately and disconnect when moved 
   const [, seat, back] = viewer.getProps();
   assert.deepEqual([seat.label, back.label], ["Seat and frame", "Backrest"]);
   viewer.setPropVisible(back.id, false);
-  assert.deepEqual(viewer.apparatusGroup.children.map(group => group.visible), [true, false]);
+  assert.deepEqual(viewer.apparatusGroup.children.slice(0, 2).map(group => group.visible), [true, false]);
   motion.apparatus[1].position_m[1] += 0.1;
   viewer.setMotionProps(motion);
   viewer.setPropVisible(back.id, true);
-  assert.deepEqual(viewer.getProps().map(item => item.label), ["Barbell", "Bench", "Slant board"]);
+  assert.deepEqual(viewer.getProps().map(item => item.label), ["Barbell", "Bench", "Slant board", "Rack"]);
   assert.equal(viewer.apparatusGroup.children[1].children[0].geometry.type, "ExtrudeGeometry");
+});
+
+test("the whole rack hides with one control and falls back to plain parts when one is removed", () => {
+  const viewer = setup();
+  const motion = read("motions/barbell-back-squat.json");
+  viewer.setMotionProps(motion);
+  assert.deepEqual(viewer.getProps().map(item => item.label), ["Barbell", "Rack"]);
+  viewer.setPropVisible("apparatus:rack", false);
+  assert.ok(viewer.apparatusGroup.children.every(group => !group.visible));
+  viewer.setPropVisible("apparatus:rack", true);
+  assert.ok(viewer.apparatusGroup.children.every(group => group.visible));
+  motion.apparatus.pop();
+  viewer.setMotionProps(motion);
+  assert.ok(!viewer.getProps().some(item => item.label === "Rack"));
 });

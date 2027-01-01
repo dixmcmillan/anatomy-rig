@@ -239,7 +239,7 @@ test("incline bench supports the press and clears the bar and forearms", async (
       shoulders = [-1, 1].map(sign => chest.filter(p => sign * p.x > 0.06));
       arms = points(/^forearm/);
       width = span;
-      assert.deepEqual(viewer.getProps().map(p => p.label), ["Barbell", "Seat and frame", "Backrest"]);
+      assert.deepEqual(viewer.getProps().map(p => p.label), ["Barbell", "Seat and frame", "Backrest", "Rack"]);
       const cushion = viewer.apparatusGroup.children[1].children[1];
       const edge = cushion.geometry.boundingBox.max.clone().setX(0).applyMatrix4(cushion.matrixWorld);
       assert.ok(seat[0].distance([edge], true) < 0.005, "open seat seam");

@@ -37,6 +37,30 @@ The angled view hides more than before because the plate and the full roller sit
 
 **Older viewers.** The footplate is a `slant_board`, a part every published viewer knows. Packages 0.3.0, 0.7.0 and 0.8.0 accept the new manifest entry. (They still reject the full manifest on main because of the `cane` in `cane-assisted-walking`. With that one clip filtered out, 0.7.0 and 0.8.0 accept all the rest.) Loaded and drawn in 0.8.0, the clip shows the old frame with a solid wedge under the feet. A newer viewer given the older motion file still draws the open frame, without a plate.
 
+### The rack as built
+
+![Five barbell exercises in the rack at both ends of the rep, from the front and from an angle](rack-safeties.jpg)
+
+Each clip has four uprights, two safeties and two hooks, drawn as one rack with one show and hide control. Nothing on the rack moves, and the bar still follows the hands. The uprights are shorter for the bench presses so the figure stays large on screen. They stand close enough to the bar that the default angled view does not hide the hips or chest.
+
+Closest approach over every frame, half frame and key, in millimetres:
+
+| | Front squat | Back squat | Overhead press | Bench press | Incline press |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Top of the safeties above the floor | 910 | 856 | 1,489 | 591 | 715 |
+| Lowest bar to safeties | 25 | 25 | 25 | 25 | 25 |
+| Any skin to rack | 82 | 54 | 130 | 93 | 72 |
+| Feet to rack | 82 | 62 | 143 | 585 | 585 |
+| Collars and plates to rack | 44 | 44 | 44 | 44 | 44 |
+| Bench to rack | no bench | no bench | no bench | 66 | 170 |
+| Skin or bar crossing the rack | none | none | none | none | none |
+
+The [rack test](../../scripts/audit/rack.test.mjs) checks these after a build. `RACK_LOG=1 node --test scripts/audit/rack.test.mjs` prints them.
+
+**Older viewers.** The uprights and hooks are `box` parts and the safeties are `bar` parts. Packages 0.3.0, 0.7.0 and 0.8.0 accept all five clips and draw plain posts and rails, with a separate control for each.
+
+**Limits.** The overhead press starts just above its safeties, so they only guard a bar dropped back to the shoulders. Taking the bar off the hooks is not shown, and the hooks sit a step away from the starting bar.
+
 ## Roman chair
 
 **The problem.** #272 describes a thigh resting on a bench, a wedge and a loose bar. [#331](https://github.com/dixmcmillan/anatomy-rig/pull/331) has since joined those into one frame, so that frame is "now" in this comparison. Three things still read poorly:
