@@ -67,7 +67,8 @@
         "shoulder_flexion_R": 105,
         "elbow_flexion_R": 6,
         "shoulder_flexion_L": 107,
-        "elbow_flexion_L": 12
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 20
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_R"],
@@ -97,7 +98,10 @@
         "pelvis_rotation_left": -11,
         "spine_rotation_left": -9,
         "hip_external_rotation_R": -12,
-        "hip_external_rotation_L": -14
+        "hip_external_rotation_L": -14,
+        "shoulder_abduction_L": 60,
+        "clavicle_protraction_L": -6,
+        "scapula_protraction_L": -6
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_R"],
@@ -127,7 +131,10 @@
         "pelvis_rotation_left": -11,
         "spine_rotation_left": -9,
         "hip_external_rotation_R": -12,
-        "hip_external_rotation_L": -14
+        "hip_external_rotation_L": -14,
+        "shoulder_abduction_L": 60,
+        "clavicle_protraction_L": -6,
+        "scapula_protraction_L": -6
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_R"],
@@ -153,7 +160,8 @@
         "shoulder_flexion_R": 105,
         "elbow_flexion_R": 6,
         "shoulder_flexion_L": 107,
-        "elbow_flexion_L": 12
+        "elbow_flexion_L": 12,
+        "shoulder_abduction_L": 20
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_R"],
