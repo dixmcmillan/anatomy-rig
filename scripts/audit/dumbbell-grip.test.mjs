@@ -53,6 +53,7 @@ for (const id of [
   "head-tilt-shoulder-roll",
   "heel-supported-dumbbell-pullover",
   "kickstand-dumbbell-hinge",
+  "incline-dumbbell-bench-press",
   "knees-up-cross-crunch",
   "lateral-kickstand-squat",
   "offset-dead-bug-leg-reach",
