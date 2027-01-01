@@ -24,17 +24,19 @@ const ids = result => result.results.map(row => row.entry.motion.id);
 test("movement options distinguish supported builds, teaching text and the shared cutaway", () => {
   const options = id => entries.find(e => e.motion.id === id).features;
   assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["fuller", "female", "soft_torso", "waist", "legs", "guides", "anatomy", "hip", "knee", "learn", "pair"]));
-  assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["fuller", "female", "soft_torso", "waist", "guides", "anatomy", "learn"]));
-  // A whole-body build can suit a movement the waist and leg sections were never checked on.
-  assert.deepEqual(new Set(options("bench-supported-kettlebell-row")), new Set(["fuller", "female", "soft_torso", "anatomy", "learn"]));
+  assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["fuller", "female", "soft_torso", "waist", "legs", "guides", "anatomy", "learn"]));
+  assert.deepEqual(new Set(options("bench-supported-kettlebell-row")), new Set(["fuller", "female", "soft_torso", "waist", "legs", "anatomy", "learn"]));
   assert.ok(options("floor-get-up").includes("fuller"));
   // Builds are listed one by one. A bar, bench or arm can suit one figure and not another.
-  const whole = id => options(id).filter(option => ["fuller", "female", "soft_torso"].includes(option));
-  assert.deepEqual(whole("glute-bridge"), ["fuller", "female", "soft_torso"]);
-  assert.deepEqual(whole("barbell-back-squat"), ["soft_torso"]);
-  // The viewer carries the top hand with each build's hip.
-  assert.deepEqual(whole("side-lying-clamshell"), ["fuller", "female", "soft_torso"]);
-  assert.deepEqual(whole("hip-thrust"), []);
+  const builds = id => options(id).filter(option => ["fuller", "female", "soft_torso", "waist", "legs"].includes(option));
+  assert.deepEqual(builds("glute-bridge"), ["fuller", "female", "soft_torso", "waist", "legs"]);
+  assert.deepEqual(builds("barbell-back-squat"), ["soft_torso", "waist", "legs"]);
+  assert.deepEqual(builds("hip-thrust"), ["waist", "legs"]);
+  assert.deepEqual(builds("wall-reach-hip-hinge"), ["legs"]);
+  // The viewer carries the top hand with a whole-body build, but it would sink into a fuller waist.
+  assert.deepEqual(builds("side-lying-clamshell"), ["fuller", "female", "soft_torso", "legs"]);
+  assert.deepEqual(builds("side-lying-adduction-extension"), ["fuller", "female", "legs"]);
+  assert.deepEqual(builds("side-lying-hip-ir-isometric"), []);
   assert.deepEqual(options("a-skip"), ["anatomy"]);
   assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car", "hip-led-squat"]);
   assert.deepEqual(ids(find("", { feature: "knee" })).sort(), [
@@ -77,7 +79,7 @@ test("paired exercises, illustrated reaches and What if? lead to different examp
 
 test("option counts keep the query and other filters when switching even from no matches", () => {
   const filters = { equipment: "kettlebell" };
-  const none = find("squat", { ...filters, feature: "legs" });
+  const none = find("squat", { ...filters, feature: "hip" });
   assert.deepEqual(ids(none), []);
   assert.equal(none.featureCounts.get("waist"), 1);
   assert.deepEqual(ids(find("squat", { ...filters, feature: "waist" })), ["kettlebell-goblet-squat"]);
