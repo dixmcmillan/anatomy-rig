@@ -1,13 +1,17 @@
 // Render the sheets on this page from views.json. Run from the repository root
 // after the build, and name sheets to limit it:
 //   node docs/motion-audit/second-pass/sheets.mjs [1-curl-on-the-seat ...]
+// Set SHEETS to another folder with a views.json to render that page instead:
+//   SHEETS=docs/motion-audit/third-pass node docs/motion-audit/second-pass/sheets.mjs
 // Sizes are mm. Blue outlines what touches a support. The red line drops from
 // the estimated centre of mass.
 import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { chromium } from "../../../viewer/node_modules/playwright/index.mjs";
 
+const folder = process.env.SHEETS ? pathToFileURL(process.env.SHEETS + "/") : import.meta.url;
 const size = 340, bar = 40, names = process.argv.slice(2);
-const plan = JSON.parse(readFileSync(new URL("views.json", import.meta.url)));
+const plan = JSON.parse(readFileSync(new URL("views.json", folder)));
 const roots = { dist: "dist", lib: "viewer/dist-lib", three: "viewer/node_modules/three" };
 const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
@@ -38,9 +42,11 @@ try {
       sheet.width = Math.max(...rows.map(r => r.length))*size;
       sheet.height = rows.length*(size+bar);
       for (const [r, tiles] of rows.entries()) {
-        await v.loadMotion(tiles[0].clip);
-        v.pause();
         for (const [c, tile] of tiles.entries()) {
+          if (tile.clip !== tiles[c-1]?.clip) {
+            await v.loadMotion(tile.clip);
+            v.pause();
+          }
           v.seek(tile.t);
           v.restoreCameraView({ preset: null, position: tile.view.slice(0, 3), target: tile.view.slice(3) }, true);
           await new Promise(requestAnimationFrame);
@@ -86,7 +92,7 @@ try {
       }
       return sheet.toDataURL("image/jpeg", 0.82).split(",")[1];
     }, { rows, size, bar });
-    writeFileSync(new URL(name + ".jpg", import.meta.url), Buffer.from(data, "base64"));
+    writeFileSync(new URL(name + ".jpg", folder), Buffer.from(data, "base64"));
     console.log(name, rows.length, "rows");
   }
 } finally {
