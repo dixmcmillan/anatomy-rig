@@ -127,7 +127,7 @@ Labels, highlights and keyframe positions also matter to the code and tests belo
 I found these in the joint angles while reading. I solved the skeleton for the hinge distances. I have not looked at any of them in the viewer, and this report does not fix them.
 
 - **Low back arches as the hips lift.** The lumbar angle goes from about 2° to 24° of extension in [`glute-bridge`](../../motions/glute-bridge.json), `banded-hip-abduction-bridge`, `long-lever-heel-bridge` and `eccentric-slider-hamstring-curl`. It reaches 14° in `banded-glute-bridge`, `wall-bridge`, `balance-platform-band-bridge` and `hip-flexion-twist-bridge`. [`hip-thrust`](../../motions/hip-thrust.json) keeps it at zero.
-- **Low back is extended where the text asks for a curl.** The curled position in these clips has the most lumbar extension of the clip: `reverse-crunch` (15°), `pelvic-roll-up-fly` (13°), `supine-hamstring-activation` (11°), `lumbar-roll-up` (8°) and `single-leg-heel-dig-bridge` (8°).
+- **Low back is extended where the text asks for a curl.** The curled position in these clips has the most lumbar extension of the clip: `supine-hamstring-activation` (11°), `lumbar-roll-up` (8°) and `single-leg-heel-dig-bridge` (8°). [Fixed](../motion-audit/supine-curl-support/README.md) in `reverse-crunch`, which went from 15° of extension to 24° of flexion, and `pelvic-roll-up-fly`, from 13° to 25°.
 - **Weights hang well in front of the legs.** At the bottom of the hinge the wrists are ahead of the knees by about 46 cm in `dumbbell-stiff-leg-deadlift`, 38 cm in `barbell-romanian-deadlift` and 36 cm in `suitcase-hip-hinge`. The arms hang almost straight down from the shoulders. The Romanian deadlift's cue says the bar travels along the shins, so check it first.
 
 ## Every motion

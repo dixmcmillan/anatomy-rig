@@ -1,6 +1,6 @@
 motion,class,contact,peak_s,mm,events,review
-reverse-crunch,balance,body,1.2292,502.2,1,confirmed
-pelvic-roll-up-fly,balance,"body, load ignored",1.9,470.4,4,confirmed
+reverse-crunch,balance,body,1.2292,502.2,1,"confirmed, since fixed"
+pelvic-roll-up-fly,balance,"body, load ignored",1.9,470.4,4,"confirmed, since reduced to 70"
 half-kneeling-ankle-rock,balance,body,4,369.5,1,confirmed
 half-kneeling-hip-extension-pails-rails,balance,body,10,356.5,1,confirmed
 half-kneeling-ankle-dorsiflexion-pails-rails,balance,body,10,337.7,1,confirmed
@@ -13,7 +13,7 @@ supported-hinge-rotation-reach,balance,body,1.6167,182,2,"seen, unclear"
 hip-car,balance,body,2.8,175.9,1,confirmed
 standing-block-hip-abduction,balance,body,1.4,170.8,1,confirmed
 mini-wipers,balance,body,2.7833,165.2,3,"seen, unclear"
-supine-lumbar-rolls,balance,body,4.3,162.6,1,confirmed
+supine-lumbar-rolls,balance,body,4.3,162.6,1,"confirmed, since fixed"
 standing-ankle-inversion-eversion,balance,body,3.8,149.5,1,confirmed
 dumbbell-suitcase-march,balance,"body, load ignored",1.8,148.3,4,"seen, unclear"
 standing-elevated-hip-flexion-lift-off,balance,body,4.5625,147.5,1,confirmed
@@ -152,7 +152,7 @@ prone-bilateral-swimmer,rest,sit_bones,0.5,30,2,not viewed
 prone-shoulder-er-lift-off,rest,sit_bones,0.5,30,2,not viewed
 prone-arch-hold,rest,ribs,2,29.6,4,not viewed
 side-lying-open-book,rest,ribs,1.4792,29.2,2,not viewed
-reverse-crunch,rest,sit_bones,3,27.9,2,"seen, unclear"
+reverse-crunch,rest,sit_bones,3,27.9,2,"intended or harmless, the hips are held up (now 67)"
 supine-to-prone-segmental-roll,rest,head,6.4792,24.4,2,not viewed
 bent-knee-curl-up,rest,ribs,3,24.1,1,"seen, unclear"
 prone-press-up,rest,sit_bones,3.5,21,3,not viewed
@@ -185,7 +185,7 @@ bird-dog,skate,free shin_L/floor,0.6458,166.9,2,"seen, unclear"
 quadruped-leg-extension,skate,free shin_L/floor,0.6458,166.9,2,not viewed
 seated-heel-drag-hold,skate,free foot_R/floor,2,143.6,1,not viewed
 leg-led-segmental-roll,skate,free hand_R/floor,8.6667,135,15,not viewed
-supine-lumbar-rolls,skate,free sit_bones/floor,3.9667,120.2,3,"seen, unclear"
+supine-lumbar-rolls,skate,free sit_bones/floor,3.9667,120.2,3,"known leftover, still slides about 120"
 three-direction-toe-reach,skate,free foot_L/floor,4.5,111.1,4,not viewed
 kneeling-downdog-roll-up,skate,free hand_R/floor,0.7167,109.5,4,"seen, unclear"
 supine-hip-distraction-slight-abduction,skate,free foot_R/floor,3.5,106.9,7,not viewed
@@ -234,7 +234,7 @@ dumbbell-arm-bar-roll,skate,free head/floor,2,30.5,1,not viewed
 boxing-step-and-drag,skate,free foot_R/floor,1.1,29.1,2,not viewed
 unloaded-step-and-hold,skate,free foot_L/floor,1.375,28.8,3,not viewed
 head-and-knee-counter-rotation,skate,free sit_bones/floor,6.75,28.6,2,not viewed
-pelvic-roll-up-fly,skate,free head/floor,1.4,27.8,3,"seen, unclear"
+pelvic-roll-up-fly,skate,free head/floor,1.4,27.8,3,"seen, unclear, since fixed"
 kettlebell-get-up-to-elbow,skate,free sit_bones/floor,3,27.6,1,not viewed
 forward-step-up,skate,free foot_R/floor,5,27,2,"seen, unclear"
 walk-in-place-long-step,skate,free foot_L/floor,7,25.1,2,not viewed

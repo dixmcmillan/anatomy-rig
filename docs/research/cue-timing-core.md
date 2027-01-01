@@ -26,7 +26,7 @@ The left frames use v0.5.0, the right frames use this cue pass. Both columns hav
 | [`knees-up-cross-crunch`](http://localhost:5173/?motion=knees-up-cross-crunch&t=0.6&view=three_quarter) | 6 | Curl right while pressing the left weight up. Bend at 1.2. Mirror from 2.3, bend again at 3.5. |
 | [`loaded-bird-dog`](http://localhost:5173/?motion=loaded-bird-dog&t=0.7&view=side_right) | 8 | Tuck left knee at 0. Reach at 1, hold 2.6–3.9, tuck at 3.9 and lower the knee at 5.3. |
 | [`mini-wipers`](http://localhost:5173/?motion=mini-wipers&t=1.2&view=top) | 6 | Feet sweep left first. Center from 1.2. Sweep right from 2.3 and center from 3.5. See direction below. |
-| [`pelvic-roll-up-fly`](http://localhost:5173/?motion=pelvic-roll-up-fly&t=0.7&view=three_quarter) | 4 | Weights split as pelvis rises 142. Close and unroll from 1.4. No intervening hold. |
+| [`pelvic-roll-up-fly`](http://localhost:5173/?motion=pelvic-roll-up-fly&t=0.7&view=three_quarter) | 4 | Weights split as pelvis rises 36. Close and unroll from 1.4. No intervening hold. The rise was 142 before the [support repair](../motion-audit/supine-curl-support/README.md), which took the weight off the head. |
 | [`stability-ball-dead-bug`](http://localhost:5173/?motion=stability-ball-dead-bug&t=4&view=side_right) | 5 | Right arm and left leg reach first, return at 1.8. Mirror at 3.4 and return at 5.2. Switch Learn side for the second reach. |
 | [`thoracic-twist-crunch`](http://localhost:5173/?motion=thoracic-twist-crunch&t=1.2&view=top) | 6 | Left wrist crosses toward right knee. Uncurl at 1.2, switch at 2.3 and uncurl again at 3.5. |
 
@@ -63,7 +63,7 @@ The left frames use v0.5.0, the right frames use this cue pass. Both columns hav
 | [`quadruped-knee-hover`](http://localhost:5173/?motion=quadruped-knee-hover&t=2&view=side_right) | 4 | Shins rise from about 1 to 36. Hold 1.5–3.5. Restore the starting emphasis at the seam. |
 | [`quadruped-knee-to-elbow`](http://localhost:5173/?motion=quadruped-knee-to-elbow&t=1.6&view=three_quarter) | 5 | Fold right elbow and left knee first, round at 1.25, unfold at 2 and lengthen from 3.75. |
 | [`quadruped-leg-extension`](http://localhost:5173/?motion=quadruped-leg-extension&t=1&view=three_quarter) | 3 | Left knee rises 382. Both hands remain down, hold 2–3 and fold to hover. |
-| [`reverse-crunch`](http://localhost:5173/?motion=reverse-crunch&t=2.5&view=side_right) | 4 | Small pelvis rise of 22, hold 2–3 and unroll. Hands lift with the curl. |
+| [`reverse-crunch`](http://localhost:5173/?motion=reverse-crunch&t=2.5&view=side_right) | 4 | Small pelvis rise of 46, hold 2–3 and unroll. The hands stay down since the [support repair](../motion-audit/supine-curl-support/README.md). They used to lift with the curl. |
 | [`side-plank`](http://localhost:5173/?motion=side-plank&t=1.25&view=front) | 6 | Waist continues to rise after 0.95. Keep right-side support and a real 1.7–4.3 hold. |
 | [`single-arm-floor-press`](http://localhost:5173/?motion=single-arm-floor-press&t=1&view=three_quarter) | 3 | The right elbow rises 245. Keep 2–4 extended, then lower the arm toward the floor. |
 | [`single-arm-pullover-hold`](http://localhost:5173/?motion=single-arm-pullover-hold&t=1&view=side_right) | 2 | Right wrist drops 263 in the overhead arc. Hold 2–4 and return above the shoulder. |

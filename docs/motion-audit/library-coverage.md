@@ -23,12 +23,12 @@ Ranked by how wrong the movement looks, then by size. Left and right are the fig
 | ---: | --- | --- | --- | --- | --- | --- | ---: |
 | 1 | `suitcase-carry` | 1.1, 2.0 | left side | Each planted foot | The stance foot stays put while the body passes over it | The figure walks on the spot, so the stance foot slides back every step | 592 L, 573 R |
 | 2 | `side-step-squat` | 5.0 to 6.1 | front | Both feet | One foot steps in | Both feet stay on the floor and glide in together | 394 R |
-| 3 | `reverse-crunch` | 1.23 | low side | Head, upper back | Upper back and arms carry the body as the pelvis curls | Only the back of the head touches. Ribs are 15 to 20 up and the hands 66 to 99 up | 502 off balance |
-| | `pelvic-roll-up-fly` | 1.90 | low side | Head, upper back | Shoulders carry the lift | Same fault. Seat is 108 up | 470 off balance |
+| 3 | `reverse-crunch` | 1.23 | low side | Head, upper back | Upper back and arms carry the body as the pelvis curls | Only the back of the head touches. Ribs are 15 to 20 up and the hands 66 to 99 up. [Since fixed](supine-curl-support/README.md) | 502 off balance |
+| | `pelvic-roll-up-fly` | 1.90 | low side | Head, upper back | Shoulders carry the lift | Same fault. Seat is 108 up. [Since fixed](supine-curl-support/README.md) | 470 off balance |
 | 4 | `standing-ball-scapular-cars` | 2.7 | front | Ball | A ball keeps its size | The ball is drawn to fit the gap between the hands, so it shrinks as they come in | 65 |
 | 5 | `hip-car` | 2.8 | front | Body over left foot | Weight shifts onto the standing leg | The pelvis stays midway between the feet | 176 off balance |
 | 6 | `bent-knee-single-leg-heel-lowering` | 1.5 | right side | Body over right toes | Weight moves forward over the forefoot as the heel rises | The body hangs behind the toes | 137 off balance |
-| 7 | `supine-lumbar-rolls` | 0, 4.3 | low side | Seat | Seat and both heels down in the tuck | The seat hangs in the air | 49 up |
+| 7 | `supine-lumbar-rolls` | 0, 4.3 | low side | Seat | Seat and both heels down in the tuck | The seat hangs in the air. [Since fixed](supine-curl-support/README.md) | 49 up |
 | 8 | `prone-abduction-hover` | whole clip | low side | Pelvis, thighs, feet | Hips and thighs rest on the floor | Only the face and chest touch. Feet are 101 up | 41 up |
 | 9 | `standing-stick-thoracic-opener` | 0 to 0.38 | from above | Right hand on pole | "Grip steady" | The hand swings 78° round the pole and the palm moves from 17 to 32 from its centre | 34 slip |
 | 10 | `half-kneeling-hip-extension-pails-rails` | 0, 10 | low right | Right knee | Shin pinned to the floor | The knee and foot hang just above it | 19 up |
@@ -66,7 +66,7 @@ Each batch shares one cause. Batches 2, 3 and 5 change whole-body posture, so th
 | Batch | Clips | Likely fix |
 | --- | --- | --- |
 | 1. Feet that slide | `suitcase-carry`, `side-step-squat` | Pin the stance foot at each step and move the pelvis, as `farmers-walk` does |
-| 2. Resting on the head | `reverse-crunch`, `pelvic-roll-up-fly`, `supine-lumbar-rolls` | The compiler grounds the lowest skin, so tuck the head or round the upper back until the intended part is lowest. Pin the seat in the third |
+| 2. Resting on the head | `reverse-crunch`, `pelvic-roll-up-fly`, `supine-lumbar-rolls` | The compiler grounds the lowest skin, so tuck the head or round the upper back until the intended part is lowest. Pin the seat in the third. **Fixed** by curling the low back and leaning the tuck back, see [before and after](supine-curl-support/README.md) |
 | 3a. Face down, feet highest | `prone-abduction-hover`, `prone-triceps-pulse-extension`, `prone-block-swimmer`, `prone-shoulder-abduction-pails` (hips 41 up) | One shared face-down setup: hips, thighs and feet down |
 | 3b. Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
 | 3c. Same setup | `prone-y-raise`, `prone-t-raise`, `prone-w-raise`, `prone-i-raise` (34) | As 3a |
