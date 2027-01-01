@@ -23,13 +23,13 @@ Ranked by how wrong the movement looks, then by size. Left and right are the fig
 | ---: | --- | --- | --- | --- | --- | --- | ---: |
 | 1 | `suitcase-carry` | 1.1, 2.0 | left side | Each planted foot | The stance foot stays put while the body passes over it | The figure walks on the spot, so the stance foot slides back every step | 592 L, 573 R |
 | 2 | `side-step-squat` | 5.0 to 6.1 | front | Both feet | One foot steps in | Both feet stay on the floor and glide in together | 394 R |
-| 3 | `reverse-crunch` | 1.23 | low side | Head, upper back | Upper back and arms carry the body as the pelvis curls | Only the back of the head touches. Ribs are 15 to 20 up and the hands 66 to 99 up | 502 off balance |
-| | `pelvic-roll-up-fly` | 1.90 | low side | Head, upper back | Shoulders carry the lift | Same fault. Seat is 108 up | 470 off balance |
+| 3 | `reverse-crunch` | 1.23 | low side | Head, upper back | Upper back and arms carry the body as the pelvis curls | Only the back of the head touches. Ribs are 15 to 20 up and the hands 66 to 99 up. [Since fixed](supine-curl-support/README.md) | 502 off balance |
+| | `pelvic-roll-up-fly` | 1.90 | low side | Head, upper back | Shoulders carry the lift | Same fault. Seat is 108 up. [Since fixed](supine-curl-support/README.md) | 470 off balance |
 | 4 | `standing-ball-scapular-cars` | 2.7 | front | Ball | A ball keeps its size | The ball is drawn to fit the gap between the hands, so it shrinks as they come in | 65 |
 | 5 | `hip-car` | 2.8 | front | Body over left foot | Weight shifts onto the standing leg | The pelvis stays midway between the feet | 176 off balance |
 | 6 | `bent-knee-single-leg-heel-lowering` | 1.5 | right side | Body over right toes | Weight moves forward over the forefoot as the heel rises | The body hangs behind the toes | 137 off balance |
-| 7 | `supine-lumbar-rolls` | 0, 4.3 | low side | Seat | Seat and both heels down in the tuck | The seat hangs in the air | 49 up |
-| 8 | `prone-abduction-hover` | whole clip | low side | Pelvis, thighs, feet | Hips and thighs rest on the floor | Only the face and chest touch. Feet are 101 up | 41 up |
+| 7 | `supine-lumbar-rolls` | 0, 4.3 | low side | Seat | Seat and both heels down in the tuck | The seat hangs in the air. [Since fixed](supine-curl-support/README.md) | 49 up |
+| 8 | `prone-abduction-hover` | whole clip | low side | Pelvis, thighs, feet | Hips and thighs rest on the floor | Only the face and chest touch. Feet are 101 up. [Since fixed](face-down-setup/README.md) | 41 up |
 | 9 | `standing-stick-thoracic-opener` | 0 to 0.38 | from above | Right hand on pole | "Grip steady" | The hand swings 78° round the pole and the palm moves from 17 to 32 from its centre | 34 slip |
 | 10 | `half-kneeling-hip-extension-pails-rails` | 0, 10 | low right | Right knee | Shin pinned to the floor | The knee and foot hang just above it | 19 up |
 
@@ -61,25 +61,27 @@ In five of the six, the next key uses `ease_out`, which leaves a still pose at f
 
 ## Suggested fix batches
 
-Each batch shares one cause. Batches 2, 3 and 5 change whole-body posture, so the maintainer should pick from rendered options first, as [AGENTS.md](../../AGENTS.md) asks.
+Each batch shares one cause. **Batch 3 is fixed** by one shared [face-down setup](face-down-setup/README.md). Batches 2, 3 and 5 change whole-body posture, so the maintainer should pick from rendered options first, as [AGENTS.md](../../AGENTS.md) asks.
 
 | Batch | Clips | Likely fix |
 | --- | --- | --- |
 | 1. Feet that slide | `suitcase-carry`, `side-step-squat` | Pin the stance foot at each step and move the pelvis, as `farmers-walk` does. **Fixed**, see [before and after](sliding-feet.md) |
-| 2. Resting on the head | `reverse-crunch`, `pelvic-roll-up-fly`, `supine-lumbar-rolls` | The compiler grounds the lowest skin, so tuck the head or round the upper back until the intended part is lowest. Pin the seat in the third |
-| 3a. Face down, feet highest | `prone-abduction-hover`, `prone-triceps-pulse-extension`, `prone-block-swimmer`, `prone-shoulder-abduction-pails` (hips 41 up) | One shared face-down setup: hips, thighs and feet down |
-| 3b. Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
-| 3c. Same setup | `prone-y-raise`, `prone-t-raise`, `prone-w-raise`, `prone-i-raise` (34) | As 3a |
-| 3d. Same setup | `prone-chest-lift`, `prone-neck-extension-to-neutral`, `prone-femoral-nerve-glide` (34) | As 3a |
-| 4. Floating knee | `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails`, `half-kneeling-pole-shoulder-opener` | Lower the knee to the floor, or draw the pad it seems to rest on |
+| 2. Resting on the head | `reverse-crunch`, `pelvic-roll-up-fly`, `supine-lumbar-rolls` | The compiler grounds the lowest skin, so tuck the head or round the upper back until the intended part is lowest. Pin the seat in the third. **Fixed** by curling the low back and leaning the tuck back, see [before and after](supine-curl-support/README.md) |
+| 3a (fixed). Face down, feet highest | `prone-abduction-hover`, `prone-triceps-pulse-extension`, `prone-block-swimmer`, `prone-shoulder-abduction-pails` (hips 41 up) | One shared face-down setup: hips, thighs and feet down |
+| 3b (fixed). Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
+| 3c (fixed). Same setup | `prone-y-raise`, `prone-t-raise`, `prone-w-raise`, `prone-i-raise` (34) | As 3a |
+| 3d (fixed). Same setup | `prone-chest-lift`, `prone-neck-extension-to-neutral`, `prone-femoral-nerve-glide` (34) | As 3a |
+| 4. Floating knee | `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails`, `half-kneeling-pole-shoulder-opener` | Lower the knee to the floor, or draw the pad it seems to rest on. **Fixed** by [lowering the knee](floating-knees-sudden-starts.md#floating-knees) |
 | 5a. Weight not over the standing foot | `hip-car`, `standing-block-hip-abduction`, `standing-ankle-inversion-eversion` | Shift the pelvis over the foot, as `single-leg-balance` does |
 | 5b. Same | `standing-elevated-hip-flexion-lift-off`, `knee-tibial-rotation` | As 5a |
 | 5c. Heel raise behind the toes | `bent-knee-single-leg-heel-lowering`, `bent-knee-soleus-raise`, `single-leg-calf-isometric` | Move the pelvis forward as the heel rises |
 | 5d. Same | `footwork-toe-articulation`, `dumbbell-calf-raise`, `supported-kettlebell-calf-raise` | As 5c |
 | 6. Equipment | `standing-ball-scapular-cars`, `standing-stick-thoracic-opener`, `single-hip-step-bridge` | Keep the hands a fixed distance apart, lock the grip angle, seat the bag |
-| 7. Sudden starts | The first four in the table above | Use `smooth` on the key after a still pose |
+| 7. Sudden starts | All six in the table above | Use `smooth` on the key after a still pose. **Fixed** in [all six](floating-knees-sudden-starts.md#sudden-starts), with `ease_in` for the warrior |
 
-In batch 3, six clips were rendered. The other eight share the same measurement. `prone-y-raise` and its relatives rest on the chest and toes with the middle of the body up.
+Batch 6: **Fixed**, see [the changes](equipment-drift.md).
+
+These notes describe batch 3 before the fix. Six clips were rendered. The other eight share the same measurement. `prone-y-raise` and its relatives rest on the chest and toes with the middle of the body up.
 
 ## The arm scan's "look once" list
 

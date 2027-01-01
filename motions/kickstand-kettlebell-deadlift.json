@@ -101,7 +101,7 @@
       "t": 2.4,
       "label": "Stand",
       "cue": "Stand through your left leg.",
-      "easing": "ease_out",
+      "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 26,
         "lumbar_flexion": 0,

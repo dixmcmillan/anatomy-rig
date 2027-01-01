@@ -1376,7 +1376,7 @@
       "bone": "pelvis",
       "world_axis": "X",
       "sign": 1,
-      "min_deg": -95,
+      "min_deg": -120,
       "max_deg": 105,
       "order": 0
     },
