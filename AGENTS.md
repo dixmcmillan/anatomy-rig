@@ -33,6 +33,8 @@ Once `schemas/rig-schema.json` is fixed for a milestone, these tracks are indepe
 ## Completion Criteria
 
 - Schema or motion edits: `make validate` exits `0` with zero ROM or unknown-ID errors.
+- Motion pose edits: the figure looks like a person a coach has just positioned. Natural setup comes first and clean contact numbers second, so prefer shallow contact over an unnatural arm, neck or trunk.
+- Whole-body posture or support changes (head support, trunk shape, where limbs rest): show the maintainer rendered options and get a pick before applying the change across clips or merging it.
 - Rig or compiler edits: `make build` regenerates `dist/base-figure.glb` and all `dist/motions/*.glb` cleanly via headless Blender.
 - Viewer edits: `make viewer-build` passes TypeScript checking and Vite bundling with zero errors.
 
