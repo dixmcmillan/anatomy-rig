@@ -2,7 +2,7 @@
 
 **Status:** Implemented (Slices 1–3 Complete)  
 **Target Branch:** `main`  
-**Related Contracts:** [rig-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/rig-schema.json), [motion-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/motion-schema.json), [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py), [solver.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/solver.ts), [viewer.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/viewer.ts), [motion-studio-spec.md](file:///Users/dixon/code/anatomy-rig/docs/motion-studio-spec.md)
+**Related Contracts:** [rig-schema.json](../schemas/rig-schema.json), [motion-schema.json](../schemas/motion-schema.json), [compile_motion.py](../scripts/compile_motion.py), [solver.ts](../viewer/src/solver.ts), [viewer.ts](../viewer/src/viewer.ts), [motion-studio-spec.md](motion-studio-spec.md)
 
 ---
 
@@ -15,7 +15,7 @@ Phase 5 (`floor_pins`) anchored body parts (`sit_bones`, `foot`, `heel`, `shin`,
 
 ### Goals
 1. **Self-to-Self Pins (`self_pins`):** Analytically solve `hand_L/R` or `elbow_L/R` onto named anatomical landmarks on the same rig with smooth `weight` blending (`0..1`), anatomical surface clearance offsets, and grip preservation.
-2. **Parametric Apparatus & Surface Pins (`apparatus` + `surface_pins`):** Support 5 world-fixed coaching apparatuses (`bench`, `box`, `wall`, `bar`, `slant_board`) that both drive generalized leg/arm/hanging-root IK and render cleanly as procedural Three.js props in [viewer.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/viewer.ts).
+2. **Parametric Apparatus & Surface Pins (`apparatus` + `surface_pins`):** Support 5 world-fixed coaching apparatuses (`bench`, `box`, `wall`, `bar`, `slant_board`) that both drive generalized leg/arm/hanging-root IK and render cleanly as procedural Three.js props in [viewer.ts](../viewer/src/viewer.ts).
 3. **100% Backward Compatibility & Blender ↔ TypeScript Parity:** Preserve all 15 existing motions (`ground_contact` and `floor_pins`) unchanged; `make test` and `make test-parity` maintain `< 3.0 mm` world bone position delta, `< 1.0 deg` orientation delta, and `< 0.02` PSD morph delta across every clip including all new relational motions.
 4. **Real-Time Studio Authoring:** Expose both `self_pins` and `apparatus`/`surface_pins` inside **Motion Studio** at 60 fps with live contact-error and stretch diagnostics.
 
@@ -26,7 +26,7 @@ Phase 5 (`floor_pins`) anchored body parts (`sit_bones`, `foot`, `heel`, `shin`,
 
 ---
 
-## 2. Motion Schema Extensions ([motion-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/motion-schema.json) & [validate.py](file:///Users/dixon/code/anatomy-rig/scripts/validate.py))
+## 2. Motion Schema Extensions ([motion-schema.json](../schemas/motion-schema.json) & [validate.py](../scripts/validate.py))
 
 Existing top-level `ground_contact` and `floor_pins` semantics remain unchanged. Phase 6 adds three optional schema properties:
 
@@ -113,7 +113,7 @@ export interface SelfPinSpec {
 - **`"palm"`:** Aligns palm center and palm normal flush against the target landmark outward surface normal (`flatten_thumb = true`, e.g., hand on chest/hip/thigh/opposite palm).
 - **`"touch"`:** Moves the effector contact point (palm center for `hand_*`; `forearm_*.head` / olecranon for `elbow_*`) to the target landmark + `offset_m` while preserving authored distal orientation.
 
-### Validation Rules ([validate.py](file:///Users/dixon/code/anatomy-rig/scripts/validate.py))
+### Validation Rules ([validate.py](../scripts/validate.py))
 - Reject duplicate `apparatus[*].id`, reserved `"floor"` ID, unknown `kind`, invalid `size_m` (`<= 0`), or out-of-range `slope_deg` / `yaw_deg`.
 - Reject any `surface_pins[*].surface` that does not match a declared `apparatus[*].id`.
 - Reject duplicate `effector` entries within `surface_pins` or within `self_pins` on any keyframe.
@@ -128,11 +128,11 @@ export interface SelfPinSpec {
 ## 3. Landmark Geometry & Solver Math (Blender & TypeScript Parity)
 
 ### Canonical Landmark Table
-Every `self_pins` target resolves directly from [rig-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/rig-schema.json) bone head/tail world transforms in **Blender Canonical Space** (`+X` left, `-Y` forward, `+Z` up):
+Every `self_pins` target resolves directly from [rig-schema.json](../schemas/rig-schema.json) bone head/tail world transforms in **Blender Canonical Space** (`+X` left, `-Y` forward, `+Z` up):
 
 | Landmark | Anchor Reference Bone(s) | Nominal Position & Outward Normal |
 | --- | --- | --- |
-| `hand_{L,R}` | `hand_{side}.head`, `middle_01_{side}.head` | Palm grip center `0.6 * hand.head + 0.4 * middle_01.head` (matches `getPalmGripCenter` in [viewer.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/viewer.ts)); palmar normal `±Z` / grip axis |
+| `hand_{L,R}` | `hand_{side}.head`, `middle_01_{side}.head` | Palm grip center `0.6 * hand.head + 0.4 * middle_01.head` (matches `getPalmGripCenter` in [viewer.ts](../viewer/src/viewer.ts)); palmar normal `±Z` / grip axis |
 | `forearm_{L,R}` | `forearm_{side}.head`, `forearm_twist_{side}.tail` | Segment midpoint + radial clearance `0.042 m` |
 | `foot_{L,R}` | `midfoot_{side}.head`, `forefoot_{side}.head` | Dorsal instep midpoint + dorsal normal offset `0.032 m` |
 | `ankle_{L,R}` | `hindfoot_{side}.head` | `hindfoot.head` + lateral/anterior malleolus clearance `0.042 m` |
@@ -144,7 +144,7 @@ Every `self_pins` target resolves directly from [rig-schema.json](file:///Users/
 | `occiput` | `head` | Segment midpoint + posterior skull offset `0.095 m` |
 
 ### Generalized Analytical IK Primitives
-1. **Generalized `solve_arm_ik`:** Extend existing `solve_arm_ik` in [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py) and `solveArmIK` in [solver.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/solver.ts) (currently hardcoded to floor normal and thumb flattening) with:
+1. **Generalized `solve_arm_ik`:** Extend existing `solve_arm_ik` in [compile_motion.py](../scripts/compile_motion.py) and `solveArmIK` in [solver.ts](../viewer/src/solver.ts) (currently hardcoded to floor normal and thumb flattening) with:
    - `palm_normal: Vector` (default `(0, 0, 1)`), replacing hardcoded `col_x_h = (0, 0, -sx)` so palms orient naturally onto vertical walls, diagonal bars, or body surfaces;
    - `flatten_thumb: boolean` (default `true` for flat-floor/wall palms; `false` for `grab` / `bar` grip);
    - `target_is_palm_center: boolean` (shifts `wrist_target` by `-palm_offset` so palm center—not wrist joint—aligns cleanly onto bars, ankles, or opposite palms);
@@ -157,7 +157,7 @@ Every `self_pins` target resolves directly from [rig-schema.json](file:///Users/
 5. **Mutual Hand Clasp Ordering:** If `hand_L` targets `hand_R` (one-way), resolve `hand_R` first (FK or world pin), then lock `hand_L` onto `hand_R`'s palm center. If both target each other mutually, solve both hands to the midpoint of their FK palm centers with opposing palm normals.
 
 ### Deterministic 5-Stage Evaluation Pipeline
-Both [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py) and [solver.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/solver.ts) execute identical passes each frame:
+Both [compile_motion.py](../scripts/compile_motion.py) and [solver.ts](../viewer/src/solver.ts) execute identical passes each frame:
 1. **Interpolate:** Evaluate keyframe DOFs, `pelvis_offset_m`, and pin specs/weights (`floor_pins`, `surface_pins`, `self_pins`).
 2. **Pre-Contact FK:** Clear non-Basis PSD shape keys, apply FK joint rotations/offsets (`macro_dofs`, `explicit_micro_union`, `coupled_rhythms`), and evaluate pre-contact PSD weights for accurate soft-tissue floor clearance.
 3. **Pass 1 — World Anchors (`floor_pins` + `surface_pins`):** Resolve weight-bearing root shift (`sit_bones`, grounded legs, or hanging `bar` grip), then solve pinned legs and world/apparatus-pinned arms or elbows.
@@ -166,13 +166,13 @@ Both [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_mo
 
 ### Manifest & Solver Diagnostics
 - Export `apparatus`, `surface_pins`, and `self_pins` in `dist/motions/manifest.json` (`MotionEntry` / `MotionPhase`) for lossless Studio loading.
-- Extend `PoseDiagnostics` in [solver.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/solver.ts) with `selfPinErrorM` and `surfacePinErrorM` (max residual contact distance across active pins) surfaced as live Studio status pills.
+- Extend `PoseDiagnostics` in [solver.ts](../viewer/src/solver.ts) with `selfPinErrorM` and `surfacePinErrorM` (max residual contact distance across active pins) surfaced as live Studio status pills.
 
 ---
 
 ## 4. Procedural Apparatus Rendering & Studio UX
 
-### Procedural Three.js Props ([viewer.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/viewer.ts))
+### Procedural Three.js Props ([viewer.ts](../viewer/src/viewer.ts))
 Alongside existing `barbell` and `trx` props, `updateProps()` renders `motion.apparatus` entries inside `this.propGroup` (converted from Blender Canonical Space to glTF Y-up via `C_zup_to_yup`: `(x, z, -y)`), toggled cleanly by the **Show Props** setting:
 - `bench`: matte charcoal padded top + dark powder-coated support frame.
 - `box`: chamfered matte plyo box sized to `size_m`.
@@ -180,7 +180,7 @@ Alongside existing `barbell` and `trx` props, `updateProps()` renders `motion.ap
 - `bar`: brushed matte steel pull-up bar with minimal vertical posts outside the grip span.
 - `slant_board`: extruded wedge geometry matching `slope_deg` and `size_m`.
 
-### Motion Studio Controls ([studio.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/studio.ts))
+### Motion Studio Controls ([studio.ts](../viewer/src/studio.ts))
 - **Self Pins Block** (inside Pelvis & Contacts): quick rows for `L Hand`, `R Hand`, `L Elbow`, `R Elbow` with target selector, `Grab | Palm | Touch` mode toggle, `weight` slider (`0.00–1.00`), and `[X, Y, Z]` fine offset nudge. Respects **L/R Symmetry** automatically (e.g., pinning `hand_L -> ankle_R` mirrors `hand_R -> ankle_L`).
 - **Apparatus & Surface Pins Blocks:** **Apparatus (Motion)** adds/renames/removes (`bench`, `box`, `wall`, `bar`, `slant_board`) props with live `Pos [X, Y, Z]`, `Size [W, D, H]`, `Yaw`, and `Slope` inputs (pruning orphaned `surface_pins` on removal); **Surface Pins (Keyframe)** pins effectors to any apparatus with optional `contact`, `weight` slider (`0.00–1.00`), optional `Custom Offset (m)` `[X, Y, Z]` toggle, **Apply to All**, **L/R Symmetry**, and bidirectional conflict cleanup against `floor_pins` / `self_pins`.
 
