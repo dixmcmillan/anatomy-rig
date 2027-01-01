@@ -1,6 +1,6 @@
 # Which compensations are worth showing side by side?
 
-This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Ten pairs are built as drafts](#built). Pairs 4 to 10 are prototypes, and the maintainer picks which stay.
+This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Ten pairs are built as drafts](#built). The maintainer has reviewed pairs 4 to 10 and kept all seven, two of them with changes.
 
 **Start with the [first batch of ten](#first-batch).** Four points shape it:
 
@@ -236,7 +236,7 @@ Joint changes alone may not be enough for pairs 4, 5, 6, 8, 9 and 10, where the 
 
 ## Built
 
-All ten pairs open from **See a compensation** in View. They are drafts awaiting the maintainer's pick. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
+All ten pairs open from **See a compensation** in View. The maintainer has decided pairs 4 to 10. Every example still carries its Draft label. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
 
 Each sheet shows the desktop close-up, then the phone view on opening, then the phone close-up from **See the change**.
 
@@ -258,49 +258,49 @@ The [tests](../../viewer/test/compensations.test.mjs) check joint limits, contac
 
 ### Pairs 4 to 10
 
-Each review sheet shows the usual form beside B, whole figure and close view, then the text from the viewer, then B alone at 10 frames per second around the named moment. The phone sheets show the same pair at 390 px.
+Each review sheet shows the usual form beside B, whole figure and close view, then the text from the viewer, then B alone at 10 frames per second around the named moment. The phone sheets show the same pair at 390 px. Sheets 5 and 10 also keep a small row with the version before the maintainer's changes.
 
 **Pair 4**
 
 ![Low back sags, 1.7 s](compensations/04-low-back-sags.jpg)
 
-Verdict: Keep. The dip reads at once and the forearms and toes hold. [Phone sheet](compensations/low-back-sags.jpg).
+Verdict: Decided by the maintainer: keep as shown. The dip reads at once and the forearms and toes hold. [Phone sheet](compensations/low-back-sags.jpg).
 
 **Pair 5**
 
 ![Low back arches, 2 s](compensations/05-low-back-arches-bridge.jpg)
 
-Verdict: Change. Honest but subtle, and the low back has only 3° left, so it needs a closer view rather than a larger bend. [Phone sheet](compensations/low-back-arches-bridge.jpg).
+Verdict: Decided by the maintainer: keep the pose, with a closer side view. Both the opening view and **See the change** now frame the ribs, low back and pelvis. The bend is unchanged, because the low back has only 3° left. [Phone sheet](compensations/low-back-arches-bridge.jpg).
 
 **Pair 6**
 
 ![Chest twists open, 1.35 s](compensations/06-chest-twists-open.jpg)
 
-Verdict: Keep. The chest and elbow both show it while the hand and hips stay still. [Phone sheet](compensations/chest-twists-open.jpg).
+Verdict: Decided by the maintainer: keep as shown. The chest and elbow both show it while the hand and hips stay still. [Phone sheet](compensations/chest-twists-open.jpg).
 
 **Pair 7**
 
 ![Body leans to one side, 1.73 s](compensations/07-body-leans.jpg)
 
-Verdict: Keep. The lean is plain and lasts through both steps. [Phone sheet](compensations/body-leans.jpg).
+Verdict: Decided by the maintainer: keep as shown. The lean is plain and lasts through both steps. [Phone sheet](compensations/body-leans.jpg).
 
 **Pair 8**
 
 ![Standing knee drifts inward, 2 s](compensations/08-standing-knee-drifts.jpg)
 
-Verdict: Keep. The clearest of the seven, with the foot and hips exactly where A has them. [Phone sheet](compensations/standing-knee-drifts.jpg).
+Verdict: Decided by the maintainer: keep as shown. The clearest of the seven, with the foot and hips exactly where A has them. [Phone sheet](compensations/standing-knee-drifts.jpg).
 
 **Pair 9**
 
 ![Free-side hip drops, 2 s](compensations/09-free-side-hip-drops.jpg)
 
-Verdict: Keep. It needed 14° to read, more than the guess, and is clearer in the close view than in the whole figure. [Phone sheet](compensations/free-side-hip-drops.jpg).
+Verdict: Decided by the maintainer: keep as shown. It needed 14° to read, more than the guess, and is clearer in the close view than in the whole figure. [Phone sheet](compensations/free-side-hip-drops.jpg).
 
 **Pair 10**
 
 ![Hips shift to one side, 1.85 s](compensations/10-hips-shift.jpg)
 
-Verdict: Keep as the replacement for heel weight. The trunk travels with the hips, so check that the pelvis is what draws the eye. [Phone sheet](compensations/hips-shift.jpg).
+Verdict: Decided by the maintainer: keep, with a larger shift. The pelvis now moves 113 mm to the side instead of 74 mm, while the upper chest moves 34 mm and the head 27 mm instead of 74 mm each. The knees stay within 20 mm of the ankles from side to side, and the depth matches. [Phone sheet](compensations/hips-shift.jpg).
 
 | Pair | Starting guess | Built | Other joints that moved | Least room to a limit |
 | --- | --- | --- | --- | --- |
@@ -310,9 +310,9 @@ Verdict: Keep as the replacement for heel weight. The trunk travels with the hip
 | 7. Body leans to one side | 12 to 15° of lean | `lumbar_lateral_flexion_left` +9 and `thoracic_lateral_flexion_left` +7, held from 1.73 to 4 s | `shoulder_abduction_L` +16 and `_R` -15 keep the arms hanging. `neck_lateral_flexion_left` -8 limits the head tip | `thoracic_lateral_flexion_left`, 18° |
 | 8. Standing knee drifts inward | None given | The left knee joint moves 61 mm toward the midline, an 18° turn about the line from hip to ankle | Equal to `hip_abduction_L` -6.7, `hip_external_rotation_L` -13.5, `tibial_external_rotation_L` +18.6, `ankle_inversion_L` +5.8 and under 2° at the hip and ankle in the other plane | `hip_abduction_L`, 15° |
 | 9. Free-side hip drops | 8 to 10° | `pelvis_lateral_tilt` -14. The left hip joint sits 57 mm lower | `hip_abduction_R` -14.6 follows from the tilt. `lumbar_lateral_flexion_left` -14 keeps the chest upright. `hip_abduction_L` +4.4 and `hip_external_rotation_L` -13.5 keep the lifted leg hanging | `hip_abduction_R`, 9° |
-| 10. Hips shift to one side, a reserve | None given | `hip_abduction_L` -12 and `hip_abduction_R` +12.7. The pelvis moves 74 mm to the left at the same depth | None. The trunk and arms travel with the pelvis | `hip_abduction_L`, 30° |
+| 10. Hips shift to one side, a reserve | None given | `hip_external_rotation_L` +18 and `_R` -18 swing the pelvis over the planted feet. It moves 113 mm to the left at the same depth | `lumbar_lateral_flexion_left` -18 and `thoracic_lateral_flexion_left` +15 keep the trunk near the midline and the shoulders within 3° of level. `neck_lateral_flexion_left` +3. The knees turn 11° inward on the left and 15° outward on the right to stay over the feet | `thoracic_lateral_flexion_left`, 10° |
 
-**How contacts are kept.** Two small additions to the overlay did it. A joint change can be a list with one value per source key, for the plank, bridge and squat, where holding a contact is not proportional to the change. The step-down needs `kneeIn`, because the live solver always points a pinned knee along the foot. It turns the knee about the line from hip to ankle, so the hip and foot cannot move. It exists only in the live viewer, and no motion file or schema uses it.
+**How contacts are kept.** Two small additions to the overlay did it. A joint change can be a list with one value per source key, for the plank and bridge, where holding a contact is not proportional to the change. The step-down and squat need `kneeIn`, because the live solver always points a planted knee along the foot. It turns the knee about the line from hip to ankle, so the hip and foot cannot move. It exists only in the live viewer, and no motion file or schema uses it.
 
 Largest distance from A at any point in the clip, over 91 samples:
 
@@ -325,7 +325,7 @@ Largest distance from A at any point in the clip, over 91 samples:
 | 7 | Both feet, pelvis | 0 mm |
 | 8 | Both feet, pelvis | 0 mm |
 | 9 | Standing foot | 0 mm |
-| 10 | Both feet | 0.7 mm |
+| 10 | Both feet | 0.1 mm |
 
 ### Weight drifts to the heels is not kept
 
@@ -335,7 +335,7 @@ The prototype added 6° of hip bend and took 6° from the knees at the same dept
 
 ## For the maintainer to decide
 
-1. **Which pairs stay.** Strike, swap or reorder the first batch.
+1. **Whether pairs 1 to 3 stay as built.** Pairs 4 to 10 are decided above.
 2. **How large B may be.** Recommended: large enough to see on a phone, with "enlarged" in the caption.
 3. **Whether heel weight stays out.** Its prototype was hard to see, so a reserve is built instead. Recommended: leave it out.
 4. **Which way the carry leans.** Studies saw both directions. Toward the weight is drafted because the bell stays clearer of the leg.
