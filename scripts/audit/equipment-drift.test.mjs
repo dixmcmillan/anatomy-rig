@@ -66,3 +66,12 @@ test("the thoracic opener keeps one grip on the pole", async () => {
   assert.ok(spread(distances) < 1, `the palm moves ${spread(distances)} mm in or out`);
   assert.ok(spread(heights) < 2, `the palm slides ${spread(heights)} mm along the pole`);
 });
+
+test("the sandbag rests on the hip crease through the whole rep", async () => {
+  await visit("single-hip-step-bridge", ({ t, skin, bag }) => {
+    // The crease runs from the pelvis to the top of the thigh, which the audit files under the shin.
+    const crease = ["sit_bones", "trunk", "shin_L"].flatMap(name => skin.groups[name].points);
+    const gap = 1000 * convex(bag.children[0]).distance(crease);
+    assert.ok(Math.abs(gap) < 4, `bag ${gap} mm from the hip at ${t} s`);
+  });
+});

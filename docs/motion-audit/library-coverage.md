@@ -79,6 +79,8 @@ Each batch shares one cause. Batches 2, 3 and 5 change whole-body posture, so th
 | 6. Equipment | `standing-ball-scapular-cars`, `standing-stick-thoracic-opener`, `single-hip-step-bridge` | Keep the hands a fixed distance apart, lock the grip angle, seat the bag |
 | 7. Sudden starts | The first four in the table above | Use `smooth` on the key after a still pose |
 
+Batch 6: **Fixed**, see [the changes](equipment-drift.md).
+
 In batch 3, six clips were rendered. The other eight share the same measurement. `prone-y-raise` and its relatives rest on the chest and toes with the middle of the body up.
 
 ## The arm scan's "look once" list
