@@ -23,7 +23,7 @@ const ids = result => result.results.map(row => row.entry.motion.id);
 
 test("movement options distinguish supported builds, teaching text and the shared cutaway", () => {
   const options = id => entries.find(e => e.motion.id === id).features;
-  assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["fuller", "female", "soft_torso", "waist", "legs", "guides", "anatomy", "hip", "knee", "learn", "pair"]));
+  assert.deepEqual(new Set(options("bodyweight-squat")), new Set(["fuller", "female", "soft_torso", "waist", "legs", "guides", "anatomy", "hip", "knee", "learn", "pair", "compensation"]));
   assert.deepEqual(new Set(options("kettlebell-goblet-squat")), new Set(["fuller", "female", "soft_torso", "waist", "legs", "guides", "anatomy", "learn"]));
   assert.deepEqual(new Set(options("bench-supported-kettlebell-row")), new Set(["fuller", "female", "soft_torso", "waist", "legs", "anatomy", "learn"]));
   assert.ok(options("floor-get-up").includes("fuller"));
@@ -67,7 +67,8 @@ test("paired exercises, illustrated reaches and What if? lead to different examp
   const limits = ids(find("", { feature: "limit" }));
   assert.deepEqual(reaches, ["shoulder-car"]);
   assert.deepEqual(ids(find("", { feature: "compensation" })), [
-    "dumbbell-lateral-raise", "dumbbell-stiff-leg-deadlift", "staggered-stance-arm-raise",
+    "bodyweight-squat", "dumbbell-lateral-raise", "dumbbell-stiff-leg-deadlift", "forearm-plank", "glute-bridge",
+    "lateral-step-down", "single-arm-dumbbell-row", "single-leg-balance", "staggered-stance-arm-raise", "suitcase-carry",
   ]);
   assert.deepEqual(limits, ["knee-to-wall-ankle-rock", "mini-squat", "wall-reach-hip-hinge"]);
   assert.ok(pairs.includes("forward-step-up") && pairs.includes("lateral-step-up"));
