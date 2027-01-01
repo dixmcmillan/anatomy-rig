@@ -36,9 +36,14 @@ const clips = {
   "hip-flexion-twist-bridge": {
     hold: [[5.2, 5.2]], planted: { L: [[0, 6.7]], R: [[0, 0], [4, 6.7]] }, standing: ["L"],
   },
+  // The feet are 223 mm up, so the trunk tips further and rolls further over
+  // the shoulders. The toes start off the deck and the heels rock as they land.
+  "balance-platform-band-bridge": {
+    hold: [[1.4, 2]], planted: [[0, 3.8]], lift: 223, rocks: true, roll: 26,
+  },
 };
 
-for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0 }] of Object.entries(clips)) {
+for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0, rocks, roll = 20 }] of Object.entries(clips)) {
   test(id + " finishes at the hips with the lower back at rest", async () => {
     const entry = entries.find(m => m.id === id);
     const { mesh, scene, mixer, action } = await loadClip(entry);
@@ -56,6 +61,7 @@ for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0 
     const heels = Object.fromEntries(SIDES.map(s => [s, points(new RegExp("^hindfoot_" + s))]));
     const within = (spans, t) => spans.findIndex(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6);
     const anchors = {}, backSlip = slipReader(back, p => p.y);
+    const heelSlip = Object.fromEntries(SIDES.map(s => [s, slipReader(heels[s], p => p.y - lift / 1000)]));
     let shoulders;
 
     for (const [t] of timeline(entry)) {
@@ -74,7 +80,7 @@ for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0 
       const shoulder = joint("upper_arm_L");
       shoulders ??= shoulder.clone();
       const drift = Math.hypot(shoulder.x - shoulders.x, shoulder.z - shoulders.z) * 1000;
-      assert.ok(drift < 20, `shoulders slide ${mm(drift)}` + at);
+      assert.ok(drift < roll, `shoulders slide ${mm(drift)}` + at);
 
       // The joint can stay put while the skin under it slides, and the reverse.
       const slip = backSlip.read().slip * 1000;
@@ -98,7 +104,12 @@ for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0 
         const spans = planted[s] ?? planted, span = Array.isArray(spans) ? within(spans, t) : -1;
         if (span < 0) continue;
         const gap = low(heels[s]) - lift;
-        assert.ok(Math.abs(gap) < 2, `${s} heel ${mm(gap)} from its support` + at);
+        assert.ok(Math.abs(gap) < (rocks ? 3 : 2), `${s} heel ${mm(gap)} from its support` + at);
+        if (rocks) {
+          const slide = heelSlip[s].read().slip * 1000;
+          assert.ok(slide < 5, `${s} heel slides ${mm(slide)}` + at);
+          continue;
+        }
         const key = s + span, anchor = anchors[key] ??= heels[s].map(p => p.clone());
         // Only the skin that bears on the floor, so a flexing ankle is free to move.
         heels[s].forEach((p, i) => {

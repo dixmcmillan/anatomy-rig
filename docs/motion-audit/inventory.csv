@@ -20,7 +20,7 @@
 "assisted-double-knee-to-chest","true","floor","0-1.75 Draw in | 1.75-3.25 Hold | 3.25-4.75 Ease out | 4.75-5.25 Settle","0-5.25 ?","","back or shoulders","none","","","bodyweight floor"
 "backward-crab-walk","false","none","0-0.16667 Low crab | 0.16667-0.83333 Left hand | 0.83333-1.16667 Transfer | 1.16667-1.83333 Right hand | 1.83333-2.16667 Transfer | 2.16667-2.83333 Left hand | 2.83333-3.16667 Transfer | 3.16667-3.83333 Right hand | 3.83333-4.16667 Transfer | 4.16667-4.83333 Left hand | 4.83333-5.5 Settle","0-5.5 ?","","transfer, check changing supports","none","","","bodyweight floor"
 "balance-dome-myotatic-crunch","true","none","0-1.9 Lengthen | 1.9-2.7 Curl | 2.7-5 Pause","0-5 foot_L foot_R","","","none","balance_dome/balance_dome","","balance_dome"
-"balance-platform-band-bridge","true","floor","0-1.4 Setup | 1.4-2 Lift | 2-3.8 Hold","0-3.8 ?","","back or shoulders","none","balance_platform/balance_platform","thigh_band/thighs","thigh_band balance_platform"
+"balance-platform-band-bridge","true","none","0-1.4 Lift | 1.4-2 Hold | 2-3.8 Lower","0-3.8 ?","","back or shoulders","none","balance_platform/balance_platform","thigh_band/thighs","thigh_band balance_platform"
 "balance-platform-plank-tilt","true","floor","0-1.2 Setup | 1.2-2.3 Right | 2.3-3.5 Center | 3.5-4.6 Left","0-4.6 ?","","hands or elbows and lower limbs","none","balance_platform/balance_platform","","balance_platform"
 "balance-platform-push-up-hold","true","floor","0-1.4 Setup | 1.4-3.9 Lower | 3.9-5.7 Hold","0-5.7 ?","","review support","none","balance_platform/balance_platform","","balance_platform"
 "balancing-hip-dip","true","floor","0-1.2 Setup | 1.2-2.3 Right | 2.3-3.5 Center | 3.5-4.6 Left","0-4.6 ?","","review support","none","","","bodyweight"
