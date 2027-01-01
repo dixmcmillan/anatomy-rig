@@ -46,6 +46,8 @@ Ranked by how wrong the movement looks. Sizes are in mm. Batches marked **pick f
 
 P5 is the mildest to look at. P6 is a single frame.
 
+**Options for P2, P3 and P5** are rendered and waiting for a pick in [posture options](posture-options/README.md).
+
 **P1**
 
 ![Six curls seen from floor level, each with a gap under the ribs](second-pass/1-curl-on-the-seat.jpg)
