@@ -146,7 +146,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Stop before the hip pinches.",
+      "cue": "Hip pinching? Come up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 21,

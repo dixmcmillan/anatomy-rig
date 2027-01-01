@@ -28,9 +28,10 @@ REPORT = ROOT / "docs/research/cue-timing.md"
 ADDITIONS = {
     1: ["hip-hinge-reverse-lunge", "hip-led-squat"],
     3: ["kickstand-ball-squeeze-hinge", "kickstand-dumbbell-hinge", "wall-ball-slider-hinge", "wall-reach-hip-hinge"],
-    4: ["half-kneeling-landmine-press"],
+    4: ["half-kneeling-landmine-press", "incline-barbell-bench-press"],
     12: ["kneeling-dowel-shoulder-stretch"],
-    15: ["a-skip", "forward-sled-drag"],
+    15: ["a-skip", "cane-assisted-walking", "forward-sled-drag"],
+    20: ["seated-long-axis-hip-traction-with-ankle-pumps"],
     23: ["lateral-bound-to-single-leg-stick"],
     24: ["30-second-chair-stand", "four-stage-balance-test", "timed-up-and-go"],
     25: ["abdominal-excursion", "lateral-rib-expansion", "follow-a-moving-target", "keep-looking-at-a-fixed-target"],

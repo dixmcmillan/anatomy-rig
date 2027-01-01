@@ -99,7 +99,7 @@
     {
       "t": 1.5,
       "label": "Squat",
-      "cue": "Sit back with both heels down.",
+      "cue": "Sit back, heels down, to a comfortable depth.",
       "easing": "smooth",
       "pelvis_offset_m": [
         -0.042,
@@ -141,7 +141,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Pause at a comfortable depth, before any groin pinch.",
+      "cue": "Groin pinching? Come up.",
       "easing": "smooth",
       "pelvis_offset_m": [
         -0.042,

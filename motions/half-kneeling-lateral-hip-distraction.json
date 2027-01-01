@@ -117,7 +117,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Back off if the groin pinches.",
+      "cue": "Groin pinching? Back off.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 6,

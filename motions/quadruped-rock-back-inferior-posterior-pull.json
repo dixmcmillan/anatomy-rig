@@ -124,7 +124,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Stay short of any pinching.",
+      "cue": "Stay short of pinching.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,

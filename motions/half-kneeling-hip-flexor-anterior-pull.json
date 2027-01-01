@@ -118,7 +118,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Stop for pinching or discomfort.",
+      "cue": "Pinching or discomfort? Stop.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 0,
