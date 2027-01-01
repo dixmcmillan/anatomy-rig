@@ -1,6 +1,6 @@
 import {
   ACCESSORY_VALID_ATTACHES, MOTION_PROPS, SHAPE_NAMES, isCameraPreset, isShapeWeights,
-  readGazeTarget, readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights,
+  readCaneTip, readGazeTarget, readRollerTravel, requiresBandPole, teachingHash, validateTeaching, type ShapeWeights,
 } from "./registry.js";
 import { sampleGazeTarget } from "./gaze.js";
 import { bindTabs } from "./tabs";
@@ -415,6 +415,7 @@ const ACCESSORY_KINDS: AccessoryKind[] = [
   "dowel",
   "sandbag",
   "sled",
+  "cane",
   "ankle_weight",
   "stability_ball", "slider", "resistance_band",
 ];
@@ -431,6 +432,7 @@ const ACCESSORY_KIND_LABELS: Record<AccessoryKind, string> = {
   resistance_band: "Resistance Band",
   sandbag: "Sandbag",
   sled: "Sled with Waist Belt",
+  cane: "Cane",
 };
 const ACCESSORY_ATTACH_LABELS: Record<AccessoryAttach, string> = {
   both_hands: "Both Hands (Double / Grip)",
@@ -536,7 +538,7 @@ function cloneApparatus(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
 
 function cloneAccessories(list?: AccessorySpec[]): AccessorySpec[] | undefined {
   if (list === undefined) return undefined;
-  return list.map((item) => ({ kind: item.kind, attach: item.attach }));
+  return structuredClone(list);
 }
 
 function normalizeAccessories(list?: AccessorySpec[]): AccessorySpec[] | undefined {
@@ -547,7 +549,7 @@ function normalizeAccessories(list?: AccessorySpec[]): AccessorySpec[] | undefin
     const key = `${item.kind}:${item.attach}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ kind: item.kind, attach: item.attach });
+    out.push(structuredClone(item));
   }
   return out;
 }
@@ -1752,7 +1754,10 @@ export function validateImportedMotion(
         return;
       }
       seen.add(pairKey);
-      list.push({ kind: kind as AccessoryKind, attach: attach as AccessoryAttach });
+      const tip = readCaneTip(item, durationNum, accCtx, errors);
+      list.push({
+        kind: kind as AccessoryKind, attach: attach as AccessoryAttach, ...(tip && { tip_track: structuredClone(tip) }),
+      });
     });
     return list;
   };
@@ -3554,8 +3559,14 @@ export class MotionStudio {
       this.callbacks.onToast("Move earlier roller keys inside the new duration first", "warn");
       return;
     }
+    const tips = (this.activeDraft.accessories ?? []).flatMap(a => a.tip_track && a.tip_track.length > 1 ? [a.tip_track] : []);
+    if (tips.some(keys => keys[keys.length - 2].t >= newDur)) {
+      this.inputDuration.value = String(oldDur);
+      this.callbacks.onToast("This cane clip needs its full duration. Shorten the tip track in the motion file first", "warn");
+      return;
+    }
     this.pushUndoSnapshot();
-    for (const keys of gaze ? [...rollers, gaze] : rollers) {
+    for (const keys of [...rollers, ...tips, ...(gaze ? [gaze] : [])]) {
       const end = keys[keys.length - 1];
       if (end.t === oldDur || end.t > newDur) end.t = newDur;
     }
@@ -3937,7 +3948,7 @@ export class MotionStudio {
         acc.id === "pelvis" &&
         (!this.authoredOnly || hasPelvisExtraAuthored) &&
         (!hasQuery || "world heading_deg".includes(query) ||
-          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole foam roller travel accessories dumbbell kettlebell indian club thigh band dowel sandbag sled waist belt tow line ankle weight ankle cuff resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
+          "ground contact stance floor pins sit bones heel shin hand self pins apparatus bench box wall bar slant board yoga block pole foam roller travel accessories dumbbell kettlebell indian club thigh band dowel sandbag sled cane waist belt tow line ankle weight ankle cuff resistance band slider stability ball balance dome platform surface pins prop pelvic tuck isolated pelvis offset x y z".includes(query));
 
       const showGaze = acc.id === "spine" && (!this.authoredOnly || doc?.gaze_target) &&
         (!hasQuery || "gaze target eyes tracking".includes(query));
@@ -4684,7 +4695,11 @@ export class MotionStudio {
         return;
       }
       this.pushUndoSnapshot();
-      doc.accessories = [...existing, { kind, attach: nextAttach }];
+      doc.accessories = [...existing, {
+        kind, attach: nextAttach,
+        // Start planted beside the foot. Later keys come from the motion file.
+        ...(kind === "cane" && { tip_track: [{ t: 0, position_m: [nextAttach === "hand_L" ? 0.3 : -0.3, 0, 0] }] }),
+      }];
       this.commitDraftUpdate({
         recomputeAnchors: false,
         rebuildJoints: this.authoredOnly,
@@ -5698,7 +5713,7 @@ export class MotionStudio {
     if (list.length === 0) {
       const hint = document.createElement("div");
       hint.className = "pin-empty-hint";
-      hint.textContent = "No accessories yet. Add a dumbbell, kettlebell, block, club, band, or dowel.";
+      hint.textContent = "No accessories yet. Add a dumbbell, kettlebell, block, club, band, dowel, or cane.";
       host.appendChild(hint);
       return;
     }
@@ -5739,6 +5754,7 @@ export class MotionStudio {
         }
         this.pushUndoSnapshot();
         item.attach = nextAttach;
+        for (const key of item.tip_track ?? []) key.position_m[0] *= -1;
         this.commitDraftUpdate({ recomputeAnchors: false, seekToSelectedKf: true });
       });
 

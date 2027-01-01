@@ -7,7 +7,7 @@ import { createServer } from "vite";
 const vite = await createServer({
   configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, optimizeDeps: { noDiscovery: true },
 });
-const { indexMovement, isHeldEffort, search, muscleKey, muscleLabels } = await vite.ssrLoadModule("/src/discovery.ts");
+const { indexMovement, isHeldEffort, isPrototype, search, muscleKey, muscleLabels } = await vite.ssrLoadModule("/src/discovery.ts");
 const { readShare, shareUrl } = await vite.ssrLoadModule("/src/share.ts");
 const { catalog } = await vite.ssrLoadModule("/src/catalog.ts");
 const { reviewBatches, nextPending } = await vite.ssrLoadModule("/src/review-batches.ts");
@@ -17,7 +17,7 @@ await vite.close();
 
 const dir = new URL("../../motions/", import.meta.url);
 const entries = readdirSync(dir).filter(file => file.endsWith(".json")).sort()
-  .map(file => indexMovement(JSON.parse(readFileSync(new URL(file, dir)))));
+  .map(file => JSON.parse(readFileSync(new URL(file, dir)))).filter(m => !isPrototype(m)).map(m => indexMovement(m));
 const find = (...args) => search(entries, ...args);
 const ids = result => result.results.map(row => row.entry.motion.id);
 

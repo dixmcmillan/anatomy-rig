@@ -68,6 +68,22 @@ The tip and left sole shared lift and landing keys. Their clearance curves diffe
 
 At 1× on desktop and an emulated phone, both modes showed the same phase changes through replay. Studio flagged near-full leg extension at some transfers in both the prototype and the source walk. Support and unloading are animation labels. The rig measures no force.
 
+**Committed prototype.** [Cane-Assisted Walking](../authoring-motions.md#cane-with-a-planted-tip) repeats this trial with the same foot contacts at 1.5625 times the duration, so each stride takes 2 s and each transfer 0.25 s. Multiply the times above by 1.5625 for the clip. Its tip lands 120 mm in front of the left hindfoot origin, 305 mm right of the midline, with a 35 mm lift. The cap radius is 18 mm.
+
+| Measured over 7 s, in mm | Studio | Baked View |
+| --- | ---: | ---: |
+| Grip error at keys / between keys, sampled at 500 Hz | 0.002 / 1.012 | 0.003 / 0.390 |
+| Planted tip drift and floor gap | 0.00 | 0.00 |
+| Change in cane length | 0.00 | 0.00 |
+| Change after an out-of-order seek | 0.00 | 0.00 |
+| Peak clearance in swing, tip / sole | 35.0 / 34.0 | 35.0 / 34.0 |
+| Minimum gap from cane to either leg | 123.3 | 123.3 |
+| Minimum gap between the lower legs | 21.9 | 21.9 |
+| Gap from hand to handle | 0.41 to 1.21 | 0.42 to 0.89 |
+| Planted sole height error / drift | <0.001 / 0.229 | 0.069 / 0.250 |
+
+The shaft tilts up to 8.4° during a plant. A flat cap of the same width would dig in 2.6 mm at that angle. The 22 mm cap from the first trial would dig in 3.2 mm.
+
 **For clinical review**, does simultaneous tip and left-foot contact at 1.08 and 2.36 s read correctly, with 0.16 s before the right step, 0.48 s of step-through and 0.16 s of unloading before lift? Should any of these events shift, including the final plant at 3.64 s?
 
 ## Reusable work and verification
