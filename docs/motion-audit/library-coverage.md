@@ -78,9 +78,9 @@ Blue outlines everything touching a support. The red line drops from the estimat
 
 ### What stays unclear
 
-- **18 speed changes, since settled.** 16 are fixed. `floor-get-up` is a brisk drill and stays. `modified-90-90-liftoff-rollover` is still abrupt and needs more than a timing edit. See [every curve](speed-changes.md).
+- **18 speed changes, since settled.** All 18 are fixed. See [every curve](speed-changes.md).
 - **`thoracic-twist-crunch` and `knees-up-cross-crunch`.** Their head and arms stay up between reps, much as in P3. The text says to lower the shoulders but not the head. A coach should say whether the head should rest.
-- **`tripod-get-up`.** The seat has just left the floor. Playback would show whether the body leans onto the hand first.
+- **`tripod-get-up`, since settled.** The seat lifted before the body leaned onto the hand. It now [leans first](speed-changes.md#tripod-get-up).
 
 ### The clips where balance is not judged
 

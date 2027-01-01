@@ -1584,7 +1584,7 @@ def _verify_phase8_hip_brief_motions(
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
     kn_r_0 = kn_r_lift = hf_r_0 = hf_r_lift = None
     kn_l_mir = kn_l_lift = None
-    for t_s in (0.0, 1.6, 3.2, 4.8, 6.2, 7.1, 8.0):
+    for t_s in (0.0, 1.6, 3.2, 4.8, 6.2, 8.1, 9.7):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         kn_l = _bone_head_world(arm_obj, "shin_L")
