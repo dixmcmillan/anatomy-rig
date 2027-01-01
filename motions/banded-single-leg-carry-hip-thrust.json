@@ -41,7 +41,7 @@
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
+        "hip_abduction_R": -8.7,
         "hip_flexion_L": 19,
         "hip_flexion_R": 53,
         "knee_flexion_L": 54,
@@ -86,7 +86,7 @@
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
+        "hip_abduction_R": -8.7,
         "hip_flexion_L": -11,
         "hip_flexion_R": 3,
         "knee_flexion_L": 35,
@@ -131,7 +131,7 @@
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
+        "hip_abduction_R": -8.7,
         "hip_flexion_L": -11,
         "hip_flexion_R": 3,
         "knee_flexion_L": 35,
@@ -176,7 +176,7 @@
       "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 5,
-        "hip_abduction_R": 5,
+        "hip_abduction_R": -8.7,
         "hip_flexion_L": 19,
         "hip_flexion_R": 53,
         "knee_flexion_L": 54,
