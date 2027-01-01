@@ -16,7 +16,8 @@ export function inclineBench(motion: MotionEntry | null) {
   const rise = run * Math.tan(angle);
   const lip = Math.max(0.008, h - rise);
   const gap = offset - (depth + run) / 2;
-  if (x !== seat.position_m[0] || width !== w || height < 0.2 || depth < 0.15 || run < 0.4 ||
+  // An upright back has little run, so ask for a useful length of pad.
+  if (x !== seat.position_m[0] || width !== w || height < 0.2 || depth < 0.15 || run < 0.4 * Math.cos(angle) ||
       gap < -1e-6 || gap > 0.015 || Math.abs(z + lip - height) > 0.005) return;
   return { seat, back, width, depth, height, offset, angle, run, center: lip + rise / 2, z };
 }
@@ -53,10 +54,18 @@ export function addBenchPart(group: THREE.Group, bench: NonNullable<ReturnType<t
   const rod = (r: number, half: number, { y, z }: THREE.Vector3, name?: string) =>
     add(new THREE.CylinderGeometry(r, r, 2 * half, 24).rotateZ(Math.PI / 2), at(y, z), bright, name);
 
+  // Preserve the solver's finite slant plane. Every layer extends below it.
+  const length = run / Math.cos(angle);
+  const under = (along: number, below: number) => at(z + center + along * Math.sin(angle) - below * Math.cos(angle),
+    -offset - along * Math.cos(angle) - below * Math.sin(angle));
   // The pin sits where the tube under the seat meets the tube under the back.
   const pin = at(height - axis, run / 2 - offset - axis * Math.tan(angle / 2));
-  const front = depth / 4, rear = offset + run * 0.35, rail = 0.05;
-  const stop = at(rail + 0.04, pin.z - run * (0.24 + 0.48 * Math.cos(angle)));
+  const top = under(length * 0.4, axis), mount = pin.clone().lerp(top, 0.5);
+  // Past 45 degrees the strut would stand upright. Keep its foot behind the
+  // mount so it still braces the back, and run the base out beyond it.
+  const rail = 0.05;
+  const stop = at(rail + 0.04, Math.min(pin.z - run * (0.24 + 0.48 * Math.cos(angle)), mount.z - 0.12));
+  const front = depth / 4, rear = Math.max(offset + run * 0.35, 0.1 - stop.z);
   if (seat) {
     box(width, cushion, depth, at(height - cushion / 2, 0), pad);
     box(width * 0.85, backing, depth * 0.9, at(height - cushion - backing / 2, 0), steel);
@@ -71,13 +80,8 @@ export function addBenchPart(group: THREE.Group, bench: NonNullable<ReturnType<t
       if (tooth > 0.05 - rear) box(0.05, 0.028, 0.014, at(rail + 0.037, tooth), bright);
     }
   } else {
-    // Preserve the solver's finite slant plane. Every layer extends below it.
-    const length = run / Math.cos(angle);
-    const under = (along: number, below: number) => at(z + center + along * Math.sin(angle) - below * Math.cos(angle),
-      -offset - along * Math.cos(angle) - below * Math.sin(angle));
     box(width * 0.85, backing, length * 0.94, under(0, cushion + backing / 2), steel).rotation.x = angle;
     box(width, cushion, length, under(0, cushion / 2), pad).rotation.x = angle;
-    const top = under(length * 0.4, axis), mount = pin.clone().lerp(top, 0.5);
     tube(bar, pin, top, frame);
     for (const end of [mount, stop]) rod(0.009, 0.055, end);
     for (const x of [-0.04, 0.04]) tube(0.02, mount.clone().setX(x), stop.clone().setX(x), bright, "strut");

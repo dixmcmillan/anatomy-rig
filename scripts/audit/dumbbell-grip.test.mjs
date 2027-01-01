@@ -61,6 +61,7 @@ for (const id of [
   "pelvic-roll-up-fly",
   "prone-triceps-pulse-extension",
   "quadruped-dumbbell-shoulder-extension",
+  "seated-dumbbell-shoulder-press",
   "seated-dumbbell-triceps-extension",
   "seated-loaded-hip-flexion",
   "seated-upright-shoulder-rotation",

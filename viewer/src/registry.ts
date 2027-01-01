@@ -762,8 +762,8 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
             if (app.yaw_deg !== undefined && (!isFiniteNumber(app.yaw_deg) || app.yaw_deg < -180 || app.yaw_deg > 180)) {
               errors.push(`${aCtx}.yaw_deg: must be within [-180, 180]`);
             }
-            if (app.slope_deg !== undefined && (!isFiniteNumber(app.slope_deg) || app.slope_deg < 5 || app.slope_deg > 45)) {
-              errors.push(`${aCtx}.slope_deg: must be within [5, 45]`);
+            if (app.slope_deg !== undefined && (!isFiniteNumber(app.slope_deg) || app.slope_deg < 5 || app.slope_deg > 85)) {
+              errors.push(`${aCtx}.slope_deg: must be within [5, 85]`);
             }
           });
         }
