@@ -1944,10 +1944,12 @@ def capture_pin_keyframes(
                     ankle_anchor = Vector(
                         (knee_anchor.x + s_xy.x * r_shin_xy, knee_anchor.y + s_xy.y * r_shin_xy, knee_anchor.z + dz_shin)
                     )
-                    if upright and kinds == {"shin", "foot"}:
-                        # Half kneeling. Lower the hip with the knee so the stance keeps
-                        # its width, and measure the skin again as the shin tilts.
-                        knee_z = knee_anchor.z
+                    if upright and "heel" not in kinds:
+                        # Lower the hip with the knee so the stance keeps its width.
+                        # Measure the skin again as the shin tilts, because raising
+                        # the ankle also swings the foot up.
+                        # The authored hip can sit too high for the thigh to reach.
+                        knee_z = hip_pos.z + dz_fem
                         for _ in range(4):
                             hip_drop = Vector((0.0, 0.0, knee_anchor.z - knee_z))
                             pelvis_pb.location = pelvis_rest.inverted() @ (poff + hip_drop)

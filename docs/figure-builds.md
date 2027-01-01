@@ -186,7 +186,7 @@ Combinations that fail stay unlisted. [Checked and not offered](#checked-and-not
 
 ## Still needs work
 
-- **Slimmer regions.** Female frame's upper back sits up to 9.4 mm above the floor when lying in Floor Get-Up, and its knees up to 7.1 mm above it in Bird Dog and Cat-Cow. Closing those gaps, and the larger ones that keep a build unlisted, needs the pose solved again for the build.
+- **Slimmer regions.** Female frame's upper back sits up to 9.4 mm above the floor when lying in Floor Get-Up, and its knees up to 7.3 mm above it in Bird Dog and Cat-Cow. Closing those gaps, and the larger ones that keep a build unlisted, needs the pose solved again for the build.
 - **Benches and other supports.** Only the floor presses a build flat. A build that enters a bench, bar or wall by more than 5 mm still fails the check. This limits the builds available for Hip Thrust, Bench Sit to Stand and Barbell Back Squat.
 - **Hands in a fold.** A hand is carried as one piece. Where it sits deep between two parts of the body, as in Seated Shin Grab, the whole arm needs to be solved again for the build.
 - **Equipment contact.** The check measures separation but cannot tell which regions carry load. Review the reported region and time to see whether the build has lost support or shifted contact to a nearby region.

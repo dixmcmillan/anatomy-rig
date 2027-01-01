@@ -2163,7 +2163,7 @@ test("bird dog marks only the confirmed palm and knee patches, including both si
     assert.ok(hand.visible && right.visible && !g.path.visible);
     assert.equal(left.visible, t < 0.15 || t > 6.15, String(t));
     // The open palm contacts under hand_L, inward from the old pinky edge.
-    for (const [mark, x, z] of [[hand, 0.2947, 0.5757], [right, -0.1505, 0.0858], [left, 0.1368, 0.087]]) {
+    for (const [mark, x, z] of [[hand, 0.2947, 0.5757], [right, -0.1506, 0.0878], [left, 0.1368, 0.0917]]) {
       if (!mark.visible) continue;
       assert.ok(Math.abs(mark.position.y) < 0.0025 && mark.position.distanceTo(new THREE.Vector3(x, 0, z)) < 0.01);
     }

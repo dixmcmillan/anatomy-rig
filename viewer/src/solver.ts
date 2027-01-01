@@ -2202,10 +2202,12 @@ export class RigSolver {
               kneeAnchor.y + sXY.y * rShinXY,
               kneeAnchor.z + dzShin
             );
-            if (upright && legSources[side === "L" ? "R" : "L"]?.kind === "foot") {
-              // Half kneeling. Lower the hip with the knee so the stance keeps
-              // its width, and measure the skin again as the shin tilts.
-              const kneeZ = kneeAnchor.z;
+            if (upright && Object.values(legSources).every(l => l.kind !== "heel")) {
+              // Lower the hip with the knee so the stance keeps its width.
+              // Measure the skin again as the shin tilts, because raising
+              // the ankle also swings the foot up.
+              // The authored hip can sit too high for the thigh to reach.
+              const kneeZ = hipPos.z + dzFem;
               for (let i = 0; i < 4; i++) {
                 const lowered = poff.clone();
                 lowered.z += kneeAnchor.z - kneeZ;

@@ -94,14 +94,14 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `dead-bug` | Softer torso | Yes | Passes | 0.0 | 6.1 (spine_thoracic_mid at 0.00 s) | 2.2 (head at 0.00 s) | 0.0 | 0.0 | -0.6 | 0.0 | 0.0 |  |
 | `dead-bug` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.3 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
 | `dead-bug` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.6 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
-| `bird-dog` | Fuller figure | Yes | Passes | 0.0 | 1.3 (shin_R at 0.31 s) | 0.0 | 0.0 | 0.0 | 1.5 | 0.0 | 0.0 |  |
-| `bird-dog` | Female frame | Yes | Passes | 0.0 | 0.0 | 7.1 (shin_R at 0.47 s) | 0.0 | 0.0 | -1.8 | 0.0 | 0.0 |  |
-| `bird-dog` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.4 | 0.0 | 0.0 |  |
+| `bird-dog` | Fuller figure | Yes | Passes | 0.0 | 1.7 (shin_R at 0.31 s) | 0.0 | 0.0 | 0.0 | 1.5 | 0.0 | 0.0 |  |
+| `bird-dog` | Female frame | Yes | Passes | 0.0 | 0.0 | 7.3 (shin_R at 0.47 s) | 0.0 | 0.0 | -1.8 | 0.0 | 0.0 |  |
+| `bird-dog` | Softer torso | Yes | Passes | 0.0 | 0.3 | 0.0 | 0.0 | 0.0 | -0.4 | 0.0 | 0.0 |  |
 | `bird-dog` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.2 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
 | `bird-dog` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.4 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
-| `cat-cow` | Fuller figure | Yes | Passes | 0.0 | 1.4 (shin_L at 4.20 s) | 0.0 | 0.0 | 0.0 | -7.4 | 0.0 | 0.0 |  |
-| `cat-cow` | Female frame | Yes | Passes | 0.0 | 0.0 | 6.7 (shin_L at 4.20 s) | 0.0 | 0.0 | 7.4 | 0.0 | 0.0 |  |
-| `cat-cow` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.4 | 0.0 | 0.0 |  |
+| `cat-cow` | Fuller figure | Yes | Passes | 0.0 | 1.6 (shin_R at 4.20 s) | 0.0 | 0.0 | 0.0 | -7.4 | 0.0 | 0.0 |  |
+| `cat-cow` | Female frame | Yes | Passes | 0.0 | 0.0 | 7.3 (shin_L at 4.20 s) | 0.0 | 0.0 | 7.3 | 0.0 | 0.0 |  |
+| `cat-cow` | Softer torso | Yes | Passes | 0.0 | 0.2 | 0.0 | 0.0 | 0.0 | -0.4 | 0.0 | 0.0 |  |
 | `cat-cow` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.2 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
 | `cat-cow` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.5 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
 | `forearm-plank` | Fuller figure | Yes | Passes | 0.0 | 5.0 (forearm_R at 5.08 s) | 0.0 | 0.0 | 0.0 | 1.4 | 0.0 | 0.0 |  |

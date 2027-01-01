@@ -90,6 +90,8 @@ U1, U2 and U3 change posture or support. The maintainer was away and asked for t
 
 **Fix.** The ankle now points 46° of the 50° limit, the midfoot bends 24° and the sole turns outward 6°. The shin and the top of the foot lie along the floor. The hip and knee angles and the pelvis position now match the solved pose, so the trunk stays within 0.3 of where it was.
 
+**Since refitted.** The [solver fix](../kneeling-feet.md#four-clips-refitted) lets the toes rest too, with the midfoot bent 18° instead of 24°. The sizes and pictures here are from before it.
+
 - The toes are 12 to 16 up and the calf side of the shin 10 to 12. The instep touches first because the skin does not squash.
 - The straps keep their length and both hands keep their places.
 
@@ -100,7 +102,7 @@ U1, U2 and U3 change posture or support. The maintainer was away and asked for t
 
 ## Still open
 
-- **26 other clips kneel with the feet 26 to 46 up**, for the same reason. `cat-cow` and `lumbar-cat-stretch` are the highest. They have not been reviewed here. The same foot angles should help, but each clip's trunk and hands need checking.
+- **26 other clips kneel with the feet 26 to 46 up**, for the same reason. `cat-cow` and `lumbar-cat-stretch` are the highest. [Since fixed](../kneeling-feet.md), except one that kneels on a pad.
 - In the lying-back pose of the crunch, the head hangs 46 above the floor with nothing under it. The text does not ask for head support.
 - These are stills and measurements of the Original figure. Playback was not watched.
 
