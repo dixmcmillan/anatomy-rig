@@ -1906,14 +1906,16 @@ def capture_pin_keyframes(
                     # Keep the existing fitted clearance above a knee pad, but
                     # ignore blocks under the hands.
                     padded = any(
-                        app["kind"] == "yoga_block"
+                        app["kind"] in ("yoga_block", "box")
                         and abs((knee_pt - app["origin"]).dot(app["u"])) <= app["half_u"]
                         and abs((knee_pt - app["origin"]).dot(app["v"])) <= app["half_v"]
                         for app in app_map.values()
                     )
-                    kneeling = not sit_bones and not padded and hip_pos.z - knee_pt.z > l1 / 2 and all(
-                        leg["kind"] == "shin" and leg["surface"] == "floor" for leg in leg_sources.values()
+                    upright = not sit_bones and not padded and hip_pos.z - knee_pt.z > l1 / 2 and all(
+                        leg["surface"] == "floor" for leg in leg_sources.values()
                     )
+                    kinds = {leg["kind"] for leg in leg_sources.values()}
+                    kneeling = upright and kinds == {"shin"}
                     k_thick = max(0.01, k_nom.z - k_min) if kneeling else max(0.035, 0.055 - k_min)
                     a_thick = max(0.035, 0.050 - a_min)
                     _restore_bones(arm_obj, snap_fk)
@@ -1928,6 +1930,28 @@ def capture_pin_keyframes(
                     ankle_anchor = Vector(
                         (knee_anchor.x + s_xy.x * r_shin_xy, knee_anchor.y + s_xy.y * r_shin_xy, knee_anchor.z + dz_shin)
                     )
+                    if upright and kinds == {"shin", "foot"}:
+                        # Half kneeling. Lower the hip with the knee so the stance keeps
+                        # its width, and measure the skin again as the shin tilts.
+                        knee_z = knee_anchor.z
+                        for _ in range(4):
+                            hip_drop = Vector((0.0, 0.0, knee_anchor.z - knee_z))
+                            pelvis_pb.location = pelvis_rest.inverted() @ (poff + hip_drop)
+                            bpy.context.view_layer.update()
+                            solve_shin_ik(arm_obj, side, knee_anchor, ankle_anchor, pelvis_world_rot, tib_rad=open_tib_rad[side])
+                            bpy.context.view_layer.update()
+                            if fig_obj is not None and fig_obj.data.shape_keys:
+                                apply_pose_space_correctives(arm_obj, fig_obj, micro_vals)
+                                bpy.context.view_layer.update()
+                            knee_anchor.z -= _min_z_verts(fig_obj, pin_verts[f"shin_knee_{side}"])
+                            # The toes reach past the ankle, so they move further than it does.
+                            ankle_anchor.z -= 0.7 * min(
+                                _min_z_verts(fig_obj, pin_verts[f"shin_ankle_{side}"]),
+                                _min_z_verts(fig_obj, pin_verts[f"foot_{side}"]),
+                            )
+                        pelvis_pb.location = pelvis_rest.inverted() @ poff
+                        _restore_bones(arm_obj, snap_fk)
+                        bpy.context.view_layer.update()
                     legs[side] = {
                         "kind": "shin",
                         "surface": "floor",
