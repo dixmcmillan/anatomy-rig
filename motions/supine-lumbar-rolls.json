@@ -45,7 +45,7 @@
         "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
         "neck_flexion": 17,
-        "pelvis_anterior_tilt": -12,
+        "pelvis_anterior_tilt": -20,
         "lumbar_flexion": 25,
         "thoracic_flexion": 17
       },
@@ -165,7 +165,7 @@
         "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
         "neck_flexion": 17,
-        "pelvis_anterior_tilt": -12,
+        "pelvis_anterior_tilt": -20,
         "lumbar_flexion": 25,
         "thoracic_flexion": 17
       },
