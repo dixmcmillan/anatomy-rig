@@ -5,6 +5,9 @@
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
+  "apparatus": [
+    {"id": "head_towel", "kind": "yoga_block", "position_m": [0, -0.782, 0], "size_m": [0.22, 0.11, 0.03]}
+  ],
   "accessories": [
     {
       "kind": "dumbbell",
@@ -24,7 +27,7 @@
   "duration_s": 4.2,
   "teaching": {
     "status": "draft",
-    "setup": "Lie face down with a dumbbell in each hand. Bend both elbows and lift them beside your ribs.",
+    "setup": "Lie face down with your forehead on a folded towel and a dumbbell in each hand. Bend both elbows and lift them beside your ribs.",
     "watch_for": [
       "Pulse both elbows up and down once. Keep your upper arms raised as you straighten and bend your elbows."
     ]
@@ -36,12 +39,12 @@
       "cue": "Elbows up.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 9,
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 60,
@@ -69,7 +72,14 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30
+        "thumb_cmc_opposition_R": 30,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["triceps_L", "triceps_R"],
@@ -82,12 +92,12 @@
       "cue": "Ease down.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 9,
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 70,
@@ -115,7 +125,14 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30
+        "thumb_cmc_opposition_R": 30,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["triceps_L", "triceps_R"],
@@ -128,12 +145,12 @@
       "cue": "Straighten both elbows.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 9,
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 60,
@@ -161,7 +178,14 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30
+        "thumb_cmc_opposition_R": 30,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["triceps_L", "triceps_R"],
@@ -174,12 +198,12 @@
       "cue": "Reach back.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 9,
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 5,
@@ -207,7 +231,14 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30
+        "thumb_cmc_opposition_R": 30,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["triceps_L", "triceps_R"],
@@ -220,12 +251,12 @@
       "cue": "Bend both elbows again.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 9,
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 5,
@@ -253,7 +284,14 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30
+        "thumb_cmc_opposition_R": 30,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["triceps_L", "triceps_R"],
@@ -266,12 +304,12 @@
       "cue": "Elbows up.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 9,
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 60,
@@ -299,7 +337,14 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30
+        "thumb_cmc_opposition_R": 30,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["triceps_L", "triceps_R"],

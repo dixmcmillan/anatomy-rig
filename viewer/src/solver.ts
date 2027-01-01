@@ -2179,12 +2179,13 @@ export class RigSolver {
             // Floor pins also describe thin knee pads in existing clips. Keep
             // their fitted clearance, but ignore blocks under the hands.
             const padded = [...appMap.values()].some(app => {
-              if (app.kind !== "yoga_block") return false;
+              if (app.kind !== "yoga_block" && app.kind !== "box") return false;
               const offset = kneePt.clone().sub(app.origin);
               return Math.abs(offset.dot(app.u)) <= app.halfU && Math.abs(offset.dot(app.v)) <= app.halfV;
             });
-            const kneeling = !sitBones && !padded && hipPos.z - kneePt.z > l1 / 2 &&
-              Object.values(legSources).every(l => l.kind === "shin" && l.surface === "floor");
+            const upright = !sitBones && !padded && hipPos.z - kneePt.z > l1 / 2 &&
+              Object.values(legSources).every(l => l.surface === "floor");
+            const kneeling = upright && Object.values(legSources).every(l => l.kind === "shin");
             const kThick = kneeling ? Math.max(0.01, kNom.z - kMin) : Math.max(0.035, 0.055 - kMin);
             const aThick = Math.max(0.035, 0.050 - aMin);
             this.restoreBoneQuats(snapFk);
@@ -2201,6 +2202,29 @@ export class RigSolver {
               kneeAnchor.y + sXY.y * rShinXY,
               kneeAnchor.z + dzShin
             );
+            if (upright && legSources[side === "L" ? "R" : "L"]?.kind === "foot") {
+              // Half kneeling. Lower the hip with the knee so the stance keeps
+              // its width, and measure the skin again as the shin tilts.
+              const kneeZ = kneeAnchor.z;
+              for (let i = 0; i < 4; i++) {
+                const lowered = poff.clone();
+                lowered.z += kneeAnchor.z - kneeZ;
+                this.setPoseLocLocal("pelvis", lowered.applyMatrix3(pelvisInfo.restWorldRotBlInv));
+                this.root.updateMatrixWorld(true);
+                this.solveShinIK(side, kneeAnchor, ankleAnchor, pelvisWorldRot, openTibRad[side]);
+                this.root.updateMatrixWorld(true);
+                this.applyPoseSpaceCorrectives(microVals, boneRWorld);
+                kneeAnchor.z -= this.computeMinZ(side === "L" ? this.shinKneeVertIdxsL : this.shinKneeVertIdxsR);
+                // The toes reach past the ankle, so they move further than it does.
+                ankleAnchor.z -= 0.7 * Math.min(
+                  this.computeMinZ(side === "L" ? this.shinAnkleVertIdxsL : this.shinAnkleVertIdxsR),
+                  this.computeMinZ(side === "L" ? this.footVertIdxsL : this.footVertIdxsR)
+                );
+              }
+              this.setPoseLocLocal("pelvis", poff.clone().applyMatrix3(pelvisInfo.restWorldRotBlInv));
+              this.restoreBoneQuats(snapFk);
+              this.root.updateMatrixWorld(true);
+            }
             legs[side] = { kind: "shin", surface: "floor", knee: kneeAnchor, ankle: ankleAnchor, weight: 1, offsetKey: null };
           }
         } else {

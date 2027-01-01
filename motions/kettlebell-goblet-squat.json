@@ -164,7 +164,7 @@
       "t": 4.2,
       "label": "Lower",
       "cue": "Sit down between your feet.",
-      "easing": "ease_out",
+      "easing": "smooth",
       "dofs": {
         "hip_abduction_L": 10,
         "hip_abduction_R": 10,

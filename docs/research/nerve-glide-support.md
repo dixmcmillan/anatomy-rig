@@ -2,7 +2,7 @@
 
 [Issue #221](https://github.com/dixmcmillan/anatomy-rig/issues/221) · [Original observations](cue-timing-nerve-glides.md#physical-review) · [Compiled tests](../../scripts/audit/self-contact.test.mjs)
 
-> The side-lying pose described here has since been replaced by the shared [side-lying setup](../motion-audit/side-lying-floor.md), with the head on blocks.
+> The side-lying pose described here has since been replaced by the shared [side-lying setup](../motion-audit/side-lying-floor.md), with the head on blocks. The prone pose has been replaced by the [face-down setup](../motion-audit/face-down-setup/README.md), with the forehead on a folded towel.
 
 The right forearm now rests under the head in the side-lying glide. The still left heel now rests on the mat in the supine glide. The prone setup is unchanged. All three retain the same instructions, highlights and four-second loop with a reversal at 2 s.
 
@@ -36,6 +36,8 @@ The entire still lower leg was suspended. The left shin group cleared the mat by
 [Right at 2 s](http://localhost:5173/?motion=prone-femoral-nerve-glide&t=2&view=side_right) · [Head](http://localhost:5173/?motion=prone-femoral-nerve-glide&t=2&view=-0.7_0.16_0.69_0_0.095_0.66) · [Hand](http://localhost:5173/?motion=prone-femoral-nerve-glide&t=2&view=-1.06_0.14_0.02_-0.35_0.08_0) · [Thigh](http://localhost:5173/?motion=prone-femoral-nerve-glide&t=2&view=-1_0.16_-0.34_0_0.115_-0.34)
 
 At 2 s the 31.09 mm reading for the right shin group comes from a distal thigh vertex. The shin lifts with the foot as intended. The knee joint moves at most 0.14 mm and the right foot returns to the floor at 4 s. The trunk and left foot stay within 0.41 mm of the floor. The head clears it by 7.00–7.13 mm and the lowest points of both hands, the thumbs, by 12.69–12.82 mm. The cue asks for a steady thigh. Whether the turned head, hands or thigh should bear weight remains unclear. None has a named contact.
+
+These readings are from before the face-down setup. The head now faces down on a towel, the hips and both thighs rest on the floor, and the knee bends to 89° to keep the same shin angle.
 
 ## Recheck
 

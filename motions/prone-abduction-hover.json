@@ -5,6 +5,9 @@
   "fps": 30,
   "loop": true,
   "ground_contact": "floor",
+  "apparatus": [
+    {"id": "head_towel", "kind": "yoga_block", "position_m": [0, -0.782, 0], "size_m": [0.22, 0.11, 0.03]}
+  ],
   "category": "mobility",
   "equipment": ["floor"],
   "focus": ["shoulder"],
@@ -18,7 +21,7 @@
   "duration_s": 3.8,
   "teaching": {
     "status": "draft",
-    "setup": "Lie face down. Hover both arms alongside your body with your elbows straight.",
+    "setup": "Lie face down with your forehead on a folded towel. Hover both arms alongside your body with your elbows straight.",
     "watch_for": [
       "Both arms stay off the floor as you sweep out and back.",
       "Your hands finish beside your hips."
@@ -31,12 +34,12 @@
       "cue": "Spread both arms wide.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 9,
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 5,
@@ -46,7 +49,14 @@
         "shoulder_flexion_L": -12,
         "shoulder_flexion_R": -12,
         "shoulder_external_rotation_L": 12,
-        "shoulder_external_rotation_R": 12
+        "shoulder_external_rotation_R": 12,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
@@ -59,12 +69,12 @@
       "cue": "Stay lifted.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 68,
         "shoulder_abduction_R": 68,
         "elbow_flexion_L": 5,
@@ -74,7 +84,14 @@
         "shoulder_flexion_L": -33,
         "shoulder_flexion_R": -33,
         "shoulder_external_rotation_L": 12,
-        "shoulder_external_rotation_R": 12
+        "shoulder_external_rotation_R": 12,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
@@ -87,12 +104,12 @@
       "cue": "Draw both hands toward your hips.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 68,
         "shoulder_abduction_R": 68,
         "elbow_flexion_L": 5,
@@ -102,7 +119,14 @@
         "shoulder_flexion_L": -33,
         "shoulder_flexion_R": -33,
         "shoulder_external_rotation_L": 12,
-        "shoulder_external_rotation_R": 12
+        "shoulder_external_rotation_R": 12,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],
@@ -115,12 +139,12 @@
       "cue": "Spread both arms wide.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": 4,
-        "knee_flexion_L": 5,
-        "knee_flexion_R": 5,
-        "ankle_dorsiflexion_L": -44,
-        "ankle_dorsiflexion_R": -44,
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 9,
         "shoulder_abduction_R": 9,
         "elbow_flexion_L": 5,
@@ -130,7 +154,14 @@
         "shoulder_flexion_L": -12,
         "shoulder_flexion_R": -12,
         "shoulder_external_rotation_L": 12,
-        "shoulder_external_rotation_R": 12
+        "shoulder_external_rotation_R": 12,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": ["deltoid_L", "deltoid_R"],

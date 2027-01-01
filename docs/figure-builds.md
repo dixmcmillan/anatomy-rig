@@ -117,9 +117,9 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `prone-press-up` | Fuller figure | 0.0 to 0.0 | 11.2, lower trunk at 5.2 s | 0.0 | 0.0 | 0.0 | 86.2 to 78.9 | Pass |
 | `prone-press-up` | Female frame | 0.0 to 0.0 | 13.1, lower trunk at 0.3 s | 0.0 | 0.0 | 0.0 | 86.2 to 103.7 | Pass |
 | `prone-press-up` | Softer torso | 0.0 to 0.0 | 22.5, lower trunk at 0.2 s | 0.0 | 0.0 | 0.0 | 86.2 to 93.1 | Pass |
-| `glute-bridge` | Fuller figure | 0.0 to 0.0 | 6.1, upper back at 2.1 s | 0.0 | 0.0 | 0.0 | 377.9 to 371.5 | Pass |
-| `glute-bridge` | Female frame | 0.0 to 0.0 | 0.7 | 0.3 | 0.0 | 0.0 | 377.9 to 374.8 | Pass |
-| `glute-bridge` | Softer torso | 0.0 to 0.0 | 5.2, upper back at 6.0 s | 2.3, head at 0.6 s | 0.0 | 0.0 | 377.9 to 372.1 | Pass |
+| `glute-bridge` | Fuller figure | 0.2 to 0.2 | 8.6, upper back at 4.3 s | 0.0 | 0.0 | 0.0 | 376.2 to 371.5 | Pass |
+| `glute-bridge` | Female frame | 0.1 to 0.0 | 10.6, pelvis at 6.0 s | 10.4, upper back at 0.0 s | 0.0 | 0.0 | 376.2 to 373.1 | Pass |
+| `glute-bridge` | Softer torso | 0.2 to 0.0 | 13.9, upper back at 6.0 s | 2.3, head at 0.2 s | 0.0 | 0.0 | 376.2 to 370.4 | Pass |
 | `supine-pelvic-tilt` | Fuller figure | 0.0 to 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 219.8 to 209.4 | Pass |
 | `supine-pelvic-tilt` | Female frame | 0.0 to 0.0 | 1.9, lower back at 2.0 s | 0.0 | 0.0 | 0.0 | 219.8 to 194.4 | Pass |
 | `supine-pelvic-tilt` | Softer torso | 0.0 to 0.0 | 6.2, upper back at 1.7 s | 2.2, head at 0.3 s | 0.0 | 0.0 | 219.8 to 205.7 | Pass |

@@ -771,7 +771,7 @@
       "t": 11,
       "label": "Turn left",
       "cue": "Keep both arms wide.",
-      "easing": "ease_out",
+      "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 91,
         "hip_flexion_R": 91,
