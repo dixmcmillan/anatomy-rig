@@ -1,0 +1,812 @@
+{
+ "bench existing parts at 30": {
+  "clip": "incline-dumbbell-press-draft",
+  "times": [
+   0,
+   1.8,
+   3.4
+  ],
+  "samples": 103,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "upper back to back pad": {
+    "at": [
+     4.3,
+     1.6,
+     4.3
+    ],
+    "least": 1.6,
+    "most": 4.3
+   },
+   "pelvis to seat pad": {
+    "at": [
+     1,
+     1.1,
+     1
+    ],
+    "least": 1,
+    "most": 1.1
+   },
+   "head to back pad": {
+    "at": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "least": 1.1,
+    "most": 1.2
+   },
+   "arms to any part": {
+    "at": [
+     66.2,
+     32.9,
+     66.2
+    ],
+    "least": 32.9,
+    "most": 67
+   },
+   "feet to any part": {
+    "at": [
+     137.4,
+     137.3,
+     137.4
+    ],
+    "least": 137.3,
+    "most": 137.4
+   }
+  }
+ },
+ "bench hinged": {
+  "clip": "incline-dumbbell-press-draft",
+  "times": [
+   0,
+   1.8,
+   3.4
+  ],
+  "samples": 103,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "upper back to back pad": {
+    "at": [
+     4.1,
+     1.4,
+     4.1
+    ],
+    "least": 1.4,
+    "most": 4.1
+   },
+   "pelvis to seat pad": {
+    "at": [
+     1,
+     1.1,
+     1
+    ],
+    "least": 1,
+    "most": 1.1
+   },
+   "head to back pad": {
+    "at": [
+     1,
+     0.9,
+     1
+    ],
+    "least": 0.9,
+    "most": 1.1
+   },
+   "arms to any part": {
+    "at": [
+     66,
+     32.8,
+     66
+    ],
+    "least": 32.8,
+    "most": 66.9
+   },
+   "feet to any part": {
+    "at": [
+     125.1,
+     125.1,
+     125.1
+    ],
+    "least": 125.1,
+    "most": 125.1
+   }
+  }
+ },
+ "bench tilted seat": {
+  "clip": "incline-dumbbell-press-knees-up-draft",
+  "times": [
+   0,
+   1.8,
+   3.4
+  ],
+  "samples": 103,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "upper back to back pad": {
+    "at": [
+     4.1,
+     1.4,
+     4.1
+    ],
+    "least": 1.4,
+    "most": 4.1
+   },
+   "pelvis to seat pad": {
+    "at": [
+     0.9,
+     1,
+     0.9
+    ],
+    "least": 0.9,
+    "most": 1.1
+   },
+   "head to back pad": {
+    "at": [
+     1,
+     0.9,
+     1
+    ],
+    "least": 0.9,
+    "most": 1.1
+   },
+   "arms to any part": {
+    "at": [
+     66,
+     32.8,
+     66
+    ],
+    "least": 32.8,
+    "most": 66.9
+   },
+   "feet to any part": {
+    "at": [
+     112.7,
+     112.7,
+     112.7
+    ],
+    "least": 112.7,
+    "most": 112.7
+   }
+  }
+ },
+ "cable column": {
+  "clip": "half-kneeling-anti-rotation-row",
+  "times": [
+   0,
+   2,
+   4
+  ],
+  "samples": 145,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "span from grip to pulley": {
+    "at": [
+     625.6,
+     879.4,
+     879.4
+    ],
+    "least": 625.6,
+    "most": 879.4
+   },
+   "stack rise": {
+    "at": [
+     0,
+     253.8,
+     253.8
+    ],
+    "least": 0,
+    "most": 253.8
+   },
+   "holding hand to grip": {
+    "at": [
+     -12.7,
+     -13.4,
+     -13.4
+    ],
+    "least": -13.8,
+    "most": -12.6
+   },
+   "cable to body": {
+    "at": [
+     232.6,
+     227.6,
+     227.6
+    ],
+    "least": 227.6,
+    "most": 235
+   },
+   "tower to body": {
+    "at": [
+     628.3,
+     670.7,
+     670.7
+    ],
+    "least": 628.3,
+    "most": 670.7
+   }
+  }
+ },
+ "cable station": {
+  "clip": "half-kneeling-anti-rotation-row",
+  "times": [
+   0,
+   2,
+   4
+  ],
+  "samples": 145,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "span from grip to pulley": {
+    "at": [
+     625.6,
+     879.4,
+     879.4
+    ],
+    "least": 625.6,
+    "most": 879.4
+   },
+   "stack rise": {
+    "at": [
+     0,
+     253.8,
+     253.8
+    ],
+    "least": 0,
+    "most": 253.8
+   },
+   "holding hand to grip": {
+    "at": [
+     -12.7,
+     -13.4,
+     -13.4
+    ],
+    "least": -13.8,
+    "most": -12.6
+   },
+   "cable to body": {
+    "at": [
+     232.6,
+     227.6,
+     227.6
+    ],
+    "least": 227.6,
+    "most": 235
+   },
+   "tower to body": {
+    "at": [
+     476.4,
+     476.4,
+     476.4
+    ],
+    "least": 476.4,
+    "most": 476.4
+   }
+  }
+ },
+ "cable wall": {
+  "clip": "half-kneeling-anti-rotation-row",
+  "times": [
+   0,
+   2,
+   4
+  ],
+  "samples": 145,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "span from grip to pulley": {
+    "at": [
+     625.6,
+     879.4,
+     879.4
+    ],
+    "least": 625.6,
+    "most": 879.4
+   },
+   "stack rise": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "least": 0,
+    "most": 0
+   },
+   "holding hand to grip": {
+    "at": [
+     -12.7,
+     -13.4,
+     -13.4
+    ],
+    "least": -13.8,
+    "most": -12.6
+   },
+   "cable to body": {
+    "at": [
+     232.6,
+     227.6,
+     227.6
+    ],
+    "least": 227.6,
+    "most": 235
+   },
+   "tower to body": {
+    "at": [
+     627.6,
+     708.8,
+     708.8
+    ],
+    "least": 627.6,
+    "most": 708.8
+   }
+  }
+ },
+ "bolster block now": {
+  "clip": "short-arc-knee-extension",
+  "times": [
+   0,
+   2,
+   6
+  ],
+  "samples": 73,
+  "crossing": 4,
+  "hits": [
+   "yoga_block"
+  ],
+  "rows": {
+   "right leg to bolster": {
+    "at": [
+     3.1,
+     34.5,
+     3.1
+    ],
+    "least": 1.6,
+    "most": 35
+   },
+   "right leg to bolster: length of contact within 6 mm": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "least": 0,
+    "most": 8.6
+   }
+  }
+ },
+ "bolster round": {
+  "clip": "short-arc-knee-extension",
+  "times": [
+   0,
+   2,
+   6
+  ],
+  "samples": 73,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "right leg to bolster": {
+    "at": [
+     4.9,
+     2,
+     4.9
+    ],
+    "least": 2,
+    "most": 9.1
+   },
+   "right leg to bolster: length of contact within 6 mm": {
+    "at": [
+     0,
+     40.3,
+     0
+    ],
+    "least": 0,
+    "most": 40.3
+   }
+  }
+ },
+ "bolster half": {
+  "clip": "short-arc-knee-extension",
+  "times": [
+   0,
+   2,
+   6
+  ],
+  "samples": 73,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "right leg to bolster": {
+    "at": [
+     4.9,
+     3,
+     4.9
+    ],
+    "least": 3,
+    "most": 7.2
+   },
+   "right leg to bolster: length of contact within 6 mm": {
+    "at": [
+     0,
+     37.7,
+     0
+    ],
+    "least": 0,
+    "most": 37.7
+   }
+  }
+ },
+ "bolster wedge": {
+  "clip": "short-arc-knee-extension",
+  "times": [
+   0,
+   2,
+   6
+  ],
+  "samples": 73,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "right leg to bolster": {
+    "at": [
+     13,
+     6,
+     13
+    ],
+    "least": 6,
+    "most": 13
+   },
+   "right leg to bolster: length of contact within 6 mm": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "least": 0,
+    "most": 0
+   }
+  }
+ },
+ "wedge board now": {
+  "clip": "slant-board-squat",
+  "times": [
+   0,
+   2.2,
+   4.4
+  ],
+  "samples": 133,
+  "crossing": 133,
+  "hits": [
+   "wedge"
+  ],
+  "rows": {
+   "heel to wedge": {
+    "at": [
+     -1.8,
+     -1.8,
+     -1.8
+    ],
+    "least": -1.8,
+    "most": -1.8
+   },
+   "ball and toes to wedge": {
+    "at": [
+     -1.8,
+     -1.8,
+     -1.8
+    ],
+    "least": -1.8,
+    "most": -1.8
+   },
+   "midfoot to wedge": {
+    "at": [
+     -1.9,
+     -1.9,
+     -1.9
+    ],
+    "least": -1.9,
+    "most": -1.9
+   }
+  }
+ },
+ "wedge pair": {
+  "clip": "slant-board-squat",
+  "times": [
+   0,
+   2.2,
+   4.4
+  ],
+  "samples": 133,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "heel to wedge": {
+    "at": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "least": 1.1,
+    "most": 1.1
+   },
+   "ball and toes to wedge": {
+    "at": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "least": 0.8,
+    "most": 0.8
+   },
+   "midfoot to wedge": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "least": 0,
+    "most": 0
+   }
+  }
+ },
+ "wedge heel only": {
+  "clip": "slant-board-squat",
+  "times": [
+   0,
+   2.2,
+   4.4
+  ],
+  "samples": 133,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "heel to wedge": {
+    "at": [
+     1.1,
+     1.1,
+     1.1
+    ],
+    "least": 1.1,
+    "most": 1.1
+   },
+   "ball and toes to wedge": {
+    "at": [
+     78.7,
+     78.7,
+     78.7
+    ],
+    "least": 78.7,
+    "most": 78.7
+   },
+   "midfoot to wedge": {
+    "at": [
+     26.5,
+     26.5,
+     26.5
+    ],
+    "least": 26.5,
+    "most": 26.5
+   }
+  }
+ },
+ "head block now": {
+  "clip": "prone-y-raise",
+  "times": [
+   0,
+   3,
+   6
+  ],
+  "samples": 73,
+  "crossing": 73,
+  "hits": [
+   "head_towel"
+  ],
+  "rows": {
+   "head to support": {
+    "at": [
+     -2.1,
+     -2.1,
+     -2.1
+    ],
+    "least": -2.1,
+    "most": -2.1
+   }
+  }
+ },
+ "head towel": {
+  "clip": "prone-y-raise",
+  "times": [
+   0,
+   3,
+   6
+  ],
+  "samples": 73,
+  "crossing": 73,
+  "hits": [
+   "towel"
+  ],
+  "rows": {
+   "head to support": {
+    "at": [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    "least": -0.5,
+    "most": -0.5
+   }
+  }
+ },
+ "side head blocks now": {
+  "clip": "side-lying-clamshell",
+  "times": [
+   0,
+   2.5,
+   5
+  ],
+  "samples": 61,
+  "crossing": 61,
+  "hits": [
+   "head_block_2"
+  ],
+  "rows": {
+   "head to support": {
+    "at": [
+     -0.6,
+     -0.6,
+     -0.6
+    ],
+    "least": -0.6,
+    "most": -0.6
+   }
+  }
+ },
+ "side head pillow": {
+  "clip": "side-lying-clamshell",
+  "times": [
+   0,
+   2.5,
+   5
+  ],
+  "samples": 61,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "head to support": {
+    "at": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "least": 0.5,
+    "most": 0.5
+   }
+  }
+ },
+ "chair thigh pad now": {
+  "clip": "incline-roman-chair-side-bend",
+  "times": [
+   0,
+   1.7,
+   3.8
+  ],
+  "samples": 115,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "hip and thigh to thigh pad": {
+    "at": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "least": 0.5,
+    "most": 0.5
+   },
+   "hip and thigh to thigh pad: length of contact within 6 mm": {
+    "at": [
+     128.2,
+     128.2,
+     128.2
+    ],
+    "least": 128.2,
+    "most": 128.2
+   },
+   "waist and ribs to thigh pad": {
+    "at": [
+     141.4,
+     143.1,
+     141.4
+    ],
+    "least": 141.4,
+    "most": 143.1
+   }
+  }
+ },
+ "chair separate hip pad": {
+  "clip": "incline-roman-chair-side-bend",
+  "times": [
+   0,
+   1.7,
+   3.8
+  ],
+  "samples": 115,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "hip and thigh to hip pad": {
+    "at": [
+     1.9,
+     2.2,
+     1.9
+    ],
+    "least": 1.9,
+    "most": 2.2
+   },
+   "hip and thigh to hip pad: length of contact within 6 mm": {
+    "at": [
+     112.9,
+     108.8,
+     112.9
+    ],
+    "least": 108.8,
+    "most": 112.9
+   },
+   "waist and ribs to hip pad": {
+    "at": [
+     29,
+     23.2,
+     29
+    ],
+    "least": 23.2,
+    "most": 29
+   }
+  }
+ },
+ "chair long pad": {
+  "clip": "incline-roman-chair-side-bend",
+  "times": [
+   0,
+   1.7,
+   3.8
+  ],
+  "samples": 115,
+  "crossing": 0,
+  "hits": [],
+  "rows": {
+   "hip and thigh to long pad": {
+    "at": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "least": 0.5,
+    "most": 0.5
+   },
+   "hip and thigh to long pad: length of contact within 6 mm": {
+    "at": [
+     162.7,
+     162.7,
+     162.7
+    ],
+    "least": 162.7,
+    "most": 162.7
+   },
+   "waist and ribs to long pad": {
+    "at": [
+     72.9,
+     67,
+     72.9
+    ],
+    "least": 67,
+    "most": 72.9
+   }
+  }
+ }
+}
