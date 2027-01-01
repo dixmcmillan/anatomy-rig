@@ -1,3 +1,4 @@
+import { addCableRail, cableUnit, createCableHandle, updateCableHandle } from "./cable.js";
 import { addBenchPart, inclineBench } from "./incline-bench.js";
 import { addRackPart, rack } from "./rack.js";
 import { createTowel } from "./towel.js";
@@ -186,6 +187,8 @@ interface AccessoryBinding {
   capL?: THREE.Mesh;
   capR?: THREE.Mesh;
   bandMesh?: THREE.Mesh;
+  /** Drawn as a cable line and handle. The spec itself can be replaced by an equal copy. */
+  cable?: boolean;
   bandFit?: { body?: THREE.SkinnedMesh; fit: ReturnType<typeof thighBand> };
 }
 
@@ -1356,7 +1359,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const chair = romanChair(this.currentMotion);
     const bench = inclineBench(this.currentMotion);
     const stand = rack(this.currentMotion);
-    const key = list.length > 0 ? JSON.stringify([list, tilting, toePress, !!chair]) : "";
+    const cable = cableUnit(this.currentMotion);
+    const key = list.length > 0 ? JSON.stringify([list, tilting, toePress, !!chair, !!cable]) : "";
     if (key !== this.apparatusKey) {
       this.apparatusKey = key;
       this.disposeObjectSubtree(this.apparatusGroup);
@@ -1408,6 +1412,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           addRackPart(grp, stand, item);
         } else if (bench && (item === bench.seat || item === bench.back)) {
           addBenchPart(grp, bench, item === bench.seat, steelDarkMat, padMat);
+        } else if (cable && item === cable.rail) {
+          addCableRail(grp, cable);
         } else if (chair && item === chair.base) {
           addChairFrame(grp, chair, steelDarkMat);
         } else if (chair && item === chair.pad) {
@@ -1837,7 +1843,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const wrist = this.currentMotion?.tags?.includes("wrist-traction");
     const forefootResistance = this.currentMotion?.tags?.includes("forefoot-resistance");
     const overhead = this.currentMotion?.tags?.includes("kettlebell-overhead");
-    const key = list.length > 0 || wrist ? JSON.stringify([list, padded, wrist, forefootResistance, overhead]) : "";
+    const cable = cableUnit(this.currentMotion);
+    const key = list.length > 0 || wrist ? JSON.stringify([list, padded, wrist, forefootResistance, overhead, !!cable]) : "";
     if (key !== this.accessoryKey) {
       this.accessoryKey = key;
       this.disposeObjectSubtree(this.accessoryGroup);
@@ -1848,7 +1855,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
       for (const spec of list) {
         let binding: AccessoryBinding;
-        if (isTrainingProp(spec)) {
+        if (spec === cable?.line) {
+          binding = { spec, objs: createCableHandle(), cable: true };
+        } else if (isTrainingProp(spec)) {
           binding = { spec, objs: createTrainingProp(spec, forefootResistance) };
         } else if (spec.kind === "dumbbell") {
           const objs =
@@ -1955,13 +1964,18 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.currentRoot.updateWorldMatrix(true, true);
     const basisL = this.getHandBasis("L");
     const basisR = this.getHandBasis("R");
+    const cable = cableUnit(this.currentMotion);
 
     for (const [i, b] of this.accessoryBindings.entries()) {
       const { spec, objs } = b;
       const visible = this.props?.accessories[i]?.visible ?? true;
       for (const obj of objs) obj.visible = visible;
       if (!visible) continue;
-      if (isTrainingProp(spec)) {
+      if (cable && b.cable) {
+        const hand = spec.attach === "hand_L" ? basisL : basisR;
+        const rail = this.apparatusGroup.children[this.currentMotion!.apparatus!.indexOf(cable.rail)];
+        if (hand) updateCableHandle(objs, cable, rail?.getObjectByName("cable_pulley"), hand);
+      } else if (isTrainingProp(spec)) {
         if (basisL && basisR) {
           updateTrainingProp(spec, objs, this.currentRoot, basisL.palmCenter, basisR.palmCenter,
             this.currentMotion?.apparatus, this.currentMotion?.tags);

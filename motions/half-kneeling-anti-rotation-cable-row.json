@@ -1,0 +1,260 @@
+{
+  "id": "half-kneeling-anti-rotation-cable-row",
+  "name": "Half Kneeling Anti Rotation Cable Row",
+  "description": "Kneel on the right shin facing a wall cable unit with the pulley just below chest height. Row the handle toward the waist while keeping both shoulders square.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        -0.2,
+        -1.34,
+        0
+      ],
+      "size_m": [
+        1.2,
+        0.06,
+        1.6
+      ]
+    },
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -0.46,
+        -1.15,
+        0
+      ],
+      "size_m": [
+        0.03,
+        0.03,
+        0.86
+      ]
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "floor",
+    "cable"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "prototype",
+    "anti-rotation",
+    "trunk-control",
+    "cable"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "back"
+  ],
+  "muscles": {
+    "primary": [
+      "obliques_L",
+      "obliques_R",
+      "latissimus_R"
+    ],
+    "secondary": [
+      "abdominals",
+      "biceps_R"
+    ]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Set the pulley just below chest height. Kneel on the right shin facing the wall and hold the handle in your right hand with the arm long.",
+    "watch_for": [
+      "Keep both shoulders facing the wall as the elbow moves back beside your ribs."
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Row",
+      "cue": "Pull the handle toward your waist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 92.72,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": -0.7,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 15,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "wrist_radial_deviation_R": -3
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep your ribs over your hips. Breathe.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 92.72,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": -0.7,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": -8,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 96,
+        "scapula_protraction_R": -7,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "wrist_radial_deviation_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Return",
+      "cue": "Reach forward without letting your ribs turn.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 92.72,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": -0.7,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": -8,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 96,
+        "scapula_protraction_R": -7,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "wrist_radial_deviation_R": 10
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "biceps_R"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Row",
+      "cue": "Pull the handle toward your waist.",
+      "easing": "smooth",
+      "dofs": {
+        "hip_flexion_L": 92.72,
+        "knee_flexion_L": 92,
+        "ankle_dorsiflexion_L": -0.7,
+        "hip_flexion_R": -4,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_R": -48,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 8,
+        "shoulder_flexion_R": 78,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 14,
+        "elbow_flexion_L": 16,
+        "elbow_flexion_R": 15,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "wrist_radial_deviation_R": -3
+      },
+      "active_muscles": {
+        "primary": [
+          "obliques_L",
+          "obliques_R",
+          "latissimus_R"
+        ],
+        "secondary": [
+          "abdominals",
+          "biceps_R"
+        ]
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ]
+}
