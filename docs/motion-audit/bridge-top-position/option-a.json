@@ -1,0 +1,223 @@
+{
+  "id": "glute-bridge-option-a",
+  "name": "Glute Bridge, option A",
+  "description": "Lie on your back with your knees bent and your feet flat. Push through your feet to lift your hips, hold, then lower them slowly.",
+  "fps": 24,
+  "duration_s": 6,
+  "loop": true,
+  "ground_contact": "none",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "hamstrings_L",
+      "hamstrings_R",
+      "abdominals"
+    ]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your knees bent and your feet flat, about hip-width apart. Reach both arms up toward the ceiling.",
+    "watch_for": [
+      "Both sides of your hips lift evenly while your upper back stays on the floor.",
+      "Your knees stay as far apart as your feet.",
+      "You feel your buttocks working."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your lower back arches to lift higher.",
+        "fix": "Lift a little less and stop before your lower back starts to arch."
+      },
+      {
+        "mistake": "You mostly feel the backs of your thighs working.",
+        "fix": "Move your feet a little closer to your hips."
+      }
+    ],
+    "support": "Rest your arms on the floor beside you. You can also lift your hips only part of the way."
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Push through your feet to lift your hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90.0,
+        "hip_flexion_L": 43.55,
+        "hip_flexion_R": 43.55,
+        "hip_abduction_L": 6.0,
+        "hip_abduction_R": 6.0,
+        "knee_flexion_L": 101.0,
+        "knee_flexion_R": 101.0,
+        "ankle_dorsiflexion_L": -32.55,
+        "ankle_dorsiflexion_R": -32.55,
+        "shoulder_abduction_L": 5.0,
+        "shoulder_abduction_R": 5.0,
+        "shoulder_flexion_L": 88.0,
+        "shoulder_flexion_R": 88.0,
+        "elbow_flexion_L": 6.0,
+        "elbow_flexion_R": 6.0,
+        "forearm_pronation_L": 0.0,
+        "forearm_pronation_R": 0.0,
+        "neck_flexion": -7.5,
+        "lumbar_flexion": -2.0,
+        "thoracic_flexion": 1.0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Top hold",
+      "cue": "Keep breathing at the top.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -110.7,
+        "hip_flexion_L": 0.5,
+        "hip_flexion_R": 0.5,
+        "hip_abduction_L": 6.0,
+        "hip_abduction_R": 6.0,
+        "knee_flexion_L": 84.7,
+        "knee_flexion_R": 84.7,
+        "ankle_dorsiflexion_L": -26.5,
+        "ankle_dorsiflexion_R": -26.5,
+        "shoulder_abduction_L": 5.0,
+        "shoulder_abduction_R": 5.0,
+        "shoulder_flexion_L": 67.3,
+        "shoulder_flexion_R": 67.3,
+        "elbow_flexion_L": 6.0,
+        "elbow_flexion_R": 6.0,
+        "forearm_pronation_L": 0.0,
+        "forearm_pronation_R": 0.0,
+        "neck_flexion": 38.6,
+        "lumbar_flexion": -2.0,
+        "thoracic_flexion": 1.0,
+        "head_flexion": -19.0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Lower",
+      "cue": "Lower your hips slowly to the floor.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -110.7,
+        "hip_flexion_L": 0.5,
+        "hip_flexion_R": 0.5,
+        "hip_abduction_L": 6.0,
+        "hip_abduction_R": 6.0,
+        "knee_flexion_L": 84.7,
+        "knee_flexion_R": 84.7,
+        "ankle_dorsiflexion_L": -26.5,
+        "ankle_dorsiflexion_R": -26.5,
+        "shoulder_abduction_L": 5.0,
+        "shoulder_abduction_R": 5.0,
+        "shoulder_flexion_L": 67.3,
+        "shoulder_flexion_R": 67.3,
+        "elbow_flexion_L": 6.0,
+        "elbow_flexion_R": 6.0,
+        "forearm_pronation_L": 0.0,
+        "forearm_pronation_R": 0.0,
+        "neck_flexion": 38.6,
+        "lumbar_flexion": -2.0,
+        "thoracic_flexion": 1.0,
+        "head_flexion": -19.0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Lift",
+      "cue": "Push through your feet to lift your hips.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90.0,
+        "hip_flexion_L": 43.55,
+        "hip_flexion_R": 43.55,
+        "hip_abduction_L": 6.0,
+        "hip_abduction_R": 6.0,
+        "knee_flexion_L": 101.0,
+        "knee_flexion_R": 101.0,
+        "ankle_dorsiflexion_L": -32.55,
+        "ankle_dorsiflexion_R": -32.55,
+        "shoulder_abduction_L": 5.0,
+        "shoulder_abduction_R": 5.0,
+        "shoulder_flexion_L": 88.0,
+        "shoulder_flexion_R": 88.0,
+        "elbow_flexion_L": 6.0,
+        "elbow_flexion_R": 6.0,
+        "forearm_pronation_L": 0.0,
+        "forearm_pronation_R": 0.0,
+        "neck_flexion": -7.5,
+        "lumbar_flexion": -2.0,
+        "thoracic_flexion": 1.0
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    }
+  ],
+  "floor_pins": [
+    "foot_L",
+    "foot_R"
+  ]
+}
