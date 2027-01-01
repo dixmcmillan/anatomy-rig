@@ -27,9 +27,10 @@ test("the change is absent at setup, whole from the moment to the release, and e
   assert.deepEqual(source, before);
   assert.deepEqual(changed.keyframes.map(k => k.dofs.lumbar_flexion), [2, 7, 12, 12, 7, 2]);
   assert.deepEqual(changed.keyframes.map(k => k.dofs.neck_flexion), [undefined, -2, -4, -4, -2, undefined]);
-  const held = compensate(source, { moment: 1, release: 2, changes: { lumbar_flexion: [0, 1, 8, 8, 3, 0] }, kneeIn: 10 });
+  const held = compensate(source, { moment: 1, release: 2, changes: { lumbar_flexion: [0, 1, 8, 8, 3, 0] }, kneeIn: { L: 10, R: -4 } });
   assert.deepEqual(held.keyframes.map(k => k.dofs.lumbar_flexion), [2, 3, 10, 10, 5, 2]);
-  assert.deepEqual(held.keyframes.map(k => k.knee_in_deg_L), [0, 5, 10, 10, 5, 0]);
+  assert.deepEqual(held.keyframes.map(k => k.knee_in_deg.L), [0, 5, 10, 10, 5, 0]);
+  assert.equal(held.keyframes[2].knee_in_deg.R, -4);
 });
 
 test("every example is a labelled draft that names a goal and a landmark in neutral words", () => {
@@ -88,8 +89,11 @@ const shows = {
     assert.ok(Math.abs(b.chest.x - b.waist.x - a.chest.x + a.waist.x) < 0.03, "the chest stays upright");
   },
   "bodyweight-squat": ({ a, b }) => {
-    assert.ok(b.pelvis.x - a.pelvis.x > 0.06, "the hips move to one side");
+    const shift = name => b[name].x - a[name].x;
+    assert.ok(shift("pelvis") > 0.1, "the hips move to one side");
+    assert.ok(shift("chest") < 0.04 && shift("head") < 0.04, "the trunk and head stay near the midline");
     assert.ok(Math.abs(b.pelvis.y - a.pelvis.y) < 0.005, "the depth matches");
+    b.knees.forEach((knee, i) => assert.ok(Math.abs(knee.x - b.contacts[i].x) < 0.03, "the knees stay over the feet"));
   },
 };
 // What stays put, and how closely in metres. Most examples keep both feet within 1 mm.
@@ -131,7 +135,7 @@ for (const example of compensations) {
       return {
         floor: minFloorZ, pelvis: point("pelvis"), hands: sides("hand"),
         contacts: contacts.map(point), shoulders: sides("upper_arm"), elbows: sides("forearm"),
-        hips: sides("thigh"), knees: sides("shin"), waist: point("spine_lumbar_upper"), chest: point("spine_thoracic_upper"),
+        hips: sides("thigh"), knees: sides("shin"), head: point("head"), waist: point("spine_lumbar_upper"), chest: point("spine_thoracic_upper"),
         bend: pitch("spine_lumbar_upper", "spine_thoracic_mid") - pitch("pelvis", "spine_lumbar_upper"),
         neck: sides("upper_arm").map(shoulder => point("head").y - shoulder.y),
       };

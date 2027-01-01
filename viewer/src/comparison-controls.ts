@@ -177,10 +177,16 @@ export function mountComparisonControls(viewer: MovementViewer, warn: (message: 
       }
       if (seq !== request) return;
       if (pair.compensation) {
-        const { marker, view } = pair.compensation;
+        const { marker, view, focus, opensClose } = pair.compensation;
         viewer.setComparisonHighlights(false);
         viewer.setComparisonMarker(marker.bone, marker.offset);
-        if (!keepView) viewer.setCameraPreset(view, true);
+        if (!keepView && opensClose) {
+          // The close-up is fitted to the named moment, then the playhead goes back.
+          const time = viewer.getFrameState()?.time ?? 0;
+          viewer.seek(pair.moment);
+          viewer.frameComparison(view, focus);
+          viewer.seek(time);
+        } else if (!keepView) viewer.setCameraPreset(view, true);
       } else if (pair.profile && !keepView) frame();
       refreshProps();
       right.textContent = pair.right;

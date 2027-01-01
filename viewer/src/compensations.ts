@@ -15,13 +15,15 @@ export interface Compensation {
   release?: number;
   /** Degrees added to the source. A list gives one value per source key, where holding the contacts is not proportional. */
   changes: Record<string, number | number[]>;
-  /** Degrees the pinned left knee turns toward the midline. The hip and foot stay where the source has them. */
-  kneeIn?: number;
+  /** Degrees a planted knee turns toward the midline, or away when negative. The hip and foot stay where they are. */
+  kneeIn?: { L?: number; R?: number };
   /** A ring at the same landmark on both figures. The offset is in metres in the bone's own axes. */
   marker: { bone: string; offset: [number, number, number] };
   view: CameraPreset;
   /** Landmarks kept in the close-up. */
   focus: string[];
+  /** Open on the close-up too, for a change that is hard to see in the whole figure. */
+  opensClose?: true;
   /** Kept here because the teaching review of the clip does not cover its example. */
   status: "draft";
 }
@@ -120,7 +122,8 @@ export const compensations: Compensation[] = [
     },
     marker: { bone: "spine_lumbar_lower", offset: [0.009, -0.014, -0.068] },
     view: "side_right",
-    focus: ["spine_thoracic_upper", "pelvis", "shin_R"],
+    focus: ["spine_thoracic_lower", "pelvis"],
+    opensClose: true,
     status: "draft",
   },
   {
@@ -163,7 +166,7 @@ export const compensations: Compensation[] = [
     moment: 2,
     release: 2.375,
     changes: {},
-    kneeIn: 18,
+    kneeIn: { L: 18 },
     marker: { bone: "patella_L", offset: [0, 0, 0.03] },
     view: "front",
     focus: ["pelvis", "shin_L", "hindfoot_L", "hindfoot_R"],
@@ -195,8 +198,10 @@ export const compensations: Compensation[] = [
     moment: 1.85,
     release: 2.3,
     changes: {
-      hip_abduction_L: [0, -3, -12, -12, -0.5, 0], hip_abduction_R: [0, 3, 12.7, 12.7, 1, 0],
+      hip_external_rotation_L: 18, hip_external_rotation_R: -18,
+      lumbar_lateral_flexion_left: -18, thoracic_lateral_flexion_left: 15, neck_lateral_flexion_left: 3,
     },
+    kneeIn: { L: 11, R: -15 },
     marker: { bone: "pelvis", offset: [0.005, 0.053, -0.088] },
     view: "back",
     focus: ["spine_thoracic_lower", "pelvis", "hindfoot_L", "hindfoot_R"],
@@ -226,7 +231,10 @@ export function compensate(source: MotionDocument, { changes, kneeIn, moment, re
     return u * u * (3 - 2 * u);
   };
   const motion = overlay(source, changes, weightAt);
-  if (kneeIn) for (const frame of motion.keyframes) frame.knee_in_deg_L = kneeIn * weightAt(frame);
+  if (kneeIn) for (const frame of motion.keyframes) {
+    const { L = 0, R = 0 } = kneeIn, weight = weightAt(frame);
+    frame.knee_in_deg = { L: L * weight, R: R * weight };
+  }
   return motion;
 }
 

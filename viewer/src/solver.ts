@@ -146,8 +146,8 @@ export interface MotionKeyframe {
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
   surface_pins?: SurfacePinSpec[];
-  /** Live viewer examples only, never in a motion file. Turns a pinned left knee toward the midline while the hip and foot stay put. */
-  knee_in_deg_L?: number;
+  /** Live viewer examples only, never in a motion file. Turns a planted knee toward the midline while the hip and foot stay put. */
+  knee_in_deg?: { L?: number; R?: number };
   dofs: Record<string, number>;
   active_muscles?: MuscleActivation;
 }
@@ -1006,7 +1006,9 @@ export class RigSolver {
       ikVals[k] = va * (1 - w) + vb * w;
     }
 
-    ikVals.knee_in_L = (a.knee_in_deg_L ?? 0) * (1 - w) + (b.knee_in_deg_L ?? 0) * w;
+    for (const side of ["L", "R"] as const) {
+      ikVals[`knee_in_${side}`] = (a.knee_in_deg?.[side] ?? 0) * (1 - w) + (b.knee_in_deg?.[side] ?? 0) * w;
+    }
 
     this.applyCoupledRhythms(microVals, allMicroKeys);
 
@@ -2687,7 +2689,7 @@ export class RigSolver {
         closedFemTwistRad,
         closedTibRad,
         leg.normal ? nDir : null,
-        side === "L" ? THREE.MathUtils.degToRad(ikVals.knee_in_L ?? 0) : 0
+        THREE.MathUtils.degToRad(ikVals[`knee_in_${side}`] ?? 0)
       );
     } else if (leg.kind === "instep") {
       stretch = this.solveInstepIK(
@@ -4035,7 +4037,9 @@ export class RigSolver {
           tgt.footLeft,
           boneRWorld,
           closedFemTwistRad[side],
-          closedTibRad[side]
+          closedTibRad[side],
+          null,
+          THREE.MathUtils.degToRad(ikVals[`knee_in_${side}`] ?? 0)
         );
       }
     }
