@@ -2,7 +2,7 @@
 
 **23 kneeling and hands-and-knees clips now rest the pinned shins and toes on the floor, and four more were refitted.** The toes used to hang 29 to 47 mm up. The cause was in the solver, and 14 motion files also changed.
 
-**Since then, [the foot lies down too](#the-foot-itself) in 22 of the 23**, and two clips left out here are fixed: the [kneeling forearm plank](#kneeling-forearm-plank) and the [half-kneeling paddle](#half-kneeling-paddle). `loaded-bird-dog` [waits for another change](#still-open).
+**Since then, [the foot lies down too](#the-foot-itself) in all 23**, and two clips left out here are fixed: the [kneeling forearm plank](#kneeling-forearm-plank) and the [half-kneeling paddle](#half-kneeling-paddle).
 
 ![Six clips before and after, whole figure on the left and the pinned leg on the right](kneeling-feet.jpg)
 
@@ -113,7 +113,7 @@ With the toes down, the foot still arched about 14 mm over the floor. Bending th
 
 **18° is applied because it is the only one where the foot lies down, and it does not look forced.** The toes stay long and in line with the foot, neither clawed nor folded. It is the same foot as in the [four refitted clips](#four-clips-refitted): ankle 46° pointed, sole turned out 6°, midfoot bent 18° and forefoot lifted 5°. The 9° column has half of each bend with the ankle at 47°. To choose another amount, change those four angles on the kneeling side at every key.
 
-![All 24 changed clips before and after, whole figure, lower leg and foot from behind](kneeling-feet-midfoot.jpg)
+![All 25 changed clips before and after, whole figure, lower leg and foot from behind](kneeling-feet-midfoot.jpg)
 
 Lowest skin above the floor on the pinned side, and the furthest any joint moved, in mm, at every key, frame and half frame. "Trunk" includes the pelvis, neck and head.
 
@@ -123,6 +123,7 @@ Lowest skin above the floor on the pinned side, and the furthest any joint moved
 | `bird-dog` | 14.6 | 3.1 | -0.4 to 0.0 | 0.2 to 0.3 | 0.3 | 0.1 | 0.1 | 1.6 | 0.1 | 0.2 |
 | `cat-cow` | 14.5 to 15.0 | 1.1 to 3.0 | -0.2 to 0.0 | 0.1 | 0.4 to 0.6 | 0.2 | 0.2 | 1.6 | 0.0 | 0.3 |
 | `kneeling-overhead-lift-off` | 15.1 to 15.2 | 1.5 to 3.3 | -0.3 | 0.3 | 0.1 | 0.2 | 0.2 | 1.6 | 0.1 | 0.1 |
+| `loaded-bird-dog` | 15.5 | 3.1 | -0.1 to 0.3 | 0.0 | 0.0 | 0.2 | 0.2 | 1.6 | 0.2 | 0.2 |
 | `lumbar-cat-stretch` | 14.7 to 15.0 | 1.1 to 3.0 | -0.1 to 0.0 | 0.1 | 0.4 to 0.6 | 0.2 | 0.2 | 1.6 | 0.0 | 0.2 |
 | `lumbar-locked-thoracic-segmentation` | 15.9 | 1.5 to 3.4 | 0.1 | 0.0 | 0.0 | 1.4 | 1.4 | 2.8 | 0.0 | 4.5 |
 | `one-arm-kneeling-scapular-push-up` | 14.5 to 14.6 | 1.2 to 3.1 | -0.3 to -0.2 | 0.3 | 0.3 | 0.2 | 0.2 | 1.6 | 0.1 | 0.2 |
@@ -142,7 +143,9 @@ Lowest skin above the floor on the pinned side, and the furthest any joint moved
 | `scapular-protraction-pails-rails` | 14.5 to 14.6 | 1.2 to 3.1 | -0.2 | 0.3 | 0.3 | 0.2 | 0.2 | 1.6 | 0.0 | 0.2 |
 | `supported-shoulder-er-pails-rails` | 12.5 to 12.9 | 0.6 to 2.5 | -0.6 to -0.5 | 0.0 to 0.1 | 0.0 to 0.2 | 0.2 | 0.2 | 1.7 | 0.1 | 0.1 |
 
-The shin also lies flatter, because the ankle no longer has to clear the foot. In `lumbar-locked-thoracic-segmentation` that lowers the hips 1.4 mm, and the elbows bend 4.5 mm to keep the hands in place.
+The shin also lies flatter, because the ankle no longer has to clear the foot. In `lumbar-locked-thoracic-segmentation` that lowers the hips 1.4 mm, and the elbows move 4.5 mm to keep the hands in place.
+
+In `loaded-bird-dog` the free left foot takes the same shape where it rests, at 0 and 6.3 s, and that knee bends 2.8° less so both feet match. The left foot is then 2.1 mm up, from 16.2. Its knee, shin and toes stay within 1 mm of the floor there.
 
 ## Kneeling forearm plank
 
@@ -169,14 +172,13 @@ The right knee of `half-kneeling-dowel-paddle` is on a 19 mm pad, and the solver
 
 ## Still open
 
-- **`loaded-bird-dog` keeps its foot 15.5 mm up.** [#429](https://github.com/dixmcmillan/anatomy-rig/pull/429) is editing its hip angles. It can take the same four angles on the right foot once that merges.
 - **Four half-kneeling clips rest the toes but hold the foot 11 to 14 mm up:** `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails` and `half-kneeling-pole-shoulder-opener`. The same foot should work there. It has not been tried.
 - **The free left leg hangs at the start and end of `bird-dog` and `quadruped-leg-extension`.** Its toes are 54 mm up and its shin 8 mm while the right leg rests. That leg is not pinned, so the knee angle would have to change as well.
 
 ## Checks
 
-- [kneeling-feet.test.mjs](../../scripts/audit/kneeling-feet.test.mjs) finds every clip that kneels on a bare floor and holds the shin and toes within 3 mm of it and the foot within 5 mm, at every key, frame and half frame. New clips are picked up automatically. The foot limit was 25 mm. It is 17 mm for the four half-kneeling clips and `loaded-bird-dog` [until they are changed](#still-open).
-- The same file checks that the plank bears on its knees and toes, and that the paddle's foot is down. All 24 clips changed for the foot fail on their old versions.
+- [kneeling-feet.test.mjs](../../scripts/audit/kneeling-feet.test.mjs) finds every clip that kneels on a bare floor and holds the shin and toes within 3 mm of it and the foot within 5 mm, at every key, frame and half frame. New clips are picked up automatically. The foot limit was 25 mm. It is 17 mm for the four half-kneeling clips [until they are changed](#still-open).
+- The same file checks that the plank bears on its knees and toes, and that the paddle's foot is down. All 25 clips changed for the foot fail on their old versions.
 - The solver check, run before recompiling, listed only clips that pin a shin in kneeling or on hands and knees.
 
 These are stills and measurements. Playback was not watched in real time.

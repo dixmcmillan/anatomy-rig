@@ -14,7 +14,7 @@ const kneeling = entries.flatMap(entry => {
   const sides = ["L", "R"].filter(s => pins.every(p => p.includes("shin_" + s)));
   const seated = pins.flat().includes("sit_bones");
   // Half kneeling has the other foot planted. Its foot has not been laid down yet.
-  const arch = pins.flat().some(p => /^foot_/.test(p)) || entry.id === "loaded-bird-dog" ? 17 : 5;
+  const arch = pins.flat().some(p => /^foot_/.test(p)) ? 17 : 5;
   return sides.length && !seated && !padded.includes(entry.id) ? [{ entry, sides, arch }] : [];
 });
 

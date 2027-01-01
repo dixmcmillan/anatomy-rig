@@ -86,22 +86,22 @@ Four clips that already flagged grew a little, all after reviewed fixes:
 
 ## Still open
 
-**Brought up to date on 1 January 2027, after #407, #411, #413, #416, #419, #421, #424, #427 and #428.** Of the eight batches, five are fixed, one is part fixed and two are open. Every size under "Now" was measured again on main at [3c41944](https://github.com/dixmcmillan/anatomy-rig/commit/3c41944), not copied from a write-up. The feet in T1 include the [change that came with this update](kneeling-feet.md#the-foot-itself). The sections above this one are still the scan of 8045e61.
+**Brought up to date on 1 January 2027, after #407, #411, #413, #416, #419, #421, #424, #427, #428 and #429.** Of the eight batches, six are fixed and two are open. Every size under "Now" was measured again on main at [bf16cfb](https://github.com/dixmcmillan/anatomy-rig/commit/bf16cfb), not copied from a write-up. The feet in T1 include the [change that came with this update](kneeling-feet.md#the-foot-itself). The sections above this one are still the scan of 8045e61.
 
 "Off balance" is how far the estimated centre of mass is outside everything touching. "Jolt" is the largest change in speed of any point on the body between two baked frames, in mm/s. **Pick first** means a fix changes whole-body posture or support, so the maintainer should choose from rendered options.
 
 | Batch | State | When found | Now | What is left |
 | --- | --- | --- | --- | --- |
-| T1. Feet hang when kneeling | **Fixed**, [write-up](kneeling-feet.md) | [24 clips](#t1-feet-that-hang-when-kneeling), toes 29 to 50 up | Toes within 0.5 of the floor in all 24. The foot is within 3.4 in the 22 hands-and-knees and kneeling clips that were changed | The foot, not the toes, is 15.5 up in `loaded-bird-dog` and 11 to 14 in four [half-kneeling clips](kneeling-feet.md#still-open) |
+| T1. Feet hang when kneeling | **Fixed**, [write-up](kneeling-feet.md) | [24 clips](#t1-feet-that-hang-when-kneeling), toes 29 to 50 up | Toes within 0.5 of the floor in all 24. The foot is within 3.4 in the 23 clips that pin a shin | The foot, not the toes, is 11 to 14 up in four [half-kneeling clips](kneeling-feet.md#still-open) |
 | T2. Hitches seen in playback | **Fixed**, [write-up](playback-review/README.md) | Six clips. `hip-flexion-twist-bridge` foot jumps 26 in one frame, seat 9 under the floor. `kickstand-hip-hinge` jolts 886 | Jolts: `hip-flexion-twist-bridge` 106 with the seat level with the floor, `kickstand-hip-hinge` 61, `dumbbell-suitcase-march` 398, `hip-hinge-reverse-lunge` 259, `prone-press-up` 84, `seated-shin-grab-stretch` 296 | Nothing |
 | T3. Head and arms up between reps | **Fixed**, [write-up](crunch-head-rest/README.md) | `thoracic-twist-crunch` 136 off balance, head 66 up. `knees-up-cross-crunch` 132 and 67 | Both 0 off balance. Heads 1 and 2 up | The maintainer has not reviewed the option applied |
 | T4. Beside a narrow base | **Open** | `bulgarian-split-squat` 66 off balance, `half-kneeling-hamstring-curl` 63 | 66 and 63, unchanged. Neither clip has changed | **Pick first.** Shift the pelvis toward the line between the two supports. Mild: both look steady in playback |
-| T5. Travel and timing | **Part fixed**, [roll](roll-travel.md), [rollover](speed-changes.md#modified-90-90-liftoff-rollover) | `supine-lumbar-rolls` seat slides 123. `modified-90-90-liftoff-rollover` second turn jolts 1,552 | The seat slide is below the 20 the scan reports. The second turn of the rollover is settled, but the first still jolts 1,257 at 2.37 s | Slow the first turn of the rollover by 0.5 s, as the [second playback review](playback-review-2/README.md#modified-90-90-liftoff-rollover) tried. In review in [#429](https://github.com/dixmcmillan/anatomy-rig/pull/429). **Mechanical** |
+| T5. Travel and timing | **Fixed**, [roll](roll-travel.md), [rollover](speed-changes.md#modified-90-90-liftoff-rollover) | `supine-lumbar-rolls` seat slides 123. `modified-90-90-liftoff-rollover` second turn jolts 1,552 | The seat slide is below the 20 the scan reports. The largest jolt in the rollover is 512, at 2.47 s in the [first turn](playback-review-2/README.md#follow-up-fixes) | Nothing |
 | T6a. `tripod-get-up` | **Fixed**, [write-up](speed-changes.md#tripod-get-up) | 131 off balance as the seat lifts | 0 off balance as the seat lifts, from 0.77 s. The scan reports nothing | The maintainer has not reviewed it |
 | T6b. `suspension-leg-swing` | **Open**, needs an answer | 73 beside the standing foot | 73, unchanged | Do the straps carry load? If so it is fine. If not, shift the pelvis. **Pick first** |
 | U1 to U4. Balls, domes and straps | **Fixed**, [write-up](balls-domes-straps/README.md) | `prone-ball-hip-car` 120 off balance, `stability-ball-hover-squat` 63, `balance-dome-myotatic-crunch` back 30 up, feet 41 to 44 up in four clips | The first two are 0 off balance. The crunch keeps its low back on the dome throughout. Toes within 0.5 and the foot within 3.1 in all four | The maintainer has not reviewed the options applied |
 
-A full `drift.mjs` scan of this tree lists 168 rows in 144 clips, down from the 174 in 148 in the [counts above](#counts). The changed feet add none.
+A full `drift.mjs` scan of this tree lists 167 rows in 143 clips, down from the 174 in 148 in the [counts above](#counts). The changed feet add none.
 
 ### T1. Feet that hang when kneeling
 
@@ -149,9 +149,8 @@ This is the survey as it was found. [All 28 clips now rest their toes.](kneeling
 
 ### What to fix next
 
-1. **The [second playback review](playback-review-2/README.md).** Its six fixes, including the first turn of the rollover (T5), are in review in [#429](https://github.com/dixmcmillan/anatomy-rig/pull/429). Lay the foot of `loaded-bird-dog` down once that merges.
-2. **T4 and T6b together.** Three clips, all about where the pelvis sits over the base. Show options first.
-3. **The [feet still left](kneeling-feet.md#still-open).** Four half-kneeling clips, and the free leg at the start of two hands-and-knees clips.
+1. **T4 and T6b together.** Three clips, all about where the pelvis sits over the base. Show options first.
+2. **The [feet still left](kneeling-feet.md#still-open).** Four half-kneeling clips, and the free leg at the start of two hands-and-knees clips.
 
 ## Fixed and confirmed clean
 
