@@ -1,6 +1,6 @@
-import { Box3, Matrix4, Plane, Quaternion, Triangle, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { Box3, Matrix3, Matrix4, Plane, Quaternion, Triangle, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 
-// Only the viewer's closed, unscaled convex extrusions and individual
+// Only the viewer's closed convex extrusions and individual
 // cylinders. Keep the actual bevels, tapered sides and flat ends.
 const cache = new WeakMap();
 function facesOf(geometry) {
@@ -17,6 +17,33 @@ function facesOf(geometry) {
   const result = { faces, top };
   cache.set(geometry, result);
   return result;
+}
+
+// Transform the planes, not just the probe, so depth stays in metres
+// even on a shaft stretched along its local X axis.
+export function cylinderDepth(mesh) {
+  const { type, parameters: p } = mesh.geometry;
+  if (type !== "CylinderGeometry" || p.openEnded || p.thetaLength !== 2*Math.PI ||
+      !(p.radiusTop > 0 && p.radiusTop === p.radiusBottom && p.height > 0) ||
+      !mesh.matrixWorld.determinant()) return;
+  const normal = new Matrix3().getNormalMatrix(mesh.matrixWorld);
+  const planes = facesOf(mesh.geometry).faces.map(({ plane }) =>
+    plane.clone().applyMatrix4(mesh.matrixWorld, normal));
+  const bounds = new Box3().setFromObject(mesh);
+  return group => {
+    let depth = 0;
+    if (!bounds.intersectsBox(group.box)) return depth;
+    for (const point of group.points) {
+      if (!bounds.containsPoint(point)) continue;
+      let inside = Infinity;
+      for (const plane of planes) {
+        inside = Math.min(inside, -plane.distanceToPoint(point));
+        if (inside <= depth) break;
+      }
+      depth = Math.max(depth, inside);
+    }
+    return depth;
+  };
 }
 
 const local = new Vector3(), closest = new Vector3();

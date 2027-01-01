@@ -104,7 +104,7 @@ The scan reads the first compiled animation, including its true end before wrapp
 | jump, velocity, seam | Any skin vertex moves >100 mm in a half frame, changes velocity by >2,000 mm/s between half steps, or ends a looping clip >20 mm from its start. Fast drills can cross the speed thresholds. A pose-continuous loop can still change speed. |
 | body | More than eight hand vertices inside a foot, shin, trunk or head, or foot vertices inside the opposite foot. The nearest triangle on each side along world X must face outwards with >1 mm clearance. Only triangles wholly in the target group count. Seams, folds and open boundaries make this a proxy. Counts measure neither penetration depth nor unique anatomical points. |
 | box, surface, equipmentFloor | Skin >12 mm inside an unscaled oriented box or bevelled yoga block, a named support gap >20 mm, or a rendered equipment vertex >5 mm below the floor. A bench side, leg or frame can mask a missing top contact. |
-| shaft, grip, axial, barTravel | A non-hand vertex >5 mm inside a pole, dowel shaft, modelled barbell shaft, landmine shaft or suspension strap. For supported grips, >12 mm clearance from the nearest hand skin to the pole, handle capsule, kettlebell tube or band grasp. Also check >25 mm palm travel along a straight moving grip or in world space at a fixed pull-up bar. A single touching finger can hide a poor grasp. |
+| shaft, grip, axial, barTravel | A non-hand vertex >5 mm inside a pole, dowel (shaft, caps or padding), modelled barbell shaft, landmine shaft or suspension strap. For supported grips, >12 mm clearance from the nearest hand skin to the pole, handle capsule, kettlebell tube or band grasp. Also check >25 mm palm travel along a straight moving grip or in world space at a fixed pull-up bar. A single touching finger can hide a poor grasp. |
 | strap, attachment | Suspension strap length differs from its initial length by >50 mm, or a slider, wrap, band end, tube joint, carried block or ball is >30 mm from its assigned contact. |
 | ball | Skin >30 mm inside a spherical stability ball. This uses the attachment distance as a review scale for a soft prop. A squeeze or cradle can legitimately compress the ball. |
 
@@ -118,9 +118,34 @@ The scan skips surface and self contacts, held props, closed grips and likely fi
 
 Read `checked`, `peaks` and `unknown` together in the clip JSON. A negative signed gap means overlap. Depth events report positive millimetres. A clip can have measured attachments and untested solids on the same prop.
 
-- **Dowels.** The shaft check uses the rendered endpoints and radius, with rounded ends. It skips hands. The caps and optional padding remain outside that test, so `solid:dowel0` can still appear under `unknown`. See the [passthrough repair and rescan](../../docs/motion-audit/dowel-passthrough.md).
+- **Dowels.** The audit checks non-hand skin vertices against the world-space faces of the stretched shaft, both flat-ended caps and the optional sleeve. Each supported piece appears under `shaft:dowel0/<piece>` in `checked`. Unsupported meshes leave `solid:dowel0` in `unknown` even if other pieces were measured. See the [six-clip scan](#dowel-contact-scan) and [passthrough repair](../../docs/motion-audit/dowel-passthrough.md).
 - **Poles and blocks.** Measure the actual unscaled cylinder and extrusion triangles in local space. Inside each convex piece, depth is the distance to its closest face plane. Named block supports use just the flat top. A palm on a pole uses the top cap. A grip uses the nearest part of the named pole, including the tapered shaft, sleeve and caps, and gets both surface and grip tests. A stacked upper palm can sit above the cap intentionally. No fixed grip height is assumed. Penetration checks run even outside pinned phases.
 - **Carried blocks and balls.** Check each assigned hand or knee region independently. Two carried blocks use separate meshes. A shared block or ball can roll or turn as the closest vertices change. The ball test uses the current world centre and scaled shell radius, including fixed spherical apparatus. Seams and nonuniform shells remain outside the solid test. No support is inferred from an unpinned apparatus.
 - **Bands.** Use the visible binding after the viewer updates it. Compare each half of a thigh loop to its own distal thigh, toe ends to big toes, wrist cuffs to distal forearms, and foot or shin wraps to the corresponding side. Sample up to 48 vertices per rigid cuff, loop or slider mesh. For deforming strips use the generated vertices of each contact patch, excluding ties, loose tails and arrows. Check both forefoot loops, both shin wraps, tube ends against their cuffs, and each pole tie against the first pole's top or the base of its cap. For a shoulder route, check the underfoot rows and opposite grasp. Full routing, slack, tension, pressure and intervening collisions remain unknown. An accessory follows its binding for the whole clip, even when a cue describes releasing effort.
 
 Equipment transforms come from the viewer's prop builders and updates on the baked skeleton. The adapter bypasses WebGL for measurements and depends on internal viewer methods. It does not simulate an examiner, clothing, alternate builds, camera occlusion, friction or joint forces. Curved surfaces outside the listed approximations, contact between props, unlisted body pairs, mid-triangle crossings and sub-sample events can escape detection. Verify a suspected defect in playback before changing a pose.
+
+## Dowel contact scan
+
+The viewer builds a 13.5 mm radius shaft and centers a 24 mm long cap of radius 15 mm on each end. The `padded-bar` tag adds a 480 mm sleeve of radius 41 mm. The old rounded shaft proxy missed the sleeve and approximated the ends. The audit now keeps the deepest positive penetration per body region per sample. The peak's `landmark` names the piece. Overlapping cylinders contribute once. Depth in a single piece can underestimate the distance to the outside of the union. Vertex sampling can miss a triangle crossing or contact between samples. Grip and axial checks still use the shaft.
+
+On local exports from `f093a8a`, run the following after building the viewer library and compiling these six clips.
+
+```sh
+mkdir -p dist/audit
+node scripts/audit/scan.mjs dowel-shoulder-passthrough half-kneeling-dowel-paddle \
+  padded-bar-box-squat seated-dowel-extension seated-dowel-front-raise standing-assisted-dowel-flexion
+```
+
+The count of clips with `solid:dowel0` under `unknown` fell from six to zero. The scan covered 1,584 poses at 1/60 s intervals including both endpoints. Only the squat crossed the 5 mm threshold. No cap or shaft penetration was found.
+
+| Clip | Window (s) | Samples |
+| --- | --- | ---: |
+| dowel-shoulder-passthrough | 0–5.2 | 313 |
+| half-kneeling-dowel-paddle | 0–3.8 | 229 |
+| padded-bar-box-squat | 0–4.3 | 259 |
+| seated-dowel-extension | 0–5.4 | 325 |
+| seated-dowel-front-raise | 0–3.8 | 229 |
+| standing-assisted-dowel-flexion | 0–3.8 | 229 |
+
+The squat's sleeve overlapped the trunk throughout 0–4.3 s, peaking at 6.37 mm at 0 s. Side and rear oblique views at 0, 1.6 and 4.3 s show the sleeve resting across the upper back as described. Treat this as intended support. The rigid mesh cannot model padding compression.
