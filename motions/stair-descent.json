@@ -74,6 +74,21 @@
       "calves_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Lower yourself from step to step without dropping.",
+    "why": "Going down, the leg on the higher step does the work. Its knee bends slowly so your other foot can reach the next step softly. If that leg lets go early, you fall the last bit and the front leg has to catch you.",
+    "setup": "Stand at the top of two low, steady steps with your feet side by side.",
+    "watch_for": [
+      "Your foot finds the step before your weight moves onto it.",
+      "You land quietly.",
+      "You feel the front of the thigh working on the leg that's still on the higher step."
+    ],
+    "off_goal": "If you drop down quickly and catch yourself, you're practicing a landing. That's worth training too. Here we want the leg on the higher step to control the way down.",
+    "next_step": "When both sides land quietly, try taller steps. If one leg drops you faster than the other, practice it on its own with the forward step down.",
+    "deeper": "Muscles can work while they get longer. The front of your thigh does that here, like a brake. Your ankle matters too. As your knee travels forward your ankle has to bend, and when it runs out of room your heel lifts.",
+    "support": "Hold a handrail, or bring both feet onto each step before you take the next one."
+  },
   "keyframes": [
     {
       "t": 0,

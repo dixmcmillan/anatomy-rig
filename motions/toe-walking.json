@@ -40,6 +40,21 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Train your calves to keep your heels up through every step.",
+    "why": "In a normal step your heel comes down and your calf gets a short break. Keeping your heels up takes that break away. Your calves and the small muscles in your feet have to hold you up the whole time.",
+    "setup": "Stand with your left foot a little in front of your right. Rise onto the balls of both feet before you take the first step.",
+    "watch_for": [
+      "Your heels stay at about the same height, forward and back.",
+      "Your weight stays spread between your big toes and little toes.",
+      "You land softly on the front of your foot."
+    ],
+    "off_goal": "If you bounce from step to step, you're training the spring in your calves. That's useful for running and jumping. Here we want them to hold steadily.",
+    "next_step": "When your heels stay high in both directions, try the single leg calf isometric, where one calf holds you by itself. To work the front of your shins instead, try heel walking.",
+    "deeper": "Two main muscles make up your calf. One crosses your knee and the other doesn't. When your knees bend, the one that crosses the knee goes a little slack and the deeper one does more. A soft knee is fine here. A deep bend makes it a different exercise.",
+    "support": "Walk beside a kitchen counter with your fingertips on it. If your heels drop right away, start with the standing calf raise."
+  },
   "keyframes": [
     {
       "t": 0,

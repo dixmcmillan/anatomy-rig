@@ -17,6 +17,21 @@
     "primary": ["latissimus_L", "latissimus_R", "trapezius_upper_L", "trapezius_upper_R", "biceps_L", "biceps_R"],
     "secondary": ["deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R", "abdominals", "gluteus_maximus_L", "gluteus_maximus_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Pull with your back while your body stays in one straight line.",
+    "why": "When you lean back, your own body becomes the weight. Your feet stay where they are and everything from your heels to your head moves together. That leaves the pulling to your back and arms, and your trunk has to hold the line.",
+    "setup": "Face the straps and hold both handles. Walk your feet forward and lean back until the straps are tight and your arms are long. Rest on your heels with your toes up.",
+    "watch_for": [
+      "Your chest moves toward the handles.",
+      "Your elbows travel back past your ribs.",
+      "Your shoulder blades draw together as you pull and spread as you lower."
+    ],
+    "off_goal": "If your hips sag and then push forward, your legs and hips are starting the pull. You'll get up more easily, but your back does less of the work.",
+    "next_step": "Walk your feet farther forward so you lean back more. When you'd rather pull a weight than your own body, try the dumbbell bent-over row.",
+    "deeper": "Your shoulder blades slide around your ribs. They move forward when your arms reach and back when you pull. If you keep them squeezed the whole time, your arms still move but your back gets a shorter pull.",
+    "support": "Step back so you stand more upright. The pull gets lighter."
+  },
   "keyframes": [
     {
       "t": 0,

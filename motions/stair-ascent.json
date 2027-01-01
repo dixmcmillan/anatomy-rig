@@ -74,6 +74,21 @@
       "calves_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Climb by lifting yourself with the leg on the higher step.",
+    "why": "On stairs, one leg has to lift your whole body for a moment. That only works if your weight is over it first. So you place the foot, shift onto it, and then stand up. Low steps let you learn that order without a big lift.",
+    "setup": "Stand facing two low, steady steps with your feet side by side.",
+    "watch_for": [
+      "Your whole foot lands on the step.",
+      "Your weight moves onto the front foot before the back foot leaves.",
+      "Each leg takes a turn doing the lifting."
+    ],
+    "off_goal": "If you push hard off your back foot, your calf gives you a boost and the front leg has less to lift. That's handy on a long staircase. It just isn't what we're practicing.",
+    "next_step": "When each step feels quiet and steady, try taller steps or the stair descent. If one leg feels less sure than the other, practice it on its own with the forward step up.",
+    "deeper": "Leaning your chest forward a little gives your hips more of the work. Staying tall gives more to the front of your thighs. Both are fine ways to climb, and taller steps usually make people lean more.",
+    "support": "Hold a handrail. You can also bring both feet onto each step, or turn around to walk down if stepping backward feels unsteady."
+  },
   "keyframes": [
     {
       "t": 0,

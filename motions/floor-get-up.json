@@ -35,6 +35,22 @@
     ]
   },
   "duration_s": 12.3,
+  "teaching": {
+    "status": "draft",
+    "goal": "Learn a way to get from your back to your feet and down again, one steady position at a time.",
+    "why": "You go from your forearm to your hand, then to one knee, then to your feet. Each position holds you up before you move to the next one. That way you don't need speed to get off the floor.",
+    "setup": "Lie on your back with your right knee bent and your right foot flat. Keep your left leg long and rest your left arm a little away from your side.",
+    "watch_for": [
+      "You could stop in any position without tipping over.",
+      "Your right foot stays planted until you're standing.",
+      "Your left hand stays down until your left knee is on the floor."
+    ],
+    "off_goal": "If you sit straight up without rolling, your stomach muscles do most of the work. That's a good exercise for them. Here we want your arm and the roll to get you up.",
+    "other_side": "Start with your left knee bent and roll onto your right forearm. Then sweep your right leg under you.",
+    "next_step": "When going down feels as steady as getting up, try the Turkish get-up. It follows much the same path with a weight held overhead. For a different way up, try the tripod get-up.",
+    "deeper": "The part that often feels stuck is sweeping the left leg under. Your left hand and right foot hold you up while your hips lift, and that makes the space for your leg to pass. If there isn't enough room, lift your hips higher before you move the leg.",
+    "support": "Practice one position at a time and go back down from there. Keep a sturdy chair close by for the last part. If the rise from one knee is the hard bit, practice the half-kneel to stand first."
+  },
   "keyframes": [
     {
       "t": 0,

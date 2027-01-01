@@ -22,6 +22,21 @@
     "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "hamstrings_L", "hamstrings_R"],
     "secondary": ["erector_spinae", "abdominals", "deltoid_L", "deltoid_R", "forearm_flexors_L", "forearm_flexors_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Use a fast push from your hips to send the kettlebell forward.",
+    "why": "Folding at your hips loads your glutes and the backs of your thighs. Standing up fast sends that push into the bell, and your arms just hold on. That's how the bell gets to chest height without your shoulders lifting it.",
+    "setup": "Stand with your feet wider than your hips and your toes turned out slightly. Hold the handle with both hands. Fold at your hips with a small bend in your knees, so the bell sits back between your thighs.",
+    "watch_for": [
+      "You're standing tall when the bell reaches chest height.",
+      "Your arms stay long and don't pull.",
+      "The bell swings back between your thighs as your hips fold."
+    ],
+    "off_goal": "If you bend your knees a lot and lift the bell with your arms, it turns into a squat and a front raise. That trains your thighs and shoulders. It won't teach your hips to be fast.",
+    "next_step": "When the bell floats up without help from your arms, try the one-arm kettlebell swing. If you can't feel your hips doing the work yet, go back to the wall-reach hip hinge and build from there.",
+    "deeper": "A swing is a hinge done fast. Your hips bend a lot and your knees only a little, so your glutes and hamstrings take most of the load. Your pelvis and chest tip together while your low back keeps its shape. If your low back rounds or arches, it has started doing part of the job.",
+    "support": "Practice the same fold and stand slowly, without a weight."
+  },
   "keyframes": [
     {
       "t": 0,

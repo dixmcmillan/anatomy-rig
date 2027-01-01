@@ -40,6 +40,21 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Train the muscles on the front of your shins to hold your toes up.",
+    "why": "Those muscles lift the front of your foot so it clears the floor when you walk. Usually they only work for part of each step. Staying on your heels keeps them working the whole time, and short steps make it easier to stay balanced there.",
+    "setup": "Stand with your left foot a little in front of your right. Rock back onto your heels and lift the front of both feet.",
+    "watch_for": [
+      "The front of both feet stays off the floor the whole time.",
+      "Your steps stay short and land softly.",
+      "You feel the front of your shins working."
+    ],
+    "off_goal": "If you let each foot roll down flat after the heel lands, you're practicing a normal walking step. The exaggerated heel strike is a better choice for that.",
+    "next_step": "When your toes stay up in both directions, slow your steps down. Then try toe walking, which asks your calves to do the holding.",
+    "deeper": "The muscles on the front of your shins are much smaller than your calves and aren't used to holding for long. So your toes may start to sink after a few steps. That means the muscles are tired, and it's a good time to put your feet down.",
+    "support": "Walk beside a kitchen counter with your fingertips on it. You can also practice lifting your toes without walking, with the standing tibialis raise."
+  },
   "keyframes": [
     {
       "t": 0,

@@ -16,6 +16,22 @@
     "primary": ["deltoid_R", "pectoralis_R", "latissimus_R"],
     "secondary": ["serratus_R", "trapezius_upper_R", "obliques_L", "obliques_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Move your right shoulder through a big, slow circle without help from your trunk.",
+    "why": "Your shoulder can move in a lot of directions, and a slow circle visits most of them. Going slowly shows you where the movement is easy and where it gets smaller. Keeping your chest still makes sure it's your shoulder doing the moving.",
+    "setup": "Stand tall with both arms by your sides. Keep your ribs over your pelvis and make your right arm long.",
+    "watch_for": [
+      "Your chest keeps facing forward, even when your arm goes behind you.",
+      "Your upper arm turns as it goes around.",
+      "Your shoulder blade moves along with your arm."
+    ],
+    "off_goal": "If you let the arm swing loosely, your shoulder gets to relax. The shoulder pendulum swing is made for that. Here we want your muscles to guide the arm the whole way.",
+    "other_side": "Repeat the circle with your left arm.",
+    "next_step": "When the circle is smooth in both directions, reach a little farther without letting your chest turn. To feel the shoulder blades on their own, try the standing scapular CARs.",
+    "deeper": "The turn is what lets the circle keep going. As your arm passes overhead and out to the side, your upper arm has to turn inward so your hand can carry on behind you. When people feel stuck there, the chest usually twists to make up the difference.",
+    "support": "Bend your elbow to make the circle smaller, as in the bent-arm shoulder CAR. You can also rest your other hand on a wall."
+  },
   "keyframes": [
     {
       "t": 0,

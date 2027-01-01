@@ -22,6 +22,26 @@
     "primary": ["obliques_R", "gluteus_medius_L", "gluteus_medius_R", "forearm_flexors_L"],
     "secondary": ["abdominals", "trapezius_upper_L", "calves_L", "calves_R"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Stay upright while a weight on one side tries to tip you over.",
+    "why": "The weight pulls your left side down, so the right side of your trunk has to hold you up. Walking makes that harder, because each step leaves you on one leg for a moment.",
+    "setup": "Stand tall with a kettlebell in your left hand. Let that arm hang long beside your thigh and let your right arm swing freely.",
+    "watch_for": [
+      "Your shoulders stay level.",
+      "The weight hangs beside your leg without pulling your shoulder down.",
+      "You feel the right side of your waist working."
+    ],
+    "off_goal": "If you hold a weight in each hand, the two sides balance each other. That's a farmer's walk. It lets you carry more, but it gives the sides of your trunk much less to do.",
+    "other_side": "Hold the weight in your right hand. Now the left side of your trunk does the work.",
+    "next_step": "When your shoulders stay level the whole way, try a slightly heavier weight. Then try the suitcase step-and-balance, where you hold the same shape on one leg.",
+    "deeper": "Leaning away from the weight is what most of us do with a heavy suitcase. It works, because your body weight balances the load. It also means the side of your trunk has less to do, so you'd be getting the suitcase there without training what this exercise is for.",
+    "support": "Use a lighter weight, or stand still and hold it before you walk.",
+    "substitutes": [
+      "A loaded shopping bag",
+      "A full water jug with a handle"
+    ]
+  },
   "keyframes": [
     {
       "t": 0,
