@@ -95,11 +95,11 @@
         "pelvis_anterior_tilt": 90,
         "thoracic_flexion": 7,
         "neck_flexion": 1,
-        "hip_flexion_L": 84,
+        "hip_flexion_L": 85,
         "hip_flexion_R": 94,
-        "hip_abduction_L": 3,
-        "hip_abduction_R": 3,
-        "knee_flexion_L": 113,
+        "hip_abduction_L": -1.7,
+        "hip_abduction_R": 9.5,
+        "knee_flexion_L": 114.1,
         "knee_flexion_R": 92,
         "ankle_dorsiflexion_L": -42,
         "ankle_dorsiflexion_R": -47,
@@ -109,7 +109,9 @@
         "shoulder_abduction_R": 3,
         "elbow_flexion_L": 4,
         "elbow_flexion_R": 90,
-        "lumbar_flexion": 4
+        "lumbar_flexion": 4,
+        "pelvis_rotation_left": 6.5,
+        "lumbar_rotation_left": -6.5
       },
       "active_muscles": {
         "primary": [
@@ -175,11 +177,11 @@
         "pelvis_anterior_tilt": 90,
         "thoracic_flexion": 7,
         "neck_flexion": 1,
-        "hip_flexion_L": 84,
+        "hip_flexion_L": 85,
         "hip_flexion_R": 94,
-        "hip_abduction_L": 3,
-        "hip_abduction_R": 3,
-        "knee_flexion_L": 113,
+        "hip_abduction_L": -1.7,
+        "hip_abduction_R": 9.5,
+        "knee_flexion_L": 114.1,
         "knee_flexion_R": 92,
         "ankle_dorsiflexion_L": -42,
         "ankle_dorsiflexion_R": -47,
@@ -189,7 +191,9 @@
         "shoulder_abduction_R": 3,
         "elbow_flexion_L": 4,
         "elbow_flexion_R": 90,
-        "lumbar_flexion": 4
+        "lumbar_flexion": 4,
+        "pelvis_rotation_left": 6.5,
+        "lumbar_rotation_left": -6.5
       },
       "active_muscles": {
         "primary": [

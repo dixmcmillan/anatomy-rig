@@ -64,7 +64,7 @@ squat-jump-to-stick,pop,middle_03_L,2,29.6,1,"intended or harmless: a fast step,
 straight-leg-march,pop,hindfoot_R,0.8333,20.2,12,"intended or harmless: a fast step, landing or release"
 lateral-step-to-single-leg-stick,pop,shin_L,0.8333,19.8,5,"intended or harmless: a fast step, landing or release"
 walk-180-turn-and-walk-back,pop,shin_R,8.64,17.4,32,"intended or harmless: a fast step, landing or release"
-seated-shin-grab-stretch,pop,upper_arm_twist_L,5.8333,15.3,3,"confirmed, batch P6: the left elbow jumps in one frame"
+seated-shin-grab-stretch,pop,upper_arm_twist_L,5.8333,15.3,3,"confirmed, since fixed"
 double-yoga-block-pike-fold,pop,middle_03_L,0,14.3,1,fixed since the first pass
 turkish-get-up,pop,toe_1_02_L,12.0833,14.2,12,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
 alternating-wall-march,pop,hindfoot_L,1.8333,13.3,1,"intended or harmless: a fast step, landing or release"
@@ -182,9 +182,9 @@ battement-tendu,skate,free foot_R/floor,2,314.7,1,intended or harmless: the slid
 modified-90-90-liftoff-rollover,skate,free foot_L/floor,4.9833,246.6,12,intended or harmless: the feet pivot and sweep in the switch
 shin-box-switch,skate,free foot_L/floor,5.7,241.3,14,intended or harmless: the feet pivot and sweep in the switch
 suitcase-step-and-balance,skate,free foot_R/floor,4.55,184.1,2,"seen, unclear, since fixed"
-quadruped-knee-to-elbow,skate,free shin_L/floor,3.9583,180.2,2,"confirmed, batch P4: the knee drags along the floor"
-bird-dog,skate,free shin_L/floor,0.6458,166.9,2,"confirmed, batch P4: the knee drags along the floor"
-quadruped-leg-extension,skate,free shin_L/floor,0.6458,166.9,2,"confirmed, batch P4: the knee drags along the floor"
+quadruped-knee-to-elbow,skate,free shin_L/floor,3.9583,180.2,2,"confirmed, since fixed"
+bird-dog,skate,free shin_L/floor,0.6458,166.9,2,"confirmed, since fixed"
+quadruped-leg-extension,skate,free shin_L/floor,0.6458,166.9,2,"confirmed, since fixed"
 seated-heel-drag-hold,skate,free foot_R/floor,2,143.6,1,intended or harmless: the slide is the movement
 leg-led-segmental-roll,skate,free hand_R/floor,8.6667,135,15,intended or harmless: contact moves along the body as it rolls
 supine-lumbar-rolls,skate,free sit_bones/floor,3.9667,120.2,3,"known leftover, still slides about 120"
@@ -201,7 +201,7 @@ loaded-bird-dog,skate,free shin_L/floor,1.5667,90.5,6,intended or harmless: the 
 supine-hip-distraction-external-rotation,skate,free foot_R/floor,3.5,89.4,7,intended or harmless: the body slides away from the band as cued
 supine-hip-distraction-internal-rotation,skate,free foot_R/floor,3.5,88.4,8,intended or harmless: the body slides away from the band as cued
 side-supported-hip-extension-adduction,skate,free foot_R/floor,1.3167,86,1,intended or harmless: the slide is the movement
-hip-hinge-reverse-lunge,skate,free foot_R/floor,4.2,80.9,3,"confirmed, batch P4: the flat foot slides into place"
+hip-hinge-reverse-lunge,skate,free foot_R/floor,4.2,80.9,3,"confirmed, since fixed"
 hip-flexion-twist-bridge,skate,free trunk/floor,5.2,80.7,3,"confirmed, since fixed"
 supine-banded-long-axis-hip-distraction,skate,free head/floor,3.5,80,7,intended or harmless: the body slides away from the band as cued
 supported-supine-hip-distraction,skate,free head/floor,3.875,80,5,intended or harmless: the body slides away from the band as cued

@@ -126,9 +126,9 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `dead-bug` | Fuller figure | 0.0 to 0.0 | 3.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 326.1 | Pass |
 | `dead-bug` | Female frame | 0.0 to 0.0 | 8.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 323.1 | Pass |
 | `dead-bug` | Softer torso | 0.0 to 0.0 | 6.1, upper back at 0.0 s | 2.2, head at 0.0 s | 0.0 | 0.0 | 324.5 to 323.9 | Pass |
-| `bird-dog` | Fuller figure | 2.7 to 2.7 | 2.5, left shin at 0.5 s | 0.0 | 0.0 | 0.0 | 314.5 to 316.0 | Pass |
-| `bird-dog` | Female frame | 2.7 to 0.0 | 0.0 | 7.1, left shin at 0.3 s | 0.0 | 0.0 | 314.5 to 312.7 | Pass |
-| `bird-dog` | Softer torso | 2.7 to 2.7 | 0.5 | 0.0 | 0.0 | 0.0 | 314.5 to 314.0 | Pass |
+| `bird-dog` | Fuller figure | 0.0 to 0.0 | 1.3, right shin at 0.3 s | 0.0 | 0.0 | 0.0 | 314.5 to 316.0 | Pass |
+| `bird-dog` | Female frame | 0.0 to 0.0 | 0.0 | 7.1, right shin at 0.5 s | 0.0 | 0.0 | 314.5 to 312.7 | Pass |
+| `bird-dog` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 314.5 to 314.1 | Pass |
 | `cat-cow` | Fuller figure | 0.0 to 0.0 | 1.4, left shin at 4.2 s | 0.0 | 0.0 | 0.0 | 305.4 to 298.0 | Pass |
 | `cat-cow` | Female frame | 0.0 to 0.0 | 0.0 | 6.7, left shin at 4.2 s | 0.0 | 0.0 | 305.4 to 312.7 | Pass |
 | `cat-cow` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 305.4 to 305.0 | Pass |
