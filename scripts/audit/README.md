@@ -32,6 +32,8 @@ Run `node scripts/audit/arm-depth.mjs` to list how deep each clip's hands and ar
 
 The [survey](../../docs/motion-audit/self-contact.md#library-survey-of-arm-and-hand-penetration) and [triage](../../docs/motion-audit/arm-trunk-triage.md) hold reviewed results.
 
+Run `node scripts/audit/drift.mjs` to find slip on equipment, a body balanced on nothing, parts that hang just off the floor, and short pops. It complements the main scan and replaces none of it. It writes `dist/audit/drift.json`. See the [library report](../../docs/motion-audit/library-coverage.md) for its classes, limits and reviewed results. To render stills of any lead, list them in a JSON file and run `node scripts/audit/evidence.mjs --plan <file>`.
+
 On a memory-limited machine, a slower equivalent in a clean checkout is `make validate build-rig`, then for each input invoke the compiler with `--only` so Blender exits between clips. Keep existing exports out of the output directory when doing this.
 
 ```sh

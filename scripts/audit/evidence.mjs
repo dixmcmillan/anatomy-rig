@@ -1,6 +1,6 @@
 // Render the reviewed poses in the same viewer that plays the exported clips.
 // Only the small, selected sheets in docs are checked in.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { chromium } from "../../viewer/node_modules/playwright/index.mjs";
 
 const roll = "modified-90-90-liftoff-rollover", stretch = "worlds-greatest-stretch";
@@ -156,6 +156,9 @@ try {
   if (args[0] === "--triage") {
     const { captureTriage } = await import("./triage.mjs");
     await captureTriage(page, args.slice(1));
+  } else if (args[0] === "--plan") {
+    // Stills only, from a file of the same rows. Name a bone to aim at it.
+    await captureStills(page, JSON.parse(readFileSync(args[1])), args.slice(2));
   } else {
     await captureBaseline(page, errors);
   }
@@ -236,5 +239,53 @@ async function captureBaseline(page, errors) {
     const data = await page.evaluate(() => window.sheet.toDataURL("image/jpeg",0.91).split(",")[1]);
     writeFileSync("dist/audit/" + name + ".jpg", Buffer.from(data,"base64"));
     writeFileSync("dist/audit/" + name + "-views.json", JSON.stringify(proof,null,2));
+  }
+}
+
+async function captureStills(page, plan, names) {
+  for (const [name, rows] of Object.entries(plan)) {
+    if (names.length && !names.includes(name)) continue;
+    const size = 300, columns = Math.max(...rows.map(r => r[1].length));
+    await page.evaluate(([w, h]) => {
+      const sheet = window.sheet = document.createElement("canvas");
+      sheet.width = w;
+      sheet.height = h;
+    }, [columns*size, rows.length*(size+24)]);
+    for (const [row, [id, times, view]] of rows.entries()) {
+      await page.evaluate(async ({ id, times, view, row, size }) => {
+        const v = window.v, ctx = window.sheet.getContext("2d");
+        await v.loadMotion(id);
+        v.pause();
+        const aim = view.bone && v.currentRoot.getObjectByName(view.bone);
+        if (view.bone && !aim) throw Error("No bone " + view.bone);
+        for (const [i, t] of times.entries()) {
+          v.seek(t);
+          if (aim) {
+            if (!i) {
+              v.currentRoot.updateMatrixWorld(true);
+              const at = aim.getWorldPosition(v.camera.position.clone()).toArray();
+              v.restoreCameraView({ preset: null, position: at.map((x, j) => x+view.from[j]), target: at }, true);
+            }
+          } else if (typeof view === "string") v.setCameraPreset(view, true);
+          else v.restoreCameraView({ preset: null, position: view.slice(0, 3), target: view.slice(3) }, true);
+          await new Promise(requestAnimationFrame);
+          v.renderer.render(v.scene, v.camera);
+          const x = i*size, y = row*(size+24);
+          ctx.fillStyle = "#eef1f4";
+          ctx.fillRect(x, y, size, size);
+          const gl = v.renderer.domElement, side = Math.min(gl.width, gl.height);
+          ctx.drawImage(gl, (gl.width-side)/2, (gl.height-side)/2, side, side, x, y, size, size);
+          ctx.fillStyle = "#202c38";
+          ctx.fillRect(x, y+size, size, 24);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "12px sans-serif";
+          ctx.fillText(id, x+6, y+size+16, size-62);
+          ctx.fillText(t + " s", x+size-52, y+size+16);
+        }
+      }, { id, times, view, row, size });
+    }
+    const data = await page.evaluate(() => window.sheet.toDataURL("image/jpeg", 0.82).split(",")[1]);
+    writeFileSync("dist/audit/" + name + ".jpg", Buffer.from(data, "base64"));
+    console.log(name, rows.length, "rows");
   }
 }
