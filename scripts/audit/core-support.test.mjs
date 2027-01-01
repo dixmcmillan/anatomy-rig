@@ -74,31 +74,38 @@ async function sample(id, check) {
   }
 }
 
-test("Roman chair supports the lower thigh and restrains the upper shin", async () => {
-  let thigh, shin, shins;
-  await sample("incline-roman-chair-side-bend", ({ apparatus, points, g, down, at, t, viewer }) => {
-    thigh ??= points(/^thigh_twist_R$/);
-    shin ??= points(/^shin_L$/);
-    shins ??= points(/^shin_[LR]$/);
-    const posts = apparatus.bar.slice(3);
+test("Roman chair supports the thigh, restrains the upper shin and carries both feet on its plate", async () => {
+  let thigh, shin, shins, soles;
+  await sample("incline-roman-chair-side-bend", ({ apparatus, points, g, drift, at, t, viewer }) => {
+    const { bench, thigh_pad: pad, bar, footplate } = apparatus;
+    const [, roller, post] = bar;
     if (!t) {
-      assert.deepEqual(viewer.getProps().map(p => p.label), ["Chair frame", "Thigh pad", "Leg restraint"]);
-      assert.equal(posts.length, 2);
-      // Each post centre at rail height must sit inside a longitudinal tube.
-      for (const post of posts) {
-        const joint = post.bounds.getCenter(new Vector3()).setY(0.02);
-        assert.ok(apparatus.bench.some(piece => piece.distance([joint]) < 0), "detached post");
-      }
-      const upright = apparatus.bench.at(-1).bounds;
-      const mount = upright.getCenter(new Vector3()).setY(upright.max.y);
-      assert.ok(apparatus.thigh_pad[0].distance([mount]) < 0, "detached pad backing");
+      thigh = points(/^thigh_twist_R$/);
+      shin = points(/^shin_L$/);
+      shins = points(/^shin_[LR]$/);
+      // Heel and ball separately, so a foot cannot rest on its toes alone.
+      soles = sides.flatMap(s => [points(new RegExp("^hindfoot_" + s)), points(new RegExp("^(forefoot|toe).*_" + s))]);
+      assert.deepEqual(viewer.getProps().map(p => p.label), ["Chair frame", "Thigh pad", "Leg restraint", "Footplate"]);
+      assert.equal(bar.length, 3, "one post");
+      // The beam holds the post, and an arm reaches into the pad and the plate.
+      const middle = piece => piece.bounds.getCenter(new Vector3());
+      const joint = middle(post).setY(post.bounds.min.y);
+      assert.ok(bench[0].distance([joint]) < 0, "detached post");
+      for (const [name, plate] of [["pad", pad[0]], ["footplate", footplate[0]]])
+        assert.ok(bench.some(piece => piece.distance([middle(plate)]) < 0.012), "detached " + name);
+      assert.ok([...bench, post].every(piece => piece.bounds.min.y > -0.001), "frame through floor");
+      // Nothing stands between the front camera and the feet.
+      const nearest = Math.min(g.foot_L.box.min.z, g.foot_R.box.min.z);
+      assert.ok(post.bounds.max.z < nearest, "post in front of the feet");
     }
-    for (const post of posts) assert.ok(post.distance(shins) > 0.12, "shin near post " + at);
-    down("foot_R");
-    assert.ok(apparatus.thigh_pad?.[1].distance(thigh, true) < 0.002, "inclined deck " + at);
-    // Only the padded sleeves count, never the axle or posts.
-    assert.ok(apparatus.bar.slice(1, 3).some(s => s.distance(shin) < 0.003), "restraint " + at);
+    assert.ok(post.distance(shins) > 0.12, "shin near post " + at);
+    for (const sole of soles) assert.ok(footplate[1].distance(sole, true) < 0.003, "sole off plate " + at);
+    for (const s of sides) for (const part of ["hindfoot_", "forefoot_"]) assert.ok(drift(part + s) < 0.001, "foot slid " + at);
+    assert.ok(pad[1].distance(thigh, true) < 0.002, "inclined deck " + at);
+    // Only the padded roller counts, never the axle or post.
+    assert.ok(roller.distance(shin) < 0.003, "restraint " + at);
     assert.equal(insideCount(g.hand_L, g.hand_R) + insideCount(g.hand_R, g.hand_L), 0, at);
+    assert.equal(insideCount(g.shin_L, g.shin_R) + insideCount(g.foot_L, g.foot_R), 0, "legs overlap " + at);
   });
 });
 

@@ -149,12 +149,15 @@ export function supportPatches(kind: "floor" | "chair", body: THREE.SkinnedMesh,
     patch("Right knee", /^shin_R$/),
     patch("Left knee", /^shin_L$/, { changing: true }),
   ] : [
-    // Only the deck and transverse sleeves, never the frame or posts.
+    // Only the cushion, roller and tread, never the frame or post.
     patch("Right thigh pad", /^thigh_twist_R$/, {
       prop: equipment.apparatus.find(a => a.kind === "slant_board" && a.id === "thigh_pad")?.group, pieces: [1],
     }),
     patch("Left shin restraint", /^shin_L$/, {
-      prop: equipment.apparatus.find(a => a.kind === "bar" && a.id === "bar")?.group, pieces: [1, 2],
+      prop: equipment.apparatus.find(a => a.kind === "bar" && a.id === "bar")?.group, pieces: [1],
     }),
+    ...(["Left", "Right"] as const).map(side => patch(side + " foot", new RegExp("(foot|toe).*_" + side[0] + "$"), {
+      prop: equipment.apparatus.find(a => a.kind === "slant_board" && a.id === "footplate")?.group, pieces: [1],
+    })),
   ];
 }
