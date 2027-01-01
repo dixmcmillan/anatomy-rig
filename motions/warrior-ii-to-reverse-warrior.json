@@ -136,7 +136,7 @@
       "t": 2.125,
       "label": "Reach up",
       "cue": "Turn right palm up and arc overhead.",
-      "easing": "linear",
+      "easing": "ease_in",
       "pelvis_offset_m": [-0.112, 0.0001, -0.187065],
       "dofs": {
         "pelvis_rotation_left": -19,

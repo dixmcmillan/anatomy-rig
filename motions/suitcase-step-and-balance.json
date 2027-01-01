@@ -63,7 +63,7 @@
       "t": 1.6,
       "label": "Hold",
       "cue": "Keep your hips level.",
-      "easing": "ease_out",
+      "easing": "smooth",
       "pelvis_offset_m": [0.0, -0.04, 0.0],
       "dofs": {
         "hip_flexion_L": 2,

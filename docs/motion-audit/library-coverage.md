@@ -71,13 +71,13 @@ Each batch shares one cause. **Batch 3 is fixed** by one shared [face-down setup
 | 3b (fixed). Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
 | 3c (fixed). Same setup | `prone-y-raise`, `prone-t-raise`, `prone-w-raise`, `prone-i-raise` (34) | As 3a |
 | 3d (fixed). Same setup | `prone-chest-lift`, `prone-neck-extension-to-neutral`, `prone-femoral-nerve-glide` (34) | As 3a |
-| 4. Floating knee | `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails`, `half-kneeling-pole-shoulder-opener` | Lower the knee to the floor, or draw the pad it seems to rest on |
+| 4. Floating knee | `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails`, `half-kneeling-pole-shoulder-opener` | Lower the knee to the floor, or draw the pad it seems to rest on. **Fixed** by [lowering the knee](floating-knees-sudden-starts.md#floating-knees) |
 | 5a. Weight not over the standing foot | `hip-car`, `standing-block-hip-abduction`, `standing-ankle-inversion-eversion` | Shift the pelvis over the foot, as `single-leg-balance` does |
 | 5b. Same | `standing-elevated-hip-flexion-lift-off`, `knee-tibial-rotation` | As 5a |
 | 5c. Heel raise behind the toes | `bent-knee-single-leg-heel-lowering`, `bent-knee-soleus-raise`, `single-leg-calf-isometric` | Move the pelvis forward as the heel rises |
 | 5d. Same | `footwork-toe-articulation`, `dumbbell-calf-raise`, `supported-kettlebell-calf-raise` | As 5c |
 | 6. Equipment | `standing-ball-scapular-cars`, `standing-stick-thoracic-opener`, `single-hip-step-bridge` | Keep the hands a fixed distance apart, lock the grip angle, seat the bag |
-| 7. Sudden starts | The first four in the table above | Use `smooth` on the key after a still pose |
+| 7. Sudden starts | All six in the table above | Use `smooth` on the key after a still pose. **Fixed** in [all six](floating-knees-sudden-starts.md#sudden-starts), with `ease_in` for the warrior |
 
 Batch 6: **Fixed**, see [the changes](equipment-drift.md).
 
