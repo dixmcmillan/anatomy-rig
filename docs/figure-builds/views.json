@@ -1,0 +1,36 @@
+{
+  "tasks": [
+    {"task": "Reach", "clip": "standing-overhead-shelf-reach", "times": [0, 3.25, 7], "view": [-3.2, 1.3, -0.5, -0.05, 0.95, 0.25]},
+    {"task": "Reach, hand and shoulder", "clip": "standing-overhead-shelf-reach", "times": [0, 3.25, 7], "view": [-1.5, 1.8, -0.35, -0.2, 1.55, 0.25]},
+    {"task": "Supported row", "clip": "bench-supported-kettlebell-row", "times": [0, 1.4, 3.4], "view": [-2.2, 1.2, 1.9, 0, 0.65, 0.3]},
+    {"task": "Supported row, hands", "clip": "bench-supported-kettlebell-row", "times": [0, 1.4, 3.4], "view": [-1.0, 1.0, 1.5, 0, 0.6, 0.35]},
+    {"task": "Squat with thigh band", "clip": "kettlebell-goblet-squat", "times": [0, 1.65, 4.2], "view": [1.5, 1.2, 2.5, 0, 0.85, 0]},
+    {"task": "Squat, band and grip", "clip": "kettlebell-goblet-squat", "times": [0, 1.65, 4.2], "view": [0.7, 1.0, 1.7, 0, 0.8, 0.1]},
+    {"task": "Heel drop", "clip": "straight-knee-heel-drop-off-a-step", "times": [0, 3.125, 6.75], "view": [-3.2, 1.1, 0.3, 0, 1.0, 0.1]},
+    {"task": "Heel drop, feet", "clip": "straight-knee-heel-drop-off-a-step", "times": [0, 3.125, 6.75], "view": [-1.0, 0.6, -0.5, 0, 0.3, 0.1]},
+    {"task": "Overhead press", "clip": "overhead-press", "times": [0, 1.8, 3.6], "view": [1.6, 1.4, 3.2, 0, 1.1, 0]},
+    {"task": "Overhead press, bar", "clip": "overhead-press", "times": [0, 1.8, 3.6], "view": [0.4, 1.75, 1.9, 0, 1.65, 0]},
+    {"task": "Floor transition", "clip": "floor-get-up", "times": [0, 6.6, 12.3], "view": [-2.9, 1.4, 2.0, 0, 0.7, 0]},
+    {"task": "Floor transition, contact", "clip": "floor-get-up", "times": [0, 10.75, 12.3], "moments": ["lying", "lowering", "lying again"], "view": [2.3, 0.35, 0.3, 0, 0.2, 0]},
+    {"task": "Prone press-up, thighs", "clip": "prone-press-up", "times": [0, 1.97, 5.2], "view": [1.6, 0.2, -0.3, 0, 0.1, -0.3]}
+  ],
+  "marks": [
+    ["fuller", "Squat with thigh band", "start", "band 18 mm off thigh"],
+    ["fuller", "Squat with thigh band", "end", "band 18 mm off thigh"],
+    ["fuller", "Squat, band and grip", "start", "band 18 mm off thigh"],
+    ["fuller", "Squat, band and grip", "end", "band 18 mm off thigh"],
+    ["female", "Squat with thigh band", "start", "band 23 mm off thigh"],
+    ["female", "Squat with thigh band", "end", "band 23 mm off thigh"],
+    ["female", "Squat, band and grip", "start", "band 23 mm off thigh"],
+    ["female", "Squat, band and grip", "end", "band 23 mm off thigh"],
+    ["soft_torso", "Squat with thigh band", "start", "band 28 mm off thigh"],
+    ["soft_torso", "Squat with thigh band", "end", "band 28 mm off thigh"],
+    ["soft_torso", "Squat, band and grip", "start", "band 28 mm off thigh"],
+    ["soft_torso", "Squat, band and grip", "end", "band 28 mm off thigh"],
+    ["waist", "Squat with thigh band", "start", "band 28 mm off thigh"],
+    ["waist", "Squat with thigh band", "end", "band 28 mm off thigh"],
+    ["waist", "Squat, band and grip", "start", "band 28 mm off thigh"],
+    ["waist", "Squat, band and grip", "end", "band 28 mm off thigh"],
+    ["female", "Prone press-up, thighs", "middle", "thighs 18 mm up"]
+  ]
+}
