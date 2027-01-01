@@ -86,7 +86,7 @@ The heels ride 12 mm up on the discs, so this clip keeps `floor` grounding and h
 
 ### banded-glute-bridge
 
-The knees still press out against the band, by 70 mm each, over flat feet. They start 37 mm closer to the midline than before and reach 240 mm at the top, where they used to reach 280 mm with the ankles rolled 21°. The ankles now roll 14°. The arms keep their direction in the room. They used to swing up with the trunk.
+The knees still press out against the band, by 70 mm each, over flat feet. They start 37 mm closer to the midline than before and reach 240 mm at the top, where they used to reach 280 mm with the ankles rolled 21°. The ankles now roll 14°. The arms used to swing up with the trunk. They now [rest on the floor](#resting-arms).
 
 ![banded-glute-bridge before and after](bridge-top-banded-glute-bridge.jpg)
 
@@ -118,6 +118,40 @@ The finished clip differs from the option sheet in two ways:
 - **Heels.** The prototype slid its heels along the platform as the soles came down. They now rock in place, with 3 mm of slide. The toes start 14° off the platform, because the ankle reaches its limit before the sole is flat.
 
 The pelvis reaches -119.7° at the top, just inside its limit. The trunk is steeper than in the other clips, so the shoulder joint rolls 24 mm over the upper back. The test allows 26 mm here and 20 mm elsewhere. The heels have no pin, because a pin would stop them rocking.
+
+## Resting arms
+
+In three of these bridges the arms still hung in the air for the whole clip, with the hands 13 to 23 cm up. They now rest on the floor with the palms down. The upper arm slopes down from the shoulder, the elbow and forearm take the weight, and the hands stay put as the hips lift.
+
+Lowest skin of each part, in millimetres from the floor, over every key, frame and half frame. Both arms are included, and a negative number is inside the floor. Slide is how far the joint moves along the floor.
+
+| Clip | Part | Before | After |
+| --- | --- | ---: | ---: |
+| `banded-glute-bridge` | Upper arm | 41.5 to 48.3 | 4.5 to 6.9 |
+| | Forearm at the elbow | 105.7 to 118.0 | -3.8 to -2.8 |
+| | Palm | 222.4 to 234.7 | -1.8 to -0.8 |
+| | Wrist slide | 16.5 | 2.4 |
+| `balance-platform-band-bridge` | Upper arm | 40.8 to 48.8 | 2.1 to 6.2 |
+| | Forearm at the elbow | 94.4 to 117.2 | -4.0 to -2.5 |
+| | Palm | 177.1 to 211.1 | -2.5 to -1.0 |
+| | Wrist slide | 19.2 | 2.7 |
+| `hip-flexion-twist-bridge` | Upper arm | 29.2 to 52.0 | 4.2 to 8.1 |
+| | Forearm at the elbow | 64.7 to 93.1 | -4.1 to -2.8 |
+| | Palm | 128.8 to 157.5 | -2.1 to -0.2 |
+| | Wrist slide | 16.6 | 3.5 |
+
+- **Two clips rest the arms beside the body**, about 25° out from the trunk. Their text does not mention the arms.
+- **The twist bridge keeps its arms out to the sides**, about 78° from the trunk. Its setup says "your arms out to the sides", so only the height changed. The elbows slide up to 12 mm as the hips rise.
+- **The shoulder blades take up the roll.** The shoulders move up to 2 cm over the upper back as the hips rise. The shoulder blades draw down by up to 5° in the banded bridge and 9° in the platform bridge, which keeps the hands still.
+- **The platform bridge sits up to 3 mm further toward the head at the top.** Without that, the upper back slid 21 mm, over the 20 mm limit.
+
+The text is unchanged. The sheets [above](#before-and-after) show these three clips before this change. The same [test file](../../scripts/audit/bridge-top.test.mjs) now checks the arms, and all three old clips fail.
+
+![banded-glute-bridge before and after: the arms come down to the floor beside the body](bridge-arms-banded-glute-bridge.jpg)
+
+![balance-platform-band-bridge before and after: the arms come down to the floor beside the body](bridge-arms-balance-platform-band-bridge.jpg)
+
+![hip-flexion-twist-bridge before and after: the arms come down to the floor out to the sides](bridge-arms-hip-flexion-twist-bridge.jpg)
 
 ## Teaching text
 

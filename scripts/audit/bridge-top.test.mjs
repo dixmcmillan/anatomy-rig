@@ -121,3 +121,35 @@ for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0,
     }
   });
 }
+
+// Arms beside the body, or out to the sides in the twist bridge, rest on the
+// floor palms down and stay there as the hips lift.
+for (const id of ["banded-glute-bridge", "balance-platform-band-bridge", "hip-flexion-twist-bridge"]) {
+  test(id + " rests both arms on the floor", async () => {
+    const entry = entries.find(m => m.id === id);
+    const { mesh, scene, mixer, action } = await loadClip(entry);
+    const skin = skinReader(mesh), start = {};
+    const parts = SIDES.flatMap(s => Object.entries({
+      "upper arm": /^upper_arm/, forearm: /^forearm_[LR]$/, "lower forearm": /^forearm_twist/,
+      palm: /^(hand|palm)/, fingers: /^(index|middle|ring|pinky)/, thumb: /^thumb/,
+    }).map(([name, bone]) => [s + " " + name, skin.vertices.filter(v => bone.test(v.bone) && v.bone.endsWith("_" + s))]));
+
+    for (const [t] of timeline(entry)) {
+      action.time = t;
+      mixer.update(0);
+      scene.updateMatrixWorld(true);
+      skin.read();
+      const at = ` at ${t.toFixed(3)} s`;
+      for (const [name, list] of parts) {
+        const gap = Math.min(...list.map(v => v.p.y)) * 1000;
+        // The elbow carries the arm, so the skin just above it stays a little higher.
+        assert.ok(gap > -4.5 && gap < (name.endsWith("upper arm") ? 9 : 5.5), `${name} ${mm(gap)} from the floor` + at);
+      }
+      for (const bone of SIDES.flatMap(s => ["forearm_" + s, "hand_" + s])) {
+        const p = scene.getObjectByName(bone).getWorldPosition(new Vector3()), from = start[bone] ??= p.clone();
+        const slide = Math.hypot(p.x - from.x, p.z - from.z) * 1000;
+        assert.ok(slide < (bone.startsWith("hand") ? 5 : 13), `${bone} slides ${mm(slide)}` + at);
+      }
+    }
+  });
+}

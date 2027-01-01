@@ -1,6 +1,6 @@
 # Equipment that drifted from the body
 
-The three clips in [batch 6 of the library report](library-coverage.md#suggested-fix-batches). Each had a different cause. Labels, cues and timing are unchanged, and no keys were added. Three more ball clips were [fixed later](#three-more-balls).
+The three clips in [batch 6 of the library report](library-coverage.md#suggested-fix-batches). Each had a different cause. Labels, cues and timing are unchanged, and no keys were added. Three more ball clips were [fixed later](#three-more-balls), then [two more](#the-last-two-balls).
 
 Every number is the range over **every half frame** of the baked clip, measured against the equipment the viewer draws.
 
@@ -89,9 +89,38 @@ In `seated-ball-adduction` the knees press in, and the whole ball used to shrink
 | `seated-ball-adduction` | Knees | 397 to 414 wide, 414 to 423 tall | 16.8 and 8.7 |
 | `kickstand-ball-squeeze-hinge` | Knees | 260 | 0 |
 
-**Only the seated squeeze still changes by more than 3 mm, on purpose.** In `kneeling-ball-thoracic-cars` the fingers touch and the palms sit 26 mm off. In `kickstand-ball-squeeze-hinge` the ball is at the smallest size the viewer draws, and the knees sit up to 5 mm off it.
+**Only the seated squeeze still changes by more than 3 mm, on purpose.** In `kickstand-ball-squeeze-hinge` the ball is at the smallest size the viewer draws.
 
 `prone-ball-hip-car`, `prone-ball-shoulder-car`, `stability-ball-dead-bug`, `stability-ball-hover-squat` and `wall-ball-slider-hinge` use a ball with a fixed size.
+
+## The last two balls
+
+These balls already kept their size, but the body did not quite touch them. Only the motion files changed. Every number is the range over every half frame, in millimetres, and a negative number is inside.
+
+| Clip | Measure | Before | After |
+| --- | --- | ---: | ---: |
+| `kneeling-ball-thoracic-cars` | Palm to the ball | 25.9 | 0.3 |
+| | Deepest hand skin in the ball | 2.8 | 0.1 |
+| | Shin to the floor | 5.6 | -0.6 |
+| | Top of the forefoot to the floor | 54.2 | 2.3 |
+| | Toes to the floor | 37.6 | -0.9 |
+| | Body outside its support | 215 to 284 | 0 |
+| `kickstand-ball-squeeze-hinge` | Left knee to the ball | 1.4 to 5.0 | -0.8 to 0.2 |
+| | Right knee to the ball | 0.4 to 4.9 | -0.8 to -0.2 |
+
+### The kneeling circle
+
+![Kneeling circle before and after: the palms lie on the ball, and the shins and feet lie on the floor](equipment-drift-ball-kneeling.jpg)
+
+- **Palms.** It uses the `flat-palms` tag and the same method as the three clips above. Each hand comes in by 27 mm and the fingers open. The elbow bends 3° more and the upper arm sits 3° closer. The ball keeps its 600 mm size and its place. The arms hold one pose against the chest, so no hand-to-hand pin is needed.
+- **Shins and feet.** The shins sloped up and the feet hung, so the body balanced on the fronts of the knees. The ankle now points 50° instead of 39°, the knee bends 3° more, and the shins and toes lie flat. The weight stays over the shins, at least 21 cm behind the knees and 29 cm ahead of the toes. That estimate leaves out the ball.
+- **The shin pins are gone.** With both shins pinned, the solver sets the ankle height before the shin tilts, so the feet stay up even when the toes point. The legs never move in this clip, so the same leg angles and pelvis height at every key hold them still. Most other clips that kneel on two pinned shins have a similar gap, with the toes about 30 to 46 mm up. They are unchanged.
+
+### The kickstand hinge
+
+![Kickstand hinge before and after: the knees stay on the ball at the bottom](equipment-drift-ball-knees.jpg)
+
+Both feet turned out a little, so the knees drifted apart as they bent. The left foot now turns in by 2.5° and the right by 2.1°, at every key. The knees stay on the ball all the way down and up.
 
 ## The hand swung round the pole
 
@@ -125,4 +154,4 @@ No pose changed. The bag is rigid, so its outer end still overhangs where the th
 
 ## Checks
 
-The [tests](../../scripts/audit/equipment-drift.test.mjs) check all seven clips at every half frame, and every clip fails at least one of them on its old version. Only the Original figure was measured. The sheets are still frames from software rendering.
+The [tests](../../scripts/audit/equipment-drift.test.mjs) check all nine clips at every half frame, and every clip fails at least one of them on its old version. Only the Original figure was measured. The sheets are still frames from software rendering.

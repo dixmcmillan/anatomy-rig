@@ -104,7 +104,7 @@ A throwaway trial of the first two rows covered 83 clips:
 
 - **`half-kneeling-hamstring-curl` has a visible fault.** Its kneeling knee hangs 43 mm above the floor for the whole clip. No scan reports it, because the clip does not declare that knee as a contact. It is not in the counts above. It belongs with the [floating knees](floating-knees-sudden-starts.md#floating-knees).
 - **`standing-slider-adduction` is a false lead.** One foot rests on a sliding disc, which the trial did not count as support.
-- **`kneeling-ball-thoracic-cars` and `banded-single-leg-carry-hip-thrust`** need a proper look.
+- **`kneeling-ball-thoracic-cars` and `banded-single-leg-carry-hip-thrust`** need a proper look. The first is [since fixed](equipment-drift.md#the-kneeling-circle): its feet hung above the floor.
 
 **Suggested scan change, not made here.** Skip a clip only when an item can carry weight from outside, so held and looped items no longer count. For a wall, pole or bar, add the touching skin to the support outline, count sliding discs, and ignore poses with nothing on the floor. That would leave 77 clips unjudged. A wall or pole mostly pushes sideways, so a pass there is weaker evidence than a pass on the floor.
 
@@ -150,7 +150,7 @@ Sizes are in mm. **Pick first** has the same meaning as in the [second pass](#fi
 | --- | --- | --- | --- |
 | I1. Weight beside the foot, **pick first** | `banded-single-leg-carry-hip-thrust` (151 off balance) | It stands on the right foot with the pelvis still midway between the feet, for the whole clip | Shift the pelvis over the foot. Same fault as P2, so do them together. |
 | I2. Folded forward on nothing, **pick first** | `kneeling-downdog-roll-up` (127 off balance, hands 64 up, feet 36 up) | The trunk reaches far ahead of the knees while both hands hang in the air | Sit the hips back towards the heels, or rest the hands on the floor. Lower the feet too. |
-| I3. Kneeling limb hangs | `half-kneeling-hamstring-curl` (knee 43 up, 302 off balance), `kneeling-ball-thoracic-cars` (feet 38 up, 229 off balance) | The kneeling knee never reaches the floor. In the second, only the fronts of the knees touch and the shins slope up. | Lower the knee, and lay the shins and feet down, as in the [floating knees](floating-knees-sudden-starts.md#floating-knees). The trunk can keep its shape, so no pick is needed. |
+| I3. Kneeling limb hangs | `half-kneeling-hamstring-curl` (knee 43 up, 302 off balance), `kneeling-ball-thoracic-cars` (feet 38 up, 229 off balance, [since fixed](equipment-drift.md#the-kneeling-circle)) | The kneeling knee never reaches the floor. In the second, only the fronts of the knees touch and the shins slope up. | Lower the knee, and lay the shins and feet down, as in the [floating knees](floating-knees-sudden-starts.md#floating-knees). The trunk can keep its shape, so no pick is needed. |
 
 ### Intended or harmless
 

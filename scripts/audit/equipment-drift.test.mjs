@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { massReader, outsideHull } from "./drift.mjs";
 import { equipment } from "./equipment.mjs";
 import { loadClip, skinReader } from "./geometry.mjs";
 import { timeline } from "./scan.mjs";
@@ -21,7 +22,7 @@ async function visit(id, check) {
     skin.read();
     viewer.updateProps();
     viewer.propGroup.updateMatrixWorld(true);
-    check({ t, skin, viewer, bag: viewer.accessoryBindings?.[0]?.objs[0] });
+    check({ t, skin, viewer, scene: clip.scene, bag: viewer.accessoryBindings?.[0]?.objs[0] });
   }
 }
 const spread = values => Math.max(...values) - Math.min(...values);
@@ -116,5 +117,48 @@ test("the sandbag rests on the hip crease through the whole rep", async () => {
     const crease = ["sit_bones", "trunk", "shin_L"].flatMap(name => skin.groups[name].points);
     const gap = 1000 * convex(bag.children[0]).distance(crease);
     assert.ok(Math.abs(gap) < 4, `bag ${gap} mm from the hip at ${t} s`);
+  });
+});
+
+test("the kneeling circle keeps both palms flat on the ball", async () => {
+  const sizes = [];
+  await visit("kneeling-ball-thoracic-cars", ({ t, skin, bag: ball }) => {
+    const shell = solid(ball.children[0], "stability_ball");
+    sizes.push(2000 * ball.scale.x);
+    for (const side of ["L", "R"]) {
+      const gap = 1000 * shell.distance(skin.vertices.filter(v => v.bone === "hand_" + side).map(v => v.p));
+      assert.ok(Math.abs(gap) < 1, `palm ${side} ${gap} mm from the ball at ${t} s`);
+      const deep = 1000 * shell.distance(skin.groups["hand_" + side].points);
+      assert.ok(deep > -1, `hand ${side} ${-deep} mm inside the ball at ${t} s`);
+    }
+  });
+  assert.ok(spread(sizes) < 1, `the diameter changes by ${spread(sizes)} mm`);
+});
+
+test("the kickstand hinge keeps both knees on the ball", async () => {
+  await visit("kickstand-ball-squeeze-hinge", ({ t, skin, viewer }) => {
+    const ball = viewer.accessoryBindings.find(b => b.spec.kind === "stability_ball").objs[0];
+    const shell = solid(ball.children[0], "stability_ball");
+    for (const side of ["L", "R"]) {
+      const leg = skin.vertices.filter(v => /^(thigh|shin|patella)/.test(v.bone) && v.bone.endsWith("_" + side)).map(v => v.p);
+      const gap = 1000 * shell.distance(leg);
+      assert.ok(Math.abs(gap) < 1.5, `knee ${side} ${gap} mm from the ball at ${t} s`);
+    }
+  });
+});
+
+// The feet used to hang, which left the figure balanced on the fronts of its knees.
+test("the kneeling circle rests its shins and feet under its weight", async () => {
+  const mass = new Vector3();
+  await visit("kneeling-ball-thoracic-cars", ({ t, skin, scene }) => {
+    for (const side of ["L", "R"])
+      for (const [name, bones, limit] of [["shin", "shin", 3], ["top of the foot", "forefoot", 4], ["toes", "toe_.*", 3]]) {
+        const part = new RegExp(`^(${bones})_${side}$`);
+        const gap = 1000 * Math.min(...skin.vertices.filter(v => part.test(v.bone)).map(v => v.p.y));
+        assert.ok(Math.abs(gap) < limit, `${side} ${name} ${gap} mm from the floor at ${t} s`);
+      }
+    massReader(scene)(mass);
+    const out = 1000 * outsideHull(skin.vertices.filter(v => v.p.y < 0.006).map(v => v.p), mass);
+    assert.equal(out, 0, `${out} mm off balance at ${t} s`);
   });
 });
