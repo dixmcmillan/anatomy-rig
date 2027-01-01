@@ -1,14 +1,64 @@
-# Face-down setup options
+# Face-down setup
 
-Fourteen face-down clips hold the hips and legs off the floor. These are three ways to lie down for them, tried on two clips. **Nothing in `motions/` has changed.** One option needs to be picked first.
+Fourteen face-down clips held the hips and legs off the floor. They now share one start position. It should look like a person a coach has just positioned. Clean contact numbers come second.
 
-[![Current pose and options A, B and C for both clips](face-down-setup.jpg)](face-down-setup.jpg)
+**Before and after, by group:** [arms and blocks](arms-and-blocks.jpg) · [weighted hover and swimmers](hover-and-swimmers.jpg) · [Y, T, W and I raises](raises.jpg) · [trunk, neck and leg](trunk-neck-leg.jpg)
 
-## Why they float
+[![The four raises before and after](raises.jpg)](raises.jpg)
+
+## The setup
+
+The maintainer picked **option B with the tops of the feet down** from the [options below](#the-options-considered).
+
+- **Head** on a folded towel, 30 mm thick, with the neck within 2° of neutral. The nose clears the floor by about 23 mm.
+- **Hips, thighs and the tops of the feet** on the floor. The pelvis tips 4°, the hips bend 4° and the knees 9°.
+- **Towel** drawn with the `yoga_block` prop and named `head_towel`. It is in the setup text but not in `equipment`, like the [side-lying head support](../side-lying-floor.md).
+
+Phases, cues and timing are the same.
+
+## Result
+
+Height of the lowest skin in mm, before to after, as the range over every half frame. The front of the hips counts as pelvis. Nothing goes below the floor.
+
+| Clip | Pelvis | Thighs | Feet | What else was refitted |
+| --- | --- | --- | --- | --- |
+| `prone-abduction-hover` | 23.8 to **3.9** | 44.0 to **0** | 100.9 to **4.0** | Nothing |
+| `prone-triceps-pulse-extension` | 23.8 to **3.9** | 44.0 to **0** | 100.9 to **4.0** | Nothing |
+| `prone-block-swimmer` | 23.8 to **3.9** | 44.0 to **0** | 100.9 to **4.0** | Right arm 1.3 to 2.8° lower, so the hand clears the blocks by 21.5 and 17.0 (20.8 and 17.9 before). The resting left hand comes down from 30 to 4.5 |
+| `prone-shoulder-abduction-pails` | 23.8 to **3.9** | 44.0 to **0** | 100.9 to **4.0** | Right arm 2° lower and the pad 72 mm high instead of 65, for the same contact. The free left arm rests on the floor instead of hanging 168 up |
+| `weighted-prone-shoulder-hover` | 29.6 to **3.9** | 49.7 to **0** | 106.6 to **4.0** | Both arms about 2° lower, neck −4.25 to −1.5°. Both block contacts stay within 1 mm of before |
+| `prone-shoulder-er-lift-off` | 17.8 to **4.1** | 25.3 to **0** | 15.1 to **5.0** | Arms 2° lower and turned 2.4° toward the floor, so the hands start 2.4 up (2.0 before). Block 131 mm high instead of 119. The 32° turn is the same |
+| `prone-bilateral-swimmer` | 17.8 to **4.1** | 25.3 to **0** | 15.1 to **5.0** | Arms 2° lower, and 3.2° at the overhead end, where the hands start 20.1 up (17.7 before) |
+| `prone-y-raise` | 17.9 to **3.9** | 31.2 to **0** | 0 to **4.0** | Arms 3.6° lower. Hands 4.5 to 171.6, as before |
+| `prone-t-raise` | 17.9 to **3.9** | 31.2 to **0** | 0 to **4.0** | Arms 2° lower. Hands travel the same 67, about 13 higher |
+| `prone-w-raise` | 17.9 to **3.9** | 31.2 to **0** | 0 to **4.0** | As the T. Hands travel the same 29 |
+| `prone-i-raise` | 17.9 to **3.9** | 31.2 to **0** | 0 to **4.0** | Arms 0.6° lower. Hands 3.9 to 163.6, as before |
+| `prone-chest-lift` | 16.8–17.9 to **3.3–3.9** | 31.2 to **0** | 0 to **4.0** | Head angle at the top |
+| `prone-neck-extension-to-neutral` | 17.9 to **3.9** | 31.2 to **0** | 0 to **4.0** | Start and end of the neck lift |
+| `prone-femoral-nerve-glide` | 17.7–17.9 to **3.9–4.9** | 31.1–31.2 to **0–1.0** | 0–0.4 to **4.0–5.0** | Head, and the knee at the top |
+
+The chest now tips up 2° with the pelvis. Taking 2° off shoulder flexion gives an arm exactly its old angle to the floor. Five clips keep their old arm angles to the trunk instead: the abduction hover, the triceps pulse, the chest lift, the neck extension and the nerve glide.
+
+The foot row for the nerve glide is the left foot, and the right one before it lifts.
+
+## Special cases
+
+- **Neck extension to neutral** has no towel. The neck lift is the exercise, so it starts with the forehead on the floor and the neck bent 17°, and ends at neutral (−1°). The forehead rises from 0.7 to 30.8 mm. It used to start near neutral and end 13° past it, which did not match the name.
+- **Femoral nerve glide** uses the towel, face down. Its text never asks for a turned head, and the old head was turned 54° with nothing under it. The knee bends to 89° instead of 84°, which points the shin the same way now that the thigh slopes down.
+- **Weighted hover** keeps the forehead on the hand, as its text says. Palm and forehead meet within 0.1 mm.
+- **Chest lift** leaves the towel and returns to it. At the top the neck and head bend 9° so the gaze stays down. The chest rises about as far as before.
+
+## Still visible
+
+- The kneecaps stay about 25 mm up. The skin does not squash, so the thigh touches first.
+- The arms in the T and W raises start above the floor, as they did before: hands about 74 and 141 mm up. Their cues start from a lifted arm, so this was left alone.
+- `drift.mjs` still lists three clips, all on purpose: the lifted ribs in the chest lift, the lifted head in the neck extension, and the head resting on a hand in the weighted hover.
+
+## Why they floated
 
 - **The trunk is held exactly level.** All 14 set `pelvis_anterior_tilt` to 90 with a straight spine. The chest is deeper than the hips, so a level trunk rests on the chest and leaves the front of the hips 18 to 30 mm up.
 - **The thighs are level too.** Hip flexion is 0 to 5°. A thigh narrows toward the knee, so the front of the thigh is 25 to 50 mm up and the kneecap 64 to 109 mm.
-- **The compiler hides it.** It puts the lowest skin of the whole body on the floor. One point is enough.
+- **The compiler hid it.** It puts the lowest skin of the whole body on the floor. One point is enough.
 
 | Clips | Start pose | Lowest point |
 | --- | --- | --- |
@@ -21,7 +71,11 @@ No face goes below the floor. In the first group the nose carries the head, whic
 
 `prone-press-up` and `prone-arch-hold` start with the hips 0 to 2 mm up. They tip the pelvis or arch the low back slightly, which is the same correction used here.
 
-## The options
+## The options considered
+
+Measured on prototypes of two clips, since removed. The rest of this section is as it was when the pick was made.
+
+[![Earlier pose and options A, B and C for both clips](face-down-setup.jpg)](face-down-setup.jpg)
 
 All three share one body position. The pelvis tips 4° so the chest, belly, hips and thighs lie along the floor. The hips bend 4° and the knees 9° so the tops of the toes reach it. Only the head differs.
 
@@ -39,11 +93,11 @@ The towel is the `yoga_block` prop at 30 mm, as the [side-lying setup](../side-l
 
 **Recommended: B, with the tops of the feet down.** It is the only one with a neutral neck and a free nose. A is the choice if no prop should appear.
 
-## Measurements
+### Option measurements
 
 Height of the lowest skin in mm, over every half frame. The readings match in both clips and do not change during the movement. Regions are split by standing height, so the front of the hips counts as pelvis.
 
-| | Hover now | Y raise now | A | B | C | A, toes tucked |
+| | Hover before | Y raise before | A | B | C | A, toes tucked |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Chest | 6.1 | 0.1 | 7.0 | 7.0 | 7.0 | 7.0 |
 | Belly | 17.7 | 11.7 | 3.4 | 3.4 | 3.4 | 3.4 |
@@ -66,47 +120,16 @@ Height of the lowest skin in mm, over every half frame. The readings match in bo
 - The arm angles are unchanged in the hover. The hands go from 140–205 to 143–199 mm.
 - In the Y raise both arms start 3.6° lower, because the chest now tips up slightly. The hands go from 4.4–172.3 to 4.5–171.6 mm.
 
-## The other twelve
-
-I tried the body position on all twelve, with head A except in the weighted hover and the nerve glide, which kept their own. The hips were 3.3 to 5.6 mm up and the thighs 0 to 1.7 in every one. B and C were not tried on them.
-
-| Clip | What else it needs |
-| --- | --- |
-| `prone-triceps-pulse-extension` | Nothing found |
-| `prone-block-swimmer` | The hand rides 18 mm higher. Lower the arm or raise the blocks |
-| `prone-shoulder-abduction-pails` | The hand leaves its pad by about 19 mm. Raise the pad or lower the arm |
-| `weighted-prone-shoulder-hover` | Keep the forehead on the hand, with no towel. Refit that arm (9 mm up), and the loaded hand, which sinks 15 mm into the rear block |
-| `prone-shoulder-er-lift-off` | The hand starts 27 mm up instead of 2. Refit the arm and check the block |
-| `prone-bilateral-swimmer` | Hands start 33 mm up instead of 18. Lower the arms about 2° |
-| `prone-t-raise`, `prone-w-raise` | Hands 17 to 19 mm higher. Lower the arms to match, as in the Y |
-| `prone-i-raise` | The hands touch the floor and lift the body 1.7 mm. Raise the arms about 1° |
-| `prone-chest-lift` | The head lifts off the support and returns. Refit the head angle at the top so the gaze stays down |
-| `prone-neck-extension-to-neutral` | The head lift is the exercise. From B it starts at neutral, so the lift needs a new end angle or this clip should start from A |
-| `prone-femoral-nerve-glide` | Its head is already turned 54° and hangs 29 mm up in the trial. Use B face down, or C. The hips rise 1.7 mm as the knee bends |
-
-## What depends on these poses
-
-- **Tests:** [ball-hand-contacts](../../../scripts/audit/ball-hand-contacts.test.mjs) (the pad press and the block swimmer), [self-contact](../../../scripts/audit/self-contact.test.mjs) (forehead on the hand) and [dumbbell-grip](../../../scripts/audit/dumbbell-grip.test.mjs) (the two dumbbell clips). The cue timing tests read times only.
-- **New test:** hips, thighs, feet and head measured separately, like the [side-lying test](../../../scripts/audit/side-lying-floor.test.mjs).
-- **Figure builds:** none of the 14 is listed, so nothing to recheck.
-- **Setup text:** the ten clips with a `setup` line say only "Lie face down". B needs "Rest your forehead on a folded towel" there. Four clips have no teaching text: `prone-shoulder-abduction-pails`, `weighted-prone-shoulder-hover`, `prone-shoulder-er-lift-off` and `prone-femoral-nerve-glide`.
-- **Docs:** the [authoring guide](../../authoring-motions.md) needs a face-down entry beside the side-lying one. [Finding 8 and batch 3](../library-coverage.md), the [prone raise note](../../research/shoulder-support-repairs.md) and the [nerve glide note](../../research/nerve-glide-support.md) quote the old heights.
-- **Release:** the baked clips change, so the hosted assets need publishing.
-
-## Repeat it
-
-The prototypes carry temporary IDs and compile outside the library. From the repo root, with `dist/` built and `make viewer-lib` run:
+## Reproduce
 
 ```sh
-R=$PWD; S=$(mktemp -d); mkdir -p $S/motions $S/dist/motions $S/dist/audit
-cp docs/motion-audit/face-down-setup/prototypes/*.json motions/prone-{abduction-hover,y-raise}.json $S/motions/
-cp dist/muscle-mask.png $S/dist/
-cd $S && blender --background --python-exit-code 1 --python $R/scripts/compile_motion.py -- \
-  --rig $R/dist/base-figure.blend --schema $R/schemas/rig-schema.json --motions-dir motions --out-dir dist/motions
-IDS=$(basename -s .json motions/*.json)
-node $R/docs/motion-audit/face-down-setup/measure.mjs $IDS
-node $R/scripts/audit/drift.mjs $IDS
-node $R/docs/motion-audit/face-down-setup/sheet.mjs $R face-down-setup.jpg
+make build viewer-lib
+node --test scripts/audit/face-down-floor.test.mjs
+node docs/motion-audit/face-down-setup/measure.mjs prone-y-raise prone-chest-lift
 ```
 
-Original figure only, judged from stills.
+The [floor test](../../../scripts/audit/face-down-floor.test.mjs) reads each part by itself at every half frame, because the compiler puts the lowest skin of the whole body on the floor and the nose alone can hide floating hips. All 28 of its cases fail on the old clips.
+
+The [sheet script](sheets.mjs) needs both builds in one `dist/`, with each old clip copied in as `old-<id>` in the files and the manifest.
+
+These numbers cover the Original figure only. The looks were judged from stills.

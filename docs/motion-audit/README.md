@@ -2,7 +2,7 @@
 
 **[Post-repair results and remaining coverage gaps](post-repair/README.md)** include the full rescan after the equipment fixes. The tables and images below preserve the original evidence.
 
-**[Latest library report](library-coverage.md)**, 641 clips, covers sliding, balance and hovering parts that this scan misses.
+**[Latest library report](library-coverage.md)**, 641 clips, covers sliding, balance and hovering parts that this scan misses. The floating face-down clips it found now share one [face-down setup](face-down-setup/README.md).
 
 **Baseline scan, 2026-12-29.** The [second playback review](triage/README.md) covers the other 64 flagged movements and all 70 of their listed peaks. The two passes now include all 94 flagged movements. The counts, rankings and confidence labels below describe the first pass.
 

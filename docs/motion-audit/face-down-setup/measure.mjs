@@ -1,5 +1,5 @@
 // Height of each part above the floor at every half frame, in mm.
-// Lowest and highest reading over the clip. Prototypes live outside motions/.
+// Lowest and highest reading over the clip.
 // node docs/motion-audit/face-down-setup/measure.mjs <id>...
 import { readFileSync } from "node:fs";
 import { loadClip, skinReader } from "../../../scripts/audit/geometry.mjs";
@@ -34,7 +34,7 @@ export async function measure(id) {
   const { mesh, scene, action, mixer } = await loadClip(entry), skin = skinReader(mesh);
   const parts = partsOf(skin, mesh.geometry.attributes.position);
   const out = Object.fromEntries(Object.keys(parts).map(k => [k, [Infinity, -Infinity]]));
-  const support = entry.apparatus?.find(a => a.id === "forehead_support");
+  const support = entry.apparatus?.find(a => a.id === "head_towel");
   let box, pad = [Infinity, -Infinity];
   if (support) {
     const [x, y, z] = support.position_m, [w, d, h] = support.size_m;
