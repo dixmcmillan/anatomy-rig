@@ -92,7 +92,7 @@ Largest batch first. **Pick first** means it changes whole-body posture or suppo
 | --- | --- | --- | --- | --- |
 | T1. Feet hang when kneeling | [24 clips](#t1-feet-that-hang-when-kneeling), 29 to 50 up | The solver sets the ankle height of a pinned shin before the shin tilts. Half kneeling has since been repaired, other kneeling has not. | Give two-knee and hands-and-knees clips the same skin fit that [half kneeling](floating-knees-sudden-starts.md#floating-knees) got, in both solvers | **Mechanical.** Trunk and knees keep their place. It touches many clips, so show a few before and after stills. |
 | T2. Hitches seen in playback | `hip-flexion-twist-bridge` (foot jumps 26 in one frame, and the seat is 9 under the floor), `kickstand-hip-hinge` (starts at full speed), then `dumbbell-suitcase-march`, `hip-hinge-reverse-lunge`, `prone-press-up` and `seated-shin-grab-stretch` | From the [playback review](playback-review/README.md#fix-batches). A joint named at some keys only, an `ease_out` after a pause, and uneven steps between keys. All sit under this scan's `pop` limit. | Write the missing shin turn, use `smooth`, and put one smooth curve through the same poses. Lift the pelvis about 9 through the twist. | **Mechanical** |
-| T3. Head and arms up between reps | `thoracic-twist-crunch` (136 off balance, head 66 up), `knees-up-cross-crunch` (132, head 67 up) | The start pose stops short of lying down | Rest the head and upper back between reps, as in [mini wipers](posture-options/README.md) | **Pick first** |
+| T3. Head and arms up between reps | `thoracic-twist-crunch` (136 off balance, head 66 up), `knees-up-cross-crunch` (132, head 67 up) | The start pose stopped short of lying down | The head and upper back now rest between reps, and the elbows in the cross crunch. [Options and result](crunch-head-rest/README.md) | **Fixed**, 0 off balance |
 | T4. Beside a narrow base | `bulgarian-split-squat` (66 off balance), `half-kneeling-hamstring-curl` (63) | The pelvis sits a little to one side of the line between the two supports | Shift the pelvis toward that line | **Pick first**. Mild: both look steady in playback. |
 | T5. Travel and timing | `supine-lumbar-rolls` (seat slides 123, **[since fixed](roll-travel.md)**), `modified-90-90-liftoff-rollover` (11 `pop`, legs switch in 0.75 s) | The first turns in place: its contact stays within 27 on the floor while 123 of skin passes over it. The second swaps a shin pin for a heel pin too fast. | Move the body along the floor as it rolls. Allow a longer switch. | **Mechanical** |
 | T6. Needs an answer | `tripod-get-up` (131 off balance), `suspension-leg-swing` (73) | Does the body lean to the hand before the seat lifts? Do the straps carry load? | Lean first if so. Shift the pelvis if not. | **Pick first** |
@@ -146,7 +146,7 @@ Largest batch first. **Pick first** means it changes whole-body posture or suppo
 
 1. **T1.** One solver change should clear 23 of the 24 clips, so it comes before any clip by clip edits. The plank has no shin pin and needs its own edit. Merge #407 first. Add a foot height check to the scan with it, or the fault can return unseen.
 2. **T2.** Start with `hip-flexion-twist-bridge` and `kickstand-hip-hinge`. Each is a one or two key edit that the playback review already tried on a scratch copy. The seat needs its own small lift.
-3. **T3.** Two clips, one shared fix, one question for a coach.
+3. **T3.** [Fixed](crunch-head-rest/README.md).
 
 T4 is mild. T5 and T6 are single clips.
 
