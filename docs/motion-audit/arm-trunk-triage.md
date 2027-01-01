@@ -58,6 +58,8 @@ In suggested order, most visible first. The windows below are where the overlap 
 
 ![Three clips with the arm passing through the chest](arm-trunk-across-chest.jpg)
 
+**Fixed**, see [the changes](self-contact.md#arms-clear-of-the-chest). `part-the-wild-horses-mane` was fixed with them.
+
 The upper arm angles inward across the body while the shoulder stays in place or moves back. A real arm crosses in front of the ribs because the shoulder blade slides forward and the elbow lifts away.
 
 | Clip | When | What looks wrong | What a coach would expect |
