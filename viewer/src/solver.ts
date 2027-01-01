@@ -146,6 +146,8 @@ export interface MotionKeyframe {
   floor_pins?: FloorPinId[];
   self_pins?: SelfPinSpec[];
   surface_pins?: SurfacePinSpec[];
+  /** Live viewer examples only, never in a motion file. Turns a pinned left knee toward the midline while the hip and foot stay put. */
+  knee_in_deg_L?: number;
   dofs: Record<string, number>;
   active_muscles?: MuscleActivation;
 }
@@ -1004,6 +1006,8 @@ export class RigSolver {
       ikVals[k] = va * (1 - w) + vb * w;
     }
 
+    ikVals.knee_in_L = (a.knee_in_deg_L ?? 0) * (1 - w) + (b.knee_in_deg_L ?? 0) * w;
+
     this.applyCoupledRhythms(microVals, allMicroKeys);
 
     const dofsSpec = this.schema.dofs;
@@ -1046,7 +1050,8 @@ export class RigSolver {
     boneRWorld: Map<string, THREE.Matrix3>,
     closedFemTwistRad: number,
     tibRad: number,
-    planeNormal: THREE.Vector3 | null = null
+    planeNormal: THREE.Vector3 | null = null,
+    kneeInRad = 0
   ): number {
     const sx = side === "L" ? 1 : -1;
     const planeN = planeNormal ? planeNormal.clone().normalize() : new THREE.Vector3(0, 0, 1);
@@ -1072,6 +1077,8 @@ export class RigSolver {
     const v = pole.clone().addScaledVector(u, -pole.dot(u));
     if (v.length() < 1e-5) v.set(0, -1, 0);
     else v.normalize();
+
+    if (kneeInRad) v.applyAxisAngle(u, kneeInRad * sx);
 
     const a = (l1 * l1 - l2 * l2 + dClamped * dClamped) / (2 * dClamped);
     const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
@@ -2679,7 +2686,8 @@ export class RigSolver {
         boneRWorld,
         closedFemTwistRad,
         closedTibRad,
-        leg.normal ? nDir : null
+        leg.normal ? nDir : null,
+        side === "L" ? THREE.MathUtils.degToRad(ikVals.knee_in_L ?? 0) : 0
       );
     } else if (leg.kind === "instep") {
       stretch = this.solveInstepIK(

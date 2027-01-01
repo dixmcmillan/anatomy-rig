@@ -1,12 +1,12 @@
 # Which compensations are worth showing side by side?
 
-This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Three pairs are built as drafts](#built). The other seven have not been posed. The list is a draft for the maintainer to edit first.
+This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Ten pairs are built as drafts](#built). Pairs 4 to 10 are prototypes, and the maintainer picks which stay.
 
 **Start with the [first batch of ten](#first-batch).** Four points shape it:
 
 - Many of these changes are ordinary. The low back bends in every squat and deadlift that the studies below measured. An example can show a difference from a stated goal. It cannot call either figure wrong.
 - Small changes are hard to see, even for professionals watching video. B has to be larger than life, and the page has to say so.
-- Weight moving to the heels may barely change the pose. It needs a prototype before it is promised.
+- Weight moving to the heels barely changes the pose. [Its prototype](#weight-drifts-to-the-heels-is-not-kept) was too quiet on a phone, so a reserve took its place.
 - No study found here tested whether people notice these changes in themselves. The "why it can go unnoticed" notes are observations about what can be seen or felt, not findings.
 
 ## How to read this
@@ -170,7 +170,7 @@ Check 5 matters because physical therapists watching video needed about 34° of 
 
 ## How it fits the viewer
 
-This is the approach the first three pairs follow. See [Built](#built) for what shipped.
+This is the approach all built pairs follow. See [Built](#built) for what shipped.
 
 ### What exists
 
@@ -199,7 +199,7 @@ Joint changes alone may not be enough for pairs 4, 5, 6, 8, 9 and 10, where the 
 
 ### Details to settle in that build
 
-- **Slots.** A movement can offer one default example and one alternate. `bodyweight-squat` uses both, so pair 10 needs a third. `staggered-stance-arm-raise` already opens its reach variation, so pair 2 should replace or rename it.
+- **Slots.** A movement can offer one default example and one alternate. `bodyweight-squat` uses both, so pair 10 needs a third. Compensations have their own slot and button, so it kept both comparisons. `staggered-stance-arm-raise` already opens its reach variation, so pair 2 should replace or rename it.
 - **Button.** "What if?" means an earlier stop today. Use a separate name, such as **See a compensation**, and leave the three shorter-range examples and the slider alone.
 - **Draft label.** Put the word **Draft** beside B's label whenever the example is open, as Learn does for draft teaching, and keep it in shared links and captures. A hover note is not enough.
 - **Muscle highlights.** They follow A in both panes. Turn them off so nobody reads B's effort from them.
@@ -236,7 +236,7 @@ Joint changes alone may not be enough for pairs 4, 5, 6, 8, 9 and 10, where the 
 
 ## Built
 
-Pairs 1 to 3 open from **See a compensation** in View. All three are drafts awaiting the maintainer's pick. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
+All ten pairs open from **See a compensation** in View. They are drafts awaiting the maintainer's pick. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
 
 Each sheet shows the desktop close-up, then the phone view on opening, then the phone close-up from **See the change**.
 
@@ -254,13 +254,54 @@ Degrees are added to A at the named moment. They were tuned by eye so the change
 
 The guess of 30° for the first pair left the hips where A has them, because the ankles and knees place the pelvis. It also read as a flatter back at phone size. In the second pair, bending only the low back shows an arch where the earlier even split showed a whole trunk leaning back.
 
-The [tests](../../viewer/test/compensations.test.mjs) check joint limits, foot contact through the whole clip, a matching setup and hand height at the moment.
+The [tests](../../viewer/test/compensations.test.mjs) check joint limits, contacts through the whole clip, a matching setup and the named change at the moment.
+
+### Pairs 4 to 10
+
+![Low back sags, 1.7 s](compensations/low-back-sags.jpg)
+![Low back arches, 2 s](compensations/low-back-arches-bridge.jpg)
+![Chest twists open, 1.35 s](compensations/chest-twists-open.jpg)
+![Body leans to one side, 1.73 s](compensations/body-leans.jpg)
+![Standing knee drifts inward, 2 s](compensations/standing-knee-drifts.jpg)
+![Free-side hip drops, 2 s](compensations/free-side-hip-drops.jpg)
+![Hips shift to one side, 1.85 s](compensations/hips-shift.jpg)
+
+| Pair | Starting guess | Built | Other joints that moved | Least room to a limit |
+| --- | --- | --- | --- | --- |
+| 4. Low back sags | `lumbar_flexion` -15 to -18 | `lumbar_flexion` -18. The pelvis hangs 103 mm lower | `pelvis_anterior_tilt` +2.6, `hip_flexion_L/R` -4.4, `ankle_dorsiflexion_L/R` +7.9, `shoulder_flexion_L/R` -11, `shoulder_external_rotation_L/R` +1, `elbow_flexion_L/R` -4.4, `neck_flexion` +12 | `lumbar_flexion`, 12° |
+| 5. Low back arches | `lumbar_flexion` -20 | `lumbar_flexion` -25, `pelvis_anterior_tilt` +19.9, `hip_flexion_L/R` +19.9. The low back rises 32 mm and the hips 6 mm | `knee_flexion_L/R` -0.7, `ankle_dorsiflexion_L/R` -0.7, `neck_flexion` +8.4, `shoulder_flexion_L/R` -5.1 | `lumbar_flexion`, 3° |
+| 6. Chest twists open | `thoracic_rotation_left` -20 to -25 | `thoracic_rotation_left` -24. The elbow rises 77 mm | `neck_rotation_left` +20 keeps the face where it was. The pinned left arm bends to stay on the bench | `thoracic_rotation_left`, 15° |
+| 7. Body leans to one side | 12 to 15° of lean | `lumbar_lateral_flexion_left` +9 and `thoracic_lateral_flexion_left` +7, held from 1.73 to 4 s | `shoulder_abduction_L` +16 and `_R` -15 keep the arms hanging. `neck_lateral_flexion_left` -8 limits the head tip | `thoracic_lateral_flexion_left`, 18° |
+| 8. Standing knee drifts inward | None given | The left knee joint moves 61 mm toward the midline, an 18° turn about the line from hip to ankle | Equal to `hip_abduction_L` -6.7, `hip_external_rotation_L` -13.5, `tibial_external_rotation_L` +18.6, `ankle_inversion_L` +5.8 and under 2° at the hip and ankle in the other plane | `hip_abduction_L`, 15° |
+| 9. Free-side hip drops | 8 to 10° | `pelvis_lateral_tilt` -14. The left hip joint sits 57 mm lower | `hip_abduction_R` -14.6 follows from the tilt. `lumbar_lateral_flexion_left` -14 keeps the chest upright. `hip_abduction_L` +4.4 and `hip_external_rotation_L` -13.5 keep the lifted leg hanging | `hip_abduction_R`, 9° |
+| 10. Hips shift to one side, a reserve | None given | `hip_abduction_L` -12 and `hip_abduction_R` +12.7. The pelvis moves 74 mm to the left at the same depth | None. The trunk and arms travel with the pelvis | `hip_abduction_L`, 30° |
+
+**How contacts are kept.** Two small additions to the overlay did it. A joint change can be a list with one value per source key, for the plank, bridge and squat, where holding a contact is not proportional to the change. The step-down needs `kneeIn`, because the live solver always points a pinned knee along the foot. It turns the knee about the line from hip to ankle, so the hip and foot cannot move. It exists only in the live viewer, and no motion file or schema uses it.
+
+Largest distance from A at any point in the clip, over 91 samples:
+
+| Pair | Contact | Distance |
+| --- | --- | --- |
+| 4 | Forearms, hands and toes | 1.6 mm |
+| 5 | Heels, toes | 0.3 mm |
+| 5 | Base of the neck, head | 1.9 mm. The skin of the upper back sits 2.3 mm higher at the top |
+| 6 | Support hand, both feet, pelvis | 0 mm |
+| 7 | Both feet, pelvis | 0 mm |
+| 8 | Both feet, pelvis | 0 mm |
+| 9 | Standing foot | 0 mm |
+| 10 | Both feet | 0.7 mm |
+
+### Weight drifts to the heels is not kept
+
+![A squat with the centre of mass near the heels, hard to tell from the original](compensations/weight-to-heels-not-kept.jpg)
+
+The prototype added 6° of hip bend and took 6° from the knees at the same depth with the feet flat. Hips and head moved 84 mm back. `massReader` put the centre of mass 77 mm farther back, still over the foot and 21 mm in front of its rear edge. Much more would tip the figure. Even there the two stills look nearly alike on a phone, and the ring on the heel marks a spot that does not move. The hips shifting to one side took its place.
 
 ## For the maintainer to decide
 
 1. **Which pairs stay.** Strike, swap or reorder the first batch.
 2. **How large B may be.** Recommended: large enough to see on a phone, with "enlarged" in the caption.
-3. **Whether heel weight stays** if its prototype is hard to see. Recommended: swap in a reserve.
+3. **Whether heel weight stays out.** Its prototype was hard to see, so a reserve is built instead. Recommended: leave it out.
 4. **Which way the carry leans.** Studies saw both directions. Toward the weight is drafted because the bell stays clearer of the leg.
 5. **Marker in both panes or B only.** Recommended: both, so the eye can compare the same spot.
 6. **What happens to the existing reach variation.** Recommended: turn it into pair 2 with the new wording.
