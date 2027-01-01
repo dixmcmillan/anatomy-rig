@@ -106,9 +106,9 @@ Depth of the resting hand, with the hand left where Original has it and then car
 
 | Movement | Build | Original, mm | Build, hand left in place, mm | Build, hand carried, mm | Wrist moves, mm |
 | --- | --- | --- | --- | --- | --- |
-| `kickstand-hip-hinge` | Fuller figure | 6.6 | not remeasured | 5.0 | 11.0 |
-| `kickstand-hip-hinge` | Female frame | 7.6 | not remeasured | 4.5 | 19.0 |
-| `kickstand-hip-hinge` | Softer torso | 7.4 | not remeasured | 4.7 | 16.3 |
+| `kickstand-hip-hinge` | Fuller figure | 6.6 | not remeasured | 4.9 | 11.1 |
+| `kickstand-hip-hinge` | Female frame | 7.6 | not remeasured | 4.6 | 19.0 |
+| `kickstand-hip-hinge` | Softer torso | 7.2 | not remeasured | 4.7 | 16.3 |
 | `side-lying-clamshell` | Fuller figure | 3.2 | 14.5 | 4.9 | 8.3 |
 | `side-lying-clamshell` | Female frame | 5.4 | 14.5 | 2.9 | 23.2 |
 | `side-lying-clamshell` | Softer torso | 3.5 | 20.8 | 8.0 | 22.1 |
@@ -176,7 +176,7 @@ Smaller misses on offered builds:
 | --- | --- | --- | --- |
 | Female frame | `glute-bridge`, `floor-get-up` | 0 | Upper back 10.4 and 9.4 mm above the floor while lying |
 | Female frame | The seven side-lying movements that offer it | 0 to 4 | Lower upper arm 9.2 to 9.5 mm above the floor |
-| Female frame | `bird-dog`, `cat-cow` | 0.5, 4.2 | Shin 7.1 and 6.7 mm above the floor |
+| Female frame | `bird-dog`, `cat-cow` | 0.5, 4.2 | Shin 7.3 mm above the floor in both |
 | Softer torso | `prone-press-up` | 1.97 | Thighs 8.7 mm above the floor |
 | Softer torso | `prone-press-up` | 5.25 | Abdomen pressed flat by 21.3 mm, the most of any offered build |
 | Female frame | `floor-get-up` | 11.64 | Left thigh pressed flat by 15.4 mm |
