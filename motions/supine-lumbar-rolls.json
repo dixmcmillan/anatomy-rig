@@ -59,6 +59,7 @@
       "label": "Rock back",
       "cue": "Stay round. Head clear.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0.084, 0],
       "dofs": {
         "knee_flexion_L": 127,
         "knee_flexion_R": 127,
@@ -89,6 +90,7 @@
       "label": "Rock forward",
       "cue": "Roll forward smoothly.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0.148, 0],
       "dofs": {
         "knee_flexion_L": 128,
         "knee_flexion_R": 128,
@@ -119,6 +121,7 @@
       "label": "Rock forward",
       "cue": "Bring both heels down.",
       "easing": "smooth",
+      "pelvis_offset_m": [0, 0.083, 0],
       "dofs": {
         "knee_flexion_L": 127,
         "knee_flexion_R": 127,

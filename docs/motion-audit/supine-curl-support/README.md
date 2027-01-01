@@ -76,6 +76,6 @@ Only the first and last keys changed. The tuck keeps its shape and leans back 8Â
 ## Known leftovers
 
 - **The fly still reads 70 off balance** at 0.57 and 2.48 s, as the hips pass through the lift with no arms on the floor. The reading ignores the dumbbells. With two 5 kg weights on a 70 kg body it is 55.
-- **The rocking rolls still slide the seat about 120** along the floor, because the body turns in place and does not travel as it rolls. Rocked back at 2.1 s, it reads 162 off balance as it reverses.
+- **The rocking rolls still slide the seat about 120** along the floor, because the body turns in place and does not travel as it rolls. [Since fixed](../roll-travel.md). Rocked back at 2.1 s, it reads 162 off balance as it reverses.
 
 Measured on the Original figure and judged from stills, not live playback.
