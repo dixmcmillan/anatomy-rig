@@ -1,0 +1,328 @@
+# Which compensations are worth showing side by side?
+
+This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. Nothing here has been posed. The list is a draft for the maintainer to edit first.
+
+**Start with the [first batch of ten](#first-batch).** Four points shape it:
+
+- Many of these changes are ordinary. The low back bends in every squat and deadlift that the studies below measured. An example can show a difference from a stated goal. It cannot call either figure wrong.
+- Small changes are hard to see, even for professionals watching video. B has to be larger than life, and the page has to say so.
+- Weight moving to the heels may barely change the pose. It needs a prototype before it is promised.
+- No study found here tested whether people notice these changes in themselves. The "why it can go unnoticed" notes are observations about what can be seen or felt, not findings.
+
+## How to read this
+
+- **Compensation** here means a visible change that moves away from the goal of that exercise. It carries no cause.
+- **Confidence** is this review's judgement of two things: how *common* the change is, and how *visible* it would be on the figure. No source gives a usable rate for most of them.
+- **Rig** names the controls in [`rig-schema.json`](../../schemas/rig-schema.json). "Direct" means existing joints should be enough. "Contact work" means hands or feet must be re-solved and checked. Ranges were read from the schema. Poses were not tested.
+- Sources are numbered in [Sources](#sources). **Lore** marks a common coaching cue for which no suitable source was found.
+- Controls ending in `_L/R` exist on each side.
+
+## Where sources disagree
+
+| Question | One reading | Another reading | What the examples should do |
+| --- | --- | --- | --- |
+| Should the low back stay still in squats and hinges? | Technique guides ask for a flat or neutral back [30, 34, 35] | Measured lifters' backs changed shape in every lift studied, and one group questioned the cue itself [1, 2, 3, 4]. A review found no link between more low back bend in lifting and back pain, from low-quality studies [26] | Name the rounding. State the goal as "keep one back shape for this drill". Say nothing about harm |
+| Should weight go to the heels in a squat? | A squat assessment and ACE both cue weight toward the heels [30, 34] | This library's goal is the middle of the foot. Shifting pressure along the foot changes which muscles work, which can be a deliberate choice [10, 11] | Say "this drill keeps weight over mid-foot". Never call heel weight a fault |
+| May the back foot push in a step-up? | The NSCA technique manual says not to push off with it [31] | ACE describes pushing off with it as part of the exercise [37] | Leave it out of the first batch |
+| Is leaning forward in a lunge a drift? | Staying upright is a common cue (lore) | A forward lean is a studied variation that asks more of the hips [15]. ACE warns about sideways sway and has the exerciser bend at the hips [36]. This library's split squat leans on purpose | Show a *sideways* lean or a lifting heel, not a forward lean |
+| Is arching during an overhead reach a drift? | Press and raise guides say not to arch the low back [38, 44] | Healthy people's spines straighten and bend back when the arms rise [18, 19] | Show *extra* lean in B. Keep some natural movement in A |
+| Does a dropped hip on one leg mean anything? | It is a scored item in single-leg tests [21], and it changes side-to-side loading in standing [16] | In healthy adults it did not track hip strength, and examiners agreed poorly with measurements [17]. A review found the evidence for such visual tests weak [28] | Name the tilt only |
+| Is uneven shoulder blade motion a fault? | Trained raters can identify it [20], and a meta-analysis linked it with later symptoms [29] | It appeared in nearly half of people without symptoms [27] | Leave blade motion out. Show only a whole shoulder rising |
+| Is swinging in a pull-up a drift? | ACE and NASM say to avoid it [43, 48] | Kipping is a recognised variation with its own purpose [22] | Call it a different goal |
+
+## Candidates by movement family
+
+### Squat
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Low back rounds at the bottom** | Keep one back shape as you lower | Low back, right side | It is behind you, and it can feel like extra depth | `bodyweight-squat`, `slow-eccentric-squat`, `kettlebell-goblet-squat` | Direct: `lumbar_flexion`, with `pelvis_anterior_tilt` reduced. Arms or load follow the trunk and need re-aiming | [1, 4, 30, 34, 45, 46]. Common: high. Visible: medium, since small tucks are missed even on video [5] |
+| **Weight drifts to the heels** | Keep weight over the middle of your foot | Heel, right side | The feet stay put, so nothing seems to move | `bodyweight-squat`, `hip-led-squat`, `mini-squat` | Contact work: less `ankle_dorsiflexion_L/R`, more `hip_flexion_L/R`. Pressure cannot be drawn. Only body position over the foot can | Studied as an instruction, not as a habit [10]. Common: medium, lore. Visible: low to medium |
+| **Heels lift** | Keep your whole foot down | Heel, right side | The lift is small, and eyes are usually forward | `bodyweight-squat`, `kettlebell-goblet-squat` | Direct: `foot_roll_L/R` above 0. Recheck toe contact and balance | [30, 34, 46, 49]. Common: high. Visible: high close up |
+| **Hips shift to one side** | Lower straight down between both feet | Pelvis, from behind | It can feel centred, and a side mirror will not show it | `bodyweight-squat`, `goblet-box-squat` | Contact work: unequal `hip_abduction_L/R` and a sideways `pelvis_offset_m`, feet pinned | Uneven loading is measured in healthy people [7, 8, 9]. A visible shift is less studied. Common: medium. Visible: medium |
+
+### Hip hinge and deadlift
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Low back rounds** | Move from your hips while your back keeps its shape | Low back, right side | It is behind you, and the hands still get lower, so it feels like more range | `dumbbell-stiff-leg-deadlift`, `tall-kneeling-hip-hinge`, `suitcase-hip-hinge`, `barbell-romanian-deadlift` | Direct: `lumbar_flexion`, some `thoracic_flexion`, less pelvic tilt and hip bend. Arms must still hang straight down | [2, 3, 6, 35]. Common: high. Visible: high if enlarged |
+| **Knees keep bending** | Send the hips back with quiet knees | Knee, right side | The chest still lowers, so the movement feels complete | `dumbbell-stiff-leg-deadlift`, `wall-reach-hip-hinge` | Direct: `knee_flexion_L/R`, `ankle_dorsiflexion_L/R`, `hip_flexion_L/R` | Lore, and this library's own "turns into a squat" note. Common: high. Visible: high |
+| **Body leans back at the top** | Finish tall with ribs over hips | Low back, right side | It feels like finishing the lift strongly | `barbell-romanian-deadlift`, `conventional-barbell-deadlift` | Direct: negative `lumbar_flexion` and `thoracic_flexion`. Bar and hands must be rechecked | Lore. Common: medium. Visible: high |
+| **Head tips up** | Keep the neck in line with the back | Base of the neck, right side | Looking ahead feels natural | `dumbbell-stiff-leg-deadlift`, `kickstand-hip-hinge` | Direct: negative `neck_flexion`, `head_flexion`. Some clips already extend the neck 20° or more, so A needs a check first | A squat assessment scores head position [30]. Hinge use is lore. Common: medium. Visible: high |
+
+### Lunge and split squat
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Front heel lifts** | Keep the front foot flat and push through all of it | Front heel, left side | The front of the foot still feels planted | `reverse-lunge`, `bulgarian-split-squat` | Contact work: `foot_roll_L`. The left foot is the support | ACE asks for a firm front foot [36]. Common: medium, lore. Visible: high |
+| **Front knee drifts inward** | Point the front knee the same way as the toes | Front knee, front | From above, the thigh hides part of the line | `reverse-lunge`, `split-squat` | Contact work: `hip_abduction_L` below 0, inward `hip_external_rotation_L`, and `ankle_inversion_L` to keep the sole flat. The rig has no sideways knee hinge | Measured mostly in squats and one-leg tests [21, 30]. Common: medium. Visible: high from the front |
+| **Body leans to one side** | Stay upright between both feet | Upper chest, front | A lean can steady you, so it may feel like good balance | `reverse-lunge`, `dumbbell-split-squat-slow-lowering` | Direct: `spine_lateral_flexion_left`. Recheck dumbbells against the legs | ACE warns against sideways tilt [36]. Common: medium. Visible: high |
+
+### Step-up and step-down
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Standing knee drifts inward** | Keep the knee pointing the same way as the toes | Standing knee, front | Attention goes to the foot reaching for the floor | `lateral-step-down`, `forward-step-down`, `forward-step-up` | Contact work: same controls as the lunge knee. Left foot stays on the box | [21, 37]. Common: medium to high. Visible: high from the front |
+| **Free-side hip drops** | Lower with the hips level | Front of the pelvis, front | The tilt is small and under clothing. The foot also gets closer to the floor | `lateral-step-down`, `forward-step-down` | Contact work: `pelvis_lateral_tilt`, `hip_abduction_L`, and a counter bend in the trunk | [16, 21]. Common: medium. Visible: medium. Raters agreed less on the pelvis than on the trunk [21] |
+| **Chest tips forward** | Stay tall as you rise | Upper chest, right side | It helps you get moving, so it feels like effort | `forward-step-up`, `lateral-step-up` | Direct: more `pelvis_anterior_tilt` and `hip_flexion_L`. Keep the left foot on the box | NSCA and ACE ask for an upright trunk, and ACE allows slight forward travel [31, 37]. Common: high. Visible: high |
+
+### Overhead reach and press
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Low back arches and ribs tip up** | Lift the arms while the ribs stay over the hips | Low ribs or low back, right side | The hands still reach the top, so it feels like more shoulder range | `staggered-stance-arm-raise`, `half-kneeling-single-arm-dumbbell-press`, `wall-slide`, `overhead-press` | Direct: negative `lumbar_flexion` and `thoracic_flexion`, less `shoulder_flexion_L/R`. The viewer already does this on two clips | [18, 19, 38, 44]. Common: high. Visible: high |
+| **Shoulders rise toward the ears** | Raise the arms with a long neck | Top of the shoulder, front | You cannot see your own shoulders well, and some lift is normal | `dumbbell-lateral-raise`, `band-pull-apart`, `wall-slide` | Direct: `clavicle_elevation_L/R` above the automatic value. Wall clips also need hand checks | ACE and OrthoInfo cue against it [33, 38]. Common: high. Visible: high from the front |
+| **Body leans away from the working arm** | Press straight up without side bend | Side of the ribs, front | The weight still goes up | `half-kneeling-single-arm-dumbbell-press`, `standing-overhead-shelf-reach` | Direct: `spine_lateral_flexion_left`. Re-aim the arm so the weight stays above the shoulder | Small side bends occur in normal one-arm raises [19]. As a cue it is lore. Common: medium. Visible: high |
+
+### Push-up and plank
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Low back sags** | Keep head, hips and heels in one long line | Low back, right side | The eyes face the floor, and holding still feels the same | `forearm-plank`, `kneeling-forearm-plank`, `push-up`, `incline-push-up` | Contact work: negative `lumbar_flexion`, pelvis lower. `pelvis_anterior_tilt` stops at 105° and the forearm plank already uses 85°, so the tilt has about 20° left | [32, 39, 40]. Common: high. Visible: high |
+| **Hips ride high** | Keep one long line | Pelvis, right side | The hold feels easier, and the hips are out of sight | `forearm-plank`, `push-up` | Contact work: more `hip_flexion_L/R`, pelvis higher, toes and arms re-solved | [39, 40]. Common: high. Visible: high |
+| **Head drops toward the floor** | Keep the neck in line with the back | Back of the head, right side | Looking at the floor or feet feels restful | `push-up`, `wall-push-up`, `forearm-plank` | Direct: `neck_flexion`, `head_flexion`. Check the face clears the floor | ACE asks for head in line [40]. Common: medium. Visible: high |
+| **Hips roll when one hand lifts** | Keep hips facing the floor | Back of the pelvis, front or top | It lasts only a moment and is behind you | `high-plank-shoulder-taps`, `bird-dog` | Contact work: `pelvis_lateral_tilt`, `pelvis_rotation_left`, pinned limbs re-solved | [42]. Common: high. Visible: medium. Needs a raised camera |
+
+### Row and pull
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Chest twists open** | Pull with the arm while the chest stays nearly still | Breastbone, three-quarter | The weight goes higher, so it feels like a better pull | `single-arm-dumbbell-row`, `bench-supported-kettlebell-row` | Contact work: `thoracic_rotation_left`. The support hand must stay on the bench. A already turns 6° on purpose | Lore, and this library's own note. A one-arm cable row is measured to demand twist control [23]. Common: high. Visible: high |
+| **Shoulder rises toward the ear** | Draw the shoulder back and keep the neck long | Top of the shoulder, three-quarter | It is beside your head, outside your view | `single-arm-dumbbell-row`, `band-pull-apart` | Direct: `clavicle_elevation_R` | OrthoInfo cue for the same blade motion [33]. Common: high. Visible: medium in a bent-over pose |
+| **Hips sag and then push forward** | Keep the body in one straight line | Pelvis, right side | The chest still reaches the handles | `trx-suspension-row` | Contact work: `hip_flexion_L/R`, `lumbar_flexion`, `foot_roll_L/R`. Grip and strap checks | Lore, and this library's `off_goal`. Common: medium. Visible: high, but it needs motion |
+| **Legs swing** | Pull up from a quiet hang | Feet or knees, right side | They are below and behind you | `pull-up` | Contact work: `hip_flexion_L/R`, `knee_flexion_L/R`, body angle from the bar | [22, 43, 48]. Common: medium. Visible: high in motion, weak in a still |
+
+### Bridge
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Low back arches to lift higher** | Lift from the hips and stop before the low back arches | Low back, right side | You are facing the ceiling, and it feels like a higher lift | `glute-bridge`, `hip-thrust`, `banded-glute-bridge` | Contact work: negative `lumbar_flexion`, pelvis less tucked, more hip bend. Shoulders and heels stay down | [41, 47]. Tilt is controllable and changes the exercise [24]. Common: high. Visible: medium to high |
+| **One hip drops when a foot lifts** | Keep both hips level | Front of the pelvis, front | The view along your own body hides it | `bridge-march`, `single-leg-heel-dig-bridge` | Contact work: `pelvis_lateral_tilt`, `pelvis_rotation_left`, left leg re-solved | Loss of pelvic level was corrected in a one-leg bridge study [25]. Common: medium. Visible: medium, low camera needed |
+| **Knees drift apart** | Keep knees as far apart as the feet | Knees, front | Attention is on the hips | `glute-bridge`, `hip-thrust` | Contact work: `hip_abduction_L/R`, `hip_external_rotation_L/R`, `ankle_inversion_L/R` | Lore. Common: medium. Visible: high from the front |
+
+### Single-leg balance
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Free-side hip drops** | Stand on one leg with the hips level | Front of the pelvis, front | The tilt is small, and you may still feel steady | `single-leg-balance`, `standing-hip-abduction-hold`, `high-knee-march` | Contact work: `pelvis_lateral_tilt`, `hip_abduction_R`, counter bend in the trunk. Right foot stays fixed | [16, 17, 21]. Common: medium. Visible: medium, clearer with a pelvis line |
+| **Body leans over the standing leg** | Stay tall over the standing foot | Upper chest, front | The lean keeps you balanced, so it can feel upright | `single-leg-balance`, `standing-hip-abduction-hold` | Direct: `spine_lateral_flexion_left` or `pelvis_lateral_tilt`. Recheck balance | A scored item, with better rater agreement than the pelvis [21]. Common: high. Visible: high |
+| **Free foot drifts to touch the standing leg** | Balance on one leg without extra support | Free foot, front | It is a light touch | `single-leg-balance` | Contact work: `hip_abduction_L`, `knee_flexion_L`. Skin contact must look real | Lore. Common: medium. Visible: medium |
+
+### Gait and carry
+
+| What you see | Goal it drifts from | Where to look | Why it can go unnoticed | Clips | Rig | Sources and confidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Body leans to one side with a weight** | Stay upright while one side is loaded | Upper chest, front | The lean balances the load, so it can feel upright | `suitcase-carry`, `dumbbell-suitcase-march` | Direct: `spine_lateral_flexion_left` on every key. The loaded arm must hang straight down and clear the leg | Measured, toward or away from the weight, and larger with more weight [12]. Common: high. Visible: high |
+| **Loaded shoulder rises** | Let the arm hang with level shoulders | Top of the loaded shoulder, front | It is beside your head | `suitcase-carry`, `farmers-walk` | Direct: `clavicle_elevation_L/R` | Measured with one-strap bags, not hand weights [13]. Common: medium. Visible: medium |
+| **Body leans back with weight in front** | Stay tall with ribs over hips | Low back, right side | It balances the weight, so it feels stable | `dumbbell-front-rack-carry` | Direct: negative `lumbar_flexion`, `thoracic_flexion`. Recheck grip and elbows | Lore. Common: medium. Visible: high |
+
+Some side-to-side motion of the trunk and pelvis belongs in ordinary walking, and it changes with speed [14]. A walking example should show a lean that persists through both steps, not one frame of sway.
+
+## What not to show
+
+| Left out | Why |
+| --- | --- |
+| "Weak" or "tight" anything, and muscles that "switch off" | These are causes. A pose cannot show them |
+| Named conditions, gait patterns or posture syndromes | They label a person. The visible part, such as a hip dropping, can be named on its own |
+| Joint stress, strain or injury stories | The figure has no forces. Several sources here discuss them. The examples should not repeat that |
+| Arch collapse or foot rolling inward | The foot joints exist (`midfoot_arch_flexion_L/R`, `ankle_inversion_L/R`), but soft tissue and pressure do not. The change would be tiny and easy to misread |
+| Shoulder blades winging or moving unevenly | Small, subject to rater judgement, and common in people without symptoms [20, 27]. Skin glide would not be honest here |
+| Pushing off the back foot in a step-up | Its main content is force, the pose change is small, and two respected guides give opposite instructions [31, 37] |
+| Weight shifting between feet with no visible movement | A force claim. Show a hip shift only if the hips really move |
+| Breath holding, bracing, gripping or jaw tension | Not visible, or not on this figure |
+| Knees passing the toes | Normal in many squats, and the old cue is contested. It would teach the wrong lesson |
+| Speed changes such as dropping or bouncing | A still cannot show them, and A and B must share timing |
+| Two or more changes at once | The viewer could not tell which one the label means |
+
+## First batch
+
+Ten pairs, in suggested build order. The early ones are easiest to see and need the least contact work. Angles are **starting guesses read against the schema limits**, not measured human values and not tested poses.
+
+| # | Clip and moment | Label for B | A | B | Marker | View |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `dumbbell-stiff-leg-deadlift`, 2.3 s | Low back rounds | Hips far back, back long, weights hanging under the shoulders | Hips go back less. The low back curves, so the weights reach a similar height. Try 30° more `lumbar_flexion` with 20° less pelvic tilt and hip bend | Low back, `spine_lumbar_upper` | Right side |
+| 2 | `staggered-stance-arm-raise`, 2 s | Low back arches | Arms up, ribs over hips | Hands finish at a similar height. The trunk tips back and the front ribs lift. Start from the existing 10° + 10° variation and enlarge if needed | Low front ribs, `spine_thoracic_lower` | Right side |
+| 3 | `dumbbell-lateral-raise`, 1.3 s | Shoulders rise toward the ears | Arms out, clear space between shoulders and ears | Same arm height, shorter neck line. Try 15 to 20° more `clavicle_elevation_L/R` | Top of one shoulder, `clavicle_R` | Front |
+| 4 | `forearm-plank`, 1.7 s | Low back sags | Head, hips and heels in one line | Forearms and toes stay. The belly and pelvis hang lower and the low back curves in. Try 15 to 18° of extension | Low back, `spine_lumbar_lower` | Right side |
+| 5 | `glute-bridge`, 2 s | Low back arches | Shoulders, hips and knees in a line | Heels and upper back stay. The belly lifts and the low back curves. The hips stay more bent. Try 20° of extension | Low back, `spine_lumbar_lower` | Right side |
+| 6 | `single-arm-dumbbell-row`, 1.35 s | Chest twists open | Chest turns slightly, hips still | The elbow goes higher because the chest turns toward the weight. Support hand and hips stay. Try 20 to 25° more thoracic turn | Breastbone, `spine_thoracic_upper` | Three-quarter |
+| 7 | `suitcase-carry`, 1.73 s | Body leans to one side | Trunk upright, weight hanging beside the thigh | Same steps. The whole trunk tips left, toward the weight, throughout, and the arm still hangs straight down. Try 12 to 15° | Upper chest, `spine_thoracic_upper` | Front |
+| 8 | `lateral-step-down`, 2 s | Standing knee drifts inward | Left knee over the left foot | Same depth and heel tap. The left knee sits toward the midline. Foot stays flat on the box | Left kneecap, `patella_L` | Front |
+| 9 | `single-leg-balance`, 2 s | Free-side hip drops | Both sides of the pelvis level | The left side of the pelvis sits lower. The chest stays upright and the right foot stays flat. Try 8 to 10° | Left front of the pelvis, `pelvis` with an offset | Front |
+| 10 | `bodyweight-squat`, 1.85 s | Weight drifts to the heels | Hips and chest balanced over mid-foot | Same depth. Shins more upright, hips farther back, feet flat. Try 5 to 10° less ankle bend with matching hip bend | Heel, `hindfoot_R` | Right side |
+
+**Spread.** Low back in four different positions, then shoulder, chest, whole trunk, knee, pelvis and foot.
+
+**Number 10 is a prototype, not a promise.** In one study, lifters moved their pressure point along the foot during deadlifts with no significant change in knee or hip angles [11]. The change on the figure may be too quiet to teach. Before keeping it, estimate the center of mass with `massReader` in [`drift.mjs`](../../scripts/audit/drift.mjs). It should move back in B and stay over the foot. The caption must say that the figure shows body position, not measured pressure.
+
+**Reserves.** `bodyweight-squat` with the hips shifting to one side, seen from behind, and `reverse-lunge` with the front heel lifting. Use either if number 10 fails.
+
+### Checks before any pair ships
+
+1. Show the maintainer stills of A and B and get a pick. The [completion criteria](../../AGENTS.md#completion-criteria) require this for posture changes.
+2. Only the named part should draw the eye. List any other joint that moved to keep the contacts.
+3. Setup, contacts, equipment, camera and event times match A.
+4. Feet stay flat where A's are flat: `pelvis_anterior_tilt − hip_flexion + knee_flexion − ankle_dorsiflexion ≈ 0`.
+5. Someone who has not seen the label can point to the difference in a phone-sized still.
+6. The change eases in from a matching setup and out again, in both scrub directions.
+
+Check 5 matters because physical therapists watching video needed about 34° of backward pelvic tilt in a squat before they reliably reported it [5]. Those were competitive lifters, so the number is a warning about small changes and not a target angle.
+
+## How it fits the viewer
+
+This describes an approach. Nothing is built.
+
+### What exists
+
+- [`comparisons.ts`](../../viewer/src/comparisons.ts) holds each pair's labels, cue, moment, lines and camera focus. [`comparison-controls.ts`](../../viewer/src/comparison-controls.ts) opens the second pane.
+- `compareWith` in [`viewer.ts`](../../viewer/src/viewer.ts) accepts a clip ID **or** a motion document that the live solver poses. Both panes share a camera and a playhead.
+- `trunkVariation` already copies a clip and adds trunk extension near the top of the reach on `shoulder-car` and `staggered-stance-arm-raise`. That is a compensation example in all but name.
+- Teaching text already holds related words: `off_goal`, `watch_for` and `mistakes`.
+
+### Ways to author B
+
+| Option | For | Against |
+| --- | --- | --- |
+| **Overlay on the source clip (recommended)** | Timing, setup and equipment match by construction. Later fixes to A carry over. No new clip or schema change | Needs the source JSON, which the standalone viewer ships and the package does not. The live solve must be checked for each pair |
+| Variant clip in `motions/` | Baked and easy to audit | Appears as a normal exercise in search and in older viewers, with no draft label. Drifts when A is fixed |
+| New field in the motion JSON | Travels with the clip | The validator accepts an unknown top-level field today without checking it. It would need schema, validator and manifest work to be safe |
+
+### Smallest reusable piece
+
+One list of examples and one function that generalises `trunkVariation`:
+
+- **Example:** clip ID, label, goal line, moment, joint changes in degrees, marker bone and offset, view, and `draft` status.
+- **Function:** copy the source and add the joint changes to chosen keys, with a weight of 0 at setup and 1 at the named moment.
+- **Marker:** one small ring that follows a bone, drawn in both panes at the same landmark. Existing lines join two bones, so a single-point marker is new work. Never rely on color alone.
+
+Joint changes alone may not be enough for pairs 4, 5, 6, 8, 9 and 10, where the contacts must be kept. Start with pairs 1 to 3 to prove the mechanism.
+
+### Details to settle in that build
+
+- **Slots.** A movement can offer one default example and one alternate. `bodyweight-squat` uses both, so pair 10 needs a third. `staggered-stance-arm-raise` already opens its reach variation, so pair 2 should replace or rename it.
+- **Button.** "What if?" means an earlier stop today. Use a separate name, such as **See a compensation**, and leave the three shorter-range examples and the slider alone.
+- **Draft label.** Put the word **Draft** beside B's label whenever the example is open, as Learn does for draft teaching, and keep it in shared links and captures. A hover note is not enough.
+- **Muscle highlights.** They follow A in both panes. Turn them off so nobody reads B's effort from them.
+- **Review status.** Keep the draft status on the example. The teaching review hash does not cover it, so a reviewed clip must not make its example look reviewed.
+- **Older viewers.** An overlay lives in viewer code, so older published viewers are unaffected. They reject unknown prop or apparatus types, so an example must not add one. They ignore extra fields on known parts, so a label stored only in such a field would silently vanish there.
+
+## Wording rules
+
+1. **Name what is visible.** Body part, then verb: "Low back rounds". No joint jargon.
+2. **Name the goal of this exercise** and say B drifts from it. Do not write "correct", "wrong", "bad form", "fault" or "should".
+3. **Give no cause.** Avoid "because", "weak", "tight", "compensating for" and "due to".
+4. **Give no consequence.** No pain, injury, risk, damage or safety wording, and no promise that changing it helps.
+5. **Name no condition and no person.** Write "B", not "someone with".
+6. **One change per label.** If something else had to move, say so in the notes.
+7. **Close with variation.** Say that people move differently and that this is an illustration. Say when B is enlarged.
+8. **Show "Draft"** on every example.
+
+### Worked examples
+
+> **Draft · Low back rounds**
+> Look at the low back. In B it curves as the weights lower, and the hips travel back less.
+> The goal here is to move from the hips while the back keeps its shape. B drifts from that.
+> People move differently. This is an enlarged illustration, not a picture of right and wrong.
+
+> **Draft · Shoulders rise toward the ears**
+> Look at the space between the shoulder and the ear. In B it gets smaller as the arms lift.
+> The goal here is to raise the arms with a long neck. B drifts from that.
+> Shoulders normally lift a little, and people differ. This is an enlarged illustration.
+
+> **Draft · Weight drifts to the heels**
+> Look at where the hips sit over the feet. In B they are farther back, closer to over the heels.
+> The goal here is to stay over the middle of the foot. B drifts from that.
+> Some squats use more heel weight on purpose. This illustration shows body position, not measured pressure.
+
+## For the maintainer to decide
+
+1. **Which pairs stay.** Strike, swap or reorder the first batch.
+2. **How large B may be.** Recommended: large enough to see on a phone, with "enlarged" in the caption.
+3. **Whether heel weight stays** if its prototype is hard to see. Recommended: swap in a reserve.
+4. **Which way the carry leans.** Studies saw both directions. Toward the weight is drafted because the bell stays clearer of the leg.
+5. **Marker in both panes or B only.** Recommended: both, so the eye can compare the same spot.
+6. **What happens to the existing reach variation.** Recommended: turn it into pair 2 with the new wording.
+
+## Sources
+
+Checked on 2026-12-31. **Read** says what was actually read: an abstract, selected passages of the full text, or the page. Claims above stay within that. Where only an abstract was read, check the paper before using more detail.
+
+### Measured in a study
+
+| # | Reference | Read | Used for |
+| --- | --- | --- | --- |
+| 1 | McKean MR, Dunn PK, Burkett BJ (2010). The lumbar and sacrum movement pattern during the back squat exercise. *J Strength Cond Res* 24(10):2731-2741. [doi](https://doi.org/10.1519/JSC.0b013e3181e2e166) | Abstract | Low back bends during loaded squats |
+| 2 | Aasa U, Bengtsson V, Berglund L, Öhberg F (2022). Variability of lumbar spinal alignment among power- and weightlifters during the deadlift and barbell back squat. *Sports Biomech* 21(6):701-717. [doi](https://doi.org/10.1080/14763141.2019.1675751) | Abstract | All lifters' spines changed shape in both lifts |
+| 3 | Bengtsson V, Aasa U, Öhberg F, Berglund L (2022). Thoracolumbar and lumbopelvic spinal alignment during the deadlift exercise. *Int J Sports Phys Ther* 17(6):1063-1074. [doi](https://doi.org/10.26603/001c.37859) | Abstract | Same, in the deadlift |
+| 4 | Bengtsson V, Berglund L, Öhberg F, Aasa U (2023). Thoracolumbar and lumbopelvic spinal alignment during the barbell back squat. *Int J Sports Phys Ther* 18(4):820-830. [doi](https://doi.org/10.26603/001c.83942) | Abstract | Same, in the squat |
+| 5 | Falk J, Aasa U, Berglund L (2021). How accurate are visual assessments by physical therapists of lumbo-pelvic movements during the squat and deadlift? *Phys Ther Sport* 50:195-200. [doi](https://doi.org/10.1016/j.ptsp.2021.05.011) | Abstract | Small changes are missed by observers |
+| 6 | Wilson SE, Granata KP (2003). Reposition sense of lumbar curvature with flexed and asymmetric lifting postures. *Spine* 28(5):513-518. [doi](https://doi.org/10.1097/01.BRS.0000048674.75474.C4) | Abstract | Eleven people reproduced a back shape less accurately when bent forward. The nearest evidence found on not noticing |
+| 7 | Flanagan SP, Salem GJ (2007). Bilateral differences in the net joint torques during the squat exercise. *J Strength Cond Res* 21(4):1220-1226. [doi](https://doi.org/10.1519/R-21156.1) | Abstract | Uneven sides are usual in squats |
+| 8 | Sato K, Heise GD (2012). Influence of weight distribution asymmetry on the biomechanics of a barbell back squat. *J Strength Cond Res* 26(2):342-349. [doi](https://doi.org/10.1519/JSC.0b013e318220e0a3) | Abstract | Uneven standing carries into the squat |
+| 9 | McGough R and others (2012). Improving lower limb weight distribution asymmetry during the squat using Nintendo Wii Balance Boards and real-time feedback. *J Strength Cond Res* 26(1):47-52. [doi](https://doi.org/10.1519/JSC.0b013e318220b515) | Abstract | Healthy untrained adults load unevenly, less so with live feedback |
+| 10 | Kitamura T and others (2019). Muscle activity pattern with a shifted center of pressure during the squat exercise. *J Sports Sci Med* 18(2):248-252. [PubMed](https://pubmed.ncbi.nlm.nih.gov/31191094/) | Abstract | Forward pressure shift as a deliberate change |
+| 11 | Kwon M, An S, Lee J (2026). Effects of anterior-posterior center of pressure position on knee and hip joint biomechanics during the conventional deadlift. *BMC Sports Sci Med Rehabil* 18(1):695. [doi](https://doi.org/10.1186/s13102-026-02119-4) | Abstract | Pressure can move without a clear pose change |
+| 12 | Zhang XA, Ye M, Wang CT (2010). Effect of unilateral load carriage on postures and gait symmetry in ground reaction force during walking. *Comput Methods Biomech Biomed Engin* 13(3):339-344. [doi](https://doi.org/10.1080/10255840903213445) | Abstract | Trunk bends toward or away from a hand weight |
+| 13 | Pascoe DD and others (1997). Influence of carrying book bags on gait cycle and posture of youths. *Ergonomics* 40(6):631-641. [doi](https://doi.org/10.1080/001401397187928) | Abstract | One-strap bags raise the shoulder and bend the trunk sideways |
+| 14 | Swinnen E and others (2013). Walking more slowly than with normal velocity. *Clin Biomech* 28(7):800-806. [doi](https://doi.org/10.1016/j.clinbiomech.2013.06.013) | Abstract | Trunk and pelvis sway is part of healthy walking |
+| 15 | Farrokhi S and others (2008). Trunk position influences the kinematics, kinetics, and muscle activity of the lead lower extremity during the forward lunge exercise. *J Orthop Sports Phys Ther* 38(7):403-409. [doi](https://doi.org/10.2519/jospt.2008.2634) | Abstract | Forward lean as a lunge variation |
+| 16 | Takacs J, Hunt MA (2012). The effect of contralateral pelvic drop and trunk lean on frontal plane knee biomechanics during single limb standing. *J Biomech* 45(16):2791-2796. [doi](https://doi.org/10.1016/j.jbiomech.2012.08.041) | Abstract | Healthy people can produce the drop and lean on request |
+| 17 | McCarney L and others (2020). Determining Trendelenburg test validity and reliability using 3-dimensional motion analysis and muscle dynamometry. *Chiropr Man Therap* 28(1):53. [doi](https://doi.org/10.1186/s12998-020-00344-3) | Abstract | Hip drop did not track strength in healthy adults |
+| 18 | Edmondston SJ and others (2012). Clinical and radiological investigation of thoracic spine extension motion during bilateral arm elevation. *J Orthop Sports Phys Ther* 42(10):861-869. [doi](https://doi.org/10.2519/jospt.2012.4164) | Abstract | The upper back normally straightens when arms rise |
+| 19 | Rören A and others (2024). Arm elevation involves changes in the whole spine. *BMC Musculoskelet Disord* 25(1):993. [doi](https://doi.org/10.1186/s12891-024-08093-7) | Abstract | Whole spine moves in a one-arm raise |
+| 20 | McClure P and others (2009). A clinical method for identifying scapular dyskinesis, part 1: reliability. *J Athl Train* 44(2):160-164. [doi](https://doi.org/10.4085/1062-6050-44.2.160) | Abstract | Trained raters reach moderate agreement |
+| 21 | Ressman J, Grooten WJA, Rasmussen-Barr E (2021). Visual assessment of movement quality: a multi-segmental single leg squat test. *BMC Sports Sci Med Rehabil* 13(1):66. [doi](https://doi.org/10.1186/s13102-021-00289-x) | Full text, criteria and agreement | Scored knee, pelvis and trunk deviations |
+| 22 | Dinunzio C and others (2019). Alterations in kinematics and muscle activation patterns with the addition of a kipping action during a pull-up activity. *Sports Biomech* 18(6):622-635. [doi](https://doi.org/10.1080/14763141.2018.1452971) | Abstract | Swinging as a variation |
+| 23 | Fenwick CM, Brown SH, McGill SM (2009). Comparison of different rowing exercises. *J Strength Cond Res* 23(2):350-358. [doi](https://doi.org/10.1519/JSC.0b013e3181942019) | Abstract | One-arm cable row demands twist control |
+| 24 | Jang TJ, Jeon IC (2024). Effects of pelvic tilt control using visual biofeedback during three different bridge exercises. *Physiother Theory Pract* 40(12):2795-2804. [doi](https://doi.org/10.1080/09593985.2023.2297001) | Abstract | Pelvic tilt in a bridge can be varied on purpose |
+| 25 | Worst H, Henderson N (2026). Establishing normative values and clinician assessment accuracy for the single leg bridge endurance test. *Int J Sports Phys Ther* 21(1):34-40. [doi](https://doi.org/10.26603/001c.154592) | Full text, method | Level pelvis used as a form criterion |
+
+### Reviews
+
+| # | Reference | Read | Used for |
+| --- | --- | --- | --- |
+| 26 | Saraceni N and others (2020). To flex or not to flex? *J Orthop Sports Phys Ther* 50(3):121-130. [doi](https://doi.org/10.2519/jospt.2020.9218) | Abstract | No link found between low back bend in lifting and back pain. Evidence rated low quality |
+| 27 | Salamh PA and others (2023). Is it time to normalize scapular dyskinesis? *Int J Sports Phys Ther* 18(3):558-576. [doi](https://doi.org/10.26603/001c.74388) | Abstract | Found in 48% of people without symptoms |
+| 28 | Gomes DA and others (2023). Are visual assessments of the single-leg squat valid to be used in clinical practice? *Phys Ther Sport* 63:118-125. [doi](https://doi.org/10.1016/j.ptsp.2023.07.009) | Abstract | Advises caution with visual scores |
+| 29 | Hickey D and others (2018). Scapular dyskinesis and future shoulder pain in asymptomatic athletes: systematic review and meta-analysis. *Br J Sports Med* 52(2):102-110. [doi](https://doi.org/10.1136/bjsports-2017-097559) | Abstract | The opposing reading to [27] |
+
+### Expert consensus and textbook
+
+| # | Reference | Read | Used for |
+| --- | --- | --- | --- |
+| 30 | Myer GD and others (2014). The back squat: a proposed assessment of functional deficits and technical factors that limit performance. *Strength Cond J* 36(6):4-27. [doi](https://doi.org/10.1519/SSC.0000000000000103) | Full text, criteria | Scored squat positions. Expert proposal, not a measured rate |
+| 31 | NSCA. *Exercise Technique Manual for Resistance Training*, 3rd ed., Human Kinetics. Step-up excerpt, [Coaches Association of Ontario](https://www.coachesontario.ca/articles/resistance-training-step-up) | Excerpt | Upright trunk, no push from the back foot |
+
+### Guidance from coaching and clinical bodies
+
+These are instructions written by professional bodies. They show what coaches look for. They are not evidence of how often it happens or whether it matters.
+
+| # | Page | Used for |
+| --- | --- | --- |
+| 32 | AAOS OrthoInfo, [Spine Conditioning Program](https://www.orthoinfo.org/en/recovery/spine-conditioning-program/) | Plank pelvis, flat back in bird dog |
+| 33 | AAOS OrthoInfo, [Rotator Cuff and Shoulder Conditioning Program](https://www.orthoinfo.org/en/recovery/rotator-cuff-and-shoulder-conditioning-program/) | No shrugging during blade squeezes |
+| 34 | ACE, [Bodyweight Squat](https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/) | Heels, back shape, weight to the heels |
+| 35 | ACE, [Deadlift](https://www.acefitness.org/resources/everyone/exercise-library/6/deadlift/) | Flat back |
+| 36 | ACE, [Forward Lunge](https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/) | Firm front foot, no sideways sway |
+| 37 | ACE, [Step-Up](https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/) | Knee line, trunk, push from the back leg |
+| 38 | ACE, [Lateral Raise](https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/) | Shoulders down, no low back arch |
+| 39 | ACE, [Front Plank](https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/) | No sag, no hip hike |
+| 40 | ACE, [Push-Up](https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/) | No sag, no hip hike, head in line |
+| 41 | ACE, [Glute Bridge](https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/) | Lifting too high arches the low back |
+| 42 | ACE, [Bird Dog](https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/) | Level hips, low back may sag |
+| 43 | ACE, [Chin-Ups](https://www.acefitness.org/resources/everyone/exercise-library/190/chin-ups/) | No swinging |
+| 44 | ACE, [Seated Overhead Press](https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/) | No low back arch |
+| 45 | NASM, [Overhead Squat Assessment](https://www.nasm.org/resource-center/blog/training/how-to-perform-an-overhead-squat-assessment-osa) | List of visible squat changes |
+| 46 | NASM, [Biomechanics of the Squat](https://www.nasm.org/resource-center/blog/training/biomechanics-of-the-squat) | Heels rising, pelvis tucking |
+| 47 | NASM, [Floor Bridge](https://www.nasm.org/resource-center/exercise-library/floor-bridge) | Arching or sagging |
+| 48 | NASM, [Pull-Up](https://www.nasm.org/resource-center/exercise-library/pull-up) | No kipping |
+| 49 | World Rugby, [Scoring the Screen](https://passport.world.rugby/conditioning-for-rugby/introduction-to-conditioning-youth/functional-screening/test-implementation/scoring-the-screen/) | Heels and trunk in an overhead squat |
+
+Several NASM and ACE pages also explain *why* a change happens by naming tight or weak muscles. Those explanations are not used here.
+
+### What is missing
+
+- No study was found that compared what people thought they were doing with what they did in these exercises.
+- No source was found that gives a reliable rate for most of these changes in ordinary exercisers.
+- The single-arm row twist, loaded lean-back, knees bending in a hinge, and knees drifting apart in a bridge rest on coaching lore.
+- NSCA website articles, Mayo Clinic, ExRx and StatPearls pages could not be opened, so they are not cited. Only one textbook excerpt was available to read.
