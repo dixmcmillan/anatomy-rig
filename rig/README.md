@@ -66,7 +66,7 @@ Run inside headless Blender (pointing `--mpfb-data` at a local MPFB2 `data/` dir
 
 ```bash
 blender --background --python-exit-code 1 --python scripts/prepare_mpfb_source.py -- \
-  --mpfb-data "/Users/dixon/Library/Application Support/Blender/5.2/extensions/user_default/mpfb/data" \
+  --mpfb-data "$HOME/Library/Application Support/Blender/5.2/extensions/user_default/mpfb/data" \
   --schema schemas/rig-schema.json \
   --out rig/mpfb_body_cc0.json.gz
 

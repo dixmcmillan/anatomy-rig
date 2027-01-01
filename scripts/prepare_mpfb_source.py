@@ -10,7 +10,7 @@ vertex, normalized to 1.0), and writes a compact gzipped JSON source bundle (rig
 
 Usage:
   blender --background --python-exit-code 1 --python scripts/prepare_mpfb_source.py -- \
-    --mpfb-data "/Users/dixon/Library/Application Support/Blender/5.2/extensions/user_default/mpfb/data" \
+    --mpfb-data "$HOME/Library/Application Support/Blender/5.2/extensions/user_default/mpfb/data" \
     --schema schemas/rig-schema.json \
     --out rig/mpfb_body_cc0.json.gz
 """
@@ -30,7 +30,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 
-DEFAULT_MPFB_DATA = "/Users/dixon/Library/Application Support/Blender/5.2/extensions/user_default/mpfb/data"
+DEFAULT_MPFB_DATA = str(Path.home() / "Library/Application Support/Blender/5.2/extensions/user_default/mpfb/data")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 sys.path.insert(0, str(REPO_ROOT))
