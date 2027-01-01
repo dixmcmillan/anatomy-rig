@@ -373,6 +373,8 @@ const APPARATUS_KIND_LABELS: Record<ApparatusKind, string> = {
   balance_platform: "Balance Dome (Flat Side Up)",
   pole: "Pole / Dowel",
 };
+const apparatusLabel = ({ kind, look }: ApparatusSpec) =>
+  kind === "yoga_block" && look === "towel" ? "Folded towel" : APPARATUS_KIND_LABELS[kind];
 const APPARATUS_SOLVER_DEFAULTS: Record<
   ApparatusKind,
   { size_m: [number, number, number]; position_m: [number, number, number]; slope_deg?: number }
@@ -5485,7 +5487,7 @@ export class MotionStudio {
       for (const kind of APPARATUS_KINDS) {
         const opt = document.createElement("option");
         opt.value = kind;
-        opt.textContent = APPARATUS_KIND_LABELS[kind];
+        opt.textContent = kind === app.kind ? apparatusLabel(app) : APPARATUS_KIND_LABELS[kind];
         kindSel.appendChild(opt);
       }
       kindSel.value = app.kind;
@@ -5679,7 +5681,7 @@ export class MotionStudio {
     const doc = this.activeDraft;
     if (!doc || !this.apparatusListHostEl) return;
     const list = doc.apparatus ?? [];
-    const sig = JSON.stringify(list.map(a => [a.id, a.kind, a.travel?.length, a.travel && doc.duration_s]));
+    const sig = JSON.stringify(list.map(a => [a.id, a.kind, a.look, a.travel?.length, a.travel && doc.duration_s]));
     if (sig !== this.apparatusSignature) {
       this.apparatusSignature = sig;
       this.renderApparatusCards();
@@ -5935,7 +5937,7 @@ export class MotionStudio {
       for (const app of apparatuses) {
         const opt = document.createElement("option");
         opt.value = app.id;
-        opt.textContent = `${app.id} (${APPARATUS_KIND_LABELS[app.kind]})`;
+        opt.textContent = `${app.id} (${apparatusLabel(app)})`;
         surfSel.appendChild(opt);
       }
 
@@ -6121,9 +6123,9 @@ export class MotionStudio {
   private syncSurfacePinsSection(): void {
     const doc = this.activeDraft;
     if (!doc || !this.surfacePinsListHostEl) return;
-    const appIds = (doc.apparatus ?? []).filter(a => !a.travel).map(a => a.id).join(",");
+    const parts = (doc.apparatus ?? []).filter(a => !a.travel).map(a => `${a.id} ${apparatusLabel(a)}`).join(",");
     const activePins = normalizeSurfacePins(resolveKeyframeSurfacePins(doc, this.selectedKfIndex));
-    const sig = `${appIds}::${activePins.map((p) => p.effector).join(",")}`;
+    const sig = `${parts}::${activePins.map((p) => p.effector).join(",")}`;
     if (sig !== this.surfacePinsSignature) {
       this.surfacePinsSignature = sig;
       this.renderSurfacePinsList();

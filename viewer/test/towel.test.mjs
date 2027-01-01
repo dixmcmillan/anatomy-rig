@@ -9,7 +9,7 @@ import { validateMotionManifest } from "../dist-lib/registry.js";
 const vite = await createServer({
   configFile: false, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true },
 });
-const { entryToMotionDocument, serializeMotionDocument, validateImportedMotion } = await vite.ssrLoadModule("/src/studio.ts");
+const { MotionStudio, entryToMotionDocument, serializeMotionDocument, validateImportedMotion } = await vite.ssrLoadModule("/src/studio.ts");
 await vite.close();
 
 const root = new URL("../../", import.meta.url);
@@ -81,4 +81,29 @@ test("Studio keeps the look and rejects it on other parts, while the registry le
   const result = validateMotionManifest({ schema_version: schema.schema_version, base_figure: "base.glb",
     muscle_zones: schema.muscle_zones, motions: [{ ...entry, apparatus: [{ ...part, look: "later-look" }] }] });
   assert.ok(result.ok, JSON.stringify(result.errors));
+});
+
+test("Studio names the towel in its part menu and pin list, and a plain block by its own name", () => {
+  // Just enough of a page to read the menus Studio builds.
+  const element = tag => ({ tag, children: [], style: {}, classList: { add() {}, toggle() {} }, setAttribute() {}, addEventListener() {},
+    append(...kids) { this.children.push(...kids); }, appendChild(kid) { this.children.push(kid); },
+    set innerHTML(_) { this.children = []; } });
+  const selects = node => node.tag === "select" ? [node] : node.children.flatMap(selects);
+  const chosen = host => selects(host).map(menu => menu.children.find(option => option.value === menu.value)?.textContent);
+  globalThis.document = { createElement: element, activeElement: null };
+  try {
+    const studio = Object.assign(Object.create(MotionStudio.prototype), { selectedKfIndex: 0, callbacks: {},
+      apparatusSignature: "", surfacePinsSignature: "", apparatusCardRefs: [], surfacePinRowRefs: [],
+      apparatusListHostEl: element("div"), surfacePinsListHostEl: element("div") });
+    const surface_pins = [{ effector: "hand_L", surface: part.id, contact: "palm" }];
+    for (const [shown, name] of [[part, "Folded towel"], [plain, "Yoga Block"], [part, "Folded towel"], [{ ...plain, kind: "box" }, "Box"]]) {
+      studio.activeDraft = { ...raise, apparatus: [shown], surface_pins };
+      studio.syncApparatusSection();
+      studio.syncSurfacePinsSection();
+      assert.equal(chosen(studio.apparatusListHostEl)[0], name);
+      assert.equal(chosen(studio.surfacePinsListHostEl)[0], `head_towel (${name})`);
+    }
+  } finally {
+    delete globalThis.document;
+  }
 });
