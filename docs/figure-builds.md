@@ -79,13 +79,16 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 
 `node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body. It fails if a resting hand is carried more than 30 mm or its change moves faster than 60 mm/s, since it would then slide over the skin. It also fails if more than 25 mm is pressed flat, since nothing deeper has been reviewed by eye, or if the rendered depth below the floor differs from the measured one by more than 1 mm. Hand depth is read within 30 mm of the surface. A hand that Original already holds about that deep, as in some hands-on-hips poses, cannot be compared, so the check fails that movement too.
 
-The [coverage list](figure-builds/coverage.md) gives the result for every build on each of the 48 reviewed movements, offered or not, with the difference from Original in mm and the reason where a build is not offered. All 141 offered combinations pass. Of the 99 that are not offered, 25 fail. The other 74 are **Fuller waist** and **Fuller legs**: one is withheld by rule and the rest have not been reviewed by eye. Write the list again after changing a build, a listed movement or the viewer's contact handling:
+The [coverage list](figure-builds/coverage.md) gives the result for every build on each of the 48 reviewed movements, offered or not, with the difference from Original in mm and the reason where a build is not offered. All 141 offered combinations pass. Of the 99 that are not offered, 25 fail. The other 74 are **Fuller waist** and **Fuller legs**: one is withheld by rule and the rest have not been reviewed by eye.
+
+Before a release, or after changing a reviewed clip or a build, check the list with `--coverage --check` and regenerate it with `--coverage` if it is out of date:
 
 ```sh
+node scripts/check_figure_builds.mjs --coverage --check
 node scripts/check_figure_builds.mjs --coverage
 ```
 
-It needs current exports and the viewer library (`make build viewer-lib`) and takes about five minutes. Add `--check` to compare without writing. `scripts/audit/figure-build-coverage.test.mjs` runs that comparison and fails when the list is out of date. It allows 0.3 mm for small differences between exports.
+Each needs current exports and the viewer library (`make build viewer-lib`) and takes about five minutes. The comparison allows 0.3 mm for small differences between exports.
 
 "Nearest hand" compares the smallest distance over the rep from a hand to the changed surface elsewhere on the body. Hands that rest on the body are listed under **Hand depth**. No other hand entered the body. "Pressed flat" is the most added surface the floor holds up at any instant. "Lifted off floor" is the largest gap where Original rests and a slimmer build does not. The check reports it without a limit.
 
