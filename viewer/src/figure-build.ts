@@ -56,7 +56,7 @@ export function buildsFor(id?: string): readonly FigureBuild[] {
   if (!list) {
     const builds = ["original", ...whole[id] ?? []] as FigureBuild[];
     if (supported.has(id)) builds.push("waist");
-    // The loop band is fitted to the original thighs.
+    // Held back with the loop band until reviewed by eye.
     if (supported.has(id) && id !== "kettlebell-goblet-squat") builds.push("legs");
     lists.set(id, list = Object.freeze(builds));
   }

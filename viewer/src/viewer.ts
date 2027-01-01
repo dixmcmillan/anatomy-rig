@@ -16,6 +16,7 @@ import { GazeOverlay } from "./gaze.js";
 import { Examiner, examinerAt } from "./examiner.js";
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
 import { createLandmine } from "./landmine.js";
+import { BAND_ARC_POINTS, BAND_ROWS, thighBand } from "./thigh-band.js";
 import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, platformLift, updateFoamRoller, updateToePressArrow, updateTrainingProp } from "./training-props.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -124,8 +125,6 @@ const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const TRX_ANCHOR_L = new THREE.Vector3(0.16, 2.40, 1.35);
 const TRX_ANCHOR_R = new THREE.Vector3(-0.16, 2.40, 1.35);
 const WORLD_DOWN = new THREE.Vector3(0, -1, 0);
-const BAND_RADIAL_SEGS = 18;
-const BAND_VERT_COUNT = BAND_RADIAL_SEGS * 4;
 const MAX_FRAMING_INTERVALS = 64;
 const DEFAULT_MIN_DISTANCE = 0.65;
 
@@ -186,6 +185,7 @@ interface AccessoryBinding {
   capL?: THREE.Mesh;
   capR?: THREE.Mesh;
   bandMesh?: THREE.Mesh;
+  bandFit?: { body?: THREE.SkinnedMesh; fit: ReturnType<typeof thighBand> };
 }
 
 function tractionDetail(motion: MotionEntry): { bones: RegExp; pos: [number, number, number]; includeProps: boolean } | undefined {
@@ -1786,16 +1786,14 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
 
   private createThighBandBinding(spec: AccessorySpec): AccessoryBinding {
     const geo = new THREE.BufferGeometry();
-    const positions = new Float32Array(BAND_VERT_COUNT * 3);
+    const positions = new Float32Array(BAND_ARC_POINTS * 2 * BAND_ROWS * 3);
     const indices: number[] = [];
-    const ringCount = BAND_RADIAL_SEGS * 2;
+    const ringCount = BAND_ARC_POINTS * 2;
     for (let i = 0; i < ringCount; i++) {
-      const iNext = (i + 1) % ringCount;
-      const a0 = i * 2;
-      const a1 = i * 2 + 1;
-      const b0 = iNext * 2;
-      const b1 = iNext * 2 + 1;
-      indices.push(a0, a1, b0, b0, a1, b1);
+      const a = i * BAND_ROWS, b = ((i + 1) % ringCount) * BAND_ROWS;
+      for (let row = 0; row < BAND_ROWS - 1; row++) {
+        indices.push(a + row, a + row + 1, b + row, b + row, a + row + 1, b + row + 1);
+      }
     }
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geo.setIndex(indices);
@@ -1932,7 +1930,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     return { palmCenter, fingerDir: fingerOrtho, radialDir, palmNormal, armDir };
   }
 
-  private updateThighBandGeometry(bandMesh: THREE.Mesh): void {
+  private updateThighBandGeometry(binding: AccessoryBinding, bandMesh: THREE.Mesh): void {
     if (!this.thighBoneL || !this.thighBoneR || !this.shinBoneL || !this.shinBoneR) return;
     const thL = new THREE.Vector3();
     const thR = new THREE.Vector3();
@@ -1943,53 +1941,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.shinBoneL.getWorldPosition(shL);
     this.shinBoneR.getWorldPosition(shR);
 
-    const pL = thL.clone().lerp(shL, 0.70);
-    const pR = thR.clone().lerp(shR, 0.70);
-    const latVec = pL.clone().sub(pR);
-    const dist = latVec.length();
-    if (dist < 1e-4) return;
-    const dHalf = 0.5 * dist;
-    const latDir = latVec.multiplyScalar(1 / dist);
-    const center = pL.clone().add(pR).multiplyScalar(0.5);
-
-    const femL = thL.clone().sub(shL).normalize();
-    const femR = thR.clone().sub(shR).normalize();
-    const avgAxis = femL.add(femR).normalize();
-    const fwdDir = new THREE.Vector3().crossVectors(latDir, avgAxis);
-    if (fwdDir.lengthSq() < 1e-6) fwdDir.set(0, 0, 1);
-    else fwdDir.normalize();
-    const bandUp = new THREE.Vector3().crossVectors(fwdDir, latDir).normalize();
-
-    const rx = 0.076;
-    const rz = 0.082;
-    const halfW = 0.028;
-    const posAttr = bandMesh.geometry.getAttribute("position") as THREE.BufferAttribute;
-    const arr = posAttr.array as Float32Array;
-    const p = new THREE.Vector3();
-
-    let vIdx = 0;
-    const emitVert = (u: number, v: number) => {
-      for (const s of [1, -1]) {
-        p.copy(center)
-          .addScaledVector(latDir, u)
-          .addScaledVector(fwdDir, v)
-          .addScaledVector(bandUp, s * halfW);
-        arr[vIdx++] = p.x;
-        arr[vIdx++] = p.y;
-        arr[vIdx++] = p.z;
-      }
-    };
-
-    for (let i = 0; i < BAND_RADIAL_SEGS; i++) {
-      const phi = -0.5 * Math.PI + (Math.PI * i) / (BAND_RADIAL_SEGS - 1);
-      emitVert(dHalf + rx * Math.cos(phi), rz * Math.sin(phi));
-    }
-    for (let i = 0; i < BAND_RADIAL_SEGS; i++) {
-      const phi = 0.5 * Math.PI + (Math.PI * i) / (BAND_RADIAL_SEGS - 1);
-      emitVert(-dHalf + rx * Math.cos(phi), rz * Math.sin(phi));
-    }
-
-    posAttr.needsUpdate = true;
+    const body = this.currentRoot?.getObjectByName("AnatomyFigure") as THREE.SkinnedMesh | undefined;
+    if (!binding.bandFit || binding.bandFit.body !== body) binding.bandFit = { body, fit: thighBand(body) };
+    binding.bandFit.fit(bandMesh.geometry.getAttribute("position") as THREE.BufferAttribute, thL, shL, thR, shR);
     bandMesh.geometry.computeVertexNormals();
   }
 
@@ -2108,7 +2062,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           });
         }
       } else if (spec.kind === "thigh_band" && b.bandMesh) {
-        this.updateThighBandGeometry(b.bandMesh);
+        this.updateThighBandGeometry(b, b.bandMesh);
       } else if (objs[0] instanceof Sled && this.pelvisBone) {
         objs[0].place(this.pelvisBone.getWorldPosition(new THREE.Vector3()), this.sledTrack, this.getCurrentPlaybackTime());
       } else if (objs[0] instanceof Cane && spec.tip_track) {
@@ -3185,6 +3139,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       if (this.changeBuild !== change) return;
       if (applied) {
         this.framingPoints = null;
+        this.updateAccessories();
         this.refreshMotionGuides();
       } else if (this.figureBuild === build) {
         this.figureBuild = previous;

@@ -29,11 +29,11 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `hip-led-squat` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.1 | 0.0 | 0.0 |  |
 | `hip-led-squat` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.3 | 0.0 | 0.0 |  |
 | `hip-led-squat` | Fuller legs | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -3.0 | 0.0 | 0.0 |  |
-| `kettlebell-goblet-squat` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -8.1 | 0.0 | 0.0 |  |
-| `kettlebell-goblet-squat` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 10.5 | 0.0 | 0.0 |  |
-| `kettlebell-goblet-squat` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 3.7 | 0.0 | 0.0 |  |
+| `kettlebell-goblet-squat` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.8 | 1.2 (shin_R at 2.89 s) | -8.1 | 0.0 | 0.0 |  |
+| `kettlebell-goblet-squat` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 1.2 (thigh_twist_R at 1.44 s) | 2.9 (shin_R at 2.89 s) | 10.5 | 0.0 | 0.0 |  |
+| `kettlebell-goblet-squat` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 1.4 (thigh_twist_L at 2.36 s) | 4.5 (shin_L at 1.58 s) | 3.7 | 0.0 | 0.0 |  |
 | `kettlebell-goblet-squat` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.8 | 0.0 | 0.0 |  |
-| `kettlebell-goblet-squat` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.3 | 0.0 | 0.0 | Within the limits. Withheld because the thigh band is fitted to Original |
+| `kettlebell-goblet-squat` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.7 | 4.5 (shin_R at 1.58 s) | -1.3 | 0.0 | 0.0 | Within the limits. Withheld by a rule that predates the fitted band, not reviewed by eye |
 | `overhead-press` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -5.8 | 0.0 | 0.0 |  |
 | `overhead-press` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 17.2 | 0.0 | 0.0 |  |
 | `overhead-press` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 9.6 | 0.0 | 0.0 |  |

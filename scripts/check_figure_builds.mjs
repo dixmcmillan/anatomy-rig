@@ -41,7 +41,7 @@ const HAND_REACH_M = 0.03;
 // Reviewed movements that offer no other build. Coverage lists why.
 const NOT_OFFERED = ["seated-shin-grab-stretch", "side-lying-hip-ir-isometric", "wall-reach-hip-hinge", "hip-thrust"];
 // A build withheld by a rule in viewer/src/figure-build.ts, not by this check.
-const WITHHELD = { "kettlebell-goblet-squat legs": "Within the limits. Withheld because the thigh band is fitted to Original" };
+const WITHHELD = { "kettlebell-goblet-squat legs": "Within the limits. Withheld by a rule that predates the fitted band, not reviewed by eye" };
 const COVERAGE = path.join(ROOT, "docs", "figure-builds", "coverage.md");
 
 const args = process.argv.slice(2);
@@ -150,16 +150,16 @@ async function measure({ id, builds, samples, reach }) {
   // Compare the nearest points of each region to the same equipment mesh.
   // The point of contact can move to a neighbouring vertex on the build.
   const parts = Object.entries(Object.groupBy(lead.keys(), i => region[i]));
-  function equipmentGaps(mesh, poses, row, at) {
+  // `fitted` holds equipment that changes with the build, as Original wears it.
+  function equipmentGaps(mesh, poses, row, at, fitted) {
     const near = 0.005;
-    const box = new THREE.Box3().setFromObject(mesh);
-    let triangles;
-    function closest(vertices, out, best) {
+    const shape = { box: new THREE.Box3().setFromObject(mesh) };
+    function closest(vertices, out, best, shape) {
       for (const i of vertices) {
         p.fromArray(out, i * 3);
-        if (box.distanceToPoint(p) >= best) continue;
-        triangles ??= worldTriangles(mesh);
-        for (const { triangle, box } of triangles) {
+        if (shape.box.distanceToPoint(p) >= best) continue;
+        shape.triangles ??= worldTriangles(mesh);
+        for (const { triangle, box } of shape.triangles) {
           if (box.distanceToPoint(p) < best) best = Math.min(best, triangle.closestPointToPoint(p, q).distanceTo(p));
         }
       }
@@ -167,10 +167,10 @@ async function measure({ id, builds, samples, reach }) {
     }
     for (const [part, vertices] of parts) {
       // A region the build leaves alone, such as a hand on a grip, has no gap.
-      if (vertices.every(i => [0, 1, 2].every(k => poses[0][i * 3 + k] === poses[1][i * 3 + k]))) continue;
-      const original = closest(vertices, poses[0], near);
+      if (!fitted && vertices.every(i => [0, 1, 2].every(k => poses[0][i * 3 + k] === poses[1][i * 3 + k]))) continue;
+      const original = closest(vertices, poses[0], near, fitted ?? shape);
       if (original >= near) continue;
-      const gap = closest(vertices, poses[1], Infinity) - original;
+      const gap = closest(vertices, poses[1], Infinity, shape) - original;
       if (gap > row.equipmentGap) {
         row.equipmentGap = gap;
         row.equipmentGapAt = at(part);
@@ -248,10 +248,38 @@ async function measure({ id, builds, samples, reach }) {
     return time;
   }
 
+  // The thigh band refits to the build's skin. Keep the shape Original wears, and
+  // look for skin outside the band along a line from the thigh bone.
+  const bands = viewer.accessoryBindings.map(binding => binding.bandMesh).filter(Boolean);
+  const fitted = [];
+  const wear = mesh => {
+    mesh.updateWorldMatrix(true, false);
+    mesh.geometry.computeBoundingBox();
+    return { box: new THREE.Box3().setFromObject(mesh), triangles: worldTriangles(mesh) };
+  };
+  const femurs = Object.fromEntries(["_L", "_R"].map(side => [side, ["thigh", "shin"].map(name => viewer.currentRoot.getObjectByName(name + side))]));
+  function throughBand(surface, out, row, at) {
+    const lines = {};
+    for (const [side, ends] of Object.entries(femurs)) lines[side] = new THREE.Line3(...ends.map(bone => bone.getWorldPosition(new THREE.Vector3())));
+    for (const i of surface) {
+      if (!/^(thigh|patella)_/.test(lead[i])) continue;
+      p.fromArray(out, i * 3);
+      lines[lead[i].slice(-2)].closestPointToPoint(p, true, q);
+      const length = q.distanceTo(p);
+      ray.set(q, toward.subVectors(p, q).normalize());
+      ray.far = length;
+      const [hit] = ray.intersectObjects(bands, false);
+      if (hit && length - hit.distance > row.equipment) {
+        row.equipment = length - hit.distance;
+        row.equipmentAt = at(lead[i]);
+      }
+    }
+  }
+
   const base = Float32Array.from(position.array);
   const wrists = () => ["hand_L", "hand_R"].map(name => viewer.currentRoot.getObjectByName(name).getWorldPosition(new THREE.Vector3()));
   const neutral = [], held = [];
-  for (let k = 0; k <= samples; k++) { seek(k); neutral.push(pose()); held.push(wrists()); }
+  for (let k = 0; k <= samples; k++) { seek(k); neutral.push(pose()); held.push(wrists()); fitted.push(bands.map(wear)); }
   const rows = [];
   for (const name of builds) {
     await select(name);
@@ -304,10 +332,16 @@ async function measure({ id, builds, samples, reach }) {
           if (!object.isMesh) return;
           // A band or strap is one sheet. Count a crossing from either side.
           for (const material of [object.material].flat()) material.side = THREE.DoubleSide;
-          props.push(object);
-          equipmentGaps(object, poses, row, at);
+          const band = bands.indexOf(object);
+          if (band < 0) props.push(object);
+          else {
+            object.geometry.computeBoundingBox();
+            object.geometry.computeBoundingSphere();
+          }
+          equipmentGaps(object, poses, row, at, fitted[k][band]);
         });
       }
+      if (bands.length) throughBand(surface, poses[1], row, at);
       for (const i of props.length ? surface : []) {
         p.fromArray(poses[0], i * 3);
         const length = toward.fromArray(poses[1], i * 3).sub(p).length();

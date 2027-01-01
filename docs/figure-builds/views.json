@@ -15,22 +15,6 @@
     {"task": "Prone press-up, thighs", "clip": "prone-press-up", "times": [0, 1.97, 5.2], "view": [1.6, 0.2, -0.3, 0, 0.1, -0.3]}
   ],
   "marks": [
-    ["fuller", "Squat with thigh band", "start", "band 18 mm off thigh"],
-    ["fuller", "Squat with thigh band", "end", "band 18 mm off thigh"],
-    ["fuller", "Squat, band and grip", "start", "band 18 mm off thigh"],
-    ["fuller", "Squat, band and grip", "end", "band 18 mm off thigh"],
-    ["female", "Squat with thigh band", "start", "band 23 mm off thigh"],
-    ["female", "Squat with thigh band", "end", "band 23 mm off thigh"],
-    ["female", "Squat, band and grip", "start", "band 23 mm off thigh"],
-    ["female", "Squat, band and grip", "end", "band 23 mm off thigh"],
-    ["soft_torso", "Squat with thigh band", "start", "band 28 mm off thigh"],
-    ["soft_torso", "Squat with thigh band", "end", "band 28 mm off thigh"],
-    ["soft_torso", "Squat, band and grip", "start", "band 28 mm off thigh"],
-    ["soft_torso", "Squat, band and grip", "end", "band 28 mm off thigh"],
-    ["waist", "Squat with thigh band", "start", "band 28 mm off thigh"],
-    ["waist", "Squat with thigh band", "end", "band 28 mm off thigh"],
-    ["waist", "Squat, band and grip", "start", "band 28 mm off thigh"],
-    ["waist", "Squat, band and grip", "end", "band 28 mm off thigh"],
     ["female", "Prone press-up, thighs", "middle", "thighs 18 mm up"]
   ]
 }
