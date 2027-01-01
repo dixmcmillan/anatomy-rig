@@ -203,7 +203,7 @@
       "t": 3.8,
       "label": "Hinge",
       "cue": "Fold at your left hip.",
-      "easing": "ease_out",
+      "easing": "smooth",
       "self_pins": [
         {
           "effector": "hand_L",

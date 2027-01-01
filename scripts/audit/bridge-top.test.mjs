@@ -153,3 +153,18 @@ for (const id of ["banded-glute-bridge", "balance-platform-band-bridge", "hip-fl
     }
   });
 }
+
+// The trunk pitched a degree too flat through the roll, which put the hips 9 mm under.
+test("hip-flexion-twist-bridge keeps the hips out of the floor", async () => {
+  const entry = entries.find(m => m.id === "hip-flexion-twist-bridge");
+  const { mesh, scene, mixer, action } = await loadClip(entry);
+  const skin = skinReader(mesh), hips = skin.vertices.filter(v => /^(pelvis|thigh)/.test(v.bone));
+  for (const [t] of timeline(entry)) {
+    action.time = t;
+    mixer.update(0);
+    scene.updateMatrixWorld(true);
+    skin.read();
+    const low = Math.min(...hips.map(v => v.p.y)) * 1000;
+    assert.ok(low > -1, `hips ${mm(low)} from the floor at ${t.toFixed(3)} s`);
+  }
+});
