@@ -41,7 +41,7 @@ The angled view hides more than before because the plate and the full roller sit
 
 ![Five barbell exercises in the rack at both ends of the rep, from the front and from an angle](rack-safeties.jpg)
 
-Each clip has four uprights, two safeties and two hooks, drawn as one rack with one show and hide control. Nothing on the rack moves, and the bar still follows the hands. The uprights are shorter for the bench presses so the figure stays large on screen. They stand close enough to the bar that the default angled view does not hide the hips or chest.
+Each clip has four uprights, two safeties and two hooks, drawn as one rack with one show and hide control. Nothing on the rack moves, and the bar still follows the hands. The uprights are shorter for the bench presses so the figure stays large on screen. They stand close enough to the bar that in the default angled view the near one crosses only the edge of the body.
 
 Closest approach over every frame, half frame and key, in millimetres:
 
