@@ -6,6 +6,8 @@ This is a geometry study for [#272](https://github.com/dixmcmillan/anatomy-rig/i
 
 ## Which apparatus next?
 
+**Superseded** by the [later ranking](apparatus-options.md#which-apparatus-next), which settles the two earlier orders.
+
 The rack ranks first because an existing setup requires it. Optional supports such as the folded towel in [Bird Dog](../../motions/bird-dog.json) and the pillow in [Side-Lying Clamshell](../../motions/side-lying-clamshell.json) carry less weight. These examples come from reading individual cues. The catalog counts cover structured fields.
 
 Next, prioritize exercises that need capabilities the current parts lack. Both the bench and cable proposals enable two examples below. A locked bench is easier to check than a moving stack, so it comes first. The wedge and bolster examples can start with shapes already available. The counts below include each of the 635 [motion files](../../motions) once per matching field. They overlap and include movements that need no change.

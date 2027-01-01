@@ -34,6 +34,8 @@ To repeat the contact and guide checks with compiled assets, run `node --test --
 
 ## What to build next
 
+**Superseded** by the [later ranking](apparatus-options.md#which-apparatus-next), which settles the two earlier orders.
+
 Ranked by the exercises that gain a distinct setup or movement, with preference for parts that can be reused. Counts are from the 638 source motions on `fa8eaba`. They describe the starting inventory.
 
 1. **Adjustable bench.** The [20° barbell press trial](incline-bench.md) covers one locked setting. Next test a second angle, then chest-supported rows and seated presses. A backrest pivots about the seat hinge during setup and locks for the rep. The feet of the frame and seat stay fixed while the hands move the bar. Of 121 clips using a bench, many just need a seat. Keep those flat. Defer a shared hinge until the seat seam, shoulder support and bar clearance work at two angles.
