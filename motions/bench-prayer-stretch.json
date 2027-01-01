@@ -19,13 +19,13 @@
       "effector": "elbow_L",
       "surface": "bench",
       "contact": "elbow",
-      "offset_m": [0.214, 0, 0.026]
+      "offset_m": [0.224, -0.05, 0.0277]
     },
     {
       "effector": "elbow_R",
       "surface": "bench",
       "contact": "elbow",
-      "offset_m": [-0.214, 0, 0.026]
+      "offset_m": [-0.224, -0.05, 0.0277]
     }
   ],
   "category": "mobility",
@@ -53,25 +53,479 @@
       "label": "Sink",
       "cue": "Sit back and lower your chest.",
       "easing": "smooth",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0136]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0136]
+        }
+      ],
       "dofs": {
-        "pelvis_anterior_tilt": 71,
-        "lumbar_flexion": 4,
-        "thoracic_flexion": 4,
-        "neck_flexion": -24,
-        "hip_flexion_L": 93,
-        "hip_flexion_R": 93,
+        "pelvis_anterior_tilt": 76.6,
+        "lumbar_flexion": 3.4,
+        "thoracic_flexion": -3.4,
+        "neck_flexion": -29.2,
+        "hip_flexion_L": 96.5,
+        "hip_flexion_R": 96.5,
         "knee_flexion_L": 113,
         "knee_flexion_R": 113,
         "ankle_dorsiflexion_L": -35,
         "ankle_dorsiflexion_R": -35,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "shoulder_flexion_L": 145,
-        "shoulder_flexion_R": 145,
-        "shoulder_abduction_L": 5,
-        "shoulder_abduction_R": 5,
-        "elbow_flexion_L": 95,
-        "elbow_flexion_R": 95
+        "shoulder_flexion_L": 153.3,
+        "shoulder_flexion_R": 153.3,
+        "shoulder_abduction_L": 5.6,
+        "shoulder_abduction_R": 5.6,
+        "elbow_flexion_L": 91,
+        "elbow_flexion_R": 91
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 0.2,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0137]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0137]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 76.9,
+        "lumbar_flexion": 3.2,
+        "thoracic_flexion": -3.5,
+        "neck_flexion": -29.3,
+        "hip_flexion_L": 97.1,
+        "hip_flexion_R": 97.1,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 153.7,
+        "shoulder_flexion_R": 153.7,
+        "shoulder_abduction_L": 5.6,
+        "shoulder_abduction_R": 5.6,
+        "elbow_flexion_L": 91.9,
+        "elbow_flexion_R": 91.9
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 0.4333,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0143]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0143]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 78.1,
+        "lumbar_flexion": 2.8,
+        "thoracic_flexion": -3.8,
+        "neck_flexion": -29.5,
+        "hip_flexion_L": 100,
+        "hip_flexion_R": 100,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 155.9,
+        "shoulder_flexion_R": 155.9,
+        "shoulder_abduction_L": 5.5,
+        "shoulder_abduction_R": 5.5,
+        "elbow_flexion_L": 94.4,
+        "elbow_flexion_R": 94.4
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 0.6333,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0142]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0142]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 79.5,
+        "lumbar_flexion": 2.5,
+        "thoracic_flexion": -3.8,
+        "neck_flexion": -29.4,
+        "hip_flexion_L": 103.5,
+        "hip_flexion_R": 103.5,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 158.3,
+        "shoulder_flexion_R": 158.3,
+        "shoulder_abduction_L": 5.4,
+        "shoulder_abduction_R": 5.4,
+        "elbow_flexion_L": 97.8,
+        "elbow_flexion_R": 97.8
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 0.8667,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.014]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.014]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 81.6,
+        "lumbar_flexion": 2.4,
+        "thoracic_flexion": -4.2,
+        "neck_flexion": -29.9,
+        "hip_flexion_L": 108.4,
+        "hip_flexion_R": 108.4,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 161.5,
+        "shoulder_flexion_R": 161.5,
+        "shoulder_abduction_L": 5.3,
+        "shoulder_abduction_R": 5.3,
+        "elbow_flexion_L": 102.2,
+        "elbow_flexion_R": 102.2
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.0667,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0117]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0117]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 83.6,
+        "lumbar_flexion": 2.7,
+        "thoracic_flexion": -4.7,
+        "neck_flexion": -30.6,
+        "hip_flexion_L": 112.6,
+        "hip_flexion_R": 112.6,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 163.9,
+        "shoulder_flexion_R": 163.9,
+        "shoulder_abduction_L": 5.2,
+        "shoulder_abduction_R": 5.2,
+        "elbow_flexion_L": 106,
+        "elbow_flexion_R": 106
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.2333,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0049]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0049]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 85.2,
+        "lumbar_flexion": 3.2,
+        "thoracic_flexion": -5.3,
+        "neck_flexion": -31.6,
+        "hip_flexion_L": 115.7,
+        "hip_flexion_R": 115.7,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 165.3,
+        "shoulder_flexion_R": 165.3,
+        "shoulder_abduction_L": 5.2,
+        "shoulder_abduction_R": 5.2,
+        "elbow_flexion_L": 108.6,
+        "elbow_flexion_R": 108.6
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.3333,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, 0.0001]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, 0.0001]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 86.1,
+        "lumbar_flexion": 3.7,
+        "thoracic_flexion": -5.8,
+        "neck_flexion": -32.5,
+        "hip_flexion_L": 117.2,
+        "hip_flexion_R": 117.2,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 165.6,
+        "shoulder_flexion_R": 165.6,
+        "shoulder_abduction_L": 5.2,
+        "shoulder_abduction_R": 5.2,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 110
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.4333,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, 0.0056]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, 0.0056]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 87.4,
+        "lumbar_flexion": 3.8,
+        "thoracic_flexion": -6.8,
+        "neck_flexion": -33.5,
+        "hip_flexion_L": 118.8,
+        "hip_flexion_R": 118.8,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 166.1,
+        "shoulder_flexion_R": 166.1,
+        "shoulder_abduction_L": 5.2,
+        "shoulder_abduction_R": 5.2,
+        "elbow_flexion_L": 111.1,
+        "elbow_flexion_R": 111.1
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.5333,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, 0.015]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, 0.015]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 89.4,
+        "lumbar_flexion": 2.9,
+        "thoracic_flexion": -8.5,
+        "neck_flexion": -34.1,
+        "hip_flexion_L": 120.9,
+        "hip_flexion_R": 120.9,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 166.8,
+        "shoulder_flexion_R": 166.8,
+        "shoulder_abduction_L": 5.1,
+        "shoulder_abduction_R": 5.1,
+        "elbow_flexion_L": 111.8,
+        "elbow_flexion_R": 111.8
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Sink",
+      "cue": "Sit back and lower your chest.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, 0.0237]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, 0.0237]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 90.2,
+        "lumbar_flexion": 3,
+        "thoracic_flexion": -9.5,
+        "neck_flexion": -34.5,
+        "hip_flexion_L": 121.7,
+        "hip_flexion_R": 121.7,
+        "knee_flexion_L": 113,
+        "knee_flexion_R": 113,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 167,
+        "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": 5.1,
+        "shoulder_abduction_R": 5.1,
+        "elbow_flexion_L": 112,
+        "elbow_flexion_R": 112
       },
       "active_muscles": {
         "primary": ["latissimus_L", "latissimus_R"],
@@ -82,24 +536,24 @@
       "t": 1.7,
       "label": "Straighten",
       "cue": "Straighten your elbows and reach forward.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "lumbar_flexion": 4,
-        "thoracic_flexion": -11,
-        "neck_flexion": -37,
-        "hip_flexion_L": 122,
-        "hip_flexion_R": 122,
+        "pelvis_anterior_tilt": 90.4,
+        "lumbar_flexion": 3.4,
+        "thoracic_flexion": -9.9,
+        "neck_flexion": -35.1,
+        "hip_flexion_L": 121.8,
+        "hip_flexion_R": 121.8,
         "knee_flexion_L": 126,
         "knee_flexion_R": 126,
         "ankle_dorsiflexion_L": -35,
         "ankle_dorsiflexion_R": -35,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "shoulder_flexion_L": 172,
-        "shoulder_flexion_R": 172,
-        "shoulder_abduction_L": 5,
-        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 167.1,
+        "shoulder_flexion_R": 167.1,
+        "shoulder_abduction_L": 5.1,
+        "shoulder_abduction_R": 5.1,
         "elbow_flexion_L": 112,
         "elbow_flexion_R": 112
       },
@@ -114,22 +568,22 @@
       "cue": "Bend your elbows again.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "lumbar_flexion": 4,
-        "thoracic_flexion": -11,
-        "neck_flexion": -37,
-        "hip_flexion_L": 122,
-        "hip_flexion_R": 122,
+        "pelvis_anterior_tilt": 90.4,
+        "lumbar_flexion": 3.4,
+        "thoracic_flexion": -9.9,
+        "neck_flexion": -35.1,
+        "hip_flexion_L": 121.8,
+        "hip_flexion_R": 121.8,
         "knee_flexion_L": 126,
         "knee_flexion_R": 126,
         "ankle_dorsiflexion_L": -35,
         "ankle_dorsiflexion_R": -35,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "shoulder_flexion_L": 172,
-        "shoulder_flexion_R": 172,
-        "shoulder_abduction_L": 5,
-        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 167.1,
+        "shoulder_flexion_R": 167.1,
+        "shoulder_abduction_L": 5.1,
+        "shoulder_abduction_R": 5.1,
         "elbow_flexion_L": 24,
         "elbow_flexion_R": 24
       },
@@ -144,24 +598,464 @@
       "cue": "Lift your chest and come forward.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "lumbar_flexion": 4,
-        "thoracic_flexion": -11,
-        "neck_flexion": -37,
-        "hip_flexion_L": 122,
-        "hip_flexion_R": 122,
+        "pelvis_anterior_tilt": 90.4,
+        "lumbar_flexion": 3.4,
+        "thoracic_flexion": -9.9,
+        "neck_flexion": -35.1,
+        "hip_flexion_L": 121.8,
+        "hip_flexion_R": 121.8,
         "knee_flexion_L": 126,
         "knee_flexion_R": 126,
         "ankle_dorsiflexion_L": -35,
         "ankle_dorsiflexion_R": -35,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "shoulder_flexion_L": 172,
-        "shoulder_flexion_R": 172,
-        "shoulder_abduction_L": 5,
-        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 167.1,
+        "shoulder_flexion_R": 167.1,
+        "shoulder_abduction_L": 5.1,
+        "shoulder_abduction_R": 5.1,
         "elbow_flexion_L": 112,
         "elbow_flexion_R": 112
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, 0.0237]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, 0.0237]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 90.2,
+        "lumbar_flexion": 3,
+        "thoracic_flexion": -9.5,
+        "neck_flexion": -34.5,
+        "hip_flexion_L": 121.7,
+        "hip_flexion_R": 121.7,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 167,
+        "shoulder_flexion_R": 167,
+        "shoulder_abduction_L": 5.1,
+        "shoulder_abduction_R": 5.1,
+        "elbow_flexion_L": 112,
+        "elbow_flexion_R": 112
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 4.7667,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, 0.015]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, 0.015]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 89.4,
+        "lumbar_flexion": 2.9,
+        "thoracic_flexion": -8.5,
+        "neck_flexion": -34.1,
+        "hip_flexion_L": 120.9,
+        "hip_flexion_R": 120.9,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 166.8,
+        "shoulder_flexion_R": 166.8,
+        "shoulder_abduction_L": 5.1,
+        "shoulder_abduction_R": 5.1,
+        "elbow_flexion_L": 111.8,
+        "elbow_flexion_R": 111.8
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 4.8667,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, 0.0056]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, 0.0056]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 87.4,
+        "lumbar_flexion": 3.8,
+        "thoracic_flexion": -6.8,
+        "neck_flexion": -33.5,
+        "hip_flexion_L": 118.8,
+        "hip_flexion_R": 118.8,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 166.1,
+        "shoulder_flexion_R": 166.1,
+        "shoulder_abduction_L": 5.2,
+        "shoulder_abduction_R": 5.2,
+        "elbow_flexion_L": 111.1,
+        "elbow_flexion_R": 111.1
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 4.9667,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, 0.0001]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, 0.0001]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 86.1,
+        "lumbar_flexion": 3.7,
+        "thoracic_flexion": -5.8,
+        "neck_flexion": -32.5,
+        "hip_flexion_L": 117.2,
+        "hip_flexion_R": 117.2,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 165.6,
+        "shoulder_flexion_R": 165.6,
+        "shoulder_abduction_L": 5.2,
+        "shoulder_abduction_R": 5.2,
+        "elbow_flexion_L": 110,
+        "elbow_flexion_R": 110
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 5.0667,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0049]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0049]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 85.2,
+        "lumbar_flexion": 3.2,
+        "thoracic_flexion": -5.3,
+        "neck_flexion": -31.6,
+        "hip_flexion_L": 115.7,
+        "hip_flexion_R": 115.7,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 165.3,
+        "shoulder_flexion_R": 165.3,
+        "shoulder_abduction_L": 5.2,
+        "shoulder_abduction_R": 5.2,
+        "elbow_flexion_L": 108.6,
+        "elbow_flexion_R": 108.6
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 5.2333,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0117]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0117]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 83.6,
+        "lumbar_flexion": 2.7,
+        "thoracic_flexion": -4.7,
+        "neck_flexion": -30.6,
+        "hip_flexion_L": 112.6,
+        "hip_flexion_R": 112.6,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 163.9,
+        "shoulder_flexion_R": 163.9,
+        "shoulder_abduction_L": 5.2,
+        "shoulder_abduction_R": 5.2,
+        "elbow_flexion_L": 106,
+        "elbow_flexion_R": 106
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 5.4333,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.014]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.014]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 81.6,
+        "lumbar_flexion": 2.4,
+        "thoracic_flexion": -4.2,
+        "neck_flexion": -29.9,
+        "hip_flexion_L": 108.4,
+        "hip_flexion_R": 108.4,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 161.5,
+        "shoulder_flexion_R": 161.5,
+        "shoulder_abduction_L": 5.3,
+        "shoulder_abduction_R": 5.3,
+        "elbow_flexion_L": 102.2,
+        "elbow_flexion_R": 102.2
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 5.6667,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0142]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0142]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 79.5,
+        "lumbar_flexion": 2.5,
+        "thoracic_flexion": -3.8,
+        "neck_flexion": -29.4,
+        "hip_flexion_L": 103.5,
+        "hip_flexion_R": 103.5,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 158.3,
+        "shoulder_flexion_R": 158.3,
+        "shoulder_abduction_L": 5.4,
+        "shoulder_abduction_R": 5.4,
+        "elbow_flexion_L": 97.8,
+        "elbow_flexion_R": 97.8
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 5.8667,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0143]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0143]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 78.1,
+        "lumbar_flexion": 2.8,
+        "thoracic_flexion": -3.8,
+        "neck_flexion": -29.5,
+        "hip_flexion_L": 100,
+        "hip_flexion_R": 100,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 155.9,
+        "shoulder_flexion_R": 155.9,
+        "shoulder_abduction_L": 5.5,
+        "shoulder_abduction_R": 5.5,
+        "elbow_flexion_L": 94.4,
+        "elbow_flexion_R": 94.4
+      },
+      "active_muscles": {
+        "primary": ["latissimus_L", "latissimus_R"],
+        "secondary": ["triceps_L", "triceps_R", "erector_spinae"]
+      }
+    },
+    {
+      "t": 6.1,
+      "label": "Rise",
+      "cue": "Lift your chest and come forward.",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0137]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0137]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 76.9,
+        "lumbar_flexion": 3.2,
+        "thoracic_flexion": -3.5,
+        "neck_flexion": -29.3,
+        "hip_flexion_L": 97.1,
+        "hip_flexion_R": 97.1,
+        "knee_flexion_L": 126,
+        "knee_flexion_R": 126,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_dorsiflexion_R": -35,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_flexion_L": 153.7,
+        "shoulder_flexion_R": 153.7,
+        "shoulder_abduction_L": 5.6,
+        "shoulder_abduction_R": 5.6,
+        "elbow_flexion_L": 91.9,
+        "elbow_flexion_R": 91.9
       },
       "active_muscles": {
         "primary": ["latissimus_L", "latissimus_R"],
@@ -172,26 +1066,40 @@
       "t": 6.3,
       "label": "Sink",
       "cue": "Sit back and lower your chest.",
-      "easing": "smooth",
+      "easing": "linear",
+      "surface_pins": [
+        {
+          "effector": "elbow_L",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [0.224, -0.05, -0.0136]
+        },
+        {
+          "effector": "elbow_R",
+          "surface": "bench",
+          "contact": "elbow",
+          "offset_m": [-0.224, -0.05, -0.0136]
+        }
+      ],
       "dofs": {
-        "pelvis_anterior_tilt": 71,
-        "lumbar_flexion": 4,
-        "thoracic_flexion": 4,
-        "neck_flexion": -24,
-        "hip_flexion_L": 93,
-        "hip_flexion_R": 93,
+        "pelvis_anterior_tilt": 76.6,
+        "lumbar_flexion": 3.4,
+        "thoracic_flexion": -3.4,
+        "neck_flexion": -29.2,
+        "hip_flexion_L": 96.5,
+        "hip_flexion_R": 96.5,
         "knee_flexion_L": 113,
         "knee_flexion_R": 113,
         "ankle_dorsiflexion_L": -35,
         "ankle_dorsiflexion_R": -35,
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
-        "shoulder_flexion_L": 145,
-        "shoulder_flexion_R": 145,
-        "shoulder_abduction_L": 5,
-        "shoulder_abduction_R": 5,
-        "elbow_flexion_L": 95,
-        "elbow_flexion_R": 95
+        "shoulder_flexion_L": 153.3,
+        "shoulder_flexion_R": 153.3,
+        "shoulder_abduction_L": 5.6,
+        "shoulder_abduction_R": 5.6,
+        "elbow_flexion_L": 91,
+        "elbow_flexion_R": 91
       },
       "active_muscles": {
         "primary": ["latissimus_L", "latissimus_R"],
