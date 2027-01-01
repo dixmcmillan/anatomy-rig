@@ -37,14 +37,14 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -18,
+        "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
-        "elbow_flexion_L": 110,
+        "elbow_flexion_L": 14,
         "elbow_flexion_R": 88,
         "shoulder_flexion_R": 3,
         "hand_grip_R": 81,
-        "shoulder_flexion_L": 33,
-        "shoulder_external_rotation_L": -51
+        "shoulder_flexion_L": 2,
+        "hand_grip_L": 15
       },
       "active_muscles": {
         "primary": ["forearm_flexors_R"],
@@ -65,15 +65,15 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -18,
+        "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
-        "elbow_flexion_L": 110,
+        "elbow_flexion_L": 14,
         "elbow_flexion_R": 88,
         "shoulder_flexion_R": 3,
         "hand_grip_R": 81,
-        "shoulder_flexion_L": 33,
-        "shoulder_external_rotation_L": -51,
-        "forearm_pronation_R": -78
+        "shoulder_flexion_L": 2,
+        "forearm_pronation_R": -78,
+        "hand_grip_L": 15
       },
       "active_muscles": {
         "primary": ["forearm_flexors_R"],
@@ -94,15 +94,15 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -18,
+        "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
-        "elbow_flexion_L": 110,
+        "elbow_flexion_L": 14,
         "elbow_flexion_R": 88,
         "shoulder_flexion_R": 3,
         "hand_grip_R": 81,
-        "shoulder_flexion_L": 33,
-        "shoulder_external_rotation_L": -51,
-        "forearm_pronation_R": -78
+        "shoulder_flexion_L": 2,
+        "forearm_pronation_R": -78,
+        "hand_grip_L": 15
       },
       "active_muscles": {
         "primary": ["forearm_flexors_R"],
@@ -123,14 +123,14 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -18,
+        "shoulder_abduction_L": 6,
         "shoulder_abduction_R": 6,
-        "elbow_flexion_L": 110,
+        "elbow_flexion_L": 14,
         "elbow_flexion_R": 88,
         "shoulder_flexion_R": 3,
         "hand_grip_R": 81,
-        "shoulder_flexion_L": 33,
-        "shoulder_external_rotation_L": -51
+        "shoulder_flexion_L": 2,
+        "hand_grip_L": 15
       },
       "active_muscles": {
         "primary": ["forearm_flexors_R"],

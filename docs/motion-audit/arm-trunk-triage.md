@@ -72,6 +72,8 @@ The upper arm angles inward across the body while the shoulder stays in place or
 
 ![Three clips with the bent arm pressed into the ribs](arm-trunk-tucked-arm.jpg)
 
+**Fixed**, see [the changes](arm-trunk-clamped-side.md).
+
 The upper arm is angled 15 to 18° toward the midline, which pushes it into the ribs. Two of these are idle arms, so they can move without affecting the exercise.
 
 | Clip | When | What looks wrong | What a coach would expect |

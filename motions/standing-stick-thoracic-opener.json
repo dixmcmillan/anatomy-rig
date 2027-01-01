@@ -56,13 +56,14 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -15,
+        "shoulder_abduction_L": 5,
         "shoulder_abduction_R": 48,
-        "elbow_flexion_L": 112,
+        "elbow_flexion_L": 14,
         "elbow_flexion_R": 8,
         "shoulder_flexion_R": 54,
         "hand_grip_R": 75,
-        "shoulder_flexion_L": 18
+        "shoulder_flexion_L": 2,
+        "hand_grip_L": 15
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
@@ -83,15 +84,16 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -15,
+        "shoulder_abduction_L": 1,
         "shoulder_abduction_R": 65,
-        "elbow_flexion_L": 112,
+        "elbow_flexion_L": 14,
         "elbow_flexion_R": 8,
         "shoulder_flexion_R": 56,
         "hand_grip_R": 75,
-        "shoulder_flexion_L": 18,
+        "shoulder_flexion_L": 34,
         "pelvis_anterior_tilt": 35,
-        "spine_rotation_left": 17
+        "spine_rotation_left": 17,
+        "hand_grip_L": 15
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
@@ -112,15 +114,16 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -15,
+        "shoulder_abduction_L": 1,
         "shoulder_abduction_R": 65,
-        "elbow_flexion_L": 112,
+        "elbow_flexion_L": 14,
         "elbow_flexion_R": 8,
         "shoulder_flexion_R": 56,
         "hand_grip_R": 75,
-        "shoulder_flexion_L": 18,
+        "shoulder_flexion_L": 34,
         "pelvis_anterior_tilt": 35,
-        "spine_rotation_left": 17
+        "spine_rotation_left": 17,
+        "hand_grip_L": 15
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
@@ -141,13 +144,14 @@
         "knee_flexion_R": 7,
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": -15,
+        "shoulder_abduction_L": 5,
         "shoulder_abduction_R": 48,
-        "elbow_flexion_L": 112,
+        "elbow_flexion_L": 14,
         "elbow_flexion_R": 8,
         "shoulder_flexion_R": 54,
         "hand_grip_R": 75,
-        "shoulder_flexion_L": 18
+        "shoulder_flexion_L": 2,
+        "hand_grip_L": 15
       },
       "active_muscles": {
         "primary": ["obliques_L", "obliques_R"],
