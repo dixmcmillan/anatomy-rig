@@ -57,6 +57,6 @@ class PilatesYogaBalletTimingTests(unittest.TestCase):
         for start, end, breath in [(0, 2.5, "Inhale"), (2.5, 5, "Exhale")]:
             phase = [k for k in frames if start <= k["t"] < end]
             self.assertEqual({k["label"] for k in phase}, {breath})
-            self.assertEqual(sum(k["dofs"]["shoulder_flexion_R"] == 12 for k in phase), 5)
+            self.assertEqual(sum(k["dofs"]["shoulder_flexion_R"] == 20 for k in phase), 5)
         self.assertEqual(frames[-1]["label"], frames[0]["label"])
         self.assertEqual(frames[-1]["cue"], frames[0]["cue"])

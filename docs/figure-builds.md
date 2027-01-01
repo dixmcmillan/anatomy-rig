@@ -114,9 +114,9 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `floor-get-up` | Fuller figure | 0.0 to 0.0 | 7.8, pelvis at 11.5 s | 0.0 | 0.0 | 0.0 | 100.6 to 98.7 | Pass |
 | `floor-get-up` | Female frame | 0.0 to 0.0 | 15.4, left thigh at 10.8 s | 9.4, upper back at 0.0 s | 0.0 | 0.0 | 100.6 to 101.5 | Pass |
 | `floor-get-up` | Softer torso | 0.0 to 0.0 | 10.2, upper back at 0.0 s | 2.3, left forearm at 0.0 s | 0.0 | 0.0 | 100.6 to 100.3 | Pass |
-| `prone-press-up` | Fuller figure | 0.0 to 0.0 | 11.2, lower trunk at 5.2 s | 0.0 | 0.0 | 0.0 | 86.2 to 78.9 | Pass |
-| `prone-press-up` | Female frame | 0.0 to 0.0 | 13.1, lower trunk at 0.3 s | 0.0 | 0.0 | 0.0 | 86.2 to 103.7 | Pass |
-| `prone-press-up` | Softer torso | 0.0 to 0.0 | 22.5, lower trunk at 0.2 s | 0.0 | 0.0 | 0.0 | 86.2 to 93.1 | Pass |
+| `prone-press-up` | Fuller figure | 0.3 to 0.3 | 8.9, lower trunk at 5.2 s | 0.0 | 0.9 | 0.0 | 75.8 to 68.6 | Pass |
+| `prone-press-up` | Female frame | 0.3 to 0.1 | 12.7, lower trunk at 4.9 s | 18.2, thigh at 2.0 s | 0.0 | 0.0 | 75.8 to 92.7 | Pass |
+| `prone-press-up` | Softer torso | 0.3 to 0.0 | 21.3, lower trunk at 5.2 s | 8.7, thigh at 2.0 s | 1.6 | 0.0 | 75.8 to 83.7 | Pass |
 | `glute-bridge` | Fuller figure | 0.2 to 0.2 | 8.6, upper back at 4.3 s | 0.0 | 0.0 | 0.0 | 376.2 to 371.5 | Pass |
 | `glute-bridge` | Female frame | 0.1 to 0.0 | 10.6, pelvis at 6.0 s | 10.4, upper back at 0.0 s | 0.0 | 0.0 | 376.2 to 373.1 | Pass |
 | `glute-bridge` | Softer torso | 0.2 to 0.0 | 13.9, upper back at 6.0 s | 2.3, head at 0.2 s | 0.0 | 0.0 | 376.2 to 370.4 | Pass |
@@ -185,9 +185,9 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 | `standing-calf-raise` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 234.5 | Pass |
 | `standing-calf-raise` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 252.5 | Pass |
 | `standing-calf-raise` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 242.7 | Pass |
-| `kickstand-hip-hinge` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.3 | Pass |
-| `kickstand-hip-hinge` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.6 | Pass |
-| `kickstand-hip-hinge` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.9 | Pass |
+| `kickstand-hip-hinge` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.9 | Pass |
+| `kickstand-hip-hinge` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 1.7 | Pass |
+| `kickstand-hip-hinge` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.7 | Pass |
 | `side-lying-clamshell` | Fuller figure | 0.0 to 0.0 | 11.9, lower right thigh at 0.0 s | 0.0 | 3.9 | 0.0 | 0.6 to 2.0 | Pass |
 | `side-lying-clamshell` | Female frame | 0.0 to 0.0 | 8.9, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 0.6 to 2.0 | Pass |
 | `side-lying-clamshell` | Softer torso | 0.0 to 0.0 | 0.8 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 0.6 to 2.6 | Pass |
@@ -214,15 +214,15 @@ Each range reads Original to build. "Nearest hand" is the smallest distance over
 
 The check fails if the added gap exceeds 10 mm. The largest increase among listed builds is 8.7 mm. Female frame loses upper-back support in Barbell Back Squat and Hip Thrust, adding 12.3 and 14.2 mm respectively.
 
-**Hand depth.** The check reads hand depth within 30 mm of the surface, along the normal of the nearest skin vertex. Where the skin is coarse or folds, such as a bent hip, that reads deeper than the hand really sits. In `seated-shin-grab-stretch` it reads 13 to 14 mm on Original, while the distance to the skin triangles is at most 4 mm. In `kickstand-hip-hinge` it reads about 5 mm and the triangles give at most 2 mm. Compare a build with Original rather than reading the depth alone.
+**Hand depth.** The check reads hand depth within 30 mm of the surface, along the normal of the nearest skin vertex. Where the skin is coarse or folds, such as a bent hip, that reads deeper than the hand really sits. In `seated-shin-grab-stretch` it reads 13 to 14 mm on Original, while the distance to the skin triangles is at most 4 mm. In `kickstand-hip-hinge` it reads about 7 mm and the triangles give at most 3 mm. Compare a build with Original rather than reading the depth alone.
 
 Depth of the resting hand, with the hand left where Original has it and then carried with the build:
 
 | Movement | Build | Original, mm | Build, hand left in place, mm | Build, hand carried, mm | Wrist moves, mm |
 | --- | --- | --- | --- | --- | --- |
-| `kickstand-hip-hinge` | Fuller figure | 4.5 | 11.3 | 4.4 | 9.2 |
-| `kickstand-hip-hinge` | Female frame | 5.4 | 26.8 | 4.4 | 19.1 |
-| `kickstand-hip-hinge` | Softer torso | 4.7 | 18.5 | 5.0 | 14.7 |
+| `kickstand-hip-hinge` | Fuller figure | 6.6 | not remeasured | 5.0 | 11.0 |
+| `kickstand-hip-hinge` | Female frame | 7.6 | not remeasured | 4.5 | 19.0 |
+| `kickstand-hip-hinge` | Softer torso | 7.4 | not remeasured | 4.7 | 16.3 |
 | `side-lying-clamshell` | Fuller figure | 3.2 | 14.5 | 4.9 | 8.3 |
 | `side-lying-clamshell` | Female frame | 5.4 | 14.5 | 2.9 | 23.2 |
 | `side-lying-clamshell` | Softer torso | 3.5 | 20.8 | 8.0 | 22.1 |

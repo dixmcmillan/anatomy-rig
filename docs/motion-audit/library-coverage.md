@@ -39,14 +39,16 @@ Ranked by how wrong the movement looks. Sizes are in mm. Batches marked **pick f
 
 | Batch | Clips and sizes | What shows | Likely fix |
 | --- | --- | --- | --- |
-| P1. Curl balanced on the seat, **pick first** | `supine-straight-knee-hip-flexion-pails-rails` (ribs 79 up), `hollow-ankle-taps` (64), `pilates-double-leg-stretch` (53), `pilates-single-straight-leg-stretch` (53), `pilates-hundred` (44), `self-resisted-hamstring-hold-relax` (41) | A wedge of air runs from the seat to the shoulders. All but `pilates-hundred` are 92 to 145 off balance. | Round the low back and tip the pelvis back until the lower ribs rest, as in the [supine curl repair](supine-curl-support/README.md) |
-| P2. Weight beside or ahead of the foot, **pick first** | `supported-hinge-rotation-reach` (182 off balance), `dumbbell-suitcase-march` (148), `kickstand-hip-hinge` (73) | The pelvis stays between the feet, or the trunk tips forward with the hips still over the foot. | Shift the pelvis over the standing foot, as in [standing balance](standing-balance/README.md). Send the hips back in the hinge. |
-| P3. Head and arms hang, **pick first** | `mini-wipers` (head 68 up, 165 off balance) | The figure lies flat with its head and arms in the air. The text asks for no lift. | Rest the head and arms and level the trunk |
+| P1. Curl balanced on the seat (**fixed**) | `supine-straight-knee-hip-flexion-pails-rails` (ribs 79 up), `hollow-ankle-taps` (64), `pilates-double-leg-stretch` (53), `pilates-single-straight-leg-stretch` (53), `pilates-hundred` (44), `self-resisted-hamstring-hold-relax` (41) | A wedge of air runs from the seat to the shoulders. All but `pilates-hundred` are 92 to 145 off balance. | Round the low back and tip the pelvis back until the lower ribs rest, as in the [supine curl repair](supine-curl-support/README.md). **Fixed** that way, except the first clip, which now lies flat. See [before and after](seat-curl-support/README.md) |
+| P2. Weight beside or ahead of the foot, **fixed** | `supported-hinge-rotation-reach` (182 off balance), `dumbbell-suitcase-march` (148), `kickstand-hip-hinge` (73) | The pelvis stays between the feet, or the trunk tips forward with the hips still over the foot. | Shift the pelvis over the standing foot, as in [standing balance](standing-balance/README.md). Send the hips back in the hinge. [Fixed](posture-options/README.md) |
+| P3. Head and arms hang, **fixed** | `mini-wipers` (head 68 up, 165 off balance) | The figure lies flat with its head and arms in the air. The text asks for no lift. | Rest the head and arms and level the trunk. [Fixed](posture-options/README.md) |
 | P4. Knee or foot drags | `quadruped-knee-to-elbow` (180), `bird-dog` (167), `quadruped-leg-extension` (167), `hip-hinge-reverse-lunge` (81) | The knee slides along the floor before it lifts, or as it returns. In the lunge the flat foot slides into place. | Lift the knee 20 to 30 before the reach. Bring the foot down from above. **Fixed**, see [before and after](lift-before-travel/README.md) |
-| P5. Face down in a roll or press, **pick first** | `supine-to-prone-segmental-roll` (head 24 up, hips 19), `leg-led-segmental-roll` (hips 20), `prone-press-up` (hips 21) | The hips and thighs hang just clear. In the first, the head does too. | Use the [face-down setup](face-down-setup/README.md) already chosen for the prone clips |
+| P5. Face down in a roll or press, **fixed** | `supine-to-prone-segmental-roll` (head 24 up, hips 19), `leg-led-segmental-roll` (hips 20), `prone-press-up` (hips 21) | The hips and thighs hang just clear. In the first, the head does too. | Use the [face-down setup](face-down-setup/README.md) already chosen for the prone clips. [Fixed](posture-options/README.md) |
 | P6. Elbow jump | `seated-shin-grab-stretch` (63 in one frame at 5.83 s) | The left elbow snaps inward between two neighbouring frames, then carries on slowly. | Keep the elbow on one side as the left hand changes from a palm to a touch contact. **Fixed**, see [before and after](lift-before-travel/README.md#elbow-jump) |
 
 P5 is the mildest to look at. P6 is a single frame.
+
+**P2, P3 and P5 are fixed.** See [the options, picks and results](posture-options/README.md). The sheets below show the clips as they were found.
 
 **P1**
 
@@ -114,6 +116,48 @@ node docs/motion-audit/second-pass/sheets.mjs
 ```
 
 [views.json](second-pass/views.json) holds the time, camera and size of every tile.
+
+## Balance with a held item, wall or pole
+
+**Four more clips have a visible balance fault.** The scan used to skip every clip with a listed item. It now judges 561 of 641 clips, up from 481, and raises nine new balance leads. Four are confirmed, five are intended or harmless and none is unclear. No motion changed. This puts the [suggested scan change](#the-clips-where-balance-is-not-judged) in place and replaces the skip rule under [Limits](#how-the-new-scan-works).
+
+| What the balance reading rests on | Clips |
+| --- | ---: |
+| The floor, a bench, box, block or sliding disc | 517 |
+| The floor and a wall, pole or bar | 44 |
+| **Judged** | **561** |
+| Skipped: a band tied to a pole | 42 |
+| Skipped: a roller, ball, platform, dome or tilted board | 17 |
+| Skipped: straps, landmine, sled or cane | 16 |
+| No reading: nothing on the floor while still | 4 |
+| No reading: never still for long enough | 1 |
+| **Not judged** | **80** |
+
+- **A pass on a wall, pole or bar is weaker evidence than a pass on the floor.** They mostly push sideways, but the scan counts the skin touching them as if it carried weight. The scan prints this note, and each clip in `drift.json` has a `balance` field naming what it rests on.
+- **The estimate was 77, not 80.** It did not allow for three clips that hang from a bar. The fourth with nothing on the floor is `low-pogo-hops`, which is only still in the air.
+- **No earlier verdict changed.** All 483 clips the old scan did not skip give the same balance rows, and all 641 give the same rows in every other class. Two of the 483 never gave a reading, before or now.
+- **Clips scanned.** The library at [4029c2c](https://github.com/dixmcmillan/anatomy-rig/commit/4029c2c), then the 12 clips with a ball again after [#394](https://github.com/dixmcmillan/anatomy-rig/pull/394). Their balance results did not move.
+
+![The four confirmed clips, one per row](second-pass/7-balance-with-items.jpg)
+
+Blue outlines everything touching a support. The red line drops from the estimated centre of mass. Held weights are ignored.
+
+### Fix batches for these clips
+
+Sizes are in mm. **Pick first** has the same meaning as in the [second pass](#fix-batches).
+
+| Batch | Clip and size | What shows | Likely fix |
+| --- | --- | --- | --- |
+| I1. Weight beside the foot, **pick first** | `banded-single-leg-carry-hip-thrust` (151 off balance) | It stands on the right foot with the pelvis still midway between the feet, for the whole clip | Shift the pelvis over the foot. Same fault as P2, so do them together. |
+| I2. Folded forward on nothing, **pick first** | `kneeling-downdog-roll-up` (127 off balance, hands 64 up, feet 36 up) | The trunk reaches far ahead of the knees while both hands hang in the air | Sit the hips back towards the heels, or rest the hands on the floor. Lower the feet too. |
+| I3. Kneeling limb hangs | `half-kneeling-hamstring-curl` (knee 43 up, 302 off balance), `kneeling-ball-thoracic-cars` (feet 38 up, 229 off balance) | The kneeling knee never reaches the floor. In the second, only the fronts of the knees touch and the shins slope up. | Lower the knee, and lay the shins and feet down, as in the [floating knees](floating-knees-sudden-starts.md#floating-knees). The trunk can keep its shape, so no pick is needed. |
+
+### Intended or harmless
+
+- **`hip-car` (58) and `standing-block-hip-abduction` (47).** One hand holds a fixed post. The maintainer [picked this](standing-balance/README.md#decisions) with these sizes shown.
+- **`soft-knee-march` (55).** The pelvis stays between the feet, but each hand holds a fixed pole.
+- **`partial-nordic-hamstring-curl` (136).** The bar holds the heels down, which is what allows the lean.
+- **`wall-sit-hinge-fly` (104).** The seat moves from 4 to just over 15 from the wall, a hair past the touch limit.
 
 ## Top findings
 
