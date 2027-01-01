@@ -64,10 +64,184 @@
       }
     },
     {
-      "t": 0.5,
+      "t": 0.0417,
       "label": "Lift",
       "cue": "Bend your elbow.",
       "easing": "ease_in",
+      "dofs": {
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 15.01,
+        "shoulder_flexion_R": 4,
+        "hand_grip_R": 8,
+        "neck_flexion": -0.11,
+        "neck_rotation_left": -0.05,
+        "shoulder_external_rotation_R": 0,
+        "forearm_pronation_R": 0,
+        "wrist_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.0833,
+      "label": "Lift",
+      "cue": "Bend your elbow.",
+      "easing": "linear",
+      "dofs": {
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 17.85,
+        "shoulder_flexion_R": 4.03,
+        "hand_grip_R": 8,
+        "neck_flexion": -0.41,
+        "neck_rotation_left": -0.19,
+        "shoulder_external_rotation_R": 0,
+        "forearm_pronation_R": 0,
+        "wrist_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.125,
+      "label": "Lift",
+      "cue": "Bend your elbow.",
+      "easing": "linear",
+      "dofs": {
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 22.26,
+        "shoulder_flexion_R": 4.09,
+        "hand_grip_R": 8,
+        "neck_flexion": -0.89,
+        "neck_rotation_left": -0.4,
+        "shoulder_external_rotation_R": 0,
+        "forearm_pronation_R": 0,
+        "wrist_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.1667,
+      "label": "Lift",
+      "cue": "Bend your elbow.",
+      "easing": "linear",
+      "dofs": {
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 27.98,
+        "shoulder_flexion_R": 4.22,
+        "hand_grip_R": 8,
+        "neck_flexion": -1.52,
+        "neck_rotation_left": -0.68,
+        "shoulder_external_rotation_R": 0,
+        "forearm_pronation_R": 0,
+        "wrist_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.25,
+      "label": "Lift",
+      "cue": "Bend your elbow.",
+      "easing": "linear",
+      "dofs": {
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 42.27,
+        "shoulder_flexion_R": 4.75,
+        "hand_grip_R": 8,
+        "neck_flexion": -3.13,
+        "neck_rotation_left": -1.41,
+        "shoulder_external_rotation_R": 0,
+        "forearm_pronation_R": 0,
+        "wrist_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.375,
+      "label": "Lift",
+      "cue": "Bend your elbow.",
+      "easing": "linear",
+      "dofs": {
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 66.9,
+        "shoulder_flexion_R": 6.53,
+        "hand_grip_R": 8,
+        "neck_flexion": -6.05,
+        "neck_rotation_left": -2.72,
+        "shoulder_external_rotation_R": 0,
+        "forearm_pronation_R": 0,
+        "wrist_flexion_R": 0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Lift",
+      "cue": "Bend your elbow.",
+      "easing": "linear",
       "dofs": {
         "neck_flexion": -9,
         "neck_rotation_left": -4.05,
@@ -83,6 +257,35 @@
         "elbow_flexion_R": 89,
         "shoulder_flexion_R": 10,
         "hand_grip_R": 8
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.7083,
+      "label": "Lift",
+      "cue": "Bend your elbow.",
+      "easing": "linear",
+      "dofs": {
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 107.32,
+        "shoulder_flexion_R": 25.46,
+        "hand_grip_R": 8,
+        "neck_flexion": -12.81,
+        "neck_rotation_left": -5.76,
+        "shoulder_external_rotation_R": 0.26,
+        "forearm_pronation_R": 2.87,
+        "wrist_flexion_R": 0
       },
       "active_muscles": {
         "primary": ["deltoid_R", "serratus_R"],
@@ -111,6 +314,35 @@
         "shoulder_external_rotation_R": 1,
         "forearm_pronation_R": 6,
         "hand_grip_R": 8
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["trapezius_upper_R", "abdominals"]
+      }
+    },
+    {
+      "t": 0.9583,
+      "label": "Reach up",
+      "cue": "Lift above the shelf.",
+      "easing": "linear",
+      "dofs": {
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 7.92,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 108.88,
+        "shoulder_flexion_R": 51.39,
+        "hand_grip_R": 8,
+        "neck_flexion": -15.92,
+        "neck_rotation_left": -7.16,
+        "shoulder_external_rotation_R": 1.61,
+        "forearm_pronation_R": 6.86,
+        "wrist_flexion_R": 0
       },
       "active_muscles": {
         "primary": ["deltoid_R", "serratus_R"],
@@ -402,6 +634,35 @@
       }
     },
     {
+      "t": 5.4583,
+      "label": "Lower",
+      "cue": "Lower your arm and look ahead.",
+      "easing": "linear",
+      "dofs": {
+        "neck_flexion": -16.78,
+        "neck_rotation_left": -7.55,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 7.71,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 105.9,
+        "shoulder_flexion_R": 59.5,
+        "forearm_pronation_R": 7.78,
+        "wrist_flexion_R": 0,
+        "hand_grip_R": 8,
+        "shoulder_external_rotation_R": 2.32
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["biceps_R", "trapezius_upper_R"]
+      }
+    },
+    {
       "t": 5.625,
       "label": "Lower",
       "cue": "Lower your arm and look ahead.",
@@ -430,6 +691,64 @@
       }
     },
     {
+      "t": 5.7083,
+      "label": "Lower",
+      "cue": "Lower your arm and look ahead.",
+      "easing": "linear",
+      "dofs": {
+        "neck_flexion": -13.98,
+        "neck_rotation_left": -6.29,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 109.48,
+        "shoulder_flexion_R": 34.2,
+        "forearm_pronation_R": 4.63,
+        "wrist_flexion_R": 0,
+        "hand_grip_R": 8,
+        "shoulder_external_rotation_R": 0.56
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["biceps_R", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 5.8333,
+      "label": "Lower",
+      "cue": "Lower your arm and look ahead.",
+      "easing": "linear",
+      "dofs": {
+        "neck_flexion": -12.16,
+        "neck_rotation_left": -5.47,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 105.35,
+        "shoulder_flexion_R": 21.41,
+        "forearm_pronation_R": 2,
+        "wrist_flexion_R": 0,
+        "hand_grip_R": 8,
+        "shoulder_external_rotation_R": 0.16
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["biceps_R", "trapezius_upper_R"]
+      }
+    },
+    {
       "t": 6,
       "label": "Lower",
       "cue": "Lower your arm and look ahead.",
@@ -449,6 +768,64 @@
         "elbow_flexion_R": 89,
         "shoulder_flexion_R": 10,
         "hand_grip_R": 8
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["biceps_R", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 6.25,
+      "label": "Lower",
+      "cue": "Lower your arm and look ahead.",
+      "easing": "linear",
+      "dofs": {
+        "neck_flexion": -3.13,
+        "neck_rotation_left": -1.41,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 42.27,
+        "shoulder_flexion_R": 4.75,
+        "forearm_pronation_R": 0,
+        "wrist_flexion_R": 0,
+        "hand_grip_R": 8,
+        "shoulder_external_rotation_R": 0
+      },
+      "active_muscles": {
+        "primary": ["deltoid_R", "serratus_R"],
+        "secondary": ["biceps_R", "trapezius_upper_R"]
+      }
+    },
+    {
+      "t": 6.3333,
+      "label": "Lower",
+      "cue": "Lower your arm and look ahead.",
+      "easing": "linear",
+      "dofs": {
+        "neck_flexion": -1.52,
+        "neck_rotation_left": -0.68,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "hip_flexion_L": 5,
+        "hip_flexion_R": 5,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 15,
+        "elbow_flexion_R": 27.98,
+        "shoulder_flexion_R": 4.22,
+        "forearm_pronation_R": 0,
+        "wrist_flexion_R": 0,
+        "hand_grip_R": 8,
+        "shoulder_external_rotation_R": 0
       },
       "active_muscles": {
         "primary": ["deltoid_R", "serratus_R"],

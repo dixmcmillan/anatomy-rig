@@ -85,7 +85,8 @@
         "shoulder_abduction_L": 14,
         "shoulder_abduction_R": 14,
         "elbow_flexion_L": 20,
-        "elbow_flexion_R": 20
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": -8
       },
       "active_muscles": {
         "primary": [
@@ -332,7 +333,8 @@
         "shoulder_abduction_L": 14,
         "shoulder_abduction_R": 14,
         "elbow_flexion_L": 20,
-        "elbow_flexion_R": 20
+        "elbow_flexion_R": 20,
+        "tibial_external_rotation_R": -8
       },
       "active_muscles": {
         "primary": [

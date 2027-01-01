@@ -66,10 +66,10 @@ lateral-step-to-single-leg-stick,pop,shin_L,0.8333,19.8,5,"intended or harmless:
 walk-180-turn-and-walk-back,pop,shin_R,8.64,17.4,32,"intended or harmless: a fast step, landing or release"
 seated-shin-grab-stretch,pop,upper_arm_twist_L,5.8333,15.3,3,"confirmed, batch P6: the left elbow jumps in one frame"
 double-yoga-block-pike-fold,pop,middle_03_L,0,14.3,1,fixed since the first pass
-turkish-get-up,pop,toe_1_02_L,12.0833,14.2,12,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
+turkish-get-up,pop,toe_1_02_L,12.0833,14.2,12,"seen, unclear, since fixed"
 alternating-wall-march,pop,hindfoot_L,1.8333,13.3,1,"intended or harmless: a fast step, landing or release"
-seated-knee-cars,pop,toe_1_02_R,0,12.9,1,unclear: a one-frame twitch where the loop restarts; half-speed playback across the seam would settle it
-standing-overhead-shelf-reach,pop,middle_03_R,6,12.6,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
+seated-knee-cars,pop,toe_1_02_R,0,12.9,1,"seen, unclear, since fixed"
+standing-overhead-shelf-reach,pop,middle_03_R,6,12.6,1,"seen, unclear, since fixed"
 suitcase-step-and-balance,pop,toe_1_02_R,0,12,1,"seen, unclear, since fixed"
 kickstand-kettlebell-deadlift,pop,head,1.6,11.7,1,fixed since the first pass
 dumbbell-front-rack-carry,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
@@ -77,28 +77,28 @@ farmers-walk,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing o
 mixed-overhead-and-suitcase-carry,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
 single-arm-overhead-walk,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
 figure-eight-walking,pop,shin_R,0.12,11.1,33,"intended or harmless: a fast step, landing or release"
-modified-90-90-liftoff-rollover,pop,toe_5_02_L,7.1333,11.1,2,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-repulse-monkey,pop,middle_03_L,4.2,11.1,2,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-separate-heaven-and-earth,pop,middle_03_L,1.5,11.1,6,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
+modified-90-90-liftoff-rollover,pop,toe_5_02_L,7.1333,11.1,2,"seen, abrupt: the legs switch in 0.75 s, needs a longer switch or a solver change"
+repulse-monkey,pop,middle_03_L,4.2,11.1,2,"seen, unclear, since fixed"
+separate-heaven-and-earth,pop,middle_03_L,1.5,11.1,6,"seen, unclear, since fixed"
 high-knee-march,pop,hindfoot_R,1,11,2,"intended or harmless: a fast step, landing or release"
 bear-sit-through,pop,toe_2_02_R,0.7917,10.8,6,"intended or harmless: a fast step, landing or release"
-standing-hamstring-sweep,pop,middle_03_L,0.8333,10.4,4,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-pilates-saw,pop,ring_03_R,3.75,10.1,2,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
+standing-hamstring-sweep,pop,middle_03_L,0.8333,10.4,4,"seen, unclear, since fixed"
+pilates-saw,pop,ring_03_R,3.75,10.1,2,"seen, unclear, since fixed"
 lateral-bound-to-single-leg-stick,pop,shin_L,1.88,10.1,1,"intended or harmless: a fast step, landing or release"
 standing-ball-scapular-cars,pop,upper_arm_L,0,10.1,1,fixed since the first pass
 skater-lunge,pop,hindfoot_L,0.9,10,2,"intended or harmless: a fast step, landing or release"
 unloaded-step-and-hold,pop,shin_R,1.625,9.9,1,"intended or harmless: a fast step, landing or release"
-supine-to-prone-segmental-roll,pop,middle_03_L,11.125,9.8,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-pilates-double-leg-stretch,pop,middle_03_L,3.5,9.5,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-lateral-ape-step,pop,head,3,9.3,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-warrior-ii-to-reverse-warrior,pop,index_03_R,6.1667,9.2,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-eight-direction-star-excursion,pop,hindfoot_L,6.75,9.2,4,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-quadruped-bench-shoulder-stretch,pop,upper_arm_L,0,9.2,1,unclear: a one-frame twitch where the loop restarts; half-speed playback across the seam would settle it
+supine-to-prone-segmental-roll,pop,middle_03_L,11.125,9.8,1,"seen, unclear, since fixed"
+pilates-double-leg-stretch,pop,middle_03_L,3.5,9.5,1,"seen, unclear, since fixed"
+lateral-ape-step,pop,head,3,9.3,1,"seen, unclear, since fixed"
+warrior-ii-to-reverse-warrior,pop,index_03_R,6.1667,9.2,1,"seen, unclear, since fixed"
+eight-direction-star-excursion,pop,hindfoot_L,6.75,9.2,4,"seen, unclear, since fixed"
+quadruped-bench-shoulder-stretch,pop,upper_arm_L,0,9.2,1,"seen, unclear, since fixed"
 chair-assisted-floor-rise,pop,pinky_03_R,1.6667,8.6,1,"intended or harmless: a fast step, landing or release"
-cloud-hands,pop,middle_03_L,0.6,8.6,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-floor-get-up,pop,toe_2_02_L,3.1667,8.5,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-pilates-single-straight-leg-stretch,pop,toe_1_02_L,0.5,8.5,2,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-bench-sit-to-stand,pop,head,2.2917,8.3,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
+cloud-hands,pop,middle_03_L,0.6,8.6,1,"seen, unclear, since fixed"
+floor-get-up,pop,toe_2_02_L,3.1667,8.5,1,"seen, smooth: a brisk drill, and the foot builds speed over three frames"
+pilates-single-straight-leg-stretch,pop,toe_1_02_L,0.5,8.5,2,"seen, unclear, since fixed"
+bench-sit-to-stand,pop,head,2.2917,8.3,1,"seen, unclear, since fixed"
 90-degree-step-turn,pop,shin_L,1.68,8.2,2,"intended or harmless: a fast step, landing or release"
 suitcase-carry,pop,toe_2_02_R,0.1667,8.2,2,fixed since the first pass
 kettlebell-goblet-squat,pop,ring_01_L,2.3,8.1,1,fixed since the first pass

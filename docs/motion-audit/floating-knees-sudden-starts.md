@@ -69,7 +69,7 @@ Largest change in speed of any point on the body between two baked frames, in mm
 
 The arm now bends on the way down to the angles the hold needs. The palm reaches the block at 1.9 s and the pin takes over from there. It lets go at 3.3 s on the way up. Two keys were added for this, each repeating the phase and cue already showing. From 1.9 to 3.3 s the palm stays within 1.3 mm of the block top and its skin moves less than 4 mm. In the hold the shoulder and elbow sit within 6 mm of where they were. The hands now come down from in front of the blocks instead of straight above them.
 
-**Kickstand deadlift, left alone.** It still pauses for an instant at 2.4 s. One key cannot fix it: easing only the key at 2.4 s makes the lift stop dead there, and easing only the key at 3.2 s makes it start with a jolt. Changing both, to `ease_in` then `ease_out`, removes the pause and leaves a 275 mm/s change at 2.4 s. That is a small job for a later batch.
+**Kickstand deadlift, left alone.** It still pauses for an instant at 2.4 s. One key cannot fix it: easing only the key at 2.4 s makes the lift stop dead there, and easing only the key at 3.2 s makes it start with a jolt. Changing both, to `ease_in` then `ease_out`, removes the pause and leaves a 275 mm/s change at 2.4 s. [Since fixed](speed-changes.md) that way.
 
 ## Checks
 

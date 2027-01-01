@@ -158,6 +158,74 @@
       }
     },
     {
+      "t": 1.8333,
+      "label": "Reach left",
+      "cue": "Right hand toward the left foot.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "spine_rotation_left": 53.53,
+        "shoulder_abduction_L": 59.13,
+        "shoulder_abduction_R": 27.57,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 50.83,
+        "shoulder_flexion_R": 124.55,
+        "shoulder_external_rotation_R": -11.75,
+        "shoulder_flexion_L": -29.2,
+        "shoulder_external_rotation_L": -40,
+        "lumbar_flexion": 19.84,
+        "thoracic_flexion": 16.14,
+        "spine_lateral_flexion_left": 11.76,
+        "neck_flexion": 9.71,
+        "clavicle_protraction_R": 9.32
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "erector_spinae", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 1.9583,
+      "label": "Reach left",
+      "cue": "Right hand toward the left foot.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "spine_rotation_left": 53.91,
+        "shoulder_abduction_L": 55.14,
+        "shoulder_abduction_R": 19.15,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 48.38,
+        "shoulder_flexion_R": 130.44,
+        "shoulder_external_rotation_R": -10.83,
+        "shoulder_flexion_L": -33.34,
+        "shoulder_external_rotation_L": -40,
+        "lumbar_flexion": 23.99,
+        "thoracic_flexion": 19.05,
+        "spine_lateral_flexion_left": 14.29,
+        "neck_flexion": 12.28,
+        "clavicle_protraction_R": 11.16
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "erector_spinae", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
       "t": 2.125,
       "label": "Reach left",
       "cue": "Right hand toward the left foot.",
@@ -197,6 +265,40 @@
           "deltoid_L",
           "deltoid_R"
         ]
+      }
+    },
+    {
+      "t": 2.2083,
+      "label": "Reach left",
+      "cue": "Right hand toward the left foot.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "spine_rotation_left": 54,
+        "shoulder_abduction_L": 49.65,
+        "shoulder_abduction_R": 10.41,
+        "forearm_pronation_L": 70,
+        "forearm_pronation_R": 44.98,
+        "shoulder_flexion_R": 134,
+        "shoulder_external_rotation_R": -10,
+        "shoulder_flexion_L": -40.06,
+        "shoulder_external_rotation_L": -40,
+        "lumbar_flexion": 31.14,
+        "thoracic_flexion": 22.93,
+        "spine_lateral_flexion_left": 17.89,
+        "neck_flexion": 14,
+        "clavicle_protraction_R": 13.53
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "erector_spinae", "deltoid_L", "deltoid_R"]
       }
     },
     {
@@ -284,10 +386,44 @@
       }
     },
     {
-      "t": 3.375,
+      "t": 3.2083,
       "label": "Roll up",
       "cue": "Rise facing left.",
       "easing": "ease_in",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 32.91,
+        "thoracic_flexion": 23.53,
+        "spine_rotation_left": 54,
+        "spine_lateral_flexion_left": 18.49,
+        "neck_flexion": 14,
+        "shoulder_flexion_R": 134,
+        "shoulder_abduction_R": 9.51,
+        "forearm_pronation_R": 44.09,
+        "shoulder_flexion_L": -41.83,
+        "shoulder_abduction_L": 48.76,
+        "shoulder_external_rotation_L": -40,
+        "forearm_pronation_L": 70,
+        "shoulder_external_rotation_R": -10,
+        "clavicle_protraction_R": 13.83
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.375,
+      "label": "Roll up",
+      "cue": "Rise facing left.",
+      "easing": "linear",
       "dofs": {
         "hip_flexion_L": 91,
         "hip_flexion_R": 91,
@@ -323,6 +459,74 @@
           "deltoid_L",
           "deltoid_R"
         ]
+      }
+    },
+    {
+      "t": 3.4583,
+      "label": "Roll up",
+      "cue": "Rise facing left.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 26.59,
+        "thoracic_flexion": 20.69,
+        "spine_rotation_left": 53.99,
+        "spine_lateral_flexion_left": 15.78,
+        "neck_flexion": 13.52,
+        "shoulder_flexion_R": 133.03,
+        "shoulder_abduction_R": 14.84,
+        "forearm_pronation_R": 47.11,
+        "shoulder_flexion_L": -35.77,
+        "shoulder_abduction_L": 52.86,
+        "shoulder_external_rotation_L": -40,
+        "forearm_pronation_L": 70,
+        "shoulder_external_rotation_R": -10.25,
+        "clavicle_protraction_R": 12.2
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 3.5833,
+      "label": "Roll up",
+      "cue": "Rise facing left.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 22.63,
+        "thoracic_flexion": 18.13,
+        "spine_rotation_left": 53.83,
+        "spine_lateral_flexion_left": 13.48,
+        "neck_flexion": 11.47,
+        "shoulder_flexion_R": 128.68,
+        "shoulder_abduction_R": 21.74,
+        "forearm_pronation_R": 49.11,
+        "shoulder_flexion_L": -32.04,
+        "shoulder_abduction_L": 56.41,
+        "shoulder_external_rotation_L": -40,
+        "forearm_pronation_L": 70,
+        "shoulder_external_rotation_R": -11.17,
+        "clavicle_protraction_R": 10.58
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals", "deltoid_L", "deltoid_R"]
       }
     },
     {
@@ -365,6 +569,40 @@
           "deltoid_L",
           "deltoid_R"
         ]
+      }
+    },
+    {
+      "t": 4.125,
+      "label": "Roll up",
+      "cue": "Rise facing left.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_L": 91,
+        "hip_flexion_R": 91,
+        "hip_abduction_L": 14,
+        "hip_abduction_R": 14,
+        "knee_flexion_L": 6,
+        "knee_flexion_R": 6,
+        "ankle_dorsiflexion_L": 5,
+        "ankle_dorsiflexion_R": 5,
+        "lumbar_flexion": 5.3,
+        "thoracic_flexion": 4.55,
+        "spine_rotation_left": 48.25,
+        "spine_lateral_flexion_left": 3.02,
+        "neck_flexion": 2.23,
+        "shoulder_flexion_R": 97.82,
+        "shoulder_abduction_R": 64.43,
+        "forearm_pronation_R": 66.73,
+        "shoulder_flexion_L": -9.18,
+        "shoulder_abduction_L": 74.27,
+        "shoulder_external_rotation_L": 10,
+        "forearm_pronation_L": 72.5,
+        "shoulder_external_rotation_R": -2,
+        "clavicle_protraction_R": 2.5
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals", "deltoid_L", "deltoid_R"]
       }
     },
     {
@@ -521,6 +759,74 @@
       }
     },
     {
+      "t": 7.3333,
+      "label": "Reach right",
+      "cue": "Left hand toward the right foot.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_R": 91,
+        "hip_flexion_L": 91,
+        "hip_abduction_R": 14,
+        "hip_abduction_L": 14,
+        "knee_flexion_R": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "spine_rotation_left": -53.53,
+        "shoulder_abduction_R": 59.13,
+        "shoulder_abduction_L": 27.57,
+        "forearm_pronation_R": 70,
+        "forearm_pronation_L": 50.83,
+        "shoulder_flexion_L": 124.55,
+        "shoulder_external_rotation_L": -11.75,
+        "shoulder_flexion_R": -29.2,
+        "shoulder_external_rotation_R": -40,
+        "lumbar_flexion": 19.84,
+        "thoracic_flexion": 16.14,
+        "spine_lateral_flexion_left": -11.76,
+        "neck_flexion": 9.71,
+        "clavicle_protraction_L": 9.32
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "erector_spinae", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 7.4583,
+      "label": "Reach right",
+      "cue": "Left hand toward the right foot.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_R": 91,
+        "hip_flexion_L": 91,
+        "hip_abduction_R": 14,
+        "hip_abduction_L": 14,
+        "knee_flexion_R": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "spine_rotation_left": -53.91,
+        "shoulder_abduction_R": 55.14,
+        "shoulder_abduction_L": 19.15,
+        "forearm_pronation_R": 70,
+        "forearm_pronation_L": 48.38,
+        "shoulder_flexion_L": 130.44,
+        "shoulder_external_rotation_L": -10.83,
+        "shoulder_flexion_R": -33.34,
+        "shoulder_external_rotation_R": -40,
+        "lumbar_flexion": 23.99,
+        "thoracic_flexion": 19.05,
+        "spine_lateral_flexion_left": -14.29,
+        "neck_flexion": 12.28,
+        "clavicle_protraction_L": 11.16
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "erector_spinae", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
       "t": 7.625,
       "label": "Reach right",
       "cue": "Left hand toward the right foot.",
@@ -560,6 +866,40 @@
           "deltoid_L",
           "deltoid_R"
         ]
+      }
+    },
+    {
+      "t": 7.7083,
+      "label": "Reach right",
+      "cue": "Left hand toward the right foot.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_R": 91,
+        "hip_flexion_L": 91,
+        "hip_abduction_R": 14,
+        "hip_abduction_L": 14,
+        "knee_flexion_R": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "spine_rotation_left": -54,
+        "shoulder_abduction_R": 49.65,
+        "shoulder_abduction_L": 10.41,
+        "forearm_pronation_R": 70,
+        "forearm_pronation_L": 44.98,
+        "shoulder_flexion_L": 134,
+        "shoulder_external_rotation_L": -10,
+        "shoulder_flexion_R": -40.06,
+        "shoulder_external_rotation_R": -40,
+        "lumbar_flexion": 31.14,
+        "thoracic_flexion": 22.93,
+        "spine_lateral_flexion_left": -17.89,
+        "neck_flexion": 14,
+        "clavicle_protraction_L": 13.53
+      },
+      "active_muscles": {
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "erector_spinae", "deltoid_L", "deltoid_R"]
       }
     },
     {
@@ -647,10 +987,44 @@
       }
     },
     {
-      "t": 8.875,
+      "t": 8.7083,
       "label": "Roll up",
       "cue": "Rise facing right.",
       "easing": "ease_in",
+      "dofs": {
+        "hip_flexion_R": 91,
+        "hip_flexion_L": 91,
+        "hip_abduction_R": 14,
+        "hip_abduction_L": 14,
+        "knee_flexion_R": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "lumbar_flexion": 32.91,
+        "thoracic_flexion": 23.53,
+        "spine_rotation_left": -54,
+        "spine_lateral_flexion_left": -18.49,
+        "neck_flexion": 14,
+        "shoulder_flexion_L": 134,
+        "shoulder_abduction_L": 9.51,
+        "forearm_pronation_L": 44.09,
+        "shoulder_flexion_R": -41.83,
+        "shoulder_abduction_R": 48.76,
+        "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": 70,
+        "shoulder_external_rotation_L": -10,
+        "clavicle_protraction_L": 13.83
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 8.875,
+      "label": "Roll up",
+      "cue": "Rise facing right.",
+      "easing": "linear",
       "dofs": {
         "hip_flexion_R": 91,
         "hip_flexion_L": 91,
@@ -686,6 +1060,74 @@
           "deltoid_L",
           "deltoid_R"
         ]
+      }
+    },
+    {
+      "t": 8.9583,
+      "label": "Roll up",
+      "cue": "Rise facing right.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_R": 91,
+        "hip_flexion_L": 91,
+        "hip_abduction_R": 14,
+        "hip_abduction_L": 14,
+        "knee_flexion_R": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "lumbar_flexion": 26.59,
+        "thoracic_flexion": 20.69,
+        "spine_rotation_left": -53.99,
+        "spine_lateral_flexion_left": -15.78,
+        "neck_flexion": 13.52,
+        "shoulder_flexion_L": 133.03,
+        "shoulder_abduction_L": 14.84,
+        "forearm_pronation_L": 47.11,
+        "shoulder_flexion_R": -35.77,
+        "shoulder_abduction_R": 52.86,
+        "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": 70,
+        "shoulder_external_rotation_L": -10.25,
+        "clavicle_protraction_L": 12.2
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals", "deltoid_L", "deltoid_R"]
+      }
+    },
+    {
+      "t": 9.0833,
+      "label": "Roll up",
+      "cue": "Rise facing right.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_R": 91,
+        "hip_flexion_L": 91,
+        "hip_abduction_R": 14,
+        "hip_abduction_L": 14,
+        "knee_flexion_R": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "lumbar_flexion": 22.63,
+        "thoracic_flexion": 18.13,
+        "spine_rotation_left": -53.83,
+        "spine_lateral_flexion_left": -13.48,
+        "neck_flexion": 11.47,
+        "shoulder_flexion_L": 128.68,
+        "shoulder_abduction_L": 21.74,
+        "forearm_pronation_L": 49.11,
+        "shoulder_flexion_R": -32.04,
+        "shoulder_abduction_R": 56.41,
+        "shoulder_external_rotation_R": -40,
+        "forearm_pronation_R": 70,
+        "shoulder_external_rotation_L": -11.17,
+        "clavicle_protraction_L": 10.58
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals", "deltoid_L", "deltoid_R"]
       }
     },
     {
@@ -728,6 +1170,40 @@
           "deltoid_L",
           "deltoid_R"
         ]
+      }
+    },
+    {
+      "t": 9.625,
+      "label": "Roll up",
+      "cue": "Rise facing right.",
+      "easing": "linear",
+      "dofs": {
+        "hip_flexion_R": 91,
+        "hip_flexion_L": 91,
+        "hip_abduction_R": 14,
+        "hip_abduction_L": 14,
+        "knee_flexion_R": 6,
+        "knee_flexion_L": 6,
+        "ankle_dorsiflexion_R": 5,
+        "ankle_dorsiflexion_L": 5,
+        "lumbar_flexion": 5.3,
+        "thoracic_flexion": 4.55,
+        "spine_rotation_left": -48.25,
+        "spine_lateral_flexion_left": -3.02,
+        "neck_flexion": 2.23,
+        "shoulder_flexion_L": 97.82,
+        "shoulder_abduction_L": 64.43,
+        "forearm_pronation_L": 66.73,
+        "shoulder_flexion_R": -9.18,
+        "shoulder_abduction_R": 74.27,
+        "shoulder_external_rotation_R": 10,
+        "forearm_pronation_R": 72.5,
+        "shoulder_external_rotation_L": -2,
+        "clavicle_protraction_L": 2.5
+      },
+      "active_muscles": {
+        "primary": ["erector_spinae"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals", "deltoid_L", "deltoid_R"]
       }
     },
     {
