@@ -27,6 +27,10 @@ import {
   type ViewerThemePreset,
 } from "./viewer";
 
+// Set by vite.config.ts when the app is built or served.
+declare const __APP_VERSION__: string;
+declare const __APP_COMMIT__: string;
+
 type MuscleFilterMode = "active" | "all";
 
 const MUSCLE_GROUP_ORDER = [
@@ -184,6 +188,12 @@ async function init(): Promise<void> {
     retryMotion.onclick = retry ?? null;
   }
 
+  // Which copy of the app this is, so a stale or older deploy is easy to spot.
+  // The header has no room for it beside a long exercise name, so it sits in the help panel.
+  const appBuild = document.getElementById("app-build")!;
+  appBuild.textContent = `anatomy-rig ${__APP_VERSION__} · ${__APP_COMMIT__}`;
+  document.querySelector<HTMLElement>(".brand")!.title = appBuild.textContent;
+
   let manifest: MotionManifest;
   try {
     manifest = await viewer.loadManifest("/assets/motions/manifest.json", "/assets");
@@ -193,6 +203,7 @@ async function init(): Promise<void> {
     showLoadStatus("Could not load the exercise library.", () => location.reload());
     return;
   }
+  appBuild.textContent += ` · ${manifest.motions.length} movements`;
 
   let toastTimer = 0;
   function showToast(message: string, tone: "info" | "warn" | "error" = "info"): void {

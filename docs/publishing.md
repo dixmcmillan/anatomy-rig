@@ -60,6 +60,11 @@ the local build. A failed check after publishing can mean the new release
 is already live. Inspect the current release before retrying and use your
 publisher's rollback procedure if needed.
 
+To see which build a browser is showing, open the help panel (**?**). Its
+last line gives the package version, the commit the site was built from and
+the number of movements in the manifest. A commit ending in `-dirty` was
+built with uncommitted changes, and `dev` means Git was unavailable.
+
 ### Shared reviews
 
 To share comments across devices, serve `scripts/review_api.py` as a WSGI
