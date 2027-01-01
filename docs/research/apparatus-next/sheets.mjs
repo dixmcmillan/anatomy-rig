@@ -73,6 +73,11 @@ const sheets = {
       { clip: "incline-barbell-bench-press", t: [0, 2.2][i], hide: ["apparatus:rack"] },
       { src: "mock", clip: "incline-dumbbell-press-draft", t: [0, 1.8][i] },
     ].map(t => ({ ...t, view: [-2.5, 1.05, -0.35, 0, 0.55, -0.35] })) })) },
+  "bench-looks": { size: [300, 270], columns: ["Before: welded post", "B  Hinge, long strut", "B2  Seat post, high strut, thin pads", "B3  High rail, short strut"],
+    rows: [["incline-barbell-bench-press", 20, ["apparatus:rack", "prop:barbell"]], ["incline-dumbbell-bench-press", 30, []], ["incline-press-45-draft", 45, []]].flatMap(([clip, angle, off]) =>
+      [["side", [-2.5, 0.75, -0.45, 0, 0.5, -0.45]], ["three-quarter", [-1.75, 1.15, 1.45, 0, 0.42, -0.4]], ["front", [0, 0.8, 2.7, 0, 0.5, -0.3]]].map(([name, view]) => ({
+        name: angle + "°", detail: name, tiles: ["bench-welded", "bench-b", "bench-b-upright", "bench-b-high"].map(mock => ({
+          clip, t: 1.8, view, mock, src: angle === 45 ? "mock" : "dist", hide: ["apparatus:seat", "apparatus:backrest", ...off] })) }))) },
   "bench-options": { columns: ["Equipment off", "A  Existing parts, fixed post", "B  Hinged back, strut", "C  Hinged back, tilted seat"],
     rows: [...benchRows([-2.4, 0.95, -0.4, 0, 0.55, -0.5]), ...benchRows([-1.75, 1.3, 1.35, 0, 0.5, -0.5])] },
   "bench-range": { columns: ["0°", "20°", "30°", "45°", "75°"],
