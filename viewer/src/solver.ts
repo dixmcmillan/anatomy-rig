@@ -2834,7 +2834,8 @@ export class RigSolver {
     targetNrm: THREE.Vector3,
     targetTan: THREE.Vector3,
     mode: SelfPinMode,
-    weight: number
+    weight: number,
+    minBendM = 0.04
   ): { stretch: number } {
     if (weight <= 1e-5) {
       return { stretch: 0 };
@@ -2918,7 +2919,7 @@ export class RigSolver {
     const poleFb = new THREE.Vector3(sx * 0.65, 0.7, -0.3).normalize();
     const poleFbP = poleFb.clone().addScaledVector(u, -poleFb.dot(u));
     let elbowPole: THREE.Vector3;
-    if (poleFk.length() >= 0.04) elbowPole = poleFk.normalize();
+    if (poleFk.length() >= minBendM) elbowPole = poleFk.normalize();
     else if (poleFbP.length() > 1e-4) elbowPole = poleFbP.normalize();
     else elbowPole = new THREE.Vector3(sx, 0, 0);
 
@@ -3021,32 +3022,50 @@ export class RigSolver {
       delete singlePins.hand_L;
       delete singlePins.hand_R;
 
-      const cL = this.getBoneHeadBl("hand_L").multiplyScalar(0.6).addScaledVector(this.getBoneHeadBl("middle_01_L"), 0.4);
-      const cR = this.getBoneHeadBl("hand_R").multiplyScalar(0.6).addScaledVector(this.getBoneHeadBl("middle_01_R"), 0.4);
-      const rL = this.getBoneWorldRotDeltaBl("hand_L");
-      const rR = this.getBoneWorldRotDeltaBl("hand_R");
-      const nL = new THREE.Vector3(-1, 0, 0).applyMatrix3(rL).normalize();
-      const nR = new THREE.Vector3(1, 0, 0).applyMatrix3(rR).normalize();
-      const mid = cL
-        .clone()
-        .add(pl.offsetM.clone().applyMatrix3(rL))
-        .add(cR)
-        .add(pr.offsetM.clone().applyMatrix3(rR))
-        .multiplyScalar(0.5);
-      const avgN = nL.clone().sub(nR);
-      const palmToR = avgN.length() > 1e-4 ? avgN.normalize() : new THREE.Vector3(-1, 0, 0);
-      const tanL = this.getBoneHeadBl("middle_01_L").sub(this.getBoneHeadBl("hand_L")).normalize();
-      const tanR = this.getBoneHeadBl("middle_01_R").sub(this.getBoneHeadBl("hand_R")).normalize();
+      if (pl.mode === "touch" && pr.mode === "touch") {
+        // Two hands on one object: each goes half way to its target, so the gap
+        // holds and the midpoint stays on the authored path. The shift is small, so a
+        // nearly straight arm keeps its own elbow direction.
+        const goals = ([["L", pl], ["R", pr]] as const).map(([side, pin]) => {
+          const palm = this.getBoneHeadBl(`hand_${side}`)
+            .multiplyScalar(0.6)
+            .addScaledVector(this.getBoneHeadBl(`middle_01_${side}`), 0.4);
+          const { surfacePt, normal, tangent } = this.resolveSelfPinLandmark(pin.target, pin.offsetM);
+          return { side, pin, goal: palm.add(surfacePt).multiplyScalar(0.5), normal, tangent };
+        });
+        for (const { side, pin, goal, normal, tangent } of goals) {
+          armStretch[side] = this.solveHandSelfPin(side, goal, normal, tangent, "touch", pin.weight, 0.01).stretch;
+          activeChecks.push({ eff: pin.effector, expectedPt: goal, mode: "touch", weight: pin.weight });
+        }
+        this.root.updateMatrixWorld(true);
+      } else {
+        const cL = this.getBoneHeadBl("hand_L").multiplyScalar(0.6).addScaledVector(this.getBoneHeadBl("middle_01_L"), 0.4);
+        const cR = this.getBoneHeadBl("hand_R").multiplyScalar(0.6).addScaledVector(this.getBoneHeadBl("middle_01_R"), 0.4);
+        const rL = this.getBoneWorldRotDeltaBl("hand_L");
+        const rR = this.getBoneWorldRotDeltaBl("hand_R");
+        const nL = new THREE.Vector3(-1, 0, 0).applyMatrix3(rL).normalize();
+        const nR = new THREE.Vector3(1, 0, 0).applyMatrix3(rR).normalize();
+        const mid = cL
+          .clone()
+          .add(pl.offsetM.clone().applyMatrix3(rL))
+          .add(cR)
+          .add(pr.offsetM.clone().applyMatrix3(rR))
+          .multiplyScalar(0.5);
+        const avgN = nL.clone().sub(nR);
+        const palmToR = avgN.length() > 1e-4 ? avgN.normalize() : new THREE.Vector3(-1, 0, 0);
+        const tanL = this.getBoneHeadBl("middle_01_L").sub(this.getBoneHeadBl("hand_L")).normalize();
+        const tanR = this.getBoneHeadBl("middle_01_R").sub(this.getBoneHeadBl("hand_R")).normalize();
 
-      const tgtL = mid.clone().addScaledVector(palmToR, -0.004);
-      const tgtR = mid.clone().addScaledVector(palmToR, 0.004);
-      armStretch.L = this.solveHandSelfPin("L", tgtL, palmToR.clone().negate(), tanL, pl.mode, pl.weight).stretch;
-      armStretch.R = this.solveHandSelfPin("R", tgtR, palmToR, tanR, pr.mode, pr.weight).stretch;
-      this.root.updateMatrixWorld(true);
-      activeChecks.push(
-        { eff: "hand_L", expectedPt: tgtL, mode: pl.mode, weight: pl.weight },
-        { eff: "hand_R", expectedPt: tgtR, mode: pr.mode, weight: pr.weight }
-      );
+        const tgtL = mid.clone().addScaledVector(palmToR, -0.004);
+        const tgtR = mid.clone().addScaledVector(palmToR, 0.004);
+        armStretch.L = this.solveHandSelfPin("L", tgtL, palmToR.clone().negate(), tanL, pl.mode, pl.weight).stretch;
+        armStretch.R = this.solveHandSelfPin("R", tgtR, palmToR, tanR, pr.mode, pr.weight).stretch;
+        this.root.updateMatrixWorld(true);
+        activeChecks.push(
+          { eff: "hand_L", expectedPt: tgtL, mode: pl.mode, weight: pl.weight },
+          { eff: "hand_R", expectedPt: tgtR, mode: pr.mode, weight: pr.weight }
+        );
+      }
     }
 
     const allSingle = Object.values(singlePins);
