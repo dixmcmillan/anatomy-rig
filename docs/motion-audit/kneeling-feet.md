@@ -2,6 +2,8 @@
 
 **23 kneeling and hands-and-knees clips now rest the pinned shins and toes on the floor, and four more were refitted.** The toes used to hang 29 to 47 mm up. The cause was in the solver, and 14 motion files also changed.
 
+**Since then, [the foot lies down too](#the-foot-itself) in all 23**, and two clips left out here are fixed: the [kneeling forearm plank](#kneeling-forearm-plank) and the [half-kneeling paddle](#half-kneeling-paddle).
+
 ![Six clips before and after, whole figure on the left and the pinned leg on the right](kneeling-feet.jpg)
 
 ## Cause
@@ -95,12 +97,100 @@ In the hip circle the knee came down 2.7 mm and took the chest with it, so the l
 ## Left for other work
 
 - `kneeling-ball-thoracic-cars` and `kneeling-downdog-roll-up` keep their own repairs. Their toes sit within 1 mm of the floor and the foot 2 to 5 mm up, because they also bend the forefoot down 9 to 16°. Dropping the pins also meant keying the legs by hand. New clips do not need to.
-- `half-kneeling-dowel-paddle` keeps its toes 26 mm above the floor. Its knee is on a pad, and the solver leaves padded knees alone.
-- Bending the midfoot 18°, as the four refitted clips do, would bring the foot in the 23 clips down from about 14 mm to the floor.
+- The foot about 14 mm up, and `half-kneeling-dowel-paddle`, are [covered below](#the-foot-itself).
+
+## The foot itself
+
+With the toes down, the foot still arched about 14 mm over the floor. Bending the midfoot closes that arch. Three amounts were compared:
+
+![Cat-cow, bird dog and rock-back with the midfoot at 0, 9 and 18 degrees, whole figure and lower leg](kneeling-feet-midfoot-options.jpg)
+
+| Midfoot bend | Toes up | Foot up | How it looks |
+| --- | ---: | ---: | --- |
+| 0°, as it was | -0.4 to 0.1 | 14.5 to 15.5 | Resting on the toe tips, with daylight under the foot |
+| About 9° | -0.2 to 0.1 | 11.3 to 12.3 | The same, slightly softer |
+| **18°, applied** | 0.1 to 0.3 | 1.1 to 3.2 | A relaxed foot lying on its top |
+
+**18° is applied because it is the only one where the foot lies down, and it does not look forced.** The toes stay long and in line with the foot, neither clawed nor folded. It is the same foot as in the [four refitted clips](#four-clips-refitted): ankle 46° pointed, sole turned out 6°, midfoot bent 18° and forefoot lifted 5°. The 9° column has half of each bend with the ankle at 47°. To choose another amount, change those four angles on the kneeling side at every key.
+
+![All 25 changed clips before and after, whole figure, lower leg and foot from behind](kneeling-feet-midfoot.jpg)
+
+Lowest skin above the floor on the pinned side, and the furthest any joint moved, in mm, at every key, frame and half frame. "Trunk" includes the pelvis, neck and head.
+
+| Clip | Foot before | Foot after | Toes before | Toes after | Shin after | Trunk moved | Knee joint moved | Kneecap moved | Hands moved | Elbows moved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `bench-prayer-stretch` | 14.2 to 14.3 | 0.6 to 2.5 | 0.0 | 0.0 | 0.1 to 0.5 | 0.2 | 0.2 | 1.7 | 0.4 | 0.2 |
+| `bird-dog` | 14.6 | 3.1 | -0.4 to 0.0 | 0.2 to 0.3 | 0.3 | 0.1 | 0.1 | 1.6 | 0.1 | 0.2 |
+| `cat-cow` | 14.5 to 15.0 | 1.1 to 3.0 | -0.2 to 0.0 | 0.1 | 0.4 to 0.6 | 0.2 | 0.2 | 1.6 | 0.0 | 0.3 |
+| `kneeling-overhead-lift-off` | 15.1 to 15.2 | 1.5 to 3.3 | -0.3 | 0.3 | 0.1 | 0.2 | 0.2 | 1.6 | 0.1 | 0.1 |
+| `loaded-bird-dog` | 15.5 | 3.1 | -0.1 to 0.3 | 0.0 | 0.0 | 0.2 | 0.2 | 1.6 | 0.2 | 0.2 |
+| `lumbar-cat-stretch` | 14.7 to 15.0 | 1.1 to 3.0 | -0.1 to 0.0 | 0.1 | 0.4 to 0.6 | 0.2 | 0.2 | 1.6 | 0.0 | 0.2 |
+| `lumbar-locked-thoracic-segmentation` | 15.9 | 1.5 to 3.4 | 0.1 | 0.0 | 0.0 | 1.4 | 1.4 | 2.8 | 0.0 | 4.5 |
+| `one-arm-kneeling-scapular-push-up` | 14.5 to 14.6 | 1.2 to 3.1 | -0.3 to -0.2 | 0.3 | 0.3 | 0.2 | 0.2 | 1.6 | 0.1 | 0.2 |
+| `quadruped-arm-reach` | 14.5 to 14.6 | 1.2 to 3.1 | -0.2 | 0.3 | 0.3 | 0.2 | 0.2 | 1.6 | 0.1 | 0.2 |
+| `quadruped-bench-shoulder-stretch` | 14.4 to 15.1 | 1.1 to 3.1 | -0.4 to -0.2 | 0.1 to 0.2 | -0.2 to 0.1 | 0.2 | 0.2 | 1.6 | 0.0 | 0.2 |
+| `quadruped-cervical-retraction` | 14.5 to 14.6 | 1.2 to 3.1 | -0.2 | 0.3 | 0.3 | 0.2 | 0.2 | 1.6 | 0.0 | 0.2 |
+| `quadruped-dumbbell-shoulder-extension` | 15.0 to 15.1 | 1.2 to 3.1 | -0.2 | 0.1 to 0.2 | 0.1 | 0.2 | 0.2 | 1.6 | 0.1 | 0.2 |
+| `quadruped-hip-capsular-cars` | 14.4 | 1.3 | -0.2 | 0.2 | 0.3 | 0.1 | 0.1 | 1.5 | 0.0 | 0.1 |
+| `quadruped-hip-cars` | 14.4 | 1.3 | -0.6 to -0.2 | 0.2 | 0.3 | 0.1 | 0.1 | 1.5 | 0.0 | 0.1 |
+| `quadruped-hip-sweep` | 13.2 | 0.9 | -0.6 to -0.2 | 0.2 to 0.3 | 0.5 | 0.1 | 0.1 | 1.6 | 0.0 | 0.1 |
+| `quadruped-knee-to-elbow` | 14.4 | 3.1 | -0.3 to -0.2 | 0.2 | 0.3 | 0.1 | 0.1 | 1.5 | 0.1 | 0.2 |
+| `quadruped-leg-extension` | 14.6 | 3.1 | -0.4 to 0.0 | 0.2 to 0.3 | 0.3 | 0.1 | 0.1 | 1.6 | 0.0 | 0.2 |
+| `quadruped-rock-back` | 14.5 to 15.5 | 1.2 to 3.2 | -0.2 to 0.1 | 0.1 to 0.3 | 0.3 to 1.4 | 0.2 | 0.2 | 1.6 | 0.0 | 0.2 |
+| `quadruped-scapular-cars` | 14.5 to 14.6 | 1.2 to 3.1 | -0.2 | 0.3 | 0.3 | 0.2 | 0.2 | 1.6 | 0.0 | 0.3 |
+| `quadruped-scapular-push-up` | 14.5 to 14.8 | 1.4 to 3.2 | -0.5 to -0.4 | 0.0 to 0.2 | 0.1 | 0.1 | 0.2 | 1.6 | 0.0 | 0.6 |
+| `quadruped-wrist-extension-pails-rails` | 15.0 to 15.8 | 1.3 to 3.3 | -0.2 to 0.1 | 0.0 to 0.4 | -0.7 to 0.1 | 1.0 | 1.4 | 2.8 | 0.0 | 1.0 |
+| `scapular-protraction-pails-rails` | 14.5 to 14.6 | 1.2 to 3.1 | -0.2 | 0.3 | 0.3 | 0.2 | 0.2 | 1.6 | 0.0 | 0.2 |
+| `supported-shoulder-er-pails-rails` | 12.5 to 12.9 | 0.6 to 2.5 | -0.6 to -0.5 | 0.0 to 0.1 | 0.0 to 0.2 | 0.2 | 0.2 | 1.7 | 0.1 | 0.1 |
+
+The shin also lies flatter, because the ankle no longer has to clear the foot. In `lumbar-locked-thoracic-segmentation` that lowers the hips 1.4 mm, and the elbows move 4.5 mm to keep the hands in place.
+
+In `loaded-bird-dog` the free left foot takes the same shape where it rests, at 0 and 6.3 s, and that knee bends 2.8° less so both feet match. The left foot is then 2.1 mm up, from 16.2. Its knee, shin and toes stay within 1 mm of the floor there.
+
+## Kneeling forearm plank
+
+`kneeling-forearm-plank` has no shin pin, so the solver fix did not reach it. Its toes hung 46 to 50 mm up. **The toes are now tucked, with the toe pads and the balls of the feet on the floor.**
+
+![The plank before, a first try on the toe tips, and the applied pose, each at the start and in the hold](kneeling-feet-plank.jpg)
+
+The text asks for "both forearms and knees" and does not mention the feet. The toes are tucked because this is the easier step before the [full plank](../../motions/forearm-plank.json), which starts with "the toes tucked". A first try bent the toes 70° and left the foot standing on the toe tips. The toes now bend back 75° at the knuckles, which is the limit in the [schema](../../schemas/rig-schema.json), and the ankle bends up 38°. The knees bend 9.8° more than before the change so that the feet reach the floor. The whole body tips forward 0.1° to keep the forearms down. The hips and arms keep their angles.
+
+Lowest skin above the floor in mm, over both sides, at every key, frame and half frame:
+
+| Part | Before | First try | Applied |
+| --- | ---: | ---: | ---: |
+| Toes | 46.5 to 50.3 | 0.0 to 0.2 | 0.0 to 0.5 |
+| Ball of the foot | 70.2 to 72.6 | 12.2 to 12.8 | 1.5 to 1.7 |
+| Heel | 69.1 to 69.3 | 103.7 to 104.3 | 90.5 to 91.1 |
+| Knee and shin | 0.0 to 1.8 | 0.0 to 1.8 | 0.0 to 1.8 |
+| Forearm | 0.9 to 1.5 | 0.9 to 1.4 | 0.9 to 1.5 |
+
+"Ball of the foot" is the sole up to 30 mm behind the big toe knuckle. Only its front edge presses down. The sole stands about 75° to the toes, so it rises steeply behind that edge. The fourth and little toes stay 4 to 7 mm up. Lifting the forefoot as well was tried, but it raised the toe pads.
+
+## Half-kneeling paddle
+
+The right knee of `half-kneeling-dowel-paddle` is on a 19 mm pad, and the solver leaves padded knees alone. **The foot now reaches down to the floor behind the pad.** The midfoot bends 22°, the forefoot lifts 7° and the sole turns out 12°. That is more than in the other clips because the knee is higher. The knee stays on the pad, and the shin behind it passes 15 mm above the floor.
+
+![The paddle stretch before and after, whole figure and lower leg](kneeling-feet-paddle.jpg)
+
+| Clip | Foot before | Foot after | Toes before | Toes after | Shin after | Trunk moved | Knee joint moved | Kneecap moved | Hands moved | Elbows moved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `half-kneeling-dowel-paddle` | 37.6 | 0.7 | 26.1 | 3.4 | 15.0 | 0.0 | 0.0 | 3.3 | 0.0 | 0.0 |
+| `kneeling-forearm-plank` | 61.6 to 64.5 | 15.7 to 15.9 | 46.5 to 50.3 | 0.0 to 0.5 | 0.0 to 1.8 | 1.7 | 2.1 | 5.5 | 0.6 | 0.6 |
+
+- **The kneecap moves more than 3 mm in both** because it slides as the knee bends. The knee joint does not.
+- **The hips of the plank sit up to 1.7 mm higher**, because the bent knee is a little thicker underneath.
+- **In the plank, "foot" is the middle of the sole**, which is raised when the toes are tucked. The ball of the foot is [measured above](#kneeling-forearm-plank).
+
+## Still open
+
+- **Four half-kneeling clips rest the toes but hold the foot 11 to 14 mm up:** `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails` and `half-kneeling-pole-shoulder-opener`. The same foot should work there. It has not been tried.
+- **The free left leg hangs at the start and end of `bird-dog` and `quadruped-leg-extension`.** Its toes are 54 mm up and its shin 8 mm while the right leg rests. That leg is not pinned, so the knee angle would have to change as well.
 
 ## Checks
 
-- [kneeling-feet.test.mjs](../../scripts/audit/kneeling-feet.test.mjs) finds every clip that kneels on a bare floor and holds the shin and toes within 3 mm of it and the foot within 25 mm, at every key, frame and half frame. All of the clips in the table fail it before the fix. New clips are picked up automatically.
+- [kneeling-feet.test.mjs](../../scripts/audit/kneeling-feet.test.mjs) finds every clip that kneels on a bare floor and holds the shin and toes within 3 mm of it and the foot within 5 mm, at every key, frame and half frame. New clips are picked up automatically. The foot limit was 25 mm. It is 17 mm for the four half-kneeling clips [until they are changed](#still-open).
+- The same file checks that the plank bears on its knees, its toes and the balls of its feet, and that the paddle's foot is down. All 25 clips changed for the foot fail on their old versions.
 - The solver check, run before recompiling, listed only clips that pin a shin in kneeling or on hands and knees.
 
 These are stills and measurements. Playback was not watched in real time.

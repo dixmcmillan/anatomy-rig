@@ -1,13 +1,13 @@
 # Third pass: what still flags on main
 
-**The fixes held. 106 of the 116 leads marked fixed no longer flag, and none of the other ten shows a visible fault in stills. Two leads are new: a cued lift, and a seat that now sinks 9 mm into the floor in `hip-flexion-twist-bridge`.** The largest problem left is one the scans cannot see: the feet hang 30 to 50 mm above the floor in 28 kneeling and hands-and-knees clips. An open PR fixes four of them.
+**The fixes held. 106 of the 116 leads marked fixed no longer flag, and none of the other ten shows a visible fault in stills. Two leads are new: a cued lift, and a seat that now sinks 9 mm into the floor in `hip-flexion-twist-bridge`.** The largest problem left was one the scans cannot see: the feet hung 30 to 50 mm above the floor in 28 kneeling and hands-and-knees clips. **They are [now fixed](#still-open), along with most of this list.**
 
 This reruns the audit for [#221](https://github.com/dixmcmillan/anatomy-rig/issues/221) on [8045e61](https://github.com/dixmcmillan/anatomy-rig/commit/8045e61) (after #406 and #409). It compares that with the [second pass](library-coverage.md#second-pass-every-lead-viewed) on [ddcf687](https://github.com/dixmcmillan/anatomy-rig/commit/ddcf687). No motion changed here. Sizes are in mm and times in seconds.
 
 - [Counts](#counts)
 - [Marked fixed but still flagging](#marked-fixed-but-still-flagging)
 - [New since the second pass](#new-since-the-second-pass)
-- [Still open](#still-open), with the [next three batches](#what-to-fix-next)
+- [Still open](#still-open), brought up to date, with [what to fix next](#what-to-fix-next)
 - [Fixed and confirmed clean](#fixed-and-confirmed-clean)
 - [Method and limits](#method-and-limits)
 
@@ -86,21 +86,26 @@ Four clips that already flagged grew a little, all after reviewed fixes:
 
 ## Still open
 
-Largest batch first. **Pick first** means it changes whole-body posture or support, so the maintainer should choose from rendered options.
+**Brought up to date on 1 January 2027, after #407, #411, #413, #416, #419, #421, #424, #427, #428 and #429.** Of the eight batches, six are fixed and two are open. Every size under "Now" was measured again on main at [bf16cfb](https://github.com/dixmcmillan/anatomy-rig/commit/bf16cfb), not copied from a write-up. The feet in T1 include the [change that came with this update](kneeling-feet.md#the-foot-itself). The sections above this one are still the scan of 8045e61.
 
-| Batch | Clips and sizes | Likely cause | Likely fix | Kind |
+"Off balance" is how far the estimated centre of mass is outside everything touching. "Jolt" is the largest change in speed of any point on the body between two baked frames, in mm/s. **Pick first** means a fix changes whole-body posture or support, so the maintainer should choose from rendered options.
+
+| Batch | State | When found | Now | What is left |
 | --- | --- | --- | --- | --- |
-| T1. Feet hang when kneeling | [24 clips](#t1-feet-that-hang-when-kneeling), 29 to 50 up | The solver sets the ankle height of a pinned shin before the shin tilts. Half kneeling has since been repaired, other kneeling has not. | Give two-knee and hands-and-knees clips the same skin fit that [half kneeling](floating-knees-sudden-starts.md#floating-knees) got, in both solvers | **Mechanical.** Trunk and knees keep their place. It touches many clips, so show a few before and after stills. |
-| T2. Hitches seen in playback | `hip-flexion-twist-bridge` (foot jumps 26 in one frame, and the seat is 9 under the floor), `kickstand-hip-hinge` (starts at full speed), then `dumbbell-suitcase-march`, `hip-hinge-reverse-lunge`, `prone-press-up` and `seated-shin-grab-stretch` | From the [playback review](playback-review/README.md#fix-batches). A joint named at some keys only, an `ease_out` after a pause, and uneven steps between keys. All sit under this scan's `pop` limit. | Write the missing shin turn, use `smooth`, and put one smooth curve through the same poses. Lift the pelvis about 9 through the twist. | **Mechanical** |
-| T3. Head and arms up between reps | `thoracic-twist-crunch` (136 off balance, head 66 up), `knees-up-cross-crunch` (132, head 67 up) | The start pose stopped short of lying down | The head and upper back now rest between reps, and the elbows in the cross crunch. [Options and result](crunch-head-rest/README.md) | **Fixed**, 0 off balance |
-| T4. Beside a narrow base | `bulgarian-split-squat` (66 off balance), `half-kneeling-hamstring-curl` (63) | The pelvis sits a little to one side of the line between the two supports | Shift the pelvis toward that line | **Pick first**. Mild: both look steady in playback. |
-| T5. Travel and timing | `supine-lumbar-rolls` (seat slides 123, **[since fixed](roll-travel.md)**), `modified-90-90-liftoff-rollover` (11 `pop`, legs switch in 0.75 s) | The first turns in place: its contact stays within 27 on the floor while 123 of skin passes over it. The second swaps a shin pin for a heel pin too fast. | Move the body along the floor as it rolls. Allow a longer switch. | **Mechanical** |
-| T6. Needs an answer | `tripod-get-up` (131 off balance), `suspension-leg-swing` (73) | Does the body lean to the hand before the seat lifts? Do the straps carry load? | Lean first if so. Shift the pelvis if not. | **Pick first** |
-| In review | `prone-ball-hip-car` (120 off balance), `stability-ball-hover-squat` (63), `balance-dome-myotatic-crunch` (back 30 up), and the feet in `kneeling-suspension-triceps-extension`, `quadruped-overhead-band-row` and `prone-ball-shoulder-car` | Batches [U1 to U4](library-coverage.md#fix-batches-for-the-80) | [#407](https://github.com/dixmcmillan/anatomy-rig/pull/407) | Picks are in that PR |
+| T1. Feet hang when kneeling | **Fixed**, [write-up](kneeling-feet.md) | [24 clips](#t1-feet-that-hang-when-kneeling), toes 29 to 50 up | Toes within 0.5 of the floor in all 24. The foot is within 3.4 in the 23 clips that pin a shin | The foot, not the toes, is 11 to 14 up in four [half-kneeling clips](kneeling-feet.md#still-open) |
+| T2. Hitches seen in playback | **Fixed**, [write-up](playback-review/README.md) | Six clips. `hip-flexion-twist-bridge` foot jumps 26 in one frame, seat 9 under the floor. `kickstand-hip-hinge` jolts 886 | Jolts: `hip-flexion-twist-bridge` 106 with the seat level with the floor, `kickstand-hip-hinge` 61, `dumbbell-suitcase-march` 398, `hip-hinge-reverse-lunge` 259, `prone-press-up` 84, `seated-shin-grab-stretch` 296 | Nothing |
+| T3. Head and arms up between reps | **Fixed**, [write-up](crunch-head-rest/README.md) | `thoracic-twist-crunch` 136 off balance, head 66 up. `knees-up-cross-crunch` 132 and 67 | Both 0 off balance. Heads 1 and 2 up | The maintainer has not reviewed the option applied |
+| T4. Beside a narrow base | **Open** | `bulgarian-split-squat` 66 off balance, `half-kneeling-hamstring-curl` 63 | 66 and 63, unchanged. Neither clip has changed | **Pick first.** Shift the pelvis toward the line between the two supports. Mild: both look steady in playback |
+| T5. Travel and timing | **Fixed**, [roll](roll-travel.md), [rollover](speed-changes.md#modified-90-90-liftoff-rollover) | `supine-lumbar-rolls` seat slides 123. `modified-90-90-liftoff-rollover` second turn jolts 1,552 | The seat slide is below the 20 the scan reports. The largest jolt in the rollover is 512, at 2.47 s in the [first turn](playback-review-2/README.md#follow-up-fixes) | Nothing |
+| T6a. `tripod-get-up` | **Fixed**, [write-up](speed-changes.md#tripod-get-up) | 131 off balance as the seat lifts | 0 off balance as the seat lifts, from 0.77 s. The scan reports nothing | The maintainer has not reviewed it |
+| T6b. `suspension-leg-swing` | **Open**, needs an answer | 73 beside the standing foot | 73, unchanged | Do the straps carry load? If so it is fine. If not, shift the pelvis. **Pick first** |
+| U1 to U4. Balls, domes and straps | **Fixed**, [write-up](balls-domes-straps/README.md) | `prone-ball-hip-car` 120 off balance, `stability-ball-hover-squat` 63, `balance-dome-myotatic-crunch` back 30 up, feet 41 to 44 up in four clips | The first two are 0 off balance. The crunch keeps its low back on the dome throughout. Toes within 0.5 and the foot within 3.1 in all four | The maintainer has not reviewed the options applied |
 
-"Off balance" is how far the estimated centre of mass is outside everything touching. Sizes for the clips in review and `suspension-leg-swing` are from the [second pass by eye](library-coverage.md#the-80-clips-the-balance-scan-cannot-judge). The balance scan still cannot judge those clips, and their compiled files are byte identical to the ones measured then.
+A full `drift.mjs` scan of this tree lists 167 rows in 143 clips, down from the 174 in 148 in the [counts above](#counts). The changed feet add none.
 
 ### T1. Feet that hang when kneeling
+
+This is the survey as it was found. [All 28 clips now rest their toes.](kneeling-feet.md)
 
 ![Lower legs of twelve clips from the side. Each shin slopes up from the knee and the foot is clear of the floor](third-pass/13-feet-hang-when-kneeling.jpg)
 
@@ -144,11 +149,8 @@ Largest batch first. **Pick first** means it changes whole-body posture or suppo
 
 ### What to fix next
 
-1. **T1.** One solver change should clear 23 of the 24 clips, so it comes before any clip by clip edits. The plank has no shin pin and needs its own edit. Merge #407 first. Add a foot height check to the scan with it, or the fault can return unseen.
-2. **T2.** Start with `hip-flexion-twist-bridge` and `kickstand-hip-hinge`. Each is a one or two key edit that the playback review already tried on a scratch copy. The seat needs its own small lift.
-3. **T3.** [Fixed](crunch-head-rest/README.md).
-
-T4 is mild. T5 and T6 are single clips.
+1. **T4 and T6b together.** Three clips, all about where the pelvis sits over the base. Show options first.
+2. **The [feet still left](kneeling-feet.md#still-open).** Four half-kneeling clips, and the free leg at the start of two hands-and-knees clips.
 
 ## Fixed and confirmed clean
 
