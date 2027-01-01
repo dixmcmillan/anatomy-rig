@@ -27,8 +27,7 @@ When asked to work on review comments, run `python3 scripts/reviews.py list` in 
 Once `schemas/rig-schema.json` is fixed for a milestone, these tracks are independent and safe to delegate in parallel worktrees:
 1. **Motion Authoring** (`motions/*.json`): author anatomical keyframes + muscle activation cues; verified by `make validate` and `make compile-motions`.
 2. **Rig / Mesh Upgrade** (`scripts/build_rig.py`, `rig/`): refine geometry, skinning, corrective shape keys, or MPFB2/Z-Anatomy import while preserving bone names and muscle-zone material slots from `schemas/rig-schema.json`.
-3. **Mocap Retargeting** (`scripts/retarget_*.py`): convert BVH/OpenCap/LiDAR captures into `motions/*.json` or baked `.glb` clips matching the canonical skeleton.
-4. **Viewer & Host Integration** (`viewer/`): camera presets, scrubbing UI, shader highlights, and Fable/WebView bindings against `dist/motions/manifest.json`.
+3. **Viewer & Host Integration** (`viewer/`): camera presets, scrubbing UI, shader highlights, and Fable/WebView bindings against `dist/motions/manifest.json`.
 
 ## Completion Criteria
 
@@ -45,11 +44,6 @@ This repository is public OSS. Treat every motion file (`motions/*.json`), descr
 - When a movement is motivated by a private coaching session or client case, generalize the exercise name, description, phase cues, and commit/PR text into neutral clinical biomechanics before writing anything here.
 - Never include client names, personal emails, session transcript quotes, private domains, or references to private downstream repositories, issues, PRs, or internal coaching docs.
 
-## Downstream Publishing Contract
+## Publishing
 
-See [`docs/publishing.md`](docs/publishing.md) for full release steps. `anatomy-rig` exposes two versioned artifacts consumed by downstream apps (such as Coach OS):
-
-1. **R2 Static Asset Bundle (`dist/` -> `/v<version>/`)**: `base-figure.glb`, `muscle-mask.png`, `motions/*.glb`, and slim runtime `motions/manifest.json` published via `R2_BUCKET=anatomy-rig-assets make publish-assets`.
-   - **Motion-only additions** (new or updated `motions/*.json` using existing schema DOFs, props, and viewer features) only need a bumped `viewer/package.json` version, `make build && make test && make test-parity`, an R2 asset upload, and an asset-base-URL bump downstream: no npm release or downstream viewer code change is required.
-2. **npm Package (`anatomy-rig-viewer`)**: embeddable Three.js viewer + Three-free `anatomy-rig-viewer/registry` subpath (`viewer/dist-lib/`).
-   - **Engine/schema/prop additions** (changes to `viewer/`, `anatomy-rig-viewer/registry`, shaders, camera presets, or new accessory/apparatus types) also require publishing a new `anatomy-rig-viewer` version to npm (`cd viewer && npm ci && npm run build:lib && npm test && npm publish --access public`) and bumping the dependency downstream.
+Before releasing, read [`docs/publishing.md`](docs/publishing.md). It covers the R2 asset bundle, the npm package, and [which of them a change needs](docs/publishing.md#which-release-a-change-needs).
