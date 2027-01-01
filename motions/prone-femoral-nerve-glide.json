@@ -6,6 +6,9 @@
   "duration_s": 4,
   "loop": true,
   "ground_contact": "floor",
+  "apparatus": [
+    {"id": "head_towel", "kind": "yoga_block", "position_m": [0, -0.782, 0], "size_m": [0.22, 0.11, 0.03]}
+  ],
   "category": "mobility",
   "equipment": [
     "bodyweight",
@@ -44,21 +47,25 @@
       "cue": "Lift the right heel without lifting the thigh.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "hip_flexion_L": 3,
-        "hip_flexion_R": 3,
-        "knee_flexion_L": 1,
-        "knee_flexion_R": 1,
-        "ankle_dorsiflexion_L": -43,
-        "ankle_dorsiflexion_R": -43,
+        "pelvis_anterior_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 12,
         "shoulder_flexion_L": 3,
         "shoulder_flexion_R": 3,
         "elbow_flexion_L": 2,
         "elbow_flexion_R": 2,
-        "neck_flexion": 10,
-        "neck_rotation_left": 54
+        "neck_flexion": -1,
+        "thoracic_flexion": 2,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": [
@@ -75,12 +82,12 @@
       "cue": "Lower the shin gently. Let the foot settle.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "hip_flexion_L": 3,
-        "hip_flexion_R": 3,
-        "knee_flexion_L": 1,
-        "knee_flexion_R": 84,
-        "ankle_dorsiflexion_L": -43,
+        "pelvis_anterior_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 89,
+        "ankle_dorsiflexion_L": -50,
         "ankle_dorsiflexion_R": -18,
         "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 12,
@@ -88,8 +95,12 @@
         "shoulder_flexion_R": 3,
         "elbow_flexion_L": 2,
         "elbow_flexion_R": 2,
-        "neck_flexion": 10,
-        "neck_rotation_left": 54
+        "neck_flexion": -1,
+        "thoracic_flexion": 2,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": 0,
+        "toe_extension_L": -10,
+        "toe_extension_R": 0
       },
       "active_muscles": {
         "primary": [
@@ -106,21 +117,25 @@
       "cue": "Lift the right heel without lifting the thigh.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "hip_flexion_L": 3,
-        "hip_flexion_R": 3,
-        "knee_flexion_L": 1,
-        "knee_flexion_R": 1,
-        "ankle_dorsiflexion_L": -43,
-        "ankle_dorsiflexion_R": -43,
+        "pelvis_anterior_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 12,
         "shoulder_flexion_L": 3,
         "shoulder_flexion_R": 3,
         "elbow_flexion_L": 2,
         "elbow_flexion_R": 2,
-        "neck_flexion": 10,
-        "neck_rotation_left": 54
+        "neck_flexion": -1,
+        "thoracic_flexion": 2,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": [
