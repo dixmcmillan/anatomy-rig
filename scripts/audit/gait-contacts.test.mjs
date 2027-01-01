@@ -24,7 +24,7 @@ async function sample(id, check) {
     const at = id + " at " + t;
     if (!t) { start = skin.vertices.map(v => v.p.clone()); origin = bone("pelvis"); }
     if (t === entry.duration_s) {
-      // The carry ends in its opening pose, one stride further on.
+      // The carry ends in its opening pose, further on.
       const moved = bone("pelvis").sub(origin);
       if (entry.loop) moved.set(0, 0, 0);
       assert.ok(skin.vertices.every(v => v.p.distanceTo(start[v.i].add(moved)) < 0.001), "loop seam " + at);
@@ -84,13 +84,18 @@ for (const id of ["banded-v-steps", "banded-farmer-side-steps"]) {
 
 test("suitcase carry transfers support before each trailing foot swings forward", async () => {
   const previous = {};
-  await sample("suitcase-carry", (t, feet, bone, at) => {
+  // The steady walk sits between a standing start and finish, which
+  // sliding-feet.test.mjs covers.
+  const from = 1.7;
+  await sample("suitcase-carry", (time, feet, bone, at) => {
+    const t = time - from;
+    if (t < 0 || t > 2) return;
     for (const [side, offset] of [["R", 0], ["L", 1]]) {
       const phase = (t + offset) % 2;
       const { points, low } = feet[side];
       if (phase >= 0.2 && phase <= 0.8) assert.ok(low > 0.015, side + " swing " + at);
       if (phase >= 0.95 || phase <= 0.08) assert.ok(low < 0.003, side + " support " + at);
-      if (phase === 0.5) {
+      if (Math.abs(phase - 0.5) < 1e-6) {
         const stance = bone(side === "R" ? "hindfoot_L" : "hindfoot_R");
         assert.ok(Math.abs(bone("pelvis").x - stance.x) < 0.06, "weight shift " + at);
       }

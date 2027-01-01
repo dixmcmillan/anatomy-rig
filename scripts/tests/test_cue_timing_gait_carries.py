@@ -41,14 +41,14 @@ class GaitCueTests(unittest.TestCase):
 
     def test_suitcase_reach_precedes_contact_and_keeps_the_left_grip(self):
         steps = phases("suitcase-carry")
-        for t, side, stance in ((0.5, "right", "L"), (1.5, "left", "R")):
+        for t, side, stance in ((2.2, "right", "L"), (3.2, "left", "R")):
             step = steps[t]
             self.assertEqual(step["label"], f"{side.title()} heel forward")
             self.assertIn(f"gluteus_medius_{stance}", step["active_muscles"]["primary"])
         for step in steps.values():
             self.assertIn("forearm_flexors_L", step["active_muscles"]["primary"])
-        for field in ("label", "cue", "active_muscles"):
-            self.assertEqual(steps[2][field], steps[0][field])
+        self.assertEqual(steps[0]["label"], "Weight by thigh")
+        self.assertEqual(list(steps.values())[-1]["label"], "Settle")
 
     def test_band_opens_before_each_foot_returns(self):
         for slug in ("banded-farmer-side-steps", "banded-v-steps"):

@@ -6,8 +6,8 @@ Slide is the largest net travel of the skin touching the floor during one plant,
 
 | Clip | Foot | Before | After |
 | --- | --- | ---: | ---: |
-| `suitcase-carry` | Left | 592 | 0.6 |
-| | Right | 573 | 0.6 |
+| `suitcase-carry` | Left | 592 | 0.7 |
+| | Right | 573 | 0.9 |
 | `side-step-squat` | Left | 299 | 0.8 |
 | | Right | 394 | 0.8 |
 
@@ -15,13 +15,26 @@ Slide is the largest net travel of the skin touching the floor during one plant,
 
 ## Suitcase carry
 
-![Left side view over one full step, before on top and after below. Before, the left foot slides back past the red floor line. After, it stays on the line while the body passes over it.](sliding-feet-carry.jpg)
+![Left side view in three rows. Before, the left foot slides back past the red floor line. After, it stays on the line over the same step. The last row shows the whole clip, from a standing start through the walk to a standing finish.](sliding-feet-carry.jpg)
 
-Floor lines are 270 mm apart. The red line marks the left foot's place after the fix.
+Floor lines are 270 mm apart. The red line marks where the left foot lands on its first step after the fix. The top two rows show the same step, which now begins 1.7 seconds into the clip.
 
-- **Travel:** The figure walks 1.08 m forward in the same 2 seconds, at the pace its legs already had. The joint angles, arm swing, grip, phases and cues are nearly unchanged.
+- **Travel:** The figure walks 1.62 m forward in 5.4 seconds. The middle 2 seconds are the original walking steps, at the pace the legs already had, with the same labels and cues.
+- **Start:** It stands still with the weight in hand for 0.45 seconds. The hips move over the right foot, then the left foot lifts and steps through.
+- **Finish:** The hips move over the left foot as the right foot comes in beside it. The weight settles between both feet and the figure stands still for the last 0.4 seconds.
 - **Feet:** Each foot is pinned while its sole is flat. The heel rolls down before that and the toes roll off after it, without slipping.
-- **Looping:** The clip used to repeat. It now plays once and stops, like `farmers-walk`. It ends in its opening pose, 1.08 m further on.
+- **Looping:** The clip used to repeat. It now plays once and stops, like `farmers-walk`. The last pose matches the first, 1.62 m further on.
+
+| Starts (s) | Phase | Cue |
+| ---: | --- | --- |
+| 0 | Weight by thigh | Grip. |
+| 0.45 | Left step | Arm long. |
+| 1.7 | Right push-off | Stay tall. |
+| 2.2 | Right heel forward | Shoulders level. |
+| 2.7 | Left push-off | Stay tall. |
+| 3.2 | Left heel forward | Shoulders level. |
+| 3.7 | Right foot in | Arm long. |
+| 4.47 | Settle | Steady the weight. |
 
 ## Side step squat
 
