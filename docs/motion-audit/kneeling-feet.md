@@ -149,11 +149,23 @@ In `loaded-bird-dog` the free left foot takes the same shape where it rests, at 
 
 ## Kneeling forearm plank
 
-`kneeling-forearm-plank` has no shin pin, so the solver fix did not reach it. Its toes hung 46 to 50 mm up. **The toes are now tucked and on the floor.**
+`kneeling-forearm-plank` has no shin pin, so the solver fix did not reach it. Its toes hung 46 to 50 mm up. **The toes are now tucked, with the toe pads and the balls of the feet on the floor.**
 
-![The plank before and after at the start and in the hold](kneeling-feet-plank.jpg)
+![The plank before, a first try on the toe tips, and the applied pose, each at the start and in the hold](kneeling-feet-plank.jpg)
 
-The text asks for "both forearms and knees" and does not mention the feet. The toes are tucked because this is the easier step before the [full plank](../../motions/forearm-plank.json), which starts with "the toes tucked". The ankle bends up 20°, the toes bend 70° as they do there, and the knees bend 9.2° more so that the toes reach the floor. The whole body tips forward 0.1° to keep the forearms down. The hips and arms keep their angles.
+The text asks for "both forearms and knees" and does not mention the feet. The toes are tucked because this is the easier step before the [full plank](../../motions/forearm-plank.json), which starts with "the toes tucked". A first try bent the toes 70° and left the foot standing on the toe tips. The toes now bend back 75° at the knuckles, which is the limit in the [schema](../../schemas/rig-schema.json), and the ankle bends up 38°. The knees bend 9.8° more than before the change so that the feet reach the floor. The whole body tips forward 0.1° to keep the forearms down. The hips and arms keep their angles.
+
+Lowest skin above the floor in mm, over both sides, at every key, frame and half frame:
+
+| Part | Before | First try | Applied |
+| --- | ---: | ---: | ---: |
+| Toes | 46.5 to 50.3 | 0.0 to 0.2 | 0.0 to 0.5 |
+| Ball of the foot | 70.2 to 72.6 | 12.2 to 12.8 | 1.5 to 1.7 |
+| Heel | 69.1 to 69.3 | 103.7 to 104.3 | 90.5 to 91.1 |
+| Knee and shin | 0.0 to 1.8 | 0.0 to 1.8 | 0.0 to 1.8 |
+| Forearm | 0.9 to 1.5 | 0.9 to 1.4 | 0.9 to 1.5 |
+
+"Ball of the foot" is the sole up to 30 mm behind the big toe knuckle. Only its front edge presses down. The sole stands about 75° to the toes, so it rises steeply behind that edge. The fourth and little toes stay 4 to 7 mm up. Lifting the forefoot as well was tried, but it raised the toe pads.
 
 ## Half-kneeling paddle
 
@@ -164,11 +176,11 @@ The right knee of `half-kneeling-dowel-paddle` is on a 19 mm pad, and the solver
 | Clip | Foot before | Foot after | Toes before | Toes after | Shin after | Trunk moved | Knee joint moved | Kneecap moved | Hands moved | Elbows moved |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `half-kneeling-dowel-paddle` | 37.6 | 0.7 | 26.1 | 3.4 | 15.0 | 0.0 | 0.0 | 3.3 | 0.0 | 0.0 |
-| `kneeling-forearm-plank` | 61.6 to 64.5 | 28.9 to 29.8 | 46.5 to 50.3 | 0.0 to 0.2 | 0.0 to 1.8 | 1.4 | 1.8 | 5.1 | 0.6 | 0.3 |
+| `kneeling-forearm-plank` | 61.6 to 64.5 | 15.7 to 15.9 | 46.5 to 50.3 | 0.0 to 0.5 | 0.0 to 1.8 | 1.7 | 2.1 | 5.5 | 0.6 | 0.6 |
 
 - **The kneecap moves more than 3 mm in both** because it slides as the knee bends. The knee joint does not.
-- **The hips of the plank sit up to 1.4 mm higher**, because the bent knee is a little thicker underneath.
-- **In the plank, "foot" is the ball of the foot**, which is raised when the toes are tucked.
+- **The hips of the plank sit up to 1.7 mm higher**, because the bent knee is a little thicker underneath.
+- **In the plank, "foot" is the middle of the sole**, which is raised when the toes are tucked. The ball of the foot is [measured above](#kneeling-forearm-plank).
 
 ## Still open
 
@@ -178,7 +190,7 @@ The right knee of `half-kneeling-dowel-paddle` is on a 19 mm pad, and the solver
 ## Checks
 
 - [kneeling-feet.test.mjs](../../scripts/audit/kneeling-feet.test.mjs) finds every clip that kneels on a bare floor and holds the shin and toes within 3 mm of it and the foot within 5 mm, at every key, frame and half frame. New clips are picked up automatically. The foot limit was 25 mm. It is 17 mm for the four half-kneeling clips [until they are changed](#still-open).
-- The same file checks that the plank bears on its knees and toes, and that the paddle's foot is down. All 25 clips changed for the foot fail on their old versions.
+- The same file checks that the plank bears on its knees, its toes and the balls of its feet, and that the paddle's foot is down. All 25 clips changed for the foot fail on their old versions.
 - The solver check, run before recompiling, listed only clips that pin a shin in kneeling or on hands and knees.
 
 These are stills and measurements. Playback was not watched in real time.

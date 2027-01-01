@@ -23,7 +23,10 @@ test("the library has kneeling clips to check", () => assert.ok(kneeling.length 
 // Check the lowest skin of each part, in mm, at every key, frame and half frame.
 async function holds(entry, parts) {
   const clip = await loadClip(entry), skin = skinReader(clip.mesh);
-  parts = parts.map(([name, pattern, ...range]) => [name, skin.vertices.filter(v => pattern.test(v.bone)).map(v => v.p), ...range]);
+  const rest = clip.mesh.geometry.attributes.position;
+  parts = parts.map(([name, pattern, low, high, where = () => true]) =>
+    [name, skin.vertices.filter(v => pattern.test(v.bone) && where(rest, v.i)).map(v => v.p), low, high]);
+  for (const [name, points] of parts) assert.ok(points.length, `${name} has no skin to measure`);
   for (const [t] of timeline(entry)) {
     clip.action.time = t;
     clip.mixer.update(0);
@@ -45,10 +48,15 @@ for (const { entry, sides, arch } of kneeling) test(entry.id + " rests the shins
     ["foot_" + s, RegExp(`^(midfoot|forefoot)_${s}$`), -3, arch],
   ])));
 
-test("the kneeling forearm plank bears on its knees and tucked toes", () =>
+// The ball of the foot is the sole just behind the toe knuckles. Most of its
+// skin follows the toe bones, so it is picked by place in the rest pose.
+const ball = (rest, i) => rest.getY(i) < 0.012 && rest.getZ(i) > 0.125 && rest.getZ(i) < 0.15;
+
+test("the kneeling forearm plank bears on its knees, toes and the balls of its feet", () =>
   holds(entries.find(e => e.id === "kneeling-forearm-plank"), ["L", "R"].flatMap(s => [
     ["knee_" + s, RegExp(`^(shin|patella|thigh_twist)_${s}$`), -1, 3],
     ["toes_" + s, RegExp(`^toe_.*_${s}$`), -1, 1],
+    ["ball_" + s, RegExp(`^(midfoot|forefoot|toe_.*)_${s}$`), -1, 3, ball],
     ["heel_" + s, RegExp(`^hindfoot_${s}$`), 60, 250],
     ["forearm_" + s, RegExp(`^forearm.*_${s}$`), -1, 3],
   ])));
