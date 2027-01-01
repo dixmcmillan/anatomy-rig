@@ -91,7 +91,7 @@ for (const id of [
     } else if (id === "lumbar-roll-up") {
       for (const t of [1.4, 2]) {
         const lift = keys.get(t).pelvis.y - keys.get(0).pelvis.y;
-        assert.ok(lift > 0.015 && lift < 0.025, "small pelvic lift at " + t);
+        assert.ok(lift > 0.035 && lift < 0.045, "small pelvic lift at " + t);
       }
       assert.ok(keys.get(1.4).right.z < keys.get(0).right.z - 0.2);
       assert.deepEqual(entry.phases.map(p => p.label), ["Curl", "Hold", "Lower", "Curl"]);

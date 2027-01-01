@@ -23,7 +23,7 @@ thoracic-twist-crunch,balance,body,2.3,136.4,1,unclear: the head and arms stay u
 knees-up-cross-crunch,balance,"body, load ignored",2.3,131.9,1,unclear: the head and arms stay up between reps; needs a coach to say whether they should rest
 knee-tibial-rotation,balance,body,3.8,131.5,1,"confirmed, since fixed"
 tripod-get-up,balance,body,0.3333,131.3,1,unclear: the seat has just left the floor; half-speed playback would show whether it lifts without a lean to the hand
-suitcase-step-and-balance,balance,"body, load ignored",0.5833,119.2,1,"seen, unclear"
+suitcase-step-and-balance,balance,"body, load ignored",0.5833,119.2,1,"seen, unclear, since fixed"
 bent-knee-soleus-raise,balance,body,2,109.8,1,"confirmed, since fixed"
 footwork-toe-articulation,balance,body,4.2,102.5,1,"confirmed, since fixed"
 hollow-ankle-taps,balance,body,0.0333,99.9,3,"confirmed, batch P1: only the seat and legs carry the curl. Since fixed, see seat-curl-support/README.md"
@@ -48,13 +48,13 @@ half-kneeling-pole-shoulder-opener,gap,shin_R/floor,0.35,19.6,1,"confirmed, sinc
 half-kneeling-hip-extension-pails-rails,gap,shin_R/floor,0,19.4,1,"confirmed, since fixed"
 half-kneeling-ankle-dorsiflexion-pails-rails,gap,shin_L/floor,0,19,1,"confirmed, since fixed"
 half-kneeling-ankle-rock,gap,shin_R/floor,0,18.9,1,"confirmed, since fixed"
-bench-prayer-stretch,gap,elbow_L/bench,1.1667,16.3,8,confirmed
+bench-prayer-stretch,gap,elbow_L/bench,1.1667,16.3,8,"confirmed, since fixed"
 modified-90-90-liftoff-rollover,gap,sit_bones/floor,2.3,13.8,6,intended or harmless: brief lift as the seat pivots
-bear-sit-hip-abduction-pails-rails,gap,heel_L/floor,8,11.6,2,confirmed
+bear-sit-hip-abduction-pails-rails,gap,heel_L/floor,8,11.6,2,"confirmed, since fixed"
 scapular-retraction-pails-rails,gap,elbow_R/wall,0,10.8,4,"intended or harmless: edge-on, the elbow meets the wall"
 shin-box-switch,gap,sit_bones/floor,0.2333,9.7,8,intended or harmless: brief lift as the seat pivots
-frog-hip-ir-pails-rails,gap,shin_R/floor,0,9.6,4,confirmed
-bulgarian-split-squat,gap,foot_R/rear_bench,0,9.5,2,confirmed
+frog-hip-ir-pails-rails,gap,shin_R/floor,0,9.6,4,"confirmed, since fixed"
+bulgarian-split-squat,gap,foot_R/rear_bench,0,9.5,2,"confirmed, since fixed"
 bench-braced-side-bend,gap,hand_L/bench,1.8333,8.9,2,intended or harmless: the heel of the hand is down and the palm arches
 standing-hallux-press,gearPop,toe_support,0,11.6,1,intended or harmless
 standing-ball-scapular-cars,gearPop,stability_ball,0,9.2,1,fixed since the first pass
@@ -70,7 +70,7 @@ turkish-get-up,pop,toe_1_02_L,12.0833,14.2,12,unclear: a sharp change of speed t
 alternating-wall-march,pop,hindfoot_L,1.8333,13.3,1,"intended or harmless: a fast step, landing or release"
 seated-knee-cars,pop,toe_1_02_R,0,12.9,1,unclear: a one-frame twitch where the loop restarts; half-speed playback across the seam would settle it
 standing-overhead-shelf-reach,pop,middle_03_R,6,12.6,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-suitcase-step-and-balance,pop,toe_1_02_R,0,12,1,"seen, unclear"
+suitcase-step-and-balance,pop,toe_1_02_R,0,12,1,"seen, unclear, since fixed"
 kickstand-kettlebell-deadlift,pop,head,1.6,11.7,1,fixed since the first pass
 dumbbell-front-rack-carry,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
 farmers-walk,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
@@ -113,7 +113,7 @@ modified-curl-up,rest,head,4.5,70.9,2,intended or harmless: the lift is the move
 backward-crab-walk,rest,sit_bones,5.5,70,1,intended or harmless: the lift is the movement
 chin-tuck-with-head-lift,rest,head,2.3125,67.1,2,intended or harmless: the lift is the movement
 hollow-ankle-taps,rest,ribs,5.35,63.9,2,"confirmed, batch P1: the whole rib cage hangs clear of the floor. Since fixed, see seat-curl-support/README.md"
-single-leg-heel-dig-bridge,rest,sit_bones,1.5667,63.9,2,not viewed
+single-leg-heel-dig-bridge,rest,sit_bones,1.5667,63.9,2,"intended or harmless: the hips are held up (now 70), low back arch since fixed"
 heel-supported-dumbbell-pullover,rest,sit_bones,3.8,59.6,1,intended or harmless: the lift is the movement
 pelvic-roll-up-fly,rest,sit_bones,1.5667,58.4,1,intended or harmless: the lift is the movement
 pilates-double-leg-stretch,rest,ribs,3.3333,53.4,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor. Since fixed, see seat-curl-support/README.md"
@@ -162,7 +162,7 @@ leg-led-segmental-roll,rest,sit_bones,6.2083,20.4,1,"confirmed, batch P5: hips a
 assisted-double-knee-to-chest,rest,sit_bones,3.25,19.6,1,"intended or harmless: a hairline under the seat, visible only at floor level"
 supine-bent-knee-hip-flexion-pails-rails,rest,head,10,18.2,2,intended or harmless: a slim gap under a flat back that is otherwise supported
 alternating-leg-lifts,rest,ribs,3.5,16.5,2,intended or harmless: a slim gap under a flat back that is otherwise supported
-lumbar-roll-up,rest,sit_bones,2,16.5,1,not viewed
+lumbar-roll-up,rest,sit_bones,2,16.5,1,intended or harmless: the hips are held up (now 37)
 stability-ball-dead-bug,rest,ribs,0.5,16.5,2,intended or harmless: a slim gap under a flat back that is otherwise supported
 single-knee-to-chest,rest,sit_bones,1.0417,14.5,2,"intended or harmless: a hairline under the seat, visible only at floor level"
 supine-chin-nod,rest,sit_bones,0.5,14.2,1,"intended or harmless: a hairline under the seat, visible only at floor level"
@@ -181,7 +181,7 @@ childs-pose-to-cobra,skate,free hand_R/floor,8.2083,319.4,3,intended or harmless
 battement-tendu,skate,free foot_R/floor,2,314.7,1,intended or harmless: the slide is the movement
 modified-90-90-liftoff-rollover,skate,free foot_L/floor,4.9833,246.6,12,intended or harmless: the feet pivot and sweep in the switch
 shin-box-switch,skate,free foot_L/floor,5.7,241.3,14,intended or harmless: the feet pivot and sweep in the switch
-suitcase-step-and-balance,skate,free foot_R/floor,4.55,184.1,2,"seen, unclear"
+suitcase-step-and-balance,skate,free foot_R/floor,4.55,184.1,2,"seen, unclear, since fixed"
 quadruped-knee-to-elbow,skate,free shin_L/floor,3.9583,180.2,2,"confirmed, batch P4: the knee drags along the floor"
 bird-dog,skate,free shin_L/floor,0.6458,166.9,2,"confirmed, batch P4: the knee drags along the floor"
 quadruped-leg-extension,skate,free shin_L/floor,0.6458,166.9,2,"confirmed, batch P4: the knee drags along the floor"
@@ -202,7 +202,7 @@ supine-hip-distraction-external-rotation,skate,free foot_R/floor,3.5,89.4,7,inte
 supine-hip-distraction-internal-rotation,skate,free foot_R/floor,3.5,88.4,8,intended or harmless: the body slides away from the band as cued
 side-supported-hip-extension-adduction,skate,free foot_R/floor,1.3167,86,1,intended or harmless: the slide is the movement
 hip-hinge-reverse-lunge,skate,free foot_R/floor,4.2,80.9,3,"confirmed, batch P4: the flat foot slides into place"
-hip-flexion-twist-bridge,skate,free trunk/floor,5.2,80.7,3,not viewed
+hip-flexion-twist-bridge,skate,free trunk/floor,5.2,80.7,3,"confirmed, since fixed"
 supine-banded-long-axis-hip-distraction,skate,free head/floor,3.5,80,7,intended or harmless: the body slides away from the band as cued
 supported-supine-hip-distraction,skate,free head/floor,3.875,80,5,intended or harmless: the body slides away from the band as cued
 side-lying-open-book,skate,free arm_R/floor,4,78.8,3,intended or harmless: contact moves along the body as it rolls
@@ -216,12 +216,12 @@ y-pattern-toe-reaches,skate,free foot_L/floor,4.5,64.1,3,intended or harmless: a
 suspension-leg-swing,skate,free foot_R/floor,2.0167,61.2,2,intended or harmless: a brief skim at lift-off or landing
 floor-get-up,skate,free sit_bones/floor,2.6,58,8,intended or harmless: contact moves along the body as it rolls
 seated-hip-ir-liftoff,skate,free foot_R/floor,5.5333,57.2,2,intended or harmless: a brief skim at lift-off or landing
-banded-glute-bridge,skate,free trunk/floor,1.5,55.1,1,confirmed
+banded-glute-bridge,skate,free trunk/floor,1.5,55.1,1,"confirmed, since fixed"
 balancing-hip-dip,skate,free foot_R/floor,2.1333,52.9,2,intended or harmless: a brief skim at lift-off or landing
 foam-roller-banded-hip-traction,skate,free head/floor,3.75,51.1,3,intended or harmless: the body slides away from the band as cued
 controlled-foot-rollover,skate,free foot_L/floor,5.75,47.1,1,intended or harmless: the foot rolls or turns on its heel
-balance-platform-band-bridge,skate,free head/floor,2,46.2,3,not viewed
-wall-bridge,skate,free trunk/floor,1.6,46,1,not viewed
+balance-platform-band-bridge,skate,free head/floor,2,46.2,3,"confirmed, since fixed"
+wall-bridge,skate,free trunk/floor,1.6,46,1,"confirmed, since fixed"
 crawl-in-place,skate,free shin_L/floor,0.2,39.6,8,intended or harmless: a brief skim at lift-off or landing
 long-lever-heel-bridge,skate,free foot_R/floor,5,39.2,2,fixed since the first pass
 dumbbell-suitcase-march,skate,free foot_R/floor,0.1333,38.7,4,intended or harmless: a brief skim at lift-off or landing
@@ -230,7 +230,7 @@ walk-in-place,skate,free foot_L/floor,7.6667,35.3,3,intended or harmless: a brie
 high-plank-shoulder-taps,skate,free hand_R/floor,0.6458,35.1,4,intended or harmless: a brief skim at lift-off or landing
 seated-shin-grab-stretch,skate,free hand_R/floor,4,34.4,1,intended or harmless: a brief skim at lift-off or landing
 side-lying-hip-ir-isometric,skate,free foot_R/floor,1.4,33.5,1,intended or harmless: the resting toes shift as the shin turns
-supine-hamstring-activation,skate,free trunk/floor,1.4,32.8,1,not viewed
+supine-hamstring-activation,skate,free trunk/floor,1.4,32.8,1,"confirmed, since fixed"
 tall-kneeling-hip-hinge,skate,free foot_R/floor,3,32.4,2,intended or harmless: the resting toes shift as the shin turns
 dumbbell-arm-bar-roll,skate,free head/floor,2,30.5,1,intended or harmless: contact moves along the body as it rolls
 boxing-step-and-drag,skate,free foot_R/floor,1.1,29.1,2,intended or harmless: a brief skim at lift-off or landing
@@ -253,7 +253,7 @@ floor-seated-tibial-rotation,skate,free foot_R/floor,12,20.2,1,intended or harml
 side-lying-to-sitting-at-bed-edge,slip,sit_bones/bed,4.5,255.9,1,intended or harmless
 shin-box-switch,slip,sit_bones/floor,1.3,114.1,4,intended or harmless
 modified-90-90-liftoff-rollover,slip,sit_bones/floor,3.2,107,6,intended or harmless
-bench-prayer-stretch,slip,elbow_L/bench,1.2667,58.1,2,"seen, unclear"
+bench-prayer-stretch,slip,elbow_L/bench,1.2667,58.1,2,"seen, unclear, since fixed"
 standing-stick-thoracic-opener,slip,hand_R/pole,0.3833,33.8,1,"confirmed, since fixed"
 seated-good-morning,slip,sit_bones/bench,2.375,28.1,1,intended or harmless
 kneeling-downdog-roll-up,slip,shin_L/floor,2.9333,23.3,2,intended or harmless

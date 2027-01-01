@@ -62,12 +62,12 @@
       "cue": "Hold here.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -95,
-        "neck_flexion": -8.4,
+        "pelvis_anterior_tilt": -104,
+        "neck_flexion": -8.42,
         "clavicle_protraction_L": -17.1,
         "clavicle_protraction_R": -17.1,
-        "shoulder_flexion_L": -22.5,
-        "shoulder_flexion_R": -22.5,
+        "shoulder_flexion_L": -22.46,
+        "shoulder_flexion_R": -22.46,
         "shoulder_abduction_L": 60,
         "shoulder_abduction_R": 60,
         "elbow_flexion_L": 5,
@@ -82,25 +82,27 @@
         "knee_flexion_R": 114,
         "ankle_dorsiflexion_L": -6,
         "ankle_dorsiflexion_R": -6,
-        "lumbar_flexion": 3
+        "lumbar_flexion": 11.27,
+        "thoracic_flexion": 0.75
       },
+      "pelvis_offset_m": [0, 0.006, 0],
       "active_muscles": {
         "primary": ["abdominals"],
         "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
-      "t": 2.0,
+      "t": 2,
       "label": "Lower",
       "cue": "Hips down. Land both feet softly.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -95,
-        "neck_flexion": -8.4,
+        "pelvis_anterior_tilt": -104,
+        "neck_flexion": -8.42,
         "clavicle_protraction_L": -17.1,
         "clavicle_protraction_R": -17.1,
-        "shoulder_flexion_L": -22.5,
-        "shoulder_flexion_R": -22.5,
+        "shoulder_flexion_L": -22.46,
+        "shoulder_flexion_R": -22.46,
         "shoulder_abduction_L": 60,
         "shoulder_abduction_R": 60,
         "elbow_flexion_L": 5,
@@ -115,8 +117,10 @@
         "knee_flexion_R": 114,
         "ankle_dorsiflexion_L": -6,
         "ankle_dorsiflexion_R": -6,
-        "lumbar_flexion": 3
+        "lumbar_flexion": 11.27,
+        "thoracic_flexion": 0.75
       },
+      "pelvis_offset_m": [0, 0.006, 0],
       "active_muscles": {
         "primary": ["abdominals"],
         "secondary": ["obliques_L", "obliques_R"]
