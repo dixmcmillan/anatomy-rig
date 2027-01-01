@@ -2,7 +2,40 @@
 
 **Pick the open-front Roman chair (option B). Then build a fixed rack, an adjustable bench, and a cable tower, in that order.** Wedges and bolsters need no new equipment type.
 
-This is an options study for the first two items of [#272](https://github.com/dixmcmillan/anatomy-rig/issues/272). Nothing in the viewer or the motion files changes here.
+This began as an options study for the first two items of [#272](https://github.com/dixmcmillan/anatomy-rig/issues/272). The maintainer has since decided, and the results are under [Decisions](#decisions). The sections after that are the study as it was written.
+
+## Decisions
+
+1. **Roman chair:** option B, the open front.
+2. **Feet:** both on a footplate, as on a 45° bench. The left foot no longer hangs under the roller.
+3. **Next apparatus:** a rack with safeties that stands still. The bar is not taken off the hooks.
+
+A hip pad was not decided, so the chair has none and the thigh pad keeps its place along the leg.
+
+### The chair as built
+
+![The shipped chair and the open-front chair at setup, in the hold and on the return, with close views of the feet](roman-chair-open-front.jpg)
+
+The legs now come together, with the left foot about 155 mm ahead of the right and both knees slightly bent. Both feet stand flat on a 45° plate. The trunk, arms, timing, phases and cues are unchanged. The body sits about 60 mm higher so the plate clears the floor, and the pad moves up with it.
+
+Measured on the compiled clip at 229 times (every frame, half frame and key), in millimetres. Each gap stayed the same to 0.01 mm.
+
+| | Before | Now |
+| --- | ---: | ---: |
+| Left heel / ball of foot to plate | no plate, foot 125 above the floor | 1.75 / 1.36 |
+| Right heel / ball of foot to plate | no plate, foot edge on the floor | 1.82 / 1.28 |
+| Foot slide, either foot | 0.00 | 0.00 |
+| Right thigh to pad | 0.72 | 0.52 |
+| Left shin to roller | 2.02 | 0.99 |
+| Width of left shin contact | 10 | 41 |
+| Left / right shin to nearest post | 130 / 171 | 254 / 131 |
+| Lower legs and feet hidden by equipment, front view | 5% | 0% |
+| Lower legs and feet hidden by equipment, angled view | 10% | 16% |
+| Skin crossing any part | none | none |
+
+The angled view hides more than before because the plate and the full roller sit in front of the feet from the far side. The front view, which the clip opens with, is clear.
+
+**Older viewers.** The footplate is a `slant_board`, a part every published viewer knows. Packages 0.3.0, 0.7.0 and 0.8.0 accept the new manifest entry. Loaded and drawn in 0.8.0, the clip shows the old frame with a solid wedge under the feet. A newer viewer given the older motion file still draws the open frame, without a plate.
 
 ## Roman chair
 
@@ -47,7 +80,7 @@ Distances are in millimetres from the skin to the nearest equipment surface. The
 
 All five meet the limits in the [existing contact test](../../scripts/audit/core-support.test.mjs): thigh within 2 mm, left shin within 3 mm, shins at least 120 mm from each post, right foot down.
 
-**Only the right foot is on the floor.** The left foot hangs about 125 mm up in every option, held by the restraint on the left shin. That comes from the pose, and changing the chair does not fix it.
+**Only the right foot is on the floor.** (The footplate has since fixed this.) The left foot hangs about 125 mm up in every option, held by the restraint on the left shin. That comes from the pose, and changing the chair does not fix it.
 
 ### Building B
 
@@ -141,10 +174,3 @@ Any new type therefore has to reach host apps in a viewer release before they mo
 - **Older viewers:** no change, since these parts are already known.
 
 **Walking aids** stay with [#141](https://github.com/dixmcmillan/anatomy-rig/issues/141) and the cane follow-up in [#363](https://github.com/dixmcmillan/anatomy-rig/issues/363).
-
-## Questions for the maintainer
-
-1. Is B the right chair, or does the more familiar look of C matter more than a clear view of the feet?
-2. Should the pad support the hip as well as the thigh for this exercise?
-3. Is it right that the left foot hangs free, or should both feet be supported?
-4. Is a rack that only stands there useful enough to ship before the bar can be taken off the hooks?

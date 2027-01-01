@@ -1,5 +1,7 @@
 # Roman chair fit and equipment priorities
 
+**Superseded.** This describes the first connected chair. The [open-front chair with a footplate](apparatus-options.md#the-chair-as-built) replaced it.
+
 The [side bend](../../motions/incline-roman-chair-side-bend.json) already had close support. The gap was in the picture. The thigh rested on a wedge stacked on a bench, with a freestanding bar beyond the feet. Two rails now join the pad upright to the restraint posts, leaving floor space between them for the right foot.
 
 The existing `roman_chair` equipment entry and aligned bench, thigh pad and bar select the [connected rendering](../../viewer/src/roman-chair.ts). A 52 mm cushion follows the 35° deck. Two padded sleeves keep their original diameters on a thinner axle. The frame, pad and restraint retain the three visibility IDs and the same support guides. Studio still edits the underlying parts. Removing a part or changing the expected orientation restores the ordinary shapes. No new solver target, apparatus type or motion data is needed.

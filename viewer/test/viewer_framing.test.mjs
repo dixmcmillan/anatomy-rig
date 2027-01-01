@@ -2170,23 +2170,29 @@ test("bird dog marks only the confirmed palm and knee patches, including both si
   assert.ok(g.path.visible && !hand.visible && !right.visible && !left.visible);
 });
 
-test("the chair marks the right thigh deck and left shin sleeve only while each is shown", compiledGuides, async () => {
+test("the chair marks the thigh pad, shin roller and both feet only while each part is shown", compiledGuides, async () => {
   const viewer = await loadEquipmentMotion("incline-roman-chair-side-bend");
   viewer.setMotionGuides({ path: true, steady: false, start: false, support: true });
-  const pad = viewer.guides.getObjectByName("Right thigh pad");
-  const bar = viewer.guides.getObjectByName("Left shin restraint");
+  const [pad, bar, left, right] = ["Right thigh pad", "Left shin restraint", "Left foot", "Right foot"]
+    .map(name => viewer.guides.getObjectByName(name));
+  const marks = [pad, bar, left, right];
+  const expected = [[0.0314, 0.4888, 0.0349], [0.6465, 0.2951, 0.0691], [0.7233, 0.1426, 0.2069], [0.6849, 0.1042, 0.0501]]
+    .map(p => new THREE.Vector3(...p));
   for (const t of [0, 0.72, 1.4, 2, 3.799, 3.8, 0.001, 2.7, 1.41]) {
     viewer.seek(t);
-    assert.ok(pad.visible && bar.visible);
-    assert.ok(pad.position.distanceTo(new THREE.Vector3(0.0802, 0.4319, 0.0300)) < 0.001);
-    assert.ok(bar.position.distanceTo(new THREE.Vector3(0.6556, 0.2964, -0.0291)) < 0.001);
+    for (const [i, mark] of marks.entries()) {
+      assert.ok(mark.visible, mark.name + " at " + t);
+      assert.ok(mark.position.distanceTo(expected[i]) < 0.001, mark.name + " at " + t);
+    }
   }
   viewer.setPropVisible("apparatus:thigh_pad", false);
-  assert.ok(!pad.visible && bar.visible);
+  assert.ok(!pad.visible && bar.visible && left.visible);
   viewer.setPropVisible("apparatus:bar", false);
   assert.ok(!bar.visible && viewer.guides.path.visible);
+  viewer.setPropVisible("apparatus:footplate", false);
+  assert.ok(!left.visible && !right.visible);
   viewer.setPropsVisible(true);
-  assert.ok(pad.visible && bar.visible);
+  assert.ok(marks.every(mark => mark.visible));
 });
 
 test("both ankle comparison entries keep the same band slopes, ties and step in view", {

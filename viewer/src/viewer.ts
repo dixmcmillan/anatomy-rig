@@ -1,5 +1,5 @@
 import { addBenchPart, inclineBench } from "./incline-bench.js";
-import { addChairFrame, addThighPad, romanChair } from "./roman-chair.js";
+import { addChairFrame, addFootplate, addRestraint, addThighPad, romanChair } from "./roman-chair.js";
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
 import { buildControl, buildsFor, pressMorphed, pressSkinned, type FigureBuild } from "./figure-build.js";
@@ -1405,6 +1405,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           addChairFrame(grp, chair, steelDarkMat);
         } else if (chair && item === chair.pad) {
           addThighPad(grp, chair, w, d, steelDarkMat, padMat);
+        } else if (chair && item === chair.plate) {
+          addFootplate(grp, chair, w, d, steelDarkMat, gripMat);
+        } else if (chair && item === chair.bar) {
+          addRestraint(grp, chair, steelDarkMat, barMat, padMat);
         } else if (item.kind === "stability_ball" || item.kind === "balance_dome" || item.kind === "balance_platform") {
           addBallSupport(grp, item.kind, w, d, h);
         } else if (item.kind === "foam_roller") {
@@ -1480,8 +1484,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           }
         } else if (item.kind === "bar") {
           const barR = Math.max(0.01, 0.5 * d);
-          const axle = item === chair?.bar ? 0.014 : barR;
-          const barGeo = new THREE.CylinderGeometry(axle, axle, w, 24);
+          const barGeo = new THREE.CylinderGeometry(barR, barR, w, 24);
           barGeo.rotateZ(Math.PI / 2);
           const bar = new THREE.Mesh(barGeo, barMat);
           bar.castShadow = true;
@@ -1490,7 +1493,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           const knurlGeo = new THREE.CylinderGeometry(barR * 1.12, barR * 1.12, 0.16, 20);
           knurlGeo.rotateZ(Math.PI / 2);
           for (const xSign of [-1, 1]) {
-            const knurl = new THREE.Mesh(knurlGeo, item === chair?.bar ? padMat : knurlMat);
+            const knurl = new THREE.Mesh(knurlGeo, knurlMat);
             knurl.position.x = xSign * Math.min(0.28, w * 0.3);
             knurl.castShadow = true;
             grp.add(knurl);
@@ -1505,7 +1508,6 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
             post.castShadow = true;
             grp.add(post);
 
-            if (item === chair?.bar) continue;
             const flange = new THREE.Mesh(flangeGeo, steelDarkMat);
             flange.position.set(xSign * (0.5 * w), -postH + 0.008, 0);
             flange.receiveShadow = true;
