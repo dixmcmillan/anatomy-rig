@@ -211,7 +211,7 @@ Blue outlines everything touching the floor or an item. The red line drops from 
 
 ### What stays unclear in the 80
 
-- **`suspension-leg-swing` (73 beside the standing foot).** Unclear, left for the maintainer: do the straps carry load or only steady the body? The pelvis stays midway between the feet and each hand holds a strap, so uneven pull on the straps could hold this. It is not counted as a fault.
+- **`suspension-leg-swing` (73 beside the standing foot).** Unclear, left for the maintainer: do the straps carry load or only steady the body? The pelvis stays midway between the feet and each hand holds a strap, so uneven pull on the straps could hold this. It is not counted as a fault. **Since fixed**: [the figure now stands over its foot](regressions-balance/README.md#suspension-leg-swing).
 
 ### Large readings that are fine
 

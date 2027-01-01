@@ -32,8 +32,9 @@ const partial = "kettlebell-get-up-to-elbow";
 const full = "turkish-get-up";
 const swing = "one-arm-kettlebell-swing";
 const windmill = "kettlebell-windmill";
+const block = "kettlebell-windmill-to-block";
 
-for (const id of [partial, full, windmill, swing]) {
+for (const id of [partial, full, windmill, block, swing]) {
   const motion = read("motions/" + id + ".json");
   for (const baked of [false, true]) {
     const file = new URL(baked ? "dist/motions/" + id + ".glb" : "dist/base-figure.glb", root);
@@ -83,7 +84,7 @@ for (const id of [partial, full, windmill, swing]) {
         assert.ok(bell.position.distanceTo(hand.palmCenter) < 0.009, where + " grip");
         if (!f) {
           start = center.clone();
-          planted = (id === swing || id === windmill ? right.concat(left) : right)
+          planted = (id === swing || id === windmill || id === block ? right.concat(left) : right)
             .filter(p => p.y < 0.003).map(p => [p, p.clone()]);
           assert.ok(planted.length);
         } else {
@@ -113,7 +114,7 @@ for (const id of [partial, full, windmill, swing]) {
         const gap = ironGap(iron, forearm);
         assert.ok(gap >= 0 && gap < 0.008, where + " forearm gap " + gap);
         const phase = Math.min(f, end - f); // Check the same contacts in reverse, too.
-        if (id === windmill) {
+        if (id === windmill || id === block) {
           if (phase >= 68) {
             assert.ok(bone("pelvis").x < -0.09 && low(palm) < 0.4, where + " hip shift and reach");
             assert.ok(bone("upper_arm_R").y > bone("upper_arm_L").y + 0.3, where + " chest turn");

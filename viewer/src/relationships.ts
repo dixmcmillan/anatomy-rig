@@ -59,6 +59,9 @@ progress("bodyweight-squat", "goblet-box-squat", "Add a weight at the chest and 
 progress("bodyweight-squat", "offset-dumbbell-front-squat", "Carry a dumbbell on one side of the chest.", "Remove the offset load.");
 progress("adductor-twist-squat", "banded-twist-squat", "Add outward band tension during the turn.", "Take off the band.");
 progress("split-squat", "bulgarian-split-squat", "Elevate the back foot on a bench.", "Return the back foot to the floor.");
+progress("bulgarian-split-squat", "bulgarian-split-squat-one-dumbbell", "Hold one dumbbell on the back-leg side.", "Put the dumbbell down and let the arms move freely.");
+progress("bulgarian-split-squat", "bulgarian-split-squat-two-dumbbells", "Hold a dumbbell in each hand.", "Put the dumbbells down and let the arms move freely.");
+progress("bulgarian-split-squat-one-dumbbell", "bulgarian-split-squat-two-dumbbells", "Add a second dumbbell so each hand holds one.", "Hold a single dumbbell on the back-leg side.");
 progress("split-squat", "dumbbell-split-squat-slow-lowering", "Add dumbbells and control a slow descent.", "Use an unloaded split stance.");
 progress("hip-hinge-reverse-lunge", "reverse-lunge", "Bend both knees and lower the back knee toward the floor.", "Tip forward and reach the back leg long for a light toe tap.");
 progress("split-squat", "reverse-lunge", "Step back and return to standing between lunges.", "Keep both feet in a fixed split stance.");
@@ -327,6 +330,7 @@ pair("kickstand-kettlebell-deadlift", "two-handed-floor-to-waist-kettlebell-lift
 pair("dumbbell-arm-bar-roll", "kettlebell-get-up-to-elbow", "Compare rolling under a dumbbell with rising to the elbow under a kettlebell.");
 progress("kettlebell-get-up-to-elbow", "turkish-get-up", "Continue through the palm and knee to standing.", "Practice the roll to the elbow and back.");
 prepare("floor-get-up", "turkish-get-up", "Rehearse the floor rise and return without a load.");
+progress("kettlebell-windmill-to-block", "kettlebell-windmill", "Take the block away and stop the reach without a target.", "Reach the lower hand to a yoga block inside the front foot.");
 pair("turkish-get-up", "kettlebell-windmill", "Compare turning under the bell from half kneeling and from standing.");
 pair("kickstand-kettlebell-deadlift", "kettlebell-windmill", "Compare hinging with a hanging load and with a bell overhead.");
 progress("kettlebell-swing", "one-arm-kettlebell-swing", "Swing with one hand while keeping the shoulders square.", "Practice the hip drive with both hands on the handle.");
@@ -467,7 +471,7 @@ alternatives("Two-leg squat", "bench-sit-to-stand", "bodyweight-squat", "goblet-
 alternatives("Lateral squat", "adductor-twist-squat", "banded-twist-squat", "cossack-squat-flow", "lateral-kickstand-squat", "side-step-squat");
 alternatives("Single-leg knee control", "balancing-hip-dip", "forward-step-down", "loaded-eccentric-step-down", "single-leg-mini-squat");
 alternatives("Lunge with a slider", "braced-slider-lunge-head-turn", "wall-slider-hamstring-lunge");
-alternatives("Split squat", "bulgarian-split-squat", "dumbbell-split-squat-slow-lowering", "split-squat");
+alternatives("Split squat", "bulgarian-split-squat", "bulgarian-split-squat-one-dumbbell", "bulgarian-split-squat-two-dumbbells", "dumbbell-split-squat-slow-lowering", "split-squat");
 alternatives("Step up", "forward-step-up", "lateral-step-up", "reverse-step-up");
 alternatives("Single-leg balance", "single-arm-overhead-balance", "single-leg-balance-with-arm-sweep", "single-leg-balance-with-head-turns", "single-leg-balance", "single-leg-diagonal-arm-sweep", "single-leg-hip-opening-balance", "single-leg-knee-extension-balance", "single-leg-overhead-ball-lift");
 alternatives("Standing weight shifts", "diagonal-weight-shift", "forward-and-backward-weight-shift", "lateral-weight-shift");
