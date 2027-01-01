@@ -48,6 +48,7 @@ export {
   type MotionRegistry,
   type MotionTeaching,
   type RollerTravelKey,
+  type TravelAxis,
   type TipKey,
   type ShapeWeights,
   type TeachingMistake,

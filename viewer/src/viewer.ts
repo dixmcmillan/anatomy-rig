@@ -19,7 +19,7 @@ import { Examiner, examinerAt } from "./examiner.js";
 import { tractionArrow, updateWristArrow } from "./traction-props.js";
 import { createLandmine } from "./landmine.js";
 import { BAND_ARC_POINTS, BAND_ROWS, thighBand } from "./thigh-band.js";
-import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, platformLift, updateFoamRoller, updateToePressArrow, updateTrainingProp } from "./training-props.js";
+import { addBallSupport, createFoamRoller, createToePressArrow, createTrainingProp, platformLift, updateFoamRoller, updateRollingBall, updateToePressArrow, updateTrainingProp } from "./training-props.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -2261,9 +2261,10 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     }
     this.syncApparatusProps();
     this.currentMotion?.apparatus?.forEach((app, i) => {
-      if (app.kind === "foam_roller" && app.travel) {
-        updateFoamRoller(this.apparatusGroup.children[i].children[0], app.travel, this.getCurrentPlaybackTime());
-      }
+      if (!app.travel) return;
+      const prop = this.apparatusGroup.children[i].children[0];
+      if (app.kind === "foam_roller") updateFoamRoller(prop, app.travel, this.getCurrentPlaybackTime());
+      else if (app.kind === "stability_ball") updateRollingBall(prop, app, this.getCurrentPlaybackTime());
     });
     if (this.toePressArrow && this.currentMotion) {
       updateToePressArrow(this.toePressArrow, this.currentMotion.phases, this.getCurrentPlaybackTime());

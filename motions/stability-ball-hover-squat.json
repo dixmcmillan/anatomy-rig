@@ -18,7 +18,139 @@
         0.55,
         0.55,
         0.55
-      ]
+      ],
+      "travel": [
+        {
+          "t": 0,
+          "distance_m": 0.0
+        },
+        {
+          "t": 0.166667,
+          "distance_m": -0.0007,
+          "easing": "linear"
+        },
+        {
+          "t": 0.333333,
+          "distance_m": -0.0031,
+          "easing": "linear"
+        },
+        {
+          "t": 0.5,
+          "distance_m": -0.0078,
+          "easing": "linear"
+        },
+        {
+          "t": 0.666667,
+          "distance_m": -0.0159,
+          "easing": "linear"
+        },
+        {
+          "t": 0.833333,
+          "distance_m": -0.0281,
+          "easing": "linear"
+        },
+        {
+          "t": 1,
+          "distance_m": -0.0445,
+          "easing": "linear"
+        },
+        {
+          "t": 1.166667,
+          "distance_m": -0.0636,
+          "easing": "linear"
+        },
+        {
+          "t": 1.333333,
+          "distance_m": -0.0852,
+          "easing": "linear"
+        },
+        {
+          "t": 1.5,
+          "distance_m": -0.1076,
+          "easing": "linear"
+        },
+        {
+          "t": 1.666667,
+          "distance_m": -0.128,
+          "easing": "linear"
+        },
+        {
+          "t": 1.833333,
+          "distance_m": -0.14,
+          "easing": "linear"
+        },
+        {
+          "t": 2,
+          "distance_m": -0.1445,
+          "easing": "linear"
+        },
+        {
+          "t": 4,
+          "distance_m": -0.1445,
+          "easing": "linear"
+        },
+        {
+          "t": 4.166667,
+          "distance_m": -0.14,
+          "easing": "linear"
+        },
+        {
+          "t": 4.333333,
+          "distance_m": -0.128,
+          "easing": "linear"
+        },
+        {
+          "t": 4.5,
+          "distance_m": -0.1076,
+          "easing": "linear"
+        },
+        {
+          "t": 4.666667,
+          "distance_m": -0.0852,
+          "easing": "linear"
+        },
+        {
+          "t": 4.833333,
+          "distance_m": -0.0636,
+          "easing": "linear"
+        },
+        {
+          "t": 5,
+          "distance_m": -0.0445,
+          "easing": "linear"
+        },
+        {
+          "t": 5.166667,
+          "distance_m": -0.0281,
+          "easing": "linear"
+        },
+        {
+          "t": 5.333333,
+          "distance_m": -0.0159,
+          "easing": "linear"
+        },
+        {
+          "t": 5.5,
+          "distance_m": -0.0078,
+          "easing": "linear"
+        },
+        {
+          "t": 5.666667,
+          "distance_m": -0.0031,
+          "easing": "linear"
+        },
+        {
+          "t": 5.833333,
+          "distance_m": -0.0007,
+          "easing": "linear"
+        },
+        {
+          "t": 6,
+          "distance_m": 0.0,
+          "easing": "linear"
+        }
+      ],
+      "travel_axis": "up"
     },
     {
       "kind": "wall",
@@ -122,8 +254,8 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 26.97,
-        "hip_flexion_R": 26.97,
+        "hip_flexion_L": 26.96,
+        "hip_flexion_R": 26.96,
         "knee_flexion_L": 13.53,
         "knee_flexion_R": 13.53,
         "ankle_dorsiflexion_L": -15.43,
@@ -158,12 +290,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 29.16,
-        "hip_flexion_R": 29.16,
+        "hip_flexion_L": 29.13,
+        "hip_flexion_R": 29.13,
         "knee_flexion_L": 17.78,
         "knee_flexion_R": 17.78,
-        "ankle_dorsiflexion_L": -13.38,
-        "ankle_dorsiflexion_R": -13.38,
+        "ankle_dorsiflexion_L": -13.35,
+        "ankle_dorsiflexion_R": -13.35,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 13.41,
@@ -194,12 +326,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 32.56,
-        "hip_flexion_R": 32.56,
+        "hip_flexion_L": 32.47,
+        "hip_flexion_R": 32.47,
         "knee_flexion_L": 24.19,
         "knee_flexion_R": 24.19,
-        "ankle_dorsiflexion_L": -10.37,
-        "ankle_dorsiflexion_R": -10.37,
+        "ankle_dorsiflexion_L": -10.28,
+        "ankle_dorsiflexion_R": -10.28,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 17.19,
@@ -230,12 +362,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 37.08,
-        "hip_flexion_R": 37.08,
+        "hip_flexion_L": 36.83,
+        "hip_flexion_R": 36.83,
         "knee_flexion_L": 32.22,
         "knee_flexion_R": 32.22,
-        "ankle_dorsiflexion_L": -6.86,
-        "ankle_dorsiflexion_R": -6.86,
+        "ankle_dorsiflexion_L": -6.61,
+        "ankle_dorsiflexion_R": -6.61,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 21.93,
@@ -266,12 +398,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 42.6,
-        "hip_flexion_R": 42.6,
+        "hip_flexion_L": 42.05,
+        "hip_flexion_R": 42.05,
         "knee_flexion_L": 41.34,
         "knee_flexion_R": 41.34,
-        "ankle_dorsiflexion_L": -3.26,
-        "ankle_dorsiflexion_R": -3.26,
+        "ankle_dorsiflexion_L": -2.71,
+        "ankle_dorsiflexion_R": -2.71,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 27.3,
@@ -302,12 +434,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 48.89,
-        "hip_flexion_R": 48.89,
+        "hip_flexion_L": 47.95,
+        "hip_flexion_R": 47.95,
         "knee_flexion_L": 51.0,
         "knee_flexion_R": 51.0,
-        "ankle_dorsiflexion_L": 0.11,
-        "ankle_dorsiflexion_R": 0.11,
+        "ankle_dorsiflexion_L": 1.05,
+        "ankle_dorsiflexion_R": 1.05,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 33.0,
@@ -338,12 +470,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 55.47,
-        "hip_flexion_R": 55.47,
+        "hip_flexion_L": 54.0,
+        "hip_flexion_R": 54.0,
         "knee_flexion_L": 60.66,
         "knee_flexion_R": 60.66,
-        "ankle_dorsiflexion_L": 3.19,
-        "ankle_dorsiflexion_R": 3.19,
+        "ankle_dorsiflexion_L": 4.66,
+        "ankle_dorsiflexion_R": 4.66,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 38.7,
@@ -374,12 +506,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 60.69,
-        "hip_flexion_R": 60.69,
+        "hip_flexion_L": 60.23,
+        "hip_flexion_R": 60.23,
         "knee_flexion_L": 69.78,
         "knee_flexion_R": 69.78,
-        "ankle_dorsiflexion_L": 7.09,
-        "ankle_dorsiflexion_R": 7.09,
+        "ankle_dorsiflexion_L": 7.55,
+        "ankle_dorsiflexion_R": 7.55,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 44.07,
@@ -410,12 +542,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 65.42,
-        "hip_flexion_R": 65.42,
+        "hip_flexion_L": 66.36,
+        "hip_flexion_R": 66.36,
         "knee_flexion_L": 77.81,
         "knee_flexion_R": 77.81,
-        "ankle_dorsiflexion_L": 10.39,
-        "ankle_dorsiflexion_R": 10.39,
+        "ankle_dorsiflexion_L": 9.45,
+        "ankle_dorsiflexion_R": 9.45,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 48.81,
@@ -446,12 +578,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 69.51,
-        "hip_flexion_R": 69.51,
+        "hip_flexion_L": 71.82,
+        "hip_flexion_R": 71.82,
         "knee_flexion_L": 84.22,
         "knee_flexion_R": 84.22,
-        "ankle_dorsiflexion_L": 12.71,
-        "ankle_dorsiflexion_R": 12.71,
+        "ankle_dorsiflexion_L": 10.4,
+        "ankle_dorsiflexion_R": 10.4,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 52.59,
@@ -482,12 +614,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 72.41,
-        "hip_flexion_R": 72.41,
+        "hip_flexion_L": 74.83,
+        "hip_flexion_R": 74.83,
         "knee_flexion_L": 88.47,
         "knee_flexion_R": 88.47,
-        "ankle_dorsiflexion_L": 14.06,
-        "ankle_dorsiflexion_R": 14.06,
+        "ankle_dorsiflexion_L": 11.64,
+        "ankle_dorsiflexion_R": 11.64,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 55.09,
@@ -518,12 +650,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 73.51,
-        "hip_flexion_R": 73.51,
+        "hip_flexion_L": 75.96,
+        "hip_flexion_R": 75.96,
         "knee_flexion_L": 90.0,
         "knee_flexion_R": 90.0,
-        "ankle_dorsiflexion_L": 14.49,
-        "ankle_dorsiflexion_R": 14.49,
+        "ankle_dorsiflexion_L": 12.04,
+        "ankle_dorsiflexion_R": 12.04,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 56.0,
@@ -552,12 +684,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 73.51,
-        "hip_flexion_R": 73.51,
+        "hip_flexion_L": 75.96,
+        "hip_flexion_R": 75.96,
         "knee_flexion_L": 90.0,
         "knee_flexion_R": 90.0,
-        "ankle_dorsiflexion_L": 14.49,
-        "ankle_dorsiflexion_R": 14.49,
+        "ankle_dorsiflexion_L": 12.04,
+        "ankle_dorsiflexion_R": 12.04,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 56.0,
@@ -588,12 +720,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 72.41,
-        "hip_flexion_R": 72.41,
+        "hip_flexion_L": 74.83,
+        "hip_flexion_R": 74.83,
         "knee_flexion_L": 88.47,
         "knee_flexion_R": 88.47,
-        "ankle_dorsiflexion_L": 14.06,
-        "ankle_dorsiflexion_R": 14.06,
+        "ankle_dorsiflexion_L": 11.64,
+        "ankle_dorsiflexion_R": 11.64,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 55.09,
@@ -624,12 +756,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 69.51,
-        "hip_flexion_R": 69.51,
+        "hip_flexion_L": 71.82,
+        "hip_flexion_R": 71.82,
         "knee_flexion_L": 84.22,
         "knee_flexion_R": 84.22,
-        "ankle_dorsiflexion_L": 12.71,
-        "ankle_dorsiflexion_R": 12.71,
+        "ankle_dorsiflexion_L": 10.4,
+        "ankle_dorsiflexion_R": 10.4,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 52.59,
@@ -660,12 +792,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 65.42,
-        "hip_flexion_R": 65.42,
+        "hip_flexion_L": 66.36,
+        "hip_flexion_R": 66.36,
         "knee_flexion_L": 77.81,
         "knee_flexion_R": 77.81,
-        "ankle_dorsiflexion_L": 10.39,
-        "ankle_dorsiflexion_R": 10.39,
+        "ankle_dorsiflexion_L": 9.45,
+        "ankle_dorsiflexion_R": 9.45,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 48.81,
@@ -696,12 +828,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 60.69,
-        "hip_flexion_R": 60.69,
+        "hip_flexion_L": 60.23,
+        "hip_flexion_R": 60.23,
         "knee_flexion_L": 69.78,
         "knee_flexion_R": 69.78,
-        "ankle_dorsiflexion_L": 7.09,
-        "ankle_dorsiflexion_R": 7.09,
+        "ankle_dorsiflexion_L": 7.55,
+        "ankle_dorsiflexion_R": 7.55,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 44.07,
@@ -732,12 +864,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 55.47,
-        "hip_flexion_R": 55.47,
+        "hip_flexion_L": 54.0,
+        "hip_flexion_R": 54.0,
         "knee_flexion_L": 60.66,
         "knee_flexion_R": 60.66,
-        "ankle_dorsiflexion_L": 3.19,
-        "ankle_dorsiflexion_R": 3.19,
+        "ankle_dorsiflexion_L": 4.66,
+        "ankle_dorsiflexion_R": 4.66,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 38.7,
@@ -768,12 +900,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 48.89,
-        "hip_flexion_R": 48.89,
+        "hip_flexion_L": 47.95,
+        "hip_flexion_R": 47.95,
         "knee_flexion_L": 51.0,
         "knee_flexion_R": 51.0,
-        "ankle_dorsiflexion_L": 0.11,
-        "ankle_dorsiflexion_R": 0.11,
+        "ankle_dorsiflexion_L": 1.05,
+        "ankle_dorsiflexion_R": 1.05,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 33.0,
@@ -804,12 +936,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 42.6,
-        "hip_flexion_R": 42.6,
+        "hip_flexion_L": 42.05,
+        "hip_flexion_R": 42.05,
         "knee_flexion_L": 41.34,
         "knee_flexion_R": 41.34,
-        "ankle_dorsiflexion_L": -3.26,
-        "ankle_dorsiflexion_R": -3.26,
+        "ankle_dorsiflexion_L": -2.71,
+        "ankle_dorsiflexion_R": -2.71,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 27.3,
@@ -840,12 +972,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 37.08,
-        "hip_flexion_R": 37.08,
+        "hip_flexion_L": 36.83,
+        "hip_flexion_R": 36.83,
         "knee_flexion_L": 32.22,
         "knee_flexion_R": 32.22,
-        "ankle_dorsiflexion_L": -6.86,
-        "ankle_dorsiflexion_R": -6.86,
+        "ankle_dorsiflexion_L": -6.61,
+        "ankle_dorsiflexion_R": -6.61,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 21.93,
@@ -876,12 +1008,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 32.56,
-        "hip_flexion_R": 32.56,
+        "hip_flexion_L": 32.47,
+        "hip_flexion_R": 32.47,
         "knee_flexion_L": 24.19,
         "knee_flexion_R": 24.19,
-        "ankle_dorsiflexion_L": -10.37,
-        "ankle_dorsiflexion_R": -10.37,
+        "ankle_dorsiflexion_L": -10.28,
+        "ankle_dorsiflexion_R": -10.28,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 17.19,
@@ -912,12 +1044,12 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 29.16,
-        "hip_flexion_R": 29.16,
+        "hip_flexion_L": 29.13,
+        "hip_flexion_R": 29.13,
         "knee_flexion_L": 17.78,
         "knee_flexion_R": 17.78,
-        "ankle_dorsiflexion_L": -13.38,
-        "ankle_dorsiflexion_R": -13.38,
+        "ankle_dorsiflexion_L": -13.35,
+        "ankle_dorsiflexion_R": -13.35,
         "tibial_external_rotation_L": 0,
         "tibial_external_rotation_R": 0,
         "shoulder_flexion_L": 13.41,
@@ -948,8 +1080,8 @@
       "easing": "linear",
       "dofs": {
         "pelvis_anterior_tilt": -2.0,
-        "hip_flexion_L": 26.97,
-        "hip_flexion_R": 26.97,
+        "hip_flexion_L": 26.96,
+        "hip_flexion_R": 26.96,
         "knee_flexion_L": 13.53,
         "knee_flexion_R": 13.53,
         "ankle_dorsiflexion_L": -15.43,

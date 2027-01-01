@@ -142,7 +142,7 @@ VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor"
 VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
 APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"}
-VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg", "look", "travel"}
+VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg", "look", "travel", "travel_axis"}
 VALID_ACCESSORY_KEYS = {"kind", "attach", "hold", "tip_track"}
 VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "dumbbell": {"hand_L", "hand_R", "both_hands"},
@@ -398,11 +398,17 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             if "travel" in item:
                 if isinstance(aid, str):
                     moving_surfaces.add(aid)
-                if kind != "foam_roller":
-                    errors.append(f"{a_ctx}: only foam_roller supports travel")
-                if isinstance(sz, list) and len(sz) == 3 and sz[1] != sz[2]:
-                    errors.append(f"{a_ctx}: travel requires equal depth and height diameters")
+                if kind not in ("foam_roller", "stability_ball"):
+                    errors.append(f"{a_ctx}: only foam_roller and stability_ball support travel")
+                # A roller is round about its length. A ball is round about every axis.
+                round_sizes = sz[0 if kind == "stability_ball" else 1:] if isinstance(sz, list) and len(sz) == 3 else []
+                if any(x != round_sizes[0] for x in round_sizes):
+                    errors.append(f"{a_ctx}: travel requires equal depth and height diameters, and equal width on a ball")
                 check_track(item["travel"], f"{a_ctx}.travel", "distance_m", 2)
+            if "travel_axis" in item and (
+                kind != "stability_ball" or "travel" not in item or item["travel_axis"] not in ("forward", "up")
+            ):
+                errors.append(f"{a_ctx}: travel_axis must be forward or up, on a stability_ball with travel")
             yaw = item.get("yaw_deg")
             if yaw is not None and (not _is_number(yaw) or float(yaw) < -180.0 or float(yaw) > 180.0):
                 errors.append(f"{a_ctx}: yaw_deg {yaw!r} must be within [-180, 180]")
@@ -445,7 +451,7 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                 errors.append(f"{p_ctx}: unknown surface pin apparatus '{surf}'")
                 continue
             if surf in moving_surfaces:
-                errors.append(f"{p_ctx}: cannot pin to moving roller '{surf}'")
+                errors.append(f"{p_ctx}: cannot pin to moving roller or ball '{surf}'")
             contact = pin.get("contact")
             if contact is not None and (not isinstance(contact, str) or contact not in VALID_SURFACE_PIN_CONTACTS):
                 errors.append(f"{p_ctx}: invalid surface pin contact '{contact}'")

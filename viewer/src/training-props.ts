@@ -41,6 +41,19 @@ export function updateFoamRoller(roller: THREE.Object3D, track: RollerTravelKey[
   roller.rotation.x = distance / roller.scale.x;
 }
 
+/** Roll the shell of a round ball along the floor, or up a wall on its local Blender +Y side. */
+export function updateRollingBall(ball: THREE.Object3D, app: ApparatusSpec, time: number): void {
+  const distance = sampleTravel(app.travel!, time), radius = ball.scale.y;
+  if (app.travel_axis === "up") {
+    ball.position.y = radius + distance;
+    // The wall holds the back of the ball still, so rising turns the top toward the wall.
+    ball.rotation.x = -distance / radius;
+  } else {
+    ball.position.z = distance;
+    ball.rotation.x = distance / radius;
+  }
+}
+
 /** A downward cue over the supported pad. The arrow moves, the toe stays still. */
 export function createToePressArrow(height: number, depth: number): THREE.Mesh {
   const profile = [[0, -0.043], [0.012, -0.027], [0.005, -0.027], [0.005, 0], [0, 0]];

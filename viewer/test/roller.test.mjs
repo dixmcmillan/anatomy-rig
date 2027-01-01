@@ -12,7 +12,7 @@ const vite = await createServer({
 });
 const { cloneMotionDocument, entryToMotionDocument, serializeMotionDocument, validateImportedMotion } =
   await vite.ssrLoadModule("/src/studio.ts");
-const { createFoamRoller, updateFoamRoller } = await vite.ssrLoadModule("/src/training-props.ts");
+const { addBallSupport, createFoamRoller, updateFoamRoller, updateRollingBall } = await vite.ssrLoadModule("/src/training-props.ts");
 const { indexMovement, search } = await vite.ssrLoadModule("/src/discovery.ts");
 await vite.close();
 
@@ -80,6 +80,53 @@ test("a marked roller travels along local -Y and spins about its axle at absolut
       const center = roller.getWorldPosition(new THREE.Vector3());
       assert.ok(center.distanceTo(new THREE.Vector3(0.2 + angle * 0.08, 0.08, -0.1)) < 1e-8);
     }
+  }
+});
+
+test("Studio and registry let a round stability ball travel along the floor or up a wall", () => {
+  const squat = read("motions/stability-ball-hover-squat.json");
+  const [ball, wall] = squat.apparatus;
+  assert.equal(ball.travel_axis, "up");
+  check(squat, true);
+  const { travel_axis, travel, ...still } = ball;
+  check({ ...squat, apparatus: [{ ...still, travel }, wall] }, true);
+  check({ ...squat, apparatus: [{ ...still, travel, travel_axis: "forward" }, wall] }, true);
+  for (const bad of [{ ...ball, travel_axis: "down" }, { ...still, travel_axis }, { ...ball, size_m: [0.55, 0.55, 0.5] },
+    { ...ball, size_m: [0.5, 0.55, 0.55] }, { ...ball, kind: "balance_dome" }]) {
+    check({ ...squat, apparatus: [bad, wall] }, false);
+  }
+  check({ ...calf, apparatus: [{ ...calf.apparatus[0], travel_axis }] }, false);
+  const surface_pins = [{ effector: "hand_L", surface: ball.id }];
+  check({ ...squat, surface_pins }, false);
+  check({ ...squat, apparatus: [still, wall], surface_pins }, true);
+});
+
+// Rolling without slipping: the skin of the ball on the wall or floor stands still,
+// and the opposite side moves twice as far as the centre.
+test("a ball rolls up a wall on its local +Y side, or along the floor, without slipping", () => {
+  const group = new THREE.Group();
+  addBallSupport(group, "stability_ball", 0.5, 0.5, 0.5);
+  group.position.set(0.2, 0.3, -0.4);
+  const [shell] = group.children, radius = 0.25, step = 1e-4;
+  const travel = [{ t: 0, distance_m: 0 }, { t: 1, distance_m: -0.1, easing: "linear" }, { t: 2, distance_m: 0 }];
+  // glTF axes: the wall is toward -Z and the floor toward -Y.
+  for (const [travel_axis, along, surface] of [["up", "y", new THREE.Vector3(0, 0, -radius)], [undefined, "z", new THREE.Vector3(0, -radius, 0)]]) {
+    const center = time => {
+      updateRollingBall(shell, { travel, travel_axis }, time);
+      group.updateMatrixWorld(true);
+      return shell.getWorldPosition(new THREE.Vector3());
+    };
+    const rest = center(0), low = center(1);
+    assert.ok(rest.distanceTo(new THREE.Vector3(0.2, 0.55, -0.4)) < 1e-12);
+    assert.ok(Math.abs(low[along] - rest[along] + 0.1) < 1e-12 && Math.abs(low.distanceTo(rest) - 0.1) < 1e-12);
+    assert.ok(Math.abs(Math.abs(shell.rotation.x) - 0.1 / radius) < 1e-12);
+    const from = center(0.4);
+    const touching = shell.worldToLocal(from.clone().add(surface)), opposite = shell.worldToLocal(from.clone().sub(surface));
+    const to = center(0.4 + step);
+    assert.ok(shell.localToWorld(touching).distanceTo(from.clone().add(surface)) < 1e-9, "slips on the " + (travel_axis ? "wall" : "floor"));
+    const far = shell.localToWorld(opposite).distanceTo(from.clone().sub(surface));
+    assert.ok(Math.abs(far - 2 * to.distanceTo(from)) < 1e-9, "the far side moves twice as far as the centre");
+    assert.ok(center(2).distanceTo(rest) < 1e-12 && shell.rotation.x === 0);
   }
 });
 
