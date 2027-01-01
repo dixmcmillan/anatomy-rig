@@ -6,45 +6,21 @@
   "duration_s": 5.25,
   "loop": true,
   "ground_contact": "none",
-  "floor_pins": [
-    "hand_L",
-    "hand_R"
-  ],
+  "floor_pins": ["hand_L", "hand_R"],
   "category": "mobility",
-  "equipment": [
-    "bodyweight",
-    "floor"
-  ],
-  "focus": [
-    "core",
-    "upper_push"
-  ],
+  "equipment": ["bodyweight", "floor"],
+  "focus": ["core", "upper_push"],
   "difficulty": "foundational",
-  "tags": [
-    "prone",
-    "spinal-extension",
-    "press-up"
-  ],
+  "tags": ["prone", "spinal-extension", "press-up"],
   "prop": "none",
-  "recommended_views": [
-    "side_right",
-    "three_quarter",
-    "front"
-  ],
+  "recommended_views": ["side_right", "three_quarter", "front"],
   "muscles": {
-    "primary": [
-      "triceps_L",
-      "triceps_R"
-    ],
-    "secondary": [
-      "erector_spinae",
-      "serratus_L",
-      "serratus_R"
-    ]
+    "primary": ["triceps_L", "triceps_R"],
+    "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
   },
   "teaching": {
     "status": "draft",
-    "setup": "Lie face down with your palms beside your shoulders and elbows pointing back.",
+    "setup": "Lie face down with your forehead on a folded towel, your palms beside your shoulders and elbows pointing back.",
     "watch_for": [
       "Keep your hips low and your neck long. Lower with control until your hands are beside your shoulders again."
     ]
@@ -54,36 +30,133 @@
       "t": 0,
       "label": "Press",
       "cue": "Press through both palms. Lift your chest.",
-      "easing": "ease_in",
+      "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": -6,
-        "lumbar_flexion": -5,
-        "thoracic_flexion": -1,
-        "hip_flexion_L": 3.35,
-        "hip_flexion_R": 3.35,
-        "knee_flexion_L": 2,
-        "knee_flexion_R": 2,
-        "ankle_dorsiflexion_L": -47,
-        "ankle_dorsiflexion_R": -47,
-        "shoulder_flexion_L": -24.03,
-        "shoulder_flexion_R": -24.03,
-        "shoulder_abduction_L": 17.79,
-        "shoulder_abduction_R": 17.79,
-        "elbow_flexion_L": 142.71,
-        "elbow_flexion_R": 142.71
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -32.24,
+        "shoulder_flexion_R": -32.24,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 140,
+        "elbow_flexion_R": 140,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "serratus_L",
-          "serratus_R"
-        ]
-      }
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 0.1875,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1.62,
+        "lumbar_flexion": -1.81,
+        "thoracic_flexion": 0.69,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -27.56,
+        "shoulder_flexion_R": -27.56,
+        "shoulder_abduction_L": 14.26,
+        "shoulder_abduction_R": 14.26,
+        "elbow_flexion_L": 137.06,
+        "elbow_flexion_R": 137.06,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 0.375,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -2.25,
+        "lumbar_flexion": -3.62,
+        "thoracic_flexion": -0.62,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -24.15,
+        "shoulder_flexion_R": -24.15,
+        "shoulder_abduction_L": 11.86,
+        "shoulder_abduction_R": 11.86,
+        "elbow_flexion_L": 134.01,
+        "elbow_flexion_R": 134.01,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 0.5625,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -2.87,
+        "lumbar_flexion": -5.44,
+        "thoracic_flexion": -1.94,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -21.48,
+        "shoulder_flexion_R": -21.48,
+        "shoulder_abduction_L": 10.1,
+        "shoulder_abduction_R": 10.1,
+        "elbow_flexion_L": 130.86,
+        "elbow_flexion_R": 130.86,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
     },
     {
       "t": 0.75,
@@ -91,139 +164,428 @@
       "cue": "Press through both palms. Lift your chest.",
       "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": -6,
-        "lumbar_flexion": -11.0,
-        "thoracic_flexion": -5.5,
-        "hip_flexion_L": 3.35,
-        "hip_flexion_R": 3.35,
-        "knee_flexion_L": 2,
-        "knee_flexion_R": 2,
-        "ankle_dorsiflexion_L": -47,
-        "ankle_dorsiflexion_R": -47,
-        "shoulder_flexion_L": -14.7,
-        "shoulder_flexion_R": -14.7,
-        "shoulder_abduction_L": 12.33,
-        "shoulder_abduction_R": 12.33,
-        "elbow_flexion_L": 130.56,
-        "elbow_flexion_R": 130.56
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -3.5,
+        "lumbar_flexion": -7.25,
+        "thoracic_flexion": -3.25,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -19.31,
+        "shoulder_flexion_R": -19.31,
+        "shoulder_abduction_L": 8.77,
+        "shoulder_abduction_R": 8.77,
+        "elbow_flexion_L": 127.65,
+        "elbow_flexion_R": 127.65,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "serratus_L",
-          "serratus_R"
-        ]
-      }
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 0.9375,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -5.69,
+        "lumbar_flexion": -13.59,
+        "thoracic_flexion": -7.84,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -14.04,
+        "shoulder_flexion_R": -14.04,
+        "shoulder_abduction_L": 5.8,
+        "shoulder_abduction_R": 5.8,
+        "elbow_flexion_L": 115.87,
+        "elbow_flexion_R": 115.87,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 1.125,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -18.12,
+        "thoracic_flexion": -11.12,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -11.49,
+        "shoulder_flexion_R": -11.49,
+        "shoulder_abduction_L": 4.55,
+        "shoulder_abduction_R": 4.55,
+        "elbow_flexion_L": 106.96,
+        "elbow_flexion_R": 106.96,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 1.3125,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -20.84,
+        "thoracic_flexion": -13.09,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -10.22,
+        "shoulder_flexion_R": -10.22,
+        "shoulder_abduction_L": 4,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_L": 101.41,
+        "elbow_flexion_R": 101.41,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
     },
     {
       "t": 1.5,
       "label": "Press",
       "cue": "Press through both palms. Lift your chest.",
-      "easing": "ease_out",
+      "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
+        "pelvis_anterior_tilt": 86,
         "neck_flexion": -6,
-        "lumbar_flexion": -23.0,
-        "thoracic_flexion": -14.5,
-        "hip_flexion_L": 3.35,
-        "hip_flexion_R": 3.35,
-        "knee_flexion_L": 2,
-        "knee_flexion_R": 2,
-        "ankle_dorsiflexion_L": -47,
-        "ankle_dorsiflexion_R": -47,
-        "shoulder_flexion_L": -6.42,
-        "shoulder_flexion_R": -6.42,
-        "shoulder_abduction_L": 5.33,
-        "shoulder_abduction_R": 5.33,
-        "elbow_flexion_L": 105.58,
-        "elbow_flexion_R": 105.58
+        "lumbar_flexion": -21.75,
+        "thoracic_flexion": -13.75,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -9.82,
+        "shoulder_flexion_R": -9.82,
+        "shoulder_abduction_L": 3.84,
+        "shoulder_abduction_R": 3.84,
+        "elbow_flexion_L": 99.51,
+        "elbow_flexion_R": 99.51,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "serratus_L",
-          "serratus_R"
-        ]
-      }
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 1.6875,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -22.88,
+        "thoracic_flexion": -14.57,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -9.34,
+        "shoulder_flexion_R": -9.34,
+        "shoulder_abduction_L": 3.65,
+        "shoulder_abduction_R": 3.65,
+        "elbow_flexion_L": 97.13,
+        "elbow_flexion_R": 97.13,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 1.875,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -25.37,
+        "thoracic_flexion": -16.37,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -8.27,
+        "shoulder_flexion_R": -8.27,
+        "shoulder_abduction_L": 3.28,
+        "shoulder_abduction_R": 3.28,
+        "elbow_flexion_L": 91.68,
+        "elbow_flexion_R": 91.68,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.82451]
+    },
+    {
+      "t": 2.0625,
+      "label": "Press",
+      "cue": "Press through both palms. Lift your chest.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -27.87,
+        "thoracic_flexion": -18.18,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -7.16,
+        "shoulder_flexion_R": -7.16,
+        "shoulder_abduction_L": 2.97,
+        "shoulder_abduction_R": 2.97,
+        "elbow_flexion_L": 85.91,
+        "elbow_flexion_R": 85.91,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.82397]
     },
     {
       "t": 2.25,
       "label": "Pause",
       "cue": "Keep hips low.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
+        "pelvis_anterior_tilt": 86,
         "neck_flexion": -6,
         "lumbar_flexion": -29,
         "thoracic_flexion": -19,
-        "hip_flexion_L": 3.35,
-        "hip_flexion_R": 3.35,
-        "knee_flexion_L": 2,
-        "knee_flexion_R": 2,
-        "ankle_dorsiflexion_L": -47,
-        "ankle_dorsiflexion_R": -47,
-        "shoulder_flexion_L": -4.1,
-        "shoulder_flexion_R": -4.1,
-        "shoulder_abduction_L": 3.99,
-        "shoulder_abduction_R": 3.99,
-        "elbow_flexion_L": 91.88,
-        "elbow_flexion_R": 91.88
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -6.66,
+        "shoulder_flexion_R": -6.66,
+        "shoulder_abduction_L": 2.84,
+        "shoulder_abduction_R": 2.84,
+        "elbow_flexion_L": 83.24,
+        "elbow_flexion_R": 83.24,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R",
-          "serratus_L",
-          "serratus_R"
-        ],
-        "secondary": [
-          "erector_spinae"
-        ]
-      }
+        "primary": ["triceps_L", "triceps_R", "serratus_L", "serratus_R"],
+        "secondary": ["erector_spinae"]
+      },
+      "pelvis_offset_m": [0, 0, -0.82374]
     },
     {
       "t": 3,
       "label": "Lower",
       "cue": "Bend your elbows. Lower your chest slowly.",
-      "easing": "ease_in",
+      "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
+        "pelvis_anterior_tilt": 86,
         "neck_flexion": -6,
         "lumbar_flexion": -29,
         "thoracic_flexion": -19,
-        "hip_flexion_L": 3.35,
-        "hip_flexion_R": 3.35,
-        "knee_flexion_L": 2,
-        "knee_flexion_R": 2,
-        "ankle_dorsiflexion_L": -47,
-        "ankle_dorsiflexion_R": -47,
-        "shoulder_flexion_L": -4.1,
-        "shoulder_flexion_R": -4.1,
-        "shoulder_abduction_L": 3.99,
-        "shoulder_abduction_R": 3.99,
-        "elbow_flexion_L": 91.88,
-        "elbow_flexion_R": 91.88
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -6.66,
+        "shoulder_flexion_R": -6.66,
+        "shoulder_abduction_L": 2.84,
+        "shoulder_abduction_R": 2.84,
+        "elbow_flexion_L": 83.24,
+        "elbow_flexion_R": 83.24,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "serratus_L",
-          "serratus_R"
-        ]
-      }
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.82374]
+    },
+    {
+      "t": 3.1875,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -27.19,
+        "thoracic_flexion": -17.69,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -7.46,
+        "shoulder_flexion_R": -7.46,
+        "shoulder_abduction_L": 3.05,
+        "shoulder_abduction_R": 3.05,
+        "elbow_flexion_L": 87.5,
+        "elbow_flexion_R": 87.5,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.82411]
+    },
+    {
+      "t": 3.375,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -25.37,
+        "thoracic_flexion": -16.37,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -8.27,
+        "shoulder_flexion_R": -8.27,
+        "shoulder_abduction_L": 3.28,
+        "shoulder_abduction_R": 3.28,
+        "elbow_flexion_L": 91.68,
+        "elbow_flexion_R": 91.68,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.82451]
+    },
+    {
+      "t": 3.5625,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -23.56,
+        "thoracic_flexion": -15.06,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -9.05,
+        "shoulder_flexion_R": -9.05,
+        "shoulder_abduction_L": 3.55,
+        "shoulder_abduction_R": 3.55,
+        "elbow_flexion_L": 95.68,
+        "elbow_flexion_R": 95.68,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
     },
     {
       "t": 3.75,
@@ -231,104 +593,304 @@
       "cue": "Bend your elbows. Lower your chest slowly.",
       "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
+        "pelvis_anterior_tilt": 86,
         "neck_flexion": -6,
-        "lumbar_flexion": -23.0,
-        "thoracic_flexion": -14.5,
-        "hip_flexion_L": 3.35,
-        "hip_flexion_R": 3.35,
-        "knee_flexion_L": 2,
-        "knee_flexion_R": 2,
-        "ankle_dorsiflexion_L": -47,
-        "ankle_dorsiflexion_R": -47,
-        "shoulder_flexion_L": -6.42,
-        "shoulder_flexion_R": -6.42,
-        "shoulder_abduction_L": 5.33,
-        "shoulder_abduction_R": 5.33,
-        "elbow_flexion_L": 105.58,
-        "elbow_flexion_R": 105.58
+        "lumbar_flexion": -21.75,
+        "thoracic_flexion": -13.75,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -9.82,
+        "shoulder_flexion_R": -9.82,
+        "shoulder_abduction_L": 3.84,
+        "shoulder_abduction_R": 3.84,
+        "elbow_flexion_L": 99.51,
+        "elbow_flexion_R": 99.51,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "serratus_L",
-          "serratus_R"
-        ]
-      }
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 3.9375,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -6,
+        "lumbar_flexion": -15.41,
+        "thoracic_flexion": -9.16,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -12.94,
+        "shoulder_flexion_R": -12.94,
+        "shoulder_abduction_L": 5.24,
+        "shoulder_abduction_R": 5.24,
+        "elbow_flexion_L": 112.34,
+        "elbow_flexion_R": 112.34,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 4.125,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -4.75,
+        "lumbar_flexion": -10.87,
+        "thoracic_flexion": -5.87,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -15.97,
+        "shoulder_flexion_R": -15.97,
+        "shoulder_abduction_L": 6.83,
+        "shoulder_abduction_R": 6.83,
+        "elbow_flexion_L": 121.03,
+        "elbow_flexion_R": 121.03,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 4.3125,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -3.81,
+        "lumbar_flexion": -8.16,
+        "thoracic_flexion": -3.91,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -18.37,
+        "shoulder_flexion_R": -18.37,
+        "shoulder_abduction_L": 8.2,
+        "shoulder_abduction_R": 8.2,
+        "elbow_flexion_L": 126.01,
+        "elbow_flexion_R": 126.01,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
     },
     {
       "t": 4.5,
       "label": "Lower",
       "cue": "Bend your elbows. Lower your chest slowly.",
-      "easing": "ease_out",
+      "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": -6,
-        "lumbar_flexion": -11.0,
-        "thoracic_flexion": -5.5,
-        "hip_flexion_L": 3.35,
-        "hip_flexion_R": 3.35,
-        "knee_flexion_L": 2,
-        "knee_flexion_R": 2,
-        "ankle_dorsiflexion_L": -47,
-        "ankle_dorsiflexion_R": -47,
-        "shoulder_flexion_L": -14.7,
-        "shoulder_flexion_R": -14.7,
-        "shoulder_abduction_L": 12.33,
-        "shoulder_abduction_R": 12.33,
-        "elbow_flexion_L": 130.56,
-        "elbow_flexion_R": 130.56
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -3.5,
+        "lumbar_flexion": -7.25,
+        "thoracic_flexion": -3.25,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -19.31,
+        "shoulder_flexion_R": -19.31,
+        "shoulder_abduction_L": 8.77,
+        "shoulder_abduction_R": 8.77,
+        "elbow_flexion_L": 127.65,
+        "elbow_flexion_R": 127.65,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "serratus_L",
-          "serratus_R"
-        ]
-      }
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 4.6875,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -3.11,
+        "lumbar_flexion": -6.12,
+        "thoracic_flexion": -2.43,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -20.61,
+        "shoulder_flexion_R": -20.61,
+        "shoulder_abduction_L": 9.56,
+        "shoulder_abduction_R": 9.56,
+        "elbow_flexion_L": 129.67,
+        "elbow_flexion_R": 129.67,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 4.875,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -2.25,
+        "lumbar_flexion": -3.62,
+        "thoracic_flexion": -0.62,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -24.15,
+        "shoulder_flexion_R": -24.15,
+        "shoulder_abduction_L": 11.86,
+        "shoulder_abduction_R": 11.86,
+        "elbow_flexion_L": 134.01,
+        "elbow_flexion_R": 134.01,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    },
+    {
+      "t": 5.0625,
+      "label": "Lower",
+      "cue": "Bend your elbows. Lower your chest slowly.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1.39,
+        "lumbar_flexion": -1.13,
+        "thoracic_flexion": 1.18,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -29.11,
+        "shoulder_flexion_R": -29.11,
+        "shoulder_abduction_L": 15.44,
+        "shoulder_abduction_R": 15.44,
+        "elbow_flexion_L": 138.17,
+        "elbow_flexion_R": 138.17,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
+      },
+      "active_muscles": {
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
     },
     {
       "t": 5.25,
       "label": "Press",
       "cue": "Press through both palms. Lift your chest.",
-      "easing": "smooth",
+      "easing": "linear",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "neck_flexion": -6,
-        "lumbar_flexion": -5,
-        "thoracic_flexion": -1,
-        "hip_flexion_L": 3.35,
-        "hip_flexion_R": 3.35,
-        "knee_flexion_L": 2,
-        "knee_flexion_R": 2,
-        "ankle_dorsiflexion_L": -47,
-        "ankle_dorsiflexion_R": -47,
-        "shoulder_flexion_L": -24.03,
-        "shoulder_flexion_R": -24.03,
-        "shoulder_abduction_L": 17.79,
-        "shoulder_abduction_R": 17.79,
-        "elbow_flexion_L": 142.71,
-        "elbow_flexion_R": 142.71
+        "pelvis_anterior_tilt": 86,
+        "neck_flexion": -1,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 2,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
+        "shoulder_flexion_L": -32.24,
+        "shoulder_flexion_R": -32.24,
+        "shoulder_abduction_L": 18,
+        "shoulder_abduction_R": 18,
+        "elbow_flexion_L": 140,
+        "elbow_flexion_R": 140,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10
       },
       "active_muscles": {
-        "primary": [
-          "triceps_L",
-          "triceps_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "serratus_L",
-          "serratus_R"
-        ]
-      }
+        "primary": ["triceps_L", "triceps_R"],
+        "secondary": ["erector_spinae", "serratus_L", "serratus_R"]
+      },
+      "pelvis_offset_m": [0, 0, -0.8247599999999999]
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "head_towel",
+      "kind": "yoga_block",
+      "position_m": [0, -0.782, 0],
+      "size_m": [0.22, 0.11, 0.03]
     }
   ]
 }

@@ -17,7 +17,9 @@ const always = () => true;
 // The skin does not squash, so the thigh touches first and the hips stay a few
 // millimetres up. `head` names the support when it is not the towel.
 // `headDown` is when the head rests, and `rightFootDown` when that foot does.
-for (const [id, { head = "towel", headDown = always, rightFootDown = always } = {}] of [
+// `during` limits the check to the face-down part of a roll, where the neck may
+// bend or turn to reach the floor. `hips` is how far up the hips may stay, in mm.
+for (const [id, { head = "towel", headDown = always, rightFootDown = always, during, hips = 6 } = {}] of [
   ["prone-abduction-hover"],
   ["prone-triceps-pulse-extension"],
   ["prone-block-swimmer"],
@@ -33,6 +35,9 @@ for (const [id, { head = "towel", headDown = always, rightFootDown = always } = 
   ["prone-chest-lift", { headDown: t => t === 0 || t === 6 }],
   ["prone-neck-extension-to-neutral", { head: "floor", headDown: t => t === 0 || t === 6 }],
   ["prone-femoral-nerve-glide", { rightFootDown: t => t === 0 || t === 4 }],
+  ["prone-press-up", { headDown: t => t === 0 || t === 5.25, hips: 9 }],
+  ["supine-to-prone-segmental-roll", { head: "floor", during: t => t >= 5.625 && t <= 6.375, hips: 9 }],
+  ["leg-led-segmental-roll", { head: "floor", during: t => t >= 5.75 && t <= 6.75, hips: 9 }],
 ]) {
   test(id + " rests the hips, thighs and feet on the floor and the forehead on its support", async () => {
     const entry = entries.find(m => m.id === id);
@@ -43,7 +48,7 @@ for (const [id, { head = "towel", headDown = always, rightFootDown = always } = 
     const pick = (pattern, low = -Infinity, high = Infinity) => skin.vertices.filter(v =>
       pattern.test(v.bone) && rest.getY(v.i) > low && rest.getY(v.i) < high).map(v => v.p);
     const lowest = points => points.reduce((a, b) => a.y < b.y ? a : b);
-    const parts = { pelvis: [pick(/^(pelvis|thigh|spine_lumbar)/, 0.84, 0.98), 6] };
+    const parts = { pelvis: [pick(/^(pelvis|thigh|spine_lumbar)/, 0.84, 0.98), hips] };
     for (const side of ["L", "R"]) {
       parts["thigh_"+side] = [pick(new RegExp(`^thigh.*_${side}$`), 0.58, 0.84), 3];
       parts["foot_"+side] = [pick(new RegExp(`^(hindfoot|midfoot|forefoot|toe).*_${side}$`)), 7];
@@ -56,7 +61,9 @@ for (const [id, { head = "towel", headDown = always, rightFootDown = always } = 
       const [x, y, z] = towel.position_m, [width, depth, height] = towel.size_m;
       box = new Box3(new Vector3(x-width/2, z, -y-depth/2), new Vector3(x+width/2, z+height, -y+depth/2));
     }
-    for (const [t] of timeline(entry)) {
+    const times = timeline(entry).map(([t]) => t).filter(during ?? always);
+    assert.ok(times.length);
+    for (const t of times) {
       action.time = t;
       mixer.update(0);
       scene.updateMatrixWorld(true);
@@ -89,7 +96,7 @@ for (const [id, { head = "towel", headDown = always, rightFootDown = always } = 
     assert.equal(Boolean(towel), head === "towel");
   });
 
-  test(id + " keeps the neck near neutral while the head rests", () => {
+  if (!during) test(id + " keeps the neck near neutral while the head rests", () => {
     const { keyframes } = JSON.parse(readFileSync("motions/" + id + ".json"));
     for (const { t, dofs } of keyframes) {
       // The neck lift is the exercise: it starts bent and ends at neutral.

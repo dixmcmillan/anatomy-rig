@@ -7,37 +7,15 @@
   "loop": true,
   "ground_contact": "floor",
   "category": "locomotion",
-  "equipment": [
-    "bodyweight",
-    "floor"
-  ],
-  "focus": [
-    "full_body",
-    "core"
-  ],
+  "equipment": ["bodyweight", "floor"],
+  "focus": ["full_body", "core"],
   "difficulty": "intermediate",
-  "tags": [
-    "supine",
-    "prone",
-    "rolling",
-    "motor-control"
-  ],
+  "tags": ["supine", "prone", "rolling", "motor-control"],
   "prop": "none",
-  "recommended_views": [
-    "three_quarter",
-    "top",
-    "front"
-  ],
+  "recommended_views": ["three_quarter", "top", "front"],
   "muscles": {
-    "primary": [
-      "obliques_L",
-      "obliques_R"
-    ],
-    "secondary": [
-      "abdominals",
-      "serratus_L",
-      "deltoid_L"
-    ]
+    "primary": ["obliques_L", "obliques_R"],
+    "secondary": ["abdominals", "serratus_L", "deltoid_L"]
   },
   "keyframes": [
     {
@@ -45,11 +23,7 @@
       "label": "Lead with left arm",
       "cue": "Look right and reach across.",
       "easing": "smooth",
-      "pelvis_offset_m": [
-        0,
-        0.218,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.218, 0],
       "dofs": {
         "pelvis_anterior_tilt": -90,
         "pelvis_lateral_tilt": 90,
@@ -77,15 +51,8 @@
         "wrist_flexion_R": 5.6
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "deltoid_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R",
-          "abdominals"
-        ]
+        "primary": ["serratus_L", "deltoid_L"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals"]
       }
     },
     {
@@ -93,11 +60,7 @@
       "label": "Lead with left arm",
       "cue": "Look right and reach across.",
       "easing": "ease_in",
-      "pelvis_offset_m": [
-        0,
-        0.218,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.218, 0],
       "dofs": {
         "pelvis_anterior_tilt": -90,
         "pelvis_lateral_tilt": 90,
@@ -130,15 +93,8 @@
         "wrist_flexion_R": 1.9
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "deltoid_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R",
-          "abdominals"
-        ]
+        "primary": ["serratus_L", "deltoid_L"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals"]
       }
     },
     {
@@ -146,11 +102,7 @@
       "label": "Ribs follow",
       "cue": "Turn over the right side.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.1839,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.1839, 0],
       "dofs": {
         "pelvis_anterior_tilt": -76,
         "pelvis_lateral_tilt": 90,
@@ -184,15 +136,8 @@
         "wrist_flexion_R": -2.5
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "abdominals",
-          "serratus_L",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "serratus_L", "deltoid_L"]
       }
     },
     {
@@ -200,11 +145,7 @@
       "label": "Ribs follow",
       "cue": "Turn over the right side.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.145,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.145, 0],
       "dofs": {
         "pelvis_anterior_tilt": -60,
         "pelvis_lateral_tilt": 90,
@@ -238,15 +179,8 @@
         "wrist_flexion_R": -3.7
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "abdominals",
-          "serratus_L",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "serratus_L", "deltoid_L"]
       }
     },
     {
@@ -254,11 +188,7 @@
       "label": "Ribs follow",
       "cue": "Turn over the right side.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.1036,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.1036, 0],
       "dofs": {
         "pelvis_anterior_tilt": -43,
         "pelvis_lateral_tilt": 90,
@@ -292,15 +222,8 @@
         "wrist_flexion_R": -4.1
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "abdominals",
-          "serratus_L",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "serratus_L", "deltoid_L"]
       }
     },
     {
@@ -308,11 +231,7 @@
       "label": "Hips follow",
       "cue": "Let your legs roll over.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.0598,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.0598, 0],
       "dofs": {
         "pelvis_anterior_tilt": -25,
         "pelvis_lateral_tilt": 90,
@@ -346,15 +265,8 @@
         "wrist_flexion_R": -3.6
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "abdominals",
-          "serratus_L",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "serratus_L", "deltoid_L"]
       }
     },
     {
@@ -362,11 +274,7 @@
       "label": "Hips follow",
       "cue": "Let your legs roll over.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.016,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.016, 0],
       "dofs": {
         "pelvis_anterior_tilt": -7,
         "pelvis_lateral_tilt": 90,
@@ -400,15 +308,8 @@
         "wrist_flexion_R": -1.7
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "abdominals",
-          "serratus_L",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "serratus_L", "deltoid_L"]
       }
     },
     {
@@ -416,13 +317,9 @@
       "label": "Hips follow",
       "cue": "Let your legs roll over.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.0278,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.0278, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 11,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -19,
         "hip_flexion_L": 2,
@@ -451,18 +348,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -2.4,
         "wrist_flexion_L": -1,
-        "wrist_flexion_R": -0.9
+        "wrist_flexion_R": -0.9,
+        "pelvis_rotation_left": -11
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "abdominals",
-          "serratus_L",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "serratus_L", "deltoid_L"]
       }
     },
     {
@@ -470,13 +361,9 @@
       "label": "Hips follow",
       "cue": "Let your legs roll over.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.0716,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.0716, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 29,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -16.7,
         "hip_flexion_L": 2,
@@ -504,18 +391,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -0.2,
         "wrist_flexion_L": -1,
-        "wrist_flexion_R": -0.9
+        "wrist_flexion_R": -0.9,
+        "pelvis_rotation_left": -29
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "abdominals",
-          "serratus_L",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["abdominals", "serratus_L", "deltoid_L"]
       }
     },
     {
@@ -523,13 +404,9 @@
       "label": "Settle",
       "cue": "Stretch both arms overhead.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.1154,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.1154, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 47,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -13.7,
         "hip_flexion_L": 2,
@@ -557,16 +434,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -4.4,
         "wrist_flexion_L": -1,
-        "wrist_flexion_R": -1.2
+        "wrist_flexion_R": -1.2,
+        "pelvis_rotation_left": -47
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R"
-        ]
+        "primary": ["serratus_L"],
+        "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
@@ -574,13 +447,9 @@
       "label": "Settle",
       "cue": "Stretch both arms overhead.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.1592,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.1592, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 65,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -9.1,
         "hip_flexion_L": 2,
@@ -608,16 +477,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -3.3,
         "wrist_flexion_L": -2.9,
-        "wrist_flexion_R": -2.4
+        "wrist_flexion_R": -2.4,
+        "pelvis_rotation_left": -65
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R"
-        ]
+        "primary": ["serratus_L"],
+        "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
@@ -625,13 +490,9 @@
       "label": "Settle",
       "cue": "Stretch both arms overhead.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.1981,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.1981, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 81,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -4.6,
         "hip_flexion_L": 4,
@@ -659,16 +520,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -1.5,
         "wrist_flexion_L": -2.2,
-        "wrist_flexion_R": -4.6
+        "wrist_flexion_R": -4.6,
+        "pelvis_rotation_left": -81
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R"
-        ]
+        "primary": ["serratus_L"],
+        "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
@@ -676,46 +533,42 @@
       "label": "Prone",
       "cue": "Pause here.",
       "easing": "ease_out",
-      "pelvis_offset_m": [
-        0,
-        -0.22,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.22, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "pelvis_lateral_tilt": 90,
-        "hip_flexion_L": 6.2,
-        "hip_flexion_R": 5.3,
-        "knee_flexion_L": 5.7,
-        "knee_flexion_R": 4.1,
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
         "ankle_dorsiflexion_L": -50,
         "ankle_dorsiflexion_R": -50,
-        "shoulder_flexion_L": 168.8,
-        "shoulder_flexion_R": 167.9,
+        "shoulder_flexion_L": 167.1,
+        "shoulder_flexion_R": 166.35,
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": -4,
         "elbow_flexion_L": 2.6,
         "elbow_flexion_R": 5.8,
-        "neck_flexion": -0.7,
-        "neck_rotation_left": 16,
         "shoulder_external_rotation_R": 12,
         "forearm_pronation_R": 46,
         "forearm_pronation_L": 30.3,
-        "lumbar_flexion": -4.4,
-        "thoracic_flexion": 3.4,
-        "hip_abduction_R": -0.9,
-        "hip_abduction_L": 0.8,
+        "hip_abduction_R": 1,
+        "hip_abduction_L": 1,
         "wrist_flexion_L": -4.2,
-        "wrist_flexion_R": -4.4
+        "wrist_flexion_R": -4.4,
+        "pelvis_rotation_left": -90,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 2,
+        "neck_flexion": 7.03,
+        "head_flexion": 10
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R"
-        ]
+        "primary": ["serratus_L"],
+        "secondary": ["obliques_L", "obliques_R"]
       }
     },
     {
@@ -723,47 +576,42 @@
       "label": "Unwind",
       "cue": "Roll your hips back onto your right side.",
       "easing": "smooth",
-      "pelvis_offset_m": [
-        0,
-        -0.22,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.22, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "pelvis_lateral_tilt": 90,
-        "hip_flexion_L": 6.2,
-        "hip_flexion_R": 5.3,
-        "knee_flexion_L": 5.7,
-        "knee_flexion_R": 4.1,
+        "pelvis_anterior_tilt": 0,
+        "pelvis_lateral_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
         "ankle_dorsiflexion_L": -50,
         "ankle_dorsiflexion_R": -50,
-        "shoulder_flexion_L": 168.8,
-        "shoulder_flexion_R": 167.9,
+        "shoulder_flexion_L": 167.1,
+        "shoulder_flexion_R": 166.35,
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": -4,
         "elbow_flexion_L": 2.6,
         "elbow_flexion_R": 5.8,
-        "neck_flexion": -0.7,
-        "neck_rotation_left": 16,
         "shoulder_external_rotation_R": 12,
         "forearm_pronation_R": 46,
         "forearm_pronation_L": 30.3,
-        "lumbar_flexion": -4.4,
-        "thoracic_flexion": 3.4,
-        "hip_abduction_R": -0.9,
-        "hip_abduction_L": 0.8,
+        "hip_abduction_R": 1,
+        "hip_abduction_L": 1,
         "wrist_flexion_L": -4.2,
-        "wrist_flexion_R": -4.4
+        "wrist_flexion_R": -4.4,
+        "pelvis_rotation_left": -90,
+        "forefoot_dorsiflexion_L": -15,
+        "toe_extension_L": -10,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_R": -10,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 2,
+        "neck_flexion": 7.03,
+        "head_flexion": 10
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -771,13 +619,9 @@
       "label": "Unwind",
       "cue": "Roll your hips back onto your right side.",
       "easing": "ease_in",
-      "pelvis_offset_m": [
-        0,
-        -0.1981,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.1981, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 81,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -4.6,
         "hip_flexion_L": 4,
@@ -805,17 +649,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -1.5,
         "wrist_flexion_L": -2.2,
-        "wrist_flexion_R": -4.6
+        "wrist_flexion_R": -4.6,
+        "pelvis_rotation_left": -81
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -823,13 +662,9 @@
       "label": "Unwind",
       "cue": "Roll your hips back onto your right side.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.1592,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.1592, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 65,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -9.1,
         "hip_flexion_L": 2,
@@ -857,17 +692,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -3.3,
         "wrist_flexion_L": -2.9,
-        "wrist_flexion_R": -2.4
+        "wrist_flexion_R": -2.4,
+        "pelvis_rotation_left": -65
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -875,13 +705,9 @@
       "label": "Unwind",
       "cue": "Roll your hips back onto your right side.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.1154,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.1154, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 47,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -13.7,
         "hip_flexion_L": 2,
@@ -909,17 +735,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -4.4,
         "wrist_flexion_L": -1,
-        "wrist_flexion_R": -1.2
+        "wrist_flexion_R": -1.2,
+        "pelvis_rotation_left": -47
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -927,13 +748,9 @@
       "label": "Unwind",
       "cue": "Roll your hips back onto your right side.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.0716,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.0716, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 29,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -16.7,
         "hip_flexion_L": 2,
@@ -961,17 +778,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -0.2,
         "wrist_flexion_L": -1,
-        "wrist_flexion_R": -0.9
+        "wrist_flexion_R": -0.9,
+        "pelvis_rotation_left": -29
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -979,13 +791,9 @@
       "label": "Unwind",
       "cue": "Roll your hips back onto your right side.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        -0.0278,
-        0
-      ],
+      "pelvis_offset_m": [0, -0.0278, 0],
       "dofs": {
-        "pelvis_anterior_tilt": 11,
+        "pelvis_anterior_tilt": 0,
         "pelvis_lateral_tilt": 90,
         "thoracic_rotation_left": -19,
         "hip_flexion_L": 2,
@@ -1014,17 +822,12 @@
         "hip_abduction_L": 0.8,
         "neck_lateral_flexion_left": -2.4,
         "wrist_flexion_L": -1,
-        "wrist_flexion_R": -0.9
+        "wrist_flexion_R": -0.9,
+        "pelvis_rotation_left": -11
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -1032,11 +835,7 @@
       "label": "Open the chest",
       "cue": "Let your left shoulder open.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.016,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.016, 0],
       "dofs": {
         "pelvis_anterior_tilt": -7,
         "pelvis_lateral_tilt": 90,
@@ -1070,14 +869,8 @@
         "wrist_flexion_R": -1.7
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -1085,11 +878,7 @@
       "label": "Open the chest",
       "cue": "Let your left shoulder open.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.0598,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.0598, 0],
       "dofs": {
         "pelvis_anterior_tilt": -25,
         "pelvis_lateral_tilt": 90,
@@ -1123,14 +912,8 @@
         "wrist_flexion_R": -3.6
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -1138,11 +921,7 @@
       "label": "Open the chest",
       "cue": "Let your left shoulder open.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.1036,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.1036, 0],
       "dofs": {
         "pelvis_anterior_tilt": -43,
         "pelvis_lateral_tilt": 90,
@@ -1176,14 +955,8 @@
         "wrist_flexion_R": -4.1
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -1191,11 +964,7 @@
       "label": "Open the chest",
       "cue": "Let your left shoulder open.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.145,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.145, 0],
       "dofs": {
         "pelvis_anterior_tilt": -60,
         "pelvis_lateral_tilt": 90,
@@ -1229,14 +998,8 @@
         "wrist_flexion_R": -3.7
       },
       "active_muscles": {
-        "primary": [
-          "obliques_L",
-          "obliques_R"
-        ],
-        "secondary": [
-          "erector_spinae",
-          "deltoid_L"
-        ]
+        "primary": ["obliques_L", "obliques_R"],
+        "secondary": ["erector_spinae", "deltoid_L"]
       }
     },
     {
@@ -1244,11 +1007,7 @@
       "label": "Return",
       "cue": "Bring your left arm overhead.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.1839,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.1839, 0],
       "dofs": {
         "pelvis_anterior_tilt": -76,
         "pelvis_lateral_tilt": 90,
@@ -1282,15 +1041,8 @@
         "wrist_flexion_R": -2.5
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "deltoid_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R",
-          "abdominals"
-        ]
+        "primary": ["serratus_L", "deltoid_L"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals"]
       }
     },
     {
@@ -1298,11 +1050,7 @@
       "label": "Return",
       "cue": "Bring your left arm overhead.",
       "easing": "linear",
-      "pelvis_offset_m": [
-        0,
-        0.218,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.218, 0],
       "dofs": {
         "pelvis_anterior_tilt": -90,
         "pelvis_lateral_tilt": 90,
@@ -1335,15 +1083,8 @@
         "wrist_flexion_R": 1.9
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "deltoid_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R",
-          "abdominals"
-        ]
+        "primary": ["serratus_L", "deltoid_L"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals"]
       }
     },
     {
@@ -1351,11 +1092,7 @@
       "label": "Lead with left arm",
       "cue": "Look right and reach across.",
       "easing": "ease_out",
-      "pelvis_offset_m": [
-        0,
-        0.218,
-        0
-      ],
+      "pelvis_offset_m": [0, 0.218, 0],
       "dofs": {
         "pelvis_anterior_tilt": -90,
         "pelvis_lateral_tilt": 90,
@@ -1383,15 +1120,8 @@
         "wrist_flexion_R": 5.6
       },
       "active_muscles": {
-        "primary": [
-          "serratus_L",
-          "deltoid_L"
-        ],
-        "secondary": [
-          "obliques_L",
-          "obliques_R",
-          "abdominals"
-        ]
+        "primary": ["serratus_L", "deltoid_L"],
+        "secondary": ["obliques_L", "obliques_R", "abdominals"]
       }
     }
   ]

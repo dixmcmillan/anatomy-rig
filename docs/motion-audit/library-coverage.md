@@ -40,13 +40,15 @@ Ranked by how wrong the movement looks. Sizes are in mm. Batches marked **pick f
 | Batch | Clips and sizes | What shows | Likely fix |
 | --- | --- | --- | --- |
 | P1. Curl balanced on the seat (**fixed**) | `supine-straight-knee-hip-flexion-pails-rails` (ribs 79 up), `hollow-ankle-taps` (64), `pilates-double-leg-stretch` (53), `pilates-single-straight-leg-stretch` (53), `pilates-hundred` (44), `self-resisted-hamstring-hold-relax` (41) | A wedge of air runs from the seat to the shoulders. All but `pilates-hundred` are 92 to 145 off balance. | Round the low back and tip the pelvis back until the lower ribs rest, as in the [supine curl repair](supine-curl-support/README.md). **Fixed** that way, except the first clip, which now lies flat. See [before and after](seat-curl-support/README.md) |
-| P2. Weight beside or ahead of the foot, **pick first** | `supported-hinge-rotation-reach` (182 off balance), `dumbbell-suitcase-march` (148), `kickstand-hip-hinge` (73) | The pelvis stays between the feet, or the trunk tips forward with the hips still over the foot. | Shift the pelvis over the standing foot, as in [standing balance](standing-balance/README.md). Send the hips back in the hinge. |
-| P3. Head and arms hang, **pick first** | `mini-wipers` (head 68 up, 165 off balance) | The figure lies flat with its head and arms in the air. The text asks for no lift. | Rest the head and arms and level the trunk |
+| P2. Weight beside or ahead of the foot, **fixed** | `supported-hinge-rotation-reach` (182 off balance), `dumbbell-suitcase-march` (148), `kickstand-hip-hinge` (73) | The pelvis stays between the feet, or the trunk tips forward with the hips still over the foot. | Shift the pelvis over the standing foot, as in [standing balance](standing-balance/README.md). Send the hips back in the hinge. [Fixed](posture-options/README.md) |
+| P3. Head and arms hang, **fixed** | `mini-wipers` (head 68 up, 165 off balance) | The figure lies flat with its head and arms in the air. The text asks for no lift. | Rest the head and arms and level the trunk. [Fixed](posture-options/README.md) |
 | P4. Knee or foot drags | `quadruped-knee-to-elbow` (180), `bird-dog` (167), `quadruped-leg-extension` (167), `hip-hinge-reverse-lunge` (81) | The knee slides along the floor before it lifts, or as it returns. In the lunge the flat foot slides into place. | Lift the knee 20 to 30 before the reach. Bring the foot down from above. |
-| P5. Face down in a roll or press, **pick first** | `supine-to-prone-segmental-roll` (head 24 up, hips 19), `leg-led-segmental-roll` (hips 20), `prone-press-up` (hips 21) | The hips and thighs hang just clear. In the first, the head does too. | Use the [face-down setup](face-down-setup/README.md) already chosen for the prone clips |
+| P5. Face down in a roll or press, **fixed** | `supine-to-prone-segmental-roll` (head 24 up, hips 19), `leg-led-segmental-roll` (hips 20), `prone-press-up` (hips 21) | The hips and thighs hang just clear. In the first, the head does too. | Use the [face-down setup](face-down-setup/README.md) already chosen for the prone clips. [Fixed](posture-options/README.md) |
 | P6. Elbow jump | `seated-shin-grab-stretch` (63 in one frame at 5.83 s) | The left elbow snaps inward between two neighbouring frames, then carries on slowly. | Keep the elbow on one side as the left hand changes from a palm to a touch contact |
 
 P5 is the mildest to look at. P6 is a single frame.
+
+**P2, P3 and P5 are fixed.** See [the options, picks and results](posture-options/README.md). The sheets below show the clips as they were found.
 
 **P1**
 

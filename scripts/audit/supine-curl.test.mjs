@@ -83,6 +83,14 @@ test("supine-lumbar-rolls starts and ends on the seat and both heels", async () 
   }
 });
 
+// The head and arms used to hang in the air while the knees swung.
+test("mini-wipers rests the head, ribs and both hands while the knees sweep", async () => {
+  for (const pose of await poses("mini-wipers")) {
+    down(pose, "head", "ribs", "left hand", "right hand");
+    assert.ok(pose.off < 1, `${pose.off.toFixed(0)} mm off balance at ${pose.t} s`);
+  }
+});
+
 // The low back used to arch here, or barely curl in the roll-up. `curl` is the
 // angle held at the top and `seat` the least lift.
 for (const [id, hold, curl, seat, planted] of [
