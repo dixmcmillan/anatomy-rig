@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 import { equipment } from "./equipment.mjs";
 import { loadClip, skinReader } from "./geometry.mjs";
 import { timeline } from "./scan.mjs";
-import { solid } from "./solids.mjs";
+import { convex, solid } from "./solids.mjs";
 
 const read = path => JSON.parse(readFileSync(path));
 const { motions } = read("dist/motions/manifest.json");
@@ -40,4 +41,28 @@ test("the scapular circle ball keeps its size with both palms on it", async () =
     }
   });
   assert.ok(spread(sizes) < 1, `the diameter changes by ${spread(sizes)} mm`);
+});
+
+test("the thoracic opener keeps one grip on the pole", async () => {
+  const id = "standing-stick-thoracic-opener";
+  const [x, y] = read(`motions/${id}.json`).apparatus[0].position_m;
+  const angles = [], distances = [], heights = [];
+  await visit(id, ({ t, skin, viewer }) => {
+    // Blender -Y is glTF +Z. Find the pole's place in the hand's own axes.
+    const hand = viewer.getHandBasis("R"), palm = hand.palmCenter;
+    const out = new Vector3(x - palm.x, 0, -y - palm.z);
+    distances.push(1000 * out.length());
+    heights.push(1000 * palm.y);
+    // The world angle catches a hand that slides round without turning.
+    angles.push(Math.atan2(out.x, out.z) * 180 / Math.PI);
+    const pole = viewer.apparatusGroup.children[0].children.map(convex);
+    const reach = bones => 1000 * Math.min(...pole.map(p => p.distance(skin.vertices.filter(v => bones.test(v.bone)).map(v => v.p))));
+    for (const part of [/^(hand|palm_pinky)_R$/, /^index_03_R$/, /^middle_03_R$/, /^ring_03_R$/, /^pinky_03_R$/, /^thumb_03_R$/]) {
+      const gap = reach(part);
+      assert.ok(Math.abs(gap) < 3, `${part} ${gap} mm from the pole at ${t} s`);
+    }
+  });
+  assert.ok(spread(angles) < 2, `the hand turns ${spread(angles)} degrees round the pole`);
+  assert.ok(spread(distances) < 1, `the palm moves ${spread(distances)} mm in or out`);
+  assert.ok(spread(heights) < 2, `the palm slides ${spread(heights)} mm along the pole`);
 });
