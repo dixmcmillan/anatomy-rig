@@ -9,9 +9,9 @@ The check covers 48 movements at 33 instants each. Any movement not listed here 
 | Fuller figure | 42 | 0 | 6 | 0 |
 | Female frame | 42 | 0 | 6 | 0 |
 | Softer torso | 42 | 0 | 6 | 0 |
-| Fuller waist | 40 | 0 | 5 | 3 |
+| Fuller waist | 43 | 0 | 5 | 0 |
 | Fuller legs | 46 | 0 | 2 | 0 |
-| All | 212 | 0 | 25 | 3 |
+| All | 215 | 0 | 25 | 0 |
 
 ## Every movement and build
 
@@ -207,7 +207,7 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `side-lying-clamshell` | Fuller figure | Yes | Passes | 0.0 | 11.9 (thigh_twist_R at 0.00 s) | 0.0 | 3.9 (head at 0.00 s) | 0.0 | 1.4 | 1.6 | 8.3 |  |
 | `side-lying-clamshell` | Female frame | Yes | Passes | 0.0 | 8.9 (thigh_R at 0.00 s) | 9.2 (upper_arm_R at 0.00 s) | 0.8 | 0.0 | 1.4 | 0.0 | 23.2 |  |
 | `side-lying-clamshell` | Softer torso | Yes | Passes | 0.0 | 0.8 | 5.6 (forearm_R at 0.00 s) | 0.8 | 0.1 | 2.0 | 4.6 | 22.1 |  |
-| `side-lying-clamshell` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.7 | 4.6 | 0.0 | Within the limits. Turned down by eye: the left forearm sinks into the waist |
+| `side-lying-clamshell` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.7 | 4.6 | 0.0 |  |
 | `side-lying-clamshell` | Fuller legs | Yes | Passes | 0.0 | 2.6 (thigh_twist_R at 0.00 s) | 0.0 | 0.0 | 0.0 | -0.1 | 1.2 | 0.0 |  |
 | `side-lying-lateral-leg-raise` | Fuller figure | Yes | Passes | 0.0 | 10.5 (upper_arm_R at 0.00 s) | 0.0 | 3.9 (head at 0.00 s) | 0.0 | 0.6 | 0.5 | 9.1 |  |
 | `side-lying-lateral-leg-raise` | Female frame | Yes | Passes | 0.0 | 7.7 (thigh_R at 0.00 s) | 9.2 (upper_arm_R at 0.00 s) | 0.8 | 0.0 | 0.6 | 0.0 | 21.1 |  |
@@ -222,7 +222,7 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `side-lying-adduction-extension` | Fuller figure | Yes | Passes | 0.0 | 11.6 (thigh_twist_R at 3.99 s) | 0.0 | 4.0 (head at 2.89 s) | 0.1 | -1.1 | 1.3 | 7.9 |  |
 | `side-lying-adduction-extension` | Female frame | Yes | Passes | 0.0 | 7.1 (shin_R at 3.44 s) | 9.5 (upper_arm_R at 3.99 s) | 4.4 (head at 1.24 s) | 0.2 | -2.1 | 0.0 | 21.2 |  |
 | `side-lying-adduction-extension` | Softer torso | No | Fails | 0.0 | 1.2 (shin_R at 0.14 s) | 5.6 (forearm_R at 2.61 s) | 6.5 (head at 2.89 s) | 0.1 | -1.3 | 1.0 | 19.7 | Over the limit: equipment (head at 2.89 s) |
-| `side-lying-adduction-extension` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.5 | 4.1 | 0.0 | Within the limits. Turned down by eye: the left thumb sinks into the waist |
+| `side-lying-adduction-extension` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.5 | 4.1 | 0.0 |  |
 | `side-lying-adduction-extension` | Fuller legs | Yes | Passes | 0.0 | 3.1 (thigh_twist_R at 3.99 s) | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |  |
 | `side-lying-hip-internal-rotation` | Fuller figure | Yes | Passes | 0.0 | 10.5 (upper_arm_R at 0.00 s) | 0.0 | 3.9 (head at 0.00 s) | 0.0 | -0.4 | 0.7 | 9.5 |  |
 | `side-lying-hip-internal-rotation` | Female frame | Yes | Passes | 0.0 | 7.0 (thigh_R at 0.00 s) | 9.2 (upper_arm_R at 0.00 s) | 0.8 | 0.0 | -2.7 | 0.0 | 20.6 |  |
@@ -239,6 +239,11 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `side-lying-sciatic-knee-glide` | Softer torso | Yes | Passes | 0.0 | 0.0 | 5.6 (forearm_R at 0.00 s) | 0.8 | 0.1 | -0.5 | 3.0 | 16.7 |  |
 | `side-lying-sciatic-knee-glide` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -2.5 | 4.6 | 0.0 |  |
 | `side-lying-sciatic-knee-glide` | Fuller legs | Yes | Passes | 0.0 | 1.4 (shin_R at 0.00 s) | 0.0 | 0.0 | 0.0 | 0.1 | 0.0 | 0.0 |  |
+| `side-lying-hip-ir-isometric` | Fuller figure | No | Fails | 0.0 | 10.6 (thigh_twist_R at 5.60 s) | 0.0 | 11.8 (thigh_twist_R at 4.38 s) | 0.7 | -0.8 | 0.7 | 11.0 | Over the limit: equipment (thigh_twist_R at 4.38 s) |
+| `side-lying-hip-ir-isometric` | Female frame | No | Fails | 0.0 | 8.0 (thigh_R at 5.60 s) | 9.2 (upper_arm_R at 0.00 s) | 25.4 (thigh_twist_R at 4.72 s) | 7.3 (thigh_L at 1.05 s) | -1.6 | 0.0 | 22.9 | Over the limit: equipment (thigh_twist_R at 4.72 s) |
+| `side-lying-hip-ir-isometric` | Softer torso | No | Fails | 0.0 | 0.7 | 5.6 (forearm_R at 0.00 s) | 10.9 (thigh_twist_R at 4.72 s) | 7.4 (thigh_L at 4.72 s) | 0.0 | 4.5 | 24.1 | Over the limit: equipment (thigh_twist_R at 4.72 s) |
+| `side-lying-hip-ir-isometric` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.5 | 4.6 | 0.0 |  |
+| `side-lying-hip-ir-isometric` | Fuller legs | No | Fails | 0.0 | 1.1 (shin_R at 5.60 s) | 0.0 | 5.1 (thigh_twist_R at 4.38 s) | 1.0 | 0.1 | 0.0 | 0.0 | Over the limit: equipment (thigh_twist_R at 4.38 s) |
 | `wall-reach-hip-hinge` | Fuller figure | No | Fails | 0.0 | 0.0 | 0.0 | 7.9 (thigh_R at 2.63 s) | 2.0 (thigh_R at 2.63 s) | 0.0 | 1.0 | 9.4 | Over the limit: equipment (thigh_R at 2.63 s) |
 | `wall-reach-hip-hinge` | Female frame | No | Fails | 0.0 | 0.0 | 0.0 | 15.5 (thigh_L at 2.63 s) | 1.4 (thigh_R at 2.63 s) | 0.7 | 0.0 | 21.7 | Over the limit: equipment (thigh_L at 2.63 s) |
 | `wall-reach-hip-hinge` | Softer torso | No | Fails | 0.0 | 0.0 | 0.0 | 6.7 (thigh_R at 2.63 s) | 2.3 (thigh_L at 2.63 s) | -0.3 | 0.0 | 17.2 | Over the limit: equipment (thigh_R at 2.63 s) |
@@ -254,8 +259,3 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `seated-shin-grab-stretch` | Softer torso | No | Fails | 0.0 | 0.4 | 4.0 (thigh_R at 8.00 s) | 0.0 | 0.0 | 0.3 | 4.3 | 49.9 | Over the limit: hand carried too far, hand slides at 100 mm/s |
 | `seated-shin-grab-stretch` | Fuller waist | No | Fails | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.4 | 14.4 | 0.0 | Over the limit: hand in body |
 | `seated-shin-grab-stretch` | Fuller legs | No | Fails | 0.0 | 5.7 (thigh_twist_R at 4.25 s) | 0.0 | 0.0 | 0.0 | 0.2 | 5.5 | 0.0 | Over the limit: hand in body |
-| `side-lying-hip-ir-isometric` | Fuller figure | No | Fails | 0.0 | 10.6 (thigh_twist_R at 5.60 s) | 0.0 | 11.8 (thigh_twist_R at 4.38 s) | 0.7 | -0.8 | 0.7 | 11.0 | Over the limit: equipment (thigh_twist_R at 4.38 s) |
-| `side-lying-hip-ir-isometric` | Female frame | No | Fails | 0.0 | 8.0 (thigh_R at 5.60 s) | 9.2 (upper_arm_R at 0.00 s) | 25.4 (thigh_twist_R at 4.72 s) | 7.3 (thigh_L at 1.05 s) | -1.6 | 0.0 | 22.9 | Over the limit: equipment (thigh_twist_R at 4.72 s) |
-| `side-lying-hip-ir-isometric` | Softer torso | No | Fails | 0.0 | 0.7 | 5.6 (forearm_R at 0.00 s) | 10.9 (thigh_twist_R at 4.72 s) | 7.4 (thigh_L at 4.72 s) | 0.0 | 4.5 | 24.1 | Over the limit: equipment (thigh_twist_R at 4.72 s) |
-| `side-lying-hip-ir-isometric` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.5 | 4.6 | 0.0 | Within the limits. Turned down by eye: the left thumb sinks into the waist |
-| `side-lying-hip-ir-isometric` | Fuller legs | No | Fails | 0.0 | 1.1 (shin_R at 5.60 s) | 0.0 | 5.1 (thigh_twist_R at 4.38 s) | 1.0 | 0.1 | 0.0 | 0.0 | Over the limit: equipment (thigh_twist_R at 4.38 s) |

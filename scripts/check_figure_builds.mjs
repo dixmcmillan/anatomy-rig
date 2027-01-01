@@ -39,13 +39,7 @@ export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, equipmentGap: 10
 const HAND_REACH_M = 0.03;
 
 // Reviewed movements that offer no other build. Coverage lists why.
-const NOT_OFFERED = ["seated-shin-grab-stretch", "side-lying-hip-ir-isometric"];
-// Builds within the limits that the review by eye turned down.
-const DECLINED = {
-  "side-lying-clamshell waist": "Within the limits. Turned down by eye: the left forearm sinks into the waist",
-  "side-lying-adduction-extension waist": "Within the limits. Turned down by eye: the left thumb sinks into the waist",
-  "side-lying-hip-ir-isometric waist": "Within the limits. Turned down by eye: the left thumb sinks into the waist",
-};
+const NOT_OFFERED = ["seated-shin-grab-stretch"];
 const COVERAGE = path.join(ROOT, "docs", "figure-builds", "coverage.md");
 
 const args = process.argv.slice(2);
@@ -426,7 +420,7 @@ Each value is the largest difference from Original at the same instant, in mm, w
 ${rows.map(row => line([`\`${row.id}\``, LABELS[row.build], row.offered ? "Yes" : "No", row.over.length ? "Fails" : "Passes",
     mm(Math.max(0, row.floor[1] - row.floor[0])), where(row.pressed, row.pressedAt), where(row.lifted, row.liftedAt), where(row.equipment, row.equipmentAt),
     where(row.equipmentGap, row.equipmentGapAt), mm(row.gap[1] - row.gap[0]), mm(Math.max(0, row.hand[1] - row.hand[0])), mm(row.carried),
-    row.offered ? "" : row.over.length ? `Over the limit: ${row.over.join(", ")}` : DECLINED[`${row.id} ${row.build}`] ?? "Within the limits, not reviewed by eye"])).join("\n")}
+    row.offered ? "" : row.over.length ? `Over the limit: ${row.over.join(", ")}` : "Within the limits, not reviewed by eye"])).join("\n")}
 `;
 }
 

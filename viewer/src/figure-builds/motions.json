@@ -36,13 +36,14 @@
   "hip-car": ["fuller", "female", "soft_torso", "waist", "legs"],
   "standing-calf-raise": ["fuller", "female", "soft_torso", "waist", "legs"],
   "kickstand-hip-hinge": ["fuller", "female", "soft_torso", "legs"],
-  "side-lying-clamshell": ["fuller", "female", "soft_torso", "legs"],
+  "side-lying-clamshell": ["fuller", "female", "soft_torso", "waist", "legs"],
   "side-lying-lateral-leg-raise": ["fuller", "female", "soft_torso", "legs"],
   "side-lying-bent-knee-abduction": ["fuller", "female", "soft_torso", "legs"],
-  "side-lying-adduction-extension": ["fuller", "female", "legs"],
+  "side-lying-adduction-extension": ["fuller", "female", "waist", "legs"],
   "side-lying-hip-internal-rotation": ["fuller", "female", "soft_torso", "waist", "legs"],
   "side-lying-hip-capsular-car": ["fuller", "female", "waist", "legs"],
   "side-lying-sciatic-knee-glide": ["fuller", "female", "soft_torso", "waist", "legs"],
+  "side-lying-hip-ir-isometric": ["waist"],
   "wall-reach-hip-hinge": ["legs"],
   "hip-thrust": ["waist", "legs"]
 }

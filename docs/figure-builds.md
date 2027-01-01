@@ -23,8 +23,10 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Barbell Romanian Deadlift, Dumbbell Deadlift, Farmer’s Walk | Yes | Yes | Yes | Yes | Yes | Hips and thighs beside the bar or dumbbells |
 | Kickstand Hip Hinges | Yes | Yes | Yes | No | Yes | Both hands on the hips through the hinge |
 | Side-Lying Hip Internal Rotation, Side-Lying Sciatic Knee Glide | Yes | Yes | Yes | Yes | Yes | Top hand on the hip as the leg moves |
-| Side Lying Clamshell, Side-Lying Lateral Leg Raise, Side-Lying Bent-Knee Hip Abduction | Yes | Yes | Yes | No | Yes | Top hand on the hip as the leg moves. Fuller waist lets the resting hand or forearm sink in |
-| Side-Lying Adduction into Extension | Yes | Yes | No | No | Yes | Top hand on the hip. Softer torso enters the head block. Fuller waist lets the thumb sink in |
+| Side Lying Clamshell | Yes | Yes | Yes | Yes | Yes | Top hand on the hip as the leg moves. With Fuller waist the resting forearm sits up to 4.8 mm into the waist |
+| Side-Lying Lateral Leg Raise, Side-Lying Bent-Knee Hip Abduction | Yes | Yes | Yes | No | Yes | Top hand on the hip as the leg moves. Fuller waist lets the resting hand sink in |
+| Side-Lying Adduction into Extension | Yes | Yes | No | Yes | Yes | Top hand on the hip. Softer torso enters the head block. With Fuller waist the base of the thumb sits up to 4.5 mm into the waist |
+| Side-Lying Hip Internal Rotation Isometric | No | No | No | Yes | No | Top hand on the hip during the hold. The other builds push the lower thigh into the yoga block. With Fuller waist the base of the thumb sits up to 4.2 mm into the waist |
 | Side-Lying Hip Capsular Rotation | Yes | Yes | No | Yes | Yes | Top hand on the hip. The thumb sinks in with Softer torso |
 | Hip CAR, Standing Calf Raise | Yes | Yes | Yes | Yes | Yes | Lifted thigh and hip, or calf outline |
 | Hip Thrust | No | No | No | Yes | Yes | Waist or thighs as the hips lift. The whole-body builds enter or leave the bench |
@@ -83,7 +85,7 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 
 `node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body. It fails if a resting hand is carried more than 30 mm or its change moves faster than 60 mm/s, since it would then slide over the skin. It also fails if more than 25 mm is pressed flat, since nothing deeper has been reviewed by eye, or if the rendered depth below the floor differs from the measured one by more than 1 mm. Hand depth is read within 30 mm of the surface. A hand that Original already holds about that deep, as in some hands-on-hips poses, cannot be compared, so the check fails that movement too.
 
-The [coverage list](figure-builds/coverage.md) gives the result for every build on each of the 48 reviewed movements, offered or not, with the difference from Original in mm and the reason where a build is not offered. All 212 offered combinations pass. Of the 28 that are not offered, 25 fail. The other three pass and were [turned down by eye](#checked-and-not-offered).
+The [coverage list](figure-builds/coverage.md) gives the result for every build on each of the 48 reviewed movements, offered or not, with the difference from Original in mm and the reason where a build is not offered. All 215 offered combinations pass. The 25 that are not offered all fail, and [Checked and not offered](#checked-and-not-offered) gives the reasons.
 
 [The review by eye](figure-builds/unreviewed-review.md) gives a verdict for each **Fuller waist** and **Fuller legs** combination added since the first eight movements.
 
@@ -135,7 +137,7 @@ Depth of the resting hand, with the hand left where Original has it and then car
 
 ### Checked and not offered
 
-"Fails" means the contact check reports it. The rest pass the check. They were rendered against Original at the same locked cameras and left out because the renders or a direct measurement showed the contact was wrong.
+"Fails" means the contact check reports it. Every combination that is not offered fails.
 
 | Movement | Build | Reason |
 | --- | --- | --- |
@@ -152,10 +154,8 @@ Depth of the resting hand, with the hand left where Original has it and then car
 | `seated-shin-grab-stretch` | Fuller waist, Fuller legs | Fails: the hand goes 14.4 and 5.5 mm deeper into the body |
 | `side-lying-hip-ir-isometric` | Fuller legs | Fails: the lower thigh enters the yoga block by 5.1 mm |
 | `kickstand-hip-hinge`, `side-lying-lateral-leg-raise`, `side-lying-bent-knee-abduction`, `wall-reach-hip-hinge` | Fuller waist | Fails: a hand goes 8.6, 11.7, 17.6 and 9.4 mm deeper into the body |
-| `side-lying-clamshell` | Fuller waist | Passes, turned down by eye: the left forearm sinks up to 4.8 mm into the waist |
-| `side-lying-adduction-extension`, `side-lying-hip-ir-isometric` | Fuller waist | Passes, turned down by eye: the base of the left thumb sinks up to 4.5 and 4.2 mm into the waist |
 
-For the whole-body builds, values follow the order Fuller figure, Female frame, Softer torso. The depths in the last two rows are measured to the skin surface, so they differ a little from the coverage list. The viewer carries a resting hand only for whole-body builds, so under Fuller waist it stays where Original has it.
+For the whole-body builds, values follow the order Fuller figure, Female frame, Softer torso.
 
 A neighbouring region can still support a bar when one region moves away. For example, Softer torso adds 8.7 mm at the right shoulder blade in `barbell-front-squat`. Direct measurements put the nearest point on Softer torso 5.5 mm from the bar in `barbell-back-squat` and 8.1 mm in `barbell-front-squat` (Original 1.7 and 3.7 mm), and within 3.5 mm of the seat in `bench-sit-to-stand`. Builds with more than 10 mm of absolute clearance at a load-bearing support were left out.
 
@@ -190,6 +190,10 @@ Smaller misses on offered builds:
 | Softer torso | `barbell-front-squat` | 3.54 | Right shoulder blade 8.7 mm further from the bar |
 | Softer torso | `bench-sit-to-stand` | 1.31 | Left thigh 5.1 mm further from the bench |
 | Fuller figure, Female frame | `side-lying-adduction-extension` | 2.89, 1.24 | Head 4.0 and 4.4 mm into the block |
+| Fuller waist | `side-lying-clamshell` | 2.03 | Left forearm up to 4.8 mm into the waist, near the wrist |
+| Fuller waist | `side-lying-adduction-extension`, `side-lying-hip-ir-isometric` | 3.99, 4.72 | Base of the left thumb up to 4.5 and 4.2 mm into the waist |
+
+The viewer carries a resting hand only for whole-body builds, so under Fuller waist it stays where Original has it. Those three pass the check and [read right by eye](figure-builds/unreviewed-review.md#recommended-listings), so they are offered with the contact as it is. Their depths are measured to the skin surface and differ a little from the coverage list.
 
 Combinations that fail stay unlisted. [Checked and not offered](#checked-and-not-offered) explains them, and the coverage list gives each time and region.
 
