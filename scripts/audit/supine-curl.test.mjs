@@ -18,8 +18,9 @@ const parts = {
   "right heel": /^hindfoot_R$/,
 };
 
-// Lowest skin of each part in mm, and how far the centre of mass is outside
-// everything that touches, at every half frame.
+// Lowest skin of each part in mm, how far the centre of mass is outside
+// everything that touches, the low back angle (positive is a curl) and how far
+// the lowest skin of each heel has moved since the start, at every half frame.
 async function poses(id) {
   const entry = motions.find(m => m.id === id);
   const clip = await loadClip(entry), skin = skinReader(clip.mesh);
@@ -29,6 +30,13 @@ async function poses(id) {
     assert.ok(points.length, name);
     return [name, points];
   });
+  const { bones, boneInverses } = clip.mesh.skeleton;
+  const lean = name => {
+    const rest = new Quaternion().setFromRotationMatrix(boneInverses[bones.findIndex(b => b.name === name)]);
+    const up = new Vector3(0, 1, 0).applyQuaternion(clip.scene.getObjectByName(name).getWorldQuaternion(new Quaternion()).multiply(rest));
+    return Math.atan2(up.z, up.y)*180/Math.PI;
+  };
+  let heels;
   return timeline(entry).map(([t]) => {
     clip.action.time = t;
     clip.mixer.update(0);
@@ -36,7 +44,13 @@ async function poses(id) {
     skin.read();
     const low = Object.fromEntries(groups.map(([name, points]) => [name, 1000*Math.min(...points.map(p => p.y))]));
     const base = skin.vertices.filter(v => v.p.y < 0.015).map(v => v.p);
-    return { t, low, off: 1000*outsideHull(base, mass(centre)) };
+    heels ??= ["L", "R"].map(side => {
+      const heel = skin.vertices.filter(v => v.bone === "hindfoot_" + side).map(v => v.p);
+      const bottom = Math.min(...heel.map(p => p.y));
+      return heel.filter(p => p.y < bottom + 0.004).map(p => ({ p, start: p.clone() }));
+    });
+    const [left, right] = heels.map(heel => 1000*Math.max(...heel.map(({ p, start }) => p.distanceTo(start))));
+    return { t, low, off: 1000*outsideHull(base, mass(centre)), curl: lean("spine_lumbar_upper") - lean("pelvis"), moved: { left, right } };
   });
 }
 
@@ -69,40 +83,25 @@ test("supine-lumbar-rolls starts and ends on the seat and both heels", async () 
   }
 });
 
-test("supine-hamstring-activation curls the low back up with both heels planted", async () => {
-  const id = "supine-hamstring-activation", entry = motions.find(m => m.id === id);
+// The low back used to arch here, or barely curl in the roll-up. `curl` is the
+// angle held at the top and `seat` the least lift.
+for (const [id, hold, curl, seat, planted] of [
+  ["supine-hamstring-activation", [1.4, 3.4], 24, 60, ["left", "right"]],
+  ["single-leg-heel-dig-bridge", [1.4, 2], 24, 60, ["left"]],
+  ["lumbar-roll-up", [1.4, 2], 11, 30, []],
+]) test(id + " curls the low back over a resting head, back and hands", async () => {
   const all = await poses(id);
-  for (const pose of all) down(pose, "head", "upper back", "ribs", "left hand", "right hand");
-  for (const pose of [all[0], all.at(-1)]) down(pose, "seat");
-
-  const { mesh, scene, mixer, action } = await loadClip(entry);
-  const skin = skinReader(mesh), { bones, boneInverses } = mesh.skeleton;
-  const lean = name => {
-    const rest = new Quaternion().setFromRotationMatrix(boneInverses[bones.findIndex(b => b.name === name)]);
-    const up = new Vector3(0, 1, 0).applyQuaternion(scene.getObjectByName(name).getWorldQuaternion(new Quaternion()).multiply(rest));
-    return Math.atan2(up.z, up.y)*180/Math.PI;
-  };
-  // The skin of each heel that bears on the bench at the start.
-  let soles;
-  for (const { t, low } of all) {
-    action.time = t;
-    mixer.update(0);
-    scene.updateMatrixWorld(true);
-    skin.read();
-    soles ??= ["L", "R"].flatMap(side => {
-      const heel = skin.vertices.filter(v => v.bone === "hindfoot_" + side).map(v => v.p);
-      const y = Math.min(...heel.map(p => p.y));
-      return heel.filter(p => p.y < y + 0.004).map(p => ({ side, p, start: p.clone() }));
-    });
-    for (const { side, p, start } of soles) {
-      const moved = 1000*p.distanceTo(start);
-      assert.ok(moved < 1, `${side} heel moves ${moved.toFixed(1)} mm at ${t} s`);
+  for (const pose of all) {
+    const { t, low, moved } = pose;
+    down(pose, "head", "upper back", "ribs", "left hand", "right hand");
+    for (const side of planted) {
+      const height = low[side + " heel"];
+      assert.ok(Math.abs(height - 417) < 1, `${side} heel ${height.toFixed(1)} mm up on a 417 mm bench at ${t} s`);
+      assert.ok(moved[side] < 1, `${side} heel moves ${moved[side].toFixed(1)} mm at ${t} s`);
     }
-    for (const side of ["left heel", "right heel"])
-      assert.ok(Math.abs(low[side] - 417) < 1, `${side} ${low[side].toFixed(1)} mm up on a 417 mm bench at ${t} s`);
-    if (t < 1.4 || t > 3.4) continue;
-    const curl = lean("spine_lumbar_upper") - lean("pelvis");
-    assert.ok(curl > 20 && curl < 28, `low back ${curl.toFixed(1)}° at ${t} s`);
-    assert.ok(low.seat > 60, `seat only ${low.seat.toFixed(1)} mm up at ${t} s`);
+    if (t < hold[0] || t > hold[1]) continue;
+    assert.ok(Math.abs(pose.curl - curl) < 2, `low back ${pose.curl.toFixed(1)}° at ${t} s`);
+    assert.ok(low.seat > seat, `seat only ${low.seat.toFixed(1)} mm up at ${t} s`);
   }
+  for (const pose of [all[0], all.at(-1)]) down(pose, "seat", ...(id === "lumbar-roll-up" ? ["left heel", "right heel"] : []));
 });

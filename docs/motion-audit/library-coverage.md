@@ -2,6 +2,8 @@
 
 **Two clips slide their feet across the floor, two crunches balance on the head, and 14 face-down clips float at the hips.** The existing scan passes all of them. This report covers all 641 compiled clips for [#221](https://github.com/dixmcmillan/anatomy-rig/issues/221). No motion changed.
 
+**Update:** the table below is the first pass. [The second pass](#second-pass-every-lead-viewed) has since looked at every open lead.
+
 | Clips | Count |
 | --- | ---: |
 | Checked at every key, frame and half frame (228,511 poses) | 641 |
@@ -12,6 +14,106 @@
 | Where balance could not be judged | 152 |
 
 A lead is a measurement to look at, not a verdict. [Every lead](library-coverage-leads.csv) lists its time, landmark, size and review state. "Confirmed" means the fault was visible in a still render. Nothing here was judged in live playback.
+
+## Second pass: every lead viewed
+
+**Every open lead has now been looked at. 18 clips have a visible fault, and they fall into six batches.** [drift.mjs](../../scripts/audit/drift.mjs) was rerun on [ddcf687](https://github.com/dixmcmillan/anatomy-rig/commit/ddcf687). It now flags 175 of 641 clips, down from 208. No motion changed here.
+
+| Leads, one row per clip and class | Rows | Clips |
+| --- | ---: | ---: |
+| Confirmed, visibly wrong in a still | 23 | 18 |
+| Intended or harmless | 148 | 130 |
+| Unclear | 21 | 21 |
+| **Viewed in this pass** | **192** | **156** |
+| Open in the first pass, no longer flag | 18 | 16 |
+| Confirmed in the first pass, since fixed | 34 | 26 |
+| Left alone, being handled separately | 18 | 14 |
+
+Three of the 18 rows left alone are since settled by the [low back curl](low-back-curl/README.md) in `supine-hamstring-activation`, `single-leg-heel-dig-bridge` and `lumbar-roll-up`. The counts above are from before that.
+
+A clip can have more than one verdict, so the clip counts overlap. Three of the 192 rows are new since the first pass, and all three are intended. [The list](library-coverage-leads.csv) gives each row its verdict and reason. Each lead was rendered at its peak from a view that shows the landmark, plus a wider one. A measurement alone did not count as a fault.
+
+### Fix batches
+
+Ranked by how wrong the movement looks. Sizes are in mm. Batches marked **pick first** change whole-body posture or support, so the maintainer should choose from rendered options before anything is applied.
+
+| Batch | Clips and sizes | What shows | Likely fix |
+| --- | --- | --- | --- |
+| P1. Curl balanced on the seat, **pick first** | `supine-straight-knee-hip-flexion-pails-rails` (ribs 79 up), `hollow-ankle-taps` (64), `pilates-double-leg-stretch` (53), `pilates-single-straight-leg-stretch` (53), `pilates-hundred` (44), `self-resisted-hamstring-hold-relax` (41) | A wedge of air runs from the seat to the shoulders. All but `pilates-hundred` are 92 to 145 off balance. | Round the low back and tip the pelvis back until the lower ribs rest, as in the [supine curl repair](supine-curl-support/README.md) |
+| P2. Weight beside or ahead of the foot, **pick first** | `supported-hinge-rotation-reach` (182 off balance), `dumbbell-suitcase-march` (148), `kickstand-hip-hinge` (73) | The pelvis stays between the feet, or the trunk tips forward with the hips still over the foot. | Shift the pelvis over the standing foot, as in [standing balance](standing-balance/README.md). Send the hips back in the hinge. |
+| P3. Head and arms hang, **pick first** | `mini-wipers` (head 68 up, 165 off balance) | The figure lies flat with its head and arms in the air. The text asks for no lift. | Rest the head and arms and level the trunk |
+| P4. Knee or foot drags | `quadruped-knee-to-elbow` (180), `bird-dog` (167), `quadruped-leg-extension` (167), `hip-hinge-reverse-lunge` (81) | The knee slides along the floor before it lifts, or as it returns. In the lunge the flat foot slides into place. | Lift the knee 20 to 30 before the reach. Bring the foot down from above. |
+| P5. Face down in a roll or press, **pick first** | `supine-to-prone-segmental-roll` (head 24 up, hips 19), `leg-led-segmental-roll` (hips 20), `prone-press-up` (hips 21) | The hips and thighs hang just clear. In the first, the head does too. | Use the [face-down setup](face-down-setup/README.md) already chosen for the prone clips |
+| P6. Elbow jump | `seated-shin-grab-stretch` (63 in one frame at 5.83 s) | The left elbow snaps inward between two neighbouring frames, then carries on slowly. | Keep the elbow on one side as the left hand changes from a palm to a touch contact |
+
+P5 is the mildest to look at. P6 is a single frame.
+
+**P1**
+
+![Six curls seen from floor level, each with a gap under the ribs](second-pass/1-curl-on-the-seat.jpg)
+
+**P2**
+
+![Three standing clips with the centre of mass outside the support](second-pass/2-weight-beside-the-foot.jpg)
+
+**P3**
+
+![Lying flat with the head and arms in the air](second-pass/3-head-and-arms-hang.jpg)
+
+**P4**
+
+![Three knees and one foot at the start and end of each slide](second-pass/4-knee-and-foot-drag.jpg)
+
+**P5**
+
+![Three face-down poses with the hips and thighs off the floor](second-pass/5-face-down-in-rolls.jpg)
+
+**P6**
+
+![The left elbow on three neighbouring frames](second-pass/6-elbow-jump.jpg)
+
+Blue outlines everything touching a support. The red line drops from the estimated centre of mass.
+
+### What stays unclear
+
+- **18 speed changes.** A still cannot show them. Half-speed playback would settle each one. `seated-knee-cars` and `quadruped-bench-shoulder-stretch` are worth checking first: one joint twitches for a single frame where the loop restarts. Most of the others leave or reach a key at a steep speed.
+- **`thoracic-twist-crunch` and `knees-up-cross-crunch`.** Their head and arms stay up between reps, much as in P3. The text says to lower the shoulders but not the head. A coach should say whether the head should rest.
+- **`tripod-get-up`.** The seat has just left the floor. Playback would show whether the body leans onto the hand first.
+
+### The clips where balance is not judged
+
+The first pass skipped 152 clips. **It is 160 today**, because eight clips gained a pole or a rack. The scan skips the whole clip when it contains any listed item, whether or not that item carries weight.
+
+| Why it is skipped | Clips | Could it be judged? |
+| --- | ---: | --- |
+| A band, dowel or ball that touches only the figure | 29 | **Yes, as the scan stands.** It cannot hold the body up. |
+| A wall, pole or bar | 54 | **Mostly.** Count the skin touching it as support. |
+| A band tied to a pole | 42 | Partly. The pull is not known, so a lead would only be a prompt to look. |
+| A roller, ball, platform, dome or tilted board | 17 | Not yet. The scan cannot measure distance to these shapes as support. |
+| Straps, landmine, sled or cane | 16 | No. They carry an unknown share of the weight. |
+| Never still for long enough | 2 | No. Both are continuous drills. |
+
+A throwaway trial of the first two rows covered 83 clips:
+
+- **Held or looped items:** 3 of 29 were over the 40 mm limit.
+- **Wall, pole or bar:** 19 of 54 were over the limit from the floor alone, and 7 once the touching skin counted. Hanging from a bar raised one false lead, `pull-up`.
+
+![Four clips the trial raised](second-pass/balance-trial.jpg)
+
+- **`half-kneeling-hamstring-curl` has a visible fault.** Its kneeling knee hangs 43 mm above the floor for the whole clip. No scan reports it, because the clip does not declare that knee as a contact. It is not in the counts above. It belongs with the [floating knees](floating-knees-sudden-starts.md#floating-knees).
+- **`standing-slider-adduction` is a false lead.** One foot rests on a sliding disc, which the trial did not count as support.
+- **`kneeling-ball-thoracic-cars` and `banded-single-leg-carry-hip-thrust`** need a proper look.
+
+**Suggested scan change, not made here.** Skip a clip only when an item can carry weight from outside, so held and looped items no longer count. For a wall, pole or bar, add the touching skin to the support outline, count sliding discs, and ignore poses with nothing on the floor. That would leave 77 clips unjudged. A wall or pole mostly pushes sideways, so a pass there is weaker evidence than a pass on the floor.
+
+### Repeat the second pass
+
+```sh
+AUDIT_JOBS=4 node scripts/audit/drift.mjs
+node docs/motion-audit/second-pass/sheets.mjs
+```
+
+[views.json](second-pass/views.json) holds the time, camera and size of every tile.
 
 ## Top findings
 
@@ -150,7 +252,7 @@ A wall contact without an offset may glide, and an offset that changes between k
 **Limits**
 
 - **Balance is an estimate.** It uses standard body-segment masses and ignores held weights. Clips with a wall, pole, bar, strap, band, ball or similar are skipped (150), and two more never hold still long enough to measure.
-- **Skin does not squash.** Legs-up clips such as `mini-wipers` rest on a small patch of hard skin, so they can read as off balance while looking fine. They are marked unclear.
+- **Skin does not squash.** Legs-up clips such as `mini-wipers` rest on a small patch of hard skin, so they can read as off balance while looking fine. The [second pass](#second-pass-every-lead-viewed) judged each one.
 - **Turning on the seat reads high.** `shin-box-switch` and `modified-90-90-liftoff-rollover` show 107 to 114 mm of slip, but an [earlier check](../../scripts/audit/transition-contacts.test.mjs) holds pelvis travel under 1 mm.
 - **Partial pins and self contacts** are not checked for slip. Faults between half frames can escape. Only the Original figure was scanned.
 

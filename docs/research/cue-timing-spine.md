@@ -20,7 +20,7 @@ In Cat-Cow, [0.75 from the right](http://localhost:5173/?motion=cat-cow&t=0.75&v
 | 4.2 · Return to tabletop | Exhale back to tabletop by 5.6 and continue into Cat. | Abdominals and serratus lead again. |
 
 - **[Bench Cat-Cow](http://localhost:5173/?motion=bench-braced-cat-cow&t=2.9&view=side_right)** starts in a gentle arch at 76 / −7 / −9. It rounds, holds 51 / 20 / 21 at 1.4–2, then lifts into Cow by 3.8. Both hands stay at bench height. [Lumbar Cat](http://localhost:5173/?motion=lumbar-cat-stretch&t=2.2&view=side_right) holds 61 / 34 / 6 at 1.4–3, then uncurls only to tabletop by 4.8.
-- **[Lumbar roll-up](http://localhost:5173/?motion=lumbar-roll-up&t=1.7&view=side_right)** keeps Curl, Hold and Lower. During 1.4–2 the pelvic pivot is 19.2 mm higher at −95 / 3 / 0. Both feet land by 3.8. In Spine anatomy, L5–S1 front/back reads 8.7 / 13.4 mm during the hold. Cat and Cow read 7.8 / 14.6 and 9.5 / 12.5 mm. Both match the [existing comparisons](../spine-cutaway.md#replay-the-comparison).
+- **[Lumbar roll-up](http://localhost:5173/?motion=lumbar-roll-up&t=1.7&view=side_right)** keeps Curl, Hold and Lower. During 1.4–2 the pelvic pivot was 19.2 mm higher at −95 / 3 / 0, and is 41 mm higher at −104 / 11 / 1 since the [low back repair](../motion-audit/low-back-curl/README.md#lumbar-roll-up). Both feet land by 3.8. In Spine anatomy, L5–S1 front/back reads 8.7 / 13.4 mm during the hold. Cat and Cow read 7.8 / 14.6 and 9.5 / 12.5 mm. Both match the [existing comparisons](../spine-cutaway.md#replay-the-comparison).
 
 ## Other timing changes
 

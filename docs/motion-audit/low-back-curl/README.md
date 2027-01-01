@@ -1,6 +1,6 @@
 # Low back curl in three clips on the back
 
-**`supine-hamstring-activation` is fixed. `single-leg-heel-dig-bridge` and `lumbar-roll-up` need a pick, and their motion files have not changed.**
+**Decision: option A for the single-leg bridge and the roll-up.** Both bench clips now curl the low back 24°, and the roll-up curls 11°. The head, back and hands rest on the floor in all three. Phases, cues, timing, muscles and teaching text have not changed.
 
 [`supine-hamstring-activation`](#supine-hamstring-activation) · [`single-leg-heel-dig-bridge`](#single-leg-heel-dig-bridge) · [`lumbar-roll-up`](#lumbar-roll-up) · [Checks](#checks)
 
@@ -37,9 +37,13 @@ Lengths below are mm above the floor, lowest to highest over every key, frame an
 
 ## single-leg-heel-dig-bridge
 
-**Needs a pick. Recommended: option A.** "Roll the pelvis off the mat" reads as a curl, and A matches the two-leg version. The name says bridge, and other bridges here keep the low back still, which is option C.
+**Picked: option A**, which reads "roll the pelvis off the mat" as a curl and matches the two-leg version.
 
-| | Now | A, medium curl | B, small curl | C, back stays straight |
+![Single-leg bridge before and after](single-leg-heel-dig-bridge-before-after.jpg)
+
+The arms and waypoints changed as in the two-leg clip. The right leg stays level with the block and its heel clears the bench by at least 111, down from 118.
+
+| | Before | A, medium curl | B, small curl | C, back stays straight |
 | --- | ---: | ---: | ---: | ---: |
 | Low back at the top | -8° | 24° | 11° | -3° |
 | Pelvis tilt at the top | -94° | -118° | -104° | -98° |
@@ -50,15 +54,17 @@ Lengths below are mm above the floor, lowest to highest over every key, frame an
 | Hands | 218 to 256 | 0 to 1 | 0 to 1 | 1 |
 | Most movement of the left heel's contact skin | 2.0 | 0.9 | 0.5 | 0.9 |
 
-![The current clip and three options](single-leg-heel-dig-bridge-options.jpg)
+![The old clip and three options](single-leg-heel-dig-bridge-options.jpg)
 
-All three put the head and arms on the floor. The right heel stays at least 111 above the bench. With C, "roll the pelvis off the mat" should become "lift the pelvis off the mat".
+Option C kept the low back still, as other bridges here do.
 
 ## lumbar-roll-up
 
-**Needs a pick. Recommended: option A.** The clip is not wrong today, but 3° is hard to see where the text says the lower back rounds. A makes it visible and still fits "just off the floor". B matches `reverse-crunch`.
+**Picked: option A.** The old 3° was hard to see where the text says the lower back rounds. 11° is visible and still fits "just off the floor".
 
-| | Now | A, small curl | B, medium curl |
+![Lumbar roll-up before and after](lumbar-roll-up-before-after.jpg)
+
+| | Before | A, small curl | B, medium curl |
 | --- | ---: | ---: | ---: |
 | Low back at the top | 3° | 11° | 25° |
 | Pelvis tilt at the top | -95° | -104° | -118° |
@@ -68,14 +74,16 @@ All three put the head and arms on the floor. The right heel stays at least 111 
 | Upper back and ribs | 2 to 3 | 2 to 3 | 2 to 3 |
 | Off balance | 0 | 42 | 50 |
 
-![The current clip and two options](lumbar-roll-up-options.jpg)
+![The old clip and two options](lumbar-roll-up-options.jpg)
 
-The off balance reading comes midway, when the seat lifts before the knees are fully in. Drawing the knees in slightly earlier should reduce it once an option is picked. Either option also needs new numbers in the [lift test](../../../scripts/audit/support-intent.test.mjs), the [angle test](../../../viewer/test/viewer_framing.test.mjs) and the [spine guide](../../spine-cutaway.md).
+**Known leftover.** The off balance reading peaks midway up and down, when the seat leaves the floor before the knees are fully in. It is brief and the audit scan does not flag it. Drawing the knees in first only lowered it to 23 to 34 and made the lift less even, so the picked movement stayed as shown.
 
 ## Checks
 
-[`supine-curl.test.mjs`](../../../scripts/audit/supine-curl.test.mjs) now covers `supine-hamstring-activation`: the curl, every support and both planted heels. It fails on the old clip. The other two clips get a test with their pick.
+[`supine-curl.test.mjs`](../../../scripts/audit/supine-curl.test.mjs) checks the curl, the supports and the planted heels in each clip. All three tests fail on the old clips.
 
-The [block test](../../../scripts/audit/knee-blocks.test.mjs) expected this clip's hips to rise more than 85. It now expects more than 60.
+- The [block test](../../../scripts/audit/knee-blocks.test.mjs) now expects both bench clips to lift the hips more than 60. It was 85 for two legs and 55 for one.
+- The [lift test](../../../scripts/audit/support-intent.test.mjs) now expects the roll-up to rise 35 to 45, up from 15 to 25.
+- The [angle test](../../../viewer/test/viewer_framing.test.mjs) has the new roll-up angles.
 
-The options are in [`prototypes`](prototypes) so a pick can be copied straight in. Measured on the Original figure and judged from stills, not live playback.
+Measured on the Original figure and judged from stills, not live playback.
