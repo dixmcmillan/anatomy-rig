@@ -71,9 +71,9 @@ The heels ride 12 mm up on the discs, so this clip keeps `floor` grounding and h
 
 ![eccentric-slider-hamstring-curl before and after](bridge-top-eccentric-slider-hamstring-curl.jpg)
 
-## Teaching text to review
+## Teaching text
 
-The cues and teaching text have not changed. Two clips now differ from theirs.
+Two clips were reworded to match their new poses. The text is still a draft.
 
-- **`long-lever-heel-bridge`** says "Your knees keep the same slight bend as your hips rise and fall." The bend now changes by 9°.
-- **`hamstring-bridge-walkout`** says "Keep hips high" at the far end and "Your hips stay level as you step." The hips stay level side to side but sit 69 mm lower with the heels out.
+- **`long-lever-heel-bridge`** now asks for a low, straight line from shoulders to knees. It used to say the knees keep the same bend, which changes by 9°.
+- **`hamstring-bridge-walkout`** now asks for a straight line that lowers as the heels go out. It used to ask for high hips, which sit 69 mm lower at the far end.

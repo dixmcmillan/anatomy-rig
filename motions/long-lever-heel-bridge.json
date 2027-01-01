@@ -1,7 +1,7 @@
 {
   "id": "long-lever-heel-bridge",
   "name": "Long Lever Heel Bridge",
-  "description": "Lie with heels well away from the hips and arms pointing up. Dig both heels in and lift the pelvis with a soft bend in the knees.",
+  "description": "Lie with both heels well away from the hips, knees slightly bent and arms pointing up. Dig the heels in and lift the hips until the shoulders, hips and knees form a low, straight line.",
   "fps": 24,
   "duration_s": 8,
   "loop": true,
@@ -43,9 +43,14 @@
   },
   "teaching": {
     "status": "draft",
+    "goal": "Lift your hips into a low, straight line from your shoulders to your knees, using the backs of your thighs.",
+    "why": "With your heels this far from your hips, the backs of your thighs do more of the lifting than they do with your feet close. The line is low because your heels are far away, so a low lift is the full lift here.",
     "setup": "Lie on your back with your heels well away from your hips. Keep your knees slightly bent and point your arms up.",
     "watch_for": [
-      "Your knees keep the same slight bend as your hips rise and fall."
+      "Your shoulders, hips and knees line up at the top, with your hips low.",
+      "Your lower back keeps the same shape from start to finish.",
+      "Your heels stay in place. Your knees straighten a little as you lift and bend again as you lower.",
+      "You feel the backs of your thighs working."
     ]
   },
   "keyframes": [

@@ -1,7 +1,7 @@
 {
   "id": "hamstring-bridge-walkout",
   "name": "Hamstring Bridge Walkout",
-  "description": "Hold a bridge with the toes up. Take two short steps out with each heel, pause with the legs long, then walk the heels back in.",
+  "description": "Hold a straight bridge with the toes up. Take two short steps out with each heel as the hips lower, pause with the legs long, then walk the heels back in as the hips rise.",
   "fps": 24,
   "duration_s": 8.75,
   "loop": true,
@@ -42,9 +42,14 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Start in a bridge with your heels under your bent knees. Lift your toes and keep your hips high.",
+    "goal": "Keep a straight line from your shoulders to your knees while you walk your heels out and back.",
+    "why": "Each step out makes the backs of your thighs work harder to hold the line. The line gets lower as your heels move away, so let your hips come down with it. Trying to keep them at the starting height makes your lower back arch.",
+    "setup": "Start in a bridge with your heels under your bent knees. Lift your toes. Line up your shoulders, hips and knees.",
     "watch_for": [
-      "Your hips stay level as you step. Pause on both heels before walking them back under your knees."
+      "Your hips come down as your heels walk out and rise again as they walk in.",
+      "Both sides of your hips stay level with each other as you step.",
+      "You pause on both heels before walking them back under your knees.",
+      "You feel the backs of your thighs working."
     ]
   },
   "keyframes": [
@@ -601,7 +606,7 @@
     {
       "t": 4,
       "label": "Reach",
-      "cue": "Keep hips high.",
+      "cue": "Hips in line.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -104.67,
