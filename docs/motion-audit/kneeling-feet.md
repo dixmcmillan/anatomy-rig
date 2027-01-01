@@ -151,6 +151,8 @@ In `loaded-bird-dog` the free left foot takes the same shape where it rests, at 
 
 `kneeling-forearm-plank` has no shin pin, so the solver fix did not reach it. Its toes hung 46 to 50 mm up. **The toes are now tucked, with the toe pads and the balls of the feet on the floor.**
 
+A later pass [lifted the balls of the feet](floor-prop-review/README.md#kneeling-forearm-plank) so the toe pads carry them. The numbers below describe the pose before that pass.
+
 ![The plank before, a first try on the toe tips, and the applied pose, each at the start and in the hold](kneeling-feet-plank.jpg)
 
 The text asks for "both forearms and knees" and does not mention the feet. The toes are tucked because this is the easier step before the [full plank](../../motions/forearm-plank.json), which starts with "the toes tucked". A first try bent the toes 70° and left the foot standing on the toe tips. The toes now bend back 75° at the knuckles, which is the limit in the [schema](../../schemas/rig-schema.json), and the ankle bends up 38°. The knees bend 9.8° more than before the change so that the feet reach the floor. The whole body tips forward 0.1° to keep the forearms down. The hips and arms keep their angles.
