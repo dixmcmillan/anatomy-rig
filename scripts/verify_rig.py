@@ -995,7 +995,7 @@ def _verify_self_pin_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads:
     sh_dir_0.normalize()
 
     max_shin_d = max_ss_str_r = max_ss_str_l = 0.0
-    for t_s in [0.0, 1.2, 2.6, 4.0, 5.2, 6.4]:
+    for t_s in [0.0, 1.2, 2.6, 5.0, 6.8, 8.0]:
         _eval_at(fps, t_s)
         mz = _deformed_min_z(fig_ss)
         assert abs(mz) < 0.008, f"seated-shin-grab-stretch t={t_s}: floor min_z={mz:.4f}m out of [-0.008, 0.008]"
@@ -1017,7 +1017,7 @@ def _verify_self_pin_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads:
         max_ss_str_l = max(max_ss_str_l, sl)
 
     max_pin_err = 0.0
-    for t_s in (1.2, 2.6, 5.2):
+    for t_s in (1.2, 2.6, 6.8):
         _eval_at(fps, t_s)
         tgt_shin = _self_pin_landmark_world(arm_ss, "shin_L", Vector((-0.03, 0.0, 0.0)))
         err_hr = (_palm_surface_world(arm_ss, "R") - tgt_shin).length
@@ -1032,15 +1032,15 @@ def _verify_self_pin_motions(dist_dir: Path, by_id: dict[str, dict], bone_heads:
         assert err_hl < 0.015, f"seated-shin-grab-stretch t={t_s}: hand_L->hip_L err={err_hl:.4f}m >= 0.015m"
         max_pin_err = max(max_pin_err, err_hl)
 
-    _eval_at(fps, 4.0)
+    _eval_at(fps, 5.0)
     err_hr_foot = (
         _palm_surface_world(arm_ss, "R") - _self_pin_landmark_world(arm_ss, "foot_L", Vector((0.0, 0.0, 0.018)))
     ).length
     err_hl_knee = (
         _palm_surface_world(arm_ss, "L") - _self_pin_landmark_world(arm_ss, "knee_L", Vector((-0.032, 0.0, 0.0)))
     ).length
-    assert err_hr_foot < 0.015, f"seated-shin-grab-stretch t=4.0: hand_R->foot_L err={err_hr_foot:.4f}m >= 0.015m"
-    assert err_hl_knee < 0.015, f"seated-shin-grab-stretch t=4.0: hand_L->knee_L err={err_hl_knee:.4f}m >= 0.015m"
+    assert err_hr_foot < 0.015, f"seated-shin-grab-stretch t=5.0: hand_R->foot_L err={err_hr_foot:.4f}m >= 0.015m"
+    assert err_hl_knee < 0.015, f"seated-shin-grab-stretch t=5.0: hand_L->knee_L err={err_hl_knee:.4f}m >= 0.015m"
     max_pin_err = max(max_pin_err, err_hr_foot, err_hl_knee)
 
     _eval_at(fps, 2.6)

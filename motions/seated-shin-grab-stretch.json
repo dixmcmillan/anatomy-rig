@@ -3,7 +3,7 @@
   "name": "Seated Shin-Grab Twist (90/90)",
   "description": "From a seated 90/90 position, reach across to the front shin and turn left. Unwind into a forward fold, then rise and release.",
   "fps": 30,
-  "duration_s": 6.4,
+  "duration_s": 8,
   "loop": true,
   "ground_contact": "floor",
   "floor_pins": ["sit_bones", "shin_L", "shin_R"],
@@ -200,7 +200,7 @@
       }
     },
     {
-      "t": 2.91,
+      "t": 3.2,
       "label": "Fold and reach",
       "cue": "Release, reach toward your instep.",
       "easing": "smooth",
@@ -257,7 +257,7 @@
       }
     },
     {
-      "t": 3.46,
+      "t": 4.2,
       "label": "Fold and reach",
       "cue": "Release, reach toward your instep.",
       "easing": "smooth",
@@ -315,7 +315,7 @@
       }
     },
     {
-      "t": 4,
+      "t": 5,
       "label": "Lift hands",
       "cue": "Stay folded.",
       "easing": "linear",
@@ -373,7 +373,7 @@
       }
     },
     {
-      "t": 4.55,
+      "t": 5.8,
       "label": "Back to shin",
       "cue": "Start rising.",
       "easing": "linear",
@@ -431,7 +431,7 @@
       }
     },
     {
-      "t": 5.2,
+      "t": 6.8,
       "label": "Sit tall",
       "cue": "Release your right hand.",
       "easing": "smooth",
@@ -486,7 +486,7 @@
       }
     },
     {
-      "t": 5.35,
+      "t": 6.95,
       "label": "Sit tall",
       "cue": "Release your right hand.",
       "easing": "smooth",
@@ -542,7 +542,7 @@
       }
     },
     {
-      "t": 6.4,
+      "t": 8,
       "label": "Reach across",
       "cue": "Find your left shin.",
       "easing": "smooth",

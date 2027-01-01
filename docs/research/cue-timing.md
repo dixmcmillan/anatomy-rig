@@ -954,7 +954,7 @@ Nothing here has been edited. A person should watch each at normal speed before 
 | 3. Hinges and deadlifts | `seated-good-morning` 3.125 to 5.5 | Intentional. Sit tall names the rise. Confirm it does not read as a setup. |
 | 4. Pushing and pulling | `pull-up`, `single-arm-dumbbell-row` | The [highlight choices](cue-timing-pushing-pulling.md) still need a coach. Timing is fine. |
 | 10. Neck | `neutral-cervical-rotation-isometric` 0 to 1.5 | Intentional. Set up covers the hand reaching the face. |
-| 11. Spine mobility | `seated-shin-grab-stretch` 5.2 to 6.4 | Intentional. Sit tall covers the rise and the hand release. |
+| 11. Spine mobility | `seated-shin-grab-stretch` 5.2 to 6.4 (now 6.8 to 8, after the [longer regrips](../motion-audit/playback-review/README.md#follow-up-slower-hands-in-the-shin-grab)) | Intentional. Sit tall covers the rise and the hand release. |
 | 20. Band and self traction | 3.5 to 4.5 in `elevated-foot-hip-flexion-posterior-pull`, `elevated-foot-lateral-hip-distraction`, `half-kneeling-hip-flexor-anterior-pull`, `half-kneeling-lateral-hip-distraction`, `posterior-hip-capsule-stretch-lateral-pull`, `quadruped-internal-rotation-bias-lateral-hip-distraction`, `quadruped-rock-back-inferior-posterior-pull`, `quadruped-rock-back-lateral-hip-distraction`, `squat-lateral-hip-distraction`, `standing-hip-extension-anterior-pull`, `supine-knee-to-chest-inferior-pull` | Five to nine words in one second. They carry [safety wording](cue-timing-band-traction.md), so choose between shorter text and a longer pause. |
 | 21. Pilates, yoga and ballet | `pilates-spine-stretch-forward` 4.75 to 6 | Intentional. Sit tall names the last of the rise. |
 | 23. Boxing and jumping | `boxing-jab` 0.32 to 0.76 and 0.76 to 1.2, `boxing-lead-foot-pivot` 0.36 to 0.68, `two-leg-snap-down-to-stick` 1 to 1.375 | Two words each in under half a second. Each [names a direction](cue-timing-boxing-jumping.md) the label can miss. |
@@ -1027,7 +1027,7 @@ Five of them were also **late**. They said when to stop a movement that had alre
 | 3. Hinges and deadlifts | `seated-good-morning` 3.125 to 5.5 | Intentional. Sit tall names the rise. Confirm it does not read as a setup. |
 | 4. Pushing and pulling | `pull-up`, `single-arm-dumbbell-row` | The [highlight choices](cue-timing-pushing-pulling.md) need a coach. Timing is fine. |
 | 10. Neck | `neutral-cervical-rotation-isometric` 0 to 1.5 | Intentional. Set up covers the hand reaching the face. |
-| 11. Spine mobility | `seated-shin-grab-stretch` 5.2 to 6.4 | Intentional. Sit tall covers the rise and the hand release. |
+| 11. Spine mobility | `seated-shin-grab-stretch` 5.2 to 6.4 (now 6.8 to 8, after the [longer regrips](../motion-audit/playback-review/README.md#follow-up-slower-hands-in-the-shin-grab)) | Intentional. Sit tall covers the rise and the hand release. |
 | 20. Band and self traction | The 11 clips above | Read the new wording. Four pauses now name an action where the old cue gave a limit: `elevated-foot-hip-flexion-posterior-pull`, `posterior-hip-capsule-stretch-lateral-pull`, `squat-lateral-hip-distraction`, `supine-knee-to-chest-inferior-pull`. |
 | 21. Pilates, yoga and ballet | `pilates-spine-stretch-forward` 4.75 to 6 | Intentional. Sit tall names the last of the rise. |
 | 23. Boxing and jumping | `boxing-jab` 0.32 to 0.76 (Straight out.) and 0.76 to 1.2 (Straight back.) | Two words each in 0.44 s. One shared cue would describe the punch during the return. Choose between these cues and a slower demonstration. |
@@ -1153,7 +1153,7 @@ A longer cue cannot be read in a third of a second, and the timing stays. So eac
 |  | 4 (end) | **Shift left**: Balance. | **Right knee up**: Shift. Left arm forward. |
 | `modified-90-90-liftoff-rollover` | 4.8 to 6.2 | **Lift left leg**: Raise knee and foot together. | **Lift left leg**: Raise knee and foot. Ease down. |
 |  | 6.2 to 6.5 | **Lower left shin**: Gently. | **Lower left shin**: Raise knee and foot. Ease down. |
-| `seated-shin-grab-stretch` | 2.6 to 2.91 | **Unwind**: Release. | **Unwind**: Release, reach toward your instep. |
+| `seated-shin-grab-stretch` | 2.6 to 2.91 (now 3.2) | **Unwind**: Release. | **Unwind**: Release, reach toward your instep. |
 |  | 2.91 to 4 | **Fold and reach**: Reach toward your instep. | **Fold and reach**: Release, reach toward your instep. |
 | `squat-jump-to-stick` | 1.5 to 2 | **Push off**: Swing forward. | **Push off**: Swing arms, jump. |
 |  | 2 to 2.25 | **Flight**: Float. | **Flight**: Swing arms, jump. |
