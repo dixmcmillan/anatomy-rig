@@ -6,6 +6,9 @@
   "duration_s": 6,
   "loop": true,
   "ground_contact": "floor",
+  "apparatus": [
+    {"id": "head_towel", "kind": "yoga_block", "position_m": [0, -0.782, 0], "size_m": [0.22, 0.11, 0.03]}
+  ],
   "category": "strength",
   "equipment": [
     "bodyweight",
@@ -37,7 +40,7 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Lie face down with arms beside the body.",
+    "setup": "Lie face down with your forehead on a folded towel and your arms beside your body.",
     "watch_for": [
       "Keep looking down as you lift. Let your shoulders settle on the way back."
     ]
@@ -49,21 +52,25 @@
       "cue": "Lift the breastbone slightly with the gaze down.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "hip_flexion_L": 3,
-        "hip_flexion_R": 3,
-        "knee_flexion_L": 1,
-        "knee_flexion_R": 1,
-        "ankle_dorsiflexion_L": -43,
-        "ankle_dorsiflexion_R": -43,
+        "pelvis_anterior_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 12,
         "shoulder_flexion_L": 3,
         "shoulder_flexion_R": 3,
         "elbow_flexion_L": 2,
         "elbow_flexion_R": 2,
-        "neck_flexion": -6,
-        "neck_rotation_left": 0
+        "neck_flexion": -1,
+        "thoracic_flexion": 2,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": [
@@ -81,23 +88,27 @@
       "cue": "Keep breathing.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "hip_flexion_L": 3,
-        "hip_flexion_R": 3,
-        "knee_flexion_L": 1,
-        "knee_flexion_R": 1,
-        "ankle_dorsiflexion_L": -43,
-        "ankle_dorsiflexion_R": -43,
+        "pelvis_anterior_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 12,
         "shoulder_flexion_L": -16,
         "shoulder_flexion_R": -16,
         "elbow_flexion_L": 2,
         "elbow_flexion_R": 2,
-        "neck_flexion": 0,
-        "neck_rotation_left": 0,
-        "thoracic_flexion": -14,
-        "lumbar_flexion": -6
+        "neck_flexion": 6,
+        "thoracic_flexion": -12,
+        "lumbar_flexion": -6,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10,
+        "head_flexion": 3
       },
       "active_muscles": {
         "primary": [
@@ -115,23 +126,27 @@
       "cue": "Lower the ribs and let the shoulders settle.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "hip_flexion_L": 3,
-        "hip_flexion_R": 3,
-        "knee_flexion_L": 1,
-        "knee_flexion_R": 1,
-        "ankle_dorsiflexion_L": -43,
-        "ankle_dorsiflexion_R": -43,
+        "pelvis_anterior_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 12,
         "shoulder_flexion_L": -16,
         "shoulder_flexion_R": -16,
         "elbow_flexion_L": 2,
         "elbow_flexion_R": 2,
-        "neck_flexion": 0,
-        "neck_rotation_left": 0,
-        "thoracic_flexion": -14,
-        "lumbar_flexion": -6
+        "neck_flexion": 6,
+        "thoracic_flexion": -12,
+        "lumbar_flexion": -6,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10,
+        "head_flexion": 3
       },
       "active_muscles": {
         "primary": [
@@ -149,21 +164,25 @@
       "cue": "Lift the breastbone slightly with the gaze down.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": 90,
-        "hip_flexion_L": 3,
-        "hip_flexion_R": 3,
-        "knee_flexion_L": 1,
-        "knee_flexion_R": 1,
-        "ankle_dorsiflexion_L": -43,
-        "ankle_dorsiflexion_R": -43,
+        "pelvis_anterior_tilt": 86,
+        "hip_flexion_L": 4,
+        "hip_flexion_R": 4,
+        "knee_flexion_L": 9,
+        "knee_flexion_R": 9,
+        "ankle_dorsiflexion_L": -50,
+        "ankle_dorsiflexion_R": -50,
         "shoulder_abduction_L": 12,
         "shoulder_abduction_R": 12,
         "shoulder_flexion_L": 3,
         "shoulder_flexion_R": 3,
         "elbow_flexion_L": 2,
         "elbow_flexion_R": 2,
-        "neck_flexion": -6,
-        "neck_rotation_left": 0
+        "neck_flexion": -1,
+        "thoracic_flexion": 2,
+        "forefoot_dorsiflexion_L": -15,
+        "forefoot_dorsiflexion_R": -15,
+        "toe_extension_L": -10,
+        "toe_extension_R": -10
       },
       "active_muscles": {
         "primary": [

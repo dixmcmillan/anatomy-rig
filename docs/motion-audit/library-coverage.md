@@ -29,7 +29,7 @@ Ranked by how wrong the movement looks, then by size. Left and right are the fig
 | 5 | `hip-car` | 2.8 | front | Body over left foot | Weight shifts onto the standing leg | The pelvis stays midway between the feet | 176 off balance |
 | 6 | `bent-knee-single-leg-heel-lowering` | 1.5 | right side | Body over right toes | Weight moves forward over the forefoot as the heel rises | The body hangs behind the toes | 137 off balance |
 | 7 | `supine-lumbar-rolls` | 0, 4.3 | low side | Seat | Seat and both heels down in the tuck | The seat hangs in the air | 49 up |
-| 8 | `prone-abduction-hover` | whole clip | low side | Pelvis, thighs, feet | Hips and thighs rest on the floor | Only the face and chest touch. Feet are 101 up | 41 up |
+| 8 | `prone-abduction-hover` | whole clip | low side | Pelvis, thighs, feet | Hips and thighs rest on the floor | Only the face and chest touch. Feet are 101 up. [Since fixed](face-down-setup/README.md) | 41 up |
 | 9 | `standing-stick-thoracic-opener` | 0 to 0.38 | from above | Right hand on pole | "Grip steady" | The hand swings 78° round the pole and the palm moves from 17 to 32 from its centre | 34 slip |
 | 10 | `half-kneeling-hip-extension-pails-rails` | 0, 10 | low right | Right knee | Shin pinned to the floor | The knee and foot hang just above it | 19 up |
 
@@ -61,16 +61,16 @@ In five of the six, the next key uses `ease_out`, which leaves a still pose at f
 
 ## Suggested fix batches
 
-Each batch shares one cause. Batches 2, 3 and 5 change whole-body posture, so the maintainer should pick from rendered options first, as [AGENTS.md](../../AGENTS.md) asks.
+Each batch shares one cause. **Batch 3 is fixed** by one shared [face-down setup](face-down-setup/README.md). Batches 2, 3 and 5 change whole-body posture, so the maintainer should pick from rendered options first, as [AGENTS.md](../../AGENTS.md) asks.
 
 | Batch | Clips | Likely fix |
 | --- | --- | --- |
 | 1. Feet that slide | `suitcase-carry`, `side-step-squat` | Pin the stance foot at each step and move the pelvis, as `farmers-walk` does |
 | 2. Resting on the head | `reverse-crunch`, `pelvic-roll-up-fly`, `supine-lumbar-rolls` | The compiler grounds the lowest skin, so tuck the head or round the upper back until the intended part is lowest. Pin the seat in the third |
-| 3a. Face down, feet highest | `prone-abduction-hover`, `prone-triceps-pulse-extension`, `prone-block-swimmer`, `prone-shoulder-abduction-pails` (hips 41 up) | One shared face-down setup: hips, thighs and feet down |
-| 3b. Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
-| 3c. Same setup | `prone-y-raise`, `prone-t-raise`, `prone-w-raise`, `prone-i-raise` (34) | As 3a |
-| 3d. Same setup | `prone-chest-lift`, `prone-neck-extension-to-neutral`, `prone-femoral-nerve-glide` (34) | As 3a |
+| 3a (fixed). Face down, feet highest | `prone-abduction-hover`, `prone-triceps-pulse-extension`, `prone-block-swimmer`, `prone-shoulder-abduction-pails` (hips 41 up) | One shared face-down setup: hips, thighs and feet down |
+| 3b (fixed). Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
+| 3c (fixed). Same setup | `prone-y-raise`, `prone-t-raise`, `prone-w-raise`, `prone-i-raise` (34) | As 3a |
+| 3d (fixed). Same setup | `prone-chest-lift`, `prone-neck-extension-to-neutral`, `prone-femoral-nerve-glide` (34) | As 3a |
 | 4. Floating knee | `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails`, `half-kneeling-pole-shoulder-opener` | Lower the knee to the floor, or draw the pad it seems to rest on |
 | 5a. Weight not over the standing foot | `hip-car`, `standing-block-hip-abduction`, `standing-ankle-inversion-eversion` | Shift the pelvis over the foot, as `single-leg-balance` does |
 | 5b. Same | `standing-elevated-hip-flexion-lift-off`, `knee-tibial-rotation` | As 5a |
@@ -81,7 +81,7 @@ Each batch shares one cause. Batches 2, 3 and 5 change whole-body posture, so th
 
 Batch 6: **Fixed**, see [the changes](equipment-drift.md).
 
-In batch 3, six clips were rendered. The other eight share the same measurement. `prone-y-raise` and its relatives rest on the chest and toes with the middle of the body up.
+These notes describe batch 3 before the fix. Six clips were rendered. The other eight share the same measurement. `prone-y-raise` and its relatives rest on the chest and toes with the middle of the body up.
 
 ## The arm scan's "look once" list
 
