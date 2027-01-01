@@ -1,24 +1,48 @@
-# Posture options: seven clips waiting for a pick
+# Posture fixes: seven clips, options and result
 
-**Nothing is applied yet. Please pick one letter per clip.** These are batches P2, P3 and P5 from the [second pass](../library-coverage.md#fix-batches). Each fix changes posture or support, so it needs a choice first.
+**The picks are applied.** These are batches P2, P3 and P5 from the [second pass](../library-coverage.md#fix-batches). Each fix changes posture or support, so the maintainer chose from rendered options first.
 
-| Clip | Fault today | Recommended | Why | Text that would change |
-| --- | --- | --- | --- | --- |
-| [`supported-hinge-rotation-reach`](#supported-hinge-rotation-reach) | 182 off balance | **B**, foot under the middle of the bench | Balanced, keeps more of the sweep, arms clear of the ribs | None |
-| [`dumbbell-suitcase-march`](#dumbbell-suitcase-march) | 148 off balance | **B**, feet under the hips | Balanced with and without the bell, with 40% less sway than A | None |
-| [`kickstand-hip-hinge`](#kickstand-hip-hinge) | 73 off balance | **B**, feet hip width | Looks like a normal kickstand, back leg not splayed | None |
-| [`mini-wipers`](#mini-wipers) | Head 67 up, 165 off balance | **A**, arms out to the sides | Widest base for a side to side sweep | One line |
-| [`supine-to-prone-segmental-roll`](#supine-to-prone-segmental-roll) | Head 19 up, hips 18 | **B**, no towel | The pause is 0.75 s, and nobody rolls onto a towel exactly | None |
-| [`leg-led-segmental-roll`](#leg-led-segmental-roll) | Hips 20 up | **B**, head turned as now | Keeps the text true. In A the forearm cuts through the towel | None |
-| [`prone-press-up`](#prone-press-up) | Hips 21 up | **A**, forehead on a towel | Matches the other 14 face-down clips and leaves room for the nose | None untrue. Setup should mention the towel |
+| Clip | Pick | Before | After |
+| --- | --- | --- | --- |
+| [`supported-hinge-rotation-reach`](#supported-hinge-rotation-reach) | **B**, right foot under the middle of the bench | 182 off balance | 0 |
+| [`dumbbell-suitcase-march`](#dumbbell-suitcase-march) | **B**, hips over each foot, feet under the hips | 148 off balance | 0 |
+| [`kickstand-hip-hinge`](#kickstand-hip-hinge) | **B**, hips back, feet hip width | 73 off balance | 0 |
+| [`mini-wipers`](#mini-wipers) | **C**, head down, arms resting overhead | Head 67 up, hands 14 to 149, 165 off balance | Head 0 to 1, hands 0 to 3, 0 off balance |
+| [`supine-to-prone-segmental-roll`](#supine-to-prone-segmental-roll) | **B**, forehead on the floor | Head 19 up, hips 18, thighs 12 to 14 | Head 1, hips 8, thighs 0 |
+| [`leg-led-segmental-roll`](#leg-led-segmental-roll) | **B**, head turned as before | Hips 20 up, thighs 15 to 17 | Hips 8, thighs 0 |
+| [`prone-press-up`](#prone-press-up) | **A**, forehead on a folded towel | Hips 21 up, thighs 18, head 58 | Hips 8 to 9, thighs 0 to 1, head on the towel |
 
 Sizes are in mm. "Off balance" is the distance from the estimated centre of mass to the edge of the skin touching a support, at the worst key, frame or half frame. 0 means the mass is over the support. "Across" is hip adduction. Left and right are the figure's.
 
-The options are prototypes, baked with the normal compiler. They keep each clip's phases, cues, times and muscle highlights. `drift.mjs` no longer reports any balance or hanging-part lead on any of them. Each pick will still need its final fit and tests.
+Phases, cues, times and muscle highlights are unchanged. Each section shows the result first, then the options it was picked from. In the option sheets and tables, "Current" is the old clip.
+
+## Changes since the options were rendered
+
+- **Kickstand hands.** The hips bend further now, which pushed the right fingers 11 into the thigh and the left hand 5. Both hands were refitted. They rest on the hips, at most 3 deep at any half frame.
+- **Reach elbows.** A stricter scan that includes the middle of the upper arm found the right arm 20 inside the ribs in option B. The option table missed that. Both elbows now sit further out, up to 37 for the right one in the hold, and clear the ribs. The hands did not move.
+
+## Text
+
+One line changed, in the setup of `prone-press-up`. It is still a draft.
+
+- Before: "Lie face down with your palms beside your shoulders and elbows pointing back."
+- After: "Lie face down with your forehead on a folded towel, your palms beside your shoulders and elbows pointing back."
+
+## Tests
+
+All run at every key, frame and half frame, and all fail on the old clips.
+
+- [Standing support](../../../scripts/audit/standing-support.test.mjs): the three P2 clips stay over what touches the floor or bench, and the march carries the hips over each standing foot.
+- [Supine support](../../../scripts/audit/supine-curl.test.mjs): `mini-wipers` rests its head, ribs and both hands, and stays balanced.
+- [Face-down floor](../../../scripts/audit/face-down-floor.test.mjs): the press-up throughout, and both rolls while they pause face down. These three allow the hips 9 up, where the other clips allow 6.
 
 ## P2. Weight beside or ahead of the foot
 
 ### supported-hinge-rotation-reach
+
+![Before and after](supported-hinge-rotation-reach-before-after.jpg)
+
+The options:
 
 ![Current and options A and B at the start and in the hold](supported-hinge-rotation-reach.jpg)
 
@@ -32,7 +56,7 @@ The options are prototypes, baked with the normal compiler. They keep each clip'
 | Right knee bend | 26° | 22° | 22° |
 | Left heel sweep to the left | 411 | 130 | 248 |
 | Left hip below the right in the hold | 42 | 42 | 42 |
-| Right upper arm inside the ribs | 0 | **23** | 0 |
+| Right upper arm inside the ribs | 0 | **23** | 20, [since fixed](#changes-since-the-options-were-rendered) |
 
 - Both hands keep their places on the bench. The left elbow still bends 83 to 87° in the hold (94° now).
 - In both, the heel sweeps less because the hips no longer swing left with it. The leg keeps its angle to the pelvis.
@@ -40,6 +64,10 @@ The options are prototypes, baked with the normal compiler. They keep each clip'
 - **Text:** nothing becomes untrue. A weakens "the left heel sweeps out to the left".
 
 ### dumbbell-suitcase-march
+
+![Before and after](dumbbell-suitcase-march-before-after.jpg)
+
+The options:
 
 ![Current and options A and B at six moments of the march](dumbbell-suitcase-march.jpg)
 
@@ -62,6 +90,10 @@ The options are prototypes, baked with the normal compiler. They keep each clip'
 
 ### kickstand-hip-hinge
 
+![Before and after](kickstand-hip-hinge-before-after.jpg)
+
+The options:
+
 ![Current and options A and B at the start and the bottom](kickstand-hip-hinge.jpg)
 
 | At the bottom | Current | A. Same stance | B. Feet hip width |
@@ -75,12 +107,16 @@ The options are prototypes, baked with the normal compiler. They keep each clip'
 | Right fingers inside the thigh | 2 | **15** | **11** |
 
 - Trunk lean is the same 56° in all three.
-- The back hip now bends 25 to 29° more as the hips travel back, so the right fingers press into the thigh at the bottom. That hand has to be refitted whichever option is picked.
+- The back hip now bends 25 to 29° more as the hips travel back, so the right fingers press into the thigh at the bottom. That hand has [since been refitted](#changes-since-the-options-were-rendered).
 - **Text:** nothing becomes untrue.
 
 ## P3. Head and arms hang
 
 ### mini-wipers
+
+![Before and after](mini-wipers-before-after.jpg)
+
+The options:
 
 ![Current and options A, B and C from the side, above and the head end](mini-wipers.jpg)
 
@@ -105,6 +141,10 @@ All options use the [face-down setup](../face-down-setup/README.md) already chos
 
 ### supine-to-prone-segmental-roll
 
+![Before and after](supine-to-prone-segmental-roll-before-after.jpg)
+
+The options:
+
 ![Current and options A and B face down and on the way down](supine-to-prone-segmental-roll.jpg)
 
 | Face down | Current | A. Forehead on a towel | B. Forehead on the floor |
@@ -119,6 +159,10 @@ All options use the [face-down setup](../face-down-setup/README.md) already chos
 - **Text:** nothing becomes untrue. A would need the towel mentioned, and this clip has no setup line yet.
 
 ### leg-led-segmental-roll
+
+![Before and after](leg-led-segmental-roll-before-after.jpg)
+
+The options:
 
 ![Current and options A and B face down and on the way down](leg-led-segmental-roll.jpg)
 
@@ -136,6 +180,10 @@ All options use the [face-down setup](../face-down-setup/README.md) already chos
 
 ### prone-press-up
 
+![Before and after](prone-press-up-before-after.jpg)
+
+The options:
+
 ![Current and options A and B at the start, halfway and the top](prone-press-up.jpg)
 
 | | Current | A. Forehead on a towel | B. Forehead on the floor |
@@ -151,7 +199,7 @@ All options use the [face-down setup](../face-down-setup/README.md) already chos
 
 - The hips stay down as the chest rises. The chest goes a little higher because the trunk starts tipped up 4°, not because the back bends more.
 - The palms sit 36 closer to the hips, still beside the shoulders, which gives the elbows a little room.
-- **Text:** nothing becomes untrue. The setup line should mention the towel in A.
+- **Text:** nothing becomes untrue. The setup line [now mentions the towel](#text).
 
 ## Near a limit
 

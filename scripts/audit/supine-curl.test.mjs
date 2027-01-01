@@ -68,3 +68,11 @@ test("supine-lumbar-rolls starts and ends on the seat and both heels", async () 
     assert.ok(pose.off < 5, `${pose.off.toFixed(0)} mm off balance at ${pose.t} s`);
   }
 });
+
+// The head and arms used to hang in the air while the knees swung.
+test("mini-wipers rests the head, ribs and both hands while the knees sweep", async () => {
+  for (const pose of await poses("mini-wipers")) {
+    down(pose, "head", "ribs", "left hand", "right hand");
+    assert.ok(pose.off < 1, `${pose.off.toFixed(0)} mm off balance at ${pose.t} s`);
+  }
+});

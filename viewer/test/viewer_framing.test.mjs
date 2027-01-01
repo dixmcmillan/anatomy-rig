@@ -1074,11 +1074,11 @@ test("prone-press-up holds the pelvis in frame and keeps neighboring processes a
   viewer.pelvisBone.position.z += 0.05;
   viewer.currentRoot.updateMatrixWorld(true);
   viewer.frameSpine();
-  assert.equal(viewer.controls.target.y, y);
+  assert.ok(Math.abs(viewer.controls.target.y - y) < 1e-9);
 });
 
 for (const [id, poses] of [
-  ["prone-press-up", [[0, 90, -5, -1], [2.25, 90, -29, -19], [1.1, 90, -19.58, -11.93], [3, 90, -29, -19], [5.25, 90, -5, -1]]],
+  ["prone-press-up", [[0, 86, 0, 2], [2.25, 86, -29, -19], [1.1, 86, -17.52, -10.68], [3, 86, -29, -19], [5.25, 86, 0, 2]]],
   ["cat-cow", [[0, 90, 4, 4], [1.5, 54, 18, 36], [2.8, 90, 4, 4], [4.2, 105, -10, -22], [5.6, 90, 4, 4]]],
   ["lumbar-roll-up", [[0, -90, 0, 0], [1.4, -95, 3, 0], [2, -95, 3, 0], [3.8, -90, 0, 0]]],
   ["wall-reach-hip-hinge", [[0, 0, 0, 0], [2.5, 56, 0, 0], [3.5, 56, 0, 0], [4.75, 28, 0, 0], [6, 0, 0, 0]]],
