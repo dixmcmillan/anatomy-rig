@@ -35,3 +35,32 @@ test("supine-lumbar-rolls travels along the floor as it rolls and returns to its
   const seam = 1000*Math.max(...all.map((p, i) => p.distanceTo(first[i])));
   assert.ok(seam < 0.5, `skin jumps ${seam.toFixed(1)} mm at the loop`);
 });
+
+// The seat used to slide 66 mm between two planted heels. Now the hips roll
+// forward, so the long legs carry the heels along the floor and back.
+test("pilates-roll-up rolls forward on its seat with the heels resting on the floor", async () => {
+  const entry = JSON.parse(readFileSync("dist/motions/manifest.json")).motions.find(m => m.id === "pilates-roll-up");
+  const clip = await loadClip(entry), skin = skinReader(clip.mesh), hip = clip.scene.getObjectByName("thigh_L");
+  const all = skin.vertices.map(v => v.p), seat = skin.groups.sit_bones.points, slip = slipReader(seat, p => p.y);
+  const heels = ["L", "R"].map(side => skin.vertices.filter(v => v.bone === "hindfoot_" + side).map(v => v.p));
+  const travel = new Map();
+  let first;
+  for (const [t] of timeline(entry)) {
+    clip.action.time = t;
+    clip.mixer.update(0);
+    clip.scene.updateMatrixWorld(true);
+    skin.read();
+    for (const [name, points] of [["seat", seat], ["left heel", heels[0]], ["right heel", heels[1]]]) {
+      const low = 1000*Math.min(...points.map(p => p.y));
+      assert.ok(Math.abs(low) < 1, `${name} ${low.toFixed(1)} mm from the floor at ${t} s`);
+    }
+    const slid = 1000*slip.read().slip;
+    assert.ok(slid < 5, `seat slid ${slid.toFixed(1)} mm by ${t} s`);
+    first ??= all.map(p => p.clone());
+    travel.set(t, 1000*hip.getWorldPosition(new Vector3()).z);
+  }
+  const forward = travel.get(3.625) - travel.get(0);
+  assert.ok(forward > 70 && forward < 95, `hips travel ${forward.toFixed(0)} mm forward`);
+  const seam = 1000*Math.max(...all.map((p, i) => p.distanceTo(first[i])));
+  assert.ok(seam < 0.5, `skin jumps ${seam.toFixed(1)} mm at the loop`);
+});

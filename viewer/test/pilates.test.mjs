@@ -27,13 +27,14 @@ test("Pilates mat supports stay grounded through the roll, exchange, kick and si
   const touching = (a, b) => a.some(p => b.some(q => p.distanceToSquared(q) < 0.005 ** 2));
   const at = name => scene.getObjectByName(name).getWorldPosition(new Vector3());
 
-  function sample(slug, supports, check) {
+  // `carried` supports slide with the hips, so follow their skin from the hip.
+  function sample(slug, supports, check, carried = false) {
     const motion = read("motions/pilates-" + slug + ".json");
     const anchors = solver.captureAnchors(motion);
     const frames = Math.round(motion.duration_s * motion.fps);
     // Follow the same skin points to catch sliding as well as loss of contact.
-    const fixed = [];
-    let initial, previous;
+    const fixed = [], travel = new Vector3();
+    let initial, previous, hip;
     for (let frame = 0; frame <= frames; frame++) {
       const t = frame / motion.fps;
       const where = slug + " at " + t;
@@ -47,11 +48,15 @@ test("Pilates mat supports stay grounded through the roll, exchange, kick and si
           fixed.push({ point, start: point.clone() });
         }
       }
+      if (carried) {
+        hip ??= at("thigh_L");
+        travel.subVectors(at("thigh_L"), hip).setY(0);
+      }
       // In side lying the trunk slopes down from the shoulder, so the hip settles a little higher.
       const seatGap = slug.startsWith("side-kick") ? 0.0125 : 0.003;
       assert.ok(Math.abs(lowest(points).y) < 0.001 && lowest(seat).y < seatGap, where + " mat");
       for (const { point, start } of fixed) {
-        assert.ok(point.y < 0.004 && point.distanceTo(start) < 0.004, where + " support");
+        assert.ok(point.y < 0.004 && point.distanceTo(start.clone().add(travel)) < 0.004, where + " support");
       }
       assert.ok(points.every((p, i) => p.distanceTo(previous[i]) < 0.09), where + " jump");
       if (frame === frames) assert.ok(points.every((p, i) => p.distanceTo(initial[i]) < 0.001), where + " seam");
@@ -64,7 +69,7 @@ test("Pilates mat supports stay grounded through the roll, exchange, kick and si
     if (phase === 0) assert.ok(lowest(head).y < 0.002, where);
     if (phase === 0.5) assert.ok(at("head").z > at("shin_L").z && at("middle_03_L").z > at("hindfoot_L").z, where);
     assert.ok(hands.every(hand => lowest(hand).y > 0.1), where);
-  });
+  }, true);
 
   const innerLeft = patch(/^(thigh_twist|shin|hindfoot)_L$/);
   const innerRight = patch(/^(thigh_twist|shin|hindfoot)_R$/);
