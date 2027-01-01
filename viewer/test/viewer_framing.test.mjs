@@ -2317,7 +2317,7 @@ test("figure builds preserve contact geometry and restore the exact neutral mesh
     const { position, normal, skinIndex, uv } = body.geometry.attributes;
     const initial = position.clone(), normals = normal.clone(), mask = uv.clone();
     const triplet = (a, i) => new THREE.Vector3().fromBufferAttribute(a, i);
-    const builds = id === "kettlebell-goblet-squat" ? ["original", "waist"] : ["original", "waist", "legs"];
+    const builds = ["original", "waist", "legs"];
     assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "female", "soft_torso", ...builds.slice(1)]);
     assert.equal(viewer.getFigureBuild(), "original");
     const landmark = motionGuideFor(id).alternatives?.[0].moving ?? motionGuideFor(id).moving;
@@ -2343,7 +2343,6 @@ test("figure builds preserve contact geometry and restore the exact neutral mesh
       }
       assert.ok(peak > 0.006 && peak < 0.024, id + " displacement " + peak);
     }
-    if (id === "kettlebell-goblet-squat") assert.equal(viewer.setFigureBuild("legs"), false);
     assert.ok(viewer.setFigureBuild("original"));
     assert.deepEqual(position.array, initial.array);
     assert.deepEqual(normal.array, normals.array);
@@ -2417,7 +2416,7 @@ test("a whole-body build lies flat on the floor where Original rests on it", {
   // The hips press at the first time, the lower abdomen at the second.
   for (const [id, build, time, least] of [["floor-get-up", "female", 1.5, 0.012], ["prone-press-up", "soft_torso", 0.2, 0.018]]) {
     const viewer = await loadEquipmentMotion(id);
-    assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "female", "soft_torso"]);
+    assert.deepEqual(viewer.getFigureBuilds(), ["original", "fuller", "female", "soft_torso", "waist", "legs"]);
     const body = viewer.currentRoot.getObjectByName("AnatomyFigure");
     const { position } = body.geometry.attributes;
     const read = (get = body.getVertexPosition) => Array.from({ length: position.count }, (_, i) =>

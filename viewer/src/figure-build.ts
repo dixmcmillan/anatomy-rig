@@ -37,28 +37,18 @@ async function offsets(id: WholeBody, body: SkinnedMesh): Promise<Offsets | null
   };
 }
 
-const supported = new Set([
-  "bodyweight-squat", "hip-led-squat", "kettlebell-goblet-squat",
-  "overhead-press", "wall-slide", "shoulder-car",
-  "straight-knee-heel-drop-off-a-step", "bent-knee-heel-drop-off-a-step",
-]);
-
-// Whole-body builds that stayed clear of the floor, equipment and hands through
-// the rep. scripts/check_figure_builds.mjs measures them.
-const whole: Record<string, string[] | undefined> = checked;
+// Builds that stayed clear of the floor, equipment and hands through the rep.
+// scripts/check_figure_builds.mjs measures them.
+const offered: Record<string, string[] | undefined> = checked;
 
 const original: readonly FigureBuild[] = Object.freeze(["original"]);
 const lists = new Map<string, readonly FigureBuild[]>();
 
 export function buildsFor(id?: string): readonly FigureBuild[] {
-  if (!id || !(supported.has(id) || whole[id])) return original;
+  if (!id || !offered[id]) return original;
   let list = lists.get(id);
   if (!list) {
-    const builds = ["original", ...whole[id] ?? []] as FigureBuild[];
-    if (supported.has(id)) builds.push("waist");
-    // Held back with the loop band until reviewed by eye.
-    if (supported.has(id) && id !== "kettlebell-goblet-squat") builds.push("legs");
-    lists.set(id, list = Object.freeze(builds));
+    lists.set(id, list = Object.freeze(["original", ...offered[id]] as FigureBuild[]));
   }
   return list;
 }

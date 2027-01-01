@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Measure what each whole-body figure build changes against the original
+// Measure what each figure build changes against the original
 // through a whole rep: how far the drawn surface goes under the floor, how much
 // of it is pressed flat there, how far it enters or leaves equipment, and how close
 // each hand comes to the rest of the body. It selects each build in the viewer
@@ -39,9 +39,13 @@ export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, equipmentGap: 10
 const HAND_REACH_M = 0.03;
 
 // Reviewed movements that offer no other build. Coverage lists why.
-const NOT_OFFERED = ["seated-shin-grab-stretch", "side-lying-hip-ir-isometric", "wall-reach-hip-hinge", "hip-thrust"];
-// A build withheld by a rule in viewer/src/figure-build.ts, not by this check.
-const WITHHELD = { "kettlebell-goblet-squat legs": "Within the limits. Withheld by a rule that predates the fitted band, not reviewed by eye" };
+const NOT_OFFERED = ["seated-shin-grab-stretch", "side-lying-hip-ir-isometric"];
+// Builds within the limits that the review by eye turned down.
+const DECLINED = {
+  "side-lying-clamshell waist": "Within the limits. Turned down by eye: the left forearm sinks into the waist",
+  "side-lying-adduction-extension waist": "Within the limits. Turned down by eye: the left thumb sinks into the waist",
+  "side-lying-hip-ir-isometric waist": "Within the limits. Turned down by eye: the left thumb sinks into the waist",
+};
 const COVERAGE = path.join(ROOT, "docs", "figure-builds", "coverage.md");
 
 const args = process.argv.slice(2);
@@ -52,8 +56,7 @@ const samples = at < 0 ? 32 : Number(args.splice(at, 2)[1]);
 const listed = JSON.parse(fs.readFileSync(path.join(BUILDS, "motions.json"), "utf8"));
 if (check && !coverage || coverage && args.length) throw new Error("--check needs --coverage, which takes no movement IDs");
 const ids = coverage ? [...Object.keys(listed), ...NOT_OFFERED] : args.length ? args : Object.keys(listed);
-const WHOLE = ["fuller", "female", "soft_torso"];
-const builds = coverage ? [...WHOLE, "waist", "legs"] : WHOLE;
+const builds = ["fuller", "female", "soft_torso", "waist", "legs"];
 
 const TYPES = { ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".glb": "model/gltf-binary" };
 const PAGE = `<!doctype html><script type="importmap">${JSON.stringify({
@@ -423,7 +426,7 @@ Each value is the largest difference from Original at the same instant, in mm, w
 ${rows.map(row => line([`\`${row.id}\``, LABELS[row.build], row.offered ? "Yes" : "No", row.over.length ? "Fails" : "Passes",
     mm(Math.max(0, row.floor[1] - row.floor[0])), where(row.pressed, row.pressedAt), where(row.lifted, row.liftedAt), where(row.equipment, row.equipmentAt),
     where(row.equipmentGap, row.equipmentGapAt), mm(row.gap[1] - row.gap[0]), mm(Math.max(0, row.hand[1] - row.hand[0])), mm(row.carried),
-    row.offered ? "" : row.over.length ? `Over the limit: ${row.over.join(", ")}` : WITHHELD[`${row.id} ${row.build}`] ?? "Within the limits, not reviewed by eye"])).join("\n")}
+    row.offered ? "" : row.over.length ? `Over the limit: ${row.over.join(", ")}` : DECLINED[`${row.id} ${row.build}`] ?? "Within the limits, not reviewed by eye"])).join("\n")}
 `;
 }
 

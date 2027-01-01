@@ -7,26 +7,30 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Compiled demonstrations | Fuller figure | Female frame | Softer torso | Waist | Legs | What to compare |
 | --- | --- | --- | --- | --- | --- | --- |
 | Bodyweight Squat, Hip-led Squat | Yes | Yes | Yes | Yes | Yes | Trunk, thighs and calves in the descent and rise |
-| Kettlebell Goblet Squat (Banded) | Yes | Yes | Yes | Yes | No | Bell grip and thigh loop. Fuller legs is held back until reviewed by eye with the band |
+| Kettlebell Goblet Squat (Banded) | Yes | Yes | Yes | Yes | Yes | Bell grip and thigh loop |
 | Standing Overhead Press, Wall Slide, Shoulder CAR | Yes | Yes | Yes | Yes | Yes | Bar, wall contact and reach from the same skeleton |
 | Straight and bent knee heel drops off a step | Yes | Yes | Yes | Yes | Yes | Calf outline and the forefoot on the step |
-| Floor Get-Up | Yes | Yes | Yes | No | No | Hips, back and thighs on the floor, then the same figure standing |
-| Prone Press-Up | Yes | Yes | Yes | No | No | Abdomen and pelvis on the floor as the trunk lifts |
-| Standing Overhead Shelf Reach, Bench-Supported Kettlebell Row | Yes | Yes | Yes | No | No | Shoulder and trunk outline with the same hand on the shelf, bell and bench |
-| Glute Bridge, Supine Pelvic Tilt, Dead Bug | Yes | Yes | Yes | No | No | Back and hips resting on the floor, then lifting off it |
-| Bird Dog, Cat-Cow, Full Forearm Plank | Yes | Yes | Yes | No | No | Trunk outline from the side over the same hands and knees or forearms |
-| Push-Up, Incline Push-Up on a Bench | Yes | Yes | Yes | No | No | Chest and abdomen above the floor or bench at the bottom |
-| Pull-Up, Scapular Pull-Up, TRX Suspension Row, Single-Arm Dumbbell Row | Yes | Yes | Yes | No | No | Shoulders, back and trunk with the same grip |
-| Barbell Front Squat | Yes | Yes | Yes | No | No | Bar on the shoulders, thighs and trunk at the bottom |
-| Barbell Back Squat, Bench Sit to Stand | No | No | Yes | No | No | Upper back under the bar, thighs on the bench. The other two enter the support or, under the bar, leave it |
-| Split Squat, Reverse Lunge, Forward Step Up, Lateral Step Up | Yes | Yes | Yes | No | No | Thighs and hips on each side as one leg takes the load |
-| Barbell Romanian Deadlift, Dumbbell Stiff-Leg Deadlift, Farmer’s Walk | Yes | Yes | Yes | No | No | Hips and thighs beside the bar or dumbbells |
-| Kickstand Hip Hinges | Yes | Yes | Yes | No | No | Both hands on the hips through the hinge |
-| Side Lying Clamshell, Side-Lying Lateral Leg Raise, Side-Lying Bent-Knee Hip Abduction, Side-Lying Hip Internal Rotation, Side-Lying Sciatic Knee Glide | Yes | Yes | Yes | No | No | Top hand on the hip as the leg moves |
-| Side-Lying Adduction into Extension, Side-Lying Hip Capsular Rotation | Yes | Yes | No | No | No | Top hand on the hip. Softer torso enters the head block in the first and the thumb sinks in the second |
-| Hip CAR, Standing Calf Raise | Yes | Yes | Yes | No | No | Lifted thigh and hip, or calf outline |
+| Floor Get-Up | Yes | Yes | Yes | Yes | Yes | Hips, back and thighs on the floor, then the same figure standing |
+| Prone Press-Up | Yes | Yes | Yes | Yes | Yes | Abdomen and pelvis on the floor as the trunk lifts |
+| Standing Overhead Shelf Reach, Bench-Supported Kettlebell Row | Yes | Yes | Yes | Yes | Yes | Shoulder and trunk outline with the same hand on the shelf, bell and bench |
+| Glute Bridge, Supine Pelvic Tilt, Dead Bug | Yes | Yes | Yes | Yes | Yes | Back and hips resting on the floor, then lifting off it |
+| Bird Dog, Cat-Cow, Full Forearm Plank | Yes | Yes | Yes | Yes | Yes | Trunk outline from the side over the same hands and knees or forearms |
+| Push-Up, Incline Push-Up on a Bench | Yes | Yes | Yes | Yes | Yes | Chest and abdomen above the floor or bench at the bottom |
+| Pull-Up, Scapular Pull-Up, TRX Suspension Row, Single-Arm Dumbbell Row | Yes | Yes | Yes | Yes | Yes | Shoulders, back and trunk with the same grip |
+| Barbell Front Squat | Yes | Yes | Yes | Yes | Yes | Bar on the shoulders, thighs and trunk at the bottom |
+| Barbell Back Squat, Bench Sit to Stand | No | No | Yes | Yes | Yes | Upper back under the bar, thighs on the bench. Fuller figure and Female frame enter the support or, under the bar, leave it |
+| Split Squat, Reverse Lunge, Forward Step Up, Lateral Step Up | Yes | Yes | Yes | Yes | Yes | Thighs and hips on each side as one leg takes the load |
+| Barbell Romanian Deadlift, Dumbbell Stiff-Leg Deadlift, Farmer’s Walk | Yes | Yes | Yes | Yes | Yes | Hips and thighs beside the bar or dumbbells |
+| Kickstand Hip Hinges | Yes | Yes | Yes | No | Yes | Both hands on the hips through the hinge |
+| Side-Lying Hip Internal Rotation, Side-Lying Sciatic Knee Glide | Yes | Yes | Yes | Yes | Yes | Top hand on the hip as the leg moves |
+| Side Lying Clamshell, Side-Lying Lateral Leg Raise, Side-Lying Bent-Knee Hip Abduction | Yes | Yes | Yes | No | Yes | Top hand on the hip as the leg moves. Fuller waist lets the resting hand or forearm sink in |
+| Side-Lying Adduction into Extension | Yes | Yes | No | No | Yes | Top hand on the hip. Softer torso enters the head block. Fuller waist lets the thumb sink in |
+| Side-Lying Hip Capsular Rotation | Yes | Yes | No | Yes | Yes | Top hand on the hip. The thumb sinks in with Softer torso |
+| Hip CAR, Standing Calf Raise | Yes | Yes | Yes | Yes | Yes | Lifted thigh and hip, or calf outline |
+| Hip Thrust | No | No | No | Yes | Yes | Waist or thighs as the hips lift. The whole-body builds enter or leave the bench |
+| Wall Reach Hip Hinge | No | No | No | No | Yes | Thighs and calves through the hinge. The whole-body builds enter the wall |
 
-A movement offers only the builds that passed on it, so **Figure build** can list one, all three or only **Original**.
+A movement offers only the builds that passed on it, so **Figure build** can list all five, some of them or only **Original**.
 
 **Original** restores the exact mesh. Loading a movement, opening a comparison, entering Studio or opening an anatomy cutaway uses the original build. The lat attachment and pelvic ring are fitted to that surface. Material and outfit choices are separate: clothing, joint bands and muscle regions keep the place they have on the original skin. Builds are local to the current view and do not change exported clips or shared links.
 
@@ -79,9 +83,9 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 
 `node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body. It fails if a resting hand is carried more than 30 mm or its change moves faster than 60 mm/s, since it would then slide over the skin. It also fails if more than 25 mm is pressed flat, since nothing deeper has been reviewed by eye, or if the rendered depth below the floor differs from the measured one by more than 1 mm. Hand depth is read within 30 mm of the surface. A hand that Original already holds about that deep, as in some hands-on-hips poses, cannot be compared, so the check fails that movement too.
 
-The [coverage list](figure-builds/coverage.md) gives the result for every build on each of the 48 reviewed movements, offered or not, with the difference from Original in mm and the reason where a build is not offered. All 141 offered combinations pass. Of the 99 that are not offered, 25 fail. The other 74 are **Fuller waist** and **Fuller legs**: one is withheld by rule and the rest have not been reviewed by eye.
+The [coverage list](figure-builds/coverage.md) gives the result for every build on each of the 48 reviewed movements, offered or not, with the difference from Original in mm and the reason where a build is not offered. All 212 offered combinations pass. Of the 28 that are not offered, 25 fail. The other three pass and were [turned down by eye](#checked-and-not-offered).
 
-[The review by eye](figure-builds/unreviewed-review.md) gives a verdict and a recommendation for each of those 74.
+[The review by eye](figure-builds/unreviewed-review.md) gives a verdict for each **Fuller waist** and **Fuller legs** combination added since the first eight movements.
 
 Before a release, or after changing a reviewed clip or a build, check the list with `--coverage --check` and regenerate it with `--coverage` if it is out of date:
 
@@ -145,8 +149,13 @@ Depth of the resting hand, with the hand left where Original has it and then car
 | `barbell-back-squat` | Fuller figure | Fails: upper back enters the bar by 7.7 mm |
 | `barbell-back-squat` | Female frame | Fails. The bar stays at least 13.8 mm off the back. The largest increase over Original is 12.3 mm at 2.83 s |
 | `bench-sit-to-stand` | Fuller figure, Female frame | Fails: thighs enter the bench by 6.5 and 17.1 mm |
+| `seated-shin-grab-stretch` | Fuller waist, Fuller legs | Fails: the hand goes 14.4 and 5.5 mm deeper into the body |
+| `side-lying-hip-ir-isometric` | Fuller legs | Fails: the lower thigh enters the yoga block by 5.1 mm |
+| `kickstand-hip-hinge`, `side-lying-lateral-leg-raise`, `side-lying-bent-knee-abduction`, `wall-reach-hip-hinge` | Fuller waist | Fails: a hand goes 7.3, 11.7, 17.6 and 9.4 mm deeper into the body |
+| `side-lying-clamshell` | Fuller waist | Passes, turned down by eye: the left forearm sinks up to 4.8 mm into the waist |
+| `side-lying-adduction-extension`, `side-lying-hip-ir-isometric` | Fuller waist | Passes, turned down by eye: the base of the left thumb sinks up to 4.5 and 4.2 mm into the waist |
 
-Values follow the order Fuller figure, Female frame, Softer torso.
+For the whole-body builds, values follow the order Fuller figure, Female frame, Softer torso. The depths in the last two rows are measured to the skin surface, so they differ a little from the coverage list. The viewer carries a resting hand only for whole-body builds, so under Fuller waist it stays where Original has it.
 
 A neighbouring region can still support a bar when one region moves away. For example, Softer torso adds 8.7 mm at the right shoulder blade in `barbell-front-squat`. Direct measurements put the nearest point on Softer torso 5.5 mm from the bar in `barbell-back-squat` and 8.1 mm in `barbell-front-squat` (Original 1.7 and 3.7 mm), and within 3.5 mm of the seat in `bench-sit-to-stand`. Builds with more than 10 mm of absolute clearance at a load-bearing support were left out.
 
@@ -156,9 +165,7 @@ Each sheet shows one build beside Original at the same camera, floor and pose, a
 
 | Sheet | Tasks shown |
 | --- | --- |
-| [Fuller figure](figure-builds/fuller.jpg), [Female frame](figure-builds/female.jpg), [Softer torso](figure-builds/soft_torso.jpg) | Shelf reach, bench-supported row, squat with a thigh band, heel drop, overhead press, floor get-up, and the thighs in the prone press-up |
-| [Fuller waist](figure-builds/waist.jpg) | Squat with a thigh band, heel drop, overhead press |
-| [Fuller legs](figure-builds/legs.jpg) | Heel drop, overhead press |
+| [Fuller figure](figure-builds/fuller.jpg), [Female frame](figure-builds/female.jpg), [Softer torso](figure-builds/soft_torso.jpg), [Fuller waist](figure-builds/waist.jpg), [Fuller legs](figure-builds/legs.jpg) | Shelf reach, bench-supported row, squat with a thigh band, heel drop, overhead press, floor get-up, and the thighs in the prone press-up |
 
 `node docs/figure-builds/sheets.mjs` renders them again from [views.json](figure-builds/views.json), which also holds the marks. Marks are placed by hand after measuring, so review them when a pose changes.
 

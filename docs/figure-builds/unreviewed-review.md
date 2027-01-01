@@ -1,6 +1,6 @@
 # Review by eye of the builds not yet offered
 
-**Result: of the 74 combinations that pass the fit check but are not offered, 71 read right, 3 read right with a small flaw, and none fail to read right.** The three flaws are all Fuller waist in side lying, where the resting arm or hand sinks up to 4.8 mm into the waist. This page changes no listing. [Recommended listings](#recommended-listings) are for the maintainer to accept or refuse.
+**Result: of the 74 combinations that pass the fit check but are not offered, 71 read right, 3 read right with a small flaw, and none fail to read right.** The three flaws are all Fuller waist in side lying, where the resting arm or hand sinks up to 4.8 mm into the waist. [Recommended listings](#recommended-listings) records what was decided.
 
 The two offered `prone-press-up` cases also hold up. See [Thighs above the floor](#thighs-above-the-floor-in-the-prone-press-up).
 
@@ -122,6 +122,8 @@ The gap is not limited to 1.97 s. The lowest point of the thighs stays 17.7 to 1
 Both read right with that small flaw. Nothing here argues for removing either.
 
 ## Recommended listings
+
+**Decided:** items 1 and 2 are accepted, so those 71 combinations are now offered. The three in item 3 stay unlisted.
 
 1. **All 39 Fuller legs combinations**, including `kettlebell-goblet-squat`. The refitted band lies on the fuller thigh from the front, side, back and above, so the rule that withholds it no longer has a reason.
 2. **The 32 Fuller waist combinations that read right.**
