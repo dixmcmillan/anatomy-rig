@@ -13,7 +13,7 @@ Both runs covered 5,938 poses in 14 clips, including half frames, key times and 
 | [Prone shoulder circle, 0 s](http://localhost:5173/?motion=prone-ball-shoulder-car&t=0&view=0.95_0.28_1.15_0.14_0.25_0.55) | Left thumb depth fell from 52.4 to 1.0. | Peak depth anywhere on that hand is 5.1. The left forearm is 0.2 clear. Chest compression stays at 16.6 and the sweeping right hand clears by at least 94.0. |
 | [Seated adduction, 6 s](http://localhost:5173/?motion=seated-ball-adduction&t=6&view=0_1.87_0.71_0_0.46_0.37) | Both inner thighs went from 73.0 inside to 3.0 inside. | The shell meets the sloping thighs first. Fitting the radius to both femurs keeps each side in contact as the radius falls from 206.9 to 198.6 through the squeeze. The figure GLB is unchanged. |
 
-The two kneeling carries use finger and thumb contact. In the thoracic circle the head clears by 27.5 on both sides of the wrap at 9.183 and 0.017 s. In the press it clears by 31.3 at 4.583 and 0.017 s. Both clips keep their original foot and shin heights at every sample.
+The two kneeling carries use finger and thumb contact. Both have [since moved to flat palms](../equipment-drift.md). In the thoracic circle the head clears by 27.5 on both sides of the wrap at 9.183 and 0.017 s. In the press it clears by 31.3 at 4.583 and 0.017 s. Both clips keep their original foot and shin heights at every sample.
 
 ![Matched ball views showing the cradle, wall press, hugging hand and seated squeeze](balls.jpg)
 

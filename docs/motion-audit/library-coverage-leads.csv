@@ -274,7 +274,7 @@ two-handed-floor-to-waist-kettlebell-lift,span,kettlebell,1.7917,11.3,2,intended
 single-leg-overhead-ball-lift,span,stability_ball,2,11.2,1,"confirmed, since fixed"
 half-kneeling-ball-hip-flexor-stretch,span,stability_ball,1.4,10.2,1,"confirmed, since fixed"
 half-kneeling-hamstring-curl,balance,body,3.8,302.2,1,"confirmed, batch I3: the kneeling knee hangs 43 above the floor"
-kneeling-ball-thoracic-cars,balance,body,4.8,229.1,1,"confirmed, batch I3: the shins slope up and the feet hang 38 above the floor"
+kneeling-ball-thoracic-cars,balance,body,4.8,229.1,1,"confirmed, since fixed"
 banded-single-leg-carry-hip-thrust,balance,"body, load ignored",2.1333,151.5,1,"confirmed, batch I1: the body is beside the standing foot"
 partial-nordic-hamstring-curl,balance,body,4,135.5,1,intended or harmless: the bar holds the heels down during the lean
 kneeling-downdog-roll-up,balance,body,0.0333,127.3,4,"confirmed, batch I2: folded forward over the knees with both hands in the air"
