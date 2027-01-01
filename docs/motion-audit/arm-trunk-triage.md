@@ -84,6 +84,8 @@ The upper arm is angled 15 to 18° toward the midline, which pushes it into the 
 
 ### Batch 3: hands fixed, elbows drawn in
 
+**Fixed**, see [the changes](arm-trunk-elbows-in.md).
+
 ![Three clips where fixed hands draw the elbows into the trunk](arm-trunk-fixed-hands.jpg)
 
 The hands are placed first and the elbows fall inside the body. Moving the elbows must keep the hand contact, so this batch needs the most care.
