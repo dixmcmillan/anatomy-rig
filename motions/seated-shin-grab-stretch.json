@@ -318,7 +318,7 @@
       "t": 4,
       "label": "Lift hands",
       "cue": "Stay folded.",
-      "easing": "smooth",
+      "easing": "linear",
       "self_pins": [
         {
           "effector": "hand_R",
@@ -376,7 +376,7 @@
       "t": 4.55,
       "label": "Back to shin",
       "cue": "Start rising.",
-      "easing": "smooth",
+      "easing": "linear",
       "self_pins": [
         {
           "effector": "hand_R",

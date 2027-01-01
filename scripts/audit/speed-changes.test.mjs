@@ -13,16 +13,21 @@ const entries = JSON.parse(readFileSync("dist/motions/manifest.json")).motions;
 for (const [id, limit, leads = [], leadLimit] of [
   ["bench-sit-to-stand", 350],
   ["cloud-hands", 450, [0.6], 400],
+  ["dumbbell-suitcase-march", 450],
   ["eight-direction-star-excursion", 350],
   // The whole drill is brisk. Only the stop in the middle of the lift was a fault.
   ["floor-get-up", 1200, [3.1, 3.167, 3.233], 500],
+  ["hip-flexion-twist-bridge", 150],
+  ["hip-hinge-reverse-lunge", 300],
   ["kickstand-kettlebell-deadlift", 350],
+  ["kickstand-hip-hinge", 150],
   ["lateral-ape-step", 550, [3], 350],
   // The turn back to the start. The first turn keeps its own, shorter phase.
   ["modified-90-90-liftoff-rollover", 1300, Array.from({ length: 33 }, (_, i) => 6.5 + i/10), 550],
   ["pilates-double-leg-stretch", 350],
   ["pilates-saw", 350],
   ["pilates-single-straight-leg-stretch", 350],
+  ["prone-press-up", 150],
   ["quadruped-bench-shoulder-stretch", 100],
   ["repulse-monkey", 600, [4.2, 4.92], 400],
   ["seated-knee-cars", 200],
@@ -90,4 +95,26 @@ test("tripod-get-up leans over the hand and feet before the seat leaves the floo
     assert.ok(off < 10, `weight ${off.toFixed(0)} mm outside at ${(frame / entry.fps).toFixed(2)} s`);
   }
   assert.ok(lifted > 40, "the seat lifts");
+});
+
+// The solver already eases a hand between two grips. Easing the key as well
+// squeezed the travel into the middle of each move, at up to 2.3 m/s.
+test("seated-shin-grab-stretch moves the right hand between grips without a flick", async () => {
+  const entry = entries.find(m => m.id === "seated-shin-grab-stretch");
+  const clip = await loadClip(entry), skin = skinReader(clip.mesh);
+  const at = frame => {
+    clip.action.time = frame / entry.fps;
+    clip.mixer.update(0);
+    clip.scene.updateMatrixWorld(true);
+    skin.read();
+    return skin.vertices.map(v => v.p.clone());
+  };
+  const first = Math.ceil(3.46 * entry.fps), last = Math.floor(4.55 * entry.fps);
+  let a = at(first);
+  for (let frame = first; frame < last; frame++) {
+    const b = at(frame + 1);
+    const speed = entry.fps * Math.max(...b.map((p, i) => p.distanceTo(a[i])));
+    assert.ok(speed < 1.7, `moves at ${speed.toFixed(2)} m/s at ${(frame / entry.fps).toFixed(2)} s`);
+    a = b;
+  }
 });

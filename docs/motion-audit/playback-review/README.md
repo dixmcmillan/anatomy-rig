@@ -176,3 +176,35 @@ The two edits in batch 1 were tried on scratch copies with the live solver. Batc
 - **Balance on the platform** in `balance-platform-band-bridge`. The scan does not judge balance on a board.
 - **Contacts nobody declared.** 15 clips declare none that the scan can measure, so their floor and hand contacts were judged by eye and by lowest skin height.
 - **Other body shapes.** Only the Original figure was played.
+
+## Follow-up: fixes
+
+**All six clips marked above have been changed. Five are fixed. `seated-shin-grab-stretch` is fixed for the right hand only.** Support, phases, labels and cues are unchanged. So are the poses at the start of each phase, apart from a small lift of the hips in the twist bridge.
+
+![Before and after for each clip. The grey spikes and steps are gone from the blue lines, except for the left hand in the shin grab](fixes.jpg)
+
+"Change" is the largest change in speed of any point on the body between two frames, over the whole clip. "Peak" is the top speed. Both are in mm/s.
+
+| Clip | Change before | After | Peak before | After | What changed |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `hip-flexion-twist-bridge` | 793 | **106** | 1,001 | 998 | Right shin turn written at 1.2 and 2.6 s |
+| `kickstand-hip-hinge` | 886 | **61** | 886 | 653 | `smooth` on the last key |
+| `dumbbell-suitcase-march` | 723 | **398** | 2,111 | 1,273 | Both lifts and both lowers re-timed |
+| `hip-hinge-reverse-lunge` | 778 | **259** | 1,087 | 885 | Step back and stand re-timed |
+| `prone-press-up` | 480 | **118** | 695 | 378 | Press and lower re-timed, same key times |
+| `seated-shin-grab-stretch`, right hand, 3.46 to 4.55 s | 863 | **414** | 2,260 | 1,529 | `linear` on the keys at 4.0 and 4.55 s |
+
+- **Twist bridge foot.** The shin turn is -8 at both keys, which is the angle the roll already showed. The roll looks the same and the jump is gone.
+- **Twist bridge hips.** The [third pass](../third-pass.md#new-since-the-second-pass) found the seat 9 mm under the floor at 2.6 s. The trunk was pitched about a degree too flat. The two key poses now tip it by 0.2° and 1.0°, with the hips, left knee and shoulders following. The lowest hip skin goes from 9.0 mm under to level with the floor, at every key, frame and half frame. The left foot and both arms stay within 1.2 mm, the upper back and head within 4 mm, and the bridge itself is untouched.
+- **Re-timed clips.** The body follows the same path of poses, and only its speed along that path changed: it builds up and slows down once in each phase. The path's sharpest corners are rounded a little, so the skin is never more than 13 mm from the old path. At a given moment in mid phase, a foot can be up to 220 mm earlier or later along it.
+- **Hands.** The solver already eases a hand from one grip to the next. A `smooth` key eased it twice, which squeezed the travel into the middle of the move. `linear` keys remove the second easing. This works where the body is still.
+
+### Left alone
+
+**The left hand in `seated-shin-grab-stretch` still moves at up to 2.1 m/s**, at 2.75, 3.18 and 4.75 s. The trunk folds and rises during those moves, so `linear` keys would stop the head dead from about 0.4 m/s. The hand needs more time, which means moving the phase times from 2.6 to 5.2 s.
+
+### Checks
+
+- [speed-changes.test.mjs](../../../scripts/audit/speed-changes.test.mjs) has one new test per clip, and [bridge-top.test.mjs](../../../scripts/audit/bridge-top.test.mjs) has one for the hips. All seven fail on the old clips.
+- `node scripts/audit/drift.mjs` on the six clips finds nothing new, and one lead fewer in the twist bridge.
+- Each changed part was played again in the viewer, in the same stepped way as the review.
