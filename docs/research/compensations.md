@@ -258,13 +258,49 @@ The [tests](../../viewer/test/compensations.test.mjs) check joint limits, contac
 
 ### Pairs 4 to 10
 
-![Low back sags, 1.7 s](compensations/low-back-sags.jpg)
-![Low back arches, 2 s](compensations/low-back-arches-bridge.jpg)
-![Chest twists open, 1.35 s](compensations/chest-twists-open.jpg)
-![Body leans to one side, 1.73 s](compensations/body-leans.jpg)
-![Standing knee drifts inward, 2 s](compensations/standing-knee-drifts.jpg)
-![Free-side hip drops, 2 s](compensations/free-side-hip-drops.jpg)
-![Hips shift to one side, 1.85 s](compensations/hips-shift.jpg)
+Each review sheet shows the usual form beside B, whole figure and close view, then the text from the viewer, then B alone at 10 frames per second around the named moment. The phone sheets show the same pair at 390 px.
+
+**Pair 4**
+
+![Low back sags, 1.7 s](compensations/04-low-back-sags.jpg)
+
+Verdict: Keep. The dip reads at once and the forearms and toes hold. [Phone sheet](compensations/low-back-sags.jpg).
+
+**Pair 5**
+
+![Low back arches, 2 s](compensations/05-low-back-arches-bridge.jpg)
+
+Verdict: Change. Honest but subtle, and the low back has only 3° left, so it needs a closer view rather than a larger bend. [Phone sheet](compensations/low-back-arches-bridge.jpg).
+
+**Pair 6**
+
+![Chest twists open, 1.35 s](compensations/06-chest-twists-open.jpg)
+
+Verdict: Keep. The chest and elbow both show it while the hand and hips stay still. [Phone sheet](compensations/chest-twists-open.jpg).
+
+**Pair 7**
+
+![Body leans to one side, 1.73 s](compensations/07-body-leans.jpg)
+
+Verdict: Keep. The lean is plain and lasts through both steps. [Phone sheet](compensations/body-leans.jpg).
+
+**Pair 8**
+
+![Standing knee drifts inward, 2 s](compensations/08-standing-knee-drifts.jpg)
+
+Verdict: Keep. The clearest of the seven, with the foot and hips exactly where A has them. [Phone sheet](compensations/standing-knee-drifts.jpg).
+
+**Pair 9**
+
+![Free-side hip drops, 2 s](compensations/09-free-side-hip-drops.jpg)
+
+Verdict: Keep. It needed 14° to read, more than the guess, and is clearer in the close view than in the whole figure. [Phone sheet](compensations/free-side-hip-drops.jpg).
+
+**Pair 10**
+
+![Hips shift to one side, 1.85 s](compensations/10-hips-shift.jpg)
+
+Verdict: Keep as the replacement for heel weight. The trunk travels with the hips, so check that the pelvis is what draws the eye. [Phone sheet](compensations/hips-shift.jpg).
 
 | Pair | Starting guess | Built | Other joints that moved | Least room to a limit |
 | --- | --- | --- | --- | --- |
