@@ -1,0 +1,659 @@
+{
+  "id": "seated-dumbbell-shoulder-press",
+  "name": "Seated Dumbbell Shoulder Press",
+  "description": "Sit against a bench set upright at 80° with a dumbbell beside each shoulder. Press the weights overhead and lower them back beside the shoulders.",
+  "fps": 30,
+  "duration_s": 3.4,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "seat",
+      "kind": "bench",
+      "position_m": [
+        0,
+        0.3661,
+        0
+      ],
+      "size_m": [
+        0.3,
+        0.3,
+        0.3808
+      ]
+    },
+    {
+      "id": "backrest",
+      "kind": "slant_board",
+      "position_m": [
+        0,
+        0.5939,
+        0.3728
+      ],
+      "size_m": [
+        0.3,
+        0.1476,
+        0.84508
+      ],
+      "slope_deg": 80
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "dumbbell",
+      "attach": "both_hands"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "dumbbell",
+    "bench"
+  ],
+  "focus": [
+    "shoulder",
+    "upper_push"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "prototype",
+    "dumbbell-grip",
+    "upright-bench",
+    "db-press",
+    "shoulder-press",
+    "bilateral"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "front",
+    "side_right"
+  ],
+  "muscles": {
+    "primary": [
+      "deltoid_L",
+      "deltoid_R",
+      "triceps_L",
+      "triceps_R"
+    ],
+    "secondary": [
+      "trapezius_upper_L",
+      "trapezius_upper_R",
+      "serratus_L",
+      "serratus_R"
+    ]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit with both feet flat, your hips back against the pad and your upper back resting on it. Hold a dumbbell beside each shoulder with your forearms upright.",
+    "watch_for": [
+      "Keep each wrist above its elbow. Your hips and upper back stay on the pads as you press."
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Press",
+      "cue": "Press both weights up.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": 0,
+        "shoulder_flexion_L": 47.7,
+        "shoulder_flexion_R": 47.7,
+        "shoulder_abduction_L": 46.4,
+        "shoulder_abduction_R": 46.4,
+        "shoulder_external_rotation_L": 14.9,
+        "shoulder_external_rotation_R": 14.9,
+        "elbow_flexion_L": 109.5,
+        "elbow_flexion_R": 109.5,
+        "forearm_pronation_L": 14.8,
+        "forearm_pronation_R": 14.8,
+        "wrist_radial_deviation_L": 12.8,
+        "wrist_radial_deviation_R": 12.8,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Press",
+      "cue": "Press both weights up.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": -0.63,
+        "shoulder_flexion_L": 77.3,
+        "shoulder_flexion_R": 77.3,
+        "shoulder_abduction_L": 53.6,
+        "shoulder_abduction_R": 53.6,
+        "shoulder_external_rotation_L": -7.5,
+        "shoulder_external_rotation_R": -7.5,
+        "elbow_flexion_L": 89.3,
+        "elbow_flexion_R": 89.3,
+        "forearm_pronation_L": 11.5,
+        "forearm_pronation_R": 11.5,
+        "wrist_radial_deviation_L": 12.9,
+        "wrist_radial_deviation_R": 12.9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 0.8,
+      "label": "Press",
+      "cue": "Press both weights up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": -1.25,
+        "shoulder_flexion_L": 110.2,
+        "shoulder_flexion_R": 110.2,
+        "shoulder_abduction_L": 50.6,
+        "shoulder_abduction_R": 50.6,
+        "shoulder_external_rotation_L": -35.2,
+        "shoulder_external_rotation_R": -35.2,
+        "elbow_flexion_L": 68.8,
+        "elbow_flexion_R": 68.8,
+        "forearm_pronation_L": 9.1,
+        "forearm_pronation_R": 9.1,
+        "wrist_radial_deviation_L": 13.1,
+        "wrist_radial_deviation_R": 13.1,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 1.1,
+      "label": "Press",
+      "cue": "Press both weights up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": -1.88,
+        "shoulder_flexion_L": 135,
+        "shoulder_flexion_R": 135,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "shoulder_external_rotation_L": -55.4,
+        "shoulder_external_rotation_R": -55.4,
+        "elbow_flexion_L": 46,
+        "elbow_flexion_R": 46,
+        "forearm_pronation_L": 7.3,
+        "forearm_pronation_R": 7.3,
+        "wrist_radial_deviation_L": 13.1,
+        "wrist_radial_deviation_R": 13.1,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Lower",
+      "cue": "Lower both weights to your shoulders.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": -2.5,
+        "shoulder_flexion_L": 155.5,
+        "shoulder_flexion_R": 155.5,
+        "shoulder_abduction_L": 1.8,
+        "shoulder_abduction_R": 1.8,
+        "shoulder_external_rotation_L": -58.1,
+        "shoulder_external_rotation_R": -58.1,
+        "elbow_flexion_L": 5.8,
+        "elbow_flexion_R": 5.8,
+        "forearm_pronation_L": 14.7,
+        "forearm_pronation_R": 14.7,
+        "wrist_radial_deviation_L": 12.8,
+        "wrist_radial_deviation_R": 12.8,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2.2,
+      "label": "Lower",
+      "cue": "Lower both weights to your shoulders.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": -1.88,
+        "shoulder_flexion_L": 135,
+        "shoulder_flexion_R": 135,
+        "shoulder_abduction_L": 37,
+        "shoulder_abduction_R": 37,
+        "shoulder_external_rotation_L": -55.4,
+        "shoulder_external_rotation_R": -55.4,
+        "elbow_flexion_L": 46,
+        "elbow_flexion_R": 46,
+        "forearm_pronation_L": 7.3,
+        "forearm_pronation_R": 7.3,
+        "wrist_radial_deviation_L": 13.1,
+        "wrist_radial_deviation_R": 13.1,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Lower",
+      "cue": "Lower both weights to your shoulders.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": -1.25,
+        "shoulder_flexion_L": 110.2,
+        "shoulder_flexion_R": 110.2,
+        "shoulder_abduction_L": 50.6,
+        "shoulder_abduction_R": 50.6,
+        "shoulder_external_rotation_L": -35.2,
+        "shoulder_external_rotation_R": -35.2,
+        "elbow_flexion_L": 68.8,
+        "elbow_flexion_R": 68.8,
+        "forearm_pronation_L": 9.1,
+        "forearm_pronation_R": 9.1,
+        "wrist_radial_deviation_L": 13.1,
+        "wrist_radial_deviation_R": 13.1,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Lower",
+      "cue": "Lower both weights to your shoulders.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": -0.63,
+        "shoulder_flexion_L": 77.3,
+        "shoulder_flexion_R": 77.3,
+        "shoulder_abduction_L": 53.6,
+        "shoulder_abduction_R": 53.6,
+        "shoulder_external_rotation_L": -7.5,
+        "shoulder_external_rotation_R": -7.5,
+        "elbow_flexion_L": 89.3,
+        "elbow_flexion_R": 89.3,
+        "forearm_pronation_L": 11.5,
+        "forearm_pronation_R": 11.5,
+        "wrist_radial_deviation_L": 12.9,
+        "wrist_radial_deviation_R": 12.9,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Press",
+      "cue": "Press both weights up.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -11.5,
+        "hip_flexion_L": 76.5,
+        "hip_flexion_R": 76.5,
+        "knee_flexion_L": 88,
+        "knee_flexion_R": 88,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "neck_flexion": 8,
+        "thoracic_flexion": 0,
+        "shoulder_flexion_L": 47.7,
+        "shoulder_flexion_R": 47.7,
+        "shoulder_abduction_L": 46.4,
+        "shoulder_abduction_R": 46.4,
+        "shoulder_external_rotation_L": 14.9,
+        "shoulder_external_rotation_R": 14.9,
+        "elbow_flexion_L": 109.5,
+        "elbow_flexion_R": 109.5,
+        "forearm_pronation_L": 14.8,
+        "forearm_pronation_R": 14.8,
+        "wrist_radial_deviation_L": 12.8,
+        "wrist_radial_deviation_R": 12.8,
+        "hand_grip_L": 66,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_L": 32.5,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_L": 50,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_L": 36,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_L": 0,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_L": 14,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_L": 30,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": [
+          "deltoid_L",
+          "deltoid_R",
+          "triceps_L",
+          "triceps_R"
+        ],
+        "secondary": [
+          "trapezius_upper_L",
+          "trapezius_upper_R",
+          "serratus_L",
+          "serratus_R"
+        ]
+      }
+    }
+  ]
+}

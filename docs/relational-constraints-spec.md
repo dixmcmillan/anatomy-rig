@@ -55,7 +55,7 @@ Optional array of parametric world-fixed equipment/surfaces defined in **Blender
   - `yoga_block`: `[0.23, 0.15, 0.09]`
   - `pole`: `[0.028, 0.028, 1.50]` (default `position_m`: `[0.0, -0.35, 0.0]`)
 - `yaw_deg`: optional number in `[-180, 180]` (default `0.0`), rotation around canonical `+Z`.
-- `slope_deg`: optional number in `[5, 45]` (default `20.0`), incline angle used by `slant_board` (high edge toward `+Y` heel, descending toward `-Y` toes before `yaw_deg`).
+- `slope_deg`: optional number in `[5, 85]` (default `20.0`), incline angle used by `slant_board` (high edge toward `+Y` heel, descending toward `-Y` toes before `yaw_deg`).
 - `look`: optional `"towel"`, only on a `yoga_block`. The viewer draws a folded towel of the same size. Contacts and surface pins still use the block, and viewers that do not know the field draw the block.
 
 ### 2. Top-Level & Per-Keyframe `surface_pins`

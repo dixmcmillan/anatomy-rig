@@ -1,4 +1,4 @@
-import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { Line3, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 
 function nearest(points, targets) {
   let min = Infinity;
@@ -125,6 +125,15 @@ export function bandReader(skin) {
     } else if (/^toe_[LR]$/.test(attach)) {
       end(first, attach, true);
       end(first, "hand_" + side);
+    } else if (/^hand_[LR]$/.test(attach) && first.name === "cable") {
+      // A cable leaves the slot between the pulley wheels, and the hand
+      // closes on the handle's grip, not on the end of the line.
+      const nip = pole?.visible && pole.getObjectByName("cable_nip")?.getWorldPosition(new Vector3());
+      const start = tip(first, true);
+      contact("tie", nip && start ? nip.distanceTo(start) : Infinity);
+      const from = tip(second, true), to = tip(second);
+      contact(attach, from && to ? Math.min(...region(attach).map(p =>
+        new Line3(from, to).closestPointToPoint(p, true, new Vector3()).distanceTo(p))) - second.geometry.parameters.radiusTop : Infinity);
     } else if (/^hand_[LR]$/.test(attach)) {
       tie(tip(first, true), "", true);
       end(first, attach);

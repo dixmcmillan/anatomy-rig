@@ -172,6 +172,8 @@ test("rejects invalid manifests (duplicate id, bad slug, unknown muscle, out-of-
   validApparatus.motions[0].apparatus = [
     { id: "bench_1", kind: "bench", position_m: [0, 0, 0], size_m: [0.32, 1.15, 0.45], yaw_deg: 0 },
     { id: "slant_1", kind: "slant_board", slope_deg: 20 },
+    // An upright backrest for seated work.
+    { id: "slant_2", kind: "slant_board", slope_deg: 85 },
   ];
   assert.equal(validateMotionManifest(validApparatus).ok, true);
 
@@ -180,7 +182,7 @@ test("rejects invalid manifests (duplicate id, bad slug, unknown muscle, out-of-
     { id: "b", kind: "bench", size_m: [1, -1, 1] },
     { id: "b", kind: "bench", position_m: [1, 2] },
     { id: "b", kind: "bench", yaw_deg: 200 },
-    { id: "b", kind: "slant_board", slope_deg: 90 },
+    { id: "b", kind: "slant_board", slope_deg: 86 },
   ]) {
     const m = structuredClone(base);
     m.motions[0].apparatus = [badApparatus];

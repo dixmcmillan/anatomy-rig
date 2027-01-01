@@ -753,7 +753,7 @@ export function normalizeApparatusList(list?: ApparatusSpec[]): ApparatusSpec[] 
       out.yaw_deg = roundNum(Math.max(-180, Math.min(180, item.yaw_deg)), 1);
     }
     if (item.kind === "slant_board" && item.slope_deg !== undefined) {
-      out.slope_deg = roundNum(Math.max(5, Math.min(45, item.slope_deg)), 1);
+      out.slope_deg = roundNum(Math.max(5, Math.min(85, item.slope_deg)), 1);
     }
     if (item.look) out.look = item.look;
     if (item.travel) out.travel = item.travel.map(key => ({ ...key }));
@@ -1713,7 +1713,7 @@ export function validateImportedMotion(
       }
       if (item.slope_deg !== undefined) {
         const sl = Number(item.slope_deg);
-        if (!Number.isFinite(sl) || sl < 5 || sl > 45) errors.push(`${aCtx}: slope_deg must be within [5, 45]`);
+        if (!Number.isFinite(sl) || sl < 5 || sl > 85) errors.push(`${aCtx}: slope_deg must be within [5, 85]`);
         else spec.slope_deg = sl;
       }
       if (item.look !== undefined) {
@@ -5645,7 +5645,7 @@ export class MotionStudio {
         slopeInp.type = "number";
         slopeInp.className = "studio-input compact self-pin-off-inp";
         slopeInp.min = "5";
-        slopeInp.max = "45";
+        slopeInp.max = "85";
         slopeInp.step = "1";
         slopeInp.addEventListener("focus", () => this.beginDragEdit());
         slopeInp.addEventListener("input", () => {
@@ -5654,7 +5654,7 @@ export class MotionStudio {
           if (!curDoc || !item || !slopeInp) return;
           const parsed = parseFloat(slopeInp.value);
           if (!Number.isFinite(parsed)) return;
-          item.slope_deg = roundNum(Math.max(5, Math.min(45, parsed)), 1);
+          item.slope_deg = roundNum(Math.max(5, Math.min(85, parsed)), 1);
           this.commitDraftUpdate({ recomputeAnchors: true, seekToSelectedKf: true });
         });
         slopeInp.addEventListener("change", () => this.commitDragEdit());

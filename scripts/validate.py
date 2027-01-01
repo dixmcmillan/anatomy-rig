@@ -407,8 +407,8 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             if yaw is not None and (not _is_number(yaw) or float(yaw) < -180.0 or float(yaw) > 180.0):
                 errors.append(f"{a_ctx}: yaw_deg {yaw!r} must be within [-180, 180]")
             slope = item.get("slope_deg")
-            if slope is not None and (not _is_number(slope) or float(slope) < 5.0 or float(slope) > 45.0):
-                errors.append(f"{a_ctx}: slope_deg {slope!r} must be within [5, 45]")
+            if slope is not None and (not _is_number(slope) or float(slope) < 5.0 or float(slope) > 85.0):
+                errors.append(f"{a_ctx}: slope_deg {slope!r} must be within [5, 85]")
             if "look" in item and (item["look"] != "towel" or kind != "yoga_block"):
                 errors.append(f"{a_ctx}: look must be 'towel' on a yoga_block")
         return ids

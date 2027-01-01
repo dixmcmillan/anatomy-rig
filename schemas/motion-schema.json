@@ -70,7 +70,7 @@
         "slope_deg": {
           "type": "number",
           "minimum": 5,
-          "maximum": 45,
+          "maximum": 85,
           "default": 20
         }
       }

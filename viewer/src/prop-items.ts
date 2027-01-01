@@ -1,3 +1,4 @@
+import { cableUnit } from "./cable.js";
 import { inclineBench } from "./incline-bench.js";
 import { rack } from "./rack.js";
 import { romanChair } from "./roman-chair.js";
@@ -28,9 +29,11 @@ export function propItems(motion: MotionEntry) {
   const chair = romanChair(motion);
   const bench = inclineBench(motion);
   const stand = rack(motion);
+  const cable = cableUnit(motion);
   const apparatus = supports.map(item => {
     const { id, kind } = item;
     if (stand?.parts.has(item)) return items.get("apparatus:rack") ?? add("apparatus:rack", "Rack");
+    if (item === cable?.rail) return add("apparatus:cable", "Cable unit");
     if (item === bench?.seat) return add("apparatus:" + id, "Seat and frame");
     if (item === bench?.back) return add("apparatus:" + id, "Backrest");
     if (item === chair?.base) return add("apparatus:" + id, "Chair frame");
@@ -49,7 +52,10 @@ export function propItems(motion: MotionEntry) {
     const label = named && id !== kind ? title(id) + " (" + title(kind) + ")" : title(id === "knee_pad" ? id : kind);
     return add("apparatus:" + id, label);
   });
-  const accessories = (motion.accessories ?? []).map(({ kind, attach }) => {
+  const accessories = (motion.accessories ?? []).map(spec => {
+    const { kind, attach } = spec;
+    // The line and handle hide with the rail and pulley they run from.
+    if (spec === cable?.line) return items.get("apparatus:cable")!;
     const pairedKind = ["dumbbell", "indian_club", "yoga_block"].includes(kind);
     const pair = (attach === "both_hands" && pairedKind) ||
       attach === "both_feet" || attach === "both_heels";

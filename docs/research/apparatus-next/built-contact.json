@@ -1,0 +1,346 @@
+{
+ "half-kneeling-anti-rotation-cable-row": {
+  "samples": 289,
+  "rows": {
+   "line from the pulley to the handle ring": [
+    463.03,
+    718.37
+   ],
+   "line end to the pulley exit": [
+    0,
+    0
+   ],
+   "line end to the handle ring": [
+    0,
+    0
+   ],
+   "pulley housing off the line's direction (degrees)": [
+    0,
+    0
+   ],
+   "rail, carriage, swivel and wall moved": [
+    0,
+    0
+   ],
+   "holding hand to the grip": [
+    2.17,
+    2.17
+   ],
+   "holding hand to the straps": [
+    3.14,
+    5.74
+   ],
+   "rest of the body to the grip": [
+    56.55,
+    58.17
+   ],
+   "rest of the body to the straps": [
+    70.99,
+    72.89
+   ],
+   "holding hand to the line": [
+    111.03,
+    113.97
+   ],
+   "rest of the body to the line": [
+    225.68,
+    232.52
+   ],
+   "whole body to the rail and pulley": [
+    553.75,
+    798.64
+   ]
+  },
+  "keys": {
+   "0": {
+    "line from the pulley to the handle ring": 463.03,
+    "line end to the pulley exit": 0,
+    "line end to the handle ring": 0,
+    "pulley housing off the line's direction (degrees)": 0,
+    "rail, carriage, swivel and wall moved": 0,
+    "holding hand to the grip": 2.17,
+    "holding hand to the straps": 5.15,
+    "rest of the body to the grip": 56.55,
+    "rest of the body to the straps": 70.99,
+    "holding hand to the line": 113.97,
+    "rest of the body to the line": 231.5,
+    "whole body to the rail and pulley": 553.75
+   },
+   "2": {
+    "line from the pulley to the handle ring": 718.37,
+    "line end to the pulley exit": 0,
+    "line end to the handle ring": 0,
+    "pulley housing off the line's direction (degrees)": 0,
+    "rail, carriage, swivel and wall moved": 0,
+    "holding hand to the grip": 2.17,
+    "holding hand to the straps": 5.71,
+    "rest of the body to the grip": 58.17,
+    "rest of the body to the straps": 72.89,
+    "holding hand to the line": 111.56,
+    "rest of the body to the line": 225.68,
+    "whole body to the rail and pulley": 798.64
+   },
+   "4": {
+    "line from the pulley to the handle ring": 718.37,
+    "line end to the pulley exit": 0,
+    "line end to the handle ring": 0,
+    "pulley housing off the line's direction (degrees)": 0,
+    "rail, carriage, swivel and wall moved": 0,
+    "holding hand to the grip": 2.17,
+    "holding hand to the straps": 5.71,
+    "rest of the body to the grip": 58.17,
+    "rest of the body to the straps": 72.89,
+    "holding hand to the line": 111.56,
+    "rest of the body to the line": 225.68,
+    "whole body to the rail and pulley": 798.64
+   },
+   "6": {
+    "line from the pulley to the handle ring": 463.03,
+    "line end to the pulley exit": 0,
+    "line end to the handle ring": 0,
+    "pulley housing off the line's direction (degrees)": 0,
+    "rail, carriage, swivel and wall moved": 0,
+    "holding hand to the grip": 2.17,
+    "holding hand to the straps": 5.15,
+    "rest of the body to the grip": 56.55,
+    "rest of the body to the straps": 70.99,
+    "holding hand to the line": 113.97,
+    "rest of the body to the line": 231.5,
+    "whole body to the rail and pulley": 553.75
+   }
+  }
+ },
+ "seated-dumbbell-shoulder-press": {
+  "samples": 205,
+  "rows": {
+   "hips to the seat pad": [
+    1,
+    1
+   ],
+   "lower back to the back pad": [
+    1.54,
+    1.54
+   ],
+   "left upper back to the back pad": [
+    1.73,
+    4.54
+   ],
+   "right upper back to the back pad": [
+    1.73,
+    4.54
+   ],
+   "head to the back pad": [
+    25.45,
+    42.78
+   ],
+   "arms and hands to the bench": [
+    59.27,
+    77.53
+   ],
+   "calves to the bench": [
+    120.82,
+    120.82
+   ],
+   "left sole to the floor": [
+    0,
+    0
+   ],
+   "right sole to the floor": [
+    0,
+    0
+   ],
+   "weight heads to the head, trunk and upper arms": [
+    140.53,
+    195.84
+   ],
+   "gap between the two weights": [
+    89.68,
+    430.78
+   ],
+   "wrist off the line above the elbow, left": [
+    0.08,
+    2.8
+   ],
+   "wrist off the line above the elbow, right": [
+    0.08,
+    2.8
+   ],
+   "left wrist above the shoulder": [
+    162.93,
+    470.21
+   ],
+   "skin crossing the bench or a weight head (0 is none)": [
+    0,
+    0
+   ],
+   "balance point outside the feet and bench (0 is inside)": [
+    0,
+    0
+   ]
+  },
+  "keys": {
+   "0": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 1.73,
+    "right upper back to the back pad": 1.73,
+    "head to the back pad": 42.78,
+    "arms and hands to the bench": 72.56,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 140.53,
+    "gap between the two weights": 398.41,
+    "wrist off the line above the elbow, left": 0.19,
+    "wrist off the line above the elbow, right": 0.19,
+    "left wrist above the shoulder": 162.93,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   },
+   "0.5": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 2.39,
+    "right upper back to the back pad": 2.39,
+    "head to the back pad": 38.48,
+    "arms and hands to the bench": 77.53,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 168.37,
+    "gap between the two weights": 430.78,
+    "wrist off the line above the elbow, left": 0.1,
+    "wrist off the line above the elbow, right": 0.1,
+    "left wrist above the shoulder": 239.83,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   },
+   "0.8": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 3.26,
+    "right upper back to the back pad": 3.26,
+    "head to the back pad": 34.15,
+    "arms and hands to the bench": 72.71,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 180.96,
+    "gap between the two weights": 416.91,
+    "wrist off the line above the elbow, left": 0.42,
+    "wrist off the line above the elbow, right": 0.42,
+    "left wrist above the shoulder": 316.81,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   },
+   "1.1": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 3.93,
+    "right upper back to the back pad": 3.93,
+    "head to the back pad": 29.76,
+    "arms and hands to the bench": 65.91,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 190.73,
+    "gap between the two weights": 342.07,
+    "wrist off the line above the elbow, left": 0.43,
+    "wrist off the line above the elbow, right": 0.43,
+    "left wrist above the shoulder": 393.51,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   },
+   "1.6": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 4.54,
+    "right upper back to the back pad": 4.54,
+    "head to the back pad": 25.45,
+    "arms and hands to the bench": 60.07,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 193.25,
+    "gap between the two weights": 89.68,
+    "wrist off the line above the elbow, left": 0.33,
+    "wrist off the line above the elbow, right": 0.33,
+    "left wrist above the shoulder": 470.21,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   },
+   "2.2": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 3.93,
+    "right upper back to the back pad": 3.93,
+    "head to the back pad": 29.76,
+    "arms and hands to the bench": 65.91,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 190.73,
+    "gap between the two weights": 342.07,
+    "wrist off the line above the elbow, left": 0.43,
+    "wrist off the line above the elbow, right": 0.43,
+    "left wrist above the shoulder": 393.51,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   },
+   "2.5": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 3.26,
+    "right upper back to the back pad": 3.26,
+    "head to the back pad": 34.15,
+    "arms and hands to the bench": 72.71,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 180.96,
+    "gap between the two weights": 416.91,
+    "wrist off the line above the elbow, left": 0.42,
+    "wrist off the line above the elbow, right": 0.42,
+    "left wrist above the shoulder": 316.81,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   },
+   "2.8": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 2.39,
+    "right upper back to the back pad": 2.39,
+    "head to the back pad": 38.48,
+    "arms and hands to the bench": 77.53,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 168.37,
+    "gap between the two weights": 430.78,
+    "wrist off the line above the elbow, left": 0.1,
+    "wrist off the line above the elbow, right": 0.1,
+    "left wrist above the shoulder": 239.83,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   },
+   "3.4": {
+    "hips to the seat pad": 1,
+    "lower back to the back pad": 1.54,
+    "left upper back to the back pad": 1.73,
+    "right upper back to the back pad": 1.73,
+    "head to the back pad": 42.78,
+    "arms and hands to the bench": 72.56,
+    "calves to the bench": 120.82,
+    "left sole to the floor": 0,
+    "right sole to the floor": 0,
+    "weight heads to the head, trunk and upper arms": 140.53,
+    "gap between the two weights": 398.41,
+    "wrist off the line above the elbow, left": 0.19,
+    "wrist off the line above the elbow, right": 0.19,
+    "left wrist above the shoulder": 162.93,
+    "skin crossing the bench or a weight head (0 is none)": 0,
+    "balance point outside the feet and bench (0 is inside)": 0
+   }
+  }
+ }
+}

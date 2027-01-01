@@ -147,7 +147,9 @@ test("the incline seat and backrest toggle separately and disconnect when moved 
 test("the hinged bench keeps both pads on the authored parts and joins up below them at any angle", () => {
   const viewer = setup(), motion = read("motions/" + incline + ".json");
   const corner = (mesh, x, y, z) => mesh.localToWorld(new Vector3(x, y, z).multiply(mesh.geometry.boundingBox.max));
-  for (const slope_deg of [5, 20, 30, 45]) for (const height of [0.2, 0.3818, 0.6]) for (const run of [0.4, 0.8, 1.2]) {
+  for (const slope_deg of [5, 20, 30, 45, 60, 75, 85]) for (const height of [0.2, 0.3818, 0.6]) for (const reach of [0.4, 0.8, 1.2]) {
+    // Past 45° the pad, not its footprint, is the part that stays a sensible length.
+    const run = slope_deg > 45 ? reach * Math.cos(slope_deg * Math.PI / 180) : reach;
     const at = slope_deg + "° " + height + " high " + run + " long";
     const [seat, back] = structuredClone(motion.apparatus), rise = run * Math.tan(slope_deg * Math.PI / 180);
     Object.assign(seat, { size_m: [0.3, 0.3, height] });
