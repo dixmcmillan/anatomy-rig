@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
-import { slipReader } from "./drift.mjs";
+import { massReader, outsideHull, slipReader, supportSkin, surfaceDistance } from "./drift.mjs";
 import { loadClip, skinReader } from "./geometry.mjs";
 import { timeline } from "./scan.mjs";
 
@@ -18,7 +18,7 @@ async function play(id, check) {
     clip.mixer.update(0);
     clip.scene.updateMatrixWorld(true);
     skin.read();
-    check({ t, half, skin, at, where: id + " at " + t.toFixed(3) + " s" });
+    check({ t, half, skin, at, scene: clip.scene, where: id + " at " + t.toFixed(3) + " s" });
   }
 }
 
@@ -76,25 +76,35 @@ test("hip-hinge-reverse-lunge lifts the right foot, taps and sets it down withou
   assert.ok(landed[0] === 0 && landed.at(-1) === 4.2 && landed.some(t => t > 1.7 && t < 2.5));
 });
 
-test("half-kneeling-hamstring-curl kneels on the right knee while the heel curls", async t => {
-  const knee = [Infinity, -Infinity], heel = [];
-  let start, front, slip, slipped;
-  await play("half-kneeling-hamstring-curl", ({ skin, at, where }) => {
-    const { low, points } = skin.groups.shin_R;
-    knee[0] = Math.min(knee[0], low);
-    knee[1] = Math.max(knee[1], low);
-    assert.ok(Math.abs(low) < 0.003, where + " knee is " + mm(low) + " from the floor");
-    slip ??= plants(points);
-    slipped = slip();
+test("half-kneeling-hamstring-curl kneels on a block over its base while the heel curls", async t => {
+  const id = "half-kneeling-hamstring-curl";
+  const onBlock = surfaceDistance(motions.find(m => m.id === id).apparatus.find(a => a.kind === "yoga_block"));
+  const knee = [Infinity, -Infinity], heel = [], com = new Vector3();
+  let start, front, slip, slipped, mass, beside = 0;
+  await play(id, ({ skin, at, scene, where }) => {
+    const { points } = skin.groups.shin_R, gap = Math.min(...points.map(onBlock));
+    knee[0] = Math.min(knee[0], gap);
+    knee[1] = Math.max(knee[1], gap);
+    assert.ok(Math.abs(gap) < 0.003, where + " knee is " + mm(gap) + " from the block");
+    slip ??= slipReader(points, onBlock);
+    slipped = slip.read().slip;
     start ??= at("pelvis");
     front ??= at("hindfoot_L");
     assert.ok(at("hindfoot_L").distanceTo(front) < 0.001 && Math.abs(skin.groups.foot_L.low) < 0.003, where + " front foot");
     assert.ok(start.distanceTo(at("pelvis")) < 0.012, where + " hips stay put");
     heel.push(skin.groups.foot_R.low);
+    // The knee and the front foot hold the weight. The pole is left out.
+    mass ??= massReader(scene);
+    const { base } = supportSkin(skin.vertices.map(v => v.p), [onBlock], []);
+    beside = Math.max(beside, outsideHull(base, mass(com)));
   });
-  t.diagnostic("knee " + knee.map(mm).join(" to ") + ", slide " + mm(slipped));
+  t.diagnostic("knee " + knee.map(mm).join(" to ") + ", slide " + mm(slipped) + ", weight beside its base " + mm(beside));
   assert.ok(slipped < 0.003, "knee slides " + mm(slipped));
+  assert.ok(beside < 0.01, "weight sits " + mm(beside) + " beside the knee and front foot");
   assert.ok(Math.min(...heel) > 0.02 && Math.max(...heel) > 0.2, "the lower leg still curls");
+  // The block makes room for a foot that is neither pointed nor pulled up.
+  for (const { t: at, dofs } of JSON.parse(readFileSync("motions/" + id + ".json")).keyframes)
+    assert.ok(dofs.ankle_dorsiflexion_R >= 0 && dofs.ankle_dorsiflexion_R <= 10, "rear ankle at " + at + " s");
 });
 
 test("seated-shin-grab-stretch keeps the left elbow on one path as the hand changes contact", async t => {

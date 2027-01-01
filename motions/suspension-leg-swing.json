@@ -19,7 +19,7 @@
   "duration_s": 5.2,
   "teaching": {
     "status": "draft",
-    "setup": "Hold both handles and balance on your left foot with the knee soft. Lean forward slightly. Keep the right knee bent and the foot clear.",
+    "setup": "Hold both handles lightly and stand over your left foot with the knee soft. Lean forward slightly. Keep the right knee bent and the foot clear.",
     "watch_for": [
       "Your pelvis stays square through both swings. The right foot comes forward again without stepping down."
     ]
@@ -42,15 +42,18 @@
         "knee_flexion_L": 27,
         "ankle_dorsiflexion_L": 12,
         "hip_flexion_R": 26,
-        "knee_flexion_R": 54,
+        "knee_flexion_R": 59,
         "shoulder_flexion_L": 64,
         "shoulder_flexion_R": 64,
-        "neck_flexion": -20
+        "neck_flexion": -20,
+        "hip_abduction_L": -8,
+        "hip_abduction_R": 4
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L"],
         "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
-      }
+      },
+      "pelvis_offset_m": [-0.1139, 0, 0]
     },
     {
       "t": 1,
@@ -69,15 +72,18 @@
         "knee_flexion_L": 27,
         "ankle_dorsiflexion_L": 12,
         "hip_flexion_R": -18,
-        "knee_flexion_R": 45,
+        "knee_flexion_R": 50,
         "shoulder_flexion_L": 64,
         "shoulder_flexion_R": 64,
-        "neck_flexion": -20
+        "neck_flexion": -20,
+        "hip_abduction_L": -8,
+        "hip_abduction_R": 4
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L"],
         "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
-      }
+      },
+      "pelvis_offset_m": [-0.1139, 0, 0]
     },
     {
       "t": 2.6,
@@ -96,15 +102,18 @@
         "knee_flexion_L": 27,
         "ankle_dorsiflexion_L": 12,
         "hip_flexion_R": 83,
-        "knee_flexion_R": 65,
+        "knee_flexion_R": 70,
         "shoulder_flexion_L": 64,
         "shoulder_flexion_R": 64,
-        "neck_flexion": -20
+        "neck_flexion": -20,
+        "hip_abduction_L": -8,
+        "hip_abduction_R": 4
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L"],
         "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
-      }
+      },
+      "pelvis_offset_m": [-0.1139, 0, 0]
     },
     {
       "t": 4.2,
@@ -123,15 +132,18 @@
         "knee_flexion_L": 27,
         "ankle_dorsiflexion_L": 12,
         "hip_flexion_R": -18,
-        "knee_flexion_R": 45,
+        "knee_flexion_R": 50,
         "shoulder_flexion_L": 64,
         "shoulder_flexion_R": 64,
-        "neck_flexion": -20
+        "neck_flexion": -20,
+        "hip_abduction_L": -8,
+        "hip_abduction_R": 4
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L"],
         "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
-      }
+      },
+      "pelvis_offset_m": [-0.1139, 0, 0]
     },
     {
       "t": 5.2,
@@ -150,15 +162,18 @@
         "knee_flexion_L": 27,
         "ankle_dorsiflexion_L": 12,
         "hip_flexion_R": 26,
-        "knee_flexion_R": 54,
+        "knee_flexion_R": 59,
         "shoulder_flexion_L": 64,
         "shoulder_flexion_R": 64,
-        "neck_flexion": -20
+        "neck_flexion": -20,
+        "hip_abduction_L": -8,
+        "hip_abduction_R": 4
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L"],
         "secondary": ["gluteus_medius_L", "gluteus_maximus_R", "abdominals"]
-      }
+      },
+      "pelvis_offset_m": [-0.1139, 0, 0]
     }
   ]
 }

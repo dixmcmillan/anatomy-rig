@@ -95,10 +95,10 @@ Four clips that already flagged grew a little, all after reviewed fixes:
 | T1. Feet hang when kneeling | **Fixed**, [write-up](kneeling-feet.md) | [24 clips](#t1-feet-that-hang-when-kneeling), toes 29 to 50 up | Toes within 0.5 of the floor in all 24. The foot is within 3.4 in the 23 clips that pin a shin | The foot, not the toes, is 11 to 14 up in four [half-kneeling clips](kneeling-feet.md#still-open) |
 | T2. Hitches seen in playback | **Fixed**, [write-up](playback-review/README.md) | Six clips. `hip-flexion-twist-bridge` foot jumps 26 in one frame, seat 9 under the floor. `kickstand-hip-hinge` jolts 886 | Jolts: `hip-flexion-twist-bridge` 106 with the seat level with the floor, `kickstand-hip-hinge` 61, `dumbbell-suitcase-march` 398, `hip-hinge-reverse-lunge` 259, `prone-press-up` 84, `seated-shin-grab-stretch` 296 | Nothing |
 | T3. Head and arms up between reps | **Fixed**, [write-up](crunch-head-rest/README.md) | `thoracic-twist-crunch` 136 off balance, head 66 up. `knees-up-cross-crunch` 132 and 67 | Both 0 off balance. Heads 1 and 2 up | The maintainer has not reviewed the option applied |
-| T4. Beside a narrow base | **Open** | `bulgarian-split-squat` 66 off balance, `half-kneeling-hamstring-curl` 63 | 66 and 63, unchanged. Neither clip has changed | **Pick first.** Shift the pelvis toward the line between the two supports. Mild: both look steady in playback |
+| T4. Beside a narrow base | **Half fixed**, [write-up](regressions-balance/README.md#half-kneeling-hamstring-curl) | `bulgarian-split-squat` 66 off balance, `half-kneeling-hamstring-curl` 63 | `half-kneeling-hamstring-curl` is 0 off balance, with the knee on a yoga block. `bulgarian-split-squat` is 66, unchanged | `bulgarian-split-squat` and its two dumbbell siblings. **Pick first.** Shift the pelvis toward the line between the two supports. Mild: it looks steady in playback |
 | T5. Travel and timing | **Fixed**, [roll](roll-travel.md), [rollover](speed-changes.md#modified-90-90-liftoff-rollover) | `supine-lumbar-rolls` seat slides 123. `modified-90-90-liftoff-rollover` second turn jolts 1,552 | The seat slide is below the 20 the scan reports. The largest jolt in the rollover is 512, at 2.47 s in the [first turn](playback-review-2/README.md#follow-up-fixes) | Nothing |
 | T6a. `tripod-get-up` | **Fixed**, [write-up](speed-changes.md#tripod-get-up) | 131 off balance as the seat lifts | 0 off balance as the seat lifts, from 0.77 s. The scan reports nothing | The maintainer has not reviewed it |
-| T6b. `suspension-leg-swing` | **Open**, needs an answer | 73 beside the standing foot | 73, unchanged | Do the straps carry load? If so it is fine. If not, shift the pelvis. **Pick first** |
+| T6b. `suspension-leg-swing` | **Fixed**, [write-up](regressions-balance/README.md#suspension-leg-swing) | 73 beside the standing foot | 0 beside the standing foot. The straps only steady the body | The maintainer has not reviewed it |
 | U1 to U4. Balls, domes and straps | **Fixed**, [write-up](balls-domes-straps/README.md) | `prone-ball-hip-car` 120 off balance, `stability-ball-hover-squat` 63, `balance-dome-myotatic-crunch` back 30 up, feet 41 to 44 up in four clips | The first two are 0 off balance. The crunch keeps its low back on the dome throughout. Toes within 0.5 and the foot within 3.1 in all four | The maintainer has not reviewed the options applied |
 
 A full `drift.mjs` scan of this tree lists 167 rows in 143 clips, down from the 174 in 148 in the [counts above](#counts). The changed feet add none.
@@ -149,7 +149,7 @@ This is the survey as it was found. [All 28 clips now rest their toes.](kneeling
 
 ### What to fix next
 
-1. **T4 and T6b together.** Three clips, all about where the pelvis sits over the base. Show options first.
+1. **The rest of T4.** `bulgarian-split-squat` and its dumbbell siblings, about where the pelvis sits over the base. Show options first.
 2. **The [feet still left](kneeling-feet.md#still-open).** Four half-kneeling clips, and the free leg at the start of two hands-and-knees clips.
 
 ## Fixed and confirmed clean

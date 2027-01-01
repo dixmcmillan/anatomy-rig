@@ -16,6 +16,8 @@ for (const [id, parts, surface] of [
   ["bear-sit-hip-abduction-pails-rails", ["hindfoot_L", "hindfoot_R", "(pelvis|thigh_[LR])"]],
   ["frog-hip-ir-pails-rails", [knee + "_L", knee + "_R", foot + "_L", foot + "_R"]],
   ["bulgarian-split-squat", [foot + "_R"], "rear_bench"],
+  ["bulgarian-split-squat-one-dumbbell", [foot + "_R"], "rear_bench"],
+  ["bulgarian-split-squat-two-dumbbells", [foot + "_R"], "rear_bench"],
 ]) test(id + " rests its pinned parts on their surface", async () => {
   const entry = entries.find(m => m.id === id), clip = await loadClip(entry), skin = skinReader(clip.mesh);
   const distance = surface ? surfaceDistance(entry.apparatus.find(a => a.id === surface)) : p => p.y;
