@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
-import { drift, limits, outsideHull, pops, slipReader, surfaceDistance } from "./drift.mjs";
+import { CylinderGeometry, Mesh, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { drift, limits, outsideHull, pops, slipReader, supportSkin, surfaceDistance, unknownSupport } from "./drift.mjs";
+import { convex } from "./solids.mjs";
 
 const mm = x => Math.round(x*1000);
 
@@ -52,6 +53,34 @@ test("mass counts as supported only inside the hull of the contacts", () => {
   assert.equal(mm(outsideHull(feet.slice(0, 1), new Vector3(0, 1, 0))), 100);
 });
 
+test("only an item that can carry weight from outside stops the balance check", () => {
+  const why = more => unknownSupport({ prop: "none", ...more });
+  for (const kind of ["thigh_band", "resistance_band", "dowel", "stability_ball", "slider"])
+    assert.equal(why({ accessories: [{ kind }] }), undefined, kind);
+  for (const kind of ["wall", "pole", "bar", "bench"]) assert.equal(why({ apparatus: [{ kind }] }), undefined, kind);
+  assert.match(why({ prop: "trx" }), /straps/);
+  assert.match(why({ accessories: [{ kind: "sled" }] }), /sled/);
+  assert.match(why({ apparatus: [{ kind: "foam_roller" }] }), /roller/);
+  assert.match(why({ accessories: [{ kind: "resistance_band" }], apparatus: [{ kind: "pole" }] }), /band/);
+});
+
+test("skin on a wall or a sliding disc widens the support, and a hanging body has none", () => {
+  const wall = surfaceDistance({ kind: "wall", position_m: [0, 0.5, 0], size_m: [2, 0.08, 2.3] });
+  const foot = [-0.1, 0.1].map(x => new Vector3(x, 0, 0)), hand = new Vector3(0, 1, -0.45), com = new Vector3(0, 1, -0.3);
+  assert.equal(mm(outsideHull(supportSkin([...foot, hand], [], []).base, com)), 300);
+  const leant = supportSkin([...foot, hand], [], [wall]);
+  assert.equal(outsideHull(leant.base, com), 0);
+  assert.ok(leant.lean);
+  assert.deepEqual(supportSkin([hand], [], [wall]), { base: [], lean: false });
+
+  const disc = new Mesh(new CylinderGeometry(0.105, 0.11, 0.012, 40));
+  disc.position.set(0.5, 0.006, 0);
+  disc.updateMatrixWorld();
+  const shape = convex(disc), sole = new Vector3(0.5, 0.02, 0);
+  assert.equal(supportSkin([sole], [], []).base.length, 0);
+  assert.equal(supportSkin([sole], [p => shape.distance([p])], []).base.length, 1);
+});
+
 test("a one-sample pop stands out at the seam and a fast swing does not", () => {
   const swing = speed => Array.from({ length: 101 }, (_, k) => [Math.sin(2*Math.PI*speed*k/100), 0, 0]);
   assert.deepEqual(pops(swing(3), true), []);
@@ -94,4 +123,15 @@ test("a built squat is clean until its figure is slid, lifted, leant or jolted",
   assert.ok(kinds(leant).has("balance"));
   const jolt = await planted("bodyweight-squat", ({ scene }, t) => { scene.position.x = Math.abs(t-1) < 0.01 ? 0.02 : 0; });
   assert.ok(jolt.events.some(e => e.kind === "pop" && Math.abs(e.t-1) < 0.05 && e.value > limits.pop));
+});
+
+test("built clips with an item report what their balance rests on", { skip: !existsSync("dist/motions/pull-up.glb") && "needs built clips" }, async () => {
+  const balance = async id => {
+    const { balance, events } = await planted(id);
+    return [balance, events.some(e => e.kind === "balance")];
+  };
+  assert.deepEqual(await balance("band-pull-apart"), ["floor", false]);
+  assert.deepEqual(await balance("standing-slider-adduction"), ["floor and a wall, pole or bar", false]);
+  assert.deepEqual(await balance("pull-up"), ["not judged: nothing on the floor", false]);
+  assert.deepEqual(await balance("forward-sled-drag"), ["not judged: straps, landmine, sled or cane", false]);
 });
