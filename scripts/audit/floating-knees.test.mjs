@@ -71,3 +71,25 @@ for (const [id, start, end] of [
     assert.ok(change < 350, `speed changes by ${change.toFixed(0)} mm/s at ${(frame / fps).toFixed(3)} s`);
   }
 });
+
+// These broke inside a move as well as at a key: an elbow snapped as the palm
+// landed, and an arm stopped dead on its way down. Check every baked frame.
+for (const [id, start, end] of [
+  ["double-yoga-block-pike-fold", 0, 2],
+  ["double-yoga-block-pike-fold", 3.2, 5.2],
+  ["warrior-ii-to-reverse-warrior", 4.5, 5.5417],
+  ["warrior-ii-to-reverse-warrior", 5.5417, 6.75],
+]) test(`${id} moves without a jolt from ${start} to ${end} s`, async () => {
+  const { entry: { fps, duration_s }, skin, pose } = await open(id);
+  const last = Math.round(duration_s * fps), frames = [];
+  for (let frame = Math.round(start * fps) - 1; frame <= Math.round(end * fps) + 1; frame++) {
+    pose((frame + last) % last / fps);
+    frames.push(skin.vertices.map(v => v.p.clone()));
+    if (frames.length < 3) continue;
+    const [a, b, c] = frames.slice(-3);
+    const change = 1000 * fps * Math.max(...b.map((p, i) =>
+      Math.hypot(a[i].x - 2*p.x + c[i].x, a[i].y - 2*p.y + c[i].y, a[i].z - 2*p.z + c[i].z)));
+    assert.ok(change < 350, `speed changes by ${change.toFixed(0)} mm/s at ${((frame - 1) / fps).toFixed(3)} s`);
+    frames.shift();
+  }
+});
