@@ -20,6 +20,13 @@ const plants = track.slice(1).flatMap((b, i) => same(track[i], b) ? [[track[i].t
 if (plants.at(-1)[1] < motion.duration_s || track.at(-1).t < motion.duration_s) plants.push([track.at(-1).t, motion.duration_s]);
 const pinned = (t, foot) => [motion.keyframes.findLast(k => k.t <= t), motion.keyframes.find(k => k.t >= t)]
   .every(k => k.floor_pins.includes(foot));
+// A pin holds the whole sole still. The heel strike before it and the toe-off after it are keyed in the joints.
+const flat = side => {
+  const on = motion.keyframes.map(k => k.floor_pins.includes("foot_" + side));
+  const edge = (from, to) => motion.keyframes.flatMap((k, i) => i && on[i - 1] === from && on[i] === to ? [motion.keyframes[i - !to].t] : []);
+  return { starts: edge(false, true), ends: edge(true, false) };
+};
+const contact = 0.0015, deg = 180 / Math.PI;
 
 async function studioClip() {
   const { scene } = await new GLTFLoader().parseAsync(Uint8Array.from(readFileSync("dist/base-figure.glb")).buffer, "");
@@ -66,7 +73,7 @@ for (const [mode, load] of [["Studio", studioClip], ["baked", () => loadClip(ent
 
     const capRadius = pose(0).cane.getObjectByName("cap").geometry.parameters.radius;
     const length = pose(0).grip.distanceTo(pose(0).cap);
-    const planted = {}, near = new Vector3(), line = new Line3(), seen = [];
+    const planted = {}, soles = { L: [], R: [] }, sway = { pelvis: [], chest: [] }, near = new Vector3(), line = new Line3(), seen = [];
     let tip;
     for (const [time] of timeline(entry)) {
       const p = pose(time), where = mode + " at " + time + " s";
@@ -99,8 +106,19 @@ for (const [mode, load] of [["Studio", studioClip], ["baked", () => loadClip(ent
       for (const part of ["foot", "shin"]) for (const other of ["foot", "shin"]) {
         assert.equal(insideCount(skin.groups[part + "_L"], skin.groups[other + "_R"]), 0, where + " legs cross");
       }
+      const bone = name => clip.scene.getObjectByName(name).getWorldPosition(new Vector3());
+      sway.pelvis.push(bone("pelvis").x);
+      sway.chest.push(bone("neck_lower").x);
+      // How far the hand hangs outside its own shoulder.
+      most("hand outside shoulder", bone("upper_arm_R").x - p.palm.x);
       for (const side of ["L", "R"]) {
         const foot = skin.groups["foot_" + side];
+        const ankle = bone("hindfoot_" + side), ball = bone("forefoot_" + side);
+        soles[side].push({
+          time, low: foot.low, ankle,
+          pitch: Math.atan2(ankle.y - ball.y, ball.z - ankle.z),
+          touching: foot.points.flatMap((q, i) => q.y < contact ? [[i, q.x, q.z]] : []),
+        });
         if (!pinned(time, "foot_" + side)) { delete planted[side]; continue; }
         planted[side] ??= foot.points.filter(q => Math.abs(q.y) < 0.0015).map(q => [q, q.clone()]);
         assert.ok(planted[side].length > 3, where + " sole contact " + side);
@@ -108,6 +126,48 @@ for (const [mode, load] of [["Studio", studioClip], ["baked", () => loadClip(ent
         for (const [q, start] of planted[side]) most("sole drift " + side, q.distanceTo(start));
       }
     }
+    // Roll onto the heel and off the toes, without the foot creeping along the floor.
+    const level = soles.L[0].pitch;
+    for (const side of ["L", "R"]) {
+      const { starts, ends } = flat(side), samples = soles[side];
+      const touches = s => s.low < contact;
+      // The points on the floor at the flat end of a roll. The ones that stay down must stay put.
+      const roll = (from, step, name) => {
+        let i = samples.findIndex(s => Math.abs(s.time - from) < 1e-9), x0 = 0, z0 = 0;
+        for (; samples[i + step] && touches(samples[i + step]); i += step) {
+          const before = new Map(samples[i].touching.map(([id, x, z]) => [id, [x, z]]));
+          const moves = samples[i + step].touching.filter(([id]) => before.has(id))
+            .map(([id, x, z]) => [x - before.get(id)[0], z - before.get(id)[1]])
+            .sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+          if (!moves.length) continue;
+          // Add up the least moved point of each pair of frames, as the contact travels along the foot.
+          x0 += moves[0][0];
+          z0 += moves[0][1];
+          most(name + " creep", Math.hypot(x0, z0));
+          most("roll depth", -samples[i].low);
+        }
+        return samples[i];
+      };
+      for (const t of starts) {
+        const landed = roll(t, -1, "heel"), last = t === flat("L").starts.at(-1);
+        // The closing step only comes level with the other foot, so it lands flatter.
+        if (!last) least("heel strike angle", level - landed.pitch);
+        if (side === "L") {
+          const plant = plants.find(([a]) => Math.abs(a - landed.time) < 0.03);
+          assert.ok(plant, mode + " cane lands with the left heel at " + landed.time);
+          const ankle = samples.find(s => Math.abs(s.time - t) < 1e-9).ankle;
+          const ahead = -track.find(k => k.t === plant[0]).position_m[1] - ankle.z;
+          most("tip ahead of left ankle", ahead);
+          least("tip behind left ankle", ahead);
+        }
+      }
+      for (const t of ends) {
+        const left = roll(t, 1, "toe");
+        least("toe-off angle", left.pitch - level);
+        if (side === "L") assert.ok(plants.some(([, b]) => Math.abs(b - left.time) < 0.03), mode + " cane lifts with the left toes at " + left.time);
+      }
+    }
+    for (const [part, xs] of Object.entries(sway)) peak[part + " sway"] = Math.max(...xs.map(Math.abs));
     // A flat disk as wide as this cap, centered on the same contact point, digs its edge in.
     peak["flat cap depth"] = capRadius * Math.sin(peak["planted tilt"]);
 
@@ -126,6 +186,16 @@ for (const [mode, load] of [["Studio", studioClip], ["baked", () => loadClip(ent
     limit("tip gap", 0.001);
     limit("seek change", 0.001);
     limit("loosest hand", 1.5);
+    limit("pelvis sway", 30);
+    limit("chest sway", 30);
+    limit("hand outside shoulder", 140);
+    limit("tip ahead of left ankle", 50);
+    limit("heel creep", 1.5);
+    limit("toe creep", 1.5);
+    limit("roll depth", 1);
+    assert.ok(peak["tip behind left ankle"] > 0, "tip lands behind the left ankle");
+    assert.ok(peak["heel strike angle"] * deg > 12, "a foot lands flat");
+    assert.ok(peak["toe-off angle"] * deg > 20, "a foot leaves flat");
     for (const side of ["L", "R"]) {
       limit("sole height " + side, 0.2);
       limit("sole drift " + side, 0.5);

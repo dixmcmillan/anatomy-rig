@@ -331,12 +331,44 @@ Add `"accessories": [{ "kind": "cane", "attach": "hand_R", "tip_track": [...] }]
 - Repeat a position to plant the tip. The last position holds to the end of the clip. Height is clearance above the floor.
 - The cane never stretches and never follows the hand. The viewer stands it on the tip and points it at the grip, so an arm that misses shows a gap at the handle. No solver moves the arm to the cane. Fit shoulder, elbow, forearm and wrist keys until the grip stays 865.5 mm from the center of the cap, which is 18 mm above the contact point.
 - Reuse the hand keys in the example. They close around the 28 mm handle with the palm on top. The hand sits 78 mm behind the shaft.
-- Add keys one frame after a foot lifts and one frame before it lands. The hips dip while a pin blends, and a long blend pulls the hand off the handle.
+- Pin a foot only while its sole is flat. Key the heel strike and the toe-off in the joints, one key per frame, with the skin that touches the floor held still. The solver sets the hips from the flat ankle, so pinning or releasing a tilted foot makes them dip and pulls the hand off the handle.
+- Land the tip with the left heel, level with the foot, and lift it with the left toes.
 - In Studio, add a **Cane** under **Accessories** to stand one beside the foot, and use ↔ to mirror the hand and the track. Edit tip keys in the motion file.
 
 ![The tip before landing, at plant, at mid-support, at the end of support and after lifting, from a fixed camera](cane-tip.jpg)
 
-The [contact test](../scripts/audit/cane.test.mjs) checks the grip, tip, soles and leg clearance in Studio and the baked clip.
+A stride takes 1.6 s, or 75 steps a minute, at 0.41 m/s. That is slower than ordinary walking, and every labeled phase still lasts at least a quarter of a second. Each foot lands on the heel, comes flat within 0.14 s and leaves from the toes.
+
+![One stride from the right side, before above and after below, at the same points of the gait cycle](cane-gait-side.jpg)
+
+![The same stride from the front](cane-gait-front.jpg)
+
+![The left foot from heel strike to flat, then from heel rise to lifting off the toes](cane-foot-roll.jpg)
+
+Measured at every key and half frame. Where the live solver and the compiled clip differ, both are given as Studio / compiled. Sway is the largest distance of the hips from the line of travel.
+
+| | Before | After |
+| --- | ---: | ---: |
+| Stride time | 2.0 s | 1.6 s |
+| Stride length | 620 mm | 660 mm |
+| Hip sway, steady steps | 54 mm | 26 mm |
+| Hip sway, first step | 65 mm | 26 mm |
+| Hand outside its shoulder, peak | 191 mm | 131 mm |
+| Tip ahead of the left ankle, planted | 120 mm | 30 mm |
+| Foot angle at heel strike | 0° | 16° toes up (14° first step) |
+| Heel rise at toe-off | 0° | 34° (25° first and last step) |
+| Grip error | 1.01 / 0.39 mm | 0.34 / 0.21 mm |
+| Planted tip drift and change in cane length | 0 | 0 |
+| Tip clearance in swing, peak | 35 mm | 35 mm |
+| Planted sole drift, either foot | 0.23 / 0.25 mm | 0.12 / 0.13 mm |
+| Contact creep through a whole heel or toe roll | no roll | 0.41 / 1.06 mm |
+| Smallest gap, left to right lower leg | 21.6 mm | 13.1 mm |
+| Smallest gap, cane to either leg | 123 mm | 109 mm |
+| Largest shaft tilt in a plant | 8.4° | 12.7° |
+
+The feet stand 44 mm closer together than before, which allows the smaller sway and narrows the gap between the legs. The closing left step only comes level with the right foot, so it lands flatter, at about 7°.
+
+The [contact test](../scripts/audit/cane.test.mjs) checks the grip, tip, soles, heel strike, toe-off, sway and leg clearance in Studio and the baked clip.
 
 ### Seated knee traction and ankle mobilization
 
