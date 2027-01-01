@@ -209,7 +209,7 @@ Blue outlines everything touching the floor or an item. The red line drops from 
 
 ### What stays unclear in the 80
 
-- **`suspension-leg-swing` (73 beside the standing foot).** The pelvis stays midway between the feet, as in P2, but each hand holds a strap. Uneven pull on the straps could hold this. The maintainer should say whether the straps are meant to carry that much or only steady the body. If they only steady it, this joins P2.
+- **`suspension-leg-swing` (73 beside the standing foot).** Unclear, left for the maintainer: do the straps carry load or only steady the body? The pelvis stays midway between the feet and each hand holds a strap, so uneven pull on the straps could hold this. It is not counted as a fault.
 
 ### Large readings that are fine
 
