@@ -1,17 +1,20 @@
 {
   "id": "standing-elevated-hip-flexion-lift-off",
   "name": "Standing Elevated Hip Flexion Lift-Off",
-  "description": "Float the right foot from a high box and return it to the same spot while standing tall on the left leg.",
+  "description": "Float the right foot from a high box and return it to the same spot while standing tall on the left leg with a light hand hold on a pole.",
   "fps": 24,
   "duration_s": 5.0,
   "loop": true,
   "ground_contact": "left_foot",
+  "floor_pins": [
+    "foot_L"
+  ],
   "apparatus": [
     {
       "id": "box",
       "kind": "box",
       "position_m": [
-        -0.23,
+        -0.156,
         -0.52,
         0
       ],
@@ -20,12 +23,39 @@
         0.38,
         0.437
       ]
+    },
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        0.257,
+        -0.267,
+        0
+      ],
+      "size_m": [
+        0.036,
+        0.036,
+        1.3
+      ]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "pole",
+      "contact": "grip",
+      "offset_m": [
+        0.0067,
+        0.042,
+        1.1
+      ]
     }
   ],
   "category": "mobility",
   "equipment": [
     "bodyweight",
-    "box"
+    "box",
+    "pole"
   ],
   "focus": [
     "hip"
@@ -34,7 +64,8 @@
   "tags": [
     "standing",
     "hip-flexion",
-    "balance"
+    "balance",
+    "supported"
   ],
   "prop": "none",
   "recommended_views": [
@@ -58,15 +89,25 @@
       "cue": "Stay tall on your left leg.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 5,
+        "hip_abduction_L": -4,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": 20,
         "shoulder_abduction_R": 20,
-        "elbow_flexion_L": 45,
         "elbow_flexion_R": 45,
         "hip_flexion_R": 90,
         "knee_flexion_R": 90,
-        "ankle_dorsiflexion_R": 0
+        "ankle_dorsiflexion_R": 0,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": [
@@ -84,15 +125,25 @@
       "cue": "Foot level, torso upright.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 5,
+        "hip_abduction_L": -4,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": 20,
         "shoulder_abduction_R": 20,
-        "elbow_flexion_L": 45,
         "elbow_flexion_R": 45,
         "hip_flexion_R": 107,
         "knee_flexion_R": 107,
-        "ankle_dorsiflexion_R": 0
+        "ankle_dorsiflexion_R": 0,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": [
@@ -110,15 +161,25 @@
       "cue": "Lower the right foot toward the box.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 5,
+        "hip_abduction_L": -4,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": 20,
         "shoulder_abduction_R": 20,
-        "elbow_flexion_L": 45,
         "elbow_flexion_R": 45,
         "hip_flexion_R": 107,
         "knee_flexion_R": 107,
-        "ankle_dorsiflexion_R": 0
+        "ankle_dorsiflexion_R": 0,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": [
@@ -136,15 +197,25 @@
       "cue": "Stay tall on your left leg.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 5,
+        "hip_abduction_L": -4,
         "hip_abduction_R": 5,
-        "shoulder_abduction_L": 20,
         "shoulder_abduction_R": 20,
-        "elbow_flexion_L": 45,
         "elbow_flexion_R": 45,
         "hip_flexion_R": 90,
         "knee_flexion_R": 90,
-        "ankle_dorsiflexion_R": 0
+        "ankle_dorsiflexion_R": 0,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": [

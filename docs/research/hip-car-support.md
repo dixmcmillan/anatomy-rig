@@ -3,6 +3,8 @@
 [Issue #221](https://github.com/dixmcmillan/anatomy-rig/issues/221) · [Physical review](cue-timing-joint-circles.md#physical-review) · [Baseline](https://github.com/dixmcmillan/anatomy-rig/tree/3e9918644b61404f20c0d93cdd8d985b4658bc14) · [Compiled tests](../../scripts/audit/hip-car-support.test.mjs)
 
 > The side-lying pose described here has since been replaced by the shared [side-lying setup](../motion-audit/side-lying-floor.md), with the head on blocks.
+>
+> The standing clip now [shifts its weight over the left foot with a light hand on a post](../motion-audit/standing-balance/README.md). The standing section, the last row of the sheet and its plot show that version.
 
 The side-lying figure now rests on the lower hip and leg with the head on the forearm. On the back, the still left sole, head and arms settle on the mat. In standing, the right foot comes down beside the left without going through the floor. The three loops keep the same phases, cues, highlights and working hip rotation angles.
 
@@ -38,9 +40,11 @@ The right hip and knee stay at 90° of flexion. The ankle sweeps 401.74 across t
 
 [Front](http://localhost:5173/?motion=hip-car&t=6.267&view=front) · [Right foot](http://localhost:5173/?motion=hip-car&t=6.267&view=-0.44_0.038_0.11_-0.18_0.051_0.098) · [Deep fold at 1 s](http://localhost:5173/?motion=hip-car&t=1&view=side_right)
 
-The right sole dipped below the floor from 6.133 through the wrap to 0.117. At frame 188 it went from −2.37 to +1.21. A slight bend at both ends of the loop (4° hip, 9° knee, 5° ankle) keeps the sole at least 0.60 up. All five intervening poses are unchanged. The left sole stays at +0.995, the stance ankle has zero horizontal drift and the thigh sweep measures 124.80° in both exports.
+The right sole dipped below the floor from 6.133 through the wrap to 0.117. At frame 188 it was at −2.37. The first repair bent the right leg slightly at both ends of the loop and brought that to +1.21.
 
-Only the left foot is planted. The right foot is still settling as it approaches the mat. Among right foot vertices within 2 of the floor at the wrap, maximum horizontal displacement from that pose while also within 2 fell from 97.20 to 30.67. A separate crossing probe still counts one right shin-group vertex inside the trunk at 0.933–1.05 in both exports. This group includes distal thigh skin. The deep fold and the intended sweep are unchanged.
+The current clip sets the foot down toes first at 5.9 and rolls onto the sole while the weight comes back between the feet. The sole is at +1.94 at frame 188 and never lower than +1.1 while it is down. The left sole stays at +0.995 and its skin moves less than 0.1. From 1 to 4.9 s the right leg has the same joint angles as before.
+
+Only the left foot is planted. The left hand holds a fixed post. A few right shin-group vertices still touch the trunk in the deep fold at 1 s, as they did before. This group includes distal thigh skin.
 
 ## Repeat the checks
 

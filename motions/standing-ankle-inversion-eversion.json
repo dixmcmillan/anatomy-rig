@@ -1,6 +1,6 @@
 {
   "id": "standing-ankle-inversion-eversion",
-  "name": "Supported Ankle Inversion and Eversion",
+  "name": "Ankle Inversion and Eversion",
   "description": "The unloaded foot turns through the ankle while the supporting leg stays still.",
   "fps": 30,
   "loop": true,
@@ -28,7 +28,7 @@
       "cue": "Turn your right sole inward.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -8.4,
         "hip_abduction_R": 16,
         "hip_flexion_L": 4,
         "hip_flexion_R": 17,
@@ -51,7 +51,7 @@
       "cue": "Pass through center and turn the sole outward.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -8.4,
         "hip_abduction_R": 16,
         "hip_flexion_L": 4,
         "hip_flexion_R": 17,
@@ -75,7 +75,7 @@
       "cue": "Bring it to center.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -8.4,
         "hip_abduction_R": 16,
         "hip_flexion_L": 4,
         "hip_flexion_R": 17,
@@ -99,7 +99,7 @@
       "cue": "Turn your right sole inward.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -8.4,
         "hip_abduction_R": 16,
         "hip_flexion_L": 4,
         "hip_flexion_R": 17,

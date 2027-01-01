@@ -328,6 +328,8 @@ function foamRollName(query: string) {
 }
 
 function interpret(query: string, entries: Entry[], related?: Related) {
+  // "Supported Ankle Inversion and Eversion" lost the first word. It never showed a support.
+  query = query.replace(/\bsupported (?=ankle (?:inversion|eversion)\b)/i, "");
   const typed = foamRollName(normalize(query));
   if (!typed && query.trim()) return { blocked: true, guide: unreadable, kept: "" } as const;
   const safety = safetyGuide(typed);
