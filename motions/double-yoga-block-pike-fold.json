@@ -69,7 +69,7 @@
       "t": 2.0,
       "label": "Hold",
       "cue": "Breathe in the fold.",
-      "easing": "ease_out",
+      "easing": "smooth",
       "surface_pins": [
         {
           "effector": "hand_L",

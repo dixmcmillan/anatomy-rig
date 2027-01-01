@@ -71,13 +71,13 @@ Each batch shares one cause. Batches 2, 3 and 5 change whole-body posture, so th
 | 3b. Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
 | 3c. Same setup | `prone-y-raise`, `prone-t-raise`, `prone-w-raise`, `prone-i-raise` (34) | As 3a |
 | 3d. Same setup | `prone-chest-lift`, `prone-neck-extension-to-neutral`, `prone-femoral-nerve-glide` (34) | As 3a |
-| 4. Floating knee | `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails`, `half-kneeling-pole-shoulder-opener` | Lower the knee to the floor, or draw the pad it seems to rest on |
+| 4. Floating knee | `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails`, `half-kneeling-pole-shoulder-opener` | Lower the knee to the floor, or draw the pad it seems to rest on. **Fixed** by [lowering the knee](floating-knees-sudden-starts.md#floating-knees) |
 | 5a. Weight not over the standing foot | `hip-car`, `standing-block-hip-abduction`, `standing-ankle-inversion-eversion` | Shift the pelvis over the foot, as `single-leg-balance` does |
 | 5b. Same | `standing-elevated-hip-flexion-lift-off`, `knee-tibial-rotation` | As 5a |
 | 5c. Heel raise behind the toes | `bent-knee-single-leg-heel-lowering`, `bent-knee-soleus-raise`, `single-leg-calf-isometric` | Move the pelvis forward as the heel rises |
 | 5d. Same | `footwork-toe-articulation`, `dumbbell-calf-raise`, `supported-kettlebell-calf-raise` | As 5c |
 | 6. Equipment | `standing-ball-scapular-cars`, `standing-stick-thoracic-opener`, `single-hip-step-bridge` | Keep the hands a fixed distance apart, lock the grip angle, seat the bag |
-| 7. Sudden starts | The first four in the table above | Use `smooth` on the key after a still pose |
+| 7. Sudden starts | All six in the table above | Use `smooth` on the key after a still pose. **Fixed** in [all six](floating-knees-sudden-starts.md#sudden-starts), with `ease_in` for the warrior |
 
 In batch 3, six clips were rendered. The other eight share the same measurement. `prone-y-raise` and its relatives rest on the chest and toes with the middle of the body up.
 
