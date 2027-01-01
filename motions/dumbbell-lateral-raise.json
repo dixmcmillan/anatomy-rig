@@ -22,6 +22,24 @@
     "primary": ["deltoid_L", "deltoid_R"],
     "secondary": ["trapezius_upper_L", "trapezius_upper_R", "serratus_L", "serratus_R", "forearm_flexors_L", "forearm_flexors_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Make your shoulders lift a weight out to the side without help from the rest of you.",
+    "why": "Your arms stay long, so even a light weight feels heavy by the time it reaches shoulder height. That puts the work on the outside of your shoulders. Your arms travel slightly forward of your body because that is the direction your shoulder blades already face.",
+    "setup": "Stand with your feet a little wider than your hips and your knees soft. Hold a light dumbbell in each hand, slightly in front of your thighs.",
+    "watch_for": [
+      "Your elbows keep the same small bend the whole way.",
+      "Both weights stop at about shoulder height.",
+      "Your body stays still while your arms move."
+    ],
+    "off_goal": "If you dip your knees and swing the weights up, your legs and hips are helping. That's a good way to move something heavy. It just takes the work away from your shoulders, and they're the point here.",
+    "next_step": "When you can pause at the top without leaning or swinging, use a slightly heavier pair. If you want to lift all the way overhead, move to the overhead press.",
+    "deeper": "Your shoulder blades turn upward as your arms rise. Let them. They give your arms something to move on, and holding them down only makes the lift feel stuck. Raising your arms in this slightly forward direction is called scaption.",
+    "support": "Start without weights, or raise one arm at a time.",
+    "substitutes": [
+      "Two full water bottles"
+    ]
+  },
   "keyframes": [
     {
       "t": 0,

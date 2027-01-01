@@ -41,6 +41,21 @@
       "quadriceps_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Keep your balance while your feet stay on one narrow line.",
+    "why": "You normally balance over the space between your feet. Walking heel to toe takes most of that space away, so your ankles and hips have to keep making small corrections. Going slowly gives you time to make them.",
+    "setup": "Stand with your left foot in front of your right, heel to toe, as if on a line. Hold your arms a little away from your sides.",
+    "watch_for": [
+      "Each step lands heel to toe on the same line.",
+      "Your weight settles on one foot before the other one moves.",
+      "You feel small wobbles and can correct them without stepping off the line."
+    ],
+    "off_goal": "If you let your feet land farther apart, you'll be steadier and you can walk faster. That's how you'd normally want to walk. It just doesn't challenge your side-to-side balance as much.",
+    "next_step": "When you can go forward and back without stepping off the line, try figure-eight walking. It swaps the narrow line for curves.",
+    "deeper": "Your balance uses your eyes, your inner ears and what you feel through your feet and ankles. Looking down at the line lets your eyes help more. Once your steps are steady, looking ahead leaves more for the other two to do.",
+    "support": "Walk beside a kitchen counter with your fingertips on it. You can also practice standing still first, with the semi-tandem stance."
+  },
   "keyframes": [
     {
       "t": 0,

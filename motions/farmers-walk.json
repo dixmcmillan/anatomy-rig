@@ -51,6 +51,25 @@
       "trapezius_upper_R"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Carry weight in both hands and keep walking well.",
+    "why": "A weight on each side keeps you balanced, so you can carry more than you could in one hand. Your hands have to hold on. Your hips have to keep you level each time a foot leaves the floor.",
+    "setup": "Stand tall with a dumbbell in each hand. Let your arms hang long, with the weights beside your thighs.",
+    "watch_for": [
+      "The weights stay beside your thighs and don't swing.",
+      "Your steps stay smooth and even.",
+      "You feel your grip working."
+    ],
+    "off_goal": "If you put down one of the weights, it turns into a suitcase carry. That teaches your trunk to resist a pull to one side. This one is about your grip and how much you can carry.",
+    "next_step": "When you can walk and stop without the weights swinging, carry a little more. To make the same walk harder on your shoulders and trunk, try the dumbbell front-rack carry.",
+    "deeper": "Every step leaves you on one leg for a moment. The muscles on the outside of that hip stop your pelvis from dropping on the other side. The more you carry, the harder they work, which is why a simple walk can train your hips too.",
+    "support": "Use lighter weights, or stand still and hold them before you walk.",
+    "substitutes": [
+      "Two shopping bags with the same load",
+      "Two full water jugs with handles"
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,

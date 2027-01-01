@@ -16,6 +16,22 @@
     "primary": ["quadriceps_L", "gluteus_maximus_L"],
     "secondary": ["gluteus_medius_L", "calves_R", "abdominals"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Stand up from one knee using your front leg.",
+    "why": "Leaning forward moves your weight over your front foot. Once it's there, that leg can push you up. Your hands stay free, so your leg and your balance have to do the work.",
+    "setup": "Kneel on your right knee with your left foot flat in front of you. Tuck the toes of your right foot under. Let your arms hang by your sides.",
+    "watch_for": [
+      "Your chest comes forward before your right knee lifts.",
+      "Your left foot stays flat the whole way up and down.",
+      "Your right knee comes back to the floor softly."
+    ],
+    "off_goal": "If you push hard off your back foot or press your hands into your thigh, you'll still get up. That's a good way to get off the floor. It just shares out the work we want your front leg to learn.",
+    "other_side": "Kneel on your left knee with your right foot in front.",
+    "next_step": "When you can go up and down without a wobble, try the floor get-up practice. It starts from your back and uses this same rise.",
+    "deeper": "Going down can be harder than coming up. You have to balance on your left foot while the right one reaches back, and then your left leg has to slow you down all the way to the floor. If you drop the last bit, that's the part to practice.",
+    "support": "Kneel on something soft and hold a sturdy chair. The chair-assisted floor rise shows how to use one."
+  },
   "keyframes": [
     {
       "t": 0,

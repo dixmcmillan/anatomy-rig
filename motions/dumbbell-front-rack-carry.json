@@ -53,6 +53,24 @@
       "abdominals"
     ]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Stay tall while you carry weight in front of your shoulders.",
+    "why": "The weights sit in front of you, so they pull your chest forward with every step. Your trunk and shoulders have to hold everything up while your legs keep walking. Stacking your wrists over your elbows keeps the weights from drifting away from you.",
+    "setup": "Hold a dumbbell in each hand just in front of your shoulders. Bend your elbows all the way and point them forward, with your wrists over your elbows. Stand tall.",
+    "watch_for": [
+      "Your elbows stay forward and don't sink toward your sides.",
+      "Your wrists stay over your elbows.",
+      "You stay tall instead of leaning back."
+    ],
+    "off_goal": "If you lower the weights to your sides, you can carry more and your grip does more of the work. That's the farmer's walk. Choose it when carrying more is the point.",
+    "next_step": "When the weights stay still for the whole walk, go a little heavier. To hold a weight higher, try the single-arm overhead walk.",
+    "deeper": "Leaning back makes this easier, because it brings the weights back over your feet. Your trunk then has less to do. If you notice it happening, the weights are probably a little heavy for what you're trying to learn.",
+    "support": "Use lighter weights, or stand still and hold the position before you walk.",
+    "substitutes": [
+      "Two full water bottles"
+    ]
+  },
   "keyframes": [
     {
       "t": 0.0,

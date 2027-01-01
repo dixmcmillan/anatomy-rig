@@ -16,6 +16,22 @@
     "primary": ["gluteus_medius_L", "gluteus_medius_R", "gluteus_maximus_R", "quadriceps_R"],
     "secondary": ["hamstrings_R", "abdominals", "obliques_L", "obliques_R", "foot_intrinsics_L"]
   },
+  "teaching": {
+    "status": "draft",
+    "goal": "Move your right hip through its whole circle while the rest of you stays still.",
+    "why": "Going slowly shows you how far your hip can move under your own control. If your pelvis turns or your body leans, the circle looks bigger, but the extra movement isn't coming from your hip. Your left leg has to hold you steady the whole time.",
+    "setup": "Stand tall on your left leg with your right foot beside it. Hold your arms a little away from your sides with your hands in fists.",
+    "watch_for": [
+      "Your pelvis keeps facing forward.",
+      "Your right knee stays bent as your thigh goes around.",
+      "You move at one slow speed, with no part of the circle skipped."
+    ],
+    "off_goal": "If you let the leg swing, momentum carries it through the hard parts. Leg swings are a good way to loosen up. They just won't show you which parts of the circle you can control.",
+    "other_side": "Stand on your right leg and circle your left hip.",
+    "next_step": "When the circle is smooth and your pelvis stays still, make it a little bigger.",
+    "deeper": "CAR stands for controlled articular rotation, which is a slow circle around the edges of what a joint can do. Your thigh turns as it goes around. It turns out as your knee opens to the side, then turns in as it heads behind you. That inward turn is what lifts your heel.",
+    "support": "Hold the back of a sturdy chair. If balance is still the hard part, try the quadruped hip CARs on your hands and knees."
+  },
   "keyframes": [
     {
       "t": 0.0,
