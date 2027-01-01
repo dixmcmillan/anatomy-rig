@@ -244,7 +244,8 @@ for (const id of [
 });
 
 // These arms rest or swing beside the trunk, so include the upper arm below
-// the armpit as well.
+// the armpit as well. Count the mid-arm too: without it the swing could sink
+// 29 mm there before failing.
 for (const id of [
   "suspension-single-arm-lat-pull",
   "one-arm-kettlebell-swing",
@@ -261,7 +262,7 @@ for (const id of [
   "part-the-wild-horses-mane",
 ]) test(id + " keeps both arms out of the trunk and legs", async () => {
   const entry = entries.find(m => m.id === id);
-  const { source, target, mm, t } = await scan(entry, { distalTrunk: true, times: timeline(entry).map(([t]) => t) });
+  const { source, target, mm, t } = await scan(entry, { distalTrunk: true, midArm: true, times: timeline(entry).map(([t]) => t) });
   // The raised pressing arm in brush-knee folds the skin at the front of the armpit.
   const limit = id === "brush-knee" ? 10 : 5;
   assert.ok(mm < limit, `${source} ${mm} mm inside ${target} at ${t} s`);
@@ -287,6 +288,17 @@ test("the lunge drops and lifts the elbow inside the lead leg, touching the inst
     if (t <= 3.05)
       assert.ok(joint("shin_L").x - joint("forearm_L").x > 0.04, `elbow outside the lead leg at ${t} s`);
     if (t >= 1.4 && t <= 2.4) assert.ok(gap(tip, groups.foot_L) < 2, `elbow off the instep at ${t} s`);
+  }
+});
+
+test("the lunge starts and ends with the left palm on the floor and never under it", async () => {
+  const { points, frames } = await clip("worlds-greatest-stretch");
+  const hand = points(/^(hand|palm_pinky|thumb_\d+|index_\d+|middle_\d+|ring_\d+|pinky_\d+)_L$/);
+  for (const t of frames()) {
+    const low = 1000 * Math.min(...hand.map(p => p.y));
+    assert.ok(low > -1, `left hand ${low} mm under the floor at ${t} s`);
+    if (t === 0 || t === 6.4) assert.ok(low < 1, `left hand ${low} mm off the floor at ${t} s`);
+    if (t >= 0.8 && t <= 5.6) assert.ok(low > 30, `left hand only ${low} mm up at ${t} s`);
   }
 });
 

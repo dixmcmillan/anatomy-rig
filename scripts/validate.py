@@ -142,7 +142,7 @@ VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L
 APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"}
 VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg", "travel"}
-VALID_ACCESSORY_KEYS = {"kind", "attach"}
+VALID_ACCESSORY_KEYS = {"kind", "attach", "tip_track"}
 VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "dumbbell": {"hand_L", "hand_R", "both_hands"},
     "kettlebell": {"hand_L", "hand_R", "both_hands"},
@@ -162,6 +162,7 @@ VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
         "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",
     },
     "sled": {"pelvis"},
+    "cane": {"hand_R", "hand_L"},
     "sandbag": {"hip_L", "hip_R", "pelvis"},
 }
 VALID_SURFACE_PIN_EFFECTORS = {
@@ -587,6 +588,14 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
                     isinstance(a, dict) and a.get("kind") == "pole" for a in apparatus
                 ):
                     errors.append(f"{acc_ctx}: {attach} requires a pole apparatus")
+            if kind == "cane":
+                track = item.get("tip_track")
+                before = len(errors)
+                check_track(track, f"{acc_ctx}.tip_track", "position_m", 1)
+                if len(errors) == before and any(key["position_m"][2] < 0 for key in track):
+                    errors.append(f"{acc_ctx}.tip_track: the tip must stay on or above the floor")
+            elif "tip_track" in item:
+                errors.append(f"{acc_ctx}: only a cane supports tip_track")
             pair = (kind, attach)
             if pair in seen_pairs:
                 errors.append(f"{acc_ctx}: duplicate accessory ({kind}, {attach})")

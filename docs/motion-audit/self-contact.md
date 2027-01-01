@@ -166,7 +166,9 @@ Rows follow global ranks 1 to 5. The probing arm is orange. The right column cut
 
 ### Sensitivity to the armpit exclusion
 
-With `--distal-trunk`, the scanner also tests upper-arm vertices assigned to the twist bone against the trunk. The following **40** clips have a new maximum above 10 mm on that pair. Nine already appear in the main table, so the wider screen flags **57 distinct clips**. The ranks here are separate. This pass only reports an upper-arm contact if it exceeds the main peak for that clip.
+**The flag has changed since this survey.** `--distal-trunk` now tests the upper arm against the trunk only past 60% of the way from shoulder to elbow. Mid-arm skin more than 30 mm deep is listed separately under `look`. That leaves 13 clips over 10 mm. The [triage](arm-trunk-triage.md#scan-change) has the list and the reasons. The table below used the earlier rule, which `scan()` still applies with `midArm: true`.
+
+In the survey, `--distal-trunk` tested all upper-arm vertices assigned to the twist bone against the trunk. The following **40** clips have a new maximum above 10 mm on that pair. Nine already appear in the main table, so the wider screen flags **57 distinct clips**. The ranks here are separate. This pass only reports an upper-arm contact if it exceeds the main peak for that clip.
 
 Treat these as lower-confidence measurements. The twist region starts near mid-arm and can still include the axillary fold. In renders of the five highest rows, the bench brace drives the arm into the side well toward the elbow. The other four peaks sit near the armpit and are ambiguous. The clamshell shows the same fold on the **left** as the side-supported hip exercise. This explains why seven of the 15 controls gain 40 to 44 mm peaks in this pass even though the repaired right-side head supports stay clear. Review arm position and skin deformation together before changing those poses. The side-lying rows describe the clips at the time of the survey. In the current [side-lying setup](side-lying-floor.md) none of them exceeds 12 mm.
 
@@ -232,7 +234,7 @@ The [tests](../../scripts/audit/self-contact.test.mjs) run the scanner on all si
 
 ## Arms clear of the trunk
 
-Nine clips from the survey where a bent arm pressed into the trunk, or the upper arm into the lead leg. Depth is the scanner's largest reading at **every half frame** of the baked clip, with `--distal-trunk` so the upper arm below the armpit counts too. Phases, cues and timing are unchanged.
+Nine clips from the survey where a bent arm pressed into the trunk, or the upper arm into the lead leg. Depth is the scanner's largest reading at **every half frame** of the baked clip, with `distalTrunk` and `midArm` set so the upper arm from mid-arm down counts too. Phases, cues and timing are unchanged.
 
 [![The pose after the fix in each of the nine movements](arms-off-trunk.jpg)](arms-off-trunk.jpg)
 
@@ -246,11 +248,25 @@ Nine clips from the survey where a bent arm pressed into the trunk, or the upper
 | [Bench side bend](arms-off-trunk-bench.jpg) | Left forearm 23.4 and upper arm 53.9. | 4.5 | The chest stays higher over straighter arms, with both shoulder blades wide. The left hand sits 4 cm further out. |
 | [Shoulder self-mobilization](arms-off-trunk-self-mobilization.jpg) | Right forearm 21.7 and upper arm 31.9. | 0 | The right shoulder reaches forward and the elbow sits in front of the ribs. The hand keeps its path on the band, 1 cm further from the chest. |
 | [Lift-off](arms-off-trunk-lift-off.jpg) | Right forearm 19.4 into the back. | 2.7 | The elbow opens by 15°, so the hand starts on the low back instead of the middle of the back. |
-| [Lunge](arms-off-trunk-lunge.jpg) | Left upper arm 39.2 and forearm 37.1 into the lead leg. | 3.4 | The lead foot steps slightly wider (6.5° at the hip), so the trunk leans about 3° further toward it at the bottom. The left arm starts just in front of the knee, drops inside it to the instep and lifts back out the same way. |
+| [Lunge](arms-off-trunk-lunge.jpg) | Left upper arm 39.2 and forearm 37.1 into the lead leg. | 3.4 | The lead foot steps slightly wider (6.5° at the hip), so the trunk leans about 3° further toward it at the bottom. The left arm drops inside the knee to the instep and lifts back out the same way. A [later pass](#the-lunge-starts-with-both-palms-down) plants the left palm at the start and end. |
 
 In the lunge the trunk now rises before it turns, which lifts the elbow clear. The elbow still touches the instep, which is the 3.4 mm, and never passes around the outside of the lead knee. In the swing the hips, legs and free arm are unchanged. The bell travels up to 5 cm lower through the backswing and reaches the same height at the top.
 
 The [tests](../../scripts/audit/self-contact.test.mjs) scan all nine clips at every half frame. They also check that the lunge elbow stays inside the lead knee and reaches the instep, and that the lift-off starts with the back of the hand on the low back.
+
+### The lunge starts with both palms down
+
+![World's greatest stretch before and after: the left palm starts and ends on the floor](lunge-planted-start.jpg)
+
+After the arm repair the lunge still began and ended with the left arm bent and the hand held about 280 mm above the floor. It now starts in the lunge a learner expects: both palms on the floor under the shoulders, inside the lead foot. The palm lifts about 120 mm, the arm folds, and the elbow drops to the instep on the same path as before. On the way back the arm lowers in front of the shoulder on its earlier path, the hand opens, and the palm settles onto the floor.
+
+Phase labels, cues and timing are unchanged. Three keys were added inside existing phases: the lift at 0.35 s, the fold at 0.75 s and the arm in front of the shoulder at 5.65 s.
+
+| Check | Result |
+| --- | --- |
+| Left hand, lowest point at every half frame | Never more than 0.1 mm under the floor. 0 mm at 0 s and 6.4 s. |
+| Arm against the body, every half frame, with `--distal-trunk` | 3.7 mm, the upper arm passing under the lead thigh as it folds. The forearm on the instep still reads 3.4. |
+| Elbow inside the lead knee to 3.05 s | Still at least 40 mm inside. |
 
 ## Arms clear of the chest
 

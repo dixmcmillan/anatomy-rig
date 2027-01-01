@@ -82,6 +82,7 @@ export type AccessoryKind =
   | "dowel"
   | "sandbag"
   | "sled"
+  | "cane"
   | "stability_ball"
   | "ankle_weight"
   | "slider"
@@ -134,6 +135,8 @@ export function requiresBandPole(attach: string): boolean {
 export interface AccessorySpec {
   kind: AccessoryKind;
   attach: AccessoryAttach;
+  /** Required for a cane: where the lowest point of its rounded tip is. Equal consecutive positions are a plant. */
+  tip_track?: TipKey[];
 }
 
 /** World-space target in Blender metres (+X left, -Y forward, +Z up). */
@@ -142,6 +145,9 @@ export interface GazeKey {
   position_m: [number, number, number];
   easing?: EasingMode;
 }
+
+/** World position in the same axes as a gaze key. */
+export type TipKey = GazeKey;
 
 export interface TravelKey {
   t: number;
@@ -406,6 +412,7 @@ export const ACCESSORY_VALID_ATTACHES: Record<AccessoryKind, AccessoryAttach[]> 
     "proximal_thigh_to_pole_R", "proximal_thigh_to_pole_L",
   ],
   sled: ["pelvis"],
+  cane: ["hand_R", "hand_L"],
   sandbag: ["hip_L", "hip_R", "pelvis"],
 };
 
@@ -438,6 +445,18 @@ export function readGazeTarget(
 ): GazeKey[] | undefined {
   if (track === undefined) return;
   return readTrack(track, "position_m", duration, ctx, errors) as GazeKey[] | undefined;
+}
+
+export function readCaneTip(
+  acc: Record<string, unknown>, duration: unknown, ctx: string, errors: string[]
+): TipKey[] | undefined {
+  if (acc.kind !== "cane") {
+    if (acc.tip_track !== undefined) errors.push(`${ctx}.tip_track: requires a cane`);
+    return;
+  }
+  const track = readTrack(acc.tip_track, "position_m", duration, `${ctx}.tip_track`, errors) as TipKey[] | undefined;
+  if (track?.some(key => key.position_m[2] < 0)) errors.push(`${ctx}.tip_track: the tip must stay on or above the floor`);
+  return track;
 }
 
 function readTrack(
@@ -764,6 +783,8 @@ export function validateMotionManifest(input: unknown): ManifestValidationResult
             } else if (requiresBandPole(acc.attach) &&
               !(Array.isArray(motion.apparatus) && motion.apparatus.some(a => isPlainObject(a) && a.kind === "pole"))) {
               errors.push(`${ctx}.accessories[${accIdx}]: ${acc.attach} requires a pole apparatus`);
+            } else {
+              readCaneTip(acc, motion.duration_s, `${ctx}.accessories[${accIdx}]`, errors);
             }
           });
         }

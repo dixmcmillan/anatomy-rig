@@ -240,6 +240,9 @@ pair("quadruped-leg-extension", "standing-hip-extension-anterior-pull", "Practic
 pair("supine-hip-capsular-car", "posterior-hip-capsule-stretch-lateral-pull", "Compare turning the thigh in place with moving the bent knee across the body.");
 pair("seated-knee-traction", "banded-seated-knee-extension", "Compare a relaxed lower leg under an ankle weight with actively straightening the knee against a band.");
 pair("seated-knee-traction", "supported-standing-hip-traction", "Compare a supported thigh in sitting with the full leg hanging in standing.");
+prepare("ankle-pump", "seated-long-axis-hip-traction-with-ankle-pumps", "Practice the free ankle pump before adding the pull along the leg.");
+pair("seated-banded-ankle-dorsiflexion", "seated-long-axis-hip-traction-with-ankle-pumps", "Compare a loop that resists the forefoot with a cuff above the ankle that leaves the foot free.");
+pair("banded-ankle-plantarflexion", "seated-long-axis-hip-traction-with-ankle-pumps", "Compare pressing into a hand-held band with pointing the foot freely while a band pulls along the leg.");
 prepare("half-kneeling-ankle-rock", "banded-ankle-dorsiflexion-mobilization", "Practice the knee-forward rock with the heel planted before adding the low rear band.");
 prepare("half-kneeling-ankle-rock", "elevated-foot-banded-ankle-rock", "Practice tracking the knee over the toes on the floor before moving the lead foot to a step.");
 pair("banded-ankle-dorsiflexion-mobilization", "elevated-foot-banded-ankle-rock", "Compare the backward pull on the floor with a downward and backward pull on the step.");
@@ -476,7 +479,8 @@ alternatives("Weighted carries", "banded-farmer-side-steps", "dumbbell-suitcase-
 alternatives("Compare long-axis hip traction positions and the direction of pull.",
   "supine-banded-long-axis-hip-distraction", "supine-hip-distraction-slight-abduction",
   "supine-hip-distraction-internal-rotation", "supine-hip-distraction-external-rotation",
-  "supported-supine-hip-distraction", "foam-roller-banded-hip-traction", "supported-standing-hip-traction");
+  "supported-supine-hip-distraction", "foam-roller-banded-hip-traction", "supported-standing-hip-traction",
+  "seated-long-axis-hip-traction-with-ankle-pumps");
 alternatives("Knee extension", "banded-seated-knee-extension", "long-arc-knee-extension", "seated-knee-extension-pails-rails", "seated-mid-range-knee-extension-hold", "short-arc-knee-extension", "standing-terminal-knee-extension", "supine-quad-set");
 alternatives("Knee flexion", "kneeling-knee-flexion-pails-rails", "seated-knee-flexion-slide", "supine-heel-slide");
 alternatives("Hamstring curl", "eccentric-slider-hamstring-curl", "half-kneeling-hamstring-curl", "supported-standing-hamstring-curl", "partial-nordic-hamstring-curl");
