@@ -123,7 +123,7 @@ Both read right with that small flaw. Nothing here argues for removing either.
 
 ## Recommended listings
 
-**Decided:** items 1 and 2 are accepted, so those 71 combinations are now offered. The three in item 3 stay unlisted.
+**Decided:** all three items are accepted, so all 74 combinations are now offered. Items 1 and 2 were accepted first. The three in item 3 were accepted later and are listed as they are: the poses are unchanged, and the left forearm or the base of the left thumb still sits 4.2 to 4.8 mm into the waist. `side-lying-hip-ir-isometric` offers **Fuller waist** as its only build besides **Original**.
 
 1. **All 39 Fuller legs combinations**, including `kettlebell-goblet-squat`. The refitted band lies on the fuller thigh from the front, side, back and above, so the rule that withholds it no longer has a reason.
 2. **The 32 Fuller waist combinations that read right.**

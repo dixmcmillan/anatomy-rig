@@ -33,10 +33,12 @@ test("movement options distinguish supported builds, teaching text and the share
   assert.deepEqual(builds("barbell-back-squat"), ["soft_torso", "waist", "legs"]);
   assert.deepEqual(builds("hip-thrust"), ["waist", "legs"]);
   assert.deepEqual(builds("wall-reach-hip-hinge"), ["legs"]);
-  // The viewer carries the top hand with a whole-body build, but it would sink into a fuller waist.
-  assert.deepEqual(builds("side-lying-clamshell"), ["fuller", "female", "soft_torso", "legs"]);
-  assert.deepEqual(builds("side-lying-adduction-extension"), ["fuller", "female", "legs"]);
-  assert.deepEqual(builds("side-lying-hip-ir-isometric"), []);
+  // The viewer carries the top hand with a whole-body build. Under a fuller waist it stays put and sinks in.
+  assert.deepEqual(builds("side-lying-lateral-leg-raise"), ["fuller", "female", "soft_torso", "legs"]);
+  // Listed after review by eye, with the hand or forearm 4 to 5 mm into the waist.
+  assert.deepEqual(builds("side-lying-clamshell"), ["fuller", "female", "soft_torso", "waist", "legs"]);
+  assert.deepEqual(builds("side-lying-adduction-extension"), ["fuller", "female", "waist", "legs"]);
+  assert.deepEqual(builds("side-lying-hip-ir-isometric"), ["waist"]);
   assert.deepEqual(options("a-skip"), ["anatomy"]);
   assert.deepEqual(ids(find("", { feature: "hip" })).sort(), ["bodyweight-squat", "hip-car", "hip-led-squat"]);
   assert.deepEqual(ids(find("", { feature: "knee" })).sort(), [
