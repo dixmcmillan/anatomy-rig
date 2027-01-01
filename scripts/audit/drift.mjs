@@ -25,7 +25,7 @@ export const limits = {
   span: 10,      // distance between two hands on one rigid object
   hold: 12,      // club handle or sandbag away from the skin that carries it
 };
-const TOUCH = 0.006;
+const TOUCH = 0.006, NEAR = 0.015;
 
 // Add up the movement of the skin that is touching at both ends of each step.
 // A rolling or pivoting contact always has some skin standing still, so it
@@ -140,6 +140,14 @@ export function outsideHull(points, p) {
   return inside ? 0 : best;
 }
 
+// The skin that touches the floor or a flat top, then a wall, pole or bar.
+// With nothing below it the body hangs, and need not be over its hands.
+export function supportSkin(points, tops, props) {
+  const base = points.filter(p => p.y < NEAR || tops.some(d => d(p) < NEAR));
+  const lean = base.length ? points.filter(p => props.some(d => d(p) < NEAR)) : [];
+  return { base: base.concat(lean), lean: lean.length > 0 };
+}
+
 // How far each pose strays from the line between its neighbours, against what
 // is usual within half a second of it. A fast swing is unusual for many samples in a
 // row, so it raises its own baseline. A pop is unusual for only one or two.
@@ -175,8 +183,19 @@ export function pops(frames, loop) {
   return out;
 }
 
-const anchored = new Set(["wall", "pole", "bar", "stability_ball", "foam_roller", "balance_platform", "balance_dome", "slant_board"]);
+const unmeasured = new Set(["stability_ball", "foam_roller", "balance_platform", "balance_dome", "slant_board"]);
 const flats = new Set(["bench", "box", "yoga_block"]);
+const leans = new Set(["wall", "pole", "bar"]);
+
+// Why balance cannot be judged: an item carries an unknown share of the weight.
+// An item that touches only the figure cannot hold it up.
+export function unknownSupport({ prop, accessories = [], apparatus = [] }) {
+  if (prop !== "none" && prop !== "barbell" || accessories.some(a => /sled|cane/.test(a.kind)))
+    return "straps, landmine, sled or cane";
+  if (apparatus.some(a => unmeasured.has(a.kind))) return "roller, ball, platform, dome or tilted board";
+  if (accessories.some(a => a.kind === "resistance_band") && apparatus.some(a => a.kind === "pole"))
+    return "band tied to a pole";
+}
 
 export async function drift(entry, source, change) {
   const clip = await loadClip(entry), skin = skinReader(clip.mesh);
@@ -216,10 +235,11 @@ export async function drift(entry, source, change) {
   }
   const mass = massReader(clip.scene), com = new Vector3(), lastCom = new Vector3(), velocity = new Vector3();
   const sway = new Vector3();
-  const external = entry.prop !== "none" && entry.prop !== "barbell" ||
-    entry.accessories?.some(a => /band|sled|cane|ball|dowel/.test(a.kind)) ||
-    entry.apparatus?.some(a => anchored.has(a.kind));
+  const unjudged = unknownSupport(entry);
+  let wasCalm = false, leant = false;
   const tops = (entry.apparatus ?? []).filter(a => flats.has(a.kind) && a.size_m).map(a => surfaceDistance(a));
+  const props = (entry.apparatus ?? []).filter(a => leans.has(a.kind) && a.size_m).map(a => surfaceDistance(a));
+  const discs = gear ? gear.accessoryBindings.filter(b => b.spec.kind === "slider").flatMap(b => b.objs) : [];
   // A knee pinned to the floor may be drawn on a pad. Measure to the pad.
   const height = tops.length ? p => Math.min(p.y, ...tops.map(d => d(p))) : p => p.y;
   const loads = entry.accessories?.some(a => /bell|sandbag|club/.test(a.kind)) || entry.prop === "barbell";
@@ -289,9 +309,15 @@ export async function drift(entry, source, change) {
     const calm = frame > 1 && sway.length() < 0.12 && sway.distanceTo(velocity)/dt < 1;
     velocity.copy(sway);
     lastCom.copy(com);
-    if (!external && calm) {
-      const base = [];
-      for (const { p } of skin.vertices) if (p.y < 0.015 || tops.some(d => d(p) < 0.015)) base.push(p);
+    if (gear) {
+      gear.updateProps();
+      gear.propGroup.updateMatrixWorld(true);
+    }
+    if (!unjudged && calm) {
+      wasCalm = true;
+      const plates = discs.map(convex).map(disc => p => disc.distance([p], false, NEAR));
+      const { base, lean } = supportSkin(skin.vertices.map(v => v.p), [...tops, ...plates], props);
+      if (lean) leant = true;
       if (base.length) record("balance", loads ? "body, load ignored" : "body", outsideHull(base, com));
     }
     // A part that is meant to lie down and stops just short.
@@ -307,8 +333,6 @@ export async function drift(entry, source, change) {
     sparse.forEach(({ p }, i) => p.toArray(pose, 3*i));
     frames.push(pose);
     if (gear) {
-      gear.updateProps();
-      gear.propGroup.updateMatrixWorld(true);
       if (spans.length) {
         const now = gear.getHandBasis("L").palmCenter.distanceTo(gear.getHandBasis("R").palmCenter);
         span ??= now;
@@ -358,7 +382,10 @@ export async function drift(entry, source, change) {
     }
   }
   return { id: entry.id, samples: timeline(entry).length, checked: [...checked], unknown: [...unknown],
-    external: Boolean(external),
+    // What the balance reading rests on. A wall or pole mostly pushes sideways,
+    // so a pass there is weaker evidence than a pass on the floor.
+    balance: checked.has("balance") ? leant ? "floor and a wall, pole or bar" : "floor" :
+      "not judged: " + (unjudged ?? (wasCalm ? "nothing on the floor" : "never still")),
     events: events.filter(e => !["balance", "rest"].includes(e.kind) || e.end-e.start >= 0.25 || e.end === entry.duration_s) };
 }
 
@@ -395,5 +422,7 @@ if (process.argv[1] === import.meta.filename) {
       console.log([id, e.kind, e.name, e.value + " mm", e.t + " s"].join("\t"));
     console.log(results.length, "clips,", results.reduce((n, r) => n + r.samples, 0), "poses,",
       results.filter(r => r.events.length).length, "with a lead");
+    console.log("Balance rests on (a pass on a wall, pole or bar is weaker evidence than one on the floor):");
+    for (const [balance, rows] of Object.entries(Object.groupBy(results, r => r.balance))) console.log(rows.length + "\t" + balance);
   }
 }
