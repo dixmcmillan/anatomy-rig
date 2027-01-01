@@ -29,6 +29,8 @@ A lead is a measurement to look at, not a verdict. [Every lead](library-coverage
 | Confirmed in the first pass, since fixed | 34 | 26 |
 | Left alone, being handled separately | 18 | 14 |
 
+Three of the 18 rows left alone are since settled by the [low back curl](low-back-curl/README.md) in `supine-hamstring-activation`, `single-leg-heel-dig-bridge` and `lumbar-roll-up`. The counts above are from before that.
+
 A clip can have more than one verdict, so the clip counts overlap. Three of the 192 rows are new since the first pass, and all three are intended. [The list](library-coverage-leads.csv) gives each row its verdict and reason. Each lead was rendered at its peak from a view that shows the landmark, plus a wider one. A measurement alone did not count as a fault.
 
 ### Fix batches
