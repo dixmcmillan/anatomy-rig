@@ -1,0 +1,204 @@
+{
+  "id": "reverse-crunch-option-b",
+  "name": "Reverse Crunch (Option B)",
+  "description": "Bring the knees above the hips. Curl the pelvis toward the ribs without swinging the feet.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "motor-control"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with your knees over your hips.",
+    "watch_for": [
+      "Keep the movement small. Let your hips peel up and settle back without swinging your legs."
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Curl",
+      "cue": "Curl your pelvis toward your ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -20.8,
+        "shoulder_flexion_R": -20.8,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -8.5,
+        "lumbar_flexion": -2.5,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Stay curled.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -130,
+        "hip_flexion_L": 100,
+        "hip_flexion_R": 100,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 100,
+        "knee_flexion_R": 100,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -21.3,
+        "shoulder_flexion_R": -21.3,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": 25.0,
+        "thoracic_flexion": 13
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.031,
+        0
+      ]
+    },
+    {
+      "t": 3,
+      "label": "Unroll",
+      "cue": "Lower your hips until your thighs point up.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -130,
+        "hip_flexion_L": 100,
+        "hip_flexion_R": 100,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 100,
+        "knee_flexion_R": 100,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -21.3,
+        "shoulder_flexion_R": -21.3,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -7.7,
+        "lumbar_flexion": 25.0,
+        "thoracic_flexion": 13
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0,
+        0.031,
+        0
+      ]
+    },
+    {
+      "t": 5,
+      "label": "Curl",
+      "cue": "Curl your pelvis toward your ribs.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -20.8,
+        "shoulder_flexion_R": -20.8,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "neck_flexion": -8.5,
+        "lumbar_flexion": -2.5,
+        "thoracic_flexion": 1
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}
