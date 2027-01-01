@@ -68,11 +68,15 @@ test("the wall ball squat keeps the ball between the back and the wall on plante
   assert.ok(top - bottom > 250, `the hips only lower ${top - bottom}`);
 });
 
-test("the dome crunch keeps the pelvis and low back on the dome while the ribs lift", async () => {
+// The seat is on the floor with the top of the pelvis at the base of the dome,
+// so the dome carries the arch of the spine and the pelvis stays beside it.
+test("the dome crunch sits on the floor and keeps the low back on the dome while the ribs lift", async () => {
   let ribs = 0;
   for await (const { t, pick, low, shell } of poses("balance-dome-myotatic-crunch")) {
-    const pelvis = shell(pick(/^pelvis$/)), back = shell(pick(/^spine_lumbar_lower$/));
-    assert.ok(pelvis > -12 && pelvis < 2.5, `pelvis ${pelvis} from the dome at ${t}`);
+    const seat = low(pick(/^(pelvis|thigh_[LR])$/)), pelvis = shell(pick(/^pelvis$/));
+    assert.ok(seat > -1 && seat < 2, `seat ${seat} from the floor at ${t}`);
+    assert.ok(pelvis > 20 && pelvis < 45, `pelvis ${pelvis} from the dome at ${t}`);
+    const back = shell(pick(/^spine_lumbar_lower$/));
     assert.ok(back > -12 && back < 0, `low back ${back} from the dome at ${t}`);
     const upper = shell(pick(/^spine_thoracic_(lower|mid)$/));
     if (t === 0 || t === 5) assert.ok(upper < 0 && upper > -12, `upper back ${upper} from the dome at ${t}`);

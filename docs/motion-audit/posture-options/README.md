@@ -114,6 +114,8 @@ The options:
 
 ### mini-wipers
 
+A later pass [rested the arms down and out from the sides](../floor-prop-review/README.md#mini-wipers) and changed the swing. This section records the earlier pick.
+
 ![Before and after](mini-wipers-before-after.jpg)
 
 The options:

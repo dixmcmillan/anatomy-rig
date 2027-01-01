@@ -52,11 +52,14 @@ for (const { entry, sides, arch } of kneeling) test(entry.id + " rests the shins
 // skin follows the toe bones, so it is picked by place in the rest pose.
 const ball = (rest, i) => rest.getY(i) < 0.012 && rest.getZ(i) > 0.125 && rest.getZ(i) < 0.15;
 
-test("the kneeling forearm plank bears on its knees, toes and the balls of its feet", () =>
+// Tucked toes carry the feet on their pads. The knuckles slope down to the pads,
+// which lifts the ball of the foot clear of the floor.
+test("the kneeling forearm plank bears on its knees and toe pads, not the balls of its feet", () =>
   holds(entries.find(e => e.id === "kneeling-forearm-plank"), ["L", "R"].flatMap(s => [
     ["knee_" + s, RegExp(`^(shin|patella|thigh_twist)_${s}$`), -1, 3],
     ["toes_" + s, RegExp(`^toe_.*_${s}$`), -1, 1],
-    ["ball_" + s, RegExp(`^(midfoot|forefoot|toe_.*)_${s}$`), -1, 3, ball],
+    ["pads_" + s, RegExp(`^toe_[123]_02_${s}$`), -1, 1.5],
+    ["ball_" + s, RegExp(`^(midfoot|forefoot|toe_.*)_${s}$`), 8, 16, ball],
     ["heel_" + s, RegExp(`^hindfoot_${s}$`), 60, 250],
     ["forearm_" + s, RegExp(`^forearm.*_${s}$`), -1, 3],
   ])));

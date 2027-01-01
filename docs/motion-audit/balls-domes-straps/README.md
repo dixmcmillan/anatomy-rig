@@ -44,6 +44,8 @@ U1, U2 and U3 change posture or support. The maintainer was away and asked for t
 
 ### U2. balance-dome-myotatic-crunch
 
+A later pass [moved the seat to the floor](../floor-prop-review/README.md#balance-dome-myotatic-crunch), close to option C. This section records the earlier pick.
+
 ![Before and after](balance-dome-myotatic-crunch-before-after.jpg)
 
 ![Current pose and options A, B and C, lying back and curled](balance-dome-myotatic-crunch-options.jpg)
