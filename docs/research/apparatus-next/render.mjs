@@ -71,6 +71,7 @@ export async function openRenderer(width = 340, height = 340) {
             // `plain` draws a part as viewers that do not know its look do.
             const shown = structuredClone(v.getManifest().motions.find(m => m.id === tile.clip));
             if (tile.plain) for (const part of shown.apparatus ?? []) delete part.look;
+            if (tile.plain) shown.equipment = shown.equipment?.filter(item => item !== "cable");
             v.setMotionProps(shown);
             v.setPropsVisible(true);
             const hide = tile.hide === "all" ? v.getProps().map(p => p.id) : tile.hide ?? [];

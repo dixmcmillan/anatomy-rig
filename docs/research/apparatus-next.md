@@ -15,6 +15,8 @@ This is an options study for [#395](https://github.com/dixmcmillan/anatomy-rig/i
 | [Head support](#head-support) | Today's blocks, or a towel and a pillow | **Towel yes, pillow no** | 13 clips use a block named as a towel |
 | [Roman chair hip pad](#4-roman-chair-hip-pad) | A none, B separate pad, C one longer pad | **A** | The pelvis does not move and the thigh pad already holds the leg |
 
+**Picked since:** the wall unit (C) for the cable, an upright back for the hinged bench, no hip pad, and today's slant board as the heel wedge. The first two are built: see [the wall unit](#the-wall-unit-built) and [the upright back](#the-upright-back-built). The other two need nothing.
+
 Distances are in millimetres from skin to the nearest equipment surface. A negative number means the skin is inside the part. "Skin crossing" counts sampled frames where skin cuts a part.
 
 ## 1. Adjustable bench
@@ -118,6 +120,51 @@ The last distance is to the frame, hinge, strut and backing together. It is the 
 - **Older viewers** keep drawing the welded post. No motion file, schema or manifest field changed.
 - **Rerunning the study.** Column A in `bench-options` and the two incline tiles in `bench-now` now draw the hinged look. Use the `bench-welded` mock for the old one.
 
+### The upright back, built
+
+The same `seat` and `backrest` parts now take a back of up to 85°. Nothing new is authored: the `slope_deg` limit rose from 45 to 85 in the motion schema, `validate.py`, the manifest registry and Studio. The limit stops short of 90 because the part is described by its footprint, which shrinks to nothing when the pad stands straight up.
+
+Reference clip: [`seated-dumbbell-shoulder-press`](../../motions/seated-dumbbell-shoulder-press.json), with the back at 80°. It carries the `prototype` tag, so it opens from its link and stays out of the library until a coach has reviewed the pose.
+
+[![The seated press at the bottom, middle and top, with the bench hidden and shown, from the side, three-quarter, front and behind](apparatus-next/upright-built.jpg)](apparatus-next/upright-built.jpg)
+
+- **Anchored:** the whole bench. The back is set before the set and locked by the strut. Nothing on it moves during a rep.
+- **Moves:** only the figure and the two dumbbells, which follow the hands as before.
+- **The drawing past 45°.** The strut used to stand almost upright under a steep back. Its foot now stays at least 120 mm behind the point where it meets the back, and the base rail runs out to reach it. The 20° and 30° benches are drawn exactly as before. No shipped clip uses 45° or more.
+- **The pose.** The pelvis sits back 11.5° so the lower and upper back meet the pad, and the chest lifts 2.5° at the top. The head stays off the pad and looks ahead, as it does when pressing on a real upright bench.
+
+Distances in mm at every key, frame and half frame (205 samples), with the values at the bottom, the middle and the top of the press:
+
+| | Least to most | Bottom, 0 s | Middle, 0.8 s | Top, 1.6 s |
+| --- | ---: | ---: | ---: | ---: |
+| Hips to the seat pad | 1.0 | 1.0 | 1.0 | 1.0 |
+| Lower back to the back pad | 1.5 | 1.5 | 1.5 | 1.5 |
+| Left upper back to the back pad | 1.7 to 4.5 | 1.7 | 3.3 | 4.5 |
+| Right upper back to the back pad | 1.7 to 4.5 | 1.7 | 3.3 | 4.5 |
+| Head to the back pad | 25.4 to 42.8 | 42.8 | 34.1 | 25.4 |
+| Arms and hands to the bench | 59.3 to 77.5 | 72.6 | 72.7 | 60.1 |
+| Calves to the bench | 120.8 | 120.8 | 120.8 | 120.8 |
+| Left sole to the floor | 0.0 | 0.0 | 0.0 | 0.0 |
+| Right sole to the floor | 0.0 | 0.0 | 0.0 | 0.0 |
+| Weight heads to the head, trunk and upper arms | 140.5 to 195.8 | 140.5 | 181.0 | 193.2 |
+| Gap between the two weights | 89.7 to 430.8 | 398.4 | 416.9 | 89.7 |
+| Wrist off the line above the elbow, left | 0.1 to 2.8 | 0.2 | 0.4 | 0.3 |
+| Wrist off the line above the elbow, right | 0.1 to 2.8 | 0.2 | 0.4 | 0.3 |
+| Left wrist above the shoulder | 162.9 to 470.2 | 162.9 | 316.8 | 470.2 |
+| Skin crossing the bench or a weight head (0 is none) | 0.0 | 0.0 | 0.0 | 0.0 |
+| Balance point outside the feet and bench (0 is inside) | 0.0 | 0.0 | 0.0 | 0.0 |
+
+`node docs/research/apparatus-next/built-contact.mjs` repeats the table and [`seated-dumbbell-press.test.mjs`](../../scripts/audit/seated-dumbbell-press.test.mjs) holds the clip to it. The [hinged bench test](../../viewer/test/barbell_mesh.test.mjs) draws the bench at 5° to 85°, three seat heights and three pad lengths, and checks that both pads still fill the authored parts, that every other piece stays under the pads and above the floor, and that the strut stands on the rail behind the hinge.
+
+The built site playing both reference clips at 1280 by 800 and at 390 by 844:
+
+![Desktop playback of the cable row and the seated press, three frames each](apparatus-next/built-desktop.jpg)
+
+![Phone playback of the cable row and the seated press, three frames each](apparatus-next/built-phone.jpg)
+
+- **Older viewers reject the whole library.** The published 0.9.0 package refuses the new manifest with `slope_deg: must be within [5, 45]`, and accepts all 643 other clips once this one is taken out. 0.3.0, 0.7.0 and 0.8.0 refuse the press on its own with the same message. They already refuse today's library for accessories added after them. **A viewer release has to reach every host before assets that hold this clip are published.**
+- **Left for later.** The seat stays level (option C was not picked). Only 80° has a fitted clip, so the angles between 45° and 75° are drawn and tested but not posed. There is no footrest and no head contact. A coach has not reviewed the arm path.
+
 ## 2. Cable and pulley
 
 **Reference movement: [`half-kneeling-anti-rotation-row`](../../motions/half-kneeling-anti-rotation-row.json), as a new cable clip.** The band version stays. This replaces the earlier suggestion of `split-stance-lateral-band-row`, because its hand hardly moves relative to the anchor:
@@ -175,6 +222,47 @@ Each cell reads start / elbow back / end of the hold.
 
 The current registry accepts a manifest marked this way. **Confirm it in the published packages before relying on it.** A separate `cable` type would be cleaner to author, but older viewers would reject the whole manifest.
 
+### The wall unit, built
+
+Option C was picked. The viewer draws it from parts every published viewer already knows, as the Roman chair and the rack are drawn:
+
+- a `wall`,
+- a `pole` standing 0.15 to 0.3 m in front of it, whose top is the pulley,
+- a `resistance_band` held in one hand,
+- and the word `cable` in `equipment`.
+
+Reference clip: [`half-kneeling-anti-rotation-cable-row`](../../motions/half-kneeling-anti-rotation-cable-row.json), a copy of the band row with a closed grip. The band clip is unchanged. The new clip carries the `prototype` tag until a coach has reviewed it.
+
+[![The cable row at the start, middle and hold, with the unit hidden and shown, from the side, from behind and close on the handle, then the same clip as older viewers draw it](apparatus-next/cable-built.jpg)](apparatus-next/cable-built.jpg)
+
+- **Anchored:** the wall, the rail bolted to it, and the carriage pinned at the height of the pole's top. None of them moves during a rep.
+- **Moves:** the grip sits in the closed hand where a dumbbell handle would. Two straps run from its ends to a ring 160 mm toward the pulley, and the line runs straight from the ring to the slot between the pulley wheels. The pulley housing turns on its swivel to face the hand.
+- **Through the rep:** everything is placed from the hand at the current frame, so scrubbing and playing backwards stay correct. The line grows from 463 to 718 mm as the elbow comes back. That 255 mm is the travel the study measured (254 mm) with the hand now closed on a handle.
+- **One control.** "Cable unit" hides the rail, pulley, line and handle together. The wall keeps its own control.
+- **In Studio,** moving the pole off the wall, dropping a part or removing `cable` from the equipment list shows the plain pole and band again.
+
+Distances in mm at every key, frame and half frame (289 samples), with the values at the start and in the hold:
+
+| | Least to most | Start, 0 s | Hold, 2 s |
+| --- | ---: | ---: | ---: |
+| Line from the pulley to the handle ring | 463.0 to 718.4 | 463.0 | 718.4 |
+| Line end to the pulley exit | 0.0 | 0.0 | 0.0 |
+| Line end to the handle ring | 0.0 | 0.0 | 0.0 |
+| Pulley housing off the line's direction (degrees) | 0.0 | 0.0 | 0.0 |
+| Rail, carriage, swivel and wall moved | 0.0 | 0.0 | 0.0 |
+| Holding hand to the grip | 2.2 | 2.2 | 2.2 |
+| Holding hand to the straps | 3.1 to 5.7 | 5.2 | 5.7 |
+| Rest of the body to the grip | 56.5 to 58.2 | 56.5 | 58.2 |
+| Rest of the body to the straps | 71.0 to 72.9 | 71.0 | 72.9 |
+| Holding hand to the line | 111.0 to 114.0 | 114.0 | 111.6 |
+| Rest of the body to the line | 225.7 to 232.5 | 231.5 | 225.7 |
+| Whole body to the rail and pulley | 553.8 to 798.6 | 553.8 | 798.6 |
+
+The band grip left room for a 5 mm bar, so the clip uses the dumbbell finger angles, with 3° of ulnar deviation on the reach and 10° of radial deviation in the hold to keep the straps out of the fist. `node docs/research/apparatus-next/built-contact.mjs` repeats the table, and [`cable-unit.test.mjs`](../../scripts/audit/cable-unit.test.mjs) holds the clip to it. The [viewer test](../../viewer/test/cable.test.mjs) moves a bare hand and checks the fallback. Playback at both screen sizes is shown [above](#the-upright-back-built).
+
+- **Older viewers** draw the wall, a pole and a band tied to its top, as in the last row of the sheet. The published 0.3.0, 0.7.0, 0.8.0 and 0.9.0 packages all accept the clip's manifest entry, and 0.9.0 accepts the whole library with it. Hosts need a viewer release only to see the unit, not to keep working.
+- **Left for later.** There is no weight stack, so nothing but the line shows how far the load travels. That was the cost of option C. The line is straight, with no sag and no wrap around the body. Only a single handle in one hand is drawn: no rope, bar, ankle strap or two-handed handle. The unit needs a `wall`, so the free-standing column and station (A and B) are not built. Nothing pins the hand to the line, so the hand path is authored, as it is for a band.
+
 ## 3. Wedges and bolsters
 
 ### Every stand-in
@@ -228,6 +316,8 @@ The feet do not move, so each gap is the same at the start, middle and end.
 
 **Recommendation: keep the board.** A can already be made from two `slant_board` parts if a clip ever needs separate feet. B leaves the front of the foot in the air, so it needs a new pose with the toes on the floor. Save it for a heel-raised goblet squat, if that clip is wanted.
 
+**Picked: the board stays.** Nothing was built.
+
 ### Head support
 
 ![Two rows, face down and lying on the side: no support, today's blocks, and a folded towel or pillow](apparatus-next/head-support-options.jpg)
@@ -260,7 +350,9 @@ Each cell reads setup / hold / end of the rep.
 
 **Recommendation: A, no hip pad.** The top of the thigh pad ends about 90 mm below the hip joint. The bend happens above that, in the waist, while the pelvis and legs stay still. A hip pad would support something that does not move, and B fills the space the waist bends toward.
 
-If the chair should look more like a full gym bench, choose C. It adds 35 mm of contact and keeps one clean shape. Revisit the question if a back extension is added, since that movement folds at the hip and the pad position would matter.
+**Picked: A.** Nothing was built.
+
+If the chair is later wanted to look more like a full gym bench, choose C. It adds 35 mm of contact and keeps one clean shape. Revisit the question if a back extension is added, since that movement folds at the hip and the pad position would matter.
 
 ## Build order
 
@@ -269,8 +361,8 @@ If the chair should look more like a full gym bench, choose C. It adds 35 mm of 
 | 1 | Round bolster in `short-arc-knee-extension` | Small | Nothing. New assets only, and older viewers draw a roller |
 | 2 | Incline dumbbell press at 30° with the existing parts | Small | Nothing. New assets only |
 | 3 | Hinged look for the bench, and the towel look | Small | A drawing change. No schema change, so assets and package can ship in either order |
-| 4 | Cable column with the half-kneeling row | Large | New drawing and stack motion. Ship the package first so hosts show a cable, not a band |
-| 5 | Upright back for a shoulder press | Medium | A higher slope limit. The package **must** reach hosts before the assets |
+| 4, built | Wall cable unit with the half-kneeling row (C was picked over the column) | Medium | New drawing. Ship the package first so hosts show a cable, not a band |
+| 5, built | Upright back for a shoulder press | Medium | A higher slope limit. The package **must** reach hosts before the assets |
 | Not planned | Hip pad, heel-only wedge, pillow | None | None |
 
 The chest-supported row, incline curl and incline raises can follow step 2 one at a time. Each is a small motion-only change, but needs its own fit to the pad.
@@ -282,7 +374,7 @@ The chest-supported row, incline curl and incline raises can follow step 2 one a
 - Gaps use skin points, so the true gap to a skin face can be slightly smaller. Padding does not compress, and no forces are modelled.
 - The list of bench clips checks the skin at every key and each quarter of the clip, and counts contact within 10 mm.
 - The mocks were not run in Studio, on a phone, at playback speed or on other figure builds. The pilot for each pick still needs that.
-- Older packages were not loaded for this study. What they accept comes from the [earlier test](apparatus-options.md#what-older-viewers-do) of 0.3.0, 0.7.0 and 0.8.0. The `cable` marker and the unmoving roller were checked only against the current registry.
+- Older packages were not loaded for the study itself. What they accept comes from the [earlier test](apparatus-options.md#what-older-viewers-do) of 0.3.0, 0.7.0 and 0.8.0. The unmoving roller was checked only against the current registry. The `cable` marker and the 80° back were since loaded into 0.3.0, 0.7.0, 0.8.0 and 0.9.0, as their built sections say.
 
 ## Repeat the study
 
@@ -296,6 +388,14 @@ blender --background --python-exit-code 1 --python scripts/compile_motion.py -- 
 node docs/research/apparatus-next/measure.mjs      # writes measurements.json
 node docs/research/apparatus-next/bench-clips.mjs  # writes bench-clips.csv
 node docs/research/apparatus-next/sheets.mjs       # or name one, such as bench-options
+```
+
+The two built sections need no drafts. After `make viewer-build` as well:
+
+```sh
+node docs/research/apparatus-next/built-contact.mjs                   # writes built-contact.json
+node docs/research/apparatus-next/sheets.mjs cable-built upright-built
+node docs/research/apparatus-next/playback.mjs                        # writes built-desktop.jpg and built-phone.jpg
 ```
 
 [measurements.json](apparatus-next/measurements.json) also holds the smallest and largest value over each rep.

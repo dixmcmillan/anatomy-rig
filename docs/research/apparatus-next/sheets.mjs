@@ -103,6 +103,17 @@ const sheets = {
   "hip-pad-options": { columns: ["Equipment off", "A  No hip pad (today)", "B  Separate hip pad", "C  One longer pad"],
     rows: [...chairRows([0, 0.95, 2.7, 0.05, 0.72, 0]), ...chairRows([-1.7, 1.15, 1.9, 0.05, 0.68, 0])] },
 };
+// Built equipment: each pose with the equipment off, then on, from the same camera.
+const built = (clip, times, views, last = []) => ({ size: [300, 300], left: 100,
+  columns: times.flatMap(([t, name]) => [name + ", off", name + ", " + t + " s"]),
+  rows: [...views.map(([name, detail, view]) => ({ name, detail, tiles: times.flatMap(([t]) => [{ hide: "all" }, {}].map(tile => ({ clip, t, view, ...tile }))) })), ...last] });
+const cableTimes = [[0, "Start"], [1, "Middle"], [2, "Hold"]];
+const cableViews = [["Side", "", [-4.1, 1.25, 0.6, -0.3, 0.8, 0.6]], ["Behind", "", [2.3, 1.6, -2.3, -0.3, 0.8, 0.6]], ["Handle", "and pulley", [-1.95, 1.2, -0.2, -0.4, 0.82, 0.68]]];
+sheets["cable-built"] = built("half-kneeling-anti-rotation-cable-row", cableTimes, cableViews, [{ heading: "The same clip in viewers up to 0.9.0: a wall, a pole and a band",
+  tiles: cableTimes.flatMap(([t]) => cableViews.slice(0, 2).map(([, , view]) => ({ clip: "half-kneeling-anti-rotation-cable-row", t, view, plain: true }))) }]);
+sheets["upright-built"] = built("seated-dumbbell-shoulder-press", [[0, "Bottom"], [0.8, "Middle"], [1.6, "Top"]],
+  [["Side", "", "side_right"], ["Three", "quarter", "three_quarter"], ["Front", "", "front"], ["Behind", "", [1.9, 1.5, -2.6, 0, 0.8, -0.1]]]);
+
 // Stand-ins: one tile per clip, grouped, six to a row.
 const grouped = [];
 for (const [say, clips] of Object.entries(standIns)) {
