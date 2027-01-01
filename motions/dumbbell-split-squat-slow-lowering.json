@@ -1,58 +1,48 @@
 {
   "id": "dumbbell-split-squat-slow-lowering",
   "name": "Dumbbell Split Squat Slow Lowering",
-  "description": "Step the right foot forward with weights at the sides. Lower slowly with the front heel planted and back heel raised.",
+  "description": "Step the right foot forward and shift your weight over it, with the weights at your sides. Sit your hips back and lower slowly with the front heel planted and the back heel raised.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
   "ground_contact": "both_feet",
   "category": "strength",
-  "equipment": [
-    "bodyweight",
-    "dumbbell"
-  ],
-  "focus": [
-    "knee",
-    "hip"
-  ],
+  "equipment": ["bodyweight", "dumbbell"],
+  "focus": ["knee", "hip"],
   "difficulty": "intermediate",
-  "tags": [
-    "patellar",
-    "eccentric",
-    "dumbbell-grip"
-  ],
+  "tags": ["patellar", "eccentric", "dumbbell-grip"],
   "prop": "none",
-  "recommended_views": [
-    "side_right",
-    "three_quarter",
-    "front"
-  ],
+  "recommended_views": ["side_right", "three_quarter", "front"],
   "muscles": {
-    "primary": [
-      "quadriceps_R",
-      "gluteus_maximus_R"
-    ],
-    "secondary": [
-      "calves_L",
-      "gluteus_medius_R"
-    ]
+    "primary": ["quadriceps_R", "gluteus_maximus_R"],
+    "secondary": ["hamstrings_R", "calves_L", "gluteus_medius_R"]
   },
   "teaching": {
     "status": "draft",
-    "setup": "Step your right foot forward. Hold the weights at your sides.",
-    "watch_for": [
-      "Your front heel stays down and your back heel stays lifted."
-    ]
+    "setup": "Step your right foot forward and shift your weight over it. Keep your back heel lifted and hold the weights at your sides.",
+    "watch_for": ["Your hips travel back as you lower, and your chest tips forward with them.", "Your front heel stays down and your back heel stays lifted."]
   },
   "keyframes": [
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Lower slowly with the front heel planted and back heel raised.",
+      "cue": "Sit your hips back and lower slowly over your front foot.",
       "easing": "smooth",
       "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "neck_flexion": 0,
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
+        "hip_flexion_R": 34.3,
+        "knee_flexion_R": 34.3,
+        "ankle_dorsiflexion_R": 9,
+        "hip_flexion_L": -22.8,
+        "knee_flexion_L": 11.2,
+        "ankle_dorsiflexion_L": 35,
+        "foot_roll_L": 45,
+        "midfoot_arch_flexion_L": -4.8,
+        "shoulder_flexion_L": 9,
+        "shoulder_flexion_R": 9,
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": 10,
         "elbow_flexion_L": 4,
@@ -74,34 +64,129 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30,
-        "hip_flexion_R": 19,
-        "knee_flexion_R": 10,
-        "ankle_dorsiflexion_R": -9,
-        "hip_flexion_L": -18,
-        "knee_flexion_L": 8,
-        "ankle_dorsiflexion_L": 12,
-        "foot_roll_L": 14
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
-        "primary": [
-          "quadriceps_R",
-          "gluteus_maximus_R"
-        ],
-        "secondary": [
-          "calves_L",
-          "gluteus_medius_R"
-        ]
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "calves_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Lower",
+      "cue": "Sit your hips back and lower slowly over your front foot.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 16.5,
+        "neck_flexion": -3.4,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_R": 62.8,
+        "knee_flexion_R": 63.1,
+        "ankle_dorsiflexion_R": 16.8,
+        "hip_flexion_L": 7,
+        "knee_flexion_L": 53.2,
+        "ankle_dorsiflexion_L": 35,
+        "foot_roll_L": 48,
+        "midfoot_arch_flexion_L": -5.7,
+        "shoulder_flexion_L": 16.5,
+        "shoulder_flexion_R": 16.5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 66,
+        "index_mcp_flexion_L": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "ring_mcp_flexion_L": 50,
+        "pinky_mcp_flexion_L": 36,
+        "palm_pinky_cup_L": 0,
+        "pinky_convergence_L": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_opposition_L": 30,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "calves_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2.7,
+      "label": "Lower",
+      "cue": "Sit your hips back and lower slowly over your front foot.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 23.5,
+        "neck_flexion": -6.5,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_R": 84.7,
+        "knee_flexion_R": 80.8,
+        "ankle_dorsiflexion_R": 19.6,
+        "hip_flexion_L": 25.2,
+        "knee_flexion_L": 80.4,
+        "ankle_dorsiflexion_L": 35,
+        "foot_roll_L": 51,
+        "midfoot_arch_flexion_L": -6.6,
+        "shoulder_flexion_L": 23.5,
+        "shoulder_flexion_R": 23.5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 66,
+        "index_mcp_flexion_L": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "ring_mcp_flexion_L": 50,
+        "pinky_mcp_flexion_L": 36,
+        "palm_pinky_cup_L": 0,
+        "pinky_convergence_L": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_opposition_L": 30,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "calves_L", "gluteus_medius_R"]
       }
     },
     {
       "t": 4,
       "label": "Rise",
       "cue": "Push through your front foot to stand.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
+        "pelvis_anterior_tilt": 27,
+        "neck_flexion": -8.1,
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
+        "hip_flexion_R": 94.8,
+        "knee_flexion_R": 88.7,
+        "ankle_dorsiflexion_R": 20.9,
+        "hip_flexion_L": 31.4,
+        "knee_flexion_L": 90.1,
+        "ankle_dorsiflexion_L": 35,
+        "foot_roll_L": 52,
+        "midfoot_arch_flexion_L": -6.9,
+        "shoulder_flexion_L": 27,
+        "shoulder_flexion_R": 27,
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": 10,
         "elbow_flexion_L": 4,
@@ -123,35 +208,129 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30,
-        "pelvis_anterior_tilt": 8,
-        "hip_flexion_R": 76,
-        "knee_flexion_R": 86,
-        "ankle_dorsiflexion_R": 18,
-        "hip_flexion_L": -9,
-        "knee_flexion_L": 78,
-        "ankle_dorsiflexion_L": 30,
-        "foot_roll_L": 36
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
-        "primary": [
-          "quadriceps_R",
-          "gluteus_maximus_R"
-        ],
-        "secondary": [
-          "calves_L",
-          "gluteus_medius_R"
-        ]
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "calves_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Rise",
+      "cue": "Push through your front foot to stand.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": 20,
+        "neck_flexion": -5,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_R": 72.6,
+        "knee_flexion_R": 72.2,
+        "ankle_dorsiflexion_R": 19.5,
+        "hip_flexion_L": 15.1,
+        "knee_flexion_L": 65.4,
+        "ankle_dorsiflexion_L": 35,
+        "foot_roll_L": 50,
+        "midfoot_arch_flexion_L": -6.3,
+        "shoulder_flexion_L": 20,
+        "shoulder_flexion_R": 20,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 66,
+        "index_mcp_flexion_L": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "ring_mcp_flexion_L": 50,
+        "pinky_mcp_flexion_L": 36,
+        "palm_pinky_cup_L": 0,
+        "pinky_convergence_L": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_opposition_L": 30,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "calves_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Rise",
+      "cue": "Push through your front foot to stand.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": 12.5,
+        "neck_flexion": -1.6,
+        "hip_abduction_L": 5,
+        "hip_abduction_R": 5,
+        "hip_flexion_R": 47.5,
+        "knee_flexion_R": 49.3,
+        "ankle_dorsiflexion_R": 14.4,
+        "hip_flexion_L": -14.1,
+        "knee_flexion_L": 17.9,
+        "ankle_dorsiflexion_L": 35,
+        "foot_roll_L": 47,
+        "midfoot_arch_flexion_L": -5.4,
+        "shoulder_flexion_L": 12.5,
+        "shoulder_flexion_R": 12.5,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "hand_grip_L": 66,
+        "index_mcp_flexion_L": 32.5,
+        "middle_mcp_flexion_L": 55,
+        "ring_mcp_flexion_L": 50,
+        "pinky_mcp_flexion_L": 36,
+        "palm_pinky_cup_L": 0,
+        "pinky_convergence_L": 14,
+        "thumb_cmc_abduction_L": 5,
+        "thumb_cmc_opposition_L": 30,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "calves_L", "gluteus_medius_R"]
       }
     },
     {
       "t": 6,
       "label": "Lower",
-      "cue": "Lower slowly with the front heel planted and back heel raised.",
-      "easing": "smooth",
+      "cue": "Sit your hips back and lower slowly over your front foot.",
+      "easing": "ease_out",
       "dofs": {
+        "pelvis_anterior_tilt": 9,
+        "neck_flexion": 0,
         "hip_abduction_L": 5,
         "hip_abduction_R": 5,
+        "hip_flexion_R": 34.3,
+        "knee_flexion_R": 34.3,
+        "ankle_dorsiflexion_R": 9,
+        "hip_flexion_L": -22.8,
+        "knee_flexion_L": 11.2,
+        "ankle_dorsiflexion_L": 35,
+        "foot_roll_L": 45,
+        "midfoot_arch_flexion_L": -4.8,
+        "shoulder_flexion_L": 9,
+        "shoulder_flexion_R": 9,
         "shoulder_abduction_L": 10,
         "shoulder_abduction_R": 10,
         "elbow_flexion_L": 4,
@@ -173,24 +352,11 @@
         "palm_pinky_cup_R": 0,
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
-        "thumb_cmc_opposition_R": 30,
-        "hip_flexion_R": 19,
-        "knee_flexion_R": 10,
-        "ankle_dorsiflexion_R": -9,
-        "hip_flexion_L": -18,
-        "knee_flexion_L": 8,
-        "ankle_dorsiflexion_L": 12,
-        "foot_roll_L": 14
+        "thumb_cmc_opposition_R": 30
       },
       "active_muscles": {
-        "primary": [
-          "quadriceps_R",
-          "gluteus_maximus_R"
-        ],
-        "secondary": [
-          "calves_L",
-          "gluteus_medius_R"
-        ]
+        "primary": ["quadriceps_R", "gluteus_maximus_R"],
+        "secondary": ["hamstrings_R", "calves_L", "gluteus_medius_R"]
       }
     }
   ],

@@ -20,7 +20,7 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Barbell Front Squat | Yes | Yes | Yes | Yes | Yes | Bar on the shoulders, thighs and trunk at the bottom |
 | Barbell Back Squat, Bench Sit to Stand | No | No | Yes | Yes | Yes | Upper back under the bar, thighs on the bench. Fuller figure and Female frame enter the support or, under the bar, leave it |
 | Split Squat, Reverse Lunge, Forward Step Up, Lateral Step Up | Yes | Yes | Yes | Yes | Yes | Thighs and hips on each side as one leg takes the load |
-| Barbell Romanian Deadlift, Dumbbell Stiff-Leg Deadlift, Farmer’s Walk | Yes | Yes | Yes | Yes | Yes | Hips and thighs beside the bar or dumbbells |
+| Barbell Romanian Deadlift, Dumbbell Deadlift, Farmer’s Walk | Yes | Yes | Yes | Yes | Yes | Hips and thighs beside the bar or dumbbells |
 | Kickstand Hip Hinges | Yes | Yes | Yes | No | Yes | Both hands on the hips through the hinge |
 | Side-Lying Hip Internal Rotation, Side-Lying Sciatic Knee Glide | Yes | Yes | Yes | Yes | Yes | Top hand on the hip as the leg moves |
 | Side Lying Clamshell, Side-Lying Lateral Leg Raise, Side-Lying Bent-Knee Hip Abduction | Yes | Yes | Yes | No | Yes | Top hand on the hip as the leg moves. Fuller waist lets the resting hand or forearm sink in |
@@ -110,9 +110,9 @@ Depth of the resting hand, with the hand left where Original has it and then car
 
 | Movement | Build | Original, mm | Build, hand left in place, mm | Build, hand carried, mm | Wrist moves, mm |
 | --- | --- | --- | --- | --- | --- |
-| `kickstand-hip-hinge` | Fuller figure | 6.6 | not remeasured | 4.9 | 11.1 |
-| `kickstand-hip-hinge` | Female frame | 7.6 | not remeasured | 4.6 | 19.0 |
-| `kickstand-hip-hinge` | Softer torso | 7.2 | not remeasured | 4.7 | 16.3 |
+| `kickstand-hip-hinge` | Fuller figure | 6.1 | not remeasured | 5.4 | 9.8 |
+| `kickstand-hip-hinge` | Female frame | 7.2 | not remeasured | 5.8 | 24.0 |
+| `kickstand-hip-hinge` | Softer torso | 5.4 | not remeasured | 5.1 | 16.4 |
 | `side-lying-clamshell` | Fuller figure | 3.2 | 14.5 | 4.9 | 8.3 |
 | `side-lying-clamshell` | Female frame | 5.4 | 14.5 | 2.9 | 23.2 |
 | `side-lying-clamshell` | Softer torso | 3.5 | 20.8 | 8.0 | 22.1 |
@@ -151,7 +151,7 @@ Depth of the resting hand, with the hand left where Original has it and then car
 | `bench-sit-to-stand` | Fuller figure, Female frame | Fails: thighs enter the bench by 6.5 and 17.1 mm |
 | `seated-shin-grab-stretch` | Fuller waist, Fuller legs | Fails: the hand goes 14.4 and 5.5 mm deeper into the body |
 | `side-lying-hip-ir-isometric` | Fuller legs | Fails: the lower thigh enters the yoga block by 5.1 mm |
-| `kickstand-hip-hinge`, `side-lying-lateral-leg-raise`, `side-lying-bent-knee-abduction`, `wall-reach-hip-hinge` | Fuller waist | Fails: a hand goes 7.3, 11.7, 17.6 and 9.4 mm deeper into the body |
+| `kickstand-hip-hinge`, `side-lying-lateral-leg-raise`, `side-lying-bent-knee-abduction`, `wall-reach-hip-hinge` | Fuller waist | Fails: a hand goes 8.6, 11.7, 17.6 and 9.4 mm deeper into the body |
 | `side-lying-clamshell` | Fuller waist | Passes, turned down by eye: the left forearm sinks up to 4.8 mm into the waist |
 | `side-lying-adduction-extension`, `side-lying-hip-ir-isometric` | Fuller waist | Passes, turned down by eye: the base of the left thumb sinks up to 4.5 and 4.2 mm into the waist |
 

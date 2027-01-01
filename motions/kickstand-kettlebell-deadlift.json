@@ -1,9 +1,9 @@
 {
   "id": "kickstand-kettlebell-deadlift",
   "name": "Kickstand Kettlebell Deadlift (Hip-Drive Focus)",
-  "description": "Lower the kettlebell with a left-leg hinge. Stand through the left hip, then ease back into the starting stance.",
+  "description": "Set the back toes level with the front heel and hold the kettlebell on the standing-leg side. Push the hips back until the arm and front shin are close to vertical, then drive through the left hip to stand tall.",
   "fps": 30,
-  "duration_s": 4.4,
+  "duration_s": 6.133,
   "loop": true,
   "ground_contact": "both_feet",
   "accessories": [
@@ -24,37 +24,49 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Hold the kettlebell in your left hand. Set your left foot flat in front with the right heel raised behind you. Use the right toes for balance.",
-    "watch_for": [
-      "Your left arm stays long. Squeeze your left glute as you stand, then soften your knees for the next hinge."
-    ],
+    "setup": "Hold the kettlebell in your left hand and rest your right hand on your hip. Set your left foot flat in front, with your right toes level with your left heel and the right heel raised. Use the right toes for balance.",
+    "watch_for": ["Your hips travel back as the bell lowers, and your left shin stays close to upright.", "Your left arm stays long. Squeeze your left glute as you stand."],
     "other_side": "Switch feet and hold the bell in your right hand."
   },
   "keyframes": [
     {
-      "t": 0.0,
+      "t": 0,
       "label": "Hinge",
-      "cue": "Hinge over your left leg.",
-      "easing": "smooth",
+      "cue": "Push your hips back over your left leg.",
+      "easing": "ease_in",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0046, 0.0171, 0.0486]
+        }
+      ],
       "dofs": {
-        "pelvis_anterior_tilt": 2,
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": 0,
         "hip_flexion_L": 6,
-        "hip_abduction_L": 6,
-        "knee_flexion_L": 8,
-        "ankle_dorsiflexion_L": 4,
-        "hip_flexion_R": -12,
-        "hip_abduction_R": 6,
-        "knee_flexion_R": 26,
-        "ankle_dorsiflexion_R": 20,
-        "foot_roll_R": 48,
-        "midfoot_arch_flexion_R": -5.7,
-        "shoulder_flexion_L": 2,
-        "shoulder_abduction_L": 8,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": -8,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 28,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 1,
+        "shoulder_abduction_L": 6,
         "elbow_flexion_L": 6,
         "hand_grip_L": 84,
-        "shoulder_abduction_R": 10,
-        "elbow_flexion_R": 8,
-        "hand_fist_R": 60
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -50.7,
+        "wrist_flexion_R": -60.2,
+        "wrist_radial_deviation_R": -13.2,
+        "hand_grip_R": -10
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],
@@ -62,69 +74,175 @@
       }
     },
     {
-      "t": 1.6,
-      "label": "Stand",
-      "cue": "Stand through your left leg.",
-      "easing": "smooth",
-      "dofs": {
-        "pelvis_anterior_tilt": 65,
-        "lumbar_flexion": 2,
-        "thoracic_flexion": 2,
-        "neck_flexion": -22,
-        "hip_flexion_L": 86,
-        "hip_abduction_L": 6,
-        "knee_flexion_L": 24,
-        "ankle_dorsiflexion_L": 3,
-        "hip_flexion_R": 55,
-        "hip_abduction_R": 6,
-        "knee_flexion_R": 42,
-        "ankle_dorsiflexion_R": 28,
-        "foot_roll_R": 48,
-        "midfoot_arch_flexion_R": -5.7,
-        "clavicle_protraction_L": 8,
-        "scapula_protraction_L": 10,
-        "shoulder_flexion_L": 45,
-        "shoulder_abduction_L": 4,
-        "elbow_flexion_L": 6,
-        "hand_grip_L": 84,
-        "shoulder_flexion_R": 47,
-        "shoulder_abduction_R": 8,
-        "elbow_flexion_R": 12,
-        "hand_fist_R": 60
-      },
-      "active_muscles": {
-        "primary": ["gluteus_maximus_L", "hamstrings_L"],
-        "secondary": ["quadriceps_L", "erector_spinae", "abdominals"]
-      }
-    },
-    {
-      "t": 2.4,
-      "label": "Stand",
-      "cue": "Stand through your left leg.",
+      "t": 0.867,
+      "label": "Hinge",
+      "cue": "Push your hips back over your left leg.",
       "easing": "ease_in",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0053, 0.0245, 0.0507]
+        }
+      ],
       "dofs": {
-        "pelvis_anterior_tilt": 26,
-        "lumbar_flexion": 0,
-        "thoracic_flexion": 2,
-        "neck_flexion": -10,
-        "hip_flexion_L": 37,
-        "hip_abduction_L": 6,
-        "knee_flexion_L": 14,
-        "ankle_dorsiflexion_L": 5,
-        "hip_flexion_R": 14,
-        "hip_abduction_R": 6,
-        "knee_flexion_R": 32,
-        "ankle_dorsiflexion_R": 24,
-        "foot_roll_R": 48,
-        "midfoot_arch_flexion_R": -5.7,
-        "shoulder_flexion_L": 19,
+        "pelvis_anterior_tilt": 16,
+        "neck_flexion": -5,
+        "hip_flexion_L": 32,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 16,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": 26,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 58.5,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 17,
         "shoulder_abduction_L": 6,
         "elbow_flexion_L": 6,
         "hand_grip_L": 84,
-        "shoulder_flexion_R": 18,
-        "shoulder_abduction_R": 8,
-        "elbow_flexion_R": 10,
-        "hand_fist_R": 60
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -52.8,
+        "wrist_flexion_R": -59.1,
+        "wrist_radial_deviation_R": -11.2,
+        "hand_grip_R": -9.5
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "forearm_flexors_L", "abdominals"]
+      }
+    },
+    {
+      "t": 1.7,
+      "label": "Hinge",
+      "cue": "Push your hips back over your left leg.",
+      "easing": "linear",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0065, 0.0365, 0.0541]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 40,
+        "neck_flexion": -14,
+        "hip_flexion_L": 68,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 28,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": 54,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 52.5,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 41,
+        "shoulder_abduction_L": 5,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -56.1,
+        "wrist_flexion_R": -57.3,
+        "wrist_radial_deviation_R": -8,
+        "hand_grip_R": -8.6
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "forearm_flexors_L", "abdominals"]
+      }
+    },
+    {
+      "t": 2.667,
+      "label": "Pause",
+      "cue": "Arm long.",
+      "easing": "ease_out",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0075, 0.0454, 0.0567]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 58,
+        "neck_flexion": -21,
+        "hip_flexion_L": 93,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 35,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": 74,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 49.5,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 59,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -58.6,
+        "wrist_flexion_R": -56,
+        "wrist_radial_deviation_R": -5.6,
+        "hand_grip_R": -8
+      },
+      "active_muscles": {
+        "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "forearm_flexors_L", "abdominals"]
+      }
+    },
+    {
+      "t": 3.367,
+      "label": "Stand",
+      "cue": "Drive through your left leg to stand.",
+      "easing": "ease_in",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0075, 0.0454, 0.0567]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 58,
+        "neck_flexion": -21,
+        "hip_flexion_L": 93,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 35,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": 74,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 49.5,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 59,
+        "shoulder_abduction_L": 4,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -58.6,
+        "wrist_flexion_R": -56,
+        "wrist_radial_deviation_R": -5.6,
+        "hand_grip_R": -8
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "hamstrings_L"],
@@ -132,29 +250,131 @@
       }
     },
     {
-      "t": 3.2,
-      "label": "Reset",
-      "cue": "Soften your knees again.",
-      "easing": "ease_out",
+      "t": 3.967,
+      "label": "Stand",
+      "cue": "Drive through your left leg to stand.",
+      "easing": "ease_in",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0064, 0.0355, 0.0539]
+        }
+      ],
       "dofs": {
-        "pelvis_anterior_tilt": -4,
-        "hip_flexion_L": 0,
-        "hip_abduction_L": 6,
-        "knee_flexion_L": 4,
-        "ankle_dorsiflexion_L": 4,
-        "hip_flexion_R": -21,
-        "hip_abduction_R": 6,
-        "knee_flexion_R": 24,
+        "pelvis_anterior_tilt": 38,
+        "neck_flexion": -14,
+        "hip_flexion_L": 63,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 25,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": 56,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 65.5,
         "ankle_dorsiflexion_R": 18,
-        "foot_roll_R": 48,
-        "midfoot_arch_flexion_R": -5.7,
-        "shoulder_flexion_L": 0,
-        "shoulder_abduction_L": 8,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 39,
+        "shoulder_abduction_L": 5,
         "elbow_flexion_L": 6,
         "hand_grip_L": 84,
-        "shoulder_abduction_R": 10,
-        "elbow_flexion_R": 8,
-        "hand_fist_R": 60
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -55.8,
+        "wrist_flexion_R": -57.5,
+        "wrist_radial_deviation_R": -8.3,
+        "hand_grip_R": -8.7
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "hamstrings_L"],
+        "secondary": ["quadriceps_L", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Stand",
+      "cue": "Drive through your left leg to stand.",
+      "easing": "linear",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0052, 0.0235, 0.0505]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 14,
+        "neck_flexion": -5,
+        "hip_flexion_L": 25,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 11,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": 14,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 41,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 15,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -52.5,
+        "wrist_flexion_R": -59.2,
+        "wrist_radial_deviation_R": -11.5,
+        "hand_grip_R": -9.5
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "hamstrings_L"],
+        "secondary": ["quadriceps_L", "erector_spinae", "abdominals"]
+      }
+    },
+    {
+      "t": 5.333,
+      "label": "Pause",
+      "cue": "Stand tall.",
+      "easing": "ease_out",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0046, 0.0171, 0.0486]
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": 0,
+        "hip_flexion_L": 6,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": -8,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 28,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 1,
+        "shoulder_abduction_L": 6,
+        "elbow_flexion_L": 6,
+        "hand_grip_L": 84,
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -50.7,
+        "wrist_flexion_R": -60.2,
+        "wrist_radial_deviation_R": -13.2,
+        "hand_grip_R": -10
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "abdominals"],
@@ -162,29 +382,43 @@
       }
     },
     {
-      "t": 4.4,
+      "t": 6.133,
       "label": "Hinge",
-      "cue": "Hinge over your left leg.",
+      "cue": "Push your hips back over your left leg.",
       "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "hip_R",
+          "mode": "touch",
+          "offset_m": [0.0046, 0.0171, 0.0486]
+        }
+      ],
       "dofs": {
-        "pelvis_anterior_tilt": 2,
+        "pelvis_anterior_tilt": 1,
+        "neck_flexion": 0,
         "hip_flexion_L": 6,
-        "hip_abduction_L": 6,
-        "knee_flexion_L": 8,
-        "ankle_dorsiflexion_L": 4,
-        "hip_flexion_R": -12,
-        "hip_abduction_R": 6,
-        "knee_flexion_R": 26,
-        "ankle_dorsiflexion_R": 20,
-        "foot_roll_R": 48,
-        "midfoot_arch_flexion_R": -5.7,
-        "shoulder_flexion_L": 2,
-        "shoulder_abduction_L": 8,
+        "hip_abduction_L": 4,
+        "knee_flexion_L": 5,
+        "ankle_dorsiflexion_L": 0,
+        "hip_flexion_R": -8,
+        "hip_abduction_R": 5,
+        "knee_flexion_R": 28,
+        "ankle_dorsiflexion_R": 18,
+        "foot_roll_R": 44,
+        "midfoot_arch_flexion_R": -4.5,
+        "shoulder_flexion_L": 1,
+        "shoulder_abduction_L": 6,
         "elbow_flexion_L": 6,
         "hand_grip_L": 84,
-        "shoulder_abduction_R": 10,
-        "elbow_flexion_R": 8,
-        "hand_fist_R": 60
+        "shoulder_flexion_R": -40.6,
+        "shoulder_abduction_R": 11.5,
+        "shoulder_external_rotation_R": -48.9,
+        "elbow_flexion_R": 97,
+        "forearm_pronation_R": -50.7,
+        "wrist_flexion_R": -60.2,
+        "wrist_radial_deviation_R": -13.2,
+        "hand_grip_R": -10
       },
       "active_muscles": {
         "primary": ["hamstrings_L", "gluteus_maximus_L", "erector_spinae"],

@@ -121,7 +121,7 @@ for (const id of [
 
 // The hip spans two regions, so test against the whole body except that arm.
 for (const [id, sides, start, end] of [
-  ["kickstand-hip-hinge", ["L", "R"], 0, 3.8],
+  ["kickstand-hip-hinge", ["L", "R"], 0, 6.133],
   ["seated-shin-grab-stretch", ["L"], 1.2, 2.6],
   ["kickstand-ball-squeeze-hinge", ["R"], 0, 6.133],
   ["kickstand-dumbbell-hinge", ["R"], 0, 6.133],

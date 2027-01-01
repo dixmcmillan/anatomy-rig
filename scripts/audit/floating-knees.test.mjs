@@ -52,7 +52,7 @@ for (const [id, down, front] of [
 for (const [id, start, end] of [
   ["double-yoga-block-pike-fold", 0, 2],
   ["suitcase-step-and-balance", 0, 1.6],
-  ["kickstand-kettlebell-deadlift", 1.6, 2.4],
+  ["kickstand-kettlebell-deadlift", 3.367, 3.967],
   ["pilates-saw", 10, 11],
   ["warrior-ii-to-reverse-warrior", 1.5833, 2.125],
   ["kettlebell-goblet-squat", 2.3, 4.2],

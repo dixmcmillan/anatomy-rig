@@ -490,10 +490,6 @@ class CueTimingTests(unittest.TestCase):
                 sides = "LR" if slug.startswith("barbell") else "L"
                 for start, end in zip(keys, keys[1:]):
                     bend = end["dofs"]["hip_flexion_L"] - start["dofs"]["hip_flexion_L"]
-                    if slug == "kickstand-kettlebell-deadlift" and end is keys[-1]:
-                        # The last interval softens the stance after lockout.
-                        self.assertEqual(start["label"], "Reset")
-                        continue
                     expected = "Hinge" if bend > 0 else "Stand" if bend < 0 else "Pause"
                     self.assertEqual(start["label"], expected, start["t"])
                     muscle = "hamstrings" if bend > 0 else "gluteus_maximus"
