@@ -296,7 +296,17 @@ export function updateTrainingProp(
       };
       radius = Math.min(radius, fit(start, point("thigh_L")), fit(end, point("thigh_R")));
     }
-    obj.scale.setScalar(THREE.MathUtils.clamp(radius, 0.13, 0.4));
+    radius = THREE.MathUtils.clamp(radius, 0.13, 0.4);
+    obj.scale.setScalar(radius);
+    const hips = knees && tags.includes("soft-ball") && point("thigh_L")?.lerp(point("thigh_R") ?? start, 0.5);
+    if (hips) {
+      // A soft ball, 414 mm across at rest, keeps its volume: it narrows between the knees and
+      // bulges up, down and forward. The thighs converge behind it, so its back stays put.
+      const rest = 0.20695, bulge = Math.sqrt(rest ** 3 / radius);
+      obj.position.addScaledVector(hips.subVectors(obj.position, hips).normalize(), bulge - rest);
+      obj.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), start.clone().sub(end).normalize());
+      obj.scale.set(radius, bulge, bulge);
+    }
   } else if (spec.kind === "ankle_weight") {
     updateAnkleProp(objs, root, side);
   } else if (spec.attach === "between_forefeet") {

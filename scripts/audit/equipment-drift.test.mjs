@@ -60,6 +60,24 @@ for (const id of ["half-kneeling-ball-hip-flexor-stretch", "single-leg-overhead-
   });
 }
 
+test("the squeezed ball narrows and bulges with both knees on it", async () => {
+  const widths = [], volumes = [], gaps = [];
+  await visit("seated-ball-adduction", ({ t, skin, bag: ball }) => {
+    const shell = solid(ball.children[0], "stability_ball"), { x, y, z } = ball.scale;
+    widths.push(2000 * x);
+    volumes.push(x * y * z);
+    for (const side of ["L", "R"]) {
+      const leg = skin.vertices.filter(v => /^(thigh|shin|patella)/.test(v.bone) && v.bone.endsWith(side)).map(v => v.p);
+      const gap = 1000 * shell.distance(leg);
+      gaps.push(gap);
+      assert.ok(Math.abs(gap) < 4, `knee ${side} ${gap} mm from the ball at ${t} s`);
+    }
+  });
+  assert.ok(spread(widths) > 12 && spread(widths) < 22, `the squeeze is ${spread(widths)} mm`);
+  assert.ok(Math.max(...volumes) / Math.min(...volumes) < 1.005, "a squeeze must not shrink the ball");
+  assert.ok(spread(gaps) < 1.5, `the knees move ${spread(gaps)} mm in or out of the ball`);
+});
+
 // One pinned hand used to follow the other, which pulled the ball off the midline between keys.
 for (const id of ["standing-ball-scapular-cars", "single-leg-overhead-ball-lift"])
   test(id + " keeps the ball on the midline between keys", async () => {

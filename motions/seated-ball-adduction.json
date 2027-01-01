@@ -30,7 +30,7 @@
   "equipment": ["bench", "stability_ball"],
   "focus": ["hip", "core"],
   "difficulty": "foundational",
-  "tags": ["seated-ball-adduction"],
+  "tags": ["seated-ball-adduction", "soft-ball"],
   "recommended_views": ["front", "three_quarter", "side_right"],
   "muscles": {
     "primary": ["quadriceps_L", "quadriceps_R"],

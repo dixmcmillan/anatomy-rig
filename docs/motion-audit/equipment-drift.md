@@ -63,19 +63,19 @@ A pin used to move one hand to suit the other, and the ball followed it. When bo
 
 This is a small change in both solvers. No other clip pins both hands to each other, so nothing else moves. These three clips and the scapular circle use it. The ball in the hip flexor stretch still moves 4 mm sideways, because the body shifts onto the front foot.
 
-### The seated squeeze needs a choice
+### The seated squeeze
 
-`seated-ball-adduction` is **unchanged**. The knees press in and the ball shrinks evenly from 414 to 397 mm. A real ball would not shrink in every direction. The dashed ring is the ball's outline at rest.
+In `seated-ball-adduction` the knees press in, and the whole ball used to shrink from 414 to 397 mm. A real ball would not shrink in every direction. It now narrows between the knees and bulges up, down and forward, so it keeps its volume. The dashed ring is the ball's outline at rest.
 
-![Three ways to draw the squeeze, front view and from above](equipment-drift-ball-squeeze-options.jpg)
+![Seated squeeze before and after: the ball used to shrink all round, and now narrows and bulges](equipment-drift-ball-squeeze.jpg)
 
-| Option | Ball in the squeeze | Deepest skin in the ball | Needs |
-| --- | --- | ---: | --- |
-| A. One size | 414 mm | 9 mm | A viewer change |
-| **B. Narrows and bulges (suggested)** | 397 mm wide, 423 mm tall and deep | 5 mm | A viewer change |
-| C. As now | 397 mm all round | 3 mm | Nothing |
+| Measure, over every half frame (mm) | Before | After |
+| --- | ---: | ---: |
+| Width between the knees | 397 to 414 | 397 to 414 |
+| Height and depth | 397 to 414 | 414 to 423 |
+| Deepest leg skin in the ball | 0.5 to 3.1 | 2.5 to 3.2 |
 
-B keeps the volume of the ball, which is how a soft ball behaves, and fits the cue "Let the ball expand slowly". All three keep the same pose. Holding the knees still was not drawn: nothing would move, and the text says the knees come together slightly.
+**This is a viewer change.** A new `soft-ball` tag turns it on, so older viewers ignore it and draw the even shrink as before. No pose changed. The thighs close in behind the ball, so the back of it stays put and the bulge goes forward. At full squeeze its center sits 4 mm further forward than before.
 
 ### Every held ball
 
@@ -86,10 +86,10 @@ B keeps the volume of the ball, which is how a soft ball behaves, and fits the c
 | `single-leg-overhead-ball-lift` | Hands | 365 | 0.1 |
 | `half-kneeling-ball-twist-press` | Hands | 621 | 0.6 |
 | `kneeling-ball-thoracic-cars` | Hands | 600 | 0 |
-| `seated-ball-adduction` | Knees | 397 to 414 | 16.8 |
+| `seated-ball-adduction` | Knees | 397 to 414 wide, 414 to 423 tall | 16.8 and 8.7 |
 | `kickstand-ball-squeeze-hinge` | Knees | 260 | 0 |
 
-**Only the seated squeeze still changes by more than 3 mm.** In `kneeling-ball-thoracic-cars` the fingers touch and the palms sit 26 mm off. In `kickstand-ball-squeeze-hinge` the ball is at the smallest size the viewer draws, and the knees sit up to 5 mm off it.
+**Only the seated squeeze still changes by more than 3 mm, on purpose.** In `kneeling-ball-thoracic-cars` the fingers touch and the palms sit 26 mm off. In `kickstand-ball-squeeze-hinge` the ball is at the smallest size the viewer draws, and the knees sit up to 5 mm off it.
 
 `prone-ball-hip-car`, `prone-ball-shoulder-car`, `stability-ball-dead-bug`, `stability-ball-hover-squat` and `wall-ball-slider-hinge` use a ball with a fixed size.
 
@@ -121,8 +121,8 @@ No pose changed. The bag is rigid, so its outer end still overhangs where the th
 
 ## Release
 
-**The bag and the flat palms need a new viewer release as well as new assets.** New clips in an older viewer are safe: each ball keeps its size but sits about 27 mm off the palms, and the bag floats as before. Motion Studio in an older viewer would draw both hands together in the four pinned ball clips, because it solves the pins live. The pole needs only the assets. There are no new equipment kinds or manifest fields.
+**The bag, the flat palms and the soft ball need a new viewer release as well as new assets.** New clips in an older viewer are safe: each ball keeps its size but sits about 27 mm off the palms, the bag floats, and the squeezed ball shrinks evenly as before. Motion Studio in an older viewer would draw both hands together in the four pinned ball clips, because it solves the pins live. The pole needs only the assets. There are no new equipment kinds or manifest fields.
 
 ## Checks
 
-The [tests](../../scripts/audit/equipment-drift.test.mjs) check all six clips at every half frame, and every clip fails at least one of them on its old version. Only the Original figure was measured. The sheets are still frames from software rendering.
+The [tests](../../scripts/audit/equipment-drift.test.mjs) check all seven clips at every half frame, and every clip fails at least one of them on its old version. Only the Original figure was measured. The sheets are still frames from software rendering.

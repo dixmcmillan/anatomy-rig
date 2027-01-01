@@ -1,4 +1,4 @@
-import { Box3, Matrix4, Plane, Triangle, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { Box3, Matrix4, Plane, Quaternion, Triangle, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 
 // Only the viewer's closed, unscaled convex extrusions and individual
 // cylinders. Keep the actual bevels, tapered sides and flat ends.
@@ -66,6 +66,22 @@ export function convex(mesh) {
   };
 }
 
+// Signed distance from (x, y), both positive, to an ellipse. Walks to the
+// nearest point through the local centre of curvature.
+export function ellipseDistance(x, y, a, b) {
+  let c = Math.SQRT1_2, s = Math.SQRT1_2;
+  for (let i = 0; i < 6; i++) {
+    const ex = (a*a-b*b)*c**3/a, ey = (b*b-a*a)*s**3/b;
+    const r = Math.hypot(a*c-ex, b*s-ey), q = Math.hypot(x-ex, y-ey) || 1;
+    c = Math.min(1, Math.max(0, ((x-ex)*r/q + ex)/a));
+    s = Math.min(1, Math.max(0, ((y-ey)*r/q + ey)/b));
+    const t = Math.hypot(c, s);
+    c /= t; s /= t;
+  }
+  const d = Math.hypot(x-a*c, y-b*s);
+  return (x/a)**2 + (y/b)**2 < 1 ? -d : d;
+}
+
 export function solid(mesh, kind) {
   const scale = mesh.getWorldScale(new Vector3());
   const { type, parameters } = mesh.geometry;
@@ -78,6 +94,23 @@ export function solid(mesh, kind) {
         let d2 = Infinity;
         for (const p of points) d2 = Math.min(d2, center.distanceToSquared(p));
         return Math.sqrt(d2) - radius;
+      },
+    };
+  }
+  // A squeezed ball, round about its narrow X axis.
+  if (kind === "stability_ball" && type === "SphereGeometry" && parameters.thetaLength === Math.PI &&
+      Math.abs(scale.y-scale.z) < 1e-6) {
+    const center = mesh.getWorldPosition(new Vector3()), turn = mesh.getWorldQuaternion(new Quaternion()).invert();
+    const a = scale.x * parameters.radius, b = scale.y * parameters.radius;
+    return {
+      bounds: new Box3().setFromCenterAndSize(center, new Vector3().setScalar(2*Math.max(a, b))),
+      distance(points) {
+        let min = Infinity;
+        for (const p of points) {
+          local.subVectors(p, center).applyQuaternion(turn);
+          min = Math.min(min, ellipseDistance(Math.abs(local.x), Math.hypot(local.y, local.z), a, b));
+        }
+        return min;
       },
     };
   }
