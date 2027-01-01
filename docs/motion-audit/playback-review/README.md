@@ -208,3 +208,36 @@ The two edits in batch 1 were tried on scratch copies with the live solver. Batc
 - [speed-changes.test.mjs](../../../scripts/audit/speed-changes.test.mjs) has one new test per clip, and [bridge-top.test.mjs](../../../scripts/audit/bridge-top.test.mjs) has one for the hips. All seven fail on the old clips.
 - `node scripts/audit/drift.mjs` on the six clips finds nothing new, and one lead fewer in the twist bridge.
 - Each changed part was played again in the viewer, in the same stepped way as the review.
+
+## Follow-up: slower hands in the shin grab
+
+**Both hands in `seated-shin-grab-stretch` now stay under 1.2 m/s.** The left hand reached 2.1 m/s. The clip runs 8 s instead of 6.4, and all the extra time goes to the five hand moves between 2.6 and 5.2 s. Every pose, grip, label and cue is the same, and so is the easing of each key.
+
+![Hand and head speed for the old timing and four options. Only C and D stay under 1.2 m/s with no sudden step](shin-grab-options.jpg)
+
+Each option gives the five moves more time. "Peak" is the fastest point on the body and "change" is the largest change in its speed between two frames, both in mm/s over the whole clip.
+
+| Option | Clip (s) | The five moves (s) | Left hand peak | Peak | Change | Note |
+| --- | ---: | --- | ---: | ---: | ---: | --- |
+| Before | 6.4 | 0.31, 0.55, 0.54, 0.55, 0.65 | 2,073 | 2,073 | 729 | |
+| A | 7.0 | 0.4, 0.8, 0.6, 0.6, 0.8 | 1,492 | 1,492 | 466 | Still nearly twice as fast as the next quickest move in the clip (812) |
+| B | 7.8 | 0.6, 1, 0.7, 0.7, 1 | 1,152 | 1,186 | 408 | The shortest that meets 1.2 m/s, but the right hand leaves the shin with a start |
+| **C, applied** | 8.0 | 0.6, 1, 0.8, 0.8, 1 | 1,152 | 1,152 | 296 | 0.2 s longer than B, and the start is gone |
+| D | 8.9 | 0.7, 1.3, 0.9, 0.9, 1.3 | 885 | 923 | 198 | Smoothest, but 2.5 s longer than before |
+
+The head still eases in and out of the fold and the rise. Its peak between 2.6 and 6.8 s is now 492 mm/s, down from 894.
+
+| Phase | Old start (s) | New start (s) | Old length (s) | New length (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Reach across | 0 | 0 | 1.2 | 1.2 |
+| Turn left | 1.2 | 1.2 | 1.4 | 1.4 |
+| Unwind | 2.6 | 2.6 | 0.31 | **0.6** |
+| Fold and reach | 2.91 | **3.2** | 1.09 | **1.8** |
+| Lift hands | 4 | **5** | 0.55 | **0.8** |
+| Back to shin | 4.55 | **5.8** | 0.65 | **1** |
+| Sit tall | 5.2 | **6.8** | 1.2 | 1.2 |
+| End of the loop | 6.4 | **8** | | |
+
+No cue has less time to read. "Release, reach toward your instep." spans Unwind and Fold and reach, and now shows for 2.4 s instead of 1.4.
+
+The jolt and hand speed tests in [speed-changes.test.mjs](../../../scripts/audit/speed-changes.test.mjs) cover the whole clip and fail on the old timing. Times quoted above this section are the old ones.

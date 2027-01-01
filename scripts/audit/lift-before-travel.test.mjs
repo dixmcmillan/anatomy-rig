@@ -100,7 +100,7 @@ test("half-kneeling-hamstring-curl kneels on the right knee while the heel curls
 test("seated-shin-grab-stretch keeps the left elbow on one path as the hand changes contact", async t => {
   const path = [];
   await play("seated-shin-grab-stretch", ({ t, half, at }) => {
-    if (half !== null && half % 2 === 0 && t > 5.19) path.push([t, at("forearm_L")]);
+    if (half !== null && half % 2 === 0 && t > 6.79) path.push([t, at("forearm_L")]);
   });
   const step = (i, j) => path[i][1].distanceTo(path[j][1]);
   const steps = path.slice(1).map((_, i) => step(i, i+1));

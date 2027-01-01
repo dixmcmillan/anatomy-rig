@@ -92,7 +92,7 @@ The [validator](../../scripts/validate.py) reports **0 moving holds, 4 moving se
 | [Neutral cervical rotation isometric, 0.75](http://localhost:5173/?motion=neutral-cervical-rotation-isometric&t=0.75&view=front) | *Set up* 0–1.5 moves the right shoulder through 23.9° of external rotation range. Nearest right hand to head vertex distance falls 75.8 → 44.8 → 2.2. The head stays centered. Resistance starts at 1.5. |
 | [Pilates spine stretch forward, 5.1](http://localhost:5173/?motion=pilates-spine-stretch-forward&t=5.1&view=side_right) | *Sit tall* 4.75–6 cues the head back over the shoulders. Shoulder flexion drops 15°. The head moves back 105 and up 19 by 5.5 and stays there. |
 | [Seated good morning, 4.3](http://localhost:5173/?motion=seated-good-morning&t=4.3&view=side_right) | *Sit tall* 3.125–5.5 means rise together. Hip flexion falls 133° → 87° and the head rises 213. |
-| [Seated shin grab stretch, 5.8](http://localhost:5173/?motion=seated-shin-grab-stretch&t=5.8&view=front) | *Sit tall* 5.2–6.4 explicitly cues right hand release. Left elbow flexion changes 65°. Right hand to left shin vertex gap opens 1.7 → 135.4 → 268.2 while the head rises 132. |
+| [Seated shin grab stretch, 7.4](http://localhost:5173/?motion=seated-shin-grab-stretch&t=7.4&view=front) | *Sit tall* 6.8–8 (5.2–6.4 before the [longer regrips](../motion-audit/playback-review/README.md#follow-up-slower-hands-in-the-shin-grab)) explicitly cues right hand release. Left elbow flexion changes 65°. Right hand to left shin vertex gap opens 1.7 → 135.4 → 268.2 while the head rises 132. |
 
 ### Preserve direction and stop conditions in 15 brief windows
 
