@@ -1,6 +1,6 @@
 # Which compensations are worth showing side by side?
 
-This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. Nothing here has been posed. The list is a draft for the maintainer to edit first.
+This study for [#218](https://github.com/dixmcmillan/anatomy-rig/issues/218) proposes movements where figure A does the movement as intended and figure B does the same movement with **one named compensation**. The lesson is that these changes can happen without the person noticing. [Three pairs are built as drafts](#built). The other seven have not been posed. The list is a draft for the maintainer to edit first.
 
 **Start with the [first batch of ten](#first-batch).** Four points shape it:
 
@@ -170,7 +170,7 @@ Check 5 matters because physical therapists watching video needed about 34° of 
 
 ## How it fits the viewer
 
-This describes an approach. Nothing is built.
+This is the approach the first three pairs follow. See [Built](#built) for what shipped.
 
 ### What exists
 
@@ -233,6 +233,28 @@ Joint changes alone may not be enough for pairs 4, 5, 6, 8, 9 and 10, where the 
 > Look at where the hips sit over the feet. In B they are farther back, closer to over the heels.
 > The goal here is to stay over the middle of the foot. B drifts from that.
 > Some squats use more heel weight on purpose. This illustration shows body position, not measured pressure.
+
+## Built
+
+Pairs 1 to 3 open from **See a compensation** in View. All three are drafts awaiting the maintainer's pick. The list and the overlay function are in [`compensations.ts`](../../viewer/src/compensations.ts).
+
+Each sheet shows the desktop close-up, then the phone view on opening, then the phone close-up from **See the change**.
+
+![Low back rounds, 2.3 s](compensations/low-back-rounds.jpg)
+![Low back arches, 2 s](compensations/low-back-arches.jpg)
+![Shoulders rise toward the ears, 1.3 s](compensations/shoulders-rise.jpg)
+
+Degrees are added to A at the named moment. They were tuned by eye so the change reads in a phone-sized still. They are not measured human values.
+
+| Pair | Starting guess | Built | Other joints that moved |
+| --- | --- | --- | --- |
+| Low back rounds | `lumbar_flexion` +30, pelvic tilt and hip bend -20 | `lumbar_flexion` +55, `pelvis_anterior_tilt` -40, `hip_flexion_L/R` -44 | `thoracic_flexion` +5. `ankle_dorsiflexion_L/R` +4 brings the hips forward with the feet flat. `shoulder_flexion_L/R` +20 keeps the arms hanging. `neck_flexion` -12 limits the head tip |
+| Low back arches | `lumbar_flexion` -10, `thoracic_flexion` -10 | `lumbar_flexion` -28, no thoracic change | `pelvis_anterior_tilt` +8 and `hip_flexion_L/R` +8 cancel at the legs. `shoulder_flexion_L/R` -20 keeps the arm direction. `neck_flexion` +15 limits the head tip |
+| Shoulders rise | `clavicle_elevation_L/R` +15 to 20 | `clavicle_elevation_L/R` +24 | `shoulder_flexion_L/R` -16 and `shoulder_axial_rotation_L/R` +13 keep the hands at the same height |
+
+The guess of 30° for the first pair left the hips where A has them, because the ankles and knees place the pelvis. It also read as a flatter back at phone size. In the second pair, bending only the low back shows an arch where the earlier even split showed a whole trunk leaning back.
+
+The [tests](../../viewer/test/compensations.test.mjs) check joint limits, foot contact through the whole clip, a matching setup and hand height at the moment.
 
 ## For the maintainer to decide
 

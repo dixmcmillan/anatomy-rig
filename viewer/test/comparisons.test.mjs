@@ -38,7 +38,8 @@ test("the lift-off fits inside the pause, including backward seeks and the retur
 });
 
 const base = new URL("dist/base-figure.glb", root);
-for (const id of ["shoulder-car", "staggered-stance-arm-raise"]) {
+{
+  const id = "shoulder-car";
   const source = motion(id);
   const variation = trunkVariation(source);
   const moment = comparisonFor(id).moment;

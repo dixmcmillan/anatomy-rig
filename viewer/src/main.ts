@@ -929,6 +929,7 @@ async function init(): Promise<void> {
     const url = shareUrl(location.href, {
       id: motion.id, time: viewer.getFrameState()?.time ?? 0, view: viewer.getCameraView(),
       compare: !!comparison.active, whatIf: comparison.option, pairWith: comparison.pairWith,
+      compensation: comparison.active?.compensation?.status,
     });
     try {
       await navigator.clipboard.writeText(url);
@@ -1127,6 +1128,7 @@ async function init(): Promise<void> {
       case "pair":
       case "variation":
       case "limit":
+      case "compensation":
         void comparison.open(feature);
         document.getElementById("btn-compare")!.focus();
         break;
@@ -1607,7 +1609,8 @@ async function init(): Promise<void> {
     timeReadout.textContent = `${state.time.toFixed(2)}s / ${state.duration.toFixed(2)}s`;
     const pair = comparison.active;
     let phase = state.phaseLabel;
-    if (pair && !pair.clip) phase += " · Illustrated variation";
+    if (pair?.compensation) phase += " · Draft · " + pair.right;
+    else if (pair && !pair.clip) phase += " · Illustrated variation";
     if (pair?.still) phase = "Paired stills";
     else if (pair?.limit) phase = "Hypothetical · A " + phase;
     else if (pair?.clip && state.comparison) phase = `A · ${phase}  /  B · ${state.comparison.phaseLabel}`;

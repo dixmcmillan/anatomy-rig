@@ -255,7 +255,7 @@
           <div class="canvas-host">
             <div id="compare-labels" hidden>
               <div><b>A</b><span id="compare-left"></span></div>
-              <div><b>B</b><span id="compare-right"></span></div>
+              <div><b>B</b><span id="compare-right"></span><em id="compare-draft" hidden>Draft</em></div>
             </div>
             <div id="model-panes">
               <div id="canvas-host" tabindex="0" role="group"
@@ -434,6 +434,7 @@
             <button id="btn-learn" class="btn primary" type="button" title="Go through this movement one step at a time" hidden>Learn</button>
             <button id="btn-compare" class="btn" type="button" aria-controls="comparison-host" aria-expanded="false" hidden>Compare</button>
             <button id="btn-compare-other" class="btn" type="button" aria-controls="comparison-host" hidden></button>
+            <button id="btn-compensation" class="btn" type="button" aria-controls="comparison-host" hidden>See a compensation</button>
             <button id="compare-jump" class="btn primary" type="button" hidden></button>
             <button id="compare-lines" class="btn" type="button" aria-pressed="true" title="Connect matching landmarks on both figures" hidden>Lines</button>
             <div id="whatif-tools" class="whatif-tools" role="group" aria-label="Knee limit for B" hidden>
@@ -575,6 +576,7 @@
           <div id="view-sidebar-content" class="view-sidebar-content">
             <div class="panel-header">
               <h2>Muscle Highlights</h2>
+              <p class="compensation-hint hint">Muscle colors are off in this example. It shows body position only.</p>
               <label class="toggle">
                 <input type="checkbox" id="toggle-auto-muscles" checked />
                 <span>Auto by phase</span>
@@ -609,7 +611,7 @@
                 <span class="surface-hint">Tap a muscle on the model or use Find to search. Select a muscle name to highlight it.</span>
                 <span class="anatomy-hint">The cutaway colors identify structures. Close anatomy to see muscle highlights on the surface.</span>
                 <span class="guide-hint"><span class="path-hint">Follow the cyan dot and its bright trail.</span> The gold ring marks where the gold dot started. <span class="path-hint">The path can follow the chest or stay fixed in the room.</span> Start pose stays in the room. Arrows show pull direction. Diamonds mark intended supports. Breath cues are illustrations.</span>
-                <span class="comparison-hint">The timeline and muscle highlights follow A. Both figures show the same muscle selection.</span>
+                <span class="comparison-hint">The timeline follows A.<span class="highlight-hint"> So do the muscle highlights. Both figures show the same muscle selection.</span></span>
                 Drag to orbit and scroll to zoom.
               </p>
             </div>

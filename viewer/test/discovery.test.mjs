@@ -63,7 +63,10 @@ test("paired exercises, illustrated reaches and What if? lead to different examp
   assert.ok(pairs.includes("bodyweight-squat") && pairs.includes("hip-led-squat"));
   const reaches = ids(find("", { feature: "variation" }));
   const limits = ids(find("", { feature: "limit" }));
-  assert.deepEqual(reaches, ["shoulder-car", "staggered-stance-arm-raise"]);
+  assert.deepEqual(reaches, ["shoulder-car"]);
+  assert.deepEqual(ids(find("", { feature: "compensation" })), [
+    "dumbbell-lateral-raise", "dumbbell-stiff-leg-deadlift", "staggered-stance-arm-raise",
+  ]);
   assert.deepEqual(limits, ["knee-to-wall-ankle-rock", "mini-squat", "wall-reach-hip-hinge"]);
   assert.ok(pairs.includes("forward-step-up") && pairs.includes("lateral-step-up"));
   assert.ok(pairs.includes("push-up") && pairs.includes("incline-push-up"));
@@ -735,6 +738,9 @@ test("the timing note covers holds, and share links carry only the moment", () =
   const second = { ...comparison, id: "wall-reach-hip-hinge", pairWith: "bodyweight-squat" };
   assert.deepEqual(readShare(new URL(shareUrl(url, second)).search), second);
   assert.equal(readShare("?motion=wall-reach-hip-hinge&with=bodyweight-squat").pairWith, undefined);
+  const draft = { ...comparison, id: "dumbbell-lateral-raise", compensation: "draft" };
+  assert.ok(shareUrl(url, draft).includes("compensation=draft"));
+  assert.deepEqual(readShare(new URL(shareUrl(url, draft)).search), draft);
   assert.equal(readShare("?motion=push-up&t=1&view=back").view.preset, "back");
   assert.deepEqual(readShare("?motion=push-up&t=x&view=1_2_3"), { id: "push-up", time: 0, view: null });
   assert.equal(readShare("?motion=push-up&view=0_1_0_0_1_0").view, null);

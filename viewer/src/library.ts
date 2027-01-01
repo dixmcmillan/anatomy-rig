@@ -23,7 +23,8 @@ const featureHints: Record<Feature, string> = {
   ankle: "Compare a free foot in Ankle Pump with a planted foot in the wall rock or either heel drop.",
   learn: "Choose a movement to open its step-by-step lesson in View.",
   pair: "Choose a movement to compare two different exercises in View.",
-  variation: "Choose a reach to compare it with an illustrated change in trunk position.",
+  variation: "Choose the shoulder circle to compare it with an illustrated change in trunk position.",
+  compensation: "Choose a movement to see it beside a copy with one visible change. These examples are drafts.",
   limit: "Choose a movement to see it stop sooner. This illustration cannot assess your range of motion.",
 };
 
