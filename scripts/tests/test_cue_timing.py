@@ -9,7 +9,11 @@ from scripts.validate import MOTIONS_DIR, timing_warnings
 class CueTimingTests(unittest.TestCase):
     def test_instep_release_precedes_left_arm_opening_and_return(self):
         motion = json.loads((MOTIONS_DIR / "worlds-greatest-stretch.json").read_text())
-        drop, pause, clear, turn, reach, lower, end = motion["keyframes"]
+        drop, lift, fold, pause, clear, turn, reach, lower, settle, end = motion["keyframes"]
+        # The palm lift, the fold and the lowering arm are waypoints inside their phases.
+        for first, rest in ((drop, (lift, fold)), (lower, (settle,))):
+            for key in rest:
+                self.assertEqual((key["label"], key["cue"]), (first["label"], first["cue"]))
         self.assertEqual(pause["dofs"], clear["dofs"])
         self.assertEqual(clear["self_pins"][0]["effector"], "elbow_L")
         self.assertFalse(turn["self_pins"])

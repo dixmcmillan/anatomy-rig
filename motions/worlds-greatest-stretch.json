@@ -1,7 +1,7 @@
 {
   "id": "worlds-greatest-stretch",
   "name": "World's Greatest Stretch (Left Lead)",
-  "description": "From a left lunge, lower the left elbow toward the instep, lift it clear and turn left to reach up. Lower the arm as you turn back.",
+  "description": "From a left lunge with both palms down, lower the left elbow toward the instep, lift it clear and turn left to reach up. Bring the palm back to the floor as you turn back.",
   "fps": 30,
   "duration_s": 6.4,
   "loop": true,
@@ -19,9 +19,9 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Start in a deep lunge with your left foot forward and left elbow bent. Plant your right palm inside the left foot and keep the back knee lifted.",
+    "setup": "Start in a deep lunge with your left foot forward. Plant both palms under your shoulders, inside the left foot, and keep the back knee lifted.",
     "watch_for": [
-      "Your right hand and both feet stay put as you turn. Your left arm bends again as you return to the lunge."
+      "Your right hand and both feet stay put as you turn. Your left palm comes back to the floor before the next rep."
     ]
   },
   "keyframes": [
@@ -30,7 +30,7 @@
       "label": "Toward the instep",
       "cue": "Lower your left elbow.",
       "easing": "smooth",
-      "floor_pins": ["foot_L", "foot_R", "hand_R"],
+      "floor_pins": ["foot_L", "foot_R", "hand_R", "hand_L"],
       "self_pins": [],
       "dofs": {
         "pelvis_anterior_tilt": 60,
@@ -51,12 +51,102 @@
         "scapula_protraction_R": 16,
         "shoulder_flexion_R": 76,
         "shoulder_abduction_R": -8,
-        "shoulder_flexion_L": 93.2,
-        "shoulder_abduction_L": -15,
-        "elbow_flexion_L": 83.5,
-        "hand_grip_L": 25,
-        "shoulder_external_rotation_L": -19.3,
-        "forearm_pronation_L": -2.1
+        "clavicle_protraction_L": 16,
+        "scapula_protraction_L": 16,
+        "shoulder_flexion_L": 35,
+        "shoulder_abduction_L": -14,
+        "elbow_flexion_L": 71,
+        "forearm_pronation_L": 80,
+        "wrist_flexion_L": -62
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "hamstrings_L", "quadriceps_R"],
+        "secondary": ["triceps_R", "obliques_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 0.35,
+      "label": "Toward the instep",
+      "cue": "Lower your left elbow.",
+      "easing": "smooth",
+      "floor_pins": ["foot_L", "foot_R", "hand_R"],
+      "self_pins": [],
+      "dofs": {
+        "pelvis_anterior_tilt": 60,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": 8,
+        "thoracic_lateral_flexion_left": 0,
+        "thoracic_rotation_left": 0,
+        "neck_flexion": -18,
+        "hip_flexion_L": 118,
+        "hip_abduction_L": 24.5,
+        "hip_external_rotation_L": 10,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": 32,
+        "hip_flexion_R": -10,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_R": 38,
+        "foot_roll_R": 36,
+        "clavicle_protraction_L": 16,
+        "scapula_protraction_L": 16,
+        "shoulder_flexion_L": 35,
+        "shoulder_abduction_L": -14,
+        "elbow_flexion_L": 100,
+        "forearm_pronation_L": 80,
+        "wrist_flexion_L": -60,
+        "clavicle_protraction_R": 16,
+        "scapula_protraction_R": 16,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_R": -8
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "hamstrings_L", "quadriceps_R"],
+        "secondary": ["triceps_R", "obliques_L", "erector_spinae"]
+      }
+    },
+    {
+      "t": 0.75,
+      "label": "Toward the instep",
+      "cue": "Lower your left elbow.",
+      "easing": "smooth",
+      "floor_pins": ["foot_L", "foot_R", "hand_R"],
+      "self_pins": [
+        {
+          "effector": "elbow_L",
+          "target": "foot_L",
+          "mode": "touch",
+          "offset_m": [-0.07, -0.07, 0.03],
+          "weight": 1
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 63,
+        "lumbar_flexion": 14,
+        "thoracic_flexion": 23.75,
+        "thoracic_lateral_flexion_left": 14.25,
+        "thoracic_rotation_left": -15,
+        "neck_flexion": -18,
+        "hip_flexion_L": 121,
+        "hip_abduction_L": 24.5,
+        "hip_external_rotation_L": 10,
+        "knee_flexion_L": 99,
+        "ankle_dorsiflexion_L": 35,
+        "hip_flexion_R": -7,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_R": 38,
+        "foot_roll_R": 36,
+        "clavicle_protraction_L": 21,
+        "scapula_protraction_L": 21,
+        "shoulder_external_rotation_L": -90,
+        "elbow_flexion_L": 134,
+        "forearm_pronation_L": -45,
+        "hand_grip_L": 30,
+        "clavicle_protraction_R": 17.5,
+        "scapula_protraction_R": 17.5,
+        "shoulder_flexion_R": 73,
+        "shoulder_abduction_R": -6.5
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "hamstrings_L", "quadriceps_R"],
@@ -288,11 +378,49 @@
       }
     },
     {
+      "t": 5.65,
+      "label": "Return",
+      "cue": "Lower your left arm and unwind.",
+      "easing": "smooth",
+      "floor_pins": ["foot_L", "foot_R", "hand_R"],
+      "self_pins": [],
+      "dofs": {
+        "pelvis_anterior_tilt": 60,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": 8,
+        "neck_flexion": -18,
+        "hip_flexion_L": 118,
+        "hip_abduction_L": 24.5,
+        "hip_external_rotation_L": 10,
+        "knee_flexion_L": 96,
+        "ankle_dorsiflexion_L": 32,
+        "hip_flexion_R": -10,
+        "hip_abduction_R": 4,
+        "knee_flexion_R": 10,
+        "ankle_dorsiflexion_R": 38,
+        "clavicle_protraction_R": 16,
+        "scapula_protraction_R": 16,
+        "shoulder_flexion_R": 76,
+        "shoulder_abduction_R": -8,
+        "shoulder_flexion_L": 93.2,
+        "shoulder_abduction_L": -15,
+        "shoulder_external_rotation_L": -19.3,
+        "elbow_flexion_L": 83.5,
+        "forearm_pronation_L": 40,
+        "wrist_flexion_L": -30,
+        "foot_roll_R": 36
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "quadriceps_R"],
+        "secondary": ["obliques_L", "deltoid_L", "serratus_R", "triceps_R"]
+      }
+    },
+    {
       "t": 6.4,
       "label": "Toward the instep",
       "cue": "Lower your left elbow.",
       "easing": "smooth",
-      "floor_pins": ["foot_L", "foot_R", "hand_R"],
+      "floor_pins": ["foot_L", "foot_R", "hand_R", "hand_L"],
       "self_pins": [],
       "dofs": {
         "pelvis_anterior_tilt": 60,
@@ -313,12 +441,13 @@
         "scapula_protraction_R": 16,
         "shoulder_flexion_R": 76,
         "shoulder_abduction_R": -8,
-        "shoulder_flexion_L": 93.2,
-        "shoulder_abduction_L": -15,
-        "elbow_flexion_L": 83.5,
-        "hand_grip_L": 25,
-        "shoulder_external_rotation_L": -19.3,
-        "forearm_pronation_L": -2.1
+        "clavicle_protraction_L": 16,
+        "scapula_protraction_L": 16,
+        "shoulder_flexion_L": 35,
+        "shoulder_abduction_L": -14,
+        "elbow_flexion_L": 71,
+        "forearm_pronation_L": 80,
+        "wrist_flexion_L": -62
       },
       "active_muscles": {
         "primary": ["gluteus_maximus_L", "hamstrings_L", "quadriceps_R"],
