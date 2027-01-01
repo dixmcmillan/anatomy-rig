@@ -35,6 +35,8 @@ Ranked by how wrong the movement looks, then by size. Left and right are the fig
 
 "Off balance" is the horizontal distance from the estimated centre of mass to the edge of everything touching the floor or a flat support.
 
+**Finding 5 is fixed**, with batches 5a and 5b below. See [Standing balance](standing-balance/README.md).
+
 Row 10 is the clearest gap in the old limits. Four clips have a pinned knee 19 to 20 mm up, just under the old 20 mm threshold.
 
 Smaller confirmed faults:

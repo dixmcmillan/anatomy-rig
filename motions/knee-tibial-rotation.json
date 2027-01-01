@@ -1,16 +1,17 @@
 {
   "id": "knee-tibial-rotation",
   "name": "Knee Screw-Home & Tibial Rotation",
-  "description": "Single-leg balance sequence demonstrating open-chain patellar glide, automatic screw-home locking on terminal knee extension, and isolated tibial external and internal rotation at 90 degrees of knee flexion.",
+  "description": "Single-leg sequence with a light hand hold on a pole, demonstrating open-chain patellar glide, automatic screw-home locking on terminal knee extension, and isolated tibial external and internal rotation at 90 degrees of knee flexion.",
   "fps": 30,
   "duration_s": 6.4,
   "loop": true,
   "ground_contact": "left_foot",
+  "floor_pins": ["foot_L"],
   "category": "articulation",
-  "equipment": ["bodyweight"],
+  "equipment": ["bodyweight", "pole"],
   "focus": ["knee"],
   "difficulty": "foundational",
-  "tags": ["screw-home", "tibial-rotation", "unilateral"],
+  "tags": ["screw-home", "tibial-rotation", "unilateral", "supported"],
   "recommended_views": ["three_quarter", "front", "side_right"],
   "muscles": {
     "primary": ["quadriceps_R", "hamstrings_R", "gluteus_medius_L"],
@@ -18,7 +19,7 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Balance with your hips level. Keep your left heel and the bases of your big and little toes down. Raise your right thigh and bend your right knee to a right angle.",
+    "setup": "Hold the pole lightly in your left hand. Balance with your hips level. Keep your left heel and the bases of your big and little toes down. Raise your right thigh and bend your right knee to a right angle.",
     "watch_for": [
       "Once your knee bends again, keep your thigh steady as your shin turns out, in and back toward center."
     ],
@@ -32,16 +33,25 @@
       "cue": "Straighten your right knee.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -4,
         "hip_flexion_R": 58,
         "knee_flexion_R": 90,
         "ankle_dorsiflexion_R": 12,
-        "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "elbow_flexion_L": 24,
         "elbow_flexion_R": 24,
-        "hand_grip_L": 18,
-        "hand_grip_R": 18
+        "hand_grip_R": 18,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": ["quadriceps_R", "gluteus_medius_L"],
@@ -54,16 +64,25 @@
       "cue": "Bend back to 90°.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -4,
         "hip_flexion_R": 62,
         "knee_flexion_R": 0,
         "ankle_dorsiflexion_R": 10,
-        "shoulder_abduction_L": 24,
         "shoulder_abduction_R": 24,
-        "elbow_flexion_L": 24,
         "elbow_flexion_R": 24,
-        "hand_grip_L": 18,
-        "hand_grip_R": 18
+        "hand_grip_R": 18,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": ["hamstrings_R", "gluteus_medius_L"],
@@ -77,16 +96,25 @@
       "best_view": "front",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -4,
         "hip_flexion_R": 58,
         "knee_flexion_R": 90,
         "ankle_dorsiflexion_R": 12,
-        "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "elbow_flexion_L": 24,
         "elbow_flexion_R": 24,
-        "hand_grip_L": 18,
-        "hand_grip_R": 18
+        "hand_grip_R": 18,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": ["hamstrings_R", "gluteus_medius_L"],
@@ -100,18 +128,27 @@
       "best_view": "front",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -4,
         "hip_flexion_R": 58,
         "knee_flexion_R": 90,
         "tibial_external_rotation_R": 32,
         "ankle_dorsiflexion_R": 12,
         "ankle_inversion_R": -8,
-        "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "elbow_flexion_L": 24,
         "elbow_flexion_R": 24,
-        "hand_grip_L": 18,
-        "hand_grip_R": 18
+        "hand_grip_R": 18,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": ["hamstrings_R", "tibialis_anterior_R", "gluteus_medius_L"],
@@ -125,18 +162,27 @@
       "best_view": "front",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -4,
         "hip_flexion_R": 58,
         "knee_flexion_R": 90,
         "tibial_external_rotation_R": -20,
         "ankle_dorsiflexion_R": 12,
         "ankle_inversion_R": 10,
-        "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "elbow_flexion_L": 24,
         "elbow_flexion_R": 24,
-        "hand_grip_L": 18,
-        "hand_grip_R": 18
+        "hand_grip_R": 18,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": ["hamstrings_R", "gluteus_medius_L"],
@@ -149,21 +195,46 @@
       "cue": "Straighten your right knee.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_L": 4,
+        "hip_abduction_L": -4,
         "hip_flexion_R": 58,
         "knee_flexion_R": 90,
         "ankle_dorsiflexion_R": 12,
-        "shoulder_abduction_L": 22,
         "shoulder_abduction_R": 22,
-        "elbow_flexion_L": 24,
         "elbow_flexion_R": 24,
-        "hand_grip_L": 18,
-        "hand_grip_R": 18
+        "hand_grip_R": 18,
+        "hand_grip_L": 56,
+        "thumb_cmc_flexion_L": 49,
+        "pinky_mcp_flexion_L": 3,
+        "ring_mcp_flexion_L": 33,
+        "index_mcp_flexion_L": 36,
+        "shoulder_flexion_L": -12.8,
+        "shoulder_abduction_L": 10.7,
+        "shoulder_external_rotation_L": -2.2,
+        "elbow_flexion_L": 78.7,
+        "forearm_pronation_L": -6.6,
+        "wrist_flexion_L": 10.6,
+        "wrist_radial_deviation_L": 21.1
       },
       "active_muscles": {
         "primary": ["quadriceps_R", "gluteus_medius_L"],
         "secondary": ["tibialis_anterior_R", "calves_L", "foot_intrinsics_L", "abdominals"]
       }
+    }
+  ],
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [0.257, -0.267, 0],
+      "size_m": [0.036, 0.036, 1.3]
+    }
+  ],
+  "surface_pins": [
+    {
+      "effector": "hand_L",
+      "surface": "pole",
+      "contact": "grip",
+      "offset_m": [0.0067, 0.042, 1.1]
     }
   ]
 }

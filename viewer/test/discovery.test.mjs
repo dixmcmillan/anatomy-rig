@@ -550,6 +550,12 @@ test("ankle searches distinguish resisted turns and lifts from rocks and stretch
   assert.ok(!ids(find("knee mobility")).includes("knee-to-wall-ankle-rock"));
 });
 
+test("the old supported title still finds the free-standing ankle turns", () => {
+  const id = "standing-ankle-inversion-eversion";
+  assert.equal(ids(find("Supported Ankle Inversion and Eversion"))[0], id);
+  assert.ok(ids(find("supported ankle inversion")).includes(id));
+});
+
 test("push-up progressions use the most specific name or slug in the question", () => {
   assert.deepEqual(ids(find("progression of wall push-up")), ["incline-push-up"]);
   assert.deepEqual(ids(find("progression of incline push-up")), ["push-up"]);
