@@ -148,8 +148,8 @@ Sizes are in mm. **Pick first** has the same meaning as in the [second pass](#fi
 
 | Batch | Clip and size | What shows | Likely fix |
 | --- | --- | --- | --- |
-| I1. Weight beside the foot, **pick first** | `banded-single-leg-carry-hip-thrust` (151 off balance) | It stands on the right foot with the pelvis still midway between the feet, for the whole clip | Shift the pelvis over the foot. Same fault as P2, so do them together. |
-| I2. Folded forward on nothing, **pick first** | `kneeling-downdog-roll-up` (127 off balance, hands 64 up, feet 36 up) | The trunk reaches far ahead of the knees while both hands hang in the air | Sit the hips back towards the heels, or rest the hands on the floor. Lower the feet too. |
+| I1. Weight beside the foot, **fixed** | `banded-single-leg-carry-hip-thrust` (151 off balance) | It stands on the right foot with the pelvis still midway between the feet, for the whole clip | Shift the pelvis over the foot. Same fault as P2. [Fixed](item-balance/README.md) |
+| I2. Folded forward on nothing, **fixed** | `kneeling-downdog-roll-up` (127 off balance, hands 64 up, feet 36 up) | The trunk reaches far ahead of the knees while both hands hang in the air | Sit the hips back towards the heels, or rest the hands on the floor. Lower the feet too. [Fixed](item-balance/README.md) |
 | I3. Kneeling limb hangs | `half-kneeling-hamstring-curl` (knee 43 up, 302 off balance), `kneeling-ball-thoracic-cars` (feet 38 up, 229 off balance, [since fixed](equipment-drift.md#the-kneeling-circle)) | The kneeling knee never reaches the floor. In the second, only the fronts of the knees touch and the shins slope up. | Lower the knee, and lay the shins and feet down, as in the [floating knees](floating-knees-sudden-starts.md#floating-knees). The trunk can keep its shape, so no pick is needed. |
 
 ### Intended or harmless
