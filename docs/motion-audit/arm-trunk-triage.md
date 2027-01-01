@@ -96,6 +96,8 @@ The hands are placed first and the elbows fall inside the body. Moving the elbow
 
 ## Unsure
 
+The bench rotation, jab and knee to elbow were later judged worth fixing. See [Three borderline arms, fixed](arm-trunk-borderline.md).
+
 ![Four borderline clips](arm-trunk-unsure.jpg)
 
 | Clip | What would settle it |
