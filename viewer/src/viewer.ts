@@ -1,4 +1,5 @@
 import { addBenchPart, inclineBench } from "./incline-bench.js";
+import { addRackPart, rack } from "./rack.js";
 import { addChairFrame, addFootplate, addRestraint, addThighPad, romanChair } from "./roman-chair.js";
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
@@ -1351,6 +1352,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const toePress = this.currentMotion?.tags?.includes("standing-hallux-press");
     const chair = romanChair(this.currentMotion);
     const bench = inclineBench(this.currentMotion);
+    const stand = rack(this.currentMotion);
     const key = list.length > 0 ? JSON.stringify([list, tilting, toePress, !!chair]) : "";
     if (key !== this.apparatusKey) {
       this.apparatusKey = key;
@@ -1399,7 +1401,9 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
         grp.position.set(pos[0], pos[2], -pos[1]);
         grp.rotation.y = THREE.MathUtils.degToRad(item.yaw_deg ?? 0);
 
-        if (bench && (item === bench.seat || item === bench.back)) {
+        if (stand?.parts.has(item)) {
+          addRackPart(grp, stand, item);
+        } else if (bench && (item === bench.seat || item === bench.back)) {
           addBenchPart(grp, bench, item === bench.seat, steelDarkMat, padMat);
         } else if (chair && item === chair.base) {
           addChairFrame(grp, chair, steelDarkMat);
