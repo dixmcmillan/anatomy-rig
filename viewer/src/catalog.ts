@@ -265,7 +265,7 @@ export const catalog: Record<string, Classification> = {
   "lumbar-cat-stretch": ["Lower back", "Quadruped", "Spinal flexion & extension", "Mobility", "Stretch"],
   "lumbar-locked-thoracic-segmentation": ["Thoracic spine", "Quadruped", "Spinal flexion & extension", "Motor control", "Segmentation"],
   "lumbar-roll-up": ["Lower back", "Seated", "Spinal flexion & extension", "Strength", "Segmentation"],
-  "lunge-lateral-hip-distraction": ["Hip", "Standing", "Lunge", "Mobility", "Lateral hip distraction"],
+  "lunge-lateral-hip-distraction": ["Hip", "Half kneeling", "Lunge", "Mobility", "Lateral hip distraction"],
   "manual-wrist-self-distraction": ["Wrist", "Seated", "Wrist control", "Mobility", "Wrist traction"],
   "march-with-opposite-arm-swing": ["Full body", "Standing", "Walk & carry", "Gait"],
   "median-nerve-elbow-and-wrist-slider": ["Forearm", "Standing", "Nerve glide", "Mobility", "Nerve glide"],

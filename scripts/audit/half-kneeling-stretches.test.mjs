@@ -57,6 +57,23 @@ for (const id of ["half-kneeling-adductor-stretch", press]) {
   });
 }
 
+// The lead foot is posed, not pinned, so the knee can leave the line of the foot.
+test("the banded lunge keeps the lead foot still while the knee moves in and out", async () => {
+  let sole, start, inward = 0, outward = 0;
+  await sample("lunge-lateral-hip-distraction", ({ skin, bone, at }) => {
+    const { shin_R, foot_R, foot_L } = skin.groups;
+    for (const group of [shin_R, foot_R, foot_L])
+      assert.ok(group.low >= -0.0005 && group.low < 0.003, group.name + " " + at);
+    sole ??= foot_L.points.filter(p => p.y < 0.006);
+    start ??= sole.map(p => p.clone());
+    assert.ok(sole.every((p, i) => p.distanceTo(start[i]) < 0.003), "lead foot moves, " + at);
+    const knee = bone("shin_L").x - bone("hindfoot_L").x;
+    inward = Math.min(inward, knee);
+    outward = Math.max(outward, knee);
+  });
+  assert.ok(inward < -0.05 && outward > 0.04, `knee ${inward} to ${outward} of the ankle`);
+});
+
 test("both hands cradle the ball with thumbs and fingers", async () => {
   let digits;
   await sample(press, ({ skin, viewer, at }) => {
