@@ -39,7 +39,9 @@
   "teaching": {
     "status": "draft",
     "setup": "Stand with both feet flat and both knees bent.",
-    "watch_for": ["Your knees stay bent as your heels lift and lower."]
+    "watch_for": [
+      "Your knees stay bent as your heels lift and lower."
+    ]
   },
   "keyframes": [
     {
@@ -56,8 +58,8 @@
         "elbow_flexion_R": 8,
         "knee_flexion_L": 27,
         "knee_flexion_R": 27,
-        "hip_flexion_L": 17,
-        "hip_flexion_R": 17,
+        "hip_flexion_L": 7.83,
+        "hip_flexion_R": 7.83,
         "ankle_dorsiflexion_L": 10,
         "ankle_dorsiflexion_R": 10,
         "shoulder_flexion_L": 36,
@@ -92,8 +94,8 @@
         "elbow_flexion_R": 8,
         "knee_flexion_L": 27,
         "knee_flexion_R": 27,
-        "hip_flexion_L": 17,
-        "hip_flexion_R": 17,
+        "hip_flexion_L": 5.53,
+        "hip_flexion_R": 5.53,
         "ankle_dorsiflexion_L": 10,
         "ankle_dorsiflexion_R": 10,
         "shoulder_flexion_L": 36,
@@ -128,8 +130,8 @@
         "elbow_flexion_R": 8,
         "knee_flexion_L": 27,
         "knee_flexion_R": 27,
-        "hip_flexion_L": 17,
-        "hip_flexion_R": 17,
+        "hip_flexion_L": 5.53,
+        "hip_flexion_R": 5.53,
         "ankle_dorsiflexion_L": 10,
         "ankle_dorsiflexion_R": 10,
         "shoulder_flexion_L": 36,
@@ -164,8 +166,8 @@
         "elbow_flexion_R": 8,
         "knee_flexion_L": 27,
         "knee_flexion_R": 27,
-        "hip_flexion_L": 17,
-        "hip_flexion_R": 17,
+        "hip_flexion_L": 7.83,
+        "hip_flexion_R": 7.83,
         "ankle_dorsiflexion_L": 10,
         "ankle_dorsiflexion_R": 10,
         "shoulder_flexion_L": 36,
