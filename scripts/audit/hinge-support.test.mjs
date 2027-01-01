@@ -141,7 +141,7 @@ for (const id of ["seated-ball-adduction", "banded-glute-bridge"]) {
       const width = bone("shin_L").x - bone("shin_R").x;
       const height = bone("pelvis").y;
       start ??= { width, height };
-      if (t === entry.phases[1].t) {
+      if (t === entry.phases.find(p => p.label === "Hold").t) {
         if (bridge) assert.ok(width > start.width + 0.13 && height > start.height + 0.12);
         else assert.ok(width < start.width - 0.05);
       }
