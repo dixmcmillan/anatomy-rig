@@ -79,136 +79,18 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 
 `node scripts/check_figure_builds.mjs` plays each offered movement in the viewer and samples the whole rep. It compares each build with Original at the same instant and fails if a build adds more than 5 mm under the floor, into equipment, or of a hand inside the body. It fails if a resting hand is carried more than 30 mm or its change moves faster than 60 mm/s, since it would then slide over the skin. It also fails if more than 25 mm is pressed flat, since nothing deeper has been reviewed by eye, or if the rendered depth below the floor differs from the measured one by more than 1 mm. Hand depth is read within 30 mm of the surface. A hand that Original already holds about that deep, as in some hands-on-hips poses, cannot be compared, so the check fails that movement too.
 
-| Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Equipment gap, mm | Nearest hand to body, mm | Result |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `bodyweight-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 89.3 to 77.0 | Pass |
-| `bodyweight-squat` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 89.3 to 88.5 | Pass |
-| `bodyweight-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 89.3 to 90.4 | Pass |
-| `hip-led-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 89.3 to 77.0 | Pass |
-| `hip-led-squat` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 89.3 to 88.5 | Pass |
-| `hip-led-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 89.3 to 90.4 | Pass |
-| `kettlebell-goblet-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 171.7 to 163.6 | Pass |
-| `kettlebell-goblet-squat` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 171.7 to 182.2 | Pass |
-| `kettlebell-goblet-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 171.7 to 175.4 | Pass |
-| `overhead-press` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 150.2 to 144.5 | Pass |
-| `overhead-press` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 150.2 to 167.4 | Pass |
-| `overhead-press` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 150.2 to 159.9 | Pass |
-| `wall-slide` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 248.9 to 241.4 | Pass |
-| `wall-slide` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 248.9 to 261.8 | Pass |
-| `wall-slide` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 248.9 to 251.7 | Pass |
-| `shoulder-car` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 41.6 to 33.6 | Pass |
-| `shoulder-car` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 41.6 to 18.8 | Pass |
-| `shoulder-car` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 41.6 to 31.3 | Pass |
-| `straight-knee-heel-drop-off-a-step` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 232.9 to 223.7 | Pass |
-| `straight-knee-heel-drop-off-a-step` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 232.9 to 218.6 | Pass |
-| `straight-knee-heel-drop-off-a-step` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 232.9 to 216.3 | Pass |
-| `bent-knee-heel-drop-off-a-step` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 231.0 to 219.3 | Pass |
-| `bent-knee-heel-drop-off-a-step` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 231.0 to 219.6 | Pass |
-| `bent-knee-heel-drop-off-a-step` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 231.0 to 216.5 | Pass |
-| `standing-overhead-shelf-reach` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 153.8 to 142.7 | Pass |
-| `standing-overhead-shelf-reach` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 153.8 to 141.5 | Pass |
-| `standing-overhead-shelf-reach` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 153.8 to 138.1 | Pass |
-| `bench-supported-kettlebell-row` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 123.2 to 108.2 | Pass |
-| `bench-supported-kettlebell-row` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 123.2 to 131.6 | Pass |
-| `bench-supported-kettlebell-row` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 123.2 to 119.3 | Pass |
-| `floor-get-up` | Fuller figure | 0.0 to 0.0 | 7.8, pelvis at 11.5 s | 0.0 | 0.0 | 0.0 | 100.6 to 98.7 | Pass |
-| `floor-get-up` | Female frame | 0.0 to 0.0 | 15.4, left thigh at 10.8 s | 9.4, upper back at 0.0 s | 0.0 | 0.0 | 100.6 to 101.5 | Pass |
-| `floor-get-up` | Softer torso | 0.0 to 0.0 | 10.2, upper back at 0.0 s | 2.3, left forearm at 0.0 s | 0.0 | 0.0 | 100.6 to 100.3 | Pass |
-| `prone-press-up` | Fuller figure | 0.3 to 0.3 | 8.9, lower trunk at 5.2 s | 0.0 | 0.9 | 0.0 | 75.8 to 68.6 | Pass |
-| `prone-press-up` | Female frame | 0.3 to 0.1 | 12.7, lower trunk at 4.9 s | 18.2, thigh at 2.0 s | 0.0 | 0.0 | 75.8 to 92.7 | Pass |
-| `prone-press-up` | Softer torso | 0.3 to 0.0 | 21.3, lower trunk at 5.2 s | 8.7, thigh at 2.0 s | 1.6 | 0.0 | 75.8 to 83.7 | Pass |
-| `glute-bridge` | Fuller figure | 0.2 to 0.2 | 8.6, upper back at 4.3 s | 0.0 | 0.0 | 0.0 | 376.2 to 371.5 | Pass |
-| `glute-bridge` | Female frame | 0.1 to 0.0 | 10.6, pelvis at 6.0 s | 10.4, upper back at 0.0 s | 0.0 | 0.0 | 376.2 to 373.1 | Pass |
-| `glute-bridge` | Softer torso | 0.2 to 0.0 | 13.9, upper back at 6.0 s | 2.3, head at 0.2 s | 0.0 | 0.0 | 376.2 to 370.4 | Pass |
-| `supine-pelvic-tilt` | Fuller figure | 0.0 to 0.0 | 0.1 | 0.0 | 0.0 | 0.0 | 219.8 to 209.4 | Pass |
-| `supine-pelvic-tilt` | Female frame | 0.0 to 0.0 | 1.9, lower back at 2.0 s | 0.0 | 0.0 | 0.0 | 219.8 to 194.4 | Pass |
-| `supine-pelvic-tilt` | Softer torso | 0.0 to 0.0 | 6.2, upper back at 1.7 s | 2.2, head at 0.3 s | 0.0 | 0.0 | 219.8 to 205.7 | Pass |
-| `dead-bug` | Fuller figure | 0.0 to 0.0 | 3.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 326.1 | Pass |
-| `dead-bug` | Female frame | 0.0 to 0.0 | 8.2, lower back at 0.0 s | 0.0 | 0.0 | 0.0 | 324.5 to 323.1 | Pass |
-| `dead-bug` | Softer torso | 0.0 to 0.0 | 6.1, upper back at 0.0 s | 2.2, head at 0.0 s | 0.0 | 0.0 | 324.5 to 323.9 | Pass |
-| `bird-dog` | Fuller figure | 0.0 to 0.0 | 1.3, right shin at 0.3 s | 0.0 | 0.0 | 0.0 | 314.5 to 316.0 | Pass |
-| `bird-dog` | Female frame | 0.0 to 0.0 | 0.0 | 7.1, right shin at 0.5 s | 0.0 | 0.0 | 314.5 to 312.7 | Pass |
-| `bird-dog` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 314.5 to 314.1 | Pass |
-| `cat-cow` | Fuller figure | 0.0 to 0.0 | 1.4, left shin at 4.2 s | 0.0 | 0.0 | 0.0 | 305.4 to 298.0 | Pass |
-| `cat-cow` | Female frame | 0.0 to 0.0 | 0.0 | 6.7, left shin at 4.2 s | 0.0 | 0.0 | 305.4 to 312.7 | Pass |
-| `cat-cow` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 305.4 to 305.0 | Pass |
-| `forearm-plank` | Fuller figure | 0.0 to 0.0 | 5.0, right forearm at 5.1 s | 0.0 | 0.0 | 0.0 | 191.7 to 193.2 | Pass |
-| `forearm-plank` | Female frame | 0.0 to 0.0 | 0.0 | 5.0, left forearm at 4.3 s | 0.0 | 0.0 | 191.7 to 191.5 | Pass |
-| `forearm-plank` | Softer torso | 0.0 to 0.0 | 0.0 | 3.9, right forearm at 4.3 s | 0.0 | 0.0 | 191.7 to 189.9 | Pass |
-| `push-up` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 68.2 to 62.4 | Pass |
-| `push-up` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 68.2 to 75.9 | Pass |
-| `push-up` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 68.2 to 68.9 | Pass |
-| `incline-push-up` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 96.2 to 90.8 | Pass |
-| `incline-push-up` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 96.2 to 99.6 | Pass |
-| `incline-push-up` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 96.2 to 92.2 | Pass |
-| `pull-up` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 144.2 to 138.3 | Pass |
-| `pull-up` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 144.2 to 161.2 | Pass |
-| `pull-up` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 144.2 to 153.6 | Pass |
-| `scapular-pull-up` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 258.0 to 259.6 | Pass |
-| `scapular-pull-up` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 258.0 to 255.6 | Pass |
-| `scapular-pull-up` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 258.0 to 258.0 | Pass |
-| `trx-suspension-row` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 193.5 to 186.4 | Pass |
-| `trx-suspension-row` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 193.5 to 205.4 | Pass |
-| `trx-suspension-row` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 193.5 to 194.1 | Pass |
-| `single-arm-dumbbell-row` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 113.3 to 98.7 | Pass |
-| `single-arm-dumbbell-row` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 113.3 to 119.2 | Pass |
-| `single-arm-dumbbell-row` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 113.3 to 110.7 | Pass |
-| `barbell-back-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 3.8, upper back at 0.57 s | 187.6 to 178.7 | Pass |
-| `barbell-front-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 1.2 | 0.0 | 132.6 to 133.3 | Pass |
-| `barbell-front-squat` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 132.6 to 135.4 | Pass |
-| `barbell-front-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 8.7, right shoulder blade at 3.54 s | 132.6 to 123.5 | Pass |
-| `bench-sit-to-stand` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 5.1, left thigh at 1.31 s | 175.4 to 174.3 | Pass |
-| `split-squat` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 241.0 to 227.9 | Pass |
-| `split-squat` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 241.0 to 239.0 | Pass |
-| `split-squat` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 241.0 to 230.5 | Pass |
-| `reverse-lunge` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 139.2 to 127.6 | Pass |
-| `reverse-lunge` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 139.2 to 139.9 | Pass |
-| `reverse-lunge` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 139.2 to 136.7 | Pass |
-| `forward-step-up` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 372.8 to 360.0 | Pass |
-| `forward-step-up` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 372.8 to 358.0 | Pass |
-| `forward-step-up` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 372.8 to 360.1 | Pass |
-| `lateral-step-up` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 375.7 to 364.9 | Pass |
-| `lateral-step-up` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 375.7 to 358.0 | Pass |
-| `lateral-step-up` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 375.7 to 360.1 | Pass |
-| `barbell-romanian-deadlift` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 113.9 to 102.6 | Pass |
-| `barbell-romanian-deadlift` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 113.9 to 116.1 | Pass |
-| `barbell-romanian-deadlift` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 113.9 to 110.7 | Pass |
-| `dumbbell-stiff-leg-deadlift` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 100.8 to 89.8 | Pass |
-| `dumbbell-stiff-leg-deadlift` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 100.8 to 93.0 | Pass |
-| `dumbbell-stiff-leg-deadlift` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 100.8 to 96.0 | Pass |
-| `farmers-walk` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 56.7 to 45.8 | Pass |
-| `farmers-walk` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 56.7 to 49.7 | Pass |
-| `farmers-walk` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 56.7 to 54.2 | Pass |
-| `hip-car` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 58.5 to 55.3 | Pass |
-| `hip-car` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 58.5 to 64.1 | Pass |
-| `hip-car` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 58.5 to 64.2 | Pass |
-| `standing-calf-raise` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 234.5 | Pass |
-| `standing-calf-raise` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 252.5 | Pass |
-| `standing-calf-raise` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 240.9 to 242.7 | Pass |
-| `kickstand-hip-hinge` | Fuller figure | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.9 | Pass |
-| `kickstand-hip-hinge` | Female frame | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 1.7 | Pass |
-| `kickstand-hip-hinge` | Softer torso | 0.0 to 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.7 to 0.7 | Pass |
-| `side-lying-clamshell` | Fuller figure | 0.0 to 0.0 | 11.9, lower right thigh at 0.0 s | 0.0 | 3.9 | 0.0 | 0.6 to 2.0 | Pass |
-| `side-lying-clamshell` | Female frame | 0.0 to 0.0 | 8.9, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 0.6 to 2.0 | Pass |
-| `side-lying-clamshell` | Softer torso | 0.0 to 0.0 | 0.8 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 0.6 to 2.6 | Pass |
-| `side-lying-lateral-leg-raise` | Fuller figure | 0.0 to 0.0 | 10.5, right upper arm at 0.0 s | 0.0 | 3.9 | 0.0 | 0.3 to 0.9 | Pass |
-| `side-lying-lateral-leg-raise` | Female frame | 0.0 to 0.0 | 7.7, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 0.3 to 1.0 | Pass |
-| `side-lying-lateral-leg-raise` | Softer torso | 0.0 to 0.0 | 0.6 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 0.3 to 1.0 | Pass |
-| `side-lying-bent-knee-abduction` | Fuller figure | 0.0 to 0.0 | 13.1, lower right thigh at 0.0 s | 0.0 | 3.9 | 0.0 | 1.0 to 1.0 | Pass |
-| `side-lying-bent-knee-abduction` | Female frame | 0.0 to 0.0 | 6.3, right shin at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 1.0 to 0.9 | Pass |
-| `side-lying-bent-knee-abduction` | Softer torso | 0.0 to 0.0 | 2.1, right thigh at 0.0 s | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 1.0 to 1.7 | Pass |
-| `side-lying-adduction-extension` | Fuller figure | 0.0 to 0.0 | 11.6, lower right thigh at 4.0 s | 0.0 | 4.0 | 0.1 | 3.3 to 2.2 | Pass |
-| `side-lying-adduction-extension` | Female frame | 0.0 to 0.0 | 7.1, right shin at 3.4 s | 9.5, right upper arm at 4.0 s | 4.4 | 0.2 | 3.3 to 1.1 | Pass |
-| `side-lying-hip-internal-rotation` | Fuller figure | 0.0 to 0.0 | 10.5, right upper arm at 0.0 s | 0.0 | 3.9 | 0.0 | 3.0 to 2.5 | Pass |
-| `side-lying-hip-internal-rotation` | Female frame | 0.0 to 0.0 | 7.0, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 3.0 to 0.2 | Pass |
-| `side-lying-hip-internal-rotation` | Softer torso | 0.0 to 0.0 | 0.0 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 3.0 to 1.5 | Pass |
-| `side-lying-hip-capsular-car` | Fuller figure | 0.0 to 0.0 | 10.5, right upper arm at 0.0 s | 0.0 | 3.9 | 0.0 | 0.9 to 1.2 | Pass |
-| `side-lying-hip-capsular-car` | Female frame | 0.0 to 0.0 | 7.6, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 0.9 to 0.8 | Pass |
-| `side-lying-sciatic-knee-glide` | Fuller figure | 0.0 to 0.0 | 10.5, right upper arm at 0.0 s | 0.0 | 3.9 | 0.0 | 3.8 to 2.9 | Pass |
-| `side-lying-sciatic-knee-glide` | Female frame | 0.0 to 0.0 | 7.7, right thigh at 0.0 s | 9.2, right upper arm at 0.0 s | 0.8 | 0.0 | 3.8 to 1.8 | Pass |
-| `side-lying-sciatic-knee-glide` | Softer torso | 0.0 to 0.0 | 0.0 | 5.6, right forearm at 0.0 s | 0.8 | 0.1 | 3.8 to 3.3 | Pass |
+The [coverage list](figure-builds/coverage.md) gives the result for every build on each of the 48 reviewed movements, offered or not, with the difference from Original in mm and the reason where a build is not offered. All 141 offered combinations pass. Of the 99 that are not offered, 25 fail. The other 74 are **Fuller waist** and **Fuller legs**: one is withheld by rule and the rest have not been reviewed by eye.
 
-Each range reads Original to build. "Nearest hand" is the smallest distance over the rep from a hand to the changed surface elsewhere on the body. Hands that rest on the body are listed under **Hand depth**. No other hand entered the body. "Pressed flat" is the most added surface the floor holds up at any instant. "Lifted off floor" is the largest gap where Original rests and a slimmer build does not. The check reports it without a limit.
+Before a release, or after changing a reviewed clip or a build, check the list with `--coverage --check` and regenerate it with `--coverage` if it is out of date:
+
+```sh
+node scripts/check_figure_builds.mjs --coverage --check
+node scripts/check_figure_builds.mjs --coverage
+```
+
+Each needs current exports and the viewer library (`make build viewer-lib`) and takes about five minutes. The comparison allows 0.3 mm for small differences between exports.
+
+"Nearest hand" compares the smallest distance over the rep from a hand to the changed surface elsewhere on the body. Hands that rest on the body are listed under **Hand depth**. No other hand entered the body. "Pressed flat" is the most added surface the floor holds up at any instant. "Lifted off floor" is the largest gap where Original rests and a slimmer build does not. The check reports it without a limit.
 
 **Equipment gap** shows the largest increase in clearance over the rep. At each sample, the check finds each body region's nearest skin vertex to each visible equipment mesh. If Original is less than 5 mm from the mesh, it subtracts Original's distance from the build's distance at that instant. The nearest vertex can change within the region. A hand still gripping the bar cannot hide a gap at the upper back.
 
@@ -263,6 +145,41 @@ Depth of the resting hand, with the hand left where Original has it and then car
 Values follow the order Fuller figure, Female frame, Softer torso.
 
 A neighbouring region can still support a bar when one region moves away. For example, Softer torso adds 8.7 mm at the right shoulder blade in `barbell-front-squat`. Direct measurements put the nearest point on Softer torso 5.5 mm from the bar in `barbell-back-squat` and 8.1 mm in `barbell-front-squat` (Original 1.7 and 3.7 mm), and within 3.5 mm of the seat in `bench-sit-to-stand`. Builds with more than 10 mm of absolute clearance at a load-bearing support were left out.
+
+## Comparison views
+
+Each sheet shows one build beside Original at the same camera, floor and pose, at the start, the middle and the end of the rep. Close views follow each full view. A red frame marks a visible miss. A build appears only on the movements that offer it.
+
+| Sheet | Tasks shown |
+| --- | --- |
+| [Fuller figure](figure-builds/fuller.jpg), [Female frame](figure-builds/female.jpg), [Softer torso](figure-builds/soft_torso.jpg) | Shelf reach, bench-supported row, squat with a thigh band, heel drop, overhead press, floor get-up, and the thighs in the prone press-up |
+| [Fuller waist](figure-builds/waist.jpg) | Squat with a thigh band, heel drop, overhead press |
+| [Fuller legs](figure-builds/legs.jpg) | Heel drop, overhead press |
+
+`node docs/figure-builds/sheets.mjs` renders them again from [views.json](figure-builds/views.json), which also holds the marks. Marks are placed by hand after measuring, so review them when a pose changes.
+
+## Remaining fit issues
+
+Two offered combinations show a miss of more than 15 mm. Neither changes what is offered here.
+
+- **Female frame, `prone-press-up`, 1.97 s.** The thighs sit 18.2 mm above the floor where Original rests on it. The check reports lift off the floor without a limit, so this passes.
+- **All four offered builds, `kettlebell-goblet-squat`, 0 s and 4.2 s.** The ends of the thigh band stand off the outer thighs by about 18 mm on Fuller figure, 23 mm on Female frame and 28 mm on Softer torso and Fuller waist. Original has the same gap, about 28 mm, so the band itself needs refitting. At the bottom, 1.65 s, the gap is 8 to 13 mm. No build passes through the band. The equipment gap only follows regions within 5 mm of Original, so the check does not report this.
+
+Smaller misses on offered builds:
+
+| Build | Movement | Time, s | What shows |
+| --- | --- | --- | --- |
+| Female frame | `glute-bridge`, `floor-get-up` | 0 | Upper back 10.4 and 9.4 mm above the floor while lying |
+| Female frame | The seven side-lying movements that offer it | 0 to 4 | Lower upper arm 9.2 to 9.5 mm above the floor |
+| Female frame | `bird-dog`, `cat-cow` | 0.5, 4.2 | Shin 7.1 and 6.7 mm above the floor |
+| Softer torso | `prone-press-up` | 1.97 | Thighs 8.7 mm above the floor |
+| Softer torso | `prone-press-up` | 5.25 | Abdomen pressed flat by 21.3 mm, the most of any offered build |
+| Female frame | `floor-get-up` | 10.76 | Left thigh pressed flat by 15.4 mm |
+| Softer torso | `barbell-front-squat` | 3.54 | Right shoulder blade 8.7 mm further from the bar |
+| Softer torso | `bench-sit-to-stand` | 1.31 | Left thigh 5.1 mm further from the bench |
+| Fuller figure, Female frame | `side-lying-adduction-extension` | 2.89, 1.24 | Head 4.0 and 4.4 mm into the block |
+
+Combinations that fail stay unlisted. [Checked and not offered](#checked-and-not-offered) explains them, and the coverage list gives each time and region.
 
 ## Still needs work
 

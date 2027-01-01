@@ -9,10 +9,13 @@
 // contacts cannot differ, except that the viewer carries a hand resting on the
 // body with the build's skin. The check reports how far. See docs/figure-builds.md.
 //
-// Usage: node scripts/check_figure_builds.mjs [--samples 32] [movement-id ...]
+// Usage: node scripts/check_figure_builds.mjs [--samples 32] [--coverage [--check]] [movement-id ...]
 // Without IDs it checks the movements and builds offered in
 // viewer/src/figure-builds/motions.json and fails when one exceeds a limit.
 // With IDs it reports every build for those movements, to qualify a new one.
+// With --coverage it measures every build, offered or not, on each reviewed
+// movement and writes docs/figure-builds/coverage.md. Add --check to compare
+// with that file instead and fail when it is out of date.
 // Needs `make build` and `npm run build:lib` in viewer/.
 import fs from "node:fs";
 import http from "node:http";
@@ -35,12 +38,22 @@ export const LIMITS_MM = { floor: 5, pressed: 25, equipment: 5, equipmentGap: 10
 // A hand's depth is read against surface vertices within this distance of it.
 const HAND_REACH_M = 0.03;
 
+// Reviewed movements that offer no other build. Coverage lists why.
+const NOT_OFFERED = ["seated-shin-grab-stretch", "side-lying-hip-ir-isometric", "wall-reach-hip-hinge", "hip-thrust"];
+// A build withheld by a rule in viewer/src/figure-build.ts, not by this check.
+const WITHHELD = { "kettlebell-goblet-squat legs": "Within the limits. Withheld because the thigh band is fitted to Original" };
+const COVERAGE = path.join(ROOT, "docs", "figure-builds", "coverage.md");
+
 const args = process.argv.slice(2);
+const flag = name => args.includes(name) && !!args.splice(args.indexOf(name), 1);
+const coverage = flag("--coverage"), check = flag("--check");
 const at = args.indexOf("--samples");
 const samples = at < 0 ? 32 : Number(args.splice(at, 2)[1]);
 const listed = JSON.parse(fs.readFileSync(path.join(BUILDS, "motions.json"), "utf8"));
-const ids = args.length ? args : Object.keys(listed);
-const builds = fs.readdirSync(BUILDS).filter(name => name !== "motions.json").map(name => path.basename(name, ".json"));
+if (check && !coverage || coverage && args.length) throw new Error("--check needs --coverage, which takes no movement IDs");
+const ids = coverage ? [...Object.keys(listed), ...NOT_OFFERED] : args.length ? args : Object.keys(listed);
+const WHOLE = ["fuller", "female", "soft_torso"];
+const builds = coverage ? [...WHOLE, "waist", "legs"] : WHOLE;
 
 const TYPES = { ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".glb": "model/gltf-binary" };
 const PAGE = `<!doctype html><script type="importmap">${JSON.stringify({
@@ -66,7 +79,7 @@ async function work() {
   await page.goto(`http://127.0.0.1:${server.address().port}`);
   for (let next; (next = queue.shift());) {
     const [index, id] = next;
-    results[index] = await page.evaluate(measure, { id, builds: args.length ? builds : listed[id], samples, reach: HAND_REACH_M });
+    results[index] = await page.evaluate(measure, { id, builds: coverage || args.length ? builds : listed[id], samples, reach: HAND_REACH_M });
     console.error("checked", id);
   }
   await browser.close();
@@ -83,9 +96,10 @@ async function measure({ id, builds, samples, reach }) {
     await viewer.loadManifest("/assets/motions/manifest.json", "/assets");
     window.ready = true;
   }
+  await viewer.loadMotion(id);
+  const offers = MovementViewer.prototype.getFigureBuilds.call(viewer);
   // Qualify a build before motions.json offers it.
   viewer.getFigureBuilds = () => ["original", ...builds];
-  await viewer.loadMotion(id);
   viewer.pause();
   const body = viewer.currentRoot.getObjectByName("AnatomyFigure");
   const { position, normal, skinIndex, skinWeight } = body.geometry.attributes;
@@ -127,7 +141,8 @@ async function measure({ id, builds, samples, reach }) {
     const vertex = k => index ? index.getX(k) : k;
     const triangles = [];
     for (let k = 0; k < (index ?? points).count; k += 3) {
-      triangles.push(new THREE.Triangle().setFromAttributeAndIndices(points, vertex(k), vertex(k + 1), vertex(k + 2)));
+      const triangle = new THREE.Triangle().setFromAttributeAndIndices(points, vertex(k), vertex(k + 1), vertex(k + 2));
+      triangles.push({ triangle, box: new THREE.Box3().setFromPoints([triangle.a, triangle.b, triangle.c]) });
     }
     return triangles;
   }
@@ -144,11 +159,15 @@ async function measure({ id, builds, samples, reach }) {
         p.fromArray(out, i * 3);
         if (box.distanceToPoint(p) >= best) continue;
         triangles ??= worldTriangles(mesh);
-        for (const tri of triangles) best = Math.min(best, tri.closestPointToPoint(p, q).distanceTo(p));
+        for (const { triangle, box } of triangles) {
+          if (box.distanceToPoint(p) < best) best = Math.min(best, triangle.closestPointToPoint(p, q).distanceTo(p));
+        }
       }
       return best;
     }
     for (const [part, vertices] of parts) {
+      // A region the build leaves alone, such as a hand on a grip, has no gap.
+      if (vertices.every(i => [0, 1, 2].every(k => poses[0][i * 3 + k] === poses[1][i * 3 + k]))) continue;
       const original = closest(vertices, poses[0], near);
       if (original >= near) continue;
       const gap = closest(vertices, poses[1], Infinity) - original;
@@ -239,7 +258,7 @@ async function measure({ id, builds, samples, reach }) {
     const shift = i => Math.hypot(...[0, 1, 2].map(k => position.array[i * 3 + k] - base[i * 3 + k]));
     const surface = [...lead.keys()].filter(i => shift(i) > 0.001);
     const row = {
-      id, build: name, floor: [0, 0], hand: [0, 0], gap: [Infinity, Infinity], drawn: 0,
+      id, build: name, offered: offers.includes(name), floor: [0, 0], hand: [0, 0], gap: [Infinity, Infinity], drawn: 0,
       pressed: 0, pressedAt: "", lifted: 0, liftedAt: "", equipment: 0, equipmentAt: null,
       equipmentGap: 0, equipmentGapAt: "", carried: 0, carriedSpeed: 0,
     };
@@ -307,26 +326,82 @@ async function measure({ id, builds, samples, reach }) {
   return rows;
 }
 
-const mm = metres => (metres * 1000).toFixed(1);
+const mm = metres => (metres * 1000).toFixed(1).replace(/^-0\.0$/, "0.0");
 const where = (metres, at) => mm(metres) + (metres > 0.001 ? ` (${at})` : "");
-let failed = false;
-console.log("| Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Equipment gap, mm | Nearest hand, mm | Hand in body, mm | Hand carried, mm | Result |");
-console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
 for (const row of rows) {
-  const over = [];
+  const over = row.over = [];
   if ((row.floor[1] - row.floor[0]) * 1000 > LIMITS_MM.floor) over.push("floor");
   if (row.pressed * 1000 > LIMITS_MM.pressed) over.push("pressed");
   if (row.drawn * 1000 > LIMITS_MM.drawn) over.push(`drawn depth differs by ${mm(row.drawn)}`);
   if (row.equipment * 1000 > LIMITS_MM.equipment) over.push(`equipment (${row.equipmentAt})`);
   if (row.equipmentGap * 1000 > LIMITS_MM.equipmentGap) over.push(`equipment gap (${row.equipmentGapAt})`);
-  if ((row.hand[1] - row.hand[0]) * 1000 > LIMITS_MM.hand) over.push("hand");
+  if ((row.hand[1] - row.hand[0]) * 1000 > LIMITS_MM.hand) over.push("hand in body");
   // Depth is only read near the surface, so a hand this deep cannot be compared.
   else if (row.hand[1] > HAND_REACH_M * 0.9) over.push("hand too deep to compare");
   if (row.carried * 1000 > LIMITS_MM.carried) over.push("hand carried too far");
   if (row.carriedSpeed * 1000 > LIMITS_MM.carriedSpeed) over.push(`hand slides at ${Math.round(row.carriedSpeed * 1000)} mm/s`);
-  if (over.length && listed[row.id]?.includes(row.build)) failed = true;
-  console.log(`| ${row.id} | ${row.build} | ${mm(row.floor[0])} to ${mm(row.floor[1])} | ${where(row.pressed, row.pressedAt)} | ${where(row.lifted, row.liftedAt)} | ${mm(row.equipment)} | `
-    + `${where(row.equipmentGap, row.equipmentGapAt)} | ${mm(row.gap[0])} to ${mm(row.gap[1])} | ${mm(row.hand[0])} to ${mm(row.hand[1])} | ${mm(row.carried)} | `
-    + `${over.length ? "Over: " + over.join(", ") : "Pass"} |`);
+}
+let failed = rows.some(row => row.over.length && row.offered);
+if (coverage) {
+  const text = coverageText();
+  if (check) {
+    const stale = differences(fs.existsSync(COVERAGE) ? fs.readFileSync(COVERAGE, "utf8") : "", text);
+    for (const line of stale) console.error(line);
+    if (stale.length) console.error("docs/figure-builds/coverage.md is out of date. Run node scripts/check_figure_builds.mjs --coverage");
+    failed ||= stale.length > 0;
+  } else {
+    fs.mkdirSync(path.dirname(COVERAGE), { recursive: true });
+    fs.writeFileSync(COVERAGE, text);
+  }
+} else {
+  console.log("| Movement | Build | Under floor, mm | Pressed flat, mm | Lifted off floor, mm | Into equipment, mm | Equipment gap, mm | Nearest hand, mm | Hand in body, mm | Hand carried, mm | Result |");
+  console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+  for (const row of rows) {
+    console.log(`| ${row.id} | ${row.build} | ${mm(row.floor[0])} to ${mm(row.floor[1])} | ${where(row.pressed, row.pressedAt)} | ${where(row.lifted, row.liftedAt)} | ${mm(row.equipment)} | `
+      + `${where(row.equipmentGap, row.equipmentGapAt)} | ${mm(row.gap[0])} to ${mm(row.gap[1])} | ${mm(row.hand[0])} to ${mm(row.hand[1])} | ${mm(row.carried)} | `
+      + `${row.over.length ? "Over: " + row.over.join(", ") : "Pass"} |`);
+  }
+}
+
+function coverageText() {
+  const LABELS = { fuller: "Fuller figure", female: "Female frame", soft_torso: "Softer torso", waist: "Fuller waist", legs: "Fuller legs" };
+  const total = test => rows.filter(test).length;
+  const line = cells => `| ${cells.join(" | ")} |`;
+  const count = (label, mine) => line([label, total(row => mine(row) && row.offered && !row.over.length), total(row => mine(row) && row.offered && row.over.length),
+    total(row => mine(row) && !row.offered && row.over.length), total(row => mine(row) && !row.offered && !row.over.length)]);
+  return `# Figure build coverage
+
+Generated by \`node scripts/check_figure_builds.mjs --coverage\`. Do not edit by hand. [Figure builds](../figure-builds.md#coverage) explains the check and its limits.
+
+The check covers ${ids.length} movements at ${samples + 1} instants each. Any movement not listed here offers only **Original** because no other build has been reviewed on it.
+
+| Build | Offered, passes | Offered, fails | Not offered, fails | Not offered, passes |
+| --- | --- | --- | --- | --- |
+${builds.map(name => count(LABELS[name], row => row.build === name)).join("\n")}
+${count("All", () => true)}
+
+## Every movement and build
+
+Each value is the largest difference from Original at the same instant, in mm, with the region and time in brackets where it exceeds 1 mm. **Nearest hand** is the change in the smallest distance from a hand to the changed surface, so a negative value is closer.
+
+| Movement | Build | Offered | Contact | Deeper under floor | Pressed flat | Lifted off floor | Into equipment | Equipment gap | Nearest hand | Hand deeper in body | Hand carried | Why not offered |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+${rows.map(row => line([`\`${row.id}\``, LABELS[row.build], row.offered ? "Yes" : "No", row.over.length ? "Fails" : "Passes",
+    mm(Math.max(0, row.floor[1] - row.floor[0])), where(row.pressed, row.pressedAt), where(row.lifted, row.liftedAt), where(row.equipment, row.equipmentAt),
+    where(row.equipmentGap, row.equipmentGapAt), mm(row.gap[1] - row.gap[0]), mm(Math.max(0, row.hand[1] - row.hand[0])), mm(row.carried),
+    row.offered ? "" : row.over.length ? `Over the limit: ${row.over.join(", ")}` : WITHHELD[`${row.id} ${row.build}`] ?? "Within the limits, not reviewed by eye"])).join("\n")}
+`;
+}
+
+// Lines that differ. A rebuilt clip can shift a reading slightly or move a tied
+// peak, so allow 0.3 mm and ignore the bracketed region and time.
+function differences(saved, fresh) {
+  const split = text => text.trimEnd().split("\n").map(line => line.replace(/ \([^)|]* at [\d.]+ s\)/g, "").split(/(-?\d+\.\d+)/));
+  const a = split(saved), b = split(fresh), out = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const same = a[i]?.length === b[i]?.length && a[i].every((part, k) => k % 2 ? Math.abs(part - b[i][k]) < 0.301 : part === b[i][k]);
+    if (!same) out.push(`- ${a[i]?.join("") ?? ""}\n+ ${b[i]?.join("") ?? ""}`);
+  }
+  return out;
 }
 process.exit(failed ? 1 : 0);
