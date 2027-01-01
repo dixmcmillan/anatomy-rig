@@ -17,7 +17,7 @@ supine-lumbar-rolls,balance,body,4.3,162.6,1,"confirmed, since fixed"
 standing-ankle-inversion-eversion,balance,body,3.8,149.5,1,"confirmed, since fixed"
 dumbbell-suitcase-march,balance,"body, load ignored",1.8,148.3,4,"confirmed, batch P2: the body is beside the standing foot"
 standing-elevated-hip-flexion-lift-off,balance,body,4.5625,147.5,1,"confirmed, since fixed"
-pilates-double-leg-stretch,balance,body,4,145.2,4,"confirmed, batch P1: only the seat and legs carry the curl"
+pilates-double-leg-stretch,balance,body,4,145.2,4,"confirmed, batch P1: only the seat and legs carry the curl. Since fixed, see seat-curl-support/README.md"
 bent-knee-single-leg-heel-lowering,balance,body,1.5,137.3,1,"confirmed, since fixed"
 thoracic-twist-crunch,balance,body,2.3,136.4,1,unclear: the head and arms stay up between reps; needs a coach to say whether they should rest
 knees-up-cross-crunch,balance,"body, load ignored",2.3,131.9,1,unclear: the head and arms stay up between reps; needs a coach to say whether they should rest
@@ -26,11 +26,11 @@ tripod-get-up,balance,body,0.3333,131.3,1,unclear: the seat has just left the fl
 suitcase-step-and-balance,balance,"body, load ignored",0.5833,119.2,1,"seen, unclear"
 bent-knee-soleus-raise,balance,body,2,109.8,1,"confirmed, since fixed"
 footwork-toe-articulation,balance,body,4.2,102.5,1,"confirmed, since fixed"
-hollow-ankle-taps,balance,body,0.0333,99.9,3,"confirmed, batch P1: only the seat and legs carry the curl"
-pilates-single-straight-leg-stretch,balance,body,0.25,99.8,7,"confirmed, batch P1: only the seat and legs carry the curl"
-supine-straight-knee-hip-flexion-pails-rails,balance,body,3,97.5,1,"confirmed, batch P1: only the seat and legs carry the curl"
+hollow-ankle-taps,balance,body,0.0333,99.9,3,"confirmed, batch P1: only the seat and legs carry the curl. Since fixed, see seat-curl-support/README.md"
+pilates-single-straight-leg-stretch,balance,body,0.25,99.8,7,"confirmed, batch P1: only the seat and legs carry the curl. Since fixed, see seat-curl-support/README.md"
+supine-straight-knee-hip-flexion-pails-rails,balance,body,3,97.5,1,"confirmed, batch P1: only the seat and legs carry the curl. Since fixed, see seat-curl-support/README.md"
 hollow-rock,balance,body,0.2917,96,5,intended or harmless: the rock is changing direction
-self-resisted-hamstring-hold-relax,balance,body,9.75,91.9,1,"confirmed, batch P1: only the seat and legs carry the curl"
+self-resisted-hamstring-hold-relax,balance,body,9.75,91.9,1,"confirmed, batch P1: only the seat and legs carry the curl. Since fixed, see seat-curl-support/README.md"
 supported-kettlebell-calf-raise,balance,"body, load ignored",2,89.1,1,"confirmed, since fixed"
 dumbbell-calf-raise,balance,"body, load ignored",2.6667,76.4,1,"confirmed, since fixed"
 kickstand-hip-hinge,balance,body,1.5,73,2,"confirmed, batch P2: the trunk tips forward and the hips stay over the foot"
@@ -104,7 +104,7 @@ suitcase-carry,pop,toe_2_02_R,0.1667,8.2,2,fixed since the first pass
 kettlebell-goblet-squat,pop,ring_01_L,2.3,8.1,1,fixed since the first pass
 one-arm-kettlebell-swing,pop,head,1.2,8.1,1,"intended or harmless: a fast step, landing or release"
 reverse-lunge,pop,shin_R,0.5,8.1,2,"intended or harmless: a fast step, landing or release"
-supine-straight-knee-hip-flexion-pails-rails,rest,ribs,0.5833,78.8,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor"
+supine-straight-knee-hip-flexion-pails-rails,rest,ribs,0.5833,78.8,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor. Since fixed, see seat-curl-support/README.md"
 push-up,rest,ribs,2.3167,78.7,1,intended or harmless: the lift is the movement
 childs-pose-to-cobra,rest,ribs,6.25,78.5,3,intended or harmless: the lift is the movement
 long-lever-heel-bridge,rest,sit_bones,5,74.6,1,intended or harmless: the lift is the movement
@@ -112,18 +112,18 @@ kneeling-side-bridge,rest,sit_bones,1.875,73.6,1,intended or harmless: the lift 
 modified-curl-up,rest,head,4.5,70.9,2,intended or harmless: the lift is the movement
 backward-crab-walk,rest,sit_bones,5.5,70,1,intended or harmless: the lift is the movement
 chin-tuck-with-head-lift,rest,head,2.3125,67.1,2,intended or harmless: the lift is the movement
-hollow-ankle-taps,rest,ribs,5.35,63.9,2,"confirmed, batch P1: the whole rib cage hangs clear of the floor"
+hollow-ankle-taps,rest,ribs,5.35,63.9,2,"confirmed, batch P1: the whole rib cage hangs clear of the floor. Since fixed, see seat-curl-support/README.md"
 single-leg-heel-dig-bridge,rest,sit_bones,1.5667,63.9,2,not viewed
 heel-supported-dumbbell-pullover,rest,sit_bones,3.8,59.6,1,intended or harmless: the lift is the movement
 pelvic-roll-up-fly,rest,sit_bones,1.5667,58.4,1,intended or harmless: the lift is the movement
-pilates-double-leg-stretch,rest,ribs,3.3333,53.4,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor"
-pilates-single-straight-leg-stretch,rest,ribs,1.6667,53.4,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor"
+pilates-double-leg-stretch,rest,ribs,3.3333,53.4,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor. Since fixed, see seat-curl-support/README.md"
+pilates-single-straight-leg-stretch,rest,ribs,1.6667,53.4,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor. Since fixed, see seat-curl-support/README.md"
 weighted-prone-shoulder-hover,rest,sit_bones,0.5,46.4,12,"confirmed, since fixed (the head now rests on the hands, 23.5)"
 kneeling-forearm-plank,rest,sit_bones,5.2667,44.2,1,intended or harmless: the lift is the movement
-pilates-hundred,rest,ribs,0.5,43.7,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor"
+pilates-hundred,rest,ribs,0.5,43.7,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor. Since fixed, see seat-curl-support/README.md"
 quadruped-thread-the-needle,rest,ribs,5.375,42.7,1,intended or harmless: the lift is the movement
 side-lying-shoulder-clock,rest,ribs,0.5,42.1,1,"intended or harmless: the approved side-lying setup, with the ribs between shoulder and hip"
-self-resisted-hamstring-hold-relax,rest,ribs,0.5,41.2,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor"
+self-resisted-hamstring-hold-relax,rest,ribs,0.5,41.2,1,"confirmed, batch P1: the whole rib cage hangs clear of the floor. Since fixed, see seat-curl-support/README.md"
 prone-abduction-hover,rest,sit_bones,0.5,40.7,1,"confirmed, since fixed"
 prone-block-swimmer,rest,sit_bones,0.5,40.7,1,"confirmed, since fixed"
 prone-shoulder-abduction-pails,rest,sit_bones,0.5,40.7,1,"confirmed, since fixed"

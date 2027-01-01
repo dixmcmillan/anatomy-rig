@@ -1,85 +1,72 @@
 # Six curls balanced on the seat
 
-**Waiting for a pick. No motion has changed yet.** This is batch P1 of the [second pass](../library-coverage.md#second-pass-every-lead-viewed). Two clips are rendered, because they differ most in kind. The other four follow from the same choice.
+**Decision: a medium curl for five clips, and lying flat for the sixth.** The low back and ribs now carry the body. Before, all six balanced on the seat with a wedge of air up to the shoulders.
 
-| Clip | Recommended | Why |
-| --- | --- | --- |
-| `hollow-ankle-taps` | **C** | Same curl as A, and the fingers still reach the ankle. One phrase of text changes. |
-| `supine-straight-knee-hip-flexion-pails-rails` | **B** | No text asks for a lift, and its bent-knee partner already lies with the head and shoulders down. |
-| `pilates-double-leg-stretch` | **A** | "Stay curled." |
-| `pilates-single-straight-leg-stretch` | **A** | "Hold a chest curl" |
-| `pilates-hundred` | **A** | "Keep the chest lifted." |
-| `self-resisted-hamstring-hold-relax` | **A**, smaller | "with the shoulders slightly raised" |
+[`hollow-ankle-taps`](#hollow-ankle-taps) · [`supine-straight-knee-hip-flexion-pails-rails`](#supine-straight-knee-hip-flexion-pailsrails) · [`pilates-double-leg-stretch`](#pilates-double-leg-stretch) · [`pilates-single-straight-leg-stretch`](#pilates-single-straight-leg-stretch) · [`pilates-hundred`](#pilates-hundred) · [`self-resisted-hamstring-hold-relax`](#self-resisted-hamstring-hold-relax) · [Known leftovers](#known-leftovers)
 
-- **A** is the medium curl from the [supine curl repair](../supine-curl-support/README.md). The pelvis tips back about as far as the low back rounds, so the low back and lower ribs rest while the head and shoulders stay up.
-- **B** rests the head and shoulders on the floor.
-- **C** is A with the heels drawn in. It applies to the ankle taps only.
+This is batch P1 of the [second pass](../library-coverage.md#second-pass-every-lead-viewed).
 
-Gaps are mm above the floor, over every half frame of the baked clip. "Gap under the ribs" is the lowest skin of the rib cage and shoulder blades. "Off balance" is how far the centre of mass is outside everything that touches.
+## What changed
+
+| Clip | Gap under the ribs | Off balance | Low back, rounded | Head height |
+| --- | ---: | ---: | ---: | ---: |
+| `hollow-ankle-taps` | 55 to 105 → 5 to 9 | 32 to 100 → 0 | 6 to 24° → 20° | 280 to 467 → 218 to 288 |
+| `supine-straight-knee-hip-flexion-pails-rails` | 77 to 79 → 0 to 1 | 82 to 97 → 0 | 15° → 0° | 250 to 252 → 1 to 2 |
+| `pilates-double-leg-stretch` | 43 to 53 → 1 to 9 | 81 to 145 → 0 | 5° → 20° | 251 to 261 → 223 to 231 |
+| `pilates-single-straight-leg-stretch` | 46 to 53 → 1 to 8 | 80 to 100 → 0 | 5° → 20° | 253 to 261 → 223 to 230 |
+| `pilates-hundred` | 44 → 2 | 30 → 0 | 5° → 20° | 251 → 225 |
+| `self-resisted-hamstring-hold-relax` | 41 → 0 | 82 to 92 → 0 | 3° → 9° | 167 → 134 |
+
+Lengths are mm, lowest to highest over every key, frame and half frame. "Gap under the ribs" is the lowest skin of the rib cage and shoulder blades. "Off balance" is how far the centre of mass is outside everything that touches.
+
+- **The shape** comes from the [supine curl repair](../supine-curl-support/README.md). The pelvis tips back about as far as the low back rounds, so the chest stays low while the upper back curls.
+- **The legs** keep their line in the room except where noted below.
+- **Timing, cues and muscles** have not changed. One phrase of text has, in the ankle taps.
+
+[`seat-curl.test.mjs`](../../../scripts/audit/seat-curl.test.mjs) checks the supports. Every test in it fails on the old clips.
 
 ## Hollow ankle taps
 
-| | Current | A | B | C |
-| --- | ---: | ---: | ---: | ---: |
-| Gap under the ribs | 55 to 105 | 3 to 7 | 0 to 10 | 5 to 9 |
-| Low back, rounded | 6° to 24° | 20° | 0° to 20° | 20° |
-| Off balance | 32 to 100 | 0 | 0 | 0 |
-| Neck (limits: 50° flexion, 45° extension) | 2° flexion | 6° flexion | 8.5° extension to 6° flexion | 6° flexion |
-| Head height | 280 to 467 | 216 to 286 | 1 to 286 | 218 to 288 |
-| Fingers to ankle in the reach | 2 | 93 | 93 | 2 |
-| Knee bend | 92° | 92° | 92° | 109° |
+With the ribs down, a straight arm stops 93 short of the ankle. The thighs now come 10° and the knees 17° further in, so the fingers still tap it. The audit listed the old gap as 64, but it was 105 during the reach. The scan ignores anything over 80.
 
-![The current ankle taps and three options](hollow-ankle-taps.jpg)
+"Lie with both legs up at 90/90" became "Lie with both legs up, heels drawn in a little".
 
-The audit listed this clip at 64. The gap is really 105 during the reach. The scan ignores anything over 80.
-
-The current pose reaches the ankle only by sitting up off the floor. With the ribs down, the shoulders are lower and a straight arm stops at mid-shin. C brings the thighs 10° and the knees 17° further in to make up the difference.
+![Ankle taps before and after](hollow-ankle-taps.jpg)
 
 ## Supine straight-knee hip flexion PAILs/RAILs
 
-| | Current | A | B |
-| --- | ---: | ---: | ---: |
-| Gap under the ribs | 77 to 79 | 8 | 0 to 1 |
-| Low back, rounded | 15° | 13° | 0° |
-| Off balance | 82 to 97 | 0 | 0 |
-| Neck (limits: 50° flexion, 45° extension) | 9° extension | 8° flexion | 8.5° extension |
-| Head height | 250 to 252 | 179 | 1 to 2 |
+The text asks for no lift, and the bent-knee partner already lies flat. The head, shoulders and free left arm now rest on the floor.
 
-![The current straight-knee hold and two options](supine-straight-knee-hip-flexion-pails-rails.jpg)
+![Straight-knee hold before and after](supine-straight-knee-hip-flexion-pails-rails.jpg)
 
-There is no third option here. A bigger curl would tip the pelvis further and arch the left hip more to keep that leg on the floor. A already needs 13° of hip extension on that side. The right leg keeps the same line in all three, and the free left arm now rests on the floor.
+## Pilates double leg stretch
 
-## What each clip's text asks for
+"Stay curled." The knees come 6° closer in the gather, so the hands still meet the shins.
 
-"Untrue" lists every line in the clip that the option would contradict.
+![Double leg stretch before and after](pilates-double-leg-stretch.jpg)
 
-| Clip | Asks for | Untrue under A | Untrue under B |
-| --- | --- | --- | --- |
-| `hollow-ankle-taps` | A or C: "curl up from just below the ribs", "Stay lifted." | None. The name says "Taps", but the hand would not touch the ankle. | "Hand to thigh. Stay lifted." (2.6 and 7.4 s) |
-| `supine-straight-knee-hip-flexion-pails-rails` | Neither. "Hold the outer thigh with a long knee" fits both. | None | None |
-| `pilates-double-leg-stretch` | A: "Curl up with both hands on the shins", "Stay curled." | None | Both of those lines |
-| `pilates-single-straight-leg-stretch` | A: "Hold a chest curl and cradle the raised calf" | None | That line |
-| `pilates-hundred` | A: "Hold a curl with straight legs raised", "Keep the chest lifted." | None | Both of those lines |
-| `self-resisted-hamstring-hold-relax` | A: "Lie on your back with the shoulders slightly raised" | None | That line, and "with your shoulders slightly raised" in the setup |
+## Pilates single straight-leg stretch
 
-**Under C**, one line in `hollow-ankle-taps` becomes untrue: "Lie with both legs up at 90/90". Suggested: "Lie with both legs up, heels drawn in a little".
+"Hold a chest curl." The raised leg comes 4° closer, so both hands still hold the calf.
 
-## The four clips not rendered
+![Straight-leg stretch before and after](pilates-single-straight-leg-stretch.jpg)
 
-A quick trial of A on one or two key poses each, without baking:
+## Pilates Hundred
 
-| Clip | Gap under the ribs | Off balance | Low back | What else has to move |
-| --- | ---: | ---: | ---: | --- |
-| `pilates-double-leg-stretch` | 51 → 9 | 145 → 0 | 20° | Knees 6° closer in the gather, so the hands still meet the shins |
-| `pilates-single-straight-leg-stretch` | 53 → 8 | 100 → 0 | 20° | Raised leg 4° closer, so both hands still hold the calf |
-| `pilates-hundred` | 44 → 2 | 30 → 0 | 20° | Arms about 8° higher, so they still pump just above the mat |
-| `self-resisted-hamstring-hold-relax` | 41 → 4 | 92 → 0 | 9° | Arms refitted to the same hold. The left leg stays down, so the curl is smaller. |
+"Keep the chest lifted." The arms turn up 8° at the shoulder. The hands pump between 118 and 49 above the mat, against 116 and 48 before.
 
-## When the pick is applied
+![Hundred before and after](pilates-hundred.jpg)
 
-- **A or B on the ankle taps** needs [hand-clearance.test.mjs](../../../scripts/audit/hand-clearance.test.mjs) changed, because it requires the fingers on the ankle. B would also fail its limit on ankle movement (4.9 against 4).
-- **B on the ankle taps** also needs a pin on the thigh. The steadying hand drifts 21 away during the lift.
-- **Research notes** quote some old angles: 5° low back in the [Hundred](../../research/r5-breathing-and-gaze.md), 65° hips in the [straight-leg stretch](../../research/cue-timing-pilates-yoga-ballet.md), and, under A only, 112° in the [PAILs clip](../../research/cue-timing-pails-rails.md).
-- **The Hundred's timing test** expects exactly 12° at the shoulder on each pump, so it has to follow the arms.
+## Self-resisted hamstring hold-relax
 
-Measured on the Original figure and judged from stills, not live playback.
+"With the shoulders slightly raised." The left leg stays on the floor, so a smaller curl is enough. A bigger one would arch that hip.
+
+![Hold-relax before and after](self-resisted-hamstring-hold-relax.jpg)
+
+## Known leftovers
+
+- **The seat is 12 to 14 up** in the ankle taps and when the knees are gathered in the double leg stretch. The weight is on the low back just above it. The drift scan raises this at its limit of 12. It does not show in a still.
+- **Two speed changes remain**, in the double leg stretch at 3.5 s and the straight-leg stretch at 0.5 and 2.75 s. They were there before, and are still [listed as unclear](../library-coverage.md#what-stays-unclear).
+- **The hand in the PAILs clip** still sits 13 off the thigh. It was 15 before.
+
+The [options](https://github.com/dixmcmillan/anatomy-rig/tree/c61acfb3fbaa2cdc0e402240976694e6b88a6f9e/docs/motion-audit/seat-curl-support) this was picked from show two of the clips. Measured on the Original figure and judged from stills, not live playback.
