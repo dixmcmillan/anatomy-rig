@@ -145,7 +145,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Come up if the hip pinches.",
+      "cue": "Hip pinching? Come up.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 21,

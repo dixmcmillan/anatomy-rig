@@ -104,6 +104,8 @@ The [validator](../../scripts/validate.py) reports **0 moving holds, 4 moving se
 | Boxing lead foot pivot, [0.36–0.68](http://localhost:5173/?motion=boxing-lead-foot-pivot&t=0.36&view=front) | *Shift left*. Pelvis moves 68 left during the heel lift. |
 | Two leg snap down to stick, [1–1.375](http://localhost:5173/?motion=two-leg-snap-down-to-stick&t=1&view=side_right) | *Hips back*. Pelvis moves 185 back and 175 down. |
 
+**Follow-up** · [All eleven rewritten with their limits kept](cue-timing.md#addendum-641-motions). The table below quotes the earlier cues.
+
 The [other eleven cues](cue-timing-band-traction.md) are each *Pause* at **3.5–4.5**. All have identical endpoint DOFs. Maximum skin movement from the start at the midpoint and end is under 0.001. Each cue gives a limit on the preceding action. Keep the condition, and check whether it can be read before the return.
 
 | Clip at pause | Words | Condition to retain |

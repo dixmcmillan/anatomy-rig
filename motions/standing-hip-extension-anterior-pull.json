@@ -196,7 +196,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Stop before your back arches.",
+      "cue": "Don't arch your back.",
       "easing": "smooth",
       "dofs": {
         "hip_flexion_L": 7,

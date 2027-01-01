@@ -96,7 +96,7 @@
     {
       "t": 1.5,
       "label": "Draw toward chest",
-      "cue": "The band pulls toward your feet.",
+      "cue": "Stop if the front of your hip pinches.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -130,7 +130,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Stop if the front of the hip pinches.",
+      "cue": "Pinching? Ease back.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,

@@ -125,7 +125,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Ease forward if the groin pinches.",
+      "cue": "Groin pinching? Ease forward.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 86,

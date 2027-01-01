@@ -92,6 +92,8 @@ The [audit](../../scripts/audit_cue_timing.py) assigns exactly 27 clips to famil
 | Long cue | 121 / 27 | 11 / 11 | 275 / 55 | 165 / 39 |
 | **Any** | **147 / 27** | **11 / 11** | **318 / 59** | **182 / 43** |
 
+**Follow-up** · [All eleven pause cues now fit their second](cue-timing.md#addendum-641-motions). The note below describes the earlier build.
+
 **Remaining reading time.** Eleven one-second pauses at 3.5 s keep the original safety wording. These are the six other thigh cuff directions above and five left-anchor clips (elevated foot, half kneel, both quadruped variations and squat). The longest two, the cross-body stretch and squat, have nine words each. Pause to read them. The six stop instructions about worsening discomfort, numbness or tingling remain in both the descriptions and the two-second rest or hang cues.
 
 - **Source.** All 635 IDs and 7,042 keys matched outside the three permitted fields. The 153 family keys include 152 changed cues, 66 changed labels and two changes to primary highlights in standing hip extension. No camera, timing, pose, equipment, description or teaching fields changed.

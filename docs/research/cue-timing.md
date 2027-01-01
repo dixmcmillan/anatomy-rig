@@ -1,6 +1,6 @@
 # Cue timing across the motion library
 
-> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work. The [638-motion addendum](#addendum-638-motions) has the current status and the last squat and step corrections.
+> This is the original 620-motion snapshot. See the [635-motion follow-up](cue-timing-635.md) for the revised counts, playback evidence and remaining work. The [638-motion addendum](#addendum-638-motions) has the last squat and step corrections. The [641-motion addendum](#addendum-641-motions) has the current status.
 
 **Correct 249 of the 620 motions, starting with squats, bridges and hinges.** In 175 the text is late whenever the body moves. In 74 it is late for part of the clip. 370 are fine and 1 is unclear. The highlights are late too in 87 of the 249.
 
@@ -972,3 +972,71 @@ The other families have no timing warnings and no open late findings. Contact an
 - **Contacts named in the text.** The [support text check](../../scripts/audit/support-intent.mjs) flags none of its 53 checks. It skips contacts on equipment, so those were measured separately. In `reverse-step-up` the left foot never drops below the step top while over the step. In `wall-squat` the back stays within 0.6 mm of the wall. In `lateral-step-down` the heel reaches the floor with the toes about 43 mm up.
 - **Playback.** Headless Chromium checked the label and cue against the source during one full loop at 1x, at both paused ends, at every key and midpoint forward and in reverse, for single-frame steps across each change, and while looping each of the 37 phases across its boundary. It also played each step in Learn to its stop and read the setup and finish checks. The step-up comparison shows matching labels from either side.
 - **Limits.** Rendering used software WebGL at reduced resolution. It confirms which text shows and when, but cannot say whether a person can read it in time.
+
+## Addendum: 641 motions
+
+**Eleven thigh cuff clips now show pause cues that fit their one-second pause.** The library is down from 19 timing warnings in 18 clips to 8 in 7. This addendum covers `main` at [`c1ca322`](https://github.com/dixmcmillan/anatomy-rig/tree/c1ca322) for [#222](https://github.com/dixmcmillan/anatomy-rig/issues/222). It replaces the remaining work list above.
+
+### Status at 641
+
+All 638 earlier IDs survive, and three were added. Each cell gives warnings / distinct clips.
+
+| Group | Before | After | What is left |
+| --- | ---: | ---: | --- |
+| Late instructions (read by hand) | 5 / 5 | 0 / 0 | None confirmed |
+| Final text skipped by a loop | 0 / 0 | 0 / 0 | None |
+| Cue too long to read | 15 / 14 | 4 / 3 | Two-word boxing and jumping cues |
+| Intentional moving setup | 4 / 4 | 4 / 4 | Four clips, listed under remaining work |
+| Moving hold | 0 / 0 | 0 / 0 | None |
+| **Any warning** | **19 / 18** | **8 / 7** | |
+
+**Clips changed since the last review.** I compared the joint angles in all 49 clips whose poses changed after `30f2f5d` with the reviewed version. The changes reposition a supporting arm or hand, or the trunk at a contact. Every main movement still goes the same way under the same label and cue. `worlds-greatest-stretch` gained three in-between keys that repeat the text around them.
+
+**New clips.** `incline-barbell-bench-press` and `seated-long-axis-hip-traction-with-ankle-pumps` name the movement that starts at each key and have no warning. `cane-assisted-walking` was left for its own branch. All three are now in the [audit script](../../scripts/audit_cue_timing.py), under families 4, 20 and 15.
+
+### Corrected: one-second pauses in thigh cuff clips
+
+These clips share one pattern: take up the band, move for two seconds, pause from 3.5 to 4.5 s, return, release. Nothing moves during the pause. Four words fit in that second, and the old cues ran from five to nine.
+
+Five of them were also **late**. They said when to stop a movement that had already stopped. Where the earlier step had room, the limit moved there. Otherwise the pause now says what to do if it pinches, using the return that comes next.
+
+| Clip | Phase | Interval (s) | Problem | Old cue | New cue | Why |
+| --- | --- | --- | --- | --- | --- | --- |
+| `elevated-foot-hip-flexion-posterior-pull` | Pause | 3.5 to 4.5 | Too long, late | Stop before the hip pinches. | Hip pinching? Come up. | The fold is over. Rise is next. |
+| `elevated-foot-lateral-hip-distraction` | Pause | 3.5 to 4.5 | Too long | Come up if the hip pinches. | Hip pinching? Come up. | Same advice in four words. |
+| `half-kneeling-hip-flexor-anterior-pull` | Pause | 3.5 to 4.5 | Too long | Stop for pinching or discomfort. | Pinching or discomfort? Stop. | Keeps both signs and the stop. |
+| `half-kneeling-lateral-hip-distraction` | Pause | 3.5 to 4.5 | Too long | Back off if the groin pinches. | Groin pinching? Back off. | Same advice in four words. |
+| `posterior-hip-capsule-stretch-lateral-pull` | Move across | 1.5 to 3.5 | Takes the pelvis limit | Guide the knee toward your left shoulder. | Knee toward left shoulder. Keep your pelvis still. | The pelvis can only roll while the knee crosses. |
+| | Pause | 3.5 to 4.5 | Too long, late | Stop before the pelvis rolls or the groin pinches. | Groin pinching? Back off. | The groin limit stays. Return is next. |
+| `quadruped-internal-rotation-bias-lateral-hip-distraction` | Pause | 3.5 to 4.5 | Too long | Ease forward if the groin pinches. | Groin pinching? Ease forward. | Same advice in four words. |
+| `quadruped-rock-back-inferior-posterior-pull` | Pause | 3.5 to 4.5 | Too long | Stay short of any pinching. | Stay short of pinching. | One word over. It still makes sense as advice for holding the depth. |
+| `quadruped-rock-back-lateral-hip-distraction` | Pause | 3.5 to 4.5 | Too long | Ease forward if the groin pinches. | Groin pinching? Ease forward. | Same advice in four words. |
+| `squat-lateral-hip-distraction` | Squat | 1.5 to 3.5 | Takes the depth limit | Sit back with both heels down. | Sit back, heels down, to a comfortable depth. | Depth is chosen on the way down. |
+| | Pause | 3.5 to 4.5 | Too long, late | Pause at a comfortable depth, before any groin pinch. | Groin pinching? Come up. | The groin limit stays. Rise is next. |
+| `standing-hip-extension-anterior-pull` | Pause | 3.5 to 4.5 | Too long, late | Stop before your back arches. | Don't arch your back. | The thigh is held back here, so the back can still arch. |
+| `supine-knee-to-chest-inferior-pull` | Draw toward chest | 1.5 to 3.5 | Takes the pinch limit | The band pulls toward your feet. | Stop if the front of your hip pinches. | The limit applies as the knee comes in. The description and arrow still give the band direction. |
+| | Pause | 3.5 to 4.5 | Too long, late | Stop if the front of the hip pinches. | Pinching? Ease back. | Return is next. |
+
+**What was checked before editing.** All phase names, highlights, camera choices, key times and loop text stay. None of the 11 has teaching steps, a motion guide or a comparison anchor. Nothing in the viewer or tests looks up the old wording.
+
+### Remaining work by family at 641
+
+| Family | Clips and intervals (s) | What to decide |
+| --- | --- | --- |
+| 1. Squats, lunges and steps | `lateral-step-down` 2, `front-foot-elevated-deep-split-squat` 6, `hand-supported-mini-squat` 3.75, `slow-eccentric-squat` 5.5, `spanish-squat` 6.5 | Whether one or two words with a label can be read in half a second or less. |
+| 3. Hinges and deadlifts | `seated-good-morning` 3.125 to 5.5 | Intentional. Sit tall names the rise. Confirm it does not read as a setup. |
+| 4. Pushing and pulling | `pull-up`, `single-arm-dumbbell-row` | The [highlight choices](cue-timing-pushing-pulling.md) need a coach. Timing is fine. |
+| 10. Neck | `neutral-cervical-rotation-isometric` 0 to 1.5 | Intentional. Set up covers the hand reaching the face. |
+| 11. Spine mobility | `seated-shin-grab-stretch` 5.2 to 6.4 | Intentional. Sit tall covers the rise and the hand release. |
+| 15. Walking, gait and carries | `cane-assisted-walking` | Poses are changing on another branch. Read its many captions under half a second once those settle. |
+| 20. Band and self traction | The 11 clips above | Read the new wording. Four pauses now name an action where the old cue gave a limit: `elevated-foot-hip-flexion-posterior-pull`, `posterior-hip-capsule-stretch-lateral-pull`, `squat-lateral-hip-distraction`, `supine-knee-to-chest-inferior-pull`. |
+| 21. Pilates, yoga and ballet | `pilates-spine-stretch-forward` 4.75 to 6 | Intentional. Sit tall names the last of the rise. |
+| 23. Boxing and jumping | `boxing-lead-foot-pivot` 0.36 to 0.68 (Shift left.), `two-leg-snap-down-to-stick` 1 to 1.375 (Hips back.) | Only one word fits, and one word loses the direction. Choose between dropping the cue, putting the direction in the label and a slower demonstration. |
+| | `boxing-jab` 0.32 to 0.76 and 0.76 to 1.2 | Same choice. Poses are changing on another branch. |
+
+Two groups have no warning:
+
+- **Very short cues.** 116 captions in 51 clips last under half a second, up from 107 in 49. The nine new ones are in `cane-assisted-walking` and `incline-barbell-bench-press`.
+- **Loop ends that repeat the last action.** The five lunges listed [above](#remaining-work-by-family) still need the same decision about a paused end.
+
+The other families have no timing warnings and no open late findings.

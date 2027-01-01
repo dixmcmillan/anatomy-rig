@@ -95,7 +95,7 @@
     {
       "t": 1.5,
       "label": "Move across",
-      "cue": "Guide the knee toward your left shoulder.",
+      "cue": "Knee toward left shoulder. Keep your pelvis still.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
@@ -130,7 +130,7 @@
     {
       "t": 3.5,
       "label": "Pause",
-      "cue": "Stop before the pelvis rolls or the groin pinches.",
+      "cue": "Groin pinching? Back off.",
       "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": -90,
