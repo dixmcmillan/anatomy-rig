@@ -126,7 +126,7 @@ progress("single-leg-balance", "single-arm-overhead-balance", "Balance with a du
 progress("single-leg-balance", "single-leg-knee-extension-balance", "Extend the lifted knee while balancing.", "Keep the raised knee bent.");
 progress("single-leg-balance", "single-leg-overhead-ball-lift", "Raise a ball overhead on one leg.", "Practice standing on one leg without the ball.");
 progress("single-leg-balance", "single-leg-calf-isometric", "Rise onto the forefoot and hold the heel up.", "Keep the heel down during the balance.");
-progress("short-arc-knee-extension", "long-arc-knee-extension", "Extend the knee through a longer arc from a seat.", "Support the knee on a block for a shorter arc.");
+progress("short-arc-knee-extension", "long-arc-knee-extension", "Extend the knee through a longer arc from a seat.", "Support the knee on a foam roller for a shorter arc.");
 progress("floor-press-hover", "floor-press-hover-abduction", "Open and close the elbows while maintaining the hover.", "Hold the elbows in place.");
 progress("seated-elbow-bend-and-straighten", "dumbbell-hammer-curl", "Use dumbbells with a neutral grip while standing.", "Practice bending the elbows seated with no load.");
 progress("dead-bug-arm-lowering", "stability-ball-dead-bug", "Coordinate an arm and leg reach around the ball.", "Leave out the ball and move the arms only.");

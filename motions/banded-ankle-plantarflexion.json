@@ -1,7 +1,7 @@
 {
   "id": "banded-ankle-plantarflexion",
   "name": "Banded Ankle Plantarflexion",
-  "description": "Sit with the right calf on a round bolster and the heel free. Wrap the band under the ball of the foot and grip one end in each hand.",
+  "description": "Sit with the right calf on a foam roller and the heel free. Wrap the band under the ball of the foot and grip one end in each hand.",
   "fps": 24,
   "duration_s": 5.5,
   "loop": true,
@@ -60,7 +60,7 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Sit with your right calf on a round bolster and your heel free. Pass the band under the ball of your foot and hold an end in each hand.",
+    "setup": "Sit with your right calf on a foam roller and your heel free. Pass the band under the ball of your foot and hold an end in each hand.",
     "watch_for": ["Both hands stay still and the band stays taut."]
   },
   "keyframes": [

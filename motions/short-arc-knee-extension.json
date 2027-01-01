@@ -1,14 +1,14 @@
 {
   "id": "short-arc-knee-extension",
   "name": "Short Arc Knee Extension",
-  "description": "Lie on your back with a round bolster beneath your right knee. Straighten the knee to lift your heel, then lower slowly.",
+  "description": "Lie on your back with a foam roller beneath your right knee. Straighten the knee to lift your heel, then lower slowly.",
   "fps": 24,
   "duration_s": 6,
   "loop": true,
   "ground_contact": "floor",
   "apparatus": [
     {
-      "id": "bolster",
+      "id": "roller",
       "kind": "foam_roller",
       "position_m": [
         -0.16,
@@ -52,7 +52,7 @@
   },
   "teaching": {
     "status": "draft",
-    "setup": "Lie on your back with a round bolster beneath your bent right knee and your heel down.",
+    "setup": "Lie on your back with a foam roller beneath your bent right knee and your heel down.",
     "watch_for": [
       "Your thigh stays still as you lift your heel. Lower the heel slowly to the start."
     ]

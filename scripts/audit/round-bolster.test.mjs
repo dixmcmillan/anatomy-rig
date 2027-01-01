@@ -6,8 +6,8 @@ import { timeline } from "./scan.mjs";
 
 const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
 
-// Distance from the bolster's axis to a skin triangle, seen along the axis.
-// A bolster lies across the leg, so its round section is all that matters.
+// Distance from the roller's axis to a skin triangle, seen along the axis.
+// A roller lies across the leg, so its round section is all that matters.
 function reach(tri, y, z) {
   let least = Infinity, turns = 0;
   for (const [i, a] of tri.entries()) {
@@ -23,7 +23,7 @@ for (const [id, part, heel] of [
   ["short-arc-knee-extension", /^(thigh|shin|patella).*_R/, { down: [0, 6], up: [2, 3], rise: 0.1 }],
   ["banded-ankle-plantarflexion", /^shin.*_R/, { free: 0.02 }],
 ]) {
-  test(id + " rests the right leg on a round bolster throughout the rep", async () => {
+  test(id + " rests the right leg on a foam roller throughout the rep", async () => {
     const entry = motions.find(m => m.id === id);
     const { kind, position_m: [x, y, floor], size_m: [width, depth, height] } = entry.apparatus[0];
     const clip = await loadClip(entry), skin = skinReader(clip.mesh);
@@ -41,7 +41,7 @@ for (const [id, part, heel] of [
         const d = reach(tri, floor + height / 2, -y) - height / 2;
         if (d < gap) [gap, bone] = [d, face[0].bone];
       }
-      assert.ok(gap > -0.0005 && gap < 0.003, `bolster gap ${(gap*1000).toFixed(1)} mm at ${t} s`);
+      assert.ok(gap > -0.0005 && gap < 0.003, `roller gap ${(gap*1000).toFixed(1)} mm at ${t} s`);
       assert.match(bone, part, "resting part at " + t);
       const low = Math.min(...skin.vertices.filter(v => v.bone === "hindfoot_R").map(v => v.p.y));
       if (heel.free) assert.ok(low > heel.free, "heel free at " + t);
@@ -50,6 +50,6 @@ for (const [id, part, heel] of [
     }
     assert.equal(kind, "foam_roller");
     assert.equal(depth, height, "round section");
-    assert.equal(floor, 0, "bolster on the floor");
+    assert.equal(floor, 0, "roller on the floor");
   });
 }
