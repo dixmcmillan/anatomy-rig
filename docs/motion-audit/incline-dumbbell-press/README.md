@@ -4,7 +4,7 @@
 
 ![Start, halfway, bottom and top from the side, front, three-quarter and close views](poses.jpg)
 
-It is the [flat dumbbell press](../../../motions/dumbbell-bench-press.json) with the trunk raised by 30° and the hips and shoulders bent 30° further. The thighs and arms keep their direction in the room, so the feet stay flat and the forearms stay vertical. The bench is the same `seat` and `backrest` pair as the incline barbell press, set to 30°. The hands use the fitted dumbbell grip.
+It is the [flat dumbbell press](../../../motions/dumbbell-bench-press.json) with the trunk raised by 30° and the hips and shoulders bent 30° further. The thighs and arms keep their direction in the room, so the feet stay flat and the forearms stay vertical. The bench is the same `seat` and `backrest` pair as the incline barbell press, set to 30°. The viewer draws the pair as a [hinged bench](../../research/apparatus-next.md#the-hinged-look-built). The hands use the fitted dumbbell grip.
 
 ## What to look at before the tag comes off
 

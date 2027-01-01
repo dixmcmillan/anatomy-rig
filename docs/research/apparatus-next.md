@@ -2,7 +2,7 @@
 
 **Build the bolster first, then the adjustable bench, then the cable. Leave the hip pad out.** The bolster and the 30° press work with parts every published viewer already knows.
 
-This is an options study for [#395](https://github.com/dixmcmillan/anatomy-rig/issues/395). Nothing here is built. The equipment on the sheets is mock geometry drawn by [throwaway scripts](#repeat-the-study).
+This is an options study for [#395](https://github.com/dixmcmillan/anatomy-rig/issues/395). Parts built since then are marked in their sections. The equipment on the sheets is mock geometry drawn by [throwaway scripts](#repeat-the-study).
 
 ## Picks to make
 
@@ -80,6 +80,43 @@ Each cell reads start / bottom of the press / return.
 | Embedded package | New package to show the new frame. Older ones draw today's look | New package first. Older ones reject the whole manifest |
 
 Redrawing the frame also changes how the shipped 20° press looks, so that clip needs a fresh clearance check against its rack.
+
+### The hinged look, built
+
+The viewer now draws option B from the same `seat` and `backrest` parts. Three versions were compared with the old drawing.
+
+[![The welded bench and three hinged versions at 20, 30 and 45 degrees, from the side, three-quarter and front](apparatus-next/bench-looks.jpg)](apparatus-next/bench-looks.jpg)
+
+| | **B. Hinge, long strut** | B2. Seat post, high strut, thin pads | B3. High rail, short strut |
+| --- | --- | --- | --- |
+| Hinge and strut | **One sloping post to the hinge. The strut meets the middle of the back** | Two upright posts. The strut meets the back two thirds up | The strut stands on a rail under the seat |
+| Pads | **55 mm, as before** | 45 mm | 55 mm |
+| From the side | **One clear triangle that changes with the angle** | The strut looks like a third post at 45° | Closest to the old bench |
+| From three-quarter | **Strut and stops show behind the hips** | The same, with more posts behind the calves | The thigh and seat hide most of the strut |
+
+**Applied: B.** The front foot and both pads stay where they were. The rear foot moves back to stand under the raised end. The sheet hides the rack and barbell in the 20° clip.
+
+Only two clips use this bench, at 20° and 30°. The 45° column is a throwaway draft, not a library clip. Distances in mm at every key, frame and half frame, before → after where they differ:
+
+| | `incline-barbell-bench-press`, 20° | `incline-dumbbell-bench-press`, 30° | Draft, 45° | Largest change |
+| --- | ---: | ---: | ---: | ---: |
+| Samples | 290 | 205 | 205 | |
+| Hips to seat pad | 0.7 to 0.8 | 1.0 to 1.1 | 5.1 to 5.2 | 0.0 |
+| Upper back to back pad | 0.3 to 3.6 | 1.6 to 4.3 | 1.7 to 5.0 | 0.0 |
+| Head to back pad | 0.9 | 1.1 to 1.2 | 0.9 to 1.0 | 0.0 |
+| Hands to bench | 205.5 to 527.8 | 310.4 to 510.4 | 313.5 to 461.4 | 0.0 |
+| Forearms and elbows to bench | 17.7 to 195.7 | 76.6 to 198.9 | 93.7 to 197.5 | 0.0 |
+| Calves to bench | 57.4 | 68.2 | 68.2 | 0.0 |
+| Heels and feet to bench | 125.3 | 137.3 | 137.3 | 0.0 |
+| Any skin to the frame under the pads | 55.3 to 55.9 → 55.3 to 55.8 | 56.1 to 56.2 → 56.0 to 56.1 | 55.9 to 56.0 | 0.2 |
+| Held weight to bench | 212.0 to 574.7 | 287.5 to 525.2 | 274.1 to 449.2 | 0.0 |
+| Samples with skin crossing | 0 → 0 | 0 → 0 | 0 → 0 | |
+
+The last distance is to the frame, hinge, strut and backing together. It is the one row that moves, because the backing under the pads is now 16 mm thick instead of 24. `node docs/research/apparatus-next/bench-contact.mjs` repeats the table.
+
+- **Hiding.** "Seat and frame" holds the hinge and stops. "Backrest" holds the strut.
+- **Older viewers** keep drawing the welded post. No motion file, schema or manifest field changed.
+- **Rerunning the study.** Column A in `bench-options` and the two incline tiles in `bench-now` now draw the hinged look. Use the `bench-welded` mock for the old one.
 
 ## 2. Cable and pulley
 

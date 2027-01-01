@@ -2,6 +2,7 @@
 // Each mock takes THREE and a viewer holding a posed figure, and returns a
 // group of closed convex meshes in metres, Y up and Z toward the front
 // camera. Names mark the parts that measure.mjs reports.
+import { benches } from "./benches.mjs";
 import { towels } from "./towels.mjs";
 
 const colors = { pad: 0x364250, steel: 0x1c2330, frame: 0x43566b, bright: 0x9aa7b5, foam: 0x458faa,
@@ -163,6 +164,7 @@ function chairPad(k, THREE, from, to, width, thick, name) {
 }
 
 export const mocks = {
+  ...benches,
   "bench-hinged": THREE => hinged(THREE, {}),
   "bench-tilted-seat": THREE => hinged(THREE, { tilt: 10, seatTop: 0.3035, plane: 0.0361 }),
   ...Object.fromEntries([0, 20, 30, 45, 75].map(angle => ["bench-at-" + angle, THREE => hinged(THREE, { angle,

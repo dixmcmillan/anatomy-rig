@@ -1,0 +1,329 @@
+{
+ "incline-barbell-bench-press": {
+  "angle": 20,
+  "samples": 290,
+  "crossing": {
+   "before": 0,
+   "after": 0
+  },
+  "rows": {
+   "hips to seat pad": {
+    "before": [
+     0.7,
+     0.77
+    ],
+    "after": [
+     0.7,
+     0.77
+    ],
+    "change": 0
+   },
+   "upper back to back pad": {
+    "before": [
+     0.33,
+     3.57
+    ],
+    "after": [
+     0.33,
+     3.57
+    ],
+    "change": 0
+   },
+   "head to back pad": {
+    "before": [
+     0.87,
+     0.92
+    ],
+    "after": [
+     0.87,
+     0.92
+    ],
+    "change": 0
+   },
+   "hands to bench": {
+    "before": [
+     205.54,
+     527.78
+    ],
+    "after": [
+     205.54,
+     527.78
+    ],
+    "change": 0
+   },
+   "forearms and elbows to bench": {
+    "before": [
+     17.73,
+     195.74
+    ],
+    "after": [
+     17.73,
+     195.74
+    ],
+    "change": 0
+   },
+   "calves to bench": {
+    "before": [
+     57.38,
+     57.38
+    ],
+    "after": [
+     57.38,
+     57.38
+    ],
+    "change": 0
+   },
+   "heels and feet to bench": {
+    "before": [
+     125.35,
+     125.35
+    ],
+    "after": [
+     125.35,
+     125.35
+    ],
+    "change": 0
+   },
+   "any skin to the frame under the pads": {
+    "before": [
+     55.33,
+     55.92
+    ],
+    "after": [
+     55.33,
+     55.77
+    ],
+    "change": 0.21
+   },
+   "held weight to bench": {
+    "before": [
+     211.98,
+     574.7
+    ],
+    "after": [
+     211.98,
+     574.7
+    ],
+    "change": 0
+   }
+  }
+ },
+ "incline-dumbbell-bench-press": {
+  "angle": 30,
+  "samples": 205,
+  "crossing": {
+   "before": 0,
+   "after": 0
+  },
+  "rows": {
+   "hips to seat pad": {
+    "before": [
+     1,
+     1.11
+    ],
+    "after": [
+     1,
+     1.11
+    ],
+    "change": 0
+   },
+   "upper back to back pad": {
+    "before": [
+     1.58,
+     4.26
+    ],
+    "after": [
+     1.58,
+     4.26
+    ],
+    "change": 0
+   },
+   "head to back pad": {
+    "before": [
+     1.09,
+     1.22
+    ],
+    "after": [
+     1.09,
+     1.22
+    ],
+    "change": 0
+   },
+   "hands to bench": {
+    "before": [
+     310.42,
+     510.36
+    ],
+    "after": [
+     310.42,
+     510.36
+    ],
+    "change": 0
+   },
+   "forearms and elbows to bench": {
+    "before": [
+     76.61,
+     198.88
+    ],
+    "after": [
+     76.61,
+     198.88
+    ],
+    "change": 0
+   },
+   "calves to bench": {
+    "before": [
+     68.2,
+     68.23
+    ],
+    "after": [
+     68.2,
+     68.23
+    ],
+    "change": 0
+   },
+   "heels and feet to bench": {
+    "before": [
+     137.34,
+     137.35
+    ],
+    "after": [
+     137.34,
+     137.35
+    ],
+    "change": 0
+   },
+   "any skin to the frame under the pads": {
+    "before": [
+     56.09,
+     56.22
+    ],
+    "after": [
+     56,
+     56.11
+    ],
+    "change": 0.13
+   },
+   "held weight to bench": {
+    "before": [
+     287.5,
+     525.23
+    ],
+    "after": [
+     287.5,
+     525.23
+    ],
+    "change": 0
+   }
+  }
+ },
+ "incline-press-45-draft": {
+  "angle": 45,
+  "samples": 205,
+  "crossing": {
+   "before": 0,
+   "after": 0
+  },
+  "rows": {
+   "hips to seat pad": {
+    "before": [
+     5.08,
+     5.23
+    ],
+    "after": [
+     5.08,
+     5.23
+    ],
+    "change": 0
+   },
+   "upper back to back pad": {
+    "before": [
+     1.67,
+     5.03
+    ],
+    "after": [
+     1.67,
+     5.03
+    ],
+    "change": 0
+   },
+   "head to back pad": {
+    "before": [
+     0.9,
+     1.03
+    ],
+    "after": [
+     0.9,
+     1.03
+    ],
+    "change": 0
+   },
+   "hands to bench": {
+    "before": [
+     313.5,
+     461.36
+    ],
+    "after": [
+     313.5,
+     461.36
+    ],
+    "change": 0
+   },
+   "forearms and elbows to bench": {
+    "before": [
+     93.72,
+     197.53
+    ],
+    "after": [
+     93.72,
+     197.53
+    ],
+    "change": 0
+   },
+   "calves to bench": {
+    "before": [
+     68.2,
+     68.23
+    ],
+    "after": [
+     68.2,
+     68.23
+    ],
+    "change": 0
+   },
+   "heels and feet to bench": {
+    "before": [
+     137.34,
+     137.35
+    ],
+    "after": [
+     137.34,
+     137.35
+    ],
+    "change": 0
+   },
+   "any skin to the frame under the pads": {
+    "before": [
+     55.9,
+     56.03
+    ],
+    "after": [
+     55.9,
+     56.03
+    ],
+    "change": 0
+   },
+   "held weight to bench": {
+    "before": [
+     274.07,
+     449.16
+    ],
+    "after": [
+     274.07,
+     449.16
+    ],
+    "change": 0
+   }
+  }
+ }
+}

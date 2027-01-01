@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { AnimationMixer, Box3, Group, LoopOnce, Quaternion, Scene, Vector3 } from "three";
+import { AnimationMixer, Box3, Group, LoopOnce, Plane, Quaternion, Scene, Vector3 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MovementViewer, RigSolver } from "../dist-lib/index.js";
 
@@ -141,6 +141,48 @@ test("the incline seat and backrest toggle separately and disconnect when moved 
   viewer.setPropVisible(back.id, true);
   assert.deepEqual(viewer.getProps().map(item => item.label), ["Barbell", "Bench", "Slant board", "Rack"]);
   assert.equal(viewer.apparatusGroup.children[1].children[0].geometry.type, "ExtrudeGeometry");
+});
+
+// Older viewers and contacts use the plain parts, so the pads must fill them.
+test("the hinged bench keeps both pads on the authored parts and joins up below them at any angle", () => {
+  const viewer = setup(), motion = read("motions/" + incline + ".json");
+  const corner = (mesh, x, y, z) => mesh.localToWorld(new Vector3(x, y, z).multiply(mesh.geometry.boundingBox.max));
+  for (const slope_deg of [5, 20, 30, 45]) for (const height of [0.2, 0.3818, 0.6]) for (const run of [0.4, 0.8, 1.2]) {
+    const at = slope_deg + "° " + height + " high " + run + " long";
+    const [seat, back] = structuredClone(motion.apparatus), rise = run * Math.tan(slope_deg * Math.PI / 180);
+    Object.assign(seat, { size_m: [0.3, 0.3, height] });
+    Object.assign(back, { slope_deg, size_m: [0.3, run, rise + 0.008], position_m: [0, 0.455 + run / 2, height - 0.008] });
+    viewer.setMotionProps({ ...motion, apparatus: [seat, back] });
+    viewer.updateProps();
+    viewer.propGroup.updateMatrixWorld(true);
+    assert.deepEqual(viewer.getProps().map(item => item.label), ["Barbell", "Seat and frame", "Backrest"], at);
+    const [seatParts, backParts] = viewer.apparatusGroup.children.map(group => group.children);
+    for (const mesh of [...seatParts, ...backParts]) mesh.geometry.computeBoundingBox();
+    const near = (point, y, z) => assert.ok(Math.hypot(point.y - y, point.z - z) < 1e-6, at);
+    near(corner(seatParts[0], 1, 1, 1), height, -0.151);
+    near(corner(seatParts[0], 1, 1, -1), height, -0.451);
+    near(corner(backParts[1], 1, 1, 1), height, -0.455);
+    near(corner(backParts[1], 1, 1, -1), height + rise, -0.455 - run);
+    // Everything else is below the pad faces and above the floor.
+    const normal = new Vector3(0, 1, 0).transformDirection(backParts[1].matrixWorld);
+    const face = new Plane().setFromNormalAndCoplanarPoint(normal, corner(backParts[1], 0, 1, 0));
+    for (const mesh of [...seatParts.slice(1), backParts[0], ...backParts.slice(2)]) {
+      const { position } = mesh.geometry.attributes;
+      for (let i = 0; i < position.count; i++) {
+        const p = new Vector3().fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+        assert.ok(p.y > -1e-6 && (p.z > -0.455 ? p.y < height - 0.05 : face.distanceToPoint(p) < -0.05), at);
+      }
+    }
+    // The strut stands on the rail and reaches the tube under the back.
+    const hinge = new Vector3().setFromMatrixPosition(seatParts.find(mesh => mesh.name === "hinge").matrixWorld);
+    const struts = backParts.filter(mesh => mesh.name === "strut");
+    assert.equal(struts.length, 2, at);
+    for (const strut of struts) {
+      const ends = [1, -1].map(y => corner(strut, 0, y, 0)).sort((a, b) => b.y - a.y);
+      assert.ok(Math.abs(ends[1].y - 0.09) < 1e-6 && ends[1].z < hinge.z, at);
+      assert.ok(Math.abs(face.distanceToPoint(ends[0]) - face.distanceToPoint(hinge)) < 1e-6, at);
+    }
+  }
 });
 
 test("the whole rack hides with one control and falls back to plain parts when one is removed", () => {

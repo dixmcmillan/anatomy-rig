@@ -243,8 +243,6 @@ test("incline bench supports the press and clears the bar and forearms", async (
       const cushion = viewer.apparatusGroup.children[1].children[1];
       const edge = cushion.geometry.boundingBox.max.clone().setX(0).applyMatrix4(cushion.matrixWorld);
       assert.ok(seat[0].distance([edge], true) < 0.005, "open seat seam");
-      const mount = seat.at(-1).bounds;
-      assert.ok(backrest[0].distance([mount.getCenter(new Vector3()).setY(mount.max.y)]) < 0, "loose backing");
     }
     const pad = backrest[1];
     const radius = bar.children[0].geometry.parameters.radiusTop;

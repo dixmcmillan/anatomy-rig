@@ -21,36 +21,65 @@ export function inclineBench(motion: MotionEntry | null) {
   return { seat, back, width, depth, height, offset, angle, run, center: lip + rise / 2, z };
 }
 
+/**
+ * Draw the seat with its frame, or the backrest with its strut. The pads fill
+ * the authored parts. The hinge and strut show that the back is set to an
+ * angle and locked there. Nothing moves during a rep.
+ */
 export function addBenchPart(group: THREE.Group, bench: NonNullable<ReturnType<typeof inclineBench>>,
   seat: boolean, steel: THREE.Material, pad: THREE.Material) {
   const { width, depth, height, offset, angle, run, center, z } = bench;
-  const cushion = 0.055, backing = 0.024;
-  function box(w: number, h: number, d: number, y: number, z: number, material = steel) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
-    mesh.position.set(0, y, z);
+  const frame = new THREE.MeshStandardMaterial({ color: 0x43566b, roughness: 0.6, metalness: 0.3 });
+  const bright = new THREE.MeshStandardMaterial({ color: 0x9aa7b5, roughness: 0.4, metalness: 0.6 });
+  const cushion = 0.055, backing = 0.016, bar = 0.05;
+  const axis = cushion + backing + bar / 2;
+  // Lay both parts out from the floor under the middle of the seat.
+  const origin = seat ? new THREE.Vector3() : new THREE.Vector3(0, z, -offset);
+  const at = (y: number, z: number, x = 0) => new THREE.Vector3(x, y, z);
+  function add(geometry: THREE.BufferGeometry, position: THREE.Vector3, material: THREE.Material, name = "") {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.copy(position).sub(origin);
     mesh.castShadow = mesh.receiveShadow = true;
+    mesh.name = name;
     group.add(mesh);
     return mesh;
   }
+  const box = (w: number, h: number, d: number, position: THREE.Vector3, material: THREE.Material) =>
+    add(new THREE.BoxGeometry(w, h, d), position, material);
+  function tube(size: number, a: THREE.Vector3, b: THREE.Vector3, material: THREE.Material, name?: string) {
+    add(new THREE.BoxGeometry(size, a.distanceTo(b), size), a.clone().lerp(b, 0.5), material, name)
+      .quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, b.clone().sub(a).normalize());
+  }
+  const rod = (r: number, half: number, { y, z }: THREE.Vector3, name?: string) =>
+    add(new THREE.CylinderGeometry(r, r, 2 * half, 24).rotateZ(Math.PI / 2), at(y, z), bright, name);
+
+  // The pin sits where the tube under the seat meets the tube under the back.
+  const pin = at(height - axis, run / 2 - offset - axis * Math.tan(angle / 2));
+  const front = depth / 4, rear = offset + run * 0.35, rail = 0.05;
+  const stop = at(rail + 0.04, pin.z - run * (0.24 + 0.48 * Math.cos(angle)));
   if (seat) {
-    box(width, cushion, depth, height - cushion / 2, 0, pad);
-    const rail = height - cushion;
-    const front = depth / 4, rear = offset + run / 4;
-    box(0.09, 0.06, front + rear + 0.06, rail - 0.03, (front - rear) / 2);
-    for (const at of [front, -rear]) {
-      box(0.06, rail - 0.08, 0.06, rail / 2, at);
-      box(width + 0.12, 0.04, 0.06, 0.02, at);
+    box(width, cushion, depth, at(height - cushion / 2, 0), pad);
+    box(width * 0.85, backing, depth * 0.9, at(height - cushion - backing / 2, 0), steel);
+    tube(bar, at(pin.y, depth * 0.4), pin, frame);
+    tube(bar, at(rail, front - 0.02), pin, frame);
+    tube(bar, at(rail, front + 0.025), at(rail, -rear - 0.025), frame);
+    for (const end of [front, -rear]) box(width + 0.12, 0.04, 0.06, at(0.02, end), frame);
+    rod(0.019, 0.075, pin, "hinge");
+    // The strut drops between two of these teeth.
+    for (let i = -3; i < 3; i++) {
+      const tooth = stop.z + (i + 0.5) * 0.045;
+      if (tooth > 0.05 - rear) box(0.05, 0.028, 0.014, at(rail + 0.037, tooth), bright);
     }
-    // The locked support meets the middle of the angled backing.
-    const mount = z + center - (cushion + backing / 2) / Math.cos(angle);
-    box(0.055, mount - rail + 0.01, 0.05, (mount + rail - 0.01) / 2, -offset);
   } else {
-    // Preserve the solver's finite slant plane. Both layers extend below it.
+    // Preserve the solver's finite slant plane. Every layer extends below it.
     const length = run / Math.cos(angle);
-    function layer(w: number, h: number, d: number, below: number, material: THREE.Material) {
-      box(w, h, d, center - below * Math.cos(angle), -below * Math.sin(angle), material).rotation.x = angle;
-    }
-    layer(width * 0.85, backing, length * 0.94, cushion + backing / 2, steel);
-    layer(width, cushion, length, cushion / 2, pad);
+    const under = (along: number, below: number) => at(z + center + along * Math.sin(angle) - below * Math.cos(angle),
+      -offset - along * Math.cos(angle) - below * Math.sin(angle));
+    box(width * 0.85, backing, length * 0.94, under(0, cushion + backing / 2), steel).rotation.x = angle;
+    box(width, cushion, length, under(0, cushion / 2), pad).rotation.x = angle;
+    const top = under(length * 0.4, axis), mount = pin.clone().lerp(top, 0.5);
+    tube(bar, pin, top, frame);
+    for (const end of [mount, stop]) rod(0.009, 0.055, end);
+    for (const x of [-0.04, 0.04]) tube(0.02, mount.clone().setX(x), stop.clone().setX(x), bright, "strut");
   }
 }

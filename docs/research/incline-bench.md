@@ -4,7 +4,7 @@ The [incline press](../../motions/incline-barbell-bench-press.json) uses the sam
 
 ## Seat seam and support
 
-A 300 mm square seat ends at canonical Y = 451 mm. The 20° backrest begins at Y = 455 mm, 0.3 mm above the seat top. The 4 mm opening leaves the lowest pelvic vertices on the seat. A 300 mm wide cushion follows the full finite plane of the slant board for 800 mm of horizontal run. Its steel backing rests on a fixed post on the seat rail. The rail spans two floor stands.
+A 300 mm square seat ends at canonical Y = 451 mm. The 20° backrest begins at Y = 455 mm, 0.3 mm above the seat top. The 4 mm opening leaves the lowest pelvic vertices on the seat. A 300 mm wide cushion follows the full finite plane of the slant board for 800 mm of horizontal run. Its steel backing rests on a fixed post on the seat rail. The rail spans two floor stands. The viewer has since replaced the post and rail with [a hinge and strut](apparatus-next.md#the-hinged-look-built). The pads did not move.
 
 The [viewer](../../viewer/src/incline-bench.ts) joins only the aligned bench called `seat` and slant board called `backrest`. Studio retains both editable parts. Separating them restores the ordinary shapes. The bar, seat with frame and backrest have independent visibility controls. Existing flat presses keep their original bench.
 
