@@ -68,7 +68,7 @@ The tip and left sole shared lift and landing keys. Their clearance curves diffe
 
 At 1× on desktop and an emulated phone, both modes showed the same phase changes through replay. Studio flagged near-full leg extension at some transfers in both the prototype and the source walk. Support and unloading are animation labels. The rig measures no force.
 
-**Committed prototype.** [Cane-Assisted Walking](../authoring-motions.md#cane-with-a-planted-tip) repeats this trial with the same foot contacts at 1.5625 times the duration, so each stride takes 2 s and each transfer 0.25 s. Multiply the times above by 1.5625 for the clip. Its tip lands 120 mm in front of the left hindfoot origin, 305 mm right of the midline, with a 35 mm lift. The cap radius is 18 mm.
+**Committed prototype.** [Cane-Assisted Walking](../authoring-motions.md#cane-with-a-planted-tip) keeps this planted tip on its own slower walk, with a 1.6 s stride, heel strike and toe-off. Its tip lands 30 mm in front of the left hindfoot origin, 288 mm right of the midline, with a 35 mm lift. The cap radius is 18 mm.
 
 | Measured over 7 s, in mm | Studio | Baked View |
 | --- | ---: | ---: |

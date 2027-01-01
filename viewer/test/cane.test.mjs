@@ -82,10 +82,12 @@ test("the tip lifts and lands with the left foot while the right foot is planted
   assert.equal(plants.length, 4, "one setup and three landings");
   assert.equal(plants.at(-1)[1], walk.duration_s);
   for (const [i, [from, to]] of plants.entries()) {
-    assert.ok(pins(from).includes("foot_L") && pins(from).includes("foot_R"), "landing at " + from);
+    // A pin holds a flat sole. The heel lands with the cane, and the sole comes down within 0.15 s.
+    assert.ok(pins(from).includes("foot_R") && pins(from + 0.15).includes("foot_L"), "landing at " + from);
     if (to < walk.duration_s) assert.deepEqual(pins(to + 0.05), ["foot_R"], "lift at " + to);
     const during = walk.keyframes.filter(k => k.t > from && k.t < to);
-    assert.ok(during.every(k => k.floor_pins.includes("foot_L")), "left support from " + from);
+    // The left sole stays flat until its heel peels, just before the cane lifts with the toes.
+    assert.ok(during.every(k => k.t < from + 0.15 || k.t > to - 0.3 || k.floor_pins.includes("foot_L")), "left support from " + from);
     // The right foot steps through between two cane swings.
     if (i === 1 || i === 2) assert.ok(during.some(k => !k.floor_pins.includes("foot_R")), "right step from " + from);
   }
