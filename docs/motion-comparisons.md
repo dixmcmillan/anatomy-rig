@@ -9,7 +9,6 @@ In **View**, open **Shoulder CAR**, choose **Compare** below the figure, then **
 | Open in the library | Jump to | Compare |
 | --- | --- | --- |
 | Shoulder CAR | See reach, 5.6 s | The original high turn and an illustrated reach with more trunk extension |
-| Staggered Stance Arm Raise | See reach, 2.5 s | The same shift in a two-arm reach with the feet staggered |
 | Wall Slide | See top, 3 s | Elbow position with the palms or forearms against the wall |
 | Forearm Wall Slide | See lift-off, 3 s | Forearms staying on the wall while the other figure lifts away |
 | Wall Slide with Lift-Off | See lift-off, 4 s | The same pair with the lift-off setting the pace |
@@ -31,9 +30,13 @@ Two movements offer a second example. The wall hinge keeps **What if?** and the 
 
 **Copy link** reopens the same comparison paused at the current time and camera. For a second example it adds `with` and the other movement's ID. **Close** keeps the playhead and returns to a single figure. Close the comparison before using Motion guides, Shoulder anatomy or Learn. Switching exercises or entering Studio ends the comparison.
 
+## See a compensation
+
+Three movements have a separate **See a compensation** button: Dumbbell Stiff-Leg Deadlift, Staggered Stance Arm Raise and Dumbbell Lateral Raise. B is a copy of A with one enlarged change, and a ring marks the same landmark on both figures. Choose **See the change** for the named moment and a close-up. Muscle highlights are off while an example is open. Every example is a draft, shown beside B's label and as `compensation=draft` in a copied link. They illustrate body position and do not judge it. See the [study and tuned angles](research/compensations.md#built).
+
 ## How to interpret the figures
 
-The two reach examples ask what changes when the goal is to keep the trunk steady. Figure B is a temporary variation of the authored keyframes. At the peak it adds 10° of lumbar and 10° of thoracic extension and reduces shoulder flexion by 20° on both sides. That keeps the resting arm down during the circle. The effect fades during the wide sweep and disappears at setup. The hand can change position in space. These illustrative inputs are neither a measured angle on the screen nor a target for a person.
+The shoulder circle asks what changes when the goal is to keep the trunk steady. Figure B is a temporary variation of the authored keyframes. At the peak it adds 10° of lumbar and 10° of thoracic extension and reduces shoulder flexion by 20° on both sides. That keeps the resting arm down during the circle. The effect fades during the wide sweep and disappears at setup. The hand can change position in space. These illustrative inputs are neither a measured angle on the screen nor a target for a person.
 
 Muscle colors follow A’s phase or your manual selection on both figures. They help locate the same region. They do not estimate differences in effort or score either strategy. The lines join bone origins on the animated rig. Rotate the view to check depth.
 
@@ -74,4 +77,4 @@ viewer.frameComparison("side_right", ["spine_thoracic_mid", "forearm_R", "middle
 viewer.clearComparison();
 ```
 
-`compareWith` accepts a manifest clip ID or a `MotionDocument` evaluated by the live solver. The optional function maps a time in A to seconds in B. By default it uses the same time. Return a constant to hold B at one moment. The second figure uses a separate WebGL context driven by the first viewer’s frame loop. Read `state.comparison` in an `onFrame` callback for B’s time and phase. `frameComparison` also accepts a viewing direction such as `[-1.45, 0.85, 1.24]` in place of a preset, and fits both whole movements when the landmarks are left out. The standalone example definitions live in [comparisons.ts](../viewer/src/comparisons.ts). The illustrated reaches use the source JSON included in the standalone viewer build.
+`compareWith` accepts a manifest clip ID or a `MotionDocument` evaluated by the live solver. The optional function maps a time in A to seconds in B. By default it uses the same time. Return a constant to hold B at one moment. The second figure uses a separate WebGL context driven by the first viewer’s frame loop. Read `state.comparison` in an `onFrame` callback for B’s time and phase. `frameComparison` also accepts a viewing direction such as `[-1.45, 0.85, 1.24]` in place of a preset, and fits both whole movements when the landmarks are left out. The standalone example definitions live in [comparisons.ts](../viewer/src/comparisons.ts). `setComparisonMarker` rings one point on both figures and `setComparisonHighlights(false)` turns off muscle colors until the comparison closes. The illustrated reach and the compensation examples use the source JSON included in the standalone viewer build.

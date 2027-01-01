@@ -1,3 +1,4 @@
+import { overlay, type Compensation } from "./compensations";
 import { travelLimits } from "./travel-limits";
 import type { MotionDocument } from "./solver";
 
@@ -14,8 +15,10 @@ export interface Comparison {
   jump: string;
   // Hold one named event on each figure, with no shared playback.
   still?: [left: string, right: string];
-  // Omit the second clip for an illustrative variation of the first.
   clip?: string;
+  // With no second clip, pose B live from a changed copy of the first.
+  vary?: (source: MotionDocument) => MotionDocument;
+  compensation?: Compensation;
   timeAt?: (seconds: number) => number;
 }
 
@@ -26,12 +29,6 @@ function matchSlide(time: number, hold: number, otherHold: number) {
   return time + elapsed * (otherHold / hold - 1);
 }
 
-const reach = {
-  left: "Steady trunk",
-  right: "Trunk tips back",
-  cue: "Watch the ribs above the pelvis. In B, the trunk tips back and the arms lift less relative to the chest.",
-  jump: "See reach",
-};
 const lift = {
   left: "Wall contact",
   right: "Lift-off",
@@ -41,10 +38,9 @@ const lift = {
 
 const comparisons = new Map<string, Comparison>([
   ["shoulder-car", {
-    ...reach, moment: 5.6,
+    left: "Steady trunk", right: "Trunk tips back", moment: 5.6, jump: "See reach", vary: trunkVariation,
     cue: "Compare the ribs over the pelvis. In B, the trunk tips back and the arm lifts less relative to the chest.",
   }],
-  ["staggered-stance-arm-raise", { ...reach, moment: 2.5 }],
   ["wall-slide", {
     left: "Palms on wall", right: "Forearms on wall", clip: "forearm-wall-slide",
     moment: 3, jump: "See top",
@@ -186,25 +182,21 @@ export function alternateFor(id: string) {
 }
 
 /** A shorter path reuses the same clip. A reach variation uses a live draft. */
-export function comparisonKind({ limit, clip }: Comparison) {
-  return limit ? "limit" : clip ? "pair" : "variation";
+export function comparisonKind({ limit, clip, compensation }: Comparison) {
+  return compensation ? "compensation" : limit ? "limit" : clip ? "pair" : "variation";
 }
 
 /** Shift part of the overhead lift to the trunk, leaving setup and stance unchanged. */
 export function trunkVariation(source: MotionDocument): MotionDocument {
-  const motion = structuredClone(source);
-  for (const { dofs } of motion.keyframes) {
+  return overlay(source, {
+    lumbar_flexion: -10, thoracic_flexion: -10,
+    // Counter the trunk tilt on both sides so the resting arm in the CAR stays down.
+    shoulder_flexion_L: -20, shoulder_flexion_R: -20,
+  }, ({ dofs }) => {
     // Fade out before the lateral sweep of the CAR. Its flexion angle alone
     // stays high even after the arm has moved well out of the sagittal plane.
     const rise = Math.min(1, Math.max(0, ((dofs.shoulder_flexion_R ?? 0) - 70) / 75));
     const forward = Math.max(0, 1 - Math.max(0, Math.abs(dofs.shoulder_abduction_R ?? 0) - 10) / 50);
-    const amount = rise * forward;
-    if (!amount) continue;
-    dofs.lumbar_flexion = -10 * amount;
-    dofs.thoracic_flexion = -10 * amount;
-    dofs.shoulder_flexion_R -= 20 * amount;
-    // Counter the trunk tilt on both sides so the resting arm in the CAR stays down.
-    dofs.shoulder_flexion_L = (dofs.shoulder_flexion_L ?? 0) - 20 * amount;
-  }
-  return motion;
+    return rise * forward;
+  });
 }

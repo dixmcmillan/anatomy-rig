@@ -279,6 +279,18 @@ export class ComparisonLines extends GuideGroup {
   }
 }
 
+/** One ring that follows a point on a bone. The offset is in metres in the bone's own axes. */
+export class ComparisonMarker extends GuideGroup {
+  constructor(private readonly bone: THREE.Object3D, private readonly offset: [number, number, number]) {
+    super();
+    this.add(mark(22, gold, "ring"));
+  }
+
+  update() {
+    this.bone.localToWorld(this.children[0].position.set(...this.offset));
+  }
+}
+
 export class MotionGuides extends GuideGroup {
   readonly worldPoint = new THREE.Vector3();
   private readonly path = new THREE.Group();

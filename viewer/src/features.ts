@@ -1,4 +1,5 @@
 import { alternateFor, comparisonFor, comparisonKind } from "./comparisons";
+import { compensationFor } from "./compensations";
 import { buildsFor, type FigureBuild } from "./figure-build";
 import { motionGuideFor } from "./motion-guides";
 import type { MotionEntry } from "./registry";
@@ -24,6 +25,7 @@ export const featureLabels = {
   pair: "Paired comparison",
   variation: "Illustrated variation",
   limit: "What if?",
+  compensation: "See a compensation",
 };
 
 export type Feature = keyof typeof featureLabels;
@@ -63,7 +65,7 @@ export function featuresFor(motion: Pick<MotionEntry, "id" | "teaching">, custom
   }
   if (motionGuideFor(id)) features.push("guides");
   if (teaching) features.push("learn");
-  for (const comparison of [comparisonFor(id), alternateFor(id)]) {
+  for (const comparison of [comparisonFor(id), alternateFor(id), compensationFor(id)]) {
     const kind = comparison && comparisonKind(comparison);
     if (kind && !features.includes(kind)) features.push(kind);
   }
