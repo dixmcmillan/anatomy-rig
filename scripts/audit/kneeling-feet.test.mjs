@@ -13,21 +13,17 @@ const kneeling = entries.flatMap(entry => {
   const pins = source.keyframes.map(k => k.floor_pins ?? source.floor_pins ?? []);
   const sides = ["L", "R"].filter(s => pins.every(p => p.includes("shin_" + s)));
   const seated = pins.flat().includes("sit_bones");
-  return sides.length && !seated && !padded.includes(entry.id) ? [{ entry, sides }] : [];
+  // Half kneeling has the other foot planted. Its foot has not been laid down yet.
+  const arch = pins.flat().some(p => /^foot_/.test(p)) || entry.id === "loaded-bird-dog" ? 17 : 5;
+  return sides.length && !seated && !padded.includes(entry.id) ? [{ entry, sides, arch }] : [];
 });
 
 test("the library has kneeling clips to check", () => assert.ok(kneeling.length >= 20));
 
-// The toes used to hang 29 to 46 mm up and the foot 42 to 64 mm.
-for (const { entry, sides } of kneeling) test(entry.id + " rests the shins and feet", async () => {
+// Check the lowest skin of each part, in mm, at every key, frame and half frame.
+async function holds(entry, parts) {
   const clip = await loadClip(entry), skin = skinReader(clip.mesh);
-  const pick = pattern => skin.vertices.filter(v => pattern.test(v.bone)).map(v => v.p);
-  const parts = sides.flatMap(s => [
-    ["shin_" + s, pick(RegExp(`^(shin|patella|thigh_twist)_${s}$`)), -3, 3],
-    ["toes_" + s, pick(RegExp(`^toe_.*_${s}$`)), -3, 3],
-    // The ankle stops at 50 degrees, which leaves a small arch above the toes.
-    ["foot_" + s, pick(RegExp(`^(midfoot|forefoot)_${s}$`)), -3, 25],
-  ]);
+  parts = parts.map(([name, pattern, ...range]) => [name, skin.vertices.filter(v => pattern.test(v.bone)).map(v => v.p), ...range]);
   for (const [t] of timeline(entry)) {
     clip.action.time = t;
     clip.mixer.update(0);
@@ -38,4 +34,27 @@ for (const { entry, sides } of kneeling) test(entry.id + " rests the shins and f
       assert.ok(mm > low && mm < high, `${name} is ${mm.toFixed(1)} mm from the floor at ${t} s`);
     }
   }
-});
+}
+
+// The toes used to hang 29 to 46 mm up and the foot 42 to 64 mm, then 14 mm.
+for (const { entry, sides, arch } of kneeling) test(entry.id + " rests the shins and feet", () =>
+  holds(entry, sides.flatMap(s => [
+    ["shin_" + s, RegExp(`^(shin|patella|thigh_twist)_${s}$`), -3, 3],
+    ["toes_" + s, RegExp(`^toe_.*_${s}$`), -3, 3],
+    // The midfoot bends to close the arch that a pointed ankle leaves.
+    ["foot_" + s, RegExp(`^(midfoot|forefoot)_${s}$`), -3, arch],
+  ])));
+
+test("the kneeling forearm plank bears on its knees and tucked toes", () =>
+  holds(entries.find(e => e.id === "kneeling-forearm-plank"), ["L", "R"].flatMap(s => [
+    ["knee_" + s, RegExp(`^(shin|patella|thigh_twist)_${s}$`), -1, 3],
+    ["toes_" + s, RegExp(`^toe_.*_${s}$`), -1, 1],
+    ["heel_" + s, RegExp(`^hindfoot_${s}$`), 60, 250],
+    ["forearm_" + s, RegExp(`^forearm.*_${s}$`), -1, 3],
+  ])));
+
+test("the half-kneeling paddle lays its foot down behind the knee pad", () =>
+  holds(entries.find(e => e.id === "half-kneeling-dowel-paddle"), [
+    ["foot_R", /^(midfoot|forefoot)_R$/, -1, 3],
+    ["toes_R", /^toe_.*_R$/, -1, 5],
+  ]));
