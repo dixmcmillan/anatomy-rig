@@ -7,7 +7,7 @@ Pause **Bodyweight Squat** near the bottom. Open **Figure appearance** and switc
 | Compiled demonstrations | Fuller figure | Female frame | Softer torso | Waist | Legs | What to compare |
 | --- | --- | --- | --- | --- | --- | --- |
 | Bodyweight Squat, Hip-led Squat | Yes | Yes | Yes | Yes | Yes | Trunk, thighs and calves in the descent and rise |
-| Kettlebell Goblet Squat (Banded) | Yes | Yes | Yes | Yes | No | Bell grip and thigh loop. The band fits the original thighs, which Fuller legs widen |
+| Kettlebell Goblet Squat (Banded) | Yes | Yes | Yes | Yes | No | Bell grip and thigh loop. Fuller legs is held back until reviewed by eye with the band |
 | Standing Overhead Press, Wall Slide, Shoulder CAR | Yes | Yes | Yes | Yes | Yes | Bar, wall contact and reach from the same skeleton |
 | Straight and bent knee heel drops off a step | Yes | Yes | Yes | Yes | Yes | Calf outline and the forefoot on the step |
 | Floor Get-Up | Yes | Yes | Yes | No | No | Hips, back and thighs on the floor, then the same figure standing |
@@ -94,6 +94,8 @@ Each needs current exports and the viewer library (`make build viewer-lib`) and 
 
 **Equipment gap** shows the largest increase in clearance over the rep. At each sample, the check finds each body region's nearest skin vertex to each visible equipment mesh. If Original is less than 5 mm from the mesh, it subtracts Original's distance from the build's distance at that instant. The nearest vertex can change within the region. A hand still gripping the bar cannot hide a gap at the upper back.
 
+The thigh band refits to each build. The check compares it with the band as Original wears it for the gap, and looks for the build's own skin outside the band for depth.
+
 The check fails if the added gap exceeds 10 mm. The largest increase among listed builds is 8.7 mm. Female frame loses upper-back support in Barbell Back Squat and Hip Thrust, adding 12.3 and 14.2 mm respectively.
 
 **Hand depth.** The check reads hand depth within 30 mm of the surface, along the normal of the nearest skin vertex. Where the skin is coarse or folds, such as a bent hip, that reads deeper than the hand really sits. In `seated-shin-grab-stretch` it reads 13 to 14 mm on Original, while the distance to the skin triangles is at most 4 mm. In `kickstand-hip-hinge` it reads about 7 mm and the triangles give at most 3 mm. Compare a build with Original rather than reading the depth alone.
@@ -160,10 +162,11 @@ Each sheet shows one build beside Original at the same camera, floor and pose, a
 
 ## Remaining fit issues
 
-Two offered combinations show a miss of more than 15 mm. Neither changes what is offered here.
+One offered combination shows a miss of more than 15 mm. It does not change what is offered here.
 
 - **Female frame, `prone-press-up`, 1.97 s.** The thighs sit 18.2 mm above the floor where Original rests on it. The check reports lift off the floor without a limit, so this passes.
-- **All four offered builds, `kettlebell-goblet-squat`, 0 s and 4.2 s.** The ends of the thigh band stand off the outer thighs by about 18 mm on Fuller figure, 23 mm on Female frame and 28 mm on Softer torso and Fuller waist. Original has the same gap, about 28 mm, so the band itself needs refitting. At the bottom, 1.65 s, the gap is 8 to 13 mm. No build passes through the band. The equipment gap only follows regions within 5 mm of Original, so the check does not report this.
+
+The thigh band in `kettlebell-goblet-squat` also stood off the thighs on every build. It now [fits the skin of the build it is worn on](motion-audit/thigh-band/README.md).
 
 Smaller misses on offered builds:
 
