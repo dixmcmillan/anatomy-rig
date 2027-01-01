@@ -82,8 +82,8 @@
         "elbow_flexion_R": 19,
         "hand_grip_R": 16
       },
-      "label": "Shift right",
-      "cue": "Balance.",
+      "label": "Open left",
+      "cue": "Shift right, step left.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -139,7 +139,7 @@
         "hand_grip_R": 16
       },
       "label": "Open left",
-      "cue": "Step out left.",
+      "cue": "Shift right, step left.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",
@@ -195,7 +195,7 @@
         "hand_grip_R": 16
       },
       "label": "Open left",
-      "cue": "Step out left.",
+      "cue": "Shift right, step left.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -247,7 +247,7 @@
         "hand_grip_R": 16
       },
       "label": "Open left",
-      "cue": "Step out left.",
+      "cue": "Shift right, step left.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -299,7 +299,7 @@
         "hand_grip_R": 16
       },
       "label": "Open left",
-      "cue": "Step out left.",
+      "cue": "Shift right, step left.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -351,7 +351,7 @@
         "hand_grip_R": 16
       },
       "label": "Open left",
-      "cue": "Step out left.",
+      "cue": "Shift right, step left.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -403,7 +403,7 @@
         "hand_grip_R": 16
       },
       "label": "Open left",
-      "cue": "Step out left.",
+      "cue": "Shift right, step left.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_R",
@@ -455,7 +455,7 @@
         "hand_grip_R": 16
       },
       "label": "Open left",
-      "cue": "Step out left.",
+      "cue": "Shift right, step left.",
       "active_muscles": {
         "primary": [
           "gluteus_medius_L",

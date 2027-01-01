@@ -44,7 +44,7 @@
     {
       "t": 0,
       "label": "Load right",
-      "cue": "Bend.",
+      "cue": "Bend, step left.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -90,8 +90,8 @@
     },
     {
       "t": 0.416667,
-      "label": "Step left",
-      "cue": "Reach.",
+      "label": "Load right",
+      "cue": "Bend, step left.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",
@@ -139,8 +139,8 @@
     },
     {
       "t": 0.458333,
-      "label": "Step left",
-      "cue": "Reach.",
+      "label": "Load right",
+      "cue": "Bend, step left.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -188,8 +188,8 @@
     },
     {
       "t": 0.5,
-      "label": "Step left",
-      "cue": "Reach.",
+      "label": "Load right",
+      "cue": "Bend, step left.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -237,8 +237,8 @@
     },
     {
       "t": 0.625,
-      "label": "Step left",
-      "cue": "Reach.",
+      "label": "Load right",
+      "cue": "Bend, step left.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -286,8 +286,8 @@
     },
     {
       "t": 0.75,
-      "label": "Step left",
-      "cue": "Reach.",
+      "label": "Load right",
+      "cue": "Bend, step left.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -335,8 +335,8 @@
     },
     {
       "t": 0.791667,
-      "label": "Step left",
-      "cue": "Reach.",
+      "label": "Load right",
+      "cue": "Bend, step left.",
       "easing": "linear",
       "floor_pins": [
         "foot_R"
@@ -384,8 +384,8 @@
     },
     {
       "t": 0.833333,
-      "label": "Slow down",
-      "cue": "Sink.",
+      "label": "Stick",
+      "cue": "Sink and balance on the left. Right foot up.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -434,8 +434,8 @@
     },
     {
       "t": 0.958333,
-      "label": "Slow down",
-      "cue": "Sink.",
+      "label": "Stick",
+      "cue": "Sink and balance on the left. Right foot up.",
       "easing": "linear",
       "floor_pins": [
         "foot_R",
@@ -484,8 +484,8 @@
     },
     {
       "t": 1,
-      "label": "Slow down",
-      "cue": "Sink.",
+      "label": "Stick",
+      "cue": "Sink and balance on the left. Right foot up.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -534,8 +534,8 @@
     },
     {
       "t": 1.041667,
-      "label": "Slow down",
-      "cue": "Sink.",
+      "label": "Stick",
+      "cue": "Sink and balance on the left. Right foot up.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -584,8 +584,8 @@
     },
     {
       "t": 1.166667,
-      "label": "Slow down",
-      "cue": "Sink.",
+      "label": "Stick",
+      "cue": "Sink and balance on the left. Right foot up.",
       "easing": "linear",
       "floor_pins": [
         "foot_L"
@@ -635,7 +635,7 @@
     {
       "t": 1.291667,
       "label": "Stick",
-      "cue": "Balance on the left. Right foot up.",
+      "cue": "Sink and balance on the left. Right foot up.",
       "easing": "ease_out",
       "floor_pins": [
         "foot_L"
@@ -1324,7 +1324,7 @@
     {
       "t": 6.5,
       "label": "Load right",
-      "cue": "Bend.",
+      "cue": "Bend, step left.",
       "easing": "smooth",
       "floor_pins": [
         "foot_R",

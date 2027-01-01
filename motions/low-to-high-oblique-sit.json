@@ -45,7 +45,7 @@
     {
       "t": 0.0,
       "label": "Press through right hand",
-      "cue": "Push.",
+      "cue": "Push down, raise right elbow.",
       "easing": "smooth",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -96,8 +96,8 @@
     },
     {
       "t": 0.45833,
-      "label": "Lift the elbow",
-      "cue": "Raise right elbow.",
+      "label": "Press through right hand",
+      "cue": "Push down, raise right elbow.",
       "easing": "ease_in",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -149,8 +149,8 @@
     },
     {
       "t": 0.70833,
-      "label": "Lift the elbow",
-      "cue": "Raise right elbow.",
+      "label": "Press through right hand",
+      "cue": "Push down, raise right elbow.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -202,8 +202,8 @@
     },
     {
       "t": 0.95833,
-      "label": "Lift the elbow",
-      "cue": "Raise right elbow.",
+      "label": "Press through right hand",
+      "cue": "Push down, raise right elbow.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -255,8 +255,8 @@
     },
     {
       "t": 1.20833,
-      "label": "Lift the elbow",
-      "cue": "Raise right elbow.",
+      "label": "Press through right hand",
+      "cue": "Push down, raise right elbow.",
       "easing": "linear",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,
@@ -1047,7 +1047,7 @@
     {
       "t": 6.0,
       "label": "Press through right hand",
-      "cue": "Push.",
+      "cue": "Push down, raise right elbow.",
       "easing": "ease_out",
       "dofs": {
         "ankle_dorsiflexion_L": -13.64,

@@ -701,8 +701,8 @@
     },
     {
       "t": 4.2,
-      "label": "Stand",
-      "cue": "Push through the left foot. Step in.",
+      "label": "Step back",
+      "cue": "Tip forward. Reach the right leg back.",
       "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": 0,

@@ -20,7 +20,7 @@
     {
       "t": 0,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.3071, -0.404],
       "dofs": {
@@ -79,7 +79,7 @@
     {
       "t": 0.16667,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.009, 0.30169, -0.404],
       "dofs": {
@@ -144,7 +144,7 @@
     {
       "t": 0.33333,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01559, 0.28817, -0.40164],
       "dofs": {
@@ -209,7 +209,7 @@
     {
       "t": 0.5,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.018, 0.2706, -0.399],
       "dofs": {
@@ -274,7 +274,7 @@
     {
       "t": 0.66667,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01559, 0.25303, -0.40164],
       "dofs": {
@@ -338,8 +338,8 @@
     },
     {
       "t": 0.83333,
-      "label": "Transfer",
-      "cue": "Shift.",
+      "label": "Left hand + right foot",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.009, 0.23951, -0.404],
       "dofs": {
@@ -399,8 +399,8 @@
     },
     {
       "t": 1.0,
-      "label": "Transfer",
-      "cue": "Shift.",
+      "label": "Left hand + right foot",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.2341, -0.404],
       "dofs": {
@@ -459,7 +459,7 @@
     {
       "t": 1.16667,
       "label": "Right hand + left foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.009, 0.22329, -0.404],
       "dofs": {
@@ -524,7 +524,7 @@
     {
       "t": 1.33333,
       "label": "Right hand + left foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.01559, 0.19625, -0.40164],
       "dofs": {
@@ -589,7 +589,7 @@
     {
       "t": 1.5,
       "label": "Right hand + left foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.018, 0.1611, -0.399],
       "dofs": {
@@ -654,7 +654,7 @@
     {
       "t": 1.66667,
       "label": "Right hand + left foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.01559, 0.12595, -0.40164],
       "dofs": {
@@ -718,8 +718,8 @@
     },
     {
       "t": 1.83333,
-      "label": "Transfer",
-      "cue": "Shift.",
+      "label": "Right hand + left foot",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.009, 0.09891, -0.404],
       "dofs": {
@@ -779,8 +779,8 @@
     },
     {
       "t": 2.0,
-      "label": "Transfer",
-      "cue": "Shift.",
+      "label": "Right hand + left foot",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, 0.0881, -0.404],
       "dofs": {
@@ -839,7 +839,7 @@
     {
       "t": 2.16667,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.009, 0.07729, -0.404],
       "dofs": {
@@ -904,7 +904,7 @@
     {
       "t": 2.33333,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01559, 0.05025, -0.40164],
       "dofs": {
@@ -969,7 +969,7 @@
     {
       "t": 2.5,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.018, 0.0151, -0.399],
       "dofs": {
@@ -1034,7 +1034,7 @@
     {
       "t": 2.66667,
       "label": "Left hand + right foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.01559, -0.02005, -0.40164],
       "dofs": {
@@ -1098,8 +1098,8 @@
     },
     {
       "t": 2.83333,
-      "label": "Transfer",
-      "cue": "Shift.",
+      "label": "Left hand + right foot",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [-0.009, -0.04709, -0.404],
       "dofs": {
@@ -1159,8 +1159,8 @@
     },
     {
       "t": 3.0,
-      "label": "Transfer",
-      "cue": "Shift.",
+      "label": "Left hand + right foot",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.0579, -0.404],
       "dofs": {
@@ -1219,7 +1219,7 @@
     {
       "t": 3.16667,
       "label": "Right hand + left foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.009, -0.06871, -0.404],
       "dofs": {
@@ -1284,7 +1284,7 @@
     {
       "t": 3.33333,
       "label": "Right hand + left foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.01559, -0.09575, -0.40164],
       "dofs": {
@@ -1349,7 +1349,7 @@
     {
       "t": 3.5,
       "label": "Right hand + left foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.018, -0.1309, -0.399],
       "dofs": {
@@ -1414,7 +1414,7 @@
     {
       "t": 3.66667,
       "label": "Right hand + left foot",
-      "cue": "Step forward.",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.01559, -0.16605, -0.40164],
       "dofs": {
@@ -1478,8 +1478,8 @@
     },
     {
       "t": 3.83333,
-      "label": "Transfer",
-      "cue": "Shift.",
+      "label": "Right hand + left foot",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0.009, -0.19309, -0.404],
       "dofs": {
@@ -1539,8 +1539,8 @@
     },
     {
       "t": 4.0,
-      "label": "Transfer",
-      "cue": "Shift.",
+      "label": "Right hand + left foot",
+      "cue": "Step forward, then shift.",
       "easing": "linear",
       "pelvis_offset_m": [0, -0.2039, -0.404],
       "dofs": {

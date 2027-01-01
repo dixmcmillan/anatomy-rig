@@ -60,6 +60,8 @@ class TimingWarningTests(unittest.TestCase):
         cue = "Bend the elbow and keep it close."  # Seven words need 1.75 seconds.
         self.assertEqual(kinds(motion((0, "Curl", cue, 0), (1, "Curl", cue, 50), (2, "Curl", cue, 100))), [])
         self.assertEqual(kinds(motion((0, "Curl", cue, 0), (1, "Bend", "Bend.", 50), (2, "Curl", cue, 0))), ["long_cue"])
+        # Only the label changes, so the cue stays on screen.
+        self.assertEqual(kinds(motion((0, "Snap", cue, 0), (1, "Stick", cue, 50), (2, "Snap", cue, 0))), [])
 
     def test_final_text_stays_on_screen_without_a_loop(self) -> None:
         steps = ((0, "Curl", "Bend.", 0), (2, "Finish", "Rest here for as long as you like.", 90))
