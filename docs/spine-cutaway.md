@@ -8,7 +8,7 @@ How much of a forward bend comes from the pelvis? Open **All builds & tools → 
 | [Wall-Reach Hip Hinge](#reach-the-wall) | Standing, halfway and at the wall all read 8.9 / 13.2 |
 | [Prone Press-Up](#lift-the-chest) | Lying 8.9 / 13.2, both ends of the pause 10.2 / 11.6, lying |
 | [Barbell Romanian Deadlift, four frames](spine-hinge.jpg) | Standing 8.9 / 13.2, both ends of the pause 8.8 / 13.4, standing |
-| [Lumbar Roll-Up, before and after](spine-roll-up.jpg) | Setup 8.9 / 13.2, both ends of the hold 8.7 / 13.4, setup |
+| [Lumbar Roll-Up, before and after](spine-roll-up.jpg) | Setup 8.9 / 13.2, both ends of the hold 8.7 / 13.4 in the picture and [8.2 / 14.1 now](#does-the-roll-up-stay-curled), setup |
 
 The [roll-up comparison](#does-the-roll-up-stay-curled) shows the revised curl. The overview below records the original v0.5.0 movements.
 
@@ -21,7 +21,7 @@ Run `make viewer-build`, then `cd viewer && npm run preview -- --port 4173 --str
 | Movement | Replay times | Pelvis / lumbar / thoracic |
 | --- | --- | --- |
 | [Cat-Cow](../motions/cat-cow.json) | [Setup](http://localhost:4173/?motion=cat-cow&t=0), [1.5 s](http://localhost:4173/?motion=cat-cow&t=1.5), [2.8 s](http://localhost:4173/?motion=cat-cow&t=2.8), [4.2 s](http://localhost:4173/?motion=cat-cow&t=4.2), [5.6 s](http://localhost:4173/?motion=cat-cow&t=5.6) | Tabletop +90° / +4° / +4°. Cat +54° / +18° / +36°. Back through tabletop to Cow +105° / −10° / −22°, then tabletop again. |
-| [Lumbar Roll-Up](../motions/lumbar-roll-up.json) | [Setup](http://localhost:4173/?motion=lumbar-roll-up&t=0), [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4), [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2), [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8) | Start and finish −90° / 0° / 0°. Hold −95° / +3° / 0°. |
+| [Lumbar Roll-Up](../motions/lumbar-roll-up.json) | [Setup](http://localhost:4173/?motion=lumbar-roll-up&t=0), [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4), [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2), [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8) | Start and finish −90° / 0° / 0°. Hold −104° / +11° / +1°. |
 | [Barbell Romanian Deadlift](../motions/barbell-romanian-deadlift.json) | [Setup](http://localhost:4173/?motion=barbell-romanian-deadlift&t=0), [2 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2), [2.45 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2.45), [4.2 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=4.2) | Start and finish +4° / 0° / 0°. Pause +64° / +2° / +2°. |
 | [Wall-Reach Hip Hinge](../motions/wall-reach-hip-hinge.json) | [Setup](http://localhost:4173/?motion=wall-reach-hip-hinge&t=0&view=side_right), [1.25 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=1.25&view=side_right), [2.5 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=2.5&view=side_right), [3.5 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=3.5&view=side_right), [4.75 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=4.75&view=side_right), [6 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=6&view=side_right) | Pelvis 0°, +28°, +56°, +56°, +28°, 0°. Lumbar and thoracic stay at 0°. |
 | [Prone Press-Up](../motions/prone-press-up.json) | [Setup](http://localhost:4173/?motion=prone-press-up&t=0&view=side_right), [1.1 s](http://localhost:4173/?motion=prone-press-up&t=1.1&view=side_right), [2.25 s](http://localhost:4173/?motion=prone-press-up&t=2.25&view=side_right), [3 s](http://localhost:4173/?motion=prone-press-up&t=3&view=side_right), [3.4 s](http://localhost:4173/?motion=prone-press-up&t=3.4&view=side_right), [5.25 s](http://localhost:4173/?motion=prone-press-up&t=5.25&view=side_right) | Pelvis +86° throughout. Lumbar 0°, −18°, −29°, −29°, −25°, 0°. Thoracic +2°, −11°, −19°, −19°, −16°, +2°. |
@@ -77,7 +77,9 @@ The geometry and fiber shading are original. The viewer projects both ends onto 
 
 ## Does the roll-up stay curled?
 
-At [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4&view=side_right) and [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2&view=side_right) the lower back now flexes **3°** as the pelvis tips back **5°** and rises **19 mm**. The upper back keeps its resting curve. Watch the back edge of L5–S1 open a little. At [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8&view=side_right) both feet settle into the starting pose.
+At [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4&view=side_right) and [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2&view=side_right) the lower back flexes **11°** as the pelvis tips back **14°** and rises **41 mm**. The upper back stays close to its resting curve. Watch the back edge of L5–S1 open from 13.2 to **14.1 mm** as the front closes from 8.9 to **8.2 mm**. At [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8&view=side_right) both feet settle into the starting pose.
+
+The rest of this section records the first repair, which stopped at 3° because the pelvis could not tip further. The [low back repair](motion-audit/low-back-curl/README.md#lumbar-roll-up) then widened the curl.
 
 ![Matched right views of the original and revised setup, hold, spine and L5–S1 at the hold](spine-roll-up.jpg)
 

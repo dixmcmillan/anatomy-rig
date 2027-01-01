@@ -1,8 +1,8 @@
 # Bridge top position
 
-**Decision: option A, the straight line.** Six bridges now finish the lift at the hips. The lower back keeps the angle it starts with, where it used to arch to 24° of extension. `pelvis_anterior_tilt` may now go to -120°.
+**Decision: option A, the straight line.** Ten bridges now finish the lift at the hips. The lower back keeps the angle it starts with, where it used to arch to between 14° and 24° of extension. `pelvis_anterior_tilt` may now go to -120°.
 
-[`glute-bridge`](#glute-bridge) · [`banded-hip-abduction-bridge`](#banded-hip-abduction-bridge) · [`bridge-march`](#bridge-march) · [`long-lever-heel-bridge`](#long-lever-heel-bridge) · [`hamstring-bridge-walkout`](#hamstring-bridge-walkout) · [`eccentric-slider-hamstring-curl`](#eccentric-slider-hamstring-curl)
+[`glute-bridge`](#glute-bridge) · [`banded-hip-abduction-bridge`](#banded-hip-abduction-bridge) · [`bridge-march`](#bridge-march) · [`long-lever-heel-bridge`](#long-lever-heel-bridge) · [`hamstring-bridge-walkout`](#hamstring-bridge-walkout) · [`eccentric-slider-hamstring-curl`](#eccentric-slider-hamstring-curl) · [`banded-glute-bridge`](#banded-glute-bridge) · [`wall-bridge`](#wall-bridge) · [`hip-flexion-twist-bridge`](#hip-flexion-twist-bridge) · [`balance-platform-band-bridge`](#balance-platform-band-bridge)
 
 ## Why the lower back arched
 
@@ -30,10 +30,23 @@ Angles are degrees at the top. Distances are millimetres over every half frame. 
 | `hamstring-bridge-walkout`, heels out | -24 to -2 | 1.4 to 0.3 | 0 to 0 | 271 to 224 |
 | `eccentric-slider-hamstring-curl`, top | -24 to -2 | 17.8 to 0.4 | 0 to 0 | 274 to 277 |
 | `eccentric-slider-hamstring-curl`, heels out | -13 to -2 | 3.5 to 0.2 | 0 to 0 | 201 to 173 |
+| `banded-glute-bridge` | -14 to -2 | 21.2 to 0.4 | 6 to 0 | 242 to 272 |
+| `wall-bridge` | -15 to -2 | 22.6 to 0.4 | 0 to 0 | 243 to 277 |
+| `hip-flexion-twist-bridge` | -17 to -2 | 19.0 to 0.4 | 0 to 0 | 276 to 278 |
+| `balance-platform-band-bridge` | -14 to -2 | 45.0 to 0.4 | 40 to 19, rocking | 299 to 341 |
 
 The walkout still steps each heel out 249 mm and the sliders still travel 221 mm.
 
-[`bridge-top.test.mjs`](../../scripts/audit/bridge-top.test.mjs) checks every half frame: the lower back, the straight line at the top, planted heels, knees over feet, upper back and head on the floor, and shoulders that stay in place. All six old clips fail it.
+[`bridge-top.test.mjs`](../../scripts/audit/bridge-top.test.mjs) checks every half frame: the lower back, the straight line at the top, planted heels, knees over feet, upper back and head on the floor, and shoulders that stay in place. It also adds up how far the upper back skin slides along the floor, with a limit of 20 mm. All ten old clips fail it.
+
+| Clip | Upper back slide, before | After |
+| --- | --- | --- |
+| `banded-glute-bridge` | 55 | 19 |
+| `wall-bridge` | 46 | 19 |
+| `hip-flexion-twist-bridge` | 81 | 18 |
+| `balance-platform-band-bridge` | 83 | 20 |
+
+The first six clips slide 11 mm or less at the upper back.
 
 ### glute-bridge
 
@@ -71,9 +84,46 @@ The heels ride 12 mm up on the discs, so this clip keeps `floor` grounding and h
 
 ![eccentric-slider-hamstring-curl before and after](bridge-top-eccentric-slider-hamstring-curl.jpg)
 
+### banded-glute-bridge
+
+The knees still press out against the band, by 70 mm each, over flat feet. They start 37 mm closer to the midline than before and reach 240 mm at the top, where they used to reach 280 mm with the ankles rolled 21°. The ankles now roll 14°. The arms keep their direction in the room. They used to swing up with the trunk.
+
+![banded-glute-bridge before and after](bridge-top-banded-glute-bridge.jpg)
+
+### wall-bridge
+
+Both feet are on the floor beside the wall, so the straight line works here as it does in `glute-bridge`. The hands stay on the floor.
+
+![wall-bridge before and after](bridge-top-wall-bridge.jpg)
+
+### hip-flexion-twist-bridge
+
+The knee lift and roll keep their shape. The head and both feet now rest on the floor at the start, where the head used to sit 10 mm up. Only the left heel is pinned, because the right foot leaves the floor. The pelvis rolls on the floor during the twist, which the drift check still reads as 28 mm of seat travel. It read 23 mm before.
+
+![hip-flexion-twist-bridge before and after](bridge-top-hip-flexion-twist-bridge.jpg)
+
+### balance-platform-band-bridge
+
+**Decision: option A, the straight line, with the feet 120 mm further along the platform.** The platform raises the feet 223 mm. In the old position, a straight line would need the pelvis past its -120° limit.
+
+![The old clip and three options, side view at the start, mid-lift and top, then a three-quarter view of the top](bridge-top-platform-options.jpg)
+
+Option B kept the feet in place and stopped with 29° of hip bend. Option C moved them 80 mm and stopped with 11°.
+
+![balance-platform-band-bridge before and after](bridge-top-balance-platform-band-bridge.jpg)
+
+The finished clip differs from the option sheet in two ways:
+
+- **Neck.** It bends 45° at the top, 5° inside its limit, where the prototype used 48°. The head tips 6° towards the chest during the lift and the upper back rounds by 3° to share the bend.
+- **Heels.** The prototype slid its heels along the platform as the soles came down. They now rock in place, with 3 mm of slide. The toes start 14° off the platform, because the ankle reaches its limit before the sole is flat.
+
+The pelvis reaches -119.7° at the top, just inside its limit. The trunk is steeper than in the other clips, so the shoulder joint rolls 24 mm over the upper back. The test allows 26 mm here and 20 mm elsewhere. The heels have no pin, because a pin would stop them rocking.
+
 ## Teaching text
 
-Two clips were reworded to match their new poses. The text is still a draft.
+Four clips were reworded to match their new poses. The text is still a draft.
 
 - **`long-lever-heel-bridge`** now asks for a low, straight line from shoulders to knees. It used to say the knees keep the same bend, which changes by 9°.
 - **`hamstring-bridge-walkout`** now asks for a straight line that lowers as the heels go out. It used to ask for high hips, which sit 69 mm lower at the far end.
+- **`wall-bridge`** now says "Lower your hips slowly to the floor." It used to say "Set the spine down gradually", but the lower back no longer bends on the way down.
+- **`balance-platform-band-bridge`** now asks for both heels on the platform in its setup. It used to ask for both feet, but the toes start off the surface.

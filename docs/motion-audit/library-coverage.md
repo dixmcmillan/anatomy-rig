@@ -29,6 +29,8 @@ A lead is a measurement to look at, not a verdict. [Every lead](library-coverage
 | Confirmed in the first pass, since fixed | 34 | 26 |
 | Left alone, being handled separately | 18 | 14 |
 
+Three of the 18 rows left alone are since settled by the [low back curl](low-back-curl/README.md) in `supine-hamstring-activation`, `single-leg-heel-dig-bridge` and `lumbar-roll-up`. The counts above are from before that.
+
 A clip can have more than one verdict, so the clip counts overlap. Three of the 192 rows are new since the first pass, and all three are intended. [The list](library-coverage-leads.csv) gives each row its verdict and reason. Each lead was rendered at its peak from a view that shows the landmark, plus a wider one. A measurement alone did not count as a fault.
 
 ### Fix batches
@@ -148,7 +150,7 @@ Smaller confirmed faults:
 - `suitcase-step-and-balance`: the free foot skims 169 to 184 mm along the floor while the body hangs 143 mm off the standing foot. **Fixed**, see [before and after](suitcase-step/README.md).
 - `single-hip-step-bridge`: the sandbag floats 23 mm off the hip at 1.15 s.
 - `bench-prayer-stretch`: both elbows lift 16 mm off the bench at 1.17 s. [Since fixed](resting-contacts.md).
-- `banded-glute-bridge`: the shoulders slide 55 mm along the floor as the hips rise. `wall-bridge` and two other bridges measure 21 to 46 mm but were not rendered.
+- `banded-glute-bridge`: the shoulders slide 55 mm along the floor as the hips rise. `wall-bridge` and two other bridges measure 21 to 46 mm but were not rendered. [Since fixed](bridge-top-position.md) in all four.
 - `bear-sit-hip-abduction-pails-rails`, `frog-hip-ir-pails-rails` and `bulgarian-split-squat`: a pinned heel, shin or rear foot is 10 to 12 mm up. [Since fixed](resting-contacts.md).
 
 ## Sudden starts and stops
