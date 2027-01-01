@@ -101,7 +101,7 @@
       "t": 2.4,
       "label": "Stand",
       "cue": "Stand through your left leg.",
-      "easing": "smooth",
+      "easing": "ease_in",
       "dofs": {
         "pelvis_anterior_tilt": 26,
         "lumbar_flexion": 0,
@@ -135,7 +135,7 @@
       "t": 3.2,
       "label": "Reset",
       "cue": "Soften your knees again.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "pelvis_anterior_tilt": -4,
         "hip_flexion_L": 0,
