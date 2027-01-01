@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Box3, Group, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
-import { boxDistance, propReader } from "./equipment.mjs";
+import { Box3, BoxGeometry, Group, Mesh, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { MovementViewer } from "../../viewer/dist-lib/index.js";
+import { boxDistance, inspectDowel, propReader } from "./equipment.mjs";
 import { insideCount } from "./geometry.mjs";
 import { inventory } from "./inventory.mjs";
 import { palmReader } from "./palms.mjs";
@@ -307,4 +308,43 @@ test("an upper ankle requires a stable side and a single identified step", () =>
   assert.deepEqual(supportIntents(motion).map(r => [r.part, r.surface]), [["ankle_R", "step"]]);
   motion.keyframes[1].dofs.pelvis_lateral_tilt = 0;
   assert.deepEqual(supportIntents(motion), []);
+});
+
+test("a moving dowel measures each non-hand region once across its finite cylinders", () => {
+  const viewer = Object.create(MovementViewer.prototype);
+  viewer.currentMotion = { tags: ["padded-bar"] };
+  const binding = viewer.createDowelBinding({ kind: "dowel" });
+  const [root] = binding.objs;
+  root.position.set(0.3, 1.2, -0.4);
+  root.rotation.set(0.4, -0.7, 1.1);
+  binding.shaftMesh.scale.x = 1.6;
+  binding.capL.position.x = 0.8;
+  binding.capR.position.x = -0.8;
+  root.updateMatrixWorld(true);
+  function probe(x, z = 0, name = "trunk") {
+    const points = [root.localToWorld(new Vector3(x, 0, z))];
+    const parts = [{ name, points, box: new Box3().setFromPoints(points) }];
+    const hits = [], checked = new Set(), unknown = new Set();
+    inspectDowel(binding, "dowel0", parts, checked, unknown, (...args) => hits.push(args));
+    return { hits, checked, unknown };
+  }
+  for (const [x, z, part, mm] of [
+    [0.806, 0.008, "capL", 6], [-0.806, 0, "capR", 6],
+    [0, 0.03, "pad", 10.9], [0.4, 0, "shaft", 13.3], [0, 0, "pad", 40.65],
+  ]) {
+    const { hits, checked, unknown } = probe(x, z);
+    assert.ok(checked.has("shaft:dowel0/" + part));
+    assert.equal(unknown.size, 0);
+    assert.equal(hits.length, 1);
+    const [kind, key, depth, landmark] = hits[0];
+    assert.deepEqual([kind, key, landmark], ["shaft", "dowel0/trunk", part]);
+    assert.ok(Math.abs(depth * 1000 - mm) < 0.1);
+  }
+  assert.deepEqual(probe(0.813).hits, []);
+  assert.deepEqual(probe(0.241, 0.03).hits, []);
+  assert.deepEqual(probe(0, 0, "hand_L").hits, []);
+  root.add(new Mesh(new BoxGeometry()));
+  const partial = probe(0.4);
+  assert.ok(partial.unknown.has("solid:dowel0"));
+  assert.equal(partial.hits.length, 1);
 });

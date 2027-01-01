@@ -1,7 +1,7 @@
 import { Box3, Group, Line3, Matrix4, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 import { MovementViewer } from "../../viewer/dist-lib/index.js";
 import { bandReader, wrapGap } from "./bands.mjs";
-import { solid } from "./solids.mjs";
+import { cylinderDepth, solid } from "./solids.mjs";
 
 // Use the production prop builders and attachment updates without starting a
 // renderer for every clip. Keep the dependency on viewer internals here.
@@ -109,6 +109,34 @@ function gap(points, line, radius) {
   return Math.sqrt(d2) - radius;
 }
 
+// The sleeve surrounds the shaft and each cap overlaps it. Keep one
+// peak per region and sample, identifying the deepest piece.
+export function inspectDowel(binding, name, parts, checked, unknown, record) {
+  const { objs, shaftMesh, capL, capR } = binding;
+  const pieces = [];
+  objs[0].traverseVisible(mesh => {
+    if (!mesh.isMesh) return;
+    const depth = cylinderDepth(mesh);
+    if (!depth) {
+      unknown.add("solid:" + name);
+      return;
+    }
+    const part = mesh === shaftMesh ? "shaft" : mesh === capL ? "capL" : mesh === capR ? "capR" : "pad";
+    checked.add("shaft:" + name + "/" + part);
+    pieces.push({ part, depth });
+  });
+  if (pieces.length) checked.add("shaft:" + name);
+  for (const group of parts) {
+    if (group.name.startsWith("hand_")) continue;
+    let peak = 0, landmark;
+    for (const { part, depth } of pieces) {
+      const d = depth(group);
+      if (d > peak) { peak = d; landmark = part; }
+    }
+    if (peak > 0) record("shaft", name + "/" + group.name, peak, landmark);
+  }
+}
+
 export function propReader(entry, clip, skin) {
   if (!entry.apparatus?.length && !entry.accessories?.length && entry.prop === "none") return;
   const v = equipment(entry, clip);
@@ -136,6 +164,7 @@ export function propReader(entry, clip, skin) {
         if (!mesh.isMesh) return;
         if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
         bottom = Math.min(bottom, low(mesh));
+        if (kind === "dowel") return; // inspectDowel combines the overlapping pieces.
         if (mesh.geometry.type === "BoxGeometry" && mesh.getWorldScale(point).distanceToSquared(unit) < 1e-10) {
           checked.add("box:" + name);
           inspectBox(mesh, name, contacts, skin, record);
@@ -244,7 +273,7 @@ export function propReader(entry, clip, skin) {
         }
         continue;
       }
-      if (spec.kind === "dowel") checkShaft(name, v.accessoryBindings[i].shaftMesh, "x");
+      if (spec.kind === "dowel") inspectDowel(v.accessoryBindings[i], name, skin.parts, checked, unknown, record);
       if (!sides.length) unknown.add("attachment:" + name);
       for (const [j, side] of sides.entries()) {
         const obj = objs[j] ?? objs[0];
