@@ -35,7 +35,7 @@ Measured on the compiled clip at 229 times (every frame, half frame and key), in
 
 The angled view hides more than before because the plate and the full roller sit in front of the feet from the far side. The front view, which the clip opens with, is clear.
 
-**Older viewers.** The footplate is a `slant_board`, a part every published viewer knows. Packages 0.3.0, 0.7.0 and 0.8.0 accept the new manifest entry. Loaded and drawn in 0.8.0, the clip shows the old frame with a solid wedge under the feet. A newer viewer given the older motion file still draws the open frame, without a plate.
+**Older viewers.** The footplate is a `slant_board`, a part every published viewer knows. Packages 0.3.0, 0.7.0 and 0.8.0 accept the new manifest entry. (They still reject the full manifest on main because of the `cane` in `cane-assisted-walking`. With that one clip filtered out, 0.7.0 and 0.8.0 accept all the rest.) Loaded and drawn in 0.8.0, the clip shows the old frame with a solid wedge under the feet. A newer viewer given the older motion file still draws the open frame, without a plate.
 
 ## Roman chair
 
