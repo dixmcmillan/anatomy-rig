@@ -66,7 +66,7 @@ Of the original 122 motion and class pairs, 93 dropped out and 29 remain. Twenty
 | Visible contact with shallow floor overlap | 11 | [Six foot cases](../triage/README.md#feet-and-fingers) and [five seated cases](../triage/README.md#seated-floor-contact). Largest are `bear-sit-hip-abduction-pails-rails` at 2 s (−8.02 mm proximal thigh) and `ankle-dorsiflexion-lift-off` at 1.5 s (−7.22 mm heel). The original reviewers accepted the appearance. The geometry still crosses the plane. |
 | Intended hand contact with some intersection | 3 | [Knee hold, shin grip and forehead pressure](../triage/README.md#other-hand-contacts). The contacts are intentional. The depth of an acceptable press is a separate judgment. |
 
-Seat patch travel in `modified-90-90-liftoff-rollover` was 27.70, 28.08, 26.22 and 25.63 mm at 2.833333, 3.733333, 4.4 and 7.016667 s. In `shin-box-switch` it was 26.88 mm at 0.55 s. At all five peaks the seat was within 0.04 mm of the plane. Keep the 25 mm alerts for review from the rear.
+Seat patch travel in `modified-90-90-liftoff-rollover` was 27.70, 28.08, 26.22 and 25.63 mm at 2.833333, 3.733333, 4.4 and 7.016667 s, before both turns [took longer](../playback-review-2/README.md#follow-up-fixes). In `shin-box-switch` it was 26.88 mm at 0.55 s. At all five peaks the seat was within 0.04 mm of the plane. Keep the 25 mm alerts for review from the rear.
 
 ### Judgments still open
 
@@ -123,7 +123,7 @@ Fresh historical exports from `633adc6` reproduced [the original failures](../co
 | --- | --- | --- |
 | [#219](https://github.com/dixmcmillan/anatomy-rig/issues/219) · rollover, right foot 2.25 s and left foot 6.566667 s | −473.56 and −473.61 mm | +3.88 and +4.07 mm. Across both feet, deepest overlap 3.24 mm. |
 | [#220](https://github.com/dixmcmillan/anatomy-rig/issues/220) · `worlds-greatest-stretch`, left hand 0.583333 and 3.066667 s | −5.5 and −45.63 mm, 186 vertices inside the foot at the second dip | +11.45 and +162.54 mm, zero hand to foot count throughout |
-| [#115](https://github.com/dixmcmillan/anatomy-rig/issues/115) · `floor-get-up`, seat 2.6, 4.2 and 9.7 s | +1.01, +258.63, +1.01 mm | Same seated transfers and deliberate rise during Sweep |
+| [#115](https://github.com/dixmcmillan/anatomy-rig/issues/115) · `floor-get-up`, seat 2.6, 4.2 and 9.7 s (now 10.7) | +1.01, +258.63, +1.01 mm | Same seated transfers and deliberate rise during Sweep |
 
 The ten [shoulder targets for #216](../README.md#shoulder-and-phone-review) still have no measured flags. The hand crossings in the two shoulder circles and the quadruped bench gap from that review are clear now. Repeating the [360 × 400 dark and light checks](../phone.jpg) showed the shoulder outline and hip fold during the raise and get-up. The side push-up still hides the rib edge behind the elbow at 1.65 s. Small gaps require closer views. The review covers the compiled surface only.
 

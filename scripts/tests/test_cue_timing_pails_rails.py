@@ -12,7 +12,7 @@ class PailsRailsTimingTests(unittest.TestCase):
     def test_rollover_lowers_at_each_peak_before_opening_the_knees(self):
         keys = frames("modified-90-90-liftoff-rollover")
         at = {k["t"]: k for k in keys}
-        for start, peak, end, side in ((0, 1.6, 2.1, "right"), (4.8, 6.2, 6.5, "left")):
+        for start, peak, end, side in ((0, 1.6, 2.1, "right"), (5.3, 6.7, 7, "left")):
             with self.subTest(side=side):
                 lift, lower, pivot = at[start], at[peak], at[end]
                 self.assertEqual(lift["label"], f"Lift {side} leg")

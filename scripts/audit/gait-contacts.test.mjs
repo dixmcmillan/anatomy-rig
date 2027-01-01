@@ -82,6 +82,23 @@ for (const id of ["banded-v-steps", "banded-farmer-side-steps"]) {
   });
 }
 
+// The standing knee used to snap back 33 mm as the other foot left the floor.
+test("banded-farmer-side-steps keeps the standing knee from snapping back", async () => {
+  const swings = [[0, 0.85, "L"], [3.05, 3.95, "R"]];
+  let front;
+  await sample("banded-farmer-side-steps", (t, feet, bone, at) => {
+    const swing = swings.find(([a, b]) => t >= a && t < b);
+    if (!swing) return;
+    const { z } = bone("shin_" + swing[2]);
+    if (t === swing[0]) front = [];
+    front.push([t, z]);
+    // Within a fifth of a second, so the slow straightening is not counted.
+    front = front.filter(([u]) => t - u <= 0.2);
+    const back = 1000 * (Math.max(...front.map(([, x]) => x)) - z);
+    assert.ok(back < 15, `knee moves back ${back.toFixed(0)} mm ` + at);
+  });
+});
+
 test("suitcase carry transfers support before each trailing foot swings forward", async () => {
   const previous = {};
   // The steady walk sits between a standing start and finish, which

@@ -10,8 +10,8 @@
     {"task": "Heel drop, feet", "clip": "straight-knee-heel-drop-off-a-step", "times": [0, 3.125, 6.75], "view": [-1.0, 0.6, -0.5, 0, 0.3, 0.1]},
     {"task": "Overhead press", "clip": "overhead-press", "times": [0, 1.8, 3.6], "view": [1.6, 1.4, 3.2, 0, 1.1, 0]},
     {"task": "Overhead press, bar", "clip": "overhead-press", "times": [0, 1.8, 3.6], "view": [0.4, 1.75, 1.9, 0, 1.65, 0]},
-    {"task": "Floor transition", "clip": "floor-get-up", "times": [0, 6.6, 12.3], "view": [-2.9, 1.4, 2.0, 0, 0.7, 0]},
-    {"task": "Floor transition, contact", "clip": "floor-get-up", "times": [0, 10.75, 12.3], "moments": ["lying", "lowering", "lying again"], "view": [2.3, 0.35, 0.3, 0, 0.2, 0]},
+    {"task": "Floor transition", "clip": "floor-get-up", "times": [0, 6.6, 13.3], "view": [-2.9, 1.4, 2.0, 0, 0.7, 0]},
+    {"task": "Floor transition, contact", "clip": "floor-get-up", "times": [0, 11.75, 13.3], "moments": ["lying", "lowering", "lying again"], "view": [2.3, 0.35, 0.3, 0, 0.2, 0]},
     {"task": "Prone press-up, thighs", "clip": "prone-press-up", "times": [0, 1.97, 5.2], "view": [1.6, 0.2, -0.3, 0, 0.1, -0.3]}
   ],
   "marks": [

@@ -2158,10 +2158,10 @@ test("bird dog marks only the confirmed palm and knee patches, including both si
   const [hand, right, left] = ["Left palm", "Right knee", "Left knee"].map(name => g.getObjectByName(name));
   // Sample the moving skin without relying on a render pass or on the dumbbell's matrix updates.
   viewer.setPropsVisible(false);
-  for (const t of [0, 0.133, 0.15, 1.5, 2.6, 3.9, 4.87, 6.15, 6.167, 6.299, 6.3, 0.001, 6.15, 0.133]) {
+  for (const t of [0, 0.117, 0.133, 1.5, 2.6, 3.9, 4.87, 6.167, 6.183, 6.299, 6.3, 0.001, 6.167, 0.117]) {
     viewer.seek(t);
     assert.ok(hand.visible && right.visible && !g.path.visible);
-    assert.equal(left.visible, t < 0.15 || t > 6.15, String(t));
+    assert.equal(left.visible, t < 0.133 || t > 6.167, String(t));
     // The open palm contacts under hand_L, inward from the old pinky edge.
     for (const [mark, x, z] of [[hand, 0.2947, 0.5757], [right, -0.1506, 0.0878], [left, 0.1368, 0.0917]]) {
       if (!mark.visible) continue;

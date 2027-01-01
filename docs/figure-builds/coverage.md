@@ -29,11 +29,11 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `hip-led-squat` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.1 | 0.0 | 0.0 |  |
 | `hip-led-squat` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.3 | 0.0 | 0.0 |  |
 | `hip-led-squat` | Fuller legs | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -3.0 | 0.0 | 0.0 |  |
-| `kettlebell-goblet-squat` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.8 | 1.2 (shin_R at 2.89 s) | -8.1 | 0.0 | 0.0 |  |
-| `kettlebell-goblet-squat` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 1.2 (thigh_twist_R at 1.44 s) | 2.9 (shin_R at 2.89 s) | 10.5 | 0.0 | 0.0 |  |
-| `kettlebell-goblet-squat` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 1.4 (thigh_twist_L at 2.36 s) | 4.5 (shin_L at 1.58 s) | 3.7 | 0.0 | 0.0 |  |
+| `kettlebell-goblet-squat` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.3 | 4.2 (shin_R at 1.18 s) | -8.1 | 0.0 | 0.0 |  |
+| `kettlebell-goblet-squat` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 1.0 (thigh_twist_R at 2.76 s) | 2.9 (shin_R at 2.89 s) | 10.5 | 0.0 | 0.0 |  |
+| `kettlebell-goblet-squat` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 2.4 (thigh_twist_R at 1.18 s) | 4.4 (shin_R at 1.31 s) | 3.7 | 0.0 | 0.0 |  |
 | `kettlebell-goblet-squat` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.8 | 0.0 | 0.0 |  |
-| `kettlebell-goblet-squat` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.7 | 4.5 (shin_R at 1.58 s) | -1.3 | 0.0 | 0.0 | Within the limits. Withheld by a rule that predates the fitted band, not reviewed by eye |
+| `kettlebell-goblet-squat` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.1 | 3.8 (shin_R at 1.44 s) | -1.3 | 0.0 | 0.0 | Within the limits. Withheld by a rule that predates the fitted band, not reviewed by eye |
 | `overhead-press` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -5.8 | 0.0 | 0.0 |  |
 | `overhead-press` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 17.2 | 0.0 | 0.0 |  |
 | `overhead-press` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 9.6 | 0.0 | 0.0 |  |
@@ -69,16 +69,16 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `bench-supported-kettlebell-row` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -3.9 | 0.0 | 0.0 |  |
 | `bench-supported-kettlebell-row` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.0 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
 | `bench-supported-kettlebell-row` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.2 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
-| `floor-get-up` | Fuller figure | Yes | Passes | 0.0 | 7.8 (pelvis at 11.53 s) | 0.0 | 0.0 | 0.0 | -1.9 | 0.0 | 0.0 |  |
-| `floor-get-up` | Female frame | Yes | Passes | 0.0 | 15.4 (thigh_L at 10.76 s) | 9.4 (spine_thoracic at 0.00 s) | 0.0 | 0.0 | 0.9 | 0.0 | 0.0 |  |
-| `floor-get-up` | Softer torso | Yes | Passes | 0.0 | 10.2 (spine_thoracic_mid at 0.00 s) | 2.3 (forearm_L at 0.00 s) | 0.0 | 0.0 | -0.3 | 0.0 | 0.0 |  |
-| `floor-get-up` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -4.0 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
-| `floor-get-up` | Fuller legs | No | Passes | 0.0 | 2.8 (shin_L at 9.99 s) | 0.0 | 0.0 | 0.0 | -1.0 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
-| `prone-press-up` | Fuller figure | Yes | Passes | 0.0 | 8.9 (spine_lumbar_lower at 5.25 s) | 0.0 | 0.9 | 0.0 | -7.1 | 0.0 | 0.0 |  |
-| `prone-press-up` | Female frame | Yes | Passes | 0.0 | 12.7 (spine_lumbar_lower at 4.92 s) | 18.2 (thigh_L at 1.97 s) | 0.0 | 0.0 | 16.9 | 0.0 | 0.0 |  |
-| `prone-press-up` | Softer torso | Yes | Passes | 0.0 | 21.3 (spine_lumbar_lower at 5.25 s) | 8.7 (thigh_R at 1.97 s) | 1.6 (head at 5.25 s) | 0.0 | 7.9 | 0.0 | 0.0 |  |
+| `floor-get-up` | Fuller figure | Yes | Passes | 0.0 | 7.7 (pelvis at 12.47 s) | 0.0 | 0.0 | 0.0 | -9.8 | 0.0 | 0.0 |  |
+| `floor-get-up` | Female frame | Yes | Passes | 0.0 | 15.4 (thigh_L at 11.64 s) | 9.4 (spine_thoracic at 0.00 s) | 0.0 | 0.0 | 2.0 | 0.0 | 0.0 |  |
+| `floor-get-up` | Softer torso | Yes | Passes | 0.0 | 10.2 (spine_thoracic_mid at 0.00 s) | 2.3 (forearm_L at 0.00 s) | 0.0 | 0.0 | -5.4 | 0.0 | 0.0 |  |
+| `floor-get-up` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -4.3 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
+| `floor-get-up` | Fuller legs | No | Passes | 0.0 | 2.8 (shin_L at 2.49 s) | 0.0 | 0.0 | 0.0 | -0.9 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
+| `prone-press-up` | Fuller figure | Yes | Passes | 0.0 | 8.9 (spine_lumbar_lower at 5.25 s) | 0.0 | 0.5 | 0.0 | -7.1 | 0.0 | 0.0 |  |
+| `prone-press-up` | Female frame | Yes | Passes | 0.0 | 12.8 (spine_lumbar_lower at 4.76 s) | 18.2 (thigh_L at 1.97 s) | 0.0 | 0.0 | 16.9 | 0.0 | 0.0 |  |
+| `prone-press-up` | Softer torso | Yes | Passes | 0.0 | 21.3 (spine_lumbar_lower at 0.16 s) | 8.7 (thigh_R at 1.97 s) | 1.6 (head at 5.25 s) | 0.0 | 7.9 | 0.0 | 0.0 |  |
 | `prone-press-up` | Fuller waist | No | Passes | 0.0 | 8.8 (spine_lumbar_lower at 5.25 s) | 0.0 | 0.0 | 0.0 | -0.8 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
-| `prone-press-up` | Fuller legs | No | Passes | 0.0 | 5.3 (thigh_twist_L at 0.82 s) | 0.0 | 0.0 | 0.0 | -0.3 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
+| `prone-press-up` | Fuller legs | No | Passes | 0.0 | 5.3 (thigh_twist_L at 4.76 s) | 0.0 | 0.0 | 0.0 | -0.3 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
 | `glute-bridge` | Fuller figure | Yes | Passes | 0.0 | 8.6 (spine_thoracic_upper at 4.31 s) | 0.0 | 0.0 | 0.0 | -4.7 | 0.0 | 0.0 |  |
 | `glute-bridge` | Female frame | Yes | Passes | 0.0 | 10.6 (pelvis at 6.00 s) | 10.4 (spine_thoracic at 0.00 s) | 0.0 | 0.0 | -3.0 | 0.0 | 0.0 |  |
 | `glute-bridge` | Softer torso | Yes | Passes | 0.0 | 13.9 (spine_thoracic_mid at 6.00 s) | 2.3 (head at 0.19 s) | 0.0 | 0.0 | -5.8 | 0.0 | 0.0 |  |
@@ -199,10 +199,10 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `standing-calf-raise` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.8 | 0.0 | 0.0 |  |
 | `standing-calf-raise` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.2 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
 | `standing-calf-raise` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.5 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
-| `kickstand-hip-hinge` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.2 | 0.0 | 11.0 |  |
+| `kickstand-hip-hinge` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.2 | 0.0 | 11.1 |  |
 | `kickstand-hip-hinge` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 19.0 |  |
-| `kickstand-hip-hinge` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 16.3 |  |
-| `kickstand-hip-hinge` | Fuller waist | No | Fails | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.1 | 7.4 | 0.0 | Over the limit: hand in body |
+| `kickstand-hip-hinge` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.4 | 0.0 | 16.3 |  |
+| `kickstand-hip-hinge` | Fuller waist | No | Fails | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.2 | 7.3 | 0.0 | Over the limit: hand in body |
 | `kickstand-hip-hinge` | Fuller legs | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.1 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
 | `side-lying-clamshell` | Fuller figure | Yes | Passes | 0.0 | 11.9 (thigh_twist_R at 0.00 s) | 0.0 | 3.9 (head at 0.00 s) | 0.0 | 1.4 | 1.6 | 8.3 |  |
 | `side-lying-clamshell` | Female frame | Yes | Passes | 0.0 | 8.9 (thigh_R at 0.00 s) | 9.2 (upper_arm_R at 0.00 s) | 0.8 | 0.0 | 1.4 | 0.0 | 23.2 |  |
@@ -239,11 +239,11 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `side-lying-sciatic-knee-glide` | Softer torso | Yes | Passes | 0.0 | 0.0 | 5.6 (forearm_R at 0.00 s) | 0.8 | 0.1 | -0.5 | 3.0 | 16.7 |  |
 | `side-lying-sciatic-knee-glide` | Fuller waist | No | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -2.5 | 4.6 | 0.0 | Within the limits, not reviewed by eye |
 | `side-lying-sciatic-knee-glide` | Fuller legs | No | Passes | 0.0 | 1.4 (shin_R at 0.00 s) | 0.0 | 0.0 | 0.0 | 0.1 | 0.0 | 0.0 | Within the limits, not reviewed by eye |
-| `seated-shin-grab-stretch` | Fuller figure | No | Fails | 0.0 | 12.1 (thigh_twist_R at 3.60 s) | 0.0 | 0.0 | 0.0 | -0.5 | 0.0 | 28.8 | Over the limit: hand slides at 97 mm/s |
-| `seated-shin-grab-stretch` | Female frame | No | Fails | 0.0 | 5.0 (shin_L at 3.80 s) | 4.1 (thigh_R at 0.00 s) | 0.0 | 0.0 | -0.4 | 0.0 | 45.7 | Over the limit: hand carried too far, hand slides at 229 mm/s |
-| `seated-shin-grab-stretch` | Softer torso | No | Fails | 0.0 | 0.4 | 4.0 (thigh_R at 0.00 s) | 0.0 | 0.0 | -0.8 | 0.0 | 57.5 | Over the limit: hand carried too far, hand slides at 197 mm/s |
-| `seated-shin-grab-stretch` | Fuller waist | No | Fails | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 14.8 | 0.0 | Over the limit: hand in body |
-| `seated-shin-grab-stretch` | Fuller legs | No | Fails | 0.0 | 5.7 (thigh_twist_R at 3.60 s) | 0.0 | 0.0 | 0.0 | 0.2 | 5.5 | 0.0 | Over the limit: hand in body |
+| `seated-shin-grab-stretch` | Fuller figure | No | Fails | 0.0 | 12.1 (thigh_twist_R at 4.25 s) | 0.0 | 0.0 | 0.0 | 0.0 | 0.1 | 41.0 | Over the limit: hand carried too far, hand slides at 150 mm/s |
+| `seated-shin-grab-stretch` | Female frame | No | Fails | 0.0 | 5.0 (shin_L at 4.25 s) | 4.1 (thigh_R at 8.00 s) | 0.0 | 0.0 | 0.2 | 0.0 | 45.8 | Over the limit: hand carried too far, hand slides at 132 mm/s |
+| `seated-shin-grab-stretch` | Softer torso | No | Fails | 0.0 | 0.4 | 4.0 (thigh_R at 8.00 s) | 0.0 | 0.0 | 0.3 | 4.3 | 49.9 | Over the limit: hand carried too far, hand slides at 100 mm/s |
+| `seated-shin-grab-stretch` | Fuller waist | No | Fails | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.4 | 14.4 | 0.0 | Over the limit: hand in body |
+| `seated-shin-grab-stretch` | Fuller legs | No | Fails | 0.0 | 5.7 (thigh_twist_R at 4.25 s) | 0.0 | 0.0 | 0.0 | 0.2 | 5.5 | 0.0 | Over the limit: hand in body |
 | `side-lying-hip-ir-isometric` | Fuller figure | No | Fails | 0.0 | 10.6 (thigh_twist_R at 5.60 s) | 0.0 | 11.8 (thigh_twist_R at 4.38 s) | 0.7 | -0.8 | 0.7 | 11.0 | Over the limit: equipment (thigh_twist_R at 4.38 s) |
 | `side-lying-hip-ir-isometric` | Female frame | No | Fails | 0.0 | 8.0 (thigh_R at 5.60 s) | 9.2 (upper_arm_R at 0.00 s) | 25.4 (thigh_twist_R at 4.72 s) | 7.3 (thigh_L at 1.05 s) | -1.6 | 0.0 | 22.9 | Over the limit: equipment (thigh_twist_R at 4.72 s) |
 | `side-lying-hip-ir-isometric` | Softer torso | No | Fails | 0.0 | 0.7 | 5.6 (forearm_R at 0.00 s) | 10.9 (thigh_twist_R at 4.72 s) | 7.4 (thigh_L at 4.72 s) | 0.0 | 4.5 | 24.1 | Over the limit: equipment (thigh_twist_R at 4.72 s) |

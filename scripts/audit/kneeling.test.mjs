@@ -36,3 +36,12 @@ test("the loaded bird dog clears the floor with the dumbbell and moving leg", as
   const { events } = await scanMotion("loaded-bird-dog");
   assert.deepEqual(events.filter(e => ["floor", "equipmentFloor", "support"].includes(e.kind)), []);
 });
+
+// The knee used to rise 64 mm, drop back to 2 mm off the floor, then lift again.
+test("the loaded bird dog keeps its moving knee clear of the floor between the tuck and the reach", async () => {
+  const { trace, columns } = await scanMotion("loaded-bird-dog");
+  const knee = columns.indexOf("shin_L");
+  const lifted = trace.filter(([t]) => t >= 0.7 && t <= 5.6);
+  assert.ok(lifted.length > 100);
+  for (const row of lifted) assert.ok(row[knee] > 20, `${row[knee]} mm at ${row[0]} s`);
+});

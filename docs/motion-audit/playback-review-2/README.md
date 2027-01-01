@@ -14,7 +14,7 @@
 - **Pinned shins and feet hold.** None pops between keys, in the compiled clips or in the Studio solver.
 - **The band and the towel hold.** The band never flickers or cuts into a thigh, and the towel stays under the forehead.
 
-No motion file changes here. Left and right are the figure's.
+No motion file changed in the review itself. The [follow-up](#follow-up-fixes) lists the fixes made since. Left and right are the figure's.
 
 ## Needs a fix
 
@@ -201,7 +201,7 @@ The moving dumbbells were also checked against the legs, trunk and head in eight
 3. **Clear the floor.** `loaded-bird-dog`: the hip shift from `bird-dog`.
 4. **Redraw the steps.** `banded-farmer-side-steps` and `banded-v-steps`: a softer planted knee and a curved foot path.
 
-The edits in batches 1 to 3, and the knee bend in batch 4, were tried on scratch copies with the live solver. They were measured, not played. The curved foot path is untested.
+The edits in batches 1 to 3, and the knee bend in batch 4, were tried on scratch copies with the live solver. They were measured, not played. All of them have [since been made](#follow-up-fixes).
 
 ## How it was checked
 
@@ -220,3 +220,58 @@ The edits in batches 1 to 3, and the knee bend in batch 4, were tried on scratch
 - **Balance on soft or round supports.** The scan does not judge it in eight of the clips.
 - **Contacts nobody declared.** Some clips declare none that the scan can measure, such as both get-ups and the crunches. Their contacts were judged by eye and by lowest skin height.
 - **The other ten towel clips.** Their compiled files have not changed, and they share the same towel.
+
+## Follow-up: fixes
+
+**All six clips above are changed, and each fault is gone.** Labels, cues and teaching text are unchanged, and so are the supports in every phase.
+
+![Before and after for each clip. The sudden stops, the snap, the second knee dip to the floor and the square foot path are gone from the blue lines](fixes.jpg)
+
+"Change" is the largest change in speed of any point on the body between two baked frames, over the whole clip. "Peak" is the top speed. Both are in mm/s, and both are read from the compiled clips.
+
+| Clip | Change before | After | Peak before | After | What changed |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `kettlebell-goblet-squat` | 300 | **65** | 632 | 634 | `smooth` on the key at 1.65 s |
+| `modified-90-90-liftoff-rollover` | 1,257 | **512** | 2,348 | 1,719 | 0.5 s more for the first turn |
+| `floor-get-up`, 8.1 s to the seat | 1,166 | **665** | 3,187 | 1,936 | 1 s more from half kneeling to the seat |
+| `loaded-bird-dog` | 106 | 106 | 1,076 | 1,057 | Hip shift at 1.0 and 5.3 s |
+| `banded-farmer-side-steps` | 772 | **524** | 810 | 810 | Standing knee bent 10° more at four keys |
+| `banded-v-steps` | 541 | **275** | 740 | 645 | Curved path for the stepping foot |
+
+- **Bird dog.** The lifted knee dips to 28 mm above the floor instead of 2. The shift is on the keys at 1.0 and 5.3 s only, as in `bird-dog`. Putting it on the hold as well would give 35 mm but leave the hips turned 5.7° under the cue "Keep your hips level". The palm does not move and the planted knee stays within 1.3 mm, as before.
+- **Get-up.** The hand now lands at 9.167 s and the seat at 10.7 s, both on a baked frame. Reaching takes 1.6 times as long and the sweep 1.64 times. The largest change left in the clip is 1,059 at 4.23 s, on the way up, which did not show in playback.
+- **Side steps.** The standing knee moves back 8 mm instead of 33 as the other foot leaves. The 524 left is the stepping foot, which still moves in straight lines.
+- **V-steps.** The foot rises, crosses and lands along one arc of the same height, and the knees and pelvis follow smooth curves through the old key poses. 34 waypoints replace eight keys inside the four steps and repeat the label and cue already showing. Every foot plant, and every pose outside the steps, is the same. The same method would suit the side steps.
+
+### Phase times
+
+Only two clips have new times. No cue shows for less time than before.
+
+| `modified-90-90-liftoff-rollover` | Old start (s) | New start (s) | Old length (s) | New length (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Lift right leg | 0 | 0 | 1.6 | 1.6 |
+| Lower right shin | 1.6 | 1.6 | 0.5 | 0.5 |
+| Open both knees | 2.1 | 2.1 | 1.1 | **1.6** |
+| Fold right shin forward | 3.2 | **3.7** | 1.6 | 1.6 |
+| Lift left leg | 4.8 | **5.3** | 1.4 | 1.4 |
+| Lower left shin | 6.2 | **6.7** | 0.3 | 0.3 |
+| Open both knees | 6.5 | **7** | 1.6 | 1.6 |
+| Fold left shin forward | 8.1 | **8.6** | 1.6 | 1.6 |
+| End of the loop | 9.7 | **10.2** | | |
+
+| `floor-get-up` | Old start (s) | New start (s) | Old length (s) | New length (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Roll, to Step back | 0 to 6.6 | 0 to 6.6 | | |
+| Plant the left hand | 8.1 | 8.1 | 0.67 | **1.07** |
+| Sweep through | 8.767 | **9.167** | 0.93 | **1.53** |
+| Lower to forearm | 9.7 | **10.7** | 1.1 | 1.1 |
+| Roll back | 10.8 | **11.8** | 1.5 | 1.5 |
+| End of the loop | 12.3 | **13.3** | | |
+
+### Checks
+
+Each fault has one test that fails on the old clip: four in [speed-changes.test.mjs](../../../scripts/audit/speed-changes.test.mjs), one in [gait-contacts.test.mjs](../../../scripts/audit/gait-contacts.test.mjs) for the standing knee and one in [kneeling.test.mjs](../../../scripts/audit/kneeling.test.mjs) for the lifted knee. Tests that read a moved pose now read the same pose at its new time, with the same limits.
+
+`node scripts/audit/drift.mjs` on the six clips finds nothing new. The sliding knee it listed in the bird dog is gone.
+
+Each changed part was played again in the viewer on the same stepped clock and read from a frame every 0.1 to 0.13 s. Nothing new stands out. It has not been watched live on a screen.

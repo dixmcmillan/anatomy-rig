@@ -56,7 +56,7 @@ for (const id of ["modified-90-90-liftoff-rollover", "shin-box-switch"]) {
       const rising = id === "shin-box-switch" && t >= 2.4 && t <= 4.4;
       if (id === "modified-90-90-liftoff-rollover") {
         if (t === 1.6) assert.ok(groups.foot_R.low > 0.08, "right back leg lifts");
-        if (t === 6.2) assert.ok(groups.foot_L.low > 0.08, "left back leg lifts");
+        if (t === 6.7) assert.ok(groups.foot_L.low > 0.08, "left back leg lifts");
       } else if (t === 3.4) {
         assert.ok(groups.sit_bones.low > 0.25, "seat rises above the planted shins");
       }
