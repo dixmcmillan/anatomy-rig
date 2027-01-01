@@ -22,7 +22,7 @@ bent-knee-single-leg-heel-lowering,balance,body,1.5,137.3,1,"confirmed, since fi
 thoracic-twist-crunch,balance,body,2.3,136.4,1,unclear: the head and arms stay up between reps; needs a coach to say whether they should rest
 knees-up-cross-crunch,balance,"body, load ignored",2.3,131.9,1,unclear: the head and arms stay up between reps; needs a coach to say whether they should rest
 knee-tibial-rotation,balance,body,3.8,131.5,1,"confirmed, since fixed"
-tripod-get-up,balance,body,0.3333,131.3,1,unclear: the seat has just left the floor; half-speed playback would show whether it lifts without a lean to the hand
+tripod-get-up,balance,body,0.3333,131.3,1,"fixed: the seat lifted with the weight behind the hand and feet, and the trunk now leans first"
 suitcase-step-and-balance,balance,"body, load ignored",0.5833,119.2,1,"seen, unclear, since fixed"
 bent-knee-soleus-raise,balance,body,2,109.8,1,"confirmed, since fixed"
 footwork-toe-articulation,balance,body,4.2,102.5,1,"confirmed, since fixed"
@@ -77,7 +77,7 @@ farmers-walk,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing o
 mixed-overhead-and-suitcase-carry,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
 single-arm-overhead-walk,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
 figure-eight-walking,pop,shin_R,0.12,11.1,33,"intended or harmless: a fast step, landing or release"
-modified-90-90-liftoff-rollover,pop,toe_5_02_L,7.1333,11.1,2,"seen, abrupt: the legs switch in 0.75 s, needs a longer switch or a solver change"
+modified-90-90-liftoff-rollover,pop,toe_5_02_L,7.1333,11.1,2,"fixed: the legs switched in 0.75 s, and each half of the turn now takes 1.6 s"
 repulse-monkey,pop,middle_03_L,4.2,11.1,2,"seen, unclear, since fixed"
 separate-heaven-and-earth,pop,middle_03_L,1.5,11.1,6,"seen, unclear, since fixed"
 high-knee-march,pop,hindfoot_R,1,11,2,"intended or harmless: a fast step, landing or release"
@@ -96,7 +96,7 @@ eight-direction-star-excursion,pop,hindfoot_L,6.75,9.2,4,"seen, unclear, since f
 quadruped-bench-shoulder-stretch,pop,upper_arm_L,0,9.2,1,"seen, unclear, since fixed"
 chair-assisted-floor-rise,pop,pinky_03_R,1.6667,8.6,1,"intended or harmless: a fast step, landing or release"
 cloud-hands,pop,middle_03_L,0.6,8.6,1,"seen, unclear, since fixed"
-floor-get-up,pop,toe_2_02_L,3.1667,8.5,1,"seen, smooth: a brisk drill, and the foot builds speed over three frames"
+floor-get-up,pop,toe_2_02_L,3.1667,8.5,1,"fixed: the body stopped for one frame in the middle of the rise"
 pilates-single-straight-leg-stretch,pop,toe_1_02_L,0.5,8.5,2,"seen, unclear, since fixed"
 bench-sit-to-stand,pop,head,2.2917,8.3,1,"seen, unclear, since fixed"
 90-degree-step-turn,pop,shin_L,1.68,8.2,2,"intended or harmless: a fast step, landing or release"

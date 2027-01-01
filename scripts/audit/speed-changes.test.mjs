@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { massReader, outsideHull } from "./drift.mjs";
 import { loadClip, skinReader } from "./geometry.mjs";
 
 const entries = JSON.parse(readFileSync("dist/motions/manifest.json")).motions;
@@ -13,8 +14,12 @@ for (const [id, limit, leads = [], leadLimit] of [
   ["bench-sit-to-stand", 350],
   ["cloud-hands", 450, [0.6], 400],
   ["eight-direction-star-excursion", 350],
+  // The whole drill is brisk. Only the stop in the middle of the lift was a fault.
+  ["floor-get-up", 1200, [3.1, 3.167, 3.233], 500],
   ["kickstand-kettlebell-deadlift", 350],
   ["lateral-ape-step", 550, [3], 350],
+  // The turn back to the start. The first turn keeps its own, shorter phase.
+  ["modified-90-90-liftoff-rollover", 1300, Array.from({ length: 33 }, (_, i) => 6.5 + i/10), 550],
   ["pilates-double-leg-stretch", 350],
   ["pilates-saw", 350],
   ["pilates-single-straight-leg-stretch", 350],
@@ -64,4 +69,25 @@ test("kickstand-kettlebell-deadlift stands up in one move", async () => {
     const speed = 1000 * entry.fps * at((frame + 1) / entry.fps).distanceTo(at(frame / entry.fps));
     assert.ok(speed > 300, `slows to ${speed.toFixed(0)} mm/s at ${(frame / entry.fps).toFixed(2)} s`);
   }
+});
+
+// The seat used to rise with the weight 139 mm behind the hand and feet.
+test("tripod-get-up leans over the hand and feet before the seat leaves the floor", async () => {
+  const entry = entries.find(m => m.id === "tripod-get-up");
+  const clip = await loadClip(entry), skin = skinReader(clip.mesh);
+  const mass = massReader(clip.scene), com = skin.vertices[0].p.clone();
+  let lifted = 0;
+  for (let frame = 0; frame <= 68; frame++) {
+    clip.action.time = frame / entry.fps;
+    clip.mixer.update(0);
+    clip.scene.updateMatrixWorld(true);
+    skin.read();
+    if (skin.groups.sit_bones.low < 0.005) continue;
+    lifted++;
+    mass(com);
+    const base = skin.vertices.filter(v => v.p.y < 0.015 && v.group.name !== "sit_bones").map(v => v.p);
+    const off = 1000 * outsideHull(base, com);
+    assert.ok(off < 10, `weight ${off.toFixed(0)} mm outside at ${(frame / entry.fps).toFixed(2)} s`);
+  }
+  assert.ok(lifted > 40, "the seat lifts");
 });
