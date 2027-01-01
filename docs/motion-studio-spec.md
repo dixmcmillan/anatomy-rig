@@ -2,7 +2,7 @@
 
 **Status:** Implemented (Slices 1–3 Complete)  
 **Target Branch:** `main`  
-**Related Contracts:** [rig-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/rig-schema.json), [motion-schema.json](file:///Users/dixon/code/anatomy-rig/schemas/motion-schema.json), [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py), [viewer.ts](file:///Users/dixon/code/anatomy-rig/viewer/src/viewer.ts)
+**Related Contracts:** [rig-schema.json](../schemas/rig-schema.json), [motion-schema.json](../schemas/motion-schema.json), [compile_motion.py](../scripts/compile_motion.py), [viewer.ts](../viewer/src/viewer.ts)
 
 ---
 
@@ -13,24 +13,24 @@ Authoring and adapting exercises currently follows an offline loop: edit JSON in
 
 ### Goals
 1. **Real-Time Browser Authoring (60 fps):** Evaluate any keyframe or animated movement live in Three.js directly on `dist/base-figure.glb` using an in-browser TypeScript port of our kinematic & IK solver (`viewer/src/solver.ts`).
-2. **Zero Solver Divergence:** Match [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py) within strict numerical tolerances across all 15 compiled motions (`make test` + automated Blender parity check), guaranteeing that what coaches sculpt in the browser exports identically from Blender.
+2. **Zero Solver Divergence:** Match [compile_motion.py](../scripts/compile_motion.py) within strict numerical tolerances across all 15 compiled motions (`make test` + automated Blender parity check), guaranteeing that what coaches sculpt in the browser exports identically from Blender.
 3. **Coaching-First Studio UI:** Provide a clean `View | Studio` toggle in the standalone viewer (`viewer/`) with grouped macro/micro sliders, **L/R Symmetry Lock**, phase cue & timing editing, one-click muscle zone painting, and variation cloning (`Duplicate`).
 4. **Fast Local Round-Trip:** Persist edits cleanly to `motions/*.json` during `vite dev` with server-side `validate.py` checks and single-clip Blender compilation (`~1s` per clip) for final `.glb` distribution.
-5. **Embeddable Runtime Capability:** Expose live solver evaluation through [MovementViewer](file:///Users/dixon/code/anatomy-rig/viewer/src/viewer.ts) so future Fable/web integrations can adjust movement ROM (regressions/progressions) dynamically.
+5. **Embeddable Runtime Capability:** Expose live solver evaluation through [MovementViewer](../viewer/src/viewer.ts) so future Fable/web integrations can adjust movement ROM (regressions/progressions) dynamically.
 
 ### Non-Goals (Phase 4)
 - 3D viewport gizmo/drag handles in canvas space (anatomy sliders + symmetry lock give cleaner, clinically constrained control without breaking ROM).
 - Video/mocap retargeting UI (a separate track).
-- Mesh sculpting, weight painting, or skin/material editing (remains in [build_rig.py](file:///Users/dixon/code/anatomy-rig/scripts/build_rig.py)).
+- Mesh sculpting, weight painting, or skin/material editing (remains in [build_rig.py](../scripts/build_rig.py)).
 
 ---
 
 ## 2. Architecture & Blender Parity Contract
 
 ### Canonical Coordinate Bridging
-[compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py) solves every pose in **Blender Canonical Space** (`+X` left, `-Y` anterior, `+Z` up), whereas Three.js imports `base-figure.glb` (`export_yup=True`) in **glTF Y-up Space** (`+X` left, `+Y` up, `+Z` anterior).
+[compile_motion.py](../scripts/compile_motion.py) solves every pose in **Blender Canonical Space** (`+X` left, `-Y` anterior, `+Z` up), whereas Three.js imports `base-figure.glb` (`export_yup=True`) in **glTF Y-up Space** (`+X` left, `+Y` up, `+Z` anterior).
 
-To eliminate sign confusion across `viewer/src/solver.ts` and [compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py):
+To eliminate sign confusion across `viewer/src/solver.ts` and [compile_motion.py](../scripts/compile_motion.py):
 1. **Solve in Blender Canonical Space in TypeScript:** `viewer/src/solver.ts` implements all easing, macro/micro DOF expansion, coupled rhythms, world-axis compositions, `solveLegIK`, `solveArmIK`, `keepToesFlat`, `applyPatellarGlide`, `applyPoseSpaceCorrectives`, and floor contact pinning identically in Blender `(X, Y, Z)` coordinates.
 2. **Extract Rest Geometry from `base-figure.glb` + `rig-schema.json`:**
    - Transform glTF Y-up world coordinates/vectors to Blender Z-up via the rigid rotation:
@@ -45,7 +45,7 @@ To eliminate sign confusion across `viewer/src/solver.ts` and [compile_motion.py
    - Write the 8 corrective blend weights (`psd_shoulder_flex_{L,R}`, `psd_shoulder_abd_{L,R}`, `psd_hip_flex_{L,R}`, `psd_knee_flex_{L,R}`) directly onto `SkinnedMesh.morphTargetInfluences` using `morphTargetDictionary`.
 
 ### Single Source of Truth Schema Sync
-Update [Makefile](file:///Users/dixon/code/anatomy-rig/Makefile) (`sync-viewer-assets`) to copy `schemas/rig-schema.json` into `dist/rig-schema.json` and `viewer/public/assets/rig-schema.json` alongside `manifest.json` and `muscle-mask.png`. Both standalone `viewer/` and `RigSolver` load `rig-schema.json` dynamically for bone tables, DOF specs, ROM limits, `macro_dofs`, `ik_dofs`, `coupled_rhythms`, and `biomechanics`.
+Update [Makefile](../Makefile) (`sync-viewer-assets`) to copy `schemas/rig-schema.json` into `dist/rig-schema.json` and `viewer/public/assets/rig-schema.json` alongside `manifest.json` and `muscle-mask.png`. Both standalone `viewer/` and `RigSolver` load `rig-schema.json` dynamically for bone tables, DOF specs, ROM limits, `macro_dofs`, `ik_dofs`, `coupled_rhythms`, and `biomechanics`.
 
 ### Fast CPU Skinning Probe for `floor` and `hands_and_feet`
 Both `ground_contact: "floor"` (frame-by-frame lowest mesh point) and `ground_contact: "hands_and_feet"` (initial `t = 0.0` calibration of `quad_lock` `forefoot_mid` and per-hand `wrist.z` flush to `Z = 0`) depend on deformed mesh vertices:
@@ -149,7 +149,7 @@ Designed specifically around how a trainer refines client demonstrations (e.g., 
 
 ## 5. Local Dev Persistence & Single-Clip Compilation
 
-### Single-Clip Compiler Support ([compile_motion.py](file:///Users/dixon/code/anatomy-rig/scripts/compile_motion.py))
+### Single-Clip Compiler Support ([compile_motion.py](../scripts/compile_motion.py))
 Add optional CLI flag `--only <motion_id>`:
 - Compiles only `motions/<motion_id>.json` -> `dist/motions/<motion_id>.glb` (`~0.8–1.2s`).
 - Preserves existing entries in `dist/motions/manifest.json`, updating or inserting only `<motion_id>` sorted alphabetically by ID.
