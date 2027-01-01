@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { AnimationMixer, Box3, LoopOnce, Matrix4, Mesh, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { AnimationMixer, Box3, LoopOnce, Matrix4, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
 import { GLTFLoader } from "../../viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js";
 
 export async function loadClip(entry) {
@@ -34,7 +34,11 @@ export function skinReader(mesh) {
   const { geometry, skeleton } = mesh;
   const { skinIndex, skinWeight, position } = geometry.attributes;
   const matrices = skeleton.bones.map(() => new Matrix4());
-  const world = new Matrix4(), base = new Vector3(), temp = new Vector3();
+  const world = new Matrix4(), temp = new Vector3();
+  // Read through the accessors once, which also undo any normalization.
+  const unpack = (a, size) => Float64Array.from({ length: a.count*size }, (_, i) => a.getComponent(Math.floor(i/size), i % size));
+  const rest = unpack(position, 3), weights = unpack(skinWeight, 4), joints = unpack(skinIndex, 4);
+  const base = new Float64Array(rest.length);
   const groups = {};
   const vertices = Array.from({ length: position.count }, (_, i) => {
     const bone = skeleton.bones[skinIndex.getX(i)].name;
@@ -59,14 +63,26 @@ export function skinReader(mesh) {
       group.box.makeEmpty();
       group.low = Infinity;
     }
+    // Basis plus the active morphs, in the space the mesh was bound in.
+    base.set(rest);
+    for (const [m, { array }] of (geometry.morphAttributes.position ?? []).entries()) {
+      const w = mesh.morphTargetInfluences[m];
+      if (w) for (let i = 0; i < base.length; i++) base[i] += w*array[i];
+    }
     for (const v of vertices) {
       const { p, i, group } = v;
-      Mesh.prototype.getVertexPosition.call(mesh, i, base).applyMatrix4(mesh.bindMatrix);
-      p.set(0, 0, 0);
-      for (let j = 0; j < 4; j++) {
-        const w = skinWeight.getComponent(i, j);
-        if (w) p.addScaledVector(temp.copy(base).applyMatrix4(matrices[skinIndex.getComponent(i, j)]), w);
+      temp.fromArray(base, 3*i).applyMatrix4(mesh.bindMatrix);
+      const { x, y, z } = temp;
+      let px = 0, py = 0, pz = 0;
+      for (let j = 4*i; j < 4*i+4; j++) {
+        const w = weights[j];
+        if (!w) continue;
+        const e = matrices[joints[j]].elements;
+        px += w*(e[0]*x + e[4]*y + e[8]*z + e[12]);
+        py += w*(e[1]*x + e[5]*y + e[9]*z + e[13]);
+        pz += w*(e[2]*x + e[6]*y + e[10]*z + e[14]);
       }
+      p.set(px, py, pz);
       group.box.expandByPoint(p);
       if (p.y < group.low) {
         group.low = p.y;

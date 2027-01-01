@@ -1,0 +1,169 @@
+# What the movement audit still missed
+
+**Two clips slide their feet across the floor, two crunches balance on the head, and 14 face-down clips float at the hips.** The existing scan passes all of them. This report covers all 641 compiled clips for [#221](https://github.com/dixmcmillan/anatomy-rig/issues/221). No motion changed.
+
+| Clips | Count |
+| --- | ---: |
+| Checked at every key, frame and half frame (228,511 poses) | 641 |
+| With at least one lead from the new scan | 208 |
+| Looked at in renders | 90 (81 with a lead, 9 without) |
+| With a confirmed fault | 34 |
+| With a lead nobody has looked at | 127 |
+| Where balance could not be judged | 152 |
+
+A lead is a measurement to look at, not a verdict. [Every lead](library-coverage-leads.csv) lists its time, landmark, size and review state. "Confirmed" means the fault was visible in a still render. Nothing here was judged in live playback.
+
+## Top findings
+
+Ranked by how wrong the movement looks, then by size. Left and right are the figure's. All sizes are in mm.
+
+![Ten findings, one per row, in the order of the table](library-coverage-top.jpg)
+
+| # | Clip | Time (s) | View | Landmark | Expected | Observed | Size |
+| ---: | --- | --- | --- | --- | --- | --- | ---: |
+| 1 | `suitcase-carry` | 1.1, 2.0 | left side | Each planted foot | The stance foot stays put while the body passes over it | The figure walks on the spot, so the stance foot slides back every step | 592 L, 573 R |
+| 2 | `side-step-squat` | 5.0 to 6.1 | front | Both feet | One foot steps in | Both feet stay on the floor and glide in together | 394 R |
+| 3 | `reverse-crunch` | 1.23 | low side | Head, upper back | Upper back and arms carry the body as the pelvis curls | Only the back of the head touches. Ribs are 15 to 20 up and the hands 66 to 99 up | 502 off balance |
+| | `pelvic-roll-up-fly` | 1.90 | low side | Head, upper back | Shoulders carry the lift | Same fault. Seat is 108 up | 470 off balance |
+| 4 | `standing-ball-scapular-cars` | 2.7 | front | Ball | A ball keeps its size | The ball is drawn to fit the gap between the hands, so it shrinks as they come in | 65 |
+| 5 | `hip-car` | 2.8 | front | Body over left foot | Weight shifts onto the standing leg | The pelvis stays midway between the feet | 176 off balance |
+| 6 | `bent-knee-single-leg-heel-lowering` | 1.5 | right side | Body over right toes | Weight moves forward over the forefoot as the heel rises | The body hangs behind the toes | 137 off balance |
+| 7 | `supine-lumbar-rolls` | 0, 4.3 | low side | Seat | Seat and both heels down in the tuck | The seat hangs in the air | 49 up |
+| 8 | `prone-abduction-hover` | whole clip | low side | Pelvis, thighs, feet | Hips and thighs rest on the floor | Only the face and chest touch. Feet are 101 up | 41 up |
+| 9 | `standing-stick-thoracic-opener` | 0 to 0.38 | from above | Right hand on pole | "Grip steady" | The hand swings 78° round the pole and the palm moves from 17 to 32 from its centre | 34 slip |
+| 10 | `half-kneeling-hip-extension-pails-rails` | 0, 10 | low right | Right knee | Shin pinned to the floor | The knee and foot hang just above it | 19 up |
+
+"Off balance" is the horizontal distance from the estimated centre of mass to the edge of everything touching the floor or a flat support.
+
+Row 10 is the clearest gap in the old limits. Four clips have a pinned knee 19 to 20 mm up, just under the old 20 mm threshold.
+
+Smaller confirmed faults:
+
+- `single-hip-step-bridge`: the sandbag floats 23 mm off the hip at 1.15 s.
+- `bench-prayer-stretch`: both elbows lift 16 mm off the bench at 1.17 s.
+- `banded-glute-bridge`: the shoulders slide 55 mm along the floor as the hips rise. `wall-bridge` and two other bridges measure 21 to 46 mm but were not rendered.
+- `bear-sit-hip-abduction-pails-rails`, `frog-hip-ir-pails-rails` and `bulgarian-split-squat`: a pinned heel, shin or rear foot is 10 to 12 mm up.
+
+## Sudden starts and stops
+
+No clip jumps in position. The largest loop mismatch is 0.26 mm. 44 clips do change speed sharply between two samples 8 to 21 ms apart. Fast drills such as jumps and marches do this on purpose. These slow ones do not:
+
+| Clip | Time (s) | Landmark | Speed before → after (mm/s) |
+| --- | ---: | --- | --- |
+| `double-yoga-block-pike-fold` | 0 | Left fingers | 41 → 3,384 |
+| `suitcase-step-and-balance` | 0 | Right toes | 30 → 1,411 |
+| `kickstand-kettlebell-deadlift` | 1.6 | Head | 34 → 1,369 |
+| `pilates-saw` | 10 | Right fingers | 11 → 1,357 |
+| `warrior-ii-to-reverse-warrior` | 1.58 | Right fingers | 14 → 1,014 |
+| `kettlebell-goblet-squat` | 2.3 | Left fingers | 0 → 976 |
+
+In five of the six, the next key uses `ease_out`, which leaves a still pose at full speed. `warrior-ii-to-reverse-warrior` uses `linear`. These are measured, not seen: a still cannot show them.
+
+## Suggested fix batches
+
+Each batch shares one cause. Batches 2, 3 and 5 change whole-body posture, so the maintainer should pick from rendered options first, as [AGENTS.md](../../AGENTS.md) asks.
+
+| Batch | Clips | Likely fix |
+| --- | --- | --- |
+| 1. Feet that slide | `suitcase-carry`, `side-step-squat` | Pin the stance foot at each step and move the pelvis, as `farmers-walk` does |
+| 2. Resting on the head | `reverse-crunch`, `pelvic-roll-up-fly`, `supine-lumbar-rolls` | The compiler grounds the lowest skin, so tuck the head or round the upper back until the intended part is lowest. Pin the seat in the third |
+| 3a. Face down, feet highest | `prone-abduction-hover`, `prone-triceps-pulse-extension`, `prone-block-swimmer`, `prone-shoulder-abduction-pails` (hips 41 up) | One shared face-down setup: hips, thighs and feet down |
+| 3b. Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |
+| 3c. Same setup | `prone-y-raise`, `prone-t-raise`, `prone-w-raise`, `prone-i-raise` (34) | As 3a |
+| 3d. Same setup | `prone-chest-lift`, `prone-neck-extension-to-neutral`, `prone-femoral-nerve-glide` (34) | As 3a |
+| 4. Floating knee | `half-kneeling-ankle-rock`, `half-kneeling-hip-extension-pails-rails`, `half-kneeling-ankle-dorsiflexion-pails-rails`, `half-kneeling-pole-shoulder-opener` | Lower the knee to the floor, or draw the pad it seems to rest on |
+| 5a. Weight not over the standing foot | `hip-car`, `standing-block-hip-abduction`, `standing-ankle-inversion-eversion` | Shift the pelvis over the foot, as `single-leg-balance` does |
+| 5b. Same | `standing-elevated-hip-flexion-lift-off`, `knee-tibial-rotation` | As 5a |
+| 5c. Heel raise behind the toes | `bent-knee-single-leg-heel-lowering`, `bent-knee-soleus-raise`, `single-leg-calf-isometric` | Move the pelvis forward as the heel rises |
+| 5d. Same | `footwork-toe-articulation`, `dumbbell-calf-raise`, `supported-kettlebell-calf-raise` | As 5c |
+| 6. Equipment | `standing-ball-scapular-cars`, `standing-stick-thoracic-opener`, `single-hip-step-bridge` | Keep the hands a fixed distance apart, lock the grip angle, seat the bag |
+| 7. Sudden starts | The first four in the table above | Use `smooth` on the key after a still pose |
+
+In batch 3, six clips were rendered. The other eight share the same measurement. `prone-y-raise` and its relatives rest on the chest and toes with the middle of the body up.
+
+## The arm scan's "look once" list
+
+![Close view of each arm, in table order](library-coverage-look-once.jpg)
+
+`node scripts/audit/arm-depth.mjs --distal-trunk` listed five clips under `look` when this audit ran. I judged four to be posture and one armpit skin. [#369](https://github.com/dixmcmillan/anatomy-rig/pull/369) then repaired two of the four, so **three remain listed**. The sheet shows all five before that repair. Depths are in mm.
+
+| Clip | Mid-arm depth | Time (s) | Past 60% of the arm | Verdict | Why |
+| --- | ---: | ---: | ---: | --- | --- |
+| `pilates-single-straight-leg-stretch` L | 42.7 | 0 | 15.5 | posture | The elbows pinched in and sank into the chest. [Fixed](arm-trunk-elbows-in.md), now 0. |
+| `single-hip-step-bridge` R | 30.9 | 0 | 23.8 | posture | The chest swallowed the lower crossed arm all clip. [Fixed](arm-trunk-elbows-in.md), now 3.6. |
+| `quadruped-knee-to-elbow` R | 32.5 | 2 | 18.8 | posture | The ribs cover the inner half of the arm in the tuck. It was "unsure" before. Brief and seen only from below. |
+| `bench-thoracic-rotation-pails-rails` L | 32.7 | 4.41 | 17.7 | posture | The free arm presses into the ribs with its hand in the air. It was "unsure" before. |
+| `single-leg-cross-body-reach` L | 34.4 | 2 | 0 | armpit skin | The arm passes in front of the chest. Only the front armpit fold overlaps. |
+
+The two verdicts changed from "unsure" are my reading of still frames. A coach should confirm where those arms belong.
+
+## Coverage of #221
+
+| Checkbox | Already covered | Not covered before | Now |
+| --- | --- | --- | --- |
+| **Inventory** | [inventory.mjs](../../scripts/audit/inventory.mjs) reads every clip and key. CI runs it. 641 clips, 7,247 keys. | 197 clips have at least one interval with no clear support. | Same. 27 of the 641 clips have neither a declared contact nor a balance reading. |
+| **Floor depth, hover, plant gap** | [scan.mjs](../../scripts/audit/scan.mjs), every half frame, lowest skin of each region. Limits 4, 30 and 20 mm. | Gaps of 8 to 20 mm. Lying parts that stop short of the floor. Balance. | All three. The [side-lying test](side-lying-floor.md) covered 15 clips only. |
+| **Sliding** | Same scan. 421 clips, over 25 mm, and only if the same three skin points stay down. | Hands, elbows, seats and feet on equipment. Contacts whose skin changes. Contacts nobody declared. | 454 clips with a declared contact, over 10 mm, on floor and equipment. Undeclared floor contact over 20 mm. |
+| **Pose jumps** | Same scan. Over 100 mm per half frame, or 2,000 mm/s change. Loop position. | Smaller pops. Speed change across the loop. Equipment. | Each sample is compared with its neighbours, across the loop, for figure and equipment. |
+| **Grip and attachment** | [equipment.mjs](../../scripts/audit/equipment.mjs). Grip gap in 143 clips, drift along a straight handle in 94, pull-up bar 3, straps 13. | Rotation round a pole. Hand spacing on a shared kettlebell, ball or block. Clubs and sandbag. | All four. The five club clips stay within 12 mm. |
+| **Clipping** | [arm-depth.mjs](../../scripts/audit/arm-depth.mjs) at 21 poses per clip, all clips. [Figure builds](../figure-builds.md) at 32 poses for listed clips. | Nothing added. | Six hand contacts still flag. Five were reviewed [before](post-repair/README.md). `single-knee-to-chest` now counts 51 points, up from 14, but the hand is only 4.7 mm deep. |
+| **Ranked report** | [First](README.md), [second](triage/README.md) and [post-repair](post-repair/README.md) reviews of 635 clips. | The library has since grown and changed. | This report. |
+| **Known failures, phone view** | Tests for #219, #220 and #115. | See below. | Repeated. The shoulder, hip and knee outlines read at 360 × 400 in both themes in the three [usual sequences](phone.jpg). |
+| **Small fixes, rerunnable** | Fixed in separate PRs. | | The commands below. |
+
+The existing scan flags 23 clips today, down from 25. All but the changed count above match peaks reviewed in the [post-repair report](post-repair/README.md).
+
+## Would it catch the known failures?
+
+I rebuilt the three clips at the affected revisions and ran both scans on them.
+
+| Failure | Revision | Existing scan | New scan |
+| --- | --- | --- | --- |
+| #219, leg through the floor | `633adc6` | **Caught.** Toes over 400 mm under on both turns. | Pops of 365 and 372 mm |
+| #220, hand through floor and foot | `633adc6` | **Caught.** Both dips and the hand in the foot. | Misses it |
+| #115, floating seat | parent of `37bb576` | **Missed. No flags at all.** | **Caught.** 461 mm off balance at 2.6 and 9.7 s, with the seat 237 mm up |
+
+One foot stayed on the floor in #115, so the whole-body hover check passed. The clip declares no contacts, so nothing else looked. A later test protects that one repaired clip. Until now nothing would have caught the same fault elsewhere. Run both scans.
+
+## How the new scan works
+
+[drift.mjs](../../scripts/audit/drift.mjs) reads the source pins at each key. A contact counts as planted only when both ends of the interval name it. Lengths are mm.
+
+| Class | Flags when |
+| --- | --- |
+| `slip`, `turn` | A declared contact travels over 10, or twists over 30 on average. Each step uses the touching skin that moves least, so a roll or pivot reads near zero. |
+| `skate` | The same over 20, for floor contact nobody declared. Many are intended, such as a heel slide. |
+| `gap`, `sink` | A declared contact is over 8 away from, or inside, its support. |
+| `balance` | The centre of mass is over 40 outside everything touching, for 0.25 s, while nearly still. |
+| `rest` | The pelvis, ribs or head hangs still, 12 to 80 above the floor, for over half a second. Many are deliberate lifts. |
+| `pop`, `gearPop` | A point leaves the line between its neighbours by over 8, and by four times what is usual nearby. |
+| `span`, `hold` | Two hands on one rigid object change spacing by over 10, or a club or sandbag is over 12 away. |
+
+A wall contact without an offset may glide, and an offset that changes between keys is an authored slide. Neither counts as slip.
+
+**Limits**
+
+- **Balance is an estimate.** It uses standard body-segment masses and ignores held weights. Clips with a wall, pole, bar, strap, band, ball or similar are skipped (150), and two more never hold still long enough to measure.
+- **Skin does not squash.** Legs-up clips such as `mini-wipers` rest on a small patch of hard skin, so they can read as off balance while looking fine. They are marked unclear.
+- **Turning on the seat reads high.** `shin-box-switch` and `modified-90-90-liftoff-rollover` show 107 to 114 mm of slip, but an [earlier check](../../scripts/audit/transition-contacts.test.mjs) holds pelvis travel under 1 mm.
+- **Partial pins and self contacts** are not checked for slip. Faults between half frames can escape. Only the Original figure was scanned.
+
+## Passes
+
+![Four controls](library-coverage-passes.jpg)
+
+`bodyweight-squat` and `single-leg-balance` raise nothing. `push-up` raises one intended lead, the ribs near the floor at the bottom. `farmers-walk` travels with its stance foot still, the contrast to row 1, and raises one fast step at 0.6 s.
+
+## Repeat it
+
+```sh
+npm --prefix viewer ci && make build viewer-lib
+AUDIT_JOBS=4 node scripts/audit/drift.mjs        # about two minutes, writes dist/audit/drift.json
+node scripts/audit/drift.mjs hip-car reverse-crunch
+node scripts/audit/evidence.mjs --plan docs/motion-audit/library-coverage-views.json
+node --test scripts/audit/drift.test.mjs
+```
+
+The tests slide, lift, lean and jolt a clean squat and require a flag each time.
+
+The clips were built at [c1ca322](https://github.com/dixmcmillan/anatomy-rig/commit/c1ca322). The six motions changed since then in [#364](https://github.com/dixmcmillan/anatomy-rig/pull/364) and [#369](https://github.com/dixmcmillan/anatomy-rig/pull/369) were rebuilt and rescanned.

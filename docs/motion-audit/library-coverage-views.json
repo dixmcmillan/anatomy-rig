@@ -1,0 +1,27 @@
+{
+  "library-coverage-top": [
+    ["suitcase-carry", [0.7, 0.9, 1.1], "side_left"],
+    ["side-step-squat", [5, 5.6, 6.1], "front"],
+    ["reverse-crunch", [0, 1.229, 2.2], { "bone": "spine_thoracic_lower", "from": [-1.5, 0.04, 0] }],
+    ["standing-ball-scapular-cars", [0, 1.35, 2.7], "front"],
+    ["hip-car", [0, 1.5, 2.8], "front"],
+    ["bent-knee-single-leg-heel-lowering", [0, 1, 1.5], "side_right"],
+    ["supine-lumbar-rolls", [0, 2, 4.3], { "bone": "pelvis", "from": [-1.5, 0.02, 0] }],
+    ["prone-abduction-hover", [0, 2, 3.8], { "bone": "pelvis", "from": [-2, 0, 0] }],
+    ["standing-stick-thoracic-opener", [0, 0.2, 0.383], { "bone": "hand_R", "from": [-0.1, 0.55, 0.35] }],
+    ["half-kneeling-hip-extension-pails-rails", [0, 2.8, 10], { "bone": "shin_R", "from": [-0.7, 0.05, 0.1] }]
+  ],
+  "library-coverage-passes": [
+    ["bodyweight-squat", [0, 1.5, 3], "side_right"],
+    ["single-leg-balance", [0, 1.5, 3], "front"],
+    ["push-up", [0, 1.2, 2.3], "side_right"],
+    ["farmers-walk", [0.7, 0.9, 1.1], "side_left"]
+  ],
+  "library-coverage-look-once": [
+    ["bench-thoracic-rotation-pails-rails", [0, 4.41, 5.67], { "bone": "upper_arm_twist_L", "from": [0.55, 0.15, 0.5] }],
+    ["pilates-single-straight-leg-stretch", [0, 1, 2.2], { "bone": "upper_arm_twist_L", "from": [0.5, 0.45, 0.1] }],
+    ["quadruped-knee-to-elbow", [1.5, 2, 2.5], { "bone": "upper_arm_twist_R", "from": [-0.5, 0.1, 0.45] }],
+    ["single-hip-step-bridge", [0, 1.4, 2.86], { "bone": "upper_arm_twist_R", "from": [-0.4, 0.5, 0.2] }],
+    ["single-leg-cross-body-reach", [0, 1, 2], { "bone": "upper_arm_twist_L", "from": [0.5, 0.15, 0.5] }]
+  ]
+}
