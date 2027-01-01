@@ -20,7 +20,7 @@ Authoring and adapting exercises currently follows an offline loop: edit JSON in
 
 ### Non-Goals (Phase 4)
 - 3D viewport gizmo/drag handles in canvas space (anatomy sliders + symmetry lock give cleaner, clinically constrained control without breaking ROM).
-- Video/mocap retargeting UI (`scripts/retarget_*.py` remains a separate track).
+- Video/mocap retargeting UI (a separate track).
 - Mesh sculpting, weight painting, or skin/material editing (remains in [build_rig.py](file:///Users/dixon/code/anatomy-rig/scripts/build_rig.py)).
 
 ---

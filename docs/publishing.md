@@ -11,6 +11,11 @@
    - `motions/*.glb`
    - `motions/manifest.json` (slim runtime manifest retaining metadata, `recommended_views`, `muscles`, and `phases[].{t,label,cue,active_muscles}` while stripping authoring `dofs` and per-keyframe constraint specs).
 
+## Which release a change needs
+
+- **Motion-only additions** (new or updated `motions/*.json` using existing schema DOFs, props and viewer features) need an R2 release only. Bump `viewer/package.json` `"version"`, run `make build && make test && make test-parity`, upload the assets, then update the asset base URL downstream. No npm release or downstream code change is needed.
+- **Engine, schema or prop additions** (changes to `viewer/`, `anatomy-rig-viewer/registry`, shaders, camera presets, or new accessory or apparatus types) also need a new `anatomy-rig-viewer` version on npm and a dependency bump downstream.
+
 ---
 
 ## Private viewer
