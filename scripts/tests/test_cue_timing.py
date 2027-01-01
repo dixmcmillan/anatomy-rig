@@ -293,8 +293,12 @@ class CueTimingTests(unittest.TestCase):
 
     def test_suitcase_march_highlights_the_lift_before_the_still_balance(self):
         motion = json.loads((MOTIONS_DIR / "suitcase-step-and-balance.json").read_text())
-        lift, hold, lower, reach, end = motion["keyframes"]
-        self.assertEqual([k["label"] for k in motion["keyframes"]], [
+        # Waypoints repeat their phase's label, so keep the first key of each.
+        keys = motion["keyframes"]
+        lift, hold, lower, reach, end = [
+            k for i, k in enumerate(keys) if not i or k["label"] != keys[i - 1]["label"]
+        ]
+        self.assertEqual([k["label"] for k in (lift, hold, lower, reach, end)], [
             "Lift", "Hold", "Lower", "Reach back", "Lift",
         ])
         self.assertIn("right knee", lift["cue"])

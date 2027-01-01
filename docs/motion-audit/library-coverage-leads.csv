@@ -23,7 +23,7 @@ thoracic-twist-crunch,balance,body,2.3,136.4,1,"seen, unclear"
 knees-up-cross-crunch,balance,"body, load ignored",2.3,131.9,1,"seen, unclear"
 knee-tibial-rotation,balance,body,3.8,131.5,1,confirmed
 tripod-get-up,balance,body,0.3333,131.3,1,"seen, unclear"
-suitcase-step-and-balance,balance,"body, load ignored",0.5833,119.2,1,"seen, unclear"
+suitcase-step-and-balance,balance,"body, load ignored",0.5833,119.2,1,"seen, unclear, since fixed"
 bent-knee-soleus-raise,balance,body,2,109.8,1,confirmed
 pilates-single-straight-leg-stretch,balance,body,0.25,99.8,7,"seen, unclear"
 footwork-toe-articulation,balance,body,4.2,102.5,1,confirmed
@@ -71,7 +71,7 @@ turkish-get-up,pop,toe_1_02_L,12.0833,14.2,12,not viewed
 alternating-wall-march,pop,hindfoot_L,1.8333,13.3,1,not viewed
 seated-knee-cars,pop,toe_1_02_R,0,12.9,1,not viewed
 standing-overhead-shelf-reach,pop,middle_03_R,6,12.6,1,not viewed
-suitcase-step-and-balance,pop,toe_1_02_R,0,12,1,"seen, unclear"
+suitcase-step-and-balance,pop,toe_1_02_R,0,12,1,"seen, unclear, since fixed"
 kickstand-kettlebell-deadlift,pop,head,1.6,11.7,1,not viewed
 dumbbell-front-rack-carry,pop,shin_L,0.6,11.2,1,not viewed
 farmers-walk,pop,shin_L,0.6,11.2,1,"seen, unclear"
@@ -179,7 +179,7 @@ childs-pose-to-cobra,skate,free hand_R/floor,8.2083,319.4,3,not viewed
 battement-tendu,skate,free foot_R/floor,2,314.7,1,not viewed
 modified-90-90-liftoff-rollover,skate,free foot_L/floor,4.9833,246.6,12,not viewed
 shin-box-switch,skate,free foot_L/floor,5.7,241.3,14,"seen, unclear"
-suitcase-step-and-balance,skate,free foot_R/floor,4.55,184.1,2,"seen, unclear"
+suitcase-step-and-balance,skate,free foot_R/floor,4.55,184.1,2,"seen, unclear, since fixed"
 quadruped-knee-to-elbow,skate,free shin_L/floor,3.9583,179.7,2,"seen, unclear"
 bird-dog,skate,free shin_L/floor,0.6458,166.9,2,"seen, unclear"
 quadruped-leg-extension,skate,free shin_L/floor,0.6458,166.9,2,not viewed
