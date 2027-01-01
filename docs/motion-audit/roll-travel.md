@@ -102,16 +102,16 @@ Sizes are in mm. Only `pelvis_offset_m` changed, at 22 of the 28 keys. Joint ang
 
 ## Other rolling clips
 
-Every clip was scanned with [drift.mjs](../../scripts/audit/drift.mjs). These are the rolling, turning and rocking clips where some part slides more than 20 along the floor. **The same travel would not fix most of them.** Only `pilates-roll-up` was changed. "Trunk" is the most the seat, back or head slides. Sizes are in mm.
+Every clip was scanned with [drift.mjs](../../scripts/audit/drift.mjs). These are the rolling, turning and rocking clips where some part slides more than 20 along the floor. **The same travel would not fix most of them.** Only `pilates-roll-up` was changed here, and three more have [since been fixed another way](resting-parts/README.md). "Trunk" is the most the seat, back or head slides. Sizes are in mm.
 
 | Clip | Most slide | Trunk | Why it is left |
 | --- | --- | ---: | --- |
 | `modified-90-90-liftoff-rollover` | Left foot 247, pinned seat 107 | 107 | Handled in [#413](https://github.com/dixmcmillan/anatomy-rig/pull/413). |
 | `shin-box-switch` | Left foot 241, pinned seat 114 | 114 | The feet sweep from side to side. The pelvis only tips 10° and stays put, and the thighs turn under it. An [earlier check](../../scripts/audit/transition-contacts.test.mjs) keeps it there. |
 | `leg-led-segmental-roll` | Right hand 135, right elbow 86, right foot 41 | 26 | The body already travels 460. The arm under it sweeps along the floor. |
-| `side-sit-to-all-fours` | Right foot 105 | under 20 | The feet swing behind as it pivots on the knee. |
-| `side-lying-open-book` | Right upper arm 79, elbow 64, hand 61 | under 20 | The ribs turn over hips that stay still, and that draws the lower arm along. |
-| `turkish-get-up` | Left foot 77, seat 58 | 58 | The right foot and left hand are planted. Moving the body would drag them. |
+| `side-sit-to-all-fours` | Right foot 105 | under 20 | [Since fixed](resting-parts/README.md#side-sit-to-all-fours), now 5. Both feet lift before they swing. |
+| `side-lying-open-book` | Right upper arm 79, elbow 64, hand 61 | under 20 | [Since fixed](resting-parts/README.md#side-lying-open-book), now 3. The lower arm lies still. |
+| `turkish-get-up` | Left foot 77, seat 58 | 58 | [Since fixed](resting-parts/README.md#turkish-get-up), seat now 16. The hips roll forward and the long left leg slides out 44 with them, then the heel holds for the hip lift. |
 | `supine-to-prone-segmental-roll` | Right elbow 67, hand 60, upper arm 50 | 25 | The body already travels 438. The arm under it sweeps along the floor. |
 | `pilates-roll-up` | Seat 66 | 66 | **[Since fixed](#pilates-roll-up).** The seat slides 2 and the heels now slide 82. |
 | `floor-get-up` | Seat 58, left foot 30 | 58 | The same planted foot and hand as the get-up above. |
