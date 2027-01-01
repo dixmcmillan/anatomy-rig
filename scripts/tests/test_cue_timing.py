@@ -33,6 +33,8 @@ class CueTimingTests(unittest.TestCase):
         ):
             with self.subTest(slug=slug):
                 keys = json.loads((MOTIONS_DIR / f"{slug}.json").read_text())["keyframes"]
+                # A pin can need its own key. Take the first key of each phase.
+                keys = [k for i, k in enumerate(keys) if not i or k["label"] != keys[i - 1]["label"]]
                 start, pause, reverse, end = keys
                 self.assertEqual(pause["dofs"], reverse["dofs"])
                 self.assertEqual([k["label"] for k in keys], [action, "Hold", "Return", action])
