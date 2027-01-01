@@ -81,6 +81,8 @@ The viewer widens the rest mesh around the waist or the middle of the thighs and
 
 The [coverage list](figure-builds/coverage.md) gives the result for every build on each of the 48 reviewed movements, offered or not, with the difference from Original in mm and the reason where a build is not offered. All 141 offered combinations pass. Of the 99 that are not offered, 25 fail. The other 74 are **Fuller waist** and **Fuller legs**: one is withheld by rule and the rest have not been reviewed by eye.
 
+[The review by eye](figure-builds/unreviewed-review.md) gives a verdict and a recommendation for each of those 74.
+
 Before a release, or after changing a reviewed clip or a build, check the list with `--coverage --check` and regenerate it with `--coverage` if it is out of date:
 
 ```sh
