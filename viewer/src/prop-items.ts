@@ -37,6 +37,7 @@ export function propItems(motion: MotionEntry) {
     if (item === chair?.pad) return add("apparatus:" + id, "Thigh pad");
     if (item === chair?.bar) return add("apparatus:" + id, "Leg restraint");
     if (chair && item === chair.plate) return add("apparatus:" + id, "Footplate");
+    if (kind === "yoga_block" && item.look === "towel") return add("apparatus:" + id, "Folded towel");
     const side = id.match(/^(.*[_-]|)(left|right|l|r)$/);
     const opposite = { left: "right", right: "left", l: "r", r: "l" };
     const mate = side && side[1] + opposite[side[2] as keyof typeof opposite];

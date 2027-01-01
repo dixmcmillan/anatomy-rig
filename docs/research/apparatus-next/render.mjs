@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const roots = { dist: "dist", lib: "viewer/dist-lib", three: "viewer/node_modules/three", mock: "dist/mock", mocks: here };
 
-// A tile is { clip, t, view, mock, hide, label, note, src }. `hide` is "all" or a list
+// A tile is { clip, t, view, mock, hide, plain, label, note, src }. `hide` is "all" or a list
 // of prop ids. `figure: false` shows the equipment alone. `view` is a preset name or six numbers, position then target.
 export async function openRenderer(width = 340, height = 340) {
   const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
@@ -68,6 +68,10 @@ export async function openRenderer(width = 340, height = 340) {
             const v = await window.use(tile.src ?? "dist"), x = left + c * width;
             if (v.getCurrentMotion()?.id !== tile.clip) await v.loadMotion(tile.clip);
             v.pause();
+            // `plain` draws a part as viewers that do not know its look do.
+            const shown = structuredClone(v.getManifest().motions.find(m => m.id === tile.clip));
+            if (tile.plain) for (const part of shown.apparatus ?? []) delete part.look;
+            v.setMotionProps(shown);
             v.setPropsVisible(true);
             const hide = tile.hide === "all" ? v.getProps().map(p => p.id) : tile.hide ?? [];
             for (const p of v.getProps()) v.setPropVisible(p.id, !hide.includes(p.id));

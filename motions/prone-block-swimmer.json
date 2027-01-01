@@ -8,7 +8,7 @@
   "apparatus": [
     {"kind": "yoga_block", "id": "pad", "position_m": [-0.3, -1.105, 0], "size_m": [0.15, 0.22, 0.04]},
     {"kind": "yoga_block", "id": "rear", "position_m": [-0.34, 0.095, 0], "size_m": [0.15, 0.22, 0.065]},
-    {"id": "head_towel", "kind": "yoga_block", "position_m": [0, -0.782, 0], "size_m": [0.22, 0.11, 0.03]}
+    {"id": "head_towel", "kind": "yoga_block", "look": "towel", "position_m": [0, -0.782, 0], "size_m": [0.22, 0.11, 0.03]}
   ],
   "category": "mobility",
   "equipment": ["yoga_block"],

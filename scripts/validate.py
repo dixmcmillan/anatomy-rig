@@ -142,7 +142,7 @@ VALID_GROUND_CONTACTS = {"none", "both_feet", "left_foot", "right_foot", "floor"
 VALID_FLOOR_PINS = {"sit_bones", "foot_L", "foot_R", "heel_L", "heel_R", "shin_L", "shin_R", "hand_L", "hand_R"}
 APPARATUS_ID_RE = re.compile(r"^[a-z0-9_-]+$")
 VALID_APPARATUS_KINDS = {"bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"}
-VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg", "travel"}
+VALID_APPARATUS_KEYS = {"id", "kind", "position_m", "size_m", "yaw_deg", "slope_deg", "look", "travel"}
 VALID_ACCESSORY_KEYS = {"kind", "attach", "tip_track"}
 VALID_ACCESSORY_ATTACH_BY_KIND: dict[str, set[str]] = {
     "dumbbell": {"hand_L", "hand_R", "both_hands"},
@@ -409,6 +409,8 @@ def validate_motion_data(motion: object, rig: dict, label: str = "<stdin>") -> l
             slope = item.get("slope_deg")
             if slope is not None and (not _is_number(slope) or float(slope) < 5.0 or float(slope) > 45.0):
                 errors.append(f"{a_ctx}: slope_deg {slope!r} must be within [5, 45]")
+            if "look" in item and (item["look"] != "towel" or kind != "yoga_block"):
+                errors.append(f"{a_ctx}: look must be 'towel' on a yoga_block")
         return ids
 
     def check_surface_pins(

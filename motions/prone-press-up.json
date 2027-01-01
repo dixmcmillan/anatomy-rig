@@ -889,6 +889,7 @@
     {
       "id": "head_towel",
       "kind": "yoga_block",
+      "look": "towel",
       "position_m": [0, -0.782, 0],
       "size_m": [0.22, 0.11, 0.03]
     }

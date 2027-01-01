@@ -61,7 +61,7 @@ Use this guide whenever creating or editing a movement file against `schemas/rig
   - Stack the knees, and keep a block between them level.
   - Check the hip and shoulder separately. A grounded arm or foot can hide a floating hip. Prefer shallow skin contact over an unnatural arm, neck or trunk.
 - **Face-down setup**: start from [Prone Y Raise](../motions/prone-y-raise.json). See the [setup and measurements](motion-audit/face-down-setup/README.md).
-  - Rest the forehead on a folded towel with the neck near neutral. Copy `head_towel`, mention the towel in `setup` and leave it out of `equipment`, as for the side-lying head support.
+  - Rest the forehead on a folded towel with the neck near neutral. Copy `head_towel`, whose `"look": "towel"` draws the block as cloth, mention the towel in `setup` and leave it out of `equipment`, as for the side-lying head support.
   - Copy the trunk and leg angles. A `pelvis_anterior_tilt` of exactly 90 rests the body on the chest or nose and floats the hips. Keep the hips, thighs and tops of the feet down.
   - The chest tips up 2°. Take 2° off `shoulder_flexion_*` to keep an arm at the same angle to the floor, then check the hands against the floor and any blocks.
   - Measure the hips, thighs, feet and head separately. One low point can hide the rest.

@@ -166,6 +166,8 @@ export interface ApparatusSpec {
   size_m?: [number, number, number];
   yaw_deg?: number;
   slope_deg?: number;
+  /** Draw a `yoga_block` as a folded towel of the same size. Viewers that do not know a look draw the plain part. */
+  look?: "towel";
   travel?: RollerTravelKey[];
 }
 

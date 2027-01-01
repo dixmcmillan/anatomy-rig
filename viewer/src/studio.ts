@@ -532,6 +532,7 @@ function cloneApparatus(list?: ApparatusSpec[]): ApparatusSpec[] | undefined {
     ...(item.size_m ? { size_m: [...item.size_m] as [number, number, number] } : {}),
     ...(item.yaw_deg !== undefined ? { yaw_deg: item.yaw_deg } : {}),
     ...(item.slope_deg !== undefined ? { slope_deg: item.slope_deg } : {}),
+    ...(item.look ? { look: item.look } : {}),
     ...(item.travel ? { travel: item.travel.map(key => ({ ...key })) } : {}),
   }));
 }
@@ -752,6 +753,7 @@ export function normalizeApparatusList(list?: ApparatusSpec[]): ApparatusSpec[] 
     if (item.kind === "slant_board" && item.slope_deg !== undefined) {
       out.slope_deg = roundNum(Math.max(5, Math.min(45, item.slope_deg)), 1);
     }
+    if (item.look) out.look = item.look;
     if (item.travel) out.travel = item.travel.map(key => ({ ...key }));
     return out;
   });
@@ -1711,6 +1713,10 @@ export function validateImportedMotion(
         const sl = Number(item.slope_deg);
         if (!Number.isFinite(sl) || sl < 5 || sl > 45) errors.push(`${aCtx}: slope_deg must be within [5, 45]`);
         else spec.slope_deg = sl;
+      }
+      if (item.look !== undefined) {
+        if (item.look !== "towel" || item.kind !== "yoga_block") errors.push(`${aCtx}: look must be "towel" on a yoga_block`);
+        else spec.look = item.look;
       }
       list.push(spec);
     });
@@ -5497,6 +5503,7 @@ export class MotionStudio {
         const defs = APPARATUS_NEW_DEFAULTS[nextKind];
         item.kind = nextKind;
         delete item.travel;
+        delete item.look;
         item.size_m = [...defs.size_m] as [number, number, number];
         if (nextKind === "slant_board") {
           item.slope_deg = item.slope_deg ?? defs.slope_deg ?? 20;

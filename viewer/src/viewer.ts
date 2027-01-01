@@ -1,5 +1,6 @@
 import { addBenchPart, inclineBench } from "./incline-bench.js";
 import { addRackPart, rack } from "./rack.js";
+import { createTowel } from "./towel.js";
 import { addChairFrame, addFootplate, addRestraint, addThighPad, romanChair } from "./roman-chair.js";
 import { propItems, type PropItem } from "./prop-items.js";
 import { SurfaceStyle, surfaceShader, type FigureAppearance } from "./appearance.js";
@@ -1546,6 +1547,8 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           deck.rotation.x = theta;
           deck.receiveShadow = true;
           grp.add(deck);
+        } else if (item.kind === "yoga_block" && item.look === "towel") {
+          grp.add(createTowel(w, d, h));
         } else if (item.kind === "yoga_block") {
           const blk = new THREE.Mesh(createRoundedBlockGeometry(w, d, h), yogaBlockMat);
           blk.castShadow = true;
