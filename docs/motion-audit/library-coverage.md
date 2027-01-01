@@ -65,7 +65,7 @@ Each batch shares one cause. **Batch 3 is fixed** by one shared [face-down setup
 
 | Batch | Clips | Likely fix |
 | --- | --- | --- |
-| 1. Feet that slide | `suitcase-carry`, `side-step-squat` | Pin the stance foot at each step and move the pelvis, as `farmers-walk` does |
+| 1. Feet that slide | `suitcase-carry`, `side-step-squat` | Pin the stance foot at each step and move the pelvis, as `farmers-walk` does. **Fixed**, see [before and after](sliding-feet.md) |
 | 2. Resting on the head | `reverse-crunch`, `pelvic-roll-up-fly`, `supine-lumbar-rolls` | The compiler grounds the lowest skin, so tuck the head or round the upper back until the intended part is lowest. Pin the seat in the third. **Fixed** by curling the low back and leaning the tuck back, see [before and after](supine-curl-support/README.md) |
 | 3a (fixed). Face down, feet highest | `prone-abduction-hover`, `prone-triceps-pulse-extension`, `prone-block-swimmer`, `prone-shoulder-abduction-pails` (hips 41 up) | One shared face-down setup: hips, thighs and feet down |
 | 3b (fixed). Same setup | `weighted-prone-shoulder-hover` (46), `prone-shoulder-er-lift-off`, `prone-bilateral-swimmer` (30) | As 3a |

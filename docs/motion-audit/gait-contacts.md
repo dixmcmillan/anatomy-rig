@@ -22,6 +22,8 @@ For interval travel, take the least horizontal displacement between endpoints am
 
 ## Suitcase carry
 
+**Since replaced.** The carry now [walks forward over planted feet](sliding-feet.md). This section records the earlier walk on the spot.
+
 Watch [right push-off](http://localhost:5173/?motion=suitcase-carry&t=0.167&view=-1.53_0.29_0.17_0_0.24_0.07), [right heel forward](http://localhost:5173/?motion=suitcase-carry&t=0.83&view=side_right) and [left push-off](http://localhost:5173/?motion=suitcase-carry&t=1.167&view=side_left). The left hand keeps the kettlebell. The free arm still swings. Shoulder height difference stayed below 0.1 mm and the ankle excursion between 0 and 1 s was 506 mm on each side.
 
 - Originally the right rear patch travelled 341 mm forward at 0–0.35 s and the left repeated it at 1–1.35. The right heel was 64.6 mm up at 1 s and first settled near 1.367. The left repeated that delay across the wrap.

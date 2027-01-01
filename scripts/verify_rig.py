@@ -1734,17 +1734,19 @@ def _verify_phase8_hip_brief_motions(
     m = by_id["suitcase-carry"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
     hf_l_0 = hf_l_1 = hf_r_0 = hf_r_1 = None
-    for t_s in (0.0, 0.5, 1.0, 1.5, 2.0):
+    for t_s in (0.0, 1.7, 2.2, 2.7, 3.2, 3.7, 5.4):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         ua_l_z = _bone_head_world(arm_obj, "upper_arm_L").z
         ua_r_z = _bone_head_world(arm_obj, "upper_arm_R").z
         assert abs(ua_l_z - ua_r_z) < 0.02, f"suitcase-carry t={t_s}: shoulder tilt L={ua_l_z:.3f}m R={ua_r_z:.3f}m"
-        hf_l_y = _bone_head_world(arm_obj, "hindfoot_L").y
-        hf_r_y = _bone_head_world(arm_obj, "hindfoot_R").y
-        if abs(t_s - 0.0) < 1e-3:
+        # Measured from the pelvis, which travels with the walk.
+        pelvis_y = _bone_head_world(arm_obj, "pelvis").y
+        hf_l_y = _bone_head_world(arm_obj, "hindfoot_L").y - pelvis_y
+        hf_r_y = _bone_head_world(arm_obj, "hindfoot_R").y - pelvis_y
+        if abs(t_s - 1.7) < 1e-3:
             hf_l_0, hf_r_0 = hf_l_y, hf_r_y
-        elif abs(t_s - 1.0) < 1e-3:
+        elif abs(t_s - 2.7) < 1e-3:
             hf_l_1, hf_r_1 = hf_l_y, hf_r_y
     assert hf_l_1 - hf_l_0 >= 0.45 and hf_r_0 - hf_r_1 >= 0.45, (
         f"suitcase-carry stride too small: L={hf_l_1 - hf_l_0:.3f}m R={hf_r_0 - hf_r_1:.3f}m"

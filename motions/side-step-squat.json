@@ -4,7 +4,7 @@
   "description": "A lateral step widens the stance before a squat in each direction.",
   "fps": 30,
   "loop": true,
-  "ground_contact": "floor",
+  "ground_contact": "none",
   "accessories": [
     {
       "kind": "dumbbell",
@@ -34,14 +34,37 @@
       "t": 0,
       "label": "Step right",
       "cue": "Right foot out.",
-      "easing": "smooth",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.055,
+        0,
+        -0.0115
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
       "dofs": {
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 10,
-        "knee_flexion_L": 15,
-        "knee_flexion_R": 15,
-        "ankle_dorsiflexion_L": 5,
-        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 10.761,
+        "hip_flexion_R": 10.876,
+        "knee_flexion_L": 17.13,
+        "knee_flexion_R": 17.132,
+        "ankle_dorsiflexion_L": 10.196,
+        "ankle_dorsiflexion_R": 10.2,
         "shoulder_abduction_L": 8,
         "shoulder_abduction_R": 8,
         "elbow_flexion_L": 9,
@@ -56,26 +79,573 @@
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
         "thumb_cmc_opposition_R": 30,
-        "pelvis_anterior_tilt": 4
-      },
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 5.393,
+        "hip_abduction_L": -1.782,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 14.542,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 10.925
+      }
+    },
+    {
+      "t": 0.1,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.062,
+        0,
+        -0.0115
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 10.545,
+        "hip_flexion_R": 10.669,
+        "knee_flexion_L": 16.668,
+        "knee_flexion_R": 16.668,
+        "ankle_dorsiflexion_L": 9.965,
+        "ankle_dorsiflexion_R": 9.968,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 5.81,
+        "hip_abduction_L": -2.295,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 14.77,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 10.723
+      }
+    },
+    {
+      "t": 0.2,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0729,
+        0,
+        -0.0115
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 10.146,
+        "hip_flexion_R": 10.283,
+        "knee_flexion_L": 15.81,
+        "knee_flexion_R": 15.81,
+        "ankle_dorsiflexion_L": 9.537,
+        "ankle_dorsiflexion_R": 9.539,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 6.445,
+        "hip_abduction_L": -3.107,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 15.114,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 10.427
+      }
+    },
+    {
+      "t": 0.266667,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0748,
+        0,
+        -0.0127
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 10.59,
+        "hip_flexion_R": 14.767,
+        "knee_flexion_L": 16.781,
+        "knee_flexion_R": 25.474,
+        "ankle_dorsiflexion_L": 10.053,
+        "ankle_dorsiflexion_R": 11.088,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 8.325,
+        "hip_abduction_L": -3.117,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 15.205,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 11.372,
+        "ankle_inversion_R": 5.405
+      }
+    },
+    {
+      "t": 0.333333,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0713,
+        0,
+        -0.0156
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 11.849,
+        "hip_flexion_R": 19.786,
+        "knee_flexion_L": 19.531,
+        "knee_flexion_R": 36.013,
+        "ankle_dorsiflexion_L": 11.494,
+        "ankle_dorsiflexion_R": 12.239,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 10.419,
+        "hip_abduction_L": -2.561,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 15.153,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 9.726,
+        "ankle_inversion_R": 5.803
+      }
+    },
+    {
+      "t": 0.433333,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0597,
+        0,
+        -0.0209
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 13.902,
+        "hip_flexion_R": 24.545,
+        "knee_flexion_L": 24.006,
+        "knee_flexion_R": 45.587,
+        "ankle_dorsiflexion_L": 13.831,
+        "ankle_dorsiflexion_R": 13.783,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 13.481,
+        "hip_abduction_L": -1.299,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 14.815,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 7.096,
+        "ankle_inversion_R": 7.953
+      }
+    },
+    {
+      "t": 0.533333,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0439,
+        0,
+        -0.0245
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 15.249,
+        "hip_flexion_R": 24.825,
+        "knee_flexion_L": 26.913,
+        "knee_flexion_R": 45.614,
+        "ankle_dorsiflexion_L": 15.341,
+        "ankle_dorsiflexion_R": 16.747,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 16.241,
+        "hip_abduction_L": 0.033,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 14.233,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 6.14,
+        "ankle_inversion_R": 11.566
+      }
+    },
+    {
+      "t": 0.633333,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0154,
+        0,
+        -0.0276
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 16.363,
+        "hip_flexion_R": 21.078,
+        "knee_flexion_L": 29.242,
+        "knee_flexion_R": 37.71,
+        "ankle_dorsiflexion_L": 16.546,
+        "ankle_dorsiflexion_R": 16.746,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 17.279,
+        "hip_abduction_L": 2.087,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 13.086,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 7.649,
+        "ankle_inversion_R": 13.768
+      }
+    },
+    {
+      "t": 0.733333,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.0189,
+        0,
+        -0.0302
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 17.056,
+        "hip_flexion_R": 14.668,
+        "knee_flexion_L": 30.579,
+        "knee_flexion_R": 24.599,
+        "ankle_dorsiflexion_L": 17.258,
+        "ankle_dorsiflexion_R": 10.995,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 15.935,
+        "hip_abduction_L": 4.38,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 11.667,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 9.881,
+        "ankle_inversion_R": 13.535
+      }
+    },
+    {
+      "t": 0.8,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.0389,
+        0,
+        -0.0313
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 17.191,
+        "hip_flexion_R": 11.817,
+        "knee_flexion_L": 30.756,
+        "knee_flexion_R": 18.572,
+        "ankle_dorsiflexion_L": 17.37,
+        "ankle_dorsiflexion_R": 11.39,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 13.807,
+        "hip_abduction_L": 5.652,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 10.852,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 6.841
       }
     },
     {
       "t": 0.85,
       "label": "Squat",
       "cue": "Sit your hips back.",
-      "easing": "smooth",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.0497,
+        0,
+        -0.0315
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
       "dofs": {
-        "hip_abduction_R": 18,
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 27,
-        "knee_flexion_L": 15,
-        "knee_flexion_R": 38,
-        "ankle_dorsiflexion_L": 5,
-        "ankle_dorsiflexion_R": 10,
+        "hip_abduction_R": 13.238,
+        "hip_flexion_L": 17.142,
+        "hip_flexion_R": 12.779,
+        "knee_flexion_L": 30.586,
+        "knee_flexion_R": 20.625,
+        "ankle_dorsiflexion_L": 17.296,
+        "ankle_dorsiflexion_R": 12.421,
         "shoulder_abduction_L": 8,
         "shoulder_abduction_R": 8,
         "elbow_flexion_L": 9,
@@ -90,28 +660,478 @@
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
         "thumb_cmc_opposition_R": 30,
-        "pelvis_anterior_tilt": 4
-      },
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 6.318,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 10.426,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 6.937
+      }
+    },
+    {
+      "t": 1,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
       },
-      "pelvis_offset_m": [-0.135, 0, 0]
+      "pelvis_offset_m": [
+        -0.0751,
+        0.0199,
+        -0.0278
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_R": 11.598,
+        "hip_flexion_L": 18.246,
+        "hip_flexion_R": 15.611,
+        "knee_flexion_L": 27.504,
+        "knee_flexion_R": 21.521,
+        "ankle_dorsiflexion_L": 14.245,
+        "ankle_dorsiflexion_R": 11.328,
+        "shoulder_abduction_L": 8.258,
+        "shoulder_abduction_R": 8.258,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 5.031,
+        "hip_abduction_L": 7.637,
+        "neck_flexion": -0.73,
+        "shoulder_flexion_L": 1.031,
+        "shoulder_flexion_R": 1.031,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 9.59,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 7.498
+      }
+    },
+    {
+      "t": 1.15,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.0967,
+        0.0711,
+        -0.0348
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_R": 10.554,
+        "hip_flexion_L": 25.442,
+        "hip_flexion_R": 24.591,
+        "knee_flexion_L": 28.934,
+        "knee_flexion_R": 26.944,
+        "ankle_dorsiflexion_L": 11.267,
+        "ankle_dorsiflexion_R": 10.326,
+        "shoulder_abduction_L": 8.938,
+        "shoulder_abduction_R": 8.938,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 7.75,
+        "hip_abduction_L": 9.087,
+        "neck_flexion": -2.656,
+        "shoulder_flexion_L": 3.75,
+        "shoulder_flexion_R": 3.75,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 8.428,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 7.432
+      }
+    },
+    {
+      "t": 1.3,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1088,
+        0.1373,
+        -0.0763
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_R": 10.903,
+        "hip_flexion_L": 41.208,
+        "hip_flexion_R": 41.173,
+        "knee_flexion_L": 42.789,
+        "knee_flexion_R": 42.691,
+        "ankle_dorsiflexion_L": 13.318,
+        "ankle_dorsiflexion_R": 13.277,
+        "shoulder_abduction_L": 9.898,
+        "shoulder_abduction_R": 9.898,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 11.594,
+        "hip_abduction_L": 10.807,
+        "neck_flexion": -5.379,
+        "shoulder_flexion_L": 7.594,
+        "shoulder_flexion_R": 7.594,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 6.168,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 6.063
+      }
+    },
+    {
+      "t": 1.45,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2,
+        -0.1464
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_R": 11.816,
+        "hip_flexion_L": 59.778,
+        "hip_flexion_R": 59.778,
+        "knee_flexion_L": 59.789,
+        "knee_flexion_R": 59.789,
+        "ankle_dorsiflexion_L": 16.324,
+        "ankle_dorsiflexion_R": 16.324,
+        "shoulder_abduction_L": 11,
+        "shoulder_abduction_R": 11,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 16,
+        "hip_abduction_L": 11.816,
+        "neck_flexion": -8.5,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 3.653,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 3.653
+      }
+    },
+    {
+      "t": 1.6,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2445,
+        -0.2345
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_R": 12.35,
+        "hip_flexion_L": 78.14,
+        "hip_flexion_R": 78.14,
+        "knee_flexion_L": 76.384,
+        "knee_flexion_R": 76.384,
+        "ankle_dorsiflexion_L": 19.273,
+        "ankle_dorsiflexion_R": 19.273,
+        "shoulder_abduction_L": 12.102,
+        "shoulder_abduction_R": 12.102,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 20.406,
+        "hip_abduction_L": 12.35,
+        "neck_flexion": -11.621,
+        "shoulder_flexion_L": 16.406,
+        "shoulder_flexion_R": 16.406,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 0.678,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 0.678
+      }
+    },
+    {
+      "t": 1.75,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2665,
+        -0.3218
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_R": 12.25,
+        "hip_flexion_L": 93.982,
+        "hip_flexion_R": 93.982,
+        "knee_flexion_L": 90.528,
+        "knee_flexion_R": 90.528,
+        "ankle_dorsiflexion_L": 21.832,
+        "ankle_dorsiflexion_R": 21.832,
+        "shoulder_abduction_L": 13.063,
+        "shoulder_abduction_R": 13.063,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 24.25,
+        "hip_abduction_L": 12.25,
+        "neck_flexion": -14.344,
+        "shoulder_flexion_L": 20.25,
+        "shoulder_flexion_R": 20.25,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -2.518,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -2.518
+      }
+    },
+    {
+      "t": 1.9,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2723,
+        -0.3875
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_R": 11.665,
+        "hip_flexion_L": 105.072,
+        "hip_flexion_R": 105.072,
+        "knee_flexion_L": 100.366,
+        "knee_flexion_R": 100.366,
+        "ankle_dorsiflexion_L": 23.677,
+        "ankle_dorsiflexion_R": 23.677,
+        "shoulder_abduction_L": 13.742,
+        "shoulder_abduction_R": 13.742,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 26.969,
+        "hip_abduction_L": 11.665,
+        "neck_flexion": -16.27,
+        "shoulder_flexion_L": 22.969,
+        "shoulder_flexion_R": 22.969,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -5.265,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -5.265
+      }
     },
     {
       "t": 2.05,
       "label": "Rise",
       "cue": "Left foot steps in.",
-      "easing": "smooth",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2723,
+        -0.413
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
       "dofs": {
-        "hip_abduction_L": 16,
-        "hip_abduction_R": 16,
-        "hip_flexion_L": 109,
-        "hip_flexion_R": 109,
-        "knee_flexion_L": 104,
-        "knee_flexion_R": 104,
-        "ankle_dorsiflexion_L": 23,
-        "ankle_dorsiflexion_R": 23,
+        "hip_abduction_L": 11.282,
+        "hip_abduction_R": 11.282,
+        "hip_flexion_L": 109.243,
+        "hip_flexion_R": 109.243,
+        "knee_flexion_L": 104.065,
+        "knee_flexion_R": 104.065,
+        "ankle_dorsiflexion_L": 24.398,
+        "ankle_dorsiflexion_R": 24.398,
         "shoulder_abduction_L": 14,
         "shoulder_abduction_R": 14,
         "elbow_flexion_L": 9,
@@ -129,26 +1149,768 @@
         "pelvis_anterior_tilt": 28,
         "neck_flexion": -17,
         "shoulder_flexion_L": 24,
-        "shoulder_flexion_R": 24
-      },
+        "shoulder_flexion_R": 24,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -6.445,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -6.445
+      }
+    },
+    {
+      "t": 2.15,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
       },
-      "pelvis_offset_m": [-0.18, 0, 0]
+      "pelvis_offset_m": [
+        -0.1194,
+        0.2721,
+        -0.3802
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 11.656,
+        "hip_abduction_R": 11.884,
+        "hip_flexion_L": 103.768,
+        "hip_flexion_R": 103.92,
+        "knee_flexion_L": 98.924,
+        "knee_flexion_R": 99.631,
+        "ankle_dorsiflexion_L": 23.507,
+        "ankle_dorsiflexion_R": 23.434,
+        "shoulder_abduction_L": 13.668,
+        "shoulder_abduction_R": 13.668,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 26.671,
+        "neck_flexion": -16.058,
+        "shoulder_flexion_L": 22.671,
+        "shoulder_flexion_R": 22.671,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -6.405,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -3.442
+      }
+    },
+    {
+      "t": 2.25,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1441,
+        0.2623,
+        -0.2982
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 12.845,
+        "hip_abduction_R": 12.008,
+        "hip_flexion_L": 89.519,
+        "hip_flexion_R": 89.844,
+        "knee_flexion_L": 85.418,
+        "knee_flexion_R": 87.888,
+        "ankle_dorsiflexion_L": 21.01,
+        "ankle_dorsiflexion_R": 21.234,
+        "shoulder_abduction_L": 12.81,
+        "shoulder_abduction_R": 12.81,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 23.242,
+        "neck_flexion": -13.63,
+        "shoulder_flexion_L": 19.242,
+        "shoulder_flexion_R": 19.242,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -5.805,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 2.838
+      }
+    },
+    {
+      "t": 2.35,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1769,
+        0.2282,
+        -0.1964
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 14.653,
+        "hip_abduction_R": 10.019,
+        "hip_flexion_L": 69.589,
+        "hip_flexion_R": 70.548,
+        "knee_flexion_L": 66.233,
+        "knee_flexion_R": 71.398,
+        "ankle_dorsiflexion_L": 17.15,
+        "ankle_dorsiflexion_R": 18.554,
+        "shoulder_abduction_L": 11.638,
+        "shoulder_abduction_R": 11.638,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 18.554,
+        "neck_flexion": -10.309,
+        "shoulder_flexion_L": 14.554,
+        "shoulder_flexion_R": 14.554,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -4.051,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 8.682
+      }
+    },
+    {
+      "t": 2.45,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.211,
+        0.1656,
+        -0.1082
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 16.498,
+        "hip_abduction_R": 6.545,
+        "hip_flexion_L": 47.169,
+        "hip_flexion_R": 50.197,
+        "knee_flexion_L": 44.362,
+        "knee_flexion_R": 53.97,
+        "ankle_dorsiflexion_L": 12.458,
+        "ankle_dorsiflexion_R": 16.25,
+        "shoulder_abduction_L": 10.362,
+        "shoulder_abduction_R": 10.362,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 13.446,
+        "neck_flexion": -6.691,
+        "shoulder_flexion_L": 9.446,
+        "shoulder_flexion_R": 9.446,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -1.1,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 12.35
+      }
+    },
+    {
+      "t": 2.55,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2397,
+        0.0893,
+        -0.0523
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 17.626,
+        "hip_abduction_R": 3.05,
+        "hip_flexion_L": 24.045,
+        "hip_flexion_R": 32.108,
+        "knee_flexion_L": 19.855,
+        "knee_flexion_R": 38.925,
+        "ankle_dorsiflexion_L": 5.949,
+        "ankle_dorsiflexion_R": 14.88,
+        "shoulder_abduction_L": 9.19,
+        "shoulder_abduction_R": 9.19,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 8.758,
+        "neck_flexion": -3.37,
+        "shoulder_flexion_L": 4.758,
+        "shoulder_flexion_R": 4.758,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 3.147,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 13.929
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2526,
+        0.0541,
+        -0.0365
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 18.654,
+        "hip_abduction_R": 1.51,
+        "hip_flexion_L": 18.549,
+        "hip_flexion_R": 24.777,
+        "knee_flexion_L": 18.057,
+        "knee_flexion_R": 32.96,
+        "ankle_dorsiflexion_L": 0.989,
+        "ankle_dorsiflexion_R": 14.479,
+        "shoulder_abduction_L": 8.708,
+        "shoulder_abduction_R": 8.708,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 6.834,
+        "neck_flexion": -2.007,
+        "shoulder_flexion_L": 2.834,
+        "shoulder_flexion_R": 2.834,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 8.321,
+        "ankle_inversion_L": 15.814,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 14.304
+      }
+    },
+    {
+      "t": 2.666667,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2704,
+        0.0182,
+        -0.0246
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 18.787,
+        "hip_abduction_R": -0.391,
+        "hip_flexion_L": 19.864,
+        "hip_flexion_R": 17.404,
+        "knee_flexion_L": 29.903,
+        "knee_flexion_R": 26.763,
+        "ankle_dorsiflexion_L": 4.611,
+        "ankle_dorsiflexion_R": 13.936,
+        "shoulder_abduction_L": 8.235,
+        "shoulder_abduction_R": 8.235,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4.939,
+        "neck_flexion": -0.665,
+        "shoulder_flexion_L": 0.939,
+        "shoulder_flexion_R": 0.939,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 5.858,
+        "ankle_inversion_L": 14.861,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 14.708
+      }
+    },
+    {
+      "t": 2.733333,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2846,
+        0.0008,
+        -0.0196
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 17.682,
+        "hip_abduction_R": -1.78,
+        "hip_flexion_L": 22.411,
+        "hip_flexion_R": 13.471,
+        "knee_flexion_L": 39.891,
+        "knee_flexion_R": 22.864,
+        "ankle_dorsiflexion_L": 9.843,
+        "ankle_dorsiflexion_R": 13.182,
+        "shoulder_abduction_L": 8.01,
+        "shoulder_abduction_R": 8.01,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4.04,
+        "neck_flexion": -0.029,
+        "shoulder_flexion_L": 0.04,
+        "shoulder_flexion_R": 0.04,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 5.069,
+        "ankle_inversion_L": 13.095,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 15.012
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2907,
+        0,
+        -0.0174
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 23.867,
+        "hip_flexion_R": 12.482,
+        "knee_flexion_L": 43.794,
+        "knee_flexion_R": 20.917,
+        "ankle_dorsiflexion_L": 15.931,
+        "ankle_dorsiflexion_R": 12.225,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 15.467,
+        "hip_abduction_R": -2.401,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 6.761,
+        "ankle_inversion_L": 10.809,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 15.186
+      }
+    },
+    {
+      "t": 2.866667,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2926,
+        0,
+        -0.0152
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 21.685,
+        "hip_flexion_R": 11.627,
+        "knee_flexion_L": 39.891,
+        "knee_flexion_R": 19.049,
+        "ankle_dorsiflexion_L": 18.723,
+        "ankle_dorsiflexion_R": 11.245,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 12.388,
+        "hip_abduction_R": -2.746,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 9.318,
+        "ankle_inversion_L": 8.436,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 15.21
+      }
+    },
+    {
+      "t": 2.933333,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2884,
+        0,
+        -0.0132
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 16.576,
+        "hip_flexion_R": 11.007,
+        "knee_flexion_L": 29.363,
+        "knee_flexion_R": 17.686,
+        "ankle_dorsiflexion_L": 15.234,
+        "ankle_dorsiflexion_R": 10.517,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 8.759,
+        "hip_abduction_R": -2.632,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 11.299,
+        "ankle_inversion_L": 5.915,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 15.031
+      }
+    },
+    {
+      "t": 3,
+      "label": "Rise",
+      "cue": "Left foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2782,
+        0,
+        -0.0119
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 10.915,
+        "hip_flexion_R": 10.792,
+        "knee_flexion_L": 17.204,
+        "knee_flexion_R": 17.204,
+        "ankle_dorsiflexion_L": 10.245,
+        "ankle_dorsiflexion_R": 10.242,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 5.649,
+        "hip_abduction_R": -2.022,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 10.799,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 14.672
+      }
     },
     {
       "t": 3.05,
       "label": "Step left",
       "cue": "Left foot out.",
-      "easing": "smooth",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2744,
+        0,
+        -0.0115
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
       "dofs": {
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 10,
-        "knee_flexion_L": 15,
-        "knee_flexion_R": 15,
-        "ankle_dorsiflexion_L": 5,
-        "ankle_dorsiflexion_R": 5,
+        "hip_flexion_L": 10.876,
+        "hip_flexion_R": 10.761,
+        "knee_flexion_L": 17.132,
+        "knee_flexion_R": 17.13,
+        "ankle_dorsiflexion_L": 10.2,
+        "ankle_dorsiflexion_R": 10.196,
         "shoulder_abduction_L": 8,
         "shoulder_abduction_R": 8,
         "elbow_flexion_L": 9,
@@ -163,27 +1925,631 @@
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
         "thumb_cmc_opposition_R": 30,
-        "pelvis_anterior_tilt": 4
-      },
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 5.393,
+        "hip_abduction_R": -1.782,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 10.925,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 14.542
+      }
+    },
+    {
+      "t": 3.15,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
       },
-      "pelvis_offset_m": [-0.32, 0, 0]
+      "pelvis_offset_m": [
+        -0.2815,
+        0,
+        -0.0115
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 10.666,
+        "hip_flexion_R": 10.541,
+        "knee_flexion_L": 16.66,
+        "knee_flexion_R": 16.66,
+        "ankle_dorsiflexion_L": 9.964,
+        "ankle_dorsiflexion_R": 9.962,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 5.816,
+        "hip_abduction_R": -2.302,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 10.72,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 14.774
+      }
+    },
+    {
+      "t": 3.25,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2926,
+        0,
+        -0.0115
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 10.273,
+        "hip_flexion_R": 10.135,
+        "knee_flexion_L": 15.787,
+        "knee_flexion_R": 15.787,
+        "ankle_dorsiflexion_L": 9.527,
+        "ankle_dorsiflexion_R": 9.525,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 6.461,
+        "hip_abduction_R": -3.127,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 10.42,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 15.122
+      }
+    },
+    {
+      "t": 3.316667,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2946,
+        0,
+        -0.0116
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 14.056,
+        "hip_flexion_R": 10.091,
+        "knee_flexion_L": 23.961,
+        "knee_flexion_R": 15.691,
+        "ankle_dorsiflexion_L": 10.584,
+        "ankle_dorsiflexion_R": 9.479,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 8.121,
+        "hip_abduction_R": -3.268,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 11.515,
+        "ankle_inversion_L": 5.401,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 15.185
+      }
+    },
+    {
+      "t": 3.383333,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2917,
+        0,
+        -0.0133
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 18.7,
+        "hip_flexion_R": 10.934,
+        "knee_flexion_L": 33.738,
+        "knee_flexion_R": 17.531,
+        "ankle_dorsiflexion_L": 11.707,
+        "ankle_dorsiflexion_R": 10.442,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 10.028,
+        "hip_abduction_R": -2.865,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 10.072,
+        "ankle_inversion_L": 5.702,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 15.139
+      }
+    },
+    {
+      "t": 3.483333,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2821,
+        0,
+        -0.0182
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 23.688,
+        "hip_flexion_R": 13.012,
+        "knee_flexion_L": 43.884,
+        "knee_flexion_R": 22.062,
+        "ankle_dorsiflexion_L": 12.984,
+        "ankle_dorsiflexion_R": 12.811,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 12.926,
+        "hip_abduction_R": -1.718,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 7.563,
+        "ankle_inversion_L": 7.434,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 14.898
+      }
+    },
+    {
+      "t": 3.583333,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2692,
+        0,
+        -0.023
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 25.034,
+        "hip_flexion_R": 14.726,
+        "knee_flexion_L": 46.158,
+        "knee_flexion_R": 25.786,
+        "ankle_dorsiflexion_L": 15.862,
+        "ankle_dorsiflexion_R": 14.755,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 15.66,
+        "hip_abduction_R": -0.469,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 6.13,
+        "ankle_inversion_L": 10.717,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 14.458
+      }
+    },
+    {
+      "t": 3.683333,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2469,
+        0,
+        -0.0261
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 22.562,
+        "hip_flexion_R": 15.872,
+        "knee_flexion_L": 40.758,
+        "knee_flexion_R": 28.219,
+        "ankle_dorsiflexion_L": 17.212,
+        "ankle_dorsiflexion_R": 16.013,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 17.266,
+        "hip_abduction_R": 1.213,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 6.98,
+        "ankle_inversion_L": 13.396,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 13.583
+      }
+    },
+    {
+      "t": 3.783333,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.2151,
+        0,
+        -0.029
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 17.36,
+        "hip_flexion_R": 16.785,
+        "knee_flexion_L": 30.098,
+        "knee_flexion_R": 30.068,
+        "ankle_dorsiflexion_L": 13.725,
+        "ankle_dorsiflexion_R": 16.981,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 16.763,
+        "hip_abduction_R": 3.408,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 8.996,
+        "ankle_inversion_L": 13.927,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 12.277
+      }
+    },
+    {
+      "t": 3.833333,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.199,
+        0,
+        -0.0302
+      ],
+      "floor_pins": [
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 14.281,
+        "hip_flexion_R": 17.051,
+        "knee_flexion_L": 23.804,
+        "knee_flexion_R": 30.56,
+        "ankle_dorsiflexion_L": 10.587,
+        "ankle_dorsiflexion_R": 17.248,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 15.82,
+        "hip_abduction_R": 4.473,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 9.998,
+        "ankle_inversion_L": 13.485,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 11.607
+      }
+    },
+    {
+      "t": 3.9,
+      "label": "Step left",
+      "cue": "Left foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1801,
+        0,
+        -0.0313
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 11.852,
+        "hip_flexion_R": 17.187,
+        "knee_flexion_L": 18.646,
+        "knee_flexion_R": 30.746,
+        "ankle_dorsiflexion_L": 11.428,
+        "ankle_dorsiflexion_R": 17.366,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": 13.786,
+        "hip_abduction_R": 5.677,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 6.845,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 10.837
+      }
     },
     {
       "t": 3.95,
       "label": "Squat",
       "cue": "Sit your hips back.",
-      "easing": "smooth",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1697,
+        0,
+        -0.0315
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
       "dofs": {
-        "hip_abduction_L": 18,
-        "hip_flexion_L": 27,
-        "hip_flexion_R": 10,
-        "knee_flexion_L": 38,
-        "knee_flexion_R": 15,
-        "ankle_dorsiflexion_L": 10,
-        "ankle_dorsiflexion_R": 5,
+        "hip_abduction_L": 13.238,
+        "hip_flexion_L": 12.779,
+        "hip_flexion_R": 17.142,
+        "knee_flexion_L": 20.625,
+        "knee_flexion_R": 30.586,
+        "ankle_dorsiflexion_L": 12.421,
+        "ankle_dorsiflexion_R": 17.296,
         "shoulder_abduction_L": 8,
         "shoulder_abduction_R": 8,
         "elbow_flexion_L": 9,
@@ -198,28 +2564,478 @@
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
         "thumb_cmc_opposition_R": 30,
-        "pelvis_anterior_tilt": 4
-      },
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 6.318,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 6.937,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 10.426
+      }
+    },
+    {
+      "t": 4.1,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
       },
-      "pelvis_offset_m": [-0.18, 0, 0]
+      "pelvis_offset_m": [
+        -0.1445,
+        0.0216,
+        -0.0282
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 11.628,
+        "hip_flexion_L": 15.946,
+        "hip_flexion_R": 18.567,
+        "knee_flexion_L": 21.783,
+        "knee_flexion_R": 27.743,
+        "ankle_dorsiflexion_L": 11.345,
+        "ankle_dorsiflexion_R": 14.246,
+        "shoulder_abduction_L": 8.28,
+        "shoulder_abduction_R": 8.28,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 5.118,
+        "hip_abduction_R": 7.645,
+        "neck_flexion": -0.792,
+        "shoulder_flexion_R": 1.118,
+        "shoulder_flexion_L": 1.118,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 7.449,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 9.578
+      }
+    },
+    {
+      "t": 4.25,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1228,
+        0.0765,
+        -0.0374
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 10.648,
+        "hip_flexion_L": 25.88,
+        "hip_flexion_R": 26.7,
+        "knee_flexion_L": 28.161,
+        "knee_flexion_R": 30.095,
+        "ankle_dorsiflexion_L": 10.556,
+        "ankle_dorsiflexion_R": 11.464,
+        "shoulder_abduction_L": 9.012,
+        "shoulder_abduction_R": 9.012,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 8.048,
+        "hip_abduction_R": 9.171,
+        "neck_flexion": -2.867,
+        "shoulder_flexion_R": 4.048,
+        "shoulder_flexion_L": 4.048,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 7.272,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 8.317
+      }
+    },
+    {
+      "t": 4.4,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1106,
+        0.1461,
+        -0.0839
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 11.042,
+        "hip_flexion_L": 43.528,
+        "hip_flexion_R": 43.56,
+        "knee_flexion_L": 44.867,
+        "knee_flexion_R": 44.962,
+        "ankle_dorsiflexion_L": 13.666,
+        "ankle_dorsiflexion_R": 13.705,
+        "shoulder_abduction_L": 10.037,
+        "shoulder_abduction_R": 10.037,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 12.149,
+        "hip_abduction_R": 10.947,
+        "neck_flexion": -5.772,
+        "shoulder_flexion_R": 8.149,
+        "shoulder_flexion_L": 8.149,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 5.772,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 5.884
+      }
+    },
+    {
+      "t": 4.55,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2093,
+        -0.1609
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 11.948,
+        "hip_flexion_L": 63.053,
+        "hip_flexion_R": 63.053,
+        "knee_flexion_L": 62.766,
+        "knee_flexion_R": 62.766,
+        "ankle_dorsiflexion_L": 16.851,
+        "ankle_dorsiflexion_R": 16.851,
+        "shoulder_abduction_L": 11.196,
+        "shoulder_abduction_R": 11.196,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 16.782,
+        "hip_abduction_R": 11.948,
+        "neck_flexion": -9.054,
+        "shoulder_flexion_R": 12.782,
+        "shoulder_flexion_L": 12.782,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 3.167,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 3.167
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2511,
+        -0.2543
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 12.385,
+        "hip_flexion_L": 81.876,
+        "hip_flexion_R": 81.876,
+        "knee_flexion_L": 79.733,
+        "knee_flexion_R": 79.733,
+        "ankle_dorsiflexion_L": 19.873,
+        "ankle_dorsiflexion_R": 19.873,
+        "shoulder_abduction_L": 12.327,
+        "shoulder_abduction_R": 12.327,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 21.309,
+        "hip_abduction_R": 12.385,
+        "neck_flexion": -12.261,
+        "shoulder_flexion_R": 17.309,
+        "shoulder_flexion_L": 17.309,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -0.014,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -0.014
+      }
+    },
+    {
+      "t": 4.85,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2692,
+        -0.3418
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 12.126,
+        "hip_flexion_L": 97.423,
+        "hip_flexion_R": 97.423,
+        "knee_flexion_L": 93.584,
+        "knee_flexion_R": 93.584,
+        "ankle_dorsiflexion_L": 22.397,
+        "ankle_dorsiflexion_R": 22.397,
+        "shoulder_abduction_L": 13.273,
+        "shoulder_abduction_R": 13.273,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 25.09,
+        "hip_abduction_R": 12.126,
+        "neck_flexion": -14.939,
+        "shoulder_flexion_R": 21.09,
+        "shoulder_flexion_L": 21.09,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -3.317,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -3.317
+      }
+    },
+    {
+      "t": 5,
+      "label": "Squat",
+      "cue": "Sit your hips back.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2724,
+        -0.4003
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 11.486,
+        "hip_flexion_L": 107.172,
+        "hip_flexion_R": 107.172,
+        "knee_flexion_L": 102.228,
+        "knee_flexion_R": 102.228,
+        "ankle_dorsiflexion_L": 24.038,
+        "ankle_dorsiflexion_R": 24.038,
+        "shoulder_abduction_L": 13.872,
+        "shoulder_abduction_R": 13.872,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 27.487,
+        "hip_abduction_R": 11.486,
+        "neck_flexion": -16.637,
+        "shoulder_flexion_R": 23.487,
+        "shoulder_flexion_L": 23.487,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -5.847,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -5.847
+      }
     },
     {
       "t": 5.1,
       "label": "Rise",
       "cue": "Right foot steps in.",
-      "easing": "smooth",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1097,
+        0.2723,
+        -0.413
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
       "dofs": {
-        "hip_abduction_L": 16,
-        "hip_abduction_R": 16,
-        "hip_flexion_L": 109,
-        "hip_flexion_R": 109,
-        "knee_flexion_L": 104,
-        "knee_flexion_R": 104,
-        "ankle_dorsiflexion_L": 23,
-        "ankle_dorsiflexion_R": 23,
+        "hip_abduction_L": 11.282,
+        "hip_abduction_R": 11.282,
+        "hip_flexion_L": 109.243,
+        "hip_flexion_R": 109.243,
+        "knee_flexion_L": 104.065,
+        "knee_flexion_R": 104.065,
+        "ankle_dorsiflexion_L": 24.398,
+        "ankle_dorsiflexion_R": 24.398,
         "shoulder_abduction_L": 14,
         "shoulder_abduction_R": 14,
         "elbow_flexion_L": 9,
@@ -237,26 +3053,535 @@
         "pelvis_anterior_tilt": 28,
         "neck_flexion": -17,
         "shoulder_flexion_R": 24,
-        "shoulder_flexion_L": 24
-      },
-      "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
-      },
-      "pelvis_offset_m": [-0.14, 0, 0]
+        "shoulder_flexion_L": 24,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -6.445,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -6.445
+      }
     },
     {
-      "t": 6.1,
-      "label": "Step right",
-      "cue": "Right foot out.",
-      "easing": "smooth",
+      "t": 5.2,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.1,
+        0.2721,
+        -0.3802
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
       "dofs": {
-        "hip_flexion_L": 10,
-        "hip_flexion_R": 10,
-        "knee_flexion_L": 15,
-        "knee_flexion_R": 15,
-        "ankle_dorsiflexion_L": 5,
-        "ankle_dorsiflexion_R": 5,
+        "hip_abduction_L": 11.884,
+        "hip_abduction_R": 11.656,
+        "hip_flexion_L": 103.92,
+        "hip_flexion_R": 103.768,
+        "knee_flexion_L": 99.631,
+        "knee_flexion_R": 98.924,
+        "ankle_dorsiflexion_L": 23.434,
+        "ankle_dorsiflexion_R": 23.507,
+        "shoulder_abduction_L": 13.668,
+        "shoulder_abduction_R": 13.668,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 26.671,
+        "neck_flexion": -16.058,
+        "shoulder_flexion_R": 22.671,
+        "shoulder_flexion_L": 22.671,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": -3.442,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -6.405
+      }
+    },
+    {
+      "t": 5.3,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.0753,
+        0.2623,
+        -0.2982
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 12.008,
+        "hip_abduction_R": 12.845,
+        "hip_flexion_L": 89.844,
+        "hip_flexion_R": 89.519,
+        "knee_flexion_L": 87.888,
+        "knee_flexion_R": 85.418,
+        "ankle_dorsiflexion_L": 21.234,
+        "ankle_dorsiflexion_R": 21.01,
+        "shoulder_abduction_L": 12.81,
+        "shoulder_abduction_R": 12.81,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 23.242,
+        "neck_flexion": -13.63,
+        "shoulder_flexion_R": 19.242,
+        "shoulder_flexion_L": 19.242,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 2.838,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -5.805
+      }
+    },
+    {
+      "t": 5.4,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.0425,
+        0.2282,
+        -0.1976
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 10.043,
+        "hip_abduction_R": 14.652,
+        "hip_flexion_L": 70.71,
+        "hip_flexion_R": 69.762,
+        "knee_flexion_L": 71.673,
+        "knee_flexion_R": 66.517,
+        "ankle_dorsiflexion_L": 18.667,
+        "ankle_dorsiflexion_R": 17.274,
+        "shoulder_abduction_L": 11.638,
+        "shoulder_abduction_R": 11.638,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 18.554,
+        "neck_flexion": -10.309,
+        "shoulder_flexion_R": 14.554,
+        "shoulder_flexion_L": 14.554,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 8.656,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -4.119
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        -0.0084,
+        0.1656,
+        -0.1093
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 6.578,
+        "hip_abduction_R": 16.508,
+        "hip_flexion_L": 50.358,
+        "hip_flexion_R": 47.366,
+        "knee_flexion_L": 54.283,
+        "knee_flexion_R": 44.724,
+        "ankle_dorsiflexion_L": 16.399,
+        "ankle_dorsiflexion_R": 12.636,
+        "shoulder_abduction_L": 10.362,
+        "shoulder_abduction_R": 10.362,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 13.446,
+        "neck_flexion": -6.691,
+        "shoulder_flexion_R": 9.446,
+        "shoulder_flexion_L": 9.446,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 12.335,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": -1.173
+      }
+    },
+    {
+      "t": 5.6,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0203,
+        0.0893,
+        -0.0525
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_abduction_L": 3.058,
+        "hip_abduction_R": 17.633,
+        "hip_flexion_L": 32.144,
+        "hip_flexion_R": 24.116,
+        "knee_flexion_L": 39.001,
+        "knee_flexion_R": 19.996,
+        "ankle_dorsiflexion_L": 14.919,
+        "ankle_dorsiflexion_R": 6.022,
+        "shoulder_abduction_L": 9.19,
+        "shoulder_abduction_R": 9.19,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 8.758,
+        "neck_flexion": -3.37,
+        "shoulder_flexion_R": 4.758,
+        "shoulder_flexion_L": 4.758,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 13.927,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 3.123
+      }
+    },
+    {
+      "t": 5.65,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0332,
+        0.0541,
+        -0.0365
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_abduction_L": 1.51,
+        "hip_abduction_R": 18.654,
+        "hip_flexion_L": 24.777,
+        "hip_flexion_R": 18.549,
+        "knee_flexion_L": 32.96,
+        "knee_flexion_R": 18.057,
+        "ankle_dorsiflexion_L": 14.479,
+        "ankle_dorsiflexion_R": 0.989,
+        "shoulder_abduction_L": 8.708,
+        "shoulder_abduction_R": 8.708,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 6.834,
+        "neck_flexion": -2.007,
+        "shoulder_flexion_R": 2.834,
+        "shoulder_flexion_L": 2.834,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 14.304,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 8.321,
+        "ankle_inversion_R": 15.814
+      }
+    },
+    {
+      "t": 5.716667,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.051,
+        0.0182,
+        -0.0246
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_abduction_L": -0.391,
+        "hip_abduction_R": 18.787,
+        "hip_flexion_L": 17.404,
+        "hip_flexion_R": 19.864,
+        "knee_flexion_L": 26.763,
+        "knee_flexion_R": 29.903,
+        "ankle_dorsiflexion_L": 13.936,
+        "ankle_dorsiflexion_R": 4.611,
+        "shoulder_abduction_L": 8.235,
+        "shoulder_abduction_R": 8.235,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4.939,
+        "neck_flexion": -0.665,
+        "shoulder_flexion_R": 0.939,
+        "shoulder_flexion_L": 0.939,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 14.708,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 5.858,
+        "ankle_inversion_R": 14.861
+      }
+    },
+    {
+      "t": 5.783333,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0652,
+        0.0008,
+        -0.0196
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_abduction_L": -1.78,
+        "hip_abduction_R": 17.682,
+        "hip_flexion_L": 13.471,
+        "hip_flexion_R": 22.411,
+        "knee_flexion_L": 22.864,
+        "knee_flexion_R": 39.891,
+        "ankle_dorsiflexion_L": 13.182,
+        "ankle_dorsiflexion_R": 9.843,
+        "shoulder_abduction_L": 8.01,
+        "shoulder_abduction_R": 8.01,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4.04,
+        "neck_flexion": -0.029,
+        "shoulder_flexion_R": 0.04,
+        "shoulder_flexion_L": 0.04,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 15.012,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 5.069,
+        "ankle_inversion_R": 13.095
+      }
+    },
+    {
+      "t": 5.85,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0713,
+        0,
+        -0.0174
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 12.482,
+        "hip_flexion_R": 23.867,
+        "knee_flexion_L": 20.917,
+        "knee_flexion_R": 43.794,
+        "ankle_dorsiflexion_L": 12.225,
+        "ankle_dorsiflexion_R": 15.931,
         "shoulder_abduction_L": 8,
         "shoulder_abduction_R": 8,
         "elbow_flexion_L": 9,
@@ -271,11 +3596,246 @@
         "pinky_convergence_R": 14,
         "thumb_cmc_abduction_R": 5,
         "thumb_cmc_opposition_R": 30,
-        "pelvis_anterior_tilt": 4
-      },
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": -2.401,
+        "hip_abduction_R": 15.467,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 15.186,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 6.761,
+        "ankle_inversion_R": 10.809
+      }
+    },
+    {
+      "t": 5.916667,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
       "active_muscles": {
-        "primary": ["gluteus_medius_L", "gluteus_medius_R", "quadriceps_L", "quadriceps_R"],
-        "secondary": ["gluteus_maximus_L", "gluteus_maximus_R", "calves_L", "calves_R"]
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0732,
+        0,
+        -0.0152
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 11.627,
+        "hip_flexion_R": 21.685,
+        "knee_flexion_L": 19.049,
+        "knee_flexion_R": 39.891,
+        "ankle_dorsiflexion_L": 11.245,
+        "ankle_dorsiflexion_R": 18.723,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": -2.746,
+        "hip_abduction_R": 12.388,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 15.21,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 9.318,
+        "ankle_inversion_R": 8.436
+      }
+    },
+    {
+      "t": 5.983333,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.069,
+        0,
+        -0.0132
+      ],
+      "floor_pins": [
+        "foot_L"
+      ],
+      "dofs": {
+        "hip_flexion_L": 11.007,
+        "hip_flexion_R": 16.576,
+        "knee_flexion_L": 17.686,
+        "knee_flexion_R": 29.363,
+        "ankle_dorsiflexion_L": 10.517,
+        "ankle_dorsiflexion_R": 15.234,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": -2.632,
+        "hip_abduction_R": 8.759,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 15.031,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 11.299,
+        "ankle_inversion_R": 5.915
+      }
+    },
+    {
+      "t": 6.05,
+      "label": "Rise",
+      "cue": "Right foot steps in.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.0588,
+        0,
+        -0.0119
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 10.792,
+        "hip_flexion_R": 10.915,
+        "knee_flexion_L": 17.204,
+        "knee_flexion_R": 17.204,
+        "ankle_dorsiflexion_L": 10.242,
+        "ankle_dorsiflexion_R": 10.245,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_L": -2.022,
+        "hip_abduction_R": 5.649,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 14.672,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 10.799
+      }
+    },
+    {
+      "t": 6.1,
+      "label": "Step right",
+      "cue": "Right foot out.",
+      "easing": "linear",
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_L",
+          "gluteus_medius_R",
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "calves_L",
+          "calves_R"
+        ]
+      },
+      "pelvis_offset_m": [
+        0.055,
+        0,
+        -0.0115
+      ],
+      "floor_pins": [
+        "foot_L",
+        "foot_R"
+      ],
+      "dofs": {
+        "hip_flexion_L": 10.761,
+        "hip_flexion_R": 10.876,
+        "knee_flexion_L": 17.13,
+        "knee_flexion_R": 17.132,
+        "ankle_dorsiflexion_L": 10.196,
+        "ankle_dorsiflexion_R": 10.2,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "elbow_flexion_L": 9,
+        "elbow_flexion_R": 9,
+        "hand_grip_L": 76,
+        "hand_grip_R": 66,
+        "index_mcp_flexion_R": 32.5,
+        "middle_mcp_flexion_R": 55,
+        "ring_mcp_flexion_R": 50,
+        "pinky_mcp_flexion_R": 36,
+        "palm_pinky_cup_R": 0,
+        "pinky_convergence_R": 14,
+        "thumb_cmc_abduction_R": 5,
+        "thumb_cmc_opposition_R": 30,
+        "pelvis_anterior_tilt": 4,
+        "hip_abduction_R": 5.393,
+        "hip_abduction_L": -1.782,
+        "tibial_external_rotation_L": 0,
+        "hip_proximal_external_rotation_L": 14.542,
+        "tibial_external_rotation_R": 0,
+        "hip_proximal_external_rotation_R": 10.925
       }
     }
   ]
