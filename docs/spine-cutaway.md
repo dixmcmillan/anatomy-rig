@@ -6,7 +6,7 @@ How much of a forward bend comes from the pelvis? Open **All builds & tools → 
 | --- | --- |
 | [Cat-Cow, five frames](spine-cat-cow.jpg) | Tabletop 8.6 / 13.5, Cat 7.8 / 14.6, tabletop, Cow 9.5 / 12.5, tabletop |
 | [Wall-Reach Hip Hinge](#reach-the-wall) | Standing, halfway and at the wall all read 8.9 / 13.2 |
-| [Prone Press-Up](#lift-the-chest) | Lying 9.1 / 13.0, both ends of the pause 10.2 / 11.6, lying |
+| [Prone Press-Up](#lift-the-chest) | Lying 8.9 / 13.2, both ends of the pause 10.2 / 11.6, lying |
 | [Barbell Romanian Deadlift, four frames](spine-hinge.jpg) | Standing 8.9 / 13.2, both ends of the pause 8.8 / 13.4, standing |
 | [Lumbar Roll-Up, before and after](spine-roll-up.jpg) | Setup 8.9 / 13.2, both ends of the hold 8.7 / 13.4, setup |
 
@@ -24,7 +24,7 @@ Run `make viewer-build`, then `cd viewer && npm run preview -- --port 4173 --str
 | [Lumbar Roll-Up](../motions/lumbar-roll-up.json) | [Setup](http://localhost:4173/?motion=lumbar-roll-up&t=0), [1.4 s](http://localhost:4173/?motion=lumbar-roll-up&t=1.4), [2 s](http://localhost:4173/?motion=lumbar-roll-up&t=2), [3.8 s](http://localhost:4173/?motion=lumbar-roll-up&t=3.8) | Start and finish −90° / 0° / 0°. Hold −95° / +3° / 0°. |
 | [Barbell Romanian Deadlift](../motions/barbell-romanian-deadlift.json) | [Setup](http://localhost:4173/?motion=barbell-romanian-deadlift&t=0), [2 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2), [2.45 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=2.45), [4.2 s](http://localhost:4173/?motion=barbell-romanian-deadlift&t=4.2) | Start and finish +4° / 0° / 0°. Pause +64° / +2° / +2°. |
 | [Wall-Reach Hip Hinge](../motions/wall-reach-hip-hinge.json) | [Setup](http://localhost:4173/?motion=wall-reach-hip-hinge&t=0&view=side_right), [1.25 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=1.25&view=side_right), [2.5 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=2.5&view=side_right), [3.5 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=3.5&view=side_right), [4.75 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=4.75&view=side_right), [6 s](http://localhost:4173/?motion=wall-reach-hip-hinge&t=6&view=side_right) | Pelvis 0°, +28°, +56°, +56°, +28°, 0°. Lumbar and thoracic stay at 0°. |
-| [Prone Press-Up](../motions/prone-press-up.json) | [Setup](http://localhost:4173/?motion=prone-press-up&t=0&view=side_right), [1.1 s](http://localhost:4173/?motion=prone-press-up&t=1.1&view=side_right), [2.25 s](http://localhost:4173/?motion=prone-press-up&t=2.25&view=side_right), [3 s](http://localhost:4173/?motion=prone-press-up&t=3&view=side_right), [3.4 s](http://localhost:4173/?motion=prone-press-up&t=3.4&view=side_right), [5.25 s](http://localhost:4173/?motion=prone-press-up&t=5.25&view=side_right) | Pelvis +90° throughout. Lumbar −5°, −20°, −29°, −29°, −26°, −5°. Thoracic −1°, −12°, −19°, −19°, −17°, −1°. |
+| [Prone Press-Up](../motions/prone-press-up.json) | [Setup](http://localhost:4173/?motion=prone-press-up&t=0&view=side_right), [1.1 s](http://localhost:4173/?motion=prone-press-up&t=1.1&view=side_right), [2.25 s](http://localhost:4173/?motion=prone-press-up&t=2.25&view=side_right), [3 s](http://localhost:4173/?motion=prone-press-up&t=3&view=side_right), [3.4 s](http://localhost:4173/?motion=prone-press-up&t=3.4&view=side_right), [5.25 s](http://localhost:4173/?motion=prone-press-up&t=5.25&view=side_right) | Pelvis +86° throughout. Lumbar 0°, −18°, −29°, −29°, −25°, 0°. Thoracic +2°, −11°, −19°, −19°, −16°, +2°. |
 
 ## Reach the wall
 
@@ -40,11 +40,13 @@ Choose **Discs → L5–S1**. The blue disc turns with the sacrum. The matching 
 
 As the chest comes off the floor, does the pelvis lift, or does the curve come from the spine? Open **Prone Press-Up** and choose **Spine anatomy → Bones**. Scrub from **0 s** to the pause at **2.25 s**.
 
-The view keeps its height above the floor, so any lift of the blue pelvis would show. The pelvis holds at **+90°**, facing the floor, and its height stays within about 1 mm. The gold lower back extends from **−5°** to **−29°** and the coral upper back from **−1°** to **−19°**. The curve comes from the spine.
+The view keeps its height above the floor, so any lift of the blue pelvis would show. The pelvis holds at **+86°**, facing the floor with the front of the hips resting down, and its height stays within about 1 mm. The gold lower back extends from **0°** to **−29°** and the coral upper back from **+2°** to **−19°**. The curve comes from the spine.
 
-Choose **Discs → L5–S1**. The front gap opens from **9.1 mm** to **10.2 mm** as the back narrows from **13.0 mm** to **11.6 mm** in this model. **Erector spinae** and **Multifidus** look down on the back from above. **Ligaments → Anterior** looks up from below the floor to reach the front of the column.
+Choose **Discs → L5–S1**. The front gap opens from **8.9 mm** to **10.2 mm** as the back narrows from **13.2 mm** to **11.6 mm** in this model. **Erector spinae** and **Multifidus** look down on the back from above. **Ligaments → Anterior** looks up from below the floor to reach the front of the column.
 
 ![Prone press-up lying, partway and at the pause with the pelvis level, the same three poses at L5–S1 and three soft tissue layers at 2.25 seconds](spine-press-up.jpg)
+
+The picture was taken before the [face-down setup](motion-audit/posture-options/README.md#prone-press-up) tipped the pelvis 4° so the hips rest.
 
 ## Follow a structure
 
@@ -154,7 +156,7 @@ Run `make viewer-test` after building the clips. The [tests](../viewer/test/view
 
 For the wall reach, a local sweep sampled all **362 poses** at 30 fps including both endpoints in View and Studio. At the tap the surface came within **0.01 mm** of the front face of the wall. The illustrated spine and pelvis stayed at least **51 mm** clear. L5–S1 rim distances and sampled disc, ligament and muscle attachments varied by less than **0.001 mm** in their local frames. Blender triangle checks found no crossings with the skin or wall and no crossings between neighboring bones. These are model fit checks. They cannot establish pressure at the wall or loading in the spine.
 
-For the press-up, a local sweep sampled **213 poses**. View used every 24 fps frame, points halfway between frames and the authored times. Studio used every third frame. The lowest bone stayed **68.7 mm** above the floor and the lowest tissue **92.9 mm**.
+Before the pelvis was tipped 4°, a local sweep of the press-up sampled **213 poses**. View used every 24 fps frame, points halfway between frames and the authored times. Studio used every third frame. The lowest bone stayed **68.7 mm** above the floor and the lowest tissue **92.9 mm**.
 
 The usual bias pushed the L3 and L4 spinous processes up to **1.9 mm** into each other at the pause. Sharing the turn evenly clears every neighboring pair of bones. Three small contacts remain near the pause.
 

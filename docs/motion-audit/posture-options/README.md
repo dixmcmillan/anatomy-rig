@@ -211,6 +211,6 @@ The options:
 ## What these sheets cannot show
 
 - They are stills and measurements. Playback was not watched.
-- Only the Original figure was measured, not the other builds.
+- The sheets and tables use the Original figure. The [figure build check](../../figure-builds.md) passes for the press-up and the kickstand, the two clips here that offer other builds. In the press-up, Female frame's thighs hang up to 18 above the floor near the top.
 - Balance uses standard segment masses. The bell is counted only where the table says so.
 - The skin does not squash, so "hips 8" with the thighs at 0 is the resting pose of the chosen setup.
