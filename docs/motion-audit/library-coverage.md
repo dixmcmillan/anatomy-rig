@@ -45,7 +45,7 @@ Smaller confirmed faults:
 
 - `single-hip-step-bridge`: the sandbag floats 23 mm off the hip at 1.15 s.
 - `bench-prayer-stretch`: both elbows lift 16 mm off the bench at 1.17 s.
-- `banded-glute-bridge`: the shoulders slide 55 mm along the floor as the hips rise. `wall-bridge` and two other bridges measure 21 to 46 mm but were not rendered.
+- `banded-glute-bridge`: the shoulders slide 55 mm along the floor as the hips rise. `wall-bridge` and two other bridges measure 21 to 46 mm but were not rendered. [Since fixed](bridge-top-position.md) in `banded-glute-bridge`, `wall-bridge` and `hip-flexion-twist-bridge`. `balance-platform-band-bridge` is waiting for a pick.
 - `bear-sit-hip-abduction-pails-rails`, `frog-hip-ir-pails-rails` and `bulgarian-split-squat`: a pinned heel, shin or rear foot is 10 to 12 mm up.
 
 ## Sudden starts and stops

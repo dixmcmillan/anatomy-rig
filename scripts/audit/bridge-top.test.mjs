@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { Quaternion, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { slipReader } from "./drift.mjs";
 import { loadClip, skinReader } from "./geometry.mjs";
 import { timeline } from "./scan.mjs";
 
@@ -29,6 +30,12 @@ const clips = {
     },
   },
   "eccentric-slider-hamstring-curl": { hold: [[1.5, 6]], planted: [[0, 2], [6, 7.25]], lift: 12 },
+  "banded-glute-bridge": { hold: [[1.5, 2.4]], planted: [[0, 4]] },
+  "wall-bridge": { hold: [[1.4, 2]], planted: [[0, 3.8]] },
+  // The right leg crosses over before the lift, so only the left is measured throughout.
+  "hip-flexion-twist-bridge": {
+    hold: [[5.2, 5.2]], planted: { L: [[0, 6.7]], R: [[0, 0], [4, 6.7]] }, standing: ["L"],
+  },
 };
 
 for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0 }] of Object.entries(clips)) {
@@ -48,7 +55,7 @@ for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0 
     const back = points(/^(spine_thoracic_(upper|mid)|clavicle|scapula)/), head = points(/^head/);
     const heels = Object.fromEntries(SIDES.map(s => [s, points(new RegExp("^hindfoot_" + s))]));
     const within = (spans, t) => spans.findIndex(([a, b]) => t >= a - 1e-6 && t <= b + 1e-6);
-    const anchors = {};
+    const anchors = {}, backSlip = slipReader(back, p => p.y);
     let shoulders;
 
     for (const [t] of timeline(entry)) {
@@ -68,6 +75,10 @@ for (const [id, { hold, planted, standing = SIDES, hips = 2, stepping, lift = 0 
       shoulders ??= shoulder.clone();
       const drift = Math.hypot(shoulder.x - shoulders.x, shoulder.z - shoulders.z) * 1000;
       assert.ok(drift < 20, `shoulders slide ${mm(drift)}` + at);
+
+      // The joint can stay put while the skin under it slides, and the reverse.
+      const slip = backSlip.read().slip * 1000;
+      assert.ok(slip < 20, `upper back slides ${mm(slip)} along the floor` + at);
 
       for (const s of standing) {
         const [shoulder, hip, knee, ankle] = ["upper_arm_", "thigh_", "shin_", "hindfoot_"].map(n => joint(n + s));

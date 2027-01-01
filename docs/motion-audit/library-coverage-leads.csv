@@ -200,7 +200,7 @@ supine-hip-distraction-external-rotation,skate,free foot_R/floor,3.5,89.4,7,not 
 supine-hip-distraction-internal-rotation,skate,free foot_R/floor,3.5,88.4,8,not viewed
 side-supported-hip-extension-adduction,skate,free foot_R/floor,1.3167,86,1,not viewed
 hip-hinge-reverse-lunge,skate,free foot_R/floor,4.2,80.9,3,not viewed
-hip-flexion-twist-bridge,skate,free trunk/floor,5.2,80.7,3,not viewed
+hip-flexion-twist-bridge,skate,free trunk/floor,5.2,80.7,3,"confirmed, since fixed"
 supine-banded-long-axis-hip-distraction,skate,free head/floor,3.5,80,7,not viewed
 supported-supine-hip-distraction,skate,free head/floor,3.875,80,5,not viewed
 side-lying-open-book,skate,free arm_R/floor,4,78.8,3,not viewed
@@ -214,12 +214,12 @@ y-pattern-toe-reaches,skate,free foot_L/floor,4.5,64.1,3,not viewed
 suspension-leg-swing,skate,free foot_R/floor,2.0167,61.2,2,"seen, unclear"
 floor-get-up,skate,free sit_bones/floor,2.6,58,8,"seen, unclear"
 seated-hip-ir-liftoff,skate,free foot_R/floor,5.5333,57.2,2,"seen, unclear"
-banded-glute-bridge,skate,free trunk/floor,1.5,55.1,1,confirmed
+banded-glute-bridge,skate,free trunk/floor,1.5,55.1,1,"confirmed, since fixed"
 balancing-hip-dip,skate,free foot_R/floor,2.1333,52.9,2,"seen, unclear"
 foam-roller-banded-hip-traction,skate,free head/floor,3.75,51.1,3,not viewed
 controlled-foot-rollover,skate,free foot_L/floor,5.75,47.1,1,"seen, unclear"
-balance-platform-band-bridge,skate,free head/floor,2,46.2,3,not viewed
-wall-bridge,skate,free trunk/floor,1.6,46,1,not viewed
+balance-platform-band-bridge,skate,free head/floor,2,46.2,3,confirmed
+wall-bridge,skate,free trunk/floor,1.6,46,1,"confirmed, since fixed"
 crawl-in-place,skate,free shin_L/floor,0.2,39.6,8,not viewed
 long-lever-heel-bridge,skate,free foot_R/floor,5,39.2,2,not viewed
 dumbbell-suitcase-march,skate,free foot_R/floor,0.1333,38.7,4,"seen, unclear"
