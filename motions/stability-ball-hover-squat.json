@@ -1,155 +1,1016 @@
 {
   "id": "stability-ball-hover-squat",
   "name": "Stability Ball Hover Squat",
-  "description": "Place the ball behind the hips and stand with feet just beyond hip width. Sit back until the hips hover over the ball.",
-  "fps": 30,
+  "description": "Stand with a stability ball between the low back and a wall, feet ahead of the hips. Lean back into the ball and bend both knees so it rolls up the back. Hold the low position against the ball, then stand.",
+  "fps": 24,
   "loop": true,
   "ground_contact": "both_feet",
   "apparatus": [
     {
       "kind": "stability_ball",
       "id": "stability_ball",
-      "position_m": [0, 0.27, 0],
-      "size_m": [0.45, 0.45, 0.45]
+      "position_m": [
+        0,
+        0.68,
+        0.625
+      ],
+      "size_m": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "kind": "wall",
+      "id": "wall",
+      "position_m": [
+        0,
+        0.985,
+        0
+      ],
+      "size_m": [
+        1.5,
+        0.06,
+        2.1
+      ]
     }
   ],
   "category": "strength",
-  "equipment": ["stability_ball"],
-  "focus": ["hip", "knee"],
+  "equipment": [
+    "stability_ball",
+    "wall"
+  ],
+  "focus": [
+    "hip",
+    "knee"
+  ],
   "difficulty": "foundational",
-  "tags": ["stability-ball-hover-squat"],
-  "recommended_views": ["side_right", "three_quarter", "front"],
+  "tags": [
+    "stability-ball-hover-squat",
+    "squat",
+    "wall-supported",
+    "bilateral"
+  ],
+  "recommended_views": [
+    "side_right",
+    "three_quarter",
+    "front"
+  ],
   "muscles": {
-    "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
-    "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+    "primary": [
+      "quadriceps_L",
+      "quadriceps_R",
+      "gluteus_maximus_L",
+      "gluteus_maximus_R"
+    ],
+    "secondary": [
+      "hamstrings_L",
+      "hamstrings_R",
+      "abdominals"
+    ]
   },
-  "duration_s": 3.8,
+  "duration_s": 6,
   "teaching": {
     "status": "draft",
-    "setup": "Place the ball behind your hips. Stand with your feet just wider than your hips.",
+    "setup": "Pin the ball between your low back and the wall at about hip height. Walk your feet forward until you lean back into it, hip-width apart.",
     "watch_for": [
-      "Your hips hover above the ball without bouncing off it."
+      "The ball stays between your back and the wall.",
+      "Both heels stay down and your knees stay over your feet."
     ]
   },
   "keyframes": [
     {
       "t": 0,
       "label": "Lower",
-      "cue": "Sit back toward the ball.",
-      "easing": "smooth",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 11,
-        "hip_abduction_R": 11,
-        "hip_flexion_L": 4,
-        "hip_flexion_R": 4,
-        "knee_flexion_L": 7,
-        "knee_flexion_R": 7,
-        "ankle_dorsiflexion_L": 3,
-        "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": 4,
-        "shoulder_abduction_R": 4,
-        "elbow_flexion_L": 93,
-        "elbow_flexion_R": 93,
-        "hip_external_rotation_L": 10,
-        "hip_external_rotation_R": 10,
-        "shoulder_flexion_L": -22,
-        "shoulder_flexion_R": -22
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 26.19,
+        "hip_flexion_R": 26.19,
+        "knee_flexion_L": 12.0,
+        "knee_flexion_R": 12.0,
+        "ankle_dorsiflexion_L": -16.19,
+        "ankle_dorsiflexion_R": -16.19,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 10.0,
+        "shoulder_flexion_R": 10.0,
+        "shoulder_abduction_L": 6.0,
+        "shoulder_abduction_R": 6.0,
+        "elbow_flexion_L": 22.0,
+        "elbow_flexion_R": 22.0
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
       }
     },
     {
-      "t": 1.4,
-      "label": "Hover",
-      "cue": "Stay clear.",
-      "easing": "smooth",
-      "dofs": {
-        "hip_abduction_L": 11,
-        "hip_abduction_R": 11,
-        "hip_flexion_L": 110,
-        "hip_flexion_R": 110,
-        "knee_flexion_L": 99,
-        "knee_flexion_R": 99,
-        "ankle_dorsiflexion_L": 27,
-        "ankle_dorsiflexion_R": 27,
-        "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6,
-        "elbow_flexion_L": 14,
-        "elbow_flexion_R": 14,
-        "hip_external_rotation_L": 10,
-        "hip_external_rotation_R": 10,
-        "shoulder_flexion_L": 112,
-        "shoulder_flexion_R": 112,
-        "pelvis_anterior_tilt": 38,
-        "neck_flexion": -20,
-        "forearm_pronation_L": 20,
-        "forearm_pronation_R": 20
-      },
-      "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
-      }
-    },
-    {
-      "t": 2.0,
-      "label": "Stand",
-      "cue": "Press through both heels and stand.",
-      "easing": "smooth",
-      "dofs": {
-        "hip_abduction_L": 11,
-        "hip_abduction_R": 11,
-        "hip_flexion_L": 110,
-        "hip_flexion_R": 110,
-        "knee_flexion_L": 99,
-        "knee_flexion_R": 99,
-        "ankle_dorsiflexion_L": 27,
-        "ankle_dorsiflexion_R": 27,
-        "shoulder_abduction_L": 6,
-        "shoulder_abduction_R": 6,
-        "elbow_flexion_L": 14,
-        "elbow_flexion_R": 14,
-        "hip_external_rotation_L": 10,
-        "hip_external_rotation_R": 10,
-        "shoulder_flexion_L": 112,
-        "shoulder_flexion_R": 112,
-        "pelvis_anterior_tilt": 38,
-        "neck_flexion": -20,
-        "forearm_pronation_L": 20,
-        "forearm_pronation_R": 20
-      },
-      "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
-      }
-    },
-    {
-      "t": 3.8,
+      "t": 0.166667,
       "label": "Lower",
-      "cue": "Sit back toward the ball.",
-      "easing": "smooth",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
       "dofs": {
-        "hip_abduction_L": 11,
-        "hip_abduction_R": 11,
-        "hip_flexion_L": 4,
-        "hip_flexion_R": 4,
-        "knee_flexion_L": 7,
-        "knee_flexion_R": 7,
-        "ankle_dorsiflexion_L": 3,
-        "ankle_dorsiflexion_R": 3,
-        "shoulder_abduction_L": 4,
-        "shoulder_abduction_R": 4,
-        "elbow_flexion_L": 93,
-        "elbow_flexion_R": 93,
-        "hip_external_rotation_L": 10,
-        "hip_external_rotation_R": 10,
-        "shoulder_flexion_L": -22,
-        "shoulder_flexion_R": -22
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 26.97,
+        "hip_flexion_R": 26.97,
+        "knee_flexion_L": 13.53,
+        "knee_flexion_R": 13.53,
+        "ankle_dorsiflexion_L": -15.43,
+        "ankle_dorsiflexion_R": -15.43,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 10.91,
+        "shoulder_flexion_R": 10.91,
+        "shoulder_abduction_L": 6.04,
+        "shoulder_abduction_R": 6.04,
+        "elbow_flexion_L": 21.96,
+        "elbow_flexion_R": 21.96
       },
       "active_muscles": {
-        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
-        "secondary": ["hamstrings_L", "hamstrings_R", "abdominals"]
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 0.333333,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 29.16,
+        "hip_flexion_R": 29.16,
+        "knee_flexion_L": 17.78,
+        "knee_flexion_R": 17.78,
+        "ankle_dorsiflexion_L": -13.38,
+        "ankle_dorsiflexion_R": -13.38,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13.41,
+        "shoulder_flexion_R": 13.41,
+        "shoulder_abduction_L": 6.15,
+        "shoulder_abduction_R": 6.15,
+        "elbow_flexion_L": 21.85,
+        "elbow_flexion_R": 21.85
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 32.56,
+        "hip_flexion_R": 32.56,
+        "knee_flexion_L": 24.19,
+        "knee_flexion_R": 24.19,
+        "ankle_dorsiflexion_L": -10.37,
+        "ankle_dorsiflexion_R": -10.37,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 17.19,
+        "shoulder_flexion_R": 17.19,
+        "shoulder_abduction_L": 6.31,
+        "shoulder_abduction_R": 6.31,
+        "elbow_flexion_L": 21.69,
+        "elbow_flexion_R": 21.69
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 0.666667,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 37.08,
+        "hip_flexion_R": 37.08,
+        "knee_flexion_L": 32.22,
+        "knee_flexion_R": 32.22,
+        "ankle_dorsiflexion_L": -6.86,
+        "ankle_dorsiflexion_R": -6.86,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 21.93,
+        "shoulder_flexion_R": 21.93,
+        "shoulder_abduction_L": 6.52,
+        "shoulder_abduction_R": 6.52,
+        "elbow_flexion_L": 21.48,
+        "elbow_flexion_R": 21.48
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 0.833333,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 42.6,
+        "hip_flexion_R": 42.6,
+        "knee_flexion_L": 41.34,
+        "knee_flexion_R": 41.34,
+        "ankle_dorsiflexion_L": -3.26,
+        "ankle_dorsiflexion_R": -3.26,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 27.3,
+        "shoulder_flexion_R": 27.3,
+        "shoulder_abduction_L": 6.75,
+        "shoulder_abduction_R": 6.75,
+        "elbow_flexion_L": 21.25,
+        "elbow_flexion_R": 21.25
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 48.89,
+        "hip_flexion_R": 48.89,
+        "knee_flexion_L": 51.0,
+        "knee_flexion_R": 51.0,
+        "ankle_dorsiflexion_L": 0.11,
+        "ankle_dorsiflexion_R": 0.11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 33.0,
+        "shoulder_flexion_R": 33.0,
+        "shoulder_abduction_L": 7.0,
+        "shoulder_abduction_R": 7.0,
+        "elbow_flexion_L": 21.0,
+        "elbow_flexion_R": 21.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.166667,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 55.47,
+        "hip_flexion_R": 55.47,
+        "knee_flexion_L": 60.66,
+        "knee_flexion_R": 60.66,
+        "ankle_dorsiflexion_L": 3.19,
+        "ankle_dorsiflexion_R": 3.19,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 38.7,
+        "shoulder_flexion_R": 38.7,
+        "shoulder_abduction_L": 7.25,
+        "shoulder_abduction_R": 7.25,
+        "elbow_flexion_L": 20.75,
+        "elbow_flexion_R": 20.75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.333333,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 60.69,
+        "hip_flexion_R": 60.69,
+        "knee_flexion_L": 69.78,
+        "knee_flexion_R": 69.78,
+        "ankle_dorsiflexion_L": 7.09,
+        "ankle_dorsiflexion_R": 7.09,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 44.07,
+        "shoulder_flexion_R": 44.07,
+        "shoulder_abduction_L": 7.48,
+        "shoulder_abduction_R": 7.48,
+        "elbow_flexion_L": 20.52,
+        "elbow_flexion_R": 20.52
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 65.42,
+        "hip_flexion_R": 65.42,
+        "knee_flexion_L": 77.81,
+        "knee_flexion_R": 77.81,
+        "ankle_dorsiflexion_L": 10.39,
+        "ankle_dorsiflexion_R": 10.39,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 48.81,
+        "shoulder_flexion_R": 48.81,
+        "shoulder_abduction_L": 7.69,
+        "shoulder_abduction_R": 7.69,
+        "elbow_flexion_L": 20.31,
+        "elbow_flexion_R": 20.31
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.666667,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 69.51,
+        "hip_flexion_R": 69.51,
+        "knee_flexion_L": 84.22,
+        "knee_flexion_R": 84.22,
+        "ankle_dorsiflexion_L": 12.71,
+        "ankle_dorsiflexion_R": 12.71,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52.59,
+        "shoulder_flexion_R": 52.59,
+        "shoulder_abduction_L": 7.85,
+        "shoulder_abduction_R": 7.85,
+        "elbow_flexion_L": 20.15,
+        "elbow_flexion_R": 20.15
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1.833333,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 72.41,
+        "hip_flexion_R": 72.41,
+        "knee_flexion_L": 88.47,
+        "knee_flexion_R": 88.47,
+        "ankle_dorsiflexion_L": 14.06,
+        "ankle_dorsiflexion_R": 14.06,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 55.09,
+        "shoulder_flexion_R": 55.09,
+        "shoulder_abduction_L": 7.96,
+        "shoulder_abduction_R": 7.96,
+        "elbow_flexion_L": 20.04,
+        "elbow_flexion_R": 20.04
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hover",
+      "cue": "Hold. Keep your back on the ball.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 73.51,
+        "hip_flexion_R": 73.51,
+        "knee_flexion_L": 90.0,
+        "knee_flexion_R": 90.0,
+        "ankle_dorsiflexion_L": 14.49,
+        "ankle_dorsiflexion_R": 14.49,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 56.0,
+        "shoulder_flexion_R": 56.0,
+        "shoulder_abduction_L": 8.0,
+        "shoulder_abduction_R": 8.0,
+        "elbow_flexion_L": 20.0,
+        "elbow_flexion_R": 20.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_maximus_L",
+          "gluteus_maximus_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 73.51,
+        "hip_flexion_R": 73.51,
+        "knee_flexion_L": 90.0,
+        "knee_flexion_R": 90.0,
+        "ankle_dorsiflexion_L": 14.49,
+        "ankle_dorsiflexion_R": 14.49,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 56.0,
+        "shoulder_flexion_R": 56.0,
+        "shoulder_abduction_L": 8.0,
+        "shoulder_abduction_R": 8.0,
+        "elbow_flexion_L": 20.0,
+        "elbow_flexion_R": 20.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.166667,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 72.41,
+        "hip_flexion_R": 72.41,
+        "knee_flexion_L": 88.47,
+        "knee_flexion_R": 88.47,
+        "ankle_dorsiflexion_L": 14.06,
+        "ankle_dorsiflexion_R": 14.06,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 55.09,
+        "shoulder_flexion_R": 55.09,
+        "shoulder_abduction_L": 7.96,
+        "shoulder_abduction_R": 7.96,
+        "elbow_flexion_L": 20.04,
+        "elbow_flexion_R": 20.04
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.333333,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 69.51,
+        "hip_flexion_R": 69.51,
+        "knee_flexion_L": 84.22,
+        "knee_flexion_R": 84.22,
+        "ankle_dorsiflexion_L": 12.71,
+        "ankle_dorsiflexion_R": 12.71,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 52.59,
+        "shoulder_flexion_R": 52.59,
+        "shoulder_abduction_L": 7.85,
+        "shoulder_abduction_R": 7.85,
+        "elbow_flexion_L": 20.15,
+        "elbow_flexion_R": 20.15
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.5,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 65.42,
+        "hip_flexion_R": 65.42,
+        "knee_flexion_L": 77.81,
+        "knee_flexion_R": 77.81,
+        "ankle_dorsiflexion_L": 10.39,
+        "ankle_dorsiflexion_R": 10.39,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 48.81,
+        "shoulder_flexion_R": 48.81,
+        "shoulder_abduction_L": 7.69,
+        "shoulder_abduction_R": 7.69,
+        "elbow_flexion_L": 20.31,
+        "elbow_flexion_R": 20.31
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.666667,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 60.69,
+        "hip_flexion_R": 60.69,
+        "knee_flexion_L": 69.78,
+        "knee_flexion_R": 69.78,
+        "ankle_dorsiflexion_L": 7.09,
+        "ankle_dorsiflexion_R": 7.09,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 44.07,
+        "shoulder_flexion_R": 44.07,
+        "shoulder_abduction_L": 7.48,
+        "shoulder_abduction_R": 7.48,
+        "elbow_flexion_L": 20.52,
+        "elbow_flexion_R": 20.52
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 4.833333,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 55.47,
+        "hip_flexion_R": 55.47,
+        "knee_flexion_L": 60.66,
+        "knee_flexion_R": 60.66,
+        "ankle_dorsiflexion_L": 3.19,
+        "ankle_dorsiflexion_R": 3.19,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 38.7,
+        "shoulder_flexion_R": 38.7,
+        "shoulder_abduction_L": 7.25,
+        "shoulder_abduction_R": 7.25,
+        "elbow_flexion_L": 20.75,
+        "elbow_flexion_R": 20.75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 48.89,
+        "hip_flexion_R": 48.89,
+        "knee_flexion_L": 51.0,
+        "knee_flexion_R": 51.0,
+        "ankle_dorsiflexion_L": 0.11,
+        "ankle_dorsiflexion_R": 0.11,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 33.0,
+        "shoulder_flexion_R": 33.0,
+        "shoulder_abduction_L": 7.0,
+        "shoulder_abduction_R": 7.0,
+        "elbow_flexion_L": 21.0,
+        "elbow_flexion_R": 21.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.166667,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 42.6,
+        "hip_flexion_R": 42.6,
+        "knee_flexion_L": 41.34,
+        "knee_flexion_R": 41.34,
+        "ankle_dorsiflexion_L": -3.26,
+        "ankle_dorsiflexion_R": -3.26,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 27.3,
+        "shoulder_flexion_R": 27.3,
+        "shoulder_abduction_L": 6.75,
+        "shoulder_abduction_R": 6.75,
+        "elbow_flexion_L": 21.25,
+        "elbow_flexion_R": 21.25
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.333333,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 37.08,
+        "hip_flexion_R": 37.08,
+        "knee_flexion_L": 32.22,
+        "knee_flexion_R": 32.22,
+        "ankle_dorsiflexion_L": -6.86,
+        "ankle_dorsiflexion_R": -6.86,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 21.93,
+        "shoulder_flexion_R": 21.93,
+        "shoulder_abduction_L": 6.52,
+        "shoulder_abduction_R": 6.52,
+        "elbow_flexion_L": 21.48,
+        "elbow_flexion_R": 21.48
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.5,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 32.56,
+        "hip_flexion_R": 32.56,
+        "knee_flexion_L": 24.19,
+        "knee_flexion_R": 24.19,
+        "ankle_dorsiflexion_L": -10.37,
+        "ankle_dorsiflexion_R": -10.37,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 17.19,
+        "shoulder_flexion_R": 17.19,
+        "shoulder_abduction_L": 6.31,
+        "shoulder_abduction_R": 6.31,
+        "elbow_flexion_L": 21.69,
+        "elbow_flexion_R": 21.69
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.666667,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 29.16,
+        "hip_flexion_R": 29.16,
+        "knee_flexion_L": 17.78,
+        "knee_flexion_R": 17.78,
+        "ankle_dorsiflexion_L": -13.38,
+        "ankle_dorsiflexion_R": -13.38,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 13.41,
+        "shoulder_flexion_R": 13.41,
+        "shoulder_abduction_L": 6.15,
+        "shoulder_abduction_R": 6.15,
+        "elbow_flexion_L": 21.85,
+        "elbow_flexion_R": 21.85
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5.833333,
+      "label": "Stand",
+      "cue": "Press through both feet and roll back up.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 26.97,
+        "hip_flexion_R": 26.97,
+        "knee_flexion_L": 13.53,
+        "knee_flexion_R": 13.53,
+        "ankle_dorsiflexion_L": -15.43,
+        "ankle_dorsiflexion_R": -15.43,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 10.91,
+        "shoulder_flexion_R": 10.91,
+        "shoulder_abduction_L": 6.04,
+        "shoulder_abduction_R": 6.04,
+        "elbow_flexion_L": 21.96,
+        "elbow_flexion_R": 21.96
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Lower",
+      "cue": "Lean into the ball and bend both knees.",
+      "easing": "linear",
+      "dofs": {
+        "pelvis_anterior_tilt": -2.0,
+        "hip_flexion_L": 26.19,
+        "hip_flexion_R": 26.19,
+        "knee_flexion_L": 12.0,
+        "knee_flexion_R": 12.0,
+        "ankle_dorsiflexion_L": -16.19,
+        "ankle_dorsiflexion_R": -16.19,
+        "tibial_external_rotation_L": 0,
+        "tibial_external_rotation_R": 0,
+        "shoulder_flexion_L": 10.0,
+        "shoulder_flexion_R": 10.0,
+        "shoulder_abduction_L": 6.0,
+        "shoulder_abduction_R": 6.0,
+        "elbow_flexion_L": 22.0,
+        "elbow_flexion_R": 22.0
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_L",
+          "quadriceps_R",
+          "gluteus_maximus_L",
+          "gluteus_maximus_R"
+        ],
+        "secondary": [
+          "hamstrings_L",
+          "hamstrings_R",
+          "abdominals"
+        ]
       }
     }
   ]

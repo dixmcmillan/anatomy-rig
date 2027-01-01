@@ -44,16 +44,28 @@ async function* poses(id) {
   }
 }
 
-test("the hover squat balances over the feet and hovers just above the ball", async () => {
-  let nearest = Infinity;
-  for await (const { t, off, pick, shell } of poses("stability-ball-hover-squat")) {
-    assert.ok(off < 1, off + " off balance at " + t);
-    const seat = shell(pick(/^(pelvis|thigh_[LR]$)/));
-    assert.ok(seat > 12, `seat ${seat} from the ball at ${t}`);
-    assert.ok(shell(pick(/^(thigh_twist|patella|shin|hindfoot)/)) > 40, "leg near the ball at " + t);
-    nearest = Math.min(nearest, seat);
+test("the wall ball squat keeps the ball between the back and the wall on planted feet", async () => {
+  const [ball, wall] = entries.find(m => m.id === "stability-ball-hover-squat").apparatus;
+  const rear = ball.position_m[1] + ball.size_m[1]/2, face = wall.position_m[1] - wall.size_m[1]/2;
+  assert.ok(Math.abs(rear - face) < 0.001, "the ball is off the wall");
+  let top = -Infinity, bottom = Infinity;
+  const slips = {};
+  for await (const { t, pick, low, shell } of poses("stability-ball-hover-squat")) {
+    const back = shell(pick(/^(pelvis|spine|scapula|clavicle)/));
+    assert.ok(back > -12 && back < 0, `back ${back} from the ball at ${t}`);
+    assert.ok(shell(pick(/^(head|neck|upper_arm|forearm|hand|thigh_twist|shin)/)) > 60, "head, arm or leg near the ball at " + t);
+    for (const side of ["L", "R"]) {
+      const foot = pick(new RegExp(`^(hindfoot|midfoot|forefoot|toe_.*)_${side}$`));
+      assert.ok(Math.abs(low(foot)) < 2, `foot ${side} ${low(foot)} up at ${t}`);
+      const { slip } = (slips[side] ??= slipReader(foot, p => p.y)).read();
+      assert.ok(slip < 0.002, `foot ${side} slides at ${t}`);
+    }
+    const hips = low(pick(/^pelvis$/));
+    top = Math.max(top, hips);
+    bottom = Math.min(bottom, hips);
   }
-  assert.ok(nearest < 30, `the seat only comes within ${nearest} of the ball`);
+  // The ball stays put, so the hips' drop is how far it travels up the back.
+  assert.ok(top - bottom > 250, `the hips only lower ${top - bottom}`);
 });
 
 test("the dome crunch keeps the pelvis and low back on the dome while the ribs lift", async () => {
