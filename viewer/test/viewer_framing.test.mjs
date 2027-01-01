@@ -1830,7 +1830,9 @@ test("training props track the correct limbs, and switching motions resets the s
   assert.ok(viewer.controls.getDistance() > detail * 1.5);
   await load("seated-ball-adduction");
   const ball = viewer.accessoryBindings[0].objs[0];
-  assert.ok(ball.position.distanceTo(at("shin_L").lerp(at("shin_R"), 0.5)) < 1e-5);
+  // The squeezed ball stays midway between the knees and bulges up to 5 mm forward.
+  const off = ball.position.clone().sub(at("shin_L").lerp(at("shin_R"), 0.5));
+  assert.ok(Math.abs(off.x) < 1e-5 && Math.abs(off.y) < 1e-3 && off.z > 0 && off.z < 0.005);
   for (const id of ["suspension-lunge-fly", "suspension-lunge-shoulder-stretch"]) {
     await load(id);
     const beam = viewer.trxAnchorBeam.position;
