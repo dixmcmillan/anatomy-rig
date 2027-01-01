@@ -127,6 +127,8 @@ Prototype dimensions, in millimetres and viewer axes (X across, Y up, Z toward t
 
 ## Which apparatus next?
 
+**Followed up** in [four open apparatus candidates](apparatus-next.md), which adds rendered options for the bench, cable, wedges and hip pad and revises this order.
+
 Main already holds two rankings that disagree. [One](equipment-priorities.md#which-apparatus-next) puts the rack first, the [other](roman-chair.md#what-to-build-next) puts it last. This section replaces both. Counts come from the 641 motion files on `c1ca322`.
 
 | Order | Apparatus | Existing clips it improves | New exercises it opens up | Existing parts enough? | Work |
