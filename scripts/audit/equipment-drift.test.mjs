@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
+import { equipment } from "./equipment.mjs";
+import { loadClip, skinReader } from "./geometry.mjs";
+import { timeline } from "./scan.mjs";
+import { convex, solid } from "./solids.mjs";
+
+const read = path => JSON.parse(readFileSync(path));
+const { motions } = read("dist/motions/manifest.json");
+
+// Pose the baked clip and the viewer's own equipment at every half frame.
+async function visit(id, check) {
+  const entry = motions.find(m => m.id === id), clip = await loadClip(entry);
+  const skin = skinReader(clip.mesh), viewer = equipment(entry, clip);
+  for (const [t] of timeline(entry)) {
+    clip.action.time = t;
+    clip.mixer.update(0);
+    clip.scene.updateMatrixWorld(true);
+    skin.read();
+    viewer.updateProps();
+    viewer.propGroup.updateMatrixWorld(true);
+    check({ t, skin, viewer, bag: viewer.accessoryBindings?.[0]?.objs[0] });
+  }
+}
+const spread = values => Math.max(...values) - Math.min(...values);
+
+test("the scapular circle ball keeps its size with both palms on it", async () => {
+  const sizes = [];
+  await visit("standing-ball-scapular-cars", ({ t, skin, bag: ball }) => {
+    const shell = solid(ball.children[0], "stability_ball");
+    sizes.push(2000 * ball.scale.x);
+    for (const side of ["L", "R"]) {
+      const palm = skin.vertices.filter(v => v.bone === "hand_" + side).map(v => v.p);
+      const gap = 1000 * shell.distance(palm);
+      assert.ok(Math.abs(gap) < 3, `palm ${side} ${gap} mm from the ball at ${t} s`);
+      // The fingers and thumb lie along the curve too.
+      const deep = 1000 * shell.distance(skin.groups["hand_" + side].points);
+      assert.ok(deep > -4, `hand ${side} ${-deep} mm inside the ball at ${t} s`);
+    }
+  });
+  assert.ok(spread(sizes) < 1, `the diameter changes by ${spread(sizes)} mm`);
+});
+
+test("the thoracic opener keeps one grip on the pole", async () => {
+  const id = "standing-stick-thoracic-opener";
+  const [x, y] = read(`motions/${id}.json`).apparatus[0].position_m;
+  const angles = [], distances = [], heights = [];
+  await visit(id, ({ t, skin, viewer }) => {
+    // Blender -Y is glTF +Z. Find the pole's place in the hand's own axes.
+    const hand = viewer.getHandBasis("R"), palm = hand.palmCenter;
+    const out = new Vector3(x - palm.x, 0, -y - palm.z);
+    distances.push(1000 * out.length());
+    heights.push(1000 * palm.y);
+    // The world angle catches a hand that slides round without turning.
+    angles.push(Math.atan2(out.x, out.z) * 180 / Math.PI);
+    const pole = viewer.apparatusGroup.children[0].children.map(convex);
+    const reach = bones => 1000 * Math.min(...pole.map(p => p.distance(skin.vertices.filter(v => bones.test(v.bone)).map(v => v.p))));
+    for (const part of [/^(hand|palm_pinky)_R$/, /^index_03_R$/, /^middle_03_R$/, /^ring_03_R$/, /^pinky_03_R$/, /^thumb_03_R$/]) {
+      const gap = reach(part);
+      assert.ok(Math.abs(gap) < 3, `${part} ${gap} mm from the pole at ${t} s`);
+    }
+  });
+  assert.ok(spread(angles) < 2, `the hand turns ${spread(angles)} degrees round the pole`);
+  assert.ok(spread(distances) < 1, `the palm moves ${spread(distances)} mm in or out`);
+  assert.ok(spread(heights) < 2, `the palm slides ${spread(heights)} mm along the pole`);
+});
+
+test("the sandbag rests on the hip crease through the whole rep", async () => {
+  await visit("single-hip-step-bridge", ({ t, skin, bag }) => {
+    // The crease runs from the pelvis to the top of the thigh, which the audit files under the shin.
+    const crease = ["sit_bones", "trunk", "shin_L"].flatMap(name => skin.groups[name].points);
+    const gap = 1000 * convex(bag.children[0]).distance(crease);
+    assert.ok(Math.abs(gap) < 4, `bag ${gap} mm from the hip at ${t} s`);
+  });
+});

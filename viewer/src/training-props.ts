@@ -282,7 +282,9 @@ export function updateTrainingProp(
     const end = knees ? point("shin_R") : right;
     if (!start || !end) return;
     obj.position.lerpVectors(start, end, 0.5);
-    let radius = start.distanceTo(end) / 2 - (knees ? 0.065 : 0.02);
+    // Cupped hands touch with the fingertips and thumb. Flat palms meet the shell 7 mm past the palm center.
+    const inset = knees ? 0.065 : tags.includes("flat-palms") ? -0.007 : 0.02;
+    let radius = start.distanceTo(end) / 2 - inset;
     if (knees) {
       // With the knees apart the shell meets the inner thighs before the knees.
       // Approximate the taper from a 65 mm knee to 83 mm at 150 mm up the femur.

@@ -2145,10 +2145,16 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
           femAxis.normalize();
           const antDir = new THREE.Vector3().crossVectors(latDir, femAxis);
           if (antDir.lengthSq() < 1e-6) continue;
-          antDir.normalize();
-          const baseAnchor = thBase.clone().lerp(sh, 0.22);
-          obj.position.copy(baseAnchor).addScaledVector(antDir, 0.145);
-          obj.quaternion.copy(makeBasisQuatXFirst(latDir, antDir));
+          // Tip a quarter of the way toward the pelvis so the bag lies across the crease as the hip folds,
+          // and 10 degrees down the outside of the thigh, which falls away from the crease.
+          antDir.normalize().lerp(pelFwd, 0.25).normalize();
+          const outward = spec.attach === "hip_L" ? 1 : -1;
+          const along = latDir.clone().addScaledVector(antDir, -0.18 * outward).normalize();
+          const up = antDir.clone().addScaledVector(latDir, 0.18 * outward).normalize();
+          // Rest the straps on the skin, 20 mm toward the midline where the crease is highest.
+          const baseAnchor = thBase.clone().lerp(sh, 0.22).addScaledVector(latDir, -0.02 * outward);
+          obj.position.copy(baseAnchor).addScaledVector(up, 0.129);
+          obj.quaternion.copy(makeBasisQuatXFirst(along, up));
         } else {
           const baseAnchor = thL.clone().add(thR).multiplyScalar(0.5);
           obj.position

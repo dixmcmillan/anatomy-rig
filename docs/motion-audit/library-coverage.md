@@ -79,6 +79,8 @@ Each batch shares one cause. **Batch 3 is fixed** by one shared [face-down setup
 | 6. Equipment | `standing-ball-scapular-cars`, `standing-stick-thoracic-opener`, `single-hip-step-bridge` | Keep the hands a fixed distance apart, lock the grip angle, seat the bag |
 | 7. Sudden starts | The first four in the table above | Use `smooth` on the key after a still pose |
 
+Batch 6: **Fixed**, see [the changes](equipment-drift.md).
+
 These notes describe batch 3 before the fix. Six clips were rendered. The other eight share the same measurement. `prone-y-raise` and its relatives rest on the chest and toes with the middle of the body up.
 
 ## The arm scan's "look once" list

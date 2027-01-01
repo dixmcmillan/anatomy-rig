@@ -6,7 +6,6 @@ import { execFile } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { Box3, Vector3 } from "../../viewer/node_modules/three/build/three.module.js";
-import { wrapGap } from "./bands.mjs";
 import { boxDistance, equipment } from "./equipment.mjs";
 import { loadClip, skinReader } from "./geometry.mjs";
 import { inventory } from "./inventory.mjs";
@@ -321,7 +320,10 @@ export async function drift(entry, source, change) {
           const side = spec.attach === "both_hands" ? "LR"[i] : spec.attach.at(-1);
           const near = convex(obj.children[1]).distance(skin.groups["hand_"+side].points);
           record("hold", "club/hand_" + side, Math.max(0, near));
-        } else if (spec.kind === "sandbag") record("hold", "sandbag/hip", wrapGap(obj, skin.groups.sit_bones.points));
+        } else if (spec.kind === "sandbag") {
+          // Measure to the faces. The bag only has vertices at its corners, which overhang the thigh.
+          record("hold", "sandbag/hip", Math.max(0, convex(obj.children[0]).distance(skin.groups.sit_bones.points)));
+        }
       }
       // Corners of each rigid mesh. Bands deform and keep their own checks.
       const row = [];
