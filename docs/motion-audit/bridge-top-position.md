@@ -114,7 +114,7 @@ The knee lift and roll keep their shape. The head and both feet now rest on the 
 | Lumbar at the top | -14 | -2 | -2 | -2 |
 | Hip flexion at the top | 45 | 0.4 | 29 | 11 |
 | Hip joint height at the top | 299 | 344 | 279 | 319 |
-| Toes lifted at the start | 10° | 17° | 7° | 14° |
+| Toes lifted at the start | 6° | 17° | 7° | 14° |
 | Neck flexion at the top (limit 50) | 26 | 48 | 37 | 46 |
 | Heel height from the platform | -22 to 3 | 0 to 2 | 0 to 1 | 0 to 1 |
 | Upper back and head gap from the floor | 0 to 54 | 1 to 2 | 1 to 2 | 1 to 2 |
