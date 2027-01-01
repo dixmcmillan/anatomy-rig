@@ -36,7 +36,9 @@
   "teaching": {
     "status": "draft",
     "setup": "Stand over your right foot with your left foot clear of the floor.",
-    "watch_for": ["Your heel stays at the same height throughout the hold."]
+    "watch_for": [
+      "Your heel stays at the same height throughout the hold."
+    ]
   },
   "keyframes": [
     {
@@ -45,7 +47,7 @@
       "cue": "Raise your right heel halfway.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_R": -4,
+        "hip_abduction_R": -7.36,
         "hip_abduction_L": 6,
         "hip_flexion_L": 20,
         "knee_flexion_L": 74,
@@ -56,7 +58,8 @@
         "elbow_flexion_R": 13,
         "knee_flexion_R": 3,
         "ankle_dorsiflexion_R": 3,
-        "foot_roll_R": 0
+        "foot_roll_R": 0,
+        "hip_flexion_R": -4.77
       },
       "active_muscles": {
         "primary": [
@@ -74,7 +77,7 @@
       "cue": "Stay over the base of the big toe and keep the heel still.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_R": -4,
+        "hip_abduction_R": -7.37,
         "hip_abduction_L": 6,
         "hip_flexion_L": 20,
         "knee_flexion_L": 74,
@@ -85,7 +88,8 @@
         "elbow_flexion_R": 13,
         "knee_flexion_R": 3,
         "ankle_dorsiflexion_R": 3,
-        "foot_roll_R": 23
+        "foot_roll_R": 23,
+        "hip_flexion_R": -7.01
       },
       "active_muscles": {
         "primary": [
@@ -103,7 +107,7 @@
       "cue": "Ease the heel down without shifting sideways.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_R": -4,
+        "hip_abduction_R": -7.37,
         "hip_abduction_L": 6,
         "hip_flexion_L": 20,
         "knee_flexion_L": 74,
@@ -114,7 +118,8 @@
         "elbow_flexion_R": 13,
         "knee_flexion_R": 3,
         "ankle_dorsiflexion_R": 3,
-        "foot_roll_R": 23
+        "foot_roll_R": 23,
+        "hip_flexion_R": -7.01
       },
       "active_muscles": {
         "primary": [
@@ -132,7 +137,7 @@
       "cue": "Raise your right heel halfway.",
       "easing": "smooth",
       "dofs": {
-        "hip_abduction_R": -4,
+        "hip_abduction_R": -7.36,
         "hip_abduction_L": 6,
         "hip_flexion_L": 20,
         "knee_flexion_L": 74,
@@ -143,7 +148,8 @@
         "elbow_flexion_R": 13,
         "knee_flexion_R": 3,
         "ankle_dorsiflexion_R": 3,
-        "foot_roll_R": 0
+        "foot_roll_R": 0,
+        "hip_flexion_R": -4.77
       },
       "active_muscles": {
         "primary": [

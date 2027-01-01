@@ -39,6 +39,8 @@ Ranked by how wrong the movement looks, then by size. Left and right are the fig
 
 Row 10 is the clearest gap in the old limits. Four clips have a pinned knee 19 to 20 mm up, just under the old 20 mm threshold.
 
+**Finding 6 is fixed**, with batches 5c and 5d below. See [Heel raises](heel-raise-balance/README.md).
+
 Smaller confirmed faults:
 
 - `single-hip-step-bridge`: the sandbag floats 23 mm off the hip at 1.15 s.

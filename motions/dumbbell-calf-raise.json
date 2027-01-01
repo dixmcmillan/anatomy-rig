@@ -41,7 +41,9 @@
   "teaching": {
     "status": "draft",
     "setup": "Stand tall with a dumbbell in each hand.",
-    "watch_for": ["Both heels rise together and the weights stay by your sides."]
+    "watch_for": [
+      "Both heels rise together and the weights stay by your sides."
+    ]
   },
   "keyframes": [
     {
@@ -79,7 +81,9 @@
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
         "foot_roll_L": 0,
-        "foot_roll_R": 0
+        "foot_roll_R": 0,
+        "hip_flexion_R": -5.51,
+        "hip_flexion_L": -5.51
       },
       "active_muscles": {
         "primary": [
@@ -129,7 +133,11 @@
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
         "foot_roll_L": 31,
-        "foot_roll_R": 31
+        "foot_roll_R": 31,
+        "toe_1_02_extension_L": -5,
+        "toe_1_02_extension_R": -5,
+        "hip_flexion_R": -7.71,
+        "hip_flexion_L": -7.71
       },
       "active_muscles": {
         "primary": [
@@ -179,7 +187,9 @@
         "ankle_dorsiflexion_L": 3,
         "ankle_dorsiflexion_R": 3,
         "foot_roll_L": 0,
-        "foot_roll_R": 0
+        "foot_roll_R": 0,
+        "hip_flexion_R": -5.51,
+        "hip_flexion_L": -5.51
       },
       "active_muscles": {
         "primary": [

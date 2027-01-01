@@ -32,7 +32,7 @@ Middle and ring fingertips stay within 0.81 of the top. Fingertip points initial
 
 **[Supported big toe](http://localhost:5173/?motion=standing-hallux-press&t=8&view=side_right).** The nearest foot vertex clears the shell by 3.02. Clipping toe triangles against the rendered bevel shows no crossing. A copy raised 0.064 mm still clears. At 0.065 mm it intersects the distal pad. The heel, inner and outer ball read +1.26, −0.19 and −0.31 throughout. The 23.45 mm support and 55° toe stay fixed through the arrow change.
 
-**Controls.** In [alternating raises](http://localhost:5173/?motion=alternating-loaded-seated-calf-raise&t=1&view=three_quarter) the handles stay within 11 horizontally of the knees without either head crossing the thighs. In the [kettlebell raise](http://localhost:5173/?motion=supported-kettlebell-calf-raise&t=1.3&view=three_quarter) the left sole stays −0.81 to +1.77 from the step while the right heel rises from 1.11 to 46.98.
+**Controls.** In [alternating raises](http://localhost:5173/?motion=alternating-loaded-seated-calf-raise&t=1&view=three_quarter) the handles stay within 11 horizontally of the knees without either head crossing the thighs. In the [kettlebell raise](http://localhost:5173/?motion=supported-kettlebell-calf-raise&t=1.3&view=three_quarter) the left sole stays −0.81 to +1.77 from the step while the right heel rises from 1.11 to 46.98. Since then the [body moved over the right forefoot](../motion-audit/heel-raise-balance/README.md) and the sole stays −1.6 to +1.9 from the step.
 
 ## Repeat the checks
 

@@ -9,7 +9,7 @@
     {
       "kind": "box",
       "id": "box",
-      "position_m": [0.16, -0.34, 0],
+      "position_m": [0.11, -0.42, 0],
       "size_m": [0.27, 0.36, 0.169]
     }
   ],
@@ -44,15 +44,19 @@
       "easing": "smooth",
       "dofs": {
         "knee_flexion_R": 7,
-        "hip_flexion_R": 3,
+        "hip_flexion_R": -0.57,
         "ankle_dorsiflexion_R": 4,
-        "hip_flexion_L": 50.65,
-        "knee_flexion_L": 62.85,
-        "ankle_dorsiflexion_L": 12.2,
+        "hip_flexion_L": 52.15,
+        "knee_flexion_L": 61.37,
+        "ankle_dorsiflexion_L": 9.83,
         "shoulder_abduction_R": 7,
         "hand_grip_R": 80,
         "shoulder_abduction_L": 32,
-        "elbow_flexion_L": 75
+        "elbow_flexion_L": 75,
+        "hip_abduction_R": -6.38,
+        "hip_abduction_L": 2.43,
+        "ankle_inversion_L": 4.2,
+        "hip_external_rotation_L": -2.97
       },
       "active_muscles": {
         "primary": ["calves_R"],
@@ -67,16 +71,21 @@
       "easing": "smooth",
       "dofs": {
         "knee_flexion_R": 7,
-        "hip_flexion_R": 3,
+        "hip_flexion_R": -3.32,
         "ankle_dorsiflexion_R": 4,
-        "hip_flexion_L": 41.8,
-        "knee_flexion_L": 47.2,
-        "ankle_dorsiflexion_L": 5.4,
+        "hip_flexion_L": 43.12,
+        "knee_flexion_L": 51.46,
+        "ankle_dorsiflexion_L": 8.92,
         "shoulder_abduction_R": 7,
         "hand_grip_R": 80,
         "shoulder_abduction_L": 32,
         "elbow_flexion_L": 75,
-        "foot_roll_R": 32
+        "foot_roll_R": 32,
+        "hip_abduction_R": -6.4,
+        "toe_1_02_extension_R": -5,
+        "hip_abduction_L": 2.69,
+        "ankle_inversion_L": 4.07,
+        "hip_external_rotation_L": -2.37
       },
       "active_muscles": {
         "primary": ["calves_R"],
@@ -91,16 +100,21 @@
       "easing": "smooth",
       "dofs": {
         "knee_flexion_R": 7,
-        "hip_flexion_R": 3,
+        "hip_flexion_R": -3.32,
         "ankle_dorsiflexion_R": 4,
-        "hip_flexion_L": 41.8,
-        "knee_flexion_L": 47.2,
-        "ankle_dorsiflexion_L": 5.4,
+        "hip_flexion_L": 43.12,
+        "knee_flexion_L": 51.46,
+        "ankle_dorsiflexion_L": 8.92,
         "shoulder_abduction_R": 7,
         "hand_grip_R": 80,
         "shoulder_abduction_L": 32,
         "elbow_flexion_L": 75,
-        "foot_roll_R": 32
+        "foot_roll_R": 32,
+        "hip_abduction_R": -6.4,
+        "toe_1_02_extension_R": -5,
+        "hip_abduction_L": 2.69,
+        "ankle_inversion_L": 4.07,
+        "hip_external_rotation_L": -2.37
       },
       "active_muscles": {
         "primary": ["calves_R"],
@@ -115,15 +129,19 @@
       "easing": "smooth",
       "dofs": {
         "knee_flexion_R": 7,
-        "hip_flexion_R": 3,
+        "hip_flexion_R": -0.57,
         "ankle_dorsiflexion_R": 4,
-        "hip_flexion_L": 50.65,
-        "knee_flexion_L": 62.85,
-        "ankle_dorsiflexion_L": 12.2,
+        "hip_flexion_L": 52.15,
+        "knee_flexion_L": 61.37,
+        "ankle_dorsiflexion_L": 9.83,
         "shoulder_abduction_R": 7,
         "hand_grip_R": 80,
         "shoulder_abduction_L": 32,
-        "elbow_flexion_L": 75
+        "elbow_flexion_L": 75,
+        "hip_abduction_R": -6.38,
+        "hip_abduction_L": 2.43,
+        "ankle_inversion_L": 4.2,
+        "hip_external_rotation_L": -2.97
       },
       "active_muscles": {
         "primary": ["calves_R"],
