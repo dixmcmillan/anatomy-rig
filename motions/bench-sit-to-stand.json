@@ -142,10 +142,66 @@
       }
     },
     {
-      "t": 2.3,
+      "t": 1.8333,
       "label": "Stand",
       "cue": "Push through both feet and stand.",
       "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 43.86,
+        "hip_flexion_L": 125.21,
+        "hip_flexion_R": 125.21,
+        "knee_flexion_L": 93.69,
+        "knee_flexion_R": 93.69,
+        "ankle_dorsiflexion_L": 12.75,
+        "ankle_dorsiflexion_R": 12.75,
+        "shoulder_flexion_L": 99.42,
+        "shoulder_flexion_R": 99.42,
+        "neck_flexion": -23.93
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 1.9167,
+      "label": "Stand",
+      "cue": "Push through both feet and stand.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 43.72,
+        "hip_flexion_L": 120.98,
+        "hip_flexion_R": 120.98,
+        "knee_flexion_L": 89.78,
+        "knee_flexion_R": 89.78,
+        "ankle_dorsiflexion_L": 13.06,
+        "ankle_dorsiflexion_R": 13.06,
+        "shoulder_flexion_L": 98.87,
+        "shoulder_flexion_R": 98.87,
+        "neck_flexion": -23.86
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Stand",
+      "cue": "Push through both feet and stand.",
+      "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -174,6 +230,146 @@
         "secondary": [
           "erector_spinae"
         ]
+      }
+    },
+    {
+      "t": 2.375,
+      "label": "Stand",
+      "cue": "Push through both feet and stand.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 41.03,
+        "hip_flexion_L": 93.07,
+        "hip_flexion_R": 93.07,
+        "knee_flexion_L": 66.23,
+        "knee_flexion_R": 66.23,
+        "ankle_dorsiflexion_L": 13.85,
+        "ankle_dorsiflexion_R": 13.85,
+        "shoulder_flexion_L": 89.17,
+        "shoulder_flexion_R": 89.17,
+        "neck_flexion": -22.49
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 2.4583,
+      "label": "Stand",
+      "cue": "Push through both feet and stand.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 39.1,
+        "hip_flexion_L": 86.48,
+        "hip_flexion_R": 86.48,
+        "knee_flexion_L": 61.37,
+        "knee_flexion_R": 61.37,
+        "ankle_dorsiflexion_L": 13.38,
+        "ankle_dorsiflexion_R": 13.38,
+        "shoulder_flexion_L": 84.8,
+        "shoulder_flexion_R": 84.8,
+        "neck_flexion": -21.46
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 2.5417,
+      "label": "Stand",
+      "cue": "Push through both feet and stand.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 36.42,
+        "hip_flexion_L": 78.95,
+        "hip_flexion_R": 78.95,
+        "knee_flexion_L": 55.96,
+        "knee_flexion_R": 55.96,
+        "ankle_dorsiflexion_L": 12.63,
+        "ankle_dorsiflexion_R": 12.63,
+        "shoulder_flexion_L": 79.37,
+        "shoulder_flexion_R": 79.37,
+        "neck_flexion": -20
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 2.625,
+      "label": "Stand",
+      "cue": "Push through both feet and stand.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 33.13,
+        "hip_flexion_L": 70.73,
+        "hip_flexion_R": 70.73,
+        "knee_flexion_L": 50.15,
+        "knee_flexion_R": 50.15,
+        "ankle_dorsiflexion_L": 11.66,
+        "ankle_dorsiflexion_R": 11.66,
+        "shoulder_flexion_L": 73.11,
+        "shoulder_flexion_R": 73.11,
+        "neck_flexion": -18.2
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["erector_spinae"]
+      }
+    },
+    {
+      "t": 3.2083,
+      "label": "Stand",
+      "cue": "Push through both feet and stand.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 5.83,
+        "hip_flexion_L": 13.96,
+        "hip_flexion_R": 13.96,
+        "knee_flexion_L": 11.33,
+        "knee_flexion_R": 11.33,
+        "ankle_dorsiflexion_L": 2.93,
+        "ankle_dorsiflexion_R": 2.93,
+        "shoulder_flexion_L": 25.68,
+        "shoulder_flexion_R": 25.68,
+        "neck_flexion": -3.21
+      },
+      "active_muscles": {
+        "primary": ["gluteus_maximus_L", "gluteus_maximus_R", "quadriceps_L", "quadriceps_R"],
+        "secondary": ["erector_spinae"]
       }
     },
     {
@@ -212,10 +408,178 @@
       }
     },
     {
-      "t": 4.7,
+      "t": 3.6667,
       "label": "Sit back",
       "cue": "Reach your hips back to the seat.",
       "easing": "ease_in",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 2.06,
+        "hip_flexion_L": 6.82,
+        "hip_flexion_R": 6.82,
+        "knee_flexion_L": 6.55,
+        "knee_flexion_R": 6.55,
+        "ankle_dorsiflexion_L": 1.68,
+        "ankle_dorsiflexion_R": 1.68,
+        "shoulder_flexion_L": 19.39,
+        "shoulder_flexion_R": 19.39,
+        "neck_flexion": -1.13
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 3.7917,
+      "label": "Sit back",
+      "cue": "Reach your hips back to the seat.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 5.83,
+        "hip_flexion_L": 13.96,
+        "hip_flexion_R": 13.96,
+        "knee_flexion_L": 11.33,
+        "knee_flexion_R": 11.33,
+        "ankle_dorsiflexion_L": 2.93,
+        "ankle_dorsiflexion_R": 2.93,
+        "shoulder_flexion_L": 25.68,
+        "shoulder_flexion_R": 25.68,
+        "neck_flexion": -3.21
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 4.375,
+      "label": "Sit back",
+      "cue": "Reach your hips back to the seat.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 33.13,
+        "hip_flexion_L": 70.73,
+        "hip_flexion_R": 70.73,
+        "knee_flexion_L": 50.15,
+        "knee_flexion_R": 50.15,
+        "ankle_dorsiflexion_L": 11.66,
+        "ankle_dorsiflexion_R": 11.66,
+        "shoulder_flexion_L": 73.11,
+        "shoulder_flexion_R": 73.11,
+        "neck_flexion": -18.2
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 4.4583,
+      "label": "Sit back",
+      "cue": "Reach your hips back to the seat.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 36.42,
+        "hip_flexion_L": 78.95,
+        "hip_flexion_R": 78.95,
+        "knee_flexion_L": 55.96,
+        "knee_flexion_R": 55.96,
+        "ankle_dorsiflexion_L": 12.63,
+        "ankle_dorsiflexion_R": 12.63,
+        "shoulder_flexion_L": 79.37,
+        "shoulder_flexion_R": 79.37,
+        "neck_flexion": -20
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 4.5417,
+      "label": "Sit back",
+      "cue": "Reach your hips back to the seat.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 39.1,
+        "hip_flexion_L": 86.48,
+        "hip_flexion_R": 86.48,
+        "knee_flexion_L": 61.37,
+        "knee_flexion_R": 61.37,
+        "ankle_dorsiflexion_L": 13.38,
+        "ankle_dorsiflexion_R": 13.38,
+        "shoulder_flexion_L": 84.8,
+        "shoulder_flexion_R": 84.8,
+        "neck_flexion": -21.46
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 4.625,
+      "label": "Sit back",
+      "cue": "Reach your hips back to the seat.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 41.03,
+        "hip_flexion_L": 93.07,
+        "hip_flexion_R": 93.07,
+        "knee_flexion_L": 66.23,
+        "knee_flexion_R": 66.23,
+        "ankle_dorsiflexion_L": 13.85,
+        "ankle_dorsiflexion_R": 13.85,
+        "shoulder_flexion_L": 89.17,
+        "shoulder_flexion_R": 89.17,
+        "neck_flexion": -22.49
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals"]
+      }
+    },
+    {
+      "t": 4.7,
+      "label": "Sit back",
+      "cue": "Reach your hips back to the seat.",
+      "easing": "linear",
       "dofs": {
         "hip_abduction_L": 6,
         "hip_abduction_R": 6,
@@ -244,6 +608,34 @@
         "secondary": [
           "abdominals"
         ]
+      }
+    },
+    {
+      "t": 5.0833,
+      "label": "Sit back",
+      "cue": "Reach your hips back to the seat.",
+      "easing": "linear",
+      "dofs": {
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "shoulder_abduction_L": 10,
+        "shoulder_abduction_R": 10,
+        "elbow_flexion_L": 8,
+        "elbow_flexion_R": 8,
+        "pelvis_anterior_tilt": 43.72,
+        "hip_flexion_L": 120.98,
+        "hip_flexion_R": 120.98,
+        "knee_flexion_L": 89.78,
+        "knee_flexion_R": 89.78,
+        "ankle_dorsiflexion_L": 13.06,
+        "ankle_dorsiflexion_R": 13.06,
+        "shoulder_flexion_L": 98.87,
+        "shoulder_flexion_R": 98.87,
+        "neck_flexion": -23.86
+      },
+      "active_muscles": {
+        "primary": ["quadriceps_L", "quadriceps_R", "gluteus_maximus_L", "gluteus_maximus_R"],
+        "secondary": ["abdominals"]
       }
     },
     {

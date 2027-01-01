@@ -78,7 +78,7 @@ Blue outlines everything touching a support. The red line drops from the estimat
 
 ### What stays unclear
 
-- **18 speed changes.** A still cannot show them. Half-speed playback would settle each one. `seated-knee-cars` and `quadruped-bench-shoulder-stretch` are worth checking first: one joint twitches for a single frame where the loop restarts. Most of the others leave or reach a key at a steep speed.
+- **18 speed changes, since settled.** 16 are fixed. `floor-get-up` is a brisk drill and stays. `modified-90-90-liftoff-rollover` is still abrupt and needs more than a timing edit. See [every curve](speed-changes.md).
 - **`thoracic-twist-crunch` and `knees-up-cross-crunch`.** Their head and arms stay up between reps, much as in P3. The text says to lower the shoulders but not the head. A coach should say whether the head should rest.
 - **`tripod-get-up`.** The seat has just left the floor. Playback would show whether the body leans onto the hand first.
 
@@ -104,7 +104,7 @@ A throwaway trial of the first two rows covered 83 clips:
 
 - **`half-kneeling-hamstring-curl` has a visible fault.** Its kneeling knee hangs 43 mm above the floor for the whole clip. No scan reports it, because the clip does not declare that knee as a contact. It is not in the counts above. It belongs with the [floating knees](floating-knees-sudden-starts.md#floating-knees). **Since fixed**: [the knee now rests on the floor](lift-before-travel/README.md#kneeling-knee).
 - **`standing-slider-adduction` is a false lead.** One foot rests on a sliding disc, which the trial did not count as support.
-- **`kneeling-ball-thoracic-cars` and `banded-single-leg-carry-hip-thrust`** need a proper look.
+- **`kneeling-ball-thoracic-cars` and `banded-single-leg-carry-hip-thrust`** need a proper look. The first is [since fixed](equipment-drift.md#the-kneeling-circle): its feet hung above the floor.
 
 **Suggested scan change, not made here.** Skip a clip only when an item can carry weight from outside, so held and looped items no longer count. For a wall, pole or bar, add the touching skin to the support outline, count sliding discs, and ignore poses with nothing on the floor. That would leave 77 clips unjudged. A wall or pole mostly pushes sideways, so a pass there is weaker evidence than a pass on the floor.
 
@@ -150,7 +150,7 @@ Sizes are in mm. **Pick first** has the same meaning as in the [second pass](#fi
 | --- | --- | --- | --- |
 | I1. Weight beside the foot, **fixed** | `banded-single-leg-carry-hip-thrust` (151 off balance) | It stands on the right foot with the pelvis still midway between the feet, for the whole clip | Shift the pelvis over the foot. Same fault as P2. [Fixed](item-balance/README.md) |
 | I2. Folded forward on nothing, **fixed** | `kneeling-downdog-roll-up` (127 off balance, hands 64 up, feet 36 up) | The trunk reaches far ahead of the knees while both hands hang in the air | Sit the hips back towards the heels, or rest the hands on the floor. Lower the feet too. [Fixed](item-balance/README.md) |
-| I3. Kneeling limb hangs | `half-kneeling-hamstring-curl` (knee 43 up, 302 off balance), `kneeling-ball-thoracic-cars` (feet 38 up, 229 off balance) | The kneeling knee never reaches the floor. In the second, only the fronts of the knees touch and the shins slope up. | Lower the knee, and lay the shins and feet down, as in the [floating knees](floating-knees-sudden-starts.md#floating-knees). The trunk can keep its shape, so no pick is needed. |
+| I3. Kneeling limb hangs | `half-kneeling-hamstring-curl` (knee 43 up, 302 off balance), `kneeling-ball-thoracic-cars` (feet 38 up, 229 off balance, [since fixed](equipment-drift.md#the-kneeling-circle)) | The kneeling knee never reaches the floor. In the second, only the fronts of the knees touch and the shins slope up. | Lower the knee, and lay the shins and feet down, as in the [floating knees](floating-knees-sudden-starts.md#floating-knees). The trunk can keep its shape, so no pick is needed. |
 
 ### Intended or harmless
 
