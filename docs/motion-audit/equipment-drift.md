@@ -1,14 +1,14 @@
 # Equipment that drifted from the body
 
-The three clips in [batch 6 of the library report](library-coverage.md#suggested-fix-batches). Each had a different cause. Labels, cues and timing are unchanged, and no keys were added.
+The three clips in [batch 6 of the library report](library-coverage.md#suggested-fix-batches). Each had a different cause. Labels, cues and timing are unchanged, and no keys were added. Three more ball clips were [fixed later](#three-more-balls).
 
 Every number is the range over **every half frame** of the baked clip, measured against the equipment the viewer draws.
 
 | Clip | Measure | Before | After |
 | --- | --- | ---: | ---: |
-| [Ball scapular circles](#the-ball-shrank) | Ball diameter (mm) | 579 to 647 | 619.7 to 619.8 |
-| | Nearest palm skin to the ball (mm) | 12.1 to 12.5 | 0 to 0.2 |
-| | Deepest hand skin in the ball (mm) | 0 | 2.6 |
+| [Ball scapular circles](#the-ball-shrank) | Ball diameter (mm) | 579 to 647 | 619.1 to 619.3 |
+| | Nearest palm skin to the ball (mm) | 12.1 to 12.5 | 0.1 |
+| | Deepest hand skin in the ball (mm) | 0 | 2.5 |
 | [Thoracic opener](#the-hand-swung-round-the-pole) | Palm's angle round the pole | 79° of travel | 0.5° of travel |
 | | Palm to the pole's center (mm) | 16.6 to 32.0 | 17.1 to 17.2 |
 | | Palm height (mm) | 5.7 of travel | 0.1 of travel |
@@ -27,22 +27,69 @@ Every number is the range over **every half frame** of the baked clip, measured 
 - Only the thumbs used to touch the ball. The hands now lie flat on it. The viewer leaves 20 mm for cupped fingers, so a new `flat-palms` tag closes that space.
 - The ball also dropped 17 mm in the first two frames of each loop, because one key left out a collarbone angle that the next key set. Every key now sets it.
 
-The pin moves the left hand only, so the ball drifts up to 6 mm sideways between keys.
+The first version pinned only the left hand, so the ball drifted up to 6 mm sideways between keys. Now [each hand is pinned to the other](#the-sideways-drift) and it stays on the midline.
 
-### Other clips with a ball
+## Three more balls
 
-None has this fault to the same degree, and none shares a one-line fix. They are unchanged.
+These clips had the same fault to a smaller degree. Each ball now keeps one size, with flat palms on it. Every number is the range over every half frame.
 
-| Clip | Held by | Diameter (mm) | Change |
+| Clip | Diameter before (mm) | After | Palm gap before (mm) | After | Deepest hand skin after (mm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `half-kneeling-ball-hip-flexor-stretch` | 577 to 587 | 586.0 to 586.1 | 15.6 to 15.8 | 0.4 to 0.5 | 0.7 |
+| `single-leg-overhead-ball-lift` | 360 to 371 | 364.9 to 365.0 | 23.1 to 23.5 | 0.6 | 0.6 |
+| `half-kneeling-ball-twist-press` | 619 to 624 | 620.8 to 621.4 | 23.8 to 27.9 | 0.7 to 0.8 | 0.6 |
+
+Only the fingertips and thumbs used to touch. The hands come in by the old gap and lie flat, so the arms change slightly. Largest changes at any key, in degrees:
+
+| Clip | Elbow | Shoulder flexion | Shoulder abduction | Shoulder rotation | Wrist flexion |
+| --- | --- | --- | --- | --- | --- |
+| Hip flexor stretch | 29 to 26 at the start, 13 to 9 in the press | +2 | under 1 | under 1 | +18 |
+| Overhead lift | under 1 | under 1 | 3 closer | under 1 | +5 |
+| Twist press, at center | 58 to 57 | +1 | 3 closer | 1 inward | -1 |
+| Twist press, pressing arm | 24 to 27 | 77 to 70 | 3 closer | 1 outward | +1 |
+| Twist press, bent arm | 65 to 56 | 52 to 65 | under 1 | 14 inward | -2 |
+
+![Hip flexor stretch before and after: the palm lies on the ball instead of only the fingertips](equipment-drift-ball-hip-flexor.jpg)
+
+![Overhead lift before and after: the same ball at the chest and overhead](equipment-drift-ball-overhead.jpg)
+
+![Twist press before and after: both palms lie on the ball and the bent elbow sits a little higher](equipment-drift-ball-twist.jpg)
+
+**The twist press needed the most change.** With the palm flat, the forearm of the bent arm would have sunk 11 mm into the ball. So the bent elbow lifts outward, and the ball sits 12 mm further forward at center and 18 mm in the turns. That forearm now rests on the ball, at most 1.7 mm in. It used to clear it by 3 mm. The wall moved 18 mm back to match. The ball still presses into the wall midway through each turn, by 9 mm at most instead of 16.
+
+### The sideways drift
+
+A pin used to move one hand to suit the other, and the ball followed it. When both hands now pin to each other in `touch` mode, each one goes half way. The gap holds and the middle of the ball stays on the authored path. A nearly straight arm also keeps its own elbow direction, so the elbow cannot flip.
+
+This is a small change in both solvers. No other clip pins both hands to each other, so nothing else moves. These three clips and the scapular circle use it. The ball in the hip flexor stretch still moves 4 mm sideways, because the body shifts onto the front foot.
+
+### The seated squeeze needs a choice
+
+`seated-ball-adduction` is **unchanged**. The knees press in and the ball shrinks evenly from 414 to 397 mm. A real ball would not shrink in every direction. The dashed ring is the ball's outline at rest.
+
+![Three ways to draw the squeeze, front view and from above](equipment-drift-ball-squeeze-options.jpg)
+
+| Option | Ball in the squeeze | Deepest skin in the ball | Needs |
+| --- | --- | ---: | --- |
+| A. One size | 414 mm | 9 mm | A viewer change |
+| **B. Narrows and bulges (suggested)** | 397 mm wide, 423 mm tall and deep | 5 mm | A viewer change |
+| C. As now | 397 mm all round | 3 mm | Nothing |
+
+B keeps the volume of the ball, which is how a soft ball behaves, and fits the cue "Let the ball expand slowly". All three keep the same pose. Holding the knees still was not drawn: nothing would move, and the text says the knees come together slightly.
+
+### Every held ball
+
+| Clip | Held by | Diameter now (mm) | Change |
 | --- | --- | ---: | ---: |
-| `half-kneeling-ball-hip-flexor-stretch` | Hands | 577 to 587 | 10.2 |
-| `single-leg-overhead-ball-lift` | Hands | 360 to 371 | 11.2 |
-| `half-kneeling-ball-twist-press` | Hands | 619 to 624 | 5.3 |
+| `standing-ball-scapular-cars` | Hands | 619 | 0.2 |
+| `half-kneeling-ball-hip-flexor-stretch` | Hands | 586 | 0.1 |
+| `single-leg-overhead-ball-lift` | Hands | 365 | 0.1 |
+| `half-kneeling-ball-twist-press` | Hands | 621 | 0.6 |
 | `kneeling-ball-thoracic-cars` | Hands | 600 | 0 |
 | `seated-ball-adduction` | Knees | 397 to 414 | 16.8 |
 | `kickstand-ball-squeeze-hinge` | Knees | 260 | 0 |
 
-`seated-ball-adduction` is a squeeze, so some change is intended. The first two would need the same hand-to-hand pin. In all four held by the hands, the fingers touch and the palms sit 16 to 27 mm off.
+**Only the seated squeeze still changes by more than 3 mm.** In `kneeling-ball-thoracic-cars` the fingers touch and the palms sit 26 mm off. In `kickstand-ball-squeeze-hinge` the ball is at the smallest size the viewer draws, and the knees sit up to 5 mm off it.
 
 `prone-ball-hip-car`, `prone-ball-shoulder-car`, `stability-ball-dead-bug`, `stability-ball-hover-squat` and `wall-ball-slider-hinge` use a ball with a fixed size.
 
@@ -74,8 +121,8 @@ No pose changed. The bag is rigid, so its outer end still overhangs where the th
 
 ## Release
 
-**The bag and the flat palms need a new viewer release as well as new assets.** New clips in an older viewer are safe: the ball keeps its size but sits about 27 mm off the palms, and the bag floats as before. The pole needs only the assets. There are no new equipment kinds or manifest fields.
+**The bag and the flat palms need a new viewer release as well as new assets.** New clips in an older viewer are safe: each ball keeps its size but sits about 27 mm off the palms, and the bag floats as before. Motion Studio in an older viewer would draw both hands together in the four pinned ball clips, because it solves the pins live. The pole needs only the assets. There are no new equipment kinds or manifest fields.
 
 ## Checks
 
-The [tests](../../scripts/audit/equipment-drift.test.mjs) check all three at every half frame, and each fails on the old clips and viewer. Only the Original figure was measured. The sheets are still frames from software rendering.
+The [tests](../../scripts/audit/equipment-drift.test.mjs) check all six clips at every half frame, and every clip fails at least one of them on its old version. Only the Original figure was measured. The sheets are still frames from software rendering.

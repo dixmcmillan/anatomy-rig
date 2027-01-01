@@ -43,6 +43,31 @@ test("the scapular circle ball keeps its size with both palms on it", async () =
   assert.ok(spread(sizes) < 1, `the diameter changes by ${spread(sizes)} mm`);
 });
 
+for (const id of ["half-kneeling-ball-hip-flexor-stretch", "single-leg-overhead-ball-lift", "half-kneeling-ball-twist-press"]) {
+  test(id + " keeps one ball size with both palms on it", async () => {
+    const sizes = [];
+    await visit(id, ({ t, skin, bag: ball }) => {
+      const shell = solid(ball.children[0], "stability_ball");
+      sizes.push(2000 * ball.scale.x);
+      for (const side of ["L", "R"]) {
+        const gap = 1000 * shell.distance(skin.vertices.filter(v => v.bone === "hand_" + side).map(v => v.p));
+        assert.ok(Math.abs(gap) < 1, `palm ${side} ${gap} mm from the ball at ${t} s`);
+        const deep = 1000 * shell.distance(skin.groups["hand_" + side].points);
+        assert.ok(deep > -1, `hand ${side} ${-deep} mm inside the ball at ${t} s`);
+      }
+    });
+    assert.ok(spread(sizes) < 1, `the diameter changes by ${spread(sizes)} mm`);
+  });
+}
+
+// One pinned hand used to follow the other, which pulled the ball off the midline between keys.
+for (const id of ["standing-ball-scapular-cars", "single-leg-overhead-ball-lift"])
+  test(id + " keeps the ball on the midline between keys", async () => {
+    const sides = [];
+    await visit(id, ({ bag: ball }) => sides.push(1000 * ball.position.x));
+    assert.ok(spread(sides) < 1, `the ball drifts ${spread(sides)} mm sideways`);
+  });
+
 test("the thoracic opener keeps one grip on the pole", async () => {
   const id = "standing-stick-thoracic-opener";
   const [x, y] = read(`motions/${id}.json`).apparatus[0].position_m;

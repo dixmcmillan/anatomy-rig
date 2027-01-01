@@ -1471,6 +1471,7 @@ def _solve_hand_self_pin(
     target_tan: Vector,
     mode: str,
     weight: float,
+    min_bend_m: float = 0.04,
 ) -> float:
     if weight <= 1e-5:
         return 0.0
@@ -1534,7 +1535,7 @@ def _solve_hand_self_pin(
     pole_fk = (fk_elbow - sh_pos) - u * (fk_elbow - sh_pos).dot(u)
     pole_fb = Vector((sx * 0.65, 0.70, -0.30)).normalized()
     pole_fb_p = pole_fb - u * pole_fb.dot(u)
-    if pole_fk.length >= 0.04:
+    if pole_fk.length >= min_bend_m:
         elbow_pole = pole_fk.normalized()
     elif pole_fb_p.length > 1e-4:
         elbow_pole = pole_fb_p.normalized()
@@ -1628,20 +1629,33 @@ def apply_self_pins(
     ):
         pl = single_pins.pop("hand_L")
         pr = single_pins.pop("hand_R")
-        c_l = arm_obj.pose.bones["hand_L"].head * 0.6 + arm_obj.pose.bones["middle_01_L"].head * 0.4
-        c_r = arm_obj.pose.bones["hand_R"].head * 0.6 + arm_obj.pose.bones["middle_01_R"].head * 0.4
-        r_l = _bone_world_delta(arm_obj.pose.bones["hand_L"])
-        r_r = _bone_world_delta(arm_obj.pose.bones["hand_R"])
-        n_l = (r_l @ Vector((-1.0, 0.0, 0.0))).normalized()
-        n_r = (r_r @ Vector((1.0, 0.0, 0.0))).normalized()
-        mid = (c_l + r_l @ pl["offset_m"] + c_r + r_r @ pr["offset_m"]) * 0.5
-        avg_n = n_l - n_r
-        palm_to_r = avg_n.normalized() if avg_n.length > 1e-4 else Vector((-1.0, 0.0, 0.0))
-        tan_l = (arm_obj.pose.bones["middle_01_L"].head - arm_obj.pose.bones["hand_L"].head).normalized()
-        tan_r = (arm_obj.pose.bones["middle_01_R"].head - arm_obj.pose.bones["hand_R"].head).normalized()
-        _solve_hand_self_pin(arm_obj, "L", mid - palm_to_r * 0.004, -palm_to_r, tan_l, pl["mode"], pl["weight"])
-        _solve_hand_self_pin(arm_obj, "R", mid + palm_to_r * 0.004, palm_to_r, tan_r, pr["mode"], pr["weight"])
-        bpy.context.view_layer.update()
+        if pl["mode"] == "touch" and pr["mode"] == "touch":
+            # Two hands on one object: each goes half way to its target, so the gap
+            # holds and the midpoint stays on the authored path. The shift is small, so a
+            # nearly straight arm keeps its own elbow direction.
+            goals = []
+            for pin, side in ((pl, "L"), (pr, "R")):
+                palm = arm_obj.pose.bones[f"hand_{side}"].head * 0.6 + arm_obj.pose.bones[f"middle_01_{side}"].head * 0.4
+                target, nrm, tan = _resolve_self_pin_landmark(arm_obj, pin["target"], pin["offset_m"])
+                goals.append((side, (palm + target) * 0.5, nrm, tan, pin["weight"]))
+            for side, goal, nrm, tan, weight in goals:
+                _solve_hand_self_pin(arm_obj, side, goal, nrm, tan, "touch", weight, min_bend_m=0.01)
+            bpy.context.view_layer.update()
+        else:
+            c_l = arm_obj.pose.bones["hand_L"].head * 0.6 + arm_obj.pose.bones["middle_01_L"].head * 0.4
+            c_r = arm_obj.pose.bones["hand_R"].head * 0.6 + arm_obj.pose.bones["middle_01_R"].head * 0.4
+            r_l = _bone_world_delta(arm_obj.pose.bones["hand_L"])
+            r_r = _bone_world_delta(arm_obj.pose.bones["hand_R"])
+            n_l = (r_l @ Vector((-1.0, 0.0, 0.0))).normalized()
+            n_r = (r_r @ Vector((1.0, 0.0, 0.0))).normalized()
+            mid = (c_l + r_l @ pl["offset_m"] + c_r + r_r @ pr["offset_m"]) * 0.5
+            avg_n = n_l - n_r
+            palm_to_r = avg_n.normalized() if avg_n.length > 1e-4 else Vector((-1.0, 0.0, 0.0))
+            tan_l = (arm_obj.pose.bones["middle_01_L"].head - arm_obj.pose.bones["hand_L"].head).normalized()
+            tan_r = (arm_obj.pose.bones["middle_01_R"].head - arm_obj.pose.bones["hand_R"].head).normalized()
+            _solve_hand_self_pin(arm_obj, "L", mid - palm_to_r * 0.004, -palm_to_r, tan_l, pl["mode"], pl["weight"])
+            _solve_hand_self_pin(arm_obj, "R", mid + palm_to_r * 0.004, palm_to_r, tan_r, pr["mode"], pr["weight"])
+            bpy.context.view_layer.update()
 
     # Non-hand-targeting effectors solve first so hand targets reflect grounded Pass 2 positions
     first_pass = [p for p in single_pins.values() if p["target"] not in ("hand_L", "hand_R")]

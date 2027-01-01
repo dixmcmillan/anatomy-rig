@@ -67,7 +67,7 @@ test("overhead balance wraps the handle and clears both dumbbell ends", async ()
   }
 });
 
-test("both hands cradle the changing ball through lift, hold and return", async () => {
+test("both hands hold the ball through lift, hold and return", async () => {
   const { skin, digits, points, frames } = await sample("single-leg-overhead-ball-lift", "right_foot");
   const hands = ["L", "R"].map(s => ({
     hand: skin.groups["hand_" + s], fingers: digits(s),
@@ -92,7 +92,7 @@ test("both hands cradle the changing ball through lift, hold and return", async 
       assert.ok(Math.abs(gap) < 0.002, at + " shell gap " + gap);
       for (const digit of fingers)
         assert.ok(Math.abs(sphere.distance(digit)) < 0.002, "finger " + at);
-      assert.ok(sphere.distance(palm) >= -0.002 && sphere.distance(wrist.points) > 0.02, "palm or wrist " + at);
+      assert.ok(sphere.distance(palm) >= -0.002 && sphere.distance(wrist.points) > 0.015, "palm or wrist " + at);
     }
     assert.ok(sphere.distance(skin.groups.head.points) > 0.05, "head at " + t);
   }

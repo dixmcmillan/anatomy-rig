@@ -154,7 +154,7 @@ Every `self_pins` target resolves directly from [rig-schema.json](../schemas/rig
    - Supports `box` / `bench` top planes (elevated horizontal `Z = height_z`) and `slant_board` planes tilted by `slope_deg`;
    - Adds `"instep"` contact mode for rear-foot elevated exercises (`bulgarian-split-squat`), placing dorsal `midfoot` / `forefoot` onto the bench top surface while allowing rear knee flexion.
 4. **Overhead Bar Hanging Root Solve:** When `hand_L/R` hold `"grip"` pins on an elevated `bar` apparatus without weight-bearing `foot_*` / `sit_bones` anchors, compute pelvis translation from the bar grip target minus the current FK shoulder-to-palm displacement vector. As elbow/shoulder flexion increases, the hands stay welded to the bar (`< 1 mm` drift) while the torso pulls upward toward the bar.
-5. **Mutual Hand Clasp Ordering:** If `hand_L` targets `hand_R` (one-way), resolve `hand_R` first (FK or world pin), then lock `hand_L` onto `hand_R`'s palm center. If both target each other mutually, solve both hands to the midpoint of their FK palm centers with opposing palm normals.
+5. **Mutual Hand Clasp Ordering:** If `hand_L` targets `hand_R` (one-way), resolve `hand_R` first (FK or world pin), then lock `hand_L` onto `hand_R`'s palm center. If both target each other mutually, solve both hands to the midpoint of their FK palm centers with opposing palm normals. If both pins use `touch`, the hands hold one object: each moves half way to its own target, so `offset_m` sets the gap and the midpoint stays on the FK path.
 
 ### Deterministic 5-Stage Evaluation Pipeline
 Both [compile_motion.py](../scripts/compile_motion.py) and [solver.ts](../viewer/src/solver.ts) execute identical passes each frame:

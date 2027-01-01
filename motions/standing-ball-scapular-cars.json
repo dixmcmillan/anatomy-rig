@@ -300,6 +300,12 @@
       "target": "hand_R",
       "mode": "touch",
       "offset_m": [0.6202, 0.0698, -0.1216]
+    },
+    {
+      "effector": "hand_R",
+      "target": "hand_L",
+      "mode": "touch",
+      "offset_m": [-0.6202, 0.0698, -0.1216]
     }
   ]
 }
