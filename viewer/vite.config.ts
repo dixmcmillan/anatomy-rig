@@ -1,5 +1,5 @@
-import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, linkSync, mkdirSync, readdirSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -430,6 +430,23 @@ function linkPublicClipsPlugin(): Plugin {
   };
 }
 
+/** What the app shows as its build: the package version and the commit it was built from. */
+function appBuild(): Record<string, string> {
+  const viewerDir = path.dirname(fileURLToPath(import.meta.url));
+  const { version } = JSON.parse(readFileSync(path.join(viewerDir, "package.json"), "utf-8")) as { version: string };
+  let commit = "dev";
+  try {
+    // No tag matches, so this prints the short commit, with "-dirty" when tracked files have changed.
+    commit = execFileSync("git", ["describe", "--always", "--dirty", "--match=no-tag"], {
+      cwd: viewerDir, encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"],
+    }).trim() || commit;
+  } catch {
+    // Built outside a git checkout, or without git.
+  }
+  return { __APP_VERSION__: JSON.stringify(version), __APP_COMMIT__: JSON.stringify(commit) };
+}
+
 export default defineConfig({
   plugins: [studioDevApiPlugin(), linkPublicClipsPlugin()],
+  define: appBuild(),
 });

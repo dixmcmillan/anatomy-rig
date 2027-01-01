@@ -106,6 +106,14 @@ body {
   background: var(--accent);
 }
 
+#app-build {
+  margin: 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--panel-border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
 /* Keep camera controls in a stable position as exercise names change. */
 @media (min-width: 961px) {
   .topbar {
