@@ -16,8 +16,8 @@ class FloorTransitionTimingTests(unittest.TestCase):
         for start, end, label in (
             (2.6, 4.2, "Sweep under"),
             (4.2, 5.2, "Rise to half kneeling"),
-            (8.1, 8.766667, "Plant the left hand"),
-            (8.766667, 9.7, "Sweep through"),
+            (8.1, 9.166667, "Plant the left hand"),
+            (9.166667, 10.7, "Sweep through"),
         ):
             self.assertIn(start, times)
             self.assertIn(end, times)

@@ -11,6 +11,7 @@ const entries = JSON.parse(readFileSync("dist/motions/manifest.json")).motions;
 // The slow forms, the sweep and the get-up keep some quicker steps elsewhere,
 // so the key that used to jolt has its own limit.
 for (const [id, limit, leads = [], leadLimit] of [
+  ["banded-v-steps", 300],
   ["bench-sit-to-stand", 350],
   ["cloud-hands", 450, [0.6], 400],
   ["dumbbell-suitcase-march", 450],
@@ -19,11 +20,11 @@ for (const [id, limit, leads = [], leadLimit] of [
   ["floor-get-up", 1200, [3.1, 3.167, 3.233], 500],
   ["hip-flexion-twist-bridge", 150],
   ["hip-hinge-reverse-lunge", 300],
+  ["kettlebell-goblet-squat", 100],
   ["kickstand-kettlebell-deadlift", 350],
   ["kickstand-hip-hinge", 150],
   ["lateral-ape-step", 550, [3], 350],
-  // The turn back to the start. The first turn keeps its own, shorter phase.
-  ["modified-90-90-liftoff-rollover", 1300, Array.from({ length: 33 }, (_, i) => 6.5 + i/10), 550],
+  ["modified-90-90-liftoff-rollover", 550],
   ["pilates-double-leg-stretch", 350],
   ["pilates-saw", 350],
   ["pilates-single-straight-leg-stretch", 350],
@@ -124,8 +125,12 @@ test("tripod-get-up leans over the hand and feet before the seat leaves the floo
 
 // The hands crossed between grips in a third to two thirds of a second, at up
 // to 2.3 m/s. They now have longer, and the head still eases in and out.
-test("seated-shin-grab-stretch moves both hands between grips without a flick", async () => {
-  const entry = entries.find(m => m.id === "seated-shin-grab-stretch");
+// The get-up rushed back to the floor at up to 3.3 m/s, against 1.8 on the way up.
+for (const [id, limit, what] of [
+  ["seated-shin-grab-stretch", 1.2, "moves both hands between grips without a flick"],
+  ["floor-get-up", 2.1, "comes down about as steadily as it goes up"],
+]) test(`${id} ${what}`, async () => {
+  const entry = entries.find(m => m.id === id);
   const clip = await loadClip(entry), skin = skinReader(clip.mesh);
   const at = frame => {
     clip.action.time = frame / entry.fps;
@@ -138,7 +143,7 @@ test("seated-shin-grab-stretch moves both hands between grips without a flick", 
   for (let frame = 0; frame < entry.duration_s * entry.fps; frame++) {
     const b = at(frame + 1);
     const speed = entry.fps * Math.max(...b.map((p, i) => p.distanceTo(a[i])));
-    assert.ok(speed < 1.2, `moves at ${speed.toFixed(2)} m/s at ${(frame / entry.fps).toFixed(2)} s`);
+    assert.ok(speed < limit, `moves at ${speed.toFixed(2)} m/s at ${(frame / entry.fps).toFixed(2)} s`);
     a = b;
   }
 });

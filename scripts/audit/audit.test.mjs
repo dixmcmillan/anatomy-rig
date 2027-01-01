@@ -29,7 +29,7 @@ test("cached skin matrices agree with Three.js at a bent mid-frame pose", async 
 
 test("#115 keeps seated support on both transfers and lets the hip rise for Sweep", async () => {
   const report = await scanMotion("floor-get-up");
-  for (const t of [1.4,2.6,9.7,10.8])
+  for (const t of [1.4,2.6,10.7,11.8])
     for (const part of ["sit_bones","hand_L","foot_R"]) assert.ok(Math.abs(height(report, part, t)) < 4);
   assert.ok(height(report, "sit_bones", 4.2) > 150);
   assert.ok(Math.abs(height(report, "shin_L", 4.2)) < 4);

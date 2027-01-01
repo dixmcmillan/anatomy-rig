@@ -74,7 +74,7 @@ The turn from side to side is two phases: the knees open, then the legs fold the
 | Fold left shin forward | 7.25 | **8.1** | 0.75 | **1.6** |
 | End of the loop | 8 | **9.7** | | |
 
-The first turn keeps its timing. Its largest change is 1,258 at 2.37 s, as the seat settles.
+The first turn kept its timing here, with a change of 1,258 at 2.37 s. It [now takes 1.6 s as well](playback-review-2/README.md#follow-up-fixes), so everything from 3.2 s on is 0.5 s later than in this table.
 
 ### tripod-get-up
 
@@ -90,7 +90,7 @@ Now the trunk leans forward first and the seat lifts at 0.8 s, with the weight 2
 
 ![Speed of the fastest point and a filmstrip before and after. The dip at 3.13 s is gone](speed-changes-floor-get-up.jpg)
 
-The planted hand and foot move less than 1 mm from where they were. Other parts run up to 28 mm earlier or later. The drill is still brisk.
+The planted hand and foot move less than 1 mm from where they were. Other parts run up to 28 mm earlier or later. The drill is still brisk. Its way down was [slowed later](playback-review-2/README.md#follow-up-fixes).
 
 ## What remains
 

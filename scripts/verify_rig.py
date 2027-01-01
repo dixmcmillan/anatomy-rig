@@ -1584,7 +1584,7 @@ def _verify_phase8_hip_brief_motions(
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
     kn_r_0 = kn_r_lift = hf_r_0 = hf_r_lift = None
     kn_l_mir = kn_l_lift = None
-    for t_s in (0.0, 1.6, 3.2, 4.8, 6.2, 8.1, 9.7):
+    for t_s in (0.0, 1.6, 3.7, 5.3, 6.7, 8.6, 10.2):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         kn_l = _bone_head_world(arm_obj, "shin_L")
@@ -1594,13 +1594,13 @@ def _verify_phase8_hip_brief_motions(
             kn_r_0, hf_r_0 = kn_r.z, hf_r.z
         elif abs(t_s - 1.6) < 1e-3:
             kn_r_lift, hf_r_lift = kn_r.z, hf_r.z
-        elif abs(t_s - 3.2) < 1e-3:
+        elif abs(t_s - 3.7) < 1e-3:
             assert kn_l.z > 0.25 and kn_r.z > 0.25, (
-                f"modified-90-90 t=3.2 rollover knees too low L={kn_l.z:.3f}m R={kn_r.z:.3f}m"
+                f"modified-90-90 t=3.7 rollover knees too low L={kn_l.z:.3f}m R={kn_r.z:.3f}m"
             )
-        elif abs(t_s - 4.8) < 1e-3:
+        elif abs(t_s - 5.3) < 1e-3:
             kn_l_mir = kn_l.z
-        elif abs(t_s - 6.2) < 1e-3:
+        elif abs(t_s - 6.7) < 1e-3:
             kn_l_lift = kn_l.z
     assert kn_r_lift - kn_r_0 >= 0.06 and hf_r_lift - hf_r_0 >= 0.08, (
         f"modified-90-90 right lift-off too small: kn={kn_r_lift - kn_r_0:.3f}m hf={hf_r_lift - hf_r_0:.3f}m"

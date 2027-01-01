@@ -664,7 +664,7 @@ Late keyframes are the times, in seconds, whose text is late. "Read twice" marks
 | [crawl-in-place](../../motions/crawl-in-place.json) | Late | 0, 0.8, 1.6, 2.4 | No | Yes | Read twice |  |
 | [seated-pick-up-to-stand](../../motions/seated-pick-up-to-stand.json) | Late | 0, 1.6, 3.3, 5.1, 6.7 | No | Yes | Read twice |  |
 | [shin-box-switch](../../motions/shin-box-switch.json) | Late | 0, 1.3, 2.4, 3.4, 4.4, 5.5 | Yes | Yes | Read twice |  |
-| [floor-get-up](../../motions/floor-get-up.json) | Partly late | 0, 1.4, 2.6, 5.2, 6.6, 8.1, 9.7 | Yes | Yes | Read twice | The last roll back at 10.8 s is right. The sweep at 4.2 s mostly fits: the leg has already folded, but the body comes onto the knee there. |
+| [floor-get-up](../../motions/floor-get-up.json) | Partly late | 0, 1.4, 2.6, 5.2, 6.6, 8.1, 9.7 | Yes | Yes | Read twice | The last roll back at 10.8 s (now 11.8, after the [slower way down](../motion-audit/playback-review-2/README.md#follow-up-fixes)) is right. The sweep at 4.2 s mostly fits: the leg has already folded, but the body comes onto the knee there. |
 | [backward-crab-walk](../../motions/backward-crab-walk.json) | Fine |  |  |  | Read |  |
 | [bear-sit-through](../../motions/bear-sit-through.json) | Fine |  |  |  | Read |  |
 | [beast-to-loaded-beast](../../motions/beast-to-loaded-beast.json) | Fine |  |  | Yes | Read |  |
@@ -1151,7 +1151,7 @@ A longer cue cannot be read in a third of a second, and the timing stays. So eac
 |  | 2 to 3 | **Shift right**: Balance.<br>**Left knee up**: Right arm forward. | **Left knee up**: Shift. Right arm forward. |
 |  | 3 to 4 | **Lower left**: Arms to sides.<br>**Center**: Steady. | **Lower left**: Arms to sides, steady. |
 |  | 4 (end) | **Shift left**: Balance. | **Right knee up**: Shift. Left arm forward. |
-| `modified-90-90-liftoff-rollover` | 4.8 to 6.2 | **Lift left leg**: Raise knee and foot together. | **Lift left leg**: Raise knee and foot. Ease down. |
+| `modified-90-90-liftoff-rollover` | 4.8 to 6.2 (now 5.3 to 6.7) | **Lift left leg**: Raise knee and foot together. | **Lift left leg**: Raise knee and foot. Ease down. |
 |  | 6.2 to 6.5 | **Lower left shin**: Gently. | **Lower left shin**: Raise knee and foot. Ease down. |
 | `seated-shin-grab-stretch` | 2.6 to 2.91 (now 3.2) | **Unwind**: Release. | **Unwind**: Release, reach toward your instep. |
 |  | 2.91 to 4 | **Fold and reach**: Reach toward your instep. | **Fold and reach**: Release, reach toward your instep. |

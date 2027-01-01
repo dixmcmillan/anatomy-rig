@@ -73,7 +73,7 @@ Hiding the weight, band or pole hides its arrow. In the ankle rocks, Band pull t
 
 ## Which points support the figure?
 
-- [Loaded bird dog](../motions/loaded-bird-dog.json) switches from Right Side to Three-quarter on entry to separate the knees. Step from **0.13 to 0.17 s** and **6.13 to 6.17 s**. The left knee diamond disappears and returns. The left palm and right knee stay marked through the reach at **2.6 s** and reset at **6.3 s**. The knee passes near the floor around **1.5 s** without settling back at its starting spot.
+- [Loaded bird dog](../motions/loaded-bird-dog.json) switches from Right Side to Three-quarter on entry to separate the knees. Step from **0.10 to 0.13 s** and **6.17 to 6.20 s**. The left knee diamond disappears and returns. The left palm and right knee stay marked through the reach at **2.6 s** and reset at **6.3 s**. The knee dips toward the floor around **1.5 s** but stays clear of it.
 - [Incline Roman chair side bend](../motions/incline-roman-chair-side-bend.json) in Front view shows the right thigh against the pad, the left shin at the roller and both feet on the footplate. Compare **0 s**, the **1.4 to 2 s** hold and **3.8 s**. Hide any of these parts in Props to remove just its diamonds.
 
 ![Bird dog at setup and reach, then the earlier chair without a footplate at 1.4 s in both themes on desktop and phone](guide-support.jpg)

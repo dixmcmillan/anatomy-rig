@@ -133,7 +133,7 @@ Depth of the resting hand, with the hand left where Original has it and then car
 
 | Movement | Build | Reason |
 | --- | --- | --- |
-| `seated-shin-grab-stretch` | All three | Fails: the left hand slides between the trunk and the thigh as the figure turns. Following the skin there carries it 28.8, 45.7 and 57.5 mm, at 97 to 229 mm/s |
+| `seated-shin-grab-stretch` | All three | Fails: the left hand slides between the trunk and the thigh as the figure turns. Following the skin there carries it 41.0, 45.8 and 49.9 mm, at 100 to 150 mm/s |
 | `side-lying-hip-capsular-car` | Softer torso | Fails: the thumb goes 5.1 mm deeper into the crease of the hip |
 | `side-lying-adduction-extension` | Softer torso | Fails: the head enters the block by 6.5 mm |
 | `side-lying-hip-ir-isometric` | All three | Fails: the lower thigh enters the yoga block by 11.8, 25.4 and 10.9 mm |
@@ -177,7 +177,7 @@ Smaller misses on offered builds:
 | Female frame | `bird-dog`, `cat-cow` | 0.5, 4.2 | Shin 7.1 and 6.7 mm above the floor |
 | Softer torso | `prone-press-up` | 1.97 | Thighs 8.7 mm above the floor |
 | Softer torso | `prone-press-up` | 5.25 | Abdomen pressed flat by 21.3 mm, the most of any offered build |
-| Female frame | `floor-get-up` | 10.76 | Left thigh pressed flat by 15.4 mm |
+| Female frame | `floor-get-up` | 11.64 | Left thigh pressed flat by 15.4 mm |
 | Softer torso | `barbell-front-squat` | 3.54 | Right shoulder blade 8.7 mm further from the bar |
 | Softer torso | `bench-sit-to-stand` | 1.31 | Left thigh 5.1 mm further from the bench |
 | Fuller figure, Female frame | `side-lying-adduction-extension` | 2.89, 1.24 | Head 4.0 and 4.4 mm into the block |

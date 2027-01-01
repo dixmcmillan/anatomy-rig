@@ -84,7 +84,7 @@
       "t": 1.65,
       "label": "Bottom hold",
       "cue": "Stay tall.",
-      "easing": "ease_in",
+      "easing": "smooth",
       "dofs": {
         "pelvis_anterior_tilt": 26,
         "neck_flexion": -14,
