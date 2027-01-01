@@ -12,7 +12,7 @@ The maintainer picked **option B with the tops of the feet down** from the [opti
 
 - **Head** on a folded towel, 30 mm thick, with the neck within 2° of neutral. The nose clears the floor by about 23 mm.
 - **Hips, thighs and the tops of the feet** on the floor. The pelvis tips 4°, the hips bend 4° and the knees 9°.
-- **Towel** drawn with the `yoga_block` prop and named `head_towel`. It is in the setup text but not in `equipment`, like the [side-lying head support](../side-lying-floor.md).
+- **Towel** authored as a `yoga_block` named `head_towel` with `"look": "towel"`, so the viewer [draws it as cloth](#the-drawn-towel). It is in the setup text but not in `equipment`, like the [side-lying head support](../side-lying-floor.md).
 
 Phases, cues and timing are the same.
 
@@ -40,6 +40,44 @@ Height of the lowest skin in mm, before to after, as the range over every half f
 The chest now tips up 2° with the pelvis. Taking 2° off shoulder flexion gives an arm exactly its old angle to the floor. Five clips keep their old arm angles to the trunk instead: the abduction hover, the triceps pulse, the chest lift, the neck extension and the nerve glide.
 
 The foot row for the nerve glide is the left foot, and the right one before it lifts.
+
+## The drawn towel
+
+Every clip with a towel first drew it as a plain 30 mm block. Three looks of the same size were compared on `prone-i-raise`.
+
+[![The block and three towel looks, from the side, from both corners and at normal distance](../../research/apparatus-next/towel-looks.jpg)](../../research/apparatus-next/towel-looks.jpg)
+
+| | A. Flat, three layers | **B. Soft, folded twice** | C. Rolled edge |
+| --- | --- | --- | --- |
+| Forehead to towel, straight down | −1.0 mm | **−2.1 mm, as the block** | −2.1 mm, as the block |
+| At normal distance | Two stacked boards | **One folded towel** | A folded towel |
+| Against | A thick fold sits under the brow and moves the contact by 1.1 mm | Nothing found | A roll looks like a neck support, and it is a second shape to explain |
+
+**Applied: B.** The thick fold faces away from the body, where the camera usually is, and the thin edges sit under the brow. The top is flat where the forehead rests and dips up to 2 mm toward the two ends.
+
+[![All 13 clips before and after](../../research/apparatus-next/towel-before-after.jpg)](../../research/apparatus-next/towel-before-after.jpg)
+
+Distance from the head to the drawn part in mm, at every key, frame and half frame. Negative is inside. The clip files are byte for byte the same as before.
+
+| Clip | Samples | Block, head resting | Towel, head resting | Largest change, any time |
+| --- | ---: | ---: | ---: | ---: |
+| `prone-abduction-hover` | 229 | −2.1 | −2.1 | 0.0 |
+| `prone-bilateral-swimmer` | 769 | −1.8 | −1.8 | 0.0 |
+| `prone-block-swimmer` | 415 | −2.1 | −2.1 | 0.0 |
+| `prone-chest-lift` | 289 | −2.1 to 0.7 | −2.1 to 0.7 | 0.4 |
+| `prone-femoral-nerve-glide` | 193 | −2.1 to −1.1 | −2.1 to −1.1 | 0.0 |
+| `prone-i-raise` | 289 | −2.1 | −2.1 | 0.0 |
+| `prone-press-up` | 253 | −2.2 to −0.1 | −2.2 to −0.1 | 0.4 |
+| `prone-shoulder-abduction-pails` | 349 | −2.1 | −2.1 | 0.0 |
+| `prone-shoulder-er-lift-off` | 241 | −1.8 | −1.8 | 0.0 |
+| `prone-t-raise` | 289 | −2.1 | −2.1 | 0.0 |
+| `prone-triceps-pulse-extension` | 253 | −2.1 | −2.1 | 0.0 |
+| `prone-w-raise` | 289 | −2.1 | −2.1 | 0.0 |
+| `prone-y-raise` | 289 | −2.1 | −2.1 | 0.0 |
+
+In the chest lift and the press-up the head leaves the towel. The 0.4 mm change is there, while the head is in the air, and comes from the softer edge. `node docs/motion-audit/face-down-setup/towel-contact.mjs` repeats the table.
+
+Packages up to 0.8.0 ignore the new field and keep drawing the block. The towel needs a newer viewer package.
 
 ## Special cases
 

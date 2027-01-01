@@ -1,0 +1,314 @@
+{
+ "prone-abduction-hover": {
+  "samples": 229,
+  "resting": 229,
+  "boxBefore": [
+   -2.12,
+   -2.12
+  ],
+  "boxAfter": [
+   -2.12,
+   -2.12
+  ],
+  "blockAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "towelAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-bilateral-swimmer": {
+  "samples": 769,
+  "resting": 769,
+  "boxBefore": [
+   -1.82,
+   -1.82
+  ],
+  "boxAfter": [
+   -1.82,
+   -1.82
+  ],
+  "blockAtRest": [
+   -1.82,
+   -1.82
+  ],
+  "towelAtRest": [
+   -1.82,
+   -1.82
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-block-swimmer": {
+  "samples": 415,
+  "resting": 415,
+  "boxBefore": [
+   -2.12,
+   -2.12
+  ],
+  "boxAfter": [
+   -2.12,
+   -2.12
+  ],
+  "blockAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "towelAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-chest-lift": {
+  "samples": 289,
+  "resting": 22,
+  "boxBefore": [
+   -2.12,
+   130.5
+  ],
+  "boxAfter": [
+   -2.12,
+   130.5
+  ],
+  "blockAtRest": [
+   -2.12,
+   0.65
+  ],
+  "towelAtRest": [
+   -2.12,
+   0.65
+  ],
+  "change": [
+   -0.36,
+   0
+  ]
+ },
+ "prone-femoral-nerve-glide": {
+  "samples": 193,
+  "resting": 193,
+  "boxBefore": [
+   -2.12,
+   -1.15
+  ],
+  "boxAfter": [
+   -2.12,
+   -1.15
+  ],
+  "blockAtRest": [
+   -2.12,
+   -1.15
+  ],
+  "towelAtRest": [
+   -2.12,
+   -1.15
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-i-raise": {
+  "samples": 289,
+  "resting": 289,
+  "boxBefore": [
+   -2.12,
+   -2.12
+  ],
+  "boxAfter": [
+   -2.12,
+   -2.12
+  ],
+  "blockAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "towelAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-press-up": {
+  "samples": 253,
+  "resting": 3,
+  "boxBefore": [
+   -2.18,
+   421.36
+  ],
+  "boxAfter": [
+   -2.18,
+   421.36
+  ],
+  "blockAtRest": [
+   -2.18,
+   -0.08
+  ],
+  "towelAtRest": [
+   -2.18,
+   -0.08
+  ],
+  "change": [
+   -0.36,
+   0
+  ]
+ },
+ "prone-shoulder-abduction-pails": {
+  "samples": 349,
+  "resting": 349,
+  "boxBefore": [
+   -2.12,
+   -2.12
+  ],
+  "boxAfter": [
+   -2.12,
+   -2.12
+  ],
+  "blockAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "towelAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-shoulder-er-lift-off": {
+  "samples": 241,
+  "resting": 241,
+  "boxBefore": [
+   -1.82,
+   -1.82
+  ],
+  "boxAfter": [
+   -1.82,
+   -1.82
+  ],
+  "blockAtRest": [
+   -1.82,
+   -1.82
+  ],
+  "towelAtRest": [
+   -1.82,
+   -1.82
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-t-raise": {
+  "samples": 289,
+  "resting": 289,
+  "boxBefore": [
+   -2.12,
+   -2.12
+  ],
+  "boxAfter": [
+   -2.12,
+   -2.12
+  ],
+  "blockAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "towelAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-triceps-pulse-extension": {
+  "samples": 253,
+  "resting": 253,
+  "boxBefore": [
+   -2.12,
+   -2.12
+  ],
+  "boxAfter": [
+   -2.12,
+   -2.12
+  ],
+  "blockAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "towelAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-w-raise": {
+  "samples": 289,
+  "resting": 289,
+  "boxBefore": [
+   -2.12,
+   -2.12
+  ],
+  "boxAfter": [
+   -2.12,
+   -2.12
+  ],
+  "blockAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "towelAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "change": [
+   0,
+   0
+  ]
+ },
+ "prone-y-raise": {
+  "samples": 289,
+  "resting": 289,
+  "boxBefore": [
+   -2.12,
+   -2.12
+  ],
+  "boxAfter": [
+   -2.12,
+   -2.12
+  ],
+  "blockAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "towelAtRest": [
+   -2.12,
+   -2.12
+  ],
+  "change": [
+   0,
+   0
+  ]
+ }
+}

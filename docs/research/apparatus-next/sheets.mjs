@@ -85,8 +85,16 @@ const sheets = {
   "heel-wedge-options": { columns: ["Equipment off", "Slant board today", "A  One wedge per foot", "B  Heel-only wedge"],
     rows: [...squatRows([-1.5, 0.35, 0.35, 0, 0.3, 0.1]), ...squatRows([-1.1, 0.95, 1.5, 0, 0.3, 0.08])] },
   "head-support-options": { columns: ["Equipment off", "Blocks today", "Towel or pillow"], rows: [
-    { name: "Face down", tiles: [{ hide: "all" }, {}, { hide: "all", mock: "head-towel" }].map(t => ({ clip: "prone-y-raise", t: 0, view: [-0.85, 0.4, 1.45, -0.03, 0.08, 0.68], ...t })) },
+    { name: "Face down", tiles: [{ hide: "all" }, { plain: true }, { hide: "all", mock: "head-towel" }].map(t => ({ clip: "prone-y-raise", t: 0, view: [-0.85, 0.4, 1.45, -0.03, 0.08, 0.68], ...t })) },
     { name: "Side", detail: "lying", tiles: [{ hide: "all" }, {}, { hide: "all", mock: "head-pillow" }].map(t => ({ clip: "side-lying-clamshell", t: 0, view: [-0.85, 0.5, 1.1, -0.5, 0.15, 0], ...t })) }] },
+  "towel-looks": { columns: ["Block before", "A  Flat, three layers", "B  Soft, folded twice", "C  Rolled edge"],
+    rows: [["Close", "side", [-0.42, 0.1, 0.8, 0, 0.045, 0.765]], ["Close", "front corner", [-0.3, 0.17, 1.13, 0, 0.035, 0.775]],
+      ["Close", "far corner", [0.3, 0.17, 1.13, 0, 0.035, 0.775]], ["Three", "quarter", [-0.85, 0.4, 1.45, -0.03, 0.08, 0.68]]]
+      .map(([name, detail, view]) => ({ name, detail, tiles: [{ plain: true }, ...["flat", "soft", "rolled"].map(look => ({ hide: "all", mock: "towel-" + look }))]
+        .map(t => ({ clip: "prone-i-raise", t: 0, view, ...t })) })) },
+  "towel-before-after": { left: 0, size: [270, 250], columns: Array.from({ length: 6 }, (_, i) => i % 2 ? "After" : "Before"),
+    rows: Array.from({ length: 5 }, (_, r) => ({ tiles: standIns["Under the forehead: a folded towel"].slice(3 * r, 3 * r + 3)
+      .flatMap(([clip]) => [true, false].map(plain => ({ clip, t: 0, plain, view: [-0.5, 0.26, 1.28, -0.01, 0.06, 0.75], note: plain ? clip : "" }))) })) },
   "hip-pad-options": { columns: ["Equipment off", "A  No hip pad (today)", "B  Separate hip pad", "C  One longer pad"],
     rows: [...chairRows([0, 0.95, 2.7, 0.05, 0.72, 0]), ...chairRows([-1.7, 1.15, 1.9, 0.05, 0.68, 0])] },
 };
@@ -94,7 +102,7 @@ const sheets = {
 const grouped = [];
 for (const [say, clips] of Object.entries(standIns)) {
   for (let i = 0; i < clips.length; i += 6) grouped.push({ heading: i ? undefined : say + " (" + clips.length + ")",
-    tiles: clips.slice(i, i + 6).map(([clip, at, view]) => ({ clip, t: at * motion(clip).duration_s, view, note: clip })) });
+    tiles: clips.slice(i, i + 6).map(([clip, at, view]) => ({ clip, t: at * motion(clip).duration_s, plain: true, view, note: clip })) });
 }
 sheets["stand-ins"] = { rows: grouped, left: 0, size: [300, 230] };
 

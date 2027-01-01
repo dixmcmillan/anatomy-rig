@@ -204,6 +204,8 @@ The head is still at the three times measured in `prone-y-raise` and `side-lying
 
 **Recommendation: draw the towel, keep the blocks.** All 13 clips already name that block `head_towel`, so the viewer can draw it as cloth with no motion change. Older viewers keep drawing the block.
 
+The towel is now built. See [the looks compared and the contact check](../motion-audit/face-down-setup/README.md#the-drawn-towel).
+
 ## 4. Roman chair hip pad
 
 One clip uses the open-front chair, `incline-roman-chair-side-bend`.

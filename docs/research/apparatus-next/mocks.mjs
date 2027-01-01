@@ -2,8 +2,10 @@
 // Each mock takes THREE and a viewer holding a posed figure, and returns a
 // group of closed convex meshes in metres, Y up and Z toward the front
 // camera. Names mark the parts that measure.mjs reports.
+import { towels } from "./towels.mjs";
+
 const colors = { pad: 0x364250, steel: 0x1c2330, frame: 0x43566b, bright: 0x9aa7b5, foam: 0x458faa,
-  grip: 0xf5b642, cloth: 0xd9cfb8, tread: 0x495d73, line: 0x20262e, wall: 0xc9d2dc };
+  grip: 0xf5b642, cloth: 0xd9cfb8, towel: 0x8ab3c4, tread: 0x495d73, line: 0x20262e, wall: 0xc9d2dc };
 const rad = Math.PI / 180;
 
 function kit(THREE) {
@@ -205,6 +207,11 @@ export const mocks = {
     }
     return k;
   },
+  ...Object.fromEntries(Object.entries(towels).map(([name, draw]) => [name, THREE => {
+    const k = kit(THREE);
+    for (const geometry of draw(THREE, 0.22, 0.11, 0.03)) k.add(geometry, "towel", "towel").position.z = 0.782;
+    return k;
+  }])),
   "head-pillow": THREE => {
     const k = kit(THREE), g = new THREE.SphereGeometry(1, 48, 32), p = g.attributes.position;
     const soft = (c, e) => Math.sign(c) * Math.abs(c) ** e;

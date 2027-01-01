@@ -19,6 +19,7 @@
       "additionalProperties": false,
       "if": { "required": ["travel"] },
       "then": { "properties": { "kind": { "const": "foam_roller" } } },
+      "dependentSchemas": { "look": { "properties": { "kind": { "const": "yoga_block" } } } },
       "properties": {
         "id": {
           "type": "string",
@@ -28,6 +29,10 @@
         "kind": {
           "type": "string",
           "enum": ["bench", "box", "wall", "bar", "slant_board", "yoga_block", "pole", "stability_ball", "balance_dome", "balance_platform", "foam_roller"]
+        },
+        "look": {
+          "description": "Draw a yoga_block as a folded towel of the same size. Contacts still use the block. Viewers that do not know a look draw the plain part.",
+          "enum": ["towel"]
         },
         "travel": {
           "description": "Absolute displacement along local -Y in metres. Start at t=0, then increase time through at most duration_s. Use equal depth and height.",
