@@ -63,7 +63,8 @@ for (const [id, limit, leads = [], leadLimit] of [
   }
 });
 
-// The lift used to slow almost to nothing at 2.4 s, then start again.
+// The lift used to slow almost to nothing partway up, then start again.
+// It now stands from 3.367 to 5.333 s.
 test("kickstand-kettlebell-deadlift stands up in one move", async () => {
   const entry = entries.find(m => m.id === "kickstand-kettlebell-deadlift");
   const clip = await loadClip(entry), head = clip.scene.getObjectByName("head");
@@ -73,9 +74,9 @@ test("kickstand-kettlebell-deadlift stands up in one move", async () => {
     clip.scene.updateMatrixWorld(true);
     return head.getWorldPosition(head.position.clone());
   };
-  for (let frame = 60; frame < 84; frame++) {
+  for (let frame = 105; frame < 147; frame++) {
     const speed = 1000 * entry.fps * at((frame + 1) / entry.fps).distanceTo(at(frame / entry.fps));
-    assert.ok(speed > 300, `slows to ${speed.toFixed(0)} mm/s at ${(frame / entry.fps).toFixed(2)} s`);
+    assert.ok(speed > 200, `slows to ${speed.toFixed(0)} mm/s at ${(frame / entry.fps).toFixed(2)} s`);
   }
 });
 

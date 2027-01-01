@@ -199,10 +199,10 @@ Each value is the largest difference from Original at the same instant, in mm, w
 | `standing-calf-raise` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.8 | 0.0 | 0.0 |  |
 | `standing-calf-raise` | Fuller waist | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -1.2 | 0.0 | 0.0 |  |
 | `standing-calf-raise` | Fuller legs | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.5 | 0.0 | 0.0 |  |
-| `kickstand-hip-hinge` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.2 | 0.0 | 11.1 |  |
-| `kickstand-hip-hinge` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 19.0 |  |
-| `kickstand-hip-hinge` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.4 | 0.0 | 16.3 |  |
-| `kickstand-hip-hinge` | Fuller waist | No | Fails | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.2 | 7.3 | 0.0 | Over the limit: hand in body |
+| `kickstand-hip-hinge` | Fuller figure | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.9 | 0.0 | 9.8 |  |
+| `kickstand-hip-hinge` | Female frame | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.9 | 0.0 | 24.0 |  |
+| `kickstand-hip-hinge` | Softer torso | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.1 | 0.0 | 16.4 |  |
+| `kickstand-hip-hinge` | Fuller waist | No | Fails | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.2 | 8.6 | 0.0 | Over the limit: hand in body |
 | `kickstand-hip-hinge` | Fuller legs | Yes | Passes | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.1 | 0.0 | 0.0 |  |
 | `side-lying-clamshell` | Fuller figure | Yes | Passes | 0.0 | 11.9 (thigh_twist_R at 0.00 s) | 0.0 | 3.9 (head at 0.00 s) | 0.0 | 1.4 | 1.6 | 8.3 |  |
 | `side-lying-clamshell` | Female frame | Yes | Passes | 0.0 | 8.9 (thigh_R at 0.00 s) | 9.2 (upper_arm_R at 0.00 s) | 0.8 | 0.0 | 1.4 | 0.0 | 23.2 |  |

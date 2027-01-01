@@ -98,8 +98,8 @@ for (const [id, turn] of [
 }
 
 for (const [id, turn] of [
-  ["kickstand-hip-hinge", 1.5],
-  ["kickstand-kettlebell-deadlift", 1.6],
+  ["kickstand-hip-hinge", 2.667],
+  ["kickstand-kettlebell-deadlift", 2.667],
   ["kickstand-dumbbell-hinge", 2.667],
 ]) {
   test(id + " keeps the rear toes down and heel raised through the hinge", async () => {

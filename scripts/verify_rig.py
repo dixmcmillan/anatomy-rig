@@ -1641,8 +1641,8 @@ def _verify_phase8_hip_brief_motions(
     # 4. Kickstand kettlebell deadlift
     m = by_id["kickstand-kettlebell-deadlift"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
-    thor_0 = thor_bot = None
-    for t_s in (0.0, 1.6, 2.4, 3.2, 4.4):
+    thor_0 = thor_bot = pel_0 = pel_bot = None
+    for t_s in (0.0, 2.667, 3.367, 4.7, 5.333):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         hf_l = _bone_head_world(arm_obj, "hindfoot_L")
@@ -1651,19 +1651,24 @@ def _verify_phase8_hip_brief_motions(
             f"kickstand-kettlebell-deadlift t={t_s}: trail heel not elevated L={hf_l.z:.3f}m R={hf_r.z:.3f}m"
         )
         thor = _bone_head_world(arm_obj, "spine_thoracic_mid")
+        pel = _bone_head_world(arm_obj, "pelvis")
         if abs(t_s - 0.0) < 1e-3:
-            thor_0 = thor.copy()
-        elif abs(t_s - 1.6) < 1e-3:
-            thor_bot = thor.copy()
-    assert thor_0.z - thor_bot.z >= 0.14 and thor_0.y - thor_bot.y >= 0.25, (
-        f"kickstand-kettlebell-deadlift hinge excursion too small: dz={thor_0.z - thor_bot.z:.3f}m dy={thor_0.y - thor_bot.y:.3f}m"
+            thor_0, pel_0 = thor.copy(), pel.copy()
+        elif abs(t_s - 2.667) < 1e-3:
+            thor_bot, pel_bot = thor.copy(), pel.copy()
+    # The hips travel back as the chest travels forward, so measure the bend from the hips.
+    back = pel_bot.y - pel_0.y
+    bend = thor_0.y - thor_bot.y + back
+    assert back >= 0.08, f"kickstand-kettlebell-deadlift hips stay over the foot: {back:.3f}m back"
+    assert thor_0.z - thor_bot.z >= 0.14 and bend >= 0.25, (
+        f"kickstand-kettlebell-deadlift hinge excursion too small: dz={thor_0.z - thor_bot.z:.3f}m bend={bend:.3f}m"
     )
 
     # 5. Kickstand hip hinge (bodyweight + hands on hips self-pins)
     m = by_id["kickstand-hip-hinge"]
     arm_obj, fig_obj = _import_glb(dist_dir / m["glb"], fps=m["fps"])
     thor_0 = thor_bot = pel_0 = pel_bot = None
-    for t_s in (0.0, 1.5, 2.2, 3.8):
+    for t_s in (0.0, 2.667, 3.367, 5.333):
         _eval_at(m["fps"], t_s)
         _check_min_z(fig_obj, m["id"], t_s)
         hf_l = _bone_head_world(arm_obj, "hindfoot_L")
@@ -1680,7 +1685,7 @@ def _verify_phase8_hip_brief_motions(
         thor = _bone_head_world(arm_obj, "spine_thoracic_mid")
         if abs(t_s - 0.0) < 1e-3:
             thor_0, pel_0 = thor.copy(), pel.copy()
-        elif abs(t_s - 1.5) < 1e-3:
+        elif abs(t_s - 2.667) < 1e-3:
             thor_bot, pel_bot = thor.copy(), pel.copy()
     # The hips travel back as the chest travels forward, so measure the bend from the hips.
     back = pel_bot.y - pel_0.y
