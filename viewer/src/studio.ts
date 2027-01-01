@@ -4876,7 +4876,7 @@ export class MotionStudio {
     const applyIsolatedTuck = (targetP: number, snap: TuckDragSnap) => {
       const kf = this.activeDraft?.keyframes[this.selectedKfIndex];
       if (!kf) return;
-      let minD = (pelvisSpec?.min_deg ?? -95) - snap.p0;
+      let minD = (pelvisSpec?.min_deg ?? -120) - snap.p0;
       let maxD = (pelvisSpec?.max_deg ?? 105) - snap.p0;
       if (!snap.useMicroLumbar) {
         const lSpec = this.schema.macro_dofs?.lumbar_flexion;
