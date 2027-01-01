@@ -43,6 +43,49 @@ test("the scapular circle ball keeps its size with both palms on it", async () =
   assert.ok(spread(sizes) < 1, `the diameter changes by ${spread(sizes)} mm`);
 });
 
+for (const id of ["half-kneeling-ball-hip-flexor-stretch", "single-leg-overhead-ball-lift", "half-kneeling-ball-twist-press"]) {
+  test(id + " keeps one ball size with both palms on it", async () => {
+    const sizes = [];
+    await visit(id, ({ t, skin, bag: ball }) => {
+      const shell = solid(ball.children[0], "stability_ball");
+      sizes.push(2000 * ball.scale.x);
+      for (const side of ["L", "R"]) {
+        const gap = 1000 * shell.distance(skin.vertices.filter(v => v.bone === "hand_" + side).map(v => v.p));
+        assert.ok(Math.abs(gap) < 1, `palm ${side} ${gap} mm from the ball at ${t} s`);
+        const deep = 1000 * shell.distance(skin.groups["hand_" + side].points);
+        assert.ok(deep > -1, `hand ${side} ${-deep} mm inside the ball at ${t} s`);
+      }
+    });
+    assert.ok(spread(sizes) < 1, `the diameter changes by ${spread(sizes)} mm`);
+  });
+}
+
+test("the squeezed ball narrows and bulges with both knees on it", async () => {
+  const widths = [], volumes = [], gaps = [];
+  await visit("seated-ball-adduction", ({ t, skin, bag: ball }) => {
+    const shell = solid(ball.children[0], "stability_ball"), { x, y, z } = ball.scale;
+    widths.push(2000 * x);
+    volumes.push(x * y * z);
+    for (const side of ["L", "R"]) {
+      const leg = skin.vertices.filter(v => /^(thigh|shin|patella)/.test(v.bone) && v.bone.endsWith(side)).map(v => v.p);
+      const gap = 1000 * shell.distance(leg);
+      gaps.push(gap);
+      assert.ok(Math.abs(gap) < 4, `knee ${side} ${gap} mm from the ball at ${t} s`);
+    }
+  });
+  assert.ok(spread(widths) > 12 && spread(widths) < 22, `the squeeze is ${spread(widths)} mm`);
+  assert.ok(Math.max(...volumes) / Math.min(...volumes) < 1.005, "a squeeze must not shrink the ball");
+  assert.ok(spread(gaps) < 1.5, `the knees move ${spread(gaps)} mm in or out of the ball`);
+});
+
+// One pinned hand used to follow the other, which pulled the ball off the midline between keys.
+for (const id of ["standing-ball-scapular-cars", "single-leg-overhead-ball-lift"])
+  test(id + " keeps the ball on the midline between keys", async () => {
+    const sides = [];
+    await visit(id, ({ bag: ball }) => sides.push(1000 * ball.position.x));
+    assert.ok(spread(sides) < 1, `the ball drifts ${spread(sides)} mm sideways`);
+  });
+
 test("the thoracic opener keeps one grip on the pole", async () => {
   const id = "standing-stick-thoracic-opener";
   const [x, y] = read(`motions/${id}.json`).apparatus[0].position_m;

@@ -9,7 +9,7 @@ import type { AnkleCutaway, AnkleStructure, AnkleView } from "./ankle.js";
 import type { KneeCutaway, KneeStructure, KneeView } from "./knee.js";
 import type { HipCutaway, HipStructure, HipView } from "./hip.js";
 import { ScapulaPose, ShoulderCutaway, type ShoulderStructure, type ShoulderView } from "./shoulder.js";
-import { ComparisonLines, MotionGuides, motionGuideFor, rightBladeTip, type MotionGuideLayers } from "./motion-guides.js";
+import { ComparisonLines, ComparisonMarker, MotionGuides, motionGuideFor, rightBladeTip, type MotionGuideLayers } from "./motion-guides.js";
 import { Sled, sledTravel } from "./sled.js";
 import { Cane } from "./cane.js";
 import { GazeOverlay } from "./gaze.js";
@@ -289,6 +289,8 @@ export class MovementViewer {
     other: MovementViewer;
     timeAt: (time: number) => number;
     lines?: [ComparisonLines, ComparisonLines];
+    markers?: ComparisonMarker[];
+    plain?: boolean;
   } | null = null;
   private cutaway: ShoulderCutaway | HipCutaway | KneeCutaway | AnkleCutaway | SpineCutaway | null = null;
   private guides: MotionGuides | null = null;
@@ -3471,6 +3473,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
       return { phase: null, primary: [], secondary: [] };
     }
     const phase = this.getCurrentPhase(t);
+    if (this.comparison?.plain) return { phase, primary: [], secondary: [] };
     const primary = this.autoMuscleHighlight
       ? (phase?.active_muscles.primary ?? this.currentMotion.muscles.primary)
       : Array.from(this.manualPrimary);
@@ -3739,6 +3742,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
   public clearComparison(): void {
     if (!this.comparison) return;
     this.setComparisonLines([]);
+    this.setComparisonMarker(null);
     this.comparison.other.dispose();
     this.comparison.other.renderer.forceContextLoss();
     this.comparison = null;
@@ -3757,6 +3761,26 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     this.scene.add(left);
     other.scene.add(right);
     this.comparison.lines = [left, right];
+  }
+
+  /** Ring the same point on both figures, given in metres in the bone's own axes. Null removes the rings. */
+  public setComparisonMarker(bone: string | null, offset: [number, number, number] = [0, 0, 0]): void {
+    if (!this.comparison) return;
+    this.comparison.markers?.forEach(marker => marker.dispose());
+    this.comparison.markers = [this, this.comparison.other].flatMap(({ scene, currentRoot }) => {
+      const target = bone && currentRoot?.getObjectByName(bone);
+      if (!target) return [];
+      const marker = new ComparisonMarker(target, offset);
+      scene.add(marker);
+      return marker;
+    });
+  }
+
+  /** Muscle highlights follow the first figure. Turn them off on both until the comparison closes. */
+  public setComparisonHighlights(visible: boolean): void {
+    if (!this.comparison) return;
+    this.comparison.plain = !visible;
+    this.emitFrameState();
   }
 
   /**
@@ -3788,6 +3812,7 @@ totalEmissiveRadiance += (uPrimaryColor * (musclePrim * 0.24) + uSecondaryColor 
     const time = timeAt(this.getCurrentPlaybackTime());
     if (time !== other.getCurrentPlaybackTime()) other.applyPoseSilent(time, false);
     this.comparison.lines?.forEach(line => line.update());
+    this.comparison.markers?.forEach(marker => marker.update());
     return other;
   }
 

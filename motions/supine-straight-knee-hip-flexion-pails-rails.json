@@ -55,10 +55,10 @@
       "cue": "Guide the straight right leg toward your chest.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
+        "pelvis_anterior_tilt": -92,
         "hip_abduction_L": 7,
         "hip_abduction_R": 2,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 0,
         "knee_flexion_L": 6,
         "ankle_dorsiflexion_L": -12,
         "hip_flexion_R": 98,
@@ -67,12 +67,12 @@
         "shoulder_abduction_R": 8,
         "elbow_flexion_R": 56,
         "shoulder_abduction_L": 23,
-        "shoulder_flexion_L": 4,
-        "elbow_flexion_L": 5,
+        "shoulder_flexion_L": -23.5,
+        "elbow_flexion_L": 24,
         "ankle_dorsiflexion_R": -6,
-        "neck_flexion": -9,
-        "lumbar_flexion": 15,
-        "thoracic_flexion": 10
+        "neck_flexion": -8.5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 1
       },
       "active_muscles": {
         "primary": [
@@ -89,10 +89,10 @@
       "cue": "Support the outer thigh. Keep your knee long.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
+        "pelvis_anterior_tilt": -92,
         "hip_abduction_L": 7,
         "hip_abduction_R": 2,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 0,
         "knee_flexion_L": 6,
         "ankle_dorsiflexion_L": -12,
         "hip_flexion_R": 112,
@@ -101,12 +101,12 @@
         "shoulder_abduction_R": 8,
         "elbow_flexion_R": 56,
         "shoulder_abduction_L": 23,
-        "shoulder_flexion_L": 4,
-        "elbow_flexion_L": 5,
+        "shoulder_flexion_L": -23.5,
+        "elbow_flexion_L": 24,
         "ankle_dorsiflexion_R": -6,
-        "neck_flexion": -9,
-        "lumbar_flexion": 15,
-        "thoracic_flexion": 10
+        "neck_flexion": -8.5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 1
       },
       "active_muscles": {
         "primary": [
@@ -123,10 +123,10 @@
       "cue": "Gently press the thigh away into your hand.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
+        "pelvis_anterior_tilt": -92,
         "hip_abduction_L": 7,
         "hip_abduction_R": 2,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 0,
         "knee_flexion_L": 6,
         "ankle_dorsiflexion_L": -12,
         "hip_flexion_R": 112,
@@ -135,12 +135,12 @@
         "shoulder_abduction_R": 8,
         "elbow_flexion_R": 56,
         "shoulder_abduction_L": 23,
-        "shoulder_flexion_L": 4,
-        "elbow_flexion_L": 5,
+        "shoulder_flexion_L": -23.5,
+        "elbow_flexion_L": 24,
         "ankle_dorsiflexion_R": -6,
-        "neck_flexion": -9,
-        "lumbar_flexion": 15,
-        "thoracic_flexion": 10
+        "neck_flexion": -8.5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 1
       },
       "active_muscles": {
         "primary": [
@@ -158,10 +158,10 @@
       "cue": "Ease off. Try drawing the thigh closer.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
+        "pelvis_anterior_tilt": -92,
         "hip_abduction_L": 7,
         "hip_abduction_R": 2,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 0,
         "knee_flexion_L": 6,
         "ankle_dorsiflexion_L": -12,
         "hip_flexion_R": 112,
@@ -170,12 +170,12 @@
         "shoulder_abduction_R": 8,
         "elbow_flexion_R": 56,
         "shoulder_abduction_L": 23,
-        "shoulder_flexion_L": 4,
-        "elbow_flexion_L": 5,
+        "shoulder_flexion_L": -23.5,
+        "elbow_flexion_L": 24,
         "ankle_dorsiflexion_R": -6,
-        "neck_flexion": -9,
-        "lumbar_flexion": 15,
-        "thoracic_flexion": 10
+        "neck_flexion": -8.5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 1
       },
       "active_muscles": {
         "primary": [
@@ -192,10 +192,10 @@
       "cue": "Support the thigh and guide it back.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
+        "pelvis_anterior_tilt": -92,
         "hip_abduction_L": 7,
         "hip_abduction_R": 2,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 0,
         "knee_flexion_L": 6,
         "ankle_dorsiflexion_L": -12,
         "hip_flexion_R": 112,
@@ -204,12 +204,12 @@
         "shoulder_abduction_R": 8,
         "elbow_flexion_R": 56,
         "shoulder_abduction_L": 23,
-        "shoulder_flexion_L": 4,
-        "elbow_flexion_L": 5,
+        "shoulder_flexion_L": -23.5,
+        "elbow_flexion_L": 24,
         "ankle_dorsiflexion_R": -6,
-        "neck_flexion": -9,
-        "lumbar_flexion": 15,
-        "thoracic_flexion": 10
+        "neck_flexion": -8.5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 1
       },
       "active_muscles": {
         "primary": [
@@ -226,10 +226,10 @@
       "cue": "Guide the straight right leg toward your chest.",
       "easing": "smooth",
       "dofs": {
-        "pelvis_anterior_tilt": -90,
+        "pelvis_anterior_tilt": -92,
         "hip_abduction_L": 7,
         "hip_abduction_R": 2,
-        "hip_flexion_L": 2,
+        "hip_flexion_L": 0,
         "knee_flexion_L": 6,
         "ankle_dorsiflexion_L": -12,
         "hip_flexion_R": 98,
@@ -238,12 +238,12 @@
         "shoulder_abduction_R": 8,
         "elbow_flexion_R": 56,
         "shoulder_abduction_L": 23,
-        "shoulder_flexion_L": 4,
-        "elbow_flexion_L": 5,
+        "shoulder_flexion_L": -23.5,
+        "elbow_flexion_L": 24,
         "ankle_dorsiflexion_R": -6,
-        "neck_flexion": -9,
-        "lumbar_flexion": 15,
-        "thoracic_flexion": 10
+        "neck_flexion": -8.5,
+        "lumbar_flexion": 0,
+        "thoracic_flexion": 1
       },
       "active_muscles": {
         "primary": [
