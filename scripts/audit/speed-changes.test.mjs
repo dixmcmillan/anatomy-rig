@@ -35,6 +35,7 @@ for (const [id, limit, leads = [], leadLimit] of [
   ["separate-heaven-and-earth", 350],
   ["standing-hamstring-sweep", 450],
   ["standing-overhead-shelf-reach", 350],
+  ["supine-lumbar-rolls", 200],
   ["supine-to-prone-segmental-roll", 350],
   ["turkish-get-up", 550],
 ]) test(`${id} changes speed without a jolt`, async () => {
@@ -74,6 +75,29 @@ test("kickstand-kettlebell-deadlift stands up in one move", async () => {
   for (let frame = 60; frame < 84; frame++) {
     const speed = 1000 * entry.fps * at((frame + 1) / entry.fps).distanceTo(at(frame / entry.fps));
     assert.ok(speed > 300, `slows to ${speed.toFixed(0)} mm/s at ${(frame / entry.fps).toFixed(2)} s`);
+  }
+});
+
+// Every key used to ease to a stop, so each rock halted at 1.1 and 3.1 s. It now
+// slows only where it turns around, at 2.1 s and where the loop restarts.
+test("supine-lumbar-rolls rocks back and forward in one move each", async () => {
+  const entry = entries.find(m => m.id === "supine-lumbar-rolls");
+  const clip = await loadClip(entry), skin = skinReader(clip.mesh);
+  const at = frame => {
+    clip.action.time = frame / entry.fps;
+    clip.mixer.update(0);
+    clip.scene.updateMatrixWorld(true);
+    skin.read();
+    return skin.vertices.map(v => v.p.clone());
+  };
+  for (const [from, to] of [[0.4, 1.7], [2.5, 3.8]]) {
+    let a = at(Math.round(from * entry.fps));
+    for (let frame = Math.round(from * entry.fps); frame < to * entry.fps; frame++) {
+      const b = at(frame + 1);
+      const speed = 1000 * entry.fps * Math.max(...b.map((p, i) => p.distanceTo(a[i])));
+      assert.ok(speed > 400, `slows to ${speed.toFixed(0)} mm/s at ${(frame / entry.fps).toFixed(2)} s`);
+      a = b;
+    }
   }
 });
 

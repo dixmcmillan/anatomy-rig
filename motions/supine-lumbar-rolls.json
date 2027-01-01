@@ -55,10 +55,227 @@
       }
     },
     {
+      "t": 0.1,
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
+      "easing": "ease_in",
+      "pelvis_offset_m": [0, 0.0011, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 129,
+        "hip_flexion_R": 129,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -20.6,
+        "lumbar_flexion": 25,
+        "thoracic_flexion": 17.1
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 0.2,
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0042, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 128.9,
+        "hip_flexion_R": 128.9,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -22.4,
+        "lumbar_flexion": 25.2,
+        "thoracic_flexion": 17.2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 0.3,
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0091, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 128.8,
+        "hip_flexion_R": 128.8,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -25.1,
+        "lumbar_flexion": 25.4,
+        "thoracic_flexion": 17.5
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 0.4,
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0155, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 128.7,
+        "hip_flexion_R": 128.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -28.6,
+        "lumbar_flexion": 25.6,
+        "thoracic_flexion": 17.9
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 0.5,
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0233, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 128.6,
+        "hip_flexion_R": 128.6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -32.9,
+        "lumbar_flexion": 25.9,
+        "thoracic_flexion": 18.4
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 0.6667,
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0385, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 128.3,
+        "hip_flexion_R": 128.3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -41.2,
+        "lumbar_flexion": 26.3,
+        "thoracic_flexion": 19.3
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 0.8333,
+      "label": "Rock back",
+      "cue": "Keep your knees close.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0555, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 128.1,
+        "hip_flexion_R": 128.1,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -50.3,
+        "lumbar_flexion": 26.7,
+        "thoracic_flexion": 20.3
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
       "t": 1.1,
       "label": "Rock back",
       "cue": "Stay round. Head clear.",
-      "easing": "smooth",
+      "easing": "linear",
       "pelvis_offset_m": [0, 0.084, 0],
       "dofs": {
         "knee_flexion_L": 127,
@@ -86,10 +303,165 @@
       }
     },
     {
+      "t": 1.3,
+      "label": "Rock back",
+      "cue": "Stay round. Head clear.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1041, 0],
+      "dofs": {
+        "knee_flexion_L": 127.1,
+        "knee_flexion_R": 127.1,
+        "hip_flexion_L": 128.5,
+        "hip_flexion_R": 128.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 18.4,
+        "pelvis_anterior_tilt": -74.9,
+        "lumbar_flexion": 25.6,
+        "thoracic_flexion": 23.2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.5,
+      "label": "Rock back",
+      "cue": "Stay round. Head clear.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1216, 0],
+      "dofs": {
+        "knee_flexion_L": 127.4,
+        "knee_flexion_R": 127.4,
+        "hip_flexion_L": 129.8,
+        "hip_flexion_R": 129.8,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 21.6,
+        "pelvis_anterior_tilt": -83.2,
+        "lumbar_flexion": 22.4,
+        "thoracic_flexion": 24.3
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.6333,
+      "label": "Rock back",
+      "cue": "Stay round. Head clear.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1314, 0],
+      "dofs": {
+        "knee_flexion_L": 127.5,
+        "knee_flexion_R": 127.5,
+        "hip_flexion_L": 130.7,
+        "hip_flexion_R": 130.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 24.1,
+        "pelvis_anterior_tilt": -87.6,
+        "lumbar_flexion": 19.9,
+        "thoracic_flexion": 24.9
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.7667,
+      "label": "Rock back",
+      "cue": "Stay round. Head clear.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1392, 0],
+      "dofs": {
+        "knee_flexion_L": 127.7,
+        "knee_flexion_R": 127.7,
+        "hip_flexion_L": 131.7,
+        "hip_flexion_R": 131.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 26.6,
+        "pelvis_anterior_tilt": -91.1,
+        "lumbar_flexion": 17.4,
+        "thoracic_flexion": 25.4
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 1.9,
+      "label": "Rock back",
+      "cue": "Stay round. Head clear.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1447, 0],
+      "dofs": {
+        "knee_flexion_L": 127.9,
+        "knee_flexion_R": 127.9,
+        "hip_flexion_L": 132.5,
+        "hip_flexion_R": 132.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 28.6,
+        "pelvis_anterior_tilt": -93.6,
+        "lumbar_flexion": 15.4,
+        "thoracic_flexion": 25.8
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
       "t": 2.1,
       "label": "Rock forward",
       "cue": "Roll forward smoothly.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "pelvis_offset_m": [0, 0.148, 0],
       "dofs": {
         "knee_flexion_L": 128,
@@ -117,10 +489,227 @@
       }
     },
     {
+      "t": 2.2,
+      "label": "Rock forward",
+      "cue": "Roll forward smoothly.",
+      "easing": "ease_in",
+      "pelvis_offset_m": [0, 0.1471, 0],
+      "dofs": {
+        "knee_flexion_L": 128,
+        "knee_flexion_R": 128,
+        "hip_flexion_L": 132.4,
+        "hip_flexion_R": 132.4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 29.6,
+        "pelvis_anterior_tilt": -94.6,
+        "lumbar_flexion": 14.4,
+        "thoracic_flexion": 25.9
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.3,
+      "label": "Rock forward",
+      "cue": "Roll forward smoothly.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1445, 0],
+      "dofs": {
+        "knee_flexion_L": 127.9,
+        "knee_flexion_R": 127.9,
+        "hip_flexion_L": 130.8,
+        "hip_flexion_R": 130.8,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 28.6,
+        "pelvis_anterior_tilt": -93.5,
+        "lumbar_flexion": 15.4,
+        "thoracic_flexion": 25.8
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Rock forward",
+      "cue": "Roll forward smoothly.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1409, 0],
+      "dofs": {
+        "knee_flexion_L": 127.8,
+        "knee_flexion_R": 127.8,
+        "hip_flexion_L": 128.5,
+        "hip_flexion_R": 128.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 27.2,
+        "pelvis_anterior_tilt": -91.7,
+        "lumbar_flexion": 16.8,
+        "thoracic_flexion": 25.5
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.5,
+      "label": "Rock forward",
+      "cue": "Roll forward smoothly.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.136, 0],
+      "dofs": {
+        "knee_flexion_L": 127.6,
+        "knee_flexion_R": 127.6,
+        "hip_flexion_L": 125.6,
+        "hip_flexion_R": 125.6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 25.4,
+        "pelvis_anterior_tilt": -89.3,
+        "lumbar_flexion": 18.6,
+        "thoracic_flexion": 25.2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Rock forward",
+      "cue": "Roll forward smoothly.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1297, 0],
+      "dofs": {
+        "knee_flexion_L": 127.5,
+        "knee_flexion_R": 127.5,
+        "hip_flexion_L": 122.5,
+        "hip_flexion_R": 122.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 23.5,
+        "pelvis_anterior_tilt": -86.3,
+        "lumbar_flexion": 20.5,
+        "thoracic_flexion": 24.8
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.7667,
+      "label": "Rock forward",
+      "cue": "Roll forward smoothly.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1162, 0],
+      "dofs": {
+        "knee_flexion_L": 127.3,
+        "knee_flexion_R": 127.3,
+        "hip_flexion_L": 117.4,
+        "hip_flexion_R": 117.4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 20.4,
+        "pelvis_anterior_tilt": -80.2,
+        "lumbar_flexion": 23.6,
+        "thoracic_flexion": 23.9
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 2.9333,
+      "label": "Rock forward",
+      "cue": "Roll forward smoothly.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.1002, 0],
+      "dofs": {
+        "knee_flexion_L": 127.1,
+        "knee_flexion_R": 127.1,
+        "hip_flexion_L": 113.6,
+        "hip_flexion_R": 113.6,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 18,
+        "pelvis_anterior_tilt": -73,
+        "lumbar_flexion": 26,
+        "thoracic_flexion": 23
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
       "t": 3.1,
       "label": "Rock forward",
       "cue": "Bring both heels down.",
-      "easing": "smooth",
+      "easing": "linear",
       "pelvis_offset_m": [0, 0.083, 0],
       "dofs": {
         "knee_flexion_L": 127,
@@ -148,10 +737,196 @@
       }
     },
     {
+      "t": 3.3,
+      "label": "Rock forward",
+      "cue": "Bring both heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0629, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 113.3,
+        "hip_flexion_R": 113.3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -54.7,
+        "lumbar_flexion": 26.9,
+        "thoracic_flexion": 20.8
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.5,
+      "label": "Rock forward",
+      "cue": "Bring both heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0436, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 116.4,
+        "hip_flexion_R": 116.4,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -44.4,
+        "lumbar_flexion": 26.5,
+        "thoracic_flexion": 19.6
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.7,
+      "label": "Rock forward",
+      "cue": "Bring both heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0264, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 120.5,
+        "hip_flexion_R": 120.5,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -35,
+        "lumbar_flexion": 26,
+        "thoracic_flexion": 18.6
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.8333,
+      "label": "Rock forward",
+      "cue": "Bring both heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0168, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 123.3,
+        "hip_flexion_R": 123.3,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -29.6,
+        "lumbar_flexion": 25.7,
+        "thoracic_flexion": 18
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 3.9667,
+      "label": "Rock forward",
+      "cue": "Bring both heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0086, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 125.8,
+        "hip_flexion_R": 125.8,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -25.1,
+        "lumbar_flexion": 25.4,
+        "thoracic_flexion": 17.5
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
+      "t": 4.1,
+      "label": "Rock forward",
+      "cue": "Bring both heels down.",
+      "easing": "linear",
+      "pelvis_offset_m": [0, 0.0028, 0],
+      "dofs": {
+        "knee_flexion_L": 127,
+        "knee_flexion_R": 127,
+        "hip_flexion_L": 127.7,
+        "hip_flexion_R": 127.7,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "ankle_dorsiflexion_L": -7,
+        "ankle_dorsiflexion_R": -7,
+        "shoulder_flexion_L": 49,
+        "shoulder_flexion_R": 49,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "shoulder_abduction_L": 6,
+        "shoulder_abduction_R": 6,
+        "neck_flexion": 17,
+        "pelvis_anterior_tilt": -21.9,
+        "lumbar_flexion": 25.1,
+        "thoracic_flexion": 17.2
+      },
+      "active_muscles": {
+        "primary": ["abdominals"],
+        "secondary": ["obliques_L", "obliques_R"]
+      }
+    },
+    {
       "t": 4.3,
       "label": "Rock back",
       "cue": "Keep your knees close.",
-      "easing": "smooth",
+      "easing": "ease_out",
       "dofs": {
         "knee_flexion_L": 127,
         "knee_flexion_R": 127,
