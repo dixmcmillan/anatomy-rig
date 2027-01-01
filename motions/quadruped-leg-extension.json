@@ -86,6 +86,44 @@
       }
     },
     {
+      "t": 0.4,
+      "label": "Reach",
+      "cue": "Reach back with your left leg.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 103,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 2.2,
+        "hip_abduction_R": 8.7,
+        "knee_flexion_L": 114,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "pelvis_rotation_left": 5.7,
+        "lumbar_rotation_left": -5.7
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
       "t": 2,
       "label": "Hold",
       "cue": "Keep breathing.",
@@ -144,6 +182,44 @@
         "shoulder_abduction_R": 5,
         "elbow_flexion_L": 4,
         "elbow_flexion_R": 4
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals",
+          "obliques_L",
+          "obliques_R"
+        ],
+        "secondary": [
+          "serratus_L",
+          "gluteus_maximus_L"
+        ]
+      }
+    },
+    {
+      "t": 4.6,
+      "label": "Return",
+      "cue": "Fold the knee back under the hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": 90,
+        "thoracic_flexion": 2,
+        "neck_flexion": -8,
+        "hip_flexion_L": 103,
+        "hip_flexion_R": 94,
+        "hip_abduction_L": 2.2,
+        "hip_abduction_R": 8.7,
+        "knee_flexion_L": 114,
+        "knee_flexion_R": 92,
+        "ankle_dorsiflexion_L": -47,
+        "ankle_dorsiflexion_R": -47,
+        "shoulder_flexion_L": 93,
+        "shoulder_flexion_R": 93,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "elbow_flexion_L": 4,
+        "elbow_flexion_R": 4,
+        "pelvis_rotation_left": 5.7,
+        "lumbar_rotation_left": -5.7
       },
       "active_muscles": {
         "primary": [

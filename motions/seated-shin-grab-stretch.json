@@ -486,6 +486,62 @@
       }
     },
     {
+      "t": 5.35,
+      "label": "Sit tall",
+      "cue": "Release your right hand.",
+      "easing": "smooth",
+      "self_pins": [
+        {
+          "effector": "hand_R",
+          "target": "shin_L",
+          "mode": "grab",
+          "offset_m": [-0.043, 0, 0],
+          "weight": 1
+        },
+        {
+          "effector": "hand_L",
+          "target": "hip_L",
+          "mode": "palm",
+          "offset_m": [0.04, -0.12, 0.25],
+          "weight": 1
+        }
+      ],
+      "dofs": {
+        "pelvis_anterior_tilt": 26,
+        "lumbar_flexion": 8,
+        "thoracic_flexion": 10,
+        "thoracic_rotation_left": 12,
+        "hip_flexion_L": 112,
+        "hip_abduction_L": 10,
+        "hip_external_rotation_L": 76,
+        "knee_flexion_L": 102,
+        "ankle_dorsiflexion_L": -35,
+        "ankle_inversion_L": -15,
+        "hip_flexion_R": 14,
+        "hip_abduction_R": 75,
+        "hip_external_rotation_R": 16,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_R": -45,
+        "ankle_inversion_R": -25,
+        "clavicle_protraction_R": 22,
+        "scapula_protraction_R": 22,
+        "shoulder_flexion_L": 16.9,
+        "shoulder_abduction_L": 35,
+        "elbow_flexion_L": 109,
+        "shoulder_flexion_R": 42,
+        "shoulder_abduction_R": -8,
+        "elbow_flexion_R": 32,
+        "hand_grip_L": 20,
+        "hand_fist_R": 65,
+        "forearm_pronation_R": -23,
+        "shoulder_external_rotation_L": -7.3
+      },
+      "active_muscles": {
+        "primary": ["abdominals", "erector_spinae"],
+        "secondary": ["gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
       "t": 6.4,
       "label": "Reach across",
       "cue": "Find your left shin.",
