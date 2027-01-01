@@ -1,0 +1,244 @@
+{
+  "id": "single-leg-heel-dig-bridge",
+  "name": "Single-Leg Hamstring Bridge",
+  "description": "Rest the left heel on the bench and float the right heel above it. Pull down through the left heel to roll the pelvis off the mat.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "floor",
+  "apparatus": [
+    {
+      "kind": "bench",
+      "id": "bench",
+      "position_m": [0, -0.595, 0],
+      "size_m": [0.78, 0.46, 0.417]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "yoga_block",
+      "attach": "between_knees"
+    }
+  ],
+  "category": "strength",
+  "equipment": ["bench", "yoga_block", "floor"],
+  "focus": ["posterior_chain", "hip"],
+  "difficulty": "foundational",
+  "tags": ["single-leg-heel-dig-bridge"],
+  "recommended_views": ["three_quarter", "side_right", "front"],
+  "muscles": {
+    "primary": ["hamstrings_L"],
+    "secondary": ["gluteus_maximus_L", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+  },
+  "duration_s": 3.8,
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back with a block between your knees. Rest your left heel on the bench and lift your right heel clear.",
+    "watch_for": ["The block stays steady and only your left heel presses on the bench."]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Press your left heel down.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -8.6,
+        "lumbar_flexion": -2.5,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -20.8,
+        "shoulder_flexion_R": -20.8,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 0.5,
+        "hip_abduction_R": 0.5,
+        "knee_flexion_L": 97.99,
+        "ankle_dorsiflexion_L": 8.98,
+        "hip_external_rotation_L": 0,
+        "knee_flexion_R": 82.09,
+        "ankle_dorsiflexion_R": 4
+      },
+      "pelvis_offset_m": [0, -0.0001, 0],
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 0.7,
+      "label": "Lift",
+      "cue": "Press your left heel down.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -104,
+        "neck_flexion": -8.9,
+        "lumbar_flexion": 10.66,
+        "thoracic_flexion": 2,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -20.8,
+        "shoulder_flexion_R": -20.8,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_flexion_L": 74.54,
+        "hip_flexion_R": 74.54,
+        "hip_abduction_L": 0.5,
+        "hip_abduction_R": 0.5,
+        "knee_flexion_L": 100.84,
+        "ankle_dorsiflexion_L": 12.92,
+        "hip_external_rotation_L": -0.09,
+        "knee_flexion_R": 84.94,
+        "ankle_dorsiflexion_R": 4
+      },
+      "pelvis_offset_m": [0, 0.005, 0],
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 1.4,
+      "label": "Hold",
+      "cue": "Hips level.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -118,
+        "neck_flexion": -8.89,
+        "lumbar_flexion": 23.66,
+        "thoracic_flexion": 3,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -20.8,
+        "shoulder_flexion_R": -20.8,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_flexion_L": 58.14,
+        "hip_flexion_R": 58.14,
+        "hip_abduction_L": 0.5,
+        "hip_abduction_R": 0.5,
+        "knee_flexion_L": 102.56,
+        "ankle_dorsiflexion_L": 16.73,
+        "hip_external_rotation_L": -0.18,
+        "knee_flexion_R": 86.66,
+        "ankle_dorsiflexion_R": 4
+      },
+      "pelvis_offset_m": [0, 0.0139, 0],
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower",
+      "cue": "Lower without letting the block shift.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -118,
+        "neck_flexion": -8.89,
+        "lumbar_flexion": 23.66,
+        "thoracic_flexion": 3,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -20.8,
+        "shoulder_flexion_R": -20.8,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_flexion_L": 58.14,
+        "hip_flexion_R": 58.14,
+        "hip_abduction_L": 0.5,
+        "hip_abduction_R": 0.5,
+        "knee_flexion_L": 102.56,
+        "ankle_dorsiflexion_L": 16.73,
+        "hip_external_rotation_L": -0.18,
+        "knee_flexion_R": 86.66,
+        "ankle_dorsiflexion_R": 4
+      },
+      "pelvis_offset_m": [0, 0.0139, 0],
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 2.9,
+      "label": "Lower",
+      "cue": "Lower without letting the block shift.",
+      "easing": "ease_in",
+      "dofs": {
+        "pelvis_anterior_tilt": -104,
+        "neck_flexion": -8.9,
+        "lumbar_flexion": 10.66,
+        "thoracic_flexion": 2,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -20.8,
+        "shoulder_flexion_R": -20.8,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_flexion_L": 74.54,
+        "hip_flexion_R": 74.54,
+        "hip_abduction_L": 0.5,
+        "hip_abduction_R": 0.5,
+        "knee_flexion_L": 100.84,
+        "ankle_dorsiflexion_L": 12.92,
+        "hip_external_rotation_L": -0.09,
+        "knee_flexion_R": 84.94,
+        "ankle_dorsiflexion_R": 4
+      },
+      "pelvis_offset_m": [0, 0.005, 0],
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    },
+    {
+      "t": 3.8,
+      "label": "Lift",
+      "cue": "Press your left heel down.",
+      "easing": "ease_out",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "neck_flexion": -8.6,
+        "lumbar_flexion": -2.5,
+        "thoracic_flexion": 1,
+        "shoulder_abduction_L": 22,
+        "shoulder_abduction_R": 22,
+        "shoulder_flexion_L": -20.8,
+        "shoulder_flexion_R": -20.8,
+        "elbow_flexion_L": 10.2,
+        "elbow_flexion_R": 10.2,
+        "forearm_pronation_L": 68,
+        "forearm_pronation_R": 68,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 0.5,
+        "hip_abduction_R": 0.5,
+        "knee_flexion_L": 97.99,
+        "ankle_dorsiflexion_L": 8.98,
+        "hip_external_rotation_L": 0,
+        "knee_flexion_R": 82.09,
+        "ankle_dorsiflexion_R": 4
+      },
+      "pelvis_offset_m": [0, -0.0001, 0],
+      "active_muscles": {
+        "primary": ["hamstrings_L"],
+        "secondary": ["gluteus_maximus_L", "abdominals", "gluteus_medius_L", "gluteus_medius_R"]
+      }
+    }
+  ]
+}

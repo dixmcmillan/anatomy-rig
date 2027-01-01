@@ -54,7 +54,7 @@ for (const id of [
         else assert.ok(foot.every(y => Math.abs(y - 417) < 2), side + " foot stays on the bench");
       }
       const seat = heights("sit_bones");
-      assert.ok(Math.max(...seat) - seat[0] > (single ? 55 : 85), "pelvis rolls up");
+      assert.ok(Math.max(...seat) - seat[0] > (single ? 55 : 60), "pelvis rolls up");
     }
   });
 }

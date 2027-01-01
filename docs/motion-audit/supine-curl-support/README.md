@@ -16,7 +16,7 @@ The clips use `"ground_contact": "floor"` with no pins, which puts the single lo
 
 Phases, cues, timing, muscles and teaching text have not changed.
 
-[`supine-curl.test.mjs`](../../../scripts/audit/supine-curl.test.mjs) checks these supports. Every test in it fails on the old clips.
+[`supine-curl.test.mjs`](../../../scripts/audit/supine-curl.test.mjs) checks these supports. Every test for these clips fails on the old clips.
 
 Lengths below are mm above the floor, lowest to highest over every half frame. "Off balance" is how far the centre of mass is outside everything that touches.
 

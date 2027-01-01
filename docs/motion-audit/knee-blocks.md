@@ -16,7 +16,7 @@ The columns below give the largest signed gap on each side in millimetres, left 
 | [Seated calf raise](../../motions/seated-block-calf-raise.json) | 35.94 / 36.09 | −0.91 / −0.84 | 1.04 | The heels rise 45 mm and the knees rise 51 mm. A 2.5 mm seat adjustment keeps the seat within 1.67 mm of the bench. |
 | [Mini wipers](../../motions/mini-wipers.json) | 35.24 / 35.23 | −0.41 / −0.41 | 1.07 | A mirrored 2.3° shift at the hips keeps both sides in contact at 1.2 and 3.5 s. The pelvis still turns 15° each way. |
 | [Single-leg bridge](../../motions/single-leg-heel-dig-bridge.json) | 34.35 / 32.16 | −1.03 / −0.94 | 1.06 | The knees stay level. The pelvis rises 58 mm and the free heel clears the pad by at least 118 mm. |
-| [Supine hamstring activation](../../motions/supine-hamstring-activation.json) | 33.62 / 33.63 | −1.03 / −1.03 | 1.08 | Both heels stay on the bench through 87 mm of pelvic lift. |
+| [Supine hamstring activation](../../motions/supine-hamstring-activation.json) | 33.62 / 33.63 | −1.03 / −1.03 | 1.08 | Both heels stay on the bench through 87 mm of pelvic lift, now 59 mm since the [low back repair](low-back-curl/README.md). |
 | [Cross crunch](../../motions/knees-up-cross-crunch.json) | 33.62 / 33.62 | −1.01 / −1.00 | 1.01 | The bent legs stay raised through both weighted reaches. |
 | [Heel dig](../../motions/heel-dig-with-block.json) | 1.04 / 1.05 | 1.04 / 1.05 | 0 | Both heels stay on the pad. |
 
