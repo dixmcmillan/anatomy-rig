@@ -23,7 +23,7 @@ thoracic-twist-crunch,balance,body,2.3,136.4,1,unclear: the head and arms stay u
 knees-up-cross-crunch,balance,"body, load ignored",2.3,131.9,1,unclear: the head and arms stay up between reps; needs a coach to say whether they should rest
 knee-tibial-rotation,balance,body,3.8,131.5,1,"confirmed, since fixed"
 tripod-get-up,balance,body,0.3333,131.3,1,unclear: the seat has just left the floor; half-speed playback would show whether it lifts without a lean to the hand
-suitcase-step-and-balance,balance,"body, load ignored",0.5833,119.2,1,"seen, unclear"
+suitcase-step-and-balance,balance,"body, load ignored",0.5833,119.2,1,"seen, unclear, since fixed"
 bent-knee-soleus-raise,balance,body,2,109.8,1,"confirmed, since fixed"
 footwork-toe-articulation,balance,body,4.2,102.5,1,"confirmed, since fixed"
 hollow-ankle-taps,balance,body,0.0333,99.9,3,"confirmed, batch P1: only the seat and legs carry the curl"
@@ -70,7 +70,7 @@ turkish-get-up,pop,toe_1_02_L,12.0833,14.2,12,unclear: a sharp change of speed t
 alternating-wall-march,pop,hindfoot_L,1.8333,13.3,1,"intended or harmless: a fast step, landing or release"
 seated-knee-cars,pop,toe_1_02_R,0,12.9,1,unclear: a one-frame twitch where the loop restarts; half-speed playback across the seam would settle it
 standing-overhead-shelf-reach,pop,middle_03_R,6,12.6,1,unclear: a sharp change of speed that a still cannot show; half-speed playback would settle it
-suitcase-step-and-balance,pop,toe_1_02_R,0,12,1,"seen, unclear"
+suitcase-step-and-balance,pop,toe_1_02_R,0,12,1,"seen, unclear, since fixed"
 kickstand-kettlebell-deadlift,pop,head,1.6,11.7,1,fixed since the first pass
 dumbbell-front-rack-carry,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
 farmers-walk,pop,shin_L,0.6,11.2,1,"intended or harmless: a fast step, landing or release"
@@ -181,7 +181,7 @@ childs-pose-to-cobra,skate,free hand_R/floor,8.2083,319.4,3,intended or harmless
 battement-tendu,skate,free foot_R/floor,2,314.7,1,intended or harmless: the slide is the movement
 modified-90-90-liftoff-rollover,skate,free foot_L/floor,4.9833,246.6,12,intended or harmless: the feet pivot and sweep in the switch
 shin-box-switch,skate,free foot_L/floor,5.7,241.3,14,intended or harmless: the feet pivot and sweep in the switch
-suitcase-step-and-balance,skate,free foot_R/floor,4.55,184.1,2,"seen, unclear"
+suitcase-step-and-balance,skate,free foot_R/floor,4.55,184.1,2,"seen, unclear, since fixed"
 quadruped-knee-to-elbow,skate,free shin_L/floor,3.9583,180.2,2,"confirmed, batch P4: the knee drags along the floor"
 bird-dog,skate,free shin_L/floor,0.6458,166.9,2,"confirmed, batch P4: the knee drags along the floor"
 quadruped-leg-extension,skate,free shin_L/floor,0.6458,166.9,2,"confirmed, batch P4: the knee drags along the floor"
