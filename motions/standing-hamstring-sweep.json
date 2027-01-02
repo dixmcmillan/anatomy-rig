@@ -3,7 +3,7 @@
   "name": "Standing Hamstring Sweep",
   "description": "Keep the right heel ahead and the toes raised. Hinge over the extended leg, sweep the arms down and forward, then stand. Repeat with the left heel ahead.",
   "fps": 24,
-  "duration_s": 3.75,
+  "duration_s": 4.1667,
   "loop": true,
   "ground_contact": "none",
   "category": "mobility",
@@ -58,7 +58,7 @@
       }
     },
     {
-      "t": 0.3333,
+      "t": 0.75,
       "label": "Hinge",
       "cue": "Hips back.",
       "easing": "linear",
@@ -90,7 +90,7 @@
       }
     },
     {
-      "t": 0.625,
+      "t": 1.0417,
       "label": "Hinge",
       "cue": "Hips back.",
       "easing": "ease_in",
@@ -124,7 +124,7 @@
       }
     },
     {
-      "t": 0.8333,
+      "t": 1.25,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -160,7 +160,7 @@
       }
     },
     {
-      "t": 0.875,
+      "t": 1.2917,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -196,7 +196,7 @@
       }
     },
     {
-      "t": 0.9167,
+      "t": 1.3333,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -232,7 +232,7 @@
       }
     },
     {
-      "t": 0.9583,
+      "t": 1.375,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -268,7 +268,7 @@
       }
     },
     {
-      "t": 1.0417,
+      "t": 1.4583,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -304,7 +304,7 @@
       }
     },
     {
-      "t": 1.1667,
+      "t": 1.5833,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -340,7 +340,7 @@
       }
     },
     {
-      "t": 1.2083,
+      "t": 1.625,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -376,7 +376,7 @@
       }
     },
     {
-      "t": 1.25,
+      "t": 1.6667,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -410,7 +410,7 @@
       }
     },
     {
-      "t": 1.3333,
+      "t": 1.75,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -446,7 +446,7 @@
       }
     },
     {
-      "t": 1.4167,
+      "t": 1.8333,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -482,7 +482,7 @@
       }
     },
     {
-      "t": 1.4583,
+      "t": 1.875,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -518,7 +518,7 @@
       }
     },
     {
-      "t": 1.5,
+      "t": 1.9167,
       "label": "Sweep",
       "cue": "Scoop forward.",
       "easing": "linear",
@@ -554,7 +554,7 @@
       }
     },
     {
-      "t": 1.5417,
+      "t": 1.9583,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -590,7 +590,7 @@
       }
     },
     {
-      "t": 1.5833,
+      "t": 2.0,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -626,7 +626,7 @@
       }
     },
     {
-      "t": 1.625,
+      "t": 2.0417,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -662,7 +662,7 @@
       }
     },
     {
-      "t": 1.7083,
+      "t": 2.125,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -698,7 +698,7 @@
       }
     },
     {
-      "t": 1.9167,
+      "t": 2.3333,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -734,7 +734,7 @@
       }
     },
     {
-      "t": 2.125,
+      "t": 2.5417,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -770,7 +770,7 @@
       }
     },
     {
-      "t": 2.2083,
+      "t": 2.625,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -806,7 +806,7 @@
       }
     },
     {
-      "t": 2.25,
+      "t": 2.6667,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -842,7 +842,7 @@
       }
     },
     {
-      "t": 2.3333,
+      "t": 2.75,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -878,7 +878,7 @@
       }
     },
     {
-      "t": 2.4583,
+      "t": 2.875,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -914,7 +914,7 @@
       }
     },
     {
-      "t": 2.5417,
+      "t": 2.9583,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -950,7 +950,7 @@
       }
     },
     {
-      "t": 2.5833,
+      "t": 3.0,
       "label": "Rise",
       "cue": "Swing both arms up.",
       "easing": "linear",
@@ -986,7 +986,7 @@
       }
     },
     {
-      "t": 2.625,
+      "t": 3.0417,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1020,7 +1020,7 @@
       }
     },
     {
-      "t": 2.6667,
+      "t": 3.0833,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1056,7 +1056,7 @@
       }
     },
     {
-      "t": 2.75,
+      "t": 3.1667,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1092,7 +1092,7 @@
       }
     },
     {
-      "t": 2.7917,
+      "t": 3.2083,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1128,7 +1128,7 @@
       }
     },
     {
-      "t": 2.875,
+      "t": 3.2917,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1164,7 +1164,7 @@
       }
     },
     {
-      "t": 2.9167,
+      "t": 3.3333,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1200,7 +1200,7 @@
       }
     },
     {
-      "t": 3.4583,
+      "t": 3.875,
       "label": "Lower",
       "cue": "Lower both arms.",
       "easing": "linear",
@@ -1236,7 +1236,7 @@
       }
     },
     {
-      "t": 3.75,
+      "t": 4.1667,
       "label": "Heel forward",
       "cue": "Steady.",
       "easing": "ease_out",
