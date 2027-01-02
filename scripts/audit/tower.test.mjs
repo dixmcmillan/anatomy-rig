@@ -15,7 +15,7 @@ const pads = {
 };
 // Which skin regions rest on which part. A figure that faces the tower takes the far handle with each hand.
 const clips = {
-  "chin-up": bar, "hanging-straight-leg-raise": bar,
+  "pull-up": bar, "scapular-pull-up": bar, "hanging-knee-raise": bar, "chin-up": bar, "hanging-straight-leg-raise": bar,
   "parallel-bar-dip": { tower_dip_left: ["hand_L"], tower_dip_right: ["hand_R"] },
   "supported-knee-raise": pads, "supported-straight-leg-raise": pads,
   "handle-push-up": { tower_pushup_right: ["hand_L"], tower_pushup_left: ["hand_R"] },

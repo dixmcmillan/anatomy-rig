@@ -67,11 +67,17 @@ The [rack test](../../scripts/audit/rack.test.mjs) checks these after a build. `
 
 One freestanding frame carries a top bar, two dip handles, a back pad with two forearm pads, and a base with two push-up handles. It belongs to [#395](https://github.com/dixmcmillan/anatomy-rig/issues/395). Each clip holds nine plain parts with fixed names, drawn as one frame with one show and hide control. The viewer draws the uprights and crossbars from those nine, so they are not in the motion files. Nothing on the tower moves.
 
-![The pull-up on its bare bar beside the chin-up on the tower at the top, then the dip, the three raises and the handle push-up at their end positions](power-tower-clips.jpg)
+![The pull-up beside the chin-up at the top, then the dip, the three raises and the handle push-up at their end positions](power-tower-clips.jpg)
 
-Six prototype clips use it: a parallel-bar dip, a supported knee raise, a supported straight-leg raise, a chin-up, a hanging straight-leg raise and a push-up on the base handles. The pull-up, the scapular pull-up and the hanging knee raise keep their bare bar.
+The pull-up, the scapular pull-up and the hanging knee raise got the tower as a prop-only change. Their poses, bar height and bar diameter are unchanged, and the bar is narrower: 1.1 m, from 1.3 m and 1.5 m. Six prototype clips are new: a parallel-bar dip, a supported knee raise, a supported straight-leg raise, a chin-up, a hanging straight-leg raise and a push-up on the base handles.
 
-The default camera fits the whole tower, so the figure is small in the side views of the raises and the handle push-up on a desktop view. In the angled view of the chin-up and the hanging straight-leg raise the near forearm pad and dip handle cross in front of the hips and thighs. The side view is clear.
+![The three existing clips with the bare bar, with the tower, with the tower from a fixed camera and with props off](power-tower-on-off.jpg)
+
+The default camera now fits the whole tower, so the figure is about a fifth smaller in the three existing clips. In the angled view of the hanging clips the near forearm pad and dip handle cross in front of the hips and thighs. The side view is clear.
+
+![The back view of the three clips and the pull-up compensation pair, on the bare bar and with the tower](power-tower-back-views.jpg)
+
+From the back the tower stands between the camera and the figure. The back pad and the rear crossbars cover the trunk from below the shoulder blades to the hips, which hides the highlighted back muscles in the scapular pull-up. The pull-up's compensation pair keeps its close framing and the shoulders still read, but the ends of the shorter bar show in each panel and the back pad covers the hips, more so on a phone.
 
 ![Seven clips in the app on a desktop view](power-tower-desktop.jpg)
 
@@ -81,7 +87,7 @@ The parts are sized to this figure, not to a product:
 
 | Part | Size | Place |
 | --- | --- | --- |
-| Top bar | 1.10 m wide, 26 mm thick | Axis 2.255 m up. The hanging feet are 19 to 24 cm off the floor |
+| Top bar | 1.10 m wide, 26 to 28.5 mm thick | Axis 2.255 m up. The hanging feet are 18 to 24 cm off the floor |
 | Dip handles | 0.40 m long, 30 mm thick | Axis 1.00 m up and 0.58 m apart. The hip joints are 0.91 m up and the shoulders 0.48 m wide |
 | Forearm pads | 0.12 m by 0.49 m | Top 1.30 m up, centres 0.54 m apart |
 | Back pad | 0.30 m wide, 0.50 m tall | 1.27 to 1.77 m up, its face 5 cm behind the rear ends of the forearm pads |
@@ -92,6 +98,9 @@ Closest approach on the compiled clips over every frame, half frame and key, in 
 
 | Clip | Body to the frame, least | Hands on their part | Forearms and back on the pads | Most a hand moves | Feet above the floor, least |
 | --- | --- | --- | --- | --- | --- |
+| Pull-up | 34.2 | -0.2 to 0.1 | | 0.5 | 194 |
+| Scapular pull-up | 50.8 | 2.0 to 2.5 | | 1.4 | 184 |
+| Hanging knee raise | 38.6 | 2.0 to 2.1 | | 0.4 | 228 |
 | Chin-up | 34.2 | -0.4 to 0.1 | | 0.6 | 189 |
 | Hanging straight-leg raise | 38.0 | 0.1 | | 0.1 | 239 |
 | Parallel-bar dip | 58.7 | -1.2 | | 0.1 | 164 |
@@ -103,7 +112,7 @@ The [tower test](../../scripts/audit/tower.test.mjs) checks these after a build.
 
 **One solver addition.** A hand pinned to a `bar` with `"contact": "palm"` is now a support grip: the hand presses down with the wrist stacked over the bar. Before, that combination fell through to the hanging grip and no clip used it. The compiler and the live solver agree on the six new clips to 0.004 mm.
 
-**Older viewers.** The uprights, crossbars and plain parts are all `bar` and `box` parts that earlier releases already know. The manifest check from releases 0.7.0, 0.8.0, 0.9.0 and 0.10.0, run from source against this build, accepts all six clips. Those viewers have no tower code, so they should draw the nine parts as plain bars and pads with a separate control for each and no frame between them. That drawing was not rendered.
+**Older viewers.** The uprights, crossbars and plain parts are all `bar` and `box` parts that earlier releases already know. The manifest check from releases 0.7.0, 0.8.0, 0.9.0 and 0.10.0, run from source against this build, accepts all nine clips. Those viewers have no tower code, so they should draw the nine parts as plain bars and pads with a separate control for each and no frame between them. That drawing was not rendered.
 
 **Where the figure's short arms forced a compromise.** The upper arm and forearm are each about 24 cm long.
 

@@ -11,7 +11,59 @@
       "id": "pullup_bar",
       "kind": "bar",
       "position_m": [0, -0.063, 2.255],
-      "size_m": [1.3, 0.026, 0.026]
+      "size_m": [1.1, 0.026, 0.026]
+    },
+    {
+      "id": "tower_dip_left",
+      "kind": "bar",
+      "position_m": [0.29, -0.36, 1],
+      "size_m": [0.4, 0.03, 0.03],
+      "yaw_deg": 90
+    },
+    {
+      "id": "tower_dip_right",
+      "kind": "bar",
+      "position_m": [-0.29, -0.36, 1],
+      "size_m": [0.4, 0.03, 0.03],
+      "yaw_deg": -90
+    },
+    {
+      "id": "tower_back_pad",
+      "kind": "box",
+      "position_m": [0, 0.35, 1.27],
+      "size_m": [0.3, 0.06, 0.5]
+    },
+    {
+      "id": "tower_arm_pad_left",
+      "kind": "box",
+      "position_m": [0.27, 0.025, 1.26],
+      "size_m": [0.12, 0.49, 0.04]
+    },
+    {
+      "id": "tower_arm_pad_right",
+      "kind": "box",
+      "position_m": [-0.27, 0.025, 1.26],
+      "size_m": [0.12, 0.49, 0.04]
+    },
+    {
+      "id": "tower_base",
+      "kind": "box",
+      "position_m": [0, -0.15, 0],
+      "size_m": [0.99, 1.5, 0.05]
+    },
+    {
+      "id": "tower_pushup_left",
+      "kind": "bar",
+      "position_m": [0.27, -0.86, 0.17],
+      "size_m": [0.16, 0.03, 0.03],
+      "yaw_deg": 180
+    },
+    {
+      "id": "tower_pushup_right",
+      "kind": "bar",
+      "position_m": [-0.27, -0.86, 0.17],
+      "size_m": [0.16, 0.03, 0.03],
+      "yaw_deg": 180
     }
   ],
   "surface_pins": [
