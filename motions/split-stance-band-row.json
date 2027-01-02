@@ -1,0 +1,2152 @@
+{
+  "id": "split-stance-band-row",
+  "name": "Split-Stance Band Row",
+  "description": "One arm rows a band anchored in front at chest height to the side of the ribs in a staggered stance, then reaches back toward the anchor.",
+  "fps": 30,
+  "loop": true,
+  "ground_contact": "both_feet",
+  "apparatus": [
+    {
+      "id": "pole",
+      "kind": "pole",
+      "position_m": [
+        -0.23,
+        -1.504,
+        1.11
+      ],
+      "size_m": [
+        0.028,
+        0.028,
+        0.1
+      ]
+    },
+    {
+      "id": "wall",
+      "kind": "wall",
+      "position_m": [
+        -0.23,
+        -1.55,
+        0
+      ],
+      "size_m": [
+        1.2,
+        0.06,
+        2
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "kind": "resistance_band",
+      "attach": "hand_R"
+    }
+  ],
+  "category": "strength",
+  "equipment": [
+    "resistance_band"
+  ],
+  "focus": [
+    "upper_pull",
+    "shoulder"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "prototype",
+    "split-stance-band-row",
+    "row",
+    "wall-anchor"
+  ],
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "latissimus_R"
+    ],
+    "secondary": [
+      "biceps_R",
+      "deltoid_R",
+      "obliques_L",
+      "obliques_R"
+    ]
+  },
+  "duration_s": 3.666667,
+  "teaching": {
+    "status": "draft",
+    "setup": "Fix the band to a wall anchor at about chest height. Take a short step forward with your left foot, hold the band in your right hand and reach toward the anchor with your thumb up.",
+    "watch_for": [
+      "Your right elbow travels straight back close to your side until your hand is beside your lower ribs.",
+      "The band pulls you forward, so your hips and chest stay over the middle of your stance as your arm moves."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your shoulder shrugs up or your chest turns far to the right.",
+        "fix": "Use a lighter band and finish with your elbow just behind your side."
+      }
+    ],
+    "other_side": "Switch your stance and row with your left hand."
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "smooth",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 64,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 12,
+        "clavicle_protraction_R": 9,
+        "scapula_protraction_R": 4,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 5
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.066667,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 63.64,
+        "shoulder_abduction_R": 3.99,
+        "elbow_flexion_R": 12.64,
+        "clavicle_protraction_R": 8.98,
+        "scapula_protraction_R": 3.99,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.99
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.133333,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 61.67,
+        "shoulder_abduction_R": 3.94,
+        "elbow_flexion_R": 16.1,
+        "clavicle_protraction_R": 8.86,
+        "scapula_protraction_R": 3.9,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.91
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.2,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 57.9,
+        "shoulder_abduction_R": 3.81,
+        "elbow_flexion_R": 22.62,
+        "clavicle_protraction_R": 8.57,
+        "scapula_protraction_R": 3.68,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.71
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.266667,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 52.96,
+        "shoulder_abduction_R": 3.58,
+        "elbow_flexion_R": 30.86,
+        "clavicle_protraction_R": 8.07,
+        "scapula_protraction_R": 3.3,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.36
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.333333,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 47.21,
+        "shoulder_abduction_R": 3.25,
+        "elbow_flexion_R": 40.12,
+        "clavicle_protraction_R": 7.34,
+        "scapula_protraction_R": 2.76,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 3.86
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.4,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 40.91,
+        "shoulder_abduction_R": 2.83,
+        "elbow_flexion_R": 49.78,
+        "clavicle_protraction_R": 6.39,
+        "scapula_protraction_R": 2.04,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 3.21
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.466667,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 34.24,
+        "shoulder_abduction_R": 2.31,
+        "elbow_flexion_R": 59.46,
+        "clavicle_protraction_R": 5.24,
+        "scapula_protraction_R": 1.18,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 2.41
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.533333,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 27.21,
+        "shoulder_abduction_R": 1.76,
+        "elbow_flexion_R": 68.93,
+        "clavicle_protraction_R": 3.92,
+        "scapula_protraction_R": 0.19,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 1.51
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.6,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 19.88,
+        "shoulder_abduction_R": 1.18,
+        "elbow_flexion_R": 77.93,
+        "clavicle_protraction_R": 2.49,
+        "scapula_protraction_R": -0.88,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 0.52
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.666667,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 12.5,
+        "shoulder_abduction_R": 0.71,
+        "elbow_flexion_R": 86.18,
+        "clavicle_protraction_R": 1,
+        "scapula_protraction_R": -2,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -0.5
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.733333,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 5.18,
+        "shoulder_abduction_R": 0.45,
+        "elbow_flexion_R": 93.51,
+        "clavicle_protraction_R": -0.49,
+        "scapula_protraction_R": -3.12,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -1.52
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.8,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -1.92,
+        "shoulder_abduction_R": 0.52,
+        "elbow_flexion_R": 99.77,
+        "clavicle_protraction_R": -1.92,
+        "scapula_protraction_R": -4.19,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -2.51
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.866667,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -8.65,
+        "shoulder_abduction_R": 1.06,
+        "elbow_flexion_R": 104.9,
+        "clavicle_protraction_R": -3.24,
+        "scapula_protraction_R": -5.18,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -3.41
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 0.933333,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -14.77,
+        "shoulder_abduction_R": 2,
+        "elbow_flexion_R": 108.89,
+        "clavicle_protraction_R": -4.39,
+        "scapula_protraction_R": -6.04,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -4.21
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -20.09,
+        "shoulder_abduction_R": 3.31,
+        "elbow_flexion_R": 111.8,
+        "clavicle_protraction_R": -5.34,
+        "scapula_protraction_R": -6.76,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -4.86
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.066667,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -24.34,
+        "shoulder_abduction_R": 4.68,
+        "elbow_flexion_R": 113.79,
+        "clavicle_protraction_R": -6.07,
+        "scapula_protraction_R": -7.3,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.36
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.133333,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -27.35,
+        "shoulder_abduction_R": 5.84,
+        "elbow_flexion_R": 115.03,
+        "clavicle_protraction_R": -6.57,
+        "scapula_protraction_R": -7.68,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.71
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.2,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -29.14,
+        "shoulder_abduction_R": 6.61,
+        "elbow_flexion_R": 115.7,
+        "clavicle_protraction_R": -6.86,
+        "scapula_protraction_R": -7.9,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.91
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.266667,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -29.88,
+        "shoulder_abduction_R": 6.94,
+        "elbow_flexion_R": 115.96,
+        "clavicle_protraction_R": -6.98,
+        "scapula_protraction_R": -7.99,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.99
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.333333,
+      "label": "Pause",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -30,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_R": 116,
+        "clavicle_protraction_R": -7,
+        "scapula_protraction_R": -8,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -6
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 1.933333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -30,
+        "shoulder_abduction_R": 7,
+        "elbow_flexion_R": 116,
+        "clavicle_protraction_R": -7,
+        "scapula_protraction_R": -8,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -6
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -29.95,
+        "shoulder_abduction_R": 6.98,
+        "elbow_flexion_R": 115.98,
+        "clavicle_protraction_R": -6.99,
+        "scapula_protraction_R": -7.99,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.99
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.066667,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -29.58,
+        "shoulder_abduction_R": 6.81,
+        "elbow_flexion_R": 115.85,
+        "clavicle_protraction_R": -6.94,
+        "scapula_protraction_R": -7.95,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.96
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.133333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -28.73,
+        "shoulder_abduction_R": 6.44,
+        "elbow_flexion_R": 115.55,
+        "clavicle_protraction_R": -6.79,
+        "scapula_protraction_R": -7.85,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.86
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.2,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -27.16,
+        "shoulder_abduction_R": 5.76,
+        "elbow_flexion_R": 114.96,
+        "clavicle_protraction_R": -6.54,
+        "scapula_protraction_R": -7.66,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.69
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.266667,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -24.87,
+        "shoulder_abduction_R": 4.87,
+        "elbow_flexion_R": 114.02,
+        "clavicle_protraction_R": -6.17,
+        "scapula_protraction_R": -7.37,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.43
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.333333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -21.86,
+        "shoulder_abduction_R": 3.85,
+        "elbow_flexion_R": 112.66,
+        "clavicle_protraction_R": -5.65,
+        "scapula_protraction_R": -6.99,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -5.07
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.4,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -18.15,
+        "shoulder_abduction_R": 2.77,
+        "elbow_flexion_R": 110.79,
+        "clavicle_protraction_R": -5,
+        "scapula_protraction_R": -6.5,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -4.63
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.466667,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -13.9,
+        "shoulder_abduction_R": 1.86,
+        "elbow_flexion_R": 108.35,
+        "clavicle_protraction_R": -4.23,
+        "scapula_protraction_R": -5.92,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -4.09
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.533333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -9.15,
+        "shoulder_abduction_R": 1.11,
+        "elbow_flexion_R": 105.24,
+        "clavicle_protraction_R": -3.33,
+        "scapula_protraction_R": -5.25,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -3.48
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.6,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": -4.04,
+        "shoulder_abduction_R": 0.63,
+        "elbow_flexion_R": 101.47,
+        "clavicle_protraction_R": -2.34,
+        "scapula_protraction_R": -4.51,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -2.8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.666667,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 1.32,
+        "shoulder_abduction_R": 0.43,
+        "elbow_flexion_R": 97.03,
+        "clavicle_protraction_R": -1.27,
+        "scapula_protraction_R": -3.7,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -2.06
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.733333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 6.86,
+        "shoulder_abduction_R": 0.48,
+        "elbow_flexion_R": 91.91,
+        "clavicle_protraction_R": -0.15,
+        "scapula_protraction_R": -2.86,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -1.29
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.8,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 12.5,
+        "shoulder_abduction_R": 0.71,
+        "elbow_flexion_R": 86.18,
+        "clavicle_protraction_R": 1,
+        "scapula_protraction_R": -2,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": -0.5
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.866667,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 18.18,
+        "shoulder_abduction_R": 1.06,
+        "elbow_flexion_R": 79.91,
+        "clavicle_protraction_R": 2.15,
+        "scapula_protraction_R": -1.14,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 0.29
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 2.933333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 23.84,
+        "shoulder_abduction_R": 1.49,
+        "elbow_flexion_R": 73.16,
+        "clavicle_protraction_R": 3.27,
+        "scapula_protraction_R": -0.3,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 1.06
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 29.44,
+        "shoulder_abduction_R": 1.95,
+        "elbow_flexion_R": 66.04,
+        "clavicle_protraction_R": 4.34,
+        "scapula_protraction_R": 0.51,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 1.8
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.066667,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 34.77,
+        "shoulder_abduction_R": 2.36,
+        "elbow_flexion_R": 58.72,
+        "clavicle_protraction_R": 5.33,
+        "scapula_protraction_R": 1.25,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 2.48
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.133333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 39.9,
+        "shoulder_abduction_R": 2.74,
+        "elbow_flexion_R": 51.28,
+        "clavicle_protraction_R": 6.23,
+        "scapula_protraction_R": 1.92,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 3.09
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.2,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 44.84,
+        "shoulder_abduction_R": 3.1,
+        "elbow_flexion_R": 43.81,
+        "clavicle_protraction_R": 7,
+        "scapula_protraction_R": 2.5,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 3.63
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.266667,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 49.5,
+        "shoulder_abduction_R": 3.39,
+        "elbow_flexion_R": 36.48,
+        "clavicle_protraction_R": 7.65,
+        "scapula_protraction_R": 2.99,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.07
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.333333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 53.77,
+        "shoulder_abduction_R": 3.63,
+        "elbow_flexion_R": 29.53,
+        "clavicle_protraction_R": 8.17,
+        "scapula_protraction_R": 3.37,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.43
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.4,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 57.55,
+        "shoulder_abduction_R": 3.8,
+        "elbow_flexion_R": 23.21,
+        "clavicle_protraction_R": 8.54,
+        "scapula_protraction_R": 3.66,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.69
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.466667,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 60.69,
+        "shoulder_abduction_R": 3.91,
+        "elbow_flexion_R": 17.81,
+        "clavicle_protraction_R": 8.79,
+        "scapula_protraction_R": 3.85,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.86
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.533333,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 62.76,
+        "shoulder_abduction_R": 3.98,
+        "elbow_flexion_R": 14.2,
+        "clavicle_protraction_R": 8.94,
+        "scapula_protraction_R": 3.95,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.96
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.6,
+      "label": "Reach",
+      "cue": "Straighten your arm toward the anchor.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 63.86,
+        "shoulder_abduction_R": 3.99,
+        "elbow_flexion_R": 12.26,
+        "clavicle_protraction_R": 8.99,
+        "scapula_protraction_R": 3.99,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 4.99
+      },
+      "active_muscles": {
+        "primary": [],
+        "secondary": [
+          "latissimus_R",
+          "biceps_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    },
+    {
+      "t": 3.666667,
+      "label": "Row",
+      "cue": "Elbow back to your ribs, then pause.",
+      "easing": "linear",
+      "pelvis_offset_m": [
+        0,
+        0,
+        -0.005
+      ],
+      "dofs": {
+        "hip_flexion_L": 32,
+        "knee_flexion_L": 34,
+        "ankle_dorsiflexion_L": 2,
+        "hip_flexion_R": -8,
+        "knee_flexion_R": 20,
+        "ankle_dorsiflexion_R": 28,
+        "hip_abduction_L": 4,
+        "hip_abduction_R": 4,
+        "pelvis_anterior_tilt": 4,
+        "shoulder_flexion_L": 4,
+        "shoulder_abduction_L": 7,
+        "elbow_flexion_L": 16,
+        "hand_grip_R": 80,
+        "shoulder_flexion_R": 64,
+        "shoulder_abduction_R": 4,
+        "elbow_flexion_R": 12,
+        "clavicle_protraction_R": 9,
+        "scapula_protraction_R": 4,
+        "shoulder_external_rotation_R": 0,
+        "spine_rotation_left": 5
+      },
+      "active_muscles": {
+        "primary": [
+          "latissimus_R"
+        ],
+        "secondary": [
+          "biceps_R",
+          "deltoid_R",
+          "obliques_L",
+          "obliques_R"
+        ]
+      }
+    }
+  ]
+}

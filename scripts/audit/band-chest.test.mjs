@@ -52,3 +52,32 @@ test("band-pull-apart keeps the band in front of the chest and finishes against 
   }
   assert.ok(closest < 10, `the band stops ${closest.toFixed(1)} mm short of the chest`);
 });
+
+// The pull finishes with a small outward turn of each upper arm about its own length,
+// then the hands hold still before they come back in.
+test("band-pull-apart finishes with a small outward turn and the hands stay where they were", async t => {
+  const entry = JSON.parse(readFileSync("dist/motions/manifest.json")).motions.find(m => m.id === "band-pull-apart");
+  const clip = await loadClip(entry);
+  const at = name => clip.scene.getObjectByName(name).getWorldPosition(new Vector3());
+  const start = entry.phases.find(p => p.label === "Turn out").t, end = entry.phases.find(p => p.t > start && p.label === "Return").t;
+  function pose(time) {
+    clip.action.time = time;
+    clip.mixer.update(0);
+    clip.scene.updateMatrixWorld(true);
+    return ["L", "R"].map(side => {
+      const shoulder = at("upper_arm_" + side), elbow = at("forearm_" + side), hand = at("hand_" + side);
+      const axis = elbow.clone().sub(shoulder).normalize(), forearm = hand.clone().sub(elbow);
+      // The bent forearm points away from the upper arm's line, so it shows the turn.
+      return { axis, hand, across: forearm.addScaledVector(axis, -forearm.dot(axis)).normalize() };
+    });
+  }
+  const before = pose(start), after = pose(end);
+  for (const [i, side] of ["left", "right"].entries()) {
+    const turn = Math.atan2(before[i].across.clone().cross(after[i].across).dot(before[i].axis), before[i].across.dot(after[i].across))*180/Math.PI;
+    // The forearm points forward, and turning out lifts it: clockwise about the left arm's line, counterclockwise about the right.
+    const outward = i ? turn : -turn, moved = 1000*before[i].hand.distanceTo(after[i].hand);
+    t.diagnostic(side + " arm turns out " + outward.toFixed(1) + "°, wrist moves " + moved.toFixed(1) + " mm");
+    assert.ok(outward > 10 && outward < 30, side + " arm turns " + outward.toFixed(1) + "°");
+    assert.ok(moved < 15, side + " wrist moves " + moved.toFixed(1) + " mm during the turn");
+  }
+});

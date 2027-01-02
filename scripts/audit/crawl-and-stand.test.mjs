@@ -12,10 +12,19 @@ const { motions } = JSON.parse(readFileSync("dist/motions/manifest.json"));
 const stand = motions.find(m => m.id === "seated-pick-up-to-stand");
 const position = obj => obj.getWorldPosition(new Vector3());
 
-test("crawl keeps the opposite palm and knee planted through each lift and return", async () => {
+test("crawl keeps the opposite palm and knee planted as they carry the trunk forward and back", async t => {
   const crawl = motions.find(m => m.id === "crawl-in-place");
-  const anchors = {}, palms = {};
+  const anchors = {}, palms = {}, home = {}, reach = {};
+  const forward = name => (reach[name] - home[name])*1000;
   await measureSupports(crawl, [], (t, { groups, vertices }, scene) => {
+    // The trunk travels over the planted pair. The free hand and knee go with it, ahead of their places.
+    const free = t < 1.6 ? ["hand_R", "shin_L"] : ["hand_L", "shin_R"];
+    for (const name of ["pelvis", "head", ...free]) {
+      const { z } = position(scene.getObjectByName(name));
+      home[name] ??= z;
+      reach[name] = Math.max(reach[name] ?? z, z);
+      if ([0, 1.6, 3.2].includes(t)) assert.ok(Math.abs(z - home[name]) < 0.001, name + " back in place at " + t);
+    }
     for (const [hand, knee, peak] of [["L", "R", 0.8], ["R", "L", 2.4]]) {
       // Include both pairs at each handoff and on both sides of the seam.
       if (t > 0 && t < 1.6 && hand === "R") continue;
@@ -39,6 +48,14 @@ test("crawl keeps the opposite palm and knee planted through each lift and retur
       }
     }
   });
+  t.diagnostic("forward, mm: pelvis " + forward("pelvis").toFixed(1) + ", head " + forward("head").toFixed(1) +
+    ", hands " + forward("hand_L").toFixed(1) + " and " + forward("hand_R").toFixed(1) +
+    ", knees " + forward("shin_L").toFixed(1) + " and " + forward("shin_R").toFixed(1));
+  for (const name of ["pelvis", "head"]) assert.ok(forward(name) > 90 && forward(name) < 110, name + " travels " + forward(name));
+  for (const side of ["L", "R"]) {
+    assert.ok(forward("hand_" + side) > 240, side + " hand reaches " + forward("hand_" + side));
+    assert.ok(forward("shin_" + side) > 290, side + " knee comes " + forward("shin_" + side));
+  }
 });
 
 test("both seated hinges stay on the pad and both feet stay down through the stand", async () => {
