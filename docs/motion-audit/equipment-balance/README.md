@@ -109,6 +109,8 @@ Blue outlines everything the body rests on. The red line drops from the centre o
 | 6 | `wall-sit-hinge-fly` | 1.3 to 2.1, peak 2.12 | right side | 85 | 104 | The seat drifts from 4 to just over 15 from the wall as the trunk hinges, which is a hair past what counts as touching. | Known and harmless. The dumbbells bring the weight 20 closer to the feet. |
 | 7 | `pelvic-roll-up-fly` | 2.2 to 2.5, peak 2.28 | right side | 56 | 63 | The body rests on a small patch of the upper back at the top of the roll. | Known. Skin does not squash, so the patch reads smaller than it is. |
 
+**Rows 2 and 3 are fixed and rows 1, 4 and 5 have rendered options.** See [the fixes and picks](fixes/README.md).
+
 **Eleven more clips keep the readings they had.** None holds a weight, and the [second pass](../library-coverage.md#second-pass-every-lead-viewed) judged each of them intended or harmless: `hollow-rock` (96), `shin-box-switch` (72), `bent-knee-curl-up` (71), `hip-car` (58), `soft-knee-march` (55), `forward-step-up` (52), `forward-step-down` (49), `standing-block-hip-abduction` (48), `crab-reach` (47), `lateral-step-up` (45) and `tuck-l-sit` (41).
 
 **The 63 clips the scan used to skip and now checks raise nothing.** That covers the 20 on a ball, roller, dome, platform or sloped pad, the 42 with a band tied to a post and the cane walk.
