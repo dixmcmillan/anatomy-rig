@@ -1,0 +1,137 @@
+test_file,test,first_failure,motions
+arm-depth.test.mjs,an armpit fold stays out of the peak and is listed for a look,Expected values to be strictly equal:,single-leg-cross-body-reach
+arm-depth.test.mjs,an upper arm pressed into the ribs past the armpit is still reported,8.451439751431518 mm,single-leg-cross-body-reach
+arm-trunk-borderline.test.mjs,quadruped-knee-to-elbow keeps the whole arm out of the body at every half frame,upper_arm_R 28.9 mm inside thigh_L at 2.0416666666666665 s,quadruped-knee-to-elbow
+arm-trunk-elbows-in.test.mjs,pilates-single-straight-leg-stretch keeps both upper arms out of the chest at every half frame,hand_R 47.7733929401307 mm inside shin_L at 1.9791666666666667 s,pilates-single-straight-leg-stretch
+arm-trunk-elbows-in.test.mjs,the step bridge keeps each hand on the opposite upper arm,left hand off the right arm at 0 s,single-hip-step-bridge
+audit.test.mjs,#115 keeps seated support on both transfers and lets the hip rise for Sweep,The expression evaluated to a falsy value:,floor-get-up
+balance-support.test.mjs,suitcase march reaches the free toes back low over the floor on a steady left foot,bell at 0,suitcase-step-and-balance
+ball-hand-contacts.test.mjs,prone shoulder circle keeps the chest and hugging hand on the fixed ball,hug at 0 s,prone-ball-shoulder-car
+bridge-top.test.mjs,balance-platform-band-bridge rests both arms on the floor,L forearm -14.3 mm from the floor at 0.000 s,balance-platform-band-bridge
+bridge-top.test.mjs,banded-glute-bridge rests both arms on the floor,L forearm -15.6 mm from the floor at 0.000 s,banded-glute-bridge
+bridge-top.test.mjs,hip-flexion-twist-bridge rests both arms on the floor,L forearm -15.7 mm from the floor at 0.000 s,hip-flexion-twist-bridge
+calf-support.test.mjs,rear foot press keeps fingertips on the bench and releases the trailing toes,hand through bench at 0,rear-foot-plantarflexion-press
+calf-support.test.mjs,seated calf raise carries each dumbbell above its moving knee without cutting the thigh,dumbbell through skin L at 0,alternating-loaded-seated-calf-raise
+cane.test.mjs,"Studio cane keeps its length, plants its tip and stays in the hand",grip error (mm) 61.20481625555199,cane-assisted-walking
+cane.test.mjs,"baked cane keeps its length, plants its tip and stays in the hand",grip error (mm) 61.20620180951227,cane-assisted-walking
+contacts.test.mjs,#220 the moving hand clears the instep while the right hand and both feet stay down,worlds-greatest-stretch hand_L at 0.06666666666666667 s: -1.0178870381794547 mm,worlds-greatest-stretch
+contacts.test.mjs,slider feet follow the 12 mm discs through the full rep,slider-mountain-climbers foot_L at 0 s: 73.47759005881501 mm,slider-mountain-climbers
+core-support.test.mjs,bent-knee-fallout keeps the resting supports down,head bent-knee-fallout at 0,bent-knee-fallout
+core-support.test.mjs,climbers drive each disc while palms and the opposite disc stay planted,L disc slider-mountain-climbers at 0,slider-mountain-climbers
+core-support.test.mjs,dead bug keeps one diagonal on the ball as the other releases,hand_L stability-ball-dead-bug at 0,stability-ball-dead-bug
+core-support.test.mjs,double-knee-fold keeps the resting supports down,head double-knee-fold at 0,double-knee-fold
+core-support.test.mjs,incline bench supports the press and clears the bar and forearms,grip width incline-barbell-bench-press at 0.6333333333333333,incline-barbell-bench-press
+core-support.test.mjs,kneeling plank lengthens over planted elbows and knees,shin_L kneeling-forearm-plank at 0,kneeling-forearm-plank
+core-support.test.mjs,single-arm-floor-press keeps the resting supports down,head single-arm-floor-press at 0,single-arm-floor-press
+core-support.test.mjs,single-arm-pullover-hold keeps the resting supports down,head single-arm-pullover-hold at 0,single-arm-pullover-hold
+core-support.test.mjs,supine-march keeps the resting supports down,head supine-march at 0,supine-march
+crawl-and-stand.test.mjs,crawl keeps the opposite palm and knee planted through each lift and return,L palm and R knee at 0,crawl-in-place
+crunch-head-rest.test.mjs,knees-up-cross-crunch lies back between reps with the weights above resting elbows,ribs 12.2 mm from the floor at 0 s,knees-up-cross-crunch
+dowel.test.mjs,the dowel crosses above the head in both directions and returns to the waist,rigid shaft at 0.5,dowel-shoulder-passthrough
+dumbbell-end-hold.test.mjs,Studio holds one level dumbbell across the chest by its ends at every half frame,L palm is 2.3346959172513557 mm off its head Studio at 0 s,alternating-loaded-hip-hinges
+dumbbell-end-hold.test.mjs,baked holds one level dumbbell across the chest by its ends at every half frame,L palm is 2.33456381358757 mm off its head baked at 0 s,alternating-loaded-hip-hinges
+equipment-drift.test.mjs,the kneeling circle keeps both palms flat on the ball,hand L 1.1466748532764637 mm inside the ball at 0 s,kneeling-ball-thoracic-cars
+face-down-floor.test.mjs,"leg-led-segmental-roll rests the hips, thighs and feet on the floor and the forehead on its support",pelvis 11.1 mm above the floor at 5.75 s,leg-led-segmental-roll
+face-down-floor.test.mjs,"prone-press-up rests the hips, thighs and feet on the floor and the forehead on its support",pelvis 9.5 mm above the floor at 0 s,prone-press-up
+face-down-floor.test.mjs,"supine-to-prone-segmental-roll rests the hips, thighs and feet on the floor and the forehead on its support",pelvis 10.7 mm above the floor at 5.625 s,supine-to-prone-segmental-roll
+face-down-floor.test.mjs,"weighted-prone-shoulder-hover rests the hips, thighs and feet on the floor and the forehead on its support",pelvis 15.5 mm above the floor at 0 s,weighted-prone-shoulder-hover
+floating-knees.test.mjs,double-yoga-block-pike-fold moves without a jolt from 0 to 2 s,speed changes by 906 mm/s at 1.917 s,double-yoga-block-pike-fold
+floating-knees.test.mjs,double-yoga-block-pike-fold moves without a jolt from 3.2 to 5.2 s,speed changes by 929 mm/s at 3.217 s,double-yoga-block-pike-fold
+floating-knees.test.mjs,double-yoga-block-pike-fold starts gently at 0 s,speed changes by 929 mm/s at 1.983 s,double-yoga-block-pike-fold
+half-kneeling-stretches.test.mjs,the ball reaches the wall during the hold and clears it on release,through wall half-kneeling-ball-hip-flexor-stretch at 0,half-kneeling-ball-hip-flexor-stretch
+hand-clearance.test.mjs,both ankle taps clear the knees through the reach and return,hollow-ankle-taps hand_L/foot_L at 1.9833333333333334 s,hollow-ankle-taps
+hand-clearance.test.mjs,one hand stays on the thigh while the other reaches the ankle,L hand left the thigh at 0 s,hollow-ankle-taps
+hinge-support.test.mjs,seated dumbbell stays beside the rising knee without cutting into either leg,beside knee at 0.8833333333333333,seated-loaded-hip-flexion
+hip-car-support.test.mjs,"side-lying hip CAR rests on the right hip, lower leg and arm through both turns","support at 0 s, 3.6392887893060277 mm",side-lying-hip-capsular-car
+hip-car-support.test.mjs,"supine hip CAR keeps the head, back, arms and left sole down as the right foot sweeps",head at 0,supine-hip-capsular-car
+hip-mobility-support.test.mjs,long-sitting-hip-rotations braces on both hands and the left heel while the right foot stays free,seat at 0,long-sitting-hip-rotations
+hip-mobility-support.test.mjs,seated-hip-adduction-abduction braces on both hands and the left heel while the right foot stays free,finger height at 0,seated-hip-adduction-abduction
+hip-mobility-support.test.mjs,seated-hip-ir-er braces on both hands and the left heel while the right foot stays free,finger height at 0,seated-hip-ir-er
+hip-mobility-support.test.mjs,side-lying rotation keeps the lower leg and hip down under a steady left knee,foot_R support at 0,side-lying-hip-internal-rotation
+hip-support.test.mjs,pike palms reach the flat block tops without passing through on approach or release,block penetration L at 1.6416666666666666 s,double-yoga-block-pike-fold
+item-balance.test.mjs,"the kneeling roll-up rests its shins, feet and low hands and stays balanced",hand in the floor at 0 s,kneeling-downdog-roll-up
+knee-blocks.test.mjs,side-lying-hip-ir-isometric holds the block against both knees throughout the rep,foot_R support,side-lying-hip-ir-isometric
+knee-blocks.test.mjs,single-leg-heel-dig-bridge holds the block against both knees throughout the rep,L foot stays on the bench,single-leg-heel-dig-bridge
+knee-blocks.test.mjs,supine-hamstring-activation holds the block against both knees throughout the rep,L foot stays on the bench,supine-hamstring-activation
+kneeling-feet.test.mjs,"the kneeling forearm plank bears on its knees and toe pads, not the balls of its feet",knee_L is 39.4 mm from the floor at 0 s,kneeling-forearm-plank
+kneeling.test.mjs,a block under the hand leaves the knees down during lift-off and return,The expression evaluated to a falsy value:,kneeling-overhead-lift-off
+kneeling.test.mjs,the loaded bird dog clears the floor with the dumbbell and moving leg,Expected values to be strictly deep-equal:,loaded-bird-dog
+lift-before-travel.test.mjs,seated-shin-grab-stretch keeps the left elbow on one path as the hand changes contact,20.6 mm in one frame at 7.600 s,seated-shin-grab-stretch
+loaded-row-balance.test.mjs,split-stance-row-to-high-abduction keeps the body and its dumbbells over planted feet,20.174364755139155 off balance at 0.4 s,split-stance-row-to-high-abduction
+nerve-glide-prototypes.test.mjs,both hands hold the back of the thigh with the head and resting leg down,supported-supine-common-fibular-glide L hand 10.982695175827581 mm from the thigh at 0 s,supported-supine-common-fibular-glide
+nerve-glide-prototypes.test.mjs,the helping hand keeps hold of the thumb without sliding or crossing,index Infinity to Infinity mm,six-position-median-nerve-glide
+nerve-glide-prototypes.test.mjs,the working leg and both feet rest on the floor while lying on the side,shin at 0 s,side-lying-ankle-and-neck-slider
+palm-grounding.test.mjs,bear-sit-through keeps the supporting palm on the floor between keys,left foot lifted at 0,bear-sit-through
+palm-grounding.test.mjs,crab-reach keeps the supporting palm on the floor between keys,palm patch hand_R at 0 s,crab-reach
+prone-ball-shoulder.test.mjs,the prone shoulder sweep keeps skin speed controlled and the fist off the floor,fist clearance below 7 mm,prone-ball-shoulder-car
+pushing-support.test.mjs,both open hands stay on opposite edges of the flat deck,L through deck at 0,balance-platform-push-up-hold
+pushing-support.test.mjs,floor-press-hover-abduction keeps its intended supports through the loop,L elbow at 0,floor-press-hover-abduction
+pushing-support.test.mjs,"the curl clears the thigh, releases and regains the inside head for the assisted rise",skin crosses dumbbell at 0,eccentric-dumbbell-curl
+rack.test.mjs,incline-barbell-bench-press stays clear of a rack that never moves,shaft 0.015951312557501596,incline-barbell-bench-press
+rack.test.mjs,overhead-press stays clear of a rack that never moves,shaft 0.016566412906108274,overhead-press
+regressions-balance.test.mjs,kettlebell-windmill-to-block rests the fingertips on the block through the hold,kettlebell-windmill-to-block at 2.833 s fingertips are -45.0 mm from the block,kettlebell-windmill-to-block
+resting-contacts.test.mjs,bench-prayer-stretch rests its pinned parts on their surface,(forearm|upper_arm_twist).*_L is -17.6 mm from its surface at 0 s,bench-prayer-stretch
+resting-parts.test.mjs,side-lying-open-book opens over a lower arm that lies still,side-lying-open-book at 3.521 s: arm_R is 6.0 mm up,side-lying-open-book
+resting-parts.test.mjs,side-sit-to-all-fours lifts both feet before they swing and sets them straight down,side-sit-to-all-fours at 1.438 s foot_L rests,side-sit-to-all-fours
+round-bolster.test.mjs,short-arc-knee-extension rests the right leg on a foam roller throughout the rep,roller gap 11.2 mm at 0 s,short-arc-knee-extension
+seat-curl.test.mjs,supine-straight-knee-hip-flexion-pails-rails lies flat with the head and shoulders down,low back 8.7 mm from the floor at 0 s,supine-straight-knee-hip-flexion-pails-rails
+self-contact.test.mjs,bench-braced-side-bend keeps both arms out of the trunk and legs,upper_arm_L 18.064205243870326 mm inside trunk at 1.2333333333333334 s,bench-braced-side-bend
+self-contact.test.mjs,cross-body-shoulder-adduction-pails-rails keeps each hand and forearm out of the other arm,L hand or forearm 5.079576700080938 mm into the other arm at 0.6666666666666666 s,cross-body-shoulder-adduction-pails-rails
+self-contact.test.mjs,one-arm-kettlebell-swing keeps both arms out of the trunk and legs,forearm_R 9.389869426726987 mm inside thigh_R at 1.7333333333333334 s,one-arm-kettlebell-swing
+self-contact.test.mjs,pilates-side-kick-front-and-back keeps the lower arm on the floor and out of the head,"elbow_R support at 0 s, 48.773112070985 mm",pilates-side-kick-front-and-back
+self-contact.test.mjs,seated-shin-grab-stretch rests the hand on the hip without sinking in,44 vertices of the L hand buried at 6.2 s,seated-shin-grab-stretch
+self-contact.test.mjs,shin-box-switch keeps both arms on or outside the skin,forearm_L 5.374786476394013 mm inside thigh_L at 5.033333333333333 s,shin-box-switch
+self-contact.test.mjs,side-lying-adduction-extension rests the hand on the hip without sinking in,40 vertices of the L hand buried at 0.5333333333333333 s,side-lying-adduction-extension
+self-contact.test.mjs,side-lying-bent-knee-abduction rests the hand on the hip without sinking in,555 vertices of the L hand buried at 0 s,side-lying-bent-knee-abduction
+self-contact.test.mjs,side-lying-clamshell rests the hand on the hip without sinking in,150 vertices of the L hand buried at 0 s,side-lying-clamshell
+self-contact.test.mjs,side-lying-hip-capsular-car rests the hand on the hip without sinking in,102 vertices of the L hand buried at 0 s,side-lying-hip-capsular-car
+self-contact.test.mjs,side-lying-hip-internal-rotation rests the hand on the hip without sinking in,86 vertices of the L hand buried at 0 s,side-lying-hip-internal-rotation
+self-contact.test.mjs,side-lying-hip-ir-isometric rests the hand on the hip without sinking in,191 vertices of the L hand buried at 0 s,side-lying-hip-ir-isometric
+self-contact.test.mjs,side-lying-lateral-leg-raise rests the hand on the hip without sinking in,380 vertices of the L hand buried at 0 s,side-lying-lateral-leg-raise
+self-contact.test.mjs,side-lying-sciatic-knee-glide rests the hand on the hip without sinking in,152 vertices of the L hand buried at 0 s,side-lying-sciatic-knee-glide
+self-contact.test.mjs,side-lying-shoulder-clock keeps the lower arm on the floor and out of the head,"elbow_R support at 0 s, 19.1751268999501 mm",side-lying-shoulder-clock
+self-contact.test.mjs,side-supported-hip-extension-adduction rests the hand on the hip without sinking in,41 vertices of the L hand buried at 1.7333333333333334 s,side-supported-hip-extension-adduction
+self-contact.test.mjs,side-supported-hip-flexion rests the hand on the hip without sinking in,44 vertices of the L hand buried at 0 s,side-supported-hip-flexion
+self-contact.test.mjs,single-hip-step-bridge keeps each hand and forearm out of the other arm,left hand lost contact at 0 s,single-hip-step-bridge
+self-contact.test.mjs,the bridge stacks the forefeet without losing the forearm and knee support,shin_R support at 0 s,kneeling-side-bridge
+self-contact.test.mjs,the forehead rests on the left hand while the loaded arm sweeps clear,forehead support at 0 s,weighted-prone-shoulder-hover
+self-contact.test.mjs,"the lunge drops and lifts the elbow inside the lead leg, touching the instep",elbow outside the lead leg at 1.1 s,worlds-greatest-stretch
+self-contact.test.mjs,the lunge starts and ends with the left palm on the floor and never under it,left hand -1.0178870381794547 mm under the floor at 0.06666666666666667 s,worlds-greatest-stretch
+self-contact.test.mjs,the supine sciatic glide keeps the left heel down while the right knee moves,left heel at 0 s,supine-sciatic-knee-glide
+self-contact.test.mjs,worlds-greatest-stretch keeps both arms out of the trunk and legs,forearm_L 24.067999603822546 mm inside foot_L at 1.3333333333333333 s,worlds-greatest-stretch
+shoulder-support.test.mjs,dumbbell-arm-bar-roll reaches without losing floor support,sit_bones at 1.3166666666666667,dumbbell-arm-bar-roll
+shoulder-support.test.mjs,one-arm-kneeling-scapular-push-up lifts the chest over long arms and planted palms,L elbow at 0,one-arm-kneeling-scapular-push-up
+shoulder-support.test.mjs,quadruped-scapular-push-up lifts the chest over long arms and planted palms,L elbow at 0,quadruped-scapular-push-up
+shoulder-support.test.mjs,supported rotation keeps the elbow on the pad through the reset,elbow gap -0.013070008291735324 at 0,bench-external-rotation-eccentric
+side-lying-floor.test.mjs,"pilates-side-kick-front-and-back rests the head on the blocks and the lower shoulder, hip and thigh on the floor",hip 54.8 mm above the floor at 0 s,pilates-side-kick-front-and-back
+side-lying-floor.test.mjs,"side-lying-adduction-extension rests the head on the blocks and the lower shoulder, hip and thigh on the floor",hip 12.8 mm above the floor at 0 s,side-lying-adduction-extension
+side-lying-floor.test.mjs,"side-lying-open-book rests the head on the blocks and the lower shoulder, hip and thigh on the floor",shoulder 5.0 mm above the floor at 1.9375 s,side-lying-open-book
+side-lying-floor.test.mjs,"side-lying-shoulder-clock rests the head on the blocks and the lower shoulder, hip and thigh on the floor",hip 28.2 mm above the floor at 0 s,side-lying-shoulder-clock
+side-lying-floor.test.mjs,"side-supported-hip-extension-adduction rests the head on the blocks and the lower shoulder, hip and thigh on the floor",hip 12.7 mm above the floor at 1.7166666666666666 s,side-supported-hip-extension-adduction
+side-lying-floor.test.mjs,"side-supported-hip-flexion rests the head on the blocks and the lower shoulder, hip and thigh on the floor",hip 12.5 mm above the floor at 1.7666666666666666 s,side-supported-hip-flexion
+side-lying-floor.test.mjs,"sleeper-shoulder-ir-pails-rails rests the head on the blocks and the lower shoulder, hip and thigh on the floor",hip 13.8 mm above the floor at 0 s,sleeper-shoulder-ir-pails-rails
+speed-changes.test.mjs,cloud-hands changes speed without a jolt,speed changes by 464 mm/s at 1.280 s,cloud-hands
+speed-changes.test.mjs,pilates-double-leg-stretch changes speed without a jolt,speed changes by 352 mm/s at 2.125 s,pilates-double-leg-stretch
+speed-changes.test.mjs,pilates-saw changes speed without a jolt,speed changes by 365 mm/s at 1.958 s,pilates-saw
+speed-changes.test.mjs,repulse-monkey changes speed without a jolt,speed changes by 626 mm/s at 5.600 s,repulse-monkey
+speed-changes.test.mjs,standing-hamstring-sweep changes speed without a jolt,speed changes by 459 mm/s at 1.708 s,standing-hamstring-sweep
+speed-changes.test.mjs,supine-to-prone-segmental-roll changes speed without a jolt,speed changes by 362 mm/s at 1.083 s,supine-to-prone-segmental-roll
+supine-curl.test.mjs,"lumbar-roll-up curls the low back over a resting head, back and hands",head 4.5 mm from the floor at 0 s,lumbar-roll-up
+supine-curl.test.mjs,"mini-wipers rests the head, ribs and both hands while the knees sweep",head 12.3 mm from the floor at 0 s,mini-wipers
+supine-curl.test.mjs,"reverse-crunch curls the hips up over a resting head, shoulder blades and ribs",head 10.9 mm from the floor at 0 s,reverse-crunch
+supine-curl.test.mjs,"single-leg-heel-dig-bridge curls the low back over a resting head, back and hands",head 10.6 mm from the floor at 0 s,single-leg-heel-dig-bridge
+supine-curl.test.mjs,"supine-hamstring-activation curls the low back over a resting head, back and hands",head 10.6 mm from the floor at 0 s,supine-hamstring-activation
+support-intent.test.mjs,lumbar-roll-up keeps the intended support through the action and return,back at 0,lumbar-roll-up
+support-intent.test.mjs,side-lying-adduction-extension keeps the intended support through the action and return,ankle_L at 0 s: 4.333319167816735 mm,side-lying-adduction-extension
+support-intent.test.mjs,side-supported-hip-extension-adduction keeps the intended support through the action and return,ankle_L at 0 s: 3.304205029945967 mm,side-supported-hip-extension-adduction
+support-intent.test.mjs,side-supported-hip-flexion keeps the intended support through the action and return,ankle_L at 0 s: 3.7574365040562716 mm,side-supported-hip-flexion
+suspension.test.mjs,kneeling-suspension-triceps-extension keeps the grips attached and the straps taut through the rep,L strap changed by 7.137281529436379 mm at 1.0666666666666667 s,kneeling-suspension-triceps-extension
+suspension.test.mjs,suspension-alligator keeps the grips attached and the straps taut through the rep,L strap changed by 56.2479377874765 mm at 1.5 s,suspension-alligator
+suspension.test.mjs,suspension-horse-squat keeps the grips attached and the straps taut through the rep,L strap changed by 46.67292986123428 mm at 1.4 s,suspension-horse-squat
+suspension.test.mjs,suspension-hover-squat keeps the grips attached and the straps taut through the rep,L strap changed by 30.28470634405722 mm at 1.4 s,suspension-hover-squat
+suspension.test.mjs,suspension-iron-angels keeps the grips attached and the straps taut through the rep,L strap changed by 33.72378774183904 mm at 3 s,suspension-iron-angels
+suspension.test.mjs,suspension-lat-pull keeps the grips attached and the straps taut through the rep,L strap changed by 54.265724834504205 mm at 2 s,suspension-lat-pull
+suspension.test.mjs,suspension-overhead-push-up keeps the grips attached and the straps taut through the rep,L strap changed by 7.81143013199781 mm at 2.6 s,suspension-overhead-push-up
+suspension.test.mjs,suspension-single-arm-lat-pull keeps the grips attached and the straps taut through the rep,R strap changed by 55.456953077931416 mm at 2 s,suspension-single-arm-lat-pull
+wall-equipment.test.mjs,both hands keep their place on the dowel through the paddle and assisted lift,half-kneeling-dowel-paddle L,half-kneeling-dowel-paddle
+wall-equipment.test.mjs,wall bridge lifts the hips with both feet and the back supported,wall-bridge hand_L at 0 s: -10.81903854980032 mm,wall-bridge

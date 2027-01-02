@@ -4,6 +4,8 @@
 
 **[Latest library report](library-coverage.md)**, 641 clips, covers sliding, balance and hovering parts that this scan misses. [Balance with equipment](equipment-balance/README.md) extends its balance check to held weights, balls, rollers and bands across 652 clips. The floating face-down clips it found now share one [face-down setup](face-down-setup/README.md).
 
+**[Arm length](arm-length/README.md)** measures the figure's short arms against a public body survey, prototypes a longer arm as a patch and counts what applying it would cost across 652 clips. Nothing in it is applied.
+
 **Baseline scan, 2026-12-29.** The [second playback review](triage/README.md) covers the other 64 flagged movements and all 70 of their listed peaks. The two passes now include all 94 flagged movements. The counts, rankings and confidence labels below describe the first pass.
 
 **Start with the two seated turns and the slider plank.** In one turn the foot disappears below the floor entirely between two good foot positions. In the plank both hands leave the floor as a foot separates from its slider.
