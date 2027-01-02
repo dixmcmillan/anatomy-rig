@@ -102,3 +102,53 @@ the host passes `onClose`.
 
 To try it against a local build, run `make viewer-dev` and open `/picker.html?exercise=Goblet%20Squat`.
 Add `&theme=light` for the light theme.
+
+## The library's guided start
+
+The viewer's library used to open on the full list of more than 640 clips, with the filters behind a
+button.
+
+| Before, desktop | Before, phone |
+| --- | --- |
+| ![The old library opening on the full alphabetical list](movement-finder/library-before-desktop.png) | ![The old library on a phone](movement-finder/library-before-phone.png) |
+
+It now opens on a short start, with search still on top:
+
+- **What are you working on?** shows the eight largest body areas as tiles with clip counts. **More
+  areas** shows the rest.
+- **Or start from a goal** shows each goal as a chip with its count.
+- **Recently opened** lists up to six clips picked on this device. The list stays in the browser's
+  local storage and is never sent anywhere.
+- **Browse all** shows the full list, as before.
+
+![The guided start on a desktop](movement-finder/guided-start-desktop.png)
+
+One tap on a tile or chip shows the matching clips under a **Narrow it down** block. It offers the
+filters not yet chosen, and only the values that would shorten the list. A second tap usually leaves a
+list short enough to read.
+
+| One tap: Knee | Two taps: Knee, then Balance |
+| --- | --- |
+| ![Knee clips with narrowing choices above the list](movement-finder/guided-one-tap-desktop.png) | ![Seven clips with Knee and Balance shown as removable chips](movement-finder/filtered-list-desktop.png) |
+
+Every active filter shows as a chip above the list. Choose a chip to remove that filter, or **Clear
+all** to return to the start. On a phone the tiles are larger, and the narrowing chips scroll sideways.
+
+| Phone, guided start | Phone, two filters |
+| --- | --- |
+| ![The guided start on a phone](movement-finder/guided-start-phone.png) | ![A filtered list on a phone](movement-finder/filtered-list-phone.png) |
+
+The app's panels stay dark in both themes. **Light** changes the figure's backdrop only.
+
+![The guided start with the light theme](movement-finder/guided-start-desktop-light.png)
+
+The start and the narrowing counts use the same `facetsFor` helper as the finder, so the numbers on a
+tile always match the list it opens. Studio and Review keep their own lists, and shared links such as
+`?motion=<id>&t=<s>&view=<preset>` open their clip as before. A clip opened from a shared link joins
+**Recently opened**. The clip the app opens on by default does not.
+
+### Posters
+
+Library rows have no poster images. `make posters` renders `dist/posters/<id>.webp` for the published
+asset bundle only, and the viewer's own build does not produce or copy them. The picker shows a poster
+beside each row when the asset base has one, and hides it when the file is missing.
