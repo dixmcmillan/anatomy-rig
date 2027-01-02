@@ -1,0 +1,219 @@
+{
+  "id": "dead-bug-upper-back-flattened",
+  "name": "Dead Bug",
+  "description": "Lie on your back with your arms up and your knees over your hips. Reach your right arm overhead and straighten your left leg, hold, then bring them back.",
+  "fps": 24,
+  "duration_s": 5,
+  "loop": true,
+  "ground_contact": "floor",
+  "category": "strength",
+  "equipment": [
+    "bodyweight",
+    "floor"
+  ],
+  "focus": [
+    "core"
+  ],
+  "difficulty": "foundational",
+  "tags": [
+    "supine",
+    "motor-control",
+    "prototype"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "side_left",
+    "three_quarter",
+    "top"
+  ],
+  "muscles": {
+    "primary": [
+      "abdominals"
+    ],
+    "secondary": [
+      "obliques_L",
+      "obliques_R",
+      "deltoid_R",
+      "quadriceps_L"
+    ]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Lie on your back and point both arms at the ceiling. Bring your knees over your hips and bend them, so your shins are level with the floor. Gently tighten your belly.",
+    "watch_for": [
+      "Your lower back stays in the same place as you reach.",
+      "Your left foot stays well off the floor.",
+      "Your left arm and right leg stay still."
+    ],
+    "mistakes": [
+      {
+        "mistake": "Your lower back lifts as your leg moves away.",
+        "fix": "Make the reach shorter and keep your foot higher."
+      },
+      {
+        "mistake": "You hold your breath.",
+        "fix": "Breathe out slowly as you reach."
+      }
+    ],
+    "other_side": "Do the same movement with your left arm and right leg.",
+    "support": "Move only your arm at first, then only your leg. Put them together when each one feels steady."
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Reach",
+      "cue": "Reach right arm overhead and straighten left leg.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 0.54,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": -2.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Hold",
+      "cue": "Keep your back still.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -11,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 157,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 0.54,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": -2.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Return",
+      "cue": "Right arm up, left knee over your hip.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 26,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 24,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -11,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 157,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 0.54,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": -2.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_R",
+          "quadriceps_L"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Reach",
+      "cue": "Reach right arm overhead and straighten left leg.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -90,
+        "hip_flexion_L": 90,
+        "hip_flexion_R": 90,
+        "hip_abduction_L": 6,
+        "hip_abduction_R": 6,
+        "knee_flexion_L": 90,
+        "knee_flexion_R": 90,
+        "ankle_dorsiflexion_L": -8,
+        "ankle_dorsiflexion_R": -8,
+        "shoulder_abduction_L": 5,
+        "shoulder_abduction_R": 5,
+        "shoulder_flexion_L": 88,
+        "shoulder_flexion_R": 88,
+        "elbow_flexion_L": 6,
+        "elbow_flexion_R": 6,
+        "forearm_pronation_L": 0,
+        "forearm_pronation_R": 0,
+        "neck_flexion": 0.54,
+        "lumbar_flexion": -2,
+        "thoracic_flexion": -2.97
+      },
+      "active_muscles": {
+        "primary": [
+          "abdominals"
+        ],
+        "secondary": [
+          "obliques_L",
+          "obliques_R",
+          "deltoid_R",
+          "quadriceps_L"
+        ]
+      }
+    }
+  ]
+}
