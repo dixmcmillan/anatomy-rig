@@ -1,0 +1,364 @@
+{
+  "id": "long-sitting-block-hover-hands-on-thighs",
+  "name": "Long-Sitting Straight-Leg Block Hover",
+  "description": "Carry the extended right leg over a low block and back while the left heel stays grounded.",
+  "fps": 24,
+  "duration_s": 7,
+  "loop": true,
+  "ground_contact": "floor",
+  "floor_pins": [
+    "sit_bones",
+    "heel_L"
+  ],
+  "apparatus": [
+    {
+      "id": "yoga_block",
+      "kind": "yoga_block",
+      "position_m": [
+        -0.34,
+        -0.78,
+        0
+      ],
+      "size_m": [
+        0.13,
+        0.21,
+        0.09
+      ]
+    }
+  ],
+  "category": "mobility",
+  "equipment": [
+    "bodyweight",
+    "floor",
+    "yoga_block"
+  ],
+  "focus": [
+    "hip"
+  ],
+  "difficulty": "intermediate",
+  "tags": [
+    "prototype",
+    "long-sitting",
+    "hover",
+    "abduction"
+  ],
+  "prop": "none",
+  "recommended_views": [
+    "three_quarter",
+    "side_right",
+    "front"
+  ],
+  "muscles": {
+    "primary": [
+      "quadriceps_R",
+      "gluteus_medius_R"
+    ],
+    "secondary": [
+      "abdominals"
+    ]
+  },
+  "teaching": {
+    "status": "draft",
+    "setup": "Sit tall with both legs straight and a low block just outside your right ankle. Keep your left heel down.",
+    "watch_for": [
+      "Your right foot clears the block in both directions and lowers beside it. Your trunk stays steady."
+    ]
+  },
+  "keyframes": [
+    {
+      "t": 0,
+      "label": "Lift",
+      "cue": "Raise your right leg.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -9,
+        "lumbar_flexion": 10,
+        "hip_flexion_L": 82,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "hip_flexion_R": 81,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 1,
+      "label": "Sweep out",
+      "cue": "Cross over the block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -9,
+        "lumbar_flexion": 10,
+        "hip_flexion_L": 82,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "hip_flexion_R": 101,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "gluteus_medius_R"
+        ],
+        "secondary": [
+          "quadriceps_R"
+        ]
+      }
+    },
+    {
+      "t": 2,
+      "label": "Lower outside",
+      "cue": "Lower past the block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -9,
+        "lumbar_flexion": 10,
+        "hip_flexion_L": 82,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "hip_flexion_R": 103,
+        "hip_abduction_R": 14,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R",
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 3,
+      "label": "Lift again",
+      "cue": "Raise your leg again.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -9,
+        "lumbar_flexion": 10,
+        "hip_flexion_L": 82,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "hip_flexion_R": 81,
+        "hip_abduction_R": 29,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "gluteus_medius_R"
+        ]
+      }
+    },
+    {
+      "t": 4,
+      "label": "Sweep in",
+      "cue": "Bring your leg back over the block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -9,
+        "lumbar_flexion": 10,
+        "hip_flexion_L": 82,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "hip_flexion_R": 101,
+        "hip_abduction_R": 29,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 5,
+      "label": "Sweep in",
+      "cue": "Bring your leg back over the block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -9,
+        "lumbar_flexion": 10,
+        "hip_flexion_L": 82,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "hip_flexion_R": 103,
+        "hip_abduction_R": 14,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 6,
+      "label": "Lower",
+      "cue": "Lower beside the block.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -9,
+        "lumbar_flexion": 10,
+        "hip_flexion_L": 82,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "hip_flexion_R": 101,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    },
+    {
+      "t": 7,
+      "label": "Lift",
+      "cue": "Raise your right leg.",
+      "easing": "smooth",
+      "dofs": {
+        "pelvis_anterior_tilt": -9,
+        "lumbar_flexion": 10,
+        "hip_flexion_L": 82,
+        "hip_abduction_L": 14,
+        "knee_flexion_L": 3,
+        "knee_flexion_R": 3,
+        "hip_flexion_R": 81,
+        "hip_abduction_R": 0,
+        "ankle_dorsiflexion_L": 4,
+        "ankle_dorsiflexion_R": 4,
+        "shoulder_abduction_L": 8,
+        "shoulder_abduction_R": 8,
+        "shoulder_flexion_L": 12,
+        "shoulder_flexion_R": 12,
+        "elbow_flexion_L": 40,
+        "elbow_flexion_R": 40,
+        "forearm_pronation_L": 75,
+        "forearm_pronation_R": 75
+      },
+      "active_muscles": {
+        "primary": [
+          "quadriceps_R"
+        ],
+        "secondary": [
+          "abdominals"
+        ]
+      }
+    }
+  ],
+  "self_pins": [
+    {
+      "effector": "hand_L",
+      "target": "thigh_L",
+      "mode": "touch",
+      "offset_m": [
+        -0.045,
+        -0.02,
+        0.1
+      ]
+    },
+    {
+      "effector": "hand_R",
+      "target": "thigh_R",
+      "mode": "touch",
+      "offset_m": [
+        0.045,
+        -0.02,
+        0.1
+      ]
+    }
+  ]
+}
